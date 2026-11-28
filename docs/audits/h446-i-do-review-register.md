@@ -44,6 +44,8 @@ Recovery follow-up: 191, 192, 196–199 corrected on main; 193, 194 and 200 reta
 
 Recovery follow-up: 181–185, 187–188 and 190 corrected on main; 186 and 189 retained after source context checks. NEA 161–180 excluded. Next recovery range 151–160. No new lesson rollout; all new changes await classroom visual verification.
 
+Recovery follow-up: 151, 152 and 154 corrected; 153 and 155–160 retained following source context checks. Existing second ethics examples in 157 and 160 untouched. Next recovery range 141–150. No new rollout; visual and formal specification checks remain outstanding.
+
 ## Current review register
 
 | Lesson | Correction / review finding | Status | Evidence |
@@ -76,16 +78,16 @@ Recovery follow-up: 181–185, 187–188 and 190 corrected on main; 186 and 189 
 | 148 | Design and trace a real switch, access point and router network | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.3(d); 4 reveals; four phases inspected |
 | 149 | Compare network models using management, availability and workload | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.3(e); 4 reveals; four phases inspected |
 | 150 | Build actual HTML heading, link, label and working form syntax | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.4(a); 4 reveals; four phases inspected |
-| 151 | CSS specificity: replace generic prompts with four concrete modelling decisions | Revised; source scope checks passed; visual approval pending | OCR 1.3.4(a); further assessment alignment check pending |
-| 152 | JavaScript event handling: replace generic prompts with four concrete modelling decisions | Revised; source scope checks passed; visual approval pending | OCR 1.3.4(a); further assessment alignment check pending |
-| 153 | Client and server validation: replace generic prompts with four concrete modelling decisions | Revised; source scope checks passed; visual approval pending | OCR 1.3.4(a); further assessment alignment check pending |
-| 154 | Search engine indexing: replace generic prompts with four concrete modelling decisions | Revised; source scope checks passed; visual approval pending | OCR 1.3.4(b); further assessment alignment check pending |
-| 155 | PageRank iteration: replace generic prompts with four concrete modelling decisions | Revised; source scope checks passed; visual approval pending | OCR 1.3.4(c); further assessment alignment check pending |
-| 156 | Client/server processing: replace generic prompts with four concrete modelling decisions | Revised; source scope checks passed; visual approval pending | OCR 1.3.4(d); further assessment alignment check pending |
-| 157 | Data protection: replace generic prompts with four concrete modelling decisions; retain second ethics example | Revised; source scope checks passed; visual approval pending | OCR 1.5.1 / 1.5.2 as applicable; further assessment alignment check pending |
-| 158 | Computer Misuse Act: replace generic prompts with four concrete modelling decisions | Revised; source scope checks passed; visual approval pending | OCR 1.5.1 / 1.5.2 as applicable; further assessment alignment check pending |
-| 159 | Copyright: replace generic prompts with four concrete modelling decisions | Revised; source scope checks passed; visual approval pending | OCR 1.5.1 / 1.5.2 as applicable; further assessment alignment check pending |
-| 160 | Investigatory powers: replace generic prompts with four concrete modelling decisions; retain second ethics example | Revised; source scope checks passed; visual approval pending | OCR 1.5.1 / 1.5.2 as applicable; further assessment alignment check pending |
+| 151 | Recovery: Persistent HTML and all competing CSS declarations | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
+| 152 | Recovery: Permanent HTML task and cumulative complete JavaScript solution | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
+| 153 | Client and server validation: replace generic prompts with four concrete modelling decisions | Retained after recovery source context check; visual approval pending | OCR 1.3.4(a); further assessment alignment check pending |
+| 154 | Recovery: Persistent page content and explicit AND query | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
+| 155 | PageRank iteration: replace generic prompts with four concrete modelling decisions | Retained after recovery source context check; visual approval pending | OCR 1.3.4(c); further assessment alignment check pending |
+| 156 | Client/server processing: replace generic prompts with four concrete modelling decisions | Retained after recovery source context check; visual approval pending | OCR 1.3.4(d); further assessment alignment check pending |
+| 157 | Data protection: replace generic prompts with four concrete modelling decisions; retain second ethics example | Retained after recovery source context check; visual approval pending | OCR 1.5.1 / 1.5.2 as applicable; further assessment alignment check pending |
+| 158 | Computer Misuse Act: replace generic prompts with four concrete modelling decisions | Retained after recovery source context check; visual approval pending | OCR 1.5.1 / 1.5.2 as applicable; further assessment alignment check pending |
+| 159 | Copyright: replace generic prompts with four concrete modelling decisions | Retained after recovery source context check; visual approval pending | OCR 1.5.1 / 1.5.2 as applicable; further assessment alignment check pending |
+| 160 | Investigatory powers: replace generic prompts with four concrete modelling decisions; retain second ethics example | Retained after recovery source context check; visual approval pending | OCR 1.5.1 / 1.5.2 as applicable; further assessment alignment check pending |
 | 181 | Recovery: Persistent shared recursion code and return trace | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
 | 182 | Recovery: Persistent shared code and progressive stack frames | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
 | 183 | Recovery: Persistent code, integer division and termination | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
