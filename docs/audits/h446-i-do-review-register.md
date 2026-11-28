@@ -189,6 +189,17 @@ All 68 previously revised lessons (123–160 and 181–210) have now been checke
 | 264 | Protected file request, denied and authorised OS behaviour | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
 | 265 | Addressed LMC fragment, ACC and mailbox trace, real OS waiting-state distinction | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
 
+| 266 | Persistent paging inputs; quotient, remainder, frame and physical address | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 267 | Interrupt request, context save, ISR and resume with staged flow | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 268 | SJF selection, Gantt chart and waiting time calculation | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 269 | Real-time deadlines versus average response; embedded distinction | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 270 | Driver failure and corrected path, possible not confirmed diagnosis | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 271 | Application versus utility and licence distinction | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 272 | Persistent Tutor/Class tables; explicit SQL and matched records | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 273 | Compiler object code, linking and translator comparison | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 274 | Lexical tokens, syntax tree and semantic checks | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 275 | Persistent Customer/Order tables and key relationship reasoning | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+
 **Specification follow-up (outside current I Do remit):** propose renaming Lesson 132 to Comparing Symmetric and Asymmetric Encryption and aligning its objectives, New Learning, We Do, You Do, vocabulary and hub metadata. Do not change those without separate approval. Check Lesson 131's depth of signature/hybrid examples during the next alignment review.
 
 All other lessons: not assessed in this register unless explicitly added later. Prior separate audits and changes are not automatically counted as approval for this review.
@@ -245,3 +256,7 @@ User requested continuation; 236–245 not explicitly visually approved. Checked
 ### Batch 256–265
 
 User requested continuation. 246–255 not explicitly visually approved. Checked objectives, New Learning and We Do summaries and full I Do; revised ten. No changes to other phases, existing scripts or central CSS/JS. 256 assumes one time unit per tile and equal cores; 258 uses illustrative LDA 20, one address per instruction. 260 assumes latest edits only in RAM and earlier version saved. 262/263/265 use addressed source and progressive trace tables following approved 125; these are hand traces rather than simulator execution. 264 explicitly assumes pupil lacks permission. Source scope checks passed; classroom visual and detailed specification checks pending. Representative checks: 256, 261, 262, 263, 264. Next 266–275 after feedback.
+
+### Batch 266–275
+
+User requested continuation. 256–265 not explicitly visually approved. Checked objectives, New Learning and We Do summaries and full I Do. Ten revised with shared layout; no other phases, scripts or central CSS/JS changed. 266 assumes zero-based addresses and resident page; 268 assumes one CPU/no switch overhead; 269 introduces an illustrative 10 ms deadline; 270 describes a possible cause rather than claiming diagnosis; 272 class IDs and tutor records retained from original diagram descriptions; 275 uses illustrative names and a second customer to demonstrate keys. 273 assumes a conventional native toolchain; 274 assumes declared integer variables. Source scope checks passed; visual and detailed specification checks remain outstanding. Samples 266, 268, 272, 274, 275. Next 276–285 after feedback.
