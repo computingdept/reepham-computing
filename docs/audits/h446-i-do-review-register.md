@@ -156,6 +156,17 @@ All 68 previously revised lessons (123–160 and 181–210) have now been checke
 | 234 | Spiral risk-led decision compared with RAD; cost and recommendation | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
 | 235 | Boundary, normal and invalid data; expected outcomes distinguished from execution | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
 
+| 236 | Persistent Largest code and cumulative trace; nonempty array precondition | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 237 | Integration vs unit/system testing; evidence and regression checks | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 238 | Construct a bus-network abstraction, apply BFS and explain limits | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 239 | Cache miss then hit, changing price and invalidation | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 240 | Faulty validator remains visible; inclusive correction and retest | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 241 | Unordered reset tasks and dependency reasoning | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 242 | Actual conditional branches with AND/OR contrast | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 243 | Unmarked negative-binary warm-up, answer hidden until reveal | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 244 | Sequential and parallel timeline calculations, explicit assumptions | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 245 | Direct Spiral versus RAD comparison, scenario-specific conclusion | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+
 **Specification follow-up (outside current I Do remit):** propose renaming Lesson 132 to Comparing Symmetric and Asymmetric Encryption and aligning its objectives, New Learning, We Do, You Do, vocabulary and hub metadata. Do not change those without separate approval. Check Lesson 131's depth of signature/hybrid examples during the next alignment review.
 
 All other lessons: not assessed in this register unless explicitly added later. Prior separate audits and changes are not automatically counted as approval for this review.
@@ -200,3 +211,7 @@ User requested next; 216–220 not explicitly visually approved. Read objectives
 ### Batch 226–235
 
 User reports 221–225 looks good and requests larger batches. Reviewed existing objectives, New Learning, We Do and You Do summaries and full I Do sections; ten revised, retaining existing examples and meaningful starting diagrams where appropriate. No new CSS/JS, other phases or scripts changed. 229 makes the previously promised method-hiding contrast explicit; functional purity alone does not classify an entire program. 232 retains existing OCR A Level file syntax; writing example adds an illustrative old file entry. 227/235 describe expected debugger/test results, not executed results. Formal specification and classroom visual checks remain outstanding, especially long code in 229 and the file models. Next samples 226, 229 (both examples), 232 (both examples), 234, 235.
+
+### Batch 236–245
+
+User requested continuation. Previous batch 226–235 has no explicit visual approval. Read objectives and sampled existing New Learning, We Do, You Do; inspected full I Do. Revised ten, preserving central CSS/JS and all other phases byte-for-byte. Removed premature answer disclosure in several examples; added task-specific diagrams only for bus abstraction and timing. 239 explicitly starts with an empty cache and adds an illustrative changed fare. 240 test outcomes are traced predictions, not executed tests. 243 independent mock and mark scheme untouched. 244 timing assumes actual parallel execution and zero overhead. Source scope checks passed; classroom visual and formal specification checks remain pending. Representative checks: 236, 238, 240, 244, 245. Next 246–255 after feedback.
