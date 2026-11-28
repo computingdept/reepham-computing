@@ -200,6 +200,17 @@ All 68 previously revised lessons (123–160 and 181–210) have now been checke
 | 274 | Lexical tokens, syntax tree and semantic checks | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
 | 275 | Persistent Customer/Order tables and key relationship reasoning | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
 
+| 276 | Persistent Author/Book records, cardinality and foreign key; retain ERD | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 277 | Concrete 2NF to 3NF dependency trace and decomposed tables | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 278 | Permanent original Student/Score tables; join, filter and nested SELECT | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 279 | Permanent Student records; targeted DELETE versus destructive operations | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 280 | Unmarked sequential PC warm-up, assessment untouched | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 281 | Permanent initial stock/order state; existing commit/rollback diagrams revealed with reasoning | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 282 | Existing wired LAN diagrams revealed with NIC/switch/router explanation | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 283 | Existing DNS/TCP/TLS diagrams aligned with reveals; conventional TCP HTTPS assumption | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 284 | Existing packet/reassembly diagrams aligned with reveals; simplified ordinal labels clarified | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 285 | Permanent firewall rule table; existing allow/deny/security diagrams revealed sequentially | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+
 **Specification follow-up (outside current I Do remit):** propose renaming Lesson 132 to Comparing Symmetric and Asymmetric Encryption and aligning its objectives, New Learning, We Do, You Do, vocabulary and hub metadata. Do not change those without separate approval. Check Lesson 131's depth of signature/hybrid examples during the next alignment review.
 
 All other lessons: not assessed in this register unless explicitly added later. Prior separate audits and changes are not automatically counted as approval for this review.
@@ -260,3 +271,7 @@ User requested continuation. 246–255 not explicitly visually approved. Checked
 ### Batch 266–275
 
 User requested continuation. 256–265 not explicitly visually approved. Checked objectives, New Learning and We Do summaries and full I Do. Ten revised with shared layout; no other phases, scripts or central CSS/JS changed. 266 assumes zero-based addresses and resident page; 268 assumes one CPU/no switch overhead; 269 introduces an illustrative 10 ms deadline; 270 describes a possible cause rather than claiming diagnosis; 272 class IDs and tutor records retained from original diagram descriptions; 275 uses illustrative names and a second customer to demonstrate keys. 273 assumes a conventional native toolchain; 274 assumes declared integer variables. Source scope checks passed; visual and detailed specification checks remain outstanding. Samples 266, 268, 272, 274, 275. Next 276–285 after feedback.
+
+### Batch 276–285
+
+User requested continuation. 266–275 not explicitly visually approved. Inspected objectives, New Learning and We Do summaries, full I Do and relevant original SVG labels. Ten revised; no other phases, scripts or central CSS/JS changed. 276 retains original Author/Book records and ERD; 277 adds illustrative order records and explicitly states candidate key and functional dependencies; 278/279 retain the original source data; 280 independent assessment untouched. 281–285 preserve meaningful original diagrams, shifting them into RHS reveal steps rather than displaying worked answers before reveal. 283 assumes conventional HTTPS over TCP/TLS, not HTTP/3. Source scope checks passed; visual and detailed specification checks pending. Samples 277, 278, 281, 283, 284. Next 286–295 after feedback.
