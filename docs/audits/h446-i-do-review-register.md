@@ -139,6 +139,12 @@ All 68 previously revised lessons (123–160 and 181–210) have now been checke
 | 219 | Persistent graph and C# relaxation snippet; highlight candidate, comparison and updates | Revised; source checks passed; visual pending | OCR 2.3.1(c–f); shared code editor |
 | 220 | Permanent neutral A* graph, g/h/f/predecessor table and frontier selections | Revised; source checks passed; visual pending | OCR 2.3.1(f); shared tables |
 
+| 221 | Compare safe versus overestimating heuristic on same graph; actual remaining costs and resulting routes | Revised; source checks passed; visual pending | A* extension; existing graph retained |
+| 222 | Explicit Lomuto boundary and scan trace, pivot placement; independent exam untouched | Revised; source checks passed; visual pending | Quicksort exam practice |
+| 223 | Prior index-based representation anchor, fixed object nodes and Next fields, three states and persistent C# | Revised; source checks passed; visual pending | Existing staged controller; shared code editor |
+| 224 | Persistent starting BST and recursive Insert code; trace both comparisons and base case | Revised; source checks passed; visual pending | Existing tree figures and shared code editor; leaf deletion objective not modelled here |
+| 225 | Persistent faulty method; distinguish local variable from property, correction, normal/zero input retest trace | Revised; source checks passed; visual pending | Shared code editor; predicted rather than executed tests |
+
 **Specification follow-up (outside current I Do remit):** propose renaming Lesson 132 to Comparing Symmetric and Asymmetric Encryption and aligning its objectives, New Learning, We Do, You Do, vocabulary and hub metadata. Do not change those without separate approval. Check Lesson 131's depth of signature/hybrid examples during the next alignment review.
 
 All other lessons: not assessed in this register unless explicitly added later. Prior separate audits and changes are not automatically counted as approval for this review.
@@ -175,3 +181,7 @@ User approved resumption in batches of five. Source-checked 211–215 against th
 ### Batch 216–220
 
 User reports previous batch looks good; representative links were 211, 213, 215, not detailed approval of every state. Checked 216–220 against objectives and existing phases. OCR official specification v2.7 §2.3.1(f) explicitly lists quick sort, Dijkstra and A* (https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf; extracted search text). Preserve existing weighted graphs; 220 removes pre-revealed table from original SVG and uses shared HTML trace tables. 218/219 replace cumulative paragraph history with sequential worked snapshots to avoid stacking full tables/code. All other phases, central CSS/JS and legacy scripts unchanged. Source scope checks only; visual verification pending. Next sample 217, 218, 220; do not advance beyond 220 without feedback.
+
+### Batch 221–225
+
+User requested next; 216–220 not explicitly visually approved. Read objectives and existing New Learning, We Do and You Do for 221–225. Revised I Do only, no changes to central CSS/JS, scripts or other phases. A* heuristic admissibility/consistency depth treated as extension, not a claim that formal proof is required by OCR. 223–225 apply previously agreed modelling patterns to object references, recursive insertion and state debugging. 224 retains insertion focus; leaf deletion is a separate objective, flagged for future lesson alignment. 225 zero test assumes non-negative inputs, not a specified validation rule, and predicted results are not executed tests. Source scope checks passed; visual and detailed specification cross-check pending. Suggested samples 221, 223, 224, 225.
