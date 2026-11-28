@@ -1625,8 +1625,8 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
     const body='<g data-nl-sequence-step="" style="--nl-delay:0s;--nl-duration:3s">'+flow(0)+'</g><g data-nl-sequence-final="">'+flow(1)+'</g>'+note(25,412,"The No branch loops back to input.",18);
     return frame("A mark of 120 follows the No branch back to input. A mark of 72 follows Yes to store, display and end. The flowchart remains fixed throughout.",body,432).replace("<svg ",'<svg data-nl-animation="mark-validation" style="--nl-total:3s" ');
    }
-   const code=["do","    mark = input(\"Enter mark\")","until mark >= 0 AND mark <= 100","print(mark)"];
-   const codeRows=code.map((t,i)=>'<text x="26" y="'+(68+i*35)+'" font-family="Consolas,monospace" font-size="21" font-weight="600" fill="#254a3a">'+escape(t)+'</text>').join("");
+   const code=["do","    mark = int(input(\"Enter mark\"))","until mark >= 0 AND mark <= 100","acceptedMark = mark","print(acceptedMark)"];
+   const codeRows=code.map((t,i)=>'<text x="26" y="'+(64+i*28)+'" font-family="Consolas,monospace" font-size="21" font-weight="600" fill="#254a3a">'+escape(t)+'</text>').join("");
    const body=note(24,31,"Equivalent pseudocode",23)+codeRows+path("M24 196 H536","#bfd5c7",1.5)+note(24,224,"Input",18)+note(159,224,"Condition",18)+note(340,224,"Action",18)+note(24,258,"120",21)+note(159,258,"False",20)+note(340,258,"Repeat input",20)+note(24,291,"72",21)+note(159,291,"True",20)+note(340,291,"Print 72",20);
    return frame("Equivalent post-condition loop pseudocode and trace: input 120 fails the condition and repeats, input 72 passes and is printed.",body);
   }
