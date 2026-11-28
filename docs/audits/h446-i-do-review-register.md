@@ -15,6 +15,8 @@ Updated: 28 November 2026. Scope: H446 I Do only. This is the ongoing record for
 
 ## Pedagogical review gate (agreed 28 November)
 
+- Check the official OCR H446 specification and relevant clarification/assessment evidence before improving an example. Prioritise explicitly required knowledge and exam application. Label enrichment clearly; do not make specialist implementation details core requirements. Flag lesson-wide alignment gaps for separate approval rather than editing other phases.
+- Specification reference: [OCR H446 specification, section 1.3.1(c), p. 8](https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf): symmetric and asymmetric encryption. [June 2018 H446/01 mark scheme, p. 32](https://www.ocr.org.uk/Images/515784-h446-01-markscheme.pdf) supports comparison of key use, processing and contextual applications.
 - Inspect the actual New Learning, I Do, We Do and You Do before changing an example. Read other phases for context only; do not edit them in this review.
 - Identify the skill pupils need to perform independently. I Do must model applying already introduced knowledge, not merely repeat definitions, generic process diagrams or a final answer.
 - Use a distinct worked example, showing one meaningful decision, calculation or operation per reveal. Explain why each step is taken and how it leads to the final answer.
@@ -34,9 +36,11 @@ Updated: 28 November 2026. Scope: H446 I Do only. This is the ongoing record for
 | 129 | Dictionary mapping, token substitution, exact decoding and explicit 25-to-24-byte toy cost | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; New Learning/We Do/You Do inspected |
 | 130 | Scenario-based encryption and key-distribution, compromise, recovery and bulk-data evaluation | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; New Learning/We Do/You Do inspected |
 | 131 | Distinguish recipient encryption keys from sender signature keys; model hybrid encryption for bulk video | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; New Learning/We Do/You Do inspected |
-| 132 | Hybrid encryption: apply identity checks, temporary keys, bulk encryption and padlock evaluation | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; four phases inspected |
+| 132 | Compare symmetric/asymmetric keys, processing and suitability for backup versus message; combining methods as application only | Spec-aligned I Do revised; source checks passed; visual approval pending | OCR 1.3.1(c); lesson title and other phases still focus on hybrid connections; flag for separate curriculum review |
 | 133 | Hashing: interpret digest comparison, explain collisions and distinguish uses | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; four phases inspected |
 | 134 | Database design: convert actual flat rows into related records and model an update anomaly | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; four phases inspected |
+
+**Specification follow-up (outside current I Do remit):** propose renaming Lesson 132 to Comparing Symmetric and Asymmetric Encryption and aligning its objectives, New Learning, We Do, You Do, vocabulary and hub metadata. Do not change those without separate approval. Check Lesson 131's depth of signature/hybrid examples during the next alignment review.
 
 All other lessons: not assessed in this register unless explicitly added later. Prior separate audits and changes are not automatically counted as approval for this review.
 
