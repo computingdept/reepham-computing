@@ -1591,6 +1591,27 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
    let positions=[128,64,32,16,8,4,2,1],bits="00010110";
    return svgScene("Eight-bit logical left shift: 00010110 becomes 01011000 after shifting left two places",note(26,37,"8-bit value: 00010110",19)+positions.map((v,i)=>pill(20+i*65,57,60,48,`${bits[i]}`,"#eaf3ee",23)).join("")+`<path d="M280 109 V149 L269 137 M280 149 L291 137" stroke="#be8632" fill="none" stroke-width="4"/>`+note(35,169,"LEFT 2 PLACES · fill zeros on right",17)+note(115,209,"01011000  =  88",23));
   }
+  // New Learning: a single library-system scenario across four computational thinking concepts.
+  if(["nl-library-decomposition","nl-library-abstraction","nl-library-algorithm","nl-library-testing"].includes(kind)){
+   const frame=(label,body)=>svgScene(label,body).replace('viewBox="0 0 560 232"','viewBox="0 0 560 300"').replace('width="554" height="226"','width="554" height="294"');
+   const arrow=(x1,y1,x2,y2)=>{const angle=Math.atan2(y2-y1,x2-x1);return line(x1,y1,x2,y2)+line(x2,y2,x2-9*Math.cos(angle-.55),y2-9*Math.sin(angle-.55))+line(x2,y2,x2-9*Math.cos(angle+.55),y2-9*Math.sin(angle+.55));};
+   const tasks=["Borrow books","Return books","Search catalogue"];
+   if(kind==="nl-library-decomposition"){
+    const body=note(24,32,"One complex problem",21)+pill(165,54,230,56,"Library system","#e4f0e8",25)+line(280,110,280,144)+line(99,144,461,144)+[99,280,461].map(x=>arrow(x,144,x,174)).join("")+tasks.map((t,i)=>pill(16+i*181,174,166,55,t,i===0?"#fdf2df":"#e8f0f7",17)).join("")+note(24,272,"Three smaller, connected subproblems",20);
+    return frame("The library system is decomposed into borrowing books, returning books and searching the catalogue.",body);
+   }
+   if(kind==="nl-library-abstraction"){
+    const detail=(x,y,t,muted=false)=>'<text x="'+x+'" y="'+y+'" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="'+(muted?"#71827a":"#254a3a")+'"'+(muted?' text-decoration="line-through"':'')+'>'+escape(t)+'</text>';
+    const body=note(24,31,"Borrow books",23)+note(24,68,"All available details",20)+note(322,68,"Keep what matters",20)+'<rect x="24" y="84" width="228" height="174" rx="10" fill="#edf2ef" stroke="#a9beb2"/><rect x="306" y="84" width="230" height="174" rx="10" fill="#e4f0e8" stroke="#92b4a0"/>'+["Member ID","Book ID","Available?","Cover colour","Shelf decoration"].map((t,i)=>detail(40,116+i*30,t,i>=3)).join("")+["Member ID","Book ID","Available?"].map((t,i)=>detail(322,116+i*30,t)).join("")+arrow(261,169,297,169)+note(24,282,"Ignore details not needed for this task.",18);
+    return frame("For borrowing books, retain member ID, book ID and availability. Cover colour and shelf decoration are irrelevant to this task.",body);
+   }
+   if(kind==="nl-library-algorithm"){
+    const body=note(24,30,"Borrow books · algorithm",22)+pill(24,46,230,46,"Read member and book IDs","#e4f0e8",16)+arrow(139,92,139,108)+'<path d="M139 108 L254 153 L139 198 L24 153 Z" fill="#fdf2df" stroke="#92b4a0"/><text x="139" y="150" fill="#254a3a" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700">Book</text><text x="139" y="171" fill="#254a3a" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700">available?</text>'+arrow(254,153,301,153)+note(263,140,"No",15)+pill(301,130,235,46,"Show unavailable message","#e8f0f7",17)+arrow(139,198,139,222)+note(149,214,"Yes",15)+pill(24,222,230,49,"Record loan and due date","#e4f0e8",17)+note(301,244,"Each path ends",17)+note(301,266,"with a clear result.",17);
+    return frame("Borrowing algorithm: read member and book IDs, check availability, if available record the loan and due date, otherwise show an unavailable message.",body);
+   }
+   const body=note(24,31,"Test each part",23)+tasks.map((t,i)=>pill(16+i*181,48,166,47,t,"#e4f0e8",17)+note(36+i*181,118,"✓ Tested",18)).join("")+[99,280,461].map(x=>line(x,128,x,145)).join("")+line(99,145,461,145)+arrow(280,145,280,167)+note(24,187,"Test the whole system",22)+pill(24,202,157,45,"Borrow book","#e8f0f7",17)+arrow(185,225,200,225)+pill(204,202,152,45,"Search: on loan","#fdf2df",16)+arrow(360,225,375,225)+pill(379,202,157,45,"Return book","#e8f0f7",17)+note(24,277,"Check that search now shows it available.",18);
+   return frame("Test each library subsystem, then test the connected system by borrowing a book, checking its loan status in search, returning it and checking availability.",body);
+  }
   // New Learning: one continuous sound example, shared geometry across reveals.
   if(["nl-sound-sampling","nl-sound-rate","nl-sound-depth","nl-sound-size","nl-sound-compression"].includes(kind)){
    const frame=(label,body)=>svgScene(label,body).replace('viewBox="0 0 560 232"','viewBox="0 0 560 320"').replace('width="554" height="226"','width="554" height="314"');
