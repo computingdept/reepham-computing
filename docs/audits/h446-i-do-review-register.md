@@ -40,6 +40,8 @@ Pilot follow-up: user reported Lesson 203 was much better. Lesson 205 is the nex
 
 Recovery follow-up: 201, 204, 207, 208 and 210 corrected on main using established components; 202, 206 and 209 retained after source context checks. 195 still awaits explicit visual confirmation. All five new corrections await visual verification; rollout beyond 210 remains frozen.
 
+Recovery follow-up: 191, 192, 196–199 corrected on main; 193, 194 and 200 retained after source context checks. 195 retained as the calculation pilot, explicit visual confirmation pending. Continue backwards to 181–190; no new lesson rollout beyond 210. All newly corrected examples still require local visual verification.
+
 ## Current review register
 
 | Lesson | Correction / review finding | Status | Evidence |
@@ -92,16 +94,16 @@ Recovery follow-up: 201, 204, 207, 208 and 210 corrected on main using establish
 | 188 | Binary search bounds and midpoint trace | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 189 | Worst-case comparison growth | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 190 | C# local and class field scope | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 191 | Argument, parameter, calculation and return | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 192 | By-value parameter trace and reference contrast | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 193 | Two's complement encoding and signed weight check | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 194 | Mantissa shifts and exponent compensation | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
+| 191 | Recovery: Persistent shared C# listing and argument/return highlights | Recovery implemented; source scope checks only; visual approval pending | Existing shared components and existing staged diagram behaviour; no new CSS/JS |
+| 192 | Recovery: Persistent shared C# listing, caller and parameter trace | Recovery implemented; source scope checks only; visual approval pending | Existing shared components and existing staged diagram behaviour; no new CSS/JS |
+| 193 | Two's complement encoding and signed weight check | Retained after recovery source context check; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
+| 194 | Mantissa shifts and exponent compensation | Retained after recovery source context check; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 195 | Recovery pilot: permanent operands, aligned mantissas, binary subtraction and normalisation | Recovery implemented; source scope checks only; visual approval pending | 3 sequential reveals; existing shared calculation tables |
-| 196 | Array read, calculate, write trace | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 197 | Stack push/pop with existing diagrams | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 198 | Linked-list pointer preservation with existing diagrams | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 199 | BST comparisons and insertion with existing diagrams | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 200 | Adjacency lists built edge by edge with original triangle | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
+| 196 | Recovery: Persistent shared C# listing, array read and write | Recovery implemented; source scope checks only; visual approval pending | Existing shared components and existing staged diagram behaviour; no new CSS/JS |
+| 197 | Recovery: Persistent stack state from empty through each push and pop | Recovery implemented; source scope checks only; visual approval pending | Existing shared components and existing staged diagram behaviour; no new CSS/JS |
+| 198 | Recovery: Persistent linked-list diagram with intermediate successor pointer | Recovery implemented; source scope checks only; visual approval pending | Existing shared components and existing staged diagram behaviour; no new CSS/JS |
+| 199 | Recovery: Persistent BST diagram, comparison path and inserted node | Recovery implemented; source scope checks only; visual approval pending | Existing shared components and existing staged diagram behaviour; no new CSS/JS |
+| 200 | Adjacency lists built edge by edge with original triangle | Retained after recovery source context check; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 201 | Recovery: Persistent empty hash table and staged insertion SVGs | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
 | 202 | De Morgan transformation and full truth table | Retained after recovery source context check; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 203 | Recovery pilot: permanent ungrouped map, grouped map on reveal, final expression | User reports visual improvement; retain pilot | 3 sequential reveals; original staged controller retained |
