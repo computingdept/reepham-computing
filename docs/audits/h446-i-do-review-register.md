@@ -145,6 +145,17 @@ All 68 previously revised lessons (123–160 and 181–210) have now been checke
 | 224 | Persistent starting BST and recursive Insert code; trace both comparisons and base case | Revised; source checks passed; visual pending | Existing tree figures and shared code editor; leaf deletion objective not modelled here |
 | 225 | Persistent faulty method; distinguish local variable from property, correction, normal/zero input retest trace | Revised; source checks passed; visual pending | Shared code editor; predicted rather than executed tests |
 
+| 226 | Post-order call trace with permanent tree and comparison to breadth-first | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 227 | Breakpoint, Step Into/Over and watch values; trace the incorrect assignment | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 228 | Persistent Seat class and two-call state/return table; encapsulation | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 229 | Pure function nuance; genuine override vs new method hiding through base references | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 230 | Compare procedural return assignment with independent object state | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 231 | Persistent code, copy and local scope trace; contrast ref | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 232 | Permanent file contents; reading and writing models with file-position/contents tables | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 233 | Waterfall scenario justification and late-change trade-off | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 234 | Spiral risk-led decision compared with RAD; cost and recommendation | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 235 | Boundary, normal and invalid data; expected outcomes distinguished from execution | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+
 **Specification follow-up (outside current I Do remit):** propose renaming Lesson 132 to Comparing Symmetric and Asymmetric Encryption and aligning its objectives, New Learning, We Do, You Do, vocabulary and hub metadata. Do not change those without separate approval. Check Lesson 131's depth of signature/hybrid examples during the next alignment review.
 
 All other lessons: not assessed in this register unless explicitly added later. Prior separate audits and changes are not automatically counted as approval for this review.
@@ -185,3 +196,7 @@ User reports previous batch looks good; representative links were 211, 213, 215,
 ### Batch 221–225
 
 User requested next; 216–220 not explicitly visually approved. Read objectives and existing New Learning, We Do and You Do for 221–225. Revised I Do only, no changes to central CSS/JS, scripts or other phases. A* heuristic admissibility/consistency depth treated as extension, not a claim that formal proof is required by OCR. 223–225 apply previously agreed modelling patterns to object references, recursive insertion and state debugging. 224 retains insertion focus; leaf deletion is a separate objective, flagged for future lesson alignment. 225 zero test assumes non-negative inputs, not a specified validation rule, and predicted results are not executed tests. Source scope checks passed; visual and detailed specification cross-check pending. Suggested samples 221, 223, 224, 225.
+
+### Batch 226–235
+
+User reports 221–225 looks good and requests larger batches. Reviewed existing objectives, New Learning, We Do and You Do summaries and full I Do sections; ten revised, retaining existing examples and meaningful starting diagrams where appropriate. No new CSS/JS, other phases or scripts changed. 229 makes the previously promised method-hiding contrast explicit; functional purity alone does not classify an entire program. 232 retains existing OCR A Level file syntax; writing example adds an illustrative old file entry. 227/235 describe expected debugger/test results, not executed results. Formal specification and classroom visual checks remain outstanding, especially long code in 229 and the file models. Next samples 226, 229 (both examples), 232 (both examples), 234, 235.
