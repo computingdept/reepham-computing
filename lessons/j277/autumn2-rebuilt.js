@@ -1589,15 +1589,16 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
     if(depth===2)return heart?(j===1||i===2?1:i>=5||j>=4?3:2):0;
     return heart?Math.min(15,5+j*2+Math.max(0,i-2)):Math.min(3,Math.floor((i+j)/3));
    };
-   const image=depth=>picture.map((row,j)=>[...row].map((_,i)=>'<rect x="'+(65+i*34)+'" y="'+(46+j*34)+'" width="34" height="34" fill="'+palettes[depth][pixelCode(depth,i,j)]+'" stroke="#fff" stroke-width="1.2"/>').join("")).join("");
+   const image=depth=>picture.map((row,j)=>[...row].map((_,i)=>'<rect x="'+(65+i*34)+'" y="'+(46+j*34)+'" width="34" height="34" fill="'+palettes[depth][pixelCode(depth,i,j)]+'" stroke="#a8b6b1" stroke-width="1"/>').join("")).join("");
    const selected=(depth,y)=>{
     const code=pixelCode(depth,3,2);
     return '<rect x="167" y="114" width="34" height="34" fill="none" stroke="#173c2d" stroke-width="3"/>'+pill(359,y,151,39,code.toString(2).padStart(depth,"0"),"#fdf2df",23);
    };
    const header=note(65,30,"8 × 6 pixels",20);
    if(kind==="nl-bitmap-grid"){
-    const body=header+image(1)+selected(1,140)+line(201,131,350,131)+note(359,92,"One pixel",21)+note(359,122,"Black = 1",18)+note(359,218,"48 pixels",23)+note(65,280,"Each pixel has a binary colour code.",20);
-    return frame("An 8 by 6 black and white bitmap has 48 pixels. A selected black pixel has the one-bit code 1.",body);
+    const key=(y,colour,label)=>'<rect x="359" y="'+y+'" width="30" height="30" rx="3" fill="'+colour+'" stroke="#8c9e96" stroke-width="1.2"/>'+note(401,y+21,label,20);
+    const body=header+image(1)+note(359,73,"Monochrome",23)+key(91,"#ffffff","0 = White")+key(134,"#202020","1 = Black")+note(359,198,"1 bit per pixel",20)+note(359,229,"2 possible colours",18)+note(65,280,"48 pixels · Each pixel has a binary code.",20);
+    return frame("An 8 by 6 monochrome bitmap has 48 pixels. In this example each white pixel is represented by 0 and each black pixel by 1. One bit per pixel allows two possible colours.",body);
    }
    if(kind==="nl-colour-depth"){
     const render=depth=>{
