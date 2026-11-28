@@ -4,6 +4,16 @@
  const root=document.getElementById("new-learning");if(!root)return;
  const stages=[...root.querySelectorAll(".nl-stage")];
  const figures=[...root.querySelectorAll("[data-cpu-step]")];
+ // Inform the teacher without adding playback controls or changing the SVG layout.
+ figures.forEach((figure,i)=>{
+  if(!figure.querySelector("[data-nl-animation]"))return;
+  const label=stages[i]?.querySelector(".nl-stage-label");
+  if(!label||label.querySelector(".nl-animation-cue"))return;
+  const cue=document.createElement("span");
+  cue.className="nl-animation-cue";
+  cue.textContent="▶ Animated visual";
+  label.append(" ",cue);
+ });
  let previous=-1;
  function sync(){
   const active=Math.max(0,stages.findIndex(s=>!s.hidden));
