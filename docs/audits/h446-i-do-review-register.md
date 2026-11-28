@@ -46,6 +46,8 @@ Recovery follow-up: 181–185, 187–188 and 190 corrected on main; 186 and 189 
 
 Recovery follow-up: 151, 152 and 154 corrected; 153 and 155–160 retained following source context checks. Existing second ethics examples in 157 and 160 untouched. Next recovery range 141–150. No new rollout; visual and formal specification checks remain outstanding.
 
+Recovery follow-up: 145, 146, 148 and 150 corrected; 141–144, 147 and 149 retained following source context checks. Next recovery range 131–140. No new rollout; visual and formal specification checks remain outstanding. HTML final listing is longer and requires projector verification.
+
 ## Current review register
 
 | Lesson | Correction / review finding | Status | Evidence |
@@ -68,16 +70,16 @@ Recovery follow-up: 151, 152 and 154 corrected; 153 and 155–160 retained follo
 | 138 | SQL clauses with actual rows and joined output | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.2(d); 4 reveals; four phases inspected |
 | 139 | Model SELECT verification, UPDATE, INSERT and restricted DELETE | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.2(d/e); 4 reveals; four phases inspected |
 | 140 | Check foreign-key validity, deletion policies and indexing trade-offs | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.2(a/e); 4 reveals; four phases inspected |
-| 141 | ACID, concrete balances, lost update and redundancy | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.2(f); 4 reveals; four phases inspected |
-| 142 | Apply LAN/WAN, devices and common standards to school network | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.3(a,b,d); 4 reveals; four phases inspected |
-| 143 | Model progressive encapsulation and the distinct addressing roles | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.3(b); 4 reveals; four phases inspected |
-| 144 | Distinguish DNS and routing with actual cached address change | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.3(b); 4 reveals; four phases inspected |
-| 145 | Trace packet reconstruction and compare reserved versus shared capacity | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.3(b); 4 reveals; four phases inspected |
-| 146 | Distinguish attack mechanisms, consequences and matched defences | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.3(c); 4 reveals; four phases inspected |
-| 147 | Match firewalls, proxies and encryption to specific requirements | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.3(c); 4 reveals; four phases inspected |
-| 148 | Design and trace a real switch, access point and router network | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.3(d); 4 reveals; four phases inspected |
-| 149 | Compare network models using management, availability and workload | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.3(e); 4 reveals; four phases inspected |
-| 150 | Build actual HTML heading, link, label and working form syntax | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.4(a); 4 reveals; four phases inspected |
+| 141 | ACID, concrete balances, lost update and redundancy | Retained after recovery source context check; visual approval pending | OCR 1.3.2(f); 4 reveals; four phases inspected |
+| 142 | Apply LAN/WAN, devices and common standards to school network | Retained after recovery source context check; visual approval pending | OCR 1.3.3(a,b,d); 4 reveals; four phases inspected |
+| 143 | Model progressive encapsulation and the distinct addressing roles | Retained after recovery source context check; visual approval pending | OCR 1.3.3(b); 4 reveals; four phases inspected |
+| 144 | Distinguish DNS and routing with actual cached address change | Retained after recovery source context check; visual approval pending | OCR 1.3.3(b); 4 reveals; four phases inspected |
+| 145 | Recovery: Persistent packet data and route diagram | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
+| 146 | Recovery: Distinguish DoS from distributed DoS without assuming multiple sources | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
+| 147 | Match firewalls, proxies and encryption to specific requirements | Retained after recovery source context check; visual approval pending | OCR 1.3.3(c); 4 reveals; four phases inspected |
+| 148 | Recovery: Persistent staged network design through local and internet connections | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
+| 149 | Compare network models using management, availability and workload | Retained after recovery source context check; visual approval pending | OCR 1.3.3(e); 4 reveals; four phases inspected |
+| 150 | Recovery: Complete progressively constructed HTML listing and explicit form requirements | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
 | 151 | Recovery: Persistent HTML and all competing CSS declarations | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
 | 152 | Recovery: Permanent HTML task and cumulative complete JavaScript solution | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
 | 153 | Client and server validation: replace generic prompts with four concrete modelling decisions | Retained after recovery source context check; visual approval pending | OCR 1.3.4(a); further assessment alignment check pending |
