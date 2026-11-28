@@ -55,6 +55,16 @@ Updated: 28 November 2026. Scope: H446 I Do only. This is the ongoing record for
 | 148 | Design and trace a real switch, access point and router network | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.3(d); 4 reveals; four phases inspected |
 | 149 | Compare network models using management, availability and workload | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.3(e); 4 reveals; four phases inspected |
 | 150 | Build actual HTML heading, link, label and working form syntax | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.4(a); 4 reveals; four phases inspected |
+| 151 | CSS specificity: replace generic prompts with four concrete modelling decisions | Revised; source scope checks passed; visual approval pending | OCR 1.3.4(a); further assessment alignment check pending |
+| 152 | JavaScript event handling: replace generic prompts with four concrete modelling decisions | Revised; source scope checks passed; visual approval pending | OCR 1.3.4(a); further assessment alignment check pending |
+| 153 | Client and server validation: replace generic prompts with four concrete modelling decisions | Revised; source scope checks passed; visual approval pending | OCR 1.3.4(a); further assessment alignment check pending |
+| 154 | Search engine indexing: replace generic prompts with four concrete modelling decisions | Revised; source scope checks passed; visual approval pending | OCR 1.3.4(b); further assessment alignment check pending |
+| 155 | PageRank iteration: replace generic prompts with four concrete modelling decisions | Revised; source scope checks passed; visual approval pending | OCR 1.3.4(c); further assessment alignment check pending |
+| 156 | Client/server processing: replace generic prompts with four concrete modelling decisions | Revised; source scope checks passed; visual approval pending | OCR 1.3.4(d); further assessment alignment check pending |
+| 157 | Data protection: replace generic prompts with four concrete modelling decisions; retain second ethics example | Revised; source scope checks passed; visual approval pending | OCR 1.5.1 / 1.5.2 as applicable; further assessment alignment check pending |
+| 158 | Computer Misuse Act: replace generic prompts with four concrete modelling decisions | Revised; source scope checks passed; visual approval pending | OCR 1.5.1 / 1.5.2 as applicable; further assessment alignment check pending |
+| 159 | Copyright: replace generic prompts with four concrete modelling decisions | Revised; source scope checks passed; visual approval pending | OCR 1.5.1 / 1.5.2 as applicable; further assessment alignment check pending |
+| 160 | Investigatory powers: replace generic prompts with four concrete modelling decisions; retain second ethics example | Revised; source scope checks passed; visual approval pending | OCR 1.5.1 / 1.5.2 as applicable; further assessment alignment check pending |
 
 **Specification follow-up (outside current I Do remit):** propose renaming Lesson 132 to Comparing Symmetric and Asymmetric Encryption and aligning its objectives, New Learning, We Do, You Do, vocabulary and hub metadata. Do not change those without separate approval. Check Lesson 131's depth of signature/hybrid examples during the next alignment review.
 
@@ -64,5 +74,5 @@ All other lessons: not assessed in this register unless explicitly added later. 
 
 Representative visual checks: 123 (both examples), 124 (short C#), 125 (LMC and trace), 126 (raw memory instructions), 128 (progressive RLE), 131 (public/private key flow). Confirm line breaks, screen fit, reveal behaviour, code position, and no overlapping text at classroom viewport. Source checks alone do not establish visual approval.
 
-Next: visually check representative examples 127–131; then review 151–160 against the specification and pedagogical gates (H446 I Do only). Lessons 123–126 still require the same pedagogical cross-check before being marked approved. Update the register in the same commit as each completed batch, record retained examples and unresolved issues, and distinguish source-checked from visually verified. No parallel redesign of other phases.
+Next: visually check representative examples 127–131; then skip NEA 161–180 and review from 181 against the specification and pedagogical gates (H446 I Do only). Lessons 123–126 still require the same pedagogical cross-check before being marked approved. Update the register in the same commit as each completed batch, record retained examples and unresolved issues, and distinguish source-checked from visually verified. No parallel redesign of other phases.
 
