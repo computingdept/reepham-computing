@@ -167,6 +167,17 @@ All 68 previously revised lessons (123–160 and 181–210) have now been checke
 | 244 | Sequential and parallel timeline calculations, explicit assumptions | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
 | 245 | Direct Spiral versus RAD comparison, scenario-specific conclusion | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
 
+| 246 | Formalise delivery task, objective, constraints and success test | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 247 | Unmarked binary-search midpoint trace; mock untouched | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 248 | Correct answer with missing working, progressive conversion | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 249 | Actual loops with operation counts and auxiliary space assumption | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 250 | Undo scenario contrasts stack and queue; unmarked warm-up | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 251 | Permanent register starting values and progressive fetch transfers | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 252 | Retained bus diagram, progressive address/control/data transfer and decode/execute | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 253 | Progressive FDE pipeline timing and throughput versus latency | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 254 | Retained architecture comparison; explain shared-path contention | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 255 | Concrete load/store trace and equivalent compound pseudo-instruction; evaluate performance | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+
 **Specification follow-up (outside current I Do remit):** propose renaming Lesson 132 to Comparing Symmetric and Asymmetric Encryption and aligning its objectives, New Learning, We Do, You Do, vocabulary and hub metadata. Do not change those without separate approval. Check Lesson 131's depth of signature/hybrid examples during the next alignment review.
 
 All other lessons: not assessed in this register unless explicitly added later. Prior separate audits and changes are not automatically counted as approval for this review.
@@ -215,3 +226,7 @@ User reports 221–225 looks good and requests larger batches. Reviewed existing
 ### Batch 236–245
 
 User requested continuation. Previous batch 226–235 has no explicit visual approval. Read objectives and sampled existing New Learning, We Do, You Do; inspected full I Do. Revised ten, preserving central CSS/JS and all other phases byte-for-byte. Removed premature answer disclosure in several examples; added task-specific diagrams only for bus abstraction and timing. 239 explicitly starts with an empty cache and adds an illustrative changed fare. 240 test outcomes are traced predictions, not executed tests. 243 independent mock and mark scheme untouched. 244 timing assumes actual parallel execution and zero overhead. Source scope checks passed; classroom visual and formal specification checks remain pending. Representative checks: 236, 238, 240, 244, 245. Next 246–255 after feedback.
+
+### Batch 246–255
+
+User requested continuation; 236–245 not explicitly visually approved. Checked objectives, New Learning and We Do summaries and complete I Do sections. Ten revised, no changes to central CSS/JS, scripts or other phases. 247 and 250 unmarked warm-ups only; independent assessments untouched. 246 defines a finish-anywhere delivery route for the example rather than a mandatory return to depot. 249 assumes constant-cost Work; 251/252 use illustrative ADD 10 memory contents and one address per instruction. 253 ideal independent stages, no hazards. 255 uses illustrative pseudo-instructions, not real ISA or LMC. Source scope checks passed; visual and detailed specification verification pending. Representative samples: 249, 251, 252, 253, 254. Next 256–265 after feedback.
