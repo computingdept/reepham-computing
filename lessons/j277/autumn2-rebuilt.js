@@ -1594,7 +1594,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
   // New Learning: one code listing and cumulative trace table across all four reveals.
   if(["nl-trace-order","nl-trace-total","nl-trace-branch","nl-trace-output"].includes(kind)){
    const stage=["nl-trace-order","nl-trace-total","nl-trace-branch","nl-trace-output"].indexOf(kind);
-   const code=["total = 0","for i = 1 to 3","    if i != 2 then","        total = total + i","    endif","next i","print(total)"];
+   const code=["total = 0","for i = 1 to 3","  if i != 2 then","    total = total + i","  endif","next i","print(total)"];
    // Record executed assignments, explicit condition checks and output only.
    const rows=[[1,"","","0",""],[2,"1","","",""],[3,"","True","",""],[4,"","","1",""],[2,"2","","",""],[3,"","False","",""],[2,"3","","",""],[3,"","True","",""],[4,"","","4",""],[7,"","","","4"]];
    const count=[2,4,9,10][stage],active=rows[count-1][0],skipped=stage>=2;
