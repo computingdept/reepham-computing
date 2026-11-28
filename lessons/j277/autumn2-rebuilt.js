@@ -1591,6 +1591,45 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
    let positions=[128,64,32,16,8,4,2,1],bits="00010110";
    return svgScene("Eight-bit logical left shift: 00010110 becomes 01011000 after shifting left two places",note(26,37,"8-bit value: 00010110",19)+positions.map((v,i)=>pill(20+i*65,57,60,48,`${bits[i]}`,"#eaf3ee",23)).join("")+`<path d="M280 109 V149 L269 137 M280 149 L291 137" stroke="#be8632" fill="none" stroke-width="4"/>`+note(35,169,"LEFT 2 PLACES · fill zeros on right",17)+note(115,209,"01011000  =  88",23));
   }
+  // New Learning: one mark-validation example, from clear instructions to a trace.
+  if(["nl-mark-algorithm","nl-mark-shapes","nl-mark-validation","nl-mark-pseudocode"].includes(kind)){
+   const frame=(label,body,h=320)=>svgScene(label,body).replace('viewBox="0 0 560 232"','viewBox="0 0 560 '+h+'"').replace('width="554" height="226"','width="554" height="'+(h-6)+'"');
+   const ink="#254a3a",green="#428063",blue="#e8f0f7",mint="#e4f0e8",gold="#fdf2df";
+   const txt=(x,y,t,size=18)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="Arial,sans-serif" font-size="'+size+'" font-weight="700" fill="'+ink+'">'+escape(t)+'</text>';
+   const path=(d,colour=green,w=2.5)=>'<path d="'+d+'" fill="none" stroke="'+colour+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
+   const arrow=(x,y,x2,y2,colour=green,w=2.5)=>{const a=Math.atan2(y2-y,x2-x);return path('M'+x+' '+y+' L'+x2+' '+y2+' M'+(x2-8*Math.cos(a-.55))+' '+(y2-8*Math.sin(a-.55))+' L'+x2+' '+y2+' L'+(x2-8*Math.cos(a+.55))+' '+(y2-8*Math.sin(a+.55)),colour,w);};
+   const shape=(type,x,y,w,h,label,fill,size=18)=>{
+    let outline;
+    if(type==="terminal")outline='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+h/2+'"';
+    else if(type==="process")outline='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"';
+    else if(type==="io")outline='<path d="M'+(x+18)+' '+y+' H'+(x+w)+' L'+(x+w-18)+' '+(y+h)+' H'+x+' Z"';
+    else outline='<path d="M'+(x+w/2)+' '+y+' L'+(x+w)+' '+(y+h/2)+' L'+(x+w/2)+' '+(y+h)+' L'+x+' '+(y+h/2)+' Z"';
+    return outline+' fill="'+fill+'" stroke="#8eafa0" stroke-width="2"/>'+txt(x+w/2,y+h/2+size/3,label,size);
+   };
+   if(kind==="nl-mark-algorithm"){
+    const steps=[["1","Read a mark"],["2","Repeat input until mark is 0–100"],["3","Display the accepted mark"]];
+    const body=note(24,34,"Goal: accept a mark from 0 to 100",23)+steps.map(([n,t],i)=>pill(24,55+i*65,45,44,n,mint,22)+note(86,85+i*65,t,22)).join("")+note(24,276,"Precise instructions and a clear result",20);
+    return frame("A clear mark validation algorithm reads a mark, repeats input until the mark is between zero and one hundred inclusive, then displays the accepted mark.",body);
+   }
+   if(kind==="nl-mark-shapes"){
+    const body=note(24,34,"Flowchart symbols",23)+shape("terminal",22,54,235,54,"Start / End",mint,19)+note(22,132,"Terminal",18)+shape("process",303,54,235,54,"Store mark",mint,19)+note(303,132,"Process",18)+shape("io",22,158,235,68,"Input mark",blue,19)+note(22,249,"Input / output",18)+shape("decision",303,151,235,82,"Valid mark?",gold,19)+note(303,249,"Decision",18)+arrow(26,286,104,286)+note(120,292,"Arrows show the direction of execution",17);
+    return frame("Four standard flowchart shapes: rounded terminal, rectangular process, parallelogram input or output and diamond decision. Arrows show execution direction.",body);
+   }
+   if(kind==="nl-mark-validation"){
+    const flow=(state)=>{
+     const invalid=state===0,active="#ba8031";
+     const body=shape("terminal",130,18,150,38,"Start",mint,18)+arrow(205,56,205,70)+shape("io",94,70,222,43,"Input mark",blue,19)+arrow(205,113,205,127)+shape("decision",84,127,242,88,"0 ≤ mark ≤ 100?",gold,18)+arrow(205,215,205,240,invalid?green:active,invalid?2.5:4)+note(220,232,"Yes",16)+shape("process",103,240,204,40,"Store mark",mint,18)+arrow(205,280,205,293)+shape("io",94,293,222,41,"Display mark",blue,18)+arrow(205,334,205,348)+shape("terminal",130,348,150,37,"End",mint,18)+path("M84 171 H40 V91 H94",invalid?active:green,invalid?4:2.5)+arrow(70,91,94,91,invalid?active:green,invalid?4:2.5)+note(48,161,"No",16);
+     const panel=note(345,39,"Trace",21)+pill(345,60,187,50,invalid?"mark = 120":"mark = 72",blue,23)+note(345,140,invalid?"Invalid mark":"Valid mark",20)+note(345,170,invalid?"No → repeat input":"Yes → continue",18)+note(345,230,invalid?"Try another mark":"120 was rejected",18)+note(345,258,invalid?"":"72 is accepted",18);
+     return body+panel;
+    };
+    const body='<g data-nl-sequence-step="" style="--nl-delay:0s;--nl-duration:3s">'+flow(0)+'</g><g data-nl-sequence-final="">'+flow(1)+'</g>'+note(25,412,"The No branch loops back to input.",18);
+    return frame("A mark of 120 follows the No branch back to input. A mark of 72 follows Yes to store, display and end. The flowchart remains fixed throughout.",body,432).replace("<svg ",'<svg data-nl-animation="mark-validation" style="--nl-total:3s" ');
+   }
+   const code=["do","    mark = input(\"Enter mark\")","until mark >= 0 AND mark <= 100","print(mark)"];
+   const codeRows=code.map((t,i)=>'<text x="26" y="'+(68+i*35)+'" font-family="Consolas,monospace" font-size="21" font-weight="600" fill="#254a3a">'+escape(t)+'</text>').join("");
+   const body=note(24,31,"Equivalent pseudocode",23)+codeRows+path("M24 196 H536","#bfd5c7",1.5)+note(24,224,"Input",18)+note(159,224,"Condition",18)+note(340,224,"Action",18)+note(24,258,"120",21)+note(159,258,"False",20)+note(340,258,"Repeat input",20)+note(24,291,"72",21)+note(159,291,"True",20)+note(340,291,"Print 72",20);
+   return frame("Equivalent post-condition loop pseudocode and trace: input 120 fails the condition and repeats, input 72 passes and is printed.",body);
+  }
   // New Learning: a single library-system scenario across four computational thinking concepts.
   if(["nl-library-decomposition","nl-library-abstraction","nl-library-algorithm","nl-library-testing"].includes(kind)){
    const frame=(label,body)=>svgScene(label,body).replace('viewBox="0 0 560 232"','viewBox="0 0 560 300"').replace('width="554" height="226"','width="554" height="294"');
