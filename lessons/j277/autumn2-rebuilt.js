@@ -1864,10 +1864,29 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
   const answers=arr(lesson.r,([q,answer],i)=>`<div class="donow-stage" hidden><div class="donow-review"><article class="donow-review-question"><span class="review-number">QUESTION ${i+1} OF 4 · ${labels[i]}${lesson.refs?" · "+escape(lesson.refs[i]):""}</span><h2>Recall earlier learning</h2><div class="review-question">${j277Question(lesson,i)}</div></article><article class="donow-review-answer"><span class="review-label">ANSWER · EXPLAIN</span><p class="review-answer">${escape(lesson.doNowItems?.[i]?.answer||answer)}</p>${lesson.doNowItems?.[i]?.correct_option?'<p>'+escape(lesson.doNowItems[i].explanation)+'</p>':""}</article></div></div>`);
   return `<section id="do-now" class="page phase-donow" data-phase-time="Retrieval from earlier lessons"><div class="donow-deck"><div class="donow-stage"><div class="donow-questions">${qs}</div></div>${answers}</div></section>`;
  }
+
+ // New Learning only: reusable ERL code, indexed data and output scene.
+ function newLearningCodeVisual(p){
+  const code=Array.isArray(p.code)?p.code.map(String):[],cells=Array.isArray(p.cells)?p.cells:[],out=Array.isArray(p.output)?p.output.map(String):[];
+  const active=Array.isArray(p.activeLines)?p.activeLines:[],ink="#254a3a";
+  const tx=(x,y,value,size=19,anchor="start",font="Arial,sans-serif")=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-family="'+font+'" font-weight="650" fill="'+ink+'" text-anchor="'+anchor+'" xml:space="preserve">'+escape(value)+'</text>';
+  const rect=(x,y,w,h,fill,stroke="#a4c2b1")=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="7" fill="'+fill+'" stroke="'+stroke+'"/>';
+  const codeH=code.length*29+18,cellY=65+codeH+36,outputY=cellY+(cells.length?105:0),height=outputY+out.length*29+65;
+  let b=tx(22,33,"OCR ERL",22)+rect(20,46,580,codeH,"#ffffff");
+  code.forEach((value,i)=>{const y=53+i*29;if(active.includes(i))b+=rect(24,y,572,26,"#f9e9cd","none");b+=tx(38,y+19,String(i+1),14)+tx(65,y+19,value,Math.min(19,Math.floor(520/Math.max(1,value.length)/.62)),"start","Consolas,monospace");});
+  if(cells.length){
+   b+=tx(22,cellY-16,p.dataLabel||"Data",19);
+   const w=Math.min(124,(580-(cells.length-1)*8)/cells.length),x0=(620-(w*cells.length+8*(cells.length-1)))/2;
+   cells.forEach((cell,i)=>{const x=x0+i*(w+8);b+=tx(x+w/2,cellY+8,String(cell.label??i),15,"middle")+rect(x,cellY+16,w,54,cell.active?"#f9e9cd":"#e5eff7",cell.active?"#bf8a31":"#a4c2b1")+tx(x+w/2,cellY+49,String(cell.value),24,"middle");});
+  }
+  b+=tx(22,outputY+10,"Output",19)+rect(20,outputY+20,580,out.length*29+14,"#e0f1e5");
+  out.forEach((value,i)=>{b+=tx(310,outputY+45+i*29,value,23,"middle","Consolas,monospace");});
+  return '<figure class="a1-scene"><svg viewBox="0 0 620 '+height+'" role="img" aria-label="'+escape(code.join("; ")+"; Output: "+out.join(", "))+'" xmlns="http://www.w3.org/2000/svg">'+rect(2,2,616,height-4,"#f7fbf8")+b+'</svg></figure>';
+ }
  function newLearning(lesson){
   const stages=arr(lesson.c,([title,body],i)=>`<div class="nl-stage"${i?' hidden':''}><span class="nl-stage-label">STEP ${i+1} OF ${lesson.c.length}</span><h2>${escape(title)}</h2>${lesson.teachingVisuals?.[title]||""}<p>${examWords(lesson,body)}</p><span class="nl-stage-count">${i+1} of ${lesson.c.length}</span></div>`);
   const visualKinds=lesson.vis==="cpu-performance"?["cpu-speed","cpu-cache","cpu-cores","cpu-summary"]:Array.isArray(lesson.visuals)?lesson.visuals:null;
-  const visuals=visualKinds?visualKinds.map((type,i)=>`<div class="j277-cpu-visual" data-cpu-step="${i}"${i?" hidden":""}>${type?.approvedFlowchartSvg&&type?.flowchartCode?`<figure class="a1-scene j277-learning-scene" data-flowchart-code data-no-zoom role="button" tabindex="0" aria-label="Show equivalent code" aria-pressed="false">${type.approvedFlowchartSvg}<pre class="flowchart-code" hidden><code>${escape(type.flowchartCode)}</code></pre></figure>`:type?.approvedFlowchartSvg?`<figure class="a1-scene j277-learning-scene">${type.approvedFlowchartSvg}</figure>`:diagram(type&&typeof type==="object"&&type.layout==="utility"?{...type,newLearningUtilityIcons:true}:type)}</div>`).join(""):diagram(lesson.vis);
+  const visuals=visualKinds?visualKinds.map((type,i)=>`<div class="j277-cpu-visual" data-cpu-step="${i}"${i?" hidden":""}>${type?.approvedFlowchartSvg&&type?.flowchartCode?`<figure class="a1-scene j277-learning-scene" data-flowchart-code data-no-zoom role="button" tabindex="0" aria-label="Show equivalent code" aria-pressed="false">${type.approvedFlowchartSvg}<pre class="flowchart-code" hidden><code>${escape(type.flowchartCode)}</code></pre></figure>`:type?.approvedFlowchartSvg?`<figure class="a1-scene j277-learning-scene">${type.approvedFlowchartSvg}</figure>`:type?.nlCodeVisual?newLearningCodeVisual(type.nlCodeVisual):diagram(type&&typeof type==="object"&&type.layout==="utility"?{...type,newLearningUtilityIcons:true}:type)}</div>`).join(""):diagram(lesson.vis);
   const hasDiagram=visuals.includes("<svg");
   const topAlignedVisuals=visuals.replace(/<svg\b(?![^>]*\bpreserveAspectRatio=)/g,'<svg preserveAspectRatio="xMidYMin meet"');
   const heading=hasDiagram?'':`<span class="phase-tag">VISUAL REFERENCE · ${escape(lesson.s)}</span><h2>${escape(lesson.t)}</h2>`;
