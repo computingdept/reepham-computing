@@ -137,3 +137,7 @@ Representative visual checks: 123 (both examples), 124 (short C#), 125 (LMC and 
 
 Next: representative classroom visual verification of recovery examples and formal specification cross-checks. Rollout beyond 210 remains frozen until explicit approval; NEA 161–180 excluded (H446 I Do only). Lessons 123–126 still require the same pedagogical cross-check before being marked approved. Update the register in the same commit as each completed batch, record retained examples and unresolved issues, and distinguish source-checked from visually verified. No parallel redesign of other phases.
 
+
+### Central reference-table spacing pilot — 28 November 2026
+
+User screenshot of 138 showed excessive vertical whitespace between the question, table captions and rows. Approved central CSS refinement: H446 classroom I Do reference tables only, vertical table margins 12px → 5px, cell padding 8px → 5px, smaller compact captions in multi-table references, unchanged table data/question font sizes. Shared import cache version updated. No lesson HTML or JavaScript changes. Mobile, print, answer pages, J277, right-hand method tables and other phases excluded. Local visual verification: 138 first, then 136 and 139. Rollout beyond 210 remains frozen.

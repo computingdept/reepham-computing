@@ -240,6 +240,26 @@ body:not(.answer-page) #i-do[data-ido-compact-history="true"] .ido-method
 #i-do .ido-example .h446-order-table th{background:#e9f1ed;color:#184a3c;}
 #i-do .ido-example .h446-order-table td:last-child,#i-do .ido-example .h446-order-table th:last-child{text-align:right;}
 
+/* Compact H446 reference tables on classroom screens.
+   Keep the question and table values at their existing sizes. Only reduce
+   whitespace and table-caption prominence; leave method, print and J277 alone. */
+@media screen and (min-width:901px){
+  body:not(.answer-page):has(.course-back[href*="h446-hub"]) #i-do .ido-example .ido-reference > table.h446-order-table{
+    margin:5px 0;
+  }
+  body:not(.answer-page):has(.course-back[href*="h446-hub"]) #i-do .ido-example .ido-reference > table.h446-order-table :is(th,td){
+    padding-block:5px;
+  }
+  body:not(.answer-page):has(.course-back[href*="h446-hub"]) #i-do .ido-reference:has(> table.h446-order-table) > h2{
+    margin-bottom:5px;
+  }
+  body:not(.answer-page):has(.course-back[href*="h446-hub"]) #i-do .ido-reference:has(> table.h446-order-table ~ table.h446-order-table) > p:has(> strong:only-child):has(+ table.h446-order-table){
+    margin:4px 0 0!important;
+    font-size:clamp(18px,1.35vw,22px)!important;
+    line-height:1.2!important;
+  }
+}
+
 /* Addressed assembly listings already contain their line identifiers. */
 #i-do .h446-code-model pre[data-addressed-code="true"] > code{white-space:pre!important;overflow-wrap:normal!important;word-break:normal!important;}
 /* Block-level rows provide the visual line breaks. Collapse the separating
