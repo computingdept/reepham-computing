@@ -1362,6 +1362,13 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
    return '<figure class="j277-prompt-diagram"><svg viewBox="0 0 560 165" role="img" aria-label="'+esc(title)+'" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="558" height="163" rx="15" fill="#f6faf7" stroke="#b8d5c5" stroke-width="2"/>'+content+'</svg></figure>';
  }
  function diagram(kind){
+  // Static I Do reference, explicitly selected by the authored lesson.
+  if(kind==="ido-image-size-103"){
+   const rows=["00000000","02200220","02222220","00222200","00022000","00000000"];
+   const pixels=rows.map((row,j)=>[...row].map((c,i)=>'<rect x="'+(24+i*30)+'" y="'+(24+j*30)+'" width="30" height="30" fill="'+(c==="2"?"#d86c70":"#edf4fa")+'" stroke="#a8b6b1" stroke-width="1"/>').join("")).join("");
+   const body=pixels+note(286,50,"Width",17)+note(286,78,"200 pixels",25)+note(286,110,"Height",17)+note(286,138,"100 pixels",25)+note(286,170,"Colour depth",17)+note(286,198,"8 bits per pixel",23)+note(24,231,"Illustration — not actual resolution",17);
+   return svgScene("Schematic heart bitmap; question gives width 200 pixels, height 100 pixels and colour depth 8 bits per pixel. Illustration is not actual resolution.",body).replace('viewBox="0 0 560 232"','viewBox="0 0 560 250"').replace('width="554" height="226"','width="554" height="244"');
+  }
   if(kind&&typeof kind==="object")return topicVisual(kind);
   if(["cpu-performance","cpu-speed","cpu-cache","cpu-cores","cpu-summary","cpu-we-compare","cpu-speed-ef","cpu-cache-upgrade"].includes(kind)){
     // GCSE J277 1.1.2 only. Taller, classroom-size drawings (not miniature badges).
