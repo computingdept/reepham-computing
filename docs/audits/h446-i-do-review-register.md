@@ -20,17 +20,17 @@ Updated: 28 November 2026. Scope: H446 I Do only. This is the ongoing record for
 | 124 | DoublePlusOne(4) actual C# trace, parameter/local/return/output | Implemented; source checks; visual check pending | 1840b61 |
 | 125 | LMC six-step accumulator/mailbox/output trace; addressed listing and current instruction highlight; remove doubled spacing | Implemented; source checks; visual recheck pending | 1840b61, 38afae3, 531213b |
 | 126 | Immediate/direct/indirect memory lookup and result table | Implemented; source checks; visual check pending | 1840b61 |
-| 127 | Lossless/lossy: generic process diagram and placeholder explanations | Reviewed; correction pending | Source inspection |
-| 128 | RLE: generic process diagram and placeholder explanations | Reviewed; correction pending | Source inspection |
-| 129 | Dictionary compression: generic process diagram and placeholder explanations | Reviewed; correction pending | Source inspection |
-| 130 | Symmetric encryption: generic process diagram and placeholder explanations | Reviewed; correction pending | Source inspection |
-| 131 | Asymmetric encryption: generic process diagram and placeholder explanations | Reviewed; correction pending | Source inspection |
+| 127 | Actual illustrative pixel values and justified choice of lossless compression | Implemented; source checks; visual check pending | 3 reveals; current batch |
+| 128 | One run counted per reveal; complete count-symbol encoding and exact decoding | Implemented; source checks; visual check pending | 4 reveals; current batch |
+| 129 | Actual dictionary substitutions and decoded phrase; dictionary overhead retained | Implemented; source checks; visual check pending | 4 reveals; current batch |
+| 130 | Explicit plaintext, ciphertext, shared key and interceptor flow | Implemented; source checks; visual check pending | 3 reveals; current batch |
+| 131 | Recipient's public/private key roles and actual encryption/decryption flow | Implemented; source checks; visual check pending | 3 reveals; current batch |
 
 All other lessons: not assessed in this register unless explicitly added later. Prior separate audits and changes are not automatically counted as approval for this review.
 
 ## Verification and continuation
 
-Representative visual checks: 123 (both examples), 124 (short C#), 125 (LMC and trace), 126 (raw memory instructions). Confirm line breaks, screen fit, reveal behaviour, code position, and no overlapping text at classroom viewport. Source checks alone do not establish visual approval.
+Representative visual checks: 123 (both examples), 124 (short C#), 125 (LMC and trace), 126 (raw memory instructions), 128 (progressive RLE), 131 (public/private key flow). Confirm line breaks, screen fit, reveal behaviour, code position, and no overlapping text at classroom viewport. Source checks alone do not establish visual approval.
 
-Next batch: 127–131, H446 I Do only. Update the register in the same commit as each completed batch, record retained examples and unresolved issues, and distinguish source-checked from visually verified. No parallel redesign of other phases.
+Next: review Lessons 132–140 (H446 I Do only; retain suitable models and exclude protected assessment material). Update the register in the same commit as each completed batch, record retained examples and unresolved issues, and distinguish source-checked from visually verified. No parallel redesign of other phases.
 
