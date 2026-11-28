@@ -1564,9 +1564,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
   }
   // New Learning: distinct visual explanations for characters and images.
   if(["nl-character-codes","nl-unicode","nl-bitmap-grid","nl-colour-depth","nl-image-size"].includes(kind)){
-   const palette=["#eaf1f7","#3a7298","#d86c70","#f4c86e"];
    const picture=["00000000","02200220","02222220","00222200","00022000","00000000"];
-   const grid=(x,y,size)=>picture.map((row,j)=>[...row].map((c,i)=>'<rect x="'+(x+i*size)+'" y="'+(y+j*size)+'" width="'+size+'" height="'+size+'" fill="'+palette[Number(c)]+'" stroke="#ffffff" stroke-width="1.2"/>').join("")).join("");
    const frame=(label,body)=>svgScene(label,body).replace('viewBox="0 0 560 232"','viewBox="0 0 560 300"').replace('width="554" height="226"','width="554" height="294"');
    if(kind==="nl-character-codes"||kind==="nl-unicode"){
     const unicode=kind==="nl-unicode";
@@ -1575,39 +1573,42 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
     const row=(ch,i)=>{
      const code=ch.codePointAt(0),binary=code.toString(2).padStart(7,"0"),y=76+i*53;
      const markup=pill(20,y,110,44,ch,"#e4f0e8",25)+pill(168,y,125,44,String(code),"#e4f0e8",22)+pill(312,y,224,44,binary,i&&unicode?"#fae9c9":"#fdf2df",binary.length>8?18:21);
-     return unicode&&i?'<g data-nl-result="" style="--nl-delay:'+((i-1)*0.6)+'s">'+markup+'</g>':markup;
+     return markup;
     };
     const foot=unicode?"More characters need a wider range of codes.":"128 characters · 7 bits";
     const body=note(24,30,title,23)+note(28,65,"Character",16)+note(183,65,"Denary code",16)+note(312,65,unicode?"Binary code point":"Binary (7 bits)",16)+chars.map(row).join("")+note(24,267,foot,19);
     const label=unicode?"Unicode keeps A at code 65 and adds characters such as é at code 233 and 你 at code 20320. Binary code point values are shown, not encoded bytes.":"Standard ASCII uses seven bits and represents 128 characters. A is 65, B is 66 and a is 97.";
-    const scene=frame(label,body);
-    return unicode?scene.replace("<svg ",'<svg data-nl-animation="unicode" '):scene;
+    return frame(label,body);
    }
+   // All three image reveals use the identical pixel positions and palette mapping.
+   const shades=["#edf4fa","#dceaf5","#c1d8ea","#9ebdd5","#fff1ee","#fbd6d3","#f6b7b6","#ed9699","#e17d83","#d86c70","#c6535d","#ad3f50","#97384b","#812d40","#6a2238","#531a2e"];
+   const palettes={1:["#ffffff","#202020"],2:["#eaf1f7","#f4c86e","#d86c70","#a44750"],4:shades};
+   const pixelCode=(depth,i,j)=>{
+    const heart=picture[j][i]!=="0";
+    if(depth===1)return heart?1:0;
+    if(depth===2)return heart?(j===1||i===2?1:i>=5||j>=4?3:2):0;
+    return heart?Math.min(15,5+j*2+Math.max(0,i-2)):Math.min(3,Math.floor((i+j)/3));
+   };
+   const image=depth=>picture.map((row,j)=>[...row].map((_,i)=>'<rect x="'+(65+i*34)+'" y="'+(46+j*34)+'" width="34" height="34" fill="'+palettes[depth][pixelCode(depth,i,j)]+'" stroke="#fff" stroke-width="1.2"/>').join("")).join("");
+   const selected=(depth,y)=>{
+    const code=pixelCode(depth,3,2);
+    return '<rect x="167" y="114" width="34" height="34" fill="none" stroke="#173c2d" stroke-width="3"/>'+pill(359,y,151,39,code.toString(2).padStart(depth,"0"),"#fdf2df",23);
+   };
+   const header=note(65,30,"8 × 6 pixels",20);
    if(kind==="nl-bitmap-grid"){
-    const size=34,x=65,y=46;
-    return frame("A heart bitmap has 8 columns and 6 rows, making 48 pixels. One pixel is outlined.",note(65,30,"8 pixels wide",20)+grid(x,y,size)+'<rect x="'+(x+3*size)+'" y="'+(y+2*size)+'" width="'+size+'" height="'+size+'" fill="none" stroke="#173c2d" stroke-width="4"/>'+line(x+4*size,y+2.5*size,383,118)+note(388,114,"One pixel",20)+note(359,194,"6 pixels high",19)+note(359,229,"48 pixels",23));
+    const body=header+image(1)+selected(1,140)+line(201,131,350,131)+note(359,92,"One pixel",21)+note(359,122,"Black = 1",18)+note(359,218,"48 pixels",23)+note(65,280,"Each pixel has a binary colour code.",20);
+    return frame("An 8 by 6 black and white bitmap has 48 pixels. A selected black pixel has the one-bit code 1.",body);
    }
    if(kind==="nl-colour-depth"){
-    // Same 8 × 6 heart outline and grid geometry at every depth.
-    const shades=["#edf4fa","#dceaf5","#c1d8ea","#9ebdd5","#fff1ee","#fbd6d3","#f6b7b6","#ed9699","#e17d83","#d86c70","#c6535d","#ad3f50","#97384b","#812d40","#6a2238","#531a2e"];
-    const two=["#eaf1f7","#f4c86e","#d86c70","#a44750"];
-    const render=(depth)=>{
-     const cols=depth===1?["#ffffff","#202020"]:depth===2?two:shades;
-     const cells=picture.map((row,j)=>[...row].map((c,i)=>{
-      const heart=c!=="0";let index;
-      if(depth===1)index=heart?1:0;
-      else if(depth===2)index=heart?(j===1||i===2?1:i>=5||j>=4?3:2):0;
-      else index=heart?Math.min(15,5+j*2+Math.max(0,i-2)):Math.min(3,Math.floor((i+j)/3));
-      return '<rect x="'+(65+i*34)+'" y="'+(46+j*34)+'" width="34" height="34" fill="'+cols[index]+'" stroke="#fff" stroke-width="1.2"/>';
-     }).join("")).join("");
-     const n=2**depth, power=depth===1?"¹":depth===2?"²":"⁴";
-     return cells+note(359,88,depth+" bit"+(depth===1?"":"s"),29)+note(359,115,"per pixel",18)+note(359,164,"2"+power+" = "+n,29)+note(359,190,"possible colours",18);
+    const render=depth=>{
+     const n=2**depth,power=depth===1?"¹":depth===2?"²":"⁴";
+     return image(depth)+selected(depth,101)+note(359,81,depth+" bit"+(depth===1?"":"s")+" per pixel",21)+note(359,165,"Pixel colour code",16)+note(359,208,"2"+power+" = "+n,27)+note(359,233,"possible colours",18);
     };
-    const body=note(65,30,"8 × 6 pixels",20)+'<g data-nl-sequence-step="" style="--nl-delay:0s;--nl-duration:2.6s">'+render(1)+'</g><g data-nl-sequence-step="" style="--nl-delay:2.6s;--nl-duration:2.6s">'+render(2)+'</g><g data-nl-sequence-final="">'+render(4)+'</g>'+note(65,280,"Same 48 pixels. More possible colours.",20);
-    return frame("The same 8 by 6 heart at 1-bit, 2-bit and 4-bit colour depth, allowing 2, 4 and 16 possible colours. Resolution stays unchanged.",body).replace("<svg ",'<svg data-nl-animation="colour-depth" style="--nl-total:5.2s" ');
+    const body=header+'<g data-nl-sequence-step="" style="--nl-delay:0s;--nl-duration:2.6s">'+render(1)+'</g><g data-nl-sequence-step="" style="--nl-delay:2.6s;--nl-duration:2.6s">'+render(2)+'</g><g data-nl-sequence-final="">'+render(4)+'</g>'+note(65,280,"Same 48 pixels. More possible colours.",20);
+    return frame("The same 8 by 6 heart at 1-bit, 2-bit and 4-bit colour depth, showing the selected pixel's binary colour code and 2, 4 and 16 possible colours.",body).replace("<svg ",'<svg data-nl-animation="colour-depth" style="--nl-total:5.2s" ');
    }
-   const body=grid(32,48,27)+note(32,30,"8 × 6 pixels",20)+note(282,69,"48 pixels",23)+note(282,108,"× 2 bits per pixel",20)+line(282,123,522,123)+'<g data-nl-result="">'+note(282,159,"96 bits",25)+note(282,201,"÷ 8 = 12 bytes",23)+'</g>'+note(32,267,"Uncompressed image data",19);
-   return frame("An 8 by 6 image at 2 bits per pixel needs 96 bits or 12 bytes, excluding metadata.",body).replace("<svg ",'<svg data-nl-animation="image-size" ');
+   const body=header+image(4)+note(359,73,"48 pixels",23)+note(359,107,"× 4 bits per pixel",18)+line(359,124,525,124)+note(359,160,"192 bits",25)+note(359,202,"÷ 8 = 24 bytes",21)+note(65,280,"Uncompressed image data",20);
+   return frame("The same 8 by 6 bitmap at 4 bits per pixel needs 192 bits or 24 bytes, excluding metadata.",body);
   }
   if(kind==="chars"){
    return svgScene("Character set: three characters mapped to numbers and binary codes",note(28,34,"CHARACTER",17)+note(208,34,"DENARY CODE",17)+note(380,34,"BINARY",17)+[["A","65","01000001"],["B","66","01000010"],["a","97","01100001"]].map((row,i)=>pill(20,49+i*54,110,43,row[0],"#e4f0e8",22)+pill(168,49+i*54,135,43,row[1]) +pill(335,49+i*54,200,43,row[2],"#fdf2df",19)).join(""));
