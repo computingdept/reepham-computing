@@ -244,6 +244,12 @@ All 68 previously revised lessons (123–160 and 181–210) have now been checke
 | 314 | Faulty HTML label association, correction and attribute roles | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
 | 315 | Progressive RLE encoding and exact reconstruction | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
 
+| 316 | Extended SSD/HDD comparison with mechanism, trade-off and justified conclusion | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 317 | Persistent C# with progressive sorted-array trace, invariant and efficiency | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 318 | Concrete register fetch and address/content distinction | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 319 | Permanent indexed input and cumulative binary-search bound trace | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 320 | Progressive floating-point normalisation and decimal verification | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+
 **Specification follow-up (outside current I Do remit):** propose renaming Lesson 132 to Comparing Symmetric and Asymmetric Encryption and aligning its objectives, New Learning, We Do, You Do, vocabulary and hub metadata. Do not change those without separate approval. Check Lesson 131's depth of signature/hybrid examples during the next alignment review.
 
 All other lessons: not assessed in this register unless explicitly added later. Prior separate audits and changes are not automatically counted as approval for this review.
@@ -324,3 +330,7 @@ User requested continuation. 296–305 not explicitly visually approved. Checked
 ### Central code-left layout checkpoint (after 315)
 
 User screenshot 309 showed clipped C# and a large empty right panel. Source inspection confirms shared i-do.css fixed nested code grid at 35:65 regardless of code location. Approved central remedy: desktop code-left non-addressed layouts use 55:45; for simple text + source references the question and given information span both tracks. Source wraps only as required, preserving indentation and readable font sizes; unrevealed method card hidden until a step is visible. Addressed LMC (125) and code-right models keep existing rules; mobile, print, J277, other phases and lesson HTML/JS unchanged. Cache-bumped I Do import. Hold further rollout at 315 pending representative visual checks 309, 310 and 125. Source scope verified; actual classroom rendering pending.
+
+### Central layout regression checkpoint and final existing batch 316–320
+
+User reported 309 readable and 310/125 good after central code-left change. These are representative user visual checks, not exhaustive rendering validation. Resumed after approval. Reviewed full I Do and objectives/New Learning/We Do summaries for 316–320; five revised, no changes to central CSS/JS, other phases, or NEA. 317 trace is hand-derived not runtime tested; 318 adds illustrative LDA 25 and one-address-per-instruction assumption; 320 preserves four fractional bits. Source scope checks passed; visual/full specification verification pending. Repository directory listing at reviewed main head confirms final numbered folder lesson-320; direct fetches for 321–325 returned 404 and no folders 321–330 exist in lessons/h446. Do not create lessons to meet assumed 330 endpoint. Corrected review range 123–320 inclusive minus 20 NEA = 178 numbered lessons. Review of this range complete at source level (178/178), not a claim that lessons 001–122 or all H446 classroom views have been reviewed in this pass. Representative next checks 316,317,319,320; no further rollout beyond existing lessons.
