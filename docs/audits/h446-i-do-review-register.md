@@ -127,6 +127,12 @@ All 68 previously revised lessons (123–160 and 181–210) have now been checke
 | 209 | Two's complement working and verification | Retained after recovery source context check; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 210 | Recovery: Persistent faulty C# listing, highlighted error and retest | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
 
+| 211 | Full stack trace from empty; array-based top pointer and LIFO anchor | Revised; source scope checks passed; visual approval pending | 1.4.2(b–c), 2.3.1(e); cumulative state table |
+| 212 | Complete bubble pass with both adjacent comparisons and correct pass guarantee | Revised; source scope checks passed; visual approval pending | 2.3.1(f); permanent indexed input |
+| 213 | Eight-bit two's complement conversion with signed-weight verification | Revised; source scope checks passed; visual approval pending | 1.4.1(c–d); worked arithmetic |
+| 214 | Unmarked queue warm-up with all three operations; independent assessment untouched | Revised; source scope checks passed; visual approval pending | 1.4.2(b–c), 2.3.1(e); two reveals |
+| 215 | Diagnose incomplete bubble pass using original and pupil arrays, cumulative comparison trace | Revised; source scope checks passed; visual approval pending | 2.3.1(f); original feedback task retained |
+
 **Specification follow-up (outside current I Do remit):** propose renaming Lesson 132 to Comparing Symmetric and Asymmetric Encryption and aligning its objectives, New Learning, We Do, You Do, vocabulary and hub metadata. Do not change those without separate approval. Check Lesson 131's depth of signature/hybrid examples during the next alignment review.
 
 All other lessons: not assessed in this register unless explicitly added later. Prior separate audits and changes are not automatically counted as approval for this review.
@@ -155,3 +161,7 @@ User reports revised Lesson 198 I Do looks good. Retain the array/linked-list an
 ### Representative recovery visual checkpoint
 
 User reports Lesson 125 LMC looks good. Positive feedback recorded for 125, 136, 138 (central spacing), 150, 195, 198 (revised diagram), 203 and 205. Lessons 139 and 188 were advanced past with 'okay', not treated as detailed approval. The 68/68 source recovery pass and representative visual feedback support considering resumption from 211, subject to explicit approval and ongoing specification/pedagogical checks. This is not full visual or specification certification of all 68 lessons. Retain central I Do rules and approved content; no additional CSS, JS or lesson changes. Freeze at 210 remains until the user agrees to resume.
+
+### Resumption — 211–215
+
+User approved resumption in batches of five. Source-checked 211–215 against their objectives, New Learning, We Do and You Do; OCR H446 specification text confirms stack/queue operations, signed binary and bubble sort (1.4.1, 1.4.2, 2.3.1; official PDF v2.7 text retrieved, screenshot unavailable due to file-size limit). Use existing shared I Do markup and tables rather than legacy I Do staged graphics for these exam-trace examples; retain all scripts and other phases unchanged. No changes to the assessment or mark scheme in 214. Scope checks passed; classroom visual verification pending. Next representative checks 211, 213, 215; do not advance beyond 215 until feedback. Prior recovery notes remain historical; freeze at 210 lifted by explicit user approval for this batch only.
