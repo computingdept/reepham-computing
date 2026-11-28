@@ -27,6 +27,8 @@ Updated: 28 November 2026. Scope: H446 I Do only. This is the ongoing record for
 
 Rollout frozen at 210 following classroom preview of Lesson 203: the question lacked its essential map because the SVG was inside hidden modelling steps. All 68 revisions remain provisional; no further batch changes until representative visual checks. Existing Git history retains prior versions. Pilot 203 restores the ungrouped map to the persistent reference panel and uses its existing staged SVG controller to highlight the group on reveal, with no shared CSS/JS changes. Pilot uses sequential rather than cumulative steps to preserve compatibility with the existing staged controller; classroom check pending. No other lesson changes in this recovery commit.
 
+Pilot follow-up: user reported Lesson 203 was much better. Lesson 205 is the next single-lesson recovery sample, retaining the permanent code context and using the existing shared code-model class and step controller. Freeze remains active; other lessons remain provisional.
+
 ## Current review register
 
 | Lesson | Correction / review finding | Status | Evidence |
@@ -91,9 +93,9 @@ Rollout frozen at 210 following classroom preview of Lesson 203: the question la
 | 200 | Adjacency lists built edge by edge with original triangle | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 201 | Hash insertion, collision and lookup with original SVGs | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 202 | De Morgan transformation and full truth table | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 203 | Recovery pilot: permanent ungrouped map, grouped map on reveal, final expression | Recovery implemented; source checks only; visual approval pending | 3 sequential reveals; original staged controller retained |
+| 203 | Recovery pilot: permanent ungrouped map, grouped map on reveal, final expression | User reports visual improvement; retain pilot | 3 sequential reveals; original staged controller retained |
 | 204 | Half-adder gate outputs using original circuit | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 205 | C# accumulator and cumulative trace table | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
+| 205 | Recovery pilot: permanent numbered C# listing, highlighted active lines, cumulative trace rows | Recovery implemented; source checks only; visual approval pending | 4 sequential reveals; shared code model and table styling |
 | 206 | Correct browser history stack model | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 207 | Actual loop counts and growth | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 208 | C# counter and equality boundary | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
