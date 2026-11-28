@@ -50,6 +50,11 @@ Updated: 28 November 2026. Scope: H446 I Do only. This is the ongoing record for
 | 143 | Model progressive encapsulation and the distinct addressing roles | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.3(b); 4 reveals; four phases inspected |
 | 144 | Distinguish DNS and routing with actual cached address change | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.3(b); 4 reveals; four phases inspected |
 | 145 | Trace packet reconstruction and compare reserved versus shared capacity | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.3(b); 4 reveals; four phases inspected |
+| 146 | Distinguish attack mechanisms, consequences and matched defences | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.3(c); 4 reveals; four phases inspected |
+| 147 | Match firewalls, proxies and encryption to specific requirements | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.3(c); 4 reveals; four phases inspected |
+| 148 | Design and trace a real switch, access point and router network | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.3(d); 4 reveals; four phases inspected |
+| 149 | Compare network models using management, availability and workload | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.3(e); 4 reveals; four phases inspected |
+| 150 | Build actual HTML heading, link, label and working form syntax | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.4(a); 4 reveals; four phases inspected |
 
 **Specification follow-up (outside current I Do remit):** propose renaming Lesson 132 to Comparing Symmetric and Asymmetric Encryption and aligning its objectives, New Learning, We Do, You Do, vocabulary and hub metadata. Do not change those without separate approval. Check Lesson 131's depth of signature/hybrid examples during the next alignment review.
 
@@ -59,5 +64,5 @@ All other lessons: not assessed in this register unless explicitly added later. 
 
 Representative visual checks: 123 (both examples), 124 (short C#), 125 (LMC and trace), 126 (raw memory instructions), 128 (progressive RLE), 131 (public/private key flow). Confirm line breaks, screen fit, reveal behaviour, code position, and no overlapping text at classroom viewport. Source checks alone do not establish visual approval.
 
-Next: visually check representative examples 127–131; then review 146–150 against the specification and pedagogical gates (H446 I Do only). Lessons 123–126 still require the same pedagogical cross-check before being marked approved. Update the register in the same commit as each completed batch, record retained examples and unresolved issues, and distinguish source-checked from visually verified. No parallel redesign of other phases.
+Next: visually check representative examples 127–131; then review 151–160 against the specification and pedagogical gates (H446 I Do only). Lessons 123–126 still require the same pedagogical cross-check before being marked approved. Update the register in the same commit as each completed batch, record retained examples and unresolved issues, and distinguish source-checked from visually verified. No parallel redesign of other phases.
 
