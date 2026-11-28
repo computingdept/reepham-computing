@@ -38,6 +38,8 @@ Pilot follow-up: user reported Lesson 203 was much better. Lesson 205 is the nex
 - Count implementation, source verification and user visual approval separately. No batch is visually approved merely by passing source checks. Preserve all other phases and concurrent changes on main.
 - User reports positive results for 203 and 205. Next pilot 195 tests calculation-led modelling; freeze at 210 remains active until its local check. Existing revisions remain recoverable from history.
 
+Recovery follow-up: 201, 204, 207, 208 and 210 corrected on main using established components; 202, 206 and 209 retained after source context checks. 195 still awaits explicit visual confirmation. All five new corrections await visual verification; rollout beyond 210 remains frozen.
+
 ## Current review register
 
 | Lesson | Correction / review finding | Status | Evidence |
@@ -100,16 +102,16 @@ Pilot follow-up: user reported Lesson 203 was much better. Lesson 205 is the nex
 | 198 | Linked-list pointer preservation with existing diagrams | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 199 | BST comparisons and insertion with existing diagrams | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 200 | Adjacency lists built edge by edge with original triangle | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 201 | Hash insertion, collision and lookup with original SVGs | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 202 | De Morgan transformation and full truth table | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
+| 201 | Recovery: Persistent empty hash table and staged insertion SVGs | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
+| 202 | De Morgan transformation and full truth table | Retained after recovery source context check; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 203 | Recovery pilot: permanent ungrouped map, grouped map on reveal, final expression | User reports visual improvement; retain pilot | 3 sequential reveals; original staged controller retained |
-| 204 | Half-adder gate outputs using original circuit | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
+| 204 | Recovery: Persistent half-adder diagram and staged outputs | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
 | 205 | Recovery pilot: permanent numbered C# listing, highlighted active lines, cumulative trace rows | User reports good result; retain pilot | 4 sequential reveals; shared code model and table styling |
-| 206 | Correct browser history stack model | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 207 | Actual loop counts and growth | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 208 | C# counter and equality boundary | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 209 | Two's complement working and verification | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 210 | Off-by-one diagnosis, corrected code and retest | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
+| 206 | Correct browser history stack model | Retained after recovery source context check; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
+| 207 | Recovery: Complete initialised C# listing, active line highlights and loop counts | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
+| 208 | Recovery: Persistent C# listing, active line highlights and cumulative counter trace | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
+| 209 | Two's complement working and verification | Retained after recovery source context check; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
+| 210 | Recovery: Persistent faulty C# listing, highlighted error and retest | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
 
 **Specification follow-up (outside current I Do remit):** propose renaming Lesson 132 to Comparing Symmetric and Asymmetric Encryption and aligning its objectives, New Learning, We Do, You Do, vocabulary and hub metadata. Do not change those without separate approval. Check Lesson 131's depth of signature/hybrid examples during the next alignment review.
 
