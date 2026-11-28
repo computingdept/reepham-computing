@@ -10,6 +10,7 @@ Updated: 28 November 2026. Scope: H446 I Do only. This is the ongoing record for
 - Code-model opt-in: `.ido-example.h446-code-model`. Do not automatically convert specialist diagrams, trace tables, timed assessments or NEA.
 - 35/65 for code-led modelling; 50/50 balanced; diagram-led layout based on the actual teaching need. Persistent code stays at top; compact explanation below; consistent size across reveals. DotNetFiddle light colours, numbered actual code, numbered-circle prose plans. For addressed LMC use `data-addressed-code="true"` and authored address identifiers, not a second gutter. One displayed row per instruction.
 - Keep the original question and teaching goal; replace generic process graphics only where actual code/data/trace models teach the concept better.
+- Use shared I Do tables for structured calculations and comparisons. Reserve code editors for actual programs; use ordinary mathematical notation for equations. Avoid repeated units and wrapping calculations across multiple lines.
 - Individual lesson markup holds question, worked data, explanations, step order and highlight selections. Do not duplicate layout CSS/JS. Preserve all other phases and J277. Exclude NEA 161–180.
 
 ## Pedagogical review gate (agreed 28 November)
@@ -29,7 +30,7 @@ Updated: 28 November 2026. Scope: H446 I Do only. This is the ongoing record for
 | 125 | LMC six-step accumulator/mailbox/output trace; addressed listing and current instruction highlight; remove doubled spacing | Implemented; source checks; visual recheck pending | 1840b61, 38afae3, 531213b |
 | 126 | Immediate/direct/indirect memory lookup and result table | Implemented; source checks; visual check pending | 1840b61 |
 | 127 | Hospital image: calculate 2:1 and 4:1 ratios, compare proportional sizes, justify lossless choice; models existing You Do calculation and evaluation | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; New Learning mentions ratio but does not show method |
-| 128 | Separated A runs, ordered encoding/decoding, quantified savings and alternating-data expansion | Revised against pedagogical gate; source checks passed; visual approval pending | 5 reveals; New Learning/We Do/You Do inspected |
+| 128 | Separated A runs, ordered encoding/decoding, quantified savings and alternating-data expansion | Revised against pedagogical gate; source checks passed; visual recheck pending | 5 reveals; compact storage tables in steps 4–5; New Learning/We Do/You Do inspected |
 | 129 | Dictionary mapping, token substitution, exact decoding and explicit 25-to-24-byte toy cost | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; New Learning/We Do/You Do inspected |
 | 130 | Scenario-based encryption and key-distribution, compromise, recovery and bulk-data evaluation | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; New Learning/We Do/You Do inspected |
 | 131 | Distinguish recipient encryption keys from sender signature keys; model hybrid encryption for bulk video | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; New Learning/We Do/You Do inspected |
