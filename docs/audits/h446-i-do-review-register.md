@@ -29,6 +29,15 @@ Rollout frozen at 210 following classroom preview of Lesson 203: the question la
 
 Pilot follow-up: user reported Lesson 203 was much better. Lesson 205 is the next single-lesson recovery sample, retaining the permanent code context and using the existing shared code-model class and step controller. Freeze remains active; other lessons remain provisional.
 
+### Recovery acceptance gates (locked on main)
+
+- On entry, show the full question and every input, diagram or code listing needed to attempt it, outside hidden modelling steps. Never reveal the answer in that starting reference.
+- Keep essential reference context visible at every reveal. A staged visual may change only to explain the current operation; it must never disappear.
+- Use existing central code-model, table, layout and reveal components. No per-lesson CSS/JS additions. Preserve specialist visuals and code where useful.
+- Reveal meaningful operations, not a fixed number of steps. Sequential reveals may retain prior working through a growing table or diagram. Do not globally change reveal semantics.
+- Count implementation, source verification and user visual approval separately. No batch is visually approved merely by passing source checks. Preserve all other phases and concurrent changes on main.
+- User reports positive results for 203 and 205. Next pilot 195 tests calculation-led modelling; freeze at 210 remains active until its local check. Existing revisions remain recoverable from history.
+
 ## Current review register
 
 | Lesson | Correction / review finding | Status | Evidence |
@@ -85,7 +94,7 @@ Pilot follow-up: user reported Lesson 203 was much better. Lesson 205 is the nex
 | 192 | By-value parameter trace and reference contrast | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 193 | Two's complement encoding and signed weight check | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 194 | Mantissa shifts and exponent compensation | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 195 | Floating-point alignment, subtraction and normalisation | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
+| 195 | Recovery pilot: permanent operands, aligned mantissas, binary subtraction and normalisation | Recovery implemented; source scope checks only; visual approval pending | 3 sequential reveals; existing shared calculation tables |
 | 196 | Array read, calculate, write trace | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 197 | Stack push/pop with existing diagrams | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 198 | Linked-list pointer preservation with existing diagrams | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
@@ -95,7 +104,7 @@ Pilot follow-up: user reported Lesson 203 was much better. Lesson 205 is the nex
 | 202 | De Morgan transformation and full truth table | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 203 | Recovery pilot: permanent ungrouped map, grouped map on reveal, final expression | User reports visual improvement; retain pilot | 3 sequential reveals; original staged controller retained |
 | 204 | Half-adder gate outputs using original circuit | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 205 | Recovery pilot: permanent numbered C# listing, highlighted active lines, cumulative trace rows | Recovery implemented; source checks only; visual approval pending | 4 sequential reveals; shared code model and table styling |
+| 205 | Recovery pilot: permanent numbered C# listing, highlighted active lines, cumulative trace rows | User reports good result; retain pilot | 4 sequential reveals; shared code model and table styling |
 | 206 | Correct browser history stack model | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 207 | Actual loop counts and growth | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 208 | C# counter and equality boundary | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
