@@ -178,6 +178,17 @@ All 68 previously revised lessons (123–160 and 181–210) have now been checke
 | 254 | Retained architecture comparison; explain shared-path contention | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
 | 255 | Concrete load/store trace and equivalent compound pseudo-instruction; evaluate performance | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
 
+| 256 | Independent image tiles, serial versus four-core work with overhead assumptions | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 257 | Automatic door input/output choices and safety feedback | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 258 | Register trace with concrete instruction, no execution during fetch | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 259 | Mechanism-based SSD/HDD comparison and justified choice | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 260 | Volatile edits, saved files, firmware and remote storage distinction | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 261 | Persistent memory table and four addressing modes, explicit generic syntax | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 262 | Addressed LMC code, instruction highlight and cumulative ACC/NUM/output trace | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 263 | Addressed BRZ example, taken branch, skipped instructions and cumulative trace | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 264 | Protected file request, denied and authorised OS behaviour | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 265 | Addressed LMC fragment, ACC and mailbox trace, real OS waiting-state distinction | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+
 **Specification follow-up (outside current I Do remit):** propose renaming Lesson 132 to Comparing Symmetric and Asymmetric Encryption and aligning its objectives, New Learning, We Do, You Do, vocabulary and hub metadata. Do not change those without separate approval. Check Lesson 131's depth of signature/hybrid examples during the next alignment review.
 
 All other lessons: not assessed in this register unless explicitly added later. Prior separate audits and changes are not automatically counted as approval for this review.
@@ -230,3 +241,7 @@ User requested continuation. Previous batch 226–235 has no explicit visual app
 ### Batch 246–255
 
 User requested continuation; 236–245 not explicitly visually approved. Checked objectives, New Learning and We Do summaries and complete I Do sections. Ten revised, no changes to central CSS/JS, scripts or other phases. 247 and 250 unmarked warm-ups only; independent assessments untouched. 246 defines a finish-anywhere delivery route for the example rather than a mandatory return to depot. 249 assumes constant-cost Work; 251/252 use illustrative ADD 10 memory contents and one address per instruction. 253 ideal independent stages, no hazards. 255 uses illustrative pseudo-instructions, not real ISA or LMC. Source scope checks passed; visual and detailed specification verification pending. Representative samples: 249, 251, 252, 253, 254. Next 256–265 after feedback.
+
+### Batch 256–265
+
+User requested continuation. 246–255 not explicitly visually approved. Checked objectives, New Learning and We Do summaries and full I Do; revised ten. No changes to other phases, existing scripts or central CSS/JS. 256 assumes one time unit per tile and equal cores; 258 uses illustrative LDA 20, one address per instruction. 260 assumes latest edits only in RAM and earlier version saved. 262/263/265 use addressed source and progressive trace tables following approved 125; these are hand traces rather than simulator execution. 264 explicitly assumes pupil lacks permission. Source scope checks passed; classroom visual and detailed specification checks pending. Representative checks: 256, 261, 262, 263, 264. Next 266–275 after feedback.
