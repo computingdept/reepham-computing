@@ -42,6 +42,9 @@ Updated: 28 November 2026. Scope: H446 I Do only. This is the ongoing record for
 | 135 | Resolve many-to-many using actual junction rows and composite keys | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.2(a); 4 reveals; four phases inspected |
 | 136 | Model 1NF atomicity and 2NF partial dependencies with records | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.2(c); 4 reveals; four phases inspected |
 | 137 | Model 3NF dependency, anomaly, decomposition and trade-off | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.2(c); 4 reveals; four phases inspected |
+| 138 | SQL clauses with actual rows and joined output | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.2(d); 4 reveals; four phases inspected |
+| 139 | Model SELECT verification, UPDATE, INSERT and restricted DELETE | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.2(d/e); 4 reveals; four phases inspected |
+| 140 | Check foreign-key validity, deletion policies and indexing trade-offs | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.2(a/e); 4 reveals; four phases inspected |
 
 **Specification follow-up (outside current I Do remit):** propose renaming Lesson 132 to Comparing Symmetric and Asymmetric Encryption and aligning its objectives, New Learning, We Do, You Do, vocabulary and hub metadata. Do not change those without separate approval. Check Lesson 131's depth of signature/hybrid examples during the next alignment review.
 
@@ -51,5 +54,5 @@ All other lessons: not assessed in this register unless explicitly added later. 
 
 Representative visual checks: 123 (both examples), 124 (short C#), 125 (LMC and trace), 126 (raw memory instructions), 128 (progressive RLE), 131 (public/private key flow). Confirm line breaks, screen fit, reveal behaviour, code position, and no overlapping text at classroom viewport. Source checks alone do not establish visual approval.
 
-Next: visually check representative examples 127–131; then review 138–140 against the pedagogical gate (H446 I Do only). Lessons 123–126 still require the same pedagogical cross-check before being marked approved. Update the register in the same commit as each completed batch, record retained examples and unresolved issues, and distinguish source-checked from visually verified. No parallel redesign of other phases.
+Next: visually check representative examples 127–131; then review 141–150 against the specification and pedagogical gates (H446 I Do only). Lessons 123–126 still require the same pedagogical cross-check before being marked approved. Update the register in the same commit as each completed batch, record retained examples and unresolved issues, and distinguish source-checked from visually verified. No parallel redesign of other phases.
 
