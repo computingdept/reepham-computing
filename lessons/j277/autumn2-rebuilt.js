@@ -1591,6 +1591,47 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
    let positions=[128,64,32,16,8,4,2,1],bits="00010110";
    return svgScene("Eight-bit logical left shift: 00010110 becomes 01011000 after shifting left two places",note(26,37,"8-bit value: 00010110",19)+positions.map((v,i)=>pill(20+i*65,57,60,48,`${bits[i]}`,"#eaf3ee",23)).join("")+`<path d="M280 109 V149 L269 137 M280 149 L291 137" stroke="#be8632" fill="none" stroke-width="4"/>`+note(35,169,"LEFT 2 PLACES · fill zeros on right",17)+note(115,209,"01011000  =  88",23));
   }
+  // New Learning: one continuous sound example, shared geometry across reveals.
+  if(["nl-sound-sampling","nl-sound-rate","nl-sound-depth","nl-sound-size","nl-sound-compression"].includes(kind)){
+   const frame=(label,body)=>svgScene(label,body).replace('viewBox="0 0 560 232"','viewBox="0 0 560 320"').replace('width="554" height="226"','width="554" height="314"');
+   const levels=[1.4,4.8,6.6,3.2,1.1,2.2,5.6,4.5,1.4],x=t=>65+270*t,y=v=>245-185*v/7;
+   const code=(v,bits)=>Math.round(v*(2**bits-1)/7);
+   const quant=(v,bits)=>code(v,bits)*7/(2**bits-1);
+   const binary=(v,bits)=>code(v,bits).toString(2).padStart(bits,"0");
+   const graph=(rate,bits,highlight=false)=>{
+    const count=2**bits;
+    const grid=Array.from({length:count},(_,i)=>{const yy=y(7*i/(count-1));return '<path d="M65 '+yy+' H335" stroke="#d0ded6" stroke-width="1"/>'+note(16,yy+5,i.toString(2).padStart(bits,"0"),14);}).join("");
+    const curve=levels.slice(1).reduce((d,v,i)=>d+' C '+x((i+.5)/8)+' '+y(levels[i])+' '+x((i+.5)/8)+' '+y(v)+' '+x((i+1)/8)+' '+y(v),'M '+x(0)+' '+y(levels[0]));
+    const dots=Array.from({length:rate},(_,i)=>{
+     const t=i/rate,v=levels[i*8/rate],xx=x(t),yy=y(v),qy=y(quant(v,bits)),focus=highlight&&t===.5;
+     return '<path d="M'+xx+' 245 V60" stroke="#b2c2ba" stroke-width="1" stroke-dasharray="3 4"/><path d="M'+xx+' '+yy+' V'+qy+'" stroke="#a46427" stroke-width="2"/><circle cx="'+xx+'" cy="'+yy+'" r="4" fill="#fff" stroke="#397ba1" stroke-width="1.8"/><circle cx="'+xx+'" cy="'+qy+'" r="'+(focus?7:5)+'" fill="#267454" stroke="'+(focus?"#d6a348":"#fff")+'" stroke-width="'+(focus?3:1.2)+'"/>';
+    }).join("");
+    return note(16,32,"Binary level",16)+grid+'<path d="M65 54 V245 H335" stroke="#658477" stroke-width="1.8" fill="none"/><path d="'+curve+'" stroke="#397ba1" stroke-width="3" fill="none"/>'+dots+note(65,267,"0",15)+note(181,267,"0.5 s",15)+note(315,267,"1 s",15);
+   };
+   const legend=note(16,301,"Blue: analogue wave",16)+note(295,301,"Green: stored sample",16);
+   if(kind==="nl-sound-sampling"){
+    const body=graph(4,2,true)+note(359,70,"Measure the wave",19)+note(359,105,"4 samples in 1 s",18)+note(359,145,"Round to a level",18)+pill(359,157,153,41,binary(levels[4],2),"#fdf2df",25)+note(359,226,"Store in binary",18)+legend;
+    return frame("A simplified analogue waveform sampled four times per second. Each measurement is rounded to one of four two-bit levels. Blue line is analogue and green points are stored samples.",body);
+   }
+   if(kind==="nl-sound-rate"){
+    const scene=rate=>graph(rate,2)+note(359,85,rate+" samples",26)+note(359,115,"per second",19)+note(359,165,"Same wave",19)+note(359,195,"Same 2-bit depth",18);
+    const body='<g data-nl-sequence-step="" style="--nl-delay:0s;--nl-duration:3s">'+scene(4)+'</g><g data-nl-sequence-final="">'+scene(8)+'</g>'+legend;
+    return frame("The same analogue waveform sampled at four then eight samples per second. The number of bits per sample is unchanged.",body).replace("<svg ",'<svg data-nl-animation="sound-rate" style="--nl-total:3s" ');
+   }
+   if(kind==="nl-sound-depth"){
+    const body=graph(8,3,true)+note(359,72,"2 bits → 3 bits",22)+note(359,108,"4 → 8 levels",22)+note(359,144,"Selected sample",18)+pill(359,156,153,42,binary(levels[4],3),"#fdf2df",24)+note(359,227,"Same 8 samples/s",18)+legend;
+    return frame("The same wave and eight sample times, now using three bits per sample, giving eight possible levels instead of four. Selected sample is stored as 001.",body);
+   }
+   if(kind==="nl-sound-size"){
+    const body=graph(8,3)+note(359,68,"8 samples/s",22)+note(359,102,"× 1 second",20)+note(359,136,"× 3 bits",20)+line(359,153,528,153)+note(359,186,"24 bits",26)+note(359,226,"÷ 8 = 3 bytes",22)+note(16,301,"Uncompressed mono data only",18);
+    return frame("The same one-second mono example has eight samples per second and three bits per sample. It requires 24 bits or three bytes, excluding metadata.",body);
+   }
+   const originals=levels.slice(0,8).map(v=>code(v,3));
+   const lossy=originals.map(v=>Math.round(quant(v,2)));
+   const row=(label,values,yy,changed=false)=>note(24,yy,label,19)+values.map((v,i)=>pill(24+i*64,yy+9,59,34,v.toString(2).padStart(3,"0"),changed&&v!==originals[i]?"#fae9c9":"#e4f0e8",16)).join("");
+   const body=row("Original sample data",originals,34)+row("Lossless: after decompression",originals,114)+row("Lossy: after decompression",lossy,194,true)+note(24,285,"Highlighted values have changed permanently.",17);
+   return frame("Original sound samples compared with recovered samples. Lossless compression recovers exactly the original values. Lossy compression can discard detail; the example shows rounded values after decompression.",body);
+  }
   // New Learning: distinct visual explanations for characters and images.
   if(["nl-character-codes","nl-unicode","nl-bitmap-grid","nl-colour-depth","nl-image-size"].includes(kind)){
    const frame=(label,body)=>svgScene(label,body).replace('viewBox="0 0 560 232"','viewBox="0 0 560 300"').replace('width="554" height="226"','width="554" height="294"');
