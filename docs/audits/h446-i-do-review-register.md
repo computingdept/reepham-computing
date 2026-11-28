@@ -34,6 +34,9 @@ Updated: 28 November 2026. Scope: H446 I Do only. This is the ongoing record for
 | 129 | Dictionary mapping, token substitution, exact decoding and explicit 25-to-24-byte toy cost | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; New Learning/We Do/You Do inspected |
 | 130 | Scenario-based encryption and key-distribution, compromise, recovery and bulk-data evaluation | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; New Learning/We Do/You Do inspected |
 | 131 | Distinguish recipient encryption keys from sender signature keys; model hybrid encryption for bulk video | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; New Learning/We Do/You Do inspected |
+| 132 | Hybrid encryption: apply identity checks, temporary keys, bulk encryption and padlock evaluation | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; four phases inspected |
+| 133 | Hashing: interpret digest comparison, explain collisions and distinguish uses | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; four phases inspected |
+| 134 | Database design: convert actual flat rows into related records and model an update anomaly | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; four phases inspected |
 
 All other lessons: not assessed in this register unless explicitly added later. Prior separate audits and changes are not automatically counted as approval for this review.
 
@@ -41,5 +44,5 @@ All other lessons: not assessed in this register unless explicitly added later. 
 
 Representative visual checks: 123 (both examples), 124 (short C#), 125 (LMC and trace), 126 (raw memory instructions), 128 (progressive RLE), 131 (public/private key flow). Confirm line breaks, screen fit, reveal behaviour, code position, and no overlapping text at classroom viewport. Source checks alone do not establish visual approval.
 
-Next: visually check representative examples 127–131; then review 132–140 against the pedagogical gate (H446 I Do only). Lessons 123–126 still require the same pedagogical cross-check before being marked approved. Update the register in the same commit as each completed batch, record retained examples and unresolved issues, and distinguish source-checked from visually verified. No parallel redesign of other phases.
+Next: visually check representative examples 127–131; then review 135–140 against the pedagogical gate (H446 I Do only). Lessons 123–126 still require the same pedagogical cross-check before being marked approved. Update the register in the same commit as each completed batch, record retained examples and unresolved issues, and distinguish source-checked from visually verified. No parallel redesign of other phases.
 
