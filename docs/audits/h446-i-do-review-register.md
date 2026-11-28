@@ -233,6 +233,17 @@ All 68 previously revised lessons (123–160 and 181–210) have now been checke
 | 304 | Counterexample and worst-case sorting comparison | Revised; source scope checks passed; visual pending | Existing components; no new CSS/JS |
 | 305 | Progressive unmarked two's-complement warm-up | Revised; source scope checks passed; visual pending | Existing components; no new CSS/JS |
 
+| 306 | Unmarked sequential fetch, progressive transfer and PC | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 307 | Diagnose pipelining misconception, retain diagrams, build precise response | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 308 | Unmarked factorial call and return trace, persistent code | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 309 | Persistent faulty recursive code, base case correction and return trace | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 310 | Persistent recursive code, output on descent vs unwinding | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 311 | Indexed array, cumulative run trace and contrast distinct count | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 312 | Progressive binary mantissa normalisation and decimal verification | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 313 | Concrete register values during instruction fetch | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 314 | Faulty HTML label association, correction and attribute roles | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 315 | Progressive RLE encoding and exact reconstruction | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+
 **Specification follow-up (outside current I Do remit):** propose renaming Lesson 132 to Comparing Symmetric and Asymmetric Encryption and aligning its objectives, New Learning, We Do, You Do, vocabulary and hub metadata. Do not change those without separate approval. Check Lesson 131's depth of signature/hybrid examples during the next alignment review.
 
 All other lessons: not assessed in this register unless explicitly added later. Prior separate audits and changes are not automatically counted as approval for this review.
@@ -305,3 +316,7 @@ User requested continuation; previous batch 276–285 not explicitly visually ap
 ### Batch 296–305
 
 User requested continuation. 286–295 not explicitly visually approved. Checked objectives, New Learning and We Do summaries and full I Do. Seven revised; three retained unchanged (296, 298, 299). No central CSS/JS or other phases changed. Preserve specialised argument and existing animation. 301 fixed-size integer assumption; 302 sorted input and boundary tests are reasoned rather than executed. 305 independent assessment untouched. Source scope checks passed; classroom visual and detailed specification verification pending. Next 306–315. Review range 123–330 excluding 20 NEA lessons: 163 of 188 reviewed, 25 remaining.
+
+### Batch 306–315
+
+User requested continuation. 296–305 not explicitly visually approved. Checked objectives, New Learning and We Do summaries and full I Do sections. Ten revised, other phases and central CSS/JS untouched. 306 and 308 unmarked warm-ups only; assessment questions and mark schemes untouched. 308 uses factorial base condition n<=1 for nonnegative integer inputs, preserving the original call depth for n=3. 309–311 are hand traces, not runtime tests. 312 preserves four fractional bits. 313 introduces illustrative ADD 12, one address per instruction; 314 uses an illustrative mismatched input id. Source scope checks passed; classroom visual and full specification verification pending. Next 316–325. Review range 123–330 excluding NEA: 173 of 188 reviewed, 15 remaining.
