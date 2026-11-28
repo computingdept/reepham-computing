@@ -29,10 +29,10 @@ Updated: 28 November 2026. Scope: H446 I Do only. This is the ongoing record for
 | 125 | LMC six-step accumulator/mailbox/output trace; addressed listing and current instruction highlight; remove doubled spacing | Implemented; source checks; visual recheck pending | 1840b61, 38afae3, 531213b |
 | 126 | Immediate/direct/indirect memory lookup and result table | Implemented; source checks; visual check pending | 1840b61 |
 | 127 | Hospital image: calculate 2:1 and 4:1 ratios, compare proportional sizes, justify lossless choice; models existing You Do calculation and evaluation | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; New Learning mentions ratio but does not show method |
-| 128 | One run counted per reveal; complete count-symbol encoding and exact decoding | Implemented; source checks; visual check pending | 4 reveals; current batch |
-| 129 | Actual dictionary substitutions and decoded phrase; dictionary overhead retained | Implemented; source checks; visual check pending | 4 reveals; current batch |
-| 130 | Explicit plaintext, ciphertext, shared key and interceptor flow | Implemented; source checks; visual check pending | 3 reveals; current batch |
-| 131 | Recipient's public/private key roles and actual encryption/decryption flow | Implemented; source checks; visual check pending | 3 reveals; current batch |
+| 128 | Separated A runs, ordered encoding/decoding, quantified savings and alternating-data expansion | Revised against pedagogical gate; source checks passed; visual approval pending | 5 reveals; New Learning/We Do/You Do inspected |
+| 129 | Dictionary mapping, token substitution, exact decoding and explicit 25-to-24-byte toy cost | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; New Learning/We Do/You Do inspected |
+| 130 | Scenario-based encryption and key-distribution, compromise, recovery and bulk-data evaluation | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; New Learning/We Do/You Do inspected |
+| 131 | Distinguish recipient encryption keys from sender signature keys; model hybrid encryption for bulk video | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; New Learning/We Do/You Do inspected |
 
 All other lessons: not assessed in this register unless explicitly added later. Prior separate audits and changes are not automatically counted as approval for this review.
 
@@ -40,5 +40,5 @@ All other lessons: not assessed in this register unless explicitly added later. 
 
 Representative visual checks: 123 (both examples), 124 (short C#), 125 (LMC and trace), 126 (raw memory instructions), 128 (progressive RLE), 131 (public/private key flow). Confirm line breaks, screen fit, reveal behaviour, code position, and no overlapping text at classroom viewport. Source checks alone do not establish visual approval.
 
-Next: approve Lesson 127 pilot, then recheck Lessons 128–131 against the pedagogical gate before moving to 132–140 (H446 I Do only). Update the register in the same commit as each completed batch, record retained examples and unresolved issues, and distinguish source-checked from visually verified. No parallel redesign of other phases.
+Next: visually check representative examples 127–131; then review 132–140 against the pedagogical gate (H446 I Do only). Lessons 123–126 still require the same pedagogical cross-check before being marked approved. Update the register in the same commit as each completed batch, record retained examples and unresolved issues, and distinguish source-checked from visually verified. No parallel redesign of other phases.
 
