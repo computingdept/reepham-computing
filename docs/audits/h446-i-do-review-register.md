@@ -133,6 +133,12 @@ All 68 previously revised lessons (123–160 and 181–210) have now been checke
 | 214 | Unmarked queue warm-up with all three operations; independent assessment untouched | Revised; source scope checks passed; visual approval pending | 1.4.2(b–c), 2.3.1(e); two reveals |
 | 215 | Diagnose incomplete bubble pass using original and pupil arrays, cumulative comparison trace | Revised; source scope checks passed; visual approval pending | 2.3.1(f); original feedback task retained |
 
+| 216 | Permanent original array, partition versus adjacent swaps, explicit recursive base cases | Revised; source checks passed; visual pending | OCR 2.3.1(f); retain staged diagrams |
+| 217 | Last-pivot in-place quicksort, shared code editor and explicit recursive call bounds | Revised; source checks passed; visual pending | OCR 2.3.1(f), 2.2.1(b); assume Lomuto Partition |
+| 218 | Persistent graph and distance/predecessor snapshots, visited order, final route | Revised; source checks passed; visual pending | OCR 2.3.1(f); shared tables |
+| 219 | Persistent graph and C# relaxation snippet; highlight candidate, comparison and updates | Revised; source checks passed; visual pending | OCR 2.3.1(c–f); shared code editor |
+| 220 | Permanent neutral A* graph, g/h/f/predecessor table and frontier selections | Revised; source checks passed; visual pending | OCR 2.3.1(f); shared tables |
+
 **Specification follow-up (outside current I Do remit):** propose renaming Lesson 132 to Comparing Symmetric and Asymmetric Encryption and aligning its objectives, New Learning, We Do, You Do, vocabulary and hub metadata. Do not change those without separate approval. Check Lesson 131's depth of signature/hybrid examples during the next alignment review.
 
 All other lessons: not assessed in this register unless explicitly added later. Prior separate audits and changes are not automatically counted as approval for this review.
@@ -165,3 +171,7 @@ User reports Lesson 125 LMC looks good. Positive feedback recorded for 125, 136,
 ### Resumption — 211–215
 
 User approved resumption in batches of five. Source-checked 211–215 against their objectives, New Learning, We Do and You Do; OCR H446 specification text confirms stack/queue operations, signed binary and bubble sort (1.4.1, 1.4.2, 2.3.1; official PDF v2.7 text retrieved, screenshot unavailable due to file-size limit). Use existing shared I Do markup and tables rather than legacy I Do staged graphics for these exam-trace examples; retain all scripts and other phases unchanged. No changes to the assessment or mark scheme in 214. Scope checks passed; classroom visual verification pending. Next representative checks 211, 213, 215; do not advance beyond 215 until feedback. Prior recovery notes remain historical; freeze at 210 lifted by explicit user approval for this batch only.
+
+### Batch 216–220
+
+User reports previous batch looks good; representative links were 211, 213, 215, not detailed approval of every state. Checked 216–220 against objectives and existing phases. OCR official specification v2.7 §2.3.1(f) explicitly lists quick sort, Dijkstra and A* (https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf; extracted search text). Preserve existing weighted graphs; 220 removes pre-revealed table from original SVG and uses shared HTML trace tables. 218/219 replace cumulative paragraph history with sequential worked snapshots to avoid stacking full tables/code. All other phases, central CSS/JS and legacy scripts unchanged. Source scope checks only; visual verification pending. Next sample 217, 218, 220; do not advance beyond 220 without feedback.
