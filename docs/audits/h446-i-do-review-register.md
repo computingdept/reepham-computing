@@ -12,6 +12,14 @@ Updated: 28 November 2026. Scope: H446 I Do only. This is the ongoing record for
 - Keep the original question and teaching goal; replace generic process graphics only where actual code/data/trace models teach the concept better.
 - Individual lesson markup holds question, worked data, explanations, step order and highlight selections. Do not duplicate layout CSS/JS. Preserve all other phases and J277. Exclude NEA 161–180.
 
+## Pedagogical review gate (agreed 28 November)
+
+- Inspect the actual New Learning, I Do, We Do and You Do before changing an example. Read other phases for context only; do not edit them in this review.
+- Identify the skill pupils need to perform independently. I Do must model applying already introduced knowledge, not merely repeat definitions, generic process diagrams or a final answer.
+- Use a distinct worked example, showing one meaningful decision, calculation or operation per reveal. Explain why each step is taken and how it leads to the final answer.
+- Flag prerequisite teaching gaps rather than silently changing New Learning. Keep the existing scenario where possible; extend it only when needed to model the required skill.
+- Earlier corrections remain implemented but must not be counted as pedagogically approved without this check. Revisit 128–131 before moving to 132–140.
+
 ## Current review register
 
 | Lesson | Correction / review finding | Status | Evidence |
@@ -20,7 +28,7 @@ Updated: 28 November 2026. Scope: H446 I Do only. This is the ongoing record for
 | 124 | DoublePlusOne(4) actual C# trace, parameter/local/return/output | Implemented; source checks; visual check pending | 1840b61 |
 | 125 | LMC six-step accumulator/mailbox/output trace; addressed listing and current instruction highlight; remove doubled spacing | Implemented; source checks; visual recheck pending | 1840b61, 38afae3, 531213b |
 | 126 | Immediate/direct/indirect memory lookup and result table | Implemented; source checks; visual check pending | 1840b61 |
-| 127 | Actual illustrative pixel values and justified choice of lossless compression | Implemented; source checks; visual check pending | 3 reveals; current batch |
+| 127 | Hospital image: calculate 2:1 and 4:1 ratios, compare proportional sizes, justify lossless choice; models existing You Do calculation and evaluation | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; New Learning mentions ratio but does not show method |
 | 128 | One run counted per reveal; complete count-symbol encoding and exact decoding | Implemented; source checks; visual check pending | 4 reveals; current batch |
 | 129 | Actual dictionary substitutions and decoded phrase; dictionary overhead retained | Implemented; source checks; visual check pending | 4 reveals; current batch |
 | 130 | Explicit plaintext, ciphertext, shared key and interceptor flow | Implemented; source checks; visual check pending | 3 reveals; current batch |
@@ -32,5 +40,5 @@ All other lessons: not assessed in this register unless explicitly added later. 
 
 Representative visual checks: 123 (both examples), 124 (short C#), 125 (LMC and trace), 126 (raw memory instructions), 128 (progressive RLE), 131 (public/private key flow). Confirm line breaks, screen fit, reveal behaviour, code position, and no overlapping text at classroom viewport. Source checks alone do not establish visual approval.
 
-Next: review Lessons 132–140 (H446 I Do only; retain suitable models and exclude protected assessment material). Update the register in the same commit as each completed batch, record retained examples and unresolved issues, and distinguish source-checked from visually verified. No parallel redesign of other phases.
+Next: approve Lesson 127 pilot, then recheck Lessons 128–131 against the pedagogical gate before moving to 132–140 (H446 I Do only). Update the register in the same commit as each completed batch, record retained examples and unresolved issues, and distinguish source-checked from visually verified. No parallel redesign of other phases.
 
