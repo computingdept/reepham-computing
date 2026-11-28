@@ -1597,10 +1597,12 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
    const code=["total = 0","for i = 1 to 3","  if i != 2 then","    total = total + i","  endif","next i","print(total)"];
    // Record executed assignments, explicit condition checks and output only.
    const rows=[[1,"","","0",""],[2,"1","","",""],[3,"","True","",""],[4,"","","1",""],[2,"2","","",""],[3,"","False","",""],[2,"3","","",""],[3,"","True","",""],[4,"","","4",""],[7,"","","","4"]];
-   const count=[2,4,9,10][stage],active=rows[count-1][0],skipped=stage>=2;
+   const from=[0,2,4,9][stage],to=[2,4,9,10][stage],seconds=1.5;
    const ink="#254a3a",grid="#d1ded7";
    const center=(x,y,t,size=16,colour=ink)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="Arial,sans-serif" font-size="'+size+'" font-weight="700" fill="'+colour+'">'+escape(String(t))+'</text>';
    const rect=(x,y,w,h,fill)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="'+grid+'" stroke-width="1"/>';
+   const render=count=>{
+   const active=count?rows[count-1][0]:1;
    const codePanel=note(16,31,"Program",20)+rect(14,46,263,233,"#ffffff")+code.map((t,i)=>{
     const y=55+i*30,highlight=i+1===active;
     return (highlight?'<rect x="16" y="'+y+'" width="259" height="28" rx="4" fill="#fdf2df"/>':"")+center(29,y+19,i+1,14,"#58766a")+'<text x="45" y="'+(y+19)+'" xml:space="preserve" font-family="Consolas,monospace" font-weight="600" font-size="16" fill="'+ink+'">'+escape(t)+'</text>';
@@ -1611,10 +1613,27 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
     const visible=i<count,last=i===count-1,fill=last?"#fdf2df":visible&&row[2]==="False"?"#edf2ef":"#ffffff",y=75+i*26;
     return row.map((value,j)=>rect(starts[j],y,widths[j],26,visible?fill:"#f7fbf8")+(visible?center(starts[j]+widths[j]/2,y+18,value,16):"")).join("");
    }).join("");
-   const noteLines=[["Start at line 1.","Record changed values only."],["The first addition:","0 + 1 = 1"],["When i = 2, the test is false.","Line 4 is skipped."],["The last total is 4.","The program prints 4."]][stage];
-   const body=codePanel+table+note(16,305,noteLines[0],17)+note(16,329,noteLines[1],17)+note(16,368,"Blank cell = no new value recorded.",18);
+   const messages=[
+    ["Start at line 1.","Record changed values only."],
+    ["Line 1 sets total to 0.","Record 0 in the total column."],
+    ["Line 2 sets i to 1.","Record 1 in the i column."],
+    ["1 != 2 is True.","Continue to line 4."],
+    ["The first addition:","0 + 1 = 1"],
+    ["The loop counter becomes 2.","Check the condition again."],
+    ["2 != 2 is False.","Line 4 is skipped."],
+    ["The loop counter becomes 3.","No addition was made for i = 2."],
+    ["3 != 2 is True.","Continue to line 4."],
+    ["Add 3 to the running total.","1 + 3 = 4"],
+    ["The last total is 4.","The program prints 4."]
+   ];
+   const notes=messages[count];
+   return codePanel+table+note(16,305,notes[0],17)+note(16,329,notes[1],17)+note(16,368,"Blank cell = no new value recorded.",18);
+   };
+   // Reuse the central timed SVG sequence. Each stage starts with the preceding
+   // trace state, then adds only its own rows; the full final state is static.
+   const body=Array.from({length:to-from},(_,i)=>'<g data-nl-sequence-step="" data-trace-count="'+(from+i)+'" style="--nl-delay:'+(i*seconds)+'s;--nl-duration:'+seconds+'s">'+render(from+i)+'</g>').join("")+'<g data-nl-sequence-final="" data-trace-count="'+to+'">'+render(to)+'</g>';
    const label=["Initial total zero and loop counter one are recorded.","The first condition is true, so the accumulator becomes one.","When i is two the condition is false; no addition occurs. The next addition makes the total four.","The final total is four and print outputs four."][stage];
-   return svgScene(label,body).replace('viewBox="0 0 560 232"','viewBox="0 0 560 386"').replace('width="554" height="226"','width="554" height="380"');
+   return svgScene(label,body).replace('viewBox="0 0 560 232"','viewBox="0 0 560 386"').replace('width="554" height="226"','width="554" height="380"').replace("<svg ",'<svg data-nl-animation="trace-table" style="--nl-total:'+((to-from)*seconds)+'s" ');
   }
   // New Learning: one mark-validation example, from clear instructions to a trace.
   if(["nl-mark-algorithm","nl-mark-shapes","nl-mark-validation","nl-mark-pseudocode"].includes(kind)){
