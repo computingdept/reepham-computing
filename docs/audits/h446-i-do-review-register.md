@@ -42,6 +42,8 @@ Recovery follow-up: 201, 204, 207, 208 and 210 corrected on main using establish
 
 Recovery follow-up: 191, 192, 196–199 corrected on main; 193, 194 and 200 retained after source context checks. 195 retained as the calculation pilot, explicit visual confirmation pending. Continue backwards to 181–190; no new lesson rollout beyond 210. All newly corrected examples still require local visual verification.
 
+Recovery follow-up: 181–185, 187–188 and 190 corrected on main; 186 and 189 retained after source context checks. NEA 161–180 excluded. Next recovery range 151–160. No new lesson rollout; all new changes await classroom visual verification.
+
 ## Current review register
 
 | Lesson | Correction / review finding | Status | Evidence |
@@ -84,16 +86,16 @@ Recovery follow-up: 191, 192, 196–199 corrected on main; 193, 194 and 200 reta
 | 158 | Computer Misuse Act: replace generic prompts with four concrete modelling decisions | Revised; source scope checks passed; visual approval pending | OCR 1.5.1 / 1.5.2 as applicable; further assessment alignment check pending |
 | 159 | Copyright: replace generic prompts with four concrete modelling decisions | Revised; source scope checks passed; visual approval pending | OCR 1.5.1 / 1.5.2 as applicable; further assessment alignment check pending |
 | 160 | Investigatory powers: replace generic prompts with four concrete modelling decisions; retain second ethics example | Revised; source scope checks passed; visual approval pending | OCR 1.5.1 / 1.5.2 as applicable; further assessment alignment check pending |
-| 181 | Factorial calls and returns | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 182 | SumTo stack frames and pop order | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 183 | CountDigits code and faulty recursion | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 184 | Bubble sort comparisons and swaps | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 185 | Insertion sort saved key and shifts | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 186 | Merge sort splits and merges | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 187 | Linear search comparisons | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 188 | Binary search bounds and midpoint trace | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 189 | Worst-case comparison growth | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 190 | C# local and class field scope | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
+| 181 | Recovery: Persistent shared recursion code and return trace | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
+| 182 | Recovery: Persistent shared code and progressive stack frames | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
+| 183 | Recovery: Persistent code, integer division and termination | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
+| 184 | Recovery: Persistent indexed input and one bubble-sort swap per reveal | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
+| 185 | Recovery: Persistent indexed input and key/shift trace | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
+| 186 | Merge sort splits and merges | Retained after recovery source context check; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
+| 187 | Recovery: Persistent indexed input and cumulative comparisons | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
+| 188 | Recovery: Persistent sorted indexed input and cumulative bounds trace | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
+| 189 | Worst-case comparison growth | Retained after recovery source context check; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
+| 190 | Recovery: Persistent shared scope code and variable trace | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
 | 191 | Recovery: Persistent shared C# listing and argument/return highlights | Recovery implemented; source scope checks only; visual approval pending | Existing shared components and existing staged diagram behaviour; no new CSS/JS |
 | 192 | Recovery: Persistent shared C# listing, caller and parameter trace | Recovery implemented; source scope checks only; visual approval pending | Existing shared components and existing staged diagram behaviour; no new CSS/JS |
 | 193 | Two's complement encoding and signed weight check | Retained after recovery source context check; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
