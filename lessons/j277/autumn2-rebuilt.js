@@ -1361,14 +1361,36 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
    }
    return '<figure class="j277-prompt-diagram"><svg viewBox="0 0 560 165" role="img" aria-label="'+esc(title)+'" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="558" height="163" rx="15" fill="#f6faf7" stroke="#b8d5c5" stroke-width="2"/>'+content+'</svg></figure>';
  }
+ // Shared bitmap artwork: phase-independent pixel geometry, palette and code mapping.
+ const bitmapHeart=["00000000","02200220","02222220","00222200","00022000","00000000"];
+ const bitmapPalettes={1:["#ffffff","#202020"],2:["#eaf1f7","#f4c86e","#d86c70","#a44750"],4:["#edf4fa","#dceaf5","#c1d8ea","#9ebdd5","#fff1ee","#fbd6d3","#f6b7b6","#ed9699","#e17d83","#d86c70","#c6535d","#ad3f50","#97384b","#812d40","#6a2238","#531a2e"]};
+ function bitmapPixelCode(depth,i,j){
+  const heart=bitmapHeart[j][i]!=="0";
+  if(depth===1)return heart?1:0;
+  if(depth===2)return heart?(j===1||i===2?1:i>=5||j>=4?3:2):0;
+  return heart?Math.min(15,5+j*2+Math.max(0,i-2)):Math.min(3,Math.floor((i+j)/3));
+ }
+ function bitmapHeartGrid({x=65,y=46,size=34,depth=4,flat=false}={}){
+  return bitmapHeart.map((row,j)=>[...row].map((c,i)=>'<rect x="'+(x+i*size)+'" y="'+(y+j*size)+'" width="'+size+'" height="'+size+'" fill="'+(flat?(c==="2"?"#d86c70":"#edf4fa"):bitmapPalettes[depth][bitmapPixelCode(depth,i,j)])+'" stroke="#a8b6b1" stroke-width="1"/>').join("")).join("");
+ }
+ function bitmapQuestionVisual(spec){
+  const {width,height,depth}=spec;
+  const body=bitmapHeartGrid({x:24,y:24,size:30,flat:true})+note(286,50,"Width",17)+note(286,78,width+" pixels",25)+note(286,110,"Height",17)+note(286,138,height+" pixels",25)+note(286,170,"Colour depth",17)+note(286,198,depth+" bits per pixel",23)+note(24,231,"Illustration — not actual resolution",17);
+  return svgScene("Schematic heart bitmap; question gives width "+width+" pixels, height "+height+" pixels and colour depth "+depth+" bits per pixel. Illustration is not actual resolution.",body).replace('viewBox="0 0 560 232"','viewBox="0 0 560 250"').replace('width="554" height="226"','width="554" height="244"');
+ }
+ function bitmapDepthPrompt(spec){
+  const body=note(24,29,"Same resolution",20)+note(24,61,spec.from+"-bit colour",22)+note(304,61,spec.to+"-bit colour",22)+bitmapHeartGrid({x:24,y:78,size:27,flat:true})+bitmapHeartGrid({x:304,y:78,size:27,depth:4})+note(24,270,"Illustrations — not full palettes",17);
+  return svgScene("Two illustrations of the same bitmap at "+spec.from+" and "+spec.to+" bits per pixel, with unchanged resolution. Illustrative colours only.",body).replace('viewBox="0 0 560 232"','viewBox="0 0 560 290"').replace('width="554" height="226"','width="554" height="284"');
+ }
+ function characterSetPrompt(){
+  const body=note(24,39,"Character sets",23)+note(24,76,"Which characters can each represent?",19)+["A","é","你"].map((ch,i)=>pill(24+i*178,100,156,68,ch,"#e4f0e8",34)).join("")+note(24,207,"ASCII or Unicode?",20);
+  return svgScene("Compare whether ASCII and Unicode can represent A, é and 你.",body);
+ }
  function diagram(kind){
-  // Static I Do reference, explicitly selected by the authored lesson.
-  if(kind==="ido-image-size-103"){
-   const rows=["00000000","02200220","02222220","00222200","00022000","00000000"];
-   const pixels=rows.map((row,j)=>[...row].map((c,i)=>'<rect x="'+(24+i*30)+'" y="'+(24+j*30)+'" width="30" height="30" fill="'+(c==="2"?"#d86c70":"#edf4fa")+'" stroke="#a8b6b1" stroke-width="1"/>').join("")).join("");
-   const body=pixels+note(286,50,"Width",17)+note(286,78,"200 pixels",25)+note(286,110,"Height",17)+note(286,138,"100 pixels",25)+note(286,170,"Colour depth",17)+note(286,198,"8 bits per pixel",23)+note(24,231,"Illustration — not actual resolution",17);
-   return svgScene("Schematic heart bitmap; question gives width 200 pixels, height 100 pixels and colour depth 8 bits per pixel. Illustration is not actual resolution.",body).replace('viewBox="0 0 560 232"','viewBox="0 0 560 250"').replace('width="554" height="226"','width="554" height="244"');
-  }
+  if(kind?.visual==="bitmap-question")return bitmapQuestionVisual(kind);
+  if(kind?.visual==="bitmap-depth-prompt")return bitmapDepthPrompt(kind);
+  if(kind?.visual==="character-set-prompt")return characterSetPrompt();
+  if(kind==="ido-image-size-103")return bitmapQuestionVisual({width:200,height:100,depth:8});
   if(kind&&typeof kind==="object")return topicVisual(kind);
   if(["cpu-performance","cpu-speed","cpu-cache","cpu-cores","cpu-summary","cpu-we-compare","cpu-speed-ef","cpu-cache-upgrade"].includes(kind)){
     // GCSE J277 1.1.2 only. Taller, classroom-size drawings (not miniature badges).
@@ -1571,7 +1593,6 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
   }
   // New Learning: distinct visual explanations for characters and images.
   if(["nl-character-codes","nl-unicode","nl-bitmap-grid","nl-colour-depth","nl-image-size"].includes(kind)){
-   const picture=["00000000","02200220","02222220","00222200","00022000","00000000"];
    const frame=(label,body)=>svgScene(label,body).replace('viewBox="0 0 560 232"','viewBox="0 0 560 300"').replace('width="554" height="226"','width="554" height="294"');
    if(kind==="nl-character-codes"||kind==="nl-unicode"){
     const unicode=kind==="nl-unicode";
@@ -1587,18 +1608,9 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
     const label=unicode?"Unicode keeps A at code 65 and adds characters such as é at code 233 and 你 at code 20320. Binary code point values are shown, not encoded bytes.":"Standard ASCII uses seven bits and represents 128 characters. A is 65, B is 66 and a is 97.";
     return frame(label,body);
    }
-   // All three image reveals use the identical pixel positions and palette mapping.
-   const shades=["#edf4fa","#dceaf5","#c1d8ea","#9ebdd5","#fff1ee","#fbd6d3","#f6b7b6","#ed9699","#e17d83","#d86c70","#c6535d","#ad3f50","#97384b","#812d40","#6a2238","#531a2e"];
-   const palettes={1:["#ffffff","#202020"],2:["#eaf1f7","#f4c86e","#d86c70","#a44750"],4:shades};
-   const pixelCode=(depth,i,j)=>{
-    const heart=picture[j][i]!=="0";
-    if(depth===1)return heart?1:0;
-    if(depth===2)return heart?(j===1||i===2?1:i>=5||j>=4?3:2):0;
-    return heart?Math.min(15,5+j*2+Math.max(0,i-2)):Math.min(3,Math.floor((i+j)/3));
-   };
-   const image=depth=>picture.map((row,j)=>[...row].map((_,i)=>'<rect x="'+(65+i*34)+'" y="'+(46+j*34)+'" width="34" height="34" fill="'+palettes[depth][pixelCode(depth,i,j)]+'" stroke="#a8b6b1" stroke-width="1"/>').join("")).join("");
+   const image=depth=>bitmapHeartGrid({depth});
    const selected=(depth,y)=>{
-    const code=pixelCode(depth,3,2);
+    const code=bitmapPixelCode(depth,3,2);
     return '<rect x="167" y="114" width="34" height="34" fill="none" stroke="#173c2d" stroke-width="3"/>'+pill(359,y,151,39,code.toString(2).padStart(depth,"0"),"#fdf2df",23);
    };
    const header=note(65,30,"8 × 6 pixels",20);
