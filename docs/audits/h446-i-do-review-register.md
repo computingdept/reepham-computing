@@ -48,6 +48,8 @@ Recovery follow-up: 151, 152 and 154 corrected; 153 and 155–160 retained follo
 
 Recovery follow-up: 145, 146, 148 and 150 corrected; 141–144, 147 and 149 retained following source context checks. Next recovery range 131–140. No new rollout; visual and formal specification checks remain outstanding. HTML final listing is longer and requires projector verification.
 
+Recovery follow-up: 133, 138, 139 and 140 corrected; 131, 132 and 134–137 retained following source context checks. Next recovery range 123–130. Freeze at 210 remains active. Classroom screen-fit and formal specification checks outstanding.
+
 ## Current review register
 
 | Lesson | Correction / review finding | Status | Evidence |
@@ -60,16 +62,16 @@ Recovery follow-up: 145, 146, 148 and 150 corrected; 141–144, 147 and 149 reta
 | 128 | Separated A runs, ordered encoding/decoding, quantified savings and alternating-data expansion | Revised against pedagogical gate; source checks passed; visual recheck pending | 5 reveals; compact storage tables in steps 4–5; New Learning/We Do/You Do inspected |
 | 129 | Dictionary mapping, token substitution, exact decoding and explicit 25-to-24-byte toy cost | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; New Learning/We Do/You Do inspected |
 | 130 | Scenario-based encryption and key-distribution, compromise, recovery and bulk-data evaluation | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; New Learning/We Do/You Do inspected |
-| 131 | Distinguish recipient encryption keys from sender signature keys; model hybrid encryption for bulk video | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; New Learning/We Do/You Do inspected |
-| 132 | Compare symmetric/asymmetric keys, processing and suitability for backup versus message; combining methods as application only | Spec-aligned I Do revised; source checks passed; visual approval pending | OCR 1.3.1(c); lesson title and other phases still focus on hybrid connections; flag for separate curriculum review |
-| 133 | Hashing: interpret digest comparison, explain collisions and distinguish uses | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; four phases inspected |
-| 134 | Database design: convert actual flat rows into related records and model an update anomaly | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; four phases inspected |
-| 135 | Resolve many-to-many using actual junction rows and composite keys | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.2(a); 4 reveals; four phases inspected |
-| 136 | Model 1NF atomicity and 2NF partial dependencies with records | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.2(c); 4 reveals; four phases inspected |
-| 137 | Model 3NF dependency, anomaly, decomposition and trade-off | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.2(c); 4 reveals; four phases inspected |
-| 138 | SQL clauses with actual rows and joined output | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.2(d); 4 reveals; four phases inspected |
-| 139 | Model SELECT verification, UPDATE, INSERT and restricted DELETE | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.2(d/e); 4 reveals; four phases inspected |
-| 140 | Check foreign-key validity, deletion policies and indexing trade-offs | Revised against specification and pedagogical gates; source checks passed; visual approval pending | OCR 1.3.2(a/e); 4 reveals; four phases inspected |
+| 131 | Distinguish recipient encryption keys from sender signature keys; model hybrid encryption for bulk video | Retained after recovery source context check; visual approval pending | 4 reveals; New Learning/We Do/You Do inspected |
+| 132 | Compare symmetric/asymmetric keys, processing and suitability for backup versus message; combining methods as application only | Retained after recovery source context check; visual approval pending | OCR 1.3.1(c); lesson title and other phases still focus on hybrid connections; flag for separate curriculum review |
+| 133 | Recovery: Persistent expected and received digest fragments; comparison before conclusion | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
+| 134 | Database design: convert actual flat rows into related records and model an update anomaly | Retained after recovery source context check; visual approval pending | 4 reveals; four phases inspected |
+| 135 | Resolve many-to-many using actual junction rows and composite keys | Retained after recovery source context check; visual approval pending | OCR 1.3.2(a); 4 reveals; four phases inspected |
+| 136 | Model 1NF atomicity and 2NF partial dependencies with records | Retained after recovery source context check; visual approval pending | OCR 1.3.2(c); 4 reveals; four phases inspected |
+| 137 | Model 3NF dependency, anomaly, decomposition and trade-off | Retained after recovery source context check; visual approval pending | OCR 1.3.2(c); 4 reveals; four phases inspected |
+| 138 | Recovery: Explicit SQL table names and complete joined query/result retaining order ID | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
+| 139 | Recovery: Explicit Book table name and intermediate INSERT result | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
+| 140 | Recovery: Persistent proposed referential integrity operations and indexing question | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
 | 141 | ACID, concrete balances, lost update and redundancy | Retained after recovery source context check; visual approval pending | OCR 1.3.2(f); 4 reveals; four phases inspected |
 | 142 | Apply LAN/WAN, devices and common standards to school network | Retained after recovery source context check; visual approval pending | OCR 1.3.3(a,b,d); 4 reveals; four phases inspected |
 | 143 | Model progressive encapsulation and the distinct addressing roles | Retained after recovery source context check; visual approval pending | OCR 1.3.3(b); 4 reveals; four phases inspected |
