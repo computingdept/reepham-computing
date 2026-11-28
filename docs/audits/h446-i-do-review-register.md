@@ -23,6 +23,10 @@ Updated: 28 November 2026. Scope: H446 I Do only. This is the ongoing record for
 - Flag prerequisite teaching gaps rather than silently changing New Learning. Keep the existing scenario where possible; extend it only when needed to model the required skill.
 - Earlier corrections remain implemented but must not be counted as pedagogically approved without this check. Revisit 128–131 before moving to 132–140.
 
+## Recovery freeze — 28 November 2026
+
+Rollout frozen at 210 following classroom preview of Lesson 203: the question lacked its essential map because the SVG was inside hidden modelling steps. All 68 revisions remain provisional; no further batch changes until representative visual checks. Existing Git history retains prior versions. Pilot 203 restores the ungrouped map to the persistent reference panel and uses its existing staged SVG controller to highlight the group on reveal, with no shared CSS/JS changes. Pilot uses sequential rather than cumulative steps to preserve compatibility with the existing staged controller; classroom check pending. No other lesson changes in this recovery commit.
+
 ## Current review register
 
 | Lesson | Correction / review finding | Status | Evidence |
@@ -87,7 +91,7 @@ Updated: 28 November 2026. Scope: H446 I Do only. This is the ongoing record for
 | 200 | Adjacency lists built edge by edge with original triangle | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 201 | Hash insertion, collision and lookup with original SVGs | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 202 | De Morgan transformation and full truth table | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
-| 203 | Karnaugh grouping using original maps | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
+| 203 | Recovery pilot: permanent ungrouped map, grouped map on reveal, final expression | Recovery implemented; source checks only; visual approval pending | 3 sequential reveals; original staged controller retained |
 | 204 | Half-adder gate outputs using original circuit | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 205 | C# accumulator and cumulative trace table | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 206 | Correct browser history stack model | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
