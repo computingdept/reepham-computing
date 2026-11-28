@@ -211,6 +211,17 @@ All 68 previously revised lessons (123–160 and 181–210) have now been checke
 | 284 | Existing packet/reassembly diagrams aligned with reveals; simplified ordinal labels clarified | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
 | 285 | Permanent firewall rule table; existing allow/deny/security diagrams revealed sequentially | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
 
+| 286 | Permanent identifier; lossy vs lossless consequence | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 287 | Progressive RLE pairs and decoding; explicit byte-size assumption | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 288 | Shared key example; compare recipient public/private keys | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 289 | Persistent digest inputs; interpret mismatch and distinguish hashing from encryption | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 290 | Demand paging vs HTTP 404; offline counterexample | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 291 | Persistent HTML form and staged GET request construction | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 292 | Persistent JavaScript and progressive click-state trace; CSS distinction | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 293 | Client/server validation and trust boundary, retain diagrams | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 294 | Directed graph and numerical contribution; distinguish final rank | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+| 295 | Apply data protection lawful basis and distinguish historical OCR wording/current framework | Revised; source scope checks passed; visual pending | Existing shared I Do components; no new CSS/JS |
+
 **Specification follow-up (outside current I Do remit):** propose renaming Lesson 132 to Comparing Symmetric and Asymmetric Encryption and aligning its objectives, New Learning, We Do, You Do, vocabulary and hub metadata. Do not change those without separate approval. Check Lesson 131's depth of signature/hybrid examples during the next alignment review.
 
 All other lessons: not assessed in this register unless explicitly added later. Prior separate audits and changes are not automatically counted as approval for this review.
@@ -275,3 +286,7 @@ User requested continuation. 256–265 not explicitly visually approved. Checked
 ### Batch 276–285
 
 User requested continuation. 266–275 not explicitly visually approved. Inspected objectives, New Learning and We Do summaries, full I Do and relevant original SVG labels. Ten revised; no other phases, scripts or central CSS/JS changed. 276 retains original Author/Book records and ERD; 277 adds illustrative order records and explicitly states candidate key and functional dependencies; 278/279 retain the original source data; 280 independent assessment untouched. 281–285 preserve meaningful original diagrams, shifting them into RHS reveal steps rather than displaying worked answers before reveal. 283 assumes conventional HTTPS over TCP/TLS, not HTTP/3. Source scope checks passed; visual and detailed specification checks pending. Samples 277, 278, 281, 283, 284. Next 286–295 after feedback.
+
+### Batch 286–295
+
+User requested continuation; previous batch 276–285 not explicitly visually approved. Checked objectives, New Learning and We Do summaries, and complete I Do sections. Ten revised; no other phases, scripts or central CSS/JS changed. 287 byte count assumes one byte per symbol/count; 291 adds explicit submit button and assumes unchanged value; 292 assumes existing button variable and no other mutations; 294 uses illustrative rank 0.40. 295 historical specification wording confirmed from OCR search extract (https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf), current lawful basis checked against ICO guidance updated April 2026 (https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/a-guide-to-lawful-basis/). Full specification/visual review outstanding. Source scope checks passed. Samples 287, 288, 291, 292, 295. Next 296–305 after feedback. Progress range 123–330 inclusive has 208 numbered lessons, minus 20 NEA = 188; 123–295 inclusive minus 20 = 153 reviewed, 35 remain.
