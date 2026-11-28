@@ -186,3 +186,24 @@
  font-size:.85em;font-weight:500;letter-spacing:0;text-transform:none;white-space:nowrap;
 }
 @media print{#new-learning .nl-animation-cue{display:none}}
+
+/* Opt-in programming reveals: the visual stays left; static ERL code stays right.
+   Match the existing I Do editor palette, without altering I Do selectors. */
+@media(min-width:901px){
+ .j277-visual-lesson #new-learning.nl-erl-learning .nl-focus{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+}
+#new-learning .nl-erl-code{
+ margin:10px 0 0;padding:10px 12px;border-radius:9px;background:#242b3a;color:#f4f7fa;
+ font:500 clamp(15px,1.25vw,22px)/1.4 Consolas,Monaco,monospace;
+ overflow-x:auto;white-space:pre;tab-size:4;
+}
+#new-learning .nl-erl-code code{display:block;font:inherit;color:inherit;white-space:normal}
+#new-learning .nl-erl-code .nl-erl-line{display:block;white-space:pre}
+#new-learning .nl-erl-code .nl-erl-line::before{content:attr(data-line);display:inline-block;width:2.2em;padding-right:.6em;text-align:right;color:#98a4b7;font-size:.78em;user-select:none}
+#new-learning .nl-erl-code .nl-erl-active{background:#3b4558;border-radius:3px}
+#new-learning .nl-erl-code .erl-keyword{color:#70d9ee;font-weight:650}
+#new-learning .nl-erl-code .erl-builtin{color:#d5acff}
+#new-learning .nl-erl-code .erl-string{color:#a8d875}
+#new-learning .nl-erl-code .erl-literal{color:#ffc336}
+#new-learning .nl-erl-code .erl-comment{color:#f18ac4}
+#new-learning .nl-erl-label{font-size:12px;font-weight:700;color:#52675d;margin-top:8px}
