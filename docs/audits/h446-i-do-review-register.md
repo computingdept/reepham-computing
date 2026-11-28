@@ -50,18 +50,22 @@ Recovery follow-up: 145, 146, 148 and 150 corrected; 141–144, 147 and 149 reta
 
 Recovery follow-up: 133, 138, 139 and 140 corrected; 131, 132 and 134–137 retained following source context checks. Next recovery range 123–130. Freeze at 210 remains active. Classroom screen-fit and formal specification checks outstanding.
 
+### Recovery source pass complete
+
+All 68 previously revised lessons (123–160 and 181–210) have now been checked for persistent question context and modelling regressions. 35 have recorded recovery corrections or pilots; the remaining 33 were retained following source checks. Only 203 and 205 have explicit positive user visual feedback in this register. No new rollout beyond 210; visual and formal specification checks remain outstanding. Final corrections: 123 and 126. Retain 124, 125, 127–130. Central CSS and JavaScript were not changed during recovery. Existing staged controllers remain where already present; no claim of full central migration or visual approval.
+
 ## Current review register
 
 | Lesson | Correction / review finding | Status | Evidence |
 | --- | --- | --- | --- |
-| 123 | SQL vs C# actual order records; C# inheritance/override/polymorphism model, persistent editor and plan | Implemented; source checks; final visual check pending | b7bf783, f1b0585, d49f904 |
-| 124 | DoublePlusOne(4) actual C# trace, parameter/local/return/output | Implemented; source checks; visual check pending | 1840b61 |
-| 125 | LMC six-step accumulator/mailbox/output trace; addressed listing and current instruction highlight; remove doubled spacing | Implemented; source checks; visual recheck pending | 1840b61, 38afae3, 531213b |
-| 126 | Immediate/direct/indirect memory lookup and result table | Implemented; source checks; visual check pending | 1840b61 |
-| 127 | Hospital image: calculate 2:1 and 4:1 ratios, compare proportional sizes, justify lossless choice; models existing You Do calculation and evaluation | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; New Learning mentions ratio but does not show method |
-| 128 | Separated A runs, ordered encoding/decoding, quantified savings and alternating-data expansion | Revised against pedagogical gate; source checks passed; visual recheck pending | 5 reveals; compact storage tables in steps 4–5; New Learning/We Do/You Do inspected |
-| 129 | Dictionary mapping, token substitution, exact decoding and explicit 25-to-24-byte toy cost | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; New Learning/We Do/You Do inspected |
-| 130 | Scenario-based encryption and key-distribution, compromise, recovery and bulk-data evaluation | Revised against pedagogical gate; source checks passed; visual approval pending | 4 reveals; New Learning/We Do/You Do inspected |
+| 123 | Recovery: Explicit Orders table and equivalent C# collection; explicit polymorphism trace task; existing code models retained | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
+| 124 | DoublePlusOne(4) actual C# trace, parameter/local/return/output | Retained after recovery source context check; visual approval pending | 1840b61 |
+| 125 | LMC six-step accumulator/mailbox/output trace; addressed listing and current instruction highlight; remove doubled spacing | Retained after recovery source context check; visual approval pending | 1840b61, 38afae3, 531213b |
+| 126 | Recovery: Persistent instructions and memory contents; explicitly illustrative addressing notation; cumulative lookup results | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
+| 127 | Hospital image: calculate 2:1 and 4:1 ratios, compare proportional sizes, justify lossless choice; models existing You Do calculation and evaluation | Retained after recovery source context check; visual approval pending | 4 reveals; New Learning mentions ratio but does not show method |
+| 128 | Separated A runs, ordered encoding/decoding, quantified savings and alternating-data expansion | Retained after recovery source context check; visual approval pending | 5 reveals; compact storage tables in steps 4–5; New Learning/We Do/You Do inspected |
+| 129 | Dictionary mapping, token substitution, exact decoding and explicit 25-to-24-byte toy cost | Retained after recovery source context check; visual approval pending | 4 reveals; New Learning/We Do/You Do inspected |
+| 130 | Scenario-based encryption and key-distribution, compromise, recovery and bulk-data evaluation | Retained after recovery source context check; visual approval pending | 4 reveals; New Learning/We Do/You Do inspected |
 | 131 | Distinguish recipient encryption keys from sender signature keys; model hybrid encryption for bulk video | Retained after recovery source context check; visual approval pending | 4 reveals; New Learning/We Do/You Do inspected |
 | 132 | Compare symmetric/asymmetric keys, processing and suitability for backup versus message; combining methods as application only | Retained after recovery source context check; visual approval pending | OCR 1.3.1(c); lesson title and other phases still focus on hybrid connections; flag for separate curriculum review |
 | 133 | Recovery: Persistent expected and received digest fragments; comparison before conclusion | Recovery implemented; source scope checks only; visual approval pending | Existing shared components; no new CSS/JS |
@@ -131,5 +135,5 @@ All other lessons: not assessed in this register unless explicitly added later. 
 
 Representative visual checks: 123 (both examples), 124 (short C#), 125 (LMC and trace), 126 (raw memory instructions), 128 (progressive RLE), 131 (public/private key flow). Confirm line breaks, screen fit, reveal behaviour, code position, and no overlapping text at classroom viewport. Source checks alone do not establish visual approval.
 
-Next: visually check representative examples 127–131; then review 211–220 against the specification and pedagogical gates; NEA 161–180 excluded (H446 I Do only). Lessons 123–126 still require the same pedagogical cross-check before being marked approved. Update the register in the same commit as each completed batch, record retained examples and unresolved issues, and distinguish source-checked from visually verified. No parallel redesign of other phases.
+Next: representative classroom visual verification of recovery examples and formal specification cross-checks. Rollout beyond 210 remains frozen until explicit approval; NEA 161–180 excluded (H446 I Do only). Lessons 123–126 still require the same pedagogical cross-check before being marked approved. Update the register in the same commit as each completed batch, record retained examples and unresolved issues, and distinguish source-checked from visually verified. No parallel redesign of other phases.
 
