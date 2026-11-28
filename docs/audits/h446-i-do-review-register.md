@@ -75,6 +75,16 @@ Updated: 28 November 2026. Scope: H446 I Do only. This is the ongoing record for
 | 188 | Binary search bounds and midpoint trace | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 189 | Worst-case comparison growth | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 | 190 | C# local and class field scope | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
+| 191 | Argument, parameter, calculation and return | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
+| 192 | By-value parameter trace and reference contrast | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
+| 193 | Two's complement encoding and signed weight check | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
+| 194 | Mantissa shifts and exponent compensation | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
+| 195 | Floating-point alignment, subtraction and normalisation | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
+| 196 | Array read, calculate, write trace | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
+| 197 | Stack push/pop with existing diagrams | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
+| 198 | Linked-list pointer preservation with existing diagrams | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
+| 199 | BST comparisons and insertion with existing diagrams | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
+| 200 | Adjacency lists built edge by edge with original triangle | Revised; source scope checks passed; visual approval pending | Four reveals; existing New Learning, We Do and You Do inspected; formal specification verification pending |
 
 **Specification follow-up (outside current I Do remit):** propose renaming Lesson 132 to Comparing Symmetric and Asymmetric Encryption and aligning its objectives, New Learning, We Do, You Do, vocabulary and hub metadata. Do not change those without separate approval. Check Lesson 131's depth of signature/hybrid examples during the next alignment review.
 
@@ -84,5 +94,5 @@ All other lessons: not assessed in this register unless explicitly added later. 
 
 Representative visual checks: 123 (both examples), 124 (short C#), 125 (LMC and trace), 126 (raw memory instructions), 128 (progressive RLE), 131 (public/private key flow). Confirm line breaks, screen fit, reveal behaviour, code position, and no overlapping text at classroom viewport. Source checks alone do not establish visual approval.
 
-Next: visually check representative examples 127–131; then review 191–200 against the specification and pedagogical gates; NEA 161–180 excluded (H446 I Do only). Lessons 123–126 still require the same pedagogical cross-check before being marked approved. Update the register in the same commit as each completed batch, record retained examples and unresolved issues, and distinguish source-checked from visually verified. No parallel redesign of other phases.
+Next: visually check representative examples 127–131; then review 201–210 against the specification and pedagogical gates; NEA 161–180 excluded (H446 I Do only). Lessons 123–126 still require the same pedagogical cross-check before being marked approved. Update the register in the same commit as each completed batch, record retained examples and unresolved issues, and distinguish source-checked from visually verified. No parallel redesign of other phases.
 
