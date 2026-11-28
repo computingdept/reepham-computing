@@ -254,3 +254,27 @@ body:not(.answer-page) #i-do[data-ido-compact-history="true"] .ido-method
 }
 #i-do .h446-code-model pre[data-addressed-code="true"] .h446-code-line::before{display:none;}
 #i-do .h446-code-model pre[data-addressed-code="true"] .h446-code-line{white-space:pre!important;}
+
+/* Opt-in cumulative written models: previous steps stay readable,
+   with a restrained highlight on the last revealed sibling only. */
+@media screen{
+ #i-do[data-ido-reveal="cumulative"][data-ido-current-highlight="true"] .ido-method{
+  gap:8px;
+ }
+ #i-do[data-ido-reveal="cumulative"][data-ido-current-highlight="true"] .ido-method > .ido-step{
+  box-sizing:border-box;padding:9px 12px;border:1px solid #d9e3dd;
+  border-radius:9px;background:#fff;
+ }
+ #i-do[data-ido-reveal="cumulative"][data-ido-current-highlight="true"] .ido-method > .ido-step:not([hidden]):not(:has(~ .ido-step:not([hidden]))){
+  background:#e5f0e9;border-color:#83ad94;box-shadow:inset 3px 0 #39816a;
+ }
+ #i-do[data-ido-reveal="cumulative"][data-ido-current-highlight="true"] .ido-method > .ido-step > .ido-step-label{
+  margin:0 0 3px;font-size:12px;
+ }
+ #i-do[data-ido-reveal="cumulative"][data-ido-current-highlight="true"] .ido-method > .ido-step > h2{
+  font-size:clamp(18px,1.45vw,24px)!important;line-height:1.2;margin:0 0 4px!important;
+ }
+ body:not(.answer-page) #i-do[data-ido-reveal="cumulative"][data-ido-current-highlight="true"] .ido-method > .ido-step > p{
+  font-size:clamp(19px,1.5vw,25px)!important;line-height:1.25!important;margin:0!important;
+ }
+}
