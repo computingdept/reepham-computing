@@ -24,89 +24,61 @@
     "c": [
       [
         "Concatenation",
-        "The + operator joins strings in order. For example, \"CS\" + \"-\" + \"27\" creates \"CS-27\", not a numerical total. The hyphen is one character."
+        "The + operator joins strings. \"cs\" + \"-\" + \"27\" gives \"cs-27\". The hyphen counts as one character."
       ],
       [
         "Substring and slices",
-        "OCR ERL uses zero-based indexing. text.substring(start, count) begins at start and takes count characters. text.left(n) takes the first n; text.right(n) takes the last n."
+        "With text = \"cs-27\", text.substring(3, 2) returns \"27\". Indexes start at 0; the second argument is the number of characters. text.left(2) returns \"cs\"; text.right(2) returns \"27\"."
       ],
       [
         "Length and case",
-        "text.length counts all characters, including spaces and hyphens. text.upper and text.lower change the case of letters; neither changes digits. An extracted substring can also be converted."
+        "text.length returns 5, including the hyphen. text.upper returns \"CS-27\"; converting back with .lower returns \"cs-27\". Digits and punctuation stay unchanged."
       ],
       [
-        "Build, check, then output",
-        "For an identifier, select the required characters, change case, concatenate the parts and check the result. Validate input length before extracting characters that might not exist."
+        "Check, build, then output",
+        "Before extracting characters, check that the input has the required length. Take the first two characters, convert them to upper case, then join them with \"-\" and the last two characters to produce \"CS-27\"."
       ]
     ],
     "visuals": [
       {
-        "year11": "string",
-        "year11Extension": true,
-        "y11Version": 2,
-        "title": "NEW LEARNING · String Manipulation",
-        "topic": "String Manipulation",
-        "caption": "Join exact text",
-        "focus": 0,
-        "phase": "new-learning",
-        "scenario": "model",
-        "values": [
-          "Concatenation",
-          "Substring",
-          "Length and case",
-          "Build and validate"
-        ]
+        "layout": "sequence",
+        "title": "Join strings",
+        "boxes": [
+          "\"cs\" + \"-\"",
+          "\"cs-\" + \"27\"",
+          "\"cs-27\""
+        ],
+        "foot": "Concatenation joins text in order."
       },
       {
-        "year11": "string",
-        "year11Extension": true,
-        "y11Version": 2,
-        "title": "NEW LEARNING · String Manipulation",
-        "topic": "String Manipulation",
-        "caption": "Choose substring positions",
-        "focus": 1,
-        "phase": "new-learning",
-        "scenario": "model",
-        "values": [
-          "Concatenation",
-          "Substring",
-          "Length and case",
-          "Build and validate"
-        ]
+        "layout": "sequence",
+        "title": "Extract two characters",
+        "boxes": [
+          "\"cs-27\"",
+          "substring(3, 2)",
+          "\"27\""
+        ],
+        "foot": "Start at index 3; take 2 characters."
       },
       {
-        "year11": "string",
-        "year11Extension": true,
-        "y11Version": 2,
-        "title": "NEW LEARNING · String Manipulation",
-        "topic": "String Manipulation",
-        "caption": "Count and convert characters",
-        "focus": 2,
-        "phase": "new-learning",
-        "scenario": "model",
-        "values": [
-          "Concatenation",
-          "Substring",
-          "Length and case",
-          "Build and validate"
-        ]
+        "layout": "sequence",
+        "title": "Length and upper case",
+        "boxes": [
+          "\"cs-27\"",
+          "Length: 5",
+          "\"CS-27\""
+        ],
+        "foot": "Count first, then convert letters to upper case."
       },
       {
-        "year11": "string",
-        "year11Extension": true,
-        "y11Version": 2,
-        "title": "NEW LEARNING · String Manipulation",
-        "topic": "String Manipulation",
-        "caption": "Check before output",
-        "focus": 3,
-        "phase": "new-learning",
-        "scenario": "model",
-        "values": [
-          "Concatenation",
-          "Substring",
-          "Length and case",
-          "Build and validate"
-        ]
+        "layout": "sequence",
+        "title": "Build an identifier",
+        "boxes": [
+          "Check length",
+          "Upper: \"CS\"",
+          "\"CS-27\""
+        ],
+        "foot": "Join \"CS\", \"-\" and \"27\"."
       }
     ],
     "m": {
