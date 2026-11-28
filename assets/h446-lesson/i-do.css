@@ -240,22 +240,32 @@ body:not(.answer-page) #i-do[data-ido-compact-history="true"] .ido-method
 #i-do .ido-example .h446-order-table th{background:#e9f1ed;color:#184a3c;}
 #i-do .ido-example .h446-order-table td:last-child,#i-do .ido-example .h446-order-table th:last-child{text-align:right;}
 
-/* Compact H446 reference tables on classroom screens.
-   Keep the question and table values at their existing sizes. Only reduce
-   whitespace and table-caption prominence; leave method, print and J277 alone. */
-@media screen and (min-width:901px){
+/* Compact H446 I Do reference tables, including narrow screen previews.
+   Keep the question and cell font sizes. Compact spacing only; never alter
+   the worked solution, print, answer pages, J277 or other phases. */
+@media screen{
+  body:not(.answer-page):has(.course-back[href*="h446-hub"]) #i-do .ido-example .ido-reference:has(> table.h446-order-table){
+    padding-block-start:10px;
+  }
   body:not(.answer-page):has(.course-back[href*="h446-hub"]) #i-do .ido-example .ido-reference > table.h446-order-table{
-    margin:5px 0;
+    margin:3px 0!important;
+    line-height:1.25;
   }
   body:not(.answer-page):has(.course-back[href*="h446-hub"]) #i-do .ido-example .ido-reference > table.h446-order-table :is(th,td){
-    padding-block:5px;
+    padding-block:4px!important;
+  }
+  body:not(.answer-page):has(.course-back[href*="h446-hub"]) #i-do .ido-reference:has(> table.h446-order-table) > .phase-tag{
+    margin-bottom:4px;
   }
   body:not(.answer-page):has(.course-back[href*="h446-hub"]) #i-do .ido-reference:has(> table.h446-order-table) > h2{
-    margin-bottom:5px;
+    margin-bottom:3px;
+  }
+  body:not(.answer-page):has(.course-back[href*="h446-hub"]) #i-do .ido-reference:has(> table.h446-order-table) > .rhs-ido-compact-header{
+    margin-bottom:3px;
   }
   body:not(.answer-page):has(.course-back[href*="h446-hub"]) #i-do .ido-reference:has(> table.h446-order-table ~ table.h446-order-table) > p:has(> strong:only-child):has(+ table.h446-order-table){
-    margin:4px 0 0!important;
-    font-size:clamp(18px,1.35vw,22px)!important;
+    margin:3px 0 0!important;
+    font-size:clamp(18px,1.35vw,20px)!important;
     line-height:1.2!important;
   }
 }
