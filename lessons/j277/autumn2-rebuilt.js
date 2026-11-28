@@ -3370,9 +3370,9 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
      document.head.appendChild(script);
    });
  }
- function load(number,mode){
+ function load(number,mode,dataVersion="20261025-exit-why-057"){
   const n=Number(number),from=String(number);
-  fetch("../autumn2-"+from+".json?v=20261025-exit-why-057",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Cannot load lesson data");return r.json()}).then(async all=>{
+  fetch("../autumn2-"+from+".json?v="+encodeURIComponent(dataVersion),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Cannot load lesson data");return r.json()}).then(async all=>{
    const data=all[String(number)];if(!data)throw Error("Missing lesson "+number);
    await applyJ277Retrieval(data,number);
 
