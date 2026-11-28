@@ -41,44 +41,179 @@
     ],
     "visuals": [
       {
-        "layout": "sequence",
-        "title": "Join strings",
-        "boxes": [
-          "\"cs\" + \"-\"",
-          "\"cs-\" + \"27\"",
-          "\"cs-27\""
-        ],
-        "foot": "Concatenation joins text in order."
+        "nlCodeVisual": {
+          "code": [
+            "part1 = \"cs\"",
+            "part2 = \"27\"",
+            "text = part1 + \"-\" + part2",
+            "print(text)"
+          ],
+          "activeLines": [
+            2
+          ],
+          "dataLabel": "Join the three parts",
+          "cells": [
+            {
+              "label": "part1",
+              "value": "cs",
+              "active": true
+            },
+            {
+              "label": "literal",
+              "value": "-",
+              "active": true
+            },
+            {
+              "label": "part2",
+              "value": "27",
+              "active": true
+            }
+          ],
+          "output": [
+            "cs-27"
+          ]
+        }
       },
       {
-        "layout": "sequence",
-        "title": "Extract two characters",
-        "boxes": [
-          "\"cs-27\"",
-          "substring(3, 2)",
-          "\"27\""
-        ],
-        "foot": "Start at index 3; take 2 characters."
+        "nlCodeVisual": {
+          "code": [
+            "text = \"cs-27\"",
+            "result = text.substring(3, 2)",
+            "print(result)"
+          ],
+          "activeLines": [
+            1
+          ],
+          "dataLabel": "Character indexes",
+          "cells": [
+            {
+              "label": "0",
+              "value": "c",
+              "active": false
+            },
+            {
+              "label": "1",
+              "value": "s",
+              "active": false
+            },
+            {
+              "label": "2",
+              "value": "-",
+              "active": false
+            },
+            {
+              "label": "3",
+              "value": "2",
+              "active": true
+            },
+            {
+              "label": "4",
+              "value": "7",
+              "active": true
+            }
+          ],
+          "output": [
+            "27"
+          ]
+        }
       },
       {
-        "layout": "sequence",
-        "title": "Length and upper case",
-        "boxes": [
-          "\"cs-27\"",
-          "Length: 5",
-          "\"CS-27\""
-        ],
-        "foot": "Count first, then convert letters to upper case."
+        "nlCodeVisual": {
+          "code": [
+            "text = \"cs-27\"",
+            "print(text.length)",
+            "upperText = text.upper",
+            "print(upperText)",
+            "print(upperText.lower)"
+          ],
+          "activeLines": [
+            1,
+            2,
+            4
+          ],
+          "dataLabel": "Five characters (including hyphen)",
+          "cells": [
+            {
+              "label": "0",
+              "value": "c",
+              "active": true
+            },
+            {
+              "label": "1",
+              "value": "s",
+              "active": true
+            },
+            {
+              "label": "2",
+              "value": "-",
+              "active": true
+            },
+            {
+              "label": "3",
+              "value": "2",
+              "active": true
+            },
+            {
+              "label": "4",
+              "value": "7",
+              "active": true
+            }
+          ],
+          "output": [
+            "5",
+            "CS-27",
+            "cs-27"
+          ]
+        }
       },
       {
-        "layout": "sequence",
-        "title": "Build an identifier",
-        "boxes": [
-          "Check length",
-          "Upper: \"CS\"",
-          "\"CS-27\""
-        ],
-        "foot": "Join \"CS\", \"-\" and \"27\"."
+        "nlCodeVisual": {
+          "code": [
+            "text = \"cs-27\"",
+            "if text.length == 5 then",
+            "    first = text.left(2)",
+            "    last = text.right(2)",
+            "    print(first.upper + \"-\" + last)",
+            "endif"
+          ],
+          "activeLines": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "dataLabel": "First two and last two characters",
+          "cells": [
+            {
+              "label": "0",
+              "value": "c",
+              "active": true
+            },
+            {
+              "label": "1",
+              "value": "s",
+              "active": true
+            },
+            {
+              "label": "2",
+              "value": "-",
+              "active": false
+            },
+            {
+              "label": "3",
+              "value": "2",
+              "active": true
+            },
+            {
+              "label": "4",
+              "value": "7",
+              "active": true
+            }
+          ],
+          "output": [
+            "CS-27"
+          ]
+        }
       }
     ],
     "m": {
