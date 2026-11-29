@@ -151,3 +151,37 @@
   .wedo-reference,.wedo-practice{height:auto;overflow:visible}
   .wedo-step .practice-grid{grid-template-columns:1fr}
 }
+
+/* H446 We Do code presentation. Existing question, guided-practice
+   visibility and specialist column widths are deliberately preserved. */
+@media screen{
+  body:not(.answer-page) #we-do[data-h446-wedo-code-rollout] pre[data-h446-wedo-listing]{
+    box-sizing:border-box;min-width:0;max-width:100%;
+    background:#fff!important;color:#111!important;border:1px solid #cbd5df;
+    border-radius:8px;padding:8px 10px!important;
+    font:400 clamp(15px,1.35vw,22px)/1.3 Consolas,"Liberation Mono",monospace!important;
+    white-space:pre!important;overflow-x:auto!important;max-height:none!important;
+    text-align:left!important;align-self:start;
+  }
+  body:not(.answer-page) #we-do[data-h446-wedo-code-rollout] pre[data-h446-wedo-listing] > code{
+    display:block;font:inherit!important;color:inherit;background:none!important;padding:0!important;
+    white-space:normal!important;
+  }
+  #we-do[data-h446-wedo-code-rollout] pre[data-h446-wedo-listing] .h446-code-line{
+    display:block;min-width:100%;box-sizing:border-box;min-height:1.3em;
+    position:relative;padding-left:2em;white-space:pre!important;line-height:1.3;
+  }
+  #we-do[data-h446-wedo-code-rollout] pre[data-h446-wedo-listing] .h446-code-line::before{
+    content:attr(data-line);position:absolute;left:0;top:0;width:1.5em;
+    color:#757d85;font-size:.8em;text-align:right;user-select:none;font-variant-numeric:tabular-nums;
+  }
+  #we-do[data-h446-wedo-code-rollout] pre[data-h446-wedo-listing][data-addressed-code="true"] .h446-code-line::before{display:none}
+  #we-do[data-h446-wedo-code-rollout] pre[data-h446-wedo-listing] .h446-cs-keyword{color:#0200ff!important}
+  #we-do[data-h446-wedo-code-rollout] pre[data-h446-wedo-listing] .h446-cs-string{color:#991515!important}
+  #we-do[data-h446-wedo-code-rollout] pre[data-h446-wedo-listing] .h446-cs-comment{color:#007500!important}
+}
+@media screen and (min-width:901px){
+  #we-do[data-h446-wedo-code-rollout] :is(.wedo-example,.algorithm-grid,.h13-grid,.p23-grid,.n13-grid,.draft-grid,.model-grid):has(pre[data-h446-wedo-listing]){
+    align-items:start!important;align-content:start;
+  }
+}
