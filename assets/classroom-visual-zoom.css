@@ -150,3 +150,26 @@ img[data-classroom-zoom]:focus-visible{outline:3px solid #266b91}
   .rhsc-visual-zoom-canvas svg,
   .rhsc-visual-zoom-canvas img{width:100%;max-height:none}
 }
+
+/* Screen-fit pilot: use the existing dialog, not a second viewer.
+   Only explicitly marked artwork is affected; original in-page SVG sizing stays intact. */
+@media screen{
+  .rhsc-visual-zoom-canvas:has(> svg[data-classroom-zoom-fit="screen"]){
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .rhsc-visual-zoom-canvas > svg[data-classroom-zoom-fit="screen"]{
+    width:100%!important;
+    height:100%!important;
+    max-width:none!important;
+    max-height:none!important;
+    flex:0 1 auto;
+    object-fit:contain;
+    margin:0!important;
+  }
+  svg[data-classroom-zoom-fit="screen"][data-classroom-zoom]:hover{
+    outline:1px solid #9eb9ab;
+    outline-offset:3px;
+  }
+}
