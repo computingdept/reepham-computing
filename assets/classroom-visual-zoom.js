@@ -48,6 +48,15 @@
       <div class="rhsc-visual-zoom-canvas" tabindex="0"></div>`;
     document.body.appendChild(dialog);
     dialog.querySelector(".rhsc-visual-zoom-close").addEventListener("click", () => dialog.close());
+    // During the opt-in screen-fit pilot, arrows must not advance the lesson
+    // behind the modal even when the enlarged canvas has keyboard focus.
+    dialog.addEventListener("keydown", event => {
+      if (!dialog.querySelector('svg[data-classroom-zoom-fit="screen"]')) return;
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    });
     dialog.querySelector(".rhsc-visual-zoom-canvas").addEventListener("click", event => {
       // A second tap on the enlarged artwork returns to the same lesson step.
       if (event.target.closest?.("svg, img")) dialog.close();
