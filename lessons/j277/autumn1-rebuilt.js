@@ -33,23 +33,25 @@
     '<path d="M24 192 H533" stroke="#c5d5e0" stroke-width="1.5"/>'+
     txt(280,214,"Follow arrows. Label the decision branches Yes and No.",15,700));
   }
-  // I Do only: larger labels and clean decision branches; retain the complete model.
+  // I Do only: conventional vertical flowchart, preserving the worked example.
   if(phase==="model"){
    const marker='<defs><marker id="j277-flow-model-clear" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="'+outline+'"/></marker></defs>';
-   const link=d=>'<path d="'+d+'" stroke="'+outline+'" stroke-width="2.4" fill="none" marker-end="url(#j277-flow-model-clear)" stroke-linejoin="round"/>';
-   return svgScene("Pass or fail: input mark, test mark >= 50, output Pass or Try again, and finish. 52 passes; 48 tries again.",
+   const link=d=>'<path d="'+d+'" stroke="'+outline+'" stroke-width="2.1" fill="none" marker-end="url(#j277-flow-model-clear)" stroke-linejoin="round"/>';
+   const join=d=>'<path d="'+d+'" stroke="'+outline+'" stroke-width="2.1" fill="none" stroke-linejoin="round"/>';
+   return '<figure class="a1-scene rhsc-classroom-diagram" data-classroom-zoom tabindex="0" role="button" aria-label="Enlarge pass or fail flowchart"><svg viewBox="0 0 460 355" role="img" aria-label="Input mark, test mark greater than or equal to 50, print Pass or Try again, then finish. 52 passes; 48 tries again." xmlns="http://www.w3.org/2000/svg" style="max-height:min(48vh,355px);width:100%;height:auto">'+
     marker+
-    link("M83 107 H103")+link("M203 107 H218")+
-    link("M280 51 V27 H367 V45")+link("M280 163 V183 H367 V166")+
-    link("M479 66 H499 V107 H507")+link("M479 147 H499 V107 H507")+
-    oval(13,88,70,38)+txt(48,113,"Start",14)+
-    io(104,86,100,42)+txt(154,112,"Input mark",14)+
-    diamond(280,107,62,56)+txt(280,103,"mark",16)+txt(280,122,">= 50?",16)+
-    io(367,45,115,42)+txt(424,71,"Print Pass",15)+
-    io(367,126,115,42)+txt(424,152,"Try again",15)+
-    oval(507,88,47,38)+txt(530,113,"End",13)+
-    txt(315,23,"Yes",16)+txt(316,200,"No",16)+
-    txt(280,220,"52 → Pass     ·     48 → Try again",17,700));
+    link("M230 44 V65")+link("M230 104 V125")+
+    link("M140 166 H103 V224")+link("M320 166 H357 V224")+
+    join("M103 264 V288 H357 V264")+link("M230 288 V309")+
+    '<circle cx="230" cy="288" r="2.8" fill="'+outline+'"/>'+
+    oval(180,10,100,34)+txt(230,32,"Start",16)+
+    io(150,65,160,39)+txt(230,90,"Input mark",16)+
+    diamond(230,166,90,41)+txt(230,171,"mark ≥ 50?",17)+
+    io(21,224,164,40)+txt(103,249,"Print Pass",16)+
+    io(275,224,164,40)+txt(357,249,"Print Try again",16)+
+    oval(180,309,100,34)+txt(230,331,"End",16)+
+    txt(120,156,"Yes",15)+txt(340,156,"No",15)+
+    '</svg></figure>';
   }
   const guided=phase==="guided", arrowId="j277-flow-arrow-"+phase;
   const arrows='<defs><marker id="'+arrowId+'" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="'+outline+'"/></marker></defs>';
