@@ -1,0 +1,103 @@
+/* Opt-in H446 New Learning layout: reference + explanation above full-width code.
+   Loaded only by participating lessons. Never select another teaching phase. */
+#new-learning[data-nl-layout="code-bottom"] .nl-focus{
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  grid-template-rows:auto auto;
+  align-content:start;
+  height:auto;
+  gap:12px;
+}
+#new-learning[data-nl-layout="code-bottom"] :is(.nl-reference,.nl-explanation,.nl-stage){
+  height:auto;
+  min-height:0;
+}
+#new-learning[data-nl-layout="code-bottom"] :is(.nl-reference,.nl-explanation){
+  padding:14px 18px;
+  overflow:visible;
+}
+#new-learning[data-nl-layout="code-bottom"] .nl-reference .phase-tag{
+  margin-bottom:6px;
+}
+#new-learning[data-nl-layout="code-bottom"] .nl-reference h2,
+#new-learning[data-nl-layout="code-bottom"] .nl-explanation h2{
+  margin:0 0 8px;
+}
+#new-learning[data-nl-layout="code-bottom"] .nl-reference svg{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:150px;
+  margin:auto;
+}
+#new-learning[data-nl-layout="code-bottom"] .nl-stage-label{
+  margin-bottom:7px;
+}
+#new-learning[data-nl-layout="code-bottom"] .nl-code-panel{
+  grid-column:1 / -1;
+  min-width:0;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:12px 18px;
+  box-shadow:var(--shadow);
+}
+#new-learning[data-nl-layout="code-bottom"] .nl-code-caption{
+  color:var(--green);
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:.08em;
+  margin:0 0 6px;
+}
+#new-learning[data-nl-layout="code-bottom"] .nl-code-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+}
+body:not(.answer-page) #new-learning[data-nl-layout="code-bottom"] .nl-code-panel pre{
+  min-width:0;
+  margin:0;
+  padding:8px 10px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#f6f8f7;
+  font:clamp(17px,1.5vw,20px)/1.25 Consolas,"Courier New",monospace!important;
+  white-space:pre-wrap!important;
+  overflow-wrap:anywhere!important;
+  max-height:none;
+  overflow:visible;
+}
+body:not(.answer-page) #new-learning[data-nl-layout="code-bottom"] .nl-code-panel pre > code{
+  font:inherit!important;
+  white-space:inherit!important;
+  overflow-wrap:inherit;
+}
+#new-learning[data-nl-layout="code-bottom"] .nl-code-panel > pre{
+  margin-bottom:8px!important;
+}
+@media screen and (min-width:901px){
+  /* Escape hatch for unusually short displays: scroll the whole phase,
+     not an individual code listing. */
+  #new-learning[data-nl-layout="code-bottom"].phase-focus{overflow-y:auto!important;}
+}
+@media screen and (max-width:1149px){
+  #new-learning[data-nl-layout="code-bottom"] .nl-code-grid{
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));
+  }
+}
+@media screen and (max-width:900px){
+  #new-learning[data-nl-layout="code-bottom"] .nl-focus,
+  #new-learning[data-nl-layout="code-bottom"] .nl-code-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+@media print{
+  #new-learning[data-nl-layout="code-bottom"].phase-focus{overflow:visible!important;}
+  #new-learning[data-nl-layout="code-bottom"] .nl-focus,
+  #new-learning[data-nl-layout="code-bottom"] .nl-code-grid{display:block;height:auto;}
+  #new-learning[data-nl-layout="code-bottom"] :is(.nl-reference,.nl-explanation,.nl-code-panel){
+    box-shadow:none;height:auto;overflow:visible;margin-bottom:6pt;
+  }
+  body:not(.answer-page) #new-learning[data-nl-layout="code-bottom"] .nl-code-panel pre{
+    font-size:10pt!important;break-inside:avoid;
+  }
+}
