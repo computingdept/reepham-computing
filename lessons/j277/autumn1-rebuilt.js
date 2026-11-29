@@ -53,6 +53,16 @@
     txt(120,156,"Yes",15)+txt(340,156,"No",15)+
     '</svg></figure>';
   }
+  // We Do only: the age-check scaffold retains both blank output shapes.
+  if(phase==="guided"){
+   const id="j277-flow-guided-vertical";
+   const link=d=>'<path d="'+d+'" stroke="'+outline+'" stroke-width="2.1" fill="none" marker-end="url(#'+id+')" stroke-linejoin="round"/>';
+   return '<figure class="a1-scene rhsc-classroom-diagram" data-classroom-zoom tabindex="0" role="button" aria-label="Enlarge age-check flowchart"><svg viewBox="0 0 460 355" role="img" aria-label="Input age, check age at least 18, two blank output parallelograms, then End." xmlns="http://www.w3.org/2000/svg" style="max-height:min(48vh,355px);width:100%;height:auto"><defs><marker id="'+id+'" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="'+outline+'"/></marker></defs>'+
+   link("M230 44 V65")+link("M230 104 V125")+link("M140 166 H103 V224")+link("M320 166 H357 V224")+
+   '<path d="M103 264 V288 H357 V264" stroke="'+outline+'" stroke-width="2.1" fill="none"/>'+link("M230 288 V309")+
+   oval(180,10,100,34)+txt(230,32,"Start",16)+io(150,65,160,39)+txt(230,90,"Input age",16)+diamond(230,166,90,41)+txt(230,171,"age ≥ 18?",17)+
+   io(21,224,164,40)+txt(103,249,"________",16)+io(275,224,164,40)+txt(357,249,"________",16)+oval(180,309,100,34)+txt(230,331,"End",16)+txt(120,156,"Yes",15)+txt(340,156,"No",15)+'</svg></figure>';
+  }
   const guided=phase==="guided", arrowId="j277-flow-arrow-"+phase;
   const arrows='<defs><marker id="'+arrowId+'" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="'+outline+'"/></marker></defs>';
   const route=d=>'<path d="'+d+'" stroke="'+outline+'" stroke-width="2.3" fill="none" marker-end="url(#'+arrowId+')"/>';
