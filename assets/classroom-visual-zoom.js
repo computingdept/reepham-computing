@@ -68,7 +68,14 @@
       }
     });
     dialog.querySelector(".rhsc-visual-zoom-canvas").addEventListener("click", event => {
-      // A second tap on the enlarged artwork returns to the same lesson step.
+      // A second tap returns to the same lesson step. Keep selected code open
+      // so mouse users can drag-select and copy without dismissing the viewer.
+      if (event.currentTarget.querySelector(".rhsc-zoom-code")) {
+        const selection = window.getSelection();
+        if (selection && !selection.isCollapsed && event.currentTarget.contains(selection.anchorNode)) return;
+        dialog.close();
+        return;
+      }
       if (event.target.closest?.("svg, img")) dialog.close();
     });
     dialog.addEventListener("click", event => {
