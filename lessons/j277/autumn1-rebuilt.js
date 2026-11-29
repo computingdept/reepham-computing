@@ -158,13 +158,10 @@
       note(78,204,"First item is at index 0, not 1",18));
   }
   if(kind==="testing"){
-    return svgScene("Validation example: boundary values 0 and 100 accepted, 101 rejected",
-      note(25,33,"VALIDATION · 0 TO 100",20)+
-      pill(22,66,158,86,"0","#e4f2e9",29)+
-      pill(200,66,158,86,"100","#e4f2e9",29)+
-      pill(378,66,158,86,"101","#f5e6e1",29)+
-      note(58,180,"Boundary",17)+note(233,180,"Boundary",17)+note(426,180,"Invalid",17)+
-      note(72,214,"Normal: 56 · Erroneous: hello",16));
+    // Shared illustration: retain the original mark rule and all test data.
+    const input=(x,value,label,ok)=>`<rect x="${x}" y="54" width="158" height="112" rx="10" fill="#fff" stroke="${ok?"#41865f":"#b65353"}" stroke-width="2.5"/><rect x="${x+12}" y="67" width="134" height="42" rx="5" fill="#f5f7f8" stroke="#a8b8bd"/><text x="${x+23}" y="96" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#263d51">${value}</text><circle cx="${x+124}" cy="88" r="12" fill="${ok?"#41865f":"#b65353"}"/><path d="${ok?`M${x+118} 88 l4 4 8 -9`:`M${x+119} 83 l10 10 m0 -10 l-10 10`}" stroke="#fff" stroke-width="2.5" fill="none"/><text x="${x+79}" y="130" font-family="Arial,sans-serif" text-anchor="middle" font-size="17" font-weight="700" fill="#254a3a">${label}</text><text x="${x+79}" y="151" font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="${ok?"#28734a":"#a33c3c"}">${ok?"Accepted":"Rejected"}</text>`;
+    return svgScene("Validation example: boundary values 0 and 100 accepted, 101 rejected; normal 56; erroneous hello",
+      note(25,34,"ENTER A MARK FROM 0 TO 100",21)+input(22,0,"Boundary",true)+input(200,100,"Boundary",true)+input(378,101,"Invalid",false)+note(28,201,"Normal: 56",18)+note(286,201,"Erroneous: hello",18));
   }
   if(kind==="shift"&&phase==="guided"){
     const bits="00101000",result="00010100";
@@ -220,15 +217,17 @@
     note(34,217,"Original detail",14)+note(228,217,"Smaller file",14)+note(391,217,"Less detail",14));
   }
   if(kind==="memory"){
-   return svgScene("The CPU accesses cache and RAM for working data. ROM holds non-volatile firmware; SSD stores saved files long-term.",
-    pill(175,14,215,48,"CPU","#e5f2e8",22)+
-    pill(212,79,140,40,"CACHE","#faebcc",19)+
-    line(282,62,282,79)+
-    pill(42,160,145,43,"RAM","#e2eff9",21)+
-    pill(209,160,145,43,"ROM","#e2eff9",21)+
-    pill(375,160,145,43,"SSD / HDD","#e8e8ee",19)+
-    line(282,119,114,160)+
-    note(27,218,"RAM: working",15)+note(205,218,"ROM: firmware",15)+note(379,218,"SSD: saved files",15));
+   // Shared hardware illustration: same concepts in reference, model and guided views.
+   const label=(x,y,t,size=17)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Arial,sans-serif" font-size="${size}" font-weight="700" fill="#254a3a">${escape(t)}</text>`;
+   const chip=(x,y,w,h,t)=>`<g transform="translate(${x} ${y})"><rect x="0" y="0" width="${w}" height="${h}" rx="5" fill="#526779" stroke="#293f52" stroke-width="2"/>${Array.from({length:5},(_,i)=>`<path d="M${12+i*(w-24)/4} -7 V0 M${12+i*(w-24)/4} ${h} v7" stroke="#526779" stroke-width="3"/>`).join("")}<text x="${w/2}" y="${h/2+6}" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#fff">${t}</text></g>`;
+   const ram=`<rect x="24" y="137" width="144" height="43" rx="4" fill="#43856b" stroke="#285a46" stroke-width="2"/>${Array.from({length:4},(_,i)=>`<rect x="${32+i*33}" y="145" width="27" height="25" rx="2" fill="#243d38"/>`).join("")}${Array.from({length:16},(_,i)=>`<rect x="${29+i*8.4}" y="177" width="4" height="6" fill="#d9b04c"/>`).join("")}`;
+   const disk='<rect x="405" y="129" width="122" height="54" rx="7" fill="#dfe7ec" stroke="#526779" stroke-width="2"/><circle cx="433" cy="154" r="15" fill="#fff" stroke="#526779" stroke-width="2"/><circle cx="433" cy="154" r="5" fill="#526779"/><path d="M454 165 L438 150" stroke="#526779" stroke-width="4" stroke-linecap="round"/><rect x="472" y="138" width="44" height="32" rx="3" fill="#43856b"/><rect x="482" y="146" width="24" height="16" rx="2" fill="#263d51"/>';
+   return svgScene("CPU accesses cache and RAM for working data; ROM holds non-volatile firmware; SSD or HDD stores saved files long-term.",
+    '<rect x="198" y="12" width="164" height="94" rx="12" fill="#e7edf5" stroke="#526779" stroke-width="2"/>'+chip(237,22,86,31,"CPU")+
+    '<rect x="224" y="66" width="112" height="28" rx="5" fill="#faebcc" stroke="#b28a42"/>'+label(280,85,"Fast cache",16)+
+    '<path d="M280 107 V118 H96 V131" fill="none" stroke="#527063" stroke-width="2.5"/>'+
+    ram+chip(244,134,72,43,"ROM")+disk+
+    label(96,202,"RAM",19)+label(96,220,"Working data",15)+label(280,202,"ROM",19)+label(280,220,"Firmware",15)+label(466,202,"SSD / HDD",18)+label(466,220,"Saved files",15));
   }
   if(kind==="virtual"){
    return svgScene("Virtual memory sends less-used pages from limited RAM to slower secondary storage",pill(20,58,190,120,"RAM   4 GB","#e1eff8",22)+pill(360,58,176,120,"SSD / HDD","#f8edda",21)+`<path d="M216 89 C285 45 297 45 350 89 M342 83 L351 90 L348 73" fill="none" stroke="#be772e" stroke-width="4"/><path d="M350 145 C280 184 270 184 216 145 M222 137 L216 145 L229 150" fill="none" stroke="#28779a" stroke-width="4"/>`+note(241,55,"swap out",16)+note(238,192,"swap in",16));
@@ -254,7 +253,16 @@
     pill(165,164,230,35,"FAST CACHE","#f7e9c5",17));
   }
   if(kind==="fde"){
-   return svgScene("Fetch decode execute cycle with three arrows",pill(27,75,151,82,"FETCH","#e5f3e7",21)+pill(207,75,151,82,"DECODE","#e1eff9",21)+pill(386,75,150,82,"EXECUTE","#fbebcd",20)+`<path d="M178 116 H204 M198 109 L205 116 L198 123 M358 116 H383 M377 109 L384 116 L377 123 M462 166 Q291 220 102 165" fill="none" stroke="#337959" stroke-width="3.5"/>`+note(224,216,"repeat",17));
+   // Shared conceptual cycle; retain the three stages and repeat relationship.
+   const heading=(x,t)=>`<text x="${x}" y="44" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="800" fill="#254a3a">${t}</text>`;
+   const sub=(x,t)=>`<text x="${x}" y="158" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#254a3a">${t}</text>`;
+   const fetchIcon='<rect x="47" y="61" width="68" height="73" rx="5" fill="#e2eff9" stroke="#527598" stroke-width="2"/><path d="M55 79 H105 M55 95 H105 M55 111 H105" stroke="#527598" stroke-width="3"/><rect x="60" y="87" width="43" height="13" rx="2" fill="#f6d57a"/><path d="M108 94 H147 l-8 -7 m8 7 l-8 7" fill="none" stroke="#ad7829" stroke-width="3"/>';
+   const decodeIcon='<rect x="239" y="62" width="80" height="70" rx="7" fill="#e2eff9" stroke="#527598" stroke-width="2"/><path d="M249 78 H308 M249 91 H292" stroke="#527598" stroke-width="3"/><circle cx="291" cy="107" r="15" fill="#fff" stroke="#527598" stroke-width="3"/><path d="M302 118 L318 132" stroke="#527598" stroke-width="5" stroke-linecap="round"/>';
+   const executeIcon='<rect x="420" y="63" width="83" height="70" rx="7" fill="#faebcc" stroke="#ad7829" stroke-width="2"/><path d="M456 73 l-13 26 h15 l-9 23 27 -34 h-16 l10 -15 Z" fill="#ad7829"/>';
+   return svgScene("Fetch an instruction from memory, decode it, execute it, then repeat",
+    heading(103,"FETCH")+heading(280,"DECODE")+heading(462,"EXECUTE")+fetchIcon+decodeIcon+executeIcon+
+    sub(103,"Get instruction")+sub(280,"Interpret it")+sub(462,"Carry it out")+
+    '<path d="M159 98 H221 l-9 -7 m9 7 l-9 7 M337 98 H401 l-9 -7 m9 7 l-9 7 M462 173 V190 Q462 200 452 200 H113 Q103 200 103 190 V174 l-6 8 m6 -8 l6 8" fill="none" stroke="#337959" stroke-width="3" stroke-linecap="round"/>'+note(253,220,"Repeat",17));
   }
   if(kind==="review") return ""; // Synoptic lesson: omit decorative topic tiles.
 
