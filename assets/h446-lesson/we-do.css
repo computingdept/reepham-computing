@@ -156,11 +156,11 @@
    visibility and specialist column widths are deliberately preserved. */
 @media screen{
   body:not(.answer-page) #we-do[data-h446-wedo-code-rollout] pre[data-h446-wedo-listing]{
-    box-sizing:border-box;min-width:0;max-width:100%;
+    box-sizing:border-box;width:100%;min-width:0;max-width:100%;
     background:#fff!important;color:#111!important;border:1px solid #cbd5df;
     border-radius:8px;padding:8px 10px!important;
     font:400 clamp(15px,1.35vw,22px)/1.3 Consolas,"Liberation Mono",monospace!important;
-    white-space:pre!important;overflow-x:auto!important;max-height:none!important;
+    white-space:pre-wrap!important;overflow-wrap:anywhere!important;overflow-x:auto!important;max-height:none!important;
     text-align:left!important;align-self:start;
   }
   body:not(.answer-page) #we-do[data-h446-wedo-code-rollout] pre[data-h446-wedo-listing] > code{
@@ -168,8 +168,8 @@
     white-space:normal!important;
   }
   #we-do[data-h446-wedo-code-rollout] pre[data-h446-wedo-listing] .h446-code-line{
-    display:block;min-width:100%;box-sizing:border-box;min-height:1.3em;
-    position:relative;padding-left:2em;white-space:pre!important;line-height:1.3;
+    display:block;min-width:0;max-width:100%;box-sizing:border-box;min-height:1.3em;
+    position:relative;padding-left:2em;white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.3;
   }
   #we-do[data-h446-wedo-code-rollout] pre[data-h446-wedo-listing] .h446-code-line::before{
     content:attr(data-line);position:absolute;left:0;top:0;width:1.5em;
@@ -183,5 +183,24 @@
 @media screen and (min-width:901px){
   #we-do[data-h446-wedo-code-rollout] :is(.wedo-example,.algorithm-grid,.h13-grid,.p23-grid,.n13-grid,.draft-grid,.model-grid):has(pre[data-h446-wedo-listing]){
     align-items:start!important;align-content:start;
+  }
+}
+
+/* Use the existing I Do length tiers. Long lines wrap within the
+   existing teaching column rather than forcing a horizontal scroll. */
+@media screen and (min-width:901px){
+  body:not(.answer-page) #we-do[data-h446-wedo-code-rollout] pre[data-h446-wedo-listing][data-h446-wedo-code-size="large"]{
+    font-size:clamp(21px,1.52vw,28px)!important;
+  }
+  body:not(.answer-page) #we-do[data-h446-wedo-code-rollout] pre[data-h446-wedo-listing][data-h446-wedo-code-size="medium"]{
+    font-size:clamp(19px,1.38vw,25px)!important;
+  }
+}
+@media screen and (min-width:901px) and (max-height:760px){
+  body:not(.answer-page) #we-do[data-h446-wedo-code-rollout] pre[data-h446-wedo-listing][data-h446-wedo-code-size="large"]{
+    font-size:clamp(21px,1.42vw,24px)!important;
+  }
+  body:not(.answer-page) #we-do[data-h446-wedo-code-rollout] pre[data-h446-wedo-listing][data-h446-wedo-code-size="medium"]{
+    font-size:clamp(19px,1.25vw,22px)!important;
   }
 }
