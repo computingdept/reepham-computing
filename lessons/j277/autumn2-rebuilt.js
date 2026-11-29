@@ -1978,9 +1978,11 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
   const isCpu=["cpu-performance","embedded-systems","diagram-spec"].includes(lesson.vis);
   const headings=lesson.m.headings||["Read the comparison","Explain cache size","Explain number of cores","Check all four marks"];
   const steps=arr(lesson.m.st,(step,i)=>`<div class="ido-step"${i?' hidden':''}><span class="ido-step-label">STEP ${i+1} OF ${lesson.m.st.length}</span>${isCpu?`<h2>${escape(headings[i]||"Explain the method")}</h2><p>${examWords(lesson,step)}</p>`:`<h2>${escape(step)}</h2>`}</div>`);
+  // I Do artwork opt-in: use the existing static or staged model layout. Other phases never read these fields.
+  const idoArtwork=svg=>`<figure class="a1-scene">${svg}</figure>`;
   const stageVisuals=(lesson.visualAuditV3||lesson.year11)&&(lesson.idoVisual?.rich||lesson.idoVisual?.y11)
-    ?lesson.m.st.map((_,i)=>`<div class="j277-ido-visual-frame" data-ido-step-visual="${i}"${i?" hidden":""}>${diagram({...lesson.idoVisual,focus:i,rich:lesson.idoVisual.rich?{...lesson.idoVisual.rich,focus:i,phase:"model"}:undefined})}</div>`).join("")
-    :diagram(lesson.idoVisual||lesson.vis);
+    ?lesson.m.st.map((_,i)=>`<div class="j277-ido-visual-frame" data-ido-step-visual="${i}"${i?" hidden":""}>${lesson.idoVisual.artworkStages?.[i]?idoArtwork(lesson.idoVisual.artworkStages[i]):diagram({...lesson.idoVisual,focus:i,rich:lesson.idoVisual.rich?{...lesson.idoVisual.rich,focus:i,phase:"model"}:undefined})}</div>`).join("")
+    :lesson.idoVisual?.artworkSvg?idoArtwork(lesson.idoVisual.artworkSvg):diagram(lesson.idoVisual||lesson.vis);
   const reference=isCpu
     ?`<h2>${escape(lesson.m.title||"Compare CPU specifications")}</h2>${stageVisuals}<p class="j277-cpu-question">${examWords(lesson,lesson.m.q)}</p>`
     :`<h2>${escape(lesson.m.q)}</h2>${diagram(lesson.vis)}`;
