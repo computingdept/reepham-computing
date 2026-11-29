@@ -2051,7 +2051,9 @@ body[data-classroom-focus] :is(#i-do,#we-do)
    The shared lesson engine marks explicit and recognisable legacy code.
    Preserve indentation; leave mathematical prompts and other phases alone. */
 @media (min-width:901px) and (min-height:500px){
-  body:not(.answer-page) #new-learning pre[data-h446-nl-code="true"]{
+  body:not(.answer-page) #new-learning pre[data-h446-nl-code="true"],
+  body:not(.answer-page) #new-learning .nl-explanation .nl-stage pre[data-h446-nl-code="true"],
+  body:not(.answer-page) #new-learning .nl-explanation .nl-stage pre.arithmetic[data-h446-nl-code="true"]{
     font-size:clamp(20px,1.5vw,24px)!important;
     line-height:1.32;
     white-space:pre!important;
