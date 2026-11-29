@@ -2082,3 +2082,84 @@ body[data-classroom-focus] :is(#i-do,#we-do)
     white-space:pre;
   }
 }
+
+
+/* J277 / H446 You Do — shared typography contract · 2026-11-29
+   One common owner for classroom exam-question and model-answer prose.
+   Higher specificity deliberately resolves competing renderer declarations,
+   including old !important context rules. Keep adaptive sizes, line heights,
+   layout, explicit inline emphasis, code, artwork and other phases intact.
+   Restrict to the two course hubs; do not affect KS3 or print views. */
+@media screen{
+body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"])) #you-do#you-do{
+  --rhs-youdo-prose-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"])) #you-do#you-do :where(.youdo-question-prompt :is(h2,h3,.question-text,.question-text p,.question-text li),
+  .exam-card:not(.j277-code-first) .question-text,
+  .exam-card:not(.j277-code-first) .question-text :is(p,li),
+  .rhs-y-challenge-card > p,
+  .rhs-y-task,
+  .rhs-y-mark-stage .rhs-y-question > p,
+  .rhs-y-original-prompt :is(h2,h3,p,li),
+  .rhs-bank-prompt,
+  .rhs-bank-task,
+  .rhs-bank-review-question > p,
+  .j277-u-batch-prompt,
+  .j277-u-batch-prompt :is(p,li,h2,h3),
+  .j277-u-prompt,
+  .j277-sm-question,
+  .j277-sm-question :is(p,li),
+  .rhs-y13-task,
+  .y13-rhs-task,
+  .j277-u-review-prompt .j277-u-batch-prompt):not(:where(.j277-code-first *,.rhs-y-code-check *,.j277-u-code-first *,.j277-assessment-panel *,svg *,pre *,code *)){
+  font-family:var(--rhs-youdo-prose-font)!important;
+  font-weight:500!important;
+}
+body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"])) #you-do#you-do :where(.rhs-y-context,
+  .rhs-bank-context,
+  .rhs-y13-context,
+  .y13-rhs-brief,
+  .rhs-y13-context :is(p,li),
+  .y13-rhs-brief :is(p,li),
+  .rhs-y-context :is(p,li),
+  .rhs-bank-context :is(p,li)):not(:where(.j277-code-first *,.rhs-y-code-check *,.j277-u-code-first *,.j277-assessment-panel *,svg *,pre *,code *)){
+  font-family:var(--rhs-youdo-prose-font)!important;
+  font-weight:400!important;
+}
+body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"])) #you-do#you-do :where(.youdo-solution :is(p,li),
+  .rhs-y13-answer,
+  .answer-working,
+  .h446-mark-points,
+  .h446-mark-point,
+  .rhs-credited-points,
+  .rhs-credited-points > li,
+  .rhs-credited-text,
+  .rhs-y-answer-text,
+  .rhs-y-mark p,
+  .rhs-y-model,
+  .rhs-bank-answer-point,
+  .rhs-bank-scoring,
+  .rhs-bank-scoring :is(p,li),
+  .rhs-y13-marking,
+  .rhs-y13-marking :is(p,li),
+  .j277-u-answer-content :is(p,li),
+  .j277-u-simple-answer,
+  .j277-sm-model,
+  .j277-sm-answer-list li,
+  .j277-sm-point,
+  .j277-sm-note):not(:where(.j277-code-first *,.rhs-y-code-check *,.j277-u-code-first *,.j277-assessment-panel *,svg *,pre *,code *)){
+  font-family:var(--rhs-youdo-prose-font)!important;
+  font-weight:400!important;
+}
+body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"])) #you-do#you-do :where(mark:is(.h446-youdo-command,.rhs-j277-command,.j277-sm-command),
+  .rhs-credited-mark,
+  .rhs-y-mark > span,
+  .rhs-y-challenge-card-head > span:first-child,
+  .rhs-bank-card-head > span:first-child,
+  .j277-u-batch-card-header > strong,
+  .j277-sm-marks,
+  .youdo-question-prompt > .phase-tag,
+  .youdo-solution > strong:first-child):not(:where(.j277-code-first *,.rhs-y-code-check *,.j277-u-code-first *,.j277-assessment-panel *,svg *,pre *,code *)){
+  font-weight:700!important;
+}
+}
