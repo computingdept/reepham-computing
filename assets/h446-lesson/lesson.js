@@ -42,6 +42,12 @@ if(/^\/lessons\/h446\/lesson-\d{3}(?:\/|\.html|$)/i.test(location.pathname)){
       lines.filter(line=>/;\s*$/.test(line)).length>=2
     );
     if(explicit||legacy)block.dataset.h446NlCode='true';
+    // Large mathematics is opt-in, or a short wholly symbolic expression.
+    // Mixed prose, tables, pointers and pseudocode retain the compact default.
+    const symbolic=lines.length>0&&lines.length<=4&&lines.every(line=>
+      /^[\s0-9A-Z()+\-−*/×÷=<>≤≥¬∧∨⊕→²³⁰¹⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉½¼⅛.,^|]+$/u.test(line)
+    )&&/[=+−×÷¬∧∨⊕]/u.test(source);
+    if(!explicit&&!legacy&&(block.dataset.h446NlMath==='true'||symbolic))block.dataset.h446NlMath='true';
   });
 }
 
