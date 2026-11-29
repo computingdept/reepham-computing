@@ -2546,15 +2546,27 @@ if(/^\/lessons\/(?:j277|h446)\/lesson-\d{3}\//i.test(location.pathname)){
 })();
 
 
+/* H446 New Learning code presentation; no per-lesson layout rewrites. */
+if(/^\/lessons\/h446\/lesson-\d{3}(?:\/|\.html|$)/i.test(location.pathname)
+  && document.querySelector('#new-learning pre')){
+  const nlCodeStyle=document.createElement('link');
+  nlCodeStyle.rel='stylesheet';
+  nlCodeStyle.href='/assets/h446-lesson/new-learning-code-layout.css?v=20261129-central1';
+  document.head.appendChild(nlCodeStyle);
+  const nlCodeScript=document.createElement('script');
+  nlCodeScript.src='/assets/h446-lesson/new-learning-code-layout.js?v=20261129-central1';
+  document.body.appendChild(nlCodeScript);
+}
+
 /* One shared diagram viewer for A Level and modern KS3 lesson pages.
    J277 already includes this viewer directly; do not load it twice there. */
 if(/^\/lessons\/(?:h446|year[789])\/lesson-\d{3}\//i.test(location.pathname)){
   const zoomStyle=document.createElement('link');
   zoomStyle.rel='stylesheet';
-  zoomStyle.href='/assets/classroom-visual-zoom.css?v='+((/^\/lessons\/h446\/lesson-(?:033|048)\//i.test(location.pathname)||document.querySelector('[data-classroom-code-zoom]'))?'20261129-compat1':document.querySelector('[data-classroom-zoom-fit="screen"]')?'20261129-screenfit1':'20261114-shared-stage1');
+  zoomStyle.href='/assets/classroom-visual-zoom.css?v='+((/^\/lessons\/h446\/lesson-(?:033|048)\//i.test(location.pathname)||document.querySelector('[data-classroom-code-zoom]')||(/^\/lessons\/h446\/lesson-\d{3}\//i.test(location.pathname)&&document.querySelector('#new-learning pre')))?'20261129-compat1':document.querySelector('[data-classroom-zoom-fit="screen"]')?'20261129-screenfit1':'20261114-shared-stage1');
   document.head.appendChild(zoomStyle);
   const zoomScript=document.createElement('script');
-  zoomScript.src='/assets/classroom-visual-zoom.js?v='+((/^\/lessons\/h446\/lesson-(?:033|048)\//i.test(location.pathname)||document.querySelector('[data-classroom-code-zoom]'))?'20261129-compat1':document.querySelector('[data-classroom-zoom-fit="screen"]')?'20261129-screenfit1':'20261114-shared-stage1');
+  zoomScript.src='/assets/classroom-visual-zoom.js?v='+((/^\/lessons\/h446\/lesson-(?:033|048)\//i.test(location.pathname)||document.querySelector('[data-classroom-code-zoom]')||(/^\/lessons\/h446\/lesson-\d{3}\//i.test(location.pathname)&&document.querySelector('#new-learning pre')))?'20261129-compat1':document.querySelector('[data-classroom-zoom-fit="screen"]')?'20261129-screenfit1':'20261114-shared-stage1');
   zoomScript.async=true;
   document.body.appendChild(zoomScript);
 }
