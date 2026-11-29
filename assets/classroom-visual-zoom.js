@@ -16,6 +16,16 @@
   }
 
   function enhanceTeachingFigures() {
+    // Explicit code pilot only. Do not intercept editable code or flowchart toggles.
+    document.querySelectorAll(".page [data-classroom-code-zoom]").forEach(panel => {
+      if (panel.closest("a, button, [data-no-zoom], [data-interactive], [data-flowchart-code], [contenteditable='true']") ||
+          panel.querySelector("textarea, input, select, button, a, iframe, [contenteditable='true'], .monaco-editor, .ace_editor, .CodeMirror")) return;
+      if (!panel.querySelector("pre") && !panel.matches("pre")) return;
+      panel.setAttribute("data-classroom-zoom", "");
+      panel.setAttribute("tabindex", "0");
+      panel.setAttribute("role", "button");
+      panel.setAttribute("aria-label", "Enlarge programming code");
+    });
     if (/^\/lessons\/j277\/lesson-\d{3}\//i.test(location.pathname)) {
       const standaloneReference = document.querySelector("#new-learning .nl-reference > svg");
       if (standaloneReference) document.querySelector("#new-learning")?.classList.add("a1-visual-learning");
@@ -51,7 +61,7 @@
     // During the opt-in screen-fit pilot, arrows must not advance the lesson
     // behind the modal even when the enlarged canvas has keyboard focus.
     dialog.addEventListener("keydown", event => {
-      if (!dialog.querySelector('svg[data-classroom-zoom-fit="screen"]')) return;
+      if (!dialog.querySelector('svg[data-classroom-zoom-fit="screen"], .rhsc-zoom-code')) return;
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         event.preventDefault();
         event.stopPropagation();
@@ -66,6 +76,8 @@
     });
     dialog.addEventListener("close", () => {
       dialog.querySelector(".rhsc-visual-zoom-canvas").replaceChildren();
+      dialog.querySelector(".rhsc-visual-zoom-toolbar strong").textContent = "Learning diagram";
+      dialog.setAttribute("aria-label", "Enlarged learning diagram");
       opener?.focus({preventScroll: true});
       opener = null;
     });
@@ -73,7 +85,8 @@
   }
 
   function enlarge(figure) {
-    const image = figure.matches("svg, img") ? figure : figure.querySelector("svg, img");
+    const code = figure.hasAttribute("data-classroom-code-zoom");
+    const image = code ? figure : figure.matches("svg, img") ? figure : figure.querySelector("svg, img");
     if (!image) return;
     const modal = ensureDialog();
     if (modal.open) return;
@@ -83,7 +96,14 @@
     expanded.removeAttribute("height");
     expanded.removeAttribute("data-classroom-zoom");
     expanded.removeAttribute("tabindex");
-    if (expanded.tagName.toLowerCase() === "svg") {
+    if (code) {
+      expanded.classList.add("rhsc-zoom-code");
+      expanded.removeAttribute("data-classroom-code-zoom");
+      expanded.removeAttribute("role");
+      expanded.removeAttribute("aria-label");
+      modal.querySelector(".rhsc-visual-zoom-toolbar strong").textContent = "Programming code";
+      modal.setAttribute("aria-label", "Enlarged programming code");
+    } else if (expanded.tagName.toLowerCase() === "svg") {
       expanded.setAttribute("role", "img");
       const label = expanded.getAttribute("aria-label");
       if (label?.startsWith("Enlarge ")) expanded.setAttribute("aria-label", label.slice(8));
@@ -95,7 +115,7 @@
 
   document.addEventListener("click", event => {
     const figure = event.target.closest?.(selector);
-    if (figure) enlarge(figure);
+    if (figure && !(figure.hasAttribute("data-classroom-code-zoom") && window.getSelection()?.toString())) enlarge(figure);
   });
   document.addEventListener("keydown", event => {
     if ((event.key === "Enter" || event.key === " ") && event.target.matches?.(selector)) {
