@@ -30,6 +30,19 @@ let current='do-now';
    reveal behaviour changes. */
 if(/^\/lessons\/h446\/lesson-\d{3}(?:\/|\.html|$)/i.test(location.pathname)){
   document.body.classList.add('h446-donow-layout-parity');
+  // New Learning only: recognise legacy programming listings without rewriting content.
+  document.querySelectorAll('#new-learning pre').forEach(block=>{
+    const source=block.textContent.trim();
+    const lines=source.split(/\r?\n/).filter(line=>line.trim());
+    const explicit=block.querySelector('code')||block.matches('.h13-code,.language-csharp,.language-python');
+    const legacy=lines.length>=2&&(
+      /^\s*(?:if|else\s+if|while|for|foreach|switch)\s*\(/m.test(source)||
+      /^\s*(?:int|string|bool|double|float|char|var|public|private|static|void)\s+[\w\[\]<>]/m.test(source)||
+      /^\s*(?:def\s+\w+\s*\(|return\s+|Console\.(?:Write|Read)|print\s*\()/m.test(source)||
+      lines.filter(line=>/;\s*$/.test(line)).length>=2
+    );
+    if(explicit||legacy)block.dataset.h446NlCode='true';
+  });
 }
 
 /* Shared H446/J277 lesson identity: badge is drawn once from the URL, so
