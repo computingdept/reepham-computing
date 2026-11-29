@@ -2464,7 +2464,7 @@ if(document.getElementById('i-do')&&/^\/lessons\/(?:h446|j277)\/lesson-\d{3}(?:\
 }
 /* We Do phase presentation, scoped to numbered J277 and H446 lessons. */
 if(document.getElementById('we-do')&&/^\/lessons\/(?:h446|j277)\/lesson-\d{3}(?:\/|\.html|$)/i.test(location.pathname)){
-  import('./we-do.js?v='+(/^\/lessons\/h446\//i.test(location.pathname)?'20261129-wedo-code1':'20261127-labels1'))
+  import('./we-do.js?v='+(/^\/lessons\/h446\//i.test(location.pathname)?'20261129-wedo-fit1':'20261127-labels1'))
     .then(({prepareWedoLabels})=>prepareWedoLabels())
     .catch(error=>console.warn('We Do presentation module unavailable; original labels retained:',error));
 }
