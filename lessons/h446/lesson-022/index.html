@@ -6,7 +6,7 @@
 <title>Lesson 022 · Trees and binary search trees with arrays · Ready</title>
 <meta name="description" content="OCR H446 1.4.2 trees and binary search trees using array indexes as left/right pointers.">
 <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-base.css?v=dc51cfd62494">
-<link rel="stylesheet" href="../../../assets/h446-lesson/lesson-classroom.css?v=20261115-objectives-focus1">
+<link rel="stylesheet" href="../../../assets/h446-lesson/lesson-classroom.css?v=20261129-nl-code1">
 <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-print.css?v=464c7f849fd0">
 <meta name="lesson-status" content="ready"><style>.ready-badge{display:inline-block;background:#e4f3e8;color:#155735;font-size:12px;font-weight:850;padding:3px 7px;border-radius:5px;letter-spacing:.06em;white-space:nowrap}</style><script defer src="../../../assets/h446-lesson/compact-tv-model-layout.js?v=20261025-compact3"></script><link rel="stylesheet" href="/assets/j277/we-do-skills.css?v=20261124-pilot1"></head>
 <body>
@@ -63,7 +63,7 @@ right = -1</pre><p>60 has no children, so both pointers are -1.</p><span class="
 left  = -1
 right = -1</pre><p>10 is stored at index 3 and has no children.</p><span class="nl-stage-count">4 of 8</span></div><div class="nl-stage" data-bst-row="4" hidden><span class="nl-stage-label">STEP 5 OF 8</span><h2>Leaf node 30</h2><pre class="arithmetic">index = 4
 left  = -1
-right = -1</pre><p>30 is stored at index 4 and has no children.</p><span class="nl-stage-count">5 of 8</span></div><div class="nl-stage" hidden><span class="nl-stage-label">STEP 6 OF 8</span><h2>Search</h2><pre class="arithmetic">current = root;
+right = -1</pre><p>30 is stored at index 4 and has no children.</p><span class="nl-stage-count">5 of 8</span></div><div class="nl-stage" hidden><span class="nl-stage-label">STEP 6 OF 8</span><h2>Search</h2><pre class="arithmetic" data-h446-nl-code="true">current = root;
 
 while (current != -1 &amp;&amp; data[current] != target)
 {
@@ -71,7 +71,7 @@ while (current != -1 &amp;&amp; data[current] != target)
         current = left[current];
     else
         current = right[current];
-}</pre><p>Search follows only one branch at each comparison.</p><span class="nl-stage-count">6 of 8</span></div><div class="nl-stage" hidden><span class="nl-stage-label">STEP 7 OF 8</span><h2>Add</h2><pre class="arithmetic">if (value &lt; data[parent])
+}</pre><p>Search follows only one branch at each comparison.</p><span class="nl-stage-count">6 of 8</span></div><div class="nl-stage" hidden><span class="nl-stage-label">STEP 7 OF 8</span><h2>Add</h2><pre class="arithmetic" data-h446-nl-code="true">if (value &lt; data[parent])
     left[parent] = newIndex;
 else
     right[parent] = newIndex;</pre><p>The new index is attached to the correct null pointer.</p><span class="nl-stage-count">7 of 8</span></div><div class="nl-stage" hidden><span class="nl-stage-label">STEP 8 OF 8</span><h2>Remove simple cases</h2><pre class="arithmetic">leaf → parent pointer = -1
@@ -146,6 +146,6 @@ Console.WriteLine(current); // 3</pre><p>Change target to 60 (output 2) and 99 (
 </main>
 
 <div class="lesson-footer">Lesson 022 · OCR H446 1.4.2 Data Structures <span>Use the menu or ← → keys</span> · READY</div>
-<script src="../../../assets/h446-lesson/lesson.js?v=20261115-objectives-focus1"></script>
+<script src="../../../assets/h446-lesson/lesson.js?v=20261129-nl-code1"></script>
 </body>
 </html>
