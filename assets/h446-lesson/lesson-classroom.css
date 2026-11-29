@@ -2046,3 +2046,30 @@ body[data-classroom-focus] :is(#i-do,#we-do)
   }
 }
 
+
+/* H446 New Learning only: distinguish programming listings from arithmetic.
+   The shared lesson engine marks explicit and recognisable legacy code.
+   Preserve indentation; leave mathematical prompts and other phases alone. */
+@media (min-width:901px) and (min-height:500px){
+  body:not(.answer-page) #new-learning pre[data-h446-nl-code="true"]{
+    font-size:clamp(20px,1.5vw,24px)!important;
+    line-height:1.32;
+    white-space:pre!important;
+    overflow-wrap:normal!important;
+    word-break:normal;
+    overflow-x:auto;
+    max-height:none;
+  }
+  body:not(.answer-page) #new-learning pre[data-h446-nl-code="true"] > code{
+    font-size:inherit!important;
+    line-height:inherit;
+    white-space:inherit;
+  }
+  /* Compact the staged BST pointer table without changing any other table. */
+  body:not(.answer-page) #new-learning .nl-reference pre:has([data-bst-table-row]){
+    font-size:clamp(17px,1.35vw,21px)!important;
+    line-height:1.25;
+    max-height:none;
+    white-space:pre;
+  }
+}
