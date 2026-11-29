@@ -33,6 +33,24 @@
     '<path d="M24 192 H533" stroke="#c5d5e0" stroke-width="1.5"/>'+
     txt(280,214,"Follow arrows. Label the decision branches Yes and No.",15,700));
   }
+  // I Do only: larger labels and clean decision branches; retain the complete model.
+  if(phase==="model"){
+   const marker='<defs><marker id="j277-flow-model-clear" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="'+outline+'"/></marker></defs>';
+   const link=d=>'<path d="'+d+'" stroke="'+outline+'" stroke-width="2.4" fill="none" marker-end="url(#j277-flow-model-clear)" stroke-linejoin="round"/>';
+   return svgScene("Pass or fail: input mark, test mark >= 50, output Pass or Try again, and finish. 52 passes; 48 tries again.",
+    marker+
+    link("M83 107 H103")+link("M203 107 H218")+
+    link("M280 51 V27 H367 V45")+link("M280 163 V183 H367 V166")+
+    link("M479 66 H499 V107 H507")+link("M479 147 H499 V107 H507")+
+    oval(13,88,70,38)+txt(48,113,"Start",14)+
+    io(104,86,100,42)+txt(154,112,"Input mark",14)+
+    diamond(280,107,62,56)+txt(280,103,"mark",16)+txt(280,122,">= 50?",16)+
+    io(367,45,115,42)+txt(424,71,"Print Pass",15)+
+    io(367,126,115,42)+txt(424,152,"Try again",15)+
+    oval(507,88,47,38)+txt(530,113,"End",13)+
+    txt(315,23,"Yes",16)+txt(316,200,"No",16)+
+    txt(280,220,"52 → Pass     ·     48 → Try again",17,700));
+  }
   const guided=phase==="guided", arrowId="j277-flow-arrow-"+phase;
   const arrows='<defs><marker id="'+arrowId+'" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="'+outline+'"/></marker></defs>';
   const route=d=>'<path d="'+d+'" stroke="'+outline+'" stroke-width="2.3" fill="none" marker-end="url(#'+arrowId+')"/>';
@@ -115,6 +133,19 @@
       `<text x="280" y="437" text-anchor="middle" fill="#244e3c" font-size="16" font-weight="700" font-family="Arial,sans-serif">Software and CPU design matter too.</text></svg></figure>`;
   }
   if(kind==="computational"){
+    // I Do only: the journey-time worked example, not the guided cost example.
+    if(phase==="model")return svgScene("Journey-time calculator: keep distance and speed, ignore car colour; divide distance by speed to obtain hours",
+      '<g fill="none" stroke="#527598" stroke-width="2.5" stroke-linecap="round"><path d="M35 85 H148 M44 72 H139 M44 98 H139"/><path d="M55 72 L65 60 H116 L129 72"/></g>'+
+      '<rect x="44" y="72" width="95" height="28" rx="6" fill="#dce8f1" stroke="#527598" stroke-width="2"/>'+
+      '<circle cx="64" cy="102" r="8" fill="#526779"/><circle cx="119" cy="102" r="8" fill="#526779"/>'+
+      '<path d="M158 84 H207 m-9 -6 l9 6 -9 6 M351 84 H399 m-9 -6 l9 6 -9 6" fill="none" stroke="#43856b" stroke-width="3"/>'+
+      '<rect x="241" y="41" width="80" height="82" rx="7" fill="#e0eef9" stroke="#527598" stroke-width="2"/><rect x="250" y="50" width="62" height="30" rx="3" fill="#fff" stroke="#527598"/><text x="281" y="72" fill="#263d51" font-size="24" font-weight="700" text-anchor="middle">÷</text>'+
+      [0,1,2,3,4,5].map(i=>'<rect x="'+(252+(i%3)*21)+'" y="'+(87+Math.floor(i/3)*14)+'" width="15" height="10" rx="2" fill="#fff" stroke="#527598"/>').join("")+
+      '<circle cx="469" cy="82" r="37" fill="#e4f2e9" stroke="#43856b" stroke-width="3"/><path d="M469 55 V82 L490 94" fill="none" stroke="#43856b" stroke-width="4" stroke-linecap="round"/>'+
+      note(42,148,"INPUT",20)+note(225,148,"PROCESS",20)+note(419,148,"OUTPUT",20)+
+      note(20,173,"Distance, speed",17)+note(210,173,"Distance ÷ speed",17)+note(438,173,"Hours",17)+
+      '<path d="M23 188 H537" stroke="#bfd5c7" stroke-width="1.5"/>'+note(131,213,"Ignore the car colour",18));
+
     return svgScene("An algorithm transforms essential inputs through a process into outputs",
       note(20,34,"KEEP THE ESSENTIAL DETAILS",18)+
       pill(20,64,145,76,"INPUT","#e0eef9",21)+
