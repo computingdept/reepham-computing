@@ -78,6 +78,7 @@ function prepareH446WedoCode(){
     target.replaceChildren(...rows.flatMap((row,i)=>i?[document.createTextNode("\n"),row]:[row]));
     if(!code)pre.replaceChildren(target);
     pre.dataset.h446WedoListing=lang;
+    pre.dataset.h446WedoCodeSize=h446WedoCodeSize([source]);
     if(addressed)pre.dataset.addressedCode="true";
     if(pre.closest("[data-classroom-code-zoom]")&&!pre.hasAttribute("data-classroom-code-zoom"))return;
     pre.setAttribute("data-classroom-code-zoom","");
@@ -86,4 +87,13 @@ function prepareH446WedoCode(){
     pre.setAttribute("role","button");
     pre.setAttribute("aria-label","Enlarge programming code");
   });
+}
+
+/* Same established line-count and longest-line thresholds as H446 I Do.
+   Keep this pure helper local to We Do; importing I Do has layout side effects. */
+function h446WedoCodeSize(sources){
+  const lines=sources.map(source=>String(source).split('\n'));
+  const rows=Math.max(0,...lines.map(program=>program.length));
+  const width=Math.max(0,...lines.flatMap(program=>program.map(line=>line.replace(/\t/g,'    ').length)));
+  return rows<=8&&width<=44?'large':rows<=12&&width<=56?'medium':'standard';
 }
