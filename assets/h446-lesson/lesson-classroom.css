@@ -2047,28 +2047,35 @@ body[data-classroom-focus] :is(#i-do,#we-do)
 }
 
 
-/* H446 New Learning only: distinguish programming listings from arithmetic.
-   The shared lesson engine marks explicit and recognisable legacy code.
-   Preserve indentation; leave mathematical prompts and other phases alone. */
+/* H446 New Learning only: compact is the default for code, procedures and data.
+   Only explicitly marked or short symbolic maths in the explanation is enlarged.
+   Keep other courses, phases, mobile and navigation unchanged. */
 @media (min-width:901px) and (min-height:500px){
-  body:not(.answer-page) #new-learning pre[data-h446-nl-code="true"],
-  body:not(.answer-page) #new-learning .nl-explanation .nl-stage pre[data-h446-nl-code="true"],
-  body:not(.answer-page) #new-learning .nl-explanation .nl-stage pre.arithmetic[data-h446-nl-code="true"]{
+  body.h446-donow-layout-parity:not(.answer-page) #new-learning pre,
+  body.h446-donow-layout-parity:not(.answer-page) #new-learning .nl-explanation .nl-stage pre,
+  body.h446-donow-layout-parity:not(.answer-page) #new-learning .nl-explanation .nl-stage pre.arithmetic{
     font-size:clamp(20px,1.5vw,24px)!important;
     line-height:1.32;
-    white-space:pre!important;
-    overflow-wrap:normal!important;
+    white-space:pre-wrap;
+    overflow-wrap:normal;
     word-break:normal;
     overflow-x:auto;
     max-height:none;
   }
-  body:not(.answer-page) #new-learning pre[data-h446-nl-code="true"] > code{
+  body.h446-donow-layout-parity:not(.answer-page) #new-learning pre[data-h446-nl-code="true"]{
+    white-space:pre!important;
+    overflow-wrap:normal!important;
+  }
+  body.h446-donow-layout-parity:not(.answer-page) #new-learning pre > code{
     font-size:inherit!important;
     line-height:inherit;
     white-space:inherit;
   }
-  /* Compact the staged BST pointer table without changing any other table. */
-  body:not(.answer-page) #new-learning .nl-reference pre:has([data-bst-table-row]){
+  body.h446-donow-layout-parity:not(.answer-page) #new-learning .nl-explanation .nl-stage pre[data-h446-nl-math="true"]:not([data-h446-nl-code="true"]){
+    font-size:clamp(31px,2.6vw,44px)!important;
+    line-height:1.28;
+  }
+  body.h446-donow-layout-parity:not(.answer-page) #new-learning .nl-reference pre:has([data-bst-table-row]){
     font-size:clamp(17px,1.35vw,21px)!important;
     line-height:1.25;
     max-height:none;
