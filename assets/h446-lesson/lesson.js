@@ -2551,10 +2551,10 @@ if(/^\/lessons\/(?:j277|h446)\/lesson-\d{3}\//i.test(location.pathname)){
 if(/^\/lessons\/(?:h446|year[789])\/lesson-\d{3}\//i.test(location.pathname)){
   const zoomStyle=document.createElement('link');
   zoomStyle.rel='stylesheet';
-  zoomStyle.href='/assets/classroom-visual-zoom.css?v='+(document.querySelector('[data-classroom-code-zoom]')?'20261129-codezoom1':document.querySelector('[data-classroom-zoom-fit="screen"]')?'20261129-screenfit1':'20261114-shared-stage1');
+  zoomStyle.href='/assets/classroom-visual-zoom.css?v='+(document.querySelector('[data-classroom-code-zoom]')?'20261129-codezoom2':document.querySelector('[data-classroom-zoom-fit="screen"]')?'20261129-screenfit1':'20261114-shared-stage1');
   document.head.appendChild(zoomStyle);
   const zoomScript=document.createElement('script');
-  zoomScript.src='/assets/classroom-visual-zoom.js?v='+(document.querySelector('[data-classroom-code-zoom]')?'20261129-codezoom1':document.querySelector('[data-classroom-zoom-fit="screen"]')?'20261129-screenfit1':'20261114-shared-stage1');
+  zoomScript.src='/assets/classroom-visual-zoom.js?v='+(document.querySelector('[data-classroom-code-zoom]')?'20261129-codezoom2':document.querySelector('[data-classroom-zoom-fit="screen"]')?'20261129-screenfit1':'20261114-shared-stage1');
   zoomScript.async=true;
   document.body.appendChild(zoomScript);
 }
