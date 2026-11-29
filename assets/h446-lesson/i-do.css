@@ -347,3 +347,42 @@ body:not(.answer-page) #i-do[data-ido-compact-history="true"] .ido-method
   font-size:clamp(19px,1.5vw,25px)!important;line-height:1.25!important;margin:0!important;
  }
 }
+
+/* H446 I Do legacy code parity. Do not override explicit model sizes,
+   existing step highlights, addressed LMC identifiers or specialist grids. */
+@media screen{
+  body:not(.answer-page) #i-do[data-h446-ido-code-rollout] pre[data-h446-ido-legacy-listing]{
+    box-sizing:border-box;min-width:0;max-width:100%;
+    background:#fff!important;color:#111!important;border:1px solid #cbd5df;
+    border-radius:8px;padding:8px 10px!important;
+    font:400 clamp(15px,1.35vw,22px)/1.3 Consolas,"Liberation Mono",monospace!important;
+    white-space:pre!important;overflow-x:auto!important;max-height:none!important;
+    text-align:left!important;align-self:start;
+  }
+  body:not(.answer-page) #i-do[data-h446-ido-code-rollout] pre[data-h446-ido-legacy-listing] > code{
+    display:block;font:inherit!important;color:inherit;background:none!important;padding:0!important;
+    white-space:normal!important;
+  }
+  #i-do[data-h446-ido-code-rollout] pre[data-h446-ido-legacy-listing] .h446-code-line{
+    display:block;min-width:100%;box-sizing:border-box;min-height:1.3em;
+    position:relative;padding-left:2em;white-space:pre!important;line-height:1.3;
+  }
+  #i-do[data-h446-ido-code-rollout] pre[data-h446-ido-legacy-listing] .h446-code-line::before{
+    content:attr(data-line);position:absolute;left:0;top:0;width:1.5em;
+    color:#757d85;font-size:.8em;text-align:right;user-select:none;
+  }
+  #i-do[data-h446-ido-code-rollout] pre[data-h446-ido-legacy-listing][data-addressed-code="true"] .h446-code-line::before{display:none}
+  #i-do[data-h446-ido-code-rollout] pre[data-h446-ido-legacy-listing] .h446-cs-keyword{color:#0200ff!important}
+  #i-do[data-h446-ido-code-rollout] pre[data-h446-ido-legacy-listing] .h446-cs-string{color:#991515!important}
+  #i-do[data-h446-ido-code-rollout] pre[data-h446-ido-legacy-listing] .h446-cs-comment{color:#007500!important}
+  body:not(.answer-page) #i-do[data-h446-ido-code-rollout][data-ido-compact-history="true"] .ido-method
+    .ido-step:not([hidden]):has(~ .ido-step:not([hidden])) pre[data-h446-ido-legacy-listing]{
+    font-size:clamp(12px,1vw,15px)!important;line-height:1.25!important;padding:5px 9px!important;
+  }
+}
+@media screen and (min-width:901px){
+  #i-do[data-h446-ido-code-rollout] .ido-example:not(.h446-code-model):has(pre[data-h446-ido-legacy-listing]),
+  #i-do[data-h446-ido-code-rollout] .ido-example:not(.h446-code-model) :is(.algorithm-grid,.h13-grid,.p23-grid,.n13-grid):has(pre[data-h446-ido-legacy-listing]){
+    align-items:start!important;align-content:start;
+  }
+}
