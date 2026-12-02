@@ -59,6 +59,13 @@ The opt-in J277 New Learning execution contract is already piloted in Lesson 129
 
 For I Do and We Do code construction from scratch, keep the question fixed on the LHS (with a concise context visual only when helpful). Construct the program progressively in the RHS editor; do not duplicate a starter listing on the LHS merely as decoration. Preserve meaningful starter code for debugging, tracing existing code or genuine completion tasks. Use the established 35:65 fixed-code layout where supported, language-appropriate syntax colouring, line numbers and the normal bottom reveal navigation. Guided practice should start with a clear prompt and reveal answers only after students attempt them. Show actual screen output using the consistent monitor design at the appropriate final reveal. Lesson 129 pilots the optional J277 showStarter:false and initialPrompt content fields; do not bulk remove existing starter code or alter H446 renderers without a separate approved scope.
 
+### 3d. Vocabulary sequencing (J277 and H446)
+
+- Objectives introduces the new technical terms students need in New Learning, including terms used in code explanations, diagrams, labels and execution frames. Give short, accurate definitions in a prerequisite-aware order using the existing shared Objectives vocabulary component and reveal behaviour.
+- New Learning explains and demonstrates the terms in context before students are expected to apply them. Do not assume unfamiliar terminology merely because it appears in a code listing or diagram; make the meaning explicit when first used. Keep prerequisite concepts ahead of dependent ones wherever practical.
+- I Do and We Do model and guide accurate application; You Do checks independent application. Key Vocabulary retrieves the same core terms introduced in Objectives, using the existing definition-first retrieval flow, rather than introducing new technical terms at the end.
+- Check the authored vocabulary and the actual rendered teaching sequence together. Keep the term list concise, use shared content sources where supported (J277 lesson.v feeds both phases), and preserve existing layouts, reveal navigation and approved phase contracts. This rule is not permission for a bulk retrofit.
+
 ### 4. Single source of truth for content
 
 For H446 Do Now, inspect these existing sources and the corresponding runtime loaders before editing a question:
