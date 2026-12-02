@@ -14,6 +14,7 @@
   var sharedPresentation=!!window.RHSYouDoLayout;
   // Explicit four-card comparison is limited to L096; normal adaptive grouping remains unchanged.
   var fourPreview=h446Preview&&lessonId==="096"&&new URLSearchParams(location.search).get("youdo-layout")==="4";
+  var fourQuestionReview=lessonId==="129"&&new URLSearchParams(location.search).get("youdo-review")==="4";
   var host=document.getElementById("you-do");
   var rolling=host&&host.querySelector(".youdo-rolling.rhs-y-rolling");
   if(!host || host.dataset.rhsYoudoTrial!=="true" || !rolling ||
@@ -300,7 +301,7 @@
     var records=parseCsv(results[1]);
     var bank=new Map(records.map(function(item){return [item.rhs_question_id,item];}));
     var ids=new Set();
-    return assignment.map(function(slot){
+    var mapped=assignment.map(function(slot){
       var src=bank.get(slot.rhs_question_id);
       if(!src || ids.has(slot.rhs_question_id))throw new Error("Missing or duplicate mapped question");
       ids.add(slot.rhs_question_id);
@@ -325,6 +326,21 @@
         visualPending:slot.visual_decision==="requires_source_figure_review"
       };
     });
+    if(!fourQuestionReview)return mapped;
+    var review=row.four_question_review;
+    if(!review||review.status!=="teacher_review_pending"||review.questions.length!==2||
+      JSON.stringify(review.retain_bank_ids)!==JSON.stringify(mapped.map(function(q){return q.id;})))
+      throw new Error("Four-question review mapping unavailable");
+    var archiveResponse=await fetch("/"+review.archive_source,{cache:"no-store"});
+    if(!archiveResponse.ok)throw new Error("Archived question source unavailable");
+    var archive=await archiveResponse.json();
+    var extra=review.questions.map(function(q){
+      if(!archive.original_exam_questions[q.original_source_index]||q.marks!==2||!q.question||!q.answer||!q.rule)
+        throw new Error("Unverified original question reference");
+      return {id:"RHS-review-129-"+q.original_source_index,marks:q.marks,reference:q.reference,
+        question:q.question,answer:q.answer,rule:q.rule,figure:"",answerFigure:"",visualPending:false};
+    });
+    return extra.concat(mapped);
   }
   function replaceArchivedYouDo(questions){
     // Preserve the original Code First stages verbatim and fail closed if the
@@ -338,7 +354,7 @@
     var codeScreens=oldScreens.slice(0,2);
     // Before the You Do phase is visible, use a safe initial arrangement.
     // The actual screen is measured before students leave Code First.
-    var groups=fourPreview&&questions.length===4&&!matchMedia("(max-width:900px)").matches?[questions]:questionGroups(questions);
+    var groups=(fourPreview||fourQuestionReview)&&questions.length===4&&!matchMedia("(max-width:900px)").matches?[questions]:questionGroups(questions);
     host.dataset.rhsBankPreview="true";
     if(h446Preview)host.dataset.rhsH446Preview="true";
     if(sharedPresentation)host.dataset.rhsBankShared="true";
