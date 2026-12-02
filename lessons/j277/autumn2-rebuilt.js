@@ -1981,7 +1981,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
     const m=lesson.codeModelling.ido;
     const starter=idoStarterPresentation(m);
     const {fixed,codeSize,steps,starterMarkup}=renderJ277CodeModel(m,starter,'ido');
-    return '<section id="i-do" class="page phase-ido j277-code-model-phase'+(fixed?' j277-ido-fixed-code':'')+(fixed?' j277-ido-code-size-'+codeSize:'')+'" data-phase-time="Teacher models"><div class="ido-focus-deck"><article class="ido-example"><div class="ido-reference"><span class="phase-tag">I DO · BUILD THE ERL PROGRAM</span><h2>'+escape(m.question)+'</h2><p class="j277-code-scaffold-label">'+escape(starter.label)+'</p>'+starterMarkup+(starter.note?'<p class="j277-code-scaffold-note">'+escape(starter.note)+'</p>':"")+'</div><div class="ido-method"><span class="phase-tag">TEACHER MODEL · ONE STEP AT A TIME</span>'+steps+'</div></article></div></section>';
+    return '<section id="i-do" class="page phase-ido j277-code-model-phase'+(fixed?' j277-ido-fixed-code':'')+(fixed?' j277-ido-code-size-'+codeSize:'')+'" data-phase-time="Teacher models"><div class="ido-focus-deck"><article class="ido-example"><div class="ido-reference"><span class="phase-tag">I DO · BUILD THE ERL PROGRAM</span><h2>'+escape(m.question)+'</h2>'+(m.showStarter===false?"":'<p class="j277-code-scaffold-label">'+escape(starter.label)+'</p>'+starterMarkup+(starter.note?'<p class="j277-code-scaffold-note">'+escape(starter.note)+'</p>':""))+'</div><div class="ido-method"><span class="phase-tag">TEACHER MODEL · ONE STEP AT A TIME</span>'+steps+'</div></article></div></section>';
   }
   const isCpu=["cpu-performance","embedded-systems","diagram-spec"].includes(lesson.vis);
   const headings=lesson.m.headings||["Read the comparison","Explain cache size","Explain number of cores","Check all four marks"];
@@ -2001,7 +2001,8 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
   if(lesson.codeModelling?.wedo?.length&&lesson.codeModelling.wedo.every(item=>item.fixedCode===true)){
     const cases=arr(lesson.codeModelling.wedo,(item,i)=>{
       const {codeSize,steps,starterMarkup}=renderJ277CodeModel(item,{label:"STARTER CODE"},'wedo');
-      return '<article class="wedo-example j277-wedo-fixed-example j277-ido-code-size-'+codeSize+'"'+(i?' hidden':'')+'><div class="wedo-reference"><span class="phase-tag">WE DO '+(i+1)+' OF '+lesson.codeModelling.wedo.length+' · MINI-WHITEBOARDS</span><h2>'+escape(item.question)+'</h2>'+(item.contextSvg?'<figure class="a1-scene">'+item.contextSvg+'</figure>':"")+'<p class="j277-code-scaffold-label">STARTER CODE · TRY BEFORE REVEAL</p>'+starterMarkup+'<p class="j277-code-scaffold-note">First, choose the parameter for the function. Try each part on your mini-whiteboard before revealing it.</p></div><div class="wedo-practice"><span class="phase-tag">GUIDED MODEL · ONE STEP AT A TIME</span>'+steps+'</div></article>';
+      const initial=item.initialPrompt?'<div class="j277-guided-intro"><div class="j277-model-heading"><h2>'+escape(item.initialPrompt.title)+'</h2></div><div class="j277-model-explanation"><p>'+escape(item.initialPrompt.explanation)+'</p></div><pre class="j277-model-code j277-model-result" aria-label="Empty code editor"><code>'+Array.from({length:Math.max(...item.steps.map(s=>String(s.code).split("\n").length))},(_,n)=>'<span class="j277-model-line" data-line="'+(n+1)+'">&#160;</span>').join("\n")+'</code></pre></div>':"";
+      return '<article class="wedo-example j277-wedo-fixed-example j277-ido-code-size-'+codeSize+'"'+(i?' hidden':'')+'><div class="wedo-reference"><span class="phase-tag">WE DO '+(i+1)+' OF '+lesson.codeModelling.wedo.length+' · MINI-WHITEBOARDS</span><h2>'+escape(item.question)+'</h2>'+(item.contextSvg?'<figure class="a1-scene">'+item.contextSvg+'</figure>':"")+(item.showStarter===false?"":'<p class="j277-code-scaffold-label">STARTER CODE · TRY BEFORE REVEAL</p>'+starterMarkup+'<p class="j277-code-scaffold-note">First, choose the parameter for the function. Try each part on your mini-whiteboard before revealing it.</p>')+'</div><div class="wedo-practice"><span class="phase-tag">GUIDED MODEL · ONE STEP AT A TIME</span>'+initial+steps+'</div></article>';
     });
     return '<section id="we-do" class="page phase-wedo j277-code-model-phase j277-wedo-fixed-code" data-phase-time="Guided coding" data-guided-steps="true"><div class="wedo-focus-deck">'+cases+'</div></section>';
   }
@@ -2493,6 +2494,9 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
    background:#e5eee9;color:#184a3c;font-size:.82em;font-weight:700;
    font-variant-numeric:tabular-nums;
  }
+ /* Optional guided opening prompt uses the existing reveal state; no separate navigation. */
+ #we-do.j277-wedo-fixed-code .wedo-practice:has(.wedo-step:not([hidden])) > .j277-guided-intro{display:none}
+ #we-do.j277-wedo-fixed-code .j277-guided-intro{display:grid;align-content:start;gap:5px;margin-top:8px}
  /* Fixed-position I Do editor geometry. */
  #i-do.j277-ido-fixed-code .ido-method .ido-step:not([hidden]),
  #we-do.j277-wedo-fixed-code .j277-wedo-fixed-example .wedo-practice .wedo-step:not([hidden]){

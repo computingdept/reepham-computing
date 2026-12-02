@@ -55,6 +55,10 @@ Update local variables, returned values, caller assignments and screen output at
 
 The opt-in J277 New Learning execution contract is already piloted in Lesson 129 (authored nlCodeVisual.execution frames and named data-nl-exec-value fields; shared assets/h446-lesson/new-learning.js controller). Reuse it where supported; H446 uses C# and must respect its actual entry point and shared renderer. This is a rule for appropriate execution demonstrations, not permission for an automatic bulk retrofit or shared architecture changes.
 
+### 3c. Code construction reference panels (J277 and H446)
+
+For I Do and We Do code construction from scratch, keep the question fixed on the LHS (with a concise context visual only when helpful). Construct the program progressively in the RHS editor; do not duplicate a starter listing on the LHS merely as decoration. Preserve meaningful starter code for debugging, tracing existing code or genuine completion tasks. Use the established 35:65 fixed-code layout where supported, language-appropriate syntax colouring, line numbers and the normal bottom reveal navigation. Guided practice should start with a clear prompt and reveal answers only after students attempt them. Show actual screen output using the consistent monitor design at the appropriate final reveal. Lesson 129 pilots the optional J277 showStarter:false and initialPrompt content fields; do not bulk remove existing starter code or alter H446 renderers without a separate approved scope.
+
 ### 4. Single source of truth for content
 
 For H446 Do Now, inspect these existing sources and the corresponding runtime loaders before editing a question:
