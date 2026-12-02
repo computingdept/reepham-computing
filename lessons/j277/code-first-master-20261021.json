@@ -424,16 +424,37 @@
       "lesson": "129",
       "title": "Programming: Subprograms and Parameters",
       "spec": "2.2.3",
-      "step": "Array returned by function",
-      "paper1": "1.2.4 image data",
-      "action": "Replace",
-      "task": "Complete the statement that returns the new two-item array.",
-      "starter": "function pickEnds(values)\n    array pair[2]\n    pair[0] = values[0]\n    pair[1] = values[2]\n    ...\nendfunction\narray sizes = [2,4,8]\nresult = pickEnds(sizes)\nprint(result[1])",
-      "model": "function pickEnds(values)\n    array pair[2]\n    pair[0] = values[0]\n    pair[1] = values[2]\n    return pair\nendfunction\narray sizes = [2,4,8]\nresult = pickEnds(sizes)\nprint(result[1])",
-      "expected": "8",
+      "step": "Single-parameter function: predict then complete",
+      "action": "Refine (paired Code First pilot)",
+      "task": "A rectangle is 4 m wide. What will the program display?",
+      "starter": "function area(length)\n    return length * 4\nendfunction\nresult = area(6)\nprint(result)",
+      "model": "function area(length)\n    return length * 4\nendfunction\nresult = area(6)\nprint(result)",
+      "expected": "24",
       "minutes": 4,
       "language": "OCR ERL",
-      "focus_stage": "write"
+      "focus_stage": "predict",
+      "paired_tasks": [
+        {
+          "label": "PREDICT · MINI-WHITEBOARD",
+          "task": "A rectangle is 4 m wide. What will the program display?",
+          "starter": "function area(length)\n    return length * 4\nendfunction\nresult = area(6)\nprint(result)",
+          "model": "function area(length)\n    return length * 4\nendfunction\nresult = area(6)\nprint(result)",
+          "expected": "24"
+        },
+        {
+          "label": "COMPLETE · MINI-WHITEBOARD",
+          "task": "Each parcel weighs 3 kg. Complete the missing return instruction.",
+          "starter": "function totalWeight(n)\n    ...\nendfunction\nresult = totalWeight(5)\nprint(result)",
+          "model": "function totalWeight(n)\n    return n * 3\nendfunction\nresult = totalWeight(5)\nprint(result)",
+          "expected": "15"
+        }
+      ],
+      "previous_array_task": {
+        "task": "Complete the statement that returns the new two-item array.",
+        "starter": "function pickEnds(values)\n    array pair[2]\n    pair[0] = values[0]\n    pair[1] = values[2]\n    ...\nendfunction\narray sizes = [2,4,8]\nresult = pickEnds(sizes)\nprint(result[1])",
+        "model": "function pickEnds(values)\n    array pair[2]\n    pair[0] = values[0]\n    pair[1] = values[2]\n    return pair\nendfunction\narray sizes = [2,4,8]\nresult = pickEnds(sizes)\nprint(result[1])",
+        "expected": "8"
+      }
     },
     "130": {
       "lesson": "130",

@@ -66,6 +66,10 @@ For I Do and We Do code construction from scratch, keep the question fixed on th
 - I Do and We Do model and guide accurate application; You Do checks independent application. Key Vocabulary retrieves the same core terms introduced in Objectives, using the existing definition-first retrieval flow, rather than introducing new technical terms at the end.
 - Check the authored vocabulary and the actual rendered teaching sequence together. Keep the term list concise, use shared content sources where supported (J277 lesson.v feeds both phases), and preserve existing layouts, reveal navigation and approved phase contracts. This rule is not permission for a bulk retrofit.
 
+### 3e. Code First difficulty and paired mini-whiteboard tasks (J277)
+
+Code First is an achievable bridge from We Do to independent exam practice, not an unmodelled synoptic challenge. Use the taught method with a distinct scenario and a small, purposeful progression (e.g. predict, then complete). Avoid adding untaught data structures, parameter patterns or unrelated complexity. The Lesson 129 opt-in paired_tasks pilot shows two short tasks side by side when readable on a projector, then repeats both original prompts/code with the respective answers below on the next screen. Narrow screens stack the pair. Preserve single-task presentation by default, exam bank mappings, assessment routes and the other seven phases. No bulk rollout without classroom review.
+
 ### 4. Single source of truth for content
 
 For H446 Do Now, inspect these existing sources and the corresponding runtime loaders before editing a question:

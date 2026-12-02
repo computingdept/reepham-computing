@@ -215,6 +215,16 @@
       '<div class="rhs-y-expected">'+shortLabel("EXPECTED RESULT")+
       '<strong>'+escapeHtml(parsed[2].trim())+'</strong></div>';
   }
+  // Optional pair of short J277 tasks. Keep the two existing Code First stages.
+  function pairedCodeFirst(tasks,check){
+    return '<div class="rhs-y-code-pair">'+tasks.map(function(t,i){
+      var prompt='<div class="rhs-y-question">'+shortLabel('TASK '+(i+1)+' · '+escapeHtml(t.label))+
+        '<p>'+escapeHtml(t.task)+'</p></div>';
+      return '<section class="rhs-y-pair-task">'+prompt+codeLines(t.starter)+
+        (check?'<div class="rhs-y-model">'+shortLabel("MODEL ANSWER")+
+          codeModelAnswer("MODEL OCR ERL\n"+t.model+"\n\nEXPECTED RESULT\n"+t.expected,t.starter)+'</div>':'')+'</section>';
+    }).join("")+'</div>';
+  }
   function installJ277(data){
     // One shared renderer for any ordinary J277 lesson with four available
     // existing preview questions. No approved-question status is implied.
@@ -240,6 +250,11 @@
     }))return false;
     var stages=[];
     var code=data.code;
+    var pair=code.pairedTasks;
+    if(Array.isArray(pair)&&pair.length===2&&pair.every(function(t){return t&&t.label&&t.task&&t.starter&&t.model&&t.expected!=null;})){
+      stages.push(makeStage(header("CODE FIRST",1,2,"")+pairedCodeFirst(pair,false),"rhs-y-code-first"));
+      stages.push(makeStage(header("CODE FIRST",2,2,"CHECK & IMPROVE")+pairedCodeFirst(pair,true),"rhs-y-code-check"));
+    }else{
     var prompt='<div class="rhs-y-question">'+shortLabel("PREDICT · MINI-WHITEBOARD")+
       '<p>'+escapeHtml(code.q)+'</p>'+
       (code.p&&code.p.length?'<small>'+code.p.map(escapeHtml).join(" · ")+'</small>':"")+'</div>';
@@ -249,6 +264,7 @@
       codeLines(code.code)+'<div class="rhs-y-model">'+shortLabel("MODEL ANSWER")+
       codeModelAnswer(code.a,code.code)+'</div>',
       "rhs-y-code-check"));
+    }
     // The independent challenge is a 2×2 classroom-paper question grid;
     // sources stay in the lesson data but do not crowd the projected prompts.
     // The question wording and the mark allocation remain unmodified.

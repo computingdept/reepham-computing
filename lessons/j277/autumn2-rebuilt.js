@@ -2663,9 +2663,9 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
       v && !(String(number)==="021" && i===2 && v.title==="Two different network extents")?diagram(v):"")
   }:null;
   const rhsSharedYouDoHead=rhsSharedYouDoEnabled?
-    '<link rel="stylesheet" href="../../../assets/rhs-youdo/youdo-presentation-20261122-compact.css?v=3760e602b5bb">':"";
+    '<link rel="stylesheet" href="../../../assets/rhs-youdo/youdo-presentation-20261122-compact.css?v='+(lesson.k?.pairedTasks?'20261202-code-pair1':'3760e602b5bb')+'">':"";
   const rhsSharedYouDoSetup=rhsSharedYouDoEnabled?
-    '<script src="../../../assets/h446-y13/h446-you-do.js?v=3760e602b5bb"></script><script src="../../../assets/rhs-youdo/youdo-presentation-20261122-compact.js?v=3760e602b5bb"></script><script>window.RHSYouDoTrial.installJ277('+JSON.stringify(rhsSharedYouDoData).replace(/</g,"\\u003c")+');</script>':"";
+    '<script src="../../../assets/h446-y13/h446-you-do.js?v=3760e602b5bb"></script><script src="../../../assets/rhs-youdo/youdo-presentation-20261122-compact.js?v='+(lesson.k?.pairedTasks?'20261202-code-pair1':'3760e602b5bb')+'"></script><script>window.RHSYouDoTrial.installJ277('+JSON.stringify(rhsSharedYouDoData).replace(/</g,"\\u003c")+');</script>':"";
   // J277-only default presentation: one independent question per screen,
   // with every authored marking scheme revealed only after all questions.
   // Assessment, timed-practice and existing opt-in pilots keep their own flow.
@@ -3376,12 +3376,13 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
  // Any lesson not in the bank is a reserved exception and retains its current content.
  async function applyCodeFirstMaster(lesson,number){
    try{
-     const response=await fetch("../code-first-master-20261021.json?v=20261105-code-first2");
+     const response=await fetch("../code-first-master-20261021.json?v=20261202-code-pair1");
      if(!response.ok)throw Error("Code First bank unavailable");
      const entry=(await response.json()).lessons[String(number)];
      if(!entry)return;
      const paper=String(lesson.s||"").startsWith("2.")?String(entry.paper1||"").match(/^(1\.\d+(?:\.\d+)?)(?:\s+(.+))?$/):null;
      lesson.k={...lesson.k,q:entry.task,code:entry.starter,p:[],a:"MODEL "+entry.language+"\n"+entry.model+"\n\nEXPECTED RESULT\n"+entry.expected};
+     if(Array.isArray(entry.paired_tasks)&&entry.paired_tasks.length===2)lesson.k.pairedTasks=entry.paired_tasks;
      if(paper){lesson.k.paper1Ref=paper[1];lesson.k.paper1Topic=paper[2]||"";}
      else{delete lesson.k.paper1Ref;delete lesson.k.paper1Topic;}
    }catch(error){console.error("J277 Code First: bank could not load; original task retained.",error);}

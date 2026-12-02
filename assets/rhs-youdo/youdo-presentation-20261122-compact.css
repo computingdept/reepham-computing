@@ -261,3 +261,18 @@
  #you-do[data-rhs-j277-adaptive="true"] .rhs-y-challenge[data-count]{grid-template-columns:1fr;grid-template-rows:none}
  #you-do[data-rhs-j277-adaptive="true"] .rhs-j277-answer-layout{grid-template-columns:1fr}
 }
+
+/* Opt-in J277 Code First pair. No effect on single-task or H446 stages. */
+#you-do[data-rhs-youdo-trial="true"] .rhs-y-code-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.7vw,24px);align-items:start;margin-top:12px}
+#you-do[data-rhs-youdo-trial="true"] .rhs-y-pair-task{min-width:0}
+#you-do[data-rhs-youdo-trial="true"] .rhs-y-code-pair .rhs-y-question{min-height:5em;box-sizing:border-box}
+#you-do[data-rhs-youdo-trial="true"] .rhs-y-code-pair .rhs-y-question p{font-size:clamp(20px,1.65vw,28px);line-height:1.25}
+#you-do[data-rhs-youdo-trial="true"] .rhs-y-code-pair .rhs-y-code{font-size:clamp(19px,1.6vw,26px)!important;line-height:1.45!important}
+#you-do[data-rhs-youdo-trial="true"] .rhs-y-code-pair .rhs-y-line{grid-template-columns:2em max-content;padding-right:8px}
+#you-do[data-rhs-youdo-trial="true"] .rhs-y-code-pair .rhs-y-line-num{padding-right:7px}
+#you-do[data-rhs-youdo-trial="true"] .rhs-y-code-pair .rhs-y-line-text{padding-left:10px}
+#you-do[data-rhs-youdo-trial="true"] .rhs-y-code-pair .rhs-y-editor-head small{display:none}
+#you-do[data-rhs-youdo-trial="true"] .rhs-y-code-check .rhs-y-code-pair .rhs-y-question{min-height:4.5em}
+#you-do[data-rhs-youdo-trial="true"] .rhs-y-code-check .rhs-y-code-pair .rhs-y-model{padding-top:10px}
+#you-do[data-rhs-youdo-trial="true"] .rhs-y-code-check .rhs-y-code-pair .rhs-y-expected strong{font-size:clamp(25px,2.4vw,36px)}
+@media(max-width:850px){#you-do[data-rhs-youdo-trial="true"] .rhs-y-code-pair{grid-template-columns:minmax(0,1fr)}#you-do[data-rhs-youdo-trial="true"] .rhs-y-code-pair .rhs-y-question{min-height:0}}
