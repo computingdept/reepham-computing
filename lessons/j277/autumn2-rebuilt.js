@@ -1961,19 +1961,21 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
     // Invisible sizing copies reserve the largest explanation at the current width.
     const fixedCopy=fixed?m.steps.map(item=>'<span class="j277-model-measure" aria-hidden="true">'+escape(item.explanation)+'</span>').join(""):"";
     const fixedTitles=fixed?m.steps.map(item=>'<span class="j277-model-measure" aria-hidden="true">'+escape(item.title)+'</span>').join(""):"";
+    // Optional authored screen output belongs to its own existing model reveal.
+    const outputVisual=item=>item.outputSvg?'<figure class="a1-scene">'+item.outputSvg+'</figure>':"";
     const steps=arr(m.steps,(item,i)=>{
       if(fixed){
         const lines=String(item.code).split("\n");
         const highlights=new Set(item.highlightLines??changedLines(i?m.steps[i-1].code:"",item.code));
         const panel=numberedCode(item.code,fixedRows,highlights,true);
-        return '<div class="ido-step" hidden><span class="ido-step-label">STEP '+(i+1)+' OF '+m.steps.length+'</span><div class="j277-model-heading"><h2>'+escape(item.title)+'</h2>'+fixedTitles+'</div><div class="j277-model-explanation"><p>'+escape(item.explanation)+'</p>'+fixedCopy+'</div><pre class="j277-model-code j277-model-result"><code>'+panel+'</code></pre></div>';
+        return '<div class="ido-step" hidden><span class="ido-step-label">STEP '+(i+1)+' OF '+m.steps.length+'</span><div class="j277-model-heading"><h2>'+escape(item.title)+'</h2>'+fixedTitles+'</div><div class="j277-model-explanation"><p>'+escape(item.explanation)+'</p>'+fixedCopy+'</div><pre class="j277-model-code j277-model-result"><code>'+panel+'</code></pre>'+outputVisual(item)+'</div>';
       }
       const shown=item.displayCode??item.code;
       const isFocus=item.displayCode!==undefined&&item.displayCode!==item.code;
       const lines=String(shown).split("\n");
       const longest=Math.max(...lines.map(l=>l.replace(/\t/g,"    ").length),0);
       const compact=lines.length>10||longest>44;
-      return '<div class="ido-step" hidden><span class="ido-step-label">STEP '+(i+1)+' OF '+m.steps.length+'</span><h2>'+escape(item.title)+'</h2><p>'+escape(item.explanation)+'</p>'+(isFocus?'<div class="j277-model-focus-label">FOCUS · CODE SECTION</div>':'')+'<pre class="j277-model-code j277-model-result'+(compact?' j277-model-compact':'')+'"><code>'+erlModelCode(shown)+'</code></pre></div>';
+      return '<div class="ido-step" hidden><span class="ido-step-label">STEP '+(i+1)+' OF '+m.steps.length+'</span><h2>'+escape(item.title)+'</h2><p>'+escape(item.explanation)+'</p>'+(isFocus?'<div class="j277-model-focus-label">FOCUS · CODE SECTION</div>':'')+'<pre class="j277-model-code j277-model-result'+(compact?' j277-model-compact':'')+'"><code>'+erlModelCode(shown)+'</code></pre>'+outputVisual(item)+'</div>';
     });
     return '<section id="i-do" class="page phase-ido j277-code-model-phase'+(fixed?' j277-ido-fixed-code':'')+(fixed?' j277-ido-code-size-'+codeSize:'')+'" data-phase-time="Teacher models"><div class="ido-focus-deck"><article class="ido-example"><div class="ido-reference"><span class="phase-tag">I DO · BUILD THE ERL PROGRAM</span><h2>'+escape(m.question)+'</h2><p class="j277-code-scaffold-label">'+escape(starter.label)+'</p>'+(prosePlan?planMarkup:'<pre class="j277-model-code j277-model-starter"><code>'+(fixed?numberedCode(m.scaffold,String(m.scaffold).split("\n").length):escape(m.scaffold))+'</code></pre>')+(starter.note?'<p class="j277-code-scaffold-note">'+escape(starter.note)+'</p>':"")+'</div><div class="ido-method"><span class="phase-tag">TEACHER MODEL · ONE STEP AT A TIME</span>'+steps+'</div></article></div></section>';
   }
