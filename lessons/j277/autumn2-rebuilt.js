@@ -2395,7 +2395,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
    background:#f3f8f5;color:#1b392f;border:1px solid #b6d2c4;
  }
 
- /* J277 I Do code models only: compact classroom reading and ERL-style token colours. */
+ /* Shared J277 I Do / opt-in We Do code models: compact reading and ERL token colours. */
  #i-do.j277-code-model-phase .ido-method .ido-step > p,
  #we-do.j277-wedo-fixed-code .j277-wedo-fixed-example .wedo-practice .wedo-step > p{
    font-size:clamp(16px,1.1vw,21px)!important;line-height:1.3;font-weight:500;
@@ -2419,11 +2419,16 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
  #we-do.j277-wedo-fixed-code .j277-wedo-fixed-example .wedo-practice pre.j277-model-result code{
    font:inherit;white-space:inherit;overflow-wrap:normal;color:inherit;
  }
- #i-do.j277-code-model-phase .ido-method .erl-keyword{color:#70d9ee;font-weight:650}
- #i-do.j277-code-model-phase .ido-method .erl-builtin{color:#d5acff}
- #i-do.j277-code-model-phase .ido-method .erl-string{color:#a8d875}
- #i-do.j277-code-model-phase .ido-method .erl-literal{color:#ffc336}
- #i-do.j277-code-model-phase .ido-method .erl-comment{color:#f18ac4;font-style:normal}
+ #i-do.j277-code-model-phase .ido-method .erl-keyword,
+ #we-do.j277-wedo-fixed-code .j277-wedo-fixed-example .wedo-practice .erl-keyword{color:#70d9ee;font-weight:650}
+ #i-do.j277-code-model-phase .ido-method .erl-builtin,
+ #we-do.j277-wedo-fixed-code .j277-wedo-fixed-example .wedo-practice .erl-builtin{color:#d5acff}
+ #i-do.j277-code-model-phase .ido-method .erl-string,
+ #we-do.j277-wedo-fixed-code .j277-wedo-fixed-example .wedo-practice .erl-string{color:#a8d875}
+ #i-do.j277-code-model-phase .ido-method .erl-literal,
+ #we-do.j277-wedo-fixed-code .j277-wedo-fixed-example .wedo-practice .erl-literal{color:#ffc336}
+ #i-do.j277-code-model-phase .ido-method .erl-comment,
+ #we-do.j277-wedo-fixed-code .j277-wedo-fixed-example .wedo-practice .erl-comment{color:#f18ac4;font-style:normal}
  #i-do.j277-code-model-phase .ido-method .j277-model-focus-label,
  #we-do.j277-wedo-fixed-code .j277-wedo-fixed-example .wedo-practice .j277-model-focus-label{
    font-size:12px;font-weight:700;letter-spacing:.04em;color:#52675d;margin:4px 0;
@@ -2463,8 +2468,10 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
    color:#98a4b7;font-size:.78em;font-weight:500;
    font-variant-numeric:tabular-nums;user-select:none;
  }
- #i-do.j277-ido-fixed-code .ido-reference .j277-model-line::before{color:#6d8279}
- #i-do.j277-ido-fixed-code .j277-model-line-active::before{color:#e5bd70}
+ #i-do.j277-ido-fixed-code .ido-reference .j277-model-line::before,
+ #we-do.j277-wedo-fixed-code .j277-wedo-fixed-example .wedo-reference .j277-model-line::before{color:#6d8279}
+ #i-do.j277-ido-fixed-code .j277-model-line-active::before,
+ #we-do.j277-wedo-fixed-code .j277-wedo-fixed-example .j277-model-line-active::before{color:#e5bd70}
  /* Plain-language plans use normal text instead of a second code editor. */
  #i-do.j277-code-model-phase .ido-reference ol.j277-ido-plan,
  #we-do.j277-wedo-fixed-code .j277-wedo-fixed-example .wedo-reference ol.j277-ido-plan{
