@@ -47,6 +47,14 @@ Applies to every normal taught lesson in Years 10–13, including programming an
 - Existing lessons: audit separately across J277 Years 10/11 and H446 Years 12/13. Record lesson ID, topic, I Do scenario, We Do scenario, status (pass / superficial variation / duplicate / mismatch / specialist or not applicable / needs review), evidence and proposed correction. Check semantics manually; a text similarity check is only a screening aid. Preserve approved examples and specialist routes unless a correction is explicitly in scope.
 - Scope for this audit is content quality only: no CSS/JS, shared renderer, SVG styling or other phase changes. Log findings and any separately authorised corrections in GitHub; do not claim an unreviewed lesson passes.
 
+### 3b. Programming execution demonstrations (J277 and H446)
+
+When explicitly demonstrating execution, start at the main program or actual entry point, not at the first displayed subprogram declaration. Keep the complete source stationary and highlight one executed line at a time in genuine control-flow order, including calls, parameter binding, returns to the caller, and repeated loop lines. A function's return may bypass its closing declaration; do not highlight it as a separate executed statement simply because it is the next source line.
+
+Update local variables, returned values, caller assignments and screen output at the appropriate execution step. Do not expose final values before they are produced. Preserve syntax colouring, line numbers and the established left/right layout. Use the existing bottom Next/Back controls to navigate the execution frames before changing teaching slides; no separate lesson-local controls.
+
+The opt-in J277 New Learning execution contract is already piloted in Lesson 129 (authored nlCodeVisual.execution frames and named data-nl-exec-value fields; shared assets/h446-lesson/new-learning.js controller). Reuse it where supported; H446 uses C# and must respect its actual entry point and shared renderer. This is a rule for appropriate execution demonstrations, not permission for an automatic bulk retrofit or shared architecture changes.
+
 ### 4. Single source of truth for content
 
 For H446 Do Now, inspect these existing sources and the corresponding runtime loaders before editing a question:
