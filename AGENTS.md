@@ -35,6 +35,18 @@ These standing instructions apply to H446, J277 and other numbered Learning Hub 
 
 For H446, inspect `assets/h446-lesson/lesson.js`, `lesson-base.css` and `lesson-classroom.css` in that directory, plus the relevant phase assets. Current shared You Do assets include `assets/h446-y13/h446-you-do.css` and `assets/h446-y13/h446-you-do.js`; the current We Do skill stylesheet is `assets/j277/we-do-skills.css`. The actual loaded implementation is authoritative: these names describe the existing repository, not a request to reorganise files. Older README examples describing manual 3/2/1 grouping must not be used to override the current approved adaptive You Do implementation.
 
+### 3a. Mandatory I Do → We Do scenario progression (J277 and H446)
+
+Applies to every normal taught lesson in Years 10–13, including programming and theory. The purpose is transfer of learning, not copying the worked example.
+
+- I Do: teacher models a complete worked example (scenario A).
+- We Do: teacher and students apply the same knowledge and method to a meaningfully different scenario (scenario B), with guided steps and progressively reduced scaffolding. Do not reuse the I Do question, context, data, code and answer as the guided task; changing only a name or number is normally insufficient. For abstract skills without a natural real-world context, use a materially different problem instance or input structure that requires independent application.
+- You Do: independent application to a distinct task or scenario C. Preserve approved Code First, exam-bank mappings and specialist assessment contracts; flag conflicts rather than rewriting approved independent practice without separate authorisation.
+- Keep the same learning objective and method; do not introduce untaught knowledge or unnecessary difficulty. Ensure each scenario's prompt, code, diagram, data, reveal and expected answer agree. Retain the established OCR ERL/code formatting and shared phase presentation.
+- Mandatory preflight and review: compare the actual rendered I Do and We Do scenarios (including runtime overrides, staged visuals and answer reveals). Flag exact duplication, superficial variation, inconsistent diagrams/data, premature answer exposure or inappropriate progression.
+- Existing lessons: audit separately across J277 Years 10/11 and H446 Years 12/13. Record lesson ID, topic, I Do scenario, We Do scenario, status (pass / superficial variation / duplicate / mismatch / specialist or not applicable / needs review), evidence and proposed correction. Check semantics manually; a text similarity check is only a screening aid. Preserve approved examples and specialist routes unless a correction is explicitly in scope.
+- Scope for this audit is content quality only: no CSS/JS, shared renderer, SVG styling or other phase changes. Log findings and any separately authorised corrections in GitHub; do not claim an unreviewed lesson passes.
+
 ### 4. Single source of truth for content
 
 For H446 Do Now, inspect these existing sources and the corresponding runtime loaders before editing a question:
