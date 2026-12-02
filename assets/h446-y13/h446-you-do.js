@@ -71,7 +71,9 @@
     }
     const tail=source.slice(previous).trim();
     if(tail&&!/^[.!?;]$/.test(tail))return null;
-    if(!points.length||points.reduce((sum,p)=>sum+p.marks,0)!==total)return null;
+    if(points.length<2||points.reduce((sum,p)=>sum+p.marks,0)!==total)return null;
+    // Compact ordered lists (e.g. traversal nodes, binary digits) are not prose.
+    if(points.every(p=>/^[\w-]+$/.test(p.text)))return null;
     return points;
   }
   function creditedMarkup(value,total){
@@ -133,15 +135,27 @@
     markQuestion(heading);
   });
 
-  // Format existing credited model-answer prose without changing the stored
-  // question or marking scheme. Leave rich markup and specialist lists intact.
+  // Format explicitly credited, plain-text model answers only. The mark
+  // total may live in the answer heading or the question heading/phase tag.
+  // Keep authored rich markup, code, tables, compact lists and unverified
+  // allocations intact. This is presentation only.
   root.querySelectorAll('.youdo-solution').forEach(solution=>{
+    const question=solution.closest('.youdo-question');
+    if(!question||question.closest('.j277-code-first,.j277-assessment-panel'))return;
     const header=solution.querySelector(':scope > strong:first-child');
-    const match=header?.textContent.match(/\b(\d+)\s*marks?\b/i);
-    if(!match)return;
-    const paragraphs=solution.querySelectorAll(':scope > p.rhs-y13-answer, :scope > p.y13-rhs-answer');
-    if(paragraphs.length!==1||paragraphs[0].children.length)return;
-    const markup=creditedMarkup(paragraphs[0].textContent,Number(match[1]));
+    const prompt=question.querySelector('.youdo-question-prompt');
+    const heading=prompt?.querySelector('.rhs-y13-task,.y13-rhs-task,h2,h3');
+    const tag=prompt?.querySelector('.phase-tag');
+    const answerTotal=header?.textContent.match(/\b(\d+)\s*marks?\b/i);
+    const headingTotal=heading?.textContent.trim().match(/\[(\d+)(?:\s+marks?)?\]\s*[.!?]?$/i);
+    const tagTotal=tag?.textContent.match(/\b(\d+)\s*marks?\b/i);
+    const totals=[answerTotal,headingTotal,tagTotal].filter(Boolean).map(m=>Number(m[1]));
+    if(!totals.length||totals.some(n=>n!==totals[0]))return;
+    const paragraphs=solution.querySelectorAll(':scope > p');
+    if(paragraphs.length!==1||paragraphs[0].children.length||
+       paragraphs[0].matches('.arithmetic,.solution-code,.answer-working')||
+       solution.querySelector('pre,code,table,svg,img,figure,ul,ol'))return;
+    const markup=creditedMarkup(paragraphs[0].textContent,totals[0]);
     if(!markup)return;
     paragraphs[0].insertAdjacentHTML('beforebegin',markup);
     paragraphs[0].remove();
