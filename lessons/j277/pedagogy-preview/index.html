@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en-GB">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>J277 Pedagogy preview · Batch 01</title></head>
+<body>
+<p id="status">Loading unapproved pedagogical preview…</p>
+<noscript>JavaScript is required to preview the classroom lessons.</noscript>
+<script>
+(function(){
+"use strict";
+const patches={
+  "100": {
+    "m": {
+      "q": "Convert unsigned binary 11001010 into denary. Then use the place values to convert the result back to eight-bit binary. What is the largest unsigned eight-bit value?",
+      "headings": [
+        "Read the place values",
+        "Binary → denary",
+        "Denary → binary",
+        "Check the range"
+      ],
+      "st": [
+        "From left to right: 128, 64, 32, 16, 8, 4, 2, 1. A 1 includes its place value; a 0 excludes it.",
+        "11001010 = 128 + 64 + 8 + 2 = 202. Only add the columns containing 1.",
+        "Start with 202. Subtract 128 → 74; subtract 64 → 10; skip 32 and 16; subtract 8 → 2; skip 4; subtract 2 → 0; skip 1. Write 1 for each used weight: 11001010.",
+        "All eight bits set to 1 give 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255. Eight bits represent 0–255; 256 requires nine bits."
+      ]
+    },
+    "wSteps": [
+      [
+        [
+          "Predict · mini-whiteboards",
+          "Write the eight binary place values from left to right."
+        ],
+        [
+          "Check and select",
+          "128, 64, 32, 16, 8, 4, 2, 1. Which values are included by the 1 bits in 10110101?"
+        ],
+        [
+          "Check and calculate",
+          "128, 32, 16, 4, 1. Add these values."
+        ],
+        [
+          "Check the working",
+          "128 + 32 + 16 + 4 + 1 [2] = 181 [2]."
+        ]
+      ],
+      [
+        [
+          "Predict · mini-whiteboards",
+          "Start with 173. Which is the largest place value that fits? What remains?"
+        ],
+        [
+          "Check and continue",
+          "128 fits; 45 remains. Which of 64, 32 and 16 can be used? Continue subtracting."
+        ],
+        [
+          "Check and finish",
+          "Use 32; 13 remains. Skip 16. Use 8, 4 and 1; skip 2. Write all eight bits."
+        ],
+        [
+          "Check the working",
+          "173 = 128 + 32 + 8 + 4 + 1 [2], so 10101101 [2]."
+        ]
+      ],
+      [
+        [
+          "Predict · mini-whiteboards",
+          "What bit pattern gives the largest unsigned eight-bit number?"
+        ],
+        [
+          "Check and calculate",
+          "11111111. Add all eight place values."
+        ],
+        [
+          "Check and explain",
+          "255. Why can eight unsigned bits not represent 256?"
+        ],
+        [
+          "Check the explanation",
+          "11111111 [1] equals 255 [1]; 256 needs nine bits [1]."
+        ]
+      ]
+    ]
+  },
+  "096": {
+    "m": {
+      "headings": [
+        "Read the command word",
+        "Explain RAM and ROM",
+        "Explain cache",
+        "Check the explanation"
+      ],
+      "st": [
+        "The question asks for roles and a reason. Link each memory type to what it does, rather than just naming it.",
+        "RAM holds programs and data in use so the CPU can access them. ROM retains firmware without power so startup instructions remain available.",
+        "Cache holds frequently used data and instructions. It is faster to access than RAM, so the CPU spends less time waiting.",
+        "RAM and cache lose their contents when power is removed; ROM retains them. Check that each explanation links the feature to its purpose."
+      ]
+    },
+    "wSteps": [
+      [
+        [
+          "Predict · mini-whiteboards",
+          "What must be stored in RAM when YouTube is running?"
+        ],
+        [
+          "Check and predict",
+          "Its active instructions and data. What happens to free RAM when Teams also opens?"
+        ],
+        [
+          "Check and explain",
+          "Free RAM decreases. Why does each additional application reduce it further?"
+        ],
+        [
+          "Build the full answer",
+          "Each application needs instructions/data in RAM [1]. More programs occupy more RAM [1], leaving less free RAM [1] and potentially requiring virtual memory [1]."
+        ]
+      ],
+      [
+        [
+          "Predict · mini-whiteboards",
+          "Which type of memory should hold startup code when power is removed?"
+        ],
+        [
+          "Check and predict",
+          "ROM. What property makes it suitable?"
+        ],
+        [
+          "Check and explain",
+          "Non-volatile: it retains contents without power. Why is that useful when the device restarts?"
+        ],
+        [
+          "Build the full answer",
+          "ROM retains contents without power [1], so firmware is available after shutdown [1]. Startup instructions can be accessed at switch-on [1], allowing the device to initialise [1]."
+        ]
+      ],
+      [
+        [
+          "Predict · mini-whiteboards",
+          "Which is normally faster for the CPU to access: RAM or cache?"
+        ],
+        [
+          "Check and predict",
+          "Cache. What should be stored in it to make the most of its small capacity?"
+        ],
+        [
+          "Check and explain",
+          "Frequently needed data/instructions. Why does this improve performance, and why not use cache for all memory?"
+        ],
+        [
+          "Build the full answer",
+          "Cache offers faster access than RAM [1] to frequently needed data/instructions [1], reducing CPU waiting [1]. It costs more per unit of storage, so is generally smaller [1]."
+        ]
+      ]
+    ]
+  },
+  "097": {
+    "wSteps": [
+      [
+        [
+          "Predict · mini-whiteboards",
+          "What happens to available RAM as more browser tabs are opened?"
+        ],
+        [
+          "Check and predict",
+          "Available RAM decreases. What type of storage can the operating system use if RAM is insufficient?"
+        ],
+        [
+          "Check and explain",
+          "Secondary storage. What happens to less-used pages and how are they retrieved when needed?"
+        ],
+        [
+          "Build the full answer",
+          "Demand may exceed RAM [1]. The OS temporarily stores less-used pages on secondary storage [1] and brings them back into RAM when needed [1]."
+        ]
+      ],
+      [
+        [
+          "Predict · mini-whiteboards",
+          "If the computer gains more RAM, what happens to the amount of active data that fits in RAM?"
+        ],
+        [
+          "Check and predict",
+          "More active data fits. What happens to the need to transfer pages to or from secondary storage?"
+        ],
+        [
+          "Check and explain",
+          "Fewer transfers are needed. Explain why this may improve performance."
+        ],
+        [
+          "Check the explanation",
+          "More active data fits in RAM [1], reducing transfers to/from secondary storage [1] and therefore reducing slow accesses [1]."
+        ]
+      ],
+      [
+        [
+          "Decide · mini-whiteboards",
+          "Is the student's claim correct? Write yes or no and one technical reason."
+        ],
+        [
+          "Check your judgement",
+          "No: secondary storage is slower than RAM. What benefit does virtual memory provide instead?"
+        ],
+        [
+          "Complete the explanation",
+          "It extends apparent working capacity. Now write a balanced answer that explains the benefit and limitation."
+        ],
+        [
+          "Check the explanation",
+          "Virtual memory extends apparent working capacity [1], allowing more programs to remain open [1]. Secondary storage is slower than RAM [1], so frequent transfers can reduce performance [1]."
+        ]
+      ]
+    ]
+  },
+  "098": {
+    "wSteps": [
+      [
+        [
+          "Predict · mini-whiteboards",
+          "Which two requirements matter most for this archive?"
+        ],
+        [
+          "Check and choose",
+          "High capacity and low cost. Which storage technology usually offers both?"
+        ],
+        [
+          "Check and justify",
+          "Magnetic HDD. Why is slower access an acceptable compromise here?"
+        ],
+        [
+          "Build the full answer",
+          "An HDD is suitable [1]: high available capacity [1], relatively low cost per GB [1], and slower access may be acceptable because files are rarely used [1]."
+        ]
+      ],
+      [
+        [
+          "Identify · mini-whiteboards",
+          "What storage technology does a DVD use?"
+        ],
+        [
+          "Check and predict",
+          "Optical. How is data read from the disc?"
+        ],
+        [
+          "Check and explain",
+          "A laser reads it. Give one limitation of DVD storage in this situation."
+        ],
+        [
+          "Check the explanation",
+          "Optical storage [1]; read using a laser [1]; limited capacity compared with modern SSDs or HDDs [1]."
+        ]
+      ],
+      [
+        [
+          "Choose a feature",
+          "Write one physical feature of an SSD that matters when a laptop is moved."
+        ],
+        [
+          "Check and explain",
+          "No moving parts. Link this feature to durability."
+        ],
+        [
+          "Complete the explanation",
+          "Better resistance to physical shocks. Add a second reason suitable for regular laptop use."
+        ],
+        [
+          "Check the explanation",
+          "No moving parts [1] improves resistance to shocks [1]; fast read/write times [1] suit regular use."
+        ]
+      ]
+    ]
+  },
+  "099": {
+    "m": {
+      "q": "A drive has 4 MB free. Each file uses 500 kB. Using decimal units, convert the capacity to kB, bytes and bits, then calculate how many whole files fit.",
+      "headings": [
+        "Choose the conversion factors",
+        "Convert MB to kB",
+        "Convert kB to bytes",
+        "Convert bytes and bits",
+        "Calculate whole files"
+      ],
+      "st": [
+        "1 MB = 1000 kB; 1 kB = 1000 bytes; 1 byte = 8 bits. Multiply towards smaller units; divide towards larger units.",
+        "4 × 1000 = 4000 kB. The file sizes are now in the same unit.",
+        "4000 × 1000 = 4,000,000 bytes.",
+        "4,000,000 × 8 = 32,000,000 bits. To reverse the conversion, divide the number of bits by 8.",
+        "4000 kB ÷ 500 kB = 8 whole files, assuming no overhead. Use the same units before dividing; round down if needed."
+      ]
+    },
+    "wSteps": [
+      [
+        [
+          "Predict · mini-whiteboards",
+          "To convert GB to MB, should we multiply or divide, and by what factor?"
+        ],
+        [
+          "Check and calculate",
+          "Multiply by 1000. Calculate 3 GB in MB."
+        ],
+        [
+          "Check and calculate",
+          "3000 MB. Convert this result to kB."
+        ],
+        [
+          "Check the working",
+          "3 × 1000 = 3000 MB [2]; 3000 × 1000 = 3,000,000 kB [2]."
+        ]
+      ],
+      [
+        [
+          "Predict · mini-whiteboards",
+          "How many bits make one byte?"
+        ],
+        [
+          "Check and choose",
+          "8 bits. To convert 56 bits to bytes, which operation is needed?"
+        ],
+        [
+          "Check and calculate",
+          "Divide by 8. Calculate the number of bytes."
+        ],
+        [
+          "Check the working",
+          "8 bits per byte [1]; 56 ÷ 8 [1] = 7 bytes [1]."
+        ]
+      ],
+      [
+        [
+          "Predict · mini-whiteboards",
+          "Which unit must both the drive and the files use before division?"
+        ],
+        [
+          "Check and calculate",
+          "MB is convenient. Convert 5 GB to MB."
+        ],
+        [
+          "Check and calculate",
+          "5000 MB. How many whole 250 MB files fit?"
+        ],
+        [
+          "Check the working",
+          "5 GB = 5000 MB [1]; 5000 ÷ 250 [1] = 20 files [1], assuming no overhead [1]."
+        ]
+      ]
+    ]
+  }
+};
+const id=new URLSearchParams(location.search).get("lesson")||"096";
+if(!Object.prototype.hasOwnProperty.call(patches,id)){document.getElementById("status").textContent="Choose lesson 096–100 using ?lesson=096.";return;}
+const nativeFetch=window.fetch.bind(window);
+const target=new URL("../autumn2-"+id+".json",location.href).pathname;
+window.fetch=async function(input,init){
+ const requestUrl=new URL(typeof input==="string"?input:input instanceof URL?input.href:input.url,location.href);
+ const response=await nativeFetch(input,init);
+ if(requestUrl.origin!==location.origin||requestUrl.pathname!==target||!response.ok)return response;
+ const all=await response.json(), lesson=all[id], patch=patches[id];
+ if(!lesson)throw Error("Missing lesson data "+id);
+ if(patch.m)lesson.m={...lesson.m,...patch.m};
+ if(patch.wSteps){
+   if(!Array.isArray(lesson.wSteps)||lesson.wSteps.length!==patch.wSteps.length)throw Error("Preview/source guided case count mismatch");
+   lesson.wSteps=patch.wSteps;
+ }
+ // Reuse the existing final artwork as context on the additional calculation step.
+ // No SVG artwork or production source is modified.
+ if(id==="099"&&lesson.idoVisual?.artworkStages?.length===4)
+   lesson.idoVisual.artworkStages=[...lesson.idoVisual.artworkStages,lesson.idoVisual.artworkStages[3]];
+ return new Response(JSON.stringify(all),{status:200,headers:{"Content-Type":"application/json"}});
+};
+const add=src=>new Promise((resolve,reject)=>{const el=document.createElement("script");el.src=src;el.onload=resolve;el.onerror=()=>reject(Error("Cannot load "+src));document.head.appendChild(el);});
+(async()=>{try{await add("../year11-diagrams.js?v=20261017-y11v1");await add("../autumn2-rebuilt.js?v=20261203-pedagogy-preview1");if(!window.J277Autumn2)throw Error("Missing lesson renderer");window.J277Autumn2.render(id,"lesson");}catch(e){document.getElementById("status").textContent=e.message;}})();
+})();
+</script>
+</body></html>
