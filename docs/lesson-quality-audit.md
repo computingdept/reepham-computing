@@ -25,7 +25,7 @@ Before any commit, inspect the diff and test affected behavior; a source check i
 
 ## Active scope
 
-Stage D (SVG accuracy) is active: H446 Year 12 Autumn 2, New Learning only. Teacher's local report received; 30 flagged occurrences across 12 lessons. Pilot 038 New Learning occurrence 1 approved and locked after teacher visual acceptance. 039, 040, 041, 043 New Learning occurrence 1 approved and locked after teacher acceptance. Next editing batch may proceed within Year 12 New Learning. Size/placement flags for 052 and 054 are recorded for Stage E unless intrinsic to SVG. Other gates and teaching content/shared CSS/JS remain frozen. Approval is limited to the recorded artwork.
+Stage D (SVG accuracy) is active: H446 Year 12 Autumn 2, New Learning only. Teacher's local report received; 30 flagged occurrences across 12 lessons. Pilot 038 New Learning occurrence 1 approved and locked after teacher visual acceptance. 039, 040, 041, 043 New Learning occurrence 1 approved and locked after teacher acceptance. 047–051 source triaged; 047 refined and awaiting local review, 048–051 retained without edits. Size/placement flags for 052 and 054 are recorded for Stage E unless intrinsic to SVG. Other gates and teaching content/shared CSS/JS remain frozen. Approval is limited to the recorded artwork.
 
 ## Course-wide educational SVG standard and rollout
 
@@ -55,6 +55,18 @@ Read-only inspection while 039/040/041/043 await local acceptance. Baseline `c0d
 | 046 | CountDigits call/return values, in third explanation reveal | Retain provisionally: accurate recursive state and return values; preserve reveal timing |
 
 036 was previously identified as the same specialist presentation route; review separately if needed. Local browser verification of the five source-triaged lessons remains outstanding; no lesson or artwork changes in this checkpoint. OOP batch now approved; resume routine edits within the current phase. No need to add icons merely to satisfy the standard.
+
+### Year 12 New Learning — lessons 047–051
+
+| Lesson | Decision | Evidence / status |
+| --- | --- | --- |
+| 047 | Refine | Added column indices, two layers of 3×4 cells and highlighted exact access values (12 and 9) within the existing SVG; code unchanged. V — local review pending. |
+| 048 | Retain | Correct list insertion/removal state and indices. Source review only. |
+| 049 | Retain | Correct stack push, pop, peek states. Source review only. |
+| 050 | Retain | Correct queue enqueue, dequeue, peek states. Source review only. |
+| 051 | Retain | Correct doubly linked-list reference changes. Source review only. |
+
+Teacher asked for local review links only for changed artwork. Retain recommendations do not constitute teacher visual approval or a locked phase.
 
 ## Lesson status register
 
@@ -121,5 +133,6 @@ Batch queue: 1 — 038, 039, 040, 041, 043 (approved and locked); 2 — 052, 054
 | 2026-12-04 | J277 / H446 | D | Teacher agrees to course-wide educational SVG standard: theory meaning, programming code-first state/execution, algorithm processes and technical accuracy; progressive retain/refine/replace/add triage | Standard recorded in AGENTS.md; no lesson changes, no new batch activated, no pending visual approvals inferred; existing 038 lock retained |
 | 2026-12-04 | J277 / H446 Autumn 2 | D | Teacher agrees rollout sequence Year 12 → Year 13 → Year 10 → Year 11; New Learning → I Do → We Do within each year; source triage of 037, 042, 044, 045, 046 | Curriculum ranges verified against hubs at `c0da5e6ca7b91a9107651589cda88170bcb8325c`; 036/037 specialist redirects; provisional retain recommendations for 042, 044, 045, 046; no lesson changes, no new approval inferred, visual verification outstanding |
 | 2026-12-04 | H446 039, 040, 041, 043 · New Learning · occurrence 1 each | D | Teacher confirms all four updated SVGs good; approved and locked | `1d255bede60117aa07da6a627b04248829da46cd`; teacher acceptance recorded; approval limited to named artwork, not other phases or gates |
+| 2026-12-04 | H446 047–051 · New Learning | D | Refined 047 to show the 2D and 3D indexed state already present in C#; retained 048–051 after source inspection | Baseline `75a73634ef493d7ef5e8df85c5b42558e3c1db9c`; 047 implementation `ada9729fc46e905ef23447072a1f6071dbac9117`; SVG-only diff verified; local rendering/approval pending for 047; retained artwork not visually verified or teacher locked |
 
 Update this log at each review checkpoint, including rejected or deferred proposals and verification limitations. Link relevant commits or PRs. Do not rewrite the history of prior approvals. No lesson edits are authorized by logging a finding.
