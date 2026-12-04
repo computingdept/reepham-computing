@@ -25,7 +25,7 @@ Before any commit, inspect the diff and test affected behavior; a source check i
 
 ## Active scope
 
-Stage D (SVG accuracy) is active: H446 Year 12 Autumn 2, New Learning only. Teacher's local report received; 30 flagged occurrences across 12 lessons. Pilot 038 New Learning occurrence 1 approved and locked after teacher visual acceptance. 039, 040, 041, 043 New Learning occurrence 1 approved and locked after teacher acceptance. 047 SVG approved and locked; 048–051 retained without edits. 052–056 inspected; 052/054 technical refinements accepted but contextual improvements requested. Teacher explicitly authorised paired text/SVG edits for these two New Learning sections; implemented, awaiting local review. 053/055/056 retained. Size/placement flags for 052 and 054 are recorded for Stage E unless intrinsic to SVG. Other gates and teaching content/shared CSS/JS remain frozen. Approval is limited to the recorded artwork.
+Stage D (SVG accuracy) is active: H446 Year 12 Autumn 2, New Learning only. Teacher's local report received; 30 flagged occurrences across 12 lessons. Pilot 038 New Learning occurrence 1 approved and locked after teacher visual acceptance. 039, 040, 041, 043 New Learning occurrence 1 approved and locked after teacher acceptance. 047 SVG approved and locked; 048–051 retained without edits. 052–056 inspected; 052/054 technical refinements accepted but contextual improvements requested. Teacher explicitly authorised paired text/SVG edits for these two New Learning sections; teacher accepted both, now locked. 053/055/056 retained. Size/placement flags for 052 and 054 are recorded for Stage E unless intrinsic to SVG. Current phase is strictly New Learning only. I Do and We Do remain queued, not active. Other gates, unrelated teaching content, code and shared CSS/JS remain frozen. Continue with 057–061 next; minimal paired contextual text/SVG edits within New Learning only, following the accepted pilot; no broad rewriting. Approval is limited to the recorded artwork.
 
 ## Course-wide educational SVG standard and rollout
 
@@ -72,9 +72,9 @@ Teacher asked for local review links only for changed artwork. Retain recommenda
 
 | Lesson | Decision | Evidence / status |
 | --- | --- | --- |
-| 052 | Refine | Student ID register context added to heading, first explanation, insertion explanation and SVG. BST keys, comparisons and C# unchanged. V — local review pending. |
+| 052 | Refine | Student ID register context added to heading, first explanation, insertion explanation and SVG. BST keys, comparisons and C# unchanged. L — teacher approved and locked. |
 | 053 | Retain | Graph edges A–B, A–C, B–D match adjacency list. Source review only. |
-| 054 | Refine | Supermarket stock context added to heading, explanations and fruit/key-value illustrations. Original C# and values unchanged; logical mapping, not physical buckets. V — local review pending. |
+| 054 | Refine | Supermarket stock context added to heading, explanations and fruit/key-value illustrations. Original C# and values unchanged; logical mapping, not physical buckets. L — teacher approved and locked. |
 | 055 | Retain | Existing visual comparisons support choice of structure by operation. Source review only. |
 | 056 | Retain | Existing 14 reveal frames show post-order and breadth-first traversal correctly. Source review only. |
 
@@ -115,8 +115,8 @@ Source: teacher's local RHS Visual Review flagged artwork and proposed additions
 | [040 — OOP · Constructors and Initialisation](../lessons/h446/lesson-040/index.html#new-learning) | `1: e21f9d6d` | Needs meaningful icons | D — L: teacher approved; locked |
 | [041 — OOP · Encapsulation and Access](../lessons/h446/lesson-041/index.html#new-learning) | `1: f4ae40e3` | Needs meaningful icons | D — L: teacher approved; locked |
 | [043 — OOP · Polymorphism and Overriding](../lessons/h446/lesson-043/index.html#new-learning) | `1: ed3e01d3` | Needs meaningful icons | D — L: teacher approved; locked |
-| [052 — Binary Search Trees with Node Objects](../lessons/h446/lesson-052/index.html#new-learning) | `1: abb43f58` | Poor size / placement | D — V: intrinsic SVG refined; layout gate remains deferred |
-| [054 — Hash Tables and Dictionary&lt;TKey,TValue&gt;](../lessons/h446/lesson-054/index.html#new-learning) | `1: 6f3c2683` | Poor size / placement | D — V: intrinsic SVG refined; layout gate remains deferred |
+| [052 — Binary Search Trees with Node Objects](../lessons/h446/lesson-052/index.html#new-learning) | `1: abb43f58` | Poor size / placement | D — L: contextual artwork approved; layout gate remains deferred |
+| [054 — Hash Tables and Dictionary&lt;TKey,TValue&gt;](../lessons/h446/lesson-054/index.html#new-learning) | `1: 6f3c2683` | Poor size / placement | D — L: contextual artwork approved; layout gate remains deferred |
 | [061 — Thinking Ahead: Inputs, Preconditions and Reuse](../lessons/h446/lesson-061/index.html#new-learning) | `1: 80eac649`; `2: 8fc3d8ba`; `3: 08b3f033`; `4: 5623485d`; `5: a052c46c` | Needs meaningful icons | D — pending proposal |
 | [062 — Thinking Procedurally: Ordered Subtasks](../lessons/h446/lesson-062/index.html#new-learning) | `1: ac1b2176`; `2: a6cb6aa7`; `3: 024611d2`; `4: f2af68aa`; `5: 40a7a7d8` | Needs meaningful icons | D — pending proposal |
 | [065 — Computational Methods: Recognising Solvable Problems](../lessons/h446/lesson-065/index.html#new-learning) | `1: 7e7caa9c`; `2: abb6036a`; `3: ca4a889c`; `4: ff986bdb`; `5: a05db83e` | Needs meaningful icons | D — pending proposal |
@@ -147,6 +147,7 @@ Batch queue: 1 — 038, 039, 040, 041, 043 (approved and locked); 2 — 052, 054
 | 2026-12-04 | H446 047 · New Learning | D | Teacher confirms revised 2D/3D array SVG looks good; artwork approved and locked | `ada9729fc46e905ef23447072a1f6071dbac9117`; teacher acceptance; other phases and gates unchanged |
 | 2026-12-04 | H446 052–056 · New Learning | D | Refined intrinsic artwork readability for 052 and 054; retained 053, 055, 056 after source inspection | Baseline `cdc3776df8e9cd03756af42899947f35847c88aa`; implementation `752476506968c393fc081fd6ead2930ac0e8b674`; only two target SVGs changed, same viewBoxes; local verification and approval pending. Layout issues outside SVG deferred to Stage E. |
 | 2026-12-04 | H446 052, 054 · New Learning | D + narrowly authorised contextual text | Teacher accepts technical artwork but requests relatable context; agrees paired contextual text/SVG refinement. 052 student ID register; 054 supermarket stock. | Baseline `8e942b077de93aa409887d3b8eb9e5511f6e44a9`; implementation `27ad6ae66fc3a37d38baa53554b64ec77f29240f`; both C# blocks byte-identical, only target New Learning sections changed, SVG tags balanced. Awaiting local visual approval. |
+| 2026-12-04 | H446 052, 054 · New Learning | D + contextual pilot | Teacher confirms both contextualised diagrams look good and explicitly reaffirms New Learning-only scope | `27ad6ae66fc3a37d38baa53554b64ec77f29240f`; contextual artwork and accompanying limited text approved and locked; wider layout gate and all other phases remain untouched |
 
 Contextual pilot rule: establish why the concept is useful, then connect the existing code/mechanism to that same relatable context. Pair minimal heading/explanation edits with the SVG when explicitly authorised; preserve code and all other phases. No blanket text rewrite or broader gate change.
 
