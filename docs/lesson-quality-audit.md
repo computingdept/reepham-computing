@@ -25,7 +25,7 @@ Before any commit, inspect the diff and test affected behavior; a source check i
 
 ## Active scope
 
-No batch selected. Stage A is the proposed initial stage. No new lesson approval is inferred from creating this log.
+No batch selected. Stage D (SVG accuracy) is the first active review stage at the teacher's request (2026-12-04). Inspect existing artwork locally before proposing fixes; defer all other gates and freeze teaching content and shared CSS/JS. No individual lesson approvals inferred.
 
 ## Lesson status register
 
@@ -54,5 +54,6 @@ For each new issue record course, lesson ID, phase, gate, exact defect, proposed
 | Date | Course / lesson | Stage | Decision / change | Baseline / implementation commit and evidence |
 | --- | --- | --- | --- | --- |
 | 2026-12-04 | J277 / H446 | Setup | Establish audit register and separate gates; no individual lesson approvals | Documentation only |
+| 2026-12-04 | J277 / H446 | D | Teacher selects SVG review as first audit; batch not yet selected | Read-only local review; no lesson changes |
 
 Update this log at each review checkpoint, including rejected or deferred proposals and verification limitations. Link relevant commits or PRs. Do not rewrite the history of prior approvals. No lesson edits are authorized by logging a finding.
