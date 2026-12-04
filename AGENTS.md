@@ -1,5 +1,9 @@
 # Repository guidance for automated changes
 
+## Mandatory lesson audit record (J277 and H446)
+
+Before starting or resuming a lesson quality audit, read [docs/lesson-quality-audit.md](docs/lesson-quality-audit.md) and confirm the active course, batch, stage, baseline and outstanding fixes. Record review evidence, explicit approval decisions, scoped changes and verification at each checkpoint in that version-controlled log. Approved stages remain locked; log out-of-scope issues rather than fixing them. The log supplements, and does not override, the phase contracts and checks below.
+
 ## Mandatory learning platform architecture — all lesson changes
 
 These standing instructions apply to H446, J277 and other numbered Learning Hub lessons. They apply to every automated coding session, including short requests such as "change lesson 45 to recursion". A content request does not authorise a redesign, framework migration or changes to shared presentation or behaviour. The teacher's current explicit scope and approved phase contracts take precedence; stop and flag a conflict rather than silently changing an established design.
