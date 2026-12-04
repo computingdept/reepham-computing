@@ -25,7 +25,7 @@ Before any commit, inspect the diff and test affected behavior; a source check i
 
 ## Active scope
 
-Stage D (SVG accuracy) is active: H446 Year 12 Autumn 2, New Learning only. Teacher's local report received; 30 flagged occurrences across 12 lessons. Pilot 038 New Learning occurrence 1 approved and locked after teacher visual acceptance. 039, 040, 041, 043 New Learning occurrence 1 approved and locked after teacher acceptance. 047 SVG approved and locked; 048–051 retained without edits. 052–056 inspected; 052/054 technical refinements accepted but contextual improvements requested. Teacher explicitly authorised paired text/SVG edits for these two New Learning sections; teacher accepted both, now locked. 053/055/056 retained. Size/placement flags for 052 and 054 are recorded for Stage E unless intrinsic to SVG. Current phase is strictly New Learning only. I Do and We Do remain queued, not active. Other gates, unrelated teaching content, code and shared CSS/JS remain frozen. 057–061 inspected; 061 contextual refinement approved and locked; 062–066 inspected; 062 contextual refinement returned for improvement and five-stage reveal pilot committed, awaiting local review. 065/066 contextual refinements remain pending approval; 063/064 retained. Continue forward through 070, then one bounded contextual review of 036–056 before I Do; preserve locked artwork unless separately authorised to reopen. Minimal paired contextual text/SVG edits within New Learning only; no broad rewriting. Approval is limited to the recorded artwork.
+Stage D (SVG accuracy) is active: H446 Year 12 Autumn 2, New Learning only. Teacher's local report received; 30 flagged occurrences across 12 lessons. Pilot 038 New Learning occurrence 1 approved and locked after teacher visual acceptance. 039, 040, 041, 043 New Learning occurrence 1 approved and locked after teacher acceptance. 047 SVG approved and locked; 048–051 retained without edits. 052–056 inspected; 052/054 technical refinements accepted but contextual improvements requested. Teacher explicitly authorised paired text/SVG edits for these two New Learning sections; teacher accepted both, now locked. 053/055/056 retained. Size/placement flags for 052 and 054 are recorded for Stage E unless intrinsic to SVG. Current phase is strictly New Learning only. I Do and We Do remain queued, not active. Other gates, unrelated teaching content, code and shared CSS/JS remain frozen. 057–061 inspected; 061 contextual refinement approved and locked; 062–066 inspected; 062 five-stage reveal pilot approved and locked. 063–066 synchronised using the accepted pilot; awaiting local review. Continue forward through 070, then one bounded contextual review of 036–056 before I Do; preserve locked artwork unless separately authorised to reopen. Minimal paired contextual text/SVG edits within New Learning only; no broad rewriting. Approval is limited to the recorded artwork.
 
 ## Course-wide educational SVG standard and rollout
 
@@ -102,7 +102,19 @@ Forward pass through 070, followed by one light-touch contextual review of 036�
 | 065 | Refine | Train journey context, station-route cues and optimal £5 path highlighted in final SVG; original graph and weights retained. V — local review pending. |
 | 066 | Refine | Existing library-return decomposition hierarchy retained and clarified through contextual explanation and book, validation, calculation and receipt cues. V — local review pending. |
 
-062 now has five matched stages and frames under the existing controller. Existing 063–065 three-stage/five-frame and 066 three-stage/four-frame reveal mappings skip intermediate SVGs. As with 061, record for separate behaviour review; no reveal controller or stage count changed. Retain recommendations are source-level, not teacher visual approval.
+062 is approved with five matched stages and frames. 063–065 now have five matched stages and frames, and 066 four, under the existing controller. 061 remains a separately deferred issue. No CSS/JS or reveal controller changes. Retain recommendations are source-level, not teacher visual approval.
+
+### Year 12 New Learning — progressive reveal follow-up (062–066)
+
+| Lesson | Decision | Status |
+| --- | --- | --- |
+| 062 | Five-stage contextual SVG as primary teaching resource | L — teacher accepted |
+| 063 | Five matched decision stages, genuine C# unchanged | V — local review pending |
+| 064 | Five matched timeline stages; comments-only panel removed | V — local review pending |
+| 065 | Five matched route-formulation stages; comments-only panel removed | V — local review pending |
+| 066 | Four matched decomposition stages; genuine C# unchanged, displayed at calculation stage | V — local review pending |
+
+No shared or local CSS/JS changes. Existing frame adapter retained; no new controls. Next 067–070 after teacher acceptance; then the bounded contextual revisit.
 
 ## Lesson status register
 
@@ -178,8 +190,10 @@ Batch queue: 1 — 038, 039, 040, 041, 043 (approved and locked); 2 — 052, 054
 | 2026-12-04 | H446 061 · New Learning | D + contextual refinement | Teacher confirms cinema booking contextual improvement looks good; approved and locked | `a0a60a92b05444f4f6ff70a52d354cca3457a2a6`; existing reveal mismatch remains a separate deferred behaviour issue; other phases unchanged |
 | 2026-12-04 | H446 062–066 · New Learning | D + contextual refinement | Refined 062 library borrowing, 065 cheapest train journey, 066 library return hierarchy; retained 063/064 technical diagrams. | Baseline `51af536d98ad51eacb8d70e63cbd7e2a58b4ea43`; implementation `458ddaf4caa6b1eeadeaa9e95c79c59f8d326657`, follow-up `520e9742fb8ac6e99957e30f54cd5ac820f4e895`; existing code and other phases preserved; local visual review pending. |
 | 2026-12-04 | H446 062 · New Learning | D + explicitly authorised reveal pilot | Teacher requests progressive SVG as primary resource, no comments-only code panel; agrees five synchronised steps using existing phase navigation and CSS/JS. | Baseline `d398c1b59bd9b3d8608dc817479901590872f00c`; implementation `02970660fc8f77c278e0bdf5658b5881fc440c28`; five authored SVG frames and explanation stages, forward/reverse index mapping checked, only New Learning section changed. Existing legacy frame-sync adapter and all CSS/JS untouched. Local browser review pending; 065/066 approvals still pending. |
+| 2026-12-04 | H446 062 · New Learning | D + reveal pilot | Teacher accepts five-stage progressive SVG pilot; approved and locked. | `02970660fc8f77c278e0bdf5658b5881fc440c28`; teacher visual acceptance recorded; other phases remain untouched. |
+| 2026-12-04 | H446 063–066 · New Learning | D + progressive reveal | Following accepted 062 pilot, synchronised 063/064/065 to five stages each and 066 to four; removed comments-only panels for 064/065, preserved 063 C# and moved 066 C# unchanged to fee calculation stage. | Baseline `86b6457f870c104a9244372ede26aa91a27a9354`; implementation `c7331bc2540b164ca05685f736ad9ffe226b8b49`; stage/frame counts and scope checks passed; local browser review pending. Existing CSS, JS and adapters unchanged. |
 
-Process visual pilot rule (062 only until accepted): use a contextual SVG as primary teaching resource for procedural/theory concepts, with one cumulative frame per explanation stage, prediction before reveal and standard phase navigation. Do not present comments-only pseudocode as executable code. Preserve genuine programming examples, CSS/JS and all other phases. Do not generalise legacy adapter migration as part of this content pilot.
+Process visual rule (062 accepted; apply in scoped New Learning batches where appropriate): use a contextual SVG as primary teaching resource for procedural/theory concepts, with one cumulative frame per explanation stage, prediction before reveal and standard phase navigation. Do not present comments-only pseudocode as executable code. Preserve genuine programming examples, CSS/JS and all other phases. Do not generalise legacy adapter migration as part of this content pilot.
 
 Contextual pilot rule: establish why the concept is useful, then connect the existing code/mechanism to that same relatable context. Pair minimal heading/explanation edits with the SVG when explicitly authorised; preserve code and all other phases. No blanket text rewrite or broader gate change.
 
