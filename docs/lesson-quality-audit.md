@@ -25,7 +25,7 @@ Before any commit, inspect the diff and test affected behavior; a source check i
 
 ## Active scope
 
-Stage D (SVG accuracy) is active: H446 Year 12 Autumn 2, New Learning only. Teacher's local report received; 30 flagged occurrences across 12 lessons. Pilot 038 New Learning occurrence 1 approved and locked after teacher visual acceptance. 039, 040, 041, 043 New Learning occurrence 1 approved and locked after teacher acceptance. 047 SVG approved and locked; 048–051 retained without edits. 052–056 inspected; 052/054 technical refinements accepted but contextual improvements requested. Teacher explicitly authorised paired text/SVG edits for these two New Learning sections; teacher accepted both, now locked. 053/055/056 retained. Size/placement flags for 052 and 054 are recorded for Stage E unless intrinsic to SVG. Current phase is strictly New Learning only. I Do and We Do remain queued, not active. Other gates, unrelated teaching content, code and shared CSS/JS remain frozen. 057–061 inspected; 061 contextual refinement approved and locked; next batch 062–066. Continue forward through 070, then one bounded contextual review of 036–056 before I Do; preserve locked artwork unless separately authorised to reopen. Minimal paired contextual text/SVG edits within New Learning only; no broad rewriting. Approval is limited to the recorded artwork.
+Stage D (SVG accuracy) is active: H446 Year 12 Autumn 2, New Learning only. Teacher's local report received; 30 flagged occurrences across 12 lessons. Pilot 038 New Learning occurrence 1 approved and locked after teacher visual acceptance. 039, 040, 041, 043 New Learning occurrence 1 approved and locked after teacher acceptance. 047 SVG approved and locked; 048–051 retained without edits. 052–056 inspected; 052/054 technical refinements accepted but contextual improvements requested. Teacher explicitly authorised paired text/SVG edits for these two New Learning sections; teacher accepted both, now locked. 053/055/056 retained. Size/placement flags for 052 and 054 are recorded for Stage E unless intrinsic to SVG. Current phase is strictly New Learning only. I Do and We Do remain queued, not active. Other gates, unrelated teaching content, code and shared CSS/JS remain frozen. 057–061 inspected; 061 contextual refinement approved and locked; 062–066 inspected; 062/065/066 refined and awaiting local review; 063/064 retained. Continue forward through 070, then one bounded contextual review of 036–056 before I Do; preserve locked artwork unless separately authorised to reopen. Minimal paired contextual text/SVG edits within New Learning only; no broad rewriting. Approval is limited to the recorded artwork.
 
 ## Course-wide educational SVG standard and rollout
 
@@ -92,6 +92,18 @@ Existing 061 local reveal controller maps three explanation stages to frame indi
 
 Forward pass through 070, followed by one light-touch contextual review of 036–056 before I Do. Already locked artwork may only be reopened for a specific meaningful contextual gap, with an explicit recorded reason and teacher approval; retain effective visuals. No repeated revisits or expansion outside New Learning.
 
+### Year 12 New Learning — lessons 062–066
+
+| Lesson | Decision | Evidence / status |
+| --- | --- | --- |
+| 062 | Refine | Library borrowing context and meaningful loan, ID, stock, record and confirmation icons across five existing SVGs. V — local review pending. |
+| 063 | Retain | Existing grade decision diagrams preserve precise Boolean conditions and branching. |
+| 064 | Retain | Existing file-read timelines accurately illustrate sequential and ideal overlapping tasks. |
+| 065 | Refine | Train journey context, station-route cues and optimal £5 path highlighted in final SVG; original graph and weights retained. V — local review pending. |
+| 066 | Refine | Existing library-return decomposition hierarchy retained and clarified through contextual explanation and book, validation, calculation and receipt cues. V — local review pending. |
+
+Existing 062–065 three-stage/five-frame and 066 three-stage/four-frame reveal mappings skip intermediate SVGs. As with 061, record for separate behaviour review; no reveal controller or stage count changed. Retain recommendations are source-level, not teacher visual approval.
+
 ## Lesson status register
 
 Add one row for each confirmed lesson in the active batch. Record individual stage statuses; do not mark a course or batch as approved based on a sample.
@@ -132,9 +144,9 @@ Source: teacher's local RHS Visual Review flagged artwork and proposed additions
 | [052 — Binary Search Trees with Node Objects](../lessons/h446/lesson-052/index.html#new-learning) | `1: abb43f58` | Poor size / placement | D — L: contextual artwork approved; layout gate remains deferred |
 | [054 — Hash Tables and Dictionary&lt;TKey,TValue&gt;](../lessons/h446/lesson-054/index.html#new-learning) | `1: 6f3c2683` | Poor size / placement | D — L: contextual artwork approved; layout gate remains deferred |
 | [061 — Thinking Ahead: Inputs, Preconditions and Reuse](../lessons/h446/lesson-061/index.html#new-learning) | `1: 80eac649`; `2: 8fc3d8ba`; `3: 08b3f033`; `4: 5623485d`; `5: a052c46c` | Needs meaningful icons | D — L: teacher approved and locked |
-| [062 — Thinking Procedurally: Ordered Subtasks](../lessons/h446/lesson-062/index.html#new-learning) | `1: ac1b2176`; `2: a6cb6aa7`; `3: 024611d2`; `4: f2af68aa`; `5: 40a7a7d8` | Needs meaningful icons | D — pending proposal |
-| [065 — Computational Methods: Recognising Solvable Problems](../lessons/h446/lesson-065/index.html#new-learning) | `1: 7e7caa9c`; `2: abb6036a`; `3: ca4a889c`; `4: ff986bdb`; `5: a05db83e` | Needs meaningful icons | D — pending proposal |
-| [066 — Problem Decomposition: Build a Useful Solution](../lessons/h446/lesson-066/index.html#new-learning) | `1: ce289e50`; `2: c38dc033`; `3: 4e59968b`; `4: f6f39dba` | Review requested — decomposition diagram | D — pending proposal |
+| [062 — Thinking Procedurally: Ordered Subtasks](../lessons/h446/lesson-062/index.html#new-learning) | `1: ac1b2176`; `2: a6cb6aa7`; `3: 024611d2`; `4: f2af68aa`; `5: 40a7a7d8` | Needs meaningful icons | D — V: contextual refinement committed; local review pending |
+| [065 — Computational Methods: Recognising Solvable Problems](../lessons/h446/lesson-065/index.html#new-learning) | `1: 7e7caa9c`; `2: abb6036a`; `3: ca4a889c`; `4: ff986bdb`; `5: a05db83e` | Needs meaningful icons | D — V: contextual refinement committed; local review pending |
+| [066 — Problem Decomposition: Build a Useful Solution](../lessons/h446/lesson-066/index.html#new-learning) | `1: ce289e50`; `2: c38dc033`; `3: 4e59968b`; `4: f6f39dba` | Review requested — decomposition diagram | D — V: contextual refinement committed; local review pending |
 | [068 — Backtracking: Choices, Dead Ends and Undo](../lessons/h446/lesson-068/index.html#new-learning) | `1: 5bda4ea9`; `2: c0036e28`; `3: a6787cd7`; `4: 832284ce` | Review requested — use a maze | D — pending proposal |
 
 Batch queue: 1 — 038, 039, 040, 041, 043 (approved and locked); 2 — 052, 054 (size/placement, defer to E unless intrinsic to SVG); 3 — 061, 062, 065 (computational thinking); 4 — 066 (decomposition); 5 — 068 (maze). Batches 2–5 have not been activated. Use meaningful visual cues rather than decorative icons; if changes are purely stylistic, defer to C. Preserve existing teaching text, code, reveals and shared CSS/JS. Inspect actual artwork, reconcile occurrence/hash with the baseline and follow the approved direct-commit workflow for routine refinements; seek explicit approval before materially new artwork designs, additions or behaviour changes. OOP batch closed; next batch remains subject to scoped source checks.
@@ -164,6 +176,7 @@ Batch queue: 1 — 038, 039, 040, 041, 043 (approved and locked); 2 — 052, 054
 | 2026-12-04 | H446 052, 054 · New Learning | D + contextual pilot | Teacher confirms both contextualised diagrams look good and explicitly reaffirms New Learning-only scope | `27ad6ae66fc3a37d38baa53554b64ec77f29240f`; contextual artwork and accompanying limited text approved and locked; wider layout gate and all other phases remain untouched |
 | 2026-12-04 | H446 057–061 · New Learning | D + contextual refinement | Teacher agrees forward pass through 070, then one bounded contextual revisit of 036–056 before I Do. Retained 057/059/060, protected assessment 058, refined 061 cinema booking context and all five SVGs. | Baseline `baf4e33b54831f2cc1dc0aabe0d2644218ca193c`; implementation `a0a60a92b05444f4f6ff70a52d354cca3457a2a6`; C# unchanged, target section only; 061 local approval pending. Existing 3-stage/5-frame mismatch logged, not altered. |
 | 2026-12-04 | H446 061 · New Learning | D + contextual refinement | Teacher confirms cinema booking contextual improvement looks good; approved and locked | `a0a60a92b05444f4f6ff70a52d354cca3457a2a6`; existing reveal mismatch remains a separate deferred behaviour issue; other phases unchanged |
+| 2026-12-04 | H446 062–066 · New Learning | D + contextual refinement | Refined 062 library borrowing, 065 cheapest train journey, 066 library return hierarchy; retained 063/064 technical diagrams. | Baseline `51af536d98ad51eacb8d70e63cbd7e2a58b4ea43`; implementation `458ddaf4caa6b1eeadeaa9e95c79c59f8d326657`, follow-up `520e9742fb8ac6e99957e30f54cd5ac820f4e895`; existing code and other phases preserved; local visual review pending. |
 
 Contextual pilot rule: establish why the concept is useful, then connect the existing code/mechanism to that same relatable context. Pair minimal heading/explanation edits with the SVG when explicitly authorised; preserve code and all other phases. No blanket text rewrite or broader gate change.
 
