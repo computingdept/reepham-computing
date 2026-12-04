@@ -25,7 +25,7 @@ Before any commit, inspect the diff and test affected behavior; a source check i
 
 ## Active scope
 
-Stage D (SVG accuracy) is active: H446 Year 12 Autumn 2, New Learning only. Teacher's local report received; 30 flagged occurrences across 12 lessons. Proposed first review batch: 038, 039, 040, 041, 043; awaiting agreement before proposals are implemented. Size/placement flags for 052 and 054 are recorded for Stage E unless intrinsic to SVG. Other gates and teaching content/shared CSS/JS remain frozen. No individual lesson approvals inferred.
+Stage D (SVG accuracy) is active: H446 Year 12 Autumn 2, New Learning only. Teacher's local report received; 30 flagged occurrences across 12 lessons. Active review pilot: 038 only; separate proposed SVG comparison awaiting teacher approval. Remaining OOP lessons 039, 040, 041, 043 queued; not authorised for implementation. Size/placement flags for 052 and 054 are recorded for Stage E unless intrinsic to SVG. Other gates and teaching content/shared CSS/JS remain frozen. No individual lesson approvals inferred.
 
 ## Lesson status register
 
@@ -80,6 +80,7 @@ Proposed batches (not yet approved): 1 — 038, 039, 040, 041, 043 (OOP semantic
 | 2026-12-04 | J277 / H446 | D | Corrected disabled half-term filter with verified curriculum-range fallback | JavaScript syntax and all four year-group range checks passed; local browser verification pending; no lesson changes |
 | 2026-12-04 | J277 / H446 | D | Teacher approves adding missing-SVG proposal, no-SVG-required and investigate decisions, visual-status filtering and refine/replace choices to the local review tool. H446 036 is a specialist guided mind-map route, not eight missing phases. | Updated local HTML supplied; JavaScript syntax passed; browser test blocked by environment; teacher local verification pending. Existing lesson content and artwork untouched. Proposals require approval before implementation. |
 | 2026-12-04 | H446 Year 12 Autumn 2 | D | Local teacher report received: 30 flagged artwork occurrences in 12 New Learning lessons; proposals pending, size/placement triaged separately | Teacher report with occurrence IDs and hashes above; no implementation or lesson approvals |
+| 2026-12-04 | H446 038 · New Learning · occurrence 1 | D | Teacher agrees to review pilot; isolated original/proposed comparison for semantic class blueprint and distinct Student instances; pending artwork approval | Baseline `0ca79e2f699f07d321456e62376bbec693e2db7b`; preview commit `086ef75983057b414e0b86370e51f1a13000f6bc`; [comparison](../review/svg/h446-038-new-learning-proposal.html); local rendering not yet verified; live lesson unchanged |
 
 
 Update this log at each review checkpoint, including rejected or deferred proposals and verification limitations. Link relevant commits or PRs. Do not rewrite the history of prior approvals. No lesson edits are authorized by logging a finding.
