@@ -2598,3 +2598,6 @@ if(/^\/lessons\/(?:h446|j277|year[789])\/lesson-\d{3}\//i.test(location.pathname
   exitScript.async=true;
   document.body.appendChild(exitScript);
 }
+
+/* Optional notes pilot: Year 13 Spring 1 teaching lessons only. */
+(()=>{const m=location.pathname.match(/\/lessons\/h446\/lesson-(\d{3})\/(?:index\.html)?$/i);if(!m||+m[1]<251||+m[1]>279)return;const s=document.createElement('script');s.src='/assets/h446-lesson/student-notes.js?v=20261204-spring1';document.body.append(s);})();
