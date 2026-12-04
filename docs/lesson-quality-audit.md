@@ -25,7 +25,7 @@ Before any commit, inspect the diff and test affected behavior; a source check i
 
 ## Active scope
 
-Stage D (SVG accuracy) is active: H446 Year 12 Autumn 2, New Learning only. Teacher's local report received; 30 flagged occurrences across 12 lessons. Pilot 038 New Learning occurrence 1 approved and locked after teacher visual acceptance. Remaining OOP lessons 039, 040, 041, 043 queued for the next scoped batch; no approval inferred. Size/placement flags for 052 and 054 are recorded for Stage E unless intrinsic to SVG. Other gates and teaching content/shared CSS/JS remain frozen. Approval is limited to the recorded artwork.
+Stage D (SVG accuracy) is active: H446 Year 12 Autumn 2, New Learning only. Teacher's local report received; 30 flagged occurrences across 12 lessons. Pilot 038 New Learning occurrence 1 approved and locked after teacher visual acceptance. Next scoped batch 039, 040, 041, 043 committed at teacher agreement using the approved pilot principles; local verification and approval pending. Size/placement flags for 052 and 054 are recorded for Stage E unless intrinsic to SVG. Other gates and teaching content/shared CSS/JS remain frozen. Approval is limited to the recorded artwork.
 
 ## Lesson status register
 
@@ -35,6 +35,10 @@ Add one row for each confirmed lesson in the active batch. Record individual sta
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | J277 — batch not selected | — | NS | NS | NS | NS | NS | NS | Select scope |
 | H446 038 — New Learning | `0ca79e2` | NS | NS | NS | L (occurrence 1 only) | NS | NS | Teacher visual acceptance; `741e641` |
+| H446 039 — New Learning | `c9fc966` | NS | NS | NS | V (occurrence 1 only) | NS | NS | Scoped SVG refinement; `1d255be`; local review pending |
+| H446 040 — New Learning | `c9fc966` | NS | NS | NS | V (occurrence 1 only) | NS | NS | Scoped SVG refinement; `1d255be`; local review pending |
+| H446 041 — New Learning | `c9fc966` | NS | NS | NS | V (occurrence 1 only) | NS | NS | Scoped SVG refinement; `1d255be`; local review pending |
+| H446 043 — New Learning | `c9fc966` | NS | NS | NS | V (occurrence 1 only) | NS | NS | Scoped SVG refinement; `1d255be`; local review pending |
 
 ## Outstanding review items
 
@@ -56,10 +60,10 @@ Source: teacher's local RHS Visual Review flagged artwork and proposed additions
 | Lesson | Occurrence number and hash | Teacher flag (verbatim) | Review status |
 | --- | --- | --- | --- |
 | [038 — OOP · Classes and Objects](../lessons/h446/lesson-038/index.html#new-learning) | `1: 95f3cadc` | Needs meaningful icons | D — L: teacher approved; locked |
-| [039 — OOP · Attributes, Methods and State](../lessons/h446/lesson-039/index.html#new-learning) | `1: 6ccc2537` | Needs meaningful icons | D — pending proposal |
-| [040 — OOP · Constructors and Initialisation](../lessons/h446/lesson-040/index.html#new-learning) | `1: e21f9d6d` | Needs meaningful icons | D — pending proposal |
-| [041 — OOP · Encapsulation and Access](../lessons/h446/lesson-041/index.html#new-learning) | `1: f4ae40e3` | Needs meaningful icons | D — pending proposal |
-| [043 — OOP · Polymorphism and Overriding](../lessons/h446/lesson-043/index.html#new-learning) | `1: ed3e01d3` | Needs meaningful icons | D — pending proposal |
+| [039 — OOP · Attributes, Methods and State](../lessons/h446/lesson-039/index.html#new-learning) | `1: 6ccc2537` | Needs meaningful icons | D — V: committed, awaiting local review |
+| [040 — OOP · Constructors and Initialisation](../lessons/h446/lesson-040/index.html#new-learning) | `1: e21f9d6d` | Needs meaningful icons | D — V: committed, awaiting local review |
+| [041 — OOP · Encapsulation and Access](../lessons/h446/lesson-041/index.html#new-learning) | `1: f4ae40e3` | Needs meaningful icons | D — V: committed, awaiting local review |
+| [043 — OOP · Polymorphism and Overriding](../lessons/h446/lesson-043/index.html#new-learning) | `1: ed3e01d3` | Needs meaningful icons | D — V: committed, awaiting local review |
 | [052 — Binary Search Trees with Node Objects](../lessons/h446/lesson-052/index.html#new-learning) | `1: abb43f58` | Poor size / placement | E — deferred; inspect intrinsic SVG first |
 | [054 — Hash Tables and Dictionary&lt;TKey,TValue&gt;](../lessons/h446/lesson-054/index.html#new-learning) | `1: 6f3c2683` | Poor size / placement | E — deferred; inspect intrinsic SVG first |
 | [061 — Thinking Ahead: Inputs, Preconditions and Reuse](../lessons/h446/lesson-061/index.html#new-learning) | `1: 80eac649`; `2: 8fc3d8ba`; `3: 08b3f033`; `4: 5623485d`; `5: a052c46c` | Needs meaningful icons | D — pending proposal |
@@ -84,5 +88,6 @@ Proposed batches (not yet approved): 1 — 038, 039, 040, 041, 043 (OOP semantic
 
 | 2026-12-04 | H446 038 · New Learning · occurrence 1 | D | Teacher requests direct commits rather than individual proposal pages; 038 SVG refined on main, awaiting local review (V), not locked | `741e641260ae5ee3bce087fd1c5d9abeec308714`; source comparison confirms only target SVG changed; local browser review outstanding |
 | 2026-12-04 | H446 038 · New Learning · occurrence 1 | D | Teacher confirms revised image looks good in local preview; flagged artwork approved and locked | Implementation `741e641260ae5ee3bce087fd1c5d9abeec308714`; source-only SVG change verified previously; teacher visual acceptance recorded; other phases and gates not approved |
+| 2026-12-04 | H446 039, 040, 041, 043 · New Learning · occurrence 1 each | D | Teacher agrees to next batch of routine semantic SVG refinements directly on main; all four committed, pending local review | Baseline `c9fc966f9b143ca50c0db515ff03a1b19087b9ff`; implementation `1d255bede60117aa07da6a627b04248829da46cd`; balanced SVG tags, identical original text labels and opening attributes, non-target source unchanged; local browser checks outstanding; 038 untouched |
 
 Update this log at each review checkpoint, including rejected or deferred proposals and verification limitations. Link relevant commits or PRs. Do not rewrite the history of prior approvals. No lesson edits are authorized by logging a finding.
