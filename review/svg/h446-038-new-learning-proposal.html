@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>H446 Lesson 038 · SVG proposal · not approved</title>
+<style>html,body{height:100%;margin:0;font:14px system-ui,sans-serif}body{display:flex;flex-direction:column;background:#f4f6f5;color:#173c31}header{display:flex;align-items:center;gap:10px;padding:9px 16px;flex-wrap:wrap;border-bottom:1px solid #bdc9c3}header strong{margin-right:auto}button{font:inherit;padding:7px 12px;border:1px solid #82968a;border-radius:6px;background:white;color:#173c31;cursor:pointer}button[aria-pressed="true"]{background:#173c31;color:white}iframe{border:0;flex:1;width:100%;min-height:0}#status{font-size:12px;color:#405b50}</style></head>
+<body><header><strong>Lesson 038 · New Learning · SVG review only — not approved</strong><button id="original" aria-pressed="false">Original</button><button id="proposed" aria-pressed="true">Proposed</button><span id="status" role="status">Loading lesson…</span></header>
+<iframe id="lesson" title="Lesson 038 classroom preview"></iframe>
+<template id="artwork"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 166" role="img" aria-label="The Student class is a blueprint defining string Name. Two separate new Student() calls produce distinct instances referenced by a and b, storing Ada and Ben respectively.">
+  <defs><marker id="nl038-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker></defs>
+  <g font-family="Arial,sans-serif" fill="#173c31" text-anchor="middle">
+    <text x="116" y="19" font-size="17" font-weight="700">CLASS (definition)</text>
+    <rect x="8" y="30" width="214" height="106" rx="9" fill="#e9f2fb" stroke="#527da3" stroke-width="2"/>
+    <path d="M8 68H222" stroke="#527da3" stroke-width="2"/>
+    <g fill="none" stroke="#315e87" stroke-width="1.9" stroke-linejoin="round">
+      <rect x="20" y="38" width="24" height="23" rx="2"/><path d="M25 44H39M25 49H39M25 54H32M35 52V58M32 55H38"/>
+    </g>
+    <text x="132" y="56" font-size="23" font-weight="700">Student</text>
+    <g fill="none" stroke="#315e87" stroke-width="2" stroke-linecap="round"><rect x="24" y="86" width="28" height="25" rx="4"/><path d="M30 94H46M30 101H42"/></g>
+    <text x="132" y="104" font-size="18">string Name</text>
+    <g stroke="#64748b" stroke-width="2.3" fill="none" marker-end="url(#nl038-arrow)"><path d="M222 82H260V40H386"/><path d="M222 82H260V126H386"/></g>
+    <text x="323" y="30" font-family="monospace" font-size="12.5" fill="#334155">new Student()</text>
+    <text x="323" y="116" font-family="monospace" font-size="12.5" fill="#334155">new Student()</text>
+    <rect x="390" y="8" width="222" height="64" rx="9" fill="#e8f5ec" stroke="#358455" stroke-width="2"/>
+    <g stroke="#287246" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="417" cy="29" r="9"/><path d="M402 58V52a15 15 0 0 1 30 0V58Z"/></g>
+    <text x="522" y="32" font-size="19" font-weight="700">Object a</text><text x="522" y="55" font-size="18">Name = "Ada"</text>
+    <rect x="390" y="94" width="222" height="64" rx="9" fill="#fff4d8" stroke="#b7791f" stroke-width="2"/>
+    <g stroke="#946017" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="417" cy="115" r="9"/><path d="M402 144V138a15 15 0 0 1 30 0V144Z"/></g>
+    <text x="522" y="118" font-size="19" font-weight="700">Object b</text><text x="522" y="141" font-size="18">Name = "Ben"</text>
+  </g>
+</svg></template>
+<script>
+'use strict';
+const frame=document.getElementById('lesson'),status=document.getElementById('status'),original=document.getElementById('original'),proposed=document.getElementById('proposed');
+const expected='The Student class defines a Name field. Two separate calls to new Student create distinct objects, referenced by a and b, with Name values Ada and Ben respectively.';
+const candidate=document.getElementById('artwork').content.querySelector('svg');let target,oldChildren,oldLabel,mode='proposed';
+function show(next){
+ mode=next;original.setAttribute('aria-pressed',String(mode==='original'));proposed.setAttribute('aria-pressed',String(mode==='proposed'));
+ if(!target)return;
+ const source=mode==='proposed'?Array.from(candidate.childNodes):oldChildren;
+ target.replaceChildren(...source.map(n=>target.ownerDocument.importNode(n,true)));
+ target.setAttribute('aria-label',mode==='proposed'?candidate.getAttribute('aria-label'):oldLabel);
+ status.textContent=mode==='proposed'?'Proposal shown · lesson source unchanged':'Original artwork shown';
+}
+original.addEventListener('click',()=>show('original'));proposed.addEventListener('click',()=>show('proposed'));
+frame.addEventListener('load',()=>{
+ try{
+ const hits=Array.from(frame.contentDocument.querySelectorAll('#new-learning .nl-reference svg')).filter(s=>s.getAttribute('aria-label')===expected&&s.getAttribute('viewBox')==='0 0 620 166');
+ if(hits.length!==1){status.textContent='Source differs from reviewed version — no substitution made.';target=null;return;}
+ target=hits[0];oldChildren=Array.from(target.childNodes).map(n=>n.cloneNode(true));oldLabel=target.getAttribute('aria-label');show(mode);
+ }catch(e){status.textContent='Cannot inspect lesson. Use the same local server.';}
+});
+frame.src='../../lessons/h446/lesson-038/index.html#new-learning';
+</script></body></html>
