@@ -25,7 +25,7 @@ Before any commit, inspect the diff and test affected behavior; a source check i
 
 ## Active scope
 
-Stage D (SVG accuracy) is active: H446 Year 12 Autumn 2, New Learning only. Teacher's local report received; 30 flagged occurrences across 12 lessons. Active review pilot: 038 only; separate proposed SVG comparison awaiting teacher approval. Remaining OOP lessons 039, 040, 041, 043 queued; not authorised for implementation. Size/placement flags for 052 and 054 are recorded for Stage E unless intrinsic to SVG. Other gates and teaching content/shared CSS/JS remain frozen. No individual lesson approvals inferred.
+Stage D (SVG accuracy) is active: H446 Year 12 Autumn 2, New Learning only. Teacher's local report received; 30 flagged occurrences across 12 lessons. Active review pilot: 038 only; scoped SVG committed directly at teacher request, awaiting local verification. Remaining OOP lessons 039, 040, 041, 043 queued for a scoped batch; no approval inferred. Size/placement flags for 052 and 054 are recorded for Stage E unless intrinsic to SVG. Other gates and teaching content/shared CSS/JS remain frozen. No individual lesson approvals inferred.
 
 ## Lesson status register
 
@@ -55,7 +55,7 @@ Source: teacher's local RHS Visual Review flagged artwork and proposed additions
 
 | Lesson | Occurrence number and hash | Teacher flag (verbatim) | Review status |
 | --- | --- | --- | --- |
-| [038 — OOP · Classes and Objects](../lessons/h446/lesson-038/index.html#new-learning) | `1: 95f3cadc` | Needs meaningful icons | D — pending proposal |
+| [038 — OOP · Classes and Objects](../lessons/h446/lesson-038/index.html#new-learning) | `1: 95f3cadc` | Needs meaningful icons | D — V: committed, awaiting local review |
 | [039 — OOP · Attributes, Methods and State](../lessons/h446/lesson-039/index.html#new-learning) | `1: 6ccc2537` | Needs meaningful icons | D — pending proposal |
 | [040 — OOP · Constructors and Initialisation](../lessons/h446/lesson-040/index.html#new-learning) | `1: e21f9d6d` | Needs meaningful icons | D — pending proposal |
 | [041 — OOP · Encapsulation and Access](../lessons/h446/lesson-041/index.html#new-learning) | `1: f4ae40e3` | Needs meaningful icons | D — pending proposal |
@@ -82,5 +82,6 @@ Proposed batches (not yet approved): 1 — 038, 039, 040, 041, 043 (OOP semantic
 | 2026-12-04 | H446 Year 12 Autumn 2 | D | Local teacher report received: 30 flagged artwork occurrences in 12 New Learning lessons; proposals pending, size/placement triaged separately | Teacher report with occurrence IDs and hashes above; no implementation or lesson approvals |
 | 2026-12-04 | H446 038 · New Learning · occurrence 1 | D | Teacher agrees to review pilot; isolated original/proposed comparison for semantic class blueprint and distinct Student instances; pending artwork approval | Baseline `0ca79e2f699f07d321456e62376bbec693e2db7b`; preview commit `086ef75983057b414e0b86370e51f1a13000f6bc`; [comparison](../review/svg/h446-038-new-learning-proposal.html); local rendering not yet verified; live lesson unchanged |
 
+| 2026-12-04 | H446 038 · New Learning · occurrence 1 | D | Teacher requests direct commits rather than individual proposal pages; 038 SVG refined on main, awaiting local review (V), not locked | `741e641260ae5ee3bce087fd1c5d9abeec308714`; source comparison confirms only target SVG changed; local browser review outstanding |
 
 Update this log at each review checkpoint, including rejected or deferred proposals and verification limitations. Link relevant commits or PRs. Do not rewrite the history of prior approvals. No lesson edits are authorized by logging a finding.
