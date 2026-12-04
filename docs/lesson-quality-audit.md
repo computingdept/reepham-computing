@@ -25,7 +25,7 @@ Before any commit, inspect the diff and test affected behavior; a source check i
 
 ## Active scope
 
-Stage D (SVG accuracy) is active: H446 Year 12 Autumn 2, New Learning only. Teacher's local report received; 30 flagged occurrences across 12 lessons. Pilot 038 New Learning occurrence 1 approved and locked after teacher visual acceptance. 039, 040, 041, 043 New Learning occurrence 1 approved and locked after teacher acceptance. 047 SVG approved and locked; 048–051 retained without edits. Next batch 052–056, New Learning only. Size/placement flags for 052 and 054 are recorded for Stage E unless intrinsic to SVG. Other gates and teaching content/shared CSS/JS remain frozen. Approval is limited to the recorded artwork.
+Stage D (SVG accuracy) is active: H446 Year 12 Autumn 2, New Learning only. Teacher's local report received; 30 flagged occurrences across 12 lessons. Pilot 038 New Learning occurrence 1 approved and locked after teacher visual acceptance. 039, 040, 041, 043 New Learning occurrence 1 approved and locked after teacher acceptance. 047 SVG approved and locked; 048–051 retained without edits. 052–056 inspected; 052/054 refined and awaiting local review; 053/055/056 retained. Size/placement flags for 052 and 054 are recorded for Stage E unless intrinsic to SVG. Other gates and teaching content/shared CSS/JS remain frozen. Approval is limited to the recorded artwork.
 
 ## Course-wide educational SVG standard and rollout
 
@@ -68,6 +68,16 @@ Read-only inspection while 039/040/041/043 await local acceptance. Baseline `c0d
 
 Teacher asked for local review links only for changed artwork. Retain recommendations do not constitute teacher visual approval or a locked phase.
 
+### Year 12 New Learning — lessons 052–056
+
+| Lesson | Decision | Evidence / status |
+| --- | --- | --- |
+| 052 | Refine | BST insertion comparison labels, connected nodes and inorder output separated within original SVG dimensions. V — local review pending. |
+| 053 | Retain | Graph edges A–B, A–C, B–D match adjacency list. Source review only. |
+| 054 | Refine | Wider key/value tables, larger values and clear update arrow; logical mapping, not physical buckets. V — local review pending. |
+| 055 | Retain | Existing visual comparisons support choice of structure by operation. Source review only. |
+| 056 | Retain | Existing 14 reveal frames show post-order and breadth-first traversal correctly. Source review only. |
+
 ## Lesson status register
 
 Add one row for each confirmed lesson in the active batch. Record individual stage statuses; do not mark a course or batch as approved based on a sample.
@@ -105,8 +115,8 @@ Source: teacher's local RHS Visual Review flagged artwork and proposed additions
 | [040 — OOP · Constructors and Initialisation](../lessons/h446/lesson-040/index.html#new-learning) | `1: e21f9d6d` | Needs meaningful icons | D — L: teacher approved; locked |
 | [041 — OOP · Encapsulation and Access](../lessons/h446/lesson-041/index.html#new-learning) | `1: f4ae40e3` | Needs meaningful icons | D — L: teacher approved; locked |
 | [043 — OOP · Polymorphism and Overriding](../lessons/h446/lesson-043/index.html#new-learning) | `1: ed3e01d3` | Needs meaningful icons | D — L: teacher approved; locked |
-| [052 — Binary Search Trees with Node Objects](../lessons/h446/lesson-052/index.html#new-learning) | `1: abb43f58` | Poor size / placement | E — deferred; inspect intrinsic SVG first |
-| [054 — Hash Tables and Dictionary&lt;TKey,TValue&gt;](../lessons/h446/lesson-054/index.html#new-learning) | `1: 6f3c2683` | Poor size / placement | E — deferred; inspect intrinsic SVG first |
+| [052 — Binary Search Trees with Node Objects](../lessons/h446/lesson-052/index.html#new-learning) | `1: abb43f58` | Poor size / placement | D — V: intrinsic SVG refined; layout gate remains deferred |
+| [054 — Hash Tables and Dictionary&lt;TKey,TValue&gt;](../lessons/h446/lesson-054/index.html#new-learning) | `1: 6f3c2683` | Poor size / placement | D — V: intrinsic SVG refined; layout gate remains deferred |
 | [061 — Thinking Ahead: Inputs, Preconditions and Reuse](../lessons/h446/lesson-061/index.html#new-learning) | `1: 80eac649`; `2: 8fc3d8ba`; `3: 08b3f033`; `4: 5623485d`; `5: a052c46c` | Needs meaningful icons | D — pending proposal |
 | [062 — Thinking Procedurally: Ordered Subtasks](../lessons/h446/lesson-062/index.html#new-learning) | `1: ac1b2176`; `2: a6cb6aa7`; `3: 024611d2`; `4: f2af68aa`; `5: 40a7a7d8` | Needs meaningful icons | D — pending proposal |
 | [065 — Computational Methods: Recognising Solvable Problems](../lessons/h446/lesson-065/index.html#new-learning) | `1: 7e7caa9c`; `2: abb6036a`; `3: ca4a889c`; `4: ff986bdb`; `5: a05db83e` | Needs meaningful icons | D — pending proposal |
@@ -135,5 +145,6 @@ Batch queue: 1 — 038, 039, 040, 041, 043 (approved and locked); 2 — 052, 054
 | 2026-12-04 | H446 039, 040, 041, 043 · New Learning · occurrence 1 each | D | Teacher confirms all four updated SVGs good; approved and locked | `1d255bede60117aa07da6a627b04248829da46cd`; teacher acceptance recorded; approval limited to named artwork, not other phases or gates |
 | 2026-12-04 | H446 047–051 · New Learning | D | Refined 047 to show the 2D and 3D indexed state already present in C#; retained 048–051 after source inspection | Baseline `75a73634ef493d7ef5e8df85c5b42558e3c1db9c`; 047 implementation `ada9729fc46e905ef23447072a1f6071dbac9117`; SVG-only diff verified; local rendering/approval pending for 047; retained artwork not visually verified or teacher locked |
 | 2026-12-04 | H446 047 · New Learning | D | Teacher confirms revised 2D/3D array SVG looks good; artwork approved and locked | `ada9729fc46e905ef23447072a1f6071dbac9117`; teacher acceptance; other phases and gates unchanged |
+| 2026-12-04 | H446 052–056 · New Learning | D | Refined intrinsic artwork readability for 052 and 054; retained 053, 055, 056 after source inspection | Baseline `cdc3776df8e9cd03756af42899947f35847c88aa`; implementation `752476506968c393fc081fd6ead2930ac0e8b674`; only two target SVGs changed, same viewBoxes; local verification and approval pending. Layout issues outside SVG deferred to Stage E. |
 
 Update this log at each review checkpoint, including rejected or deferred proposals and verification limitations. Link relevant commits or PRs. Do not rewrite the history of prior approvals. No lesson edits are authorized by logging a finding.
