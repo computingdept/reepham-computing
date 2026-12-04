@@ -25,7 +25,7 @@ Before any commit, inspect the diff and test affected behavior; a source check i
 
 ## Active scope
 
-Stage D (SVG accuracy) is active: H446 Year 12 Autumn 2, New Learning only. Teacher's local report received; 30 flagged occurrences across 12 lessons. Pilot 038 New Learning occurrence 1 approved and locked after teacher visual acceptance. Next scoped batch 039, 040, 041, 043 committed at teacher agreement using the approved pilot principles; local verification and approval pending. Size/placement flags for 052 and 054 are recorded for Stage E unless intrinsic to SVG. Other gates and teaching content/shared CSS/JS remain frozen. Approval is limited to the recorded artwork.
+Stage D (SVG accuracy) is active: H446 Year 12 Autumn 2, New Learning only. Teacher's local report received; 30 flagged occurrences across 12 lessons. Pilot 038 New Learning occurrence 1 approved and locked after teacher visual acceptance. 039, 040, 041, 043 New Learning occurrence 1 approved and locked after teacher acceptance. Next editing batch may proceed within Year 12 New Learning. Size/placement flags for 052 and 054 are recorded for Stage E unless intrinsic to SVG. Other gates and teaching content/shared CSS/JS remain frozen. Approval is limited to the recorded artwork.
 
 ## Course-wide educational SVG standard and rollout
 
@@ -54,7 +54,7 @@ Read-only inspection while 039/040/041/043 await local acceptance. Baseline `c0d
 | 045 | Factorial call/return values, in final explanation reveal | Retain provisionally: accurate call/return sequence; preserve reveal timing |
 | 046 | CountDigits call/return values, in third explanation reveal | Retain provisionally: accurate recursive state and return values; preserve reveal timing |
 
-036 was previously identified as the same specialist presentation route; review separately if needed. Local browser verification of the five source-triaged lessons remains outstanding; no lesson or artwork changes in this checkpoint. Resume routine edits after current OOP batch review. No need to add icons merely to satisfy the standard.
+036 was previously identified as the same specialist presentation route; review separately if needed. Local browser verification of the five source-triaged lessons remains outstanding; no lesson or artwork changes in this checkpoint. OOP batch now approved; resume routine edits within the current phase. No need to add icons merely to satisfy the standard.
 
 ## Lesson status register
 
@@ -64,10 +64,10 @@ Add one row for each confirmed lesson in the active batch. Record individual sta
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | J277 — batch not selected | — | NS | NS | NS | NS | NS | NS | Select scope |
 | H446 038 — New Learning | `0ca79e2` | NS | NS | NS | L (occurrence 1 only) | NS | NS | Teacher visual acceptance; `741e641` |
-| H446 039 — New Learning | `c9fc966` | NS | NS | NS | V (occurrence 1 only) | NS | NS | Scoped SVG refinement; `1d255be`; local review pending |
-| H446 040 — New Learning | `c9fc966` | NS | NS | NS | V (occurrence 1 only) | NS | NS | Scoped SVG refinement; `1d255be`; local review pending |
-| H446 041 — New Learning | `c9fc966` | NS | NS | NS | V (occurrence 1 only) | NS | NS | Scoped SVG refinement; `1d255be`; local review pending |
-| H446 043 — New Learning | `c9fc966` | NS | NS | NS | V (occurrence 1 only) | NS | NS | Scoped SVG refinement; `1d255be`; local review pending |
+| H446 039 — New Learning | `c9fc966` | NS | NS | NS | L (occurrence 1 only) | NS | NS | Teacher visual acceptance; `1d255be` |
+| H446 040 — New Learning | `c9fc966` | NS | NS | NS | L (occurrence 1 only) | NS | NS | Teacher visual acceptance; `1d255be` |
+| H446 041 — New Learning | `c9fc966` | NS | NS | NS | L (occurrence 1 only) | NS | NS | Teacher visual acceptance; `1d255be` |
+| H446 043 — New Learning | `c9fc966` | NS | NS | NS | L (occurrence 1 only) | NS | NS | Teacher visual acceptance; `1d255be` |
 
 ## Outstanding review items
 
@@ -89,10 +89,10 @@ Source: teacher's local RHS Visual Review flagged artwork and proposed additions
 | Lesson | Occurrence number and hash | Teacher flag (verbatim) | Review status |
 | --- | --- | --- | --- |
 | [038 — OOP · Classes and Objects](../lessons/h446/lesson-038/index.html#new-learning) | `1: 95f3cadc` | Needs meaningful icons | D — L: teacher approved; locked |
-| [039 — OOP · Attributes, Methods and State](../lessons/h446/lesson-039/index.html#new-learning) | `1: 6ccc2537` | Needs meaningful icons | D — V: committed, awaiting local review |
-| [040 — OOP · Constructors and Initialisation](../lessons/h446/lesson-040/index.html#new-learning) | `1: e21f9d6d` | Needs meaningful icons | D — V: committed, awaiting local review |
-| [041 — OOP · Encapsulation and Access](../lessons/h446/lesson-041/index.html#new-learning) | `1: f4ae40e3` | Needs meaningful icons | D — V: committed, awaiting local review |
-| [043 — OOP · Polymorphism and Overriding](../lessons/h446/lesson-043/index.html#new-learning) | `1: ed3e01d3` | Needs meaningful icons | D — V: committed, awaiting local review |
+| [039 — OOP · Attributes, Methods and State](../lessons/h446/lesson-039/index.html#new-learning) | `1: 6ccc2537` | Needs meaningful icons | D — L: teacher approved; locked |
+| [040 — OOP · Constructors and Initialisation](../lessons/h446/lesson-040/index.html#new-learning) | `1: e21f9d6d` | Needs meaningful icons | D — L: teacher approved; locked |
+| [041 — OOP · Encapsulation and Access](../lessons/h446/lesson-041/index.html#new-learning) | `1: f4ae40e3` | Needs meaningful icons | D — L: teacher approved; locked |
+| [043 — OOP · Polymorphism and Overriding](../lessons/h446/lesson-043/index.html#new-learning) | `1: ed3e01d3` | Needs meaningful icons | D — L: teacher approved; locked |
 | [052 — Binary Search Trees with Node Objects](../lessons/h446/lesson-052/index.html#new-learning) | `1: abb43f58` | Poor size / placement | E — deferred; inspect intrinsic SVG first |
 | [054 — Hash Tables and Dictionary&lt;TKey,TValue&gt;](../lessons/h446/lesson-054/index.html#new-learning) | `1: 6f3c2683` | Poor size / placement | E — deferred; inspect intrinsic SVG first |
 | [061 — Thinking Ahead: Inputs, Preconditions and Reuse](../lessons/h446/lesson-061/index.html#new-learning) | `1: 80eac649`; `2: 8fc3d8ba`; `3: 08b3f033`; `4: 5623485d`; `5: a052c46c` | Needs meaningful icons | D — pending proposal |
@@ -101,7 +101,7 @@ Source: teacher's local RHS Visual Review flagged artwork and proposed additions
 | [066 — Problem Decomposition: Build a Useful Solution](../lessons/h446/lesson-066/index.html#new-learning) | `1: ce289e50`; `2: c38dc033`; `3: 4e59968b`; `4: f6f39dba` | Review requested — decomposition diagram | D — pending proposal |
 | [068 — Backtracking: Choices, Dead Ends and Undo](../lessons/h446/lesson-068/index.html#new-learning) | `1: 5bda4ea9`; `2: c0036e28`; `3: a6787cd7`; `4: 832284ce` | Review requested — use a maze | D — pending proposal |
 
-Batch queue: 1 — 038 (locked), 039, 040, 041, 043 (committed, awaiting local review); 2 — 052, 054 (size/placement, defer to E unless intrinsic to SVG); 3 — 061, 062, 065 (computational thinking); 4 — 066 (decomposition); 5 — 068 (maze). Batches 2–5 have not been activated. Use meaningful visual cues rather than decorative icons; if changes are purely stylistic, defer to C. Preserve existing teaching text, code, reveals and shared CSS/JS. Inspect actual artwork, reconcile occurrence/hash with the baseline and follow the approved direct-commit workflow for routine refinements; seek explicit approval before materially new artwork designs, additions or behaviour changes. Current batch remains pending local approval.
+Batch queue: 1 — 038, 039, 040, 041, 043 (approved and locked); 2 — 052, 054 (size/placement, defer to E unless intrinsic to SVG); 3 — 061, 062, 065 (computational thinking); 4 — 066 (decomposition); 5 — 068 (maze). Batches 2–5 have not been activated. Use meaningful visual cues rather than decorative icons; if changes are purely stylistic, defer to C. Preserve existing teaching text, code, reveals and shared CSS/JS. Inspect actual artwork, reconcile occurrence/hash with the baseline and follow the approved direct-commit workflow for routine refinements; seek explicit approval before materially new artwork designs, additions or behaviour changes. OOP batch closed; next batch remains subject to scoped source checks.
 
 ## Decision and change history
 
@@ -120,5 +120,6 @@ Batch queue: 1 — 038 (locked), 039, 040, 041, 043 (committed, awaiting local r
 | 2026-12-04 | H446 039, 040, 041, 043 · New Learning · occurrence 1 each | D | Teacher agrees to next batch of routine semantic SVG refinements directly on main; all four committed, pending local review | Baseline `c9fc966f9b143ca50c0db515ff03a1b19087b9ff`; implementation `1d255bede60117aa07da6a627b04248829da46cd`; balanced SVG tags, identical original text labels and opening attributes, non-target source unchanged; local browser checks outstanding; 038 untouched |
 | 2026-12-04 | J277 / H446 | D | Teacher agrees to course-wide educational SVG standard: theory meaning, programming code-first state/execution, algorithm processes and technical accuracy; progressive retain/refine/replace/add triage | Standard recorded in AGENTS.md; no lesson changes, no new batch activated, no pending visual approvals inferred; existing 038 lock retained |
 | 2026-12-04 | J277 / H446 Autumn 2 | D | Teacher agrees rollout sequence Year 12 → Year 13 → Year 10 → Year 11; New Learning → I Do → We Do within each year; source triage of 037, 042, 044, 045, 046 | Curriculum ranges verified against hubs at `c0da5e6ca7b91a9107651589cda88170bcb8325c`; 036/037 specialist redirects; provisional retain recommendations for 042, 044, 045, 046; no lesson changes, no new approval inferred, visual verification outstanding |
+| 2026-12-04 | H446 039, 040, 041, 043 · New Learning · occurrence 1 each | D | Teacher confirms all four updated SVGs good; approved and locked | `1d255bede60117aa07da6a627b04248829da46cd`; teacher acceptance recorded; approval limited to named artwork, not other phases or gates |
 
 Update this log at each review checkpoint, including rejected or deferred proposals and verification limitations. Link relevant commits or PRs. Do not rewrite the history of prior approvals. No lesson edits are authorized by logging a finding.
