@@ -25,7 +25,7 @@ Before any commit, inspect the diff and test affected behavior; a source check i
 
 ## Active scope
 
-Stage D (SVG accuracy) is active: H446 Year 12 Autumn 2, New Learning only. Teacher's local report received; 30 flagged occurrences across 12 lessons. Active review pilot: 038 only; scoped SVG committed directly at teacher request, awaiting local verification. Remaining OOP lessons 039, 040, 041, 043 queued for a scoped batch; no approval inferred. Size/placement flags for 052 and 054 are recorded for Stage E unless intrinsic to SVG. Other gates and teaching content/shared CSS/JS remain frozen. No individual lesson approvals inferred.
+Stage D (SVG accuracy) is active: H446 Year 12 Autumn 2, New Learning only. Teacher's local report received; 30 flagged occurrences across 12 lessons. Pilot 038 New Learning occurrence 1 approved and locked after teacher visual acceptance. Remaining OOP lessons 039, 040, 041, 043 queued for the next scoped batch; no approval inferred. Size/placement flags for 052 and 054 are recorded for Stage E unless intrinsic to SVG. Other gates and teaching content/shared CSS/JS remain frozen. Approval is limited to the recorded artwork.
 
 ## Lesson status register
 
@@ -34,7 +34,7 @@ Add one row for each confirmed lesson in the active batch. Record individual sta
 | Course / lesson / phase or preview | Baseline commit | A | B | C | D | E | F | Evidence / next action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | J277 — batch not selected | — | NS | NS | NS | NS | NS | NS | Select scope |
-| H446 — batch not selected | — | NS | NS | NS | NS | NS | NS | Select scope |
+| H446 038 — New Learning | `0ca79e2` | NS | NS | NS | L (occurrence 1 only) | NS | NS | Teacher visual acceptance; `741e641` |
 
 ## Outstanding review items
 
@@ -55,7 +55,7 @@ Source: teacher's local RHS Visual Review flagged artwork and proposed additions
 
 | Lesson | Occurrence number and hash | Teacher flag (verbatim) | Review status |
 | --- | --- | --- | --- |
-| [038 — OOP · Classes and Objects](../lessons/h446/lesson-038/index.html#new-learning) | `1: 95f3cadc` | Needs meaningful icons | D — V: committed, awaiting local review |
+| [038 — OOP · Classes and Objects](../lessons/h446/lesson-038/index.html#new-learning) | `1: 95f3cadc` | Needs meaningful icons | D — L: teacher approved; locked |
 | [039 — OOP · Attributes, Methods and State](../lessons/h446/lesson-039/index.html#new-learning) | `1: 6ccc2537` | Needs meaningful icons | D — pending proposal |
 | [040 — OOP · Constructors and Initialisation](../lessons/h446/lesson-040/index.html#new-learning) | `1: e21f9d6d` | Needs meaningful icons | D — pending proposal |
 | [041 — OOP · Encapsulation and Access](../lessons/h446/lesson-041/index.html#new-learning) | `1: f4ae40e3` | Needs meaningful icons | D — pending proposal |
@@ -63,7 +63,7 @@ Source: teacher's local RHS Visual Review flagged artwork and proposed additions
 | [052 — Binary Search Trees with Node Objects](../lessons/h446/lesson-052/index.html#new-learning) | `1: abb43f58` | Poor size / placement | E — deferred; inspect intrinsic SVG first |
 | [054 — Hash Tables and Dictionary&lt;TKey,TValue&gt;](../lessons/h446/lesson-054/index.html#new-learning) | `1: 6f3c2683` | Poor size / placement | E — deferred; inspect intrinsic SVG first |
 | [061 — Thinking Ahead: Inputs, Preconditions and Reuse](../lessons/h446/lesson-061/index.html#new-learning) | `1: 80eac649`; `2: 8fc3d8ba`; `3: 08b3f033`; `4: 5623485d`; `5: a052c46c` | Needs meaningful icons | D — pending proposal |
-| [062 — Thinking Procedurally: Ordered Subtasks](../lessons/h446/lesson-062/index.html#new-learning) | `1: ac1b2176`; `2: a6cb6aa`; `3: 024611d2`; `4: f2af68aa`; `5: 40a7a7d8` | Needs meaningful icons | D — pending proposal |
+| [062 — Thinking Procedurally: Ordered Subtasks](../lessons/h446/lesson-062/index.html#new-learning) | `1: ac1b2176`; `2: a6cb6aa7`; `3: 024611d2`; `4: f2af68aa`; `5: 40a7a7d8` | Needs meaningful icons | D — pending proposal |
 | [065 — Computational Methods: Recognising Solvable Problems](../lessons/h446/lesson-065/index.html#new-learning) | `1: 7e7caa9c`; `2: abb6036a`; `3: ca4a889c`; `4: ff986bdb`; `5: a05db83e` | Needs meaningful icons | D — pending proposal |
 | [066 — Problem Decomposition: Build a Useful Solution](../lessons/h446/lesson-066/index.html#new-learning) | `1: ce289e50`; `2: c38dc033`; `3: 4e59968b`; `4: f6f39dba` | Review requested — decomposition diagram | D — pending proposal |
 | [068 — Backtracking: Choices, Dead Ends and Undo](../lessons/h446/lesson-068/index.html#new-learning) | `1: 5bda4ea9`; `2: c0036e28`; `3: a6787cd7`; `4: 832284ce` | Review requested — use a maze | D — pending proposal |
@@ -83,5 +83,6 @@ Proposed batches (not yet approved): 1 — 038, 039, 040, 041, 043 (OOP semantic
 | 2026-12-04 | H446 038 · New Learning · occurrence 1 | D | Teacher agrees to review pilot; isolated original/proposed comparison for semantic class blueprint and distinct Student instances; pending artwork approval | Baseline `0ca79e2f699f07d321456e62376bbec693e2db7b`; preview commit `086ef75983057b414e0b86370e51f1a13000f6bc`; [comparison](../review/svg/h446-038-new-learning-proposal.html); local rendering not yet verified; live lesson unchanged |
 
 | 2026-12-04 | H446 038 · New Learning · occurrence 1 | D | Teacher requests direct commits rather than individual proposal pages; 038 SVG refined on main, awaiting local review (V), not locked | `741e641260ae5ee3bce087fd1c5d9abeec308714`; source comparison confirms only target SVG changed; local browser review outstanding |
+| 2026-12-04 | H446 038 · New Learning · occurrence 1 | D | Teacher confirms revised image looks good in local preview; flagged artwork approved and locked | Implementation `741e641260ae5ee3bce087fd1c5d9abeec308714`; source-only SVG change verified previously; teacher visual acceptance recorded; other phases and gates not approved |
 
 Update this log at each review checkpoint, including rejected or deferred proposals and verification limitations. Link relevant commits or PRs. Do not rewrite the history of prior approvals. No lesson edits are authorized by logging a finding.
