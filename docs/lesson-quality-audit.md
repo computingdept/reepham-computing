@@ -31,6 +31,31 @@ Stage D (SVG accuracy) is active: H446 Year 12 Autumn 2, New Learning only. Teac
 
 The teacher agrees to apply the [mandatory educational SVG quality standard](../AGENTS.md#mandatory-educational-svg-quality-standard-4-december-2026) progressively across J277 and H446. This is not permission to redesign all SVGs. Retain effective artwork; only refine/replace/add when a specific learning benefit is identified. Code-first execution and state accuracy take priority in programming visuals. Inventory through the existing local review tool, by course, year, half-term and phase; inspect source and rendered context. Record occurrence, fingerprint, baseline, reason, decision, implementation commit and teacher verification. Missing phase/specialist routes and no-SVG-required are distinct. No total artwork count is yet verified. No additional course, phase or batch is active until the current checkpoint closes and the next batch is agreed.
 
+## Autumn 2 bounded rollout — agreed 2026-12-04
+
+| Order | Course / year | Lesson range | Phases, in order |
+| --- | --- | --- | --- |
+| 1 | H446 Year 12 | 036–070 | New Learning → I Do → We Do |
+| 2 | H446 Year 13 | 216–250 | New Learning → I Do → We Do |
+| 3 | J277 Year 10 | 019–036 | New Learning → I Do → We Do |
+| 4 | J277 Year 11 | 114–131 | New Learning → I Do → We Do |
+
+Ranges checked against `const programmes` in both curriculum hubs at baseline `c0da5e6ca7b91a9107651589cda88170bcb8325c`. 106 numbered lessons; 318 maximum phase slots before specialist exclusions. Actual SVG count not verified. Work one phase of one year at a time, batches up to five lessons, close the local review checkpoint before the next editing batch. Current active phase: Year 12 New Learning. All other phases, terms, teaching text, code, shared CSS/JS and locked artwork remain frozen. The agreed order does not constitute visual approval.
+
+### Year 12 New Learning — next source-triage checkpoint
+
+Read-only inspection while 039/040/041/043 await local acceptance. Baseline `c0da5e6ca7b91a9107651589cda88170bcb8325c`. These are source-level recommendations, not rendered approvals or completed phase reviews.
+
+| Lesson | Source artwork | Recommendation |
+| --- | --- | --- |
+| 037 | Specialist guided A3 mind-map redirect | Manual review, not missing SVG |
+| 042 | Inheritance diagram, Animal and Dog; hollow triangle towards base class | Retain provisionally: conventional notation explains inheritance; no decorative icons needed |
+| 044 | LibraryBook class model and successful Borrow state transition | Retain provisionally: already maps attributes, methods and state to code |
+| 045 | Factorial call/return values, in final explanation reveal | Retain provisionally: accurate call/return sequence; preserve reveal timing |
+| 046 | CountDigits call/return values, in third explanation reveal | Retain provisionally: accurate recursive state and return values; preserve reveal timing |
+
+036 was previously identified as the same specialist presentation route; review separately if needed. Local browser verification of the five source-triaged lessons remains outstanding; no lesson or artwork changes in this checkpoint. Resume routine edits after current OOP batch review. No need to add icons merely to satisfy the standard.
+
 ## Lesson status register
 
 Add one row for each confirmed lesson in the active batch. Record individual stage statuses; do not mark a course or batch as approved based on a sample.
@@ -94,5 +119,6 @@ Batch queue: 1 — 038 (locked), 039, 040, 041, 043 (committed, awaiting local r
 | 2026-12-04 | H446 038 · New Learning · occurrence 1 | D | Teacher confirms revised image looks good in local preview; flagged artwork approved and locked | Implementation `741e641260ae5ee3bce087fd1c5d9abeec308714`; source-only SVG change verified previously; teacher visual acceptance recorded; other phases and gates not approved |
 | 2026-12-04 | H446 039, 040, 041, 043 · New Learning · occurrence 1 each | D | Teacher agrees to next batch of routine semantic SVG refinements directly on main; all four committed, pending local review | Baseline `c9fc966f9b143ca50c0db515ff03a1b19087b9ff`; implementation `1d255bede60117aa07da6a627b04248829da46cd`; balanced SVG tags, identical original text labels and opening attributes, non-target source unchanged; local browser checks outstanding; 038 untouched |
 | 2026-12-04 | J277 / H446 | D | Teacher agrees to course-wide educational SVG standard: theory meaning, programming code-first state/execution, algorithm processes and technical accuracy; progressive retain/refine/replace/add triage | Standard recorded in AGENTS.md; no lesson changes, no new batch activated, no pending visual approvals inferred; existing 038 lock retained |
+| 2026-12-04 | J277 / H446 Autumn 2 | D | Teacher agrees rollout sequence Year 12 → Year 13 → Year 10 → Year 11; New Learning → I Do → We Do within each year; source triage of 037, 042, 044, 045, 046 | Curriculum ranges verified against hubs at `c0da5e6ca7b91a9107651589cda88170bcb8325c`; 036/037 specialist redirects; provisional retain recommendations for 042, 044, 045, 046; no lesson changes, no new approval inferred, visual verification outstanding |
 
 Update this log at each review checkpoint, including rejected or deferred proposals and verification limitations. Link relevant commits or PRs. Do not rewrite the history of prior approvals. No lesson edits are authorized by logging a finding.
