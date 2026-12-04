@@ -25,7 +25,7 @@ Before any commit, inspect the diff and test affected behavior; a source check i
 
 ## Active scope
 
-No batch selected. Stage D (SVG accuracy) is the first active review stage at the teacher's request (2026-12-04). Inspect existing artwork locally before proposing fixes; defer all other gates and freeze teaching content and shared CSS/JS. No individual lesson approvals inferred.
+Stage D (SVG accuracy) is active: H446 Year 12 Autumn 2, New Learning only. Teacher's local report received; 30 flagged occurrences across 12 lessons. Proposed first review batch: 038, 039, 040, 041, 043; awaiting agreement before proposals are implemented. Size/placement flags for 052 and 054 are recorded for Stage E unless intrinsic to SVG. Other gates and teaching content/shared CSS/JS remain frozen. No individual lesson approvals inferred.
 
 ## Lesson status register
 
@@ -49,6 +49,27 @@ These are reported review targets, not verified defects in every lesson.
 
 For each new issue record course, lesson ID, phase, gate, exact defect, proposed fix, evidence, status and related commit when available.
 
+## H446 Year 12 Autumn 2 — New Learning flagged artwork (2026-12-04)
+
+Source: teacher's local RHS Visual Review flagged artwork and proposed additions report, explicitly not approved for implementation. 30 occurrences across 12 lessons; all have “Reveal not identified”. Occurrence keys use the prefix `H446-12-{lesson}-new-learning-{occurrence}` and the hashes below. The local lesson URL uses `http://localhost:8000/lessons/h446/lesson-{lesson}/index.html#new-learning`. Baseline commit of the actual local inspection has not been supplied; capture it and reconcile hashes before proposing edits. No additions or existing artwork approvals inferred.
+
+| Lesson | Occurrence number and hash | Teacher flag (verbatim) | Review status |
+| --- | --- | --- | --- |
+| [038 — OOP · Classes and Objects](../lessons/h446/lesson-038/index.html#new-learning) | `1: 95f3cadc` | Needs meaningful icons | D — pending proposal |
+| [039 — OOP · Attributes, Methods and State](../lessons/h446/lesson-039/index.html#new-learning) | `1: 6ccc2537` | Needs meaningful icons | D — pending proposal |
+| [040 — OOP · Constructors and Initialisation](../lessons/h446/lesson-040/index.html#new-learning) | `1: e21f9d6d` | Needs meaningful icons | D — pending proposal |
+| [041 — OOP · Encapsulation and Access](../lessons/h446/lesson-041/index.html#new-learning) | `1: f4ae40e3` | Needs meaningful icons | D — pending proposal |
+| [043 — OOP · Polymorphism and Overriding](../lessons/h446/lesson-043/index.html#new-learning) | `1: ed3e01d3` | Needs meaningful icons | D — pending proposal |
+| [052 — Binary Search Trees with Node Objects](../lessons/h446/lesson-052/index.html#new-learning) | `1: abb43f58` | Poor size / placement | E — deferred; inspect intrinsic SVG first |
+| [054 — Hash Tables and Dictionary&lt;TKey,TValue&gt;](../lessons/h446/lesson-054/index.html#new-learning) | `1: 6f3c2683` | Poor size / placement | E — deferred; inspect intrinsic SVG first |
+| [061 — Thinking Ahead: Inputs, Preconditions and Reuse](../lessons/h446/lesson-061/index.html#new-learning) | `1: 80eac649`; `2: 8fc3d8ba`; `3: 08b3f033`; `4: 5623485d`; `5: a052c46c` | Needs meaningful icons | D — pending proposal |
+| [062 — Thinking Procedurally: Ordered Subtasks](../lessons/h446/lesson-062/index.html#new-learning) | `1: ac1b2176`; `2: a6cb6aa`; `3: 024611d2`; `4: f2af68aa`; `5: 40a7a7d8` | Needs meaningful icons | D — pending proposal |
+| [065 — Computational Methods: Recognising Solvable Problems](../lessons/h446/lesson-065/index.html#new-learning) | `1: 7e7caa9c`; `2: abb6036a`; `3: ca4a889c`; `4: ff986bdb`; `5: a05db83e` | Needs meaningful icons | D — pending proposal |
+| [066 — Problem Decomposition: Build a Useful Solution](../lessons/h446/lesson-066/index.html#new-learning) | `1: ce289e50`; `2: c38dc033`; `3: 4e59968b`; `4: f6f39dba` | Review requested — decomposition diagram | D — pending proposal |
+| [068 — Backtracking: Choices, Dead Ends and Undo](../lessons/h446/lesson-068/index.html#new-learning) | `1: 5bda4ea9`; `2: c0036e28`; `3: a6787cd7`; `4: 832284ce` | Review requested — use a maze | D — pending proposal |
+
+Proposed batches (not yet approved): 1 — 038, 039, 040, 041, 043 (OOP semantic illustrations); 2 — 052, 054 (size/placement, defer to E unless intrinsic to SVG); 3 — 061, 062, 065 (computational thinking); 4 — 066 (decomposition); 5 — 068 (maze). Use meaningful visual cues rather than decorative icons; if changes are purely stylistic, defer to C. Preserve the existing teaching text, reveals and shared CSS/JS. For every batch inspect actual artwork, confirm occurrence/hash, present proposed SVG changes in context for explicit teacher approval, and only then implement. No batch activated for implementation.
+
 ## Decision and change history
 
 | Date | Course / lesson | Stage | Decision / change | Baseline / implementation commit and evidence |
@@ -58,5 +79,7 @@ For each new issue record course, lesson ID, phase, gate, exact defect, proposed
 | 2026-12-04 | J277 / H446 | D | Original local visual review tool recovered; half-term filter added using curriculum hub programme mappings | Local HTML supplied for installation; no lesson changes or SVG approvals; syntax and mapping checks passed, local browser not yet verified |
 | 2026-12-04 | J277 / H446 | D | Corrected disabled half-term filter with verified curriculum-range fallback | JavaScript syntax and all four year-group range checks passed; local browser verification pending; no lesson changes |
 | 2026-12-04 | J277 / H446 | D | Teacher approves adding missing-SVG proposal, no-SVG-required and investigate decisions, visual-status filtering and refine/replace choices to the local review tool. H446 036 is a specialist guided mind-map route, not eight missing phases. | Updated local HTML supplied; JavaScript syntax passed; browser test blocked by environment; teacher local verification pending. Existing lesson content and artwork untouched. Proposals require approval before implementation. |
+| 2026-12-04 | H446 Year 12 Autumn 2 | D | Local teacher report received: 30 flagged artwork occurrences in 12 New Learning lessons; proposals pending, size/placement triaged separately | Teacher report with occurrence IDs and hashes above; no implementation or lesson approvals |
+
 
 Update this log at each review checkpoint, including rejected or deferred proposals and verification limitations. Link relevant commits or PRs. Do not rewrite the history of prior approvals. No lesson edits are authorized by logging a finding.
