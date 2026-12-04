@@ -56,5 +56,6 @@ For each new issue record course, lesson ID, phase, gate, exact defect, proposed
 | 2026-12-04 | J277 / H446 | Setup | Establish audit register and separate gates; no individual lesson approvals | Documentation only |
 | 2026-12-04 | J277 / H446 | D | Teacher selects SVG review as first audit; batch not yet selected | Read-only local review; no lesson changes |
 | 2026-12-04 | J277 / H446 | D | Original local visual review tool recovered; half-term filter added using curriculum hub programme mappings | Local HTML supplied for installation; no lesson changes or SVG approvals; syntax and mapping checks passed, local browser not yet verified |
+| 2026-12-04 | J277 / H446 | D | Corrected disabled half-term filter with verified curriculum-range fallback | JavaScript syntax and all four year-group range checks passed; local browser verification pending; no lesson changes |
 
 Update this log at each review checkpoint, including rejected or deferred proposals and verification limitations. Link relevant commits or PRs. Do not rewrite the history of prior approvals. No lesson edits are authorized by logging a finding.
