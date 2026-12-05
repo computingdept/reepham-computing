@@ -2665,20 +2665,32 @@ if(/^\/lessons\/(?:h446|j277|year[789])\/lesson-\d{3}\//i.test(location.pathname
 /* Optional notes pilot: Year 13 Spring 1 teaching lessons only. */
 (()=>{const m=location.pathname.match(/\/lessons\/h446\/lesson-(\d{3})\/(?:index\.html)?$/i);if(!m||+m[1]<251||+m[1]>279)return;const s=document.createElement('script');s.src='/assets/h446-lesson/student-notes.js?v=20261204-spring1';document.body.append(s);})();
 
-/* Shared I Do / We Do screen-fit pilot: measure the actual remaining space.
-   Presentation only; never change authored text, table rows, reveals or code. */
+/* Shared I Do / We Do screen-fit: measure actual remaining space on
+   standard J277 and H446 lessons. Never change authored content or reveal flow. */
 (function(){
-  if(document.body.dataset.rhsTeachingFit!=='true'){
-    // Preview switch for representative checks; no lesson markup or generator changes.
-    if(!/^\/lessons\/(?:j277|h446)\/lesson-\d{3}\/(?:index\.html)?$/i.test(location.pathname)
-      ||new URLSearchParams(location.search).get('teaching-fit')!=='1'
-      ||document.body.classList.contains('answer-page'))return;
-    document.body.dataset.rhsTeachingFit='true';
-  }
-  const desktop=matchMedia('(min-width:901px)');
+  const route=location.pathname.match(/^\/lessons\/(j277|h446)\/lesson-(\d{3})(?:\/(?:index\.html)?|\.html)$/i);
+  const opt=new URLSearchParams(location.search).get('teaching-fit');
+  if(!route||opt==='0'||document.body.dataset.rhsTeachingFit==='false'
+    ||document.body.classList.contains('answer-page')
+    ||document.body.classList.contains('j277-assessment-lesson'))return;
+  const number=Number(route[2]);
+  if(route[1].toLowerCase()==='h446'&&number>=161&&number<=180)return;
+  const independent=document.getElementById('you-do');
+  if(independent&&(independent.dataset.assessmentMode==='true'
+    ||/closed.?book|original timed|timed assessment|mock|45 minutes|35 minutes/i.test(independent.dataset.phaseTime||'')))return;
   const phases=[...document.querySelectorAll('#i-do,#we-do')];
   const selector='.ido-reference,.ido-method,.wedo-reference,.wedo-practice';
-  const panels=()=>phases.flatMap(p=>[...p.querySelectorAll(selector)]);
+  // Only the existing standard two-panel teaching structure is eligible.
+  const standardPanel=panel=>{
+    const parent=panel.parentElement;
+    return (parent.matches('.ido-example')&&
+        parent.querySelector(':scope > .ido-reference')&&parent.querySelector(':scope > .ido-method'))
+      ||(parent.matches('.wedo-example')&&
+        parent.querySelector(':scope > .wedo-reference')&&parent.querySelector(':scope > .wedo-practice'));
+  };
+  if(!phases.some(p=>[...p.querySelectorAll(selector)].some(standardPanel)))return;
+  document.body.dataset.rhsTeachingFit='true';
+  const desktop=matchMedia('(min-width:901px)');
   const visible=el=>el.getClientRects().length>0 && getComputedStyle(el).visibility!=='hidden';
   const marked=new Set();
   let frame=0;
@@ -2710,7 +2722,7 @@ if(/^\/lessons\/(?:h446|j277|year[789])\/lesson-\d{3}\//i.test(location.pathname
       if(!visible(phase))continue;
       const bottom=phaseBottom(phase);
       for(const panel of phase.querySelectorAll(selector)){
-        if(!visible(panel)||panel.parentElement.closest(selector))continue;
+        if(!visible(panel)||!standardPanel(panel)||panel.parentElement.closest(selector))continue;
         const room=Math.floor(bottom-panel.getBoundingClientRect().top);
         if(room<100)continue;
         // Only substantial diagrams, not decorative icons, embedded labs or code.
