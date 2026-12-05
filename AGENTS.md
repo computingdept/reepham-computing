@@ -2,6 +2,8 @@
 
 ## Mandatory lesson audit record (J277 and H446)
 
+**Specification-first content gate:** before editing any lesson, identify the exact applicable OCR specification clause(s), inspect the current objectives, vocabulary, teaching and practice against them, and check relevant official OCR question/mark-scheme evidence for depth and expected terminology. Record specification references and evidence in the audit log. Correct routine inaccuracies, unnecessary named terminology and missing specification coverage before presentation work. Do not confuse technically valid enrichment with required examination content; retain supporting explanations when they help students earn marks. Authentic OCR questions/mark schemes remain protected; RHS-authored adaptations can receive scoped corrections without changing their original source attribution or intended marks. Use contextual application where the specification requires uses or evaluation. Only then apply shared presentation contracts. No incidental CSS/JS changes.
+
 Before starting or resuming a lesson quality audit, read [docs/lesson-quality-audit.md](docs/lesson-quality-audit.md) and confirm the active course, batch, stage, baseline and outstanding fixes. Record review evidence, explicit approval decisions, scoped changes and verification at each checkpoint in that version-controlled log. Approved stages remain locked; log out-of-scope issues rather than fixing them. The log supplements, and does not override, the phase contracts and checks below.
 
 ## Mandatory learning platform architecture — all lesson changes
