@@ -2668,7 +2668,13 @@ if(/^\/lessons\/(?:h446|j277|year[789])\/lesson-\d{3}\//i.test(location.pathname
 /* Shared I Do / We Do screen-fit pilot: measure the actual remaining space.
    Presentation only; never change authored text, table rows, reveals or code. */
 (function(){
-  if(document.body.dataset.rhsTeachingFit!=='true')return;
+  if(document.body.dataset.rhsTeachingFit!=='true'){
+    // Preview switch for representative checks; no lesson markup or generator changes.
+    if(!/^\/lessons\/(?:j277|h446)\/lesson-\d{3}\/(?:index\.html)?$/i.test(location.pathname)
+      ||new URLSearchParams(location.search).get('teaching-fit')!=='1'
+      ||document.body.classList.contains('answer-page'))return;
+    document.body.dataset.rhsTeachingFit='true';
+  }
   const desktop=matchMedia('(min-width:901px)');
   const phases=[...document.querySelectorAll('#i-do,#we-do')];
   const selector='.ido-reference,.ido-method,.wedo-reference,.wedo-practice';
