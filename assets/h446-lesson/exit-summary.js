@@ -1,4 +1,4 @@
-/* Shared opt-in Today / Next pilot; no lesson-local layout or scripts.
+/* Shared Lesson Summary standard for eligible H446 and J277 lessons.
    Today's recap is read from the existing objectives, not a duplicate bank.
    Next topics come from existing curriculum data and authored lesson content. */
 // Read existing literal curriculum data without executing hub scripts.
@@ -83,12 +83,17 @@ function eligibleLesson(course,id,doc){
   const you=doc.getElementById('you-do');
   if(!you||you.dataset.assessmentMode==='true'||doc.body.classList.contains('j277-assessment-lesson'))return false;
   if(course==='h446'&&id>=161&&id<=180)return false;
-  const label=[doc.title,doc.querySelector('#overview h1')?.textContent,you.dataset.phaseTime].join(' ');
-  if(/\b(?:mock|timed|assessment|closed.book|NEA)\b/i.test(label))return false;
+  const title=[doc.title,doc.querySelector('#overview h1')?.textContent].join(' ');
+  const timing=you.dataset.phaseTime||'';
+  // Protect independent assessments and timed practice, but allow teaching lessons
+  // which explicitly review assessment feedback or reteach material.
+  if(/\b(?:mock|timed|closed.book|NEA)\b/i.test(title+' '+timing))return false;
+  if(/\bassessment\b/i.test(timing))return false;
+  if(/\bassessment\b/i.test(title)&&!/\b(?:feedback|reteaching)\b/i.test(title))return false;
   return true;
 }
 export async function prepareExitSummary(){
-  const match=location.pathname.match(/\/lessons\/(j277|h446)\/lesson-(\d{3})\/(?:index\.html)?$/i);
+  const match=location.pathname.match(/\/lessons\/(j277|h446)\/lesson-(\d{3})\/(?:(?:index|guided)\.html)?$/i);
   const page=document.getElementById('exit');
   const overview=document.getElementById('overview');
   if(!match||!page||!overview||page.dataset.exitSummary==='true')return false;
@@ -100,8 +105,12 @@ export async function prepareExitSummary(){
   }).filter(Boolean);
   // Keep the recap punchy; don't compress or rewrite unusually long objectives.
   if(objectives.length<1||objectives.length>5||objectives.some(x=>x.length>180)||objectives.join(' ').length>500)return false;
-  const content=await nextLessonContent(match[1].toLowerCase(),Number(match[2]));
-  if(!content)return false;
+  // The recap depends only on this lesson. Do not revert to a legacy ticket
+  // merely because the next lesson cannot be verified or fetched.
+  const content=await nextLessonContent(course,id).catch(error=>{
+    console.warn('Next lesson preview unavailable:',error);
+    return null;
+  });
   const make=(tag,cls,text)=>{
     const node=document.createElement(tag);
     if(cls)node.className=cls;
@@ -114,11 +123,14 @@ export async function prepareExitSummary(){
   const list=make('ul','exit-summary-objectives');
   objectives.forEach(objective=>list.append(make('li','',objective+'.')));
   today.append(list);
-  const next=make('div','exit-summary-next');
-  const nextTitle=make('h3');
-  nextTitle.append(make('mark','rhsc-shared-keyword',content.next));
-  next.append(make('h2','','Next lesson…'),nextTitle,make('p','',content.detail));
-  panel.append(today,next);
+  panel.append(today);
+  if(content){
+    const next=make('div','exit-summary-next');
+    const nextTitle=make('h3');
+    nextTitle.append(make('mark','rhsc-shared-keyword',content.next));
+    next.append(make('h2','','Next lesson…'),nextTitle,make('p','',content.detail));
+    panel.append(next);
+  }
   // Load styling before replacing the legacy ticket. A failed request leaves it intact.
   const style=make('link');
   style.rel='stylesheet';
