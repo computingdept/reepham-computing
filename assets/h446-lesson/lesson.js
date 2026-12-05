@@ -1401,7 +1401,7 @@ function updateControl(){
     }else if(page.dataset.answerMode==='true'){
       const count=page.querySelectorAll('.youdo-question').length;
       const index=Number(page.dataset.answerIndex||0);
-      label=index<count-1?'Next answer →':'Continue → Key Vocabulary';
+      label=index<count-1?'Next answer →':h446YouDoNotes(page)?'Continue → Note-taking':'Continue → Key Vocabulary';
     }else if(page.dataset.assessmentMode==='true'){
       label='Test in progress';
     }else if(page.dataset.workMode!=='independent'){
@@ -1416,9 +1416,10 @@ function updateControl(){
         if(page.dataset.codingFirst==='true'&&start===0){
           label='Continue → Exam questions';
         }else if(page.dataset.youDoMode==='coding'){
-          label=start<maxStart?'Next challenges →':h446YouDoNotes(page)?'Continue → Note-taking':'Continue → Key Vocabulary';
+          label=start<maxStart?'Next challenges →':h446YouDoNotes(page)?(page.querySelector('.youdo-solution')?'Begin self-marking →':'Continue → Note-taking'):'Continue → Key Vocabulary';
         }else{
           label=start<maxStart?'Next questions →':
+            h446YouDoNotes(page)&&!page.querySelector('.youdo-solution')?'Continue → Note-taking':
             /^\/lessons\/j277\/lesson-\d{3}\//i.test(location.pathname)
               ?'Begin self-marking →':'Continue → Key Vocabulary';
         }
@@ -1574,6 +1575,7 @@ function next(){
       const count=page.querySelectorAll('.youdo-question').length;
       const index=Number(page.dataset.answerIndex||0);
       if(index<count-1){showYouDoAnswer(page,index+1);updateControl();return;}
+      if(h446OpenYouDoNotes(page))return;
       showPage(order[order.indexOf('you-do')+1]||'vocabulary');return;
     }
     if(page.dataset.assessmentMode==='true'){
@@ -1599,7 +1601,7 @@ function next(){
       }
       // Coding-only H446 lessons with authored notes finish the final task window
       // before opening the existing notes screen; other coding flows are unchanged.
-      if(page.dataset.youDoMode==='coding'&&!isH446RichReview(page)&&h446YouDoNotes(page)&&h446OpenYouDoNotes(page))return;
+      if(!isH446RichReview(page)&&!isH446GroupedMarking(page)&&!page.querySelector('.youdo-solution')&&h446YouDoNotes(page)&&h446OpenYouDoNotes(page))return;
       if(isH446RichReview(page)&&showH446RichReview(page,true,0)){
         updateControl();return;
       }
@@ -1748,12 +1750,17 @@ function previousAction(){
       h446SetYouDoNotes(page,false);
       if(isH446RichReview(page)&&page.querySelector('.h446-rich-review')){
         showH446RichReview(page,true,Math.max(0,page.querySelectorAll('.h446-rich-stage').length-1));
-      }else if(page.dataset.youDoMode==='coding'){
+      }else if(isH446BankQuestionSheet(page)){
+        h446ShowSingleAnswer(page,h446SequentialQuestions(page).length-1);
+      }else if(page.querySelector('.youdo-solution')){
+        page.dataset.answerMode='true';
+        showYouDoAnswer(page,page.querySelectorAll('.youdo-question').length-1);
+      }else{
         const count=page.querySelectorAll('.youdo-question').length;
         page.dataset.workMode='independent';
         page.dataset.answerMode='false';
         setYouDoWindow(page,Math.max(0,count-youDoWindowSize(page,count)));
-      }else h446ShowSingleAnswer(page,h446SequentialQuestions(page).length-1);
+      }
       history.replaceState(null,'','#you-do');
       updateSignals('you-do');updateControl();return;
     }
