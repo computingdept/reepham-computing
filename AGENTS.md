@@ -39,6 +39,10 @@ These standing instructions apply to H446, J277 and other numbered Learning Hub 
 
 For H446, inspect `assets/h446-lesson/lesson.js`, `lesson-base.css` and `lesson-classroom.css` in that directory, plus the relevant phase assets. Current shared You Do assets include `assets/h446-y13/h446-you-do.css` and `assets/h446-y13/h446-you-do.js`; the current We Do skill stylesheet is `assets/j277/we-do-skills.css`. The actual loaded implementation is authoritative: these names describe the existing repository, not a request to reorganise files. Older README examples describing manual 3/2/1 grouping must not be used to override the current approved adaptive You Do implementation.
 
+### Approved delivery-readiness batch workflow (5 December 2026)
+
+Teacher-approved whole-lesson batches of at most five lessons may apply the established 063–065 standards across the existing eight phases. Preserve Do Now and approved material; retain shared CSS/JS and lesson titles; use context-first progressive diagrams when useful; ensure fixed prompts and delayed worked answers in distinct I Do/We Do/You Do contexts; align core vocabulary with specification terminology; provide self-contained answers and one mark per genuine credited point (avoid inflated totals); and, where the existing controller supports it, add an unmarked ten-minute final You Do note-taking stage using the shared four-prompt Define, Demonstrate, Explain, Remember template. Use the existing three-statement Exit Ticket. Record each batch and exceptions in the audit log, check scope and content, supply local links and stop for teacher review. Source checks are not classroom visual approval. Do not treat this as permission for blanket changes to other lessons or shared architecture.
+
 ### 3a. Mandatory I Do → We Do scenario progression (J277 and H446)
 
 Applies to every normal taught lesson in Years 10–13, including programming and theory. The purpose is transfer of learning, not copying the worked example.
