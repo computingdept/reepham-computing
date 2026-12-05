@@ -6,7 +6,7 @@
 <title>Lesson 019 · Linked lists with arrays and pointers · Ready</title>
 <meta name="description" content="OCR H446 1.4.2 linked lists using arrays and procedural programming: start pointer, next pointers, traversal, insertion and removal.">
 <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-base.css?v=dc51cfd62494">
-<link rel="stylesheet" href="../../../assets/h446-lesson/lesson-classroom.css?v=20261115-objectives-focus1">
+<link rel="stylesheet" href="../../../assets/h446-lesson/lesson-classroom.css?v=20261205-notes-row1">
 <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-print.css?v=464c7f849fd0">
 <meta name="lesson-status" content="ready"><style>.ready-badge{display:inline-block;background:#e4f3e8;color:#155735;font-size:12px;font-weight:850;padding:3px 7px;border-radius:5px;letter-spacing:.06em;white-space:nowrap}</style><link rel="stylesheet" href="/assets/j277/we-do-skills.css?v=20261124-pilot1"></head>
 <body>
@@ -60,15 +60,15 @@ while (current != -1)
 }</pre><p>Use -1 as null in code. Each pointer decides the next index.</p><span class="nl-stage-count">2 of 4</span></div><div class="nl-stage" hidden><span class="nl-stage-label">STEP 3 OF 4</span><h2>Insert at the front</h2><pre class="arithmetic">next[newIndex] = start;
 start = newIndex;</pre><p>The new item points to the old first item, then start changes.</p><span class="nl-stage-count">3 of 4</span></div><div class="nl-stage" hidden><span class="nl-stage-label">STEP 4 OF 4</span><h2>Remove after current</h2><pre class="arithmetic">next[current] = next[next[current]];</pre><p>The pointer bypasses one node. The array data itself does not need to shift.</p><span class="nl-stage-count">4 of 4</span></div></article></div></section>
 
-<section id="i-do" class="page phase-ido" data-phase-time="8 minutes"><div class="ido-focus-deck"><article class="ido-example"><div class="ido-reference"><span class="phase-tag">WORKED C# EXAMPLE · .NET FIDDLE</span><h2>Traverse Alex → Ben → Cara → Daisy</h2><a class="coding-launch" href="https://dotnetfiddle.net/" target="_blank" rel="noopener">Open .NET Fiddle →</a><pre class="arithmetic" style="max-height:42vh;overflow:auto;">using System;
+<section id="i-do" class="page phase-ido" data-phase-time="8 minutes"><div class="ido-focus-deck"><article class="ido-example"><div class="ido-reference"><span class="phase-tag">WORKED C# EXAMPLE · .NET FIDDLE</span><h2>Traverse Red → Green → Blue → Yellow</h2><a class="coding-launch" href="https://dotnetfiddle.net/" target="_blank" rel="noopener">Open .NET Fiddle →</a><pre class="arithmetic" style="max-height:42vh;overflow:auto;">using System;
 
 public class Program
 {
     public static void Main()
     {
-        string[] data = {"Ben", "Daisy", "Alex", "Cara"};
-        int[] next = {3, -1, 0, 1};
-        int start = 2;
+        string[] data = {"Blue", "Red", "Yellow", "Green"};
+        int[] next = {2, 3, -1, 0};
+        int start = 1;
         int current = start;
 
         while (current != -1)
@@ -77,28 +77,28 @@ public class Program
             current = next[current];
         }
     }
-}</pre><span class="ido-example-count">Runnable example</span></div><div class="ido-method"><div class="ido-step"><span class="ido-step-label">STEP 1 · START</span><h2>Use the start pointer</h2><pre class="arithmetic">current = 2
-data[2] = "Alex"</pre></div><div class="ido-step" hidden><span class="ido-step-label">STEP 2 · FOLLOW</span><h2>Read next[2]</h2><pre class="arithmetic">next[2] = 0
-current = 0
-data[0] = "Ben"</pre></div><div class="ido-step" hidden><span class="ido-step-label">STEP 3 · FOLLOW</span><h2>Continue pointers</h2><pre class="arithmetic">next[0] = 3
-data[3] = "Cara"
+}</pre><span class="ido-example-count">Runnable example</span></div><div class="ido-method"><div class="ido-step"><span class="ido-step-label">STEP 1 · START</span><h2>Use the start pointer</h2><pre class="arithmetic">current = 1
+data[1] = "Red"</pre></div><div class="ido-step" hidden><span class="ido-step-label">STEP 2 · FOLLOW</span><h2>Read next[1]</h2><pre class="arithmetic">next[1] = 3
+current = 3
+data[3] = "Green"</pre></div><div class="ido-step" hidden><span class="ido-step-label">STEP 3 · FOLLOW</span><h2>Continue pointers</h2><pre class="arithmetic">next[3] = 0
+data[0] = "Blue"
 
-next[3] = 1
-data[1] = "Daisy"</pre></div><div class="ido-step" hidden><span class="ido-step-label">STEP 4 · STOP</span><h2>Reach null</h2><pre class="arithmetic">next[1] = -1
+next[0] = 2
+data[2] = "Yellow"</pre></div><div class="ido-step" hidden><span class="ido-step-label">STEP 4 · STOP</span><h2>Reach null</h2><pre class="arithmetic">next[2] = -1
 stop</pre></div></div></article></div></section>
 
 <section id="we-do" data-skill-pilot="true" class="page phase-wedo" data-phase-time="12 minutes"><div class="wedo-focus-deck"><article class="wedo-example"><div class="wedo-reference"><span class="phase-tag">OCR JUNE 2023 H446/01 Q2(c)(iv)</span><h2>Access the second linked-list item</h2><p>OCR asks how the second item is reached using pointer values.</p><span class="wedo-example-count">Example 1 of 4</span></div><div class="wedo-practice"><div class="wedo-step"><span class="wedo-step-label">YOUR TURN</span><h2>Complete the same trace</h2><pre class="arithmetic">firstIndex = start
 secondIndex = ?
 secondData = data[?]</pre></div><div class="wedo-step" hidden><span class="wedo-step-label">CHECK</span><h2>Complete the same trace</h2><pre class="arithmetic">firstIndex = start
 secondIndex = next[firstIndex]
-secondData = data[secondIndex]</pre></div></div></article><article class="wedo-example" hidden><div class="wedo-reference"><span class="phase-tag">GUIDED PRACTICE · C#</span><h2>Traverse</h2><p>Use the start pointer and follow <code>next</code> until -1.</p><a class="coding-launch" href="https://dotnetfiddle.net/" target="_blank" rel="noopener">Test in .NET Fiddle →</a><pre class="arithmetic">string[] data = {"Ben", "Daisy", "Alex", "Cara"};
-int[] next = {3, -1, 0, 1};
-int start = 2;</pre><span class="wedo-example-count">Example 2 of 4</span></div><div class="wedo-practice"><div class="wedo-step"><span class="wedo-step-label">YOUR TURN</span><h2>Fill the same code</h2><pre class="arithmetic">int current = ?;
+secondData = data[secondIndex]</pre></div></div></article><article class="wedo-example" hidden><div class="wedo-reference"><span class="phase-tag">GUIDED PRACTICE · C#</span><h2>Traverse</h2><p>Use the start pointer and follow <code>next</code> until -1.</p><a class="coding-launch" href="https://dotnetfiddle.net/" target="_blank" rel="noopener">Test in .NET Fiddle →</a><pre class="arithmetic">string[] data = {"Cromer", "Reepham", "Norwich", "Aylsham"};
+int[] next = {-1, 2, 0, 1};
+int start = 3;</pre><span class="wedo-example-count">Example 2 of 4</span></div><div class="wedo-practice"><div class="wedo-step"><span class="wedo-step-label">YOUR TURN</span><h2>Complete the route traversal</h2><pre class="arithmetic">int current = ?;
 while (current != -1)
 {
     Console.WriteLine(data[current]);
     current = ?;
-}</pre></div><div class="wedo-step" hidden><span class="wedo-step-label">CHECK</span><h2>Fill the same code</h2><pre class="arithmetic">int current = start;
+}</pre></div><div class="wedo-step" hidden><span class="wedo-step-label">CHECK</span><h2>Complete the route traversal</h2><pre class="arithmetic">int current = start;
 while (current != -1)
 {
     Console.WriteLine(data[current]);
@@ -150,7 +150,7 @@ Insert into a spare slot
 Delete head and middle nodes
 Reject insertion if no slot is free</pre><p>Use -1 only as the null marker. Reuse a removed slot only after marking it free in your chosen allocation scheme.</p></div><div class="success-check">All tests preserve the remaining chain; changing a known link is O(1), but finding it may take O(n).</div></article>
 
-</div><div class="youdo-window-progress">Challenges 1–3 of 10</div></div></section>
+</div><div class="youdo-window-progress">Challenges 1–3 of 10</div></div><div class="h446-youdo-notes rhs-notes-template" data-h446-youdo-notes="true" data-note-time="10 minutes" hidden><header class="rhs-notes-heading"><div><span class="phase-tag">INDEPENDENT STUDY · 10 MINUTES</span><h2>Make it memorable</h2><p class="rhs-notes-topic">Linked lists with arrays and pointers</p></div></header><div class="rhs-notes-grid"><article class="rhs-notes-prompt" data-note-kind="define"><span class="rhs-notes-icon" aria-hidden="true"></span><div><h3>Define</h3><p>Linked list, start pointer, next pointer, null and traversal.</p></div></article><article class="rhs-notes-prompt" data-note-kind="demonstrate"><span class="rhs-notes-icon" aria-hidden="true"></span><div><h3>Demonstrate</h3><p>Draw a linked list with physical indexes and trace its logical order.</p></div></article><article class="rhs-notes-prompt" data-note-kind="explain"><span class="rhs-notes-icon" aria-hidden="true"></span><div><h3>Explain</h3><p>How insertion or deletion changes links rather than shifting every value.</p></div></article><article class="rhs-notes-prompt" data-note-kind="remember"><span class="rhs-notes-icon" aria-hidden="true"></span><div><h3>Remember</h3><p>Follow next[current] until the null marker; never index −1.</p></div></article></div><p class="rhs-notes-footer">Your own words. Your own examples. Your revision notes.</p></div></section>
 
 <section id="vocabulary" class="page phase-vocab" data-phase-time="5 minutes" data-vocab-flow="retrieval"><div class="vocab-deck"><article class="vocab-stage"><div class="vocab-prompt"><span class="vocab-test-label">QUESTION 1 OF 8</span><h2>Recall the term</h2><p class="vocab-question">A structure where each item contains data and a link to another item.</p><span class="vocab-stage-count">1 of 8</span></div><div class="vocab-answer" data-vocab-answer hidden><span class="vocab-test-label">ANSWER</span><div class="vocab-answer-value">linked list</div><p>Items need not be stored in adjacent array positions.</p></div></article><article class="vocab-stage" hidden><div class="vocab-prompt"><span class="vocab-test-label">QUESTION 2 OF 8</span><h2>Recall the term</h2><p class="vocab-question">A value identifying the location of another item.</p><span class="vocab-stage-count">2 of 8</span></div><div class="vocab-answer" data-vocab-answer hidden><span class="vocab-test-label">ANSWER</span><div class="vocab-answer-value">pointer</div><p>Here it is an array index.</p></div></article><article class="vocab-stage" hidden><div class="vocab-prompt"><span class="vocab-test-label">QUESTION 3 OF 8</span><h2>Recall the term</h2><p class="vocab-question">The index of the first item in the list.</p><span class="vocab-stage-count">3 of 8</span></div><div class="vocab-answer" data-vocab-answer hidden><span class="vocab-test-label">ANSWER</span><div class="vocab-answer-value">start pointer</div><p>Traversal begins here.</p></div></article><article class="vocab-stage" hidden><div class="vocab-prompt"><span class="vocab-test-label">QUESTION 4 OF 8</span><h2>Recall the term</h2><p class="vocab-question">The index of the next item.</p><span class="vocab-stage-count">4 of 8</span></div><div class="vocab-answer" data-vocab-answer hidden><span class="vocab-test-label">ANSWER</span><div class="vocab-answer-value">next pointer</div><p>The final item points to null.</p></div></article><article class="vocab-stage" hidden><div class="vocab-prompt"><span class="vocab-test-label">QUESTION 5 OF 8</span><h2>Recall the term</h2><p class="vocab-question">A marker meaning no next item.</p><span class="vocab-stage-count">5 of 8</span></div><div class="vocab-answer" data-vocab-answer hidden><span class="vocab-test-label">ANSWER</span><div class="vocab-answer-value">null</div><p>It marks the end of the list.</p></div></article><article class="vocab-stage" hidden><div class="vocab-prompt"><span class="vocab-test-label">QUESTION 6 OF 8</span><h2>Recall the term</h2><p class="vocab-question">Visit each item by following links.</p><span class="vocab-stage-count">6 of 8</span></div><div class="vocab-answer" data-vocab-answer hidden><span class="vocab-test-label">ANSWER</span><div class="vocab-answer-value">traverse</div><p>Do not simply move to the next array index.</p></div></article><article class="vocab-stage" hidden><div class="vocab-prompt"><span class="vocab-test-label">QUESTION 7 OF 8</span><h2>Recall the term</h2><p class="vocab-question">Add an item and reconnect pointers.</p><span class="vocab-stage-count">7 of 8</span></div><div class="vocab-answer" data-vocab-answer hidden><span class="vocab-test-label">ANSWER</span><div class="vocab-answer-value">insert</div><p>The chain must remain intact.</p></div></article><article class="vocab-stage" hidden><div class="vocab-prompt"><span class="vocab-test-label">QUESTION 8 OF 8</span><h2>Recall the term</h2><p class="vocab-question">Bypass an item by changing a pointer.</p><span class="vocab-stage-count">8 of 8</span></div><div class="vocab-answer" data-vocab-answer hidden><span class="vocab-test-label">ANSWER</span><div class="vocab-answer-value">remove</div><p>The removed data may still physically remain in the array.</p></div></article></div></section>
 
@@ -159,6 +159,6 @@ Reject insertion if no slot is free</pre><p>Use -1 only as the null marker. Reus
 </main>
 
 <div class="lesson-footer">Lesson 019 · OCR H446 1.4.2 Data Structures <span>Use the menu or ← → keys</span> · READY</div>
-<script src="../../../assets/h446-lesson/lesson.js?v=20261115-objectives-focus1"></script>
+<script src="../../../assets/h446-lesson/lesson.js?v=20261205-notes-flow2"></script>
 </body>
 </html>
