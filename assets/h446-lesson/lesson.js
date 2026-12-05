@@ -2664,3 +2664,91 @@ if(/^\/lessons\/(?:h446|j277|year[789])\/lesson-\d{3}\//i.test(location.pathname
 
 /* Optional notes pilot: Year 13 Spring 1 teaching lessons only. */
 (()=>{const m=location.pathname.match(/\/lessons\/h446\/lesson-(\d{3})\/(?:index\.html)?$/i);if(!m||+m[1]<251||+m[1]>279)return;const s=document.createElement('script');s.src='/assets/h446-lesson/student-notes.js?v=20261204-spring1';document.body.append(s);})();
+
+/* Shared I Do / We Do screen-fit pilot: measure the actual remaining space.
+   Presentation only; never change authored text, table rows, reveals or code. */
+(function(){
+  if(document.body.dataset.rhsTeachingFit!=='true')return;
+  const desktop=matchMedia('(min-width:901px)');
+  const phases=[...document.querySelectorAll('#i-do,#we-do')];
+  const selector='.ido-reference,.ido-method,.wedo-reference,.wedo-practice';
+  const panels=()=>phases.flatMap(p=>[...p.querySelectorAll(selector)]);
+  const visible=el=>el.getClientRects().length>0 && getComputedStyle(el).visibility!=='hidden';
+  const marked=new Set();
+  let frame=0;
+  function clear(){
+    for(const el of marked){
+      el.removeAttribute('data-rhs-fit-panel');
+      el.removeAttribute('data-rhs-fit-media');
+      el.removeAttribute('data-rhs-fit-status');
+      el.style.removeProperty('--rhs-fit-panel-height');
+      el.style.removeProperty('--rhs-fit-media-height');
+    }
+    marked.clear();
+  }
+  function phaseBottom(phase){
+    const viewport=document.documentElement.clientHeight;
+    let bottom=Math.min(viewport,phase.getBoundingClientRect().bottom);
+    for(const nav of document.querySelectorAll('.navwrap,.lesson-footer')){
+      if(!visible(nav))continue;
+      const r=nav.getBoundingClientRect();
+      if(r.top>viewport/2&&r.bottom>=viewport-8&&r.width>innerWidth/2)bottom=Math.min(bottom,r.top);
+    }
+    return bottom-Math.max(0,parseFloat(getComputedStyle(phase).paddingBottom)||0)-4;
+  }
+  function fit(){
+    frame=0;
+    clear();
+    if(!desktop.matches)return;
+    for(const phase of phases){
+      if(!visible(phase))continue;
+      const bottom=phaseBottom(phase);
+      for(const panel of phase.querySelectorAll(selector)){
+        if(!visible(panel)||panel.parentElement.closest(selector))continue;
+        const room=Math.floor(bottom-panel.getBoundingClientRect().top);
+        if(room<100)continue;
+        // Only substantial diagrams, not decorative icons, embedded labs or code.
+        const diagrams=[...panel.querySelectorAll('svg[viewBox],img')].filter(el=>
+          visible(el)&&!el.parentElement.closest('svg,button,pre,code')&&
+          el.getBoundingClientRect().height>=120);
+        const originals=diagrams.map(el=>({el,height:el.getBoundingClientRect().height}));
+        const natural=panel.getBoundingClientRect().height;
+        const internal=Math.max(0,panel.scrollHeight-panel.clientHeight);
+        let deficit=Math.max(0,natural+internal-room);
+        if(deficit>2&&originals.length){
+          const capacity=originals.reduce((n,d)=>n+Math.max(0,d.height-180),0);
+          if(capacity>0){
+            const fraction=Math.min(1,(deficit+3)/capacity);
+            for(const {el,height} of originals){
+              const target=Math.floor(height-Math.max(0,height-180)*fraction);
+              if(target>=height-1)continue;
+              marked.add(el);
+              el.dataset.rhsFitMedia='true';
+              el.style.setProperty('--rhs-fit-media-height',target+'px');
+            }
+          }
+        }
+        marked.add(panel);
+        panel.dataset.rhsFitPanel='true';
+        panel.style.setProperty('--rhs-fit-panel-height',room+'px');
+        deficit=Math.max(0,panel.scrollHeight-panel.clientHeight,
+          panel.getBoundingClientRect().bottom-bottom);
+        panel.dataset.rhsFitStatus=deficit>3?'overflow':'fit';
+      }
+    }
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(fit);}
+  const changes=new MutationObserver(schedule);
+  for(const phase of phases)changes.observe(phase,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class']});
+  if(typeof ResizeObserver==='function'){
+    const resize=new ResizeObserver(schedule);
+    for(const p of phases)resize.observe(p);
+    for(const nav of document.querySelectorAll('.navwrap,.signal-wrap,.lesson-footer'))resize.observe(nav);
+  }
+  addEventListener('resize',schedule,{passive:true});
+  addEventListener('hashchange',schedule);
+  addEventListener('load',schedule,{once:true});
+  if(document.fonts)document.fonts.ready.then(schedule);
+  desktop.addEventListener('change',schedule);
+  schedule();
+})();
