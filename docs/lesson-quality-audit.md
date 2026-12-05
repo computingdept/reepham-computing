@@ -44,7 +44,7 @@ Checkpoint: 5 December 2026, after 250. Coverage 181–250 = 70/70 reviewed; not
 | Y13-13 | 250 You Do | Structured prompts/mark schemes implemented, but teacher screenshot shows three clipped, internally scrolling cards. | Reopened — formatting commit `7cb2d0e9133733ab9898aed420e4cae135928b8f`; central fit investigation Y13-15. |
 | Y13-14 | 181–250 presentation | Local screen-fit, reveal, zoom, navigation and code execution checks outstanding where not explicitly approved; spot-check long lines in 182/184, conservative groups 188/197/205, 222 and 250 timed grids, 234 nine-mark group; check wider resolutions and specialist routes after shared screen-fit rollout. | Verification required — source checks are not rendered approval. |
 
-| Y13-15 | Shared You Do fit / 250 pilot | Separate fit measurement from navigation; test actual question and answer fit without changing assessment semantics. | Stage 1 source investigation complete; implementation awaits approval. See findings below. |
+| Y13-15 | Shared You Do fit / 250 pilot | Separate fit measurement from navigation; test actual question and answer fit without changing assessment semantics. | Deferred by teacher 5 December 2026 — Stage 1 source investigation complete; return before final presentation approval. |
 
 ### Y13-15 — Stage 1: central question fit investigation (5 December 2026)
 
@@ -56,7 +56,7 @@ Teacher screenshot confirms Lesson 250 has clipped prompts and scrollbars, and t
 - Proposed implementation gate (not authorized yet): reuse pure shared fit/grouping policy without changing existing ordinary bank, J277, NEA, rich/grouped, coding or timed controllers by default; pilot only 250. Measure after actual layout, fonts and artwork settle; prefer existing 2×2 / 2+1 / single full-width layouts. No new three-column default. Stable groups during independent work and self-marking, no premature answers, all questions reachable exactly once, 30 marks/35 minutes retained, correct Next/Previous/re-entry and answer mapping. Keep readable typography and accessible fallback if even one question or answer exceeds viewport; overflow is not a pass, never hide content. Test desktop projector sizes and narrow view, resize/cache behavior and representative unchanged controls (222 timed, 234 explicit group, 243/247 grouped review, 249 long question, ordinary H446, J277 Code First and NEA). No wider rollout before teacher local review.
 - Stage 1 only: source findings and screenshot evidence; no CSS, JS or lesson modifications, no rendered test or deployment verification. Existing shared assets remain frozen.
 
-Next audit scope: pause further lesson batches until agreed central fit pilot is verified; then resolve Autumn register in bounded batches before Spring 1 251–255. Record additional exceptions in this register and dated history.
+Teacher decision (5 December 2026): defer the central You Do fit pilot rather than interrupt the lesson audit. Keep Y13-15 open and Y13-13 unresolved visually; return to them before final presentation approval. No changes to shared CSS/JS or Lesson 250 authorised by this deferral. Resume Spring 1 251–255 using established audit standards, with the Autumn action register retained for a separate closure pass. Record additional exceptions in this register and dated history.
 
 ## Active scope
 
