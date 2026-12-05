@@ -386,3 +386,13 @@ body:not(.answer-page) #i-do[data-ido-compact-history="true"] .ido-method
     align-items:start!important;align-content:start;
   }
 }
+
+/* Opt-in compact code-row spacing pilot (H446 063). The shared desktop
+   LHS wrapping rule otherwise preserves newline nodes between block rows.
+   Collapse only the parent whitespace; each source row retains indentation,
+   wrapping, line numbers, and the existing active-line highlight. */
+@media screen{
+  body:not(.answer-page):has(.course-back[href*="h446-hub"]) #i-do[data-ido-single-spaced="true"] .ido-example.h446-code-model > .h13-grid:has(> .ido-reference > pre.h446-model-source:not([data-addressed-code="true"])) > .ido-reference > pre.h446-model-source > code:has(> .h446-code-line){
+    white-space:normal!important;
+  }
+}
