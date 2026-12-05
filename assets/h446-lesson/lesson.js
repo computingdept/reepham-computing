@@ -1416,7 +1416,7 @@ function updateControl(){
         if(page.dataset.codingFirst==='true'&&start===0){
           label='Continue → Exam questions';
         }else if(page.dataset.youDoMode==='coding'){
-          label=start<maxStart?'Next challenges →':'Continue → Key Vocabulary';
+          label=start<maxStart?'Next challenges →':h446YouDoNotes(page)?'Continue → Note-taking':'Continue → Key Vocabulary';
         }else{
           label=start<maxStart?'Next questions →':
             /^\/lessons\/j277\/lesson-\d{3}\//i.test(location.pathname)
@@ -1596,6 +1596,9 @@ function next(){
         // Lesson 020: Q1–Q2 → Q3–Q4; Lesson 029: one diagram at a time.
         setYouDoWindow(page,start+(isH446RichReview(page)?size:1));updateControl();return;
       }
+      // Coding-only H446 lessons with authored notes finish the final task window
+      // before opening the existing notes screen; other coding flows are unchanged.
+      if(page.dataset.youDoMode==='coding'&&h446YouDoNotes(page)&&h446OpenYouDoNotes(page))return;
       if(isH446RichReview(page)&&showH446RichReview(page,true,0)){
         updateControl();return;
       }
@@ -1742,7 +1745,12 @@ function previousAction(){
   if(current==='you-do'){
     if(page.dataset.youdoNotesActive==='true'){
       h446SetYouDoNotes(page,false);
-      h446ShowSingleAnswer(page,h446SequentialQuestions(page).length-1);
+      if(page.dataset.youDoMode==='coding'){
+        const count=page.querySelectorAll('.youdo-question').length;
+        page.dataset.workMode='independent';
+        page.dataset.answerMode='false';
+        setYouDoWindow(page,Math.max(0,count-youDoWindowSize(page,count)));
+      }else h446ShowSingleAnswer(page,h446SequentialQuestions(page).length-1);
       history.replaceState(null,'','#you-do');
       updateSignals('you-do');updateControl();return;
     }
