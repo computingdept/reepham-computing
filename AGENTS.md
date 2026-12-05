@@ -37,6 +37,8 @@ These standing instructions apply to H446, J277 and other numbered Learning Hub 
 | Vocabulary | Use the shared definition-first retrieval/reveal structure. |
 | Exit Ticket | Use the established shared three-statement true/false question, answer and confidence stages where applicable; use existing approved legacy/specialist formats only where required. No custom exit controller or extra reveal sequence. |
 
+**Shared I Do / We Do screen-fit (J277 and H446):** approved standard two-panel classroom layouts use central panel-space measurement and adaptive diagram sizing. Preserve text, tables, code, navigation and reveal stages; retain diagram enlargement. Do not add lesson-specific sizing overrides to solve overflow: flag unresolved content for review, preserving accessible scrolling. Assessment, NEA and non-standard specialist layouts are excluded by the shared controller. Preview the previous layout with `?teaching-fit=0` if investigating a regression.
+
 For H446, inspect `assets/h446-lesson/lesson.js`, `lesson-base.css` and `lesson-classroom.css` in that directory, plus the relevant phase assets. Current shared You Do assets include `assets/h446-y13/h446-you-do.css` and `assets/h446-y13/h446-you-do.js`; the current We Do skill stylesheet is `assets/j277/we-do-skills.css`. The actual loaded implementation is authoritative: these names describe the existing repository, not a request to reorganise files. Older README examples describing manual 3/2/1 grouping must not be used to override the current approved adaptive You Do implementation.
 
 ### Approved delivery-readiness batch workflow (5 December 2026)
