@@ -2173,9 +2173,11 @@ body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"]
    reusable visual language, no separate phase and no effect on marked tasks. */
 #you-do > .rhs-notes-template:not([hidden]){box-sizing:border-box;display:flex;flex-direction:column;gap:clamp(10px,1vw,16px);padding:clamp(10px,1vw,16px) clamp(16px,2.2vw,36px) clamp(16px,2.2vw,36px);background:#fff;color:#222;border:1px solid #d6dfda;border-radius:14px;}
 #you-do .rhs-notes-heading{border-bottom:1px solid #dbe3df;padding-bottom:8px;}
-#you-do .rhs-notes-heading .phase-tag{margin-bottom:0;}
-#you-do .rhs-notes-heading h2{font-size:clamp(28px,2.8vw,44px)!important;line-height:1.15;margin:5px 0 3px!important;font-weight:700;letter-spacing:-.025em;}
-#you-do .rhs-notes-heading .rhs-notes-topic{font-size:clamp(20px,1.8vw,30px)!important;line-height:1.25;margin:0!important;color:#45554f;}
+#you-do .rhs-notes-heading > div{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline;column-gap:clamp(12px,1.5vw,24px);row-gap:5px;}
+#you-do .rhs-notes-heading .phase-tag{grid-column:1/-1;justify-self:start;margin-bottom:0;}
+#you-do .rhs-notes-heading h2{font-size:clamp(28px,2.8vw,44px)!important;line-height:1.15;margin:0!important;font-weight:700;letter-spacing:-.025em;}
+#you-do .rhs-notes-heading .rhs-notes-topic{min-width:0;font-size:clamp(20px,1.8vw,30px)!important;line-height:1.25;margin:0!important;color:#45554f;}
+@media(max-width:850px){#you-do .rhs-notes-heading > div{grid-template-columns:minmax(0,1fr);row-gap:4px;}}
 #you-do .rhs-notes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.5vw,24px);flex:1 1 auto;align-content:stretch;}
 #you-do .rhs-notes-prompt{box-sizing:border-box;min-width:0;display:flex;align-items:center;gap:clamp(16px,2vw,30px);padding:clamp(16px,2vw,32px);border:1px solid #d9e1dd;border-radius:12px;background:#fafbf9;}
 #you-do .rhs-notes-prompt h3{font-size:clamp(23px,2.1vw,34px)!important;line-height:1.18;margin:0 0 8px!important;font-weight:700;}
