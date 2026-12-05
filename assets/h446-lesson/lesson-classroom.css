@@ -2190,8 +2190,8 @@ body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"]
 #you-do .rhs-notes-footer{font-size:clamp(16px,1.4vw,23px)!important;line-height:1.3;color:#54615c;margin:0!important;text-align:center;}
 @media(max-width:700px){#you-do .rhs-notes-grid{grid-template-columns:1fr;}#you-do > .rhs-notes-template:not([hidden]){padding:10px 14px 14px;gap:10px;}#you-do .rhs-notes-prompt{padding:16px;}}
 
-/* Shared I Do / We Do screen-fit pilot. Opt in per lesson; never shrink text,
-   code or tables. Keep overflow accessible if the content cannot fit. */
+/* Shared I Do / We Do screen-fit. Enabled by the standard lesson controller;
+   never shrink text, code or tables. Keep unresolved overflow accessible. */
 @media screen and (min-width:901px){
   body[data-rhs-teaching-fit="true"] :is(#i-do,#we-do) [data-rhs-fit-panel]{
     max-height:var(--rhs-fit-panel-height,none)!important;
