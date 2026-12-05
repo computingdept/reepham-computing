@@ -6,7 +6,7 @@
 <title>Lesson 017 · Arrays in C# · Ready</title>
 <meta name="description" content="OCR H446 1.4.2(a): one-, two- and three-dimensional arrays in C#, including indexing, GetLength and traversal.">
 <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-base.css?v=dc51cfd62494">
-<link rel="stylesheet" href="../../../assets/h446-lesson/lesson-classroom.css?v=20261115-objectives-focus1">
+<link rel="stylesheet" href="../../../assets/h446-lesson/lesson-classroom.css?v=20261205-notes-row1">
 <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-print.css?v=464c7f849fd0">
 <meta name="lesson-status" content="ready"><style>.ready-badge{display:inline-block;background:#e4f3e8;color:#155735;font-size:12px;font-weight:850;padding:3px 7px;border-radius:5px;letter-spacing:.06em;white-space:nowrap}</style><link rel="stylesheet" href="/assets/j277/we-do-skills.css?v=20261124-pilot1"></head>
 <body>
@@ -271,14 +271,14 @@ row 2       62     65     68     70</pre>
       <div class="wedo-reference">
         <span class="phase-tag">GUIDED PRACTICE 1 · 1D</span>
         <h2>Read an indexed value</h2>
-        <pre class="arithmetic">string[] names =
-{ "Amelia", "Ben", "Charlie", "Daisy" };</pre>
+        <pre class="arithmetic">string[] routes =
+{ "Norwich", "Cromer", "Aylsham", "Reepham" };</pre>
         <p>What is stored at index 2, and how many elements are in the array?</p>
         <span class="wedo-example-count">Example 1 of 4</span>
       </div>
       <div class="wedo-practice">
         <div class="wedo-step"><span class="wedo-step-label">YOUR TURN</span><h2>Read the array</h2><div class="practice-grid"><div class="practice-box"><strong>Index</strong><span>?</span></div><div class="practice-box"><strong>Value</strong><span>?</span></div><div class="practice-box"><strong>Length</strong><span>?</span></div></div></div>
-        <div class="wedo-step" hidden><span class="wedo-step-label">CHECK</span><h2>Read the array</h2><div class="practice-grid answer-grid"><div class="practice-box"><strong>Index</strong><span><code>2</code></span></div><div class="practice-box"><strong>Value</strong><span><strong>Charlie</strong></span></div><div class="practice-box"><strong>Length</strong><span><strong>4</strong></span></div></div></div>
+        <div class="wedo-step" hidden><span class="wedo-step-label">CHECK</span><h2>Read the array</h2><div class="practice-grid answer-grid"><div class="practice-box"><strong>Index</strong><span><code>2</code></span></div><div class="practice-box"><strong>Value</strong><span><strong>Aylsham</strong></span></div><div class="practice-box"><strong>Length</strong><span><strong>4</strong></span></div></div></div>
       </div>
     </article>
 
@@ -286,18 +286,18 @@ row 2       62     65     68     70</pre>
       <div class="wedo-reference">
         <span class="phase-tag">GUIDED PRACTICE 2 · 2D</span>
         <h2>Read row and column</h2>
-        <pre class="arithmetic">string[,] studentResults =
+        <pre class="arithmetic">string[,] stock =
 {
-    { "Amelia", "72" },
-    { "Ben", "65" },
-    { "Charlie", "81" }
+    { "Pen", "30" },
+    { "Ruler", "17" },
+    { "Pencil", "42" }
 };</pre>
-        <p>Find <code>studentResults[2,1]</code> and the two dimension lengths.</p>
+        <p>Find <code>stock[2,1]</code> and the two dimension lengths.</p>
         <span class="wedo-example-count">Example 2 of 4</span>
       </div>
       <div class="wedo-practice">
         <div class="wedo-step"><span class="wedo-step-label">YOUR TURN</span><h2>Locate the element</h2><div class="practice-grid"><div class="practice-box"><strong>[2,1]</strong><span>?</span></div><div class="practice-box"><strong>GetLength(0)</strong><span>?</span></div><div class="practice-box"><strong>GetLength(1)</strong><span>?</span></div></div></div>
-        <div class="wedo-step" hidden><span class="wedo-step-label">CHECK</span><h2>Locate the element</h2><div class="practice-grid answer-grid"><div class="practice-box"><strong>[2,1]</strong><span><strong>81</strong></span></div><div class="practice-box"><strong>GetLength(0)</strong><span><strong>3</strong></span></div><div class="practice-box"><strong>GetLength(1)</strong><span><strong>2</strong></span></div></div></div>
+        <div class="wedo-step" hidden><span class="wedo-step-label">CHECK</span><h2>Locate the element</h2><div class="practice-grid answer-grid"><div class="practice-box"><strong>[2,1]</strong><span><strong>42</strong></span></div><div class="practice-box"><strong>GetLength(0)</strong><span><strong>3</strong></span></div><div class="practice-box"><strong>GetLength(1)</strong><span><strong>2</strong></span></div></div></div>
       </div>
     </article>
 
@@ -305,17 +305,17 @@ row 2       62     65     68     70</pre>
       <div class="wedo-reference">
         <span class="phase-tag">GUIDED PRACTICE 3 · 3D</span>
         <h2>Find the address</h2>
-        <pre class="arithmetic">LAYER 1
+        <pre class="arithmetic">LAYER 1 · temperatures
           col 0  col 1  col 2  col 3
-row 0       42     45     48     50
-row 1       51     54     57     60
-row 2       62     65     68     70</pre>
-        <p>The value <strong>57</strong> is in layer 1. What complete array reference accesses it?</p>
+row 0       13     14     15     16
+row 1       17     18     19     20
+row 2       21     22     23     24</pre>
+        <p>The value <strong>19</strong> is in layer 1. What complete reference to temperatures accesses it?</p>
         <span class="wedo-example-count">Example 3 of 4</span>
       </div>
       <div class="wedo-practice">
         <div class="wedo-step"><span class="wedo-step-label">YOUR TURN</span><h2>Say it before you write it</h2><div class="practice-grid"><div class="practice-box"><strong>Layer</strong><span>?</span></div><div class="practice-box"><strong>Row</strong><span>?</span></div><div class="practice-box"><strong>Column</strong><span>?</span></div><div class="practice-box"><strong>Array reference</strong><span>?</span></div></div></div>
-        <div class="wedo-step" hidden><span class="wedo-step-label">CHECK</span><h2>Locate 57</h2><div class="practice-grid answer-grid"><div class="practice-box"><strong>Layer</strong><span><strong>1</strong></span></div><div class="practice-box"><strong>Row</strong><span><strong>1</strong></span></div><div class="practice-box"><strong>Column</strong><span><strong>2</strong></span></div><div class="practice-box"><strong>Array reference</strong><span><code>scores[1,1,2]</code></span></div></div></div>
+        <div class="wedo-step" hidden><span class="wedo-step-label">CHECK</span><h2>Locate 19</h2><div class="practice-grid answer-grid"><div class="practice-box"><strong>Layer</strong><span><strong>1</strong></span></div><div class="practice-box"><strong>Row</strong><span><strong>1</strong></span></div><div class="practice-box"><strong>Column</strong><span><strong>2</strong></span></div><div class="practice-box"><strong>Array reference</strong><span><code>temperatures[1,1,2]</code></span></div></div></div>
       </div>
     </article>
 
@@ -426,7 +426,7 @@ row 2       62     65     68     70</pre>
     </div>
     <div class="youdo-window-progress">Challenges 1–3 of 10</div>
   </div>
-</section>
+<div class="h446-youdo-notes rhs-notes-template" data-h446-youdo-notes="true" data-note-time="10 minutes" hidden><header class="rhs-notes-heading"><div><span class="phase-tag">INDEPENDENT STUDY · 10 MINUTES</span><h2>Make it memorable</h2><p class="rhs-notes-topic">Arrays in C#</p></div></header><div class="rhs-notes-grid"><article class="rhs-notes-prompt" data-note-kind="define"><span class="rhs-notes-icon" aria-hidden="true"></span><div><h3>Define</h3><p>Array, element, index, dimension and GetLength().</p></div></article><article class="rhs-notes-prompt" data-note-kind="demonstrate"><span class="rhs-notes-icon" aria-hidden="true"></span><div><h3>Demonstrate</h3><p>Draw a rectangular array and write code to access and traverse it.</p></div></article><article class="rhs-notes-prompt" data-note-kind="explain"><span class="rhs-notes-icon" aria-hidden="true"></span><div><h3>Explain</h3><p>How the number of dimensions affects the indexes needed.</p></div></article><article class="rhs-notes-prompt" data-note-kind="remember"><span class="rhs-notes-icon" aria-hidden="true"></span><div><h3>Remember</h3><p>Each zero-based dimension ends at its length minus one.</p></div></article></div><p class="rhs-notes-footer">Your own words. Your own examples. Your revision notes.</p></div></section>
 
 <section id="vocabulary" class="page phase-vocab" data-phase-time="5 minutes" data-vocab-flow="retrieval">
   <div class="vocab-deck">
@@ -463,6 +463,6 @@ row 2       62     65     68     70</pre>
 </main>
 
 <div class="lesson-footer">Lesson 017 · OCR H446 1.4.2(a) Data Structures <span>Use the menu or ← → keys</span> · READY</div>
-<script src="../../../assets/h446-lesson/lesson.js?v=20261115-objectives-focus1"></script>
+<script src="../../../assets/h446-lesson/lesson.js?v=20261205-notes-flow2"></script>
 </body>
 </html>
