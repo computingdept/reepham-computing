@@ -6,7 +6,7 @@
 <title>Lesson 010 · Iteration in C# · Ready</title>
 <meta name="description" content="OCR H446 2.2.1(a): iteration in C# using for, while and do...while in .NET Fiddle.">
 <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-base.css?v=dc51cfd62494">
-<link rel="stylesheet" href="../../../assets/h446-lesson/lesson-classroom.css?v=20261115-objectives-focus1">
+<link rel="stylesheet" href="../../../assets/h446-lesson/lesson-classroom.css?v=20261205-notes-row1">
 <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-print.css?v=464c7f849fd0">
 <meta name="lesson-status" content="ready"><style>.ready-badge{display:inline-block;background:#e4f3e8;color:#155735;font-size:12px;font-weight:850;padding:3px 7px;border-radius:5px;letter-spacing:.06em;white-space:nowrap}</style></head>
 <body>
@@ -165,9 +165,9 @@ while (answer != "computer");</pre>
     <article class="ido-example">
       <div class="ido-reference">
         <span class="phase-tag">ONE COMPLETE WORKED EXAMPLE</span>
-        <h2>Build a times-table program</h2>
-        <p>Ask for a whole number and output its first five multiples.</p>
-        <span class="focus-code">7 → 7, 14, 21, 28, 35</span>
+        <h2>Calculate ticket prices</h2>
+        <p>Ask for a whole-number ticket price in pounds. Output the cost of buying one through five tickets.</p>
+        <span class="focus-code">£7 per ticket → £7, £14, £21, £28, £35</span>
         <p>The number of repetitions is known, so use a <code>for</code> loop.</p>
         <span class="ido-example-count">Worked example</span>
       </div>
@@ -175,9 +175,9 @@ while (answer != "computer");</pre>
       <div class="ido-method">
         <div class="ido-step">
           <span class="ido-step-label">STEP 1 · INPUT</span>
-          <h2>Read the number</h2>
-          <pre class="arithmetic">Console.Write("Number: ");
-int number =
+          <h2>Read the ticket price</h2>
+          <pre class="arithmetic">Console.Write("Ticket price: ");
+int price =
     int.Parse(Console.ReadLine());</pre>
           <p>This happens once before the repetition begins.</p>
         </div>
@@ -194,10 +194,10 @@ int number =
 
         <div class="ido-step" hidden>
           <span class="ido-step-label">STEP 3 · USE THE COUNTER</span>
-          <h2>Calculate each multiple</h2>
+          <h2>Calculate the cost</h2>
           <pre class="arithmetic">for (int i = 1; i &lt;= 5; i++)
 {
-    int answer = number * i;
+    int answer = price * i;
     Console.WriteLine(answer);
 }</pre>
           <p>The same two instructions run five times, but <code>i</code> changes each time.</p>
@@ -206,7 +206,7 @@ int number =
         <div class="ido-step" hidden>
           <span class="ido-step-label">STEP 4 · TEST</span>
           <h2>Trace a known input</h2>
-          <pre class="arithmetic">number = 7
+          <pre class="arithmetic">price = 7
 
 i = 1 → 7
 i = 2 → 14
@@ -257,13 +257,13 @@ i = 5 → 35</pre>
     <article class="wedo-example" hidden>
       <div class="wedo-reference">
         <span class="phase-tag">GUIDED PRACTICE 3</span>
-        <h2>Password with do...while</h2>
-        <p>Ask at least once, then continue until the answer is <code>"computer"</code>.</p>
+        <h2>Menu with do...while</h2>
+        <p>Show a menu at least once, then continue until the choice is <code>"quit"</code>.</p>
         <span class="focus-code">do first · test after</span>
         <span class="wedo-example-count">Example 3 of 4</span>
       </div>
       <div class="wedo-practice">
-        <div class="wedo-step"><span class="wedo-step-label">YOUR TURN</span><h2>Reverse the OCR stopping condition</h2><div class="practice-grid"><div class="practice-box"><strong>C# continues while</strong><span>?</span></div><div class="practice-box"><strong>Runs at least</strong><span>?</span></div></div></div><div class="wedo-step" hidden><span class="wedo-step-label">CHECK</span><h2>Reverse the OCR stopping condition</h2><div class="practice-grid answer-grid"><div class="practice-box"><strong>C# continues while</strong><span><code>answer != "computer"</code></span></div><div class="practice-box"><strong>Runs at least</strong><span>Once</span></div></div><p class="fine">A <code>do...while</code> runs the body before checking the condition.</p></div>
+        <div class="wedo-step"><span class="wedo-step-label">YOUR TURN</span><h2>Reverse the OCR stopping condition</h2><div class="practice-grid"><div class="practice-box"><strong>C# continues while</strong><span>?</span></div><div class="practice-box"><strong>Runs at least</strong><span>?</span></div></div></div><div class="wedo-step" hidden><span class="wedo-step-label">CHECK</span><h2>Reverse the OCR stopping condition</h2><div class="practice-grid answer-grid"><div class="practice-box"><strong>C# continues while</strong><span><code>choice != "quit"</code></span></div><div class="practice-box"><strong>Runs at least</strong><span>Once</span></div></div><p class="fine">A <code>do...while</code> runs the body before checking the condition.</p></div>
       </div>
     </article>
 
@@ -340,8 +340,9 @@ i = 5 → 35</pre>
 
     </div>
     <div class="youdo-window-progress">Challenges 1–2 of 4</div>
+    <p class="fine"><a href="?notes=1#you-do-notes">After the coding challenges → Make it memorable (10 minutes)</a></p>
   </div>
-</section>
+<div class="h446-youdo-notes rhs-notes-template" data-h446-youdo-notes="true" data-note-time="10 minutes" hidden><header class="rhs-notes-heading"><div><span class="phase-tag">INDEPENDENT STUDY · 10 MINUTES</span><h2>Make it memorable</h2><p class="rhs-notes-topic">Iteration in C#</p></div></header><div class="rhs-notes-grid"><article class="rhs-notes-prompt" data-note-kind="define"><span class="rhs-notes-icon" aria-hidden="true"></span><div><h3>Define</h3><p>Iteration, counter, count-controlled and condition-controlled loops.</p></div></article><article class="rhs-notes-prompt" data-note-kind="demonstrate"><span class="rhs-notes-icon" aria-hidden="true"></span><div><h3>Demonstrate</h3><p>Write a short for loop and a while loop, then trace their outputs.</p></div></article><article class="rhs-notes-prompt" data-note-kind="explain"><span class="rhs-notes-icon" aria-hidden="true"></span><div><h3>Explain</h3><p>When to choose for, while or do...while.</p></div></article><article class="rhs-notes-prompt" data-note-kind="remember"><span class="rhs-notes-icon" aria-hidden="true"></span><div><h3>Remember</h3><p>A do...while loop executes its body at least once.</p></div></article></div><p class="rhs-notes-footer">Your own words. Your own examples. Your revision notes.</p></div></section>
 
 <section id="vocabulary" class="page phase-vocab" data-phase-time="3 minutes" data-vocab-flow="retrieval">
   <div class="vocab-test-deck">
@@ -385,6 +386,6 @@ i = 5 → 35</pre>
 </main>
 
 <div class="lesson-footer">Lesson 010 · OCR H446 2.2.1(a) <span>Use the menu or ← → keys</span> · READY</div>
-<script src="../../../assets/h446-lesson/lesson.js?v=20261115-objectives-focus1"></script>
+<script src="../../../assets/h446-lesson/lesson.js?v=20261205-wrap-ink1"></script>
 </body>
 </html>
