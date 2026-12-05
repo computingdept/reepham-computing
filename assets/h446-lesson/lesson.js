@@ -1382,7 +1382,7 @@ function updateControl(){
       const all=page.querySelectorAll('.h446-rich-stage');
       const index=Number(page.dataset.richStepIndex||0);
       if(page.dataset.answerMode==='true'){
-        label=index>=all.length-1?'Continue → Key Vocabulary':
+        label=index>=all.length-1?(h446YouDoNotes(page)?'Continue → Note-taking':'Continue → Key Vocabulary'):
           index%2===0?'Show model answer →':'Next review question →';
       }else if(page.dataset.workMode!=='independent'){
         label='Begin silent work →';
@@ -1558,6 +1558,7 @@ function next(){
       const index=Number(page.dataset.richStepIndex||0);
       const total=page.querySelectorAll('.h446-rich-stage').length;
       if(index<total-1){showH446RichReview(page,true,index+1);updateControl();return;}
+      if(h446OpenYouDoNotes(page))return;
       showPage(order[order.indexOf('you-do')+1]||'vocabulary');return;
     }
     if(isH446GroupedMarking(page)&&page.querySelector('.h446-marking-screen')&&page.dataset.answerMode==='true'){
@@ -1598,7 +1599,7 @@ function next(){
       }
       // Coding-only H446 lessons with authored notes finish the final task window
       // before opening the existing notes screen; other coding flows are unchanged.
-      if(page.dataset.youDoMode==='coding'&&h446YouDoNotes(page)&&h446OpenYouDoNotes(page))return;
+      if(page.dataset.youDoMode==='coding'&&!isH446RichReview(page)&&h446YouDoNotes(page)&&h446OpenYouDoNotes(page))return;
       if(isH446RichReview(page)&&showH446RichReview(page,true,0)){
         updateControl();return;
       }
@@ -1745,7 +1746,9 @@ function previousAction(){
   if(current==='you-do'){
     if(page.dataset.youdoNotesActive==='true'){
       h446SetYouDoNotes(page,false);
-      if(page.dataset.youDoMode==='coding'){
+      if(isH446RichReview(page)&&page.querySelector('.h446-rich-review')){
+        showH446RichReview(page,true,Math.max(0,page.querySelectorAll('.h446-rich-stage').length-1));
+      }else if(page.dataset.youDoMode==='coding'){
         const count=page.querySelectorAll('.youdo-question').length;
         page.dataset.workMode='independent';
         page.dataset.answerMode='false';
