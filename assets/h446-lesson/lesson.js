@@ -896,6 +896,17 @@ function setYouDoWindow(page,start){
 function prepareObjectiveVocabularySupport(){
   const lessonSupportLabel=document.querySelector('meta[name="lesson-vocabulary-support-label"]')?.content.trim();
   document.querySelectorAll('.objective-vocab-stage').forEach(stage=>{
+    // Preserve heading semantics and existing content; inline fragments allow
+    // the shared CSS brush to follow actual line wraps at any screen width.
+    if(stage.closest('#overview[data-vocab-display="focus"]')){
+      const heading=stage.querySelector('h2');
+      if(heading&&!heading.querySelector(':scope > .objective-vocab-ink')){
+        const ink=document.createElement('span');
+        ink.className='objective-vocab-ink';
+        while(heading.firstChild)ink.appendChild(heading.firstChild);
+        heading.appendChild(ink);
+      }
+    }
     const definition=stage.querySelector('[data-objective-vocab-definition]');
     if(!definition)return;
 

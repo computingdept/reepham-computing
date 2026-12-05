@@ -129,14 +129,21 @@
     font-size:clamp(44px,4.3vw,72px);
     width:fit-content;
     max-width:100%;
+    color:#24241a;
+    overflow-wrap:anywhere;
+  }
+  /* Paint the original brush on each wrapped inline fragment, not on the
+     rectangular heading block. The heading retains its typography and role. */
+  #overview[data-vocab-display="focus"] .objective-vocab-stage h2 > .objective-vocab-ink{
+    display:inline;
     padding:.02em .14em;
     background-color:transparent;
     background-image:var(--rhsc-central-ink-a);
     background-repeat:no-repeat;
     background-position:center 68%;
     background-size:100% 80%;
-    color:#24241a;
-    overflow-wrap:anywhere;
+    -webkit-box-decoration-break:clone;
+    box-decoration-break:clone;
   }
   #overview[data-vocab-display="focus"] .objective-vocab-definition{
     margin-top:clamp(10px,1.4vh,16px);
