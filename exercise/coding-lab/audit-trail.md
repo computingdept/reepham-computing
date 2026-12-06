@@ -2,7 +2,7 @@
 
 Created 6 December 2026. This is the persistent build and review record. The retrospective entries below are based on the current source and the recorded development commits; this is not a new independent teacher approval or an ERL execution report.
 
-Current source: [index.html at 0b61456](https://github.com/computingdept/reepham-computing/blob/0b61456eb31cb3e20197e769dd5c5515cd2c50fe/exercise/coding-lab/index.html). Blob: `0da1497e443e29d45c0ad16f6d73797639cb7674`. Bank: **134 challenges, 496 supplied terminal-test rows**. Skill 01: 36 new challenges (72–107), 110 expected test results. Skill 02 Starter, Developer and Advanced: 27 new challenges (108–134), 84 expected test results.
+Current source: [index.html at 7d95f6b](https://github.com/computingdept/reepham-computing/blob/7d95f6b4aeb35deb053e0a24843a5a2ac6082481/exercise/coding-lab/index.html). Blob: `f1980b368173e3cf3c97f9f7eedbdf29fdc47fa9`. Bank: **143 challenges, 526 supplied terminal-test rows**. Skill 01: 36 new challenges (72–107), 110 expected test results. Skill 02: 36 new challenges (108–143), 114 expected test results. Both skills have three new challenges per construct at each of four levels.
 
 Companion document: [curriculum coverage matrix](curriculum-coverage.md). Git history is the source of truth for prior versions.
 
@@ -26,6 +26,8 @@ Companion document: [curriculum coverage matrix](curriculum-coverage.md). Git hi
 
 | Skill 02 — Advanced | 126–134 | 9 | 134 | [0b61456](https://github.com/computingdept/reepham-computing/commit/0b61456eb31cb3e20197e769dd5c5515cd2c50fe) | 6 December 2026: three distinct challenges per construct; 29 expected results independently calculated; source, metadata and rich/plain export checks passed. |
 
+| Skill 02 — Expert | 135–143 | 9 | 143 | [7d95f6b](https://github.com/computingdept/reepham-computing/commit/7d95f6b4aeb35deb053e0a24843a5a2ac6082481) | 6 December 2026: three distinct challenges per construct; 30 expected results independently calculated; source, metadata and rich/plain export checks passed. |
+
 ## Skill 02 — review status
 
 | Level | Sequence | Selection | Iteration | Expected tests | Review status |
@@ -35,6 +37,8 @@ Companion document: [curriculum coverage matrix](curriculum-coverage.md). Git hi
 | Developer | 117, 118, 119 | 120, 121, 122 | 123, 124, 125 | 28 | Available on GitHub; teacher review pending. No Word document requested. |
 
 | Advanced | 126, 127, 128 | 129, 130, 131 | 132, 133, 134 | 29 | Available on GitHub; teacher review pending. No Word document requested. |
+
+| Expert | 135, 136, 137 | 138, 139, 140 | 141, 142, 143 | 30 | Available on GitHub; teacher review pending. No Word document requested. |
 
 ## Skill 01 — review status
 
@@ -70,6 +74,8 @@ The Word files were delivered in chat; this table records their names, not claim
 | Skill 02 Developer expected outputs | 28 independently calculated expectations checked during build; not executed in ERL |
 | Skill 02 Advanced metadata and rich/plain exports | 9/9 passed structural checks during build |
 | Skill 02 Advanced expected outputs | 29 independently calculated expectations checked during build; not executed in ERL |
+| Skill 02 Expert metadata and rich/plain exports | 9/9 passed structural checks during build |
+| Skill 02 Expert expected outputs | 30 independently calculated expectations checked during build; not executed in ERL |
 | Actual ERL interpreter execution | Outstanding |
 | OneNote rich paste / colours / layout | Outstanding |
 | Legacy challenge full-template conversion | Outstanding; older 01–45 bank entries are not all converted |
@@ -219,6 +225,16 @@ Each row records a current source entry. Links pin to the source revision above 
 | 133 | Advanced | Iteration | Data types and casting | Lab readings · Measurement session | 3 | Yes |
 | 134 | Advanced | Iteration | Data types and casting | Command labels · Model railway | 3 | Yes |
 
+| 135 | Expert | Sequence | Data types and casting | Travel record · Rail service | 3 | Yes |
+| 136 | Expert | Sequence | Data types and casting | Scale reading · Laboratory | 3 | Yes |
+| 137 | Expert | Sequence | Data types and casting | Check digit · Archive reference | 3 | Yes |
+| 138 | Expert | Selection | Data types and casting | Temperature record · Cold store | 4 | Yes |
+| 139 | Expert | Selection | Data types and casting | Paint comparison · Art studio | 4 | Yes |
+| 140 | Expert | Selection | Data types and casting | Dispatch check · Warehouse | 4 | Yes |
+| 141 | Expert | Iteration | Data types and casting | Measurement batches · Machine controller | 3 | Yes |
+| 142 | Expert | Iteration | Data types and casting | Code reconstruction · Puzzle game | 3 | Yes |
+| 143 | Expert | Iteration | Data types and casting | Parts counter · Workshop | 3 | Yes |
+
 ## Next work
 
-Skill 02 — Data types and casting, Expert. Before closing each batch, append a dated entry with the source commit, exact IDs, test count, checks actually run, review status, teacher feedback and unresolved issues; refresh the coverage matrix. No Word document unless requested. Never overwrite or silently remove historical entries.
+Skills 01 and 02 complete in source (72 new challenges). Pause for teacher discussion as requested; no Skill 03 changes until next steps agreed. Candidate next skill: Arithmetic operators. Before closing each batch, append a dated entry with the source commit, exact IDs, test count, checks actually run, review status, teacher feedback and unresolved issues; refresh the coverage matrix. No Word document unless requested. Never overwrite or silently remove historical entries.
