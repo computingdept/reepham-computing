@@ -12,75 +12,77 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 
 | Topic | Sequence | Selection | Iteration |
 |---|---|---|---|
-| Variables, constants, input and output | 28, 29, 30 | 31, 32, 33 | 34, 35, 36, 37, 38, 39 |
-| Data types and casting | 28, 29, 30 | 31, 32, 33 | 34, 35, 36 |
-| Arithmetic operators | 28, 29, 30 | 56 | 34, 35, 36 |
-| Comparison and Boolean operators | 55 | 31, 32, 33 | 64 |
-| String manipulation | 46, 54 | 47 | 48 |
-| 1D arrays | 50 | 57 | 37, 38, 39 |
-| 2D arrays | 51 | 58 | 65 |
-| Subprograms | 40, 41, 42 | 59 | 66 |
-| File handling | 52 | 60 | 67 |
-| Random number generation | 53 | 61 | 68 |
-| Records | 54 | 62 | 69 |
-| Input validation | — | 63 | 70 |
-| Authentication | — | 49 | 71 |
+| Variables, constants, input and output | 28, 29, 30, 72, 73, 74 | 31, 32, 33, 75, 76, 77 | 34, 35, 36, 37, 38, 39, 78, 79, 80
+| Data types and casting | 28, 29, 30 | 31, 32, 33 | 34, 35, 36
+| Arithmetic operators | 28, 29, 30 | 56 | 34, 35, 36
+| Comparison and Boolean operators | 55 | 31, 32, 33 | 64
+| String manipulation | 46, 54 | 47 | 48
+| 1D arrays | 50 | 57 | 37, 38, 39
+| 2D arrays | 51 | 58 | 65
+| Subprograms | 40, 41, 42 | 59 | 66
+| File handling | 52 | 60 | 67
+| Random number generation | 53 | 61 | 68
+| Records | 54 | 62 | 69
+| Input validation | — | 63 | 70
+| Authentication | — | 49 | 71
 
 ### Level 2 — Developer
 
 | Topic | Sequence | Selection | Iteration |
 |---|---|---|---|
-| Variables, constants, input and output | — | — | — |
-| Data types and casting | — | — | — |
-| Arithmetic operators | — | — | — |
-| Comparison and Boolean operators | — | — | — |
-| String manipulation | — | 01, 02, 03 | 01, 02, 03 |
-| 1D arrays | — | 04, 05, 06 | 04, 05, 06 |
-| 2D arrays | — | — | — |
-| Subprograms | — | 07, 08, 09 | 07, 08, 09 |
-| File handling | — | — | — |
-| Random number generation | — | — | — |
-| Records | — | — | — |
-| Input validation | — | 01, 02, 03, 04, 05, 06, 07, 08, 09 | 01, 02, 03, 04, 05, 06, 07, 08, 09 |
-| Authentication | — | — | — |
+| Variables, constants, input and output | 81, 82, 83 | 84, 85, 86 | 87, 88, 89
+| Data types and casting | — | — | —
+| Arithmetic operators | — | — | —
+| Comparison and Boolean operators | — | — | —
+| String manipulation | — | 01, 02, 03 | 01, 02, 03
+| 1D arrays | — | 04, 05, 06 | 04, 05, 06
+| 2D arrays | — | — | —
+| Subprograms | — | 07, 08, 09 | 07, 08, 09
+| File handling | — | — | —
+| Random number generation | — | — | —
+| Records | — | — | —
+| Input validation | — | 01, 02, 03, 04, 05, 06, 07, 08, 09 | 01, 02, 03, 04, 05, 06, 07, 08, 09
+| Authentication | — | — | —
 
 ### Level 3 — Advanced
 
 | Topic | Sequence | Selection | Iteration |
 |---|---|---|---|
-| Variables, constants, input and output | — | — | — |
-| Data types and casting | — | — | — |
-| Arithmetic operators | — | — | — |
-| Comparison and Boolean operators | — | — | — |
-| String manipulation | — | 16, 17, 18 | 16, 17, 18 |
-| 1D arrays | — | 13, 14, 15 | 13, 14, 15 |
-| 2D arrays | — | 10, 11, 12 | 10, 11, 12 |
-| Subprograms | — | 43, 44, 45 | 43, 44, 45 |
-| File handling | — | 16, 17, 18 | 16, 17, 18 |
-| Random number generation | — | — | — |
-| Records | — | — | — |
-| Input validation | — | 10, 11, 12, 16, 17, 18 | 10, 11, 12, 16, 17, 18 |
-| Authentication | — | — | — |
+| Variables, constants, input and output | 90, 91, 92 | 93, 94, 95 | 96, 97, 98
+| Data types and casting | — | — | —
+| Arithmetic operators | — | — | —
+| Comparison and Boolean operators | — | — | —
+| String manipulation | — | 16, 17, 18 | 16, 17, 18
+| 1D arrays | — | 13, 14, 15 | 13, 14, 15
+| 2D arrays | — | 10, 11, 12 | 10, 11, 12
+| Subprograms | — | 43, 44, 45 | 43, 44, 45
+| File handling | — | 16, 17, 18 | 16, 17, 18
+| Random number generation | — | — | —
+| Records | — | — | —
+| Input validation | — | 10, 11, 12, 16, 17, 18 | 10, 11, 12, 16, 17, 18
+| Authentication | — | — | —
 
 ### Level 4 — Expert
 
 | Topic | Sequence | Selection | Iteration |
 |---|---|---|---|
-| Variables, constants, input and output | — | — | — |
-| Data types and casting | — | — | — |
-| Arithmetic operators | — | — | — |
-| Comparison and Boolean operators | — | — | — |
-| String manipulation | — | 25, 26, 27 | 25, 26, 27 |
-| 1D arrays | — | 22, 23, 24 | 22, 23, 24 |
-| 2D arrays | — | 19, 20, 21 | 19, 20, 21 |
-| Subprograms | — | 19, 20, 21, 22, 23, 24, 25, 26, 27 | 19, 20, 21, 22, 23, 24, 25, 26, 27 |
-| File handling | — | — | — |
-| Random number generation | — | 25, 26, 27 | 25, 26, 27 |
-| Records | — | — | — |
-| Input validation | — | 19, 20, 21, 22, 23, 24, 25, 26, 27 | 19, 20, 21, 22, 23, 24, 25, 26, 27 |
-| Authentication | — | — | — |
+| Variables, constants, input and output | 99, 100, 101 | 102, 103, 104 | 105, 106, 107
+| Data types and casting | — | — | —
+| Arithmetic operators | — | — | —
+| Comparison and Boolean operators | — | — | —
+| String manipulation | — | 25, 26, 27 | 25, 26, 27
+| 1D arrays | — | 22, 23, 24 | 22, 23, 24
+| 2D arrays | — | 19, 20, 21 | 19, 20, 21
+| Subprograms | — | 19, 20, 21, 22, 23, 24, 25, 26, 27 | 19, 20, 21, 22, 23, 24, 25, 26, 27
+| File handling | — | — | —
+| Random number generation | — | 25, 26, 27 | 25, 26, 27
+| Records | — | — | —
+| Input validation | — | 19, 20, 21, 22, 23, 24, 25, 26, 27 | 19, 20, 21, 22, 23, 24, 25, 26, 27
+| Authentication | — | — | —
 
 ## Build log
+
+- Full source history, challenge register, verification and review status: [audit trail](audit-trail.md).
 
 - 46–49: Starter string manipulation and authentication pilots.
 - 50–55: Starter sequence additions for arrays, 2D arrays, file handling, random numbers, records and comparison/Boolean operators.
@@ -90,7 +92,12 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 - 64–71: Starter iteration additions covering comparison/Boolean operators, 2D arrays, subprograms, file handling, random number generation, records, validation and authentication.
 - Starter iteration: all 13 topics covered. All 23 new test expectations checked independently; random tests check ranges, file tests require prepared files. Actual ERL and OneNote verification outstanding.
 - Starter coverage: 11/11 applicable sequence topics, 13/13 selection topics, 13/13 iteration topics. 41 Starter challenges, 71 total. Legacy exports still require conversion.
-- Next: review Starter challenges, then Developer sequence.
+- 72–80: Skill 01 Starter — nine new distinct challenges.
+- 81–89: Skill 01 Developer — nine new distinct challenges.
+- 90–98: Skill 01 Advanced — nine new distinct challenges.
+- 99–107: Skill 01 Expert — nine new distinct challenges.
+- Skill 01 complete in source: 36 new challenges, 110 recorded expected test results, 107 bank entries total. Review documents issued; actual ERL and OneNote tests outstanding.
+- Next: Skill 02 — Data types and casting, Starter.
 - New challenge checks: source parses, expected outputs independently checked (random output range, not exact values), metadata and rich/plain export checks passed. ERL interpreter execution and actual OneNote paste remain to be verified. File task 52 requires the prepared text file.
 
 ## Original planning audit (historical)
