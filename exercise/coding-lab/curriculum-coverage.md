@@ -14,16 +14,16 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 |---|---|---|---|
 | Variables, constants, input and output | 28, 29, 30 | 31, 32, 33 | 34, 35, 36, 37, 38, 39 |
 | Data types and casting | 28, 29, 30 | 31, 32, 33 | 34, 35, 36 |
-| Arithmetic operators | 28, 29, 30 | — | 34, 35, 36 |
+| Arithmetic operators | 28, 29, 30 | 56 | 34, 35, 36 |
 | Comparison and Boolean operators | 55 | 31, 32, 33 | — |
 | String manipulation | 46, 54 | 47 | 48 |
-| 1D arrays | 50 | — | 37, 38, 39 |
-| 2D arrays | 51 | — | — |
-| Subprograms | 40, 41, 42 | — | — |
-| File handling | 52 | — | — |
-| Random number generation | 53 | — | — |
-| Records | 54 | — | — |
-| Input validation | — | — | — |
+| 1D arrays | 50 | 57 | 37, 38, 39 |
+| 2D arrays | 51 | 58 | — |
+| Subprograms | 40, 41, 42 | 59 | — |
+| File handling | 52 | 60 | — |
+| Random number generation | 53 | 61 | — |
+| Records | 54 | 62 | — |
+| Input validation | — | 63 | — |
 | Authentication | — | 49 | — |
 
 ### Level 2 — Developer
@@ -85,7 +85,9 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 - 46–49: Starter string manipulation and authentication pilots.
 - 50–55: Starter sequence additions for arrays, 2D arrays, file handling, random numbers, records and comparison/Boolean operators.
 - Starter sequence: all 11 applicable topics have at least one challenge. Existing legacy challenges still require conversion to the full four-task export and flowchart format.
-- Next: Starter selection, then Starter iteration. Continue one construct at a time.
+- 56–63: Starter selection additions for arithmetic, 1D arrays, 2D arrays, subprograms, file handling, random numbers, records and input validation.
+- Starter selection: all 13 topics now have at least one challenge. All 23 new expected results checked independently; actual ERL execution and OneNote paste remain outstanding.
+- Next: Starter iteration. Continue one construct at a time.
 - New challenge checks: source parses, expected outputs independently checked (random output range, not exact values), metadata and rich/plain export checks passed. ERL interpreter execution and actual OneNote paste remain to be verified. File task 52 requires the prepared text file.
 
 ## Original planning audit (historical)
