@@ -31,7 +31,7 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 | Topic | Sequence | Selection | Iteration |
 |---|---|---|---|
 | Variables, constants, input and output | 81, 82, 83 | 84, 85, 86 | 87, 88, 89
-| Data types and casting | — | — | —
+| Data types and casting | 117, 118, 119 | 120, 121, 122 | 123, 124, 125
 | Arithmetic operators | — | — | —
 | Comparison and Boolean operators | — | — | —
 | String manipulation | — | 01, 02, 03 | 01, 02, 03
@@ -98,7 +98,8 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 - 99–107: Skill 01 Expert — nine new distinct challenges.
 - Skill 01 complete in source: 36 new challenges, 110 recorded expected test results, 107 bank entries total. Review documents issued; actual ERL and OneNote tests outstanding.
 - 108–116: Skill 02 Starter — nine new challenges; 27 independently checked expected results. GitHub-only review; actual ERL/OneNote testing remains outstanding. Bank total 116.
-- Next: Skill 02 — Data types and casting, Developer.
+- 117–125: Skill 02 Developer — nine new challenges; 28 independently checked expected results. GitHub-only review; actual ERL/OneNote testing remains outstanding. Bank total 125.
+- Next: Skill 02 — Data types and casting, Advanced.
 - New challenge checks: source parses, expected outputs independently checked (random output range, not exact values), metadata and rich/plain export checks passed. ERL interpreter execution and actual OneNote paste remain to be verified. File task 52 requires the prepared text file.
 
 ## Original planning audit (historical)
