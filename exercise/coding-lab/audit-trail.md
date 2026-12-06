@@ -2,7 +2,7 @@
 
 Created 6 December 2026. This is the persistent build and review record. The retrospective entries below are based on the current source and the recorded development commits; this is not a new independent teacher approval or an ERL execution report.
 
-Current source: [index.html at 7d83e0a](https://github.com/computingdept/reepham-computing/blob/7d83e0a6c68fd9d7800846c1535151dba1a078d3/exercise/coding-lab/index.html). Blob: `bb1df1233f15783e0489a49cc2f95a6007f57d91`. Bank: **107 challenges, 412 supplied terminal-test rows**. Skill 01: 36 newly authored challenges (72–107), 110 expected test results.
+Current source: [index.html at 813e103](https://github.com/computingdept/reepham-computing/blob/813e103dc65f61bcdada2ce666f6af16df8a6a30/exercise/coding-lab/index.html). Blob: `1da1f6fe82d248f257c32d61cd4bc195b11bc0d7`. Bank: **116 challenges, 439 supplied terminal-test rows**. Skill 01: 36 new challenges (72–107), 110 expected test results. Skill 02 Starter: nine new challenges (108–116), 27 expected test results.
 
 Companion document: [curriculum coverage matrix](curriculum-coverage.md). Git history is the source of truth for prior versions.
 
@@ -19,6 +19,14 @@ Companion document: [curriculum coverage matrix](curriculum-coverage.md). Git hi
 | Skill 01 — Developer | 81–89 | 9 | 89 | [cfb6c94](https://github.com/computingdept/reepham-computing/commit/cfb6c94605042ba29e9b9b16ccc7ea5b6fd54e55) | Three per construct; 27 expectations independently checked. |
 | Skill 01 — Advanced | 90–98 | 9 | 98 | [91ec580](https://github.com/computingdept/reepham-computing/commit/91ec5809f6658c5e41e5dbede0f8cf0238a48ad7) | Three per construct; 30 expectations independently checked. |
 | Skill 01 — Expert | 99–107 | 9 | 107 | [7d83e0a](https://github.com/computingdept/reepham-computing/commit/7d83e0a6c68fd9d7800846c1535151dba1a078d3) | Three per construct; 27 expectations independently checked. |
+
+| Skill 02 — Starter | 108–116 | 9 | 116 | [813e103](https://github.com/computingdept/reepham-computing/commit/813e103dc65f61bcdada2ce666f6af16df8a6a30) | Three distinct challenges per construct; 27 expected results independently calculated; source, metadata and rich/plain export checks passed. |
+
+## Skill 02 — review status
+
+| Level | Sequence | Selection | Iteration | Expected tests | Review status |
+|---|---|---|---|---:|---|
+| Starter | 108, 109, 110 | 111, 112, 113 | 114, 115, 116 | 27 | Available on GitHub; teacher review pending. No Word document requested. |
 
 ## Skill 01 — review status
 
@@ -38,7 +46,7 @@ The Word files were delivered in chat; this table records their names, not claim
 - Use OCR ERL and J277 terminology; meaningful variable, constant, parameter and subprogram identifiers. Reduce scaffolding progressively.
 - Keep the established level → construct → topic selector. No Any construct option; disable unavailable choices. Maintain 13 curriculum topics.
 - Include requirements, incremental checks, relevant ERL syntax reference, hints, tests, expandable vertical flowchart, four numbered OneNote tasks, text-only finished code, green supplied inputs, self-contained trace and teacher feedback.
-- Word content review: one page per construct where legible, with actual student wording, code and test expectations. Flag changes explicitly; no invented teacher approval.
+- Review directly on GitHub using committed student wording, code and test expectations. Word documents only on explicit request (agreed 6 December 2026). Flag changes explicitly; no invented teacher approval.
 
 ## Verification record
 
@@ -48,6 +56,8 @@ The Word files were delivered in chat; this table records their names, not claim
 | Skill 01 challenge metadata and rich/plain exports | 36/36 passed structural checks in this audit |
 | Skill 01 expected outputs | 110 independently calculated expectations recorded in original build checks (not executed in ERL) |
 | Flowchart/trace correctness | Generated and structurally checked; visual and semantic review still required |
+| Skill 02 Starter metadata and rich/plain exports | 9/9 passed structural checks during build |
+| Skill 02 Starter expected outputs | 27 independently calculated expectations checked during build; not executed in ERL |
 | Actual ERL interpreter execution | Outstanding |
 | OneNote rich paste / colours / layout | Outstanding |
 | Legacy challenge full-template conversion | Outstanding; older 01–45 bank entries are not all converted |
@@ -167,6 +177,16 @@ Each row records a current source entry. Links pin to the source revision above 
 | 106 | Expert | Iteration | Variables, constants, input and output | Rolling totals · Energy meter | 3 | Yes |
 | 107 | Expert | Iteration | Variables, constants, input and output | Batch production · Factory | 3 | Yes |
 
+| 108 | Starter | Sequence | Data types and casting | Score bonus · Arcade | 3 | Yes |
+| 109 | Starter | Sequence | Data types and casting | Ribbon length · Craft club | 3 | Yes |
+| 110 | Starter | Sequence | Data types and casting | Room label · School | 3 | Yes |
+| 111 | Starter | Selection | Data types and casting | Age check · Activity club | 4 | Yes |
+| 112 | Starter | Selection | Data types and casting | Parcel weight · Post room | 3 | Yes |
+| 113 | Starter | Selection | Data types and casting | Door status · Classroom | 2 | Yes |
+| 114 | Starter | Iteration | Data types and casting | Collect points · Quiz | 3 | Yes |
+| 115 | Starter | Iteration | Data types and casting | Water log · Greenhouse | 3 | Yes |
+| 116 | Starter | Iteration | Data types and casting | Locker labels · Sports centre | 3 | Yes |
+
 ## Next work
 
-Skill 02 — Data types and casting, Starter. Before closing each batch, append a dated entry with the source commit, exact IDs, test count, checks actually run, review document name, teacher feedback or pending status, and unresolved issues; refresh the coverage matrix. Never overwrite or silently remove historical entries.
+Skill 02 — Data types and casting, Developer. Before closing each batch, append a dated entry with the source commit, exact IDs, test count, checks actually run, review status, teacher feedback and unresolved issues; refresh the coverage matrix. No Word document unless requested. Never overwrite or silently remove historical entries.
