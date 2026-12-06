@@ -1,0 +1,138 @@
+# Coding Lab — curriculum coverage and expansion plan
+
+Audit date: 6 December 2026. Source: `exercise/coding-lab/index.html`, blob `53311019577bc50120c6756a8bea552980a30293`.
+
+Existing: 45 challenges, 15 title families. Matrix: 4 levels × 3 constructs × 7 topics = 84 combinations. 31 covered by explicitly tagged challenges; 53 gaps.
+The 252 figure (three challenges per combination) is a planning ceiling, not a requirement or an exam-grade prediction.
+
+## Mapping rules
+
+- Sequence means a straight-line solution without selection or iteration. All programs contain sequence, but merely containing it does not count as sequence-focused practice.
+- Selection and iteration are identified from the model ERL code; challenges containing both count in both columns, with overlap intentional.
+- Topic coverage uses existing explicit topic tags, not incidental constructs in the code. Variables includes the existing arithmetic-focused foundation group; existing additional topics (arithmetic, input validation, searching and sorting) remain valid secondary tags.
+- A covered cell is not necessarily three distinct problem types: multiple existing scenarios share the same title family.
+- Levels are current internal difficulty bands, not independently validated OCR grade predictions. Stretch sequence tasks may have a natural ceiling; do not force artificial difficulty or claim a guaranteed grade. Review each suggested task for prerequisite demands and authentic topic/construct focus.
+
+## Coverage by level
+
+| Level | Challenges | Sequence | Selection | Iteration | Covered cells / 21 |
+|---|---:|---:|---:|---:|---:|
+| 1–3 | 15 | 6 | 3 | 6 | 5/21 |
+| 4–5 | 9 | 0 | 9 | 9 | 6/21 |
+| 6–7 | 12 | 0 | 12 | 12 | 10/21 |
+| 8–9 | 9 | 0 | 9 | 9 | 10/21 |
+
+## Full matrix
+
+Each cell gives current challenge IDs (or GAP), followed by one candidate design idea. Ideas are proposals, not implemented challenges. IDs may appear in several cells; totals cannot be added to find unique challenges.
+
+### Level 1–3
+
+| Topic | Sequence | Selection | Iteration |
+|---|---|---|---|
+| Variables | 28, 29, 30 (1 family/families) — Calculate change | 31, 32, 33 (1 family/families) — Compare two temperatures | 34, 35, 36, 37, 38, 39 (2 family/families) — Count-controlled running total |
+| Strings | **GAP** — Find name length | **GAP** — Check first character of a code | **GAP** — Display characters one at a time |
+| Arrays | **GAP** — Read one stored score | **GAP** — Compare two stored scores | 37, 38, 39 (1 family/families) — Display stored scores |
+| 2D arrays | **GAP** — Read a known grid cell | **GAP** — Check whether a seat is free | **GAP** — Display a single row |
+| Subprograms | 40, 41, 42 (1 family/families) — Call a display procedure | **GAP** — Call a Boolean function for one decision | **GAP** — Call a procedure in a fixed loop |
+| File handling | **GAP** — Read a single line | **GAP** — Check a known first record | **GAP** — Display lines until end of file |
+| Random numbers | **GAP** — Roll a die | **GAP** — Check a random number against a guess | **GAP** — Roll five dice |
+
+### Level 4–5
+
+| Topic | Sequence | Selection | Iteration |
+|---|---|---|---|
+| Variables | **GAP** — Convert journey time | **GAP** — Tiered delivery charge | **GAP** — Sentinel-controlled total |
+| Strings | **GAP** — Build initials from two names | 01, 02, 03 (1 family/families) — Check code length and prefix | 01, 02, 03 (1 family/families) — Count vowels |
+| Arrays | **GAP** — Update a selected element with valid index assumed | 04, 05, 06 (1 family/families) — Choose larger of two selected values | 04, 05, 06 (1 family/families) — Find a target with linear search |
+| 2D arrays | **GAP** — Update a known grid position | **GAP** — Choose between two grid cells | **GAP** — Calculate each row total |
+| Subprograms | **GAP** — Return a converted measurement | 07, 08, 09 (1 family/families) — Choose a function based on input | 07, 08, 09 (1 family/families) — Repeatedly call an accumulator helper |
+| File handling | **GAP** — Create and write a short fixed report | **GAP** — Validate a single record before writing | **GAP** — Count lines matching a category |
+| Random numbers | **GAP** — Generate two random coordinates | **GAP** — Decide a game outcome from two rolls | **GAP** — Repeat until a target is rolled |
+
+### Level 6–7
+
+| Topic | Sequence | Selection | Iteration |
+|---|---|---|---|
+| Variables | **GAP** — Calculate a weighted invoice | **GAP** — Choose best tariff from three | **GAP** — Track min, max and average |
+| Strings | **GAP** — Reformat fixed-width reference | 16, 17, 18 (1 family/families) — Validate several independent format rules | 16, 17, 18 (1 family/families) — Build a reversed string |
+| Arrays | **GAP** — Swap paired array elements | 13, 14, 15 (1 family/families) — Check a chosen reservation against stored availability | 13, 14, 15 (1 family/families) — Find all positions matching a target |
+| 2D arrays | **GAP** — Transform fixed grid coordinates | 10, 11, 12 (1 family/families) — Validate a requested cell and neighbours | 10, 11, 12 (1 family/families) — Count occupied cells across a grid |
+| Subprograms | **GAP** — Compose two parameterised functions | 43, 44, 45 (1 family/families) — Use functions to select a pricing rule | 43, 44, 45 (1 family/families) — Use a validation function in a retry loop |
+| File handling | **GAP** — Read two fixed records and construct a summary | 16, 17, 18 (1 family/families) — Route a record to one of two output files | 16, 17, 18 (1 family/families) — Filter records into a new file |
+| Random numbers | **GAP** — Generate a fixed-length random reference | **GAP** — Apply several game rules to random draws | **GAP** — Count outcomes over repeated trials |
+
+### Level 8–9
+
+| Topic | Sequence | Selection | Iteration |
+|---|---|---|---|
+| Variables | **GAP** — Multi-stage energy bill calculation | **GAP** — Overlapping discount eligibility | **GAP** — Rolling statistics with sentinel and validation |
+| Strings | **GAP** — Decode fixed-position transaction fields | 25, 26, 27 (1 family/families) — Classify structured reference formats | 25, 26, 27 (1 family/families) — Run-length encoding of a string |
+| Arrays | **GAP** — Rearrange a fixed set of parallel records | 22, 23, 24 (1 family/families) — Evaluate competing fixed candidate records | 22, 23, 24 (1 family/families) — Maintain and rank a changing leaderboard |
+| 2D arrays | **GAP** — Combine fixed-size matrices without loops | 19, 20, 21 (1 family/families) — Check a move against several grid rules | 19, 20, 21 (1 family/families) — Navigate a grid with validated moves |
+| Subprograms | **GAP** — Compose reusable calculation functions | 19, 20, 21, 22, 23, 24, 25, 26, 27 (3 family/families) — Dispatch a validated command to subprograms | 19, 20, 21, 22, 23, 24, 25, 26, 27 (3 family/families) — Build a menu-driven stock manager |
+| File handling | **GAP** — Transform several fixed-width records sequentially | **GAP** — Classify and route a structured record | **GAP** — Audit a file and generate a summary |
+| Random numbers | **GAP** — Generate and transform a fixed random token | 25, 26, 27 (1 family/families) — Resolve a multi-rule random event | 25, 26, 27 (1 family/families) — Build a bounded guessing game |
+
+## Existing challenge mapping
+
+| ID | Level | Challenge | Construct focus | Explicit topics |
+|---|---|---|---|---|
+| 01 | 4–5 | Access code checker · Library | Selection + Iteration | Strings, Selection, Iteration, Input validation |
+| 02 | 4–5 | Access code checker · Sports centre | Selection + Iteration | Strings, Selection, Iteration, Input validation |
+| 03 | 4–5 | Access code checker · Arcade | Selection + Iteration | Strings, Selection, Iteration, Input validation |
+| 04 | 4–5 | Score analyser · Bowling | Selection + Iteration | Arrays, Iteration, Selection, Input validation |
+| 05 | 4–5 | Score analyser · Basketball | Selection + Iteration | Arrays, Iteration, Selection, Input validation |
+| 06 | 4–5 | Score analyser · Quiz | Selection + Iteration | Arrays, Iteration, Selection, Input validation |
+| 07 | 4–5 | Ticket calculator · Cinema | Selection + Iteration | Subprograms, Selection, Iteration, Input validation |
+| 08 | 4–5 | Ticket calculator · Museum | Selection + Iteration | Subprograms, Selection, Iteration, Input validation |
+| 09 | 4–5 | Ticket calculator · Ice rink | Selection + Iteration | Subprograms, Selection, Iteration, Input validation |
+| 10 | 6–7 | Seat reservation · Theatre | Selection + Iteration | 2D arrays, Iteration, Selection, Input validation |
+| 11 | 6–7 | Seat reservation · Cinema | Selection + Iteration | 2D arrays, Iteration, Selection, Input validation |
+| 12 | 6–7 | Seat reservation · Concert | Selection + Iteration | 2D arrays, Iteration, Selection, Input validation |
+| 13 | 6–7 | Competition leaderboard · Arcade | Selection + Iteration | Arrays, Searching and sorting, Iteration |
+| 14 | 6–7 | Competition leaderboard · Quiz league | Selection + Iteration | Arrays, Searching and sorting, Iteration |
+| 15 | 6–7 | Competition leaderboard · Sports day | Selection + Iteration | Arrays, Searching and sorting, Iteration |
+| 16 | 6–7 | File audit · Library | Selection + Iteration | File handling, Strings, Iteration, Input validation |
+| 17 | 6–7 | File audit · Sports club | Selection + Iteration | File handling, Strings, Iteration, Input validation |
+| 18 | 6–7 | File audit · Workshop | Selection + Iteration | File handling, Strings, Iteration, Input validation |
+| 19 | 8–9 | Grid navigation · Escape room | Selection + Iteration | 2D arrays, Subprograms, Iteration, Selection, Input validation |
+| 20 | 8–9 | Grid navigation · Museum robot | Selection + Iteration | 2D arrays, Subprograms, Iteration, Selection, Input validation |
+| 21 | 8–9 | Grid navigation · Warehouse rover | Selection + Iteration | 2D arrays, Subprograms, Iteration, Selection, Input validation |
+| 22 | 8–9 | Stock manager · School shop | Selection + Iteration | Arrays, Subprograms, Selection, Iteration, Input validation |
+| 23 | 8–9 | Stock manager · Games shop | Selection + Iteration | Arrays, Subprograms, Selection, Iteration, Input validation |
+| 24 | 8–9 | Stock manager · Stationery store | Selection + Iteration | Arrays, Subprograms, Selection, Iteration, Input validation |
+| 25 | 8–9 | Code breaker · Vault | Selection + Iteration | Random numbers, Strings, Subprograms, Iteration, Input validation |
+| 26 | 8–9 | Code breaker · Spy mission | Selection + Iteration | Random numbers, Strings, Subprograms, Iteration, Input validation |
+| 27 | 8–9 | Code breaker · Robot | Selection + Iteration | Random numbers, Strings, Subprograms, Iteration, Input validation |
+| 28 | 1–3 | Calculate a total · School shop | Sequence | Sequence, Variables, Arithmetic |
+| 29 | 1–3 | Calculate a total · Cinema | Sequence | Sequence, Variables, Arithmetic |
+| 30 | 1–3 | Calculate a total · Café | Sequence | Sequence, Variables, Arithmetic |
+| 31 | 1–3 | Make a decision · Theme park | Selection | Selection, Variables |
+| 32 | 1–3 | Make a decision · Quiz | Selection | Selection, Variables |
+| 33 | 1–3 | Make a decision · Sports trial | Selection | Selection, Variables |
+| 34 | 1–3 | Running total · Football | Iteration | Iteration, Variables, Arithmetic |
+| 35 | 1–3 | Running total · Reading club | Iteration | Iteration, Variables, Arithmetic |
+| 36 | 1–3 | Running total · Weather station | Iteration | Iteration, Variables, Arithmetic |
+| 37 | 1–3 | Read an array · Arcade | Iteration | Arrays, Iteration, Variables |
+| 38 | 1–3 | Read an array · Quiz | Iteration | Arrays, Iteration, Variables |
+| 39 | 1–3 | Read an array · Sports day | Iteration | Arrays, Iteration, Variables |
+| 40 | 1–3 | Create a procedure · Arcade | Sequence | Subprograms |
+| 41 | 1–3 | Create a procedure · Library | Sequence | Subprograms |
+| 42 | 1–3 | Create a procedure · Café | Sequence | Subprograms |
+| 43 | 6–7 | Validate with a function · Swimming pool | Selection + Iteration | Subprograms, Selection, Iteration |
+| 44 | 6–7 | Validate with a function · Quiz | Selection + Iteration | Subprograms, Selection, Iteration |
+| 45 | 6–7 | Validate with a function · Sports trial | Selection + Iteration | Subprograms, Selection, Iteration |
+
+## Implementation order
+
+1. Preserve the three current pilot challenges (30, 32, 34). Verify OneNote rich copy and trace-table scaffolds.
+2. Add a level → construct → topic selector with Any construct and Any topic; derive enabled choices from actual available challenge metadata. Mixed tasks can be offered under both relevant constructs, but not under pure sequence. No empty selections.
+3. Fill the foundation-level gaps first so every topic has an accessible task for each construct. Add a genuinely different algorithm before adding a context variant.
+4. Review remaining gaps in levels 4–5, 6–7 and 8–9, especially pure sequence at higher bands. Ensure clear progression rather than assigning grades to topics.
+5. Complete each new task with ERL-only model solution, requirements, run-and-check steps, relevant syntax examples, optional hints, vertical expandable flowchart, four-task OneNote export, green terminal inputs, self-contained numbered trace table and teacher feedback. Use short deterministic trace cases or fixed random values; file challenges specify exact file contents. Test the actual ERL program and OneNote paste separately from source checks.
+6. Replace ID-range-dependent visuals and pilot-only trace/flowchart branches with explicit challenge metadata before expanding the bank; preserve current IDs and existing behaviour.
+
+## Scope
+
+Planning audit only. No changes to the live selector, bank, challenge grades, hints or exports. New examples are design proposals requiring validation before release.
