@@ -231,8 +231,8 @@ function workspaceUrl(c,focus){const q=new URLSearchParams({workspace:"1",id:c.i
 function selectedFocus(){const f=params.get("focus");return f&&current.topics.includes(f)?f:"Mixed skills"}
 // Pilot trace tables follow one existing terminal test, not a new test case.
 function notebookTrace(c){
- if(c.id==="30")return {input:c.tests.find(t=>t[0]==="4")[0],headers:["Line","quantity","total","Output"],rows:3,algorithm:"Input quantity → Calculate total (quantity × 4) → Output total."};
- if(c.id==="32")return {input:c.tests.find(t=>t[0]==="5")[0],headers:["Line","score","Score ≥ 5?","Output"],rows:3,algorithm:"Input score → Is score ≥ 5? → Yes: output Pass; No: output Try again."};
+ if(c.id==="30")return {input:c.tests.find(t=>t[0]==="4")[0],scenario:"A sandwich costs £4. The program calculates the total cost of the sandwiches ordered.",question:"Complete the trace table for an input of 4.",code:c.code.split("\n"),headers:["Line","quantity","total","Output"],execution:[1,2,3],algorithm:"Input quantity → Calculate total (quantity × 4) → Output total."};
+ if(c.id==="32")return {input:c.tests.find(t=>t[0]==="5")[0],scenario:"The program asks for a quiz score and displays Pass if the score is 5 or more, or Try again otherwise.",question:"Complete the trace table for an input of 5.",code:c.code.replace(/\bvalue\b/g,"score").split("\n"),headers:["Line","score","score >= 5","Output"],execution:[1,2,3],algorithm:"Input score → Is score ≥ 5? → Yes: output Pass; No: output Try again."};
  return null;
 }
 function notebookDocument(c,focus,date,flowchartPng=""){
@@ -253,11 +253,14 @@ function notebookDocument(c,focus,date,flowchartPng=""){
  const trace=notebookTrace(c);
  const heading=v=>'<p style="margin:16px 0 8px;font-size:14pt;"><strong>'+e(v)+'</strong></p>';
  const design=trace?heading("🧩 Algorithm design")+(flowchartPng?'<p><img src="'+e(flowchartPng)+'" width="'+(c.id==="30"?320:440)+'" alt="'+e(trace.algorithm)+'" /></p>':"")+p(trace.algorithm)+p("Algorithm provided by Coding Lab."):"";
- const traceSection=trace?heading("🔎 Trace table")+p("Use terminal test input: "+trace.input,true)+p("Trace your finished code by hand. Number its lines, rename the variable headings to match your code, and record values as they change. Add rows if needed.")+table(trace.headers,Array.from({length:trace.rows},()=>trace.headers.map(()=>"")),[20,25,30,25]):"";
+ const numbered=trace?trace.code.map((line,i)=>(i+1)+"  "+line):[];
+ const traceRows=trace?trace.execution.map(n=>[String(n),...trace.headers.slice(1).map(()=>"")]):[];
+ const traceCode=numbered.map(line=>'<p style="font-family:Consolas,monospace;font-size:11pt;margin:0;white-space:pre-wrap;">'+e(line).replace(/ /g,"&nbsp;")+'</p>').join("");
+ const traceSection=trace?heading("🔎 Trace table")+p(trace.scenario)+p("Study the following ERL code.")+traceCode+p(trace.question,true)+table(trace.headers,traceRows,[15,28,32,25]):"";
  const html='<html><body>'+heading("🎯 My challenge")+challenge+design+heading("🐞 Iterative testing")+discoveries+heading("💻 Finished code")+code+heading("✅ Final / terminal testing")+testTable+traceSection+heading("💬 Teacher feedback")+'<p>&nbsp;</p></body></html>';
  const lines=["🎯 My challenge",c.title,"Coding Lab ID: "+c.id,"Date started: "+date,grades+" · "+focus,"Skills: "+c.topics.join(", "),c.story,"Your program must:",...c.req.map((v,i)=>(i+1)+". "+v),"","🐞 Iterative testing","Discovery 1","🐞 I found a bug","Error type: Syntax / Logic","Code before:","","🔧 I fixed it","Code after:","","✅ I tested it again","Result:","","Another bug? Repeat. No errors? Record a successful test.","","💻 Finished code","Paste your complete ERL code here as text.","","✅ Final / terminal testing"];
  testRows.forEach((row,i)=>lines.push("Test "+(i+1)+" — "+row[0],"Input / action: "+row[1],"Expected: "+row[2],"Actual:","Pass / Fail:",""));
- if(trace){const idx=lines.indexOf("🐞 Iterative testing");lines.splice(idx,0,"🧩 Algorithm design",trace.algorithm,"Algorithm provided by Coding Lab.","");lines.push("🔎 Trace table","Use terminal test input: "+trace.input,"Trace your finished code by hand. Number its lines, rename variable headings to match your code, and record values as they change. Add rows if needed.",trace.headers.join(" | "),...Array.from({length:trace.rows},()=>trace.headers.map(()=>"").join(" | ")),"")}
+ if(trace){const idx=lines.indexOf("🐞 Iterative testing");lines.splice(idx,0,"🧩 Algorithm design",trace.algorithm,"Algorithm provided by Coding Lab.","");lines.push("🔎 Trace table",trace.scenario,"Study the following ERL code.",...numbered,"",trace.question,trace.headers.join(" | "),...traceRows.map(row=>row.join(" | ")),"")}
  lines.push("💬 Teacher feedback","");
  return {html,plain:lines.join("\n")};
 }
