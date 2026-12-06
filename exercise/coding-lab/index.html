@@ -169,7 +169,7 @@ body:not(.workspace) footer{margin-top:24px;font-size:12px}
 .hint-lesson-nav{display:flex;justify-content:space-between;gap:12px}.hint-lesson-nav button{min-width:96px}
 @media print{#hintLesson{display:none!important}}
 
-#notebookExport[hidden],#discoveryExample[hidden],#manualCopy[hidden]{display:none!important}#notebookExport{margin:12px 0 15px}#notebookExport #copyNotebookEntry{width:100%;min-height:44px;font-size:16px}#notebookExport .notebook-note{margin:5px 0 0}#notebookPreview{overflow:auto;max-height:55vh;border:1px solid var(--line);margin-top:8px;padding:8px}#notebookPreview > table{width:740px;max-width:none;table-layout:fixed}#notebookPreview > table:first-child > tbody > tr > td:first-child{width:185px}#notebookPreview > table:not(:first-child){width:740px;table-layout:fixed}#notebookPreview[hidden],#notebookPlain[hidden],#selectNotebookTable[hidden]{display:none!important}.notebook-copy-options{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}.notebook-copy-options button{font-size:12px;min-height:30px;padding:5px 8px}#notebookPlain{width:100%;font:13px/1.5 ui-monospace,monospace;margin-top:8px}#discoveryExample{margin:8px 0 12px}#discoveryExample .example-code{margin:6px 0} @media print{#notebookExport,#discoveryExample{display:none!important}}
+#notebookExport[hidden],#discoveryExample[hidden],#manualCopy[hidden]{display:none!important}#notebookExport{margin:12px 0 15px}#notebookExport #copyNotebookEntry{width:100%;min-height:44px;font-size:16px}#notebookExport .notebook-note{margin:5px 0 0}#notebookPreview{overflow:auto;max-height:55vh;border:1px solid var(--line);margin-top:8px;padding:8px}#notebookPreview > table{width:740px;max-width:none;table-layout:fixed}#notebookPreview img{max-width:100%;height:auto}#notebookPreview[hidden],#notebookPlain[hidden],#selectNotebookTable[hidden]{display:none!important}.notebook-copy-options{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}.notebook-copy-options button{font-size:12px;min-height:30px;padding:5px 8px}#notebookPlain{width:100%;font:13px/1.5 ui-monospace,monospace;margin-top:8px}#discoveryExample{margin:8px 0 12px}#discoveryExample .example-code{margin:6px 0} @media print{#notebookExport,#discoveryExample{display:none!important}}
 
 #erlReference[hidden]{display:none!important}#erlReference{margin:14px 0}#erlReferenceList{display:grid;gap:6px;margin-top:8px}.erl-ref-item{display:flex;align-items:flex-start;gap:7px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--wash)}.erl-ref-content{flex:1;min-width:0}.erl-ref-content .erl-ref-code{font:13px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:transparent;color:var(--ink);margin:0;padding:0;border:0}.erl-ref-content .erl-ref-meaning{font-size:12px;color:var(--muted);margin:4px 0 0}.erl-ref-copy{font-size:12px;padding:4px 7px;min-height:28px;flex:none;background:white;border:1px solid var(--line);color:var(--green)}@media print{#erlReference{display:none!important}}
 
@@ -229,7 +229,13 @@ $("refine").addEventListener("input",()=>testState().refinement=$("refine").valu
 const params=new URLSearchParams(location.search),workspace=params.get("workspace")==="1";
 function workspaceUrl(c,focus){const q=new URLSearchParams({workspace:"1",id:c.id});if(focus&&focus!=="all"&&c.topics.includes(focus))q.set("focus",focus);return "?"+q.toString()}
 function selectedFocus(){const f=params.get("focus");return f&&current.topics.includes(f)?f:"Mixed skills"}
-function notebookDocument(c,focus,date){
+// Pilot trace tables follow one existing terminal test, not a new test case.
+function notebookTrace(c){
+ if(c.id==="30")return {input:c.tests.find(t=>t[0]==="4")[0],headers:["Line","quantity","total","Output"],rows:3,algorithm:"Input quantity → Calculate total (quantity × 4) → Output total."};
+ if(c.id==="32")return {input:c.tests.find(t=>t[0]==="5")[0],headers:["Line","score","Score ≥ 5?","Output"],rows:3,algorithm:"Input score → Is score ≥ 5? → Yes: output Pass; No: output Try again."};
+ return null;
+}
+function notebookDocument(c,focus,date,flowchartPng=""){
  const e=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
  const p=(v,bold=false)=>'<p style="margin:0 0 7px;line-height:1.4;">'+(bold?'<strong>'+e(v)+'</strong>':e(v))+'</p>';
  const empty=()=>'<p style="margin:0 0 9px;">&nbsp;</p>';
@@ -242,16 +248,21 @@ function notebookDocument(c,focus,date){
  if(c.level>=3)testRows.push(["My own test","","","",""]);
  const headers=["Type","Input / action","Expected","Actual","Pass / Fail"];
  const cellStyle="border:1px solid #a8b5ae;vertical-align:top;padding:5px;overflow-wrap:anywhere;";
- const testTable='<table border="1" cellpadding="5" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:11pt;table-layout:fixed;"><tbody><tr>'+headers.map((h,i)=>'<td style="'+cellStyle+'background:#e8f0ec;width:'+([16,24,26,22,12][i])+'%;"><strong>'+e(h)+'</strong></td>').join("")+'</tr>'+testRows.map(row=>'<tr>'+row.map(v=>'<td style="'+cellStyle+'">'+(v===""?'&nbsp;':e(v))+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
- const rows=[["🎯 My challenge",challenge],["🐞 Iterative testing",discoveries],["💻 Finished code",code]];
- const html='<html><body><table style="border-collapse:collapse;width:740px;max-width:100%;font-family:Calibri,Arial,sans-serif;font-size:12pt;" border="1" cellpadding="8" cellspacing="0"><tbody>'+rows.map(([name,body])=>'<tr><td style="width:185px;background:#e8f0ec;border:1px solid #a8b5ae;vertical-align:top;padding:10px;"><strong>'+e(name)+'</strong></td><td style="width:555px;border:1px solid #a8b5ae;vertical-align:top;padding:10px;">'+body+'</td></tr>').join("")+'</tbody></table>'+p("✅ Final / terminal testing",true)+testTable+'<p style="margin-top:18px;"><strong>💬 Teacher feedback</strong></p><p>&nbsp;</p></body></html>';
+ const table=(head,body,widths)=>'<table border="1" cellpadding="5" cellspacing="0" style="border-collapse:collapse;width:740px;font-size:11pt;"><tbody><tr>'+head.map((h,i)=>'<td style="'+cellStyle+'background:#e8f0ec;width:'+widths[i]+'%;"><strong>'+e(h)+'</strong></td>').join("")+'</tr>'+body.map(row=>'<tr>'+row.map(v=>'<td style="'+cellStyle+'">'+(v===""?'&nbsp;':e(v))+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
+ const testTable=table(headers,testRows,[16,24,26,22,12]);
+ const trace=notebookTrace(c);
+ const heading=v=>'<p style="margin:16px 0 8px;font-size:14pt;"><strong>'+e(v)+'</strong></p>';
+ const design=trace?heading("🧩 Algorithm design")+(flowchartPng?'<p><img src="'+e(flowchartPng)+'" width="'+(c.id==="30"?320:440)+'" alt="'+e(trace.algorithm)+'" /></p>':"")+p(trace.algorithm)+p("Algorithm provided by Coding Lab."):"";
+ const traceSection=trace?heading("🔎 Trace table")+p("Use terminal test input: "+trace.input,true)+p("Trace your finished code by hand. Number its lines, rename the variable headings to match your code, and record values as they change. Add rows if needed.")+table(trace.headers,Array.from({length:trace.rows},()=>trace.headers.map(()=>"")),[20,25,30,25]):"";
+ const html='<html><body>'+heading("🎯 My challenge")+challenge+design+heading("🐞 Iterative testing")+discoveries+heading("💻 Finished code")+code+heading("✅ Final / terminal testing")+testTable+traceSection+heading("💬 Teacher feedback")+'<p>&nbsp;</p></body></html>';
  const lines=["🎯 My challenge",c.title,"Coding Lab ID: "+c.id,"Date started: "+date,grades+" · "+focus,"Skills: "+c.topics.join(", "),c.story,"Your program must:",...c.req.map((v,i)=>(i+1)+". "+v),"","🐞 Iterative testing","Discovery 1","🐞 I found a bug","Error type: Syntax / Logic","Code before:","","🔧 I fixed it","Code after:","","✅ I tested it again","Result:","","Another bug? Repeat. No errors? Record a successful test.","","💻 Finished code","Paste your complete ERL code here as text.","","✅ Final / terminal testing"];
  testRows.forEach((row,i)=>lines.push("Test "+(i+1)+" — "+row[0],"Input / action: "+row[1],"Expected: "+row[2],"Actual:","Pass / Fail:",""));
+ if(trace){const idx=lines.indexOf("🐞 Iterative testing");lines.splice(idx,0,"🧩 Algorithm design",trace.algorithm,"Algorithm provided by Coding Lab.","");lines.push("🔎 Trace table","Use terminal test input: "+trace.input,"Trace your finished code by hand. Number its lines, rename variable headings to match your code, and record values as they change. Add rows if needed.",trace.headers.join(" | "),...Array.from({length:trace.rows},()=>trace.headers.map(()=>"").join(" | ")),"")}
  lines.push("💬 Teacher feedback","");
  return {html,plain:lines.join("\n")};
 }
 function currentNotebookDocument(){
- return notebookDocument(current,selectedFocus(),new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}));
+ return notebookDocument(current,selectedFocus(),new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),notebookFlowchartImages.get(current.id)||"");
 }
 function selectNotebookPreview(){
  $("notebookPlain").hidden=true;$("notebookPreview").hidden=false;$("selectNotebookTable").hidden=false;
@@ -432,9 +443,18 @@ function solutionFlowchart(c){
  }
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+(isSequence?"Start, input number of sandwiches, calculate quantity times four, output total cost, end":"Start, input score, score at least five? Yes: output Pass. No: output Try again. End.")+'" font-family="Arial,sans-serif">'+body+'</svg>';
 }
+const notebookFlowchartImages=new Map();
+function prepareNotebookFlowchart(c,svg){
+ if(!svg||notebookFlowchartImages.has(c.id))return;
+ const image=new Image(),url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml;charset=utf-8"}));
+ image.onload=()=>{
+  try{const canvas=document.createElement("canvas");canvas.width=(c.id==="30"?320:440)*2;canvas.height=700;const ctx=canvas.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,0,0,canvas.width,canvas.height);notebookFlowchartImages.set(c.id,canvas.toDataURL("image/png"))}catch(e){}finally{URL.revokeObjectURL(url)}
+ };
+ image.onerror=()=>URL.revokeObjectURL(url);image.src=url;
+}
 function renderSolutionFlowchart(c){
  const svg=solutionFlowchart(c),panel=$("planSolution");
- panel.hidden=!svg;panel.open=false;$("flowchartPreview").innerHTML=svg;
+ panel.hidden=!svg;panel.open=false;$("flowchartPreview").innerHTML=svg;prepareNotebookFlowchart(c,svg);
 }
 $("flowchartPreview").addEventListener("click",()=>{
  $("flowchartLarge").innerHTML=solutionFlowchart(current);
