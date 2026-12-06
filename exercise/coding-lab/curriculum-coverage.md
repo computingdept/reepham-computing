@@ -1,3 +1,95 @@
+# Coding Lab — current curriculum coverage
+
+Updated 6 December 2026. The 13-topic matrix supersedes the original seven-topic audit, retained below.
+
+Cells show challenge IDs or — (not yet available). Authentication and input validation are not forced into pure sequence. Records use a fixed-format text representation supported by OCR ERL rather than invented record syntax.
+
+Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8–9).
+
+## Current matrix
+
+### Level 1 — Starter
+
+| Topic | Sequence | Selection | Iteration |
+|---|---|---|---|
+| Variables, constants, input and output | 28, 29, 30 | 31, 32, 33 | 34, 35, 36, 37, 38, 39 |
+| Data types and casting | 28, 29, 30 | 31, 32, 33 | 34, 35, 36 |
+| Arithmetic operators | 28, 29, 30 | — | 34, 35, 36 |
+| Comparison and Boolean operators | 55 | 31, 32, 33 | — |
+| String manipulation | 46, 54 | 47 | 48 |
+| 1D arrays | 50 | — | 37, 38, 39 |
+| 2D arrays | 51 | — | — |
+| Subprograms | 40, 41, 42 | — | — |
+| File handling | 52 | — | — |
+| Random number generation | 53 | — | — |
+| Records | 54 | — | — |
+| Input validation | — | — | — |
+| Authentication | — | 49 | — |
+
+### Level 2 — Developer
+
+| Topic | Sequence | Selection | Iteration |
+|---|---|---|---|
+| Variables, constants, input and output | — | — | — |
+| Data types and casting | — | — | — |
+| Arithmetic operators | — | — | — |
+| Comparison and Boolean operators | — | — | — |
+| String manipulation | — | 01, 02, 03 | 01, 02, 03 |
+| 1D arrays | — | 04, 05, 06 | 04, 05, 06 |
+| 2D arrays | — | — | — |
+| Subprograms | — | 07, 08, 09 | 07, 08, 09 |
+| File handling | — | — | — |
+| Random number generation | — | — | — |
+| Records | — | — | — |
+| Input validation | — | 01, 02, 03, 04, 05, 06, 07, 08, 09 | 01, 02, 03, 04, 05, 06, 07, 08, 09 |
+| Authentication | — | — | — |
+
+### Level 3 — Advanced
+
+| Topic | Sequence | Selection | Iteration |
+|---|---|---|---|
+| Variables, constants, input and output | — | — | — |
+| Data types and casting | — | — | — |
+| Arithmetic operators | — | — | — |
+| Comparison and Boolean operators | — | — | — |
+| String manipulation | — | 16, 17, 18 | 16, 17, 18 |
+| 1D arrays | — | 13, 14, 15 | 13, 14, 15 |
+| 2D arrays | — | 10, 11, 12 | 10, 11, 12 |
+| Subprograms | — | 43, 44, 45 | 43, 44, 45 |
+| File handling | — | 16, 17, 18 | 16, 17, 18 |
+| Random number generation | — | — | — |
+| Records | — | — | — |
+| Input validation | — | 10, 11, 12, 16, 17, 18 | 10, 11, 12, 16, 17, 18 |
+| Authentication | — | — | — |
+
+### Level 4 — Expert
+
+| Topic | Sequence | Selection | Iteration |
+|---|---|---|---|
+| Variables, constants, input and output | — | — | — |
+| Data types and casting | — | — | — |
+| Arithmetic operators | — | — | — |
+| Comparison and Boolean operators | — | — | — |
+| String manipulation | — | 25, 26, 27 | 25, 26, 27 |
+| 1D arrays | — | 22, 23, 24 | 22, 23, 24 |
+| 2D arrays | — | 19, 20, 21 | 19, 20, 21 |
+| Subprograms | — | 19, 20, 21, 22, 23, 24, 25, 26, 27 | 19, 20, 21, 22, 23, 24, 25, 26, 27 |
+| File handling | — | — | — |
+| Random number generation | — | 25, 26, 27 | 25, 26, 27 |
+| Records | — | — | — |
+| Input validation | — | 19, 20, 21, 22, 23, 24, 25, 26, 27 | 19, 20, 21, 22, 23, 24, 25, 26, 27 |
+| Authentication | — | — | — |
+
+## Build log
+
+- 46–49: Starter string manipulation and authentication pilots.
+- 50–55: Starter sequence additions for arrays, 2D arrays, file handling, random numbers, records and comparison/Boolean operators.
+- Starter sequence: all 11 applicable topics have at least one challenge. Existing legacy challenges still require conversion to the full four-task export and flowchart format.
+- Next: Starter selection, then Starter iteration. Continue one construct at a time.
+- New challenge checks: source parses, expected outputs independently checked (random output range, not exact values), metadata and rich/plain export checks passed. ERL interpreter execution and actual OneNote paste remain to be verified. File task 52 requires the prepared text file.
+
+## Original planning audit (historical)
+
 # Coding Lab — curriculum coverage and expansion plan
 
 Audit date: 6 December 2026. Source: `exercise/coding-lab/index.html`, blob `53311019577bc50120c6756a8bea552980a30293`.
