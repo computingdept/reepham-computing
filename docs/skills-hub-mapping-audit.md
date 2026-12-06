@@ -1,8 +1,8 @@
 # Skills Hub mapping audit — J277 and H446
 
-**Status: initial curriculum-to-catalogue mapping decisions complete; individual lesson/link verification remains outstanding.** Mapping-only exercise. No lesson, question, CSS, JS or exercise modifications authorised. Do not interpret pending rows as missing skills. Final We Do should launch a relevant existing activity after guided practice, where appropriate; record proposals, partial matches, no suitable skill and not applicable separately. Actual page titles/objectives take precedence over stale hub metadata. Verify each proposed target against its actual generator/query options; default level is recorded as default when no level exists. No invented focus values. Explicitly identify source-only versus browser verification.
+**Status: initial curriculum-to-catalogue mapping complete for all 484 slots; source verification of initial best-fit mappings complete for both courses. Partial-fit and no-single-fit exceptions await review; browser execution remains outstanding.** Mapping-only exercise. No lesson, question, CSS, JS or exercise modifications authorised. Do not interpret pending rows as missing skills. Final We Do should launch a relevant existing activity after guided practice, where appropriate; record proposals, partial matches, no suitable skill and not applicable separately. Actual page titles/objectives take precedence over stale hub metadata. Verify each proposed target against its actual generator/query options; default level is recorded as default when no level exists. No invented focus values. Explicitly identify source-only versus browser verification.
 
-Inventory: 164 J277 and 320 H446 curriculum slots; 462 live links in current hub maps (164 J277, 298 H446); 22 H446 slots without live links. Five H446 mappings checked individually (four suitable and one partial). All other live rows now have catalogue-level decisions, not verified existing We Do mappings. Sources: [J277 hub](../j277-hub.html) blob `6177e1350afe1628a9d92b994bfb694069639cd4`; [H446 hub](../h446-hub.html) blob `04c288b70cf62f93855d1fc568e77d6f88975ce2`; [AGENTS.md](../AGENTS.md); [H446 Skills Hub](../exercise/h446/tools.html); [J277 shared We Do component](../assets/j277/we-do-skills.js). J277 mappings may be injected via J277WeDoSkills.install JSON and must not be mistaken for absent static links. H446 mappings may be static or dynamically supplied. Do not change source lessons during this audit.
+Inventory: 164 J277 and 320 H446 curriculum slots; 462 live links in current hub maps (164 J277, 298 H446); 22 H446 slots without live links. Individual source checks: J277 111 rows (91 suitable existing, 18 partial/alternative, 2 missing); H446 195 rows (163 suitable existing, 26 partial existing, 5 missing, 1 incorrect focus), including the five originally checked rows. No initial best-fit proposals remain unchecked. The remaining 33 J277 and 59 H446 catalogue-level partial proposals have not undergone individual source verification; 20 J277 and 24 H446 no-single-fit rows, four H446 no-suitable-skill rows, 16 H446 assessment/review rows and 22 H446 slots without live pages are recorded separately. Sources: [J277 hub](../j277-hub.html) blob `6177e1350afe1628a9d92b994bfb694069639cd4`; [H446 hub](../h446-hub.html) blob `04c288b70cf62f93855d1fc568e77d6f88975ce2`; [AGENTS.md](../AGENTS.md); [H446 Skills Hub](../exercise/h446/tools.html); [J277 shared We Do component](../assets/j277/we-do-skills.js). J277 mappings may be injected via J277WeDoSkills.install JSON and must not be mistaken for absent static links. H446 mappings may be static or dynamically supplied. Do not change source lessons during this audit.
 
 | Course | Lesson | Hub topic (verify against lesson) | Spec (hub) | Activity / proposed target | Focus | Difficulty | Status | Evidence / note |
 |---|---|---|---|---|---|---|---|---|
@@ -538,3 +538,20 @@ Inventory: 164 J277 and 320 H446 curriculum slots; 462 live links in current hub
 - 6 December 2026: H446 best-fit verification batch 11 (260–287, 18 rows): 17 suitable existing, one partial existing (269). 180/190 best-fit proposals now source checked. No lesson or generator edits.
 
 - 6 December 2026: H446 best-fit verification batch 12 (288–310, 10 rows): 10 suitable existing. All 190 initial H446 best-fit proposals source checked. No lesson or generator edits.
+
+## Best-fit source verification checkpoint — 6 December 2026
+
+| Outcome | J277 | H446 | Total |
+|---|---:|---:|---:|
+| Suitable existing (source checked) | 91 | 163 | 254 |
+| Partial or alternative (source checked) | 18 | 26 | 44 |
+| Missing final We Do link (source checked) | 2 | 5 | 7 |
+| Incorrect launch focus (source checked) | 0 | 1 | 1 |
+| Catalogue-level partial fit; individual review outstanding | 33 | 59 | 92 |
+| No single best fit | 20 | 24 | 44 |
+| No suitable catalogue skill | 0 | 4 | 4 |
+| Assessment/review | 0 | 16 | 16 |
+| No live hub page | 0 | 22 | 22 |
+| Total | 164 | 320 | 484 |
+
+190/190 remaining H446 best-fit proposals and 111/111 J277 best-fit proposals have now been individually source checked, in addition to five earlier H446 checks. Preserve the 254 suitable existing mappings. Review exceptions separately, before authorising changes; do not force a lab onto assessment or revision-only lessons. Prioritise lesson 221's incorrect A* launch focus, the seven missing launches, and specific generator coverage limitations documented in the table. Browser checks and visual approval are separate from this source audit. No lesson, exercise or shared component files changed.
