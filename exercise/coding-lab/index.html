@@ -233,6 +233,7 @@ function selectedFocus(){const f=params.get("focus");return f&&current.topics.in
 function notebookTrace(c){
  if(c.id==="30")return {input:c.tests.find(t=>t[0]==="4")[0],scenario:"A sandwich costs £4. The program calculates the total cost of the sandwiches ordered.",question:"Complete the trace table for an input of 4.",code:c.code.split("\n"),headers:["Line","quantity","total","Output"],execution:[1,2,3],algorithm:"Input quantity → Calculate total (quantity × 4) → Output total."};
  if(c.id==="32")return {input:c.tests.find(t=>t[0]==="5")[0],scenario:"The program asks for a quiz score and displays Pass if the score is 5 or more, or Try again otherwise.",question:"Complete the trace table for an input of 5.",code:c.code.replace(/\bvalue\b/g,"score").split("\n"),headers:["Line","score","score >= 5","Output"],execution:[1,2,3],algorithm:"Input score → Is score ≥ 5? → Yes: output Pass; No: output Try again."};
+ if(c.id==="34")return {input:c.tests.find(t=>t[0]==="1, 2, 3, 4, 5")[0],scenario:"A football team records five daily goal counts. The program calculates the total.",question:"Complete the trace table for the inputs 1, 2, 3, 4, 5 in that order. Record values at the lines shown.",code:c.code.split("\n"),headers:["Line","i","value","total","Output"],execution:[1,...Array.from({length:5},()=>[2,3,4]).flat(),6],algorithm:"Set total to 0. Repeat five times: input a goal count and add it to total. Output total.",multipleInputs:true};
  return null;
 }
 function notebookDocument(c,focus,date,flowchartPng=""){
@@ -257,13 +258,14 @@ function notebookDocument(c,focus,date,flowchartPng=""){
  const table=(head,body,widths)=>'<table border="1" cellpadding="5" cellspacing="0" style="border-collapse:collapse;width:740px;font-size:11pt;"><tbody><tr>'+head.map((h,i)=>'<td style="'+cellStyle+'background:#e8f0ec;width:'+widths[i]+'%;"><strong>'+e(h)+'</strong></td>').join("")+'</tr>'+body.map(row=>'<tr>'+row.map((v,i)=>'<td style="'+cellStyle+'">'+(v===""?'&nbsp;':head===headers&&i===1?givenInput(v):e(v))+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
  const testTable=table(headers,testRows,[16,24,26,22,12]);
  const trace=notebookTrace(c);
- const traceQuestion=trace?'<p style="margin:8px 0 7px;"><strong>Complete the trace table for an input of '+givenInput(trace.input)+'.</strong></p>':"";
+ const traceQuestion=trace?'<p style="margin:8px 0 7px;"><strong>'+(trace.multipleInputs?'Complete the trace table for the inputs '+givenInput(trace.input)+' in that order. Record values at the lines shown.':'Complete the trace table for an input of '+givenInput(trace.input)+'.')+'</strong></p>':"";
  const heading=v=>'<p style="margin:16px 0 8px;font-size:14pt;"><strong>'+e(v)+'</strong></p>';
  const design=trace?heading("🧩 Algorithm design")+(flowchartPng?'<p><img src="'+e(flowchartPng)+'" width="'+(c.id==="30"?320:440)+'" alt="'+e(trace.algorithm)+'" /></p>':"")+p(trace.algorithm)+p("Algorithm provided by Coding Lab."):"";
  const numbered=trace?trace.code.map((line,i)=>(i+1)+"  "+line):[];
  const traceRows=trace?trace.execution.map(n=>[String(n),...trace.headers.slice(1).map(()=>"")]):[];
+ const traceWidths=trace?.headers.length===5?[12,15,23,25,25]:[15,28,32,25];
  const traceCode=numbered.map(line=>'<p style="font-family:Consolas,monospace;font-size:11pt;margin:0;white-space:pre-wrap;">'+e(line).replace(/ /g,"&nbsp;")+'</p>').join("");
- const traceSection=trace?heading("🔎 Trace table")+p(trace.scenario)+p("Study the following ERL code.")+traceCode+traceQuestion+table(trace.headers,traceRows,[15,28,32,25]):"";
+ const traceSection=trace?heading("🔎 Trace table")+p(trace.scenario)+p("Study the following ERL code.")+traceCode+traceQuestion+table(trace.headers,traceRows,traceWidths):"";
  // Trial: four numbered tasks in the left column, student evidence in the right.
  // Keep the flowchart above the table and teacher feedback outside it.
  if(trace){
@@ -273,7 +275,7 @@ function notebookDocument(c,focus,date,flowchartPng=""){
   const flow=flowchartPng?'<p><img src="'+e(flowchartPng)+'" width="'+(c.id==="30"?260:330)+'" alt="'+e(trace.algorithm)+'" /></p>':p(trace.algorithm);
   const iterative=p("Syntax errors",true)+p("Errors that break the grammatical rules of a programming language.")+p('Example: Missing a closing bracket in print("Hello".')+p("List any syntax errors you found:",true)+empty()+empty()+p("Logic errors",true)+p("Errors that cause a program to produce unexpected output.")+p("Example: Using + instead of * to calculate a total cost.")+p("List any logic errors you found:",true)+empty()+empty()+p('No errors? Write "None".');
   const finished=p(pastePrompt,true)+copyWarning+empty()+empty()+empty()+empty()+empty();
-  const tasks='<table border="1" cellpadding="8" cellspacing="0" width="740" style="border-collapse:collapse;width:740px;font-family:Calibri,Arial,sans-serif;font-size:12pt;"><tbody>'+task("1. Iterative testing","Identify and correct errors.",iterative)+task("2. Finished code",copyInstructions.join(" "),finished)+task("3. Final / terminal testing","Complete the test plan.",miniTable(headers,testRows,[16,24,26,22,12]))+task("4. Trace table","Complete the trace table.",p("Study the following ERL code.")+traceCode+traceQuestion+miniTable(trace.headers,traceRows,[15,28,32,25]))+'</tbody></table>';
+  const tasks='<table border="1" cellpadding="8" cellspacing="0" width="740" style="border-collapse:collapse;width:740px;font-family:Calibri,Arial,sans-serif;font-size:12pt;"><tbody>'+task("1. Iterative testing","Identify and correct errors.",iterative)+task("2. Finished code",copyInstructions.join(" "),finished)+task("3. Final / terminal testing","Complete the test plan.",miniTable(headers,testRows,[16,24,26,22,12]))+task("4. Trace table","Complete the trace table.",p("Study the following ERL code.")+traceCode+traceQuestion+miniTable(trace.headers,traceRows,traceWidths))+'</tbody></table>';
   const html='<html><body>'+intro+flow+tasks+heading("Teacher feedback")+empty()+'</body></html>';
   const lines=[c.title,c.story,...c.req.map((v,i)=>(i+1)+". "+v),"",trace.algorithm,"","1. Iterative testing","Syntax errors","Errors that break the grammatical rules of a programming language.",'Example: Missing a closing bracket in print("Hello".',"List any syntax errors you found:","","","Logic errors","Errors that cause a program to produce unexpected output.","Example: Using + instead of * to calculate a total cost.","List any logic errors you found:","","",'No errors? Write "None".',"","2. Finished code",...copyInstructions,pastePrompt,noScreenshots,"","","","3. Final / terminal testing",headers.join(" | "),...testRows.map(row=>row.join(" | ")),"","4. Trace table","Study the following ERL code.",...numbered,"",trace.question,trace.headers.join(" | "),...traceRows.map(row=>row.join(" | ")),"","Teacher feedback",""];
   return {html,plain:lines.join("\n")};
@@ -429,9 +431,10 @@ function renderErlReference(c){
 
 
 function solutionFlowchart(c){
- if(!["30","32"].includes(c.id))return "";
+ if(!["30","32","34"].includes(c.id))return "";
  const isSequence=c.id==="30";
- const width=isSequence?320:440,height=isSequence?350:350;
+ const isIteration=c.id==="34";
+ const width=isSequence?320:440,height=isIteration?510:350;
  const stroke="#53635a",ink="#21312a";
  const shape=(kind,x,y,w,h,lines)=>{
   let figure="";
@@ -455,6 +458,18 @@ function solutionFlowchart(c){
   shape("process",54,138,212,54,["Calculate total cost","Quantity × 4"])+arrow([[160,192],[160,214]])+
   shape("io",42,214,236,52,["Output total cost"])+arrow([[160,266],[160,288]])+
   shape("start",108,288,104,36,["End"]);
+ }else if(isIteration){
+  body=shape("start",148,8,104,36,["Start"])+arrow([[200,44],[200,61]])+
+  shape("process",107,61,186,50,["Set total = 0","Set counter = 1"])+arrow([[200,111],[200,130]])+
+  shape("decision",115,130,170,76,["Counter ≤ 5?"])+
+  arrow([[200,206],[200,229]])+label(221,221,"Yes")+
+  shape("io",98,229,204,42,["Input goal count"])+arrow([[200,271],[200,288]])+
+  shape("process",97,288,206,46,["Add count to total"])+arrow([[200,334],[200,351]])+
+  shape("process",97,351,206,43,["Increase counter by 1"])+
+  arrow([[97,372.5],[45,372.5],[45,168],[115,168]])+
+  arrow([[285,168],[380,168],[380,430],[302,430]])+label(310,157,"No")+
+  shape("io",98,409,204,42,["Output total"])+arrow([[200,451],[200,468]])+
+  shape("start",148,468,104,34,["End"]);
  }else{
   body=shape("start",168,8,104,36,["Start"])+arrow([[220,44],[220,64]])+
   shape("io",117,64,206,46,["Input score"])+arrow([[220,110],[220,132]])+
@@ -465,14 +480,14 @@ function solutionFlowchart(c){
   arrow([[104,279],[104,293],[220,293],[220,310]])+arrow([[336,279],[336,293],[220,293]])+
   shape("start",168,310,104,34,["End"]);
  }
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+(isSequence?"Start, input number of sandwiches, calculate quantity times four, output total cost, end":"Start, input score, score at least five? Yes: output Pass. No: output Try again. End.")+'" font-family="Arial,sans-serif">'+body+'</svg>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+(isSequence?"Start, input number of sandwiches, calculate quantity times four, output total cost, end":isIteration?"Start, set total to zero and counter to one. While counter is at most five, input a goal count, add to total and increase counter. Output total, end.":"Start, input score, score at least five? Yes: output Pass. No: output Try again. End.")+'" font-family="Arial,sans-serif">'+body+'</svg>';
 }
 const notebookFlowchartImages=new Map();
 function prepareNotebookFlowchart(c,svg){
  if(!svg||notebookFlowchartImages.has(c.id))return;
  const image=new Image(),url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml;charset=utf-8"}));
  image.onload=()=>{
-  try{const canvas=document.createElement("canvas");canvas.width=(c.id==="30"?320:440)*2;canvas.height=700;const ctx=canvas.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,0,0,canvas.width,canvas.height);notebookFlowchartImages.set(c.id,canvas.toDataURL("image/png"))}catch(e){}finally{URL.revokeObjectURL(url)}
+  try{const canvas=document.createElement("canvas");const dims=svg.match(/viewBox="0 0 (\d+) (\d+)"/);canvas.width=Number(dims[1])*2;canvas.height=Number(dims[2])*2;const ctx=canvas.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,0,0,canvas.width,canvas.height);notebookFlowchartImages.set(c.id,canvas.toDataURL("image/png"))}catch(e){}finally{URL.revokeObjectURL(url)}
  };
  image.onerror=()=>URL.revokeObjectURL(url);image.src=url;
 }
