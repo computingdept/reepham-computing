@@ -15,16 +15,16 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 | Variables, constants, input and output | 28, 29, 30 | 31, 32, 33 | 34, 35, 36, 37, 38, 39 |
 | Data types and casting | 28, 29, 30 | 31, 32, 33 | 34, 35, 36 |
 | Arithmetic operators | 28, 29, 30 | 56 | 34, 35, 36 |
-| Comparison and Boolean operators | 55 | 31, 32, 33 | — |
+| Comparison and Boolean operators | 55 | 31, 32, 33 | 64 |
 | String manipulation | 46, 54 | 47 | 48 |
 | 1D arrays | 50 | 57 | 37, 38, 39 |
-| 2D arrays | 51 | 58 | — |
-| Subprograms | 40, 41, 42 | 59 | — |
-| File handling | 52 | 60 | — |
-| Random number generation | 53 | 61 | — |
-| Records | 54 | 62 | — |
-| Input validation | — | 63 | — |
-| Authentication | — | 49 | — |
+| 2D arrays | 51 | 58 | 65 |
+| Subprograms | 40, 41, 42 | 59 | 66 |
+| File handling | 52 | 60 | 67 |
+| Random number generation | 53 | 61 | 68 |
+| Records | 54 | 62 | 69 |
+| Input validation | — | 63 | 70 |
+| Authentication | — | 49 | 71 |
 
 ### Level 2 — Developer
 
@@ -87,7 +87,10 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 - Starter sequence: all 11 applicable topics have at least one challenge. Existing legacy challenges still require conversion to the full four-task export and flowchart format.
 - 56–63: Starter selection additions for arithmetic, 1D arrays, 2D arrays, subprograms, file handling, random numbers, records and input validation.
 - Starter selection: all 13 topics now have at least one challenge. All 23 new expected results checked independently; actual ERL execution and OneNote paste remain outstanding.
-- Next: Starter iteration. Continue one construct at a time.
+- 64–71: Starter iteration additions covering comparison/Boolean operators, 2D arrays, subprograms, file handling, random number generation, records, validation and authentication.
+- Starter iteration: all 13 topics covered. All 23 new test expectations checked independently; random tests check ranges, file tests require prepared files. Actual ERL and OneNote verification outstanding.
+- Starter coverage: 11/11 applicable sequence topics, 13/13 selection topics, 13/13 iteration topics. 41 Starter challenges, 71 total. Legacy exports still require conversion.
+- Next: review Starter challenges, then Developer sequence.
 - New challenge checks: source parses, expected outputs independently checked (random output range, not exact values), metadata and rich/plain export checks passed. ERL interpreter execution and actual OneNote paste remain to be verified. File task 52 requires the prepared text file.
 
 ## Original planning audit (historical)
