@@ -2,7 +2,7 @@
 
 Created 6 December 2026. This is the persistent build and review record. The retrospective entries below are based on the current source and the recorded development commits; this is not a new independent teacher approval or an ERL execution report.
 
-Current source: [index.html at 7d95f6b](https://github.com/computingdept/reepham-computing/blob/7d95f6b4aeb35deb053e0a24843a5a2ac6082481/exercise/coding-lab/index.html). Blob: `f1980b368173e3cf3c97f9f7eedbdf29fdc47fa9`. Bank: **143 challenges, 526 supplied terminal-test rows**. Skill 01: 36 new challenges (72–107), 110 expected test results. Skill 02: 36 new challenges (108–143), 114 expected test results. Both skills have three new challenges per construct at each of four levels.
+Current source: [index.html at 719b0f5](https://github.com/computingdept/reepham-computing/blob/719b0f5ed607c72067d0d16f6c20cb74b4dc2ceb/exercise/coding-lab/index.html). Blob: `96523952a2e8c35a031080e07cb51cb12c22c143`. Bank: **179 challenges, 636 supplied terminal-test rows**. Skill 01: 36 new challenges (72–107), 110 expected test results. Skill 02: 36 new challenges (108–143), 114 expected test results. Skill 03: 36 new challenges (144–179), 110 checked expected test results. Each of these skills has three new challenges per construct at each of four levels.
 
 Companion document: [curriculum coverage matrix](curriculum-coverage.md). Git history is the source of truth for prior versions.
 
@@ -27,6 +27,17 @@ Companion document: [curriculum coverage matrix](curriculum-coverage.md). Git hi
 | Skill 02 — Advanced | 126–134 | 9 | 134 | [0b61456](https://github.com/computingdept/reepham-computing/commit/0b61456eb31cb3e20197e769dd5c5515cd2c50fe) | 6 December 2026: three distinct challenges per construct; 29 expected results independently calculated; source, metadata and rich/plain export checks passed. |
 
 | Skill 02 — Expert | 135–143 | 9 | 143 | [7d95f6b](https://github.com/computingdept/reepham-computing/commit/7d95f6b4aeb35deb053e0a24843a5a2ac6082481) | 6 December 2026: three distinct challenges per construct; 30 expected results independently calculated; source, metadata and rich/plain export checks passed. |
+
+| Skill 03 — all four levels | 144–179 | 36 | 179 | [719b0f5](https://github.com/computingdept/reepham-computing/commit/719b0f5ed607c72067d0d16f6c20cb74b4dc2ceb) | 6 December 2026: complete arithmetic operator topic in one batch; 110 expected results matched by limited arithmetic/flow evaluator; 36 structural exports passed. |
+
+## Skill 03 — review status
+
+| Level | Sequence | Selection | Iteration | Expected tests | Review status |
+|---|---|---|---|---:|---|
+| Starter | 144, 145, 146 | 147, 148, 149 | 150, 151, 152 | 27 | Available on GitHub; teacher review pending. |
+| Developer | 153, 154, 155 | 156, 157, 158 | 159, 160, 161 | 27 | Available on GitHub; teacher review pending. |
+| Advanced | 162, 163, 164 | 165, 166, 167 | 168, 169, 170 | 27 | Available on GitHub; teacher review pending. |
+| Expert | 171, 172, 173 | 174, 175, 176 | 177, 178, 179 | 29 | Available on GitHub; teacher review pending. |
 
 ## Skill 02 — review status
 
@@ -53,7 +64,7 @@ The Word files were delivered in chat; this table records their names, not claim
 
 ## Agreed development rules
 
-- One skill at a time; work through Starter, Developer, Advanced and Expert before the next skill.
+- One skill at a time; work through Starter, Developer, Advanced and Expert before the next skill. Agreed 6 December 2026: complete all four levels in a single content batch (36 challenges where applicable), one audit update per skill, no repeated UI development or intermediate review documents.
 - Three subtly different challenges per applicable level/construct combination. Do not substitute scenario-only variants. Do not force authentication or input validation into pure sequence.
 - Use OCR ERL and J277 terminology; meaningful variable, constant, parameter and subprogram identifiers. Reduce scaffolding progressively.
 - Keep the established level → construct → topic selector. No Any construct option; disable unavailable choices. Maintain 13 curriculum topics.
@@ -76,6 +87,8 @@ The Word files were delivered in chat; this table records their names, not claim
 | Skill 02 Advanced expected outputs | 29 independently calculated expectations checked during build; not executed in ERL |
 | Skill 02 Expert metadata and rich/plain exports | 9/9 passed structural checks during build |
 | Skill 02 Expert expected outputs | 30 independently calculated expectations checked during build; not executed in ERL |
+| Skill 03 metadata and rich/plain exports | 36/36 passed structural checks during build |
+| Skill 03 expected outputs | 110 expected results matched by a limited independent arithmetic/flow evaluator of authored algorithm nodes; actual ERL runtime not tested. One erroneous savings test expectation corrected before commit. |
 | Actual ERL interpreter execution | Outstanding |
 | OneNote rich paste / colours / layout | Outstanding |
 | Legacy challenge full-template conversion | Outstanding; older 01–45 bank entries are not all converted |
@@ -235,6 +248,43 @@ Each row records a current source entry. Links pin to the source revision above 
 | 142 | Expert | Iteration | Data types and casting | Code reconstruction · Puzzle game | 3 | Yes |
 | 143 | Expert | Iteration | Data types and casting | Parts counter · Workshop | 3 | Yes |
 
+| 144 | Starter | Sequence | Arithmetic operators | Score difference · Sports day | 3 | Yes |
+| 145 | Starter | Sequence | Arithmetic operators | Shared drink · Sports club | 3 | Yes |
+| 146 | Starter | Sequence | Arithmetic operators | Full teams · Playground | 3 | Yes |
+| 147 | Starter | Selection | Arithmetic operators | Even groups · Club | 3 | Yes |
+| 148 | Starter | Selection | Arithmetic operators | Square mat · Gym | 3 | Yes |
+| 149 | Starter | Selection | Arithmetic operators | Token balance · Arcade | 3 | Yes |
+| 150 | Starter | Iteration | Arithmetic operators | Multiples · Number game | 3 | Yes |
+| 151 | Starter | Iteration | Arithmetic operators | Squares · Maths display | 3 | Yes |
+| 152 | Starter | Iteration | Arithmetic operators | Paper bundles · Print room | 3 | Yes |
+| 153 | Developer | Sequence | Arithmetic operators | Garden border · Allotment | 3 | Yes |
+| 154 | Developer | Sequence | Arithmetic operators | Floor tiles · Workshop | 3 | Yes |
+| 155 | Developer | Sequence | Arithmetic operators | Recipe scaling · Cookery club | 3 | Yes |
+| 156 | Developer | Selection | Arithmetic operators | Voucher discount · Bookshop | 3 | Yes |
+| 157 | Developer | Selection | Arithmetic operators | Full bus · School trip | 3 | Yes |
+| 158 | Developer | Selection | Arithmetic operators | Mean score · Music exam | 3 | Yes |
+| 159 | Developer | Iteration | Arithmetic operators | Compound growth · Game points | 3 | Yes |
+| 160 | Developer | Iteration | Arithmetic operators | Staircase · Stage crew | 3 | Yes |
+| 161 | Developer | Iteration | Arithmetic operators | Bottle deposit · Recycling | 3 | Yes |
+| 162 | Advanced | Sequence | Arithmetic operators | Storage blocks · File server | 3 | Yes |
+| 163 | Advanced | Sequence | Arithmetic operators | Grid address · Display panel | 3 | Yes |
+| 164 | Advanced | Sequence | Arithmetic operators | Power budget · Electronics | 3 | Yes |
+| 165 | Advanced | Selection | Arithmetic operators | Board cutting · Design technology | 3 | Yes |
+| 166 | Advanced | Selection | Arithmetic operators | Filing cycle · Office | 3 | Yes |
+| 167 | Advanced | Selection | Arithmetic operators | Cooling panel · Engineering club | 3 | Yes |
+| 168 | Advanced | Iteration | Arithmetic operators | Halving stock · Simulation | 3 | Yes |
+| 169 | Advanced | Iteration | Arithmetic operators | Checksum totals · Ticket printer | 3 | Yes |
+| 170 | Advanced | Iteration | Arithmetic operators | Distance series · Training club | 3 | Yes |
+| 171 | Expert | Sequence | Arithmetic operators | Image payload · Graphics system | 3 | Yes |
+| 172 | Expert | Sequence | Arithmetic operators | Circular index · Playlist | 3 | Yes |
+| 173 | Expert | Sequence | Arithmetic operators | Coordinate transform · Map editor | 3 | Yes |
+| 174 | Expert | Selection | Arithmetic operators | Signal range · Robotics | 3 | Yes |
+| 175 | Expert | Selection | Arithmetic operators | Printing tariffs · Print shop | 4 | Yes |
+| 176 | Expert | Selection | Arithmetic operators | Calendar cycle · Event planner | 4 | Yes |
+| 177 | Expert | Iteration | Arithmetic operators | Binary reconstruction · Digital display | 3 | Yes |
+| 178 | Expert | Iteration | Arithmetic operators | Greatest common divisor · Number puzzle | 3 | Yes |
+| 179 | Expert | Iteration | Arithmetic operators | Instalment growth · Savings model | 3 | Yes |
+
 ## Next work
 
-Skills 01 and 02 complete in source (72 new challenges). Pause for teacher discussion as requested; no Skill 03 changes until next steps agreed. Candidate next skill: Arithmetic operators. Before closing each batch, append a dated entry with the source commit, exact IDs, test count, checks actually run, review status, teacher feedback and unresolved issues; refresh the coverage matrix. No Word document unless requested. Never overwrite or silently remove historical entries.
+Skills 01–03 complete in source (108 new challenges). Next: Skill 04 — Comparison and Boolean operators; one complete skill per batch. Before closing each batch, append a dated entry with the source commit, exact IDs, test count, checks actually run, review status, teacher feedback and unresolved issues; refresh the coverage matrix. No Word document unless requested. Never overwrite or silently remove historical entries.
