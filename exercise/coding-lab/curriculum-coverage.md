@@ -14,7 +14,7 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 |---|---|---|---|
 | Variables, constants, input and output | 28, 29, 30, 72, 73, 74 | 31, 32, 33, 75, 76, 77 | 34, 35, 36, 37, 38, 39, 78, 79, 80
 | Data types and casting | 28, 29, 30, 108, 109, 110 | 31, 32, 33, 111, 112, 113 | 34, 35, 36, 114, 115, 116
-| Arithmetic operators | 28, 29, 30 | 56 | 34, 35, 36
+| Arithmetic operators | 28, 29, 30, 144, 145, 146 | 56, 147, 148, 149 | 34, 35, 36, 150, 151, 152
 | Comparison and Boolean operators | 55 | 31, 32, 33 | 64
 | String manipulation | 46, 54 | 47 | 48
 | 1D arrays | 50 | 57 | 37, 38, 39
@@ -32,7 +32,7 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 |---|---|---|---|
 | Variables, constants, input and output | 81, 82, 83 | 84, 85, 86 | 87, 88, 89
 | Data types and casting | 117, 118, 119 | 120, 121, 122 | 123, 124, 125
-| Arithmetic operators | — | — | —
+| Arithmetic operators | 153, 154, 155 | 156, 157, 158 | 159, 160, 161
 | Comparison and Boolean operators | — | — | —
 | String manipulation | — | 01, 02, 03 | 01, 02, 03
 | 1D arrays | — | 04, 05, 06 | 04, 05, 06
@@ -50,7 +50,7 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 |---|---|---|---|
 | Variables, constants, input and output | 90, 91, 92 | 93, 94, 95 | 96, 97, 98
 | Data types and casting | 126, 127, 128 | 129, 130, 131 | 132, 133, 134
-| Arithmetic operators | — | — | —
+| Arithmetic operators | 162, 163, 164 | 165, 166, 167 | 168, 169, 170
 | Comparison and Boolean operators | — | — | —
 | String manipulation | — | 16, 17, 18 | 16, 17, 18
 | 1D arrays | — | 13, 14, 15 | 13, 14, 15
@@ -68,7 +68,7 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 |---|---|---|---|
 | Variables, constants, input and output | 99, 100, 101 | 102, 103, 104 | 105, 106, 107
 | Data types and casting | 135, 136, 137 | 138, 139, 140 | 141, 142, 143
-| Arithmetic operators | — | — | —
+| Arithmetic operators | 171, 172, 173 | 174, 175, 176 | 177, 178, 179
 | Comparison and Boolean operators | — | — | —
 | String manipulation | — | 25, 26, 27 | 25, 26, 27
 | 1D arrays | — | 22, 23, 24 | 22, 23, 24
@@ -101,7 +101,9 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 - 117–125: Skill 02 Developer — nine new challenges; 28 independently checked expected results. GitHub-only review; actual ERL/OneNote testing remains outstanding. Bank total 125.
 - 126–134: Skill 02 Advanced — nine new challenges; 29 independently checked expected results. GitHub-only review; actual ERL/OneNote testing remains outstanding. Bank total 134.
 - 135–143: Skill 02 Expert — nine new challenges; 30 independently checked expected results. GitHub-only review; actual ERL/OneNote testing remains outstanding. Bank total 143.
-- Skills 01 and 02 complete in source: 36 distinct new challenges each (72 total). Pause for teacher discussion before starting Skill 03 (Arithmetic operators).
+- Skills 01 and 02 complete in source: 36 distinct new challenges each (72 total).
+- 144–179: Skill 03 Arithmetic operators — all four levels completed in one content batch; 36 new challenges, 110 expected outputs matched in limited arithmetic/flow evaluator, export structure checked. Actual ERL and OneNote testing remain outstanding. Bank total 179.
+- Next: Skill 04 — Comparison and Boolean operators.
 - New challenge checks: source parses, expected outputs independently checked (random output range, not exact values), metadata and rich/plain export checks passed. ERL interpreter execution and actual OneNote paste remain to be verified. File task 52 requires the prepared text file.
 
 ## Original planning audit (historical)
