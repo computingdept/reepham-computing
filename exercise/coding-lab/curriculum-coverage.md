@@ -1,6 +1,6 @@
 # Coding Lab — current curriculum coverage
 
-Updated 6 December 2026. The 13-topic matrix supersedes the original seven-topic audit, retained below.
+Updated 7 December 2026. The 13-topic matrix supersedes the original seven-topic audit, retained below.
 
 Cells show challenge IDs or — (not yet available). Authentication and input validation are not forced into pure sequence. Records use a fixed-format text representation supported by OCR ERL rather than invented record syntax.
 
@@ -12,73 +12,73 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 
 | Topic | Sequence | Selection | Iteration |
 |---|---|---|---|
-| Variables, constants, input and output | 28, 29, 30, 72, 73, 74 | 31, 32, 33, 75, 76, 77 | 34, 35, 36, 37, 38, 39, 78, 79, 80
-| Data types and casting | 28, 29, 30, 108, 109, 110 | 31, 32, 33, 111, 112, 113 | 34, 35, 36, 114, 115, 116
-| Arithmetic operators | 28, 29, 30, 144, 145, 146 | 56, 147, 148, 149 | 34, 35, 36, 150, 151, 152
-| Comparison and Boolean operators | 55, 180, 181, 182 | 31, 32, 33, 183, 184, 185 | 64, 186, 187, 188
-| String manipulation | 46, 54 | 47 | 48
-| 1D arrays | 50 | 57 | 37, 38, 39
-| 2D arrays | 51 | 58 | 65
-| Subprograms | 40, 41, 42 | 59 | 66
-| File handling | 52 | 60 | 67
-| Random number generation | 53 | 61 | 68
-| Records | 54 | 62 | 69
-| Input validation | — | 63 | 70
-| Authentication | — | 49 | 71
+| Variables, constants, input and output | 28, 29, 30, 72, 73, 74 | 31, 32, 33, 75, 76, 77 | 34, 35, 36, 37, 38, 39, 78, 79, 80 |
+| Data types and casting | 28, 29, 30, 108, 109, 110 | 31, 32, 33, 111, 112, 113 | 34, 35, 36, 114, 115, 116 |
+| Arithmetic operators | 28, 29, 30, 144, 145, 146 | 56, 147, 148, 149 | 34, 35, 36, 150, 151, 152 |
+| Comparison and Boolean operators | 55, 180, 181, 182 | 31, 32, 33, 183, 184, 185 | 64, 186, 187, 188 |
+| String manipulation | 46, 54, 216, 217, 218 | 47, 219, 220, 221 | 48, 222, 223, 224 |
+| 1D arrays | 50 | 57 | 37, 38, 39 |
+| 2D arrays | 51 | 58 | 65 |
+| Subprograms | 40, 41, 42 | 59 | 66 |
+| File handling | 52 | 60 | 67 |
+| Random number generation | 53 | 61 | 68 |
+| Records | 54 | 62 | 69 |
+| Input validation | — | 63 | 70 |
+| Authentication | — | 49 | 71 |
 
 ### Level 2 — Developer
 
 | Topic | Sequence | Selection | Iteration |
 |---|---|---|---|
-| Variables, constants, input and output | 81, 82, 83 | 84, 85, 86 | 87, 88, 89
-| Data types and casting | 117, 118, 119 | 120, 121, 122 | 123, 124, 125
-| Arithmetic operators | 153, 154, 155 | 156, 157, 158 | 159, 160, 161
-| Comparison and Boolean operators | 189, 190, 191 | 192, 193, 194 | 195, 196, 197
-| String manipulation | — | 01, 02, 03 | 01, 02, 03
-| 1D arrays | — | 04, 05, 06 | 04, 05, 06
-| 2D arrays | — | — | —
-| Subprograms | — | 07, 08, 09 | 07, 08, 09
-| File handling | — | — | —
-| Random number generation | — | — | —
-| Records | — | — | —
-| Input validation | — | 01, 02, 03, 04, 05, 06, 07, 08, 09 | 01, 02, 03, 04, 05, 06, 07, 08, 09
-| Authentication | — | — | —
+| Variables, constants, input and output | 81, 82, 83 | 84, 85, 86 | 87, 88, 89 |
+| Data types and casting | 117, 118, 119 | 120, 121, 122 | 123, 124, 125 |
+| Arithmetic operators | 153, 154, 155 | 156, 157, 158 | 159, 160, 161 |
+| Comparison and Boolean operators | 189, 190, 191 | 192, 193, 194 | 195, 196, 197 |
+| String manipulation | — | 01, 02, 03 | 01, 02, 03 |
+| 1D arrays | — | 04, 05, 06 | 04, 05, 06 |
+| 2D arrays | — | — | — |
+| Subprograms | — | 07, 08, 09 | 07, 08, 09 |
+| File handling | — | — | — |
+| Random number generation | — | — | — |
+| Records | — | — | — |
+| Input validation | — | 01, 02, 03, 04, 05, 06, 07, 08, 09 | 01, 02, 03, 04, 05, 06, 07, 08, 09 |
+| Authentication | — | — | — |
 
 ### Level 3 — Advanced
 
 | Topic | Sequence | Selection | Iteration |
 |---|---|---|---|
-| Variables, constants, input and output | 90, 91, 92 | 93, 94, 95 | 96, 97, 98
-| Data types and casting | 126, 127, 128 | 129, 130, 131 | 132, 133, 134
-| Arithmetic operators | 162, 163, 164 | 165, 166, 167 | 168, 169, 170
-| Comparison and Boolean operators | 198, 199, 200 | 201, 202, 203 | 204, 205, 206
-| String manipulation | — | 16, 17, 18 | 16, 17, 18
-| 1D arrays | — | 13, 14, 15 | 13, 14, 15
-| 2D arrays | — | 10, 11, 12 | 10, 11, 12
-| Subprograms | — | 43, 44, 45 | 43, 44, 45
-| File handling | — | 16, 17, 18 | 16, 17, 18
-| Random number generation | — | — | —
-| Records | — | — | —
-| Input validation | — | 10, 11, 12, 16, 17, 18 | 10, 11, 12, 16, 17, 18
-| Authentication | — | — | —
+| Variables, constants, input and output | 90, 91, 92 | 93, 94, 95 | 96, 97, 98 |
+| Data types and casting | 126, 127, 128 | 129, 130, 131 | 132, 133, 134 |
+| Arithmetic operators | 162, 163, 164 | 165, 166, 167 | 168, 169, 170 |
+| Comparison and Boolean operators | 198, 199, 200 | 201, 202, 203 | 204, 205, 206 |
+| String manipulation | — | 16, 17, 18 | 16, 17, 18 |
+| 1D arrays | — | 13, 14, 15 | 13, 14, 15 |
+| 2D arrays | — | 10, 11, 12 | 10, 11, 12 |
+| Subprograms | — | 43, 44, 45 | 43, 44, 45 |
+| File handling | — | 16, 17, 18 | 16, 17, 18 |
+| Random number generation | — | — | — |
+| Records | — | — | — |
+| Input validation | — | 10, 11, 12, 16, 17, 18 | 10, 11, 12, 16, 17, 18 |
+| Authentication | — | — | — |
 
 ### Level 4 — Expert
 
 | Topic | Sequence | Selection | Iteration |
 |---|---|---|---|
-| Variables, constants, input and output | 99, 100, 101 | 102, 103, 104 | 105, 106, 107
-| Data types and casting | 135, 136, 137 | 138, 139, 140 | 141, 142, 143
-| Arithmetic operators | 171, 172, 173 | 174, 175, 176 | 177, 178, 179
-| Comparison and Boolean operators | 207, 208, 209 | 210, 211, 212 | 213, 214, 215
-| String manipulation | — | 25, 26, 27 | 25, 26, 27
-| 1D arrays | — | 22, 23, 24 | 22, 23, 24
-| 2D arrays | — | 19, 20, 21 | 19, 20, 21
-| Subprograms | — | 19, 20, 21, 22, 23, 24, 25, 26, 27 | 19, 20, 21, 22, 23, 24, 25, 26, 27
-| File handling | — | — | —
-| Random number generation | — | 25, 26, 27 | 25, 26, 27
-| Records | — | — | —
-| Input validation | — | 19, 20, 21, 22, 23, 24, 25, 26, 27 | 19, 20, 21, 22, 23, 24, 25, 26, 27
-| Authentication | — | — | —
+| Variables, constants, input and output | 99, 100, 101 | 102, 103, 104 | 105, 106, 107 |
+| Data types and casting | 135, 136, 137 | 138, 139, 140 | 141, 142, 143 |
+| Arithmetic operators | 171, 172, 173 | 174, 175, 176 | 177, 178, 179 |
+| Comparison and Boolean operators | 207, 208, 209 | 210, 211, 212 | 213, 214, 215 |
+| String manipulation | — | 25, 26, 27 | 25, 26, 27 |
+| 1D arrays | — | 22, 23, 24 | 22, 23, 24 |
+| 2D arrays | — | 19, 20, 21 | 19, 20, 21 |
+| Subprograms | — | 19, 20, 21, 22, 23, 24, 25, 26, 27 | 19, 20, 21, 22, 23, 24, 25, 26, 27 |
+| File handling | — | — | — |
+| Random number generation | — | 25, 26, 27 | 25, 26, 27 |
+| Records | — | — | — |
+| Input validation | — | 19, 20, 21, 22, 23, 24, 25, 26, 27 | 19, 20, 21, 22, 23, 24, 25, 26, 27 |
+| Authentication | — | — | — |
 
 ## Build log
 
@@ -248,3 +248,5 @@ Each cell gives current challenge IDs (or GAP), followed by one candidate design
 Planning audit only. No changes to the live selector, bank, challenge grades, hints or exports. New examples are design proposals requiring validation before release.
 
 - 7 December 2026: Skill 04 complete (180–215); remaining 27 challenges added in commit c47d66a. Bank 215, 759 supplied terminal-test rows. Next: Skill 05 — String manipulation. Actual ERL and OneNote checks pending.
+
+- 7 December 2026: Skill 05 Starter partial batch (216–224), 9/36 dedicated challenges; Developer, Advanced and Expert outstanding. 224 bank entries and 793 supplied terminal-test rows. Matrix regenerated from current selector topic aliases, implicit legacy tags and code construct matching. Actual ERL, browser and OneNote paste pending.
