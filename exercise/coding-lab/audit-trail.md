@@ -871,3 +871,17 @@ Bank verified at 515 entries and 2,054 supplied test rows. Explicit trace and fl
 | 510–515 | Nested permission decisions and parallel-array account lookup suitable foundations, but each trio repeats the same algorithm | Differentiate permission policies and account search/state handling |
 
 Numeric validation examples explicitly assume numeric input; do not claim type validation. Review OCR ERL-supported approaches for character-based numeric validation before casting. Add explicit trace/flow metadata after content revisions to avoid rework. Actual ERL execution, browser and OneNote paste remain unverified. Teacher approval pending.
+
+
+## 7 December 2026 — QA priority 1: Expert input validation 486–491
+
+Source commit [d17f081](https://github.com/computingdept/reepham-computing/commit/d17f081afc146f9c383569b35bc3ac6326349d39). Six existing IDs revised in place; 509 other challenges and interface preserved. 515 challenges; 2,069 terminal-test rows, including 36 revised expected outputs matched to separate JavaScript reference calculations. Selection/iteration classification unchanged; curriculum matrix remains valid. Numeric inputs are explicitly assumed whole numbers where specified; 487 and 489 validate digits before casting. Trace/flow metadata and actual ERL execution remain outstanding. Challenge 490 has a possible dead-end if a high score is accepted too early; this needs correction before approval. Next: resolve that issue, then Expert authentication 510–515.
+
+| ID | Revised challenge | Tests |
+|---|---|---:|
+| 486 | Validate a dispatch request · Warehouse | 6 |
+| 487 | Validate a specimen label · Laboratory | 8 |
+| 488 | Validate a room booking · College | 9 |
+| 489 | Validate a numeric order code · Shop | 5 |
+| 490 | Validate a register of results · Competition | 4 |
+| 491 | Validate unique equipment IDs · School store | 4 |
