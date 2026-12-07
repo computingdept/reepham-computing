@@ -2,7 +2,7 @@
 
 Created 6 December 2026. This is the persistent build and review record. The retrospective entries below are based on the current source and the recorded development commits; this is not a new independent teacher approval or an ERL execution report.
 
-Current source: [index.html at 7c58f16](https://github.com/computingdept/reepham-computing/blob/7c58f169b74c8d4432e88ec843926f81485af72c/exercise/coding-lab/index.html). Blob: `c2a34f0993667b8f914afc0af0d821ace19f847c`. Bank: **188 challenges, 663 supplied terminal-test rows**. Skills 01–03 complete; Skill 04 Starter added (180–188), partial skill.
+Current source: [index.html at c47d66a](https://github.com/computingdept/reepham-computing/blob/c47d66af6ee022b27d9ff920e60e8be5a615208d/exercise/coding-lab/index.html). Blob: `75bb99c6a857f8e3163bfab63a1dea262e6bf749`. Bank: **215 challenges, 759 supplied terminal-test rows**. Skills 01–04 complete: 36 new challenges per skill, 144 new challenges in total (72–215). Skill 04: 123 supplied tests.
 
 Companion document: [curriculum coverage matrix](curriculum-coverage.md). Git history is the source of truth for prior versions.
 
@@ -29,6 +29,18 @@ Companion document: [curriculum coverage matrix](curriculum-coverage.md). Git hi
 | Skill 02 — Expert | 135–143 | 9 | 143 | [7d95f6b](https://github.com/computingdept/reepham-computing/commit/7d95f6b4aeb35deb053e0a24843a5a2ac6082481) | 6 December 2026: three distinct challenges per construct; 30 expected results independently calculated; source, metadata and rich/plain export checks passed. |
 
 | Skill 03 — all four levels | 144–179 | 36 | 179 | [719b0f5](https://github.com/computingdept/reepham-computing/commit/719b0f5ed607c72067d0d16f6c20cb74b4dc2ceb) | 6 December 2026: complete arithmetic operator topic in one batch; 110 expected results matched by limited arithmetic/flow evaluator; 36 structural exports passed. |
+
+| Skill 04 — Starter | 180–188 | 9 | 188 | [7c58f16](https://github.com/computingdept/reepham-computing/commit/7c58f169b74c8d4432e88ec843926f81485af72c) | 27 comparison tests; partial overnight batch. |
+| Skill 04 — remaining levels | 189–215 | 27 | 215 | [c47d66a](https://github.com/computingdept/reepham-computing/commit/c47d66af6ee022b27d9ff920e60e8be5a615208d) | 7 December 2026: completed Developer, Advanced and Expert; 96 supplied expected results, model predicates checked with limited evaluator; structural exports passed. |
+
+## Skill 04 — review status
+
+| Level | Sequence | Selection | Iteration | Expected tests | Review status |
+|---|---|---|---|---:|---|
+| Starter | 180, 181, 182 | 183, 184, 185 | 186, 187, 188 | 27 | Available on GitHub; teacher review pending. |
+| Developer | 189, 190, 191 | 192, 193, 194 | 195, 196, 197 | 27 | Available on GitHub; teacher review pending. |
+| Advanced | 198, 199, 200 | 201, 202, 203 | 204, 205, 206 | 32 | Available on GitHub; teacher review pending. |
+| Expert | 207, 208, 209 | 210, 211, 212 | 213, 214, 215 | 37 | Available on GitHub; teacher review pending. |
 
 ## Skill 03 — review status
 
@@ -89,6 +101,8 @@ The Word files were delivered in chat; this table records their names, not claim
 | Skill 02 Expert expected outputs | 30 independently calculated expectations checked during build; not executed in ERL |
 | Skill 03 metadata and rich/plain exports | 36/36 passed structural checks during build |
 | Skill 03 expected outputs | 110 expected results matched by a limited independent arithmetic/flow evaluator of authored algorithm nodes; actual ERL runtime not tested. One erroneous savings test expectation corrected before commit. |
+| Skill 04 remaining levels metadata and rich/plain exports | 27/27 passed structural checks |
+| Skill 04 expected outputs | 95 distinct supplied test outputs checked using a limited model evaluator; one additional rejected-status test substituted for a duplicate pending-status test with identical predicate result. Actual ERL runtime not tested. |
 | Actual ERL interpreter execution | Outstanding |
 | OneNote rich paste / colours / layout | Outstanding |
 | Legacy challenge full-template conversion | Outstanding; older 01–45 bank entries are not all converted |
@@ -295,10 +309,42 @@ Each row records a current source entry. Links pin to the source revision above 
 | 187 | Starter | Iteration | Comparison and Boolean operators | Locker check | 3 | Yes |
 | 188 | Starter | Iteration | Comparison and Boolean operators | Race qualification | 3 | Yes |
 
+| 189 | Developer | Sequence | Comparison and Boolean operators | Room availability · Library | 3 | Yes |
+| 190 | Developer | Sequence | Comparison and Boolean operators | Age band · Competition | 3 | Yes |
+| 191 | Developer | Sequence | Comparison and Boolean operators | Weekend flag · Timetable | 3 | Yes |
+| 192 | Developer | Selection | Comparison and Boolean operators | Equipment collection · Sports hall | 3 | Yes |
+| 193 | Developer | Selection | Comparison and Boolean operators | Weather cancellation · Club | 3 | Yes |
+| 194 | Developer | Selection | Comparison and Boolean operators | Display permission · Noticeboard | 3 | Yes |
+| 195 | Developer | Iteration | Comparison and Boolean operators | Three inspections · Workshop | 3 | Yes |
+| 196 | Developer | Iteration | Comparison and Boolean operators | Stop request · Practice terminal | 3 | Yes |
+| 197 | Developer | Iteration | Comparison and Boolean operators | All present · Team register | 3 | Yes |
+| 198 | Advanced | Sequence | Comparison and Boolean operators | One alarm · Control panel | 4 | Yes |
+| 199 | Advanced | Sequence | Comparison and Boolean operators | Matching zones · Delivery desk | 3 | Yes |
+| 200 | Advanced | Sequence | Comparison and Boolean operators | Ordered readings · Lab | 4 | Yes |
+| 201 | Advanced | Selection | Comparison and Boolean operators | Visitor access · Exhibition | 4 | Yes |
+| 202 | Advanced | Selection | Comparison and Boolean operators | Outside service window · Library | 4 | Yes |
+| 203 | Advanced | Selection | Comparison and Boolean operators | Scores agree · Moderation | 4 | Yes |
+| 204 | Advanced | Iteration | Comparison and Boolean operators | Any fault · Sensor log | 3 | Yes |
+| 205 | Advanced | Iteration | Comparison and Boolean operators | Two thresholds · Training monitor | 3 | Yes |
+| 206 | Advanced | Iteration | Comparison and Boolean operators | Consistent readings · Quality check | 3 | Yes |
+| 207 | Expert | Sequence | Comparison and Boolean operators | Majority vote · Committee | 5 | Yes |
+| 208 | Expert | Sequence | Comparison and Boolean operators | Interval containment · Booking system | 4 | Yes |
+| 209 | Expert | Sequence | Comparison and Boolean operators | Equivalent decisions · Logic puzzle | 4 | Yes |
+| 210 | Expert | Selection | Comparison and Boolean operators | Emergency access · Building | 4 | Yes |
+| 211 | Expert | Selection | Comparison and Boolean operators | Rectangle hit · Game editor | 5 | Yes |
+| 212 | Expert | Selection | Comparison and Boolean operators | Rank comparison · Tournament | 4 | Yes |
+| 213 | Expert | Iteration | Comparison and Boolean operators | Trend tracker · Weather station | 4 | Yes |
+| 214 | Expert | Iteration | Comparison and Boolean operators | Both signal types · Diagnostics | 3 | Yes |
+| 215 | Expert | Iteration | Comparison and Boolean operators | Alternating flags · Signal test | 4 | Yes |
+
 ## Next work
 
-Skills 01–03 complete in source (108 new challenges). Next: resume Skill 04 — Comparison and Boolean operators at Developer, then Advanced and Expert; Starter complete, 27 challenges outstanding. Before closing each batch, append a dated entry with the source commit, exact IDs, test count, checks actually run, review status, teacher feedback and unresolved issues; refresh the coverage matrix. No Word document unless requested. Never overwrite or silently remove historical entries.
+Skills 01–04 complete in source (144 new challenges). Next: Skill 05 — String manipulation. Before closing each batch, append a dated entry with the source commit, exact IDs, test count, checks actually run, review status, teacher feedback and unresolved issues; refresh the coverage matrix. No Word document unless requested. Never overwrite or silently remove historical entries.
 
 ## 7 December 2026 — Skill 04 partial batch
 
 Source commit [7c58f16](https://github.com/computingdept/reepham-computing/commit/7c58f169b74c8d4432e88ec843926f81485af72c). Starter: sequence 180–182, selection 183–185, iteration 186–188. 27 expected outputs derived from independently cross-checked comparison predicates; source JS parse, construct mapping and SVG/rich/plain export structure checks passed. Existing entries preserved. Teacher review, actual ERL execution, browser visual review and OneNote paste outstanding. No exclusions. Developer, Advanced and Expert remain unfinished.
+
+## 7 December 2026 — Skill 04 completion
+
+Developer, Advanced and Expert completed in one content batch (189–215). No UI changes; previous entries preserved. 95 distinct test cases evaluated, with one additional equivalent-status case substituted for a duplicate; 96 supplied tests. Source parse, construct mapping and export structure passed. Teacher review, actual ERL execution, browser visual review and OneNote paste remain outstanding. Next skill: String manipulation.
