@@ -179,6 +179,35 @@ body:not(.workspace) footer{margin-top:24px;font-size:12px}
 .controls{grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:end}.controls .control{min-width:0}.controls select{width:100%;min-width:0}#nextChallenge[hidden]{display:none!important}@media(max-width:900px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.controls #generate{grid-column:auto}}@media(max-width:500px){.controls{grid-template-columns:1fr}.controls #generate{grid-column:1/-1}}
 
 .level-description{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:4px;line-height:1.3}.controls{align-items:start}.controls #generate{margin-top:20px}@media(max-width:500px){.controls #generate{margin-top:0}}
+
+/* Coding Lab workspace only: independently collapsible task scaffolds. */
+.workspace .lab-section{margin:0 0 9px;padding:0 10px;border:1px solid var(--line);border-radius:8px;min-width:0}
+.workspace .lab-section>summary{min-height:40px;padding:9px 0;font-size:15px;line-height:1.35;color:var(--green);gap:6px}
+.workspace .lab-section>summary::after{content:"+";margin-left:auto;flex:none}
+.workspace .lab-section[open]>summary::after{content:"−"}
+.workspace .lab-section[open]{padding-bottom:8px}
+.workspace .lab-section .story{margin:0 0 4px}
+.workspace .lab-section .requirements-head{margin:0}
+.workspace .lab-section .count{margin-left:auto;white-space:nowrap;font-size:12px}
+.workspace #labVisual .visual{max-width:260px;margin:0 auto}
+.workspace #labVisual .visual label{min-width:0}
+.workspace #labVisual select{width:auto;display:inline-block;min-height:34px;padding:3px 7px}
+.workspace #labExportOptions{margin:6px 0 0}
+.workspace #notebookExport{margin-bottom:10px}
+.workspace #planSolution,.workspace #erlReference{margin:0 0 9px}
+.workspace #workspaceTests{margin:0;padding-top:0;border:0}
+.workspace #workspaceTests .testing-name{margin:4px 0}
+.workspace .lab-iterative{margin:3px 0 3px 26px;padding:0;border:0}
+.workspace .lab-iterative>summary{font-size:13px;color:var(--muted);min-height:32px;padding:4px 0}
+.workspace .lab-iterative>summary::after{content:"+";margin-left:auto}
+.workspace .lab-iterative[open]>summary::after{content:"−"}
+.workspace .lab-iterative .development-check{margin-left:0}
+.workspace #labWrite .requirements-head h3{font-size:15px}
+.workspace #labWrite .requirement-item:last-child{padding-bottom:2px}
+.workspace #labReflection p,.workspace #labExtension p{font-size:14px;line-height:1.45;margin:4px 0}
+.workspace #completion{margin:8px 0}
+.workspace .task-grid{gap:0}
+@media(max-width:760px){.workspace .lab-section>summary{min-height:44px}.workspace .lab-iterative>summary{min-height:38px}}
 </style></head><body><main>
 <header><a href="/exercise/paper2/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Paper 2 Skills</a><span class="course">RHS Computing · J277</span></header>
 <div class="mast"><h1>Coding Lab</h1></div>
@@ -505,7 +534,7 @@ function requirementRow(c,r,i){
  hint.id="requirement-hint-"+i;hint.hidden=true;btn.type="button";btn.setAttribute("aria-label","Hint for requirement "+(i+1));btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls",hint.id);
  btn.innerHTML='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 2H9s0-1-1-2Z"/></svg>';
  if(c.id==="30"){btn.removeAttribute("aria-expanded");btn.setAttribute("aria-haspopup","dialog");btn.setAttribute("aria-controls","hintLesson")}
- btn.addEventListener("click",()=>{if(c.id==="30"){const st=state();if(!st.hintsUsed)st.hintsUsed=new Set();st.hintsUsed.add(i);openCafeHint(i);return}const opening=hint.hidden;hint.hidden=!opening;btn.setAttribute("aria-expanded",String(opening));if(opening){const st=state();if(!st.hintsUsed)st.hintsUsed=new Set();st.hintsUsed.add(i)}});row.append(check,btn);const dev=checkRow(c.developmentChecks[i],!!state().devChecked[i],v=>state().devChecked[i]=v);dev.classList.add("development-check");wrap.append(row,hint,dev);return wrap;
+ btn.addEventListener("click",()=>{if(c.id==="30"){const st=state();if(!st.hintsUsed)st.hintsUsed=new Set();st.hintsUsed.add(i);openCafeHint(i);return}const opening=hint.hidden;hint.hidden=!opening;btn.setAttribute("aria-expanded",String(opening));if(opening){const st=state();if(!st.hintsUsed)st.hintsUsed=new Set();st.hintsUsed.add(i)}});row.append(check,btn);const dev=checkRow(c.developmentChecks[i],!!state().devChecked[i],v=>state().devChecked[i]=v);dev.classList.add("development-check");const iterative=document.createElement("details");iterative.className="lab-iterative";iterative.append(el("summary","Iterative testing · Run & check"),dev);wrap.append(row,hint,iterative);return wrap;
 }
 function testLabel(t){if(current.level===1&&/^[+-]?\d+$/.test(t[0]))return "Enter "+t[0]+". Does it show "+t[1]+"?";const action=!t[2]?"Check: ":/^[+-]?\d+(?:\.\d+)?(?:\s*,\s*[+-]?\d+(?:\.\d+)?)*$/.test(t[0])?"Input: ":"Test: ";return action+t[0]+" → Expected result: "+t[1]}
 function sortedTests(c){const order={Boundary:1,Invalid:2,Normal:3,Erroneous:4};return c.tests.map((t,i)=>({t,i})).sort((a,b)=>(order[a.t[2]]??0)-(order[b.t[2]]??0))}
@@ -794,6 +823,37 @@ $("flowchartPreview").addEventListener("click",()=>{
 $("flowchartClose").addEventListener("click",()=>$("flowchartDialog").close());
 $("flowchartLarge").addEventListener("click",()=>$("flowchartDialog").close());
 
+function setupLabWorkspaceSections(c){
+ const make=(id,label,open=false)=>{
+  const d=document.createElement("details");d.id=id;d.className="lab-section";d.open=open;
+  d.append(el("summary",label));return d;
+ };
+ // Move, rather than recreate, existing controls so event handlers and values survive.
+ const text=document.querySelector(".task-text"),story=$("story"),visual=$("visual");
+ const brief=make("labBrief","Challenge scenario",true);
+ story.before(brief);brief.append(story);
+ const visualPanel=make("labVisual","Visualisation",true);brief.after(visualPanel);visualPanel.append(visual);
+ const exportOptions=make("labExportOptions","More export options");
+ const options=document.querySelector(".notebook-copy-options");options.before(exportOptions);exportOptions.append(options);
+ // Keep manual-copy preview outside the closed options so the primary copy button still works.
+ const plan=$("planSolution");plan.classList.add("lab-section");plan.querySelector("summary").textContent="Plan your solution";
+ const head=document.querySelector(".requirements-head"),write=make("labWrite","",true);
+ head.before(write);const heading=$("programHeading");heading.textContent="1. Write and test your code";
+ const summary=write.firstElementChild;summary.replaceChildren(heading,$("count"));heading.style.margin="0";
+ write.append($("developmentRoutine"),$("requirements"),$("iterativeName"));head.remove();
+ const ref=$("erlReference");ref.classList.add("lab-section");ref.querySelector("summary").textContent="ERL reference";
+ const oldTests=$("workspaceTests"),tests=make("labTerminal","2. Terminal testing");
+ oldTests.before(tests);tests.append(oldTests);
+ // Keep the original terminal heading for its aria-labelledby relationship, but avoid duplication.
+ $("workspaceTestHeading").style.cssText="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap";
+ const completion=$("completion");tests.after(completion);
+ const reflection=make("labReflection","3. Reflect and improve");
+ reflection.append(el("p","In OneNote, record one error you found during development, how you fixed it and what you learned."));
+ tests.after(reflection);
+ if(c.extra){const extension=make("labExtension","Extension challenge");extension.append(el("p",c.extra));reflection.after(extension)}
+ // Allow the first render to measure the SVG before closing the visual panel.
+ return visualPanel;
+}
 function workspaceChecklist(c){
  const st=state();if(!st.testChecked)st.testChecked=c.tests.map(()=>false);if(!st.finalChecked)st.finalChecked=[];
  const groups=[];let prev=null;
@@ -802,7 +862,7 @@ function workspaceChecklist(c){
  const final=[];if(c.level>=3)final.push("Try one extra test of your own. Record what you tried, what you expected and what happened in Class Notebook.");if(c.level===4)final.push("Check your code is easy to read and works as intended. Fix any errors and test again.");
  st.finalTasks=final;st.finalTotal=final.length;
  $("workspaceFinal").replaceChildren(...final.map((t,i)=>checkRow(t,!!st.finalChecked[i],v=>st.finalChecked[i]=v)));
- $("programHeading").textContent="1. Write and test your code";$("developmentRoutine").hidden=false;$("iterativeName").hidden=false;$("workspaceTests").hidden=false;$("notebookExport").hidden=false;$("erlReference").hidden=false;$("erlReference").open=c.level<=2;renderErlReference(c);renderSolutionFlowchart(c);
+ $("programHeading").textContent="1. Write and test your code";$("developmentRoutine").hidden=false;$("iterativeName").hidden=false;$("workspaceTests").hidden=false;$("notebookExport").hidden=false;$("erlReference").hidden=false;$("erlReference").open=false;renderErlReference(c);renderSolutionFlowchart(c);
  const focus=params.get("focus"),construct=params.get("construct");const next=filterChallenges(c.level,matchesConstruct(c,construct)?construct:"all",focus&&matchesTopic(c,focus)?focus:"all").filter(x=>x.id!==c.id);const nextLink=$("nextChallenge");nextLink.hidden=!next.length;if(next.length)nextLink.href=workspaceUrl(next[Math.floor(Math.random()*next.length)],focus,construct);else nextLink.removeAttribute("href");
 }
 function show(c){
@@ -825,7 +885,8 @@ if(workspace&&requested){
  $("level").value=String(requested.level);refreshConstructs();const chosenConstruct=params.get("construct");$("construct").value=constructFocus(requested).includes(chosenConstruct)?chosenConstruct:constructFocus(requested)[0];topics();if(availableTopics(requested.level,$("construct").value).includes(canonicalTopic(params.get("focus"))))$("topic").value=canonicalTopic(params.get("focus"));
  const back=document.querySelector("header a");back.href="./";back.replaceChildren(document.createTextNode("‹ Coding Lab"));
  $("splitter").hidden=false;$("editorPane").hidden=false;
- show(requested);$("erlFrame").src=$("externalEditor").href;
+ const labVisualPanel=setupLabWorkspaceSections(requested);
+ show(requested);labVisualPanel.open=false;$("erlFrame").src=$("externalEditor").href;
  const split=$("splitter");
  function resize(p){p=Math.max(30,Math.min(70,Math.round(p)));document.body.style.setProperty("--left",p+"%");split.setAttribute("aria-valuenow",String(p))}
  split.addEventListener("pointerdown",e=>{if(e.button!==0)return;split.setPointerCapture(e.pointerId);document.body.classList.add("resizing");e.preventDefault()});
