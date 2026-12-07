@@ -18,7 +18,7 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 | Comparison and Boolean operators | 55, 180, 181, 182 | 31, 32, 33, 183, 184, 185 | 64, 186, 187, 188 |
 | String manipulation | 46, 54, 216, 217, 218 | 47, 219, 220, 221 | 48, 222, 223, 224 |
 | 1D arrays | 50, 252, 253, 254 | 57, 255, 256, 257 | 37, 38, 39, 258, 259, 260 |
-| 2D arrays | 51 | 58 | 65 |
+| 2D arrays | 51, 288, 289, 290 | 58, 291, 292, 293 | 65, 294, 295, 296 |
 | Subprograms | 40, 41, 42 | 59 | 66 |
 | File handling | 52 | 60 | 67 |
 | Random number generation | 53 | 61 | 68 |
@@ -264,3 +264,5 @@ Planning audit only. No changes to the live selector, bank, challenge grades, hi
 - 7 December 2026: Skill 06 Advanced partial batch (270–278), 27/36 dedicated challenges; Expert outstanding. 278 bank entries and 1032 supplied terminal-test rows. Matrix regenerated from current selector logic. Actual ERL, browser and OneNote paste pending.
 
 - 7 December 2026: Skill 06 Expert batch (279–287) complete; all 36 dedicated challenges (252–287) across four levels and three constructs. 163 skill terminal-test rows; 287 bank entries and 1078 supplied terminal-test rows. Matrix regenerated from current selector logic. Next: Skill 07 — 2D arrays. Actual ERL, browser and OneNote paste pending.
+
+- 7 December 2026: Skill 07 Starter partial batch (288–296), 9/36 dedicated challenges; Developer, Advanced and Expert outstanding. 296 bank entries and 1109 supplied terminal-test rows. Matrix regenerated from selector logic. Actual ERL, browser and OneNote paste pending.
