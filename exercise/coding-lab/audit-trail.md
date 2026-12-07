@@ -620,3 +620,19 @@ Source parent at start: `37d421c7f285d2d1342a0768614aa4b3857a6433`. Bank content
 | 366 | Starter | Iteration | File handling | Count the entries · Library club | 4 | Yes |
 | 367 | Starter | Iteration | File handling | Total collected · Charity stall | 5 | Yes |
 | 368 | Starter | Iteration | File handling | Copy a reading list · Book club | 4 | Yes |
+
+## 7 December 2026 — Skill 09 Developer partial batch
+
+Source parent at start: `01492dc1293406f30a666a5a50c8eb8795be2f62`. Bank content commit: [08bfa94](https://github.com/computingdept/reepham-computing/commit/08bfa944fb4a16030823c3f174985e3b9c526f76). Developer sequence 369–371; selection 372–374; iteration 375–377. 39 expected screen/file outputs independently checked using JavaScript fixture calculations, not an ERL interpreter or actual file I/O. 18/36 dedicated skill challenges present. Covers multiple sources, derived destination files, fixed-width field extraction, format checks, compound conditions, guarding optional reads with EOF, numbered exports, fixed-count reads and text accumulation. Exact source contents, empty-file meaning and absent destination preconditions documented. No files automatically created; students prepare/reset files as stated. Existing ERL file methods and flowchart metadata used; no UI changes. Source JS parse, unique IDs, prior bank preservation, construct mapping, requirement/hint/check alignment, trace line bounds, generated SVG and rich/plain export structure checked. Teacher review, actual ERL execution and file I/O, browser visual review, PNG rendering and OneNote paste outstanding. Next: Skill 09 Advanced (378–386).
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---:|---|
+| 369 | Developer | Sequence | File handling | Combine the registers · School trip | 4 | Yes |
+| 370 | Developer | Sequence | File handling | Decode a shelf record · Archive | 4 | Yes |
+| 371 | Developer | Sequence | File handling | Export a contact card · Club office | 4 | Yes |
+| 372 | Developer | Selection | File handling | Check a reference format · Equipment loan | 5 | Yes |
+| 373 | Developer | Selection | File handling | Compare the forecasts · Weather station | 6 | Yes |
+| 374 | Developer | Selection | File handling | Check the second line · Message board | 4 | Yes |
+| 375 | Developer | Iteration | File handling | Number every entry · Club register | 4 | Yes |
+| 376 | Developer | Iteration | File handling | Read the next three scores · Games club | 4 | Yes |
+| 377 | Developer | Iteration | File handling | Build a summary · Survey office | 4 | Yes |
