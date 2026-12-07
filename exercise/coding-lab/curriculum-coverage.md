@@ -55,7 +55,7 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 | String manipulation | 234, 235, 236 | 16, 17, 18, 237, 238, 239 | 16, 17, 18, 240, 241, 242 |
 | 1D arrays | 270, 271, 272 | 13, 14, 15, 273, 274, 275 | 13, 14, 15, 276, 277, 278 |
 | 2D arrays | 306, 307, 308 | 10, 11, 12, 309, 310, 311 | 10, 11, 12, 312, 313, 314 |
-| Subprograms | — | 43, 44, 45 | 43, 44, 45 |
+| Subprograms | 342, 343, 344 | 43, 44, 45, 345, 346, 347 | 43, 44, 45, 348, 349, 350 |
 | File handling | — | 16, 17, 18 | 16, 17, 18 |
 | Random number generation | — | — | — |
 | Records | — | — | — |
@@ -276,3 +276,5 @@ Planning audit only. No changes to the live selector, bank, challenge grades, hi
 - 7 December 2026: Skill 08 Starter batch (324–332) complete; 9/36 dedicated challenges. 332 bank entries and 1262 supplied terminal-test rows. Matrix regenerated from selector logic. Next: Skill 08 Developer (333–341). Actual ERL, browser and OneNote paste pending.
 
 - 7 December 2026: Skill 08 Developer batch (333–341) complete; 18/36 dedicated challenges. 341 bank entries and 1301 supplied terminal-test rows. Matrix regenerated from selector logic. Next: Skill 08 Advanced (342–350). Actual ERL, browser and OneNote paste pending.
+
+- 7 December 2026: Skill 08 Advanced batch (342–350) complete; 27/36 dedicated challenges. 350 bank entries and 1346 supplied terminal-test rows. Matrix regenerated from selector logic. Next: Skill 08 Expert (351–359). Actual ERL, browser and OneNote paste pending.
