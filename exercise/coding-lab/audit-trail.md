@@ -556,3 +556,19 @@ Source parent at start: `5719f297d3b862abf7680f174798e92233039cb9`. Bank content
 | 330 | Starter | Iteration | Subprograms | Numbered labels · Art club | 4 | Yes |
 | 331 | Starter | Iteration | Subprograms | Convert three lengths · Design class | 4 | Yes |
 | 332 | Starter | Iteration | Subprograms | Total smoothie cost · Juice bar | 4 | Yes |
+
+## 7 December 2026 — Skill 08 Developer partial batch
+
+Source parent at start: `a84b5a835ed23fd53080d7410d2014287f43de4e`. Bank content commit: [b7cbc94](https://github.com/computingdept/reepham-computing/commit/b7cbc945db6a8d63d8669dd4b1f800711abee510). Developer sequence 333–335; selection 336–338; iteration 339–341. 39 expected outputs independently checked using JavaScript calculations, not an ERL interpreter. 18/36 dedicated skill challenges present. Covers procedure reuse with three arguments, chaining returned values, local calculations, conditional return, combining Boolean function calls, iteration inside a procedure or function, and returning updated state to the caller. Flowcharts use existing process shapes for subprogram calls and show overall execution; separate subprogram diagrams not added. No UI changes. Source JS parse, unique IDs, prior bank preservation, construct mapping, requirement/hint/check alignment, trace line bounds, generated SVG and rich/plain export structure checked. Teacher review, actual ERL execution, browser visual review, PNG rendering and OneNote paste outstanding. Next: Skill 08 Advanced (342–350).
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---:|---|
+| 333 | Developer | Sequence | Subprograms | Print a receipt · Craft stall | 4 | Yes |
+| 334 | Developer | Sequence | Subprograms | Paint estimator · Model workshop | 4 | Yes |
+| 335 | Developer | Sequence | Subprograms | Clock label · Activity timer | 5 | Yes |
+| 336 | Developer | Selection | Subprograms | Ticket type · Sports hall | 4 | Yes |
+| 337 | Developer | Selection | Subprograms | Delivery window · Parcel depot | 5 | Yes |
+| 338 | Developer | Selection | Subprograms | Personal best · Running club | 4 | Yes |
+| 339 | Developer | Iteration | Subprograms | Draw a border · Noticeboard | 4 | Yes |
+| 340 | Developer | Iteration | Subprograms | Sum a countdown · Puzzle club | 5 | Yes |
+| 341 | Developer | Iteration | Subprograms | Grow a savings pot · Enterprise club | 4 | Yes |
