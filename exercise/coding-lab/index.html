@@ -602,7 +602,76 @@ function metadataFlowchart(f){
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Algorithm flowchart" font-family="Arial,sans-serif"><defs><marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="'+stroke+'"/></marker></defs>'+pieces.join("")+'</svg>';
 }
 
+function erlFlowchartMetadata(code){
+ // Only convert supported statements. Unsupported constructs retain authored metadata.
+ const lines=String(code||"").split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&!l.startsWith("//"));
+ let i=0,count=0;
+ const fail=()=>{throw Error("Unsupported ERL flowchart")};
+ const node=(kind,text)=>{if(++count>18)fail();return [kind,text]};
+ const peek=()=>lines[i]||"";
+ function branch(condition,depth){
+  if(++count>18||depth>2)fail();
+  const yes=read(depth,/^(?:elseif\b|else$|endif$)/i);
+  let no=[];
+  const next=peek();
+  if(/^elseif\b/i.test(next)){
+   const m=next.match(/^elseif\s+(.+)\s+then$/i);if(!m)fail();i++;no=[branch(m[1],depth+1)];
+  }else if(/^else$/i.test(next)){i++;no=read(depth,/^endif$/i)}
+  return {kind:"selection",decision:condition,yes,no};
+ }
+ function read(depth,stop){
+  if(depth>2)fail();
+  const out=[];
+  while(i<lines.length&&!stop.test(peek())){
+   const l=lines[i++];let m;
+   if((m=l.match(/^if\s+(.+)\s+then$/i))){
+    out.push(branch(m[1],depth+1));if(!/^endif$/i.test(peek()))fail();i++;
+   }else if((m=l.match(/^while\s+(.+)$/i))){
+    if(++count>18)fail();const body=read(depth+1,/^endwhile$/i);
+    if(!/^endwhile$/i.test(peek())||!body.length)fail();i++;
+    out.push({kind:"while",decision:m[1],body});
+   }else if(/^do$/i.test(l)){
+    if(++count>18)fail();const body=read(depth+1,/^until\b/i);
+    m=peek().match(/^until\s+(.+)$/i);if(!m||!body.length)fail();i++;
+    out.push({kind:"until",decision:m[1],body});
+   }else if((m=l.match(/^for\s+([A-Za-z_]\w*)\s*=\s*(-?\d+|[A-Za-z_]\w*)\s+to\s+(-?\d+|[A-Za-z_]\w*)$/i))){
+    // For loops with more complex bounds or steps need a reviewed diagram.
+    const [,v,start,end]=m;if(++count>18||v===end)fail();
+    const body=read(depth+1,/^next\b/i);
+    const n=peek().match(/^next\s+([A-Za-z_]\w*)$/i);if(!n||n[1]!==v||!body.length)fail();i++;
+    // Do not expand loops that modify their own counter or upper bound.
+    if(lines.some(x=>new RegExp("^\\s*"+v+"\\s*=").test(x)&&x!==l))fail();
+    if(!/^-?\d+$/.test(end)&&lines.slice(i-body.length-1,i-1).some(x=>new RegExp("^\\s*"+end+"\\s*=").test(x)))fail();
+    out.push(node("process",v+" = "+start),{kind:"while",decision:v+" <= "+end,body:[...body,node("process",v+" = "+v+" + 1")]});
+   }else if(/^print\s*\(/i.test(l)){
+    out.push(node("io",l));
+   }else if(/^(?:const\s+)?[A-Za-z_]\w*(?:\[[^\]]+\])?\s*=(?!=)\s*.+$/i.test(l)){
+    if(/\b(?:open|readLine|writeLine|endOfFile|random)\s*\(/i.test(l))fail();
+    out.push(node(/\binput\s*\(/i.test(l)?"io":"process",l));
+   }else if(/^array\s+[A-Za-z_]\w*\[[^\]]+\]$/i.test(l)){
+    out.push(node("process",l));
+   }else fail();
+  }
+  return out;
+ }
+ try{
+  const nodes=read(0,/$a/);
+  return i===lines.length&&nodes.length?{nodes}:null;
+ }catch(e){return null}
+}
+
+function generatedERLFlowchart(c){
+ const metadata=erlFlowchartMetadata(c.code);
+ if(!metadata)return "";
+ try{
+  const svg=metadataFlowchart(metadata),dims=svg.match(/viewBox="0 0 (\d+) (\d+)"/);
+  return dims&&Number(dims[1])<=1200&&Number(dims[2])<=1600?svg:"";
+ }catch(e){return ""}
+}
+
 function solutionFlowchart(c){
+ const generated=generatedERLFlowchart(c);
+ if(generated)return generated;
  if(c.flow)return metadataFlowchart(c.flow);
  if(!["30","32","34"].includes(c.id))return "";
  const isSequence=c.id==="30";
