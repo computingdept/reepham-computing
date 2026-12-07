@@ -1072,3 +1072,11 @@ Documentation-only checkpoint; no changes to index.html, challenge data or produ
 - Conservative first pass supports functions with a single final return; conditional/early returns, unsupported constructs and oversized combined diagrams retain existing fallback or missing status rather than misleading control flow.
 - All 515 evaluated: 449 generated (+51), 28 authored fallbacks, 38 missing (-11); zero coverage regressions. Source-level checks: full script syntax, unchanged challenge bank, representative procedure/function/loop/multiple-subprogram samples and early-return rejection passed.
 - Approved UX, challenge content, trace metadata, editor and export template unchanged. Browser appearance, live deployment and actual OneNote paste not yet verified for these diagrams. Review challenges 324, 325 and 334 before extending conditional returns and remaining complex structures.
+
+
+## 2026-12-07 — Scope correction and terminal conditional returns
+
+- User confirmed visualisations should only be present when they teach a programming concept; no mandatory visualisation for every challenge. No new graphics or UX features. Prior generic example cards were scope drift.
+- Commit `17f1fdf222ee22e5445a825e84cdf24562d278a9`: central visibility filter retains 22 existing structural teaching aids (01–06, 10–21, 37–39 and approved interactive 51); hides 493 other panels, including 324. No metadata or challenge entries removed; no change to flowcharts, trace tables, editor or export template. Syntax and retained-ID checks passed.
+- Commit `f8eb286126ff0807df3acc438c294fb2ab23c466`: terminal if/elseif/else chains in functions with one return per branch are rendered as distinct terminal nodes, not merged into a subsequent statement. Six new automatic diagrams (336, 345, 354, 417, 418, 426); 455 automatic, 22 fallback, 38 missing. All 515 evaluated, no coverage regressions; syntax and return label checks passed. Complex/early returns and oversized diagrams remain outstanding.
+- Next: address missing diagrams and remaining authored fallbacks without unrelated additions; then trace metadata, interpreter tests and actual OneNote paste checks. Browser/deployment verification pending for this batch.
