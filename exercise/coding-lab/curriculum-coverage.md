@@ -12,73 +12,73 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 
 | Topic | Sequence | Selection | Iteration |
 |---|---|---|---|
-| Variables, constants, input and output | 28, 29, 30, 72, 73, 74 | 31, 32, 33, 75, 76, 77 | 34, 35, 36, 37, 38, 39, 78, 79, 80 |
-| Data types and casting | 28, 29, 30, 108, 109, 110 | 31, 32, 33, 111, 112, 113 | 34, 35, 36, 114, 115, 116 |
-| Arithmetic operators | 28, 29, 30, 144, 145, 146 | 56, 147, 148, 149 | 34, 35, 36, 150, 151, 152 |
-| Comparison and Boolean operators | 55, 180, 181, 182 | 31, 32, 33, 183, 184, 185 | 64, 186, 187, 188 |
-| String manipulation | 46, 54, 216, 217, 218 | 47, 219, 220, 221 | 48, 222, 223, 224 |
-| 1D arrays | 50, 252, 253, 254 | 57, 255, 256, 257 | 37, 38, 39, 258, 259, 260 |
-| 2D arrays | 51, 288, 289, 290 | 58, 291, 292, 293 | 65, 294, 295, 296 |
-| Subprograms | 40, 41, 42, 324, 325, 326 | 59, 327, 328, 329 | 66, 330, 331, 332 |
-| File handling | 52, 360, 361, 362 | 60, 363, 364, 365 | 67, 366, 367, 368 |
-| Random number generation | 53, 396, 397, 398 | 61, 399, 400, 401 | 68, 402, 403, 404 |
-| Records | 54, 432, 433, 434 | 62, 435, 436, 437, 440 | 69, 438, 439, 440 |
-| Input validation | — | 63 | 70 |
-| Authentication | — | 49 | 71 |
+| Variables, constants, input and output | 28, 29, 30, 72, 73, 74 | 31, 32, 33, 75, 76, 77 | 34, 35, 36, 37, 38, 39, 78, 79, 80
+| Data types and casting | 28, 29, 30, 108, 109, 110 | 31, 32, 33, 111, 112, 113 | 34, 35, 36, 114, 115, 116
+| Arithmetic operators | 28, 29, 30, 144, 145, 146 | 56, 147, 148, 149 | 34, 35, 36, 150, 151, 152
+| Comparison and Boolean operators | 55, 180, 181, 182 | 31, 32, 33, 183, 184, 185 | 64, 186, 187, 188
+| String manipulation | 46, 54, 216, 217, 218 | 47, 219, 220, 221 | 48, 222, 223, 224
+| 1D arrays | 50, 252, 253, 254 | 57, 255, 256, 257 | 37, 38, 39, 258, 259, 260
+| 2D arrays | 51, 288, 289, 290 | 58, 291, 292, 293 | 65, 294, 295, 296
+| Subprograms | 40, 41, 42, 324, 325, 326 | 59, 327, 328, 329 | 66, 330, 331, 332
+| File handling | 52, 360, 361, 362 | 60, 363, 364, 365 | 67, 366, 367, 368
+| Random number generation | 53, 396, 397, 398 | 61, 399, 400, 401 | 68, 402, 403, 404
+| Records | 54, 432, 433, 434 | 62, 435, 436, 437, 440 | 69, 438, 439, 440
+| Input validation | — | 63 | 70
+| Authentication | — | 49 | 71
 
 ### Level 2 — Developer
 
 | Topic | Sequence | Selection | Iteration |
 |---|---|---|---|
-| Variables, constants, input and output | 81, 82, 83 | 84, 85, 86 | 87, 88, 89 |
-| Data types and casting | 117, 118, 119 | 120, 121, 122 | 123, 124, 125 |
-| Arithmetic operators | 153, 154, 155 | 156, 157, 158 | 159, 160, 161 |
-| Comparison and Boolean operators | 189, 190, 191 | 192, 193, 194 | 195, 196, 197 |
-| String manipulation | 225, 226, 227 | 01, 02, 03, 228, 229, 230 | 01, 02, 03, 231, 232, 233 |
-| 1D arrays | 261, 262, 263 | 04, 05, 06, 264, 265, 266 | 04, 05, 06, 267, 268, 269 |
-| 2D arrays | 297, 298, 299 | 300, 301, 302 | 303, 304, 305 |
-| Subprograms | 333, 334, 335 | 07, 08, 09, 336, 337, 338 | 07, 08, 09, 339, 340, 341 |
-| File handling | 369, 370, 371 | 372, 373, 374 | 375, 376, 377 |
-| Random number generation | 405, 406, 407 | 408, 409, 410, 411, 412 | 411, 412, 413 |
-| Records | 441, 442, 443 | 444, 445, 446, 447, 448, 449 | 447, 448, 449 |
-| Input validation | — | 01, 02, 03, 04, 05, 06, 07, 08, 09 | 01, 02, 03, 04, 05, 06, 07, 08, 09 |
-| Authentication | — | — | — |
+| Variables, constants, input and output | 81, 82, 83 | 84, 85, 86 | 87, 88, 89
+| Data types and casting | 117, 118, 119 | 120, 121, 122 | 123, 124, 125
+| Arithmetic operators | 153, 154, 155 | 156, 157, 158 | 159, 160, 161
+| Comparison and Boolean operators | 189, 190, 191 | 192, 193, 194 | 195, 196, 197
+| String manipulation | 225, 226, 227 | 01, 02, 03, 228, 229, 230 | 01, 02, 03, 231, 232, 233
+| 1D arrays | 261, 262, 263 | 04, 05, 06, 264, 265, 266 | 04, 05, 06, 267, 268, 269
+| 2D arrays | 297, 298, 299 | 300, 301, 302 | 303, 304, 305
+| Subprograms | 333, 334, 335 | 07, 08, 09, 336, 337, 338 | 07, 08, 09, 339, 340, 341
+| File handling | 369, 370, 371 | 372, 373, 374 | 375, 376, 377
+| Random number generation | 405, 406, 407 | 408, 409, 410, 411, 412 | 411, 412, 413
+| Records | 441, 442, 443 | 444, 445, 446, 447, 448, 449 | 447, 448, 449
+| Input validation | — | 01, 02, 03, 04, 05, 06, 07, 08, 09 | 01, 02, 03, 04, 05, 06, 07, 08, 09
+| Authentication | — | — | —
 
 ### Level 3 — Advanced
 
 | Topic | Sequence | Selection | Iteration |
 |---|---|---|---|
-| Variables, constants, input and output | 90, 91, 92 | 93, 94, 95 | 96, 97, 98 |
-| Data types and casting | 126, 127, 128 | 129, 130, 131 | 132, 133, 134 |
-| Arithmetic operators | 162, 163, 164 | 165, 166, 167 | 168, 169, 170 |
-| Comparison and Boolean operators | 198, 199, 200 | 201, 202, 203 | 204, 205, 206 |
-| String manipulation | 234, 235, 236 | 16, 17, 18, 237, 238, 239 | 16, 17, 18, 240, 241, 242 |
-| 1D arrays | 270, 271, 272 | 13, 14, 15, 273, 274, 275 | 13, 14, 15, 276, 277, 278 |
-| 2D arrays | 306, 307, 308 | 10, 11, 12, 309, 310, 311 | 10, 11, 12, 312, 313, 314 |
-| Subprograms | 342, 343, 344 | 43, 44, 45, 345, 346, 347 | 43, 44, 45, 348, 349, 350 |
-| File handling | 378, 379, 380 | 16, 17, 18, 381, 382, 383, 384, 385, 386 | 16, 17, 18, 384, 385, 386 |
-| Random number generation | 414, 415, 416 | 417, 418, 419, 421 | 420, 421, 422 |
-| Records | — | — | — |
-| Input validation | — | 10, 11, 12, 16, 17, 18 | 10, 11, 12, 16, 17, 18 |
-| Authentication | — | — | — |
+| Variables, constants, input and output | 90, 91, 92 | 93, 94, 95 | 96, 97, 98
+| Data types and casting | 126, 127, 128 | 129, 130, 131 | 132, 133, 134
+| Arithmetic operators | 162, 163, 164 | 165, 166, 167 | 168, 169, 170
+| Comparison and Boolean operators | 198, 199, 200 | 201, 202, 203 | 204, 205, 206
+| String manipulation | 234, 235, 236 | 16, 17, 18, 237, 238, 239 | 16, 17, 18, 240, 241, 242
+| 1D arrays | 270, 271, 272 | 13, 14, 15, 273, 274, 275 | 13, 14, 15, 276, 277, 278
+| 2D arrays | 306, 307, 308 | 10, 11, 12, 309, 310, 311 | 10, 11, 12, 312, 313, 314
+| Subprograms | 342, 343, 344 | 43, 44, 45, 345, 346, 347 | 43, 44, 45, 348, 349, 350
+| File handling | 378, 379, 380 | 16, 17, 18, 381, 382, 383, 384, 385, 386 | 16, 17, 18, 384, 385, 386
+| Random number generation | 414, 415, 416 | 417, 418, 419, 421 | 420, 421, 422
+| Records | 450, 451, 452 | 453, 454, 455, 456, 457, 458 | 456, 457, 458
+| Input validation | — | 10, 11, 12, 16, 17, 18 | 10, 11, 12, 16, 17, 18
+| Authentication | — | — | —
 
 ### Level 4 — Expert
 
 | Topic | Sequence | Selection | Iteration |
 |---|---|---|---|
-| Variables, constants, input and output | 99, 100, 101 | 102, 103, 104 | 105, 106, 107 |
-| Data types and casting | 135, 136, 137 | 138, 139, 140 | 141, 142, 143 |
-| Arithmetic operators | 171, 172, 173 | 174, 175, 176 | 177, 178, 179 |
-| Comparison and Boolean operators | 207, 208, 209 | 210, 211, 212 | 213, 214, 215 |
-| String manipulation | 243, 244, 245 | 25, 26, 27, 246, 247, 248 | 25, 26, 27, 249, 250, 251 |
-| 1D arrays | 279, 280, 281 | 22, 23, 24, 282, 283, 284 | 22, 23, 24, 285, 286, 287 |
-| 2D arrays | 315, 316, 317 | 19, 20, 21, 318, 319, 320 | 19, 20, 21, 321, 322, 323 |
-| Subprograms | 351, 352, 353 | 19, 20, 21, 22, 23, 24, 25, 26, 27, 354, 355, 356 | 19, 20, 21, 22, 23, 24, 25, 26, 27, 357, 358, 359 |
-| File handling | 387, 388, 389 | 390, 391, 392, 393, 394, 395 | 393, 394, 395 |
-| Random number generation | 423, 424, 425 | 25, 26, 27, 426, 427, 428, 429, 430, 431 | 25, 26, 27, 429, 430, 431 |
-| Records | — | — | — |
-| Input validation | — | 19, 20, 21, 22, 23, 24, 25, 26, 27 | 19, 20, 21, 22, 23, 24, 25, 26, 27 |
-| Authentication | — | — | — |
+| Variables, constants, input and output | 99, 100, 101 | 102, 103, 104 | 105, 106, 107
+| Data types and casting | 135, 136, 137 | 138, 139, 140 | 141, 142, 143
+| Arithmetic operators | 171, 172, 173 | 174, 175, 176 | 177, 178, 179
+| Comparison and Boolean operators | 207, 208, 209 | 210, 211, 212 | 213, 214, 215
+| String manipulation | 243, 244, 245 | 25, 26, 27, 246, 247, 248 | 25, 26, 27, 249, 250, 251
+| 1D arrays | 279, 280, 281 | 22, 23, 24, 282, 283, 284 | 22, 23, 24, 285, 286, 287
+| 2D arrays | 315, 316, 317 | 19, 20, 21, 318, 319, 320 | 19, 20, 21, 321, 322, 323
+| Subprograms | 351, 352, 353 | 19, 20, 21, 22, 23, 24, 25, 26, 27, 354, 355, 356 | 19, 20, 21, 22, 23, 24, 25, 26, 27, 357, 358, 359
+| File handling | 387, 388, 389 | 390, 391, 392, 393, 394, 395 | 393, 394, 395
+| Random number generation | 423, 424, 425 | 25, 26, 27, 426, 427, 428, 429, 430, 431 | 25, 26, 27, 429, 430, 431
+| Records | 459, 460, 461 | 462, 463, 464, 465, 466, 467 | 465, 466, 467
+| Input validation | — | 19, 20, 21, 22, 23, 24, 25, 26, 27 | 19, 20, 21, 22, 23, 24, 25, 26, 27
+| Authentication | — | — | —
 
 ## Build log
 
@@ -300,3 +300,5 @@ Planning audit only. No changes to the live selector, bank, challenge grades, hi
 - 7 December 2026: Skill 11 Records Starter batch (432–440) complete; 9/36 dedicated challenges. 440 bank entries and 1792 supplied terminal-test rows. 35 expected outputs independently checked. Fixed-format text represents records consistently with the existing approach; no unsupported record declaration syntax introduced. Challenge 440 includes iteration and selection. Next: Skill 11 Records Developer (441–449). Actual ERL execution, browser and OneNote paste pending.
 
 - 7 December 2026: Skill 11 Records Developer batch (441–449) complete; 18/36 dedicated challenges. 449 bank entries and 1833 supplied terminal-test rows. 41 expected outputs independently checked. Records continue to use fixed-format text and named fields; iteration tasks 447–449 also include selection. Next: Skill 11 Records Advanced (450–458). Actual ERL execution, browser and OneNote paste pending.
+
+- 7 December 2026: Skill 11 Records complete (432–467); Advanced and Expert 450–467 added in commit b0798af. 60 new expected results matched local model; structural checks passed. 467 bank entries and 1893 supplied terminal-test rows. Next: Skill 12 Input validation (selection and iteration only). Actual ERL execution, browser and OneNote paste pending.
