@@ -46,7 +46,11 @@ h2{font-size:clamp(1.26rem,2vw,1.65rem);line-height:1.18;margin:7px 0 8px;letter
 (()=>{'use strict';
 const params=new URLSearchParams(location.search),classroom=params.get('classroom')==='1',classroomBoard=classroom&&params.get('model')==='1';
 if(classroom)document.body.classList.add('classroom');
-let mode='graph';
+const mode=params.get('mode')==='heuristic'?'heuristic':'graph';
+if(mode==='heuristic'){
+  document.querySelector('h1').textContent='A*: heuristic evaluation';
+  document.querySelector('.intro').textContent='Find the true remaining cost, test the estimate and compare routes.';
+}
 let level=['easy','medium','hard'].includes(params.get('level'))?params.get('level'):'easy';
 const levelNames={easy:'Guided',medium:'Independent',hard:'Challenge'};
 const workspace=document.getElementById('workspace');
@@ -88,8 +92,8 @@ function astar(graph){const g=Object.fromEntries(graph.v.map(v=>[v[0],Infinity])
   return {cost:Infinity,route:[]};}
 function prepareGraph(template){const g=structuredClone(template);if(!g.h){const toGoal=shortest(g,g.goal).d;g.h=Object.fromEntries(g.v.map(v=>[v[0],Math.floor(toGoal[v[0]]*0.6)]))}return g}
 function makeState(){const i=indexes[mode][level]++;
-  const item=classroomBoard?graphBank[level][i%graphBank[level].length]:window.RHSCAStarInline.question(level,i,dancerGold);
-  const g=prepareGraph(item);
+  const item=mode==='heuristic'?heurBank[level][i%heurBank[level].length]:classroomBoard?graphBank[level][i%graphBank[level].length]:window.RHSCAStarInline.question(level,i,dancerGold);
+  const g=prepareGraph(mode==='heuristic'?graphBank[item.graph][item.index]:item);
   if(mode==='heuristic')g.h[item.probe]=item.estimate;
   state={g,index:i+1,probe:item?.probe||null,phase:mode==='graph'?'pick':'cost',gScore:Object.fromEntries(g.v.map(v=>[v[0],v[0]===g.start?0:Infinity])),previous:{},open:new Set([g.start]),closed:new Set(),focus:null,finished:false,history:[]};first=true;feedback='';feedbackType='';render()}
 function graphSvg(){const g=state.g,positions=Object.fromEntries(g.v.map(([n,x,y])=>[n,{x,y}]));const lines=g.e.map(([a,b,w])=>{const p=positions[a],q=positions[b],x=(p.x+q.x)/2,y=(p.y+q.y)/2;return `<path d="M${p.x} ${p.y}L${q.x} ${q.y}" stroke="#92ad9d" stroke-width="3" fill="none"/><rect x="${x-13}" y="${y-12}" width="26" height="23" rx="6" fill="#fff" stroke="#c7d9ce"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="14" font-weight="850" fill="#1d5240">${w}</text>`}).join('');
@@ -134,7 +138,7 @@ function renderGraph(){if(!classroomBoard&&window.RHSCAStarInline){window.RHSCAS
 function renderHeuristic(){const a=heuristicAnswer();if(classroomBoard){const text=state.finished?'Compare the route returned with the true shortest route.':state.phase==='cost'?`What is the real cheapest cost from ${state.probe} to ${state.g.goal}?`:state.phase==='admissible'?`Is h(${state.probe})=${state.g.h[state.probe]} admissible?`:'What route and cost does early-stop A* return?';const model=state.phase==='cost'?`True remaining cost: ${a.trueRemaining}.`:state.phase==='admissible'?`h=${state.g.h[state.probe]} is ${a.safe?'admissible':'not admissible'}.`:`A*: ${a.early.route.join(' → ')} = ${a.early.cost}. Optimal: ${a.optimalRoute.join(' → ')} = ${a.optimalCost}.`;workspace.innerHTML=`<div class="panel panel-pad">${graphSvg()}<p class="prompt">${text}</p><button id="reveal" class="primary">${state.finished?'Start again':'Reveal next step →'}</button><p class="feedback good" role="status">${esc(feedback)}</p></div>`;workspace.querySelector('#reveal').addEventListener('click',()=>{if(state.finished){reset();return}feedback=model;if(state.phase==='cost')state.phase='admissible';else if(state.phase==='admissible')state.phase='outcome';else state.finished=true;renderHeuristic()});return}
   workspace.innerHTML=`<div class="layout"><div class="panel panel-pad"><div class="head-row"><span class="kicker">${classroom?'Classroom example':levelNames[level]+' · heuristic '+state.index}</span><span class="mark">Check node ${state.probe}</span></div><h2>Can you trust this estimate?</h2><p class="explain">The graph shows edge costs and estimated costs h. The highlighted node is your focus.</p>${graphSvg()}${heuristicPrompt()}<p class="feedback ${feedbackType}" role="status">${esc(feedback)}</p></div>${heuristicAside()}</div>`;workspace.querySelector('#check-heuristic')?.addEventListener('click',()=>checkHeuristic());workspace.querySelectorAll('[data-safety]').forEach(b=>b.addEventListener('click',()=>checkHeuristic(b.dataset.safety)));workspace.querySelector('#next')?.addEventListener('click',makeState);workspace.querySelector('#reset')?.addEventListener('click',reset)}
 function reset(){indexes[mode][level]=Math.max(0,indexes[mode][level]-1);makeState()}
-function render(){document.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===level)));updateScore();if(!state)makeState();else renderGraph()}
+function render(){document.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===level)));updateScore();if(!state)makeState();else if(mode==='heuristic')renderHeuristic();else renderGraph()}
 document.querySelectorAll('[data-level]').forEach(b=>b.addEventListener('click',()=>{level=b.dataset.level;state=null;render()}));
 render();
 })();
