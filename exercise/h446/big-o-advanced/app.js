@@ -13,11 +13,11 @@ function make(focus,level,n){
  if(focus==="code"){
  const pool=l===0?cases.slice(0,3):l===1?cases.slice(1,6):cases, c=pool[n%pool.length];prompt="Analyse time and auxiliary-space complexity.";code=`n is input length (or initial recursion depth). Assume constant-time scalar operations, sufficiently large integer types, and no compiler optimisation of the shown operations. Ignore input storage.\n\n${c[0]}`;
  add("Tight worst-case time complexity",c[1],choices);add("Tight auxiliary-space complexity",c[2],choices);ex("Count work",c[1],c[3]);ex("Count additional storage",c[2],"Include additional arrays and maximum live recursion depth, but not the original input.");
- }else if(focus==="growth"){
- const growth=[["Constant",x=>1,"O(1)"],["Logarithmic",x=>Math.log2(x),"O(log n)"],["Linear",x=>x,"O(n)"],["Linearithmic",x=>x*Math.log2(x),"O(n log n)"],["Quadratic",x=>x*x,"O(n²)"]],g=growth[n%(l===0?3:5)];
- prompt="Calculate operation counts from an explicit growth model.";code=`Model: ${["1","log₂(n)","n","n × log₂(n)","n²"][growth.indexOf(g)]} operations.\nInput size n = ${size}. This is an idealised operation count, not a runtime measurement.`;
- add("Operations at n",g[1](size));add("Operations at 2n",g[1](2*size));ex("Original size",String(g[1](size)),"Substitute the given input size into the model.");ex("Double input",String(g[1](2*size)),"Substitute twice the input size.");
- if(l>=1)add("Growth class",g[2],choices);if(l===2){add("Operations at 4n",g[1](4*size));ex("Quadruple input",String(g[1](4*size)),"Evaluate the model again; not all growth classes scale linearly.");}
+ }else if(focus==="growth"||focus==="quadratic-exponential"){
+ const growth=[["Constant",x=>1,"O(1)"],["Logarithmic",x=>Math.log2(x),"O(log n)"],["Linear",x=>x,"O(n)"],["Linearithmic",x=>x*Math.log2(x),"O(n log n)"],["Quadratic",x=>x*x,"O(n²)"],["Exponential",x=>2**x,"O(2^n)"]],g=focus==="quadratic-exponential"?growth[4+n%2]:growth[n%(l===0?3:6)],input=g[2]==="O(2^n)"?3+n%5:size;
+ prompt="Calculate operation counts from an explicit growth model.";code=`Model: ${["1","log₂(n)","n","n × log₂(n)","n²","2^n"][growth.indexOf(g)]} operations.\nInput size n = ${input}. This is an idealised operation count, not a runtime measurement.`;
+ add("Operations at n",g[1](input));add("Operations at 2n",g[1](2*input));ex("Original size",String(g[1](input)),"Substitute the given input size into the model.");ex("Double input",String(g[1](2*input)),"Substitute twice the input size.");
+ if(l>=1)add("Growth class",g[2],choices);if(l===2){add("Operations at 4n",g[1](4*input));ex("Quadruple input",String(g[1](4*input)),"Evaluate the model again; not all growth classes scale linearly.");}
  }else if(focus==="space"){
  const c=[["Iterative linear search using a scalar index","O(n)","O(1)"],["Iterative binary search on sorted indexed data","O(log n)","O(1)"],["Recursive binary search passing index bounds, no copied arrays","O(log n)","O(log n)"],["Copy n elements into a new array","O(n)","O(n)"],["Conventional recursive merge sort using a reusable n-element buffer","O(n log n)","O(n)"]][n%5];prompt="Compare running time and auxiliary memory.";code=c[0]+".\nUse worst-case tight growth, including live call-stack frames but excluding original input storage. Assume ordinary constant-size stack frames.";
  add("Time complexity",c[1],choices);add("Auxiliary-space complexity",c[2],choices);ex("Time",c[1],"Count the dominant amount of work.");ex("Space",c[2],"Count maximum additional memory at any instant.");
@@ -33,7 +33,7 @@ function make(focus,level,n){
 }
 function mount(){
  const $=id=>document.getElementById(id),el=(tag,cls,t)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(t!==undefined)e.textContent=t;return e;};
- const topics={"code":"Analyse code","growth":"Calculate growth","space":"Time & auxiliary space","choice":"Select algorithms"};
+ const topics={"code":"Analyse code","growth":"Calculate growth","quadratic-exponential":"Quadratic & exponential growth","space":"Time & auxiliary space","choice":"Select algorithms"};
  const params=new URLSearchParams(location.search);let focus=Object.hasOwn(topics,params.get("focus"))?params.get("focus"):"code",level=["easy","medium","hard"].includes(params.get("level"))?params.get("level"):"easy",n=0,question,step=0,example;
  const select=$("focus");Object.entries(topics).forEach(([v,t])=>{let o=el("option","",t);o.value=v;select.append(o);});select.value=focus;
  const levels=[...document.querySelectorAll("[data-level]")],normal=v=>String(v).trim().replace(/\s+/g," ").replace(/\s*([,=;])\s*/g,"$1");
