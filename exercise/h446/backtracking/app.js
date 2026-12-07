@@ -19,6 +19,32 @@ function make(focus,level,n){
  prompt="Complete the recursive subset-sum algorithm.";code=`Values: [${a.join(", ")}]; target = ${target}\n\nbool Search(int i, int total) {\n    if (total == target) return ____;\n    if (total > target || i == a.Length) return ${l>=1?"____":"false"};\n    return Search(i+1, total+a[i]) ${l===2?"____":"||"} Search(i+1, total);\n}`;
  add("Success return value","true",["true","false"]);if(l>=1)add("Failure return value","false",["true","false"]);if(l===2)add("Operator joining branches","||",["||","&&","+"]);add("Result of Search(0, 0)",found?"true":"false",["true","false"]);steps.unshift(["Base cases and branching","return true on success; false on prune/end; combine with ||","Either valid branch is sufficient; advance index in each recursive call."]);
  }
+ }else if(focus==="maze"){
+ const templates=[["SAB#","C###","DEFX"],["SAB##","C####","DEF##","##G##","##HIX"],["SAB###","C#####","DEFJ##","##G###","##HIKX"]];
+ let grid=templates[l].map(row=>row.split("")),dirs=[[0,1,"right"],[1,0,"down"],[0,-1,"left"],[-1,0,"up"]];
+ if(l===2&&n%3===2)grid[4][4]="#"; // disconnected exit: full backtrack
+ // Rotate the layout and search order together, preserving a meaningful failed branch.
+ const turns=n%4;
+ for(let t=0;t<turns;t++){grid=Array.from({length:grid[0].length},(_,c)=>grid.map(row=>row[c]).reverse());dirs=dirs.map(([dr,dc])=>[dc,-dr,dc===1?"down":dc===-1?"up":dr===1?"left":"right"]);}
+ if(Math.floor(n/4)%2){grid=grid.map(row=>row.slice().reverse());dirs=dirs.map(([dr,dc])=>[dr,-dc,dr===1?"down":dr===-1?"up":dc===1?"left":"right"]);}
+ const start=grid.flatMap((row,r)=>row.map((cell,c)=>[cell,r,c])).find(x=>x[0]==="S").slice(1),stack=[],seen=new Set();let solution=null,firstDead=null,failed=0,maxDepth=0;
+ const key=(r,c)=>r+","+c,order=a=>a.join(", ")||"none";
+ function search(r,c){
+  const cell=grid[r][c];seen.add(key(r,c));stack.push(cell);maxDepth=Math.max(maxDepth,stack.length);
+  ex("Push "+cell,"Stack (bottom to top): "+order(stack),"Enter the next unvisited open cell.");
+  if(cell==="X"){solution=stack.slice();ex("Exit reached","Return true","Save this route; successful calls return true.");stack.pop();return true;}
+  const moves=dirs.map(([dr,dc])=>[r+dr,c+dc]).filter(([rr,cc])=>grid[rr]?.[cc]&&grid[rr][cc]!=="#"&&!seen.has(key(rr,cc)));
+  if(!moves.length&&!firstDead)firstDead={cell,caller:stack[stack.length-2]||"none"};
+  for(const [rr,cc] of moves){if(!seen.has(key(rr,cc))&&search(rr,cc)){stack.pop();ex("Return from "+cell,"true; stack: "+order(stack),"The successful recursive call has returned; propagate true.");return true;}}
+  failed++;stack.pop();ex("Backtrack from "+cell,"false; stack: "+order(stack),"No unvisited continuation leads to the exit. Pop this call and try the next alternative.");return false;
+ }
+ const found=search(...start);
+ prompt="Trace recursive maze backtracking. Use cell labels in your answers.";
+ code="S = start; X = exit; # = wall. Move only between neighbouring open cells.\nTry directions in this order: "+dirs.map(d=>d[2]).join(", ")+".\nMark each visited cell; do not revisit it. Push a cell when entering; pop it on return. Stop at the first exit. Write paths from S to X, comma-separated.";
+ headers=["Row",...grid[0].map((_,c)=>String(c))];rows=grid.map((row,r)=>[String(r),...row]);
+ add("First dead-end cell",firstDead.cell);add("Caller on top after that cell returns false",firstDead.caller);add("Successful route (comma-separated, or none)",solution?order(solution):"none");
+ if(l>=1)add("Return value of the initial call",found?"true":"false",["true","false"]);
+ if(l===2){add("Number of calls that return false",failed);add("Maximum call-stack depth (including S)",maxDepth);}
  }else if(focus==="queens"){
  prompt="Check safe placements in a 4-queens backtracking search.";const existing=l===0?[[0,n%4]]:l===1?[[0,1],[1,3]]:[[0,2],[1,0]];const row=existing.length,legal=[0,1,2,3].filter(c=>existing.every(([r,col])=>c!==col&&Math.abs(c-col)!==Math.abs(row-r)));
  code=`Board: 4 × 4. Rows and columns numbered 0–3.\nPlace at most one queen per row. Existing queens: ${existing.map(x=>`(${x.join(", ")})`).join("; ")}.\nFind legal columns in row ${row}.`;
@@ -26,11 +52,11 @@ function make(focus,level,n){
  add("Legal columns (ascending, comma-separated, or none)",legal.join(", ")||"none");if(l>=1)add("If all candidates fail, next action","Undo previous choice",["Undo previous choice","Ignore diagonal conflicts","Stop and claim success"]);if(l===2)add("Worst-case search guaranteed polynomial?","No",["Yes","No"]);
  [0,1,2,3].forEach(c=>ex(`Check (${row}, ${c})`,legal.includes(c)?"Safe":"Conflict","Reject same-column or diagonal attacks."));if(l>=1)ex("Backtrack","Undo the last placement if no continuation succeeds.","Try the next available alternative.");
  }else throw Error("Focus");
- return {prompt,code,headers,rows,labels,answers,options,steps,hint:"Try a choice, check success or failure, recurse if viable, and undo failed choices. Prune overshoots only for non-negative input values.",model:steps.map(s=>s.join("\n")).join("\n\n")};
+ return {prompt,code,headers,rows,labels,answers,options,steps,hint:focus==="maze"?"Follow the given direction order. Push each new cell; on failure pop it and try the next unvisited neighbour.":"Try a choice, check success or failure, recurse if viable, and undo failed choices. Prune overshoots only for non-negative input values.",model:steps.map(s=>s.join("\n")).join("\n\n")};
 }
 function mount(){
  const $=id=>document.getElementById(id),el=(tag,cls,t)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(t!==undefined)e.textContent=t;return e;};
- const topics={"subset":"Subset-sum search","repair":"Complete recursive code","queens":"4-queens placements"};
+ const topics={"subset":"Subset-sum search","repair":"Complete recursive code","queens":"4-queens placements","maze":"Maze backtracking"};
  const params=new URLSearchParams(location.search);let focus=Object.hasOwn(topics,params.get("focus"))?params.get("focus"):"subset",level=["easy","medium","hard"].includes(params.get("level"))?params.get("level"):"easy",n=0,question,step=0,example;
  const select=$("focus");Object.entries(topics).forEach(([v,t])=>{let o=el("option","",t);o.value=v;select.append(o);});select.value=focus;
  const levels=[...document.querySelectorAll("[data-level]")],normal=v=>String(v).trim().replace(/\s+/g," ").replace(/\s*([,=;])\s*/g,"$1");
