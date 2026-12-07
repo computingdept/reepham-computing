@@ -524,3 +524,19 @@ Source parent at start: `42a36bf9ad40ea962df2ad209650eea937328567`. Bank content
 | 312 | Advanced | Iteration | 2D arrays | Transpose the display · Exhibition | 4 | Yes |
 | 313 | Advanced | Iteration | 2D arrays | Daily income · School fair | 4 | Yes |
 | 314 | Advanced | Iteration | 2D arrays | Match a photograph · Gallery | 5 | Yes |
+
+## 7 December 2026 — Skill 07 completion (Expert batch)
+
+Source parent at start: `3a359f05b4d97b068797fde8d1ec24fabe0ff210`. Bank content commit: [a8195cb](https://github.com/computingdept/reepham-computing/commit/a8195cb524eaada24ef6e7ef1afc5b7d885ad781). Expert sequence 315–317; selection 318–320; iteration 321–323. 38 expected outputs independently checked using JavaScript array calculations, not an ERL interpreter. All 36 dedicated challenges 288–323 present; three of each construct per level, 149 supplied test rows. Input domains and coordinate bounds documented. Nested loops remain explicit extensions in the new bank because the existing metadata flowchart renderer cannot depict them; legacy nested-loop tasks retained. No UI changes. Source JS parse, unique IDs, prior bank preservation, construct mapping, requirement/hint/check alignment, trace line bounds, generated SVG and rich/plain export structure checked. Teacher review, actual ERL execution, browser visual review, PNG rendering and OneNote paste outstanding. Next: Skill 08 — Subprograms (Starter 324–332).
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---:|---|
+| 315 | Expert | Sequence | 2D arrays | Rotate a badge · Design studio | 4 | Yes |
+| 316 | Expert | Sequence | 2D arrays | Journey planner · Shuttle service | 5 | Yes |
+| 317 | Expert | Sequence | 2D arrays | Pack four orders · Dispatch desk | 4 | Yes |
+| 318 | Expert | Selection | 2D arrays | Reserve a square · Exhibition floor | 4 | Yes |
+| 319 | Expert | Selection | 2D arrays | Winning line · Three-in-a-row | 5 | Yes |
+| 320 | Expert | Selection | 2D arrays | Safer corridor · Robot workshop | 4 | Yes |
+| 321 | Expert | Iteration | 2D arrays | Block summaries · Sensor wall | 4 | Yes |
+| 322 | Expert | Iteration | 2D arrays | Reorder the timetable · College office | 3 | Yes |
+| 323 | Expert | Iteration | 2D arrays | Check a loading plan · Depot | 5 | Yes |
