@@ -986,3 +986,29 @@ Source commit [a2be9b9](https://github.com/computingdept/reepham-computing/commi
 - Extended supported statements to array initializers and indexed assignments, random values, file creation/open/close/readLine/writeLine, and ascending for loops with stable integer expression bounds (including string length). Increased supported control nesting to three levels while retaining diagram size and node limits.
 - All 515 challenges evaluated: 398 generated (67 additional; 29 of the original missing diagrams now generated), 68 authored fallbacks, 49 still missing. No phase-one coverage regressions; synthetic checks for array initialization, file iteration, string-length bounds and nested counted loops passed. Counter mutation, bound mutation, random bounds and unsupported step syntax rejected in synthetic tests.
 - Existing challenge data, model solutions, tests, trace metadata and OneNote layout unchanged. Subprogram definitions and oversized diagrams still require separate treatment. Browser, live deployment and OneNote paste remain unverified for phase two; tests were source-level.
+
+
+## 2026-12-07 — Agreed reference checkpoint: 2D arrays and resumption plan
+
+This is the agreed reference point for the Coding Lab flowchart audit. The 2D-array experiment is a bounded trial, not a redesign.
+
+### Frozen baseline
+- Phase 2 implementation: `9dbd50846c9733a01d92f17c759369d09076ae7b`.
+- 515 challenges: 398 automatically generated flowcharts, 68 authored fallbacks, 49 missing. Challenge 29 remains the approved variable-assignment reference; phase 1 was user-confirmed. Challenge 50 phase 2 SVG verified at source level, but user's live screenshot still showed the old diagram while deployment was in progress.
+- Preserve challenge scenarios, difficulty, model solutions, terminal tests, two-column OneNote export and existing SVG renderer. Trace-table consistency and completeness remain separate work.
+
+### 2D-array reference
+- Interpreter: https://www.examreferencelanguage.co.uk/ ; syntax documentation: https://examreferencelanguage.co.uk/docs/syntax.php (2D arrays section, inspected 2026-12-07).
+- Use `array seats[2,2]`, zero-based row and column indices, and comma-separated access such as `seat = seats[row,col]`. Initialise cells before reading. Use explicit input assignment and integer casting. For inclusive loops use the last valid index.
+- Reference challenge 51, Seat lookup — Theatre: https://rhsccs.org/exercise/coding-lab/?workspace=1&id=51 . Grid rows are [A1,A2] and [B1,B2]. Existing solution generates a flowchart from ERL. Existing test cases cover (0,0), (0,1), (1,1); include (1,0) -> B1 as an additional trial check, without modifying the existing bank in this audit.
+- Proposed visual pilot: labelled row/column indices, highlighted selected cell and corresponding ERL assignment/output; preserve both indices in flowchart and trace table. No new production visual implemented yet.
+- Nested traversal reference: `for row = 0 to seats.length - 1`, then `for col = 0 to seats[row].length - 1`, then `print(seats[row,col])`, with matching next statements. Expected row-major output A1, A2, B1, B2 on separate lines. Interpreter documentation explicitly supports this pattern, but execution in the embedded interpreter remains to be checked. Current converter does not support indexed .length bounds; add only after a contained validation trial, with regression checks.
+- Check actual browser rendering, ERL execution, trace table alignment and OneNote paste before treating the pilot as approved.
+
+### Resume main work
+1. Verify phase 2 deployment and visually approve Challenge 50.
+2. Complete the contained 2D-array trial (51; nested traversal example), record outcome and avoid broad redesign.
+3. Return to phase 3: procedures and functions, keeping main program flow separate from subprogram definitions and calls/returns.
+4. Reduce remaining authored fallbacks and missing diagrams; audit trace metadata separately; keep coverage and verification status in this audit trail.
+
+Documentation-only checkpoint; no changes to index.html, challenge data or production renderer.
