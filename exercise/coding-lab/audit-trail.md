@@ -1030,3 +1030,11 @@ Documentation-only checkpoint; no changes to index.html, challenge data or produ
 - Default expanded: challenge scenario and write/test checklist. Default closed: additional export options, visualisation, solution flowchart, ERL reference, individual hints, each requirement's iterative testing check, terminal testing, reflection and extension. Copy to OneNote remains prominent. Manual copy preview remains outside the collapsed export options to preserve fallback access.
 - Native independent details panels move existing DOM controls rather than recreating them; collapsing should preserve in-page checkbox state and grid selection. Editor iframe, split sizing, challenge bank (all 515 entries byte-identical), flowchart converter and export generation unchanged. Reflection directs students to the existing OneNote evidence; extension exposes the existing challenge's extension text.
 - Source checks: JavaScript syntax passed, challenge bank unchanged, exporter and renderer entry points preserved. Browser/mobile rendering, interaction, actual OneNote paste and deployment not yet verified. User review Challenge 51 before continuing. The 2D pilot is not yet approved; resume procedures/functions after this UX checkpoint. Baseline 398 generated, 68 authored fallback, 49 missing.
+
+
+## 2026-12-07 — Single-button OneNote export (Coding Lab only)
+
+- Implementation commit: `a918c4e9593e6554d0aa0a1fc8ead218c8a9a627`. User approved removing the permanent paste instructions, formatted-page and plain-text buttons and the More export options panel.
+- Default: only Copy to OneNote; status displayed when needed. Alternative formatted/plain-text recovery controls become visible only if automatic rich copying fails, and are hidden again on successful copy or closing the preview.
+- JavaScript syntax check passed; all 515 challenge entries byte-identical. Existing two-column export document generator and all other workspace sections unchanged. Actual clipboard, live deployment and browser presentation not yet verified.
+- Resume the Challenge 51 UX/2D-array approval, then procedures/functions. Flowchart coverage checkpoint remains 398 generated, 68 authored, 49 missing.
