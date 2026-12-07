@@ -668,3 +668,19 @@ Source parent at start: `d07769562e34a7633fbb708b826c88699d6a8ec2`. Bank content
 | 393 | Expert | Iteration + selection | File handling | Compare parallel registers · Event office | 6 | Yes |
 | 394 | Expert | Iteration + selection | File handling | Compress repeated readings · Sensor archive | 6 | Yes |
 | 395 | Expert | Iteration + selection | File handling | Audit paired score records · Competition office | 6 | Yes |
+
+## 7 December 2026 — Skill 10 Starter partial batch
+
+Source parent at start: `ad9b87847ed342aeb4579121b1fed2c3f1f933f1`. Bank content commit: [86b8572](https://github.com/computingdept/reepham-computing/commit/86b85722a591beca051305d0fb254ae4c42999d5). Starter sequence 396–398; selection 399–401; iteration 402–404. 27 deterministic forced-value expected outputs independently matched JavaScript fixture calculations; 9 repeated normal-run range and relationship checks specified, not executed. Boundary tests temporarily substitute known random values and restore random generation afterwards; mixed loop fixtures may be supplied by a temporary indexed test array or debugger. No claims of uniformity or guaranteed distinct results. 9/36 dedicated random generation challenges present; 404 total bank entries and 1598 test rows. Covers inclusive non-zero and zero-based bounds, independent calls, arithmetic, two-way mapping, thresholds, comparisons, repeated draws, totals and text codes preserving leading zeros. JSON parse, unique IDs, construct mapping, trace line bounds, forced-value ranges and expected outputs checked. Existing flowchart and export metadata supplied; no UI changes. Actual OCR ERL execution, randomness checks, trace semantics, browser/PNG rendering and OneNote paste remain outstanding. Next: Skill 10 Developer (405–413).
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---|---|
+| 396 | Starter | Sequence | Random number generation | Pick a locker · School club | 4 | Yes |
+| 397 | Starter | Sequence | Random number generation | Choose a grid square · Treasure map | 4 | Yes |
+| 398 | Starter | Sequence | Random number generation | Create an addition question · Maths quiz | 4 | Yes |
+| 399 | Starter | Selection | Random number generation | Draw a team · PE lesson | 3 | Yes |
+| 400 | Starter | Selection | Random number generation | Unlock a reward · Arcade | 5 | Yes |
+| 401 | Starter | Selection | Random number generation | Compare the draws · Games club | 4 | Yes |
+| 402 | Starter | Iteration | Random number generation | Fill a scoreboard · Sports day | 4 | Yes |
+| 403 | Starter | Iteration | Random number generation | Count robot steps · Coding club | 4 | Yes |
+| 404 | Starter | Iteration | Random number generation | Generate a sample code · Puzzle club | 4 | Yes |
