@@ -683,6 +683,15 @@ function metadataFlowchart(f){
  }
  function block(n){
   if(Array.isArray(n))return shape(n[0],n[1]);
+  if(n.kind==="returnSelection"){
+   const d=shape("decision",n.decision),yes=sequence(n.yes),no=sequence(n.no);
+   const leftWidth=Math.max(yes.w,base),rightWidth=Math.max(no.w,base),w=leftWidth+rightWidth+44;
+   return {w,h:d.h+36+Math.max(yes.h,no.h),draw(cx,y){
+    d.draw(cx,y);const mid=y+d.h/2,top=y+d.h+36,left=cx-w/2+leftWidth/2,right=cx+w/2-rightWidth/2;
+    line([[cx-d.w/2,mid],[left,mid],[left,top]]);line([[cx+d.w/2,mid],[right,mid],[right,top]]);
+    label(left-26,mid-7,"Yes");label(right+5,mid-7,"No");yes.draw(left,top);no.draw(right,top);
+   }};
+  }
   if(n.kind==="selection"){
    const d=shape("decision",n.decision),yes=sequence(n.yes),no=sequence(n.no);
    const side=Math.max(yes.w,no.w,base),delta=side/2+22,w=2*(delta+side/2),branchH=Math.max(yes.h,no.h);
@@ -720,7 +729,7 @@ function metadataFlowchart(f){
   if(f.kind==="iteration"||f.kind==="postcondition")nodes.push({kind:f.kind==="iteration"?"while":"until",decision:f.decision,body:f.loop||[]});
   nodes.push(...(f.after||[]));
  }
- const layout=sequence([["start",f.startLabel||"Start"],...nodes,["start",f.endLabel||"End"]]);
+ const layout=sequence([["start",f.startLabel||"Start"],...nodes,...(f.terminalBranches?[]:[["start",f.endLabel||"End"]])]);
  const width=Math.ceil(layout.w+32),height=Math.ceil(layout.h+24);
  layout.draw(width/2,12);
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Algorithm flowchart" font-family="Arial,sans-serif"><defs><marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="'+stroke+'"/></marker></defs>'+pieces.join("")+'</svg>';
@@ -824,16 +833,35 @@ function subprogramERLFlowchart(code){
   const body=def.body.slice();
   // Initially support a single final return; early or conditional returns require
   // explicit terminal branches, not a misleading merge into the next statement.
-  let endLabel="Return to caller";
+  let endLabel="Return to caller",terminal=null;
   if(def.kind==="function"){
-   const last=body.pop();
-   if(!last||!/^return\s+.+$/i.test(last))return "";
-   endLabel=last;
+   if(/^return\s+.+$/i.test(body.at(-1)||"")){
+    endLabel=body.pop();
+   }else{
+    // Only a terminal if/elseif/else chain whose branches are single returns.
+    // Never route an executed return into a merge or a later statement.
+    const start=body.findIndex(l=>/^if\s+.+\s+then$/i.test(l));
+    if(start<0||body.at(-1)?.toLowerCase()!=="endif")return "";
+    const tail=body.slice(start);let cursor=0,branches=[];
+    while(cursor<tail.length){
+     const condition=tail[cursor++].match(/^(?:if|elseif)\s+(.+)\s+then$/i);
+     if(!condition||!/^return\s+.+$/i.test(tail[cursor]||""))return "";
+     branches.push({condition:condition[1],value:tail[cursor++]});
+     if(/^elseif\b/i.test(tail[cursor]||""))continue;
+     break;
+    }
+    if(tail[cursor++]?.toLowerCase()!=="else"||!/^return\s+.+$/i.test(tail[cursor]||""))return "";
+    let no=[["start",tail[cursor++]]];
+    if(tail[cursor++]?.toLowerCase()!=="endif"||cursor!==tail.length)return "";
+    for(const branch of branches.reverse())no=[{kind:"returnSelection",decision:branch.condition,yes:[["start",branch.value]],no}];
+    terminal=no[0];body.splice(start);
+   }
   }
   if(body.some(l=>/^return\b/i.test(l)))return "";
   const m=body.length?erlFlowchartMetadata(body.join("\n"),names):{nodes:[]};
   if(!m)return "";
-  panels.push({title:def.kind+" "+def.name+"("+def.params+")",meta:{...m,startLabel:"Start",endLabel}});
+  if(terminal)m.nodes.push(terminal);
+  panels.push({title:def.kind+" "+def.name+"("+def.params+")",meta:{...m,startLabel:"Start",endLabel,terminalBranches:!!terminal}});
  }
  const escape=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
  const items=panels.map((panel,i)=>{
