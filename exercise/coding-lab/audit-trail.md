@@ -348,3 +348,19 @@ Source commit [7c58f16](https://github.com/computingdept/reepham-computing/commi
 ## 7 December 2026 — Skill 04 completion
 
 Developer, Advanced and Expert completed in one content batch (189–215). No UI changes; previous entries preserved. 95 distinct test cases evaluated, with one additional equivalent-status case substituted for a duplicate; 96 supplied tests. Source parse, construct mapping and export structure passed. Teacher review, actual ERL execution, browser visual review and OneNote paste remain outstanding. Next skill: String manipulation.
+
+## 7 December 2026 — Skill 05 Starter partial batch
+
+Source parent at start: `d1c1e302366f7c430ec4c26a6877675d42aba2ed`. Bank content commit: [fb081e7](https://github.com/computingdept/reepham-computing/commit/fb081e72655e2fd2cf6ba039c1d0e4beebcdb15b). Starter sequence 216–218; selection 219–221; iteration 222–224. 34 terminal test outputs checked against independent JavaScript string calculations (not ERL interpreter execution). 9/36 new skill challenges complete; no exclusions for the curriculum skill. Count-spaces loop deferred to a future appropriate mixed-focus challenge; Starter iteration uses character doubling instead to avoid unsupported nested flowchart branching. OCR J277 v3.1 string syntax confirmed (.upper/.lower properties, substring starting index and count). Source JavaScript parse, unique IDs, prior entry preservation, construct matching, requirement/hint/check alignment, trace line bounds, generated SVG and rich/plain notebook structure checked. Teacher review, actual ERL execution, browser visual review, PNG rendering and OneNote paste outstanding. Next: Skill 05 Developer (225–233), then Advanced and Expert. No UI changes.
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---:|---|
+| 216 | Starter | Sequence | String manipulation | Message space · Noticeboard | 4 | Yes |
+| 217 | Starter | Sequence | String manipulation | Initials · Team badge | 3 | Yes |
+| 218 | Starter | Sequence | String manipulation | Reference label · Repair café | 4 | Yes |
+| 219 | Starter | Selection | String manipulation | Username length · Quiz board | 4 | Yes |
+| 220 | Starter | Selection | String manipulation | Ticket ending · Station desk | 4 | Yes |
+| 221 | Starter | Selection | String manipulation | Colour match · Art club | 4 | Yes |
+| 222 | Starter | Iteration | String manipulation | Letter positions · Spelling club | 3 | Yes |
+| 223 | Starter | Iteration | String manipulation | Mirror word · Puzzle stall | 4 | Yes |
+| 224 | Starter | Iteration | String manipulation | Double letters · Comic sign | 4 | Yes |
