@@ -508,3 +508,19 @@ Source parent at start: `add63c0fab6957ed5408ba53254befea990793b6`. Bank content
 | 303 | Developer | Iteration | 2D arrays | Copy a schedule · Music rooms | 2 | Yes |
 | 304 | Developer | Iteration | 2D arrays | Opposite diagonal · Light panel | 4 | Yes |
 | 305 | Developer | Iteration | 2D arrays | Read across the grid · Stockroom | 4 | Yes |
+
+## 7 December 2026 — Skill 07 Advanced partial batch
+
+Source parent at start: `42a36bf9ad40ea962df2ad209650eea937328567`. Bank content commit: [386b5f7](https://github.com/computingdept/reepham-computing/commit/386b5f7dcfc57365faccc104b1ada21e98dc8164). Advanced sequence 306–308; selection 309–311; iteration 312–314. 44 expected outputs independently checked using JavaScript array calculations, not an ERL interpreter. 27/36 dedicated skill challenges complete. Valid coordinate and input domains documented. Includes rectangular transposition, derived row summaries and full-grid Boolean comparison. Nested loops remain an extension due to existing flowchart renderer limitations; no UI changes. Source JS parse, unique IDs, prior bank preservation, construct mapping, requirement/hint/check alignment, trace line bounds, generated SVG and rich/plain export structure checked. Teacher review, actual ERL execution, browser visual review, PNG rendering and OneNote paste outstanding. Next: Skill 07 Expert (315–323).
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---:|---|
+| 306 | Advanced | Sequence | 2D arrays | Cross total · Market stalls | 5 | Yes |
+| 307 | Advanced | Sequence | 2D arrays | Harvest window · Allotment map | 4 | Yes |
+| 308 | Advanced | Sequence | 2D arrays | Parking tariff · Leisure centre | 5 | Yes |
+| 309 | Advanced | Selection | 2D arrays | Adjacent handover · Workshop grid | 6 | Yes |
+| 310 | Advanced | Selection | 2D arrays | Alternating tiles · Mosaic | 6 | Yes |
+| 311 | Advanced | Selection | 2D arrays | Turn the pattern · Fabric studio | 5 | Yes |
+| 312 | Advanced | Iteration | 2D arrays | Transpose the display · Exhibition | 4 | Yes |
+| 313 | Advanced | Iteration | 2D arrays | Daily income · School fair | 4 | Yes |
+| 314 | Advanced | Iteration | 2D arrays | Match a photograph · Gallery | 5 | Yes |
