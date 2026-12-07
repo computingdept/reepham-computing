@@ -1145,3 +1145,8 @@ Documentation-only checkpoint; no changes to index.html, challenge data or produ
 
 - User reported 'Worked' following the Challenge 59 external interpreter test instructions (ages 11, 12, 13). Function smoke test user-confirmed; individual inputs and outputs not separately reported. No code or interface changes.
 - Next: Challenge 67, file reading and end-of-file loop, using messages.txt with Hello and Welcome on separate lines. Record observed results before proceeding to random numbers and input validation.
+
+
+## 2026-12-07 — Challenge 67 deferred
+
+- User requested skipping the external file-handling smoke test. Challenge 67 remains unverified, not failed or passed. No changes to the challenge or interface. Continue with Challenge 61 random numbers.
