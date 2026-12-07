@@ -54,7 +54,7 @@
       <div class="nl-stage">
         <span class="nl-stage-label">STEP 1 OF 4</span>
         <h2>Align before subtracting</h2>
-        <p>Choose a common exponent and use arithmetic right shifts to align the mantissas. Keep any low-order guard bits needed for an exact working result.</p>
+        <p>Choose the larger exponent. Use an arithmetic right shift: copy the sign bit and increase the smaller exponent by 1 for each shift. Keep any low-order guard bits needed for an exact working result.</p><pre class="arithmetic">100100 @ 0010 → 110010 @ 0011</pre><div class="nl-key">Both represent −3.5. A logical right shift would insert 0 and change the sign.</div>
         <span class="nl-stage-count">1 of 4</span>
       </div>
       <div class="nl-stage" hidden>
