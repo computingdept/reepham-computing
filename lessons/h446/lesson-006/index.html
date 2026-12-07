@@ -82,7 +82,8 @@
       <div class="nl-stage" hidden>
         <span class="nl-stage-label">STEP 2 OF 4</span>
         <h2>Preserve sign and working precision</h2>
-        <p>An arithmetic right shift repeats <strong>0</strong> for a positive mantissa and <strong>1</strong> for a negative mantissa.</p>
+        <p>An arithmetic right shift repeats <strong>0</strong> for a positive mantissa and <strong>1</strong> for a negative mantissa.</p><pre class="arithmetic">101000 → 110100
+−0.75 × 2³ = −0.375 × 2⁴</pre><p>The sign bit stays 1 and the exponent increases by 1. Inserting a zero would change the sign.</p>
         <p>Keep low-order guard bits when a shift would otherwise discard a non-zero bit.</p>
         <span class="nl-stage-count">2 of 4</span>
       </div>
