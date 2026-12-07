@@ -9,8 +9,8 @@ function make(focus,level,n){
  let prompt,code="Root = "+names[0]+". Always visit the left child before the right child.\nA dash in the pointer table means no child.";
  const headers=["Node","Left child","Right child"],rows=names.map((x,i)=>[x,...children[i].map(j=>j===null?"—":names[j])]);
  if(focus==="bfs"){prompt="Trace breadth-first traversal using a FIFO queue.";add("Visiting order (comma-separated)",order(bfs));states.forEach(([i,q],j)=>{ex(`Visit ${names[i]}`,`Queue after visit: ${order(q)}`,"Dequeue front, visit, then enqueue existing left and right children.");if(l>=1&&j===(l===1?1:2))add(`Queue after visiting ${names[i]}`,order(q));});if(l===2)add("Maximum queue length (including initial queue)",Math.max(1,...states.map(s=>s[1].length)));}
- else {const selected=focus==="compare"?(l===0?["pre","post"]:l===1?["pre","inorder","post"]:["bfs","pre","inorder","post"]):[focus];prompt=selected.length===1?"Write the "+modes[focus][0].toLowerCase()+" traversal.":"Compare traversal orders for the same tree.";
- selected.forEach(k=>{const [title,arr]=modes[k];add(title+" visiting order (comma-separated)",order(arr));const rule=k==="pre"?"Visit root, left subtree, right subtree.":k==="inorder"?"Visit left subtree, root, right subtree.":k==="post"?"Visit left subtree, right subtree, root.":"Visit by level using a queue.";ex(title,order(arr),rule);if(l===2&&selected.length===1){arr.forEach((i,j)=>ex("Visit "+(j+1),names[i],rule));}});}
+ else {const selected=focus==="bfs-post"?["bfs","post"]:focus==="compare"?(l===0?["pre","post"]:l===1?["pre","inorder","post"]:["bfs","pre","inorder","post"]):[focus];prompt=selected.length===1?"Write the "+modes[focus][0].toLowerCase()+" traversal.":"Compare traversal orders for the same tree.";
+ selected.forEach(k=>{const [title,arr]=modes[k];add(title+" visiting order (comma-separated)",order(arr));const rule=k==="pre"?"Visit root, left subtree, right subtree.":k==="inorder"?"Visit left subtree, root, right subtree.":k==="post"?"Visit left subtree, right subtree, root.":"Visit by level using a queue.";ex(title,order(arr),rule);if(l===2&&selected.length===1){arr.forEach((i,j)=>ex("Visit "+(j+1),names[i],rule));}});if(focus==="bfs-post"&&l>=1){const [i,q]=states[l===1?1:2];add(`Queue after visiting ${names[i]}`,order(q));states.forEach(([node,queue])=>ex(`Visit ${names[node]}`,`Queue: ${order(queue)}`,"Remove the front node; append existing children left first."));}}
  return {prompt,code,headers,rows,graph:{names,children},labels,answers,options,steps,hint:"Breadth-first visits by level; depth-first uses recursive subtree order. Pre = root first; in = root between subtrees; post = root last.",model:steps.map(s=>s.join("\n")).join("\n\n")};
 }
 function treeSVG(g,doc){
@@ -23,7 +23,7 @@ function treeSVG(g,doc){
 }
 function mount(){
  const $=id=>document.getElementById(id),el=(tag,cls,t)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(t!==undefined)e.textContent=t;return e;};
- const topics={"bfs":"Breadth-first","post":"Post-order","pre":"Pre-order","inorder":"In-order","compare":"Compare traversals"};
+ const topics={"bfs":"Breadth-first","post":"Post-order","pre":"Pre-order","inorder":"In-order","compare":"Compare traversals","bfs-post":"Breadth-first & post-order"};
  const params=new URLSearchParams(location.search);let focus=Object.hasOwn(topics,params.get("focus"))?params.get("focus"):"bfs",level=["easy","medium","hard"].includes(params.get("level"))?params.get("level"):"easy",n=0,question,step=0,example;
  const select=$("focus");Object.entries(topics).forEach(([v,t])=>{let o=el("option","",t);o.value=v;select.append(o);});select.value=focus;
  const levels=[...document.querySelectorAll("[data-level]")],normal=v=>String(v).trim().replace(/\s+/g," ").replace(/\s*([,=;])\s*/g,"$1");
