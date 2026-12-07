@@ -540,3 +540,19 @@ Source parent at start: `3a359f05b4d97b068797fde8d1ec24fabe0ff210`. Bank content
 | 321 | Expert | Iteration | 2D arrays | Block summaries · Sensor wall | 4 | Yes |
 | 322 | Expert | Iteration | 2D arrays | Reorder the timetable · College office | 3 | Yes |
 | 323 | Expert | Iteration | 2D arrays | Check a loading plan · Depot | 5 | Yes |
+
+## 7 December 2026 — Skill 08 Starter partial batch
+
+Source parent at start: `5719f297d3b862abf7680f174798e92233039cb9`. Bank content commit: [888336d](https://github.com/computingdept/reepham-computing/commit/888336d9e60e1f3201d46145b7d66c848afea8d7). Starter sequence 324–326; selection 327–329; iteration 330–332. 35 expected outputs independently checked using JavaScript calculations, not an ERL interpreter. 9/36 dedicated skill challenges present. Parameterised procedures, returning functions, two arguments, Boolean return, selection inside versus outside a subprogram, repeated calls and return-value accumulation covered. Flowcharts describe the overall execution, with call and return steps represented by existing process shapes rather than separate subprogram diagrams. No UI changes. Source JS parse, unique IDs, prior bank preservation, construct mapping, requirement/hint/check alignment, trace line bounds, generated SVG and rich/plain export structure checked. Teacher review, actual ERL execution, browser visual review, PNG rendering and OneNote paste outstanding. Next: Skill 08 Developer (333–341).
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---:|---|
+| 324 | Starter | Sequence | Subprograms | Personal welcome · Library | 3 | Yes |
+| 325 | Starter | Sequence | Subprograms | Double the points · Game club | 4 | Yes |
+| 326 | Starter | Sequence | Subprograms | Name badge · School event | 3 | Yes |
+| 327 | Starter | Selection | Subprograms | Even ticket · Raffle desk | 4 | Yes |
+| 328 | Starter | Selection | Subprograms | Parcel charge · Post room | 5 | Yes |
+| 329 | Starter | Selection | Subprograms | Room message · Activity centre | 4 | Yes |
+| 330 | Starter | Iteration | Subprograms | Numbered labels · Art club | 4 | Yes |
+| 331 | Starter | Iteration | Subprograms | Convert three lengths · Design class | 4 | Yes |
+| 332 | Starter | Iteration | Subprograms | Total smoothie cost · Juice bar | 4 | Yes |
