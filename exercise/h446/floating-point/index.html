@@ -210,7 +210,8 @@ var bank={
  [72,-1,-128,-2,'+'],[96,3,-96,2,'-'],[-96,-1,96,-2,'-'],[64,4,96,2,'-'],[80,2,127,1,'-'],[-80,3,-127,1,'+'],[-72,3,-128,2,'-']
  ]
 };
-var level='easy',width=8,stage=1,ex=null,shiftCount=0,currentSmall=0,shiftExponent=0,alignedA=0,alignedB=0,negateDone=false,normalIndex=0,plan=[],sumValue=0,stepErrors=0,completed=0,discarded=[],last={easy:-1,medium:-1,hard:-1};
+var params=new URLSearchParams(location.search),subtractionOnly=params.get('operation')==='subtract';
+var level=['easy','medium','hard'].includes(params.get('level'))?params.get('level'):(subtractionOnly?'medium':'easy'),width=params.get('width')==='6'?6:8,stage=1,ex=null,shiftCount=0,currentSmall=0,shiftExponent=0,alignedA=0,alignedB=0,negateDone=false,normalIndex=0,plan=[],sumValue=0,stepErrors=0,completed=0,discarded=[],last={easy:-1,medium:-1,hard:-1};
 try{completed=Number(localStorage.getItem('h446-floating-skills-solved'))||0;}catch(err){}
 function bits(x,w){return ((x&((1<<w)-1))>>>0).toString(2).padStart(w,'0');}
 function validBits(s,n){s=String(s||'').replace(/\s/g,'');return new RegExp('^[01]{'+n+'}$').test(s)?s:null;}
@@ -338,7 +339,7 @@ function refresh(){
  setText('solved',completed+' solved on this device');
 }
 function pickQuestion(){
- var options=bank[level],ix=Math.floor(Math.random()*options.length);
+ var options=subtractionOnly?(level==='easy'?bank.easy.map(function(q){return q.slice(0,4).concat('-');}):bank[level].filter(function(q){return q[4]==='-';})):bank[level],ix=Math.floor(Math.random()*options.length);
  if(ix===last[level]&&options.length>1)ix=(ix+1)%options.length;
  last[level]=ix;
  var chosen=options[ix].slice();
