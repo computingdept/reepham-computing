@@ -476,3 +476,19 @@ Source parent at start: `db69605fcb834615cdca4c073d31e82fbbede57e`. Bank content
 | 285 | Expert | Iteration | 1D arrays | Survey histogram · Youth centre | 4 | Yes |
 | 286 | Expert | Iteration | 1D arrays | Rotate the rota · Volunteer desk | 4 | Yes |
 | 287 | Expert | Iteration | 1D arrays | Insert a score · Competition desk | 6 | Yes |
+
+## 7 December 2026 — Skill 07 Starter partial batch
+
+Source parent at start: `9a71b6e16fd9e3e80233b07784f36aabdd15f9f9`. Bank content commit: [56c8c7d](https://github.com/computingdept/reepham-computing/commit/56c8c7d9889739dfee27824d5534c9b5a63f9eb1). Starter sequence 288–290; selection 291–293; iteration 294–296. 31 expected outputs independently checked using JavaScript array calculations, not an ERL interpreter. 9/36 dedicated skill challenges complete. No curriculum exclusions; valid coordinate assumptions stated, invalid coordinate checks included in 291. Existing ERL declaration array name[rows,columns] and cell assignment syntax used. Single loops traverse rows, columns and diagonal, avoiding unsupported nested flowchart branching at this level. Source JS parse, unique IDs, prior bank preservation, construct mapping, requirement/hint/check alignment, trace line bounds, generated SVG and rich/plain export structure checked. Teacher review, actual ERL execution, browser visual review, PNG rendering and OneNote paste outstanding. Next: Skill 07 Developer (297–305). No UI changes.
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---:|---|
+| 288 | Starter | Sequence | 2D arrays | Update a square · Pixel artist | 4 | Yes |
+| 289 | Starter | Sequence | 2D arrays | Swap labels · Display cabinet | 2 | Yes |
+| 290 | Starter | Sequence | 2D arrays | Lesson totals · Activity club | 2 | Yes |
+| 291 | Starter | Selection | 2D arrays | Find a locker · Sports centre | 7 | Yes |
+| 292 | Starter | Selection | 2D arrays | Compare crops · Garden club | 3 | Yes |
+| 293 | Starter | Selection | 2D arrays | Diagonal match · Tile puzzle | 5 | Yes |
+| 294 | Starter | Iteration | 2D arrays | Column total · Book deliveries | 2 | Yes |
+| 295 | Starter | Iteration | 2D arrays | Fill a row · Scoreboard | 3 | Yes |
+| 296 | Starter | Iteration | 2D arrays | Diagonal trail · Map puzzle | 3 | Yes |
