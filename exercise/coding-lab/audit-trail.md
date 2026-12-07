@@ -900,3 +900,23 @@ Source commit [0dd8d71](https://github.com/computingdept/reepham-computing/commi
 | 513 | Find account and permission · Training library | 5 |
 | 514 | Track consecutive failures · Demo sports centre | 4 |
 | 515 | Maintain separate account lockouts · Practice museum | 4 |
+
+
+## 7 December 2026 — QA priority 3: Developer and Advanced input validation
+
+Source commit [b6ba29d](https://github.com/computingdept/reepham-computing/commit/b6ba29df20a7c65059f4dc17fac28e08662fc18d). Rewrote IDs 474–485 in place, preserving 503 other challenge entries, level and construct classifications and interface. Developer covers separate range errors and valid-only calculation, menu lookup, guarded prefix check, valid-only accumulation, repeated input for each accepted vote and bounded label retries. Advanced covers month-dependent date limits, structured reference and digit checks before any cast, mode-dependent sensor limits, staged cross-field seat validation, character-by-character route validation and sentinel-controlled classification. 70 revised expected outputs match separate JavaScript reference calculations; 515 entries and 2,106 supplied terminal-test rows. Numeric tasks explicitly assume whole-number inputs where applicable; empty input and actual ERL execution remain to be tested in the browser. Trace and flow metadata pending; teacher review of nested iteration at Developer level recommended. Next: authentication 498–509.
+
+| ID | Revised challenge | Tests |
+|---|---|---:|
+| 474 | Validate parcel mass · Post room | 5 |
+| 475 | Validate a menu choice · Cafe | 5 |
+| 476 | Validate a club display name · Games club | 7 |
+| 477 | Summarise valid marks · Classroom | 4 |
+| 478 | Collect valid votes · School council | 4 |
+| 479 | Allow two label attempts · Museum | 4 |
+| 480 | Validate a calendar date · Booking office | 9 |
+| 481 | Validate a reservation reference · Theatre | 8 |
+| 482 | Validate a sensor reading · Laboratory | 8 |
+| 483 | Validate a group seat request · Cinema | 5 |
+| 484 | Check route symbols · Robotics club | 7 |
+| 485 | Validate a stream of status codes · Depot | 4 |
