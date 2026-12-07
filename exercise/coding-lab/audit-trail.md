@@ -853,3 +853,21 @@ Source commit [5a01fe0](https://github.com/computingdept/reepham-computing/commi
 | 513 | Expert | Iteration + selection | Authentication | Search accounts · Training library | 4 |
 | 514 | Expert | Iteration + selection | Authentication | Search accounts · Demo sports centre | 4 |
 | 515 | Expert | Iteration + selection | Authentication | Search accounts · Practice museum | 4 |
+
+
+## 7 December 2026 — QA stage 1: read-only final-batch review
+
+Bank verified at 515 entries and 2,054 supplied test rows. Explicit trace and flow metadata absent for IDs 01–45 and 468–515 (93 entries); some legacy entries have interface fallback visualisations, so absence of metadata alone does not prove absence of all visual support. No challenge or interface changes made during this review.
+
+| IDs | Finding | Proposed action |
+|---|---|---|
+| 468–473 | Appropriate starter range, length and presence checks | Retain; add boundary fixtures where missing |
+| 474–479 | Range and length selection repeats starter algorithms; iteration tasks differ mainly by data | Add distinct decisions and meaningful processing |
+| 480–485 | Compound checks but little format checking; retry tasks repeat one pattern | Include guarded substring checks and different retry outcomes |
+| 486–491 | Expert tasks too similar to advanced; mostly compound expressions or rejection counters | Replace with multi-field cross-checks, dependent conditions and validation in larger algorithms |
+| 492–497 | Credential comparison and retry are appropriate for starter but structurally repetitive | Retain basic practice; vary tests including case and leading zero |
+| 498–503 | Three equivalent selection and three equivalent retry templates | Vary account conditions and loop design while retaining level |
+| 504–509 | Lockout priority and bounded loops suitable; repeated templates | Add distinct attempt-count and state tasks |
+| 510–515 | Nested permission decisions and parallel-array account lookup suitable foundations, but each trio repeats the same algorithm | Differentiate permission policies and account search/state handling |
+
+Numeric validation examples explicitly assume numeric input; do not claim type validation. Review OCR ERL-supported approaches for character-based numeric validation before casting. Add explicit trace/flow metadata after content revisions to avoid rework. Actual ERL execution, browser and OneNote paste remain unverified. Teacher approval pending.
