@@ -732,3 +732,19 @@ Source parent at start: `ece524e87570272f80131e3b1123c1482ec497e6`. Bank content
 | 429 | Expert | Iteration + selection | Random number generation | Draw a unique sample · Survey simulator | 6 | Yes |
 | 430 | Expert | Iteration + selection | Random number generation | Find the longest run · Signal simulator | 6 | Yes |
 | 431 | Expert | Iteration + selection | Random number generation | Count visits to a grid · Robot experiment | 6 | Yes |
+
+## 7 December 2026 — Skill 11 Records Starter partial batch
+
+Source parent at start: `5eefd476f1de8aa096a49e84352a85163687256c`. Bank content commit: [f9d3f07](https://github.com/computingdept/reepham-computing/commit/f9d3f0747f039e2aeb4171a170b77292337ece1d). Starter sequence 432–434; selection 435–437; iteration 438–440 (440 also selection). 35 expected outputs matched independent JavaScript fixture calculations. 9/36 dedicated records challenges present; 440 total bank entries and 1792 test rows. Fixed-format strings represent records, with named fields extracted or assembled using existing OCR ERL operations; no invented record declaration syntax. Covers field extraction, record construction, preserving identifier leading zeros, casting numeric quantities, status/threshold decisions, comparing corresponding fields, repeated extraction, totals and conditional counts. Inputs assumed valid as specified; validation is not part of this batch. JSON parse, unique IDs, construct mapping and trace line bounds checked; existing flowchart and export metadata supplied. No UI changes. Actual ERL execution, trace semantics, browser/PNG rendering and OneNote paste remain outstanding. Next: Skill 11 Records Developer (441–449).
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---:|---|
+| 432 | Starter | Sequence | Records | Read a shelf label · School library | 4 | Yes |
+| 433 | Starter | Sequence | Records | Make a kit record · PE department | 4 | Yes |
+| 434 | Starter | Sequence | Records | Read a snack record · School canteen | 4 | Yes |
+| 435 | Starter | Selection | Records | Check a parcel record · School office | 4 | Yes |
+| 436 | Starter | Selection | Records | Check a loan quantity · Equipment store | 4 | Yes |
+| 437 | Starter | Selection | Records | Check matching IDs · Tournament desk | 4 | Yes |
+| 438 | Starter | Iteration | Records | Print room numbers · Site office | 3 | Yes |
+| 439 | Starter | Iteration | Records | Total the stock records · Art room | 4 | Yes |
+| 440 | Starter | Iteration + selection | Records | Count returned books · Library desk | 4 | Yes |
