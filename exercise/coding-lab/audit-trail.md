@@ -2,7 +2,7 @@
 
 Created 6 December 2026. This is the persistent build and review record. The retrospective entries below are based on the current source and the recorded development commits; this is not a new independent teacher approval or an ERL execution report.
 
-Current source: [index.html at 719b0f5](https://github.com/computingdept/reepham-computing/blob/719b0f5ed607c72067d0d16f6c20cb74b4dc2ceb/exercise/coding-lab/index.html). Blob: `96523952a2e8c35a031080e07cb51cb12c22c143`. Bank: **179 challenges, 636 supplied terminal-test rows**. Skill 01: 36 new challenges (72–107), 110 expected test results. Skill 02: 36 new challenges (108–143), 114 expected test results. Skill 03: 36 new challenges (144–179), 110 checked expected test results. Each of these skills has three new challenges per construct at each of four levels.
+Current source: [index.html at 7c58f16](https://github.com/computingdept/reepham-computing/blob/7c58f169b74c8d4432e88ec843926f81485af72c/exercise/coding-lab/index.html). Blob: `c2a34f0993667b8f914afc0af0d821ace19f847c`. Bank: **188 challenges, 663 supplied terminal-test rows**. Skills 01–03 complete; Skill 04 Starter added (180–188), partial skill.
 
 Companion document: [curriculum coverage matrix](curriculum-coverage.md). Git history is the source of truth for prior versions.
 
@@ -285,6 +285,20 @@ Each row records a current source entry. Links pin to the source revision above 
 | 178 | Expert | Iteration | Arithmetic operators | Greatest common divisor · Number puzzle | 3 | Yes |
 | 179 | Expert | Iteration | Arithmetic operators | Instalment growth · Savings model | 3 | Yes |
 
+| 180 | Starter | Sequence | Comparison and Boolean operators | Parcel weight | 3 | Yes |
+| 181 | Starter | Sequence | Comparison and Boolean operators | Ticket match | 3 | Yes |
+| 182 | Starter | Sequence | Comparison and Boolean operators | Stock alert | 3 | Yes |
+| 183 | Starter | Selection | Comparison and Boolean operators | Pool entry | 3 | Yes |
+| 184 | Starter | Selection | Comparison and Boolean operators | Quiet room | 3 | Yes |
+| 185 | Starter | Selection | Comparison and Boolean operators | High score | 3 | Yes |
+| 186 | Starter | Iteration | Comparison and Boolean operators | Lift load | 3 | Yes |
+| 187 | Starter | Iteration | Comparison and Boolean operators | Locker check | 3 | Yes |
+| 188 | Starter | Iteration | Comparison and Boolean operators | Race qualification | 3 | Yes |
+
 ## Next work
 
-Skills 01–03 complete in source (108 new challenges). Next: Skill 04 — Comparison and Boolean operators; one complete skill per batch. Before closing each batch, append a dated entry with the source commit, exact IDs, test count, checks actually run, review status, teacher feedback and unresolved issues; refresh the coverage matrix. No Word document unless requested. Never overwrite or silently remove historical entries.
+Skills 01–03 complete in source (108 new challenges). Next: resume Skill 04 — Comparison and Boolean operators at Developer, then Advanced and Expert; Starter complete, 27 challenges outstanding. Before closing each batch, append a dated entry with the source commit, exact IDs, test count, checks actually run, review status, teacher feedback and unresolved issues; refresh the coverage matrix. No Word document unless requested. Never overwrite or silently remove historical entries.
+
+## 7 December 2026 — Skill 04 partial batch
+
+Source commit [7c58f16](https://github.com/computingdept/reepham-computing/commit/7c58f169b74c8d4432e88ec843926f81485af72c). Starter: sequence 180–182, selection 183–185, iteration 186–188. 27 expected outputs derived from independently cross-checked comparison predicates; source JS parse, construct mapping and SVG/rich/plain export structure checks passed. Existing entries preserved. Teacher review, actual ERL execution, browser visual review and OneNote paste outstanding. No exclusions. Developer, Advanced and Expert remain unfinished.
