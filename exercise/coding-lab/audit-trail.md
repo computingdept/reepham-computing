@@ -652,3 +652,19 @@ Source parent at start: `f51eaf63ca872416822552d21e39d7dc34ba309e`. Bank content
 | 384 | Advanced | Iteration + selection | File handling | Export qualifying scores · Sports club | 5 | Yes |
 | 385 | Advanced | Iteration + selection | File handling | Find the reading range · Science lab | 5 | Yes |
 | 386 | Advanced | Iteration + selection | File handling | Index matching records · Archive search | 5 | Yes |
+
+## 7 December 2026 — Skill 09 Expert and skill completion
+
+Source parent at start: `d07769562e34a7633fbb708b826c88699d6a8ec2`. Bank content commit: [0b86d1f](https://github.com/computingdept/reepham-computing/commit/0b86d1f6b22afc546d79360db722dc3d4be48a9c). Expert sequence 387–389; selection 390–392; iteration 393–395 (also selection). 51 expected screen/file outputs matched independently calculated JavaScript fixture results; not an ERL execution or actual file I/O test. All 36 dedicated file handling challenges (360–395) present, with 168 test rows; 395 total bank entries and 1562 test rows. Covers rounded-up packing counts, fixed-width record updates preserving leading zeros, signed coordinate calculations, discrepancy reports, reusable Boolean decision rules, exact record-length checks, paired unequal-length streams, run-length compression with final-run flush and guarded incomplete records. Students prepare/reset source files and ensure destinations are initially absent. Unique IDs, JSON parsing, construct mapping and trace line bounds checked. Existing flowchart and export metadata supplied; no UI changes. Actual ERL execution, real file I/O, trace semantics, SVG/PNG rendering, browser review and OneNote paste remain outstanding. Next: Skill 10 Random number generation — Starter (396–404).
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---:|---|
+| 387 | Expert | Sequence | File handling | Pack the warehouse order · Distribution centre | 5 | Yes |
+| 388 | Expert | Sequence | File handling | Correct a fixed-width record · Ticket office | 5 | Yes |
+| 389 | Expert | Sequence | File handling | Reconstruct a route card · Orienteering club | 5 | Yes |
+| 390 | Expert | Selection | File handling | Resolve a stock discrepancy · Equipment store | 6 | Yes |
+| 391 | Expert | Selection | File handling | Authorise a reservation · Sports centre | 6 | Yes |
+| 392 | Expert | Selection | File handling | Verify a two-line submission · Assessment office | 6 | Yes |
+| 393 | Expert | Iteration + selection | File handling | Compare parallel registers · Event office | 6 | Yes |
+| 394 | Expert | Iteration + selection | File handling | Compress repeated readings · Sensor archive | 6 | Yes |
+| 395 | Expert | Iteration + selection | File handling | Audit paired score records · Competition office | 6 | Yes |
