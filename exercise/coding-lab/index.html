@@ -874,7 +874,7 @@ function setupLabWorkspaceSections(c){
  story.before(brief);brief.append(story);
  const visualPanel=make("labVisual","Visualisation",true);brief.after(visualPanel);visualPanel.append(visual);
  const plan=$("planSolution");plan.classList.add("lab-section");plan.querySelector("summary").textContent="Plan your solution";
- const head=document.querySelector(".requirements-head"),write=make("labWrite","",true);
+ const head=document.querySelector(".requirements-head"),write=make("labWrite","",false);
  head.before(write);const heading=$("programHeading");heading.textContent="1. Write and test";
  const summary=write.firstElementChild;summary.replaceChildren(heading,$("count"));heading.style.margin="0";
  const progressBar=document.createElement("progress");progressBar.id="labWriteProgress";progressBar.setAttribute("aria-label","Write and test progress");progressBar.max=c.req.length*2;progressBar.value=0;
@@ -888,7 +888,6 @@ function setupLabWorkspaceSections(c){
  const reflection=make("labReflection","3. Reflect and improve");
  reflection.append(el("p","In OneNote, record one error you found during development, how you fixed it and what you learned."));
  tests.after(reflection);
- if(c.extra){const extension=make("labExtension","Extension challenge");extension.append(el("p",c.extra));reflection.after(extension)}
  // Allow the first render to measure the SVG before closing the visual panel.
  return visualPanel;
 }
