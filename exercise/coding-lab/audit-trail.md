@@ -380,3 +380,19 @@ Source parent at start: `e43d6bce3d97587236c68829d49ff6d96c101b3d`. Bank content
 | 231 | Developer | Iteration | String manipulation | Alternating letters · Banner printer | 4 | Yes |
 | 232 | Developer | Iteration | String manipulation | Growing prefixes · Typing tutor | 3 | Yes |
 | 233 | Developer | Iteration | String manipulation | Rotating sign · Shop window | 4 | Yes |
+
+## 7 December 2026 — Skill 05 Advanced partial batch
+
+Source parent at start: `02b65aa6b5bddf947e3fdf8f5f41905a90e89fb3`. Bank content commit: [0aa50e0](https://github.com/computingdept/reepham-computing/commit/0aa50e0f81bce20a708b21020690fb92a984b325). Advanced sequence 234–236; selection 237–239; iteration 240–242. 40 expected outputs independently checked using JavaScript string calculations, not an ERL interpreter. 27/36 dedicated skill challenges complete. No curriculum exclusions; valid input assumptions explicitly stated, including non-empty surrounding sections and guaranteed delimiter to avoid unsupported nested flowchart branches. Source JS parse, unique IDs, prior bank preservation, construct mapping, matching requirements/hints/checks, trace line bounds, generated SVG and rich/plain export structure checked. Teacher review, actual ERL execution, browser visual review, PNG rendering and OneNote paste outstanding. Next: Skill 05 Expert (243–251). No UI changes.
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---:|---|
+| 234 | Advanced | Sequence | String manipulation | Correct a caption · News desk | 4 | Yes |
+| 235 | Advanced | Sequence | String manipulation | Centre sample · Fabric design | 4 | Yes |
+| 236 | Advanced | Sequence | String manipulation | Move a section · Publishing desk | 4 | Yes |
+| 237 | Advanced | Selection | String manipulation | Joining clues · Treasure trail | 4 | Yes |
+| 238 | Advanced | Selection | String manipulation | Label check · Equipment store | 6 | Yes |
+| 239 | Advanced | Selection | String manipulation | Case pattern · Headline editor | 5 | Yes |
+| 240 | Advanced | Iteration | String manipulation | Find the separator · Dispatch desk | 4 | Yes |
+| 241 | Advanced | Iteration | String manipulation | Moving window · Word puzzle | 5 | Yes |
+| 242 | Advanced | Iteration | String manipulation | Weave two messages · Exhibition | 4 | Yes |
