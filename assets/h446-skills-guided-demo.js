@@ -45,6 +45,12 @@
       ['Final answer','1101.0100 = −2.75','Interpret the eight bits as a signed Q4.4 value.']]}),
     floating:(c)=>{
       const six=c.width===6;
+      if(c.operation==='subtract')return {title:'Floating-point subtraction',task:'Calculate 6 − 2 using '+(six?'6':'8')+'-bit mantissas and 4-bit exponents.',steps:[
+        ['Decode exponents','A exponent 0011 = 3; B exponent 0010 = 2','Choose the larger exponent, 3.'],
+        ['Align B',six?'A 011000 @ 3 | B 010000 @ 2 → 001000 @ 3':'A 01100000 @ 3 | B 01000000 @ 2 → 00100000 @ 3','Arithmetic shift B right once and increase its exponent.'],
+        ['Negate aligned B',six?'001000 → 110111 → 111000':'00100000 → 11011111 → 11100000','Invert all bits, then add one.'],
+        ['Add signed mantissas',six?'011000 + 111000 = 0010000 (7-bit working)':'01100000 + 11100000 = 001000000 (9-bit working)','Use an extra sign bit; discard carry beyond the working width.'],
+        ['Final answer',six?'010000 @ 0011 = 4':'01000000 @ 0011 = 4','The leading bits already differ (01); no normalisation shift is needed.']]};
       return {title:'Floating-point arithmetic',task:'A different addition which needs alignment and normalisation ('+(six?'6':'8')+'-bit mantissa).',steps:[
         ['Decode exponents','A exponent 0011 = 3; B exponent 0010 = 2','The larger exponent is 3. Do not add the exponents together.'],
         ['Align B',six?'A 011000 @ 3  |  B 010000 @ 2 → 001000 @ 3':'A 01100000 @ 3  |  B 01000000 @ 2 → 00100000 @ 3','Arithmetic shift the smaller-exponent mantissa right one place and increase its exponent.'],
@@ -90,7 +96,7 @@
     const pressed=mode==='quicksort'?doc.querySelector('[data-difficulty][aria-pressed="true"]'):doc.querySelector('[data-level][aria-pressed="true"]');
     const level=(pressed&&(pressed.dataset.level||pressed.dataset.difficulty))||'easy';
     const width=Number(doc.querySelector('[data-width][aria-pressed="true"]')?.dataset.width)||8;
-    return {skill:mode==='binary'?new URLSearchParams(win.location.search).get('skill'):mode,level,width};
+    return {skill:mode==='binary'?new URLSearchParams(win.location.search).get('skill'):mode,level,width,operation:mode==='floating'?new URLSearchParams(win.location.search).get('operation'):null};
   }
   function get(skill,ctx){return examples[skill]?examples[skill](ctx||{level:'easy',width:8}):null;}
   function mount(doc,win,mode){
