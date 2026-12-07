@@ -27,6 +27,8 @@ function make(focus,level,n){
  const turns=n%4;
  for(let t=0;t<turns;t++){grid=Array.from({length:grid[0].length},(_,c)=>grid.map(row=>row[c]).reverse());dirs=dirs.map(([dr,dc])=>[dc,-dr,dc===1?"down":dc===-1?"up":dr===1?"left":"right"]);}
  if(Math.floor(n/4)%2){grid=grid.map(row=>row.slice().reverse());dirs=dirs.map(([dr,dc])=>[dr,-dc,dr===1?"down":dr===-1?"up":dc===1?"left":"right"]);}
+ const alphabet="ABCDEFGHIJKLM NOPQRTUVWYZ".replace(/ /g,""),shift=n%alphabet.length;
+ grid=grid.map(row=>row.map(cell=>cell==="S"||cell==="X"||cell==="#"?cell:alphabet[(alphabet.indexOf(cell)+shift)%alphabet.length]));
  const start=grid.flatMap((row,r)=>row.map((cell,c)=>[cell,r,c])).find(x=>x[0]==="S").slice(1),stack=[],seen=new Set();let solution=null,firstDead=null,failed=0,maxDepth=0;
  const key=(r,c)=>r+","+c,order=a=>a.join(", ")||"none";
  function search(r,c){
