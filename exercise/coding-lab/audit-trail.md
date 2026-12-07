@@ -588,3 +588,19 @@ Source parent at start: `26c3bc6becb7377ca129aeea8796b457566673b1`. Bank content
 | 348 | Advanced | Iteration | Subprograms | Accumulated steps · Walking club | 5 | Yes |
 | 349 | Advanced | Iteration | Subprograms | Build a pattern · Text banner | 4 | Yes |
 | 350 | Advanced | Iteration | Subprograms | Progressive training · Cycling club | 5 | Yes |
+
+## 7 December 2026 — Skill 08 completion (Expert batch)
+
+Source parent at start: `e746fc217bf93fee06c2f0fb35d102528988f938`. Bank content commit: [456eea6](https://github.com/computingdept/reepham-computing/commit/456eea616b67a91a750b86e157751a10a6e2fb87). Expert sequence 351–353; selection 354–356; iteration 357–359. 48 expected outputs independently checked using JavaScript calculations, not an ERL interpreter. All 36 dedicated challenges 324–359 present; three of each construct per level, 167 supplied test rows. Covers cooperating procedures and functions, local scalar parameter reassignment, encoding/decoding, Boolean helpers, array parameters, sentinel preconditions, helper calls inside iteration and cumulative flags. Input domains documented. Flowcharts describe overall execution using existing process shapes for subprogram calls; no separate subprogram diagrams or recursion added. No UI changes. Source JS parse, unique IDs, prior bank preservation, construct mapping, requirement/hint/check alignment, trace line bounds, generated SVG and rich/plain export structure checked. Teacher review, actual ERL execution, browser visual review, PNG rendering and OneNote paste outstanding. Next: Skill 09 — File handling (Starter 360–368).
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---:|---|
+| 351 | Expert | Sequence | Subprograms | Split a delivery · Equipment store | 5 | Yes |
+| 352 | Expert | Sequence | Subprograms | Independent adjustments · Score editor | 4 | Yes |
+| 353 | Expert | Sequence | Subprograms | Pack a location code · Archive | 5 | Yes |
+| 354 | Expert | Selection | Subprograms | Limit a motor setting · Robotics club | 5 | Yes |
+| 355 | Expert | Selection | Subprograms | Choose the best quote · Printing service | 5 | Yes |
+| 356 | Expert | Selection | Subprograms | Check a delivery code · Dispatch centre | 7 | Yes |
+| 357 | Expert | Iteration | Subprograms | Find a product · Catalogue | 5 | Yes |
+| 358 | Expert | Iteration | Subprograms | Weighted check · Library scanner | 6 | Yes |
+| 359 | Expert | Iteration | Subprograms | Check the batch · Quality control | 6 | Yes |
