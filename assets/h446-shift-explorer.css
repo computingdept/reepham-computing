@@ -30,6 +30,10 @@
 [data-h446-shift-explorer] .shift-bit.inserted{animation:h446ShiftNew .34s ease-out both}
 @keyframes h446ShiftLeft{from{transform:translateX(calc(100% + 3px))}to{transform:translateX(0)}}
 @keyframes h446ShiftRight{from{transform:translateX(calc(-100% - 3px))}to{transform:translateX(0)}}
+[data-h446-shift-explorer] .drop-left .shift-bit.lost{animation:h446DropLeft .34s ease-in both}
+[data-h446-shift-explorer] .drop-right .shift-bit.lost{animation:h446DropRight .34s ease-in both}
+@keyframes h446DropLeft{0%{transform:translateX(0);opacity:1}75%{transform:translateX(-65%);opacity:.12}100%{transform:translateX(0);opacity:.65}}
+@keyframes h446DropRight{0%{transform:translateX(0);opacity:1}75%{transform:translateX(65%);opacity:.12}100%{transform:translateX(0);opacity:.65}}
 @keyframes h446ShiftNew{from{opacity:.1}to{opacity:1}}
 [data-h446-shift-explorer][data-shift-mounted="true"] + .shift-print-reference{display:none}
 @media(prefers-reduced-motion:reduce){[data-h446-shift-explorer] .shift-bit{animation:none!important}}
