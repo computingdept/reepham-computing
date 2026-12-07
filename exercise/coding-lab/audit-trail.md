@@ -364,3 +364,19 @@ Source parent at start: `d1c1e302366f7c430ec4c26a6877675d42aba2ed`. Bank content
 | 222 | Starter | Iteration | String manipulation | Letter positions · Spelling club | 3 | Yes |
 | 223 | Starter | Iteration | String manipulation | Mirror word · Puzzle stall | 4 | Yes |
 | 224 | Starter | Iteration | String manipulation | Double letters · Comic sign | 4 | Yes |
+
+## 7 December 2026 — Skill 05 Developer partial batch
+
+Source parent at start: `e43d6bce3d97587236c68829d49ff6d96c101b3d`. Bank content commit: [d7779ba](https://github.com/computingdept/reepham-computing/commit/d7779ba1ce6791f66b2210392c270bdf30914e69). Developer sequence 225–227; selection 228–230; iteration 231–233. 37 expected outputs independently checked using JavaScript string calculations, not an ERL interpreter. 18/36 dedicated skill challenges complete. No curriculum exclusions; input domain assumptions stated (e.g. rotation minimum length two). Source JS parse, unique IDs, prior bank preservation, construct mapping, matching requirements/hints/checks, trace line bounds, generated SVG and rich/plain export structure checked. Existing renderer kept; selection branches output the calculated value or message. Teacher review, actual ERL execution, browser visual review, PNG rendering and OneNote paste outstanding. Next: Skill 05 Advanced (234–242), then Expert. No UI changes.
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---:|---|
+| 225 | Developer | Sequence | String manipulation | Catalogue reference · Museum | 4 | Yes |
+| 226 | Developer | Sequence | String manipulation | Private label · Parcel desk | 4 | Yes |
+| 227 | Developer | Sequence | String manipulation | Audio clip label · Radio club | 4 | Yes |
+| 228 | Developer | Selection | String manipulation | Booking code · Community hall | 5 | Yes |
+| 229 | Developer | Selection | String manipulation | Word duel · Literacy game | 4 | Yes |
+| 230 | Developer | Selection | String manipulation | Edge match · Pattern puzzle | 5 | Yes |
+| 231 | Developer | Iteration | String manipulation | Alternating letters · Banner printer | 4 | Yes |
+| 232 | Developer | Iteration | String manipulation | Growing prefixes · Typing tutor | 3 | Yes |
+| 233 | Developer | Iteration | String manipulation | Rotating sign · Shop window | 4 | Yes |
