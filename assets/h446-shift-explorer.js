@@ -37,7 +37,7 @@ function mount(host){
   function line(title,v,mark,cls){const r=el("div","shift-line"),b=el("div","shift-bits");[...bits(v)].forEach((digit,i)=>{const cell=el("span","shift-bit"+(i===mark?" "+cls:""),digit);if(i===0&&interpretation==="signed")cell.classList.add("sign");b.append(cell);});r.append(el("strong","shift-name",title),b,el("strong","shift-value",String(denary(v))));return r;}
   if(last){const isLeft=last.direction==="left",old=line("Before",last.before,isLeft?0:7,"lost"),after=line("After",last.after,isLeft?7:0,"inserted");const edge=el("div","shift-edges");edge.append(el("span","shift-dropped","Dropped: "+last.dropped+" (leaves "+(isLeft?"left":"right")+")"),el("span","shift-added","Inserted: "+last.inserted+" (enters "+(isLeft?"right":"left")+")"));
    diagram.append(old,after,edge);
-   if(animate){after.classList.add(isLeft?"move-left":"move-right");}
+   if(animate){after.classList.add(isLeft?"move-left":"move-right");old.classList.add(isLeft?"drop-left":"drop-right");}
    status.textContent=denary(last.before)+" → "+denary(last.after);
    let reason=isLeft?"Both left shifts insert 0 on the right.":last.mode==="arithmetic"?"Arithmetic right copies the old sign bit ("+last.inserted+").":"Logical right inserts 0 on the left.";
    if(isLeft&&(interpretation==="signed"?last.signedOverflow:last.unsignedOverflow))reason+=" Overflow: the exact doubled value "+(denary(last.before)*2)+" is outside the "+(interpretation==="signed"?"−128 to 127":"0 to 255")+" range.";
