@@ -940,3 +940,8 @@ Source commit [34b29fb](https://github.com/computingdept/reepham-computing/commi
 | 507 | Limit complete login attempts · Demo kiosk | 4 |
 | 508 | Audit independent login checks · Practice locker | 4 |
 | 509 | Confirm a password change · Training console | 5 |
+
+
+## 7 December 2026 — QA: Starter input validation and authentication
+
+Source commit [a902811](https://github.com/computingdept/reepham-computing/commit/a902811e8a4fb14d4733771c2418c3539952372d). Light-touch revision of 468–473 and 492–497: clearer scenarios, child-friendly instructions and specific development checks; boundary tests on both sides of ranges and lengths, leading zero and case/space checks; while versus do-until practice and explicit retry output in 497. Presence check deliberately accepts any non-empty text; numeric range tasks assume whole-number input. 51 expected outputs matched reference calculations. 515 unique IDs and 2,136 supplied terminal-test rows; 503 other challenges, levels, construct classifications and interface preserved. All 48 final-batch challenges have now undergone content QA. Actual ERL interpreter execution (including empty strings and leading zeros), trace and flow metadata, browser and OneNote paste testing remain pending. Next: audit missing visual metadata and complete in small batches, checking legacy fallback behaviour first.
