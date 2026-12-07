@@ -789,3 +789,35 @@ Source commit [b0798af](https://github.com/computingdept/reepham-computing/commi
 | 465 | Expert | Selection + Iteration | Records | Reconcile deliveries · Stores | 3 | Yes |
 | 466 | Expert | Selection + Iteration | Records | Count status transitions · Equipment log | 3 | Yes |
 | 467 | Expert | Selection + Iteration | Records | Select winning order · Sales office | 3 | Yes |
+
+
+## 7 December 2026 — Skill 12 Input validation
+
+Source commit [08d8a29](https://github.com/computingdept/reepham-computing/commit/08d8a2919ccbdfdcb3d8d5b15bff808244ff5016). All 24 dedicated challenges (468–491) added: three selection and three iteration tasks per level. 80 supplied expected outputs matched a limited condition and loop model. JSON parsed and prior 467 entries preserved; interface unchanged. Numeric range tasks assume numeric whole-number input; type checking is not implied. Actual ERL execution, browser and OneNote paste testing remain pending. New entries have hints, development checks, tests and example visuals; optional trace/flowchart metadata not yet supplied. Teacher review pending, particularly Expert difficulty and breadth of format checks. Next: Authentication (492–515).
+
+| ID | Level | Construct | Topic | Challenge | Tests |
+|---|---|---|---|---|---:|
+| 468 | Starter | Selection | Input validation | Check lap count · Athletics | 4 |
+| 469 | Starter | Selection | Input validation | Check locker label · Gym | 3 |
+| 470 | Starter | Selection | Input validation | Check visitor name · Reception | 3 |
+| 471 | Starter | Iteration | Input validation | Enter room number · Hotel | 3 |
+| 472 | Starter | Iteration | Input validation | Enter team letter · Sports day | 3 |
+| 473 | Starter | Iteration | Input validation | Enter badge text · Conference | 3 |
+| 474 | Developer | Selection | Input validation | Check parcel mass · Post room | 4 |
+| 475 | Developer | Selection | Input validation | Check menu option · Cafe | 3 |
+| 476 | Developer | Selection | Input validation | Check display name · Games club | 4 |
+| 477 | Developer | Iteration + selection | Input validation | Count valid marks · Classroom | 3 |
+| 478 | Developer | Iteration + selection | Input validation | Count valid votes · Council | 3 |
+| 479 | Developer | Iteration + selection | Input validation | Count valid tags · Museum | 3 |
+| 480 | Advanced | Selection | Input validation | Check delivery quantity · Warehouse | 4 |
+| 481 | Advanced | Selection | Input validation | Check reservation reference · Theatre | 3 |
+| 482 | Advanced | Selection | Input validation | Check temperature · Laboratory | 4 |
+| 483 | Advanced | Iteration + selection | Input validation | Log rejected seat numbers · Cinema | 3 |
+| 484 | Advanced | Iteration + selection | Input validation | Log rejected initials · Office | 3 |
+| 485 | Advanced | Iteration + selection | Input validation | Log rejected status codes · Depot | 3 |
+| 486 | Expert | Selection | Input validation | Check dispatch batch · Factory | 4 |
+| 487 | Expert | Selection | Input validation | Check identifier length · Archive | 4 |
+| 488 | Expert | Selection | Input validation | Check booking slot · Studio | 4 |
+| 489 | Expert | Iteration + selection | Input validation | Log rejected stock quantities · Store | 3 |
+| 490 | Expert | Iteration + selection | Input validation | Log rejected survey scores · Research | 3 |
+| 491 | Expert | Iteration + selection | Input validation | Log rejected catalogue codes · Library | 3 |
