@@ -1150,3 +1150,8 @@ Documentation-only checkpoint; no changes to index.html, challenge data or produ
 ## 2026-12-07 — Challenge 67 deferred
 
 - User requested skipping the external file-handling smoke test. Challenge 67 remains unverified, not failed or passed. No changes to the challenge or interface. Continue with Challenge 61 random numbers.
+
+
+## 2026-12-07 — Challenge 61 random-number smoke test
+
+- User reported success following the repeated-run instructions for Challenge 61. Random-number smoke test user-confirmed; individual rolls and forced boundary tests not separately reported. No code or interface changes. Next: Challenge 479 input validation retry.
