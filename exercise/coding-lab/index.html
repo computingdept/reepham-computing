@@ -208,6 +208,23 @@ body:not(.workspace) footer{margin-top:24px;font-size:12px}
 .workspace #completion{margin:8px 0}
 .workspace .task-grid{gap:0}
 @media(max-width:760px){.workspace .lab-section>summary{min-height:44px}.workspace .lab-iterative>summary{min-height:38px}}
+
+/* Coding Lab compact requirement cards — reveal help and checks only on demand. */
+.workspace #labWrite #programHeading{font-size:15px;line-height:1.35;font-weight:700;flex:1;min-width:0}
+.workspace #labWriteProgress{display:block;width:100%;height:5px;margin:0 0 9px;border:0;border-radius:8px;overflow:hidden;appearance:none;background:var(--soft);color:var(--green)}
+.workspace #labWriteProgress::-webkit-progress-bar{background:var(--soft);border-radius:8px}
+.workspace #labWriteProgress::-webkit-progress-value{background:var(--green);border-radius:8px}
+.workspace #labWriteProgress::-moz-progress-bar{background:var(--green);border-radius:8px}
+.workspace #labWrite .requirement-item{padding:8px 0 11px}
+.workspace #labWrite .requirement-item>.check{font-size:15px;line-height:1.45;padding:2px 0 5px;gap:9px}
+.workspace #labWrite .lab-step-actions{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0 26px}
+.workspace #labWrite .lab-step-button{font-size:12px;font-weight:600;line-height:1.3;min-height:30px;padding:5px 10px;border:1px solid var(--line);border-radius:6px;color:var(--muted);background:#fff;white-space:nowrap}
+.workspace #labWrite .lab-step-button:hover,.workspace #labWrite .lab-step-button[aria-expanded="true"]{background:var(--wash);color:var(--green);border-color:#a4bdb0}
+.workspace #labWrite .lab-run-button.is-done{color:var(--green)}
+.workspace #labWrite .inline-hint,.workspace #labWrite .lab-test-panel{margin:7px 0 0 26px;padding:8px 9px;background:var(--wash);border:1px solid var(--line);border-radius:6px;color:var(--ink);font-size:14px;line-height:1.45}
+.workspace #labWrite .lab-test-panel[hidden],.workspace #labWrite .inline-hint[hidden]{display:none!important}
+.workspace #labWrite .lab-test-panel .check{padding:0;font-size:14px;line-height:1.45}
+@media(max-width:760px){.workspace #labWrite .lab-step-button{min-height:36px}}
 </style></head><body><main>
 <header><a href="/exercise/paper2/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Paper 2 Skills</a><span class="course">RHS Computing · J277</span></header>
 <div class="mast"><h1>Coding Lab</h1></div>
@@ -325,7 +342,13 @@ function refreshSelection(){
  else generate();
 }
 function state(){return states.get(current.id)}
-function progress(){const st=state(),n=st.checked.filter(Boolean).length;const total=current.req.length*2+current.tests.length+(st.finalTotal||0),done=n+(st.devChecked||[]).filter(Boolean).length+(st.testChecked||[]).filter(Boolean).length+(st.finalChecked||[]).filter(Boolean).length;$("count").textContent=workspace?done+" / "+total:n+" / "+current.req.length;$("completion").hidden=!workspace||done!==total}
+function progress(){
+ const st=state(),n=st.checked.filter(Boolean).length,writeDone=n+(st.devChecked||[]).filter(Boolean).length,writeTotal=current.req.length*2;
+ const total=writeTotal+current.tests.length+(st.finalTotal||0),done=writeDone+(st.testChecked||[]).filter(Boolean).length+(st.finalChecked||[]).filter(Boolean).length;
+ $("count").textContent=workspace?writeDone+" / "+writeTotal:n+" / "+current.req.length;
+ const bar=$("labWriteProgress");if(bar){bar.max=writeTotal;bar.value=writeDone}
+ $("completion").hidden=!workspace||done!==total;
+}
 function hints(){const n=state().hints;$("hints").replaceChildren(...current.hints.slice(0,n).map((h,i)=>el("p",(i+1)+". "+h)));$("hint").disabled=n===current.hints.length;$("hintCount").textContent=n+" / "+current.hints.length}
 const NS="http://www.w3.org/2000/svg";
 function diagram(c){
@@ -529,13 +552,29 @@ $("hintLessonBack").addEventListener("click",()=>{if(hintLessonIndex>0){hintLess
 $("hintLessonNext").addEventListener("click",()=>{if(hintLessonIndex===hintLessonPages.length-1)$("hintLesson").close();else{hintLessonIndex++;renderHintLesson()}});
 $("hintLesson").addEventListener("click",e=>{if(e.target===$("hintLesson"))$("hintLesson").close()});
 function requirementRow(c,r,i){
- const check=checkRow(r,!!state().checked[i],v=>state().checked[i]=v);
  if(!workspace)return el("li",r,"preview-requirement");
- const wrap=el("div",undefined,"requirement-item"),row=el("div",undefined,"requirement-row"),hint=el("p",c.inlineHints[i],"inline-hint"),btn=el("button",undefined,"hint-icon");
- hint.id="requirement-hint-"+i;hint.hidden=true;btn.type="button";btn.setAttribute("aria-label","Hint for requirement "+(i+1));btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls",hint.id);
- btn.innerHTML='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 2H9s0-1-1-2Z"/></svg>';
+ const wrap=el("div",undefined,"requirement-item"),check=checkRow(r,!!state().checked[i],v=>state().checked[i]=v);
+ const actions=el("div",undefined,"lab-step-actions"),hint=el("p",c.inlineHints[i],"inline-hint"),btn=el("button","Hint","lab-step-button"),testBtn=el("button","Run & check","lab-step-button lab-run-button");
+ const testPanel=el("div",undefined,"lab-test-panel");
+ hint.id="requirement-hint-"+i;hint.hidden=true;testPanel.id="requirement-test-"+i;testPanel.hidden=true;
+ btn.type=testBtn.type="button";
+ btn.setAttribute("aria-label","Hint for requirement "+(i+1));btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls",hint.id);
+ testBtn.setAttribute("aria-label","Run and check requirement "+(i+1));testBtn.setAttribute("aria-expanded","false");testBtn.setAttribute("aria-controls",testPanel.id);
+ function setPanel(which){
+  hint.hidden=which!=="hint";testPanel.hidden=which!=="test";
+  if(c.id!=="30")btn.setAttribute("aria-expanded",String(!hint.hidden));
+  testBtn.setAttribute("aria-expanded",String(!testPanel.hidden));
+ }
  if(c.id==="30"){btn.removeAttribute("aria-expanded");btn.setAttribute("aria-haspopup","dialog");btn.setAttribute("aria-controls","hintLesson")}
- btn.addEventListener("click",()=>{if(c.id==="30"){const st=state();if(!st.hintsUsed)st.hintsUsed=new Set();st.hintsUsed.add(i);openCafeHint(i);return}const opening=hint.hidden;hint.hidden=!opening;btn.setAttribute("aria-expanded",String(opening));if(opening){const st=state();if(!st.hintsUsed)st.hintsUsed=new Set();st.hintsUsed.add(i)}});row.append(check,btn);const dev=checkRow(c.developmentChecks[i],!!state().devChecked[i],v=>state().devChecked[i]=v);dev.classList.add("development-check");const iterative=document.createElement("details");iterative.className="lab-iterative";iterative.append(el("summary","Iterative testing · Run & check"),dev);wrap.append(row,hint,iterative);return wrap;
+ btn.addEventListener("click",()=>{
+  const st=state();if(!st.hintsUsed)st.hintsUsed=new Set();
+  if(c.id==="30"){st.hintsUsed.add(i);setPanel("");openCafeHint(i);return}
+  const opening=hint.hidden;setPanel(opening?"hint":"");if(opening)st.hintsUsed.add(i);
+ });
+ testBtn.addEventListener("click",()=>setPanel(testPanel.hidden?"test":""));
+ const dev=checkRow(c.developmentChecks[i],!!state().devChecked[i],v=>{state().devChecked[i]=v;updateTestButton()});
+ function updateTestButton(){const done=!!state().devChecked[i];testBtn.textContent=done?"✓ Run & check":"Run & check";testBtn.classList.toggle("is-done",done)}
+ updateTestButton();testPanel.append(dev);actions.append(btn,testBtn);wrap.append(check,actions,hint,testPanel);return wrap;
 }
 function testLabel(t){if(current.level===1&&/^[+-]?\d+$/.test(t[0]))return "Enter "+t[0]+". Does it show "+t[1]+"?";const action=!t[2]?"Check: ":/^[+-]?\d+(?:\.\d+)?(?:\s*,\s*[+-]?\d+(?:\.\d+)?)*$/.test(t[0])?"Input: ":"Test: ";return action+t[0]+" → Expected result: "+t[1]}
 function sortedTests(c){const order={Boundary:1,Invalid:2,Normal:3,Erroneous:4};return c.tests.map((t,i)=>({t,i})).sort((a,b)=>(order[a.t[2]]??0)-(order[b.t[2]]??0))}
@@ -836,9 +875,10 @@ function setupLabWorkspaceSections(c){
  const visualPanel=make("labVisual","Visualisation",true);brief.after(visualPanel);visualPanel.append(visual);
  const plan=$("planSolution");plan.classList.add("lab-section");plan.querySelector("summary").textContent="Plan your solution";
  const head=document.querySelector(".requirements-head"),write=make("labWrite","",true);
- head.before(write);const heading=$("programHeading");heading.textContent="1. Write and test your code";
+ head.before(write);const heading=$("programHeading");heading.textContent="1. Write and test";
  const summary=write.firstElementChild;summary.replaceChildren(heading,$("count"));heading.style.margin="0";
- write.append($("developmentRoutine"),$("requirements"),$("iterativeName"));head.remove();
+ const progressBar=document.createElement("progress");progressBar.id="labWriteProgress";progressBar.setAttribute("aria-label","Write and test progress");progressBar.max=c.req.length*2;progressBar.value=0;
+ write.append(progressBar,$("developmentRoutine"),$("requirements"),$("iterativeName"));head.remove();
  const ref=$("erlReference");ref.classList.add("lab-section");ref.querySelector("summary").textContent="ERL reference";
  const oldTests=$("workspaceTests"),tests=make("labTerminal","2. Terminal testing");
  oldTests.before(tests);tests.append(oldTests);
@@ -860,7 +900,7 @@ function workspaceChecklist(c){
  const final=[];if(c.level>=3)final.push("Try one extra test of your own. Record what you tried, what you expected and what happened in Class Notebook.");if(c.level===4)final.push("Check your code is easy to read and works as intended. Fix any errors and test again.");
  st.finalTasks=final;st.finalTotal=final.length;
  $("workspaceFinal").replaceChildren(...final.map((t,i)=>checkRow(t,!!st.finalChecked[i],v=>st.finalChecked[i]=v)));
- $("programHeading").textContent="1. Write and test your code";$("developmentRoutine").hidden=false;$("iterativeName").hidden=false;$("workspaceTests").hidden=false;$("notebookExport").hidden=false;$("erlReference").hidden=false;$("erlReference").open=false;renderErlReference(c);renderSolutionFlowchart(c);
+ $("programHeading").textContent="1. Write and test";$("developmentRoutine").hidden=true;$("iterativeName").hidden=true;$("workspaceTests").hidden=false;$("notebookExport").hidden=false;$("erlReference").hidden=false;$("erlReference").open=false;renderErlReference(c);renderSolutionFlowchart(c);
  const focus=params.get("focus"),construct=params.get("construct");const next=filterChallenges(c.level,matchesConstruct(c,construct)?construct:"all",focus&&matchesTopic(c,focus)?focus:"all").filter(x=>x.id!==c.id);const nextLink=$("nextChallenge");nextLink.hidden=!next.length;if(next.length)nextLink.href=workspaceUrl(next[Math.floor(Math.random()*next.length)],focus,construct);else nextLink.removeAttribute("href");
 }
 function show(c){
