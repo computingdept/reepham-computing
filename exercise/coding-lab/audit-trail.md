@@ -572,3 +572,19 @@ Source parent at start: `a84b5a835ed23fd53080d7410d2014287f43de4e`. Bank content
 | 339 | Developer | Iteration | Subprograms | Draw a border · Noticeboard | 4 | Yes |
 | 340 | Developer | Iteration | Subprograms | Sum a countdown · Puzzle club | 5 | Yes |
 | 341 | Developer | Iteration | Subprograms | Grow a savings pot · Enterprise club | 4 | Yes |
+
+## 7 December 2026 — Skill 08 Advanced partial batch
+
+Source parent at start: `26c3bc6becb7377ca129aeea8796b457566673b1`. Bank content commit: [03bdd4e](https://github.com/computingdept/reepham-computing/commit/03bdd4e121bace81e3113f1e4134f6aa6b67e9b2). Advanced sequence 342–344; selection 345–347; iteration 348–350. 45 expected outputs independently checked using JavaScript calculations, not an ERL interpreter. 27/36 dedicated skill challenges present. Covers nested function calls without recursion, procedure/function decomposition, independent calculation functions, conditional returns via helper, compound Boolean functions, array parameters, building a string with a loop and a reporting procedure calling a state-update function. Input domains documented. Overall flowcharts use existing process shapes for calls, not separate subprogram diagrams. No UI changes. Source JS parse, unique IDs, prior bank preservation, construct mapping, requirement/hint/check alignment, trace line bounds, generated SVG and rich/plain export structure checked. Teacher review, actual ERL execution, browser visual review, PNG rendering and OneNote paste outstanding. Next: Skill 08 Expert (351–359).
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---:|---|
+| 342 | Advanced | Sequence | Subprograms | Journey duration · Bus company | 5 | Yes |
+| 343 | Advanced | Sequence | Subprograms | Packing labels · Fulfilment centre | 4 | Yes |
+| 344 | Advanced | Sequence | Subprograms | Room materials · Refurbishment | 5 | Yes |
+| 345 | Advanced | Selection | Subprograms | Discount decision · Bookshop | 5 | Yes |
+| 346 | Advanced | Selection | Subprograms | Tournament entry · Chess club | 6 | Yes |
+| 347 | Advanced | Selection | Subprograms | Temperature alert · Science technician | 6 | Yes |
+| 348 | Advanced | Iteration | Subprograms | Accumulated steps · Walking club | 5 | Yes |
+| 349 | Advanced | Iteration | Subprograms | Build a pattern · Text banner | 4 | Yes |
+| 350 | Advanced | Iteration | Subprograms | Progressive training · Cycling club | 5 | Yes |
