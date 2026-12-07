@@ -444,3 +444,19 @@ Source parent at start: `564da019234adf44cb35bbdbc03698a18d024c8e`. Bank content
 | 267 | Developer | Iteration | 1D arrays | Find a code · Equipment locker | 5 | Yes |
 | 268 | Developer | Iteration | 1D arrays | Change between readings · Energy monitor | 4 | Yes |
 | 269 | Developer | Iteration | 1D arrays | Bulk stock adjustment · Workshop | 4 | Yes |
+
+## 7 December 2026 — Skill 06 Advanced partial batch
+
+Source parent at start: `631bf75c2e481c3247cf494e201bea3b4aeaaea2`. Bank content commit: [5e64ac7](https://github.com/computingdept/reepham-computing/commit/5e64ac7aaa67fe00d43b10712c4118e57f1d7883). Advanced sequence 270–272; selection 273–275; iteration 276–278. 43 expected outputs independently checked using JavaScript array calculations, not an ERL interpreter. 27/36 dedicated skill challenges complete. No curriculum exclusions; valid input domains stated, including range order, distinct account/item indices, and the constrained tile domain. Used existing ERL array declarations and assignments; pure constructs retained for existing flowchart renderer. Source JS parse, unique IDs, prior bank preservation, construct mapping, matching requirements/hints/checks, trace line bounds, generated SVG and rich/plain export structure checked. Teacher review, actual ERL execution, browser visual review, PNG rendering and OneNote paste outstanding. Next: Skill 06 Expert (279–287). No UI changes.
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---:|---|
+| 270 | Advanced | Sequence | 1D arrays | Range total · Library visits | 5 | Yes |
+| 271 | Advanced | Sequence | 1D arrays | Route connections · Museum | 4 | Yes |
+| 272 | Advanced | Sequence | 1D arrays | Correct a payment · School trip | 4 | Yes |
+| 273 | Advanced | Selection | 1D arrays | Middle score · Judging panel | 6 | Yes |
+| 274 | Advanced | Selection | 1D arrays | Bundle reservation · Equipment hire | 5 | Yes |
+| 275 | Advanced | Selection | 1D arrays | One of each · Puzzle tiles | 6 | Yes |
+| 276 | Advanced | Iteration | 1D arrays | Reverse the playlist · Radio studio | 4 | Yes |
+| 277 | Advanced | Iteration | 1D arrays | Weighted assessment · Training course | 5 | Yes |
+| 278 | Advanced | Iteration | 1D arrays | Balance history · Savings club | 4 | Yes |
