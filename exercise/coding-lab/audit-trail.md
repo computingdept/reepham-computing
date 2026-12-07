@@ -700,3 +700,19 @@ Source parent at start: `233e860819061d959d288de234e5b2abb3b9f45f`. Bank content
 | 411 | Developer | Iteration + selection | Random number generation | Count successful shots · Basketball drill | 4 | Yes |
 | 412 | Developer | Iteration + selection | Random number generation | Find the best practice score · Games club | 5 | Yes |
 | 413 | Developer | Iteration | Random number generation | Generate a tile pattern · Puzzle designer | 5 | Yes |
+
+## 7 December 2026 — Skill 10 Advanced partial batch
+
+Source parent at start: `5375dcdddca93e4fb37308151eccad34fc383e68`. Bank content commit: [b560678](https://github.com/computingdept/reepham-computing/commit/b56067855d4aad11debf8a3b29c1ca7479bcfc88). Advanced sequence 414–416; selection 417–419; iteration 420–422 (421 also selection). 46 deterministic forced-value expected outputs independently matched JavaScript fixture calculations; 9 normal-run range and relationship checks specified, not executed. Mixed loop fixtures may use temporary indexed test arrays or a debugger; restore random calls after testing. 27/36 dedicated random generation challenges present; 422 total bank entries and 1700 test rows. Covers DIV/MOD coordinate mapping, distinct choices without retry loops, 2D random indexing, weighted categories, ordered overlapping conditions, Boolean overrides, indexed frequency counts, dual stopping conditions and array shuffling with changing bounds. JSON parse, unique IDs, construct mapping, trace line bounds and deterministic fixture ranges/results checked. Existing flowchart and export metadata supplied; no UI changes. Actual OCR ERL execution, randomness checks, trace semantics, browser/PNG rendering and OneNote paste remain outstanding. Next: Skill 10 Expert (423–431).
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---:|---|
+| 414 | Advanced | Sequence | Random number generation | Choose a seat · Theatre simulator | 6 | Yes |
+| 415 | Advanced | Sequence | Random number generation | Choose two distinct tasks · Classroom organiser | 6 | Yes |
+| 416 | Advanced | Sequence | Random number generation | Build a grid reference · Map maker | 6 | Yes |
+| 417 | Advanced | Selection | Random number generation | Choose a weighted activity · School fair | 7 | Yes |
+| 418 | Advanced | Selection | Random number generation | Score a pair · Puzzle competition | 6 | Yes |
+| 419 | Advanced | Selection | Random number generation | Select a repair priority · Workshop simulation | 7 | Yes |
+| 420 | Advanced | Iteration | Random number generation | Build a frequency table · Science experiment | 5 | Yes |
+| 421 | Advanced | Iteration + selection | Random number generation | Stop at a target · Robot simulator | 6 | Yes |
+| 422 | Advanced | Iteration | Random number generation | Shuffle three labels · Display designer | 6 | Yes |
