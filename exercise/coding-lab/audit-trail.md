@@ -1038,3 +1038,12 @@ Documentation-only checkpoint; no changes to index.html, challenge data or produ
 - Default: only Copy to OneNote; status displayed when needed. Alternative formatted/plain-text recovery controls become visible only if automatic rich copying fails, and are hidden again on successful copy or closing the preview.
 - JavaScript syntax check passed; all 515 challenge entries byte-identical. Existing two-column export document generator and all other workspace sections unchanged. Actual clipboard, live deployment and browser presentation not yet verified.
 - Resume the Challenge 51 UX/2D-array approval, then procedures/functions. Flowchart coverage checkpoint remains 398 generated, 68 authored, 49 missing.
+
+
+## 2026-12-07 — Compact write-and-test checklist (Coding Lab only)
+
+- Implementation commit: `9db218bdaefed16293b852aa5e4e71afa95c7d3a`. User approved reducing left-hand cognitive and visual overload.
+- Each requirement retains its original wording and checkbox, with compact Hint and Run & check buttons. Hint and iterative check content start hidden; opening one closes the other within that requirement. Different requirements remain independent. Completed iterative checks retain their tick and indicate completion on the button. Challenge 30 retains its existing guided hint dialog.
+- Section-specific progress counts requirements plus iterative checks (e.g. 0/6 for challenge 51), while total challenge completion still includes terminal tests and additional final tasks. Repetitive introductory and closing text hidden; original content and OneNote export unchanged.
+- Source-level checks: full JavaScript syntax, byte-identical 515-entry challenge bank, mock interaction tests for reveal/switch/close and retained completion state passed. Browser/mobile display, actual clipboard behaviour and deployment not yet verified.
+- Resume Challenge 51 UX and 2D-array approval, then procedures/functions. Flowchart baseline remains 398 generated, 68 authored, 49 missing.
