@@ -309,6 +309,46 @@ function diagram(c){
  function line(x1,y1,x2,y2){node("line",{x1,y1,x2,y2,stroke:"#8aa598","stroke-width":1.4})}
  function arrow(x1,y,x2){line(x1,y,x2,y);node("path",{d:"M"+(x2-5)+" "+(y-4)+" L"+x2+" "+y+" L"+(x2-5)+" "+(y+4),stroke:"#8aa598",fill:"none","stroke-width":1.4})}
  function cells(n,values,labels=false){const w=Math.min(31,222/n),x=(250-n*w)/2;for(let i=0;i<n;i++){rect(x+i*w+1,46,w-2,32,i===0&&kind===0?"#dcece3":"#f4f7f5");txt(x+(i+.5)*w,66,values[i]||"?",{bold:true,size:13});if(labels)txt(x+(i+.5)*w,91,i,{size:10,fill:"#62716b"})}}
+ // Challenge 51 only: trial the 2D grid without changing other challenges.
+ if(c.id==="51"){
+  const values=[[],[]];
+  for(const m of c.code.matchAll(/^seats\[(\d),(\d)\]\s*=\s*"([^"]*)"$/gm)){
+   const row=Number(m[1]),col=Number(m[2]);if(row<2&&col<2)values[row][col]=m[3];
+  }
+  if(values.every(row=>typeof row[0]==="string"&&typeof row[1]==="string")){
+   svg.setAttribute("viewBox","0 0 250 134");
+   svg.setAttribute("aria-label","Theatre seats: rows and columns indexed from zero");
+   txt(143,13,"Column index",{size:10,bold:true});
+   txt(20,63,"Row",{size:10});txt(20,75,"index",{size:10});
+   for(let j=0;j<2;j++)txt(104+j*78,30,j,{size:12,bold:true});
+   const boxes=[];
+   for(let i=0;i<2;i++){
+    txt(48,53+i*40,i,{size:12,bold:true});
+    for(let j=0;j<2;j++){
+     const box=node("rect",{x:66+j*78,y:34+i*40,width:76,height:38,rx:3,fill:"#f4f7f5",stroke:"#b6c8be","stroke-width":1.2});
+     txt(104+j*78,57+i*40,values[i][j],{bold:true,size:15});
+     boxes.push({box,i,j});
+    }
+   }
+   const controls=document.createElement("div");
+   controls.style.cssText="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0";
+   function chooser(name){
+    const label=document.createElement("label"),select=document.createElement("select");
+    label.textContent=name+" ";select.setAttribute("aria-label",name);
+    select.append(new Option("0","0"),new Option("1","1"));
+    label.append(select);controls.append(label);return select;
+   }
+   const row=chooser("row"),col=chooser("col"),status=el("figcaption","");
+   status.setAttribute("aria-live","polite");
+   function update(){
+    const i=Number(row.value),j=Number(col.value);
+    boxes.forEach(({box,i:r,j:c})=>{const active=r===i&&c===j;box.setAttribute("fill",active?"#cde3d7":"#f4f7f5");box.setAttribute("stroke",active?"#285348":"#b6c8be");box.setAttribute("stroke-width",active?"2.5":"1.2")});
+    status.textContent="seat = seats["+i+","+j+"] → "+values[i][j];
+   }
+   row.addEventListener("change",update);col.addEventListener("change",update);
+   figure.replaceChildren(svg,controls,status);update();return;
+  }
+ }
  let caption="";
  if(c.visual){const v=c.visual;if(v.kind==="example"){rect(20,20,210,91);txt(125,47,v.lines[0],{size:12,bold:true});txt(125,79,v.lines[1],{size:19,bold:true});caption=v.caption}else if(v.kind==="price"){rect(49,24,152,76);txt(125,44,v.item.toUpperCase(),{size:12});txt(125,77,"£"+v.price,{size:26,bold:true});caption="Price per item"}else if(v.kind==="threshold"){rect(20,35,210,58);txt(125,55,"MINIMUM",{size:11});txt(125,78,v.threshold,{size:23,bold:true});caption="Minimum required value"}else if(v.kind==="repeat"){cells(v.n,Array(v.n).fill("?"),false);caption=v.n+" daily inputs"}else if(v.kind==="array"){cells(v.values.length,v.values.map(String),true);caption="Scores and array indices"}else if(v.kind==="procedure"){rect(35,15,180,100);txt(125,38,"MENU",{size:12,bold:true});line(48,45,202,45);txt(125,68,v.lines[0],{size:14});txt(125,92,v.lines[1],{size:14});caption="Output from one procedure call"}}else if(kind===0){const n=[6,7,8][variant],prefix=["L","S","A"][variant];cells(n,[prefix,...Array(n-1).fill("?")],true);caption=n+" characters · fixed first character"}
  else if(kind===1){const n=[5,6,7][variant];cells(n,Array(n).fill("?"),true);caption=n+" scores · one-dimensional array"}
@@ -638,8 +678,8 @@ function erlFlowchartMetadata(code){
     // For loops with more complex bounds or steps need a reviewed diagram.
     const [,v,start,end]=m;
     // Only side-effect-free integer bounds, including stable string lengths.
-    const bound=/^(?:-?\d+|[A-Za-z_]\w*(?:\.length)?)(?:\s*[+-]\s*(?:\d+|[A-Za-z_]\w*(?:\.length)?))*$/;
-    const boundVars=[...end.matchAll(/[A-Za-z_]\w*(?:\.length)?/g)].map(x=>x[0].split(".")[0]);
+    const bound=/^(?:-?\d+|[A-Za-z_]\w*(?:\[(?:\d+|[A-Za-z_]\w*)\](?=\.length))?(?:\.length)?)(?:\s*[+-]\s*(?:\d+|[A-Za-z_]\w*(?:\[(?:\d+|[A-Za-z_]\w*)\](?=\.length))?(?:\.length)?))*$/;
+    const boundVars=[...end.matchAll(/[A-Za-z_]\w*/g)].map(x=>x[0]).filter(x=>x!=="length");
     if(++count>18||!bound.test(start)||!bound.test(end)||boundVars.includes(v))fail();
     const bodyStart=i;const body=read(depth+1,/^next\b/i);
     const n=peek().match(/^next\s+([A-Za-z_]\w*)$/i);if(!n||n[1]!==v||!body.length)fail();i++;
