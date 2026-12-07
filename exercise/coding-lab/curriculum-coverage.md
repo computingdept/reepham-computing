@@ -24,7 +24,7 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 | Random number generation | 53, 396, 397, 398 | 61, 399, 400, 401 | 68, 402, 403, 404
 | Records | 54, 432, 433, 434 | 62, 435, 436, 437, 440 | 69, 438, 439, 440
 | Input validation | — | 63, 468, 469, 470 | 70, 471, 472, 473 |
-| Authentication | — | 49 | 71
+| Authentication | — | 49, 492, 493, 494 | 71, 495, 496, 497 |
 
 ### Level 2 — Developer
 
@@ -42,7 +42,7 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 | Random number generation | 405, 406, 407 | 408, 409, 410, 411, 412 | 411, 412, 413
 | Records | 441, 442, 443 | 444, 445, 446, 447, 448, 449 | 447, 448, 449
 | Input validation | — | 01, 02, 03, 04, 05, 06, 07, 08, 09, 474, 475, 476, 477, 478, 479 | 01, 02, 03, 04, 05, 06, 07, 08, 09, 477, 478, 479 |
-| Authentication | — | — | —
+| Authentication | — | 498, 499, 500 | 501, 502, 503 |
 
 ### Level 3 — Advanced
 
@@ -60,7 +60,7 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 | Random number generation | 414, 415, 416 | 417, 418, 419, 421 | 420, 421, 422
 | Records | 450, 451, 452 | 453, 454, 455, 456, 457, 458 | 456, 457, 458
 | Input validation | — | 10, 11, 12, 16, 17, 18, 480, 481, 482, 483, 484, 485 | 10, 11, 12, 16, 17, 18, 483, 484, 485 |
-| Authentication | — | — | —
+| Authentication | — | 504, 505, 506, 507, 508, 509 | 507, 508, 509 |
 
 ### Level 4 — Expert
 
@@ -78,7 +78,7 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 | Random number generation | 423, 424, 425 | 25, 26, 27, 426, 427, 428, 429, 430, 431 | 25, 26, 27, 429, 430, 431
 | Records | 459, 460, 461 | 462, 463, 464, 465, 466, 467 | 465, 466, 467
 | Input validation | — | 19, 20, 21, 22, 23, 24, 25, 26, 27, 486, 487, 488, 489, 490, 491 | 19, 20, 21, 22, 23, 24, 25, 26, 27, 489, 490, 491 |
-| Authentication | — | — | —
+| Authentication | — | 510, 511, 512, 513, 514, 515 | 513, 514, 515 |
 
 ## Build log
 
@@ -304,3 +304,5 @@ Planning audit only. No changes to the live selector, bank, challenge grades, hi
 - 7 December 2026: Skill 11 Records complete (432–467); Advanced and Expert 450–467 added in commit b0798af. 60 new expected results matched local model; structural checks passed. 467 bank entries and 1893 supplied terminal-test rows. Next: Skill 12 Input validation (selection and iteration only). Actual ERL execution, browser and OneNote paste pending.
 
 - 7 December 2026: Skill 12 Input validation complete (468–491); 491 bank entries and 1973 supplied terminal-test rows. 80 new expected results matched a limited model. Selection and iteration matrix updated. Optional trace/flow metadata, actual ERL, browser and OneNote testing pending. Next: Skill 13 Authentication (492–515).
+
+- 7 December 2026: Skill 13 Authentication complete (492–515); all 13 skill allocations complete. 515 bank entries and 2054 supplied terminal-test rows. 81 expected results matched separate reference calculations. Authentication matrix updated using selector logic. Actual ERL execution, optional trace/flow metadata for final 48, browser and OneNote testing and teacher review pending.
