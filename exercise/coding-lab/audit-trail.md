@@ -684,3 +684,19 @@ Source parent at start: `ad9b87847ed342aeb4579121b1fed2c3f1f933f1`. Bank content
 | 402 | Starter | Iteration | Random number generation | Fill a scoreboard · Sports day | 4 | Yes |
 | 403 | Starter | Iteration | Random number generation | Count robot steps · Coding club | 4 | Yes |
 | 404 | Starter | Iteration | Random number generation | Generate a sample code · Puzzle club | 4 | Yes |
+
+## 7 December 2026 — Skill 10 Developer partial batch
+
+Source parent at start: `233e860819061d959d288de234e5b2abb3b9f45f`. Bank content commit: [e7bdea5](https://github.com/computingdept/reepham-computing/commit/e7bdea5f6cdb0200252f83318fc080fdb3aeb3fa). Developer sequence 405–407; selection 408–410; iteration 411–413 (411 and 412 also selection). 38 deterministic forced-value expected outputs independently matched JavaScript fixture calculations; 9 repeated normal-run range and relationship checks specified, not executed. Mixed loop fixtures can use a temporary indexed test array or debugger; restore original random calls after testing. 18/36 dedicated random generation challenges present; 413 total bank entries and 1645 test rows. Covers signed bounds, zero-based array indexing, constrained time data, three-way classification, conditional arithmetic, compound Boolean conditions, counting successes, maximum tracking and random string patterns. JSON parse, unique IDs, construct mapping, trace line bounds and deterministic fixture ranges/results checked. Existing flowchart and export metadata supplied; no UI changes. Actual OCR ERL execution, randomness checks, trace semantics, browser/PNG rendering and OneNote paste remain outstanding. Next: Skill 10 Advanced (414–422).
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---|---|
+| 405 | Developer | Sequence | Random number generation | Shift the temperature · Weather simulator | 5 | Yes |
+| 406 | Developer | Sequence | Random number generation | Select a practice word · Spelling club | 5 | Yes |
+| 407 | Developer | Sequence | Random number generation | Build a practice time · Timetable trainer | 5 | Yes |
+| 408 | Developer | Selection | Random number generation | Classify a delivery slot · Logistics club | 7 | Yes |
+| 409 | Developer | Selection | Random number generation | Check the gate simulation · Theme park | 5 | Yes |
+| 410 | Developer | Selection | Random number generation | Award a challenge badge · Activity club | 6 | Yes |
+| 411 | Developer | Iteration + selection | Random number generation | Count successful shots · Basketball drill | 4 | Yes |
+| 412 | Developer | Iteration + selection | Random number generation | Find the best practice score · Games club | 5 | Yes |
+| 413 | Developer | Iteration | Random number generation | Generate a tile pattern · Puzzle designer | 5 | Yes |
