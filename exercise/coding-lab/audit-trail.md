@@ -2,7 +2,7 @@
 
 Created 6 December 2026. This is the persistent build and review record. The retrospective entries below are based on the current source and the recorded development commits; this is not a new independent teacher approval or an ERL execution report.
 
-Current source: [index.html at c47d66a](https://github.com/computingdept/reepham-computing/blob/c47d66af6ee022b27d9ff920e60e8be5a615208d/exercise/coding-lab/index.html). Blob: `75bb99c6a857f8e3163bfab63a1dea262e6bf749`. Bank: **215 challenges, 759 supplied terminal-test rows**. Skills 01–04 complete: 36 new challenges per skill, 144 new challenges in total (72–215). Skill 04: 123 supplied tests.
+Current source: [index.html at b0798af](https://github.com/computingdept/reepham-computing/blob/b0798afe887a0edc4ead33782cd57fb006dea2f7/exercise/coding-lab/index.html). Blob: `af92720763344bda9a02bb1e4e7aa25cef4a6ffc`. Bank: **467 challenges, 1893 supplied terminal-test rows**. Skills 01–11 complete in source: 36 dedicated new challenges per skill (396 new entries, IDs 72–467). Next: Skill 12 Input validation; Skill 13 Authentication. The original 71 entries are retained.
 
 Companion document: [curriculum coverage matrix](curriculum-coverage.md). Git history is the source of truth for prior versions.
 
@@ -764,3 +764,28 @@ Source parent at start: `acc8a8b38dc50e88dcf31eac6008cf3fe5b2561e`. Bank content
 | 447 | Developer | Iteration + selection | Records | Find a matching record · Club register | 4 | Yes |
 | 448 | Developer | Iteration + selection | Records | Find the largest delivery · School kitchen | 4 | Yes |
 | 449 | Developer | Iteration + selection | Records | Count orders by status · Office register | 5 | Yes |
+
+## 7 December 2026 — Skill 11 Records completion
+
+Source commit [b0798af](https://github.com/computingdept/reepham-computing/commit/b0798afe887a0edc4ead33782cd57fb006dea2f7). Advanced sequence 450–452, selection 453–455, iteration 456–458; Expert sequence 459–461, selection 462–464, iteration 465–467. All 36 dedicated Records questions (432–467) are now present. The final 18 questions include 60 expected outputs checked against a limited local model of the authored ERL subset, with trace line execution derived from the same model; JSON, uniqueness, existing bank preservation, source JS parse, construct mapping and export structure passed. Fixed-format text continues to represent records using named fields. No interface changes. Actual ERL interpreter execution, browser visual rendering, independent trace review and OneNote paste remain outstanding. Teacher review pending. Next: Skill 12 Input validation (468–491; selection and iteration only, 3 questions per applicable level/construct). Skill 13 Authentication follows (492–515). Historical entries below previous summary headings remain as records of their original development stages.
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---:|---|
+| 450 | Advanced | Sequence | Records | Merge dispatch fields · Depot | 3 | Yes |
+| 451 | Advanced | Sequence | Records | Delayed departure · Rail office | 3 | Yes |
+| 452 | Advanced | Sequence | Records | Invoice balance · Stationery | 3 | Yes |
+| 453 | Advanced | Selection | Records | Release a consignment · Warehouse | 4 | Yes |
+| 454 | Advanced | Selection | Records | Compare appointment times · Clinic | 3 | Yes |
+| 455 | Advanced | Selection | Records | Decide a loan renewal · Library | 4 | Yes |
+| 456 | Advanced | Selection + Iteration | Records | Total batch values · Kitchen | 3 | Yes |
+| 457 | Advanced | Selection + Iteration | Records | Earliest free slot · Booking office | 3 | Yes |
+| 458 | Advanced | Selection + Iteration | Records | Apply status update · Equipment store | 3 | Yes |
+| 459 | Expert | Sequence | Records | Reformat stock count · Inventory | 4 | Yes |
+| 460 | Expert | Sequence | Records | Reconcile meter readings · Facilities | 3 | Yes |
+| 461 | Expert | Sequence | Records | Encode dispatch summary · Courier | 3 | Yes |
+| 462 | Expert | Selection | Records | Detect room clashes · Timetable | 4 | Yes |
+| 463 | Expert | Selection | Records | Rank two results · Tournament | 3 | Yes |
+| 464 | Expert | Selection | Records | Select routing class · Dispatch centre | 5 | Yes |
+| 465 | Expert | Selection + Iteration | Records | Reconcile deliveries · Stores | 3 | Yes |
+| 466 | Expert | Selection + Iteration | Records | Count status transitions · Equipment log | 3 | Yes |
+| 467 | Expert | Selection + Iteration | Records | Select winning order · Sales office | 3 | Yes |
