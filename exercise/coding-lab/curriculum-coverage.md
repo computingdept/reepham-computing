@@ -22,7 +22,7 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 | Subprograms | 40, 41, 42, 324, 325, 326 | 59, 327, 328, 329 | 66, 330, 331, 332 |
 | File handling | 52, 360, 361, 362 | 60, 363, 364, 365 | 67, 366, 367, 368 |
 | Random number generation | 53, 396, 397, 398 | 61, 399, 400, 401 | 68, 402, 403, 404 |
-| Records | 54 | 62 | 69 |
+| Records | 54, 432, 433, 434 | 62, 435, 436, 437, 440 | 69, 438, 439, 440 |
 | Input validation | — | 63 | 70 |
 | Authentication | — | 49 | 71 |
 
@@ -296,3 +296,5 @@ Planning audit only. No changes to the live selector, bank, challenge grades, hi
 - 7 December 2026: Skill 10 Advanced batch (414–422) complete; 27/36 dedicated challenges. 422 bank entries and 1700 supplied terminal-test rows. 46 deterministic forced-value fixtures independently checked; 9 normal-run range/relationship checks specified but not executed. Iteration challenge 421 also includes selection. Next: Skill 10 Expert (423–431). Actual ERL random generation, browser and OneNote paste pending.
 
 - 7 December 2026: Skill 10 Expert batch (423–431) complete; all 36 dedicated random number generation challenges (396–431), 195 test rows. 431 bank entries and 1757 supplied terminal-test rows. 48 deterministic forced-value fixtures independently checked; 9 normal-run checks specified but not executed. Expert matrix updated including legacy random-number aliases. Iteration tasks 429–431 also include selection. Next: Skill 11 Records — Starter (432–440). Actual ERL random generation, browser and OneNote paste pending.
+
+- 7 December 2026: Skill 11 Records Starter batch (432–440) complete; 9/36 dedicated challenges. 440 bank entries and 1792 supplied terminal-test rows. 35 expected outputs independently checked. Fixed-format text represents records consistently with the existing approach; no unsupported record declaration syntax introduced. Challenge 440 includes iteration and selection. Next: Skill 11 Records Developer (441–449). Actual ERL execution, browser and OneNote paste pending.
