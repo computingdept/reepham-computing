@@ -604,3 +604,19 @@ Source parent at start: `e746fc217bf93fee06c2f0fb35d102528988f938`. Bank content
 | 357 | Expert | Iteration | Subprograms | Find a product · Catalogue | 5 | Yes |
 | 358 | Expert | Iteration | Subprograms | Weighted check · Library scanner | 6 | Yes |
 | 359 | Expert | Iteration | Subprograms | Check the batch · Quality control | 6 | Yes |
+
+## 7 December 2026 — Skill 09 Starter partial batch
+
+Source parent at start: `37d421c7f285d2d1342a0768614aa4b3857a6433`. Bank content commit: [7346565](https://github.com/computingdept/reepham-computing/commit/7346565bd842974eddbd16d4a856e745590df46b). Starter sequence 360–362; selection 363–365; iteration 366–368. 36 expected screen/file outputs independently checked using JavaScript fixture calculations, not an ERL interpreter or actual file I/O. 9/36 dedicated skill challenges present. Covers successive line reads, numeric casting, file creation and writes, comparison, EOF checks, counting, accumulation and copying. Exact per-test source contents, line separators, empty-file meaning, keyboard inputs and absent destination preconditions documented. No file fixtures automatically created; students prepare/reset files in the editor as stated. Existing ERL file methods and flowchart metadata used; no UI changes. Source JS parse, unique IDs, prior bank preservation, construct mapping, requirement/hint/check alignment, trace line bounds, generated SVG and rich/plain export structure checked. Teacher review, actual ERL execution and file I/O, browser visual review, PNG rendering and OneNote paste outstanding. Next: Skill 09 Developer (369–377).
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---:|---|
+| 360 | Starter | Sequence | File handling | Reverse the announcements · School office | 4 | Yes |
+| 361 | Starter | Sequence | File handling | Stock delivery · Workshop | 4 | Yes |
+| 362 | Starter | Sequence | File handling | Save a booking · Community centre | 3 | Yes |
+| 363 | Starter | Selection | File handling | Check a dispatch label · Post room | 4 | Yes |
+| 364 | Starter | Selection | File handling | Is there a message? · Reception | 4 | Yes |
+| 365 | Starter | Selection | File handling | Check the allowance · Travel office | 4 | Yes |
+| 366 | Starter | Iteration | File handling | Count the entries · Library club | 4 | Yes |
+| 367 | Starter | Iteration | File handling | Total collected · Charity stall | 5 | Yes |
+| 368 | Starter | Iteration | File handling | Copy a reading list · Book club | 4 | Yes |
