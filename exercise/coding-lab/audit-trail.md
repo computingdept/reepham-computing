@@ -428,3 +428,19 @@ Source parent at start: `2841eb52abd6cabfe94f7223ecc93c4f3e849f63`. Bank content
 | 258 | Starter | Iteration | 1D arrays | Register entries · Chess club | 4 | Yes |
 | 259 | Starter | Iteration | 1D arrays | Reverse queue · Theatre rehearsal | 4 | Yes |
 | 260 | Starter | Iteration | 1D arrays | Weekly donations · Food bank | 4 | Yes |
+
+## 7 December 2026 — Skill 06 Developer partial batch
+
+Source parent at start: `564da019234adf44cb35bbdbc03698a18d024c8e`. Bank content commit: [cdc467c](https://github.com/computingdept/reepham-computing/commit/cdc467c5c7f7612d5f1b787236963c45091747e1). Developer sequence 261–263; selection 264–266; iteration 267–269. 38 expected outputs independently checked using JavaScript array calculations, not an ERL interpreter. 18/36 dedicated skill challenges complete. No curriculum exclusions; valid input domains stated, sentinel search tests cover absent and duplicate values, and modulo neighbour access remains in bounds. Existing ERL array declarations and individual element assignments used; pure constructs retained to fit the existing flowchart renderer. Source JS parse, unique IDs, prior bank preservation, construct mapping, matching requirements/hints/checks, trace line bounds, generated SVG and rich/plain export structure checked. Teacher review, actual ERL execution, browser visual review, PNG rendering and OneNote paste outstanding. Next: Skill 06 Advanced (270–278), then Expert. No UI changes.
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---:|---|
+| 261 | Developer | Sequence | 1D arrays | Rolling readings · Weather station | 4 | Yes |
+| 262 | Developer | Sequence | 1D arrays | Three votes · Student council | 4 | Yes |
+| 263 | Developer | Sequence | 1D arrays | Pick and pack · Stationery store | 4 | Yes |
+| 264 | Developer | Selection | 1D arrays | Relay teams · Athletics meet | 4 | Yes |
+| 265 | Developer | Selection | 1D arrays | Two empty seats · Cinema desk | 4 | Yes |
+| 266 | Developer | Selection | 1D arrays | Reading order · Science lab | 5 | Yes |
+| 267 | Developer | Iteration | 1D arrays | Find a code · Equipment locker | 5 | Yes |
+| 268 | Developer | Iteration | 1D arrays | Change between readings · Energy monitor | 4 | Yes |
+| 269 | Developer | Iteration | 1D arrays | Bulk stock adjustment · Workshop | 4 | Yes |
