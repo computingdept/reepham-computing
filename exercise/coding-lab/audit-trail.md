@@ -1055,3 +1055,11 @@ Documentation-only checkpoint; no changes to index.html, challenge data or produ
 - Minimal correction: changed the Write and test default to closed and removed extension panel creation. Existing independent disclosure controls, one-button OneNote export, editor, checklist and challenge bank preserved. Extension data retained in the original bank; no change to exported content.
 - Source checks passed: JavaScript syntax, byte-identical 515 challenge entries, scenario open, write/test closed, extension panel absent. Live deployment/browser verification pending.
 - No further UX additions without agreement. Resume Challenge 51 review, then procedures/functions; flowchart checkpoint remains 398 generated, 68 authored fallbacks, 49 missing.
+
+
+## 2026-12-07 — Coding Lab workspace UX approved
+
+- User confirmed the revised Challenge 51 workspace layout was good after successful GitHub Pages deployment (`3c8446b1c164123ebe6fa0d5f9931d09978b64bc`, run 47897152810).
+- Freeze the approved UX: one Copy to OneNote button, scenario open, remaining sections closed by default, independent disclosure, compact requirement controls, no extension panel. Coding Lab only; no redesign or additional features without agreement.
+- Approval relates to the workspace presentation; external interpreter execution, detailed 2D interaction and actual OneNote paste remain separate verification items unless explicitly confirmed.
+- Resume central flowchart converter phase 3: procedures and functions, separate main-program and subprogram diagrams. Baseline: 398 automatic, 68 authored fallbacks, 49 missing (515 total). Then complete remaining flowcharts and separately audit trace tables/exports.
