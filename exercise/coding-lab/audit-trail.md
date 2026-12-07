@@ -1132,3 +1132,10 @@ Documentation-only checkpoint; no changes to index.html, challenge data or produ
 - Implementation `0980444e37d7437b90294bf8855f44fcb01b8c84`: reviewed all 123 flagged traces, added 185 missing relevant variable/parameter columns across 94 tables; 29 required no changes. Fixed literal assignments, static arrays, constants and file handles need no additional columns where already evident in code; existing condition and indexed-cell columns retained. Unexecuted branches do not require columns for variables that never appear on the selected path.
 - All 515 source exports passed original-code and blank-row checks; only trace headers changed. Largest table now has 15 columns (342); 355 has 14. Readability in OneNote remains unverified. Existing workspace, model solutions, tests, flowcharts and export template unchanged.
 - Next: live ERL execution and OneNote paste verification; external interpreter access remains blocked in the current execution environment.
+
+
+## 2026-12-07 — Challenge 51 external interpreter invalid test
+
+- User screenshot confirms row 4, column 2 produces an index-out-of-range runtime error on line 8 in the external OCR ERL interpreter. This is expected outside the stated valid-index precondition (0 or 1).
+- Implementation `0e21ff686a8043f85f7b4b03893bccff69d49cb4`: retained three existing valid terminal tests and added the observed invalid test (4, 2; Runtime error: index out of range). Source read-back passed. No change to solution, trace, flowchart, validation logic or layout.
+- User subsequently reported 'Worked'; exact valid input/output not specified, so individual valid rows are not marked independently verified. Next smoke test: challenge 59, function return and Boolean selection.
