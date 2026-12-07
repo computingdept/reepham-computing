@@ -1139,3 +1139,9 @@ Documentation-only checkpoint; no changes to index.html, challenge data or produ
 - User screenshot confirms row 4, column 2 produces an index-out-of-range runtime error on line 8 in the external OCR ERL interpreter. This is expected outside the stated valid-index precondition (0 or 1).
 - Implementation `0e21ff686a8043f85f7b4b03893bccff69d49cb4`: retained three existing valid terminal tests and added the observed invalid test (4, 2; Runtime error: index out of range). Source read-back passed. No change to solution, trace, flowchart, validation logic or layout.
 - User subsequently reported 'Worked'; exact valid input/output not specified, so individual valid rows are not marked independently verified. Next smoke test: challenge 59, function return and Boolean selection.
+
+
+## 2026-12-07 — Challenge 59 function smoke test
+
+- User reported 'Worked' following the Challenge 59 external interpreter test instructions (ages 11, 12, 13). Function smoke test user-confirmed; individual inputs and outputs not separately reported. No code or interface changes.
+- Next: Challenge 67, file reading and end-of-file loop, using messages.txt with Hello and Welcome on separate lines. Record observed results before proceeding to random numbers and input validation.
