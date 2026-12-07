@@ -978,3 +978,11 @@ Source commit [a2be9b9](https://github.com/computingdept/reepham-computing/commi
 - Challenge text, model solutions, tests, trace metadata and export layout unchanged. Existing trace algorithms remain a separate audit item.
 - Browser rendering, live deployment, visual inspection and OneNote paste remain unverified for this converter.
 - Implementation commits: `8d2b95b83d4cc9a498b7d977b4c3ae7603dd685a`, `6df5ec76631a49d2052319affb2f5a1c6ef1f53e`.
+
+
+## 2026-12-07 — Central OCR ERL flowchart converter (phase 2)
+
+- Implementation commit: `9dbd50846c9733a01d92f17c759369d09076ae7b`.
+- Extended supported statements to array initializers and indexed assignments, random values, file creation/open/close/readLine/writeLine, and ascending for loops with stable integer expression bounds (including string length). Increased supported control nesting to three levels while retaining diagram size and node limits.
+- All 515 challenges evaluated: 398 generated (67 additional; 29 of the original missing diagrams now generated), 68 authored fallbacks, 49 still missing. No phase-one coverage regressions; synthetic checks for array initialization, file iteration, string-length bounds and nested counted loops passed. Counter mutation, bound mutation, random bounds and unsupported step syntax rejected in synthetic tests.
+- Existing challenge data, model solutions, tests, trace metadata and OneNote layout unchanged. Subprogram definitions and oversized diagrams still require separate treatment. Browser, live deployment and OneNote paste remain unverified for phase two; tests were source-level.
