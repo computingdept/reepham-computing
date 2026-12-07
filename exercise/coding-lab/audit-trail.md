@@ -492,3 +492,19 @@ Source parent at start: `9a71b6e16fd9e3e80233b07784f36aabdd15f9f9`. Bank content
 | 294 | Starter | Iteration | 2D arrays | Column total · Book deliveries | 2 | Yes |
 | 295 | Starter | Iteration | 2D arrays | Fill a row · Scoreboard | 3 | Yes |
 | 296 | Starter | Iteration | 2D arrays | Diagonal trail · Map puzzle | 3 | Yes |
+
+## 7 December 2026 — Skill 07 Developer partial batch
+
+Source parent at start: `add63c0fab6957ed5408ba53254befea990793b6`. Bank content commit: [b2fd854](https://github.com/computingdept/reepham-computing/commit/b2fd854961990f7855532dae0e5e5d0e3f722841). Developer sequence 297–299; selection 300–302; iteration 303–305. 36 expected outputs independently checked using JavaScript array calculations, not an ERL interpreter. 18/36 dedicated skill challenges complete. No curriculum exclusions; input bounds stated; calculated coordinates use DIV, MOD, reflection or complementary indices. Existing ERL 2D array declarations and cell assignments used. Existing flowchart renderer supports the chosen single-loop algorithms; nested loops remain for later review. Source JS parse, unique IDs, prior bank preservation, construct mapping, requirement/hint/check alignment, trace line bounds, generated SVG and rich/plain export structure checked. Teacher review, actual ERL execution, browser visual review, PNG rendering and OneNote paste outstanding. Next: Skill 07 Advanced (306–314). No UI changes.
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---:|---|
+| 297 | Developer | Sequence | 2D arrays | Shelf ticket · Warehouse | 5 | Yes |
+| 298 | Developer | Sequence | 2D arrays | Mirror label · Art exhibition | 4 | Yes |
+| 299 | Developer | Sequence | 2D arrays | Exchange bookings · Community hall | 4 | Yes |
+| 300 | Developer | Selection | 2D arrays | Compare team totals · Sports league | 4 | Yes |
+| 301 | Developer | Selection | 2D arrays | Path access · Museum map | 4 | Yes |
+| 302 | Developer | Selection | 2D arrays | Corner pattern · Puzzle club | 5 | Yes |
+| 303 | Developer | Iteration | 2D arrays | Copy a schedule · Music rooms | 2 | Yes |
+| 304 | Developer | Iteration | 2D arrays | Opposite diagonal · Light panel | 4 | Yes |
+| 305 | Developer | Iteration | 2D arrays | Read across the grid · Stockroom | 4 | Yes |
