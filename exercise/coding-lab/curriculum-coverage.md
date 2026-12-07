@@ -39,7 +39,7 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 | 2D arrays | 297, 298, 299 | 300, 301, 302 | 303, 304, 305 |
 | Subprograms | 333, 334, 335 | 07, 08, 09, 336, 337, 338 | 07, 08, 09, 339, 340, 341 |
 | File handling | 369, 370, 371 | 372, 373, 374 | 375, 376, 377 |
-| Random number generation | — | — | — |
+| Random number generation | 405, 406, 407 | 408, 409, 410, 411, 412 | 411, 412, 413 |
 | Records | — | — | — |
 | Input validation | — | 01, 02, 03, 04, 05, 06, 07, 08, 09 | 01, 02, 03, 04, 05, 06, 07, 08, 09 |
 | Authentication | — | — | — |
@@ -290,3 +290,5 @@ Planning audit only. No changes to the live selector, bank, challenge grades, hi
 - 7 December 2026: Skill 09 Expert batch (387–395) complete; all 36 dedicated file handling challenges (360–395) across four levels and three constructs, 168 terminal-test rows. 395 bank entries and 1562 supplied terminal-test rows. Expert coverage recalculated from selector logic; iteration challenges with selection also appear in selection. Next: Skill 10 — Random number generation, Starter (396–404). Actual ERL, file I/O, browser and OneNote paste pending.
 
 - 7 December 2026: Skill 10 Starter batch (396–404) complete; 9/36 dedicated challenges. 404 bank entries and 1598 supplied terminal-test rows. 27 deterministic forced-value fixtures independently checked; 9 normal-run range/relationship checks specified but not executed. Next: Skill 10 Developer (405–413). Actual ERL random generation, browser and OneNote paste pending.
+
+- 7 December 2026: Skill 10 Developer batch (405–413) complete; 18/36 dedicated challenges. 413 bank entries and 1645 supplied terminal-test rows. 38 deterministic forced-value fixtures independently checked; 9 normal-run range/relationship checks specified but not executed. Iteration challenges 411 and 412 also include selection. Next: Skill 10 Advanced (414–422). Actual ERL random generation, browser and OneNote paste pending.
