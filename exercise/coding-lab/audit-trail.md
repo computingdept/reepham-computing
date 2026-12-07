@@ -920,3 +920,23 @@ Source commit [b6ba29d](https://github.com/computingdept/reepham-computing/commi
 | 483 | Validate a group seat request · Cinema | 5 |
 | 484 | Check route symbols · Robotics club | 7 |
 | 485 | Validate a stream of status codes · Depot | 4 |
+
+
+## 7 December 2026 — QA priority 4: Developer and Advanced authentication
+
+Source commit [34b29fb](https://github.com/computingdept/reepham-computing/commit/34b29fb77cd392b0cad83fa3ea661b4c02c3e53c). Revised IDs 498–509 in place; 503 other entries, existing interface, levels and construct classifications preserved. Developer progresses from single account and multiple account pairs to enabled-state checking, counted retries, cancellation and confirmation. Advanced includes timed lockout, account availability and lockout priority, reusable function, bounded credential-pair attempts, independent login statistics and an authenticated password-change simulation. 55 supplied expected outputs matched separate reference calculations; 515 bank entries and 2,122 supplied terminal-test rows. Plain-text credentials and unlimited retries remain explicitly teaching simulations, not production patterns. Boolean display in 502, actual ERL execution, trace and flowchart metadata, browser and OneNote paste testing remain pending. Priority 4 complete; next: starter boundary/variety spot check, then missing visual metadata audit, before technical execution.
+
+| ID | Revised challenge | Tests |
+|---|---|---:|
+| 498 | Match both credentials · Training office | 5 |
+| 499 | Match one of two account pairs · Demo gym | 5 |
+| 500 | Check access for an enabled account · Simulator | 5 |
+| 501 | Count attempts to log in · Practice shop | 3 |
+| 502 | Allow a login to be cancelled · Demo club | 5 |
+| 503 | Confirm a sensitive action · Training theatre | 4 |
+| 504 | Check a temporary login lock · Training terminal | 4 |
+| 505 | Check account status and remaining attempts · Demo archive | 6 |
+| 506 | Use an authentication function · Practice desk | 5 |
+| 507 | Limit complete login attempts · Demo kiosk | 4 |
+| 508 | Audit independent login checks · Practice locker | 4 |
+| 509 | Confirm a password change · Training console | 5 |
