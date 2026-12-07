@@ -19,17 +19,26 @@ function make(focus,level,n){
  add(`Stored result (${w} bits)`,bin(raw));add("Stored signed value",decode(raw));add("Signed overflow?",overflow?"Yes":"No",["Yes","No"]);
  ex("Exact calculation",`${a} ${sub?"−":"+"} ${b} = ${actual}`,"Compare exact result with signed range.");ex("Fixed-width word",bin(raw),"Only the low word bits remain.");ex("Interpret stored value",String(decode(raw)),overflow?"The mathematical result cannot fit; signed overflow occurs.":"The mathematical result fits.");
  if(l>=1)add("Exact mathematical result",actual);if(l===2)add("Does a carry-out alone prove signed overflow?","No",["Yes","No"]);
+ }else if(focus==="shifts"){
+ const width=8,limit=128,mask=255,word=v=>(v&mask).toString(2).padStart(width,"0"),signed=v=>(v&128)?(v&mask)-256:v&mask;
+ const v=n%2===0?-(3+(n*7)%125):1+(n*11)%127,k=l===0?1:1+n%3,logical=(v&mask)>>>k,arithmetic=Math.floor(v/2**k);
+ prompt="Compare logical and arithmetic shifts of an 8-bit two's-complement integer.";
+ code="Original word: "+word(v)+" ("+v+")\nShift right by "+k+" place(s), starting from the original word each time. Discard bits outside the byte.";
+ add("Logical right shift (8 bits)",word(logical));add("Arithmetic right shift (8 bits)",word(arithmetic));
+ ex("Logical right",word(logical),"Insert zeros on the left; discard low-order bits.");ex("Arithmetic right",word(arithmetic),"Copy the original sign bit into each new left-hand position.");
+ if(l>=1){add("Logical result interpreted as signed denary",signed(logical));add("Arithmetic result interpreted as signed denary",arithmetic);ex("Signed interpretation",signed(logical)+" versus "+arithmetic,"Arithmetic right shift rounds division by a power of two towards negative infinity.");}
+ if(l===2){const exact=v*2**k,overflow=exact< -limit||exact>limit-1;add("Left shift (8 bits)",word(exact));add("Signed overflow?",overflow?"Yes":"No",["Yes","No"]);ex("Left shift",word(exact),"Both left-shift operations insert zeros on the right.");ex("Overflow",overflow?"Yes":"No","Exact product "+exact+"; signed range −128 to 127. Stored value "+signed(exact)+".");}
  }else if(focus==="range"){
  prompt="Calculate the representable integer ranges.";code=`Word length: ${w} bits, including sign bit for signed formats.`;
  add("Minimum two's complement",-lim);add("Maximum two's complement",lim-1);add("Maximum unsigned",mod-1);ex("Signed range",`${-lim} to ${lim-1}`,"−2^(w−1) through 2^(w−1)−1.");ex("Unsigned range",`0 to ${mod-1}`,"All bits contribute non-negative weights.");
  if(l>=1){add("Minimum sign and magnitude",1-lim);add("Distinct sign-and-magnitude integer values",mod-1);ex("Sign and magnitude",`${1-lim} to ${lim-1}`,"Positive and negative zero share the same numeric value.");}
  if(l===2){add("Minimum two's-complement value with one extra bit",-2*lim);ex("Extra bit",`${-2*lim} to ${2*lim-1}`,"The representable range doubles in number of patterns.");}
  }else throw Error("Focus");
- return {prompt,code,labels,answers,options,steps,hint:"Treat the MSB as a negative weight in two's complement, but as a separate sign in sign and magnitude. Compare exact arithmetic to the signed range.",model:steps.map(s=>s.join("\n")).join("\n\n")};
+ return {prompt,code,labels,answers,options,steps,hint:focus==="shifts"?"Logical right fills with zeros. Arithmetic right copies the sign bit. For left shifts, check the exact product against the signed range.":"Treat the MSB as a negative weight in two's complement, but as a separate sign in sign and magnitude. Compare exact arithmetic to the signed range.",model:steps.map(s=>s.join("\n")).join("\n\n")};
 }
 function mount(){
  const $=id=>document.getElementById(id),el=(tag,cls,t)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(t!==undefined)e.textContent=t;return e;};
- const topics={"convert":"Encode signed integers","decode":"Decode signed words","overflow":"Signed arithmetic & overflow","range":"Representable ranges"};
+ const topics={"convert":"Encode signed integers","decode":"Decode signed words","overflow":"Signed arithmetic & overflow","range":"Representable ranges","shifts":"Logical & arithmetic shifts"};
  const params=new URLSearchParams(location.search);let focus=Object.hasOwn(topics,params.get("focus"))?params.get("focus"):"convert",level=["easy","medium","hard"].includes(params.get("level"))?params.get("level"):"easy",n=0,question,step=0,example;
  const select=$("focus");Object.entries(topics).forEach(([v,t])=>{let o=el("option","",t);o.value=v;select.append(o);});select.value=focus;
  const levels=[...document.querySelectorAll("[data-level]")],normal=v=>String(v).trim().replace(/\s+/g," ").replace(/\s*([,=;])\s*/g,"$1");
