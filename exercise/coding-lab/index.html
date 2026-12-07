@@ -650,13 +650,17 @@ function metadataFlowchart(f){
  const line=(points,arrow=true)=>pieces.push('<polyline points="'+points.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="'+stroke+'" stroke-width="1.6" stroke-linejoin="round"'+(arrow?' marker-end="url(#end)"':'')+'/>');
  const label=(x,y,t)=>pieces.push('<text x="'+x+'" y="'+y+'" font-size="12" font-weight="600" fill="'+ink+'">'+esc(t)+'</text>');
  function shape(kind,text){
-  const w=kind==="start"?116:base;
-  const lines=wrap(text,kind==="decision"?142:kind==="start"?92:202);
+  const w=kind==="start"&&["Start","End"].includes(text)?116:base;
+  const lines=wrap(text,kind==="decision"?142:kind==="start"&&w===116?92:202);
   const h=kind==="decision"?Math.max(84,lines.length*34+30):Math.max(kind==="start"?36:46,lines.length*17+22);
   return {w,h,draw(cx,y){
    const x=cx-w/2,mid=y+h/2,attrs='stroke="'+stroke+'" stroke-width="1.6"';
    if(kind==="decision")pieces.push('<path d="M'+cx+' '+y+' L'+(x+w)+' '+mid+' L'+cx+' '+(y+h)+' L'+x+' '+mid+' Z" fill="#fff3d8" '+attrs+'/>');
    else if(kind==="io")pieces.push('<path d="M'+(x+14)+' '+y+' H'+(x+w)+' L'+(x+w-14)+' '+(y+h)+' H'+x+' Z" fill="#eaf2fc" '+attrs+'/>');
+   else if(kind==="call"){
+    pieces.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#e8f4eb" '+attrs+'/>');
+    for(const inset of [9,w-9])pieces.push('<path d="M'+(x+inset)+' '+y+' V'+(y+h)+'" fill="none" '+attrs+'/>');
+   }
    else pieces.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(kind==="start"?h/2:0)+'" fill="'+(kind==="start"?"#eef1ef":"#e8f4eb")+'" '+attrs+'/>');
    pieces.push('<text x="'+cx+'" y="'+(mid-(lines.length-1)*8.5+5)+'" text-anchor="middle" font-size="14" fill="'+ink+'">'+lines.map((t,i)=>'<tspan x="'+cx+'" dy="'+(i?17:0)+'">'+esc(t)+'</tspan>').join("")+'</text>');
   }};
@@ -705,19 +709,24 @@ function metadataFlowchart(f){
   if(f.kind==="iteration"||f.kind==="postcondition")nodes.push({kind:f.kind==="iteration"?"while":"until",decision:f.decision,body:f.loop||[]});
   nodes.push(...(f.after||[]));
  }
- const layout=sequence([["start","Start"],...nodes,["start","End"]]);
+ const layout=sequence([["start",f.startLabel||"Start"],...nodes,["start",f.endLabel||"End"]]);
  const width=Math.ceil(layout.w+32),height=Math.ceil(layout.h+24);
  layout.draw(width/2,12);
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Algorithm flowchart" font-family="Arial,sans-serif"><defs><marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="'+stroke+'"/></marker></defs>'+pieces.join("")+'</svg>';
 }
 
-function erlFlowchartMetadata(code){
+function erlFlowchartMetadata(code,subprograms=new Map()){
  // Only convert supported statements. Unsupported constructs retain authored metadata.
  const lines=String(code||"").split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&!l.startsWith("//"));
  let i=0,count=0;
  const fail=()=>{throw Error("Unsupported ERL flowchart")};
  const node=(kind,text)=>{if(++count>18)fail();return [kind,text]};
  const peek=()=>lines[i]||"";
+ const callsKnown=l=>[...subprograms.keys()].some(name=>new RegExp("\\b"+name+"\\s*\\(").test(l.replace(/"[^"]*"/g,"")));
+ const directCall=l=>{
+  const m=l.match(/^([A-Za-z_]\w*)\s*\(.*\)$/);
+  return m&&subprograms.has(m[1])?subprograms.get(m[1]):null;
+ };
  function branch(condition,depth){
   if(++count>18||depth>3)fail();
   const yes=read(depth,/^(?:elseif\b|else$|endif$)/i);
@@ -754,18 +763,23 @@ function erlFlowchartMetadata(code){
     const n=peek().match(/^next\s+([A-Za-z_]\w*)$/i);if(!n||n[1]!==v||!body.length)fail();i++;
     // Do not expand loops that modify their own counter or upper bound.
     if(lines.slice(bodyStart,i-1).some(x=>new RegExp("^\\s*(?:for\\s+)?"+v+"\\s*=").test(x)))fail();
+    if(boundVars.length&&lines.slice(bodyStart,i-1).some(x=>callsKnown(x)&&boundVars.some(name=>new RegExp("\\b"+name+"\\b").test(x))))fail();
     if(boundVars.some(name=>lines.slice(bodyStart,i-1).some(x=>new RegExp("^\\s*(?:(?:for|array|const)\\s+)?"+name+"\\s*(?:\\[.*\\])?\\s*=(?!=)").test(x))))fail();
     out.push(node("process",v+" = "+start),{kind:"while",decision:v+" <= "+end,body:[...body,node("process",v+" = "+v+" + 1")]});
    }else if(/^print\s*\(/i.test(l)){
     out.push(node("io",l));
    }else if(/^(?:const\s+)?[A-Za-z_]\w*(?:\[.+\])?\s*=(?!=)\s*.+$/i.test(l)){
-    out.push(node(/\b(?:input|readLine)\s*\(/i.test(l)?"io":"process",l));
+    const rhs=l.slice(l.indexOf("=")+1).trim(),call=directCall(rhs);
+    if(call==="procedure")fail();
+    out.push(node(/\b(?:input|readLine)\s*\(/i.test(l)?"io":call==="function"?"call":"process",l));
    }else if(/^array\s+[A-Za-z_]\w*(?:\[[^\]]+\]|\s*=\s*\[.*\])$/i.test(l)){
     out.push(node("process",l));
    }else if(/^[A-Za-z_]\w*\.writeLine\s*\(.*\)$/i.test(l)){
     out.push(node("io",l));
    }else if(/^(?:newFile\s*\(.*\)|[A-Za-z_]\w*\.close\s*\(\s*\))$/i.test(l)){
     out.push(node("process",l));
+   }else if(directCall(l)==="procedure"){
+    out.push(node("call",l));
    }else fail();
   }
   return out;
@@ -776,7 +790,76 @@ function erlFlowchartMetadata(code){
  }catch(e){return null}
 }
 
+function subprogramERLFlowchart(code){
+ const lines=String(code||"").split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&!l.startsWith("//"));
+ const defs=[],main=[],names=new Map();
+ let active=null;
+ for(const line of lines){
+  const def=line.match(/^(procedure|function)\s+([A-Za-z_]\w*)\s*\(([^()]*)\)$/i);
+  if(def){
+   if(active||names.has(def[2])||main.length)return "";
+   active={kind:def[1].toLowerCase(),name:def[2],params:def[3],body:[]};names.set(active.name,active.kind);
+  }else if(/^end(?:procedure|function)$/i.test(line)){
+   if(!active||line.toLowerCase()!=="end"+active.kind)return "";
+   defs.push(active);active=null;
+  }else if(active)active.body.push(line);
+  else main.push(line);
+ }
+ if(active||!defs.length||!main.length)return "";
+ const meta=erlFlowchartMetadata(main.join("\n"),names);
+ if(!meta)return "";
+ const panels=[{title:"Main program",meta}];
+ for(const def of defs){
+  const body=def.body.slice();
+  // Initially support a single final return; early or conditional returns require
+  // explicit terminal branches, not a misleading merge into the next statement.
+  let endLabel="Return to caller";
+  if(def.kind==="function"){
+   const last=body.pop();
+   if(!last||!/^return\s+.+$/i.test(last))return "";
+   endLabel=last;
+  }
+  if(body.some(l=>/^return\b/i.test(l)))return "";
+  const m=body.length?erlFlowchartMetadata(body.join("\n"),names):{nodes:[]};
+  if(!m)return "";
+  panels.push({title:def.kind+" "+def.name+"("+def.params+")",meta:{...m,startLabel:"Start",endLabel}});
+ }
+ const escape=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ const items=panels.map((panel,i)=>{
+  const svg=metadataFlowchart(panel.meta),d=svg.match(/viewBox="0 0 (\d+) (\d+)"/);
+  if(!d)return null;
+  // Make marker IDs unique across all independently drawn charts.
+  const inner=svg.slice(svg.indexOf(">")+1,svg.lastIndexOf("</svg>")).replace(/id="end"/g,'id="sub-end-'+i+'"').replace(/url\(#end\)/g,"url(#sub-end-"+i+")");
+  const titleWidth=panel.title.length*8+24;
+  return {title:panel.title,w:Math.max(Number(d[1]),titleWidth),h:Number(d[2])+38,svgWidth:Number(d[1]),inner};
+ });
+ if(items.some(x=>!x))return "";
+ const gap=18,rows=[];let row=[],used=0;
+ for(const item of items){
+  if(item.w>1160)return "";
+  if(row.length&&used+gap+item.w>1160){rows.push(row);row=[];used=0}
+  used+=(row.length?gap:0)+item.w;row.push(item);
+ }
+ if(row.length)rows.push(row);
+ const rowWidth=r=>r.reduce((sum,x)=>sum+x.w,0)+gap*(r.length-1);
+ const width=Math.ceil(Math.max(...rows.map(rowWidth))+24),height=Math.ceil(rows.reduce((sum,r)=>sum+Math.max(...r.map(x=>x.h)),0)+gap*(rows.length-1)+24);
+ if(width>1200||height>1600)return "";
+ let y=12,body="";
+ for(const r of rows){
+  let x=(width-rowWidth(r))/2;
+  for(const item of r){
+   body+='<g transform="translate('+x+' '+y+')"><rect width="'+item.w+'" height="'+item.h+'" rx="8" fill="#fff" stroke="#b6c8be"/><text x="'+item.w/2+'" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#21312a">'+escape(item.title)+'</text><g transform="translate('+((item.w-item.svgWidth)/2)+' 34)">'+item.inner+'</g></g>';
+   x+=item.w+gap;
+  }
+  y+=Math.max(...r.map(x=>x.h))+gap;
+ }
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Separate main program and subprogram flowcharts" font-family="Arial,sans-serif">'+body+'</svg>';
+}
+
 function generatedERLFlowchart(c){
+ if(/^\s*(?:procedure|function)\s+/m.test(c.code)){
+  try{return subprogramERLFlowchart(c.code)}catch(e){return ""}
+ }
  const metadata=erlFlowchartMetadata(c.code);
  if(!metadata)return "";
  try{
