@@ -1063,3 +1063,12 @@ Documentation-only checkpoint; no changes to index.html, challenge data or produ
 - Freeze the approved UX: one Copy to OneNote button, scenario open, remaining sections closed by default, independent disclosure, compact requirement controls, no extension panel. Coding Lab only; no redesign or additional features without agreement.
 - Approval relates to the workspace presentation; external interpreter execution, detailed 2D interaction and actual OneNote paste remain separate verification items unless explicitly confirmed.
 - Resume central flowchart converter phase 3: procedures and functions, separate main-program and subprogram diagrams. Baseline: 398 automatic, 68 authored fallbacks, 49 missing (515 total). Then complete remaining flowcharts and separately audit trace tables/exports.
+
+
+## 2026-12-07 — Phase 3: automatic procedure and function flowcharts
+
+- Implementation commit: `b5a619598d353f4a03ab3cb0fa669a3e1eff95f0`.
+- Split top-level ERL subprogram definitions from main program, render each as an independently labelled diagram within the existing SVG/export pipeline. Procedure calls and direct function-call assignments use predefined-process symbols; parameter names and call arguments retained; procedures end with Return to caller, functions with their actual final return statement. SVG marker IDs unique across panels.
+- Conservative first pass supports functions with a single final return; conditional/early returns, unsupported constructs and oversized combined diagrams retain existing fallback or missing status rather than misleading control flow.
+- All 515 evaluated: 449 generated (+51), 28 authored fallbacks, 38 missing (-11); zero coverage regressions. Source-level checks: full script syntax, unchanged challenge bank, representative procedure/function/loop/multiple-subprogram samples and early-return rejection passed.
+- Approved UX, challenge content, trace metadata, editor and export template unchanged. Browser appearance, live deployment and actual OneNote paste not yet verified for these diagrams. Review challenges 324, 325 and 334 before extending conditional returns and remaining complex structures.
