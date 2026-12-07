@@ -1155,3 +1155,9 @@ Documentation-only checkpoint; no changes to index.html, challenge data or produ
 ## 2026-12-07 — Challenge 61 random-number smoke test
 
 - User reported success following the repeated-run instructions for Challenge 61. Random-number smoke test user-confirmed; individual rolls and forced boundary tests not separately reported. No code or interface changes. Next: Challenge 479 input validation retry.
+
+
+## 2026-12-07 — Challenge 479 input validation smoke test
+
+- User reported success after the three-case input validation test (first valid input, invalid then valid, two invalid inputs). Smoke test user-confirmed; individual observed outputs not separately supplied. No code or interface changes.
+- Agreed end of sampled external ERL smoke testing. File handling (67) remains deferred; full-bank external execution is not verified. Next: actual OneNote copy/paste verification, not further redesign.
