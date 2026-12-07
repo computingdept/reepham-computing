@@ -1047,3 +1047,11 @@ Documentation-only checkpoint; no changes to index.html, challenge data or produ
 - Section-specific progress counts requirements plus iterative checks (e.g. 0/6 for challenge 51), while total challenge completion still includes terminal tests and additional final tasks. Repetitive introductory and closing text hidden; original content and OneNote export unchanged.
 - Source-level checks: full JavaScript syntax, byte-identical 515-entry challenge bank, mock interaction tests for reveal/switch/close and retained completion state passed. Browser/mobile display, actual clipboard behaviour and deployment not yet verified.
 - Resume Challenge 51 UX and 2D-array approval, then procedures/functions. Flowchart baseline remains 398 generated, 68 authored, 49 missing.
+
+
+## 2026-12-07 — Final default workspace visibility correction
+
+- Implementation commit: `81e9e1eacc110e836aac8981f348c9d7224c2abf`. User clarified that Challenge scenario remains expanded; all other workspace sections start collapsed. Remove the unnecessary Extension challenge panel from the workspace only.
+- Minimal correction: changed the Write and test default to closed and removed extension panel creation. Existing independent disclosure controls, one-button OneNote export, editor, checklist and challenge bank preserved. Extension data retained in the original bank; no change to exported content.
+- Source checks passed: JavaScript syntax, byte-identical 515 challenge entries, scenario open, write/test closed, extension panel absent. Live deployment/browser verification pending.
+- No further UX additions without agreement. Resume Challenge 51 review, then procedures/functions; flowchart checkpoint remains 398 generated, 68 authored fallbacks, 49 missing.
