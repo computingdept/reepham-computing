@@ -412,3 +412,19 @@ Source parent at start: `eb3ee8135d4a5326e42ecb192c4cf5527564168e`. Bank content
 | 249 | Expert | Iteration | String manipulation | Mirror check · Puzzle magazine | 6 | Yes |
 | 250 | Expert | Iteration | String manipulation | Common prefix · Route planner | 6 | Yes |
 | 251 | Expert | Iteration | String manipulation | Number-pair decoder · Message puzzle | 5 | Yes |
+
+## 7 December 2026 — Skill 06 Starter partial batch
+
+Source parent at start: `2841eb52abd6cabfe94f7223ecc93c4f3e849f63`. Bank content commit: [dddb1cd](https://github.com/computingdept/reepham-computing/commit/dddb1cd44eee7ffa02ff1163770cb6b7d6666ccc). Starter sequence 252–254; selection 255–257; iteration 258–260. 36 expected outputs independently checked using JavaScript array calculations, not an ERL interpreter. 9/36 dedicated skill challenges complete. No curriculum exclusions; valid index assumptions stated where appropriate, explicit invalid index tests for 255. Used existing ERL array declaration and individual element assignment. Source JS parse, unique IDs, prior bank preservation, construct mapping, matching requirements/hints/checks, trace line bounds, generated SVG and rich/plain export structure checked. Teacher review, actual ERL execution, browser visual review, PNG rendering and OneNote paste outstanding. Next: Skill 06 Developer (261–269), then Advanced and Expert. No UI changes.
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---:|---|
+| 252 | Starter | Sequence | 1D arrays | Restock a shelf · School shop | 4 | Yes |
+| 253 | Starter | Sequence | 1D arrays | Swap places · Stage crew | 4 | Yes |
+| 254 | Starter | Sequence | 1D arrays | Two activities · Holiday club | 4 | Yes |
+| 255 | Starter | Selection | 1D arrays | Bus route lookup · Travel office | 5 | Yes |
+| 256 | Starter | Selection | 1D arrays | Compare times · Swimming gala | 4 | Yes |
+| 257 | Starter | Selection | 1D arrays | Neighbouring colours · Display board | 3 | Yes |
+| 258 | Starter | Iteration | 1D arrays | Register entries · Chess club | 4 | Yes |
+| 259 | Starter | Iteration | 1D arrays | Reverse queue · Theatre rehearsal | 4 | Yes |
+| 260 | Starter | Iteration | 1D arrays | Weekly donations · Food bank | 4 | Yes |
