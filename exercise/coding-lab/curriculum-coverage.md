@@ -312,3 +312,5 @@ Planning audit only. No changes to the live selector, bank, challenge grades, hi
 - 7 December 2026: QA revisions to input validation 474–485 preserve all level and construct allocations. 515 challenges, 2106 terminal-test rows; 70 revised expected results matched reference calculations. Trace/flow, ERL execution and browser/export checks pending.
 
 - 7 December 2026: QA revisions to authentication 498–509 preserve all level and construct allocations. 515 challenges and 2122 terminal-test rows; 55 revised expected outputs matched reference calculations. Actual ERL execution, trace/flow, browser/export checks remain pending.
+
+- 7 December 2026: Starter QA for 468–473 and 492–497 complete; unchanged construct allocations, 515 entries and 2136 terminal-test rows. 51 expected results matched reference calculations. Actual ERL, trace/flow and browser/export tests pending.
