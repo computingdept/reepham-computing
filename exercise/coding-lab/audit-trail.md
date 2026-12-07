@@ -636,3 +636,19 @@ Source parent at start: `01492dc1293406f30a666a5a50c8eb8795be2f62`. Bank content
 | 375 | Developer | Iteration | File handling | Number every entry · Club register | 4 | Yes |
 | 376 | Developer | Iteration | File handling | Read the next three scores · Games club | 4 | Yes |
 | 377 | Developer | Iteration | File handling | Build a summary · Survey office | 4 | Yes |
+
+## 7 December 2026 — Skill 09 Advanced partial batch
+
+Source parent at start: `f51eaf63ca872416822552d21e39d7dc34ba309e`. Bank content commit: [fde22bd](https://github.com/computingdept/reepham-computing/commit/fde22bdc1220389498b1f3c495f5d509b1936bc1). Advanced sequence 378–380; selection 381–383; iteration 384–386 (also selection). 42 expected screen/file outputs independently checked against JavaScript fixture calculations, not an ERL interpreter or actual file I/O. 27/36 dedicated skill challenges present; 386 total bank entries and 1511 test rows. Covers derived balances, fixed-width formatting, matched files and structured exports, compound decisions, safe nested substring and EOF guards, filtered exports, extrema and absolute record positions. Source contents and absent destination preconditions specified; students prepare/reset files. JSON parse, unique IDs, construct mapping and trace line bounds checked. Existing flowchart and export metadata supplied; actual SVG/PNG rendering, browser visual review, ERL execution and OneNote paste not performed. No interface changes. Next: Skill 09 Expert (387–395).
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---:|---|
+| 378 | Advanced | Sequence | File handling | Reconcile the cash tin · School fair | 4 | Yes |
+| 379 | Advanced | Sequence | File handling | Reformat asset labels · IT workshop | 4 | Yes |
+| 380 | Advanced | Sequence | File handling | Prepare a two-item invoice · Craft shop | 4 | Yes |
+| 381 | Advanced | Selection | File handling | Check a qualification record · Activity centre | 5 | Yes |
+| 382 | Advanced | Selection | File handling | Route a dispatch code · Delivery office | 5 | Yes |
+| 383 | Advanced | Selection | File handling | Check a duplicate label · Museum store | 5 | Yes |
+| 384 | Advanced | Iteration + selection | File handling | Export qualifying scores · Sports club | 5 | Yes |
+| 385 | Advanced | Iteration + selection | File handling | Find the reading range · Science lab | 5 | Yes |
+| 386 | Advanced | Iteration + selection | File handling | Index matching records · Archive search | 5 | Yes |
