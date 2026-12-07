@@ -967,3 +967,14 @@ Source commit [e4e3b5f](https://github.com/computingdept/reepham-computing/commi
 ## 7 December 2026 — OneNote export regression correction
 
 Source commit [a2be9b9](https://github.com/computingdept/reepham-computing/commit/a2be9b993c7fe8488c50df644f94952d29af2e13). User's screenshot of challenge 29 showed the old icon-heavy single-column notebook export. Root cause: notebookDocument selected the agreed two-column layout only when notebookTrace returned metadata; the original single-column branch remained active otherwise. Replaced conditional template with one consistent two-column task/evidence layout, four numbered tasks, no decorative section emojis, algorithm above table and teacher feedback below. Added explicit trace and flow metadata to 28–36 (including replacement of three legacy fallbacks); 29 now traces quantity 4, total 28. Remaining 78 challenges without metadata keep the same two-column layout and display an explicit unavailable notice until completed; no fabricated flowcharts. Rich copy and formatted preview are disabled while an available SVG is rasterised to PNG, with a text fallback on image failure. All 515 saved challenge objects preserved except the nine metadata additions; 2,136 terminal-test rows unchanged. Generated and checked HTML for all 515 entries, including four task headings, column widths and absence of old decorative icons; image inclusion tested using a placeholder PNG URL at source level, not actual OneNote paste. Actual clipboard, browser image loading, deployment and OneNote paste remain unverified. Prioritise user confirmation on challenge 29 before returning to metadata batches.
+
+
+## 2026-12-07 — Central OCR ERL flowchart converter (phase 1)
+
+- Source: existing ERL solution code; existing SVG renderer and OneNote image preparation retained.
+- Supports bounded-size sequence, selection (including supported nested branches), while, do/until, and simple ascending for loops with explicit counter initialization and increment.
+- All 515 bank entries evaluated in JavaScript: 331 generated, including 29 previously missing; 135 retained existing diagrams; 49 still have no diagram. Challenge 28–36 and 471 produced generated diagrams in structural checks.
+- Unsupported constructs and oversized layouts fall back to authored metadata. Loop guard checks the complete body for changes to counters and variable bounds.
+- Challenge text, model solutions, tests, trace metadata and export layout unchanged. Existing trace algorithms remain a separate audit item.
+- Browser rendering, live deployment, visual inspection and OneNote paste remain unverified for this converter.
+- Implementation commits: `8d2b95b83d4cc9a498b7d977b4c3ae7603dd685a`, `6df5ec76631a49d2052319affb2f5a1c6ef1f53e`.
