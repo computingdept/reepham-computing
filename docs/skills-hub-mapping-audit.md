@@ -555,3 +555,21 @@ Inventory: 164 J277 and 320 H446 curriculum slots; 462 live links in current hub
 | Total | 164 | 320 | 484 |
 
 190/190 remaining H446 best-fit proposals and 111/111 J277 best-fit proposals have now been individually source checked, in addition to five earlier H446 checks. Preserve the 254 suitable existing mappings. Review exceptions separately, before authorising changes; do not force a lab onto assessment or revision-only lessons. Prioritise lesson 221's incorrect A* launch focus, the seven missing launches, and specific generator coverage limitations documented in the table. Browser checks and visual approval are separate from this source audit. No lesson, exercise or shared component files changed.
+
+
+## Targeted correction checkpoint — 7 December 2026
+
+Teacher agreed to start with the eight missing or incorrect launches, not to reopen the whole-site audit. Seven corrections committed (six missing links and the incorrect A* launch); one deferred. The earlier counts above are the mapping baseline, not a new post-fix total. All seven are pending browser/classroom approval. Existing guided content retained; J277 changes use the existing preserve-mode central mapping and cache-version updates for only 149/162. H446 uses the established final We Do practice card and its existing stylesheet; no shared presentation code modified. No new labs created.
+
+| Course | Lesson | Corrected target | Commit evidence | Rationale / limitation |
+|---|---|---|---|---|
+| J277 | 149 | [Launch](../exercise/paper2/binary-search/) | central mapping: cb88ab052115a0b6e7ee8fbd9a1bee9f1d1078bd; wrapper f69c85e70039072ae1d1a8b60c657d552e84304f | Final guided binary-search task is a closer match than generic trace tables. |
+| J277 | 162 | [Launch](../exercise/paper2/algorithm-repair/) | central mapping: cb88ab052115a0b6e7ee8fbd9a1bee9f1d1078bd; wrapper f0c426430d5557c458a5ce9891fb820eb753371b | Code repair fits guided debugging; normal/boundary retesting remains in the lesson. |
+| H446 | 085 | [Launch](../revision/h446/section-2-3/dijkstra-lab.html?mode=graph&level=easy) | 9eba7cd8159b5d4285e5bbb8fa6807befeb61501 | Dijkstra matches final guided weighted-road task more precisely than general algorithm-choice lab. |
+| H446 | 142 | [Launch](../exercise/h446/networking/?focus=hardware&level=easy) | 1d006dbf3aae9200d9fdfc23b1854ff0e15ef5f6 | Partial: device selection; LAN/WAN and standards remain classroom examples. |
+| H446 | 221 | [Launch](../revision/h446/section-2-3/astar-lab.html?mode=heuristic&level=easy) | 77b02f9565ed9cadd681a6acfd5abbdeb04e626c | Restored heuristic mode, question-bank selection and renderer. Mocked source checks covered nine heuristic cases and graph launches; guided sample 3: h(N)=7, true remaining cost 4, returned route cost 7 versus optimum 6. |
+| H446 | 242 | [Launch](../exercise/h446/computational-thinking/?focus=concurrency&level=medium) | 2021a52df88413aba33d8bd2beb444d0d905537b | Partial: independent tasks and dependencies; explicitly models two-core ideal timing, not conflicting record updates. |
+| H446 | 247 | [Launch](../exercise/h446/processor-architecture/?focus=pipeline&level=medium) | ecd6c63154451e6139d7839e93a38fe4bb017864 | Transfer from parcel pipeline to instruction pipeline; compare serial and overlapped timing. |
+| H446 | 243 | Deferred | — | Existing subset-sum lab does not trace maze backtracking and call unwinding. Consider a dedicated maze focus in the existing lab before linking; do not force an unrelated activity. |
+
+Verification: source and scope checks, exact URL/focus and difficulty, JS syntax for J277 shared mapping, A* state/algorithm tests using mocked browser objects. Full browser interaction and deployment not verified. No changes to remaining 056/075/269 or the 136 partial matches/proposals in this batch.
