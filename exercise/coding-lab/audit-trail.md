@@ -716,3 +716,19 @@ Source parent at start: `5375dcdddca93e4fb37308151eccad34fc383e68`. Bank content
 | 420 | Advanced | Iteration | Random number generation | Build a frequency table · Science experiment | 5 | Yes |
 | 421 | Advanced | Iteration + selection | Random number generation | Stop at a target · Robot simulator | 6 | Yes |
 | 422 | Advanced | Iteration | Random number generation | Shuffle three labels · Display designer | 6 | Yes |
+
+## 7 December 2026 — Skill 10 Expert and skill completion
+
+Source parent at start: `ece524e87570272f80131e3b1123c1482ec497e6`. Bank content commit: [048e8be](https://github.com/computingdept/reepham-computing/commit/048e8bedb35e878689844aa692fea30f46ffa7cb). Follow-up: [293327b](https://github.com/computingdept/reepham-computing/commit/293327b42325965b76850db5fe0d54cb8b5d3e62) makes challenge 423 use direct array swaps rather than relying on array parameter mutation. Expert sequence 423–425; selection 426–428; iteration 429–431 (also selection). 48 deterministic forced-value expected outcomes independently matched JavaScript fixture calculations; 9 normal-run range and relationship checks specified but not executed. Mixed loop fixtures may use temporary indexed test arrays or a debugger; restore original random calls after testing. All 36 dedicated random number generation challenges (396–431) present, 195 test rows; 431 bank entries and 1757 test rows overall. Covers distinct selection with shrinking bounds, DIV/MOD coin decomposition, coordinate transformation, chained functions, weighted choices and overrides, bounded duplicate rejection, longest consecutive runs and tied maxima in 2D frequency arrays. JSON parse, unique IDs, construct mapping, trace line bounds and deterministic fixture ranges/results checked. Existing flowchart and export metadata supplied; no UI changes. Actual ERL execution, randomness checks, trace semantics, browser/PNG rendering and OneNote paste remain outstanding. Next: Skill 11 Records — Starter (432–440).
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---|---|
+| 423 | Expert | Sequence | Random number generation | Assign three distinct tasks · Activity planner | 6 | Yes |
+| 424 | Expert | Sequence | Random number generation | Create an exact change exercise · Maths trainer | 6 | Yes |
+| 425 | Expert | Sequence | Random number generation | Create a reversible grid code · Puzzle studio | 6 | Yes |
+| 426 | Expert | Selection | Random number generation | Choose a task with an override · Classroom simulator | 7 | Yes |
+| 427 | Expert | Selection | Random number generation | Simulate a match result · Sports analysis | 7 | Yes |
+| 428 | Expert | Selection | Random number generation | Select a weighted route · Delivery simulator | 7 | Yes |
+| 429 | Expert | Iteration + selection | Random number generation | Draw a unique sample · Survey simulator | 6 | Yes |
+| 430 | Expert | Iteration + selection | Random number generation | Find the longest run · Signal simulator | 6 | Yes |
+| 431 | Expert | Iteration + selection | Random number generation | Count visits to a grid · Robot experiment | 6 | Yes |
