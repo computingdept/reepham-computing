@@ -546,33 +546,80 @@ function renderErlReference(c){
 
 function metadataFlowchart(f){
  const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
- const width=440,cx=220,stroke="#53635a";let body="",y=8;
- function shape(kind,x,top,w,h,text){
-  const attrs='stroke="'+stroke+'" stroke-width="1.6"';
-  if(kind==="decision")body+='<path d="M'+(x+w/2)+' '+top+' L'+(x+w)+' '+(top+h/2)+' L'+(x+w/2)+' '+(top+h)+' L'+x+' '+(top+h/2)+' Z" fill="#fff3d8" '+attrs+'/>';
-  else if(kind==="io")body+='<path d="M'+(x+12)+' '+top+' H'+(x+w)+' L'+(x+w-12)+' '+(top+h)+' H'+x+' Z" fill="#eaf2fc" '+attrs+'/>';
-  else body+='<rect x="'+x+'" y="'+top+'" width="'+w+'" height="'+h+'" rx="'+(kind==="start"?h/2:0)+'" fill="'+(kind==="start"?"#eef1ef":"#e8f4eb")+'" '+attrs+'/>';
-  body+='<text x="'+(x+w/2)+'" y="'+(top+h/2+5)+'" text-anchor="middle" font-size="14" fill="#21312a">'+esc(text)+'</text>';
+ const ink="#21312a",stroke="#53635a",gap=24,base=252;
+ const estimate=t=>Array.from(t).reduce((n,c)=>n+(/[MW@%]/.test(c)?12:/[ilI1.,' :]/.test(c)?5:8),0);
+ function wrap(text,limit){
+  const lines=[];let line="";
+  for(const word of String(text).split(/\s+/)){
+   if(estimate(word)>limit){if(line){lines.push(line);line=""}let part="";for(const ch of word){if(part&&estimate(part+ch)>limit){lines.push(part);part=""}part+=ch}line=part}
+   else if(line&&estimate(line+" "+word)>limit){lines.push(line);line=word}
+   else line+=(line?" ":"")+word;
+  }
+  if(line||!lines.length)lines.push(line);return lines;
  }
- function arrow(points){body+='<polyline points="'+points.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="'+stroke+'" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#end)"/>'}
- function label(x,top,text){body+='<text x="'+x+'" y="'+top+'" font-size="12" font-weight="600" fill="#21312a">'+text+'</text>'}
- function step(kind,text){const h=kind==="start"?34:42,w=kind==="start"?108:224;shape(kind,cx-w/2,y,w,h,text);y+=h}
- function down(){arrow([[cx,y],[cx,y+18]]);y+=18}
- step("start","Start");for(const [k,t] of f.steps){down();step(k,t)}
- if(f.kind==="selection"){
-  down();const top=y;shape("decision",106,y,228,76,f.decision);y+=76;
-  const mid=top+38,branchY=y+20;
-  arrow([[106,mid],[104,mid],[104,branchY]]);arrow([[334,mid],[336,mid],[336,branchY]]);
-  label(63,mid-8,"Yes");label(345,mid-8,"No");
-  shape("io",12,branchY,184,42,f.yes);shape("io",244,branchY,184,42,f.no);y=branchY+42;
-  arrow([[104,y],[104,y+15],[cx,y+15],[cx,y+32]]);arrow([[336,y],[336,y+15],[cx,y+15]]);y+=32;step("start","End");
- }else if(f.kind==="iteration"){
-  down();const top=y,mid=top+38;shape("decision",106,y,228,76,f.decision);y+=76;
-  label(230,y+13,"Yes");for(const [k,t] of f.loop){down();step(k,t)}
-  const backY=y-21;arrow([[108,backY],[40,backY],[40,mid],[106,mid]]);
-  y+=26;label(350,mid-9,"No");const after=f.after||[];arrow([[334,mid],[400,mid],[400,y+(after.length?21:17)],[after.length?332:274,y+(after.length?21:17)]]);for(const [k,t] of after){step(k,t);down()}step("start","End");
- }else{down();step("start","End")}
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+(y+8)+'" role="img" aria-label="Algorithm flowchart" font-family="Arial,sans-serif"><defs><marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="'+stroke+'"/></marker></defs>'+body+'</svg>';
+ const pieces=[];
+ const line=(points,arrow=true)=>pieces.push('<polyline points="'+points.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="'+stroke+'" stroke-width="1.6" stroke-linejoin="round"'+(arrow?' marker-end="url(#end)"':'')+'/>');
+ const label=(x,y,t)=>pieces.push('<text x="'+x+'" y="'+y+'" font-size="12" font-weight="600" fill="'+ink+'">'+esc(t)+'</text>');
+ function shape(kind,text){
+  const w=kind==="start"?116:base;
+  const lines=wrap(text,kind==="decision"?142:kind==="start"?92:202);
+  const h=kind==="decision"?Math.max(84,lines.length*34+30):Math.max(kind==="start"?36:46,lines.length*17+22);
+  return {w,h,draw(cx,y){
+   const x=cx-w/2,mid=y+h/2,attrs='stroke="'+stroke+'" stroke-width="1.6"';
+   if(kind==="decision")pieces.push('<path d="M'+cx+' '+y+' L'+(x+w)+' '+mid+' L'+cx+' '+(y+h)+' L'+x+' '+mid+' Z" fill="#fff3d8" '+attrs+'/>');
+   else if(kind==="io")pieces.push('<path d="M'+(x+14)+' '+y+' H'+(x+w)+' L'+(x+w-14)+' '+(y+h)+' H'+x+' Z" fill="#eaf2fc" '+attrs+'/>');
+   else pieces.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(kind==="start"?h/2:0)+'" fill="'+(kind==="start"?"#eef1ef":"#e8f4eb")+'" '+attrs+'/>');
+   pieces.push('<text x="'+cx+'" y="'+(mid-(lines.length-1)*8.5+5)+'" text-anchor="middle" font-size="14" fill="'+ink+'">'+lines.map((t,i)=>'<tspan x="'+cx+'" dy="'+(i?17:0)+'">'+esc(t)+'</tspan>').join("")+'</text>');
+  }};
+ }
+ function sequence(items){
+  const children=items.map(block);
+  if(!children.length)return {w:base,h:20,draw(cx,y){line([[cx,y],[cx,y+20]],false)}};
+  return {w:Math.max(...children.map(c=>c.w)),h:children.reduce((n,c)=>n+c.h,0)+gap*(children.length-1),draw(cx,y){children.forEach((c,i)=>{if(i){line([[cx,y],[cx,y+gap]]);y+=gap}c.draw(cx,y);y+=c.h})}};
+ }
+ function block(n){
+  if(Array.isArray(n))return shape(n[0],n[1]);
+  if(n.kind==="selection"){
+   const d=shape("decision",n.decision),yes=sequence(n.yes),no=sequence(n.no);
+   const side=Math.max(yes.w,no.w,base),delta=side/2+22,w=2*(delta+side/2),branchH=Math.max(yes.h,no.h);
+   return {w,h:d.h+36+branchH+28,draw(cx,y){
+    d.draw(cx,y);const mid=y+d.h/2,top=y+d.h+36,left=cx-delta,right=cx+delta,join=top+branchH+28;
+    line([[cx-d.w/2,mid],[left,mid],[left,top]]);line([[cx+d.w/2,mid],[right,mid],[right,top]]);
+    label(left-26,mid-7,"Yes");label(right+5,mid-7,"No");
+    yes.draw(left,top);no.draw(right,top);
+    line([[left,top+yes.h],[left,join],[cx,join]],false);line([[right,top+no.h],[right,join],[cx,join]],false);
+   }};
+  }
+  if(n.kind==="while"||n.kind==="until"){
+   const d=shape("decision",n.decision),body=sequence(n.body),w=Math.max(d.w,body.w)+112;
+   if(n.kind==="while")return {w,h:d.h+gap+body.h+40,draw(cx,y){
+    const mid=y+d.h/2,top=y+d.h+gap,bottom=top+body.h,exit=bottom+40,left=cx-w/2+12,right=cx+w/2-12;
+    d.draw(cx,y);line([[cx,y+d.h],[cx,top]]);label(cx+7,y+d.h+15,"Yes");body.draw(cx,top);
+    line([[cx,bottom],[cx,bottom+16],[left,bottom+16],[left,mid],[cx-d.w/2,mid]]);
+    line([[cx+d.w/2,mid],[right,mid],[right,exit],[cx,exit]],false);label(cx+d.w/2+5,mid-7,"No");
+   }};
+   return {w,h:body.h+gap+d.h+28,draw(cx,y){
+    const top=y+body.h+gap,mid=top+d.h/2,left=cx-w/2+12,exit=top+d.h+28;
+    body.draw(cx,y);line([[cx,y+body.h],[cx,top]]);d.draw(cx,top);
+    line([[cx-d.w/2,mid],[left,mid],[left,y-8],[cx,y-8],[cx,y]]);
+    label(cx-d.w/2-30,mid-7,"No");line([[cx,top+d.h],[cx,exit]],false);label(cx+7,top+d.h+18,"Yes");
+   }};
+  }
+  throw Error("Unknown flowchart node: "+n.kind);
+ }
+ // Preserve existing metadata; structured nodes allow explicit nested control flow for new entries.
+ let nodes;
+ if(f.nodes)nodes=f.nodes;
+ else{
+  nodes=[...(f.steps||[])];
+  if(f.kind==="selection")nodes.push({kind:"selection",decision:f.decision,yes:[["io",f.yes]],no:[["io",f.no]]});
+  if(f.kind==="iteration"||f.kind==="postcondition")nodes.push({kind:f.kind==="iteration"?"while":"until",decision:f.decision,body:f.loop||[]});
+  nodes.push(...(f.after||[]));
+ }
+ const layout=sequence([["start","Start"],...nodes,["start","End"]]);
+ const width=Math.ceil(layout.w+32),height=Math.ceil(layout.h+24);
+ layout.draw(width/2,12);
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Algorithm flowchart" font-family="Arial,sans-serif"><defs><marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="'+stroke+'"/></marker></defs>'+pieces.join("")+'</svg>';
 }
 
 function solutionFlowchart(c){
