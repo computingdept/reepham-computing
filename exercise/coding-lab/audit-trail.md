@@ -821,3 +821,35 @@ Source commit [08d8a29](https://github.com/computingdept/reepham-computing/commi
 | 489 | Expert | Iteration + selection | Input validation | Log rejected stock quantities · Store | 3 |
 | 490 | Expert | Iteration + selection | Input validation | Log rejected survey scores · Research | 3 |
 | 491 | Expert | Iteration + selection | Input validation | Log rejected catalogue codes · Library | 3 |
+
+
+## 7 December 2026 — Skill 13 Authentication; challenge bank complete
+
+Source commit [5a01fe0](https://github.com/computingdept/reepham-computing/commit/5a01fe0c811e8ae36cbbfda39d92017f0c4c3ad1). All 24 dedicated authentication challenges (492–515) added, three selection and three iteration per level. 81 expected outputs matched separate JavaScript reference calculations for the supplied fixtures; this does not constitute ERL interpreter execution. JSON parse, unique IDs and preservation of the previous 491 entries passed. No interface changes. Fictional credentials only; plain-text examples and unlimited retry tasks are explicitly educational, not secure production authentication. Covers PINs, passwords, combined credentials, retry loops, attempt limits, lockouts, authentication versus access permissions and matching account pairs in parallel arrays. Optional trace and flowchart metadata for these 24 entries remains outstanding, alongside the preceding validation batch. All 13 skills now have their planned dedicated challenge allocations; 515 bank entries and 2,054 supplied terminal-test rows. Next: quality assurance, not further challenge expansion. Actual ERL execution, browser rendering, OneNote paste, difficulty and scenario diversity review remain pending.
+
+| ID | Level | Construct | Topic | Challenge | Tests |
+|---|---|---|---|---|---:|
+| 492 | Starter | Selection | Authentication | Check a PIN · Practice kiosk | 3 |
+| 493 | Starter | Selection | Authentication | Check a password · Training portal | 3 |
+| 494 | Starter | Selection | Authentication | Check a passphrase · Demo gallery | 3 |
+| 495 | Starter | Iteration | Authentication | Retry PIN · Demo ticket machine | 3 |
+| 496 | Starter | Iteration | Authentication | Retry password · Practice library | 3 |
+| 497 | Starter | Iteration | Authentication | Retry phrase · Club simulator | 3 |
+| 498 | Developer | Selection | Authentication | Check account · Training office | 3 |
+| 499 | Developer | Selection | Authentication | Check member login · Demo gym | 3 |
+| 500 | Developer | Selection | Authentication | Check operator login · Simulator | 3 |
+| 501 | Developer | Iteration | Authentication | Repeat account login · Practice shop | 3 |
+| 502 | Developer | Iteration | Authentication | Repeat member login · Demo club | 3 |
+| 503 | Developer | Iteration | Authentication | Repeat staff login · Training theatre | 3 |
+| 504 | Advanced | Selection | Authentication | Check lockout · Training terminal | 4 |
+| 505 | Advanced | Selection | Authentication | Check blocked account · Demo archive | 4 |
+| 506 | Advanced | Selection | Authentication | Check attempt allowance · Practice desk | 4 |
+| 507 | Advanced | Iteration + selection | Authentication | Limit attempts · Demo kiosk | 3 |
+| 508 | Advanced | Iteration + selection | Authentication | Limit attempts · Practice locker | 3 |
+| 509 | Advanced | Iteration + selection | Authentication | Limit attempts · Training console | 3 |
+| 510 | Expert | Selection | Authentication | Check access rights · Demo records office | 4 |
+| 511 | Expert | Selection | Authentication | Check access rights · Training workshop | 4 |
+| 512 | Expert | Selection | Authentication | Check access rights · Practice media suite | 4 |
+| 513 | Expert | Iteration + selection | Authentication | Search accounts · Training library | 4 |
+| 514 | Expert | Iteration + selection | Authentication | Search accounts · Demo sports centre | 4 |
+| 515 | Expert | Iteration + selection | Authentication | Search accounts · Practice museum | 4 |
