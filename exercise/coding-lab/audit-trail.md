@@ -1012,3 +1012,13 @@ This is the agreed reference point for the Coding Lab flowchart audit. The 2D-ar
 4. Reduce remaining authored fallbacks and missing diagrams; audit trace metadata separately; keep coverage and verification status in this audit trail.
 
 Documentation-only checkpoint; no changes to index.html, challenge data or production renderer.
+
+
+## 2026-12-07 — Challenge 50 approval and contained Challenge 51 pilot
+
+- User confirmed Challenge 50 displayed correctly. Phase 2 visual approval checkpoint passed.
+- Pilot implementation commit: `7de6d87d4bdde06504d4de157f58496fe786a81e`.
+- Challenge 51 only: interactive row/column selectors, labelled grid, highlighted cell and matching ERL assignment/value. Seat values derived from the existing model solution; no challenge-bank changes.
+- Converter supports stable indexed `.length` expressions in counted-loop bounds. Synthetic nested traversal generated an SVG with correct nested counters, conditions, output and increments; mutation guards reject changes to the row index or array in the inner loop. Interpreter documentation confirms indexed length syntax (https://examreferencelanguage.co.uk/docs/syntax.php, 2D arrays section).
+- All 515 checked: 398 generated, 68 authored fallbacks, 49 missing; no coverage regressions. Grid data checked against all four expected seat labels. Source-level checks only; actual interpreter execution, browser interaction, deployment and OneNote paste remain unverified for this pilot.
+- Next: obtain visual approval of Challenge 51 and trial nested traversal in the interpreter; then return to phase 3 (procedures and functions). Do not extend interactive grids across the bank until this contained trial is approved.
