@@ -15,7 +15,7 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 | Variables, constants, input and output | 28, 29, 30, 72, 73, 74 | 31, 32, 33, 75, 76, 77 | 34, 35, 36, 37, 38, 39, 78, 79, 80
 | Data types and casting | 28, 29, 30, 108, 109, 110 | 31, 32, 33, 111, 112, 113 | 34, 35, 36, 114, 115, 116
 | Arithmetic operators | 28, 29, 30, 144, 145, 146 | 56, 147, 148, 149 | 34, 35, 36, 150, 151, 152
-| Comparison and Boolean operators | 55 | 31, 32, 33 | 64
+| Comparison and Boolean operators | 55, 180, 181, 182 | 31, 32, 33, 183, 184, 185 | 64, 186, 187, 188
 | String manipulation | 46, 54 | 47 | 48
 | 1D arrays | 50 | 57 | 37, 38, 39
 | 2D arrays | 51 | 58 | 65
@@ -103,7 +103,7 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 - 135–143: Skill 02 Expert — nine new challenges; 30 independently checked expected results. GitHub-only review; actual ERL/OneNote testing remains outstanding. Bank total 143.
 - Skills 01 and 02 complete in source: 36 distinct new challenges each (72 total).
 - 144–179: Skill 03 Arithmetic operators — all four levels completed in one content batch; 36 new challenges, 110 expected outputs matched in limited arithmetic/flow evaluator, export structure checked. Actual ERL and OneNote testing remain outstanding. Bank total 179.
-- Next: Skill 04 — Comparison and Boolean operators.
+- 180–188: Skill 04 Starter partial batch, 27 expected outputs checked; source/export structure checks passed. Bank 188. Next: Developer, Advanced and Expert.
 - New challenge checks: source parses, expected outputs independently checked (random output range, not exact values), metadata and rich/plain export checks passed. ERL interpreter execution and actual OneNote paste remain to be verified. File task 52 requires the prepared text file.
 
 ## Original planning audit (historical)
