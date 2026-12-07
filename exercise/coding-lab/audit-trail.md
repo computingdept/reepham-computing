@@ -885,3 +885,18 @@ Source commit [d17f081](https://github.com/computingdept/reepham-computing/commi
 | 489 | Validate a numeric order code · Shop | 5 |
 | 490 | Validate a register of results · Competition | 4 |
 | 491 | Validate unique equipment IDs · School store | 4 |
+
+
+## 7 December 2026 — QA priority 2: Expert authentication and score validation correction
+
+Source commit [0dd8d71](https://github.com/computingdept/reepham-computing/commit/0dd8d71aa06bb11c172b564a761a6f978dbd075d). Challenge 490 now reserves enough higher integer scores for all remaining entries, preventing the identified dead end. The six Expert authentication tasks 510–515 now use distinct algorithms: roles, demonstration second-factor code expiry, single-attempt state transition, matching account and permissions, consecutive failure tracking, and independent per-account lockout state. 35 expected outputs matched separate reference calculations. 515 challenges, 2,076 supplied terminal-test rows; other 508 entries and interface preserved. Construct mapping unchanged. Fictional credential models only, not production authentication. ERL execution, trace/flow metadata and browser/OneNote checks pending. Next: Developer and Advanced input validation 474–485.
+
+| ID | Revised challenge | Tests |
+|---|---|---:|
+| 490 | Validate a register of results · Competition | 5 |
+| 510 | Check role permissions · Demo records office | 6 |
+| 511 | Check two authentication factors · Training workshop | 6 |
+| 512 | Update account state · Practice media suite | 5 |
+| 513 | Find account and permission · Training library | 5 |
+| 514 | Track consecutive failures · Demo sports centre | 4 |
+| 515 | Maintain separate account lockouts · Practice museum | 4 |
