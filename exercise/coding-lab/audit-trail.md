@@ -1080,3 +1080,11 @@ Documentation-only checkpoint; no changes to index.html, challenge data or produ
 - Commit `17f1fdf222ee22e5445a825e84cdf24562d278a9`: central visibility filter retains 22 existing structural teaching aids (01–06, 10–21, 37–39 and approved interactive 51); hides 493 other panels, including 324. No metadata or challenge entries removed; no change to flowcharts, trace tables, editor or export template. Syntax and retained-ID checks passed.
 - Commit `f8eb286126ff0807df3acc438c294fb2ab23c466`: terminal if/elseif/else chains in functions with one return per branch are rendered as distinct terminal nodes, not merged into a subsequent statement. Six new automatic diagrams (336, 345, 354, 417, 418, 426); 455 automatic, 22 fallback, 38 missing. All 515 evaluated, no coverage regressions; syntax and return label checks passed. Complex/early returns and oversized diagrams remain outstanding.
 - Next: address missing diagrams and remaining authored fallbacks without unrelated additions; then trace metadata, interpreter tests and actual OneNote paste checks. Browser/deployment verification pending for this batch.
+
+
+## 2026-12-07 — Bounded compact flowchart fallback
+
+- Implementation commit: `13c504f4e1ce5553054c37bb2118165ccd32c923`.
+- Raised parser limits to 32 nodes and five nesting levels; compact asymmetric branch layout is attempted only when the original layout fails. Existing size bounds retained.
+- All 515 evaluated: 469 automatic, 15 existing fallbacks, 31 missing. Newly automatic: 316, 380, 383, 385, 395, 423, 446, 475, 480, 484, 485, 488, 505, 512. All 455 previously automatic SVG strings exactly identical; full inline script syntax passed. Challenge bank unchanged.
+- Remaining missing: 01–06, 10–27, 486, 487, 489, 491, 513–515. Continue flowchart completion before trace tables, ERL execution and OneNote exports. Browser rendering, deployment and clipboard remain unverified. No UX additions or redesigns.
