@@ -735,12 +735,12 @@ function metadataFlowchart(f){
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Algorithm flowchart" font-family="Arial,sans-serif"><defs><marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="'+stroke+'"/></marker></defs>'+pieces.join("")+'</svg>';
 }
 
-function erlFlowchartMetadata(code,subprograms=new Map()){
+function erlFlowchartMetadata(code,subprograms=new Map(),limits={}){
  // Only convert supported statements. Unsupported constructs retain authored metadata.
  const lines=String(code||"").split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&!l.startsWith("//"));
  let i=0,count=0;
  const fail=()=>{throw Error("Unsupported ERL flowchart")};
- const node=(kind,text)=>{if(++count>32)fail();return [kind,text]};
+ const node=(kind,text)=>{if(++count>(limits.nodes||32))fail();return [kind,text]};
  const peek=()=>lines[i]||"";
  const callsKnown=l=>[...subprograms.keys()].some(name=>new RegExp("\\b"+name+"\\s*\\(").test(l.replace(/"[^"]*"/g,"")));
  const directCall=l=>{
@@ -748,7 +748,7 @@ function erlFlowchartMetadata(code,subprograms=new Map()){
   return m&&subprograms.has(m[1])?subprograms.get(m[1]):null;
  };
  function branch(condition,depth){
-  if(++count>32||depth>5)fail();
+  if(++count>(limits.nodes||32)||depth>(limits.depth||5))fail();
   const yes=read(depth,/^(?:elseif\b|else$|endif$)/i);
   let no=[];
   const next=peek();
@@ -758,18 +758,18 @@ function erlFlowchartMetadata(code,subprograms=new Map()){
   return {kind:"selection",decision:condition,yes,no};
  }
  function read(depth,stop){
-  if(depth>5)fail();
+  if(depth>(limits.depth||5))fail();
   const out=[];
   while(i<lines.length&&!stop.test(peek())){
    const l=lines[i++];let m;
    if((m=l.match(/^if\s+(.+)\s+then$/i))){
     out.push(branch(m[1],depth+1));if(!/^endif$/i.test(peek()))fail();i++;
    }else if((m=l.match(/^while\s+(.+)$/i))){
-    if(++count>32)fail();const body=read(depth+1,/^endwhile$/i);
+    if(++count>(limits.nodes||32))fail();const body=read(depth+1,/^endwhile$/i);
     if(!/^endwhile$/i.test(peek())||!body.length)fail();i++;
     out.push({kind:"while",decision:m[1],body});
    }else if(/^do$/i.test(l)){
-    if(++count>32)fail();const body=read(depth+1,/^until\b/i);
+    if(++count>(limits.nodes||32))fail();const body=read(depth+1,/^until\b/i);
     m=peek().match(/^until\s+(.+)$/i);if(!m||!body.length)fail();i++;
     out.push({kind:"until",decision:m[1],body});
    }else if((m=l.match(/^for\s+([A-Za-z_]\w*)\s*=\s*(.+?)\s+to\s+(.+?)$/i))){
@@ -778,7 +778,7 @@ function erlFlowchartMetadata(code,subprograms=new Map()){
     // Only side-effect-free integer bounds, including stable string lengths.
     const bound=/^(?:-?\d+|[A-Za-z_]\w*(?:\[(?:\d+|[A-Za-z_]\w*)\](?=\.length))?(?:\.length)?)(?:\s*[+-]\s*(?:\d+|[A-Za-z_]\w*(?:\[(?:\d+|[A-Za-z_]\w*)\](?=\.length))?(?:\.length)?))*$/;
     const boundVars=[...end.matchAll(/[A-Za-z_]\w*/g)].map(x=>x[0]).filter(x=>x!=="length");
-    if(++count>32||!bound.test(start)||!bound.test(end)||boundVars.includes(v))fail();
+    if(++count>(limits.nodes||32)||!bound.test(start)||!bound.test(end)||boundVars.includes(v))fail();
     const bodyStart=i;const body=read(depth+1,/^next\b/i);
     const n=peek().match(/^next\s+([A-Za-z_]\w*)$/i);if(!n||n[1]!==v||!body.length)fail();i++;
     // Do not expand loops that modify their own counter or upper bound.
@@ -786,6 +786,8 @@ function erlFlowchartMetadata(code,subprograms=new Map()){
     if(boundVars.length&&lines.slice(bodyStart,i-1).some(x=>callsKnown(x)&&boundVars.some(name=>new RegExp("\\b"+name+"\\b").test(x))))fail();
     if(boundVars.some(name=>lines.slice(bodyStart,i-1).some(x=>new RegExp("^\\s*(?:(?:for|array|const)\\s+)?"+name+"\\s*(?:\\[.*\\])?\\s*=(?!=)").test(x))))fail();
     out.push(node("process",v+" = "+start),{kind:"while",decision:v+" <= "+end,body:[...body,node("process",v+" = "+v+" + 1")]});
+   }else if(limits.returns&&/^return\s+.+$/i.test(l)){
+    out.push(node("return",l));
    }else if(/^print\s*\(/i.test(l)){
     out.push(node("io",l));
    }else if(/^(?:const\s+)?[A-Za-z_]\w*(?:\[.+\])?\s*=(?!=)\s*.+$/i.test(l)){
@@ -896,7 +898,7 @@ function subprogramERLFlowchart(code,compact=false){
 }
 
 function generatedERLFlowchart(c){
- return generatedERLFlowchartAttempt(c,false)||generatedERLFlowchartAttempt(c,true);
+ return generatedERLFlowchartAttempt(c,false)||generatedERLFlowchartAttempt(c,true)||(!c.flow?largeERLFlowchart(c):"");
 }
 function generatedERLFlowchartAttempt(c,compact){
  if(/^\s*(?:procedure|function)\s+/m.test(c.code)){
@@ -910,6 +912,146 @@ function generatedERLFlowchartAttempt(c,compact){
  }catch(e){return ""}
 }
 
+
+/* A fallback for the longest ERL solutions: standard matching flowchart
+   connectors preserve the exact control flow without sprawling branch trees. */
+function flowchartGraph(code){
+ const lines=String(code||"").split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith("//"));
+ const defs=[],main=[],names=new Map();let active=null;
+ for(const l of lines){
+  const def=l.match(/^(procedure|function)\s+([A-Za-z_]\w*)\s*\(([^()]*)\)$/i);
+  if(def){
+   if(active||main.length||names.has(def[2]))return null;
+   active={kind:def[1].toLowerCase(),name:def[2],params:def[3],body:[]};names.set(def[2],active.kind);
+  }else if(/^end(?:procedure|function)$/i.test(l)){
+   if(!active||l.toLowerCase()!=="end"+active.kind)return null;
+   defs.push(active);active=null;
+  }else if(active)active.body.push(l);else main.push(l);
+ }
+ if(active||!main.length)return null;
+ const programs=[{title:"Main program",kind:"main",body:main},...defs.map(d=>({...d,title:d.kind+" "+d.name+"("+d.params+")"}))];
+ const graphs=[];
+ for(const p of programs){
+  const meta=erlFlowchartMetadata(p.body.join("\n"),names,{nodes:100,depth:10,returns:p.kind==="function"});
+  if(!meta)return null;
+  const nodes=[];
+  const add=(kind,label,edges=[])=>{const id=nodes.length;nodes.push({id,kind,label,edges});return id};
+  const end=add("start",p.kind==="procedure"?"Return to caller":"End");
+  function compile(items,next){
+   for(let i=items.length-1;i>=0;i--){
+    const n=items[i];
+    if(Array.isArray(n)){
+     next=n[0]==="return"?add("start",n[1]):add(n[0],n[1],[{to:next}]);
+    }else if(n.kind==="selection"){
+     const y=compile(n.yes,next),no=compile(n.no,next);
+     next=add("decision",n.decision,[{to:y,label:"Yes"},{to:no,label:"No"}]);
+    }else if(n.kind==="while"||n.kind==="until"){
+     const d=add("decision",n.decision),body=compile(n.body,d);
+     nodes[d].edges=n.kind==="while"?[{to:body,label:"Yes"},{to:next,label:"No"}]:[{to:next,label:"Yes"},{to:body,label:"No"}];
+     next=n.kind==="while"?d:body;
+    }else throw Error("Unsupported connector flow node");
+   }
+   return next;
+  }
+  const start=add("start","Start",[{to:compile(meta.nodes,end)}]);
+  const reachable=[],seen=new Set();
+  function visit(id){if(seen.has(id))return;seen.add(id);reachable.push(id);for(const e of nodes[id].edges)visit(e.to)}
+  visit(start);
+  if(p.kind==="function"&&seen.has(end))return null;
+  const indegree=new Map(reachable.map(id=>[id,0]));
+  for(const id of reachable)for(const e of nodes[id].edges)indegree.set(e.to,indegree.get(e.to)+1);
+  const chains=[],owner=new Map();
+  // Follow only single-entry linear paths. Every other edge uses a matching
+  // connector; returning functions have no outgoing edge.
+  for(const id of reachable){
+   if(owner.has(id))continue;
+   const chain=[];let n=id;
+   while(true){
+    owner.set(n,chains.length);chain.push(n);
+    const edges=nodes[n].edges;
+    if(edges.length!==1||chain.length>=6||indegree.get(edges[0].to)!==1||owner.has(edges[0].to))break;
+    n=edges[0].to;
+   }
+   chains.push(chain);
+  }
+  for(const chain of chains){
+   const last=nodes[chain.at(-1)];
+   for(const e of last.edges)if(chains[owner.get(e.to)][0]!==e.to)throw Error("Connector target is not a block entry");
+  }
+  graphs.push({title:p.title,nodes,chains,owner,reachable,start});
+ }
+ return graphs;
+}
+function connectorFlowchart(code){
+ const graphs=flowchartGraph(code);if(!graphs)return "";
+ const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ const ink="#21312a",stroke="#53635a",cell=310,gap=16;
+ const estimate=t=>Array.from(t).reduce((n,c)=>n+(/[MW@%]/.test(c)?12:/[ilI1.,' :]/.test(c)?5:8),0);
+ function wrap(t,limit){
+  const out=[];let l="";
+  for(const word of String(t).split(/\s+/)){
+   if(estimate(word)>limit){if(l){out.push(l);l=""}for(const c of word){if(l&&estimate(l+c)>limit){out.push(l);l=""}l+=c}}
+   else if(l&&estimate(l+" "+word)>limit){out.push(l);l=word}else l+=(l?" ":"")+word;
+  }
+  if(l||!out.length)out.push(l);return out;
+ }
+ let serial=0;const panels=[];
+ for(const graph of graphs){
+  const {nodes,chains,owner}=graph;
+  const labels=chains.map((_,i)=>i===0?"":String(++serial));
+  const blocks=chains.map((chain,index)=>{
+   const cx=cell/2,parts=[];let y=12;
+   const line=(points,arrow=true)=>parts.push('<polyline points="'+points.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="'+stroke+'" stroke-width="1.6" stroke-linejoin="round"'+(arrow?' marker-end="url(#connector-arrow)"':'')+'/>');
+   const text=(x,y,t,size=12)=>parts.push('<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" font-weight="600" fill="'+ink+'">'+esc(t)+'</text>');
+   const connector=(x,top,t)=>{parts.push('<circle cx="'+x+'" cy="'+(top+13)+'" r="13" fill="#fff" stroke="'+stroke+'" stroke-width="1.6"/>');text(x,top+17,t)};
+   if(index!==0){connector(cx,y,labels[index]);y+=26;line([[cx,y],[cx,y+gap]]);y+=gap}
+   for(let i=0;i<chain.length;i++){
+    const n=nodes[chain[i]],decision=n.kind==="decision";
+    const w=n.kind==="start"&&["Start","End"].includes(n.label)?116:decision?222:252;
+    const ls=wrap(n.label,decision?136:w-44);
+    const h=decision?Math.max(84,ls.length*34+30):Math.max(n.kind==="start"?36:46,ls.length*17+22);
+    const x=cx-w/2,mid=y+h/2,a='stroke="'+stroke+'" stroke-width="1.6"';
+    if(decision)parts.push('<path d="M'+cx+' '+y+' L'+(x+w)+' '+mid+' L'+cx+' '+(y+h)+' L'+x+' '+mid+' Z" fill="#fff3d8" '+a+'/>');
+    else if(n.kind==="io")parts.push('<path d="M'+(x+14)+' '+y+' H'+(x+w)+' L'+(x+w-14)+' '+(y+h)+' H'+x+' Z" fill="#eaf2fc" '+a+'/>');
+    else{parts.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(n.kind==="start"?h/2:0)+'" fill="'+(n.kind==="start"?"#eef1ef":"#e8f4eb")+'" '+a+'/>');if(n.kind==="call")for(const dx of [9,w-9])parts.push('<path d="M'+(x+dx)+' '+y+' V'+(y+h)+'" fill="none" '+a+'/>')}
+    parts.push('<text x="'+cx+'" y="'+(mid-(ls.length-1)*8.5+5)+'" text-anchor="middle" font-size="14" fill="'+ink+'">'+ls.map((t,j)=>'<tspan x="'+cx+'" dy="'+(j?17:0)+'">'+esc(t)+'</tspan>').join("")+'</text>');
+    y+=h;
+    if(decision){
+     const top=y+gap+8;
+     for(let j=0;j<2;j++){const e=n.edges[j],xx=j===0?22:cell-22,side=j===0?x:x+w;line([[side,mid],[xx,mid],[xx,top]]);text(j===0?48:cell-48,mid-8,e.label);connector(xx,top,labels[owner.get(e.to)]||"Start")}
+     y=top+26;
+    }else if(i<chain.length-1){line([[cx,y],[cx,y+gap]]);y+=gap}
+    else if(n.edges.length){line([[cx,y],[cx,y+gap]]);y+=gap;connector(cx,y,labels[owner.get(n.edges[0].to)]||"Start");y+=26}
+   }
+   return {h:y+12,svg:parts.join("")};
+  });
+  // Pack blocks in normal reading order. All off-block connections use the
+  // same numbered circles, so no arrow is routed through a different block.
+  const columns=Math.min(4,Math.max(1,Math.ceil(Math.sqrt(blocks.length))));
+  const width=columns*cell+(columns-1)*gap+24;let y=42,body="";
+  for(let i=0;i<blocks.length;i+=columns){
+   const row=blocks.slice(i,i+columns);
+   row.forEach((b,j)=>{body+='<g transform="translate('+(12+j*(cell+gap))+' '+y+')">'+b.svg+'</g>'});
+   y+=Math.max(...row.map(b=>b.h))+gap;
+  }
+  panels.push({w:width,h:y,title:graph.title,body});
+ }
+ const width=Math.max(...panels.map(p=>p.w)),height=panels.reduce((h,p)=>h+p.h+12,0)+12;
+ if(width>1400||height>4800)return "";
+ let y=12,body="";
+ for(const p of panels){body+='<g transform="translate('+((width-p.w)/2)+' '+y+')"><text x="'+p.w/2+'" y="22" text-anchor="middle" font-size="16" font-weight="bold" fill="'+ink+'">'+esc(p.title)+'</text>'+p.body+'</g>';y+=p.h+12}
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Algorithm flowchart; matching numbered connectors continue the flow" font-family="Arial,sans-serif"><defs><marker id="connector-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="'+stroke+'"/></marker></defs>'+body+'</svg>';
+}
+
+function largeERLFlowchart(c){
+ try{
+  if(!/^\s*(?:procedure|function)\s+/m.test(c.code)){
+   const m=erlFlowchartMetadata(c.code);
+   if(m){const svg=metadataFlowchart({...m,compact:true}),d=svg.match(/viewBox="0 0 (\d+) (\d+)"/);if(d&&+d[1]<=1500&&+d[2]<=1800)return svg}
+  }
+  return connectorFlowchart(c.code);
+ }catch(e){return ""}
+}
 function solutionFlowchart(c){
  const generated=generatedERLFlowchart(c);
  if(generated)return generated;
