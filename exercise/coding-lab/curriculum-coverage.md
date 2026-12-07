@@ -40,7 +40,7 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 | Subprograms | 333, 334, 335 | 07, 08, 09, 336, 337, 338 | 07, 08, 09, 339, 340, 341 |
 | File handling | 369, 370, 371 | 372, 373, 374 | 375, 376, 377 |
 | Random number generation | 405, 406, 407 | 408, 409, 410, 411, 412 | 411, 412, 413 |
-| Records | — | — | — |
+| Records | 441, 442, 443 | 444, 445, 446, 447, 448, 449 | 447, 448, 449 |
 | Input validation | — | 01, 02, 03, 04, 05, 06, 07, 08, 09 | 01, 02, 03, 04, 05, 06, 07, 08, 09 |
 | Authentication | — | — | — |
 
@@ -298,3 +298,5 @@ Planning audit only. No changes to the live selector, bank, challenge grades, hi
 - 7 December 2026: Skill 10 Expert batch (423–431) complete; all 36 dedicated random number generation challenges (396–431), 195 test rows. 431 bank entries and 1757 supplied terminal-test rows. 48 deterministic forced-value fixtures independently checked; 9 normal-run checks specified but not executed. Expert matrix updated including legacy random-number aliases. Iteration tasks 429–431 also include selection. Next: Skill 11 Records — Starter (432–440). Actual ERL random generation, browser and OneNote paste pending.
 
 - 7 December 2026: Skill 11 Records Starter batch (432–440) complete; 9/36 dedicated challenges. 440 bank entries and 1792 supplied terminal-test rows. 35 expected outputs independently checked. Fixed-format text represents records consistently with the existing approach; no unsupported record declaration syntax introduced. Challenge 440 includes iteration and selection. Next: Skill 11 Records Developer (441–449). Actual ERL execution, browser and OneNote paste pending.
+
+- 7 December 2026: Skill 11 Records Developer batch (441–449) complete; 18/36 dedicated challenges. 449 bank entries and 1833 supplied terminal-test rows. 41 expected outputs independently checked. Records continue to use fixed-format text and named fields; iteration tasks 447–449 also include selection. Next: Skill 11 Records Advanced (450–458). Actual ERL execution, browser and OneNote paste pending.
