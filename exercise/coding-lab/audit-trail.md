@@ -460,3 +460,19 @@ Source parent at start: `631bf75c2e481c3247cf494e201bea3b4aeaaea2`. Bank content
 | 276 | Advanced | Iteration | 1D arrays | Reverse the playlist · Radio studio | 4 | Yes |
 | 277 | Advanced | Iteration | 1D arrays | Weighted assessment · Training course | 5 | Yes |
 | 278 | Advanced | Iteration | 1D arrays | Balance history · Savings club | 4 | Yes |
+
+## 7 December 2026 — Skill 06 completion (Expert batch)
+
+Source parent at start: `db69605fcb834615cdca4c073d31e82fbbede57e`. Bank content commit: [abe1d20](https://github.com/computingdept/reepham-computing/commit/abe1d2051057b49e032eb768efc693bf9b91656c). Expert sequence 279–281; selection 282–284; iteration 285–287. 46 expected outputs independently checked using JavaScript array calculations, not an ERL interpreter. All 36 dedicated skill challenges 252–287 now present; three of each construct per level, 163 supplied terminal-test rows for Skill 06. No curriculum exclusions; valid input assumptions explicitly stated, including distinct IDs, tariff domain and insertion sentinel. Pure constructs kept within the existing flowchart renderer. Source JS parse, unique IDs, prior bank preservation, construct mapping, matching requirements/hints/checks, trace line bounds, generated SVG and rich/plain export structure checked. Teacher review, actual ERL execution, browser visual review, PNG rendering and OneNote paste outstanding. Next: Skill 07 — 2D arrays (Starter 288–296). No UI changes.
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---:|---|
+| 279 | Expert | Sequence | 1D arrays | Reverse index · Festival timetable | 4 | Yes |
+| 280 | Expert | Sequence | 1D arrays | Smooth the readings · Climate display | 4 | Yes |
+| 281 | Expert | Sequence | 1D arrays | Charging tariff · Cycle hire | 7 | Yes |
+| 282 | Expert | Selection | 1D arrays | Nearest station · Survey team | 6 | Yes |
+| 283 | Expert | Selection | 1D arrays | Calibration vote · Science lab | 6 | Yes |
+| 284 | Expert | Selection | 1D arrays | Balanced cargo · Delivery van | 5 | Yes |
+| 285 | Expert | Iteration | 1D arrays | Survey histogram · Youth centre | 4 | Yes |
+| 286 | Expert | Iteration | 1D arrays | Rotate the rota · Volunteer desk | 4 | Yes |
+| 287 | Expert | Iteration | 1D arrays | Insert a score · Competition desk | 6 | Yes |
