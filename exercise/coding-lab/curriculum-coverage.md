@@ -74,7 +74,7 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 | 1D arrays | 279, 280, 281 | 22, 23, 24, 282, 283, 284 | 22, 23, 24, 285, 286, 287 |
 | 2D arrays | 315, 316, 317 | 19, 20, 21, 318, 319, 320 | 19, 20, 21, 321, 322, 323 |
 | Subprograms | 351, 352, 353 | 19, 20, 21, 22, 23, 24, 25, 26, 27, 354, 355, 356 | 19, 20, 21, 22, 23, 24, 25, 26, 27, 357, 358, 359 |
-| File handling | — | — | — |
+| File handling | 387, 388, 389 | 390, 391, 392, 393, 394, 395 | 393, 394, 395 |
 | Random number generation | — | 25, 26, 27 | 25, 26, 27 |
 | Records | — | — | — |
 | Input validation | — | 19, 20, 21, 22, 23, 24, 25, 26, 27 | 19, 20, 21, 22, 23, 24, 25, 26, 27 |
@@ -286,3 +286,5 @@ Planning audit only. No changes to the live selector, bank, challenge grades, hi
 - 7 December 2026: Skill 09 Developer batch (369–377) complete; 18/36 dedicated challenges. 377 bank entries and 1469 supplied terminal-test rows. Matrix regenerated from selector logic. Next: Skill 09 Advanced (378–386). Actual ERL, browser and OneNote paste pending.
 
 - 7 December 2026: Skill 09 Advanced batch (378–386) complete; 27/36 dedicated challenges. 386 bank entries and 1511 supplied terminal-test rows. Advanced file handling coverage recalculated from selector logic; iteration challenges with selection also appear in the selection column. Next: Skill 09 Expert (387–395). Actual ERL, browser and OneNote paste pending.
+
+- 7 December 2026: Skill 09 Expert batch (387–395) complete; all 36 dedicated file handling challenges (360–395) across four levels and three constructs, 168 terminal-test rows. 395 bank entries and 1562 supplied terminal-test rows. Expert coverage recalculated from selector logic; iteration challenges with selection also appear in selection. Next: Skill 10 — Random number generation, Starter (396–404). Actual ERL, file I/O, browser and OneNote paste pending.
