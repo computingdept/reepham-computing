@@ -308,3 +308,5 @@ Planning audit only. No changes to the live selector, bank, challenge grades, hi
 - 7 December 2026: Skill 13 Authentication complete (492–515); all 13 skill allocations complete. 515 bank entries and 2054 supplied terminal-test rows. 81 expected results matched separate reference calculations. Authentication matrix updated using selector logic. Actual ERL execution, optional trace/flow metadata for final 48, browser and OneNote testing and teacher review pending.
 
 - 7 December 2026: QA revisions to 486–491 and 510–515 retain their existing construct allocations. Score validation 490 corrected. 515 challenges and 2076 terminal-test rows; actual ERL and visual/export testing remain pending.
+
+- 7 December 2026: QA revisions to input validation 474–485 preserve all level and construct allocations. 515 challenges, 2106 terminal-test rows; 70 revised expected results matched reference calculations. Trace/flow, ERL execution and browser/export checks pending.
