@@ -694,9 +694,9 @@ function metadataFlowchart(f){
   }
   if(n.kind==="selection"){
    const d=shape("decision",n.decision),yes=sequence(n.yes),no=sequence(n.no);
-   const side=Math.max(yes.w,no.w,base),delta=side/2+22,w=2*(delta+side/2),branchH=Math.max(yes.h,no.h);
+   const side=Math.max(yes.w,no.w,base),lw=f.compact?Math.max(yes.w,base):side,rw=f.compact?Math.max(no.w,base):side,w=lw+rw+44,branchH=Math.max(yes.h,no.h);
    return {w,h:d.h+36+branchH+28,draw(cx,y){
-    d.draw(cx,y);const mid=y+d.h/2,top=y+d.h+36,left=cx-delta,right=cx+delta,join=top+branchH+28;
+    d.draw(cx,y);const mid=y+d.h/2,top=y+d.h+36,left=cx-w/2+lw/2,right=cx+w/2-rw/2,join=top+branchH+28;
     line([[cx-d.w/2,mid],[left,mid],[left,top]]);line([[cx+d.w/2,mid],[right,mid],[right,top]]);
     label(left-26,mid-7,"Yes");label(right+5,mid-7,"No");
     yes.draw(left,top);no.draw(right,top);
@@ -740,7 +740,7 @@ function erlFlowchartMetadata(code,subprograms=new Map()){
  const lines=String(code||"").split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&!l.startsWith("//"));
  let i=0,count=0;
  const fail=()=>{throw Error("Unsupported ERL flowchart")};
- const node=(kind,text)=>{if(++count>18)fail();return [kind,text]};
+ const node=(kind,text)=>{if(++count>32)fail();return [kind,text]};
  const peek=()=>lines[i]||"";
  const callsKnown=l=>[...subprograms.keys()].some(name=>new RegExp("\\b"+name+"\\s*\\(").test(l.replace(/"[^"]*"/g,"")));
  const directCall=l=>{
@@ -748,7 +748,7 @@ function erlFlowchartMetadata(code,subprograms=new Map()){
   return m&&subprograms.has(m[1])?subprograms.get(m[1]):null;
  };
  function branch(condition,depth){
-  if(++count>18||depth>3)fail();
+  if(++count>32||depth>5)fail();
   const yes=read(depth,/^(?:elseif\b|else$|endif$)/i);
   let no=[];
   const next=peek();
@@ -758,18 +758,18 @@ function erlFlowchartMetadata(code,subprograms=new Map()){
   return {kind:"selection",decision:condition,yes,no};
  }
  function read(depth,stop){
-  if(depth>3)fail();
+  if(depth>5)fail();
   const out=[];
   while(i<lines.length&&!stop.test(peek())){
    const l=lines[i++];let m;
    if((m=l.match(/^if\s+(.+)\s+then$/i))){
     out.push(branch(m[1],depth+1));if(!/^endif$/i.test(peek()))fail();i++;
    }else if((m=l.match(/^while\s+(.+)$/i))){
-    if(++count>18)fail();const body=read(depth+1,/^endwhile$/i);
+    if(++count>32)fail();const body=read(depth+1,/^endwhile$/i);
     if(!/^endwhile$/i.test(peek())||!body.length)fail();i++;
     out.push({kind:"while",decision:m[1],body});
    }else if(/^do$/i.test(l)){
-    if(++count>18)fail();const body=read(depth+1,/^until\b/i);
+    if(++count>32)fail();const body=read(depth+1,/^until\b/i);
     m=peek().match(/^until\s+(.+)$/i);if(!m||!body.length)fail();i++;
     out.push({kind:"until",decision:m[1],body});
    }else if((m=l.match(/^for\s+([A-Za-z_]\w*)\s*=\s*(.+?)\s+to\s+(.+?)$/i))){
@@ -778,7 +778,7 @@ function erlFlowchartMetadata(code,subprograms=new Map()){
     // Only side-effect-free integer bounds, including stable string lengths.
     const bound=/^(?:-?\d+|[A-Za-z_]\w*(?:\[(?:\d+|[A-Za-z_]\w*)\](?=\.length))?(?:\.length)?)(?:\s*[+-]\s*(?:\d+|[A-Za-z_]\w*(?:\[(?:\d+|[A-Za-z_]\w*)\](?=\.length))?(?:\.length)?))*$/;
     const boundVars=[...end.matchAll(/[A-Za-z_]\w*/g)].map(x=>x[0]).filter(x=>x!=="length");
-    if(++count>18||!bound.test(start)||!bound.test(end)||boundVars.includes(v))fail();
+    if(++count>32||!bound.test(start)||!bound.test(end)||boundVars.includes(v))fail();
     const bodyStart=i;const body=read(depth+1,/^next\b/i);
     const n=peek().match(/^next\s+([A-Za-z_]\w*)$/i);if(!n||n[1]!==v||!body.length)fail();i++;
     // Do not expand loops that modify their own counter or upper bound.
@@ -810,7 +810,7 @@ function erlFlowchartMetadata(code,subprograms=new Map()){
  }catch(e){return null}
 }
 
-function subprogramERLFlowchart(code){
+function subprogramERLFlowchart(code,compact=false){
  const lines=String(code||"").split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&!l.startsWith("//"));
  const defs=[],main=[],names=new Map();
  let active=null;
@@ -865,7 +865,7 @@ function subprogramERLFlowchart(code){
  }
  const escape=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
  const items=panels.map((panel,i)=>{
-  const svg=metadataFlowchart(panel.meta),d=svg.match(/viewBox="0 0 (\d+) (\d+)"/);
+  const svg=metadataFlowchart({...panel.meta,compact}),d=svg.match(/viewBox="0 0 (\d+) (\d+)"/);
   if(!d)return null;
   // Make marker IDs unique across all independently drawn charts.
   const inner=svg.slice(svg.indexOf(">")+1,svg.lastIndexOf("</svg>")).replace(/id="end"/g,'id="sub-end-'+i+'"').replace(/url\(#end\)/g,"url(#sub-end-"+i+")");
@@ -896,13 +896,16 @@ function subprogramERLFlowchart(code){
 }
 
 function generatedERLFlowchart(c){
+ return generatedERLFlowchartAttempt(c,false)||generatedERLFlowchartAttempt(c,true);
+}
+function generatedERLFlowchartAttempt(c,compact){
  if(/^\s*(?:procedure|function)\s+/m.test(c.code)){
-  try{return subprogramERLFlowchart(c.code)}catch(e){return ""}
+  try{return subprogramERLFlowchart(c.code,compact)}catch(e){return ""}
  }
  const metadata=erlFlowchartMetadata(c.code);
  if(!metadata)return "";
  try{
-  const svg=metadataFlowchart(metadata),dims=svg.match(/viewBox="0 0 (\d+) (\d+)"/);
+  const svg=metadataFlowchart({...metadata,compact}),dims=svg.match(/viewBox="0 0 (\d+) (\d+)"/);
   return dims&&Number(dims[1])<=1200&&Number(dims[2])<=1600?svg:"";
  }catch(e){return ""}
 }
