@@ -396,3 +396,19 @@ Source parent at start: `02b65aa6b5bddf947e3fdf8f5f41905a90e89fb3`. Bank content
 | 240 | Advanced | Iteration | String manipulation | Find the separator · Dispatch desk | 4 | Yes |
 | 241 | Advanced | Iteration | String manipulation | Moving window · Word puzzle | 5 | Yes |
 | 242 | Advanced | Iteration | String manipulation | Weave two messages · Exhibition | 4 | Yes |
+
+## 7 December 2026 — Skill 05 completion (Expert batch)
+
+Source parent at start: `eb3ee8135d4a5326e42ecb192c4cf5527564168e`. Bank content commit: [7ab1468](https://github.com/computingdept/reepham-computing/commit/7ab1468668836013aa399f1f27d058411a63bc63). Expert sequence 243–245; selection 246–248; iteration 249–251. 45 expected outputs independently checked using JavaScript string calculations, not an ERL interpreter. All 36 dedicated skill challenges 216–251 now present; three of each construct per level, 156 supplied terminal-test rows for Skill 05. No curriculum exclusions; valid input domains documented; pure sequence remains straight-line, iteration uses Boolean accumulation, sentinel scans and lookup rather than unsupported nested flowchart branching. Source JS parse, unique IDs, prior bank preservation, construct mapping, matching requirements/hints/checks, trace line bounds, generated SVG and rich/plain export structure checked. Teacher review, actual ERL execution, browser visual review, PNG rendering and OneNote paste outstanding. Next: Skill 06 — 1D arrays (Starter 252–260). No UI changes.
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---:|---|
+| 243 | Expert | Sequence | String manipulation | Cross-splice · Audio archive | 4 | Yes |
+| 244 | Expert | Sequence | String manipulation | Timing label · Race control | 4 | Yes |
+| 245 | Expert | Sequence | String manipulation | Packed names · Event desk | 4 | Yes |
+| 246 | Expert | Selection | String manipulation | Check digit · Archive catalogue | 5 | Yes |
+| 247 | Expert | Selection | String manipulation | Cyclic tiles · Mosaic puzzle | 5 | Yes |
+| 248 | Expert | Selection | String manipulation | Adjacent swap · Proofreading desk | 6 | Yes |
+| 249 | Expert | Iteration | String manipulation | Mirror check · Puzzle magazine | 6 | Yes |
+| 250 | Expert | Iteration | String manipulation | Common prefix · Route planner | 6 | Yes |
+| 251 | Expert | Iteration | String manipulation | Number-pair decoder · Message puzzle | 5 | Yes |
