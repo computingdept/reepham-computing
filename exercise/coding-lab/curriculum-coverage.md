@@ -75,7 +75,7 @@ Student levels: Starter (1–3), Developer (4–5), Advanced (6–7), Expert (8�
 | 2D arrays | 315, 316, 317 | 19, 20, 21, 318, 319, 320 | 19, 20, 21, 321, 322, 323 |
 | Subprograms | 351, 352, 353 | 19, 20, 21, 22, 23, 24, 25, 26, 27, 354, 355, 356 | 19, 20, 21, 22, 23, 24, 25, 26, 27, 357, 358, 359 |
 | File handling | 387, 388, 389 | 390, 391, 392, 393, 394, 395 | 393, 394, 395 |
-| Random number generation | — | 25, 26, 27 | 25, 26, 27 |
+| Random number generation | 423, 424, 425 | 25, 26, 27, 426, 427, 428, 429, 430, 431 | 25, 26, 27, 429, 430, 431 |
 | Records | — | — | — |
 | Input validation | — | 19, 20, 21, 22, 23, 24, 25, 26, 27 | 19, 20, 21, 22, 23, 24, 25, 26, 27 |
 | Authentication | — | — | — |
@@ -294,3 +294,5 @@ Planning audit only. No changes to the live selector, bank, challenge grades, hi
 - 7 December 2026: Skill 10 Developer batch (405–413) complete; 18/36 dedicated challenges. 413 bank entries and 1645 supplied terminal-test rows. 38 deterministic forced-value fixtures independently checked; 9 normal-run range/relationship checks specified but not executed. Iteration challenges 411 and 412 also include selection. Next: Skill 10 Advanced (414–422). Actual ERL random generation, browser and OneNote paste pending.
 
 - 7 December 2026: Skill 10 Advanced batch (414–422) complete; 27/36 dedicated challenges. 422 bank entries and 1700 supplied terminal-test rows. 46 deterministic forced-value fixtures independently checked; 9 normal-run range/relationship checks specified but not executed. Iteration challenge 421 also includes selection. Next: Skill 10 Expert (423–431). Actual ERL random generation, browser and OneNote paste pending.
+
+- 7 December 2026: Skill 10 Expert batch (423–431) complete; all 36 dedicated random number generation challenges (396–431), 195 test rows. 431 bank entries and 1757 supplied terminal-test rows. 48 deterministic forced-value fixtures independently checked; 9 normal-run checks specified but not executed. Expert matrix updated including legacy random-number aliases. Iteration tasks 429–431 also include selection. Next: Skill 11 Records — Starter (432–440). Actual ERL random generation, browser and OneNote paste pending.
