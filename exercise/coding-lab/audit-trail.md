@@ -748,3 +748,19 @@ Source parent at start: `5eefd476f1de8aa096a49e84352a85163687256c`. Bank content
 | 438 | Starter | Iteration | Records | Print room numbers · Site office | 3 | Yes |
 | 439 | Starter | Iteration | Records | Total the stock records · Art room | 4 | Yes |
 | 440 | Starter | Iteration + selection | Records | Count returned books · Library desk | 4 | Yes |
+
+## 7 December 2026 — Skill 11 Records Developer partial batch
+
+Source parent at start: `acc8a8b38dc50e88dcf31eac6008cf3fe5b2561e`. Bank content commit: [e2b3bf1](https://github.com/computingdept/reepham-computing/commit/e2b3bf13860752a1844aee35129664a6cc035c47). Developer sequence 441–443; selection 444–446; iteration 447–449 (also selection). 41 expected outputs matched independent JavaScript fixture calculations. 18/36 dedicated records challenges present; 449 total bank entries and 1833 test rows. Fixed-format text represents records with named fields using existing OCR ERL operations. Covers replacement of a field while preserving others, derived costs, mixed-type record construction, compound and ordered decisions, comparing matching keys, array search, maximum with associated supplier and tie handling, and status-dependent accumulation. Inputs assumed valid as specified. JSON parse, unique IDs, construct mapping and trace line bounds checked; existing flowchart and export metadata supplied. No UI changes. Actual ERL execution, trace semantics, browser/PNG rendering and OneNote paste remain outstanding. Next: Skill 11 Records Advanced (450–458).
+
+| ID | Level | Construct | Topic | Challenge | Tests | Metadata |
+|---|---|---|---|---|---:|---|
+| 441 | Developer | Sequence | Records | Update a delivery record · School office | 4 | Yes |
+| 442 | Developer | Sequence | Records | Calculate a ticket sale · Theatre office | 4 | Yes |
+| 443 | Developer | Sequence | Records | Build a score record · Activity club | 4 | Yes |
+| 444 | Developer | Selection | Records | Check entry permission · Sports hall | 5 | Yes |
+| 445 | Developer | Selection | Records | Classify a repair job · Workshop | 6 | Yes |
+| 446 | Developer | Selection | Records | Choose a stock transfer · Equipment store | 5 | Yes |
+| 447 | Developer | Iteration + selection | Records | Find a matching record · Club register | 4 | Yes |
+| 448 | Developer | Iteration + selection | Records | Find the largest delivery · School kitchen | 4 | Yes |
+| 449 | Developer | Iteration + selection | Records | Count orders by status · Office register | 5 | Yes |
