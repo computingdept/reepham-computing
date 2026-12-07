@@ -1088,3 +1088,11 @@ Documentation-only checkpoint; no changes to index.html, challenge data or produ
 - Raised parser limits to 32 nodes and five nesting levels; compact asymmetric branch layout is attempted only when the original layout fails. Existing size bounds retained.
 - All 515 evaluated: 469 automatic, 15 existing fallbacks, 31 missing. Newly automatic: 316, 380, 383, 385, 395, 423, 446, 475, 480, 484, 485, 488, 505, 512. All 455 previously automatic SVG strings exactly identical; full inline script syntax passed. Challenge bank unchanged.
 - Remaining missing: 01–06, 10–27, 486, 487, 489, 491, 513–515. Continue flowchart completion before trace tables, ERL execution and OneNote exports. Browser rendering, deployment and clipboard remain unverified. No UX additions or redesigns.
+
+
+## 2026-12-07 — Flowchart source coverage complete
+
+- Implementation commit: `8b74a0be38d413ab61e802ed84ad9e4a71b96158`.
+- All 31 remaining missing diagrams now generated. Five use the existing compact renderer within moderately extended size bounds (01–03, 486, 514); the other 26 use standard numbered matching connectors for single-entry control-flow blocks, retaining exact decisions, statements, loop directions and terminal returns. Procedures/functions appear separately from the main program. Connector targets and reachable function return paths checked during graph construction.
+- All 515 evaluated: 500 automatically generated, 15 existing fallbacks, zero missing. All 469 previously generated SVG strings unchanged; challenge bank byte-identical and inline script syntax passed. No changes to challenge content, editor, approved layout or export template.
+- Source-level completion only. Large diagrams (up to 1312 × 3378) require visual readability, enlargement and PNG/OneNote paste verification; live deployment and actual interpreter execution not yet checked. Next priority: complete and validate trace tables, followed by ERL execution and OneNote exports. No redesigns or additional features.
