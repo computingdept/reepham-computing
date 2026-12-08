@@ -1161,3 +1161,10 @@ Documentation-only checkpoint; no changes to index.html, challenge data or produ
 
 - User reported success after the three-case input validation test (first valid input, invalid then valid, two invalid inputs). Smoke test user-confirmed; individual observed outputs not separately supplied. No code or interface changes.
 - Agreed end of sampled external ERL smoke testing. File handling (67) remains deferred; full-bank external execution is not verified. Next: actual OneNote copy/paste verification, not further redesign.
+
+
+## 2026-12-08 — Live ERL scope defect in challenge 479
+
+- User confirmed representative live tests 29 (sequence, input 4), 34 (iteration, inputs 1–5), 51 (2D arrays, row 0 column 1), and 59 (function, age 11) passed.
+- Challenge 479 failed in the external editor for inputs AB, 12345: line 9 could not locate variable label after the while loop. Source model previously missed this scope behaviour.
+- Fix `2a191bacf85747ef4d0e20323f18a5c417bf5a6b`: initialise label = "" before while; align requirement, hints, trace execution line numbers and algorithm text. Other 514 challenge objects unchanged; JS syntax passed. Existing terminal tests unchanged. Actual interpreter retest pending. Audit other variables first introduced inside blocks and referenced outside them after this retest. No UI changes.
