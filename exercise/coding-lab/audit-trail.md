@@ -1175,3 +1175,10 @@ Documentation-only checkpoint; no changes to index.html, challenge data or produ
 - User confirmed corrected 479 passes in live ERL with AB, 12345. Five of seven original representative tests now confirmed (29, 34, 51, 59, 479).
 - Static scope scan of all 515 flagged 22 challenges; five (10–12, 393, 431) involved fresh assignments to reused names, not reads outside the original block. Seventeen potential cross-block reference defects addressed in commit `b165650e3a35a56b9920a43e3ba708b0301c0c91`: 04–09, 382, 390–392, 471, 473, 478, 482–483, 489, 512. Added type-appropriate initial values ahead of control blocks and aligned trace line numbers, algorithm summaries and hints. All 2,136 terminal test rows unchanged. Other 498 challenge entries unchanged. JS syntax and changed trace exports passed source checks.
 - Additional fixes are preventive, not individually confirmed failures or live passes. Next test 471 (postcondition loop, inputs 0 then 1) and 512 (nested selection, inputs 2 then wrong), then random and file handling. Browser flowchart rendering and actual OneNote paste remain outstanding. No interface changes.
+
+
+## 2026-12-08 — Representative live ERL verification complete
+
+- User confirmed corrected 471 (DO…UNTIL, inputs 0 then 1), corrected 512 (nested selection, inputs 2 then wrong), 61 (random number and matching branch), and 67 (messages.txt containing Hello and Welcome) passed in the external ERL editor.
+- All nine representative live tests now passed: 29, 34, 51, 59, 479 (after correction), 471, 512, 61, 67. These are user-confirmed representative checks, not execution of all 515 solutions or 2,136 test rows.
+- Next: verify actual Copy to OneNote paste, including two-column layout, original numbered code, flowchart, blank trace table with execution line numbers, and feedback section. No production change in this step.
