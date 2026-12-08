@@ -1168,3 +1168,10 @@ Documentation-only checkpoint; no changes to index.html, challenge data or produ
 - User confirmed representative live tests 29 (sequence, input 4), 34 (iteration, inputs 1–5), 51 (2D arrays, row 0 column 1), and 59 (function, age 11) passed.
 - Challenge 479 failed in the external editor for inputs AB, 12345: line 9 could not locate variable label after the while loop. Source model previously missed this scope behaviour.
 - Fix `2a191bacf85747ef4d0e20323f18a5c417bf5a6b`: initialise label = "" before while; align requirement, hints, trace execution line numbers and algorithm text. Other 514 challenge objects unchanged; JS syntax passed. Existing terminal tests unchanged. Actual interpreter retest pending. Audit other variables first introduced inside blocks and referenced outside them after this retest. No UI changes.
+
+
+## 2026-12-08 — Scope retest and targeted cross-block audit
+
+- User confirmed corrected 479 passes in live ERL with AB, 12345. Five of seven original representative tests now confirmed (29, 34, 51, 59, 479).
+- Static scope scan of all 515 flagged 22 challenges; five (10–12, 393, 431) involved fresh assignments to reused names, not reads outside the original block. Seventeen potential cross-block reference defects addressed in commit `b165650e3a35a56b9920a43e3ba708b0301c0c91`: 04–09, 382, 390–392, 471, 473, 478, 482–483, 489, 512. Added type-appropriate initial values ahead of control blocks and aligned trace line numbers, algorithm summaries and hints. All 2,136 terminal test rows unchanged. Other 498 challenge entries unchanged. JS syntax and changed trace exports passed source checks.
+- Additional fixes are preventive, not individually confirmed failures or live passes. Next test 471 (postcondition loop, inputs 0 then 1) and 512 (nested selection, inputs 2 then wrong), then random and file handling. Browser flowchart rendering and actual OneNote paste remain outstanding. No interface changes.
