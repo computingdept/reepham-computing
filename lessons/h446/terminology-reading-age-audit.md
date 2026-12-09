@@ -38,3 +38,36 @@ Verification: all 160 files retrieved for screening. All 17 edited sources retri
 
 ## Next
 Year 13 lessons 181–320, including known flags in lessons 242 and 301. Then verify catch-up and skill resources, review diagrams and run readability/visual checks.
+
+## 2026-12-09 — Year 13 first pass
+Scope: full HTML source of numbered teaching lessons 181–320. Same selected-term screening and contextual review method as Year 12.
+
+| Lesson | Correction |
+|---|---|
+| 207 | Asymptotic growth → explanation of Big O using input size |
+| 220 | Admissible heuristic → heuristic that does not overestimate remaining cost |
+| 221 | Simplify A* heuristic and visited-node conditions |
+| 242 | Parallelism, race condition and synchronisation jargon → parallel processing, conflicting updates and task coordination; simplify shared-data examples and diagram labels |
+| 256 | Parallelism → parallel processing in SVG; simplify explanation of coordinating tasks |
+| 279 | WHERE predicate → WHERE condition |
+| 300 | Simplify explanation of A* conditions |
+| 301 | Asymptotic and auxiliary space jargon → growth rate, Big O, space complexity and extra memory |
+| 302 | Auxiliary space → extra memory |
+| 304 | Auxiliary space → extra memory |
+| 305 | Auxiliary → extra memory |
+| 308 | Simplify Big O definition and comparison of sorts |
+| 309 | Auxiliary space → extra memory |
+| 310 | Auxiliary stack space → space complexity of the call stack |
+| 317 | Auxiliary space → extra memory |
+| 319 | Auxiliary space → extra memory |
+| 320 | Quadratic asymptotic growth → plain explanation of quadratic growth |
+
+Retained: lesson 281 uses deadlock as an alternative credited response in an OCR-linked database-locking model answer. Do not remove a valid credited response just because it is not a core vocabulary item. Preserve required parallel processing, heuristic, Big O, recursion and space complexity terminology.
+
+Verification: all 140 numbered Year 13 lesson sources retrieved; 17 edited lessons retrieved again and checked for the targeted removed terms, including the final lesson 256 update. No remaining matches for the targeted terms in those rechecks. This does not establish full specification compliance or a measured reading age.
+
+## First-pass completion
+- Year 12: 160/160 screened, 17 corrected.
+- Year 13: 140/140 screened, 17 corrected.
+- Total: 300/300 screened; 34 distinct lesson files corrected.
+- Outstanding: contextual sentence-by-sentence reading-age review, wider terminology review, comparison against the current OCR specification, catch-up pages and skill resources, browser rendering and SVG text-fit checks.
