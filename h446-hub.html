@@ -267,7 +267,7 @@ body.course-hub .course-nav .h446-tools-nav:focus-visible{border-bottom-color:#2
 <link rel="stylesheet" href="/revision/shared/revision-ui.css?v=20261101-practice-shared12"><link id="synergyHubPreviewCSS" rel="stylesheet" href="/assets/synergy-hub-preview.css?v=20261026-pilot1" media="not all">
 <script>if(new URLSearchParams(location.search).get('theme')!=='classic'){document.documentElement.classList.add('synergy-hub-preview');document.getElementById('synergyHubPreviewCSS').media='all';}</script>
 <link rel="stylesheet" href="assets/hub-monochrome.css?v=20261029-catchup-labels1">
-<link rel="stylesheet" href="assets/lesson-topic-icons.css?v=20261209-1">
+<link rel="stylesheet" href="assets/lesson-topic-icons.css?v=20261209-2">
 <link rel="stylesheet" href="assets/synergy-shell.css?v=20261101-brand1">
 <link rel="stylesheet" href="assets/synergy-brand.css?v=20261101-logo1">
 <link rel="stylesheet" href="assets/synergy-course-bar.css?v=20261112-clock-grid1">
@@ -749,7 +749,7 @@ function renderLessons(){
   if(year===12){
     const welcome=document.createElement('section');
     welcome.className='term';
-    welcome.innerHTML='<div class="term-head"><strong>Welcome</strong><span>Start here · GCSE to A Level</span></div>';
+    welcome.setAttribute('aria-label','Welcome to A Level Computer Science');
     const grid=document.createElement('nav');
     grid.className='lesson-grid';
     grid.setAttribute('aria-label','Year 12 welcome lesson');
@@ -858,8 +858,9 @@ function renderLessons(){
     if(booklet){available++;if(booklet.teacher_approved===true)approved++;}
   }
   const statusLine=document.getElementById('h446PrintStatus');
-  statusLine.hidden=available===0;
-  if(available)statusLine.textContent='Print booklets: '+available+' available for individual teacher review · '+approved+' approved for student use.';
+  // Approval totals are administrative information, not student navigation.
+  statusLine.hidden=true;
+  statusLine.textContent='';
   document.getElementById('lessonTitle').textContent='Year '+year+' lessons · Ready';
   document.getElementById('lessonCount').textContent=year===13?'140 ready lessons': '160 ready lessons · 20 protected NEA periods';
 }
