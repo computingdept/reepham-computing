@@ -267,10 +267,11 @@ body.course-hub .course-nav .h446-tools-nav:focus-visible{border-bottom-color:#2
 <link rel="stylesheet" href="/revision/shared/revision-ui.css?v=20261101-practice-shared12"><link id="synergyHubPreviewCSS" rel="stylesheet" href="/assets/synergy-hub-preview.css?v=20261026-pilot1" media="not all">
 <script>if(new URLSearchParams(location.search).get('theme')!=='classic'){document.documentElement.classList.add('synergy-hub-preview');document.getElementById('synergyHubPreviewCSS').media='all';}</script>
 <link rel="stylesheet" href="assets/hub-monochrome.css?v=20261029-catchup-labels1">
+<link rel="stylesheet" href="assets/lesson-topic-icons.css?v=20261209-1">
 <link rel="stylesheet" href="assets/synergy-shell.css?v=20261101-brand1">
 <link rel="stylesheet" href="assets/synergy-brand.css?v=20261101-logo1">
 <link rel="stylesheet" href="assets/synergy-course-bar.css?v=20261112-clock-grid1">
-<script src="assets/hub-navigation.js?v=20261110-no-tab-scroll1"></script><script src="assets/offline-booklet-catalogue.js?v=20261028-draft1"></script>
+<script src="assets/hub-navigation.js?v=20261110-no-tab-scroll1"></script><script src="assets/lesson-topic-icons.js?v=20261209-1"></script><script src="assets/offline-booklet-catalogue.js?v=20261028-draft1"></script>
 </head>
 <body class="course-hub course-compact course-inline-nav" data-year="12">
 <header class="topbar">
@@ -752,7 +753,7 @@ function renderLessons(){
     const grid=document.createElement('nav');
     grid.className='lesson-grid';
     grid.setAttribute('aria-label','Year 12 welcome lesson');
-    grid.append(Navigation.createTile({
+    grid.append(window.LearningHubLessonIcons.decorate(Navigation.createTile({
       number:'Welcome',
       title:'A Level Computer Science · signed binary, fixed point & coding',
       openHref:'lessons/h446/H446Welcome.html#do-now',
@@ -761,7 +762,7 @@ function renderLessons(){
       color:curriculumColour('1.4.1'),
       specPoint:'1.4.1',
       specRaw:'1.4.1'
-    }));
+    }), 'h446', 'welcome'));
     welcome.append(grid);
     holder.append(welcome);
   }
@@ -844,7 +845,7 @@ function renderLessons(){
         const anchor=tile.querySelector('.lesson-spec-code')||tile.querySelector('.lesson-direct-actions');
         tile.insertBefore(plan,anchor||null);
       }
-      grid.append(tile);
+      grid.append(window.LearningHubLessonIcons.decorate(tile,'h446',x));
     }
     sec.append(grid);
     holder.append(sec);n=end+1;
