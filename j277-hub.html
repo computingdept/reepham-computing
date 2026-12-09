@@ -190,10 +190,11 @@ body.course-hub .course-nav .j277-skills-nav:focus-visible{
 </style><link rel="stylesheet" href="assets/guide-dashboard.css?v=20261030-unified1"><link rel="stylesheet" href="/revision/shared/revision-ui.css?v=20261101-practice-shared12"><link id="synergyHubPreviewCSS" rel="stylesheet" href="/assets/synergy-hub-preview.css?v=20261026-pilot1" media="not all">
 <script>if(new URLSearchParams(location.search).get('theme')!=='classic'){document.documentElement.classList.add('synergy-hub-preview');document.getElementById('synergyHubPreviewCSS').media='all';}</script>
 <link rel="stylesheet" href="assets/hub-monochrome.css?v=20261029-catchup-labels1">
+<link rel="stylesheet" href="assets/lesson-topic-icons.css?v=20261209-1">
 <link rel="stylesheet" href="assets/synergy-shell.css?v=20261101-brand1">
 <link rel="stylesheet" href="assets/synergy-brand.css?v=20261101-logo1">
 <link rel="stylesheet" href="assets/synergy-course-bar.css?v=20261112-clock-grid1">
-<script src="assets/hub-navigation.js?v=20261110-no-tab-scroll1"></script><script src="assets/offline-booklet-catalogue.js?v=20261028-draft1"></script>
+<script src="assets/hub-navigation.js?v=20261110-no-tab-scroll1"></script><script src="assets/lesson-topic-icons.js?v=20261209-1"></script><script src="assets/offline-booklet-catalogue.js?v=20261028-draft1"></script>
 </head><body class="course-hub course-compact course-inline-nav" data-year="10">
 <header class="topbar"><a class="brand synergy-brand" href="/" aria-label="Synergy Assist Learning Hub home"><span class="synergy-brand-icon" aria-hidden="true"></span><span class="brand-copy"><strong>SYNERGY ASSIST</strong><span>Computing Learning Hub</span></span></a><a class="home" href="/">Learning Hub</a></header>
 <main><div class="course-topline"><div class="course-intro"><div class="heading"><div><p class="eyebrow">OCR J277 · GCSE</p><h1>Computer Science</h1></div></div></div>
@@ -546,10 +547,10 @@ function renderLessons(){
     subtitle.textContent=(year===10?year10Journeys:year11Journeys)[prog.terms.indexOf(term)];
     sec.insertBefore(subtitle,grid);
     if(year===10&&n===1){
-      grid.append(Navigation.createTile({
+      grid.append(window.LearningHubLessonIcons.decorate(Navigation.createTile({
         number:'Welcome',title:'Start here',
         openHref:'lessons/j277/J277Welcome.html',color:'#d5d5d5'
-      }));
+      }), 'j277', 'welcome'));
     }
     for(let x=n;x<=end;x++){
       const live=liveMap[x];
@@ -558,7 +559,7 @@ function renderLessons(){
       
       const approvedPdf=(year===10&&(x===19||x===20))?null:(approvedPrintPdfRoutes[x]||null); // Old theory PDFs cannot be shown as coding print booklets.
       // Print opens one of the 164 verified four-page A4 PDFs, never the old draft variants.
-      grid.append(Navigation.createTile({
+      grid.append(window.LearningHubLessonIcons.decorate(Navigation.createTile({
         number:pad(x),title:info[0],
         openHref:live?live+'#do-now':null,
         // The J277 Catch up destination is always the current interactive learning page.
@@ -569,7 +570,7 @@ function renderLessons(){
         color:specPalette[sectionForLesson(x)]||assessmentColour,
         specPoint:consolidationLessons.has(x)?'Synoptic':(info[1].match(/[12]\.\d+(?:\.\d+)?/)||[])[0],
         specRaw:info[1]
-      }));
+      }), 'j277', x));
     }
     holder.append(sec);
     n=end+1;
