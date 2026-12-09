@@ -9,6 +9,12 @@
 <link rel="stylesheet" href="assets/hub.css?v=20261026-inline-nav">
 <style>
 /* H446-specific resource cards. Shared navigation and lesson-grid layout live in assets/hub.css. */
+/* Non-interactive preview of the planned Year 12 Phaser pathway. */
+body.course-hub #lessons .h446-phaser-plan-note{font-weight:600;color:#4d5d56;padding-bottom:8px}
+body.course-hub #lessons .h446-phaser-plan{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 6px 7px;margin:0 7px 4px;background:#f4f5f4;border:1px solid #e2e5e2;border-radius:5px;text-align:center;line-height:1.3;min-height:45px}
+body.course-hub #lessons .h446-phaser-plan-label{font-size:10px;font-weight:700;color:#52635b}
+body.course-hub #lessons .h446-phaser-plan-topic{font-size:11px;font-weight:600;color:#35413b;white-space:normal;overflow-wrap:anywhere}
+
 .course-hub .topbar .mark{background:#003a31}
 .course-hub .eyebrow{color:#003a31}
 .course-hub .lesson{color:var(--year-ink)}
@@ -638,6 +644,27 @@ function lessonSpecification(number){
   return null; // Do not guess the topic for unplanned lesson slots.
 }
 
+// Planned Phaser training pathway: labels only; existing teaching resources remain live.
+const year12PhaserPlan={
+  71:'GitHub, Codespaces & first game',
+  72:'Scenes, sprites & coordinates',
+  73:'Player movement & boundaries',
+  74:'Game objects & operation counts',
+  75:'Game performance & efficiency',
+  76:'Physics, collisions & game logic',
+  77:'Collectables & inventory',
+  78:'Searching player records',
+  79:'Creating a leaderboard',
+  80:'Updating a leaderboard',
+  81:'Combining player records',
+  82:'Sorting larger game data sets',
+  83:'Route finding on a game map',
+  84:'Intelligent enemy movement',
+  85:'Comparing game algorithms',
+  86:'Testing & debugging your game',
+  87:'Independent game mechanic',
+  88:'H446 assessment (unchanged)'
+};
 const Navigation=window.LearningHubNavigation;
 function renderLessons(){
   Navigation.closeAll();
@@ -679,6 +706,12 @@ function renderLessons(){
       const route=document.createElement('p');route.className='term-route';route.textContent=journey;
       sec.append(route);
     }
+    if(year===12&&term.name==='Spring 1'){
+      const plan=document.createElement('p');
+      plan.className='term-route h446-phaser-plan-note';
+      plan.textContent='Game development with Phaser · Lessons 071–088 · Planned, not yet available. Existing lessons, Catch up and Print remain available.';
+      sec.append(plan);
+    }
     if(year===13&&term.name==='Spring 1'){const a=document.createElement('a');a.href='/h446-notebook.html';a.textContent='My Notebook ↗';a.className='term-route';a.style.display='inline-block';sec.append(a);}
     // One continuous, left-to-right grid per half-term, regardless of specification.
     // The shared Options component retains each lesson's existing curriculum colour.
@@ -712,6 +745,19 @@ function renderLessons(){
           action.title=state;
           action.setAttribute('aria-description',state);
         }
+      }
+      if(year===12&&Object.prototype.hasOwnProperty.call(year12PhaserPlan,x)){
+        const plan=document.createElement('div');
+        plan.className='h446-phaser-plan';
+        const label=document.createElement('span');
+        label.className='h446-phaser-plan-label';
+        label.textContent='Phaser · Planned';
+        const topic=document.createElement('span');
+        topic.className='h446-phaser-plan-topic';
+        topic.textContent=year12PhaserPlan[x];
+        plan.append(label,topic);
+        const anchor=tile.querySelector('.lesson-spec-code')||tile.querySelector('.lesson-direct-actions');
+        tile.insertBefore(plan,anchor||null);
       }
       grid.append(tile);
     }
