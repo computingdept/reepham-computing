@@ -332,10 +332,10 @@ body.h446-donow-layout-parity #do-now .donow-stage:first-child .donow-questions 
   }
 }
 
-/* H446 classroom readability: larger retrieval text without changing J277,
-   the answer screens, question banks or mobile. Preserve the 2 × 2 grid.
-   On full-height displays use the available classroom space; shorter
-   displays keep content-sized rows and the phase's vertical scrolling. */
+/* H446 classroom readability: a four-card 2 × 2 grid occupying roughly
+   half the usable classroom screen. Longer questions can expand the rows
+   without shrinking text or clipping options. J277, review and mobile
+   presentation remain unchanged. */
 @media screen and (min-width:901px) and (min-height:500px){
   body.h446-donow-layout-parity:not(.answer-page) #do-now .donow-stage:first-child .donow-question p{
     font-size:clamp(30px,2.3vw,36px)!important;
@@ -349,14 +349,17 @@ body.h446-donow-layout-parity #do-now .donow-stage:first-child .donow-questions 
     padding:clamp(9px,1.1vh,16px) clamp(12px,1.2vw,20px);
   }
 }
-@media screen and (min-width:901px) and (min-height:650px){
+@media screen and (min-width:901px) and (min-height:500px){
   body.h446-donow-layout-parity:not(.answer-page) #do-now .donow-stage:first-child{
-    height:100%;
+    height:auto;
+    min-height:0;
   }
   body.h446-donow-layout-parity:not(.answer-page) #do-now .donow-stage:first-child .donow-questions{
-    min-height:100%;
+    height:auto;
+    min-height:calc((100vh - var(--top-h) - var(--footer-h) - var(--phase-bar-h)) / 2);
     grid-template-rows:repeat(2,minmax(max-content,1fr));
     align-content:stretch;
+    gap:12px 15px;
   }
 }
 
