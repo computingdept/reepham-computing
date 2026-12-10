@@ -58,7 +58,12 @@
         ],
         "replacement": {
           "question": "An undirected graph has edges A–B, A–C and B–D. Give the breadth-first traversal from A, visiting B before C.",
-          "answer": "A, B, C, D."
+          "answer": "A, B, C, D.",
+          "steps": [
+            "Visit A first; enqueue B, then C.",
+            "Visit B; enqueue its unvisited neighbour D.",
+            "Visit C, then D. Order: A, B, C, D."
+          ]
         }
       }
     },
@@ -1270,7 +1275,11 @@
         ],
         "replacement": {
           "question": "Convert the binary fraction 0.1₂ to denary.",
-          "answer": "0.5, because the first fractional bit has a place value of 2⁻¹."
+          "answer": "0.5, because the first fractional bit has a place value of 2⁻¹.",
+          "steps": [
+            "The first fractional binary place has value 2⁻¹.",
+            "1 × 2⁻¹ = 0.5."
+          ]
         }
       },
       "q4": {
@@ -2222,7 +2231,12 @@
         ],
         "replacement": {
           "question": "Simplify F = (¬A ∧ ¬B) ∨ (¬A ∧ B). Name the Boolean laws used.",
-          "answer": "Distributive law: ¬A ∧ (¬B ∨ B). Complement law: ¬A ∧ 1. Identity law: ¬A. The adjacent K-map cells differ only in B."
+          "answer": "Distributive law: ¬A ∧ (¬B ∨ B). Complement law: ¬A ∧ 1. Identity law: ¬A. The adjacent K-map cells differ only in B.",
+          "steps": [
+            "Apply the distributive law: ¬A ∧ (¬B ∨ B).",
+            "Apply the complement law: ¬A ∧ 1.",
+            "Apply the identity law: ¬A."
+          ]
         }
       }
     },
@@ -2851,7 +2865,12 @@
         ],
         "replacement": {
           "question": "Use De Morgan’s law to simplify ¬(A ∨ B). Evaluate the result when A = 0 and B = 1.",
-          "answer": "¬A ∧ ¬B. Substituting gives 1 ∧ 0 = 0."
+          "answer": "¬A ∧ ¬B. Substituting gives 1 ∧ 0 = 0.",
+          "steps": [
+            "Apply De Morgan’s law: ¬A ∧ ¬B.",
+            "Substitute A = 0 and B = 1: 1 ∧ 0.",
+            "Evaluate AND: 0."
+          ]
         }
       }
     },
@@ -2915,7 +2934,12 @@
         ],
         "replacement": {
           "question": "Simplify (A ∧ B) ∨ (A ∧ ¬B), naming the Boolean laws used.",
-          "answer": "Distributive law: A ∧ (B ∨ ¬B). Complement law: A ∧ 1. Identity law: A."
+          "answer": "Distributive law: A ∧ (B ∨ ¬B). Complement law: A ∧ 1. Identity law: A.",
+          "steps": [
+            "Apply the distributive law: A ∧ (B ∨ ¬B).",
+            "Apply the complement law: A ∧ 1.",
+            "Apply the identity law: A."
+          ]
         }
       }
     },
@@ -2960,7 +2984,12 @@
         ],
         "replacement": {
           "question": "Use Boolean algebra to simplify A ∨ (¬A ∧ B).",
-          "answer": "Distributive law: (A ∨ ¬A) ∧ (A ∨ B) = 1 ∧ (A ∨ B) = A ∨ B."
+          "answer": "Distributive law: (A ∨ ¬A) ∧ (A ∨ B) = 1 ∧ (A ∨ B) = A ∨ B.",
+          "steps": [
+            "Apply the distributive law: (A ∨ ¬A) ∧ (A ∨ B).",
+            "Apply the complement law: 1 ∧ (A ∨ B).",
+            "Apply the identity law: A ∨ B."
+          ]
         }
       }
     },
@@ -3283,7 +3312,12 @@
         ],
         "replacement": {
           "question": "Simplify (A ∧ B) ∨ (A ∧ ¬B), naming the Boolean laws used.",
-          "answer": "Distributive law: A ∧ (B ∨ ¬B). Complement law: A ∧ 1. Identity law: A."
+          "answer": "Distributive law: A ∧ (B ∨ ¬B). Complement law: A ∧ 1. Identity law: A.",
+          "steps": [
+            "Apply the distributive law: A ∧ (B ∨ ¬B).",
+            "Apply the complement law: A ∧ 1.",
+            "Apply the identity law: A."
+          ]
         }
       }
     },
@@ -3790,7 +3824,7 @@
           "question": "Simplify A ∨ (¬A ∧ B), showing your working.",
           "answer": "(A ∨ ¬A) ∧ (A ∨ B) = 1 ∧ (A ∨ B) = A ∨ B.",
           "steps": [
-            "Factorise: (A ∨ ¬A) ∧ (A ∨ B).",
+            "Apply the distributive law: (A ∨ ¬A) ∧ (A ∨ B).",
             "Apply the complement law: 1 ∧ (A ∨ B).",
             "Apply the identity law: A ∨ B."
           ]
@@ -5426,7 +5460,11 @@
         ],
         "replacement": {
           "question": "A binary search tree has root 10 and right child 15. Insert 12. Show the comparisons and insertion position.",
-          "answer": "12 > 10: go right. 12 < 15: insert as the left child of 15."
+          "answer": "12 > 10: go right. 12 < 15: insert as the left child of 15.",
+          "steps": [
+            "12 > 10: move right to 15.",
+            "12 < 15: insert as the left child of 15."
+          ]
         }
       }
     },
@@ -5490,7 +5528,12 @@
         ],
         "replacement": {
           "question": "An undirected graph has edges A–B, A–C and B–D. Give the breadth-first traversal from A, visiting B before C.",
-          "answer": "A, B, C, D. Visit A’s neighbours before exploring the next level."
+          "answer": "A, B, C, D. Visit A’s neighbours before exploring the next level.",
+          "steps": [
+            "Visit A first; enqueue B, then C.",
+            "Visit B; enqueue its unvisited neighbour D.",
+            "Visit C, then D. Order: A, B, C, D."
+          ]
         }
       }
     },
@@ -5762,7 +5805,11 @@
         ],
         "replacement": {
           "question": "A half adder has inputs A = 1 and B = 1. Give Sum and Carry.",
-          "answer": "Sum = 0 (XOR); Carry = 1 (AND)."
+          "answer": "Sum = 0 (XOR); Carry = 1 (AND).",
+          "steps": [
+            "Sum = 1 XOR 1 = 0.",
+            "Carry = 1 AND 1 = 1."
+          ]
         }
       }
     },
