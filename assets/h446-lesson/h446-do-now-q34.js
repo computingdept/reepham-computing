@@ -8,6 +8,46 @@ export function validReplacement(source) {
     &&typeof r.answer==='string'&&r.answer.trim()?r:null;
 }
 
+/* A compact trace is explicit, reviewed data, never inferred from answer prose.
+   The renderer is course-neutral and can be reused by J277 question sources. */
+export function buildDoNowTrace(trace) {
+  if(!trace||!Array.isArray(trace.columns)||trace.columns.length<2||trace.columns.length>6
+    ||!trace.columns.every(value=>typeof value==='string'&&value.trim())
+    ||!Array.isArray(trace.rows)||!trace.rows.length||trace.rows.length>8
+    ||!trace.rows.every(row=>Array.isArray(row)&&row.length===trace.columns.length
+      &&row.every(value=>typeof value==='string'&&value.trim()))
+    ||typeof trace.result!=='string'||!trace.result.trim()
+    ||typeof trace.note!=='string')return null;
+  const working=document.createElement('div');
+  working.className='donow-worked-trace';
+  const table=document.createElement('table');
+  table.className='donow-trace-table';
+  table.setAttribute('aria-label','Worked trace table');
+  const head=document.createElement('thead');
+  const headerRow=document.createElement('tr');
+  for(const value of trace.columns){
+    const cell=document.createElement('th');
+    cell.scope='col';cell.textContent=value;headerRow.append(cell);
+  }
+  head.append(headerRow);table.append(head);
+  const body=document.createElement('tbody');
+  for(const row of trace.rows){
+    const tr=document.createElement('tr');
+    row.forEach((value,index)=>{
+      const cell=document.createElement(index===0?'th':'td');
+      if(index===0)cell.scope='row';
+      cell.textContent=value;tr.append(cell);
+    });
+    body.append(tr);
+  }
+  table.append(body);working.append(table);
+  if(trace.note){
+    const note=document.createElement('p');
+    note.className='donow-trace-note';note.textContent=trace.note;working.append(note);
+  }
+  return working;
+}
+
 export function replaceDoNowText(card,review,answerPanel,replacement,headingText) {
   const prompts=[...card.querySelectorAll(':scope > p')];
   const reviewPrompt=review.querySelector('.review-question');
@@ -29,7 +69,16 @@ export function replaceDoNowText(card,review,answerPanel,replacement,headingText
   // The bank answer is complete: do not retain an explanation for the
   // superseded question. Preserve the existing label and answer elements.
   const steps=replacement.steps;
-  if(Array.isArray(steps)&&steps.length>=2&&steps.every(step=>typeof step==='string'&&step.trim())){
+  const trace=buildDoNowTrace(replacement.trace);
+  answerPanel.classList.toggle('donow-has-trace',Boolean(trace));
+  if(trace){
+    const resultLabel=document.createElement('span');
+    resultLabel.className='donow-worked-result-label';
+    resultLabel.textContent='FINAL ANSWER';
+    reviewAnswer.textContent=replacement.trace.result;
+    reviewAnswer.classList.add('donow-worked-result');
+    answerPanel.replaceChildren(...(label?[label]:[]),trace,resultLabel,reviewAnswer);
+  }else if(Array.isArray(steps)&&steps.length>=2&&steps.every(step=>typeof step==='string'&&step.trim())){
     const working=document.createElement('ol');
     working.className='donow-worked-steps';
     working.setAttribute('aria-label','Worked steps');
