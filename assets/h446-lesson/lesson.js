@@ -2458,7 +2458,7 @@ if(document.getElementById('exit')&&
 /* Do Now sources and phase navigation configuration are maintained in the
    shared phase module. The platform retains the synchronous stage engine. */
 if(document.getElementById('do-now')&&/^\/lessons\/(?:h446|j277)\/lesson-\d{3}(?:\/|\.html|$)/i.test(location.pathname)){
-  import('./do-now.js?v=20261210-worked1')
+  import('./do-now.js?v=20261210-trace1')
     .then(({prepareDoNow,createDoNowNavigation})=>{
       doNowNavigation=createDoNowNavigation(createStageNavigator);
       prepareDoNow();
