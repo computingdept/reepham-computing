@@ -28,6 +28,24 @@ export function replaceDoNowText(card,review,answerPanel,replacement,headingText
   reviewAnswer.textContent=replacement.answer;
   // The bank answer is complete: do not retain an explanation for the
   // superseded question. Preserve the existing label and answer elements.
-  answerPanel.replaceChildren(...(label?[label]:[]),reviewAnswer);
+  const steps=replacement.steps;
+  if(Array.isArray(steps)&&steps.length>=2&&steps.every(step=>typeof step==='string'&&step.trim())){
+    const working=document.createElement('ol');
+    working.className='donow-worked-steps';
+    working.setAttribute('aria-label','Worked steps');
+    for(const step of steps){
+      const item=document.createElement('li');
+      item.textContent=step;
+      working.append(item);
+    }
+    const resultLabel=document.createElement('span');
+    resultLabel.className='donow-worked-result-label';
+    resultLabel.textContent='FINAL ANSWER';
+    reviewAnswer.classList.add('donow-worked-result');
+    answerPanel.replaceChildren(...(label?[label]:[]),working,resultLabel,reviewAnswer);
+  }else{
+    reviewAnswer.classList.remove('donow-worked-result');
+    answerPanel.replaceChildren(...(label?[label]:[]),reviewAnswer);
+  }
   return true;
 }
