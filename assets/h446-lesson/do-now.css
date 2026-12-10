@@ -507,3 +507,38 @@ body.h446-donow-layout-parity #do-now .donow-stage:first-child .donow-questions 
   #do-now[data-h446-q2-published="true"] .h446-q2-options li{font-size:17px;padding:6px;gap:5px}
   #do-now[data-h446-q2-published="true"] .h446-q2-options{gap:5px}
 }
+
+/* Authored worked answers only. Keep the reference left, working right.
+   No extra reveal stages and no change to short recall answers. */
+#do-now .donow-review-answer .donow-worked-steps{
+  flex:0 0 auto;
+  margin:0 0 14px;
+  padding-left:1.5em;
+  font-size:clamp(18px,1.45vw,24px);
+  line-height:1.32;
+}
+#do-now .donow-review-answer .donow-worked-steps li{
+  margin:0 0 .5em;
+  padding-left:.25em;
+  overflow-wrap:anywhere;
+}
+#do-now .donow-worked-steps li::marker{font-weight:800;color:var(--green-dark)}
+#do-now .donow-worked-result-label{
+  display:block;
+  border-top:1px solid var(--line);
+  padding-top:10px;
+  margin-bottom:4px;
+  color:var(--green-dark);
+  font-weight:800;
+  font-size:14px;
+  letter-spacing:.05em;
+}
+#do-now .donow-review-answer .donow-worked-result{
+  margin:0;
+  font-size:clamp(20px,1.55vw,26px);
+  line-height:1.3;
+}
+@media(max-width:900px){
+  #do-now .donow-review-answer .donow-worked-steps{font-size:18px}
+  #do-now .donow-review-answer .donow-worked-result{font-size:20px}
+}
