@@ -512,13 +512,13 @@ body.h446-donow-layout-parity #do-now .donow-stage:first-child .donow-questions 
    No extra reveal stages and no change to short recall answers. */
 #do-now .donow-review-answer .donow-worked-steps{
   flex:0 0 auto;
-  margin:0 0 14px;
+  margin:0 0 10px;
   padding-left:1.5em;
   font-size:clamp(18px,1.45vw,24px);
-  line-height:1.32;
+  line-height:1.25;
 }
 #do-now .donow-review-answer .donow-worked-steps li{
-  margin:0 0 .5em;
+  margin:0 0 .35em;
   padding-left:.25em;
   overflow-wrap:anywhere;
 }
@@ -541,4 +541,49 @@ body.h446-donow-layout-parity #do-now .donow-stage:first-child .donow-questions 
 @media(max-width:900px){
   #do-now .donow-review-answer .donow-worked-steps{font-size:18px}
   #do-now .donow-review-answer .donow-worked-result{font-size:20px}
+}
+
+/* J277/H446 Do Now answer standard: one classroom screen, readable type.
+   Shorten or structure the working; never scale the entire panel to fit.
+   Keep overflow accessible for unreviewed exceptions and mobile. */
+#do-now .donow-review-answer .donow-worked-trace{
+  flex:0 0 auto;
+  min-width:0;
+  margin:0 0 10px;
+}
+#do-now .donow-trace-table{
+  width:100%;
+  border-collapse:collapse;
+  table-layout:auto;
+  font-size:clamp(18px,1.4vw,24px);
+  line-height:1.2;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink);
+}
+#do-now .donow-trace-table :is(th,td){
+  padding:clamp(6px,.65vw,11px) clamp(3px,.5vw,8px);
+  border:1px solid var(--line);
+  text-align:center;
+  white-space:nowrap;
+}
+#do-now .donow-trace-table thead th{
+  background:#edf2ef;
+  font-weight:750;
+}
+#do-now .donow-trace-table tbody th{font-weight:650}
+#do-now .donow-trace-table :is(th,td):last-child{text-align:left;white-space:normal}
+#do-now .donow-review-answer .donow-trace-note{
+  margin:12px 0 0;
+  font-size:clamp(19px,1.45vw,24px);
+  line-height:1.25;
+}
+@media screen and (min-width:901px){
+  #do-now .donow-review:has(> .donow-has-trace){
+    grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);
+  }
+}
+@media(max-width:900px){
+  #do-now .donow-worked-trace{overflow-x:auto}
+  #do-now .donow-trace-table{font-size:18px}
+  #do-now .donow-trace-note{font-size:18px}
 }
