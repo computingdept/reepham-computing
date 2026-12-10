@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; media-src data: blob:; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Phaser game preview</title>
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111c26;color:white;font:16px system-ui,sans-serif}#game{width:100%;height:100%;display:grid;place-items:center}canvas{display:block;max-width:100%;max-height:100%;touch-action:none}#notice{position:absolute;top:10px;left:12px;margin:0;color:#dce7ed}</style>
+</head>
+<body><div id="game"></div><p id="notice">Loading Phaser…</p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/phaser/3.90.0/phaser.min.js"></script>
+<script>
+(function(){
+  if(window.parent===window)return;
+  const notice=document.getElementById('notice');
+  const send=(type,text)=>window.parent.postMessage({phaserLab:true,type,text:String(text??'').slice(0,3000)},'*');
+  const format=args=>args.map(value=>{try{return typeof value==='string'?value:JSON.stringify(value)??String(value)}catch{return String(value)}}).join(' ');
+  for(const level of ['log','warn','error']){
+    const original=console[level].bind(console);
+    console[level]=(...args)=>{original(...args);send(level,format(args));};
+  }
+  window.addEventListener('error',e=>send('error',e.message||'Game error'));
+  window.addEventListener('unhandledrejection',e=>send('error',String(e.reason)));
+  if(typeof Phaser==='undefined'){notice.textContent='Phaser could not load. Check the school network.';send('error',notice.textContent);return}
+  let started=false;
+  window.addEventListener('message',e=>{
+    if(started||e.source!==window.parent||e.data?.type!=='run'||typeof e.data.code!=='string')return;
+    started=true;
+    notice.remove();
+    try{new Function('"use strict";\n'+e.data.code)();send('started','Game code started. Click the preview to use the keyboard.')}
+    catch(error){send('error',error.name+': '+error.message);const p=document.createElement('p');p.textContent='Game could not start. See the console.';document.getElementById('game').append(p);}
+  });
+  send('ready','');
+})();
+</script></body></html>
