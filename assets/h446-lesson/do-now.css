@@ -332,23 +332,11 @@ body.h446-donow-layout-parity #do-now .donow-stage:first-child .donow-questions 
   }
 }
 
-/* H446 classroom readability: a four-card 2 × 2 grid occupying roughly
-   half the usable classroom screen. Longer questions can expand the rows
-   without shrinking text or clipping options. J277, review and mobile
-   presentation remain unchanged. */
-@media screen and (min-width:901px) and (min-height:500px){
-  body.h446-donow-layout-parity:not(.answer-page) #do-now .donow-stage:first-child .donow-question p{
-    font-size:clamp(30px,2.3vw,36px)!important;
-    line-height:1.24;
-  }
-  body.h446-donow-layout-parity:not(.answer-page) #do-now[data-h446-q2-published="true"] .donow-stage:first-child .h446-q2-options li{
-    font-size:clamp(26px,2.05vw,32px)!important;
-    line-height:1.2;
-  }
-  body.h446-donow-layout-parity:not(.answer-page) #do-now .donow-stage:first-child .donow-questions > .donow-question{
-    padding:clamp(9px,1.1vh,16px) clamp(12px,1.2vw,20px);
-  }
-}
+/* H446 Do Now: content-sized 2 × 2 rows, with the approved shared
+   question and MCQ typography above. Do not make both rows as tall as
+   the longest question or increase card padding to fill the viewport.
+   Short retrieval sets can occupy about half the usable classroom height.
+   Longer sets grow only as much as their own content requires. */
 @media screen and (min-width:901px) and (min-height:500px){
   body.h446-donow-layout-parity:not(.answer-page) #do-now .donow-stage:first-child{
     height:auto;
@@ -357,9 +345,13 @@ body.h446-donow-layout-parity #do-now .donow-stage:first-child .donow-questions 
   body.h446-donow-layout-parity:not(.answer-page) #do-now .donow-stage:first-child .donow-questions{
     height:auto;
     min-height:calc((100vh - var(--top-h) - var(--footer-h) - var(--phase-bar-h)) / 2);
-    grid-template-rows:repeat(2,minmax(max-content,1fr));
+    grid-template-rows:auto auto;
     align-content:stretch;
-    gap:12px 15px;
+    gap:clamp(5px,.8vh,8px) clamp(10px,1vw,15px);
+  }
+  body.h446-donow-layout-parity:not(.answer-page) #do-now .donow-stage:first-child .donow-questions > .donow-question{
+    height:auto;
+    padding:clamp(5px,.65vh,9px) clamp(11px,1vw,16px);
   }
 }
 
