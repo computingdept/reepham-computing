@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-GB">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phaser Coding Lab · RHS Computing</title>
+<style>
+:root{--ink:#1d2925;--muted:#62716b;--green:#285348;--line:#dfe5e1;--wash:#f5f7f6}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:white;font:15px/1.45 system-ui,sans-serif}main{max-width:1600px;margin:auto;padding:18px 24px 32px}a{color:var(--green);font-weight:600}h1{margin:8px 0 2px;font-size:clamp(25px,3vw,34px);letter-spacing:-.8px}h2{margin:0;font-size:17px}p{margin:8px 0}.muted{color:var(--muted);font-size:13px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.course{color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.08em}.layout{display:grid;grid-template-columns:minmax(235px,3fr) minmax(0,7fr);gap:20px;margin-top:18px;align-items:start}.instructions{border:1px solid var(--line);border-radius:10px;padding:14px}.instructions h2{font-size:21px}details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:650;padding:12px 0}details:last-child{border:0}.detail{padding:0 0 12px}.check{display:flex;align-items:flex-start;gap:8px;margin:8px 0}.check input{accent-color:var(--green);margin-top:5px}.check input:checked+span{text-decoration:line-through;color:var(--muted)}.workspace{min-width:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}.toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px;border-bottom:1px solid var(--line)}button{font:inherit;font-weight:650;cursor:pointer;color:var(--ink);border:1px solid var(--line);background:#fff;border-radius:7px;min-height:36px;padding:6px 10px}button.primary{background:var(--green);color:white;border-color:var(--green)}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled){filter:brightness(.95)}:focus-visible{outline:3px solid #c7a449;outline-offset:2px}.panels{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.editor-col,.preview-col{min-width:0}.editor-col{border-right:1px solid var(--line)}.panel-title{padding:8px 10px;background:var(--wash);font-size:12px;font-weight:650;border-bottom:1px solid var(--line)}#editor{min-height:430px}#code{display:block;width:100%;height:430px;padding:12px;border:0;resize:vertical;font:13px/1.5 Consolas,monospace;tab-size:2;white-space:pre}#code[hidden]{display:none}.preview{display:grid;place-items:center;background:#111c26;aspect-ratio:16/9;color:#e7eef2;min-width:0}.preview iframe{display:block;width:100%;height:100%;border:0}.preview p{padding:12px;text-align:center}#console{margin:0;min-height:92px;max-height:185px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 Consolas,monospace;padding:10px;background:#fff;color:var(--ink)}#status{margin-left:auto;color:var(--muted);font-size:12px}.hint-code{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--wash);padding:8px;border-radius:6px;font:12px/1.5 Consolas,monospace}.footer{margin-top:15px}.cm-editor{max-width:100%}.cm-scroller{overflow:auto}
+@media(max-width:1050px){.panels{grid-template-columns:1fr}.editor-col{border-right:0;border-bottom:1px solid var(--line)}.preview{max-height:320px}}
+@media(max-width:700px){main{padding:14px}.layout{grid-template-columns:1fr;gap:12px}.toolbar{gap:6px}.toolbar button{font-size:13px}#status{width:100%;margin:0}#editor{min-height:330px}#code{height:330px}.instructions{padding:12px}}
+</style></head>
+<body><main>
+<header><a href="../../h446-hub.html?year=12#lessons">← Year 12 lessons</a><span class="course">H446 · PHASER 3 · PILOT 001</span></header>
+<h1>Phaser Coding Lab</h1><p class="muted">Create a game in JavaScript. Run it, test it and improve it.</p>
+<div class="layout">
+<aside class="instructions" aria-label="Challenge instructions">
+<h2>Collect the coin</h2><p class="muted">Variables · selection · coordinates · game loop</p>
+<details><summary>Scenario</summary><div class="detail"><p>Move the blue player left and right to collect the yellow coin. Your task is to turn this starter into a game that keeps score.</p></div></details>
+<details><summary>Requirements</summary><div class="detail">
+<label class="check"><input type="checkbox"><span>Run the starter and move the player.</span></label>
+<label class="check"><input type="checkbox"><span>Increase the score by 1 each time a coin is collected.</span></label>
+<label class="check"><input type="checkbox"><span>Update the score shown on screen.</span></label>
+<label class="check"><input type="checkbox"><span>Change the speed and test that the player stays inside the screen.</span></label>
+</div></details>
+<details><summary>Hints</summary><div class="detail"><p>The collision block runs when the player touches the coin. Update the variable first, then update the text object.</p><pre class="hint-code">score = score + 1;
+scoreText.setText("Score: " + score);</pre><p>Look for the TODO comment in <code>update()</code>.</p></div></details>
+<details><summary>Testing</summary><div class="detail">
+<label class="check"><input type="checkbox"><span>Before collecting: score is 0.</span></label>
+<label class="check"><input type="checkbox"><span>Collect one coin: score is 1.</span></label>
+<label class="check"><input type="checkbox"><span>Collect a second coin: score is 2.</span></label>
+<label class="check"><input type="checkbox"><span>Hold a direction: player cannot leave the screen.</span></label>
+<p class="muted">These are manual checks. Record one development error and how you fixed it.</p>
+</div></details>
+</aside>
+<section class="workspace" aria-label="Game development workspace">
+<div class="toolbar"><button class="primary" id="run">▶ Run</button><button id="stop" disabled>Stop</button><button id="reset">Reset code</button><button id="download">Save .js</button><span id="status" role="status">Ready</span></div>
+<div class="panels"><div class="editor-col"><div class="panel-title">game.js</div><div id="editor"><textarea id="code" aria-label="JavaScript game code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div id="enhanced"></div></div></div>
+<div class="preview-col"><div class="panel-title">Game preview · click to focus · ← → or touch</div><div id="preview" class="preview"><p>Press Run to start your game.</p></div><div class="panel-title">Console</div><pre id="console" role="log" aria-live="polite">Messages and errors appear here.</pre></div></div>
+</section></div>
+<p class="muted footer">Code is saved in this browser only. Save a .js file to keep a separate copy. No student account is required. This pilot loads Phaser and its optional editor from public CDNs; school-network checks are pending.</p>
+</main>
+<script type="module">
+const starter = `// Collect the coin — Phaser 3
+let player, coin, keys, scoreText;
+let score = 0;
+let speed = 180;
+
+const config = {
+  type: Phaser.CANVAS,
+  width: 480,
+  height: 270,
+  parent: "game",
+  backgroundColor: "#172735",
+  scale: {
+    mode: Phaser.Scale.FIT,
+    autoCenter: Phaser.Scale.CENTER_BOTH
+  },
+  scene: { create, update }
+};
+
+function create() {
+  player = this.add.rectangle(80, 190, 30, 30, 0x65b7eb);
+  coin = this.add.circle(380, 190, 12, 0xf4cd56);
+  scoreText = this.add.text(18, 18, "Score: 0", {
+    fontSize: "22px", color: "#ffffff"
+  });
+  keys = this.input.keyboard.createCursorKeys();
+}
+
+function update(time, delta) {
+  // Move the player using the keyboard or touch.
+  let direction = 0;
+  if (keys.left.isDown) direction = -1;
+  if (keys.right.isDown) direction = 1;
+  const pointer = this.input.activePointer;
+  if (pointer.isDown) {
+    direction = pointer.x < player.x ? -1 : 1;
+  }
+
+  player.x += direction * speed * delta / 1000;
+  player.x = Phaser.Math.Clamp(player.x, 15, 465);
+
+  // Collect the coin when the player touches it.
+  if (Math.abs(player.x - coin.x) < 27) {
+    // TODO: increase the score and update scoreText.
+
+    coin.x = coin.x > 240 ? 80 : 380;
+  }
+}
+
+new Phaser.Game(config);
+`;
+const el=id=>document.getElementById(id);
+const textarea=el("code"), status=el("status"), output=el("console"), preview=el("preview");
+const storageKey="rhs-phaser-lab-001-v1";
+let saved=null;try{saved=localStorage.getItem(storageKey)}catch{}
+textarea.value=saved??starter;
+let view=null, frame=null, timer=null, messages=[];
+const getCode=()=>view?view.state.doc.toString():textarea.value;
+function store(){try{localStorage.setItem(storageKey,getCode())}catch{}}
+textarea.addEventListener("input",store);
+textarea.addEventListener("keydown",event=>{
+  if(event.key==="Tab"){event.preventDefault();const a=textarea.selectionStart,b=textarea.selectionEnd;textarea.setRangeText("  ",a,b,"end");store();}
+});
+function setCode(value){if(view)view.dispatch({changes:{from:0,to:view.state.doc.length,insert:value}});else textarea.value=value;store();}
+function log(type,message){
+  if(messages.length>=80)messages.shift();
+  messages.push((type==="error"?"Error: ":type==="warn"?"Warning: ":"")+String(message).slice(0,3000));
+  output.textContent=messages.join("\n");output.scrollTop=output.scrollHeight;
+}
+function stop(message="Game stopped."){
+  clearTimeout(timer);if(frame){frame.remove();frame=null;}
+  const p=document.createElement("p");p.textContent="Press Run to start your game.";preview.replaceChildren(p);
+  el("stop").disabled=true;status.textContent=message;
+}
+function run(){
+  stop();messages=[];output.textContent="Loading Phaser…";
+  const code=getCode();store();
+  frame=document.createElement("iframe");frame.title="Sandboxed Phaser game";
+  frame.setAttribute("sandbox","allow-scripts");frame.referrerPolicy="no-referrer";
+  frame.src="runner.html?v=1";
+  frame.dataset.pending="true";
+  preview.replaceChildren(frame);el("stop").disabled=false;status.textContent="Loading game…";
+  timer=setTimeout(()=>{if(frame?.dataset.pending==="true"){status.textContent="Preview did not load";log("error","Check whether the school network permits the Phaser CDN.");}},15000);
+  frame._studentCode=code;
+}
+window.addEventListener("message",event=>{
+  if(!frame||event.source!==frame.contentWindow||event.origin!=="null"||event.data?.phaserLab!==true)return;
+  const {type,text}=event.data;
+  if(type==="ready"&&frame.dataset.pending==="true"){
+    clearTimeout(timer);frame.dataset.pending="false";
+    frame.contentWindow.postMessage({type:"run",code:frame._studentCode},"*");
+  }else if(type==="started"){status.textContent="Game running";log("log",text);}
+  else if(["log","warn","error"].includes(type)){
+    if(type==="error"){clearTimeout(timer);status.textContent="Check console";}
+    log(type,text);
+  }
+});
+el("run").addEventListener("click",run);
+el("stop").addEventListener("click",()=>stop());
+el("reset").addEventListener("click",()=>{if(confirm("Replace your code with the original starter?")){stop();setCode(starter);}});
+el("download").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([getCode()],{type:"text/javascript"}));const a=document.createElement("a");a.href=url;a.download="game.js";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+try {
+  const [{EditorView,basicSetup},{javascript}]=await Promise.all([
+    import("https://esm.sh/codemirror@6.0.2"),
+    import("https://esm.sh/@codemirror/lang-javascript@6.2.4")
+  ]);
+  view=new EditorView({doc:textarea.value,parent:el("enhanced"),extensions:[
+    basicSetup,javascript(),EditorView.lineWrapping,
+    EditorView.theme({"&":{height:"430px",fontSize:"13px"},".cm-scroller":{fontFamily:"Consolas, monospace"}}),
+    EditorView.updateListener.of(update=>{if(update.docChanged)store();})
+  ]});
+  textarea.hidden=true;
+} catch(error){console.warn("Enhanced editor unavailable; plain editor remains usable.",error);}
+</script>
+</body></html>
