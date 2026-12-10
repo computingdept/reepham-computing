@@ -332,6 +332,34 @@ body.h446-donow-layout-parity #do-now .donow-stage:first-child .donow-questions 
   }
 }
 
+/* H446 classroom readability: larger retrieval text without changing J277,
+   the answer screens, question banks or mobile. Preserve the 2 × 2 grid.
+   On full-height displays use the available classroom space; shorter
+   displays keep content-sized rows and the phase's vertical scrolling. */
+@media screen and (min-width:901px) and (min-height:500px){
+  body.h446-donow-layout-parity:not(.answer-page) #do-now .donow-stage:first-child .donow-question p{
+    font-size:clamp(30px,2.3vw,36px)!important;
+    line-height:1.24;
+  }
+  body.h446-donow-layout-parity:not(.answer-page) #do-now[data-h446-q2-published="true"] .donow-stage:first-child .h446-q2-options li{
+    font-size:clamp(26px,2.05vw,32px)!important;
+    line-height:1.2;
+  }
+  body.h446-donow-layout-parity:not(.answer-page) #do-now .donow-stage:first-child .donow-questions > .donow-question{
+    padding:clamp(9px,1.1vh,16px) clamp(12px,1.2vw,20px);
+  }
+}
+@media screen and (min-width:901px) and (min-height:650px){
+  body.h446-donow-layout-parity:not(.answer-page) #do-now .donow-stage:first-child{
+    height:100%;
+  }
+  body.h446-donow-layout-parity:not(.answer-page) #do-now .donow-stage:first-child .donow-questions{
+    min-height:100%;
+    grid-template-rows:repeat(2,minmax(max-content,1fr));
+    align-content:stretch;
+  }
+}
+
 /* J277 DO NOW ONLY — single GCSE layout, 12 November 2026.
    The H446 classroom engine remains shared; these narrower selectors override
    its stretched-height rows without changing H446, other phases, answers
