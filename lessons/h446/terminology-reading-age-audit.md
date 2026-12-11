@@ -400,3 +400,44 @@ Reviewed all 20 standard Do Now sections. Twelve lessons modified (041, 044, 047
 | 060 | Q3 answer | An input at/around an important threshold. | An input at or near the limit of an allowed range. | 034 | Verified |
 
 Checkpoint: 60/300 lesson numbers visited; 58 standard Do Now sections screened; 036–037 guided mind maps set aside. 31 standard lessons modified in 001–060, plus seven earlier targeted fixes outside the range. Next 061–080. No other curriculum resources or architecture changed.
+
+
+## 2026-12-11 — Do Now systematic review 061–080
+All 20 standard Do Now sections screened. Thirteen lessons modified (061, 062, 063, 065, 066, 068, 069, 070, 071, 074, 075, 078, 080); seven unchanged (064, 067, 072, 073, 076, 077, 079). All modified files re-fetched and verified against submitted content. Identical HTML tags and content outside Do Now preserved. Source mappings provisional unless verified; unresolved mappings marked pending. Reading age 12 remains an editorial target, not measured; browser rendering unverified. No other phases, CSS/JS, curriculum resources or architecture changed.
+
+| Lesson | Question | Original wording | Revised wording | Source lesson | Status |
+|---|---|---|---|---|---|
+| 061 | Q2 answer | Invalid values can violate preconditions. | Invalid values can break the rules needed for processing. | 034, 060 (provisional) | Verified |
+| 062 | Q1 | What is a precondition? | What must be true before an operation starts? | 061 (provisional) | Verified |
+| 062 | Q1 answer | Rule that must hold before an operation. | Any condition needed for the operation to work correctly. | 061 (provisional) | Verified |
+| 062 | Q3 answer | A stage requiring another stage's completed result. | A stage that needs the result of another stage. | Exact source pending | Verified |
+| 063 | Q2 | What is a decision boundary? | What is the value at which a condition changes from true to false or false to true? | 060 (provisional) | Verified |
+| 063 | Q2 answer | A value at which condition outcome changes. | The value where the result of the condition changes. | 060 (provisional) | Verified |
+| 063 | Q3 answer | Earlier branch can prevent later branch ever being checked. | If an earlier condition is true, later conditions are not checked. | 009 (provisional) | Verified |
+| 065 | Q1 | What is a precondition? | What must be true before an algorithm starts? | 061–062 (provisional) | Verified |
+| 065 | Q1 answer | Condition required for an algorithm to work correctly. | Any condition needed for the algorithm to work correctly. | 061–062 (provisional) | Verified |
+| 065 | Q2 answer | Selecting relevant details and omitting irrelevant ones. | Keeping relevant details and removing irrelevant ones. | 060 (provisional) | Verified |
+| 066 | Q1 answer | Explicit inputs, constraints and a testable outcome. | Clear inputs, limits and a result that can be tested. | 065 (provisional) | Verified |
+| 066 | Q2 answer | A representation keeping relevant detail and omitting irrelevant detail. | A representation that keeps relevant details and removes irrelevant details. | 060 (provisional) | Verified |
+| 068 | Q2 answer | A state unable to reach any valid solution. | A point in the search from which no valid solution can be reached. | Exact source pending | Verified |
+| 068 | Q3 answer | To stop further calls at a terminal state. | To stop further calls when the stopping condition is met. | 045 | Verified |
+| 069 | Q2 | What is an outlier? | What is an unusually different value in a set of data? | Exact source pending | Verified |
+| 069 | Q2 answer | Value unusually different from others. | A value that is much higher or lower than most other values. | Exact source pending | Verified |
+| 069 | Q3 answer | Displays association between two numerical variables. | Shows the relationship between two numerical variables. | Exact source pending | Verified |
+| 070 | Q1 | What is correlation? | What does a relationship between two variables show? | 069 (provisional) | Verified |
+| 070 | Q1 answer | Statistical association, not proof of causation. | The variables may change together, but this does not prove that one causes the other. | 069 (provisional) | Verified |
+| 070 | Q3 | What is an optimisation objective? | What is the aim of optimisation? | Exact source pending | Verified |
+| 070 | Q3 answer | A quantity to minimise/maximise. | To make a chosen value as small or as large as possible. | Exact source pending | Verified |
+| 071 | Q1 answer | Estimate guiding choices, not necessarily guaranteeing optimum. | An estimate that guides choices but does not guarantee the best result. | 070 (provisional) | Verified |
+| 071 | Q3 answer | Completed items per unit time. | The number of items completed in a given time. | 064 (provisional) | Verified |
+| 074 | Q3 | What is an invariant? | What must remain true throughout a loop? | 071–072 (provisional) | Verified |
+| 074 | Q3 answer | Property maintained through a loop. | A condition that stays true throughout the loop. | 071–072 (provisional) | Verified |
+| 074 | Q2 answer | Record of intermediate variables/states. | A record of how variable values change as an algorithm runs. | 073 (provisional) | Verified |
+| 075 | Q3 | Which algorithm naturally explores include/exclude branches? | Which algorithm can explore choices by including or excluding items? | 068 (provisional) | Verified |
+| 075 | Q3 answer | Subset backtracking or exhaustive enumeration. | Backtracking or checking every possible combination. | 068 (provisional) | Verified |
+| 078 | Q1 | Binary search precondition? | What must be true of the data before binary search starts? | 025, 076 | Verified |
+| 078 | Q2 answer | First possible candidate index. | The first index still in the search range. | 025 (provisional) | Verified |
+| 080 | Q3 | What does sorted prefix mean? | What is the sorted part at the start of an array? | Exact source pending | Verified |
+| 080 | Q3 answer | Initial already-ordered portion. | The items at the start of the array that are already in order. | Exact source pending | Verified |
+
+Checkpoint: 80/300 lesson numbers visited; 78 standard Do Now sections screened, two guided mind maps set aside. 44 standard lessons modified in 001–080 plus seven earlier targeted fixes outside this range. Next: 081–100.
