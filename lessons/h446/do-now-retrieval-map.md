@@ -1,11 +1,11 @@
-# H446 master Do Now retrieval source map — proposed v1
+# H446 master Do Now retrieval source map — v1
 
-Status: **DRAFT FOR TEACHER APPROVAL — mapping only.** 2026-12-11. Do not use this map to rewrite questions until the teacher approves it. No existing lesson questions have been changed as part of creating this map.
+Status: **STAGE 2 — source mapping audit.** 2026-12-11. Teacher agreed to use the map and clarified that Q1 is an immediate recall exercise from the last lesson actually taught; spaced retrieval begins at Q2. Source allocations unchanged. Do not edit lesson questions during Stage 2.
 
 ## Scope and rules
 
 - 300 numbered teaching lessons: Year 12 001–160; Year 13 181–320. NEA 161–180 excluded from both destinations and sources.
-- Q1: immediately preceding taught lesson. Q2: 2–3 taught lessons back. Q3: 4–10 taught lessons back. Q4: older learning, at least 11 taught lessons back, requiring application rather than a definition alone.
+- Q1: short, accessible recall exercise from the immediately preceding lesson actually taught; not a lengthy or multi-stage challenge. Spaced retrieval starts at Q2: 2–3 taught lessons back. Q3: 4–10 taught lessons back. Q4: older learning, at least 11 taught lessons back, requiring application rather than a definition alone.
 - Distances are measured by position in the teaching sequence, not subtraction across the NEA gap. 181 follows 160 in this planned sequence. This assumes the numbered sequence is actually delivered in that order; check the real teaching order before using a row when delivery differs.
 - 001 is an entry diagnostic, not H446 retrieval. Its four KS4 prerequisites need separate confirmation. For 002–011 use the oldest available earlier source if the required spacing window does not exist. Some sources repeat when there are too few earlier lessons.
 - 036–037 remain guided presentation lessons in the planned sequence. Their delivery and teaching evidence are pending; rows using either as a source are flagged. No changes to the guided presentations or JS.
@@ -328,4 +328,4 @@ Status: **DRAFT FOR TEACHER APPROVAL — mapping only.** 2026-12-11. Do not use 
 
 ## Approval gate
 
-Teacher reviews this map first. No lesson edits authorised by this draft alone. After approval, compare each existing question with its allocated source and the actual earlier teaching content, recording pass / change / exception and precise evidence in the existing terminology-reading-age audit or a dedicated question-level audit. Do not silently substitute a different source to justify an existing question.
+Teacher has agreed to proceed with the mapping audit. No lesson edits authorised by this stage alone. Compare each existing question with its allocated source and the actual earlier teaching content, recording pass / change / exception and precise evidence in the existing terminology-reading-age audit or a dedicated question-level audit. Do not silently substitute a different source to justify an existing question.
