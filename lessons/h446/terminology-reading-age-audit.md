@@ -441,3 +441,34 @@ All 20 standard Do Now sections screened. Thirteen lessons modified (061, 062, 0
 | 080 | Q3 answer | Initial already-ordered portion. | The items at the start of the array that are already in order. | Exact source pending | Verified |
 
 Checkpoint: 80/300 lesson numbers visited; 78 standard Do Now sections screened, two guided mind maps set aside. 44 standard lessons modified in 001–080 plus seven earlier targeted fixes outside this range. Next: 081–100.
+
+
+## 2026-12-11 — Do Now systematic review 081–100
+All 20 standard Do Now sections screened. Eleven lessons modified (081, 082, 084, 086, 088, 092, 093, 094, 095, 098, 100); nine unchanged in this batch (083, 085, 087, 089, 090, 091, 096, 097, 099), with 099 already corrected in the initial targeted batch. All modified files re-fetched and verified against submitted content; identical HTML tags and content outside Do Now preserved. Apply the refined user rule: terminology and reading age plus standalone question sense and curriculum relevance; preserve retrieval concepts. In 094 clarified a circular question/answer so it tests the benefit of a cache hit in plain English. Retain throughput based on established OCR evidence. Source mappings provisional unless confirmed; reading age 12 remains an editorial target, not measured. Browser rendering not checked. User flagged a data-mining true/false question about correlation and causation: targeted retrospective review of the 44 previously modified systematic lessons and locating that exact question remain outstanding; do not restart the audit or change other phases without agreement.
+
+| Lesson | Question | Original wording | Revised wording | Source lesson | Status |
+|---|---|---|---|---|---|
+| 081 | Q1 answer | Contiguous segment already in ascending order. | A group of neighbouring items already in ascending order. | 080 (provisional) | Verified |
+| 081 | Q2 answer | Inserts each next key into its sorted prefix. | Inserts each item into the correct position in the sorted part of the array. | 080 (provisional) | Verified |
+| 081 | Q3 answer | Work scaling with n times log n. | The amount of work grows in proportion to n × log n. | 074–075 (provisional) | Verified |
+| 082 | Q1 answer | Merge two individually sorted runs. | Merge two sorted sublists into one sorted list. | 081 | Verified |
+| 084 | Q1 | What is Dijkstra's best distance so far? | What does the best distance recorded for a node in Dijkstra's algorithm represent? | 083 | Verified |
+| 084 | Q1 answer | Known best route cost from source. | The lowest route cost found so far from the starting node. | 083 | Verified |
+| 086 | Q1 | What is a loop invariant? | What must remain true throughout a loop? | 072 (provisional) | Verified |
+| 086 | Q1 answer | Property maintained after each iteration. | A condition that remains true before and after each iteration. | 072 (provisional) | Verified |
+| 086 | Q2 answer | A test at or next to a threshold. | A test at or next to the limit of an allowed range. | 034 (provisional) | Verified |
+| 088 | Q1 | What is a precondition for binary search? | What must be true of the data before binary search starts? | 025, 078 | Verified |
+| 092 | Q1 | What did PC advance to after sequential instruction at20? | If the PC holds address 20, what will it hold after advancing to the next consecutive instruction? | 091 | Verified |
+| 092 | Q3 | Which unit emits control signals? | Which unit sends control signals? | 089–091 (provisional) | Verified |
+| 093 | Q3 | Define contention. | What happens when two operations need the same limited resource at the same time? | 092 (provisional) | Verified |
+| 093 | Q3 answer | Two operations compete for same limited resource. | The operations compete for access to the resource. | 092 (provisional) | Verified |
+| 094 | Q1 | What happens when data is found in the cache? | What is the benefit of finding the requested data in the cache? | 093 (provisional) | Verified |
+| 094 | Q1 answer | Requested item found in cache. | The CPU can read the data from the cache without fetching it from RAM. | 093 (provisional) | Verified |
+| 094 | Q2 answer | A unit of processor clock timing. | One tick of the processor clock. | 093 (provisional) | Verified |
+| 094 | Q3 answer | An independent CPU execution unit. | A processing unit within the CPU that can execute instructions. | 093 (provisional) | Verified |
+| 095 | Q1 answer | Rate of completed instructions. | The number of instructions completed in a given time. | 094 | Verified |
+| 095 | Q2 answer | Dependency/resource/control issue that interrupts pipeline. | An instruction may need the result of an earlier instruction, or two instructions may need the same hardware. A branch can also delay the pipeline. | 094 | Verified |
+| 098 | Q3 answer | Instruction throughput through overlapped stages. | Instruction throughput, by processing stages of different instructions at the same time. | 094 | Verified |
+| 100 | Q2 answer | Actually running independent work at same time. | Carrying out multiple tasks at the same time. | 099 (provisional) | Verified |
+
+Checkpoint: 100/300 lesson numbers visited; 98 standard Do Now sections screened, two guided mind maps set aside. 55 lessons modified during the systematic passes; seven initial targeted fixes also verified, including lesson 099 within this range. Next: 101–120. No other curriculum resources, CSS/JS or architecture changed.
