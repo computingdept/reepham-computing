@@ -84,3 +84,18 @@ Reviewed New Learning, I Do, We Do and vocabulary prose in lessons 001–005; ta
 | 005 | Splitting and interpreting floating-point fields and vocabulary definitions |
 
 Only lesson HTML wording and corresponding textual vocabulary definitions edited. No CSS or JavaScript files, code examples, navigation or lesson structure changed. Checked protected source blocks and You Do sections during the main batch. Formal reading-age scores and browser rendering have not been tested. Next: 006–010.
+
+## 2026-12-11 — Contextual readability pass, batch 006–010
+Reviewed New Learning, I Do, We Do and vocabulary prose; targeted edits in all five lesson files.
+
+| Lesson | Main refinements |
+|---|---|
+| 006 | Exponent alignment, guard bits, sign extension and rounding error |
+| 007 | Floating-point subtraction, normalisation, cancellation and underflow explanations |
+| 008 | Character sets, ASCII, Unicode, code points and encoding |
+| 009 | Sequence, branching, Boolean conditions and boundary testing |
+| 010 | Iteration, loop conditions, counters and count-controlled/condition-controlled loops |
+
+41 distinct wording replacements across 96 matching occurrences, including repeated definitions. Before committing, verified identical script, style, pre, code and SVG blocks, identical You Do sections, and unchanged HTML markup apart from text-definition/accessibility-label attributes. All five committed blob SHAs re-fetched and verified. No CSS or JavaScript files changed. Reading age 12 remains a target, not a measured score; browser checks outstanding.
+
+Contextual pass: 10/300 lessons reviewed. Next: 011–015.
