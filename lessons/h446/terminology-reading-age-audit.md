@@ -167,3 +167,15 @@ Plain English explanation → named H446 key term → concrete example → reaso
 Sources: OCR specification v2.7 (2024) and official mark schemes from June 2025, June 2024 and June 2022. Relevant assessment pages inspected. The specification text was accessible but its page screenshot was not. New Learning edited only; script/style/code/SVG blocks protected during main batch; all eight final lesson blobs re-fetched and verified. Inline emphasis and small source links added without CSS or JS changes. Browser/text fit and measured reading age outstanding.
 
 Earlier contextual wording checkpoint remains 055, with 036–037 deferred. Revised evidence-led pass is 008; next 009 onward. The two checkpoints are distinct.
+
+## 2026-12-11 — Controlling terminology drift (supersedes previous evidence-led rule)
+- Teach specification content and its necessary working vocabulary normally, with ordinary lesson explanations; no extra OCR evidence links or special justification for specification content.
+- Introduce additional unfamiliar technical labels only if the exact term is verified in an OCR H446 examination question or mark scheme. Explain in plain English and cite the exact series, component and question beside the first introduction. A related assessed concept alone does not establish evidence for a term.
+- Replace unsupported unfamiliar labels with plain English while retaining required methods and academic challenge. Do not treat a credited alternative as compulsory vocabulary.
+- Preserve original OCR questions and mark schemes, existing exercise-source attribution, lesson structure, code, diagrams, CSS and JavaScript. Reading age 12 remains a prose target.
+
+### Corrective batch 001–008 (reference cleanup)
+- Removed 13 routine specification/related-method links from New Learning across lessons 001–008. Retained the single term-specific nibble citation in 003 (June 2025 H446/01 Q3(d)(i), mark scheme PDF page 18), visually verified against OCR's published scheme.
+- All eight updated sources re-fetched and verified. No CSS/JS changes; original exam-source links outside New Learning retained. Specification 1.4.1 text reviewed; its PDF screenshot was unavailable.
+- Further terminology review: 006–007 (guard bits, sign extension, cancellation and underflow in context); 008 (code point, UTF-8/UTF-16 as named vocabulary). The June 2022 Q5(e) mark scheme supports the ASCII/Unicode comparison, not the named code point or UTF-8 terminology. Do not treat a missing match in a limited search as proof a term has never appeared.
+- Reference cleanup checkpoint: 008. Terminology scope review is not complete; continue with flagged terms before moving to 009. Browser checks outstanding.
