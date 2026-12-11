@@ -196,3 +196,18 @@ Rechecked H446 specification 1.4.1 and searched official OCR assessment material
 | 010–015 | Screened vocabulary and New Learning prose; no changes needed to the reviewed content. Programming constructs, working vocabulary and C# syntax remain. |
 
 All four changed lesson sources re-fetched and verified; script/style/SVG/inline code blocks unchanged. No CSS or JavaScript files changed. Original OCR question text and attribution not edited. Browser checks outstanding. Scope review checkpoint: 015 (targeted screening, not exhaustive examination-corpus or sentence-level review). Next 016–035, particularly hash-table collision terminology. No routine specification references added.
+
+## 2026-12-11 — Scope review, lessons 016–035
+Screened vocabulary and New Learning prose for all 20 lessons; six edited. Specification 1.4.2–1.4.3 checked against indexed OCR specification text. June 2019 H446/01 Q5(d), 4 marks, explicitly credits linear probing and chaining; Q5(e) also refers to both. Evidence: https://cdn.savemyexams.com/uploads/2024/04/h446-01-june-2019-ms-ocr-a-level-computer-science.pdf#page=16 (copy of OCR mark scheme, not a direct OCR-hosted PDF). PDF text confirms the terms; screenshot attempt failed. Links added only where these extra terms are introduced.
+
+| Lesson | Action |
+|---|---|
+| 018 | Simplified C# positional-record jargon; retain actual C# syntax |
+| 023 | Clarified chaining as a linked list at the hash index, distinguishing the existing fixed-array collision example; added Q5(d) citation |
+| 028 | Gray code → one-bit-change order; preserve label order and K-map method |
+| 029 | Literal/product term/gate plan → plain-English input or its NOT / AND term / logic gate diagram |
+| 033 | Retained linear probing with plain-English explanation and Q5(d) citation; load factor → fraction of table in use |
+| 034 | Simplified specialist password-storage warning without removing security warning |
+| 016–017, 019–022, 024–027, 030–032, 035 | No changes from targeted screening |
+
+No exact OCR assessment evidence established for Gray code, literal, product term or load factor in this limited search; not a claim they never appeared. All six changed files re-fetched and verified. Script, style, SVG, pre and code blocks unchanged; no CSS/JS files edited. Bucket terminology remains in examples, diagrams and variable names; further scope/evidence check needed if changing that label consistently. Browser checks outstanding. Screening checkpoint 035; next 036–055 (036–037 JS-driven presentations remain deferred under no-JS-change rule).
