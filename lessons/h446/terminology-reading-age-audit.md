@@ -99,3 +99,18 @@ Reviewed New Learning, I Do, We Do and vocabulary prose; targeted edits in all f
 41 distinct wording replacements across 96 matching occurrences, including repeated definitions. Before committing, verified identical script, style, pre, code and SVG blocks, identical You Do sections, and unchanged HTML markup apart from text-definition/accessibility-label attributes. All five committed blob SHAs re-fetched and verified. No CSS or JavaScript files changed. Reading age 12 remains a target, not a measured score; browser checks outstanding.
 
 Contextual pass: 10/300 lessons reviewed. Next: 011–015.
+
+## 2026-12-11 — Contextual readability pass, batch 011–015
+Reviewed New Learning, I Do, We Do and vocabulary prose; targeted edits in all five lesson files.
+
+| Lesson | Main refinements |
+|---|---|
+| 011 | Modularity, functions, procedures, parameters and arguments |
+| 012 | Scope, local and global variables, passing by value and reference |
+| 013 | Noughts and Crosses: sequence and 2D array explanations |
+| 014 | Noughts and Crosses: iteration, nested iteration and array traversal |
+| 015 | Noughts and Crosses: move validation, row and column indexes, game state |
+
+34 distinct wording replacements across 61 matching occurrences. One proposed rewording in lesson 011 was skipped because it changed the order of inline code fragments. Before committing, verified identical script, style, pre, code and SVG blocks, identical You Do sections, and unchanged HTML markup apart from text-definition/accessibility-label attributes. All five committed blob SHAs re-fetched and verified. No CSS or JavaScript files changed. Reading age 12 remains a writing target, not a measured score; browser checks outstanding.
+
+Contextual pass: 15/300 lessons reviewed. Next: 016–020.
