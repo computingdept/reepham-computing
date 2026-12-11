@@ -321,3 +321,32 @@ Scope: Do Now only. Preserve question concepts, difficulty and existing layout; 
 | 268 | Q3 answer | Saving and restoring execution context when changing process. | The CPU saves the state of one process and restores the state of the next. | 267 (provisional) | Committed and re-fetched |
 
 Seven targeted fixes verified on GitHub. Not a complete Do Now screening. Browser rendering and measured reading age outstanding. Next: systematic screening from 001; exclude NEA and handle 036–037 guided mind maps separately.
+
+
+## 2026-12-11 — Do Now systematic review 001–020
+Reviewed question and answer wording in lessons 001–020. Eleven lessons modified (001, 002, 004, 005, 007, 008, 009, 012, 015, 017, 020); nine unchanged (003, 006, 010, 011, 013, 014, 016, 018, 019). All modified files re-fetched and verified against the submitted content. Each change was limited to text within the Do Now section and checked for identical HTML tags; no changes to other phases, code, CSS/JS, question order, numerical values or layout structure. Source references are best-fit provisional mappings, not a dependency audit. Reading age 12 is an editorial target, not a measured score; browser rendering remains unverified.
+
+| Lesson | Question | Original wording | Revised wording | Source lesson | Status |
+|---|---|---|---|---|---|
+| 001 | Q1 answer | A temperature may contain a fractional part. | A temperature may include a fraction. | 001 (introductory recall) | Verified |
+| 001 | Q2 answer | The value is an identifier rather than a number for calculation. | The value identifies a student. It is not used in calculations. | 001 | Verified |
+| 002 | Q2 | A room identifier is | A room ID is | 001 | Verified |
+| 002 | Q2 answer | the identifier must retain its leading zeros. | the room ID must keep its leading zeros. | 001 | Verified |
+| 004 | Q1 answer | a number with a fractional part. | a number that may include a fraction. | 001 | Verified |
+| 004 | Q4 answer | exceeds the byte’s maximum 255. | is greater than the byte’s maximum of 255. | 003 | Verified |
+| 005 | Q4 answer | clears the upper nibble and preserves the lower nibble | sets the left four bits to 0 and keeps the right four bits | 003 | Verified |
+| 007 | Q1 answer | Because corresponding mantissa bit positions must represent the same scaled place values. | Because matching bit positions in the mantissas must have the same place values. | 006 | Verified |
+| 007 | Q1 explanation | Aligning the exponents puts both operands on the same scale before the mantissas are added. | Matching the exponents makes this possible before adding the mantissas. | 006 | Verified |
+| 008 | Q1 answer | it is an identifier, not a quantity for arithmetic. | it identifies a phone number and is not used in calculations. | 001 | Verified |
+| 008 | Q3 answer | The low four bits are preserved; the high four are cleared. | The right four bits stay the same; the left four are set to 0. | 003 | Verified |
+| 009 | Q1 | for a multilingual application? | for an application that uses several languages? | 008 | Verified |
+| 009 | Q1 answer | Unicode supports a much larger repertoire of characters from many writing systems. Standard ASCII has 128 codes and is centred on a limited character set. Unicode provides code points for many languages and symbols. | Unicode supports many more characters from different languages. Standard ASCII has only 128 codes. Unicode assigns codes to characters from many languages, including symbols. | 008 | Verified |
+| 012 | Q2 | always executes its body at least once? | always runs the code inside it at least once? | 010 | Verified |
+| 012 | Q2 answer | Its condition is checked after the body has run. | Its condition is checked after the code inside the loop has run. | 010 | Verified |
+| 012 | Q3 answer | compares two values for equality | checks whether two values are equal | 009 (provisional) | Verified |
+| 015 | Q3 answer | Traverse every row and column. | Visit every row and column. | 014 | Verified |
+| 017 | Q4 answer | An array has one declared element type, so every element must be compatible with that type. | An array has a set data type, so each element must match that type. | 013–016 | Verified |
+| 020 | Q3 answer | The location or index of the first node in the logical sequence. | The location or index of the first node in the linked list. | 019 | Verified |
+| 020 | Q4 answer | then -1 ends the traversal. | then -1 marks the end of the list. | 019 | Verified |
+
+Systematic checkpoint: 20/300 lesson numbers screened (plus seven earlier targeted corrections outside this range). Next: 021–040, treating 036–037 guided mind maps separately. No wider resource or architecture changes.
