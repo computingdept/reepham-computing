@@ -500,3 +500,27 @@ All 20 standard Do Now sections screened. Thirteen lessons modified (101, 102, 1
 | 120 | Q1 answer | Identification, assessment and mitigation of risk. | Identifying risks, assessing them and taking steps to reduce them. | 119 | Verified |
 
 Checkpoint: 120/300 lesson numbers visited; 118 standard Do Now sections screened, two guided mind maps set aside. 68 lessons modified during systematic passes; seven initial targeted fixes also verified, three within this range (099, 110, 111). Next 121–140. Targeted retrospective checks remain outstanding.
+
+
+## 2026-12-11 — Do Now systematic review 121–140
+All 20 standard Do Now sections screened. Eleven lessons modified (121, 123, 125, 127, 128, 129, 130, 131, 134, 136, 140); nine unchanged in this pass (122, 124, 126, 132, 133, 135, 137, 138, 139). All modified files re-fetched and verified against submitted content. Identical HTML tags and content outside Do Now preserved. Text-only changes to questions and answers, with retrieval concepts preserved; no CSS/JS, other phases or curriculum resource changes. Source mappings are provisional best-fit references rather than a verified dependency model. Reading age 12 remains an editorial target; formal measurement and local browser verification outstanding.
+
+| Lesson | Question | Original wording | Revised wording | Source lesson | Status |
+|---|---|---|---|---|---|
+| 121 | Q1 answer | It reveals execution path and when variable values change. | It shows which instructions run and when variable values change. | 120 (provisional) | Verified |
+| 121 | Q3 answer | It discards half the search space using an ordering comparison. | Comparing the target with the middle value allows half the remaining items to be ruled out. | 025, 078 | Verified |
+| 123 | Q1 | What development approach is most explicitly risk-driven? | Which software development approach focuses on identifying and reducing risks? | 119 (provisional) | Verified |
+| 125 | Q1 answer | It passes a computed result to the caller. | It sends the result back to the part of the program that called the function. | 011, 124 (provisional) | Verified |
+| 127 | Q1 answer | The instruction points to a location holding the effective address. | The instruction refers to a memory location that holds the address of the data. | 126 | Verified |
+| 128 | Q1 answer | When exact reconstruction is necessary, such as executable code. | When the original data must be recovered exactly, such as program code. | 127 | Verified |
+| 129 | Q1 answer | Long consecutive runs of identical symbols. | Long sequences of the same symbol repeated in a row. | 128 | Verified |
+| 130 | Q1 | What is the main role of a dictionary token in compression? | Why does dictionary compression replace repeated sequences with shorter codes? | 129 | Verified |
+| 130 | Q1 answer | A shorter representation for a repeated substring. | Shorter codes reduce the amount of data that needs to be stored. | 129 | Verified |
+| 131 | Q1 | What is the principal challenge of symmetric encryption between distant users? | What is the main challenge when two users in different locations use symmetric encryption? | 130 | Verified |
+| 131 | Q1 answer | Securely sharing and managing the secret key. | Sharing the secret key securely and keeping it safe. | 130 | Verified |
+| 134 | Q1 | What does a cryptographic digest help verify? | How can a hash value help check the integrity of a file? | 133 | Verified |
+| 134 | Q1 answer | Integrity, when compared against a trusted expected digest. | Compare the file's hash value with a trusted original hash value. A match provides evidence that the file has not changed. | 133 | Verified |
+| 136 | Q1 answer | A junction/associative table. | A linking table containing keys that link the two tables. | 135 | Verified |
+| 140 | Q2 answer | Tracking variable state changes as an algorithm runs. | Recording how variable values change as an algorithm runs. | 120 (provisional) | Verified |
+
+Checkpoint: 140/300 lesson numbers visited, 138 standard Do Now sections screened and two guided mind maps set aside. 79 lessons modified in systematic passes; seven initial targeted fixes also verified, four within this range (099, 110, 111, 133). Targeted retrospective checks outstanding. Next: 141–160.
