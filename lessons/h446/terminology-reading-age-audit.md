@@ -114,3 +114,17 @@ Reviewed New Learning, I Do, We Do and vocabulary prose; targeted edits in all f
 34 distinct wording replacements across 61 matching occurrences. One proposed rewording in lesson 011 was skipped because it changed the order of inline code fragments. Before committing, verified identical script, style, pre, code and SVG blocks, identical You Do sections, and unchanged HTML markup apart from text-definition/accessibility-label attributes. All five committed blob SHAs re-fetched and verified. No CSS or JavaScript files changed. Reading age 12 remains a writing target, not a measured score; browser checks outstanding.
 
 Contextual pass: 15/300 lessons reviewed. Next: 016–020.
+
+## 2026-12-11 — Contextual readability pass, batch 016–035
+
+Prioritised longer teacher-written explanations in New Learning, I Do, We Do and vocabulary. Reviewed 20 lessons; edited 19, with lesson 035 unchanged.
+
+- 016–020: game stopping conditions, arrays, records, linked lists, stacks and queues.
+- 021–025: graphs, trees, hash tables, data-structure explanations and binary search.
+- 026–031: Boolean logic, algebra, Karnaugh maps, adders and flip-flops.
+- 032–034: login project, hash tables and testing.
+- 035: no changes needed in reviewed prose.
+
+46 distinct wording replacements across 50 occurrences. Protected script, style, pre, code, SVG and You Do sections checked before committing. HTML markup preserved apart from permitted definition/accessibility text attributes. Re-fetched and verified all 20 blob SHAs. No CSS/JS changes. This is a targeted contextual pass, not a complete sentence-by-sentence readability measurement.
+
+Contextual pass: 35/300 lessons reviewed. Next: 036 onwards. Formal reading-age measurement and browser checks remain outstanding.
