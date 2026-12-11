@@ -200,28 +200,28 @@
       <li>recognise normalisation and explain precision versus range.</li>
     </ul>
   </div>
-    <div class="vocab-intro"><strong>Key vocabulary for today</strong><div class="vocab-intro-list" aria-label="Key vocabulary"><span class="vocab-tip" tabindex="0" data-definition="The mantissa stores the signed significant part of the floating-point value." aria-label="Mantissa: The mantissa stores the signed significant part of the floating-point value.">Mantissa</span><span class="vocab-tip" tabindex="0" data-definition="The exponent supplies the power of two used to scale the mantissa." aria-label="Exponent: The exponent supplies the power of two used to scale the mantissa.">Exponent</span><span class="vocab-tip" tabindex="0" data-definition="Normalisation uses the available mantissa bits efficiently without changing the represented value." aria-label="Normalised: Normalisation uses the available mantissa bits efficiently without changing the represented value.">Normalised</span><span class="vocab-tip" tabindex="0" data-definition="More mantissa bits improve the ________ of a floating-point representation." aria-label="Precision: More mantissa bits improve the ________ of a floating-point representation.">Precision</span><span class="vocab-tip" tabindex="0" data-definition="More exponent bits increase the ________ of values that can be represented." aria-label="Range: More exponent bits increase the ________ of values that can be represented.">Range</span><span class="vocab-tip" tabindex="0" data-definition="In this lesson, both the mantissa and exponent are interpreted using two’s complement." aria-label="Two’s complement: In this lesson, both the mantissa and exponent are interpreted using two’s complement.">Two’s complement</span></div></div>
+    <div class="vocab-intro"><strong>Key vocabulary for today</strong><div class="vocab-intro-list" aria-label="Key vocabulary"><span class="vocab-tip" tabindex="0" data-definition="The mantissa stores the signed binary fraction of the floating-point value." aria-label="Mantissa: The mantissa stores the signed binary fraction of the floating-point value.">Mantissa</span><span class="vocab-tip" tabindex="0" data-definition="The exponent gives the power of two used to multiply the mantissa." aria-label="Exponent: The exponent gives the power of two used to multiply the mantissa.">Exponent</span><span class="vocab-tip" tabindex="0" data-definition="Normalisation makes better use of the mantissa bits without changing the value." aria-label="Normalised: Normalisation makes better use of the mantissa bits without changing the value.">Normalised</span><span class="vocab-tip" tabindex="0" data-definition="More mantissa bits improve the ________ of a floating-point representation." aria-label="Precision: More mantissa bits improve the ________ of a floating-point representation.">Precision</span><span class="vocab-tip" tabindex="0" data-definition="More exponent bits increase the ________ of values that can be represented." aria-label="Range: More exponent bits increase the ________ of values that can be represented.">Range</span><span class="vocab-tip" tabindex="0" data-definition="In this lesson, read both the mantissa and exponent as two’s complement values." aria-label="Two’s complement: In this lesson, read both the mantissa and exponent as two’s complement values.">Two’s complement</span></div></div>
   </article>
   <div class="objectives-vocab-right" aria-live="polite"><article class="objective-vocab-stage" data-support="Think: the signed significant part of the value.">
     <span class="objective-vocab-count">TERM 1 OF 6</span>
     <h2>Mantissa</h2>
     <div class="objective-vocab-definition" data-objective-vocab-definition hidden>
       <span>DEFINITION</span>
-      <p>The mantissa stores the signed significant part of the floating-point value.</p>
+      <p>The mantissa stores the signed binary fraction of the floating-point value.</p>
     </div>
   </article><article class="objective-vocab-stage" hidden data-support="Example: exponent −2 scales by 2⁻².">
     <span class="objective-vocab-count">TERM 2 OF 6</span>
     <h2>Exponent</h2>
     <div class="objective-vocab-definition" data-objective-vocab-definition hidden>
       <span>DEFINITION</span>
-      <p>The exponent supplies the power of two used to scale the mantissa.</p>
+      <p>The exponent gives the power of two used to multiply the mantissa.</p>
     </div>
   </article><article class="objective-vocab-stage" hidden data-support="Think: no wasted leading sign bits.">
     <span class="objective-vocab-count">TERM 3 OF 6</span>
     <h2>Normalised</h2>
     <div class="objective-vocab-definition" data-objective-vocab-definition hidden>
       <span>DEFINITION</span>
-      <p>Normalisation uses the available mantissa bits efficiently without changing the represented value.</p>
+      <p>Normalisation makes better use of the mantissa bits without changing the value.</p>
     </div>
   </article><article class="objective-vocab-stage" hidden data-support="Example: extra mantissa bits reduce rounding loss.">
     <span class="objective-vocab-count">TERM 4 OF 6</span>
@@ -242,7 +242,7 @@
     <h2>Two’s complement</h2>
     <div class="objective-vocab-definition" data-objective-vocab-definition hidden>
       <span>DEFINITION</span>
-      <p>In this lesson, both the mantissa and exponent are interpreted using two’s complement.</p>
+      <p>In this lesson, read both the mantissa and exponent as two’s complement values.</p>
     </div>
   </article></div>
 </div>
@@ -266,7 +266,7 @@ Value = mantissa × 2ᴱ</pre>
       <div class="nl-stage">
         <span class="nl-stage-label">STEP 1 OF 5</span>
         <h2>Split the fields</h2>
-        <p>Separate the bit pattern into the <strong>mantissa</strong> and the <strong>exponent</strong> at the stated field boundary.</p>
+        <p>Split the bits into the <strong>mantissa</strong> and the <strong>exponent</strong> using the given number of bits for each.</p>
         <div class="nl-key">Treat the two fields separately before doing any calculation.</div>
         <span class="nl-stage-count">1 of 5</span>
       </div>
@@ -514,7 +514,7 @@ allocating more bits to the exponent increases range but leaves fewer bits for t
       <div class="vocab-answer" data-vocab-answer hidden>
         <span class="vocab-test-label">ANSWER</span>
         <div class="vocab-answer-value">Mantissa</div>
-        <p>The mantissa stores the signed significant part of the floating-point value.</p>
+        <p>The mantissa stores the signed binary fraction of the floating-point value.</p>
       </div>
     </article>
 
@@ -528,7 +528,7 @@ allocating more bits to the exponent increases range but leaves fewer bits for t
       <div class="vocab-answer" data-vocab-answer hidden>
         <span class="vocab-test-label">ANSWER</span>
         <div class="vocab-answer-value">Exponent</div>
-        <p>The exponent supplies the power of two used to scale the mantissa.</p>
+        <p>The exponent gives the power of two used to multiply the mantissa.</p>
       </div>
     </article>
 
@@ -542,7 +542,7 @@ allocating more bits to the exponent increases range but leaves fewer bits for t
       <div class="vocab-answer" data-vocab-answer hidden>
         <span class="vocab-test-label">ANSWER</span>
         <div class="vocab-answer-value">Normalised</div>
-        <p>Normalisation uses the available mantissa bits efficiently without changing the represented value.</p>
+        <p>Normalisation makes better use of the mantissa bits without changing the value.</p>
       </div>
     </article>
 
@@ -570,7 +570,7 @@ allocating more bits to the exponent increases range but leaves fewer bits for t
       <div class="vocab-answer" data-vocab-answer hidden>
         <span class="vocab-test-label">ANSWER</span>
         <div class="vocab-answer-value">Range</div>
-        <p>A wider exponent allows much larger and much smaller magnitudes to be represented.</p>
+        <p>More exponent bits allow values with much larger or smaller magnitudes to be stored.</p>
       </div>
     </article>
 
@@ -584,7 +584,7 @@ allocating more bits to the exponent increases range but leaves fewer bits for t
       <div class="vocab-answer" data-vocab-answer hidden>
         <span class="vocab-test-label">ANSWER</span>
         <div class="vocab-answer-value">Two’s complement</div>
-        <p>In this lesson, both the mantissa and exponent are interpreted using two’s complement.</p>
+        <p>In this lesson, read both the mantissa and exponent as two’s complement values.</p>
       </div>
     </article>
   </div>
