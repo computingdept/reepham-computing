@@ -524,3 +524,35 @@ All 20 standard Do Now sections screened. Eleven lessons modified (121, 123, 125
 | 140 | Q2 answer | Tracking variable state changes as an algorithm runs. | Recording how variable values change as an algorithm runs. | 120 (provisional) | Verified |
 
 Checkpoint: 140/300 lesson numbers visited, 138 standard Do Now sections screened and two guided mind maps set aside. 79 lessons modified in systematic passes; seven initial targeted fixes also verified, four within this range (099, 110, 111, 133). Targeted retrospective checks outstanding. Next: 141–160.
+
+
+## 2026-12-11 — Do Now systematic review 141–160
+All 20 standard Do Now sections screened. Sixteen modified (141, 142, 144–148, 150, 152, 153, 155–160); four unchanged in this pass (143, 149, 151, 154). Each modified file re-fetched and verified against submitted content; identical HTML tags and content outside Do Now preserved. Source lesson mappings are provisional unless explicitly confirmed. No code, CSS/JS or other phases modified. Reading age 12 is an editorial target, not measured. Browser rendering unverified.
+
+| Lesson | Question | Original wording | Revised wording | Source lesson (best fit) | Status |
+|---|---|---|---|---|---|
+| 141 | Q1 | What does foreign-key referential integrity prevent? | What does referential integrity prevent when using foreign keys? | 135, 140 | Verified |
+| 141 | Q1 answer | A child key pointing to a nonexistent parent. | A foreign key referring to a record that does not exist in the linked table. | 135, 140 | Verified |
+| 142, 144 | Trace table answer | Tracking variable state changes as an algorithm runs. | Recording how variable values change as an algorithm runs. | 121 | Verified |
+| 145 | Q1 answer | Map names such as example.org to relevant resource records including IP addresses. | Find information linked to domain names, such as the IP address for example.org. | 144 | Verified |
+| 146 | Q1 answer | Use sequence information to reassemble the byte stream correctly. | Use sequence numbers to put the received data back into the correct order. | 145 | Verified |
+| 147 | Q1 answer | A denial-of-service attack, potentially distributed (DDoS). | A denial-of-service (DoS) attack, or a distributed denial-of-service (DDoS) attack if it comes from multiple sources. | 146 | Verified |
+| 147, 148, 150 | Foreign key answer | Referencing a candidate key in another relation. | Linking to a candidate key in another table. | 135 | Verified |
+| 148 | Q1 answer | A policy of rules, for example addresses, ports or connection state. | A set of rules, for example rules based on IP addresses or ports. | 147 | Verified |
+| 152, 153, 155 | Cache question | What does a cache hit mean? | What does it mean if the CPU finds the data it needs in the cache? | 093 | Verified |
+| 152, 153, 155 | Cache answer | Required data already present in cache. | The CPU can access the data without fetching it from RAM. | 093 | Verified |
+| 153 | Q1 | Which property writes safe plain text in DOM? | Which JavaScript property changes the text of a page element without treating it as HTML? | 152 | Verified |
+| 155 | Q1 | What does the inverted index map? | What does a search index link each search term to? | 154 | Verified |
+| 155 | Q1 answer | Search terms to document IDs. | The pages or documents that contain the search term. | 154 | Verified |
+| 156 | Q1 answer | Each outgoing link gets a share of source importance. | Each linked page receives a share of the original page's importance. | 155 | Verified |
+| 157 | Q1 answer | Client-side checks can be bypassed, so authoritative checks belong on the server. | Checks in the browser can be bypassed, so the server must also check the data. | 154 | Verified |
+| 157–159 | Binary search question | What is the worst-case order of binary search? | What is the worst-case time complexity of binary search? | 025, 074 | Verified |
+| 157, 159, 160 | HTTPS question | Why does the TLS padlock not guarantee a site is honest? | Why does an encrypted HTTPS connection not guarantee that a website is trustworthy? | 133 | Verified |
+| 157, 159, 160 | HTTPS answer | Encryption in transit does not establish trustworthiness of operator. | Encryption protects data as it travels between the browser and server. It does not prove that the website owner is trustworthy. | 133 | Verified |
+| 158–160 | Referential integrity answer | Foreign keys refer to valid parent keys, subject to allowed NULL/policies. | A foreign key must refer to an existing key in the linked table, unless a missing value (NULL) is allowed. | 140 | Verified |
+| 159 | Q1 | What matters more than having a valid password under the Computer Misuse Act? | Under the Computer Misuse Act, why is knowing a valid password not enough to make access lawful? | 158 | Verified |
+| 159 | Q1 answer | Actual authorisation to access the resource. | The person must have permission to access the computer system or data. | 158 | Verified |
+| 160 | Q1 | Does giving attribution automatically permit copying protected software or images? | Does naming the creator automatically give you permission to copy copyrighted software or images? | 159 | Verified |
+| 160 | Q1 answer | No. A licence or applicable exception is required. | No. You need permission, a licence that allows copying, or a legal exception. | 159 | Verified |
+
+Checkpoint: Year 12 systematic Do Now screening complete: 160/300 lesson numbers visited, 158 standard Do Now sections screened, two JS-driven guided presentations deferred (036–037). 95 distinct lessons modified in systematic passes; seven initial targeted fixes also verified (five within Year 12; 181 and 268 in Year 13). NEA 161–180 excluded. User requested a targeted retrospective quality check before Year 13; next action is that review, not 181–200 yet. Exact local correlation and Big O questions not located in GitHub main; investigate separately without guessing.
