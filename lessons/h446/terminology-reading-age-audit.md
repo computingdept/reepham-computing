@@ -183,3 +183,16 @@ Earlier contextual wording checkpoint remains 055, with 036–037 deferred. Revi
 ### Additional targeted terminology corrections, 006–007
 - 006–007: replaced guard bits with extra working bits / extra bits on the right. 007: replaced cancellation with small differences / subtracting similar values. No exact H446 examination usage established in the limited evidence search; these changes do not assert the terms have never appeared. Required arithmetic techniques, values and calculations retained. Updated associated vocabulary and teacher-authored worked explanations consistently, including the plain-text procedure summary in 007; script, style, SVG and inline code blocks unchanged. Both files re-fetched and verified; no remaining matches for the two targeted terms.
 - Still open: check sign extension and underflow in their floating-point contexts and the character-set vocabulary in 008. No browser verification performed. Continue scope review there, then 009 onward.
+
+## 2026-12-11 — Terminology scope review, 006–015
+Rechecked H446 specification 1.4.1 and searched official OCR assessment material for exact additional terms. The June 2022 H446/01 Q5(e)(ii–iii) scheme supports character-set comparisons and variable character sizes, not the named UTF formats. June 2023 H446/01 Q2(b)(iii) uses underflow for a stack, which is not evidence for floating-point underflow. No exact exam usage for the additional labels below was established by this limited search. This is not proof of absence from every paper. Specification PDF text accessible through indexed extracts; screenshot attempt unsuccessful.
+
+| Lesson | Action |
+|---|---|
+| 006 | Sign extension → copying the sign bit; keep arithmetic procedure |
+| 007 | Sign extension → copying the sign bit; underflow → result too close to zero for normalised representation |
+| 008 | Code point → character code; repertoire → available characters; remove named UTF-8/UTF-16 formats and retain variable storage sizes. Reword teacher-authored original Q5 without changing given sizes, calculation or marks. Preserve ASCII, Unicode and encoding concepts. |
+| 009 | Parsing → type conversion; keep C# int.Parse syntax |
+| 010–015 | Screened vocabulary and New Learning prose; no changes needed to the reviewed content. Programming constructs, working vocabulary and C# syntax remain. |
+
+All four changed lesson sources re-fetched and verified; script/style/SVG/inline code blocks unchanged. No CSS or JavaScript files changed. Original OCR question text and attribution not edited. Browser checks outstanding. Scope review checkpoint: 015 (targeted screening, not exhaustive examination-corpus or sentence-level review). Next 016–035, particularly hash-table collision terminology. No routine specification references added.
