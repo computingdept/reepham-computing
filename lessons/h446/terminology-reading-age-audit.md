@@ -71,3 +71,16 @@ Verification: all 140 numbered Year 13 lesson sources retrieved; 17 edited lesso
 - Year 13: 140/140 screened, 17 corrected.
 - Total: 300/300 screened; 34 distinct lesson files corrected.
 - Outstanding: contextual sentence-by-sentence reading-age review, wider terminology review, comparison against the current OCR specification, catch-up pages and skill resources, browser rendering and SVG text-fit checks.
+
+## 2026-12-11 — Contextual readability pass, batch 001–005
+Reviewed New Learning, I Do, We Do and vocabulary prose in lessons 001–005; targeted changes in all five files. Keep reading age 12 as a writing target, preserve key technical terms and original examination material.
+
+| Lesson | Main refinements |
+|---|---|
+| 001 | Data type choice, fractional values, strings and Boolean definitions |
+| 002 | Fixed-width arithmetic, signed overflow, range and negation |
+| 003 | Hexadecimal conversion, logical shifts and bitwise masks |
+| 004 | Mantissa, exponent, normalisation, precision and range |
+| 005 | Splitting and interpreting floating-point fields and vocabulary definitions |
+
+Only lesson HTML wording and corresponding textual vocabulary definitions edited. No CSS or JavaScript files, code examples, navigation or lesson structure changed. Checked protected source blocks and You Do sections during the main batch. Formal reading-age scores and browser rendering have not been tested. Next: 006–010.
