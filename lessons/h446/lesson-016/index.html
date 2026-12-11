@@ -84,7 +84,7 @@
 3 columns
 2 diagonals
 ──────────
-8 winning lines</pre><p>Each winning line needs three comparisons joined with <code>&amp;&amp;</code>. The possible lines are joined with <code>||</code>.</p><span class="nl-stage-count">1 of 4</span></div>
+8 winning lines</pre><p>Use <code>&amp;&amp;</code> to join the three comparisons for each winning line. Use <code>||</code> to join the possible winning lines.</p><span class="nl-stage-count">1 of 4</span></div>
 <div class="nl-stage" hidden><span class="nl-stage-label">STEP 2 OF 4</span><h2>BoardFull() looks for any free square</h2><pre class="arithmetic">if (board[row, col] != "X" &amp;&amp;
     board[row, col] != "O")
 {
@@ -95,10 +95,10 @@ return true;</pre><p>If even one square is free, the board is not full.</p><span
 <div class="nl-stage" hidden><span class="nl-stage-label">STEP 3 OF 4</span><h2>Finish Main()</h2><pre class="arithmetic">valid move
 → check win
 → check draw
-→ otherwise switch player</pre><p>Part 3 already handled valid moves and switching. Today we add the stopping conditions.</p><span class="nl-stage-count">3 of 4</span></div>
+→ otherwise switch player</pre><p>In Part 3, we checked moves and switched players. Today we add the conditions that end the game.</p><span class="nl-stage-count">3 of 4</span></div>
 <div class="nl-stage" hidden><span class="nl-stage-label">STEP 4 OF 4</span><h2>Can two pupils actually play it?</h2>
 <div class="nac-checklist"><div><strong>Take turns:</strong> X and O choose positions 1–9.</div><div><strong>Reject invalid moves:</strong> occupied squares and numbers outside 1–9; do not change player.</div><div><strong>Finish correctly:</strong> stop on any of 8 wins or a full-board draw.</div></div>
-<p>After completing the code, play against a partner and compare expected with actual results. Use planned board positions to test all eight winning lines.</p><span class="nl-stage-count">4 of 4</span></div>
+<p>Finish the code and play against a partner. Compare the expected and actual results. Plan board positions to test all eight winning lines.</p><span class="nl-stage-count">4 of 4</span></div>
 </article>
 </div>
 </section>
