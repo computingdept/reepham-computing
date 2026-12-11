@@ -1,108 +1,1224 @@
 # H446 Do Now — evidence-led master question map
 
-**Working audit — 2026-12-11.** This supersedes the fixed-distance numerical schedule in [do-now-retrieval-map.md](do-now-retrieval-map.md). Preserve existing questions wherever possible; no lesson edits during this mapping stage.
+**2026-12-11 — source-layer correction.** The earlier HTML-only audit was incomplete because the actual lesson renderer loads three existing central banks. This map supersedes that HTML-only table and the fixed-distance schedule. Its prior version remains in Git history. No lesson files, published banks, JS or CSS changed.
 
-## Agreed rules
+## Authoritative inputs
 
-- Q1: quick, accessible recall of the last lesson actually taught. The numbered sequence is the planning assumption; adapt to real delivery order if different.
-- Q2 and Q3: retrieval across the entire earlier taught curriculum, including Year 12 in Year 13. No fixed number of lessons back.
-- Q4: challenging application of previously taught knowledge. Prefer older knowledge when it improves coverage; recent knowledge is not automatically invalid.
-- Balance coverage, revisit difficult concepts, check repeated question stems and time since retrieval. No mandatory fixed spacing windows or automatic replacement just because two sources are close.
-- Match against actual teaching (New Learning, I Do, We Do or other explicit teaching evidence), never title alone. Do Now questions are not evidence of teaching. Source numbers may repeat where justified.
-- Keep the original lesson structure, question format, answers and wording where suitable. Only propose targeted changes after the full coverage overview. H446 vocabulary, precise exam evidence for extra terms, reading age 12 as a writing target, and accuracy remain requirements.
-- 001 is diagnostic; 161–180 NEA excluded; 036–037 guided teaching evidence to confirm. No CSS/JS changes.
+- [Published Q1 bank](../../data/do-now/q1-published/h446.json), blob 85c33eda37b6ee11f95f101db8fa324635ea888b
+- [Published Q2 bank](../../data/do-now/q2-published/h446.json), blob 21f9e0a73631554f4314ea998c2e06383cecf9bb
+- [Reviewed Q3/Q4 source bank](../../data/do-now/h446-q34-sources.json), blob f2338715dfa3fd5562cdaf7a824ce93a11f7764b
+- Ordinary lessons load the shared do-now.js through lesson.js. The guided presentations 036–037 load these same banks through presentation.js. Q1 and Q2 replace authored questions when the published entries pass runtime validation. Q3/Q4 replacement is conditional: the shared renderer retains authored media-rich or incompatible markup; source labels may still change. A missing replacement leaves the authored question/answer in place. This is a source-level inventory, not a browser execution report.
+- Lesson 181 is explicitly a Year 12 diagnostic in the Q1 renderer; 001 is GCSE diagnostic. Treat these as entry exceptions, not invented preceding lessons. Exclude 161–180 NEA.
+- Q1 immediate accessible recall; Q2/Q3 retrieve across all earlier teaching, without fixed distance windows; Q4 challenging application. Keep as much existing material as possible. No replacements chosen during inventory. Check actual teaching, correct labels, coverage, spacing, vocabulary, and answer quality before proposing targeted changes.
+- Current bank sources are declarations, not independently proven teaching evidence. First 40 lesson numbers have an initial targeted source/content screen, including guided JS teaching and HTML fallbacks. Explicit issues are marked REVIEW. Remaining lessons await teaching-content verification. Rows marked provisionally retain still need the complete cross-curriculum coverage review. For conditional bank replacements, actual rendered question needs DOM/browser verification; for remaining authored questions, read fallback content before judging. GCSE prerequisites remain unverified unless confirmed separately.
 
-## Question-level map
+## Inventory
 
-Current question is summarised, not replacement text. Existing source/evidence for 001–020 carried forward from the completed source-content check in [terminology-reading-age-audit.md](terminology-reading-age-audit.md) and checked against the current Do Now questions. NL = New Learning. Keep = provisionally retain. Review = candidate for coverage, spacing, duplication or question-demand review; **not a decision to replace**. Proposed source is deliberately pending for review candidates until all 300 lessons have been mapped. Diagnostic = no earlier H446 lesson.
+300 teaching lesson rows × 4 question slots = 1200; 300 published Q1, 300 published Q2, 441 conditional Q3/Q4 replacements, 159 authored Q3/Q4 slots. 0 missing source labels; 0 numbered source references not earlier than destination (numeric check only, does not establish teaching). 35 targeted review flags in 001–040; not an exhaustive audit or count of necessary replacements.
 
-| Lesson | Q | Current question (summary) | Existing source | Teaching evidence | Proposed source | Action |
+| Lesson | Slot | Declared source | Content layer | Current question / bank prompt | Current answer / bank answer | Audit status |
 |---|---|---|---|---|---|---|
-| 001 | Q1 | Data type for count and temperature | — | Entry diagnostic | KS4 prerequisite pending | Diagnostic |
-| 001 | Q2 | String for student ID 0042 | — | Entry diagnostic | KS4 prerequisite pending | Diagnostic |
-| 001 | Q3 | 00101101₂ to denary | — | Entry diagnostic | KS4 prerequisite pending | Diagnostic |
-| 001 | Q4 | Why unsigned 8-bit maximum is 255 | — | Entry diagnostic | KS4 prerequisite pending | Diagnostic |
-| 002 | Q1 | Passenger count and door state data types | 001 | NL quick reference | 001 | Keep |
-| 002 | Q2 | Room ID 0037 as string | 001 | NL step 1 | 001 | Keep |
-| 002 | Q3 | 10100110₂ to denary | 001 | NL step 2 | 001 | Keep |
-| 002 | Q4 | 200 to binary; why 300 does not fit | 001 | NL steps 3–4 | 001 | Keep |
-| 003 | Q1 | Sign bit in sign and magnitude | 002 | NL step 1 | 002 | Keep |
-| 003 | Q2 | 01011010₂ to denary | 001 | NL step 2 | 001 | Keep |
-| 003 | Q3 | −18 in two signed representations | 002 | NL steps 1–2 | Pending full-curriculum coverage review | Review: spacing |
-| 003 | Q4 | Signed addition and overflow | 002 | NL steps 3–4 | Pending full-curriculum coverage review | Review: spacing |
-| 004 | Q1 | 3C hex to binary and denary | 003 | NL step 1; I Do | 003 | Keep |
-| 004 | Q2 | Temperature data type | 001 | NL step 1 | 001 | Keep |
-| 004 | Q3 | −26 in two’s complement | 002 | NL step 2 | 002 | Keep |
-| 004 | Q4 | Logical left shift and lost bit | 003 | NL step 2 | Pending full-curriculum coverage review | Review: spacing |
-| 005 | Q1 | Normalise floating-point 6.5 | 004 | I Do | Pending full-curriculum coverage review | Review: Q1 length |
-| 005 | Q2 | 6D hex to binary and denary | 003 | NL step 1 | 003 | Keep |
-| 005 | Q3 | 11110110 signed to denary | 002 | NL step 2 | 002 | Keep |
-| 005 | Q4 | AND mask, binary and hex result | 003 | NL steps 1, 5 | 003 | Keep |
-| 006 | Q1 | 01011000 0011 to denary | 005 | I Do | Pending full-curriculum coverage review | Review: Q1 length |
-| 006 | Q2 | Normalise 0.375 | 004 | NL steps 1–3 | 004 | Keep |
-| 006 | Q3 | 11110110 signed to denary | 002 | NL step 2 | 002 | Keep |
-| 006 | Q4 | AD hex, logical shift, denary | 003 | I Do; NL step 2 | 003 | Keep |
-| 007 | Q1 | Why exponents must match | 006 | NL step 1 | 006 | Keep |
-| 007 | Q2 | 01100000 1110 to denary | 005 | NL steps 2–4 | 005 | Keep |
-| 007 | Q3 | 6D hex to binary | 003 | NL step 1 | 003 | Keep |
-| 007 | Q4 | 18 − 29 using two’s complement | 002 | NL step 4 | 002 | Keep |
-| 008 | Q1 | Floating-point subtraction using addition | 007 | NL steps 1–4 | Pending full-curriculum coverage review | Review: Q1 length |
-| 008 | Q2 | 41 hex to denary and binary | 003 | NL step 1; I Do | 003 | Keep |
-| 008 | Q3 | AND mask preserves selected bits | 003 | NL step 5 | Pending full-curriculum coverage review | Review: duplication |
-| 008 | Q4 | Floating-point subtraction and normalisation | 007 | NL steps 1–4 | Pending full-curriculum coverage review | Review: spacing |
-| 009 | Q1 | Why Unicode rather than ASCII | 008 | NL steps 2–3 | 008 | Keep |
-| 009 | Q2 | 01011000 0011 to denary | 005 | I Do | 005 | Keep |
-| 009 | Q3 | 6D hex to binary | 003 | NL step 1 | 003 | Keep |
-| 009 | Q4 | 11110110 signed to denary | 002 | NL step 2 | 002 | Keep |
-| 010 | Q1 | Assignment versus equality in C# | 009 | NL step 4 | 009 | Keep |
-| 010 | Q2 | Reason to choose Unicode | 008 | NL step 3 | 008 | Keep |
-| 010 | Q3 | 01011000 0011 to denary | 005 | I Do | 005 | Keep |
-| 010 | Q4 | Trace selection for mark 85 | 009 | NL step 4; I Do | Pending full-curriculum coverage review | Review: spacing |
-| 011 | Q1 | Loop with known number of repetitions | 010 | NL step 2 | 010 | Keep |
-| 011 | Q2 | Meaning of && | 009 | NL step 4 | 009 | Keep |
-| 011 | Q3 | Largest unsigned 8-bit number | 001 | NL step 4 | 001 | Keep |
-| 011 | Q4 | Identify sequence, selection and iteration | 009 + 010 | 009 NL steps 1, 3; 010 NL step 1 | Pending full-curriculum coverage review | Review: spacing |
-| 012 | Q1 | Function versus procedure-style method | 011 | NL steps 2–3 | 011 | Keep |
-| 012 | Q2 | Loop that always runs once | 010 | NL step 4 | 010 | Keep |
-| 012 | Q3 | Meaning of == | 009 | NL step 4 | 009 | Keep |
-| 012 | Q4 | Identify Triple argument and parameter | 011 | NL step 4 | Pending full-curriculum coverage review | Review: spacing/challenge |
-| 013 | Q1 | ref versus void | 012 | NL step 4 | 012 | Keep |
-| 013 | Q2 | Three parts of for loop header | 010 | NL step 2 | 010 | Keep |
-| 013 | Q3 | Meaning of == | 009 | NL step 4 | 009 | Keep |
-| 013 | Q4 | Trace passing by value | 012 | NL step 3; I Do | Pending full-curriculum coverage review | Review: spacing |
-| 014 | Q1 | Access board[1,2] | 013 | NL board diagram; step 3 | 013 | Keep |
-| 014 | Q2 | Three parts of for loop header | 010 | NL step 2 | 010 | Keep |
-| 014 | Q3 | Parameter in Triple definition | 011 | NL step 4 | 011 | Keep |
-| 014 | Q4 | Middle row after centre becomes X | 013 | NL steps 2–4 | Pending full-curriculum coverage review | Review: spacing/challenge |
-| 015 | Q1 | DrawBoard method | 014 | NL step 5 | 014 | Keep |
-| 015 | Q2 | Access board[1,2] | 013 | NL board diagram; step 3 | 013 | Keep |
-| 015 | Q3 | Function versus procedure | 011 | NL steps 2–3 | 011 | Keep |
-| 015 | Q4 | Centre square row and column | 013 | NL board diagram | Pending full-curriculum coverage review | Review: duplication/challenge |
-| 016 | Q1 | MakeMove successful return | 015 | NL step 3 | 015 | Keep |
-| 016 | Q2 | GetLength(0) for 3 × 3 board | 014 | NL step 5 | 014 | Keep |
-| 016 | Q3 | Identify Triple argument and parameter | 011 | NL step 4 | 011 | Keep |
-| 016 | Q4 | Benefits and controls of nested loops | 014 | NL steps 2–5 | 014 | Keep |
-| 017 | Q1 | GetLength(0) and GetLength(1) | 016 | I Do repeats 014 NL step 5 | 016 | Keep |
-| 017 | Q2 | Function versus procedure | 011 | NL steps 2–3 | 011 | Keep |
-| 017 | Q3 | 2F hex to denary | 003 | NL step 1; I Do | 003 | Keep |
-| 017 | Q4 | Check win before full board | 016 | I Do; NL step 3 | Pending full-curriculum coverage review | Review: spacing |
-| 018 | Q1 | names[2] element | 017 | NL step 1 | 017 | Keep |
-| 018 | Q2 | GetLength(1) column dimension | 014 | NL step 5 | 014 | Keep |
-| 018 | Q3 | Name iteration construct | 010 | NL step 1 | 010 | Keep |
-| 018 | Q4 | Why name and score share array type | 017 | NL step 2 | Pending full-curriculum coverage review | Review: spacing |
-| 019 | Q1 | Array versus list size | 018 | NL step 2 | 018 | Keep |
-| 019 | Q2 | Array index meaning | 017 | NL step 1 | 017 | Keep |
-| 019 | Q3 | GetLength(0) and (1) | 017 | NL step 3 | Pending full-curriculum coverage review | Review: duplication |
-| 019 | Q4 | Why use record for student fields | 018 | NL step 1; I Do | Pending full-curriculum coverage review | Review: spacing |
-| 020 | Q1 | Start pointer meaning | 019 | NL step 1 | 019 | Keep |
-| 020 | Q2 | Array versus List size | 018 | NL step 2 | 018 | Keep |
-| 020 | Q3 | scores[2] element | 017 | NL step 1 | 017 | Keep |
-| 020 | Q4 | Trace linked list from start=3 | 019 | NL steps 1–2; I Do | Pending full-curriculum coverage review | Review: spacing |
+| 001 | Q1 | KS4-prior-learning | Published T/F | An integer is a suitable data type for storing the number of pupils in a class. | True — An integer stores whole-number values without a fractional part. | Initial source/content screen; retain provisionally |
+| 001 | Q2 | GCSE | Published MCQ | Which data type preserves leading zeros in a student ID such as 00241? | String | Initial source/content screen; retain provisionally |
+| 001 | Q3 | GCSE | Authored HTML / guided JS | Convert 00101101₂ into denary; show place values. | Authored answer | Initial source/content screen; retain provisionally |
+| 001 | Q4 | GCSE | Authored HTML / guided JS | Explain why the unsigned 8-bit maximum is not 256. | Authored answer | Initial source/content screen; retain provisionally |
+| 002 | Q1 | L001 | Published T/F | An unsigned eight-bit binary value can represent −1. | False — Unsigned eight-bit values range from 0 to 255. | Initial source/content screen; retain provisionally |
+| 002 | Q2 | GCSE | Published MCQ | Which number base does binary use? | Two | Initial source/content screen; retain provisionally |
+| 002 | Q3 | L001 | Bank replacement (conditional) | Convert 10100110₂ to denary. Show your place-value sum. | 128 + 32 + 4 + 2 = 166. | Initial source/content screen; retain provisionally |
+| 002 | Q4 | L001 | Bank replacement (conditional) | Write 200 as unsigned 8-bit binary. Explain why 300 cannot fit in eight bits. | 200 = 128 + 64 + 8 = 11001000. Eight unsigned bits represent 0–255. The value 300 requires at least nine bits. | Initial source/content screen; retain provisionally |
+| 003 | Q1 | L002 | Published T/F | In eight-bit two's complement, 11111111 represents −1. | True — The most significant bit is worth −128; the other seven bits total 127. | Initial source/content screen; retain provisionally |
+| 003 | Q2 | L001 | Published MCQ | How many bits are in one byte? | Eight | REVIEW — Byte size: verify explicit instruction in 001, not just use of an 8-bit number. |
+| 003 | Q3 | L002 | Bank replacement (conditional) | Represent −18 using 8-bit sign-and-magnitude and 8-bit two’s complement. | Sign-and-magnitude: 10010010. Two’s complement: 00010010 → invert to 11101101 → add 1 to give 11101110. | Initial source/content screen; retain provisionally |
+| 003 | Q4 | L002 | Bank replacement (conditional) | Add 01110000 and 00100000 as 8-bit two’s-complement integers. Give the stored result and explain any overflow. | 10010000. The denary sum is 112 + 32 = 144, outside the signed range −128 to 127. Signed overflow occurs; the stored result represents −112. | Initial source/content screen; retain provisionally |
+| 004 | Q1 | L003 | Published T/F | A logical right shift of an unsigned binary number discards its leftmost bit. | False — A logical right shift discards the least significant bit on the right and inserts a 0 at the most significant position. | Initial source/content screen; retain provisionally |
+| 004 | Q2 | L002 | Published MCQ | Which bit represents the sign in sign-and-magnitude binary? | Most significant bit | Initial source/content screen; retain provisionally |
+| 004 | Q3 | L002 | Bank replacement (conditional) | Represent −26 using 8-bit two’s complement. Show your method. | +26 = 00011010; invert to 11100101; add 1 to give 11100110. | Initial source/content screen; retain provisionally |
+| 004 | Q4 | L003 | Bank replacement (conditional) | Logically shift unsigned 10110000 left by one bit. Give the stored result and explain why it is not twice the original value. | 01100000 = 96. The leftmost 1 is discarded. The mathematical result, 176 × 2 = 352, exceeds the unsigned 8-bit maximum of 255. | Initial source/content screen; retain provisionally |
+| 005 | Q1 | L004 | Published T/F | A positive normalised two’s complement binary mantissa starts with the bits 01. | True — The sign bit is 0 and the first fractional bit is 1 (0.1 in binary). | Initial source/content screen; retain provisionally |
+| 005 | Q2 | L003 | Published MCQ | Which number base does hexadecimal use? | 16 | Initial source/content screen; retain provisionally |
+| 005 | Q3 | L002 | Bank replacement (conditional) | Convert 11110110 from 8-bit two’s complement to denary. Show the signed place values. | −128 + 64 + 32 + 16 + 4 + 2 = −10. | Initial source/content screen; retain provisionally |
+| 005 | Q4 | L003 | Bank replacement (conditional) | Calculate 10110110 AND 00001111. Give the result in binary and hexadecimal. | 00000110₂ = 06₁₆. The mask clears the upper nibble and preserves the lower nibble, 0110. | REVIEW — Bank answer reintroduces nibble; OCR evidence exists in 003, but check whether label is needed in this answer. |
+| 006 | Q1 | L005 | Published T/F | A binary floating-point value is calculated by adding the exponent to the mantissa. | False — Multiply the mantissa by 2 raised to the power of the exponent. | Initial source/content screen; retain provisionally |
+| 006 | Q2 | L004 | Published MCQ | Which part of a floating-point number determines its scale? | Exponent | Initial source/content screen; retain provisionally |
+| 006 | Q3 | L002 | Bank replacement (conditional) | Convert 11110110 from 8-bit two’s complement to denary. Show the signed place values. | −128 + 64 + 32 + 16 + 4 + 2 = −10. | Initial source/content screen; retain provisionally |
+| 006 | Q4 | L003 | Authored HTML / guided JS | Convert AD hex to binary, shift logically right once, give denary. | Authored answer | Initial source/content screen; retain provisionally |
+| 007 | Q1 | L006 | Published T/F | Before adding two binary floating-point numbers, their mantissas must be expressed using the same exponent. | True — Aligning the exponents gives corresponding mantissa bits the same place values. | Initial source/content screen; retain provisionally |
+| 007 | Q2 | L005 | Published MCQ | How does a positive binary exponent n scale a non-zero mantissa? | Multiply by 2ⁿ | Initial source/content screen; retain provisionally |
+| 007 | Q3 | L003 | Authored HTML / guided JS | Convert 6D hex to binary. | Authored answer | Initial source/content screen; retain provisionally |
+| 007 | Q4 | L002 | Authored HTML / guided JS | Use two’s complement to calculate 18 − 29. | Authored answer | Initial source/content screen; retain provisionally |
+| 008 | Q1 | L007 | Published T/F | Binary floating-point mantissas with different exponents can be subtracted without aligning their exponents. | False — Express both mantissas using the same exponent before subtracting them. | REVIEW — Retain; review wording for a quick true/false response. |
+| 008 | Q2 | L003 | Published MCQ | How many binary bits are needed to represent one hexadecimal digit? | Four | Initial source/content screen; retain provisionally |
+| 008 | Q3 | L003 | Bank replacement (conditional) | Calculate 10100101 AND 00001111. Which bits does the mask preserve? | 00000101. The four least significant bits are preserved; the four most significant bits are cleared. | Initial source/content screen; retain provisionally |
+| 008 | Q4 | L007 | Bank replacement (conditional) | Subtract 010000 0010 from 011000 0010. Use a 6-bit two’s-complement fractional mantissa and 4-bit two’s-complement exponent. Give the normalised result. | The exponents are both 2. Subtract the mantissas: 011000 − 010000 = 001000. Shift the mantissa left once and decrease the exponent to 1. Result: 010000 0001 (3 − 2 = 1). | Initial source/content screen; retain provisionally |
+| 009 | Q1 | L008 | Published T/F | Unicode can represent characters from more writing systems than standard 7-bit ASCII. | True — Standard ASCII defines 128 characters. Unicode defines a much larger character repertoire. | REVIEW — Review repertoire wording in bank explanation. |
+| 009 | Q2 | L003 | Published MCQ | A one-bit left shift of an unsigned integer without overflow multiplies it by what? | 2 | Initial source/content screen; retain provisionally |
+| 009 | Q3 | L003 | Authored HTML / guided JS | Convert 6D hex to binary. | Authored answer | Initial source/content screen; retain provisionally |
+| 009 | Q4 | L002 | Authored HTML / guided JS | Convert 11110110 two’s complement to denary. | Authored answer | Initial source/content screen; retain provisionally |
+| 010 | Q1 | L009 | Published T/F | In a C# if–else statement, both the if block and the else block execute for the same condition test. | False — Selection executes the if block when the condition is true and the else block when it is false. | Initial source/content screen; retain provisionally |
+| 010 | Q2 | L008 | Published MCQ | Which character set supports the widest range of writing systems? | Unicode | Initial source/content screen; retain provisionally |
+| 010 | Q3 | L005 | Authored HTML / guided JS | Convert 01011000 0011 floating point to denary. | Authored answer | Initial source/content screen; retain provisionally |
+| 010 | Q4 | L009 | Bank replacement (conditional) | Given mark = 85: if mark >= 80, print Distinction; else if mark >= 50, print Pass; otherwise print Fail. Give the output and explain why. | Distinction. The first condition is true, so its branch executes and the remaining branches are skipped. | Initial source/content screen; retain provisionally |
+| 011 | Q1 | L010 | Published T/F | A C# while loop repeats while its condition evaluates to true. | True — The condition is tested before each iteration. When it evaluates to false, the loop terminates. | Initial source/content screen; retain provisionally |
+| 011 | Q2 | L009 | Published MCQ | Which C# operator means logical AND? | && | Initial source/content screen; retain provisionally |
+| 011 | Q3 | L001 | Authored HTML / guided JS | Largest unsigned 8-bit value. | Authored answer | Initial source/content screen; retain provisionally |
+| 011 | Q4 | L009 + L010 | Bank replacement (conditional) | A program reads a mark, loops through five scores and uses if to count passes. Name the three programming constructs. | Sequence (instructions in order), iteration (repetition) and selection (if chooses whether to increase the count). | Initial source/content screen; retain provisionally |
+| 012 | Q1 | L011 | Published T/F | A C# method declared void returns a value to the caller. | False — A void method has no return value. | Initial source/content screen; retain provisionally |
+| 012 | Q2 | L010 | Published MCQ | Which C# loop always runs at least once? | do...while | Initial source/content screen; retain provisionally |
+| 012 | Q3 | L009 | Authored HTML / guided JS | What does == do in a C# condition? | Authored answer | Initial source/content screen; retain provisionally |
+| 012 | Q4 | L011 | Bank replacement (conditional) | In Triple(7), identify the argument. In Triple(int number), identify the parameter. | Argument: 7, the value supplied. Parameter: number, the named input in the method declaration. | Initial source/content screen; retain provisionally |
+| 013 | Q1 | L012 | Published T/F | A local variable in C# can be accessed only within its scope. | True — Scope defines the part of a program in which a variable can be accessed. | Initial source/content screen; retain provisionally |
+| 013 | Q2 | L010 | Published MCQ | Which C# loop best suits a counter-controlled number of iterations? | for | Initial source/content screen; retain provisionally |
+| 013 | Q3 | L011 | Bank replacement (conditional) | For the C# 2D array board[row, column], what does board.GetLength(0) return? | The number of rows. | REVIEW — Sequencing failure in bank replacement: GetLength(0) not taught in 011; explicitly introduced in 014. Authored fallback currently tests equality from 009. |
+| 013 | Q4 | L009 + L010 | Bank replacement (conditional) | Which programming construct avoids duplicating instructions that print the same three lines repeatedly? Explain. | Iteration: a loop repeats the instructions without needing duplicate statements. | Initial source/content screen; retain provisionally |
+| 014 | Q1 | L013 | Published T/F | Changing the order of statements in a sequence can never affect the program’s result. | False — Sequence executes statements in order. Changing that order can change variable values and the result. | Initial source/content screen; retain provisionally |
+| 014 | Q2 | L010 | Published MCQ | Which part of a C# for loop determines whether it continues? | Condition | Initial source/content screen; retain provisionally |
+| 014 | Q3 | L011 | Bank replacement (conditional) | For the C# 2D array board[row, column], what does board.GetLength(0) return? | The number of rows. | REVIEW — Sequencing failure in bank replacement: GetLength(0) not taught in 011 or 013; introduced in 014. Authored fallback currently tests a parameter from 011. |
+| 014 | Q4 | L013 | Authored HTML / guided JS | Board middle row after centre changes to X. | Authored answer | Initial source/content screen; retain provisionally |
+| 015 | Q1 | L014 | Published T/F | Iteration can be used to redraw a noughts-and-crosses board after each turn. | True — A loop can repeat the instructions that display the board instead of duplicating those instructions. | Initial source/content screen; retain provisionally |
+| 015 | Q2 | L013 | Published MCQ | In the 2D array board[row, column], which index selects the row? | First | Initial source/content screen; retain provisionally |
+| 015 | Q3 | L014 | Bank replacement (conditional) | What do nested loops allow us to do with a 2D array? | Traverse every row and column. | REVIEW — Bank source 014 is immediate previous lesson, overlaps Q1; coverage review rather than automatic rejection. |
+| 015 | Q4 | L013 + L014 | Authored HTML / guided JS | Centre square zero-based row and column. | Authored answer | Initial source/content screen; retain provisionally |
+| 016 | Q1 | L015 | Published T/F | In the C# noughts-and-crosses MakeMove() method from Lesson 15, a successful move returns false. | False — MakeMove() returns true for a successful move and false for an invalid move. | Initial source/content screen; retain provisionally |
+| 016 | Q2 | L014 | Published MCQ | For board[row, column], what does board.GetLength(0) return? | Row count | Initial source/content screen; retain provisionally |
+| 016 | Q3 | L011 | Authored HTML / guided JS | Identify argument 7 and parameter number in Triple. | Authored answer | Initial source/content screen; retain provisionally |
+| 016 | Q4 | L014 | Bank replacement (conditional) | On a 3 × 3 board numbered 1–9 row by row, give the zero-based row and column of square 8. Why reject an occupied square? | Row 2, column 1. Rejecting an occupied square prevents overwriting a previous move. | REVIEW — Bank replacement combines board mapping (013/014) with rejecting occupied squares (015). Source 014 alone insufficient. |
+| 017 | Q1 | L016 | Published T/F | A valid move in noughts and crosses requires the stored board state to be updated. | True — The updated state is used when checking for a win or draw and processing subsequent moves. | Initial source/content screen; retain provisionally |
+| 017 | Q2 | L011 | Published MCQ | Which kind of subroutine returns a value? | Function | Initial source/content screen; retain provisionally |
+| 017 | Q3 | L003 | Authored HTML / guided JS | Convert 2F hex to denary. | Authored answer | Initial source/content screen; retain provisionally |
+| 017 | Q4 | L013 | Bank replacement (conditional) | Why must elements of a C# string[,] array be compatible with string? | An array has a declared element type. Every element must be compatible with that type. | REVIEW — Bank replacement reinstates declared array element-type rule; explicit general rule is taught in 017, not established in 013. Authored fallback instead checks win before draw from 016. |
+| 018 | Q1 | L017 | Published T/F | The first item in a zero-indexed C# array is accessed with index 1. | False — The first array element has index 0. | Initial source/content screen; retain provisionally |
+| 018 | Q2 | L014 | Published MCQ | For board[row, column], what does board.GetLength(1) return? | Column count | Initial source/content screen; retain provisionally |
+| 018 | Q3 | L017 | Bank replacement (conditional) | Which data structure has a fixed length once created? | An array. | Initial source/content screen; retain provisionally |
+| 018 | Q4 | L017 | Bank replacement (conditional) | A zero-indexed array stores [5, 7, 9]. Which index contains 9, and why? | Index 2. The three positions are numbered 0, 1 and 2. | Initial source/content screen; retain provisionally |
+| 019 | Q1 | L018 | Published T/F | A record can group related fields that have different data types. | True — For example, an item may have a string name and an integer count. | Initial source/content screen; retain provisionally |
+| 019 | Q2 | L017 | Published MCQ | What identifies an array element’s position? | Index | Initial source/content screen; retain provisionally |
+| 019 | Q3 | L018 | Bank replacement (conditional) | What does a null next reference indicate in a linked list? | There is no successor node. | REVIEW — Sequencing failure: null next reference is not taught in 018; linked lists introduced in 019. Authored fallback is GetLength from 017. |
+| 019 | Q4 | L018 | Bank replacement (conditional) | A program frequently inserts items at the start of a collection. Choose a C# fixed-size array or List<T> and justify your choice. | List<T>. Its size can change and items can be inserted without manually creating a new fixed-size array. | Initial source/content screen; retain provisionally |
+| 020 | Q1 | L019 | Published T/F | In an array-based linked list, successive nodes must occupy consecutive array indexes. | False — Each node stores a pointer to the next node’s index. The nodes need not occupy consecutive indexes. | Initial source/content screen; retain provisionally |
+| 020 | Q2 | L018 | Published MCQ | Which C# structure supports dynamically adding and removing elements? | List | Initial source/content screen; retain provisionally |
+| 020 | Q3 | L019 | Bank replacement (conditional) | What does the head pointer identify in a linked list? | The first node in the logical sequence, using its reference or index. | REVIEW — Bank replacement repeats Q1 source 019; head pointer wording differs from taught start pointer. Review for coverage and vocabulary. |
+| 020 | Q4 | L019 | Bank replacement (conditional) | Given data = [10, 20, 30, 40], next = [2, -1, 1, 0], start = 3, follow the next pointers until −1. List the data values visited. | Indices: 3 → 0 → 2 → 1 → −1. Data: 40 → 10 → 30 → 20. The −1 marks the end. | REVIEW — Same source 019 as Q1/Q3; review coverage, not automatically invalid. |
+| 021 | Q1 | L020 | Published T/F | A queue removes the most recently added element first. | False — A queue uses first in, first out (FIFO). A stack uses last in, first out (LIFO). | Initial source/content screen; retain provisionally |
+| 021 | Q2 | L018 | Published MCQ | Which structure groups values in named fields? | Record | Initial source/content screen; retain provisionally |
+| 021 | Q3 | L019 | Bank replacement (conditional) | What does the next pointer store in an array-based linked list? | The array index of the successor node, or a sentinel if there is no successor. | REVIEW — Successor/sentinel wording in bank; 019 uses next pointer and -1/null. Review plain English and exact vocabulary. |
+| 021 | Q4 | L019 | Authored HTML / guided JS | If A is connected to B in an undirected graph, is B connected to A? | Authored answer | REVIEW — Source label 019 does not match authored undirected graph question; graph teaching is 021 itself. No replacement in bank. |
+| 022 | Q1 | L021 | Published T/F | An edge in a directed graph has a specified direction. | True — A→B does not automatically imply an edge B→A. | Initial source/content screen; retain provisionally |
+| 022 | Q2 | L019 | Published MCQ | Which field identifies the successor node in a singly linked list? | Next | REVIEW — Next pointer taught in 019; review successor wording. |
+| 022 | Q3 | L020 | Authored HTML / guided JS | Explain LIFO and FIFO and name structures. | Authored answer | Initial source/content screen; retain provisionally |
+| 022 | Q4 | L021 | Bank replacement (conditional) | An undirected graph has vertices A, B, C, D and edges A–B, A–C, C–D. Write its adjacency list. | A: B, C; B: A; C: A, D; D: C. Each undirected edge appears at both ends. | REVIEW — 021 teaches adjacency matrix, not adjacency list in inspected teaching; verify list method before retaining. Bank replacement may be blocked by media guard. |
+| 023 | Q1 | L022 | Published T/F | In a binary search tree ordered by ascending key, a node’s smaller keys are stored in its right subtree. | False — Smaller keys are stored in the left subtree and larger keys in the right subtree. | Initial source/content screen; retain provisionally |
+| 023 | Q2 | L019 | Published MCQ | In Lesson 019’s array-based linked list, which sentinel marks the end? | -1 | REVIEW — -1 as null/end taught 019; review sentinel label. |
+| 023 | Q3 | L021 + L022 | Bank replacement (conditional) | What is a hash collision? | Different keys map to the same hash-table location. | REVIEW — Bank replacement asks hash collision; no evidence in declared 021/022 teaching. Introduced in 023 itself. |
+| 023 | Q4 | L022 | Authored HTML / guided JS | Key 17 MOD 5 hash location. | Authored answer | REVIEW — Bank label 022 does not match authored key MOD 5 hashing question; hash tables introduced in current 023. |
+| 024 | Q1 | L023 | Published T/F | A hash function can map two different keys to the same index in a hash table. | True — This is a hash collision and requires a collision-resolution method. | Initial source/content screen; retain provisionally |
+| 024 | Q2 | L020 | Published MCQ | Which data structure uses first in, first out (FIFO) removal? | Queue | Initial source/content screen; retain provisionally |
+| 024 | Q3 | L022 | Bank replacement (conditional) | What do the left and right fields store in an array-based binary search tree? | The indexes of the left and right child nodes, or a sentinel for a missing child. | REVIEW — Bank answer uses sentinel; taught missing-child pointer -1 in 022. Review wording. |
+| 024 | Q4 | L020 | Bank replacement (conditional) | Push 4 then 8 onto a stack, then pop once. What value is removed, and what remains? | 8 is removed; 4 remains. A stack is LIFO. | Initial source/content screen; retain provisionally |
+| 025 | Q1 | L024 | Published T/F | The only factor when choosing a data structure is its memory usage. | False — The required operations, access patterns, time complexity and memory usage all affect the choice. | REVIEW — 024 teaches structural operations and exam answers; explicit time complexity/access-pattern comparison not established in inspected lesson. Review evidence and wording. |
+| 025 | Q2 | L019 | Published MCQ | What identifies the next node in a linked list? | Pointer | Initial source/content screen; retain provisionally |
+| 025 | Q3 | L017 | Authored HTML / guided JS | numbers[3] in {3,7,12,18,24}. | Authored answer | Initial source/content screen; retain provisionally |
+| 025 | Q4 | L017 | Authored HTML / guided JS | Why binary search can miss an existing target in unsorted data. | Authored answer | REVIEW — Bank label 017 does not match authored binary-search sorted-order explanation. Binary search explicitly taught in 025 itself; earlier source not established. |
+| 026 | Q1 | L025 | Published T/F | Binary search requires the data to be sorted by the search key. | True — Comparing the target with the middle element allows half of the remaining search range to be discarded. | Initial source/content screen; retain provisionally |
+| 026 | Q2 | L018 | Published MCQ | Which structure stores values in named fields? | Record | Initial source/content screen; retain provisionally |
+| 026 | Q3 | L017 | Bank replacement (conditional) | Given int[] numbers = {5, 9, 14, 18, 23}, what is numbers[3]? | 18. C# arrays use zero-based indexes. | Initial source/content screen; retain provisionally |
+| 026 | Q4 | L025 | Bank replacement (conditional) | Binary search for 23 in [2, 7, 11, 16, 23, 31, 44]. Give the zero-based indices checked, in order. | 3 → 5 → 4 (values 16 → 31 → 23). Each comparison narrows the sorted search interval. | REVIEW — Same source as Q1 (025); application is meaningful, review coverage. |
+| 027 | Q1 | L026 | Published T/F | A two-input AND gate outputs 1 when at least one input is 1. | False — An AND gate outputs 1 only when both inputs are 1. | Initial source/content screen; retain provisionally |
+| 027 | Q2 | L025 | Published MCQ | What is the data requirement for binary search? | Sorted by key | Initial source/content screen; retain provisionally |
+| 027 | Q3 | GCSE | Authored HTML / guided JS | One ascending bubble sort pass on [7,3,5,2]. | Authored answer | REVIEW — Bank explicitly labels GCSE bubble sort; earlier H446 teaching not established. Keep as prior-stage candidate pending KS4 prerequisite confirmation. |
+| 027 | Q4 | L026 | Authored HTML / guided JS | Write expression for door AND armed OR panic. | Authored answer | Initial source/content screen; retain provisionally |
+| 028 | Q1 | L027 | Published T/F | De Morgan's law gives NOT (A AND B) = (NOT A) OR (NOT B). | True — Negating an AND changes it to OR with each input negated. | Initial source/content screen; retain provisionally |
+| 028 | Q2 | L026 | Published MCQ | Which gate outputs 1 only when both inputs are 1? | AND | Initial source/content screen; retain provisionally |
+| 028 | Q3 | GCSE | Authored HTML / guided JS | One ascending bubble sort pass on [9,4,6,2,8]. | Authored answer | REVIEW — Bank explicitly labels GCSE bubble sort; repeated immediately from 027. Check KS4 prerequisite and duplication. |
+| 028 | Q4 | L004 | Authored HTML / guided JS | Normalise positive mantissa 0.001101 × 2⁴. | Authored answer | Initial source/content screen; retain provisionally |
+| 029 | Q1 | L028 | Published T/F | Horizontally or vertically adjacent cells in a Karnaugh map differ in the value of exactly one input variable. | True — When adjacent 1s form a valid group, the variable that changes can be eliminated from the Boolean expression. | Initial source/content screen; retain provisionally |
+| 029 | Q2 | L027 | Published MCQ | What does double negation ¬¬A simplify to? | A | Initial source/content screen; retain provisionally |
+| 029 | Q3 | L013 | Bank replacement (conditional) | A two-dimensional array has 2 rows and 3 columns. How many elements can it store? | 6 elements, because 2 × 3 = 6. | REVIEW — Bank replacement tests 2D capacity from 013, but authored question tests 3D capacity/GetLength(2) from 017. Media/renderer check needed before choosing effective source. |
+| 029 | Q4 | L006 | Bank replacement (conditional) | Add 01000000 0011 and 01000000 0010 using an 8-bit two’s-complement fractional mantissa and 4-bit two’s-complement exponent. Show alignment and the normalised result. | Align both exponents to 3: shift the second mantissa right, 01000000 → 00100000. Add: 01000000 + 00100000 = 01100000. Result: 01100000 0011, already normalised (0.75 × 2³ = 6). | Initial source/content screen; retain provisionally |
+| 030 | Q1 | L029 | Published T/F | Grouping four adjacent 1s in a valid Karnaugh map group retains every input variable in the resulting term. | False — Input variables that change within the group are eliminated; only those with constant values are retained. | REVIEW — Keep topic; check whether question is accessible as immediate recall. |
+| 030 | Q2 | L002 | Published MCQ | Which bit represents the sign in sign-and-magnitude binary? | Most significant bit | Initial source/content screen; retain provisionally |
+| 030 | Q3 | L022 | Authored HTML / guided JS | Insert 40,20,60,10,30,50 into BST. | Authored answer | Initial source/content screen; retain provisionally |
+| 030 | Q4 | L007 | Authored HTML / guided JS | Floating-point subtraction with exponent alignment. | Authored answer | Initial source/content screen; retain provisionally |
+| 031 | Q1 | L030 | Published T/F | A full adder has two data inputs and a carry-in input. | True — It produces two outputs: a sum bit and a carry-out bit. | Initial source/content screen; retain provisionally |
+| 031 | Q2 | L027 | Published MCQ | Using De Morgan’s law, which operator replaces OR in ¬(A∨B)? | AND | Initial source/content screen; retain provisionally |
+| 031 | Q3 | L022 | Bank replacement (conditional) | Insert 40, 20, 60, 30 into an empty binary search tree. Identify 30’s parent and child position. | 30 is the right child of 20: 30 is less than 40 but greater than 20. | Initial source/content screen; retain provisionally |
+| 031 | Q4 | L007 | Authored HTML / guided JS | Subtract floating-point mantissas with equal exponent; give denary result. | Authored answer | Initial source/content screen; retain provisionally |
+| 032 | Q1 | L031 | Published T/F | The output Q of a rising-edge-triggered D-type flip-flop changes whenever input D changes. | False — Q takes the value of D at the rising clock edge and retains that value between rising edges. | Initial source/content screen; retain provisionally |
+| 032 | Q2 | L028 | Published MCQ | Which cell values are grouped in a sum-of-products Karnaugh map? | 1s | Initial source/content screen; retain provisionally |
+| 032 | Q3 | L020 | Bank replacement (conditional) | Push A, B, C onto an empty stack. Pop once, then push D. List items from top to bottom. | D, B, A. C was removed by pop; D is now on top. | Initial source/content screen; retain provisionally |
+| 032 | Q4 | L002 | Authored HTML / guided JS | Encode −13 two’s complement; contrast sign and magnitude. | Authored answer | Initial source/content screen; retain provisionally |
+| 033 | Q1 | L032 | Published T/F | A presence check can reject an empty username before authentication. | True — A presence check is input validation that checks whether a required value has been entered. | REVIEW — Presence check/empty username not established in inspected 032 teaching; explicit blank rejection taught in 034. Verify 032 before retaining. |
+| 033 | Q2 | L031 | Published MCQ | Which input is sampled by a D-type flip-flop at a clock edge? | D | Initial source/content screen; retain provisionally |
+| 033 | Q3 | L020 | Bank replacement (conditional) | Enqueue A, B, C. Dequeue once, then enqueue D. List the queue from front to rear. | B, C, D. A leaves first because a queue uses first in, first out (FIFO). | Initial source/content screen; retain provisionally |
+| 033 | Q4 | L023 | Bank replacement (conditional) | An empty five-bucket hash table uses h(k) = k MOD 5 and linear probing. Insert 7, 12 and 17 in order. Give their final indices. | All three hash to index 2. Store 7 at 2; 12 probes to 3; 17 probes past 2 and 3 to 4. | REVIEW — Bank and fallback ask linear probing; 023 teaches fixed collision slots and chaining, not linear probing in inspected content. Linear probing explicitly taught in 033 itself. |
+| 034 | Q1 | L033 | Published T/F | During linear probing, reaching the last index of a hash table prevents probing any further indexes. | False — Linear probing can wrap from the last index to index 0 to continue searching for a suitable location. | Initial source/content screen; retain provisionally |
+| 034 | Q2 | L009 | Published MCQ | Which Boolean operation does C# && perform? | AND | Initial source/content screen; retain provisionally |
+| 034 | Q3 | L022 | Bank replacement (conditional) | A BST key lies between the root and its right child. Where is it inserted if that child has no left child? | It becomes the left child of the root’s right child. | Initial source/content screen; retain provisionally |
+| 034 | Q4 | L020 | Bank replacement (conditional) | A print server processes jobs in submission order. Choose a data structure and explain why a stack is unsuitable. | Queue: FIFO processes the earliest job first. A stack uses LIFO and would process the most recently added job first. | Initial source/content screen; retain provisionally |
+| 035 | Q1 | L034 | Published T/F | A login program should be tested using both valid and invalid input data. | True — Invalid test data checks that the program rejects unsuitable input and handles it correctly. | Initial source/content screen; retain provisionally |
+| 035 | Q2 | L030 | Published MCQ | Which full-adder output carries into the next bit position? | Carry-out | Initial source/content screen; retain provisionally |
+| 035 | Q3 | L010 | Bank replacement (conditional) | A loop adds 2, 4 and 6 to total, initially 0. What is total after three iterations? | 12. The successive totals are 2, 6 and 12. | Initial source/content screen; retain provisionally |
+| 035 | Q4 | L030 | Bank replacement (conditional) | For a half adder, Sum = A XOR B and Carry = A AND B. Calculate both outputs for (0,1), (1,0), (1,1). Explain the final carry. | (0,1): Sum 1, Carry 0; (1,0): Sum 1, Carry 0; (1,1): Sum 0, Carry 1. Since 1 + 1 = 10₂, the sum bit is 0 and the carry bit is 1. | REVIEW — Same source as Q2, 030 adders; review coverage. |
+| 036 | Q1 | L035 | Published T/F | Showing the intermediate steps of a calculation can help identify an incorrect final answer. | True — The intermediate values can be checked to locate where the calculation went wrong. | REVIEW — Guided bank Q1 035 exam practice supports checking intermediate work; actual delivery not verified. |
+| 036 | Q2 | L017 | Published MCQ | What identifies an array element’s position? | Index | Initial source/content screen; retain provisionally |
+| 036 | Q3 | L020 | Authored HTML / guided JS | What does LIFO mean for a stack? | Authored answer | Initial source/content screen; retain provisionally |
+| 036 | Q4 | L025 | Authored HTML / guided JS | Why is binary search inappropriate for unsorted list? | Authored answer | Initial source/content screen; retain provisionally |
+| 037 | Q1 | L036 | Published T/F | A revision mind map containing only topic headings provides enough detail to explain each topic. | False — A useful mind map also includes definitions, examples or methods and labelled relationships between concepts. | REVIEW — Guided 036 modelling/notes routine supports definition, example, misconception and connection; actual delivery not verified. |
+| 037 | Q2 | L030 | Published MCQ | Which full-adder output carries into the next bit position? | Carry-out | Initial source/content screen; retain provisionally |
+| 037 | Q3 | L011 | Authored HTML / guided JS | Parameter versus argument. | Authored answer | Initial source/content screen; retain provisionally |
+| 037 | Q4 | L029 | Authored HTML / guided JS | Why group adjacent 1s in a Karnaugh map? | Authored answer | Initial source/content screen; retain provisionally |
+| 038 | Q1 | L037 | Published T/F | Binary search requires the data to be sorted by the search key. | True — The ordering allows the algorithm to discard half of the remaining search range after a comparison. | REVIEW — 037 guided teaching JS explicitly prompts sorted-data requirement for binary search; keep as previous taught revision source, subject to delivery. |
+| 038 | Q2 | L011 | Published MCQ | In the C# declaration Add(int amount), what is amount? | Parameter | Initial source/content screen; retain provisionally |
+| 038 | Q3 | L020 | Authored HTML / guided JS | Pop once from stack A,B,C. | Authored answer | Initial source/content screen; retain provisionally |
+| 038 | Q4 | L012 | Bank replacement (conditional) | A caller’s int total = 5 is passed by value to a method. The method sets its parameter to 9. Give the caller’s total and explain why. | 5. The method changes its local copy, not the caller’s integer. | Initial source/content screen; retain provisionally |
+| 039 | Q1 | L038 | Published T/F | An object is a blueprint from which classes are instantiated. | False — A class defines attributes and methods. An object is an instance of a class. | Initial source/content screen; retain provisionally |
+| 039 | Q2 | L018 | Published MCQ | Which data structure groups named fields of different data types? | Record | Initial source/content screen; retain provisionally |
+| 039 | Q3 | L025 | Bank replacement (conditional) | In ascending binary search, the target is smaller than the middle value. Which half remains? | The left half. The middle element and all elements to its right can be discarded. | Initial source/content screen; retain provisionally |
+| 039 | Q4 | L038 | Bank replacement (conditional) | Two separate Student objects have Name values Ada and Ben. The second changes to Eve. What is the first Name, and why? | Ada. Each object has its own attribute values; changing one instance does not change the other. | REVIEW — Same source as Q1 (038); application is valid, review coverage. |
+| 040 | Q1 | L039 | Published T/F | A method can change the value of an object’s attribute. | True — For example, an attack method can reduce the health attribute of a target object. | Initial source/content screen; retain provisionally |
+| 040 | Q2 | L030 | Published MCQ | Which output does a half adder produce besides the sum bit? | Carry-out | Initial source/content screen; retain provisionally |
+| 040 | Q3 | L020 | Authored HTML / guided JS | Push A,B, pop, push C; top? | Authored answer | Initial source/content screen; retain provisionally |
+| 040 | Q4 | L039 | Bank replacement (conditional) | Charizard has 1000 HP and Squirtle has 1800 HP. Charizard attacks Squirtle for 160 damage. Why does Charizard’s HP remain unchanged? | Each Pokémon object stores its own attributes. Only Squirtle’s HP changes, so Charizard remains at 1000 HP. | REVIEW — Same recent content as Q1 (039); review coverage and duplication. |
+| 041 | Q1 | L040 | Published T/F | A constructor can initialise the attributes of a newly instantiated object. | True — A constructor executes during instantiation and can assign the object’s initial attribute values. | Pending source/content audit |
+| 041 | Q2 | L025 | Published MCQ | In ascending binary search, the target exceeds the middle value. Which half remains? | Right half | Pending source/content audit |
+| 041 | Q3 | L030 | Bank replacement (conditional) | A full adder has A = 1, B = 1 and CarryIn = 0. Calculate Sum and CarryOut. | Sum = 0; CarryOut = 1, because 1 + 1 + 0 = 10 in binary. | Pending source/content audit |
+| 041 | Q4 | L038 | Bank replacement (conditional) | Two separate Book objects have titles Dune and 1984. The first title changes to Foundation. What is the second title, and why? | 1984. Each separately instantiated Book object has its own attribute values. | Pending source/content audit |
+| 042 | Q1 | L041 | Published T/F | A private field in a C# class can be modified directly by any code outside that class. | False — Encapsulation restricts direct access to private fields. Public methods can provide controlled access. | Pending source/content audit |
+| 042 | Q2 | L020 | Published MCQ | Push A, B, C onto an empty stack. Pop twice. What is on top? | A | Pending source/content audit |
+| 042 | Q3 | L031 | Bank replacement (conditional) | A rising-edge D-type flip-flop stores Q = 0. D becomes 1 without a rising edge. What is Q? | Q remains 0 until the next triggering rising edge. | Pending source/content audit |
+| 042 | Q4 | L041 | Bank replacement (conditional) | An Account has balance 5. Deposit(amount) accepts positive amounts only. Trace Deposit(7), Deposit(-4), Deposit(3). Give the final balance. | 5 → 12 → 12 (negative deposit rejected) → 15. Final balance: 15. | Pending source/content audit |
+| 043 | Q1 | L042 | Published T/F | A subclass can inherit accessible attributes and methods from its superclass. | True — Inheritance allows a subclass to reuse and extend the features defined by its superclass. | Pending source/content audit |
+| 043 | Q2 | L018 | Published MCQ | What identifies a particular field in a record? | Field name | Pending source/content audit |
+| 043 | Q3 | L025 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 043 | Q4 | L042 | Bank replacement (conditional) | Dog inherits Animal’s public Eat() method and defines public Bark(). Which methods can a Dog object call, and which is inherited? | Eat() and Bark(). Eat() is inherited from Animal; Bark() is defined in Dog. | Pending source/content audit |
+| 044 | Q1 | L043 | Published T/F | When a C# virtual method is overridden, a call on a subclass object always executes the superclass implementation. | False — Dynamic dispatch selects the overridden method according to the object’s runtime type. | Pending source/content audit |
+| 044 | Q2 | L027 | Published MCQ | Using De Morgan’s law, which operator replaces OR in ¬(A∨B)? | AND | Pending source/content audit |
+| 044 | Q3 | L031 | Bank replacement (conditional) | A rising-edge D-type flip-flop stores Q = 0. D becomes 1 between rising edges. What is Q? | Q remains 0 until the next triggering rising edge. | Pending source/content audit |
+| 044 | Q4 | L043 | Bank replacement (conditional) | An Animal array holds a Dog then a Cat. Both override Sound(), returning Woof and Meow respectively. A loop prints each Sound() result. Give the output in order. | Woof, then Meow. The overridden method is selected using the actual type of each object. | Pending source/content audit |
+| 045 | Q1 | L044 | Published T/F | In a class diagram, the relationship between a Student class and a Book class, representing a student borrowing a book, is inheritance. | False — This is an association between two classes. Inheritance represents an is-a relationship between a subclass and its superclass. | Pending source/content audit |
+| 045 | Q2 | L040 | Published MCQ | In the C# constructor declaration Book(string title), what is title? | Parameter | Pending source/content audit |
+| 045 | Q3 | L020 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 045 | Q4 | L011 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 046 | Q1 | L045 | Published T/F | The base case of a recursive function must make another recursive call. | False — A base case terminates the recursion by returning without another recursive call. | Pending source/content audit |
+| 046 | Q2 | L009 | Published MCQ | Which symbol means logical AND in C#? | && | Pending source/content audit |
+| 046 | Q3 | L010 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 046 | Q4 | L045 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 047 | Q1 | L046 | Published T/F | Repeating a loop body creates a new call stack frame on every iteration, even when no function is called. | False — Iteration repeats instructions within the current call. Recursive function calls create additional active stack frames. | Pending source/content audit |
+| 047 | Q2 | L008 | Published MCQ | Which character set supports the widest range of writing systems? | Unicode | Pending source/content audit |
+| 047 | Q3 | L017 + L038 | Bank replacement (conditional) | What is the difference between an object reference and the object itself? | A reference identifies an object; the object contains its own state. An array is also an object in C#. | Pending source/content audit |
+| 047 | Q4 | L013 | Bank replacement (conditional) | A zero-indexed 4 × 3 array a starts with zeros. For r = 0 to 3 inclusive, set a[r,2] = r + 1. Give the last column from top to bottom. | 1, 2, 3, 4. Column index 2 is the last column; each row receives r + 1. | Pending source/content audit |
+| 048 | Q1 | L047 | Published T/F | A two-dimensional C# array needs only one index to select a specific cell. | False — Two indices identify the row and column. | Pending source/content audit |
+| 048 | Q2 | L043 | Published MCQ | Which C# keyword redefines an inherited virtual method in a subclass? | override | Pending source/content audit |
+| 048 | Q3 | L046 | Bank replacement (conditional) | What is aliasing in object references? | Two or more references refer to the same object. | Pending source/content audit |
+| 048 | Q4 | L031 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 049 | Q1 | L048 | Published T/F | In C#, List<T>.RemoveAt removes the first element that matches a specified value. | False — RemoveAt removes an element at a specified index. Remove removes the first occurrence of a specified value. | Pending source/content audit |
+| 049 | Q2 | L041 | Published MCQ | Which C# access modifier restricts direct access to the declaring class? | private | Pending source/content audit |
+| 049 | Q3 | L039 | Bank replacement (conditional) | What is an instance method? | A method called on a particular object instance; it can access that object’s instance members. | Pending source/content audit |
+| 049 | Q4 | L020 | Bank replacement (conditional) | An empty stack performs push(A), push(B), push(C), x=pop(), push(D), push(x), pop(). Give the final stack from bottom to top. | A, B, D. The first pop stores C in x. After pushing D and then C, the final pop removes C. | Pending source/content audit |
+| 050 | Q1 | L049 | Published T/F | In C#, Stack<T>.Pop removes the element at the top of a non-empty stack. | True — A stack uses last in, first out (LIFO). Pop also returns the removed element. | Pending source/content audit |
+| 050 | Q2 | L038 | Published MCQ | What is an instance of a class called? | Object | Pending source/content audit |
+| 050 | Q3 | L020 | Bank replacement (conditional) | What does Enqueue do in a queue? | Adds an element to the rear of the queue. | Pending source/content audit |
+| 050 | Q4 | L020 | Bank replacement (conditional) | An empty queue performs enqueue(A), enqueue(B), enqueue(C), x=dequeue(), enqueue(x), dequeue(). Give the final queue from front to rear. | C, A. The first dequeue removes A into x; A is added at the rear, then B is removed. | Pending source/content audit |
+| 051 | Q1 | L050 | Published T/F | A queue serves elements in first-in, first-out order. | True — Dequeue removes the element waiting at the front. | Pending source/content audit |
+| 051 | Q2 | L028 | Published MCQ | Which cell values are grouped for sum-of-products Karnaugh map simplification? | 1s | Pending source/content audit |
+| 051 | Q3 | L038 | Bank replacement (conditional) | What is an object reference? | A value that identifies an object instance. | Pending source/content audit |
+| 051 | Q4 | L019 | Bank replacement (conditional) | HEAD → node5 → node9 → NULL. Give the two next-pointer assignments to insert node7 after node5 without losing node9. | First set node7.next = node5.next, then node5.next = node7. This preserves access to node9. | Pending source/content audit |
+| 052 | Q1 | L051 | Published T/F | Successive nodes in a linked list must occupy consecutive memory locations. | False — Nodes are connected using pointers or references and do not need to occupy consecutive memory locations. | Pending source/content audit |
+| 052 | Q2 | L017 | Published MCQ | What identifies an array element’s position? | Index | Pending source/content audit |
+| 052 | Q3 | L022 | Bank replacement (conditional) | What ordering property must a binary search tree maintain? | Smaller keys are in the left subtree; larger keys are in the right subtree. Duplicate keys follow the chosen policy. | Pending source/content audit |
+| 052 | Q4 | L022 | Bank replacement (conditional) | A binary search tree has root 10, left child 6 and right child 18. Insert 15, then 12. Give node 12’s parent and side. | Left child of 15: go right from 10, left from 18, then left from 15. | Pending source/content audit |
+| 053 | Q1 | L052 | Published T/F | In a binary search tree, keys smaller than a node’s key are stored in its left subtree. | True — Comparing the search key with a node’s key determines which subtree to search next. | Pending source/content audit |
+| 053 | Q2 | L010 | Published MCQ | Which C# loop best suits a known iteration count? | for | Pending source/content audit |
+| 053 | Q3 | L020 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 053 | Q4 | L021 | Bank replacement (conditional) | An undirected graph has edges A–B, A–C and C–D. Using vertex order A, B, C, D, give row C of its adjacency matrix. Explain its symmetry. | Row C: [1,0,0,1]. C connects to A and D. Each undirected edge is represented in both directions. | Pending source/content audit |
+| 054 | Q1 | L053 | Published T/F | Breadth-first traversal of a graph can be implemented using a queue. | True — A first-in, first-out (FIFO) queue allows vertices to be visited in order of increasing distance from the start vertex, measured in edges. | Pending source/content audit |
+| 054 | Q2 | L011 | Published MCQ | Which subroutine returns a value? | Function | Pending source/content audit |
+| 054 | Q3 | L023 | Bank replacement (conditional) | What is a hash collision? | Different keys map to the same hash-table location. | Pending source/content audit |
+| 054 | Q4 | L023 | Bank replacement (conditional) | An empty hash table has slots 0–6. Insert 9, 16, 23 in order using h(k) = k MOD 7 and linear probing. Where is 23 stored? | Slot 4. All three hash to 2; 9 occupies 2, 16 probes to 3 and 23 probes to 4. | Pending source/content audit |
+| 055 | Q1 | L054 | Published T/F | A hash collision means that the two original keys must be identical. | False — A hash collision occurs when different keys produce the same hash value or hash-table index. | Pending source/content audit |
+| 055 | Q2 | L009 | Published MCQ | Which symbol means logical AND in C#? | && | Pending source/content audit |
+| 055 | Q3 | L052 | Bank replacement (conditional) | Why is searching a balanced binary search tree efficient? | Its height is logarithmic, so searching takes O(log n) time. | Pending source/content audit |
+| 055 | Q4 | L020 | Bank replacement (conditional) | Enqueue 4, 8, 2 into an empty queue. Dequeue each item and push it onto an empty stack. Give the order in which the stack pops them. | 2, 8, 4. The queue supplies 4, 8, 2; the stack reverses the order. | Pending source/content audit |
+| 056 | Q1 | L055 | Published T/F | A stack is the most suitable structure when customers must be served in arrival order. | False — A FIFO queue preserves arrival order. | Pending source/content audit |
+| 056 | Q2 | L052 | Published MCQ | In a binary search tree, which subtree contains smaller keys? | Left | Pending source/content audit |
+| 056 | Q3 | L052 | Bank replacement (conditional) | In a binary search tree, which subtree contains values smaller than a node's key? | The left subtree. | Pending source/content audit |
+| 056 | Q4 | L053 | Bank replacement (conditional) | A graph has edges A–B and A–C. Starting at A, give a breadth-first visit order when B is visited before C. | A, B, C. BFS visits A, then its two neighbours in the stated order. | Pending source/content audit |
+| 057 | Q1 | L056 | Published T/F | Post-order tree traversal visits a node’s children before visiting the node itself. | True — For a binary tree, post-order traversal visits the left subtree, right subtree and then the root. | Pending source/content audit |
+| 057 | Q2 | L049 | Published MCQ | Which removal principle does a stack use? | LIFO | Pending source/content audit |
+| 057 | Q3 | L018 | Bank replacement (conditional) | Why use a unique identifier for a record? | It identifies a single record unambiguously, even when other field values are repeated. | Pending source/content audit |
+| 057 | Q4 | L047 | Bank replacement (conditional) | A zero-indexed C# array a has 3 rows and 2 columns. Each element is set to a[r,c] = 10*r+c. Give the last row from left to right. | 20, 21. Row index 2 gives 10*2+0 = 20 and 10*2+1 = 21. | Pending source/content audit |
+| 058 | Q1 | L057 | Published T/F | A constructor can initialise fields when a LibraryLoan object is created. | True — The constructor establishes the object's starting state. | Pending source/content audit |
+| 058 | Q2 | L042 | Published MCQ | Which OOP mechanism allows a subclass to reuse superclass members? | Inheritance | Pending source/content audit |
+| 058 | Q3 | L023 | Bank replacement (conditional) | What is a hash collision? | Different keys map to the same hash-table location. | Pending source/content audit |
+| 058 | Q4 | L052 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 059 | Q1 | L058 | Published T/F | When an exam question asks you to justify a choice of data structure, naming the structure is sufficient. | False — A justification must explain how the properties and operations of the data structure meet the requirements of the scenario. | Pending source/content audit |
+| 059 | Q2 | L039 | Published MCQ | Which class feature stores an object's state? | Attribute | Pending source/content audit |
+| 059 | Q3 | L055 | Bank replacement (conditional) | Which data structure serves items in first-in, first-out order? | A queue. | Pending source/content audit |
+| 059 | Q4 | L025 | Bank replacement (conditional) | Trace binary search for 4 in [2,4,6,8,10]. Start with low = 0, high = 4 and mid = (low+high) DIV 2. Exclude each checked midpoint when narrowing the range. Give the indices checked. | 2 → 0 → 1 (values 6 → 2 → 4). The target is found at index 1. | Pending source/content audit |
+| 060 | Q1 | L059 | Published T/F | Abstraction removes irrelevant details while retaining information needed for the model. | True — The chosen model should preserve relevant behaviour and constraints. | Pending source/content audit |
+| 060 | Q2 | L023 | Published MCQ | What occurs when different keys map to the same hash-table index? | Collision | Pending source/content audit |
+| 060 | Q3 | L059 | Bank replacement (conditional) | What detail is removed during abstraction? | Detail that is irrelevant to the problem being solved. | Pending source/content audit |
+| 060 | Q4 | L031 | Bank replacement (conditional) | Two rising-edge D-type flip-flops share a clock. QA = QB = 0, DA = 1 and DB = QA. Assuming simultaneous sampling, why is QB still 0 after the first rising edge? | Both sample their inputs at the same edge. B samples the old QA = 0 while A samples 1. A’s new output arrives after sampling. | Pending source/content audit |
+| 061 | Q1 | L060 | Published T/F | Refining an abstraction means including every real-world detail, even if irrelevant. | False — A model retains useful details and makes its simplifying assumptions explicit. | Pending source/content audit |
+| 061 | Q2 | L012 | Published MCQ | What is a named input in a method declaration called? | Parameter | Pending source/content audit |
+| 061 | Q3 | L011 | Bank replacement (conditional) | What is a reusable software component? | A method or module designed to be used in multiple parts of a program. | Pending source/content audit |
+| 061 | Q4 | L017 | Bank replacement (conditional) | Given a = [2,3,5,7], execute a[1] = a[0]+a[2], then a[2] = a[1]-a[3]. Give the final zero-indexed array. | [2,7,0,7]. The first assignment sets a[1] = 7; the second uses that updated value: 7 − 7 = 0. | Pending source/content audit |
+| 062 | Q1 | L061 | Published T/F | A precondition specifies a requirement that must be satisfied before an operation begins. | True — The algorithm assumes its preconditions are satisfied in order to operate correctly. | Pending source/content audit |
+| 062 | Q2 | L008 | Published MCQ | Which character set supports the widest range of writing systems? | Unicode | Pending source/content audit |
+| 062 | Q3 | L061 | Bank replacement (conditional) | What is a dependency between tasks? | One task requires the result of another task. | Pending source/content audit |
+| 062 | Q4 | L020 | Bank replacement (conditional) | An empty stack performs push(3), push(5), x=pop(), push(8), push(x+peek()). Give the final stack from bottom to top. peek() reads the top without removing it. | 3, 8, 13. x = 5 and peek() = 8, so the final push adds 13. | Pending source/content audit |
+| 063 | Q1 | L062 | Published T/F | Thinking procedurally means that the steps of an algorithm can be executed in any order. | False — Thinking procedurally involves identifying the required steps and their order, taking dependencies into account. | Pending source/content audit |
+| 063 | Q2 | L010 | Published MCQ | Which C# loop best suits a known iteration count? | for | Pending source/content audit |
+| 063 | Q3 | L009 | Bank replacement (conditional) | Why does the order of conditions matter in an if–else if statement? | Only the first true branch executes, so an earlier condition can prevent a later branch from being reached. | Pending source/content audit |
+| 063 | Q4 | L027 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 064 | Q1 | L063 | Published T/F | A Boolean condition can control which branch of an algorithm executes. | True — The condition evaluates to true or false. | Pending source/content audit |
+| 064 | Q2 | L060 | Published MCQ | What must be checked when assessing whether a model is valid? | Assumptions | Pending source/content audit |
+| 064 | Q3 | L062 | Bank replacement (conditional) | Task B needs the result produced by Task A. Can both tasks finish independently? | No. Task B depends on Task A producing its result first. | Pending source/content audit |
+| 064 | Q4 | L031 | Bank replacement (conditional) | A rising-edge D-type flip-flop samples D = 1. D then changes to 0. Explain why Q remains 1 at the next falling edge. | Only a rising edge samples D. Q holds its value through the falling edge, until the next rising edge samples 0. | Pending source/content audit |
+| 065 | Q1 | L064 | Published T/F | Two tasks are independent when one task requires the output of the other before it can proceed. | False — Independent tasks do not depend on each other’s results and may be executed concurrently. | Pending source/content audit |
+| 065 | Q2 | L056 | Published MCQ | Which binary tree traversal visits left subtree, right subtree, then root? | Post-order | Pending source/content audit |
+| 065 | Q3 | L020 | Bank replacement (conditional) | How does a queue differ from a stack? | A queue uses first in, first out (FIFO); a stack uses last in, first out (LIFO). | Pending source/content audit |
+| 065 | Q4 | L025 | Bank replacement (conditional) | Trace binary search for 11 in [2,4,6,8,10,12,14]. Start low = 0, high = 6; use mid = (low+high) DIV 2 and exclude each checked midpoint. Give the indices checked and result. | 3 → 5 → 4 (values 8, 12, 10). Not found: the final bounds are low = 5, high = 4. | Pending source/content audit |
+| 066 | Q1 | L065 | Published T/F | Defining a computational problem involves identifying its inputs, constraints and required outcome. | True — These requirements help determine what the algorithm must process and produce. | Pending source/content audit |
+| 066 | Q2 | L051 | Published MCQ | Which reference identifies the first linked-list node? | Head | Pending source/content audit |
+| 066 | Q3 | L011 | Bank replacement (conditional) | What is a procedure? | A named subroutine that performs a task without returning a value. | Pending source/content audit |
+| 066 | Q4 | L020 | Bank replacement (conditional) | Push A, B, C onto an empty stack. Pop once, then push D. Give the stack from top to bottom. | D, B, A. C is removed before D is pushed. | Pending source/content audit |
+| 067 | Q1 | L066 | Published T/F | Decomposition combines smaller tasks into a single, more complex problem. | False — Decomposition breaks a complex problem into smaller, more manageable subproblems. | Pending source/content audit |
+| 067 | Q2 | L043 | Published MCQ | Which C# keyword redefines an inherited virtual method in a subclass? | override | Pending source/content audit |
+| 067 | Q3 | L011 | Bank replacement (conditional) | A function receives a = 8 and b = 3, then returns a + b. What is returned? | 11. | Pending source/content audit |
+| 067 | Q4 | L025 | Bank replacement (conditional) | Trace binary search for 12 in [2,4,6,8,10,12,14]. Give low, high and midpoint indices at each step. | low = 0, high = 6, mid = 3 (8); then low = 4, high = 6, mid = 5 (12). Found at index 5. | Pending source/content audit |
+| 068 | Q1 | L067 | Published T/F | Divide and conquer solves smaller subproblems and combines their results. | True — The overall solution is built from solutions to the divided problems. | Pending source/content audit |
+| 068 | Q2 | L031 | Published MCQ | Which input is sampled at the active clock edge of a D-type flip-flop? | D | Pending source/content audit |
+| 068 | Q3 | L010 | Bank replacement (conditional) | When does a while loop terminate normally? | When its condition evaluates to false. | Pending source/content audit |
+| 068 | Q4 | L020 | Bank replacement (conditional) | An empty stack performs push(2), push(5), pop(), push(8). Give the popped value and final stack from bottom to top. | Popped: 5. Final stack: [2,8]. | Pending source/content audit |
+| 069 | Q1 | L068 | Published T/F | Backtracking continues exploring a branch after determining that it cannot lead to a valid solution. | False — Backtracking abandons an unsuccessful branch and returns to an earlier decision point to try an alternative. | Pending source/content audit |
+| 069 | Q2 | L019 | Published MCQ | Which linked-list field identifies the successor node? | Next | Pending source/content audit |
+| 069 | Q3 | L017 | Bank replacement (conditional) | What index accesses the first element of a zero-indexed array? | Index 0. | Pending source/content audit |
+| 069 | Q4 | L017 | Bank replacement (conditional) | Given [2,3,4,5], double the elements at zero-based indices 1 and 3. Give the updated array and its sum. | [2,6,4,10]. Sum = 22. | Pending source/content audit |
+| 070 | Q1 | L069 | Published T/F | A correlation found during data mining proves that one variable causes another. | False — Correlation is an association and does not establish causation. | Pending source/content audit |
+| 070 | Q2 | L009 | Published MCQ | Which symbol means logical AND in C#? | && | Pending source/content audit |
+| 070 | Q3 | L067 | Bank replacement (conditional) | How does binary search reduce its search area after each comparison? | It discards approximately half of the remaining sorted search area. | Pending source/content audit |
+| 070 | Q4 | L025 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 071 | Q1 | L070 | Published T/F | A heuristic guides a search without guaranteeing an optimal answer in every case. | True — It is a practical estimate or rule of thumb. | Pending source/content audit |
+| 071 | Q2 | L011 | Published MCQ | Which subroutine returns a value? | Function | Pending source/content audit |
+| 071 | Q3 | L070 | Bank replacement (conditional) | What does throughput measure? | The number of tasks completed per unit of time. | Pending source/content audit |
+| 071 | Q4 | L031 | Bank replacement (conditional) | A rising-edge D-type flip-flop has Q = 1 and D = 0 before a rising clock edge. Give Q after the edge. | Q = 0. D is sampled at the rising clock edge. | Pending source/content audit |
+| 072 | Q1 | L071 | Published T/F | Pipelining requires one task to complete all its stages before the next task can begin. | False — Pipelining overlaps stages so that different stages process different tasks at the same time. | Pending source/content audit |
+| 072 | Q2 | L068 | Published MCQ | Which technique abandons a failed branch and tries an alternative? | Backtracking | Pending source/content audit |
+| 072 | Q3 | L061 | Bank replacement (conditional) | Why is an input specification useful? | It defines the expected input types, formats and constraints. | Pending source/content audit |
+| 072 | Q4 | L017 | Bank replacement (conditional) | Given C# array a = [3,5,7], set a[1] = a[0]+a[2]. Give the final array and its sum. | [3,10,7]. Sum = 20. | Pending source/content audit |
+| 073 | Q1 | L072 | Published T/F | A clear algorithm identifies ordered steps that satisfy a problem's requirements. | True — The design should specify how inputs are processed into the required result. | Pending source/content audit |
+| 073 | Q2 | L064 | Published MCQ | Which term describes tasks executing simultaneously? | Parallelism | Pending source/content audit |
+| 073 | Q3 | L017 | Bank replacement (conditional) | An array contains five elements. What is its final valid zero-based index? | 4, because the indices are 0 to 4. | Pending source/content audit |
+| 073 | Q4 | L020 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 074 | Q1 | L073 | Published T/F | Boundary testing uses only values well away from the permitted limits. | False — Boundary test data includes values at and immediately either side of a permitted boundary. | Pending source/content audit |
+| 074 | Q2 | L059 | Published MCQ | Which computational thinking technique removes irrelevant detail? | Abstraction | Pending source/content audit |
+| 074 | Q3 | L052 | Bank replacement (conditional) | What is an invariant in an algorithm? | A property that remains true at a specified point throughout execution. | Pending source/content audit |
+| 074 | Q4 | L025 | Bank replacement (conditional) | Starting with 128 sorted candidates, repeatedly halve the search space until one remains. How many halvings? Show the sequence. | 128 → 64 → 32 → 16 → 8 → 4 → 2 → 1. Seven halvings. | Pending source/content audit |
+| 075 | Q1 | L074 | Published T/F | As input size n increases, logarithmic time complexity O(log n) grows more slowly than linear time complexity O(n). | True — Logarithmic growth increases more slowly than linear growth as input size increases. | Pending source/content audit |
+| 075 | Q2 | L053 | Published MCQ | Which data structure supports breadth-first graph traversal? | Queue | Pending source/content audit |
+| 075 | Q3 | L068 | Bank replacement (conditional) | Which algorithmic technique explores include-or-exclude choices? | Backtracking, or exhaustive enumeration of all subsets. | Pending source/content audit |
+| 075 | Q4 | L047 | Bank replacement (conditional) | A zero-indexed array has 4 rows and 3 columns. Give the number of elements and the last valid index pair. | 12 elements (4 × 3). Last valid index pair: (3,2). | Pending source/content audit |
+| 076 | Q1 | L075 | Published T/F | As input size n increases, quadratic time complexity O(n²) grows more slowly than linear time complexity O(n). | False — Quadratic growth increases more rapidly than linear growth for large input sizes. | Pending source/content audit |
+| 076 | Q2 | L040 | Published MCQ | Which class member initialises a newly instantiated object? | Constructor | Pending source/content audit |
+| 076 | Q3 | L075 | Bank replacement (conditional) | Why consider preprocessing cost when choosing a search algorithm? | Sorting data before searching has a cost, which may outweigh the benefit of faster searches. | Pending source/content audit |
+| 076 | Q4 | L025 | Bank replacement (conditional) | Trace binary search for 15 in [1,3,5,7,9,11,13,15,17]. Give the midpoint indices checked. | 4 → 6 → 7 (values 9, 13, 15). Found at index 7. | Pending source/content audit |
+| 077 | Q1 | L076 | Published T/F | The choice of algorithm can depend on both time complexity and memory requirements. | True — Time complexity, space complexity, input characteristics and preconditions affect algorithm selection. | Pending source/content audit |
+| 077 | Q2 | L027 | Published MCQ | Using De Morgan’s law, which operator replaces OR in ¬(A∨B)? | AND | Pending source/content audit |
+| 077 | Q3 | L074 | Bank replacement (conditional) | What does O(n) time complexity mean? | Linear growth: the running time grows in proportion to the input size in the linear model. | Pending source/content audit |
+| 077 | Q4 | L017 | Bank replacement (conditional) | Given a = [6,2,9,4], set a[2] = a[0]+a[1]. Give the updated array and its sum. | [6,2,8,4]. Sum = 20. | Pending source/content audit |
+| 078 | Q1 | L077 | Published T/F | Linear search requires all input values to be sorted. | False — It checks elements in turn and also works on unsorted data. | Pending source/content audit |
+| 078 | Q2 | L014 | Published MCQ | For board[row, column], what does board.GetLength(1) return? | Column count | Pending source/content audit |
+| 078 | Q3 | L025 | Bank replacement (conditional) | In binary search, low = 0 and high = 6. What is the middle index? | 3, calculated using integer division: (0 + 6) DIV 2. | Pending source/content audit |
+| 078 | Q4 | L025 | Bank replacement (conditional) | Trace binary search for 15 in [1,3,5,7,9,11,13,15]. Give the midpoint indices checked. | 3 → 5 → 6 → 7 (values 7, 11, 13, 15). Found at index 7. | Pending source/content audit |
+| 079 | Q1 | L078 | Published T/F | Binary search can eliminate approximately half of the remaining search interval after an unsuccessful comparison with the middle element. | True — The comparison with the middle element determines which half of the sorted interval could contain the target. | Pending source/content audit |
+| 079 | Q2 | L008 | Published MCQ | Which character set supports the widest range of writing systems? | Unicode | Pending source/content audit |
+| 079 | Q3 | L017 | Bank replacement (conditional) | In the zero-indexed array [6, 2, 4], what value is stored at index 1? | 2. | Pending source/content audit |
+| 079 | Q4 | L017 | Bank replacement (conditional) | In the array [4, 2, 6], replace the element at index 1 with 9. What is the resulting array? | [4, 9, 6]. | Pending source/content audit |
+| 080 | Q1 | L079 | Published T/F | In ascending bubble sort, a swap is needed whenever the left value is smaller. | False — Adjacent elements swap when the left value is greater than the right. | Pending source/content audit |
+| 080 | Q2 | L076 | Published MCQ | Which complexity measure describes an algorithm’s memory requirements? | Space complexity | Pending source/content audit |
+| 080 | Q3 | L079 | Bank replacement (conditional) | After one full left-to-right bubble-sort pass on [4, 2, 3], what is the array? | [2, 3, 4]. The largest value has bubbled to the right. | Pending source/content audit |
+| 080 | Q4 | L022 | Bank replacement (conditional) | A binary search tree has root 10 and right child 15. Insert 12. Show the comparisons and insertion position. | 12 > 10: go right. 12 < 15: insert as the left child of 15. | Pending source/content audit |
+| 081 | Q1 | L080 | Published T/F | Insertion sort builds a sorted section by inserting each successive element into its correct position. | True — For ascending order, larger elements in the sorted section are shifted to make space for the next element. | Pending source/content audit |
+| 081 | Q2 | L073 | Published MCQ | Which table records variable values during algorithm execution? | Trace table | Pending source/content audit |
+| 081 | Q3 | L075 | Bank replacement (conditional) | For quadratic growth O(n²), how does the dominant work change when input size doubles? | It approximately quadruples: (2n)² = 4n². | Pending source/content audit |
+| 081 | Q4 | L025 | Bank replacement (conditional) | Trace binary search for 11 in [1,3,5,7,9,11,13]. Give the midpoint indices checked. | 3 → 5 (values 7, 11). Found at index 5. | Pending source/content audit |
+| 082 | Q1 | L081 | Published T/F | When merging two ascending sorted lists, merge sort repeatedly selects the larger of the two next available elements. | False — To produce ascending order, select the smaller of the two next available elements. | Pending source/content audit |
+| 082 | Q2 | L067 | Published MCQ | Which search repeatedly halves the remaining sorted search interval? | Binary search | Pending source/content audit |
+| 082 | Q3 | L080 | Bank replacement (conditional) | In insertion sort, how is space made for the next element in the sorted section? | Larger elements shift right, allowing the next element to be inserted in its correct position. | Pending source/content audit |
+| 082 | Q4 | L017 | Bank replacement (conditional) | Swap the values at zero-based indices 0 and 2 in [4,1,7]. Give the resulting array. | [7,1,4]. | Pending source/content audit |
+| 083 | Q1 | L082 | Published T/F | Quicksort partitions elements by comparing them with a selected pivot. | True — Partitioning separates the data into subproblems that can then be sorted recursively. | Pending source/content audit |
+| 083 | Q2 | L061 | Published MCQ | What specifies a requirement that must hold before an algorithm executes? | Precondition | Pending source/content audit |
+| 083 | Q3 | L021 | Bank replacement (conditional) | A graph has edges A–B and B–C. Which nodes are directly connected to B? | A and C. | Pending source/content audit |
+| 083 | Q4 | L053 | Bank replacement (conditional) | An undirected graph has edges A–B, A–C and B–D. Give the breadth-first traversal from A, visiting B before C. | A, B, C, D. Visit A’s neighbours before exploring the next level. | Pending source/content audit |
+| 084 | Q1 | L083 | Published T/F | Standard Dijkstra’s algorithm is guaranteed to find correct shortest paths in a graph containing negative edge weights. | False — Standard Dijkstra’s algorithm requires non-negative edge weights. | Pending source/content audit |
+| 084 | Q2 | L048 | Published MCQ | Which C# List method appends an element? | Add | Pending source/content audit |
+| 084 | Q3 | L083 | Bank replacement (conditional) | Why does standard Dijkstra's algorithm require non-negative edge weights? | It finalises the cheapest known route to a node; a negative edge could later produce a cheaper route. | Pending source/content audit |
+| 084 | Q4 | L025 | Bank replacement (conditional) | Trace binary search for 12 in [2,4,6,8,10,12,14]. Give the midpoint indices checked. | 3 → 5 (values 8, 12). Found at index 5. | Pending source/content audit |
+| 085 | Q1 | L084 | Published T/F | In A* search, the evaluation function is f(n) = g(n) + h(n). | True — g(n) is the cumulative path cost from the start node to n. h(n) is the estimated cost from n to the goal. | Pending source/content audit |
+| 085 | Q2 | L038 | Published MCQ | What is an instance of a class called? | Object | Pending source/content audit |
+| 085 | Q3 | L084 | Bank replacement (conditional) | State the evaluation function used in A* search. | f(n) = g(n) + h(n), where g(n) is cumulative path cost and h(n) estimates remaining cost. | Pending source/content audit |
+| 085 | Q4 | L020 | Bank replacement (conditional) | Push A, B, C onto an empty stack. Pop twice, then push D. Give the final stack from bottom to top. | C and B are removed. Final stack: [A,D]. | Pending source/content audit |
+| 086 | Q1 | L085 | Published T/F | A sorting algorithm and a shortest-path algorithm have the same purpose. | False — Sorting arranges data in order; a shortest-path algorithm finds a minimum-cost path through a graph. | Pending source/content audit |
+| 086 | Q2 | L021 | Published MCQ | What is a point in a graph called? | Vertex | Pending source/content audit |
+| 086 | Q3 | L077 | Bank replacement (conditional) | What return value commonly indicates an unsuccessful array search? | −1, because it is not a valid array index. | Pending source/content audit |
+| 086 | Q4 | L017 | Bank replacement (conditional) | Given a = [2,4,6], set a[1] = a[0]+a[2]. Give the final array. | [2,8,6]. | Pending source/content audit |
+| 087 | Q1 | L086 | Published T/F | Tracing an unfamiliar algorithm can reveal the first step where its state becomes incorrect. | True — Following variable changes helps pinpoint logic errors. | Pending source/content audit |
+| 087 | Q2 | L010 | Published MCQ | Which C# loop best suits a known iteration count? | for | Pending source/content audit |
+| 087 | Q3 | L077 | Bank replacement (conditional) | What integer return value can a search algorithm use to mean 'item not found'? | −1, since it is not a valid zero-based array index. | Pending source/content audit |
+| 087 | Q4 | L025 | Bank replacement (conditional) | Trace binary search for 8 in [2,4,6,8,10]. Give the midpoint indices and result. | 2 → 3 (values 6, 8). Found at index 3. | Pending source/content audit |
+| 088 | Q1 | L087 | Published T/F | An algorithm does not need testing if its pseudocode appears to be correct. | False — Testing with appropriate normal, boundary and invalid data can identify errors that inspection alone may miss. | Pending source/content audit |
+| 088 | Q2 | L084 | Published MCQ | Which A* function estimates the remaining path cost? | h(n) | Pending source/content audit |
+| 088 | Q3 | L076 | Bank replacement (conditional) | What is the auxiliary space complexity of iterative linear search? | O(1): it uses a constant amount of extra memory. | Pending source/content audit |
+| 088 | Q4 | L020 | Bank replacement (conditional) | An empty stack performs push(1), push(5), pop(), push(3). Give the final stack from bottom to top. | [1,3]. The pop removes 5. | Pending source/content audit |
+| 089 | Q1 | L088 | Published T/F | Assessment feedback can identify a misconception that needs correcting before the next topic. | True — Feedback and a corrected method make the assessment useful for learning. | Pending source/content audit |
+| 089 | Q2 | L081 | Published MCQ | Which sorting algorithm combines sorted sublists? | Merge sort | Pending source/content audit |
+| 089 | Q3 | GCSE | Bank replacement (conditional) | Name one of the three main CPU system buses. | Address bus, data bus or control bus. | Pending source/content audit |
+| 089 | Q4 | L031 | Bank replacement (conditional) | A rising-edge D-type flip-flop has D = 1 and Q = 0 before a rising clock edge. Give Q after the edge. | Q = 1. D is sampled at the rising edge. | Pending source/content audit |
+| 090 | Q1 | L089 | Published T/F | The control unit (CU), rather than the arithmetic logic unit (ALU), performs arithmetic calculations. | False — The ALU performs arithmetic and logical operations. The CU coordinates instruction execution. | Pending source/content audit |
+| 090 | Q2 | L075 | Published MCQ | Which time complexity is represented by O(n²)? | Quadratic | Pending source/content audit |
+| 090 | Q3 | L089 | Bank replacement (conditional) | Name the CPU components that coordinate instructions and perform arithmetic. | The Control Unit (CU) coordinates instruction execution; the Arithmetic Logic Unit (ALU) performs arithmetic and logic. | Pending source/content audit |
+| 090 | Q4 | L030 | Bank replacement (conditional) | A full adder has A = 1, B = 1 and carry-in = 0. Give Sum and carry-out. | Sum = 0, carry-out = 1, because 1+1+0 = 10₂. | Pending source/content audit |
+| 091 | Q1 | L090 | Published T/F | The Program Counter stores the address of the next instruction to fetch. | True — This supports the fetch–decode–execute cycle. | Pending source/content audit |
+| 091 | Q2 | L069 | Published MCQ | What is a value markedly different from most other observations called? | Outlier | Pending source/content audit |
+| 091 | Q3 | L090 | Bank replacement (conditional) | Which CPU register stores the address of the next instruction? | The Program Counter (PC). | Pending source/content audit |
+| 091 | Q4 | L030 | Bank replacement (conditional) | A full adder has A = 1, B = 0 and carry-in = 1. Give Sum and carry-out. | Sum = 0, carry-out = 1, because 1+0+1 = 10₂. | Pending source/content audit |
+| 092 | Q1 | L091 | Published T/F | The data bus transfers memory addresses and the address bus transfers data values. | False — The address bus carries addresses; the data bus carries data and instructions. | Pending source/content audit |
+| 092 | Q2 | L056 | Published MCQ | Which binary tree traversal visits left subtree, right subtree, then root? | Post-order | Pending source/content audit |
+| 092 | Q3 | L090 | Bank replacement (conditional) | Which CPU component generates control signals? | The Control Unit (CU). | Pending source/content audit |
+| 092 | Q4 | L003 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 093 | Q1 | L092 | Published T/F | Harvard architecture uses separate memories and buses for instructions and data. | True — Von Neumann architecture uses a shared memory for instructions and data. | Pending source/content audit |
+| 093 | Q2 | L042 | Published MCQ | Which OOP mechanism allows a subclass to reuse superclass members? | Inheritance | Pending source/content audit |
+| 093 | Q3 | L092 | Bank replacement (conditional) | What is resource contention? | Two or more operations compete for the same limited resource. | Pending source/content audit |
+| 093 | Q4 | L031 | Bank replacement (conditional) | A rising-edge D-type flip-flop has D = 1 and Q = 0 immediately before a rising clock edge. Give Q immediately after it. | Q = 1. D is sampled at the rising edge. | Pending source/content audit |
+| 094 | Q1 | L093 | Published T/F | Doubling a processor’s clock speed always halves the execution time of every program. | False — Execution time also depends on factors such as the instruction count, cycles per instruction and memory delays. | Pending source/content audit |
+| 094 | Q2 | L030 | Published MCQ | Which adder output carries into the next bit position? | Carry-out | Pending source/content audit |
+| 094 | Q3 | L089 | Bank replacement (conditional) | What is a processor core? | A processing unit within a CPU capable of executing instructions. | Pending source/content audit |
+| 094 | Q4 | L025 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 095 | Q1 | L094 | Published T/F | CPU pipelining overlaps stages of instructions to improve throughput. | True — Hazards can still cause stalls or pipeline disruption. | Pending source/content audit |
+| 095 | Q2 | L009 | Published MCQ | Which symbol means logical AND in C#? | && | Pending source/content audit |
+| 095 | Q3 | L094 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 095 | Q4 | L031 | Bank replacement (conditional) | A rising-edge D-type flip-flop has D = 0 and Q = 1 before a rising clock edge. Give Q after the edge. | Q = 0. D is sampled at the rising edge. | Pending source/content audit |
+| 096 | Q1 | L095 | Published T/F | In Little Man Computer (LMC), the accumulator is used only to store memory addresses. | False — The accumulator stores data values and the results of arithmetic operations. | Pending source/content audit |
+| 096 | Q2 | L092 | Published MCQ | Which bus transfers data between processor and memory? | Data bus | Pending source/content audit |
+| 096 | Q3 | L090 | Bank replacement (conditional) | What kind of value does the accumulator register hold during a calculation? | An intermediate arithmetic or logic result. | Pending source/content audit |
+| 096 | Q4 | L030 | Bank replacement (conditional) | A half adder has inputs A = 1 and B = 1. Give Sum and Carry. | Sum = 0 (XOR); Carry = 1 (AND). | Pending source/content audit |
+| 097 | Q1 | L096 | Published T/F | An LMC branch instruction can change which instruction executes next. | True — Branching changes the normal sequential flow. | Pending source/content audit |
+| 097 | Q2 | L089 | Published MCQ | Which CPU component performs arithmetic? | ALU | Pending source/content audit |
+| 097 | Q3 | L096 | Bank replacement (conditional) | In LMC, what does LDA COUNT do? | Loads the contents of the memory location labelled COUNT into the accumulator (ACC). | Pending source/content audit |
+| 097 | Q4 | L020 | Bank replacement (conditional) | An empty stack performs push(2), push(5), pop(), push(8). Give the final stack from bottom to top. | [2,8]. The pop removes 5. | Pending source/content audit |
+| 098 | Q1 | L097 | Published T/F | A loop implemented using branch instructions in LMC must execute its body exactly once. | False — Conditional and unconditional branch instructions can be used to repeat instructions until a stopping condition is met. | Pending source/content audit |
+| 098 | Q2 | L083 | Published MCQ | Which algorithm finds shortest paths with non-negative edge weights? | Dijkstra’s | Pending source/content audit |
+| 098 | Q3 | L095 | Bank replacement (conditional) | What performance measure can instruction pipelining improve? | Instruction throughput, by overlapping stages of different instructions. | Pending source/content audit |
+| 098 | Q4 | L031 | Bank replacement (conditional) | A rising-edge D-type flip-flop has D = 1 and Q = 0 before a rising clock edge. Give the new Q. | Q = 1 after sampling D at the rising edge. | Pending source/content audit |
+| 099 | Q1 | L098 | Published T/F | RISC and CISC use different approaches to instruction set design. | True — RISC favours simpler instructions; CISC supports more complex instructions. | Pending source/content audit |
+| 099 | Q2 | L077 | Published MCQ | Which search checks items sequentially? | Linear | Pending source/content audit |
+| 099 | Q3 | L096 | Bank replacement (conditional) | What do load and store instructions do? | Load transfers data from memory to a register; store transfers data from a register to memory. | Pending source/content audit |
+| 099 | Q4 | L027 | Bank replacement (conditional) | Simplify (A ∧ B) ∨ (A ∧ ¬B). | A ∧ (B ∨ ¬B) = A ∧ 1 = A. | Pending source/content audit |
+| 100 | Q1 | L099 | Published T/F | RISC uses more complex instructions than CISC. | False — RISC (Reduced Instruction Set Computer) generally uses simpler instructions than CISC (Complex Instruction Set Computer). | Pending source/content audit |
+| 100 | Q2 | L063 | Published MCQ | Which Boolean operator is true only when both inputs are true? | AND | Pending source/content audit |
+| 100 | Q3 | L095 | Bank replacement (conditional) | What is a data dependency between instructions? | An instruction requires a value produced by another instruction. | Pending source/content audit |
+| 100 | Q4 | L047 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 101 | Q1 | L100 | Published T/F | GPUs are well suited to carrying out many similar calculations in parallel. | True — Their many processing units are designed for high-throughput work. | Pending source/content audit |
+| 101 | Q2 | L050 | Published MCQ | Which removal principle does a queue use? | FIFO | Pending source/content audit |
+| 101 | Q3 | L100 | Bank replacement (conditional) | Why might one instruction need to wait for another? | A data dependency means it needs a result produced by another instruction. | Pending source/content audit |
+| 101 | Q4 | L047 | Bank replacement (conditional) | How many elements are in a 3 × 4 array? | 12 elements. | Pending source/content audit |
+| 102 | Q1 | L101 | Published T/F | A multicore processor can execute only one independent thread at a time. | False — Multiple processor cores allow independent threads to execute in parallel. | Pending source/content audit |
+| 102 | Q2 | L039 | Published MCQ | Which class feature stores an object’s state? | Attribute | Pending source/content audit |
+| 102 | Q3 | L101 | Bank replacement (conditional) | Can a RISC processor have multiple cores? | Yes. Instruction set architecture and core count are independent characteristics. | Pending source/content audit |
+| 102 | Q4 | L053 | Bank replacement (conditional) | An undirected graph has edges A–B, A–C and B–D. Give the breadth-first traversal from A, visiting B before C. | A, B, C, D. | Pending source/content audit |
+| 103 | Q1 | L102 | Published T/F | The best processor architecture depends on the tasks and their characteristics. | True — Workload, power and cost may favour different designs. | Pending source/content audit |
+| 103 | Q2 | L012 | Published MCQ | What is a named input in a method declaration called? | Parameter | Pending source/content audit |
+| 103 | Q3 | GCSE | Bank replacement (conditional) | What is an actuator? | An output device that converts a control signal into a physical action, such as movement. | Pending source/content audit |
+| 103 | Q4 | L047 | Bank replacement (conditional) | How many cells are in a display grid with 2 rows and 3 columns? | 6 cells. | Pending source/content audit |
+| 104 | Q1 | L103 | Published T/F | A microphone is an output device. | False — A microphone is an input device that captures sound for processing. | Pending source/content audit |
+| 104 | Q2 | L100 | Published MCQ | Which processor is designed for highly parallel graphics calculations? | GPU | Pending source/content audit |
+| 104 | Q3 | GCSE | Bank replacement (conditional) | How does optical storage read data? | A laser detects changes in reflected light from the disc. | Pending source/content audit |
+| 104 | Q4 | L001 | Bank replacement (conditional) | How many bits are in one byte? | 8 bits. | Pending source/content audit |
+| 105 | Q1 | L104 | Published T/F | Flash memory is non-volatile and contains no moving parts. | True — Flash memory retains stored data when power is removed. | Pending source/content audit |
+| 105 | Q2 | L097 | Published MCQ | Which LMC instruction branches on zero? | BRZ | Pending source/content audit |
+| 105 | Q3 | GCSE | Bank replacement (conditional) | What type of storage can present a remote network drive as a local drive? | Virtual storage. | Pending source/content audit |
+| 105 | Q4 | L031 | Bank replacement (conditional) | A rising-edge D-type flip-flop has D = 0 and Q = 1 before a rising clock edge. Give Q immediately after it. | Q = 0. D is sampled at the rising clock edge. | Pending source/content audit |
+| 106 | Q1 | L105 | Published T/F | ROM loses its stored contents when power is removed. | False — ROM is non-volatile memory. Conventional RAM is volatile memory. | Pending source/content audit |
+| 106 | Q2 | L091 | Published MCQ | Which register holds the address of the memory location being accessed? | MAR | Pending source/content audit |
+| 106 | Q3 | L017 | Bank replacement (conditional) | Why can an array provide direct access using an index? | The element address can be calculated using the base address, index and element size. | Pending source/content audit |
+| 106 | Q4 | L030 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 107 | Q1 | L106 | Published T/F | An operating system manages resources such as memory and running processes. | True — Resource management is one of its central functions. | Pending source/content audit |
+| 107 | Q2 | L084 | Published MCQ | Which A* function estimates the remaining path cost? | h(n) | Pending source/content audit |
+| 107 | Q3 | L020 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 107 | Q4 | L025 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 108 | Q1 | L107 | Published T/F | Paging requires all the pages of a process to be stored in contiguous physical memory. | False — Pages can be allocated to non-contiguous frames in physical memory. | Pending source/content audit |
+| 108 | Q2 | L072 | Published MCQ | What is a finite sequence of steps for solving a problem called? | Algorithm | Pending source/content audit |
+| 108 | Q3 | L019 | Bank replacement (conditional) | Besides data, what does a singly linked-list node store? | A reference or index identifying the next node, or a sentinel indicating the end. | Pending source/content audit |
+| 108 | Q4 | L022 | Bank replacement (conditional) | In a binary search tree, where are values smaller than the current node stored? | In its left subtree. | Pending source/content audit |
+| 109 | Q1 | L108 | Published T/F | An interrupt can cause the processor to execute an interrupt service routine (ISR). | True — The processor handles the interrupt using the appropriate ISR before resuming execution as appropriate. | Pending source/content audit |
+| 109 | Q2 | L059 | Published MCQ | Which computational thinking technique removes irrelevant detail? | Abstraction | Pending source/content audit |
+| 109 | Q3 | L020 | Bank replacement (conditional) | Enqueue X, then Y, onto an empty queue. Dequeue once. What remains? | Y remains at the front. X was removed first because a queue is FIFO. | Pending source/content audit |
+| 109 | Q4 | L077 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 110 | Q1 | L109 | Published T/F | Shortest Job First (SJF) always selects the ready process that arrived first. | False — SJF selects the ready process with the shortest estimated execution time. | Pending source/content audit |
+| 110 | Q2 | L047 | Published MCQ | In the 2D array board[row, column], what does the second index select? | Column | Pending source/content audit |
+| 110 | Q3 | L030 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 110 | Q4 | L001 | Bank replacement (conditional) | Convert unsigned binary 1010 to denary. | 10. | Pending source/content audit |
+| 111 | Q1 | L110 | Published T/F | Round Robin scheduling allocates each ready process a time slice. | True — If the process has not finished when its time slice expires, it is placed back in the ready queue. | Pending source/content audit |
+| 111 | Q2 | L020 | Published MCQ | Which data structure uses FIFO? | Queue | Pending source/content audit |
+| 111 | Q3 | L025 | Bank replacement (conditional) | Why does binary search require sorted data? | Comparing the target with the middle element allows approximately half the remaining search interval to be discarded. | Pending source/content audit |
+| 111 | Q4 | L026 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 112 | Q1 | L111 | Published T/F | A device driver is application software used for word processing. | False — A device driver is system software that enables the operating system to communicate with a hardware device. | Pending source/content audit |
+| 112 | Q2 | L108 | Published MCQ | What signals an event requiring the processor’s attention? | Interrupt | Pending source/content audit |
+| 112 | Q3 | L022 | Bank replacement (conditional) | In a binary search tree, where are keys smaller than the current node’s key stored? | In its left subtree. | Pending source/content audit |
+| 112 | Q4 | L017 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 113 | Q1 | L112 | Published T/F | A disk-cleanup utility is system software used to maintain a computer system. | True — Utility software performs maintenance tasks, such as removing unnecessary files. | Pending source/content audit |
+| 113 | Q2 | L105 | Published MCQ | Which type of memory is volatile? | RAM | Pending source/content audit |
+| 113 | Q3 | L077 | Bank replacement (conditional) | What is the worst-case time complexity of linear search? | O(n). It may need to examine every element. | Pending source/content audit |
+| 113 | Q4 | L020 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 114 | Q1 | L113 | Published T/F | An open-source software licence prohibits users from examining or modifying the source code. | False — Open-source licences allow users to access, modify and redistribute source code under the terms of the licence. | Pending source/content audit |
+| 114 | Q2 | L099 | Published MCQ | Which instruction set architecture favours simpler instructions? | RISC | Pending source/content audit |
+| 114 | Q3 | L001 | Bank replacement (conditional) | Convert unsigned binary 1010 to denary. | 10, because 8 + 2 = 10. | Pending source/content audit |
+| 114 | Q4 | L019 | Bank replacement (conditional) | Besides data, what must a node in a singly linked list store? | A pointer or reference to the next node. | Pending source/content audit |
+| 115 | Q1 | L114 | Published T/F | A compiler translates source code before the translated program is executed. | True — The compiler produces target code, such as machine code or intermediate code. | Pending source/content audit |
+| 115 | Q2 | L092 | Published MCQ | Which bus transfers data between processor and memory? | Data bus | Pending source/content audit |
+| 115 | Q3 | L026 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 115 | Q4 | L020 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 116 | Q1 | L115 | Published T/F | Lexical analysis checks whether tokens follow the grammar of a programming language. | False — Lexical analysis converts source code into tokens. Syntax analysis checks the grammatical structure of those tokens. | Pending source/content audit |
+| 116 | Q2 | L080 | Published MCQ | Which sorting algorithm inserts each element into a growing sorted section? | Insertion sort | Pending source/content audit |
+| 116 | Q3 | L017 | Bank replacement (conditional) | Why can an array provide direct access using an index? | The element address can be calculated using the base address, index and element size. | Pending source/content audit |
+| 116 | Q4 | L030 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 117 | Q1 | L116 | Published T/F | A linker combines compiled modules and resolves references between them. | True — Linking combines object code and required library code to produce an executable or other linked output. | Pending source/content audit |
+| 117 | Q2 | L066 | Published MCQ | Which method separates a complex problem into parts? | Decomposition | Pending source/content audit |
+| 117 | Q3 | L020 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 117 | Q4 | L025 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 118 | Q1 | L117 | Published T/F | The Waterfall development model is based on repeated short development iterations. | False — Waterfall uses sequential development stages; Agile methods emphasise iterative development. | Pending source/content audit |
+| 118 | Q2 | L054 | Published MCQ | Which structure maps keys to values? | Dictionary | Pending source/content audit |
+| 118 | Q3 | L019 | Bank replacement (conditional) | Besides data, what does a singly linked-list node store? | A reference or index identifying the next node, or a sentinel indicating the end. | Pending source/content audit |
+| 118 | Q4 | L022 | Bank replacement (conditional) | In a binary search tree, where are values smaller than the current node stored? | In its left subtree. | Pending source/content audit |
+| 119 | Q1 | L118 | Published T/F | Extreme Programming (XP) uses practices such as pair programming and frequent testing. | True — These practices help identify errors early and provide frequent feedback. | Pending source/content audit |
+| 119 | Q2 | L028 | Published MCQ | Which cell values are grouped for sum-of-products Karnaugh map simplification? | 1s | Pending source/content audit |
+| 119 | Q3 | L020 | Bank replacement (conditional) | Enqueue X, then Y, onto an empty queue. Dequeue once. What remains? | Y remains at the front. X was removed first because a queue is FIFO. | Pending source/content audit |
+| 119 | Q4 | L077 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 120 | Q1 | L119 | Published T/F | Risk analysis is not part of the Spiral development model. | False — Each cycle of the Spiral model includes identifying and analysing risks. | Pending source/content audit |
+| 120 | Q2 | L116 | Published MCQ | Which tool combines separately compiled modules? | Linker | Pending source/content audit |
+| 120 | Q3 | L030 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 120 | Q4 | L001 | Bank replacement (conditional) | Convert unsigned binary 1010 to denary. | 10. | Pending source/content audit |
+| 121 | Q1 | L120 | Published T/F | A trace table should record variable changes in the order the algorithm executes them. | True — Following the actual execution order is essential to tracing a program. | Pending source/content audit |
+| 121 | Q2 | L113 | Published MCQ | Which licensing model permits access to and modification of source code? | Open source | Pending source/content audit |
+| 121 | Q3 | L025 | Bank replacement (conditional) | Why does binary search require sorted data? | Comparing the target with the middle element allows approximately half the remaining search interval to be discarded. | Pending source/content audit |
+| 121 | Q4 | L026 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 122 | Q1 | L121 | Published T/F | Validation proves that a user's data is factually correct. | False — Validation checks whether input satisfies defined rules, not whether it is true. | Pending source/content audit |
+| 122 | Q2 | L107 | Published MCQ | Which technique maps virtual pages to frames? | Paging | Pending source/content audit |
+| 122 | Q3 | L022 | Bank replacement (conditional) | In a binary search tree, where are keys smaller than the current node’s key stored? | In its left subtree. | Pending source/content audit |
+| 122 | Q4 | L017 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 123 | Q1 | L122 | Published T/F | A development method should be selected using the project's requirements and constraints. | True — Risk, deadlines and changing requirements affect which approach fits. | Pending source/content audit |
+| 123 | Q2 | L101 | Published MCQ | What describes multiple cores working simultaneously? | Parallelism | Pending source/content audit |
+| 123 | Q3 | L077 | Bank replacement (conditional) | What is the worst-case time complexity of linear search? | O(n). It may need to examine every element. | Pending source/content audit |
+| 123 | Q4 | L020 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 124 | Q1 | L123 | Published T/F | Procedural programming and object-oriented programming organise programs in exactly the same way. | False — Procedural programming organises code around procedures and functions. Object-oriented programming encapsulates attributes and methods in objects. | Pending source/content audit |
+| 124 | Q2 | L086 | Published MCQ | Which type of error causes incorrect results despite valid syntax? | Logic error | Pending source/content audit |
+| 124 | Q3 | L001 | Bank replacement (conditional) | Convert unsigned binary 1010 to denary. | 10, because 8 + 2 = 10. | Pending source/content audit |
+| 124 | Q4 | L019 | Bank replacement (conditional) | Besides data, what must a node in a singly linked list store? | A pointer or reference to the next node. | Pending source/content audit |
+| 125 | Q1 | L124 | Published T/F | A procedural program can use modules to separate related tasks. | True — Modularity reduces duplication and makes code easier to maintain. | Pending source/content audit |
+| 125 | Q2 | L074 | Published MCQ | Which Big O notation represents linear time complexity? | O(n) | Pending source/content audit |
+| 125 | Q3 | L030 | Bank replacement (conditional) | A full adder has A = 1, B = 1 and carry-in = 0. State both outputs. | Sum = 0; carry-out = 1. | Pending source/content audit |
+| 125 | Q4 | L090 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 126 | Q1 | L125 | Published T/F | An operand in an LMC instruction can never specify a memory address. | False — Instructions such as LDA and STA use an operand to specify a memory address. | Pending source/content audit |
+| 126 | Q2 | L062 | Published MCQ | What describes a task that relies on another task’s completion? | Dependency | Pending source/content audit |
+| 126 | Q3 | L001 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 126 | Q4 | L011 | Bank replacement (conditional) | What is a parameter in a function? | A named input in the function definition that receives a supplied argument. | Pending source/content audit |
+| 127 | Q1 | L126 | Published T/F | Immediate addressing uses a value contained in the instruction itself. | True — Direct addressing instead supplies an address of the operand. | Pending source/content audit |
+| 127 | Q2 | L038 | Published MCQ | What is an instance of a class called? | Object | Pending source/content audit |
+| 127 | Q3 | L074 | Bank replacement (conditional) | What is the worst-case time complexity of linear search? | O(n), since it may need to examine every element. | Pending source/content audit |
+| 127 | Q4 | L105 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 128 | Q1 | L127 | Published T/F | Lossy compression allows the original data to be reconstructed exactly in every case. | False — Lossless compression allows exact reconstruction. Lossy compression discards some information. | Pending source/content audit |
+| 128 | Q2 | L124 | Published MCQ | Which programming paradigm organises code around procedures? | Procedural | Pending source/content audit |
+| 128 | Q3 | L011 | Bank replacement (conditional) | What is a parameter in a function declaration? | A named input that receives an argument when the function is called. | Pending source/content audit |
+| 128 | Q4 | L022 | Bank replacement (conditional) | Which subtree of a binary search tree holds values smaller than the current node? | The left subtree. | Pending source/content audit |
+| 129 | Q1 | L128 | Published T/F | Run-length encoding can represent a repeated run by storing a value and a count. | True — Long runs may compress well but short alternating sequences may not. | Pending source/content audit |
+| 129 | Q2 | L121 | Published MCQ | Which process checks that input values are allowed? | Validation | Pending source/content audit |
+| 129 | Q3 | L105 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 129 | Q4 | L030 | Bank replacement (conditional) | A full adder adds 1 + 1 with carry-in = 0. Give the sum bit and carry-out. | Sum = 0, carry-out = 1 (binary result 10). | Pending source/content audit |
+| 130 | Q1 | L129 | Published T/F | Dictionary-based compression stores every repeated sequence in full each time it occurs. | False — Repeated sequences can be replaced by references to entries in a dictionary. | Pending source/content audit |
+| 130 | Q2 | L115 | Published MCQ | Which compilation stage generates target code? | Code generation | Pending source/content audit |
+| 130 | Q3 | L022 | Bank replacement (conditional) | In a binary search tree, which subtree contains smaller keys? | The left subtree of the current node. | Pending source/content audit |
+| 130 | Q4 | L020 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 131 | Q1 | L130 | Published T/F | Symmetric encryption uses the same shared secret key for encryption and decryption. | True — Both parties need secure access to the key. | Pending source/content audit |
+| 131 | Q2 | L109 | Published MCQ | Which scheduler runs jobs in arrival order? | FCFS | Pending source/content audit |
+| 131 | Q3 | L030 | Bank replacement (conditional) | A full adder has A = 1, B = 1 and carry-in = 0. State both outputs. | Sum = 0; carry-out = 1. | Pending source/content audit |
+| 131 | Q4 | L001 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 132 | Q1 | L131 | Published T/F | Both keys used in asymmetric encryption must be kept secret. | False — The public key may be distributed. The private key must be kept secret. | Pending source/content audit |
+| 132 | Q2 | L096 | Published MCQ | Which LMC instruction accepts an input? | INP | Pending source/content audit |
+| 132 | Q3 | L020 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 132 | Q4 | L074 | Bank replacement (conditional) | Which standard searching algorithm has worst-case time complexity O(n)? | Linear search (also called sequential search). | Pending source/content audit |
+| 133 | Q1 | L132 | Published T/F | Hybrid encryption can use public-key techniques to establish a symmetric session key. | True — Fast symmetric encryption then protects the bulk data. | Pending source/content audit |
+| 133 | Q2 | L082 | Published MCQ | Which value partitions an array in quicksort? | Pivot | Pending source/content audit |
+| 133 | Q3 | L074 | Bank replacement (conditional) | State the worst-case time complexity of binary search on a sorted array. | O(log n). Each comparison eliminates approximately half the remaining search interval. | Pending source/content audit |
+| 133 | Q4 | L077 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 134 | Q1 | L133 | Published T/F | A cryptographic hash value can be decrypted to recover the original message. | False — A cryptographic hash function is designed to be one-way. It is not an encryption algorithm. | Pending source/content audit |
+| 134 | Q2 | L070 | Published MCQ | What is an estimate used to guide a search called? | Heuristic | Pending source/content audit |
+| 134 | Q3 | L023 | Bank replacement (conditional) | What does a hash function calculate from a key in a hash table? | A hash value used to select a storage index or bucket. | Pending source/content audit |
+| 134 | Q4 | L030 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 135 | Q1 | L134 | Published T/F | A primary key uniquely identifies a row in a relational database table. | True — It must distinguish each record. | Pending source/content audit |
+| 135 | Q2 | L047 | Published MCQ | In the 2D array board[row, column], what does the second index select? | Column | Pending source/content audit |
+| 135 | Q3 | L105 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 135 | Q4 | L030 | Bank replacement (conditional) | Which item is removed first from a FIFO queue? | The item at the front, which was added earliest among the remaining items. | Pending source/content audit |
+| 136 | Q1 | L135 | Published T/F | A many-to-many relationship can be represented using a single foreign key in either of the two original tables. | False — A linking table contains foreign keys referencing both original tables, creating two one-to-many relationships. | Pending source/content audit |
+| 136 | Q2 | L132 | Published MCQ | Which approach combines symmetric and asymmetric encryption? | Hybrid | Pending source/content audit |
+| 136 | Q3 | L077 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 136 | Q4 | L074 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 137 | Q1 | L136 | Published T/F | Second Normal Form (2NF) requires a table to be in 1NF with no partial dependencies of non-key attributes on a composite candidate key. | True — Each non-key attribute must depend on the whole key rather than only part of it. | Pending source/content audit |
+| 137 | Q2 | L129 | Published MCQ | Which compression technique replaces repeated sequences with dictionary references? | Dictionary-based | Pending source/content audit |
+| 137 | Q3 | L030 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 137 | Q4 | L134 | Bank replacement (conditional) | What is a composite key in a relational database? | A key made from two or more attributes that together uniquely identify a record. | Pending source/content audit |
+| 138 | Q1 | L137 | Published T/F | Third Normal Form (3NF) allows a non-key attribute to depend transitively on a key through another non-key attribute. | False — 3NF removes such transitive dependencies. | Pending source/content audit |
+| 138 | Q2 | L123 | Published MCQ | Which paradigm organises code around objects? | OOP | Pending source/content audit |
+| 138 | Q3 | L020 | Bank replacement (conditional) | Which element is removed first from a FIFO queue? | The element added earliest, at the front of the queue. | Pending source/content audit |
+| 138 | Q4 | L105 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 139 | Q1 | L138 | Published T/F | A SQL JOIN can combine rows from related tables using a matching condition. | True — It supports retrieving fields stored in separate tables. | Pending source/content audit |
+| 139 | Q2 | L117 | Published MCQ | Which software development model follows sequential stages? | Waterfall | Pending source/content audit |
+| 139 | Q3 | L074 | Bank replacement (conditional) | State the worst-case time complexity of binary search on a sorted array. | O(log n). Each comparison eliminates approximately half the remaining search interval. | Pending source/content audit |
+| 139 | Q4 | L077 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 140 | Q1 | L139 | Published T/F | An SQL DELETE statement without a WHERE clause removes only one row from a table. | False — Without a WHERE clause, DELETE removes all rows if the statement executes successfully. | Pending source/content audit |
+| 140 | Q2 | L104 | Published MCQ | Which storage typically uses magnetic platters? | HDD | Pending source/content audit |
+| 140 | Q3 | L001 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 140 | Q4 | L020 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 141 | Q1 | L140 | Published T/F | Referential integrity prevents a non-null foreign key from referencing a record that does not exist. | True — A foreign key value must match a referenced key value unless a permitted NULL is used. | Pending source/content audit |
+| 141 | Q2 | L090 | Published MCQ | Which CPU component coordinates instruction execution? | Control unit | Pending source/content audit |
+| 141 | Q3 | L026 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 141 | Q4 | L090 | Bank replacement (conditional) | What is the purpose of the accumulator register? | To hold working data and intermediate results from ALU operations. | Pending source/content audit |
+| 142 | Q1 | L141 | Published T/F | The atomicity property of ACID allows a database transaction to be permanently applied only in part. | False — Atomicity requires either all operations in a transaction to be committed or none of them. | Pending source/content audit |
+| 142 | Q2 | L078 | Published MCQ | Which search needs sorted input? | Binary | Pending source/content audit |
+| 142 | Q3 | L020 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 142 | Q4 | L073 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 143 | Q1 | L142 | Published T/F | A WAN connects networks across a wider geographical area than a typical LAN. | True — A LAN normally serves a local site; a WAN spans larger distances. | Pending source/content audit |
+| 143 | Q2 | L053 | Published MCQ | Which data structure supports breadth-first graph traversal? | Queue | Pending source/content audit |
+| 143 | Q3 | L090 | Bank replacement (conditional) | What is the purpose of the accumulator register? | It holds intermediate values and results of arithmetic or logic operations. | Pending source/content audit |
+| 143 | Q4 | L074 | Bank replacement (conditional) | Which has better worst-case time complexity on a sorted array: linear search or binary search? | Binary search: O(log n), compared with O(n) for linear search. | Pending source/content audit |
+| 144 | Q1 | L143 | Published T/F | The Internet Protocol (IP) is responsible for rendering the contents of a web page. | False — IP provides logical addressing and enables packets to be routed between networks. A web browser renders page content. | Pending source/content audit |
+| 144 | Q2 | L140 | Published MCQ | Which database integrity rule ensures foreign keys reference valid records? | Referential integrity | Pending source/content audit |
+| 144 | Q3 | L073 | Bank replacement (conditional) | What is the purpose of a trace table? | To record changes to variable values and outputs during algorithm execution. | Pending source/content audit |
+| 144 | Q4 | L001 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 145 | Q1 | L144 | Published T/F | The Domain Name System (DNS) can resolve a domain name to an IP address. | True — DNS allows users to identify network destinations using domain names rather than numeric IP addresses. | Pending source/content audit |
+| 145 | Q2 | L137 | Published MCQ | Which normal form removes transitive dependencies of non-key attributes? | 3NF | Pending source/content audit |
+| 145 | Q3 | L074 | Bank replacement (conditional) | Which search has lower worst-case time complexity on a sorted array: linear or binary? | Binary search: O(log n), compared with O(n) for linear search. | Pending source/content audit |
+| 145 | Q4 | L026 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 146 | Q1 | L145 | Published T/F | Packet switching requires a dedicated communication circuit between sender and receiver for the duration of the transfer. | False — Packet switching divides data into packets that can travel independently over shared network links. A dedicated circuit is not required. | Pending source/content audit |
+| 146 | Q2 | L131 | Published MCQ | Which encryption method uses a public-private key pair? | Asymmetric | Pending source/content audit |
+| 146 | Q3 | L020 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 146 | Q4 | L026 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 147 | Q1 | L146 | Published T/F | Phishing can trick a user into disclosing authentication credentials, such as a username and password. | True — Phishing uses deceptive communications or websites to persuade users to disclose sensitive information. | Pending source/content audit |
+| 147 | Q2 | L125 | Published MCQ | Which language uses symbolic machine instructions? | Assembly | Pending source/content audit |
+| 147 | Q3 | L105 | Bank replacement (conditional) | Which is volatile memory: RAM or ROM? | RAM. Conventional RAM loses its contents when power is removed. | Pending source/content audit |
+| 147 | Q4 | L143 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 148 | Q1 | L147 | Published T/F | A firewall guarantees that all malicious network traffic will be detected and blocked. | False — A firewall monitors and filters network traffic according to configured rules. It cannot detect or prevent every type of attack. | Pending source/content audit |
+| 148 | Q2 | L111 | Published MCQ | Which system software enables communication between the OS and a hardware device? | Device driver | Pending source/content audit |
+| 148 | Q3 | L026 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 148 | Q4 | L134 | Bank replacement (conditional) | What is a foreign key used for in a relational database? | To reference a key in a related table, establishing a relationship between records. | Pending source/content audit |
+| 149 | Q1 | L148 | Published T/F | A router forwards packets between networks, while a switch forwards frames within a local area network (LAN). | True — A router uses destination IP addresses. A conventional network switch forwards frames using destination MAC addresses. | Pending source/content audit |
+| 149 | Q2 | L099 | Published MCQ | Which instruction set architecture favours simpler instructions? | RISC | Pending source/content audit |
+| 149 | Q3 | L143 | Bank replacement (conditional) | Which TCP/IP layer handles routing IP packets between networks? | The internet layer. | Pending source/content audit |
+| 149 | Q4 | L020 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 150 | Q1 | L149 | Published T/F | A peer-to-peer network requires all shared resources to be managed by a dedicated central server. | False — Peers can provide and request resources directly without requiring a dedicated central server. | Pending source/content audit |
+| 150 | Q2 | L086 | Published MCQ | Which type of error causes incorrect results despite valid syntax? | Logic error | Pending source/content audit |
+| 150 | Q3 | L134 | Bank replacement (conditional) | What is the purpose of a foreign key? | It references a key in a related table (or the same table), establishing a relationship between records. | Pending source/content audit |
+| 150 | Q4 | L105 | Bank replacement (conditional) | Which main memory is volatile: RAM or ROM? | RAM. It loses its contents when power is removed. | Pending source/content audit |
+| 151 | Q1 | L150 | Published T/F | An HTML form can contain labelled input elements for users to enter data. | True — Semantic markup helps structure forms and make them accessible. | Pending source/content audit |
+| 151 | Q2 | L061 | Published MCQ | What specifies a requirement that must hold before an algorithm executes? | Precondition | Pending source/content audit |
+| 151 | Q3 | L134 | Bank replacement (conditional) | What is a foreign key in a relational database? | A field or combination of fields that references a key in a related table, or the same table. | Pending source/content audit |
+| 151 | Q4 | L148 | Bank replacement (conditional) | What is the role of a router? | It forwards packets between networks using IP addresses. | Pending source/content audit |
+| 152 | Q1 | L151 | Published T/F | In CSS, an element's padding is outside its border. | False — Padding lies between content and border; margin is outside the border. | Pending source/content audit |
+| 152 | Q2 | L148 | Published MCQ | Which device forwards packets between IP networks? | Router | Pending source/content audit |
+| 152 | Q3 | L025 | Bank replacement (conditional) | What condition must data satisfy before binary search can be used? | The data must be sorted by the search key. | Pending source/content audit |
+| 152 | Q4 | L020 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 153 | Q1 | L152 | Published T/F | JavaScript event handlers can respond to a user's interaction with a page. | True — For example, a click handler can update the DOM. | Pending source/content audit |
+| 153 | Q2 | L145 | Published MCQ | Which switching method divides data into separately addressed units? | Packet switching | Pending source/content audit |
+| 153 | Q3 | L148 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 153 | Q4 | L094 | Bank replacement (conditional) | What does a cache hit mean? | The requested data or instruction is already in the cache. | Pending source/content audit |
+| 154 | Q1 | L153 | Published T/F | Client-side form validation makes server-side validation unnecessary. | False — Server-side checks remain necessary because client-side checks can be bypassed. | Pending source/content audit |
+| 154 | Q2 | L139 | Published MCQ | Which SQL keyword modifies existing rows? | UPDATE | Pending source/content audit |
+| 154 | Q3 | L020 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 154 | Q4 | L134 | Bank replacement (conditional) | What is a foreign key in a relational database? | An attribute or combination of attributes that references a key in a related table. | Pending source/content audit |
+| 155 | Q1 | L154 | Published T/F | Search engines use web crawlers to discover web pages before indexing their content. | True — Crawlers discover pages by following hyperlinks. Indexing organises information about pages so it can be retrieved in search results. | Pending source/content audit |
+| 155 | Q2 | L133 | Published MCQ | Which function produces a fixed-length message digest? | Hashing | Pending source/content audit |
+| 155 | Q3 | L094 | Bank replacement (conditional) | What is a cache hit? | The requested data or instruction is already present in the cache. | Pending source/content audit |
+| 155 | Q4 | L025 | Bank replacement (conditional) | What condition must data meet before binary search can be used? | The data must be sorted in the order used by the search. | Pending source/content audit |
+| 156 | Q1 | L155 | Published T/F | The PageRank algorithm calculates the importance of a web page solely from its word count. | False — PageRank uses incoming hyperlinks, taking account of the importance of the pages providing those links. | Pending source/content audit |
+| 156 | Q2 | L120 | Published MCQ | Which table records variable values during algorithm execution? | Trace table | Pending source/content audit |
+| 156 | Q3 | L134 | Bank replacement (conditional) | What is a foreign key in a relational database? | A field or combination of fields that references a key in a related table, or the same table. | Pending source/content audit |
+| 156 | Q4 | L148 | Bank replacement (conditional) | What is the role of a router? | It forwards packets between networks using IP addresses. | Pending source/content audit |
+| 157 | Q1 | L156 | Published T/F | Server-side processing runs on a server rather than in the user's browser. | True — The server can apply logic and send a result back to the client. | Pending source/content audit |
+| 157 | Q2 | L106 | Published MCQ | Which system software manages hardware resources? | Operating system | Pending source/content audit |
+| 157 | Q3 | L074 | Bank replacement (conditional) | State the worst-case time complexity of binary search on a sorted array. | O(log n), because each comparison eliminates approximately half the remaining search interval. | Pending source/content audit |
+| 157 | Q4 | L132 | Bank replacement (conditional) | Why does HTTPS not guarantee that a website is trustworthy? | HTTPS protects data in transit and authenticates the server, but does not guarantee that its operator is trustworthy. | Pending source/content audit |
+| 158 | Q1 | L157 | Published T/F | The Data Protection Act 2018 allows organisations to use collected personal data for any purpose without restriction. | False — Personal data must be processed lawfully and for specified, explicit and legitimate purposes, subject to applicable data protection requirements. | Pending source/content audit |
+| 158 | Q2 | L094 | Published MCQ | Which processor characteristic is measured in clock cycles per second? | Clock speed | Pending source/content audit |
+| 158 | Q3 | L140 | Bank replacement (conditional) | What does referential integrity ensure in a relational database? | Every non-null foreign key references an existing valid key in the referenced table. | Pending source/content audit |
+| 158 | Q4 | L107 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 159 | Q1 | L158 | Published T/F | Unauthorised access to computer material is an offence under the Computer Misuse Act 1990. | True — Knowingly obtaining unauthorised access to computer material with the required intent is an offence under the Act. | Pending source/content audit |
+| 159 | Q2 | L069 | Published MCQ | What is a value markedly different from most other observations called? | Outlier | Pending source/content audit |
+| 159 | Q3 | L132 | Bank replacement (conditional) | Why does an HTTPS padlock not guarantee that a website is trustworthy? | HTTPS encrypts data in transit and authenticates the connection, but does not guarantee that the website operator is honest. | Pending source/content audit |
+| 159 | Q4 | L074 | Bank replacement (conditional) | What is the worst-case time complexity of binary search? | O(log n) for sorted data with direct indexed access. | Pending source/content audit |
+| 160 | Q1 | L159 | Published T/F | Acknowledging the copyright owner automatically grants permission to copy copyrighted software. | False — Under the Copyright, Designs and Patents Act 1988, copying protected software requires permission, an appropriate licence or an applicable statutory exception. | Pending source/content audit |
+| 160 | Q2 | L156 | Published MCQ | Which type of web processing executes code on the user’s device? | Client-side | Pending source/content audit |
+| 160 | Q3 | L107 | Bank replacement (conditional) | What is the purpose of memory management in an operating system? | To allocate and reclaim memory for processes and protect their memory from unauthorised access. | Pending source/content audit |
+| 160 | Q4 | L140 | Bank replacement (conditional) | What is referential integrity in a relational database? | Every non-null foreign key must reference an existing key in the related table. | Pending source/content audit |
+| 181 | Q1 | H446-Year12-algorithms | Published T/F | Binary search requires data sorted by the search key. | True — Comparing the target with the middle element allows half of the remaining search interval to be discarded. | Pending source/content audit |
+| 181 | Q2 | L091 | Published MCQ | Which register holds the address of the memory location being accessed? | MAR | Pending source/content audit |
+| 181 | Q3 | L020 | Bank replacement (conditional) | Push A, B, C onto a stack in that order. Which item is popped first? | C. A stack uses last in, first out (LIFO). | Pending source/content audit |
+| 181 | Q4 | L011 | Bank replacement (conditional) | AddTwo(x) returns x + 2. Calculate AddTwo(AddTwo(3)), showing both function calls. | AddTwo(3) = 5; AddTwo(5) = 7. | Pending source/content audit |
+| 182 | Q1 | L181 | Published T/F | A terminating recursive algorithm does not need a base case. | False — A base case provides a stopping condition so that recursive calls terminate. | Pending source/content audit |
+| 182 | Q2 | L052 | Published MCQ | In a binary search tree, which subtree contains smaller keys? | Left | Pending source/content audit |
+| 182 | Q3 | L020 | Bank replacement (conditional) | A stack contains P, Q, R from bottom to top. Pop once. What is now on top? | Q. Popping removes R, the top element. | Pending source/content audit |
+| 182 | Q4 | L011 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 183 | Q1 | L182 | Published T/F | Nested recursive calls return in the reverse order from which they were entered. | True — The call stack unwinds after the base case. | Pending source/content audit |
+| 183 | Q2 | L011 | Published MCQ | Which subroutine returns a value? | Function | Pending source/content audit |
+| 183 | Q3 | L010 | Bank replacement (conditional) | Starting at n = 40, a loop halves n using integer division. Give the next three values. | 20, 10, 5. | Pending source/content audit |
+| 183 | Q4 | L181 + L182 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 184 | Q1 | L183 | Published T/F | When debugging a recursive function, its base case never needs to be checked. | False — An incorrect or unreachable base case can cause non-termination or an incorrect return value. | Pending source/content audit |
+| 184 | Q2 | L181 | Published MCQ | Which case terminates recursion? | Base case | Pending source/content audit |
+| 184 | Q3 | L026 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 184 | Q4 | L079 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 185 | Q1 | L184 | Published T/F | After a complete pass of ascending bubble sort, the largest remaining unsorted value is in its correct position. | True — Adjacent elements are swapped when the left element is greater than the right. | Pending source/content audit |
+| 185 | Q2 | L182 | Published MCQ | Which structure stores active function call frames? | Call stack | Pending source/content audit |
+| 185 | Q3 | L020 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 185 | Q4 | L184 | Bank replacement (conditional) | How can bubble sort stop early when the data is already sorted? | Use a flag to track swaps. Stop when a complete pass makes no swaps. | Pending source/content audit |
+| 186 | Q1 | L185 | Published T/F | Insertion sort rebuilds the entire sorted section from scratch for each new element. | False — Insertion sort extends the existing sorted section by inserting the next element into its correct position. | Pending source/content audit |
+| 186 | Q2 | L160 | Published MCQ | Which Act covers interception of communications? | RIPA | Pending source/content audit |
+| 186 | Q3 | L017 | Bank replacement (conditional) | What is a.Length for the C# array int[] a = {8, 5, 2, 1}? | 4 elements. | Pending source/content audit |
+| 186 | Q4 | L185 | Bank replacement (conditional) | Insertion sort has a sorted section [4,7,9]. Insert 6. Give its position and the values shifted. | Insert 6 between 4 and 7. Shift 9, then 7, one position right. | Pending source/content audit |
+| 187 | Q1 | L186 | Published T/F | Merge sort combines already-sorted sublists into a larger sorted list. | True — It repeatedly selects the next smallest available element for ascending order. | Pending source/content audit |
+| 187 | Q2 | L151 | Published MCQ | Which language controls the presentation of HTML elements? | CSS | Pending source/content audit |
+| 187 | Q3 | L186 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 187 | Q4 | L181 + L186 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 188 | Q1 | L187 | Published T/F | Linear search requires the list to be sorted first. | False — Linear search checks elements in turn and works on unsorted data. | Pending source/content audit |
+| 188 | Q2 | L128 | Published MCQ | Which compression technique stores repeated values and their run lengths? | RLE | Pending source/content audit |
+| 188 | Q3 | L017 | Bank replacement (conditional) | What is the last valid index of a seven-element zero-indexed array? | 6. The indexes run from 0 to 6. | Pending source/content audit |
+| 188 | Q4 | L025 | Bank replacement (conditional) | Calculate the integer midpoint when low = 2 and high = 8. | 5, using (2 + 8) DIV 2. | Pending source/content audit |
+| 189 | Q1 | L188 | Published T/F | Binary search repeatedly narrows a sorted list's search interval. | True — The midpoint comparison determines the interval to keep. | Pending source/content audit |
+| 189 | Q2 | L100 | Published MCQ | Which processor is designed for highly parallel graphics calculations? | GPU | Pending source/content audit |
+| 189 | Q3 | L020 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 189 | Q4 | L021 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 190 | Q1 | L189 | Published T/F | For large input sizes n, linear time complexity O(n) grows more slowly than logarithmic time complexity O(log n). | False — Logarithmic growth is slower than linear growth as input size increases. | Pending source/content audit |
+| 190 | Q2 | L060 | Published MCQ | What must be checked when assessing whether a model is valid? | Assumptions | Pending source/content audit |
+| 190 | Q3 | L026 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 190 | Q4 | L083 | Bank replacement (conditional) | Why does Dijkstra’s algorithm next select the unvisited node with the smallest tentative distance? | With non-negative edge weights, no shorter path to that node can be found via the other unvisited nodes. Its shortest distance can be finalised. | Pending source/content audit |
+| 191 | Q1 | L190 | Published T/F | A local variable can be accessed only within its scope. | True — Scope defines the part of a program in which a variable can be accessed. | Pending source/content audit |
+| 191 | Q2 | L008 | Published MCQ | Which character set supports the widest range of writing systems? | Unicode | Pending source/content audit |
+| 191 | Q3 | L017 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 191 | Q4 | L010 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 192 | Q1 | L191 | Published T/F | A function that returns a value and a procedure that returns no value have the same return behaviour. | False — A function returns a result to the caller, whereas a procedure does not return a result. | Pending source/content audit |
+| 192 | Q2 | L187 | Published MCQ | Which search examines elements sequentially? | Linear search | Pending source/content audit |
+| 192 | Q3 | L017 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 192 | Q4 | L011 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 193 | Q1 | L192 | Published T/F | Passing a variable by reference allows a subroutine to modify the caller’s variable. | True — Passing by reference gives access to the original variable; passing by value supplies a copy of its value. | Pending source/content audit |
+| 193 | Q2 | L184 | Published MCQ | Which sort repeatedly swaps adjacent out-of-order elements? | Bubble sort | Pending source/content audit |
+| 193 | Q3 | L001 | Bank replacement (conditional) | Convert unsigned binary 00001010 to denary. | 10, because 8 + 2 = 10. | Pending source/content audit |
+| 193 | Q4 | L002 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 194 | Q1 | L193 | Published T/F | An arithmetic right shift of a negative two's-complement value always fills left positions with zeros. | False — An arithmetic right shift preserves the sign bit, filling with ones for a negative number. | Pending source/content audit |
+| 194 | Q2 | L181 | Published MCQ | Which case terminates recursion? | Base case | Pending source/content audit |
+| 194 | Q3 | L004 | Bank replacement (conditional) | Convert the binary fraction 0.1₂ to denary. | 0.5, because the first fractional bit has a place value of 2⁻¹. | Pending source/content audit |
+| 194 | Q4 | L004 | Bank replacement (conditional) | Calculate the denary value of 0.5 × 2³. | 0.5 × 8 = 4. | Pending source/content audit |
+| 195 | Q1 | L194 | Published T/F | A positive normalised two’s complement binary mantissa starts with the bits 01. | True — The sign bit is 0 and the first fractional bit is 1. A negative normalised mantissa starts with 10. | Pending source/content audit |
+| 195 | Q2 | L159 | Published MCQ | Which Act protects copyright in software? | CDPA | Pending source/content audit |
+| 195 | Q3 | L004 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 195 | Q4 | L006 | Bank replacement (conditional) | Add the binary fractions 0.1000₂ and 0.0100₂. | 0.1100₂ = 0.75 in denary. | Pending source/content audit |
+| 196 | Q1 | L195 | Published T/F | Two floating-point mantissas with unequal exponents can be added without alignment. | False — Align exponents first so corresponding binary positions have the same value. | Pending source/content audit |
+| 196 | Q2 | L136 | Published MCQ | Which normal form removes partial dependencies on a composite key? | 2NF | Pending source/content audit |
+| 196 | Q3 | L017 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 196 | Q4 | L017 | Bank replacement (conditional) | Given a = [1,2,3], execute a[0] = a[1]+a[2]. Give the resulting array. | [5,2,3], because 2 + 3 = 5. | Pending source/content audit |
+| 197 | Q1 | L196 | Published T/F | A record can group named fields of different data types. | True — For example, a record can contain a string field and an integer field. | Pending source/content audit |
+| 197 | Q2 | L107 | Published MCQ | Which technique maps virtual pages to frames? | Paging | Pending source/content audit |
+| 197 | Q3 | L010 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 197 | Q4 | L020 | Bank replacement (conditional) | Push 2, then 5 onto an empty stack. Pop once. Which value is removed? | 5, the last item pushed (LIFO). | Pending source/content audit |
+| 198 | Q1 | L197 | Published T/F | A queue removes the most recently added element before any older elements. | False — A queue uses first in, first out (FIFO). The earliest added element is removed first. | Pending source/content audit |
+| 198 | Q2 | L068 | Published MCQ | Which technique abandons a failed branch and tries an alternative? | Backtracking | Pending source/content audit |
+| 198 | Q3 | L181 | Bank replacement (conditional) | What is a base case in recursion? | A case that returns a result or terminates without making another recursive call. | Pending source/content audit |
+| 198 | Q4 | L020 | Bank replacement (conditional) | A queue contains A, B, C from front to rear. Dequeue once, then enqueue D. Give the final order from front to rear. | B, C, D. A is removed and D joins the rear. | Pending source/content audit |
+| 199 | Q1 | L198 | Published T/F | A linked-list node can store data together with a reference to another node. | True — References connect nodes and allow traversal. | Pending source/content audit |
+| 199 | Q2 | L014 | Published MCQ | For board[row, column], what does board.GetLength(1) return? | Column count | Pending source/content audit |
+| 199 | Q3 | L025 | Bank replacement (conditional) | What condition must an array satisfy before binary search can be used? | It must be sorted by the search key. | Pending source/content audit |
+| 199 | Q4 | L198 | Bank replacement (conditional) | Insert node X between A and B in a singly linked list. What must X.next point to before updating A.next? | B. Then set A.next to X, preserving access to B. | Pending source/content audit |
+| 200 | Q1 | L199 | Published T/F | In a binary search tree, keys smaller than a node’s key are stored in its right subtree. | False — Smaller keys are stored in the left subtree; larger keys are stored in the right subtree. | Pending source/content audit |
+| 200 | Q2 | L194 | Published MCQ | Which floating-point component stores the significant binary digits? | Mantissa | Pending source/content audit |
+| 200 | Q3 | L017 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 200 | Q4 | L199 | Bank replacement (conditional) | A binary search tree has root 20, left child 10 and right child 30. Where is 25 inserted? | As the left child of 30: 25 > 20 and 25 < 30. | Pending source/content audit |
+| 201 | Q1 | L200 | Published T/F | An adjacency list records which vertices connect to each vertex in a graph. | True — It represents graph edges using each vertex's neighbours. | Pending source/content audit |
+| 201 | Q2 | L188 | Published MCQ | Which search requires data sorted by the search key? | Binary search | Pending source/content audit |
+| 201 | Q3 | L017 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 201 | Q4 | L023 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 202 | Q1 | L201 | Published T/F | A hash function cannot produce the same hash value for two different keys. | False — A hash collision occurs when different keys produce the same hash value. | Pending source/content audit |
+| 202 | Q2 | L182 | Published MCQ | Which structure stores active function call frames? | Call stack | Pending source/content audit |
+| 202 | Q3 | L026 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 202 | Q4 | L027 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 203 | Q1 | L202 | Published T/F | De Morgan's law transforms NOT (A OR B) into (NOT A) AND (NOT B). | True — Negation distributes across OR while changing it to AND. | Pending source/content audit |
+| 203 | Q2 | L160 | Published MCQ | Which Act covers interception of communications? | RIPA | Pending source/content audit |
+| 203 | Q3 | L026 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 203 | Q4 | L028 | Bank replacement (conditional) | A changes from 0 to 1 while B remains 1. Which variable stays constant? | B stays constant at 1. | Pending source/content audit |
+| 204 | Q1 | L203 | Published T/F | A valid group of four 1s in a Karnaugh map retains every input variable in the simplified term. | False — Input variables that change within the group are eliminated from the simplified term. | Pending source/content audit |
+| 204 | Q2 | L144 | Published MCQ | Which service resolves domain names to IP addresses? | DNS | Pending source/content audit |
+| 204 | Q3 | L002 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 204 | Q4 | L030 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 205 | Q1 | L204 | Published T/F | A full adder produces a sum bit and a carry-out bit. | True — It adds two data bits and a carry-in. | Pending source/content audit |
+| 205 | Q2 | L114 | Published MCQ | Which translator converts high-level source code into target code before execution? | Compiler | Pending source/content audit |
+| 205 | Q3 | L017 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 205 | Q4 | L010 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 206 | Q1 | L205 | Published T/F | The execution order of assignments is irrelevant when tracing an unfamiliar algorithm. | False — Each assignment may change values used by later instructions. | Pending source/content audit |
+| 206 | Q2 | L076 | Published MCQ | Which complexity measure describes an algorithm’s memory requirements? | Space complexity | Pending source/content audit |
+| 206 | Q3 | L019 | Bank replacement (conditional) | What does the head pointer of a linked list identify? | The first node in the logical sequence, using a reference or index. | Pending source/content audit |
+| 206 | Q4 | L020 | Bank replacement (conditional) | Which data structure supports Undo, and why? | A stack, because the most recent operation is undone first (LIFO). | Pending source/content audit |
+| 207 | Q1 | L206 | Published T/F | Choosing between a stack and a queue depends on the required removal order. | True — Stacks are LIFO; queues are FIFO. | Pending source/content audit |
+| 207 | Q2 | L022 | Published MCQ | In a binary search tree, which subtree contains smaller keys? | Left | Pending source/content audit |
+| 207 | Q3 | L010 | Bank replacement (conditional) | How many iterations does for (int i = 0; i < 6; i++) execute? | Six iterations, with i taking values 0 to 5. | Pending source/content audit |
+| 207 | Q4 | L010 | Bank replacement (conditional) | An outer loop runs four times. An inner loop runs four times per outer iteration. How many inner iterations occur? | 4 × 4 = 16. | Pending source/content audit |
+| 208 | Q1 | L207 | Published T/F | For large input sizes n, quadratic time complexity O(n²) grows more slowly than linear time complexity O(n). | False — Quadratic growth increases faster than linear growth as input size increases. | Pending source/content audit |
+| 208 | Q2 | L203 | Published MCQ | Which cell values are grouped for sum-of-products Karnaugh map simplification? | 1s | Pending source/content audit |
+| 208 | Q3 | L011 | Bank replacement (conditional) | In a C# function, what does return count; do? | Ends the function and returns the value of count to the caller. | Pending source/content audit |
+| 208 | Q4 | L009 | Bank replacement (conditional) | Starting with total = 0, add only the even values in [3,4,6]. Give the final total. | 4 + 6 = 10. | Pending source/content audit |
+| 209 | Q1 | L208 | Published T/F | A synoptic program can combine loops, conditions and data structures in one solution. | True — Correct solutions often need several programming techniques together. | Pending source/content audit |
+| 209 | Q2 | L198 | Published MCQ | Which linked-list field identifies the successor node? | Next | Pending source/content audit |
+| 209 | Q3 | L002 | Bank replacement (conditional) | What is the most significant bit of a negative 8-bit two’s-complement integer? | 1. The most significant bit has a negative place value. | Pending source/content audit |
+| 209 | Q4 | L004 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 210 | Q1 | L209 | Published T/F | Increasing colour depth decreases the size of uncompressed image data when the image dimensions remain unchanged. | False — Colour depth is the number of bits per pixel. Increasing it increases the amount of uncompressed image data. | Pending source/content audit |
+| 210 | Q2 | L188 | Published MCQ | Which search requires data sorted by the search key? | Binary search | Pending source/content audit |
+| 210 | Q3 | L025 | Bank replacement (conditional) | What precondition must the data satisfy for binary search? | It must be sorted by the search key. | Pending source/content audit |
+| 210 | Q4 | L017 | Bank replacement (conditional) | What happens when C# code accesses a[3] in a three-element array? | An IndexOutOfRangeException: the valid indices are 0, 1 and 2. | Pending source/content audit |
+| 211 | Q1 | L210 | Published T/F | Debugging should identify the incorrect step and test the corrected version. | True — A fix needs evidence that the behaviour is now as expected. | Pending source/content audit |
+| 211 | Q2 | L181 | Published MCQ | Which case terminates recursion? | Base case | Pending source/content audit |
+| 211 | Q3 | L020 | Bank replacement (conditional) | Push A, B, C onto a stack in that order. Which item is popped first? | C. A stack uses last in, first out (LIFO). | Pending source/content audit |
+| 211 | Q4 | L023 | Bank replacement (conditional) | A five-bucket hash table uses h(k) = k MOD 5. What is the initial bucket index for key 12? | 2, because 12 MOD 5 = 2. | Pending source/content audit |
+| 212 | Q1 | L211 | Published T/F | A stack removes the oldest item first, while a queue removes the newest. | False — Stacks are LIFO; queues are FIFO. | Pending source/content audit |
+| 212 | Q2 | L152 | Published MCQ | Which language handles DOM events in a web browser? | JavaScript | Pending source/content audit |
+| 212 | Q3 | L185 | Bank replacement (conditional) | In insertion sort, which elements shift right to make room for the next key? | Elements in the sorted section that are greater than the key, when sorting in ascending order. | Pending source/content audit |
+| 212 | Q4 | L189 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 213 | Q1 | L212 | Published T/F | Tracing an algorithm requires variable values to be updated in the order in which instructions execute. | True — A trace table records intermediate variable values and relevant outputs as the algorithm executes. | Pending source/content audit |
+| 213 | Q2 | L123 | Published MCQ | Which paradigm organises code around objects? | OOP | Pending source/content audit |
+| 213 | Q3 | L202 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 213 | Q4 | L004 | Bank replacement (conditional) | Convert 0.1100₂ × 2³ to denary. | 0.75 × 8 = 6. | Pending source/content audit |
+| 214 | Q1 | L213 | Published T/F | A negative binary number represented using two’s complement has a sign bit of 0. | False — The most significant bit is 1 for a negative two’s complement number. | Pending source/content audit |
+| 214 | Q2 | L083 | Published MCQ | Which algorithm finds shortest paths with non-negative edge weights? | Dijkstra’s | Pending source/content audit |
+| 214 | Q3 | L026 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 214 | Q4 | L004 | Bank replacement (conditional) | Convert 0.1000₂ × 2³ to denary. | 0.5 × 8 = 4. | Pending source/content audit |
+| 215 | Q1 | L214 | Published T/F | Assessment feedback should link an incorrect answer to a corrected method or idea. | True — Explaining the correction supports future improvement. | Pending source/content audit |
+| 215 | Q2 | L030 | Published MCQ | Which adder output carries into the next bit position? | Carry-out | Pending source/content audit |
+| 215 | Q3 | L020 | Bank replacement (conditional) | Push A, B, C onto an empty stack, then pop once. List the remaining items from bottom to top. | A, B. C is removed first because the stack uses LIFO. | Pending source/content audit |
+| 215 | Q4 | L202 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 216 | Q1 | L215 | Published T/F | A corrected examination answer needs only the final number and never the working. | False — Clear method and reasoning show what has been improved. | Pending source/content audit |
+| 216 | Q2 | L181 | Published MCQ | Which case terminates recursion? | Base case | Pending source/content audit |
+| 216 | Q3 | L017 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 216 | Q4 | L009 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 217 | Q1 | L216 | Published T/F | Quicksort partitions elements by comparing them with a selected pivot. | True — Partitioning creates smaller subproblems that can then be sorted recursively. | Pending source/content audit |
+| 217 | Q2 | L204 | Published MCQ | Which logic component stores one bit? | Flip-flop | Pending source/content audit |
+| 217 | Q3 | L186 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 217 | Q4 | L216 | Bank replacement (conditional) | Quicksort partitions an array over indices 0–6. The pivot finishes at index 3. Give the two remaining recursive index ranges. | 0–2 and 4–6. Exclude the pivot at index 3. | Pending source/content audit |
+| 218 | Q1 | L217 | Published T/F | After a quicksort partition, the entire array must already be completely sorted. | False — A partition positions values around a pivot; further partitions may be needed. | Pending source/content audit |
+| 218 | Q2 | L197 | Published MCQ | Which data structure uses last in, first out (LIFO)? | Stack | Pending source/content audit |
+| 218 | Q3 | L017 | Bank replacement (conditional) | What is the first valid index of a non-empty C# array? | 0. | Pending source/content audit |
+| 218 | Q4 | L083 | Bank replacement (conditional) | Edge A–B has cost 3 and B–C has cost 5. Calculate the path cost from A via B to C. | 3 + 5 = 8. | Pending source/content audit |
+| 219 | Q1 | L218 | Published T/F | Dijkstra’s algorithm finds shortest paths in graphs with non-negative edge weights. | True — The algorithm repeatedly selects the unvisited reachable vertex with the smallest tentative distance. | Pending source/content audit |
+| 219 | Q2 | L185 | Published MCQ | Which sort inserts each element into a growing sorted section? | Insertion sort | Pending source/content audit |
+| 219 | Q3 | L218 | Bank replacement (conditional) | What is the predecessor of a vertex on a path? | The vertex immediately before it on that path. | Pending source/content audit |
+| 219 | Q4 | L218 | Bank replacement (conditional) | The distance to A is 3, edge A–B costs 4 and B’s current tentative distance is 10. Give B’s updated distance and predecessor. | 3 + 4 = 7, which is less than 10. Set B’s distance to 7 and predecessor to A. | Pending source/content audit |
+| 220 | Q1 | L219 | Published T/F | Dijkstra’s algorithm selects the unvisited node with the largest tentative distance as its next node. | False — It selects the unvisited reachable node with the smallest tentative distance. | Pending source/content audit |
+| 220 | Q2 | L158 | Published MCQ | Which type of access is prohibited under the Computer Misuse Act 1990? | Unauthorised | Pending source/content audit |
+| 220 | Q3 | L083 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 220 | Q4 | L218 | Bank replacement (conditional) | Starting at S, edge S–A costs 4 and edge A–G costs 2. Calculate the path cost S → A → G. | 4 + 2 = 6. | Pending source/content audit |
+| 221 | Q1 | L220 | Published T/F | In A* search, the evaluation function is f(n) = g(n) + h(n). | True — g(n) is the cumulative path cost from the start node to n. h(n) is the estimated cost from n to the goal. | Pending source/content audit |
+| 221 | Q2 | L130 | Published MCQ | Which encryption method uses the same secret key for encryption and decryption? | Symmetric | Pending source/content audit |
+| 221 | Q3 | L218 | Bank replacement (conditional) | A route S–A–G has edge costs 2 and 5. What is its total path cost? | 7, because 2 + 5 = 7. | Pending source/content audit |
+| 221 | Q4 | L220 | Bank replacement (conditional) | The true minimum remaining cost from A is 4. Is a heuristic estimate h(A) = 6 admissible? Explain. | No. It overestimates the true minimum remaining cost. | Pending source/content audit |
+| 222 | Q1 | L221 | Published T/F | A* search guarantees an optimal route even when its heuristic can arbitrarily overestimate the remaining path cost. | False — An admissible heuristic never overestimates the true remaining cost. Optimality depends on the heuristic and the search implementation. | Pending source/content audit |
+| 222 | Q2 | L092 | Published MCQ | Which bus transfers data between processor and memory? | Data bus | Pending source/content audit |
+| 222 | Q3 | L218 | Bank replacement (conditional) | What restriction on edge weights is required by standard Dijkstra’s algorithm? | All edge weights must be non-negative. | Pending source/content audit |
+| 222 | Q4 | L216 | Bank replacement (conditional) | Quicksort partitions indices 0–4, placing the pivot at index 2. Give the two remaining recursive index ranges. | 0–1 and 3–4. | Pending source/content audit |
+| 223 | Q1 | L222 | Published T/F | Justifying the choice of an algorithm involves explaining how it meets the problem requirements and any necessary preconditions. | True — For example, binary search requires data sorted by the search key. | Pending source/content audit |
+| 223 | Q2 | L040 | Published MCQ | Which class member initialises a newly instantiated object? | Constructor | Pending source/content audit |
+| 223 | Q3 | L198 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 223 | Q4 | L198 | Bank replacement (conditional) | Why set a new linked-list node’s Next pointer before replacing the previous node’s Next pointer? | Otherwise the original successor may become unreachable, losing access to the remaining nodes. | Pending source/content audit |
+| 224 | Q1 | L223 | Published T/F | A linked list implemented with object references must store every node contiguously. | False — References connect nodes independently of their memory positions. | Pending source/content audit |
+| 224 | Q2 | L218 | Published MCQ | Which shortest-path algorithm requires non-negative edge weights? | Dijkstra’s | Pending source/content audit |
+| 224 | Q3 | L181 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 224 | Q4 | L052 | Bank replacement (conditional) | Insert 10, 20, 30 in order into an empty binary search tree without rebalancing. Describe its shape. | A right-leaning chain: root 10, right child 20, then right child 30. | Pending source/content audit |
+| 225 | Q1 | L224 | Published T/F | When inserting a key into a binary search tree, a key smaller than the current node’s key is directed to the left subtree. | True — This preserves the binary search tree ordering property. | Pending source/content audit |
+| 225 | Q2 | L216 | Published MCQ | Which value is used to partition elements in quicksort? | Pivot | Pending source/content audit |
+| 225 | Q3 | L190 | Bank replacement (conditional) | What is a local variable? | A variable declared within a method or block, accessible only within its scope. | Pending source/content audit |
+| 225 | Q4 | L041 | Bank replacement (conditional) | An object has Balance = 20. Deposit(5) adds 5 to Balance. Give the new value. | 25. | Pending source/content audit |
+| 226 | Q1 | L225 | Published T/F | Testing an object-oriented program requires checking only a class's constructor. | False — Methods, state changes and interactions also need tests. | Pending source/content audit |
+| 226 | Q2 | L204 | Published MCQ | Which logic component stores one bit? | Flip-flop | Pending source/content audit |
+| 226 | Q3 | L020 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 226 | Q4 | L056 | Bank replacement (conditional) | A binary tree has root R and only one left child L. Give its postorder traversal. | L, then R. | Pending source/content audit |
+| 227 | Q1 | L226 | Published T/F | Post-order tree traversal visits a node after visiting its descendants. | True — In a binary tree the usual sequence is left, right, root. | Pending source/content audit |
+| 227 | Q2 | L192 | Published MCQ | Which parameter-passing method allows modification of the caller’s variable? | By reference | Pending source/content audit |
+| 227 | Q3 | L190 | Bank replacement (conditional) | If a C# local variable shadows a field, which does the unqualified name refer to? | The local variable. Use this.fieldName to refer to the instance field. | Pending source/content audit |
+| 227 | Q4 | L086 | Bank replacement (conditional) | A function returns an unexpected value. What should a trace record to help locate the fault? | The inputs, important variable changes at each step and the value returned. | Pending source/content audit |
+| 228 | Q1 | L227 | Published T/F | An IDE debugger can display final program output but cannot pause a running program. | False — Breakpoints pause execution so that the programmer can inspect variables and step through instructions. | Pending source/content audit |
+| 228 | Q2 | L159 | Published MCQ | Which Act protects copyright in software? | CDPA | Pending source/content audit |
+| 228 | Q3 | L046 | Bank replacement (conditional) | Which C# collection can store a variable number of Book objects? | List<Book>, which stores references to Book objects when Book is a class. | Pending source/content audit |
+| 228 | Q4 | L057 | Bank replacement (conditional) | A Borrow method must reject a book already on loan. Give a test with its expected result. | Set OnLoan = true, call Borrow(), expect false and check that OnLoan remains true. | Pending source/content audit |
+| 229 | Q1 | L228 | Published T/F | A synoptic OOP solution may need classes, objects, methods and justified relationships. | True — The model should link its design to the problem. | Pending source/content audit |
+| 229 | Q2 | L138 | Published MCQ | Which SQL keyword specifies returned columns? | SELECT | Pending source/content audit |
+| 229 | Q3 | L191 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 229 | Q4 | L192 | Bank replacement (conditional) | A function doubles its integer argument and returns the result. What is returned for argument 7? | 14. | Pending source/content audit |
+| 230 | Q1 | L229 | Published T/F | Functional, procedural and object-oriented programming paradigms organise programs in exactly the same way. | False — Functional programming emphasises functions, procedural programming uses procedures and functions, and object-oriented programming organises attributes and methods in objects. | Pending source/content audit |
+| 230 | Q2 | L101 | Published MCQ | Which term describes simultaneous execution on multiple processor cores? | Parallelism | Pending source/content audit |
+| 230 | Q3 | L041 | Bank replacement (conditional) | How can a caller safely request a change to an object’s private state? | Through public methods or accessible properties that control or validate updates. | Pending source/content audit |
+| 230 | Q4 | L192 | Bank replacement (conditional) | Why does Deposit(balance,5); leave the caller’s int balance unchanged when the method only returns an updated value? | The int is passed by value, so the method receives a copy. The return value is discarded; assign it back to balance to update the caller. | Pending source/content audit |
+| 231 | Q1 | L230 | Published T/F | A comparison of programming paradigms should consider their suitability for the task. | True — Different paradigms can make some problems easier to express or maintain. | Pending source/content audit |
+| 231 | Q2 | L048 | Published MCQ | Which C# List method appends an element? | Add | Pending source/content audit |
+| 231 | Q3 | L191 | Bank replacement (conditional) | Which C# keyword passes a function’s result back to its caller? | return. | Pending source/content audit |
+| 231 | Q4 | L192 | Bank replacement (conditional) | Why can passing a parameter using ref in C# make a method harder to debug? | The method can change the caller’s variable as a side effect, without returning a value. | Pending source/content audit |
+| 232 | Q1 | L231 | Published T/F | A local variable declared within a subroutine can be accessed directly by every other subroutine. | False — A local variable can be accessed only within its scope. Values can be passed to other subroutines as parameters. | Pending source/content audit |
+| 232 | Q2 | L229 | Published MCQ | Which programming paradigm encapsulates attributes and methods in objects? | OOP | Pending source/content audit |
+| 232 | Q3 | L010 | Bank replacement (conditional) | When is a while loop’s condition evaluated? | Before each iteration. The body executes only while the Boolean condition is true. | Pending source/content audit |
+| 232 | Q4 | L010 | Bank replacement (conditional) | A while loop starts with count = 0 and repeats while count < 2, adding 1 each time. How many iterations run? | Two iterations, with count changing from 0 to 1 and then to 2. | Pending source/content audit |
+| 233 | Q1 | L232 | Published T/F | An algorithm written in OCR Exam Reference Language can include file-handling operations, selection and iteration. | True — These constructs describe how data is processed and how the flow of execution is controlled. | Pending source/content audit |
+| 233 | Q2 | L223 | Published MCQ | Which field references the successor in an object-based linked list? | Next | Pending source/content audit |
+| 233 | Q3 | L073 | Bank replacement (conditional) | Why is boundary-value testing useful? | Errors often occur at the limits of valid input ranges. Boundary tests check values at and around these limits. | Pending source/content audit |
+| 233 | Q4 | L117 | Bank replacement (conditional) | If requirements change frequently, what is the risk of fixing all requirements before implementation? | Design and code may need significant reworking when requirements change. | Pending source/content audit |
+| 234 | Q1 | L233 | Published T/F | Both Waterfall and Agile require all requirements to be fixed before development begins. | False — Unlike Waterfall, Agile explicitly supports iterative development and responding to changing requirements. | Pending source/content audit |
+| 234 | Q2 | L216 | Published MCQ | Which value is used to partition elements in quicksort? | Pivot | Pending source/content audit |
+| 234 | Q3 | L117 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 234 | Q4 | L119 | Bank replacement (conditional) | Why analyse risks before developing a system that depends on untested hardware? | Technical feasibility problems can be identified before expensive implementation. | Pending source/content audit |
+| 235 | Q1 | L234 | Published T/F | The Spiral model explicitly considers risk during repeated development cycles. | True — Risk assessment helps determine what to build and test next. | Pending source/content audit |
+| 235 | Q2 | L199 | Published MCQ | In a binary search tree, which subtree contains smaller keys? | Left | Pending source/content audit |
+| 235 | Q3 | L026 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 235 | Q4 | L073 | Bank replacement (conditional) | Valid ages are 12–16 inclusive. Give the four test values immediately inside and outside the two boundaries. | 11, 12, 16, 17. The values 12 and 16 are valid; 11 and 17 are invalid. | Pending source/content audit |
+| 236 | Q1 | L235 | Published T/F | A successful test using normal data proves that a program handles all invalid data correctly. | False — Normal test data checks expected inputs. Boundary and invalid test data are needed to check other cases. | Pending source/content audit |
+| 236 | Q2 | L182 | Published MCQ | Which structure stores active function call frames? | Call stack | Pending source/content audit |
+| 236 | Q3 | L017 | Bank replacement (conditional) | What is the last valid index of a four-element C# array? | 3. The indexes run from 0 to 3. | Pending source/content audit |
+| 236 | Q4 | L017 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 237 | Q1 | L236 | Published T/F | Documenting an algorithm should make its steps and decisions clear enough to trace. | True — Clear pseudocode supports understanding and checking behaviour. | Pending source/content audit |
+| 237 | Q2 | L147 | Published MCQ | Which security mechanism filters network traffic using rules? | Firewall | Pending source/content audit |
+| 237 | Q3 | L039 | Bank replacement (conditional) | What does an instance method define in a class? | Behaviour that can be performed by an instance of the class. | Pending source/content audit |
+| 237 | Q4 | L121 | Bank replacement (conditional) | A validator accepts scores from 0 to 100 inclusive. Give two boundary inputs and one invalid input. | Boundary inputs: 0 and 100. An invalid input is −1 or 101. | Pending source/content audit |
+| 238 | Q1 | L237 | Published T/F | Passing a single test proves that a program produces the correct result for every possible input. | False — Testing selected inputs can reveal errors but does not establish correctness for untested inputs. | Pending source/content audit |
+| 238 | Q2 | L108 | Published MCQ | What signals an event requiring the processor’s attention? | Interrupt | Pending source/content audit |
+| 238 | Q3 | L021 | Bank replacement (conditional) | What do vertices and edges represent in a graph? | Vertices represent entities, such as locations; edges represent connections between them. | Pending source/content audit |
+| 238 | Q4 | L083 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 239 | Q1 | L238 | Published T/F | An abstraction leaves out details that do not affect the intended solution. | True — A useful model keeps the properties necessary for its purpose. | Pending source/content audit |
+| 239 | Q2 | L054 | Published MCQ | Which structure maps keys to values? | Dictionary | Pending source/content audit |
+| 239 | Q3 | L047 | Bank replacement (conditional) | A two-dimensional grid contains 7 rows and 7 columns. How many cells are there? | 49 cells, because 7 × 7 = 49. | Pending source/content audit |
+| 239 | Q4 | L061 | Bank replacement (conditional) | Why is caching the square of an integer safer than caching changing attendance data? | The square of the same integer never changes; cached attendance data can become outdated. | Pending source/content audit |
+| 240 | Q1 | L239 | Published T/F | A precondition is something that should be checked only after an algorithm has finished. | False — A precondition must hold before the operation begins. | Pending source/content audit |
+| 240 | Q2 | L233 | Published MCQ | What is a repeated development cycle in Agile called? | Iteration | Pending source/content audit |
+| 240 | Q3 | L073 | Bank replacement (conditional) | An integer input must be at least 1. Give the invalid value immediately below this boundary. | 0. | Pending source/content audit |
+| 240 | Q4 | L026 | Bank replacement (conditional) | For seconds = 61, evaluate seconds >= 1 \|\| seconds <= 60. | True. The first condition is true, so the OR expression is true. | Pending source/content audit |
+| 241 | Q1 | L240 | Published T/F | The order in which subprocedures are called can affect whether a solution works correctly. | True — A dependent operation must wait for the result it needs. For example, a booking must be saved before confirmation. | Pending source/content audit |
+| 241 | Q2 | L229 | Published MCQ | Which programming paradigm encapsulates attributes and methods in objects? | OOP | Pending source/content audit |
+| 241 | Q3 | L039 | Bank replacement (conditional) | What is the state of an object? | The current values of its instance attributes (fields or properties). | Pending source/content audit |
+| 241 | Q4 | L240 | Bank replacement (conditional) | Why must a booking be saved before confirmation is sent? | The save may fail. A confirmation must reflect a successful booking. | Pending source/content audit |
+| 242 | Q1 | L241 | Published T/F | An AND condition is true when just one of its two operands is true. | False — Both operands must be true for AND to return true. | Pending source/content audit |
+| 242 | Q2 | L220 | Published MCQ | Which search uses cumulative path cost and a heuristic? | A* | Pending source/content audit |
+| 242 | Q3 | L009 | Bank replacement (conditional) | What does the Boolean condition in an if statement determine? | Whether the associated branch of code executes. | Pending source/content audit |
+| 242 | Q4 | L026 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 243 | Q1 | L242 | Published T/F | Two tasks can make progress concurrently without executing instructions at exactly the same instant. | True — A single processor core can interleave tasks; simultaneous execution requires suitable parallel resources. | Pending source/content audit |
+| 243 | Q2 | L202 | Published MCQ | Using De Morgan’s law, which operator replaces AND in ¬(A∧B)? | OR | Pending source/content audit |
+| 243 | Q3 | L090 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 243 | Q4 | L030 | Bank replacement (conditional) | A full adder has A = 1, B = 1 and carry-in = 1. Give Sum and carry-out, showing binary addition. | 1 + 1 + 1 = 11₂. Sum = 1, carry-out = 1. | Pending source/content audit |
+| 244 | Q1 | L243 | Published T/F | The Memory Address Register (MAR) stores the data just read from memory. | False — The MAR stores the memory address being accessed. The Memory Data Register (MDR) stores data being transferred to or from memory. | Pending source/content audit |
+| 244 | Q2 | L184 | Published MCQ | Which sort repeatedly swaps adjacent out-of-order elements? | Bubble sort | Pending source/content audit |
+| 244 | Q3 | L117 | Bank replacement (conditional) | How does iterative development differ from a fixed sequence of development stages? | Development takes place in repeated cycles, using feedback to improve successive versions. | Pending source/content audit |
+| 244 | Q4 | L025 | Bank replacement (conditional) | Binary search for 13 in an array containing 0–14 at matching indices. Use integer midpoints and give the indices checked. | low = 0, high = 14, mid = 7; low = 8, high = 14, mid = 11; low = 12, high = 14, mid = 13. Found. Indices: 7, 11, 13. | Pending source/content audit |
+| 245 | Q1 | L244 | Published T/F | Tasks can execute concurrently when their dependencies allow their execution to overlap. | True — Concurrency allows tasks to make progress during overlapping periods; they need not execute simultaneously. | Pending source/content audit |
+| 245 | Q2 | L155 | Published MCQ | Which algorithm ranks web pages using hyperlinks? | PageRank | Pending source/content audit |
+| 245 | Q3 | L117 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 245 | Q4 | L029 | Bank replacement (conditional) | Simplify F = (¬A ∧ ¬B) ∨ (¬A ∧ B). Name the Boolean laws used. | Distributive law: ¬A ∧ (¬B ∨ B). Complement law: ¬A ∧ 1. Identity law: ¬A. The adjacent K-map cells differ only in B. | Pending source/content audit |
+| 246 | Q1 | L245 | Published T/F | The only factor when selecting a software development methodology is the programmer’s personal preference. | False — Requirements, risks, available resources and deadlines affect the choice of methodology. | Pending source/content audit |
+| 246 | Q2 | L116 | Published MCQ | Which tool combines separately compiled modules? | Linker | Pending source/content audit |
+| 246 | Q3 | L181 | Bank replacement (conditional) | What is a base case in recursion? | A case that returns a result or terminates without making another recursive call. | Pending source/content audit |
+| 246 | Q4 | L017 | Bank replacement (conditional) | Given int[] x = {2,4,6,8}, double the elements at indices 0 and 2. Give the final array and its sum. | [4,4,12,8]. Sum = 28. Indices 1 and 3 remain unchanged. | Pending source/content audit |
+| 247 | Q1 | L246 | Published T/F | A computational problem is easier to specify when inputs, constraints and outcomes are clear. | True — A precise problem statement enables a testable algorithm. | Pending source/content audit |
+| 247 | Q2 | L062 | Published MCQ | What describes a task that relies on another task’s completion? | Dependency | Pending source/content audit |
+| 247 | Q3 | L216 | Bank replacement (conditional) | In the taught quicksort partition method, which element reaches its final sorted position? | The pivot, under the specified partition method. | Pending source/content audit |
+| 247 | Q4 | L020 | Bank replacement (conditional) | Push 4, 9, 2 onto an empty stack. Pop once and enqueue that value into queue [7,8]. Dequeue once. Give the final stack and queue. | Stack (bottom to top): [4,9]. Pop returns 2; the queue becomes [7,8,2], then dequeue removes 7. Queue (front to rear): [8,2]. | Pending source/content audit |
+| 248 | Q1 | L247 | Published T/F | Binary search works correctly regardless of whether the data is sorted. | False — Binary search requires data sorted by the search key to determine which half of the search interval to discard. | Pending source/content audit |
+| 248 | Q2 | L244 | Published MCQ | Which term describes making progress on overlapping tasks? | Concurrency | Pending source/content audit |
+| 248 | Q3 | L215 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 248 | Q4 | L031 | Bank replacement (conditional) | A rising-edge D-type flip-flop samples D = 1. D changes to 0 between edges. Give Q after the first edge, between edges and after the next rising edge. | 1, 1, 0. Q holds its value between rising edges and samples D = 0 at the next rising edge. | Pending source/content audit |
+| 249 | Q1 | L248 | Published T/F | Improving an answer after mock feedback should include explaining the correct method. | True — A corrected explanation demonstrates the misunderstanding has been addressed. | Pending source/content audit |
+| 249 | Q2 | L237 | Published MCQ | What occurs when a change breaks previously working functionality? | Regression | Pending source/content audit |
+| 249 | Q3 | L017 | Bank replacement (conditional) | How many elements can an integer array of length n store? | n elements. | Pending source/content audit |
+| 249 | Q4 | L003 | Bank replacement (conditional) | Logically shift 00010110 left by two bits in an 8-bit register. Then calculate 00110110 AND 00001111. Give both binary results. | Left shift: 01011000 (zero-filled). AND: 00000110. | Pending source/content audit |
+| 250 | Q1 | L249 | Published T/F | Logarithmic time complexity O(log n) grows faster than linear time complexity O(n) for large input sizes. | False — Logarithmic growth is slower than linear growth as input size increases. | Pending source/content audit |
+| 250 | Q2 | L229 | Published MCQ | Which programming paradigm encapsulates attributes and methods in objects? | OOP | Pending source/content audit |
+| 250 | Q3 | L084 | Bank replacement (conditional) | Which evaluation function selects the next frontier node in A* search? | The lowest f(n), where f(n) = g(n) + h(n): cumulative path cost plus estimated remaining cost. | Pending source/content audit |
+| 250 | Q4 | L025 | Bank replacement (conditional) | Binary search for 27 in an array containing 0–30 at matching indices. Give the midpoint indices checked. | low = 0, high = 30, mid = 15; low = 16, high = 30, mid = 23; low = 24, high = 30, mid = 27. Found. Indices: 15, 23, 27. | Pending source/content audit |
+| 251 | Q1 | L250 | Published T/F | A synoptic assessment review should identify which knowledge or method needs improvement. | True — Targeted reteaching follows evidence from responses. | Pending source/content audit |
+| 251 | Q2 | L216 | Published MCQ | Which value is used to partition elements in quicksort? | Pivot | Pending source/content audit |
+| 251 | Q3 | L090 | Bank replacement (conditional) | What operations does the Arithmetic Logic Unit (ALU) perform? | Arithmetic operations and logical operations. | Pending source/content audit |
+| 251 | Q4 | L029 | Bank replacement (conditional) | Simplify (A ∧ ¬B) ∨ (A ∧ B). Explain why grouping the adjacent 1s on a Karnaugh map eliminates B. | A ∧ (¬B ∨ B) = A ∧ 1 = A. The adjacent cells differ only in B, so B is eliminated. | Pending source/content audit |
+| 252 | Q1 | L251 | Published T/F | The Arithmetic Logic Unit (ALU) stores the address of the next instruction to fetch. | False — The Program Counter (PC) stores that address. The ALU performs arithmetic and logical operations. | Pending source/content audit |
+| 252 | Q2 | L192 | Published MCQ | Which parameter-passing method allows modification of the caller’s variable? | By reference | Pending source/content audit |
+| 252 | Q3 | L092 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 252 | Q4 | L031 | Bank replacement (conditional) | A rising-edge D-type flip-flop has Q = 0. D becomes 1 between edges and stays 1 at the next rising edge. Give Q before and after that edge. Explain. | Before: Q = 0. After: Q = 1. D is sampled only at the rising clock edge. | Pending source/content audit |
+| 253 | Q1 | L252 | Published T/F | The address bus carries the address of the memory location being accessed. | True — The data bus carries the data or instructions being transferred. | Pending source/content audit |
+| 253 | Q2 | L160 | Published MCQ | Which Act covers interception of communications? | RIPA | Pending source/content audit |
+| 253 | Q3 | L064 | Bank replacement (conditional) | What is a dependency between tasks? | One task requires a result produced by another task. | Pending source/content audit |
+| 253 | Q4 | L031 | Bank replacement (conditional) | A rising-edge D-type flip-flop has Q = 0. D pulses high between clock edges but returns to 0 before the next rising edge. Give Q after that edge and justify. | Q = 0. Only the value of D at the rising clock edge is sampled; the earlier pulse is not stored. | Pending source/content audit |
+| 254 | Q1 | L253 | Published T/F | Increasing the capacity of a processor’s cache always doubles its performance. | False — A larger cache may reduce accesses to main memory, but performance depends on the workload and other processor characteristics. | Pending source/content audit |
+| 254 | Q2 | L124 | Published MCQ | Which programming paradigm organises code around procedures? | Procedural | Pending source/content audit |
+| 254 | Q3 | L091 | Bank replacement (conditional) | What happens during the decode stage of the fetch–decode–execute cycle? | The Control Unit interprets the instruction’s opcode and operands to determine the required operation. | Pending source/content audit |
+| 254 | Q4 | L030 | Bank replacement (conditional) | A full adder has A = 1, B = 0 and carry-in = 1. Give Sum and carry-out, showing binary addition. | 1 + 0 + 1 = 10₂. Sum = 0, carry-out = 1. | Pending source/content audit |
+| 255 | Q1 | L254 | Published T/F | Harvard architecture uses separate memories and buses for instructions and data. | True — Von Neumann architecture uses a shared memory for instructions and data. | Pending source/content audit |
+| 255 | Q2 | L071 | Published MCQ | Which CPU technique overlaps instruction stages? | Pipelining | Pending source/content audit |
+| 255 | Q3 | L096 | Bank replacement (conditional) | What does the opcode of an instruction specify? | The operation the processor is required to perform. | Pending source/content audit |
+| 255 | Q4 | L025 | Bank replacement (conditional) | Binary search for 16 in [2,4,6,8,10,12,14,16,18]. Start low = 0, high = 8. Give the integer midpoint indices checked. | mid = 4 (10), then low = 5, high = 8, mid = 6 (14), then low = 7, high = 8, mid = 7 (16). Found. Indices: 4, 6, 7. | Pending source/content audit |
+| 256 | Q1 | L255 | Published T/F | Every instruction in a CISC instruction set takes exactly one clock cycle to execute. | False — Instructions can require different numbers of clock cycles. CISC supports more complex instructions than the simpler instructions generally associated with RISC. | Pending source/content audit |
+| 256 | Q2 | L251 | Published MCQ | Which CPU register stores the next instruction address? | PC | Pending source/content audit |
+| 256 | Q3 | L101 | Bank replacement (conditional) | Two independent tasks each take 4 minutes. They run simultaneously on separate identical cores. What is the ideal completion time? | 4 minutes, ignoring overhead, because both tasks execute in parallel. | Pending source/content audit |
+| 256 | Q4 | L017 | Bank replacement (conditional) | Given int[] a = {1,2,3,4}, double the elements at indices 0 and 2. Give the final array and its sum. | [2,2,6,4]. Sum = 14. The even indices are changed, not the even-valued elements. | Pending source/content audit |
+| 257 | Q1 | L256 | Published T/F | A graphics processing unit (GPU) can perform many similar calculations in parallel. | True — GPUs contain many processing units, making them suitable for workloads that can be divided into parallel operations. | Pending source/content audit |
+| 257 | Q2 | L249 | Published MCQ | Which time complexity describes repeatedly halving the search interval? | Logarithmic | Pending source/content audit |
+| 257 | Q3 | L001 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 257 | Q4 | L008 | Bank replacement (conditional) | ASCII codes A = 65 and B = 66. Store ABBA using 8 bits per character. Give its size in bits and bytes. Why might Unicode characters need more storage? | 4 × 8 = 32 bits = 4 bytes. Unicode supports many more characters; UTF encodings may require more than one byte per character. | Pending source/content audit |
+| 258 | Q1 | L257 | Published T/F | A printer is an input device because it receives data from a computer. | False — A printer is an output device that converts digital data into printed output. | Pending source/content audit |
+| 258 | Q2 | L237 | Published MCQ | What occurs when a change breaks previously working functionality? | Regression | Pending source/content audit |
+| 258 | Q3 | L101 | Bank replacement (conditional) | Why cannot two processor cores execute wholly dependent steps simultaneously? | Each step must wait for the preceding step to produce its required result. | Pending source/content audit |
+| 258 | Q4 | L030 | Bank replacement (conditional) | A full adder has A = 1, B = 1 and carry-in = 0. Give Sum and carry-out. Explain. | 1 + 1 + 0 = 10₂. Sum = 0, carry-out = 1. | Pending source/content audit |
+| 259 | Q1 | L258 | Published T/F | Choosing hardware in an exam answer should be justified using the task's demands. | True — Suitability depends on performance, memory, cost or physical context. | Pending source/content audit |
+| 259 | Q2 | L224 | Published MCQ | In a binary search tree, which subtree contains smaller keys? | Left | Pending source/content audit |
+| 259 | Q3 | L105 | Bank replacement (conditional) | What does non-volatile memory mean? | Memory that retains stored data when power is removed. | Pending source/content audit |
+| 259 | Q4 | L003 | Bank replacement (conditional) | Calculate 11010110 AND 00001111. Give the result in binary and hexadecimal. | 00000110₂ = 06₁₆. | Pending source/content audit |
+| 260 | Q1 | L259 | Published T/F | A magnetic hard disk drive (HDD) stores data in flash memory cells and has no moving parts. | False — An HDD stores data magnetically on rotating platters. A solid-state drive (SSD) typically uses flash memory. | Pending source/content audit |
+| 260 | Q2 | L200 | Published MCQ | Which graph representation stores the neighbours of each vertex? | Adjacency list | Pending source/content audit |
+| 260 | Q3 | L105 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 260 | Q4 | L025 | Bank replacement (conditional) | Trace binary search for 22 in [2,6,10,14,18,22,26,30]. Give low, high and midpoint indices at each step. | low = 0, high = 7, mid = 3 (14); then low = 4, high = 7, mid = 5 (22). Found at index 5. | Pending source/content audit |
+| 261 | Q1 | L260 | Published T/F | Virtual memory can use secondary storage to hold pages that are not currently in RAM. | True — This allows programs to use more memory than the available physical RAM, but accessing secondary storage is slower. | Pending source/content audit |
+| 261 | Q2 | L181 | Published MCQ | Which case terminates recursion? | Base case | Pending source/content audit |
+| 261 | Q3 | L017 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 261 | Q4 | L017 | Bank replacement (conditional) | Given int[] a = {5,8,3,7}, state a[2]. Then execute a[1] = a[1]+a[2]. Give the final array and sum. | a[2] = 3; a[1] becomes 11. Final array: [5,11,3,7]. Sum = 26. | Pending source/content audit |
+| 262 | Q1 | L261 | Published T/F | Immediate addressing uses the operand as the address of a memory location containing the required value. | False — Immediate addressing uses the value encoded in the instruction itself. Direct addressing specifies the memory address of the required value. | Pending source/content audit |
+| 262 | Q2 | L132 | Published MCQ | Which approach combines symmetric and asymmetric encryption? | Hybrid | Pending source/content audit |
+| 262 | Q3 | L096 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 262 | Q4 | L025 | Bank replacement (conditional) | Binary search for 19 in [1,4,7,10,13,16,19,22,25]. Give the midpoint indices checked. | low = 0, high = 8, mid = 4 (13); then low = 5, high = 8, mid = 6 (19). Found at index 6. | Pending source/content audit |
+| 263 | Q1 | L262 | Published T/F | The LMC accumulator holds values used by arithmetic instructions. | True — ADD and SUB update the accumulator using operands. | Pending source/content audit |
+| 263 | Q2 | L079 | Published MCQ | Which sort repeatedly swaps adjacent out-of-order elements? | Bubble sort | Pending source/content audit |
+| 263 | Q3 | L010 | Bank replacement (conditional) | Why must a counter-controlled loop update its counter? | If the tested counter never changes, the termination condition may never be reached. | Pending source/content audit |
+| 263 | Q4 | L030 | Bank replacement (conditional) | A full adder has A = 1, B = 0 and carry-in = 1. Give Sum and carry-out. | 1 + 0 + 1 = 10₂. Sum = 0, carry-out = 1. | Pending source/content audit |
+| 264 | Q1 | L263 | Published T/F | The Little Man Computer instruction BRA branches only when the accumulator contains zero. | False — BRA is an unconditional branch. BRZ branches when the accumulator is zero. | Pending source/content audit |
+| 264 | Q2 | L259 | Published MCQ | Which storage technology uses laser light to read data? | Optical | Pending source/content audit |
+| 264 | Q3 | L109 | Bank replacement (conditional) | What is a process in an operating system? | An instance of a program in execution. | Pending source/content audit |
+| 264 | Q4 | L025 | Bank replacement (conditional) | How many successive halvings reduce a sorted set of 32 candidates to one? | Five: 32 → 16 → 8 → 4 → 2 → 1. | Pending source/content audit |
+| 265 | Q1 | L264 | Published T/F | An operating system manages processes, memory and input/output resources. | True — These are core operating-system services. | Pending source/content audit |
+| 265 | Q2 | L254 | Published MCQ | Which architecture separates instruction and data memories? | Harvard | Pending source/content audit |
+| 265 | Q3 | L109 | Bank replacement (conditional) | What does the waiting state mean for a process? | The process is blocked until an event occurs, such as completion of an input/output operation. | Pending source/content audit |
+| 265 | Q4 | L031 | Bank replacement (conditional) | A rising-edge D-type flip-flop has Q = 1 and D = 0 before a rising clock edge. Give Q after the edge. | Q = 0. D is sampled at the rising edge. | Pending source/content audit |
+| 266 | Q1 | L265 | Published T/F | The operating system cannot handle an interrupt while a user program is executing. | False — An interrupt can suspend the current execution so that the processor can execute an interrupt service routine (ISR). | Pending source/content audit |
+| 266 | Q2 | L244 | Published MCQ | Which term describes making progress on overlapping tasks? | Concurrency | Pending source/content audit |
+| 266 | Q3 | L107 | Bank replacement (conditional) | Why might a process wait for a page to be loaded into RAM? | The required page is not currently resident in physical memory and must be retrieved. | Pending source/content audit |
+| 266 | Q4 | L017 | Bank replacement (conditional) | A zero-indexed array has 4 rows and 3 columns. Give the last valid index pair and total number of elements. | (3,2); 12 elements. | Pending source/content audit |
+| 267 | Q1 | L266 | Published T/F | Paging divides a process’s virtual address space into fixed-size pages and physical memory into equally sized frames. | True — Pages can be mapped to non-contiguous frames in physical memory. | Pending source/content audit |
+| 267 | Q2 | L233 | Published MCQ | What is a repeated development cycle in Agile called? | Iteration | Pending source/content audit |
+| 267 | Q3 | L109 | Bank replacement (conditional) | What does the operating system’s scheduler select? | Which ready process receives processor time. | Pending source/content audit |
+| 267 | Q4 | L029 | Bank replacement (conditional) | Simplify (A ∧ B) ∨ (A ∧ ¬B), showing factorisation. | A ∧ (B ∨ ¬B) = A ∧ 1 = A. | Pending source/content audit |
+| 268 | Q1 | L267 | Published T/F | An interrupt service routine (ISR) executes only after the operating system has shut down. | False — An ISR handles an interrupt during system operation. | Pending source/content audit |
+| 268 | Q2 | L203 | Published MCQ | Which cell values are grouped for sum-of-products Karnaugh map simplification? | 1s | Pending source/content audit |
+| 268 | Q3 | L109 | Bank replacement (conditional) | What happens during a context switch? | The current process’s execution state is saved and another process’s state is restored. | Pending source/content audit |
+| 268 | Q4 | L025 | Bank replacement (conditional) | Binary search for 15 in [1,3,5,7,9,11,13,15,17]. Give the midpoint indices checked. | 4 → 6 → 7 (values 9, 13, 15). Found at index 7. | Pending source/content audit |
+| 269 | Q1 | L268 | Published T/F | Round Robin scheduling allocates ready processes a time slice in turn. | True — A process that is still runnable when its time slice expires is returned to the ready queue. | Pending source/content audit |
+| 269 | Q2 | L182 | Published MCQ | Which structure stores active function call frames? | Call stack | Pending source/content audit |
+| 269 | Q3 | L111 | Bank replacement (conditional) | What is the key requirement of a real-time task? | It must meet its specified timing deadline. | Pending source/content audit |
+| 269 | Q4 | L031 | Bank replacement (conditional) | A rising-edge D-type flip-flop has Q = 0. D pulses high between edges but is 0 at the next rising edge. Give the new Q. | Q remains 0. Only D at the rising clock edge is sampled. | Pending source/content audit |
+| 270 | Q1 | L269 | Published T/F | All operating systems must provide a graphical user interface. | False — Some systems use a command-line interface or run without a GUI. | Pending source/content audit |
+| 270 | Q2 | L141 | Published MCQ | Which ACID property requires all-or-nothing transaction completion? | Atomicity | Pending source/content audit |
+| 270 | Q3 | L111 | Bank replacement (conditional) | What software executes during booting, before the operating system loads? | Firmware initialises the system and boot-loading code loads the operating system. | Pending source/content audit |
+| 270 | Q4 | L029 | Bank replacement (conditional) | Simplify (¬A ∧ B) ∨ (A ∧ B), showing factorisation. | B ∧ (¬A ∨ A) = B ∧ 1 = B. | Pending source/content audit |
+| 271 | Q1 | L270 | Published T/F | A device driver provides an interface between the OS and hardware. | True — Drivers let the system operate particular devices. | Pending source/content audit |
+| 271 | Q2 | L086 | Published MCQ | Which type of error causes incorrect results despite valid syntax? | Logic error | Pending source/content audit |
+| 271 | Q3 | L112 | Bank replacement (conditional) | What is utility software? | System software that maintains, protects or manages the computer system. | Pending source/content audit |
+| 271 | Q4 | L030 | Bank replacement (conditional) | A full adder has A = 1, B = 1 and carry-in = 1. Give Sum and carry-out. | 1 + 1 + 1 = 11₂. Sum = 1, carry-out = 1. | Pending source/content audit |
+| 272 | Q1 | L271 | Published T/F | Utility software and application software perform exactly the same functions. | False — Utility software maintains or manages the computer system. Application software performs tasks for the user. | Pending source/content audit |
+| 272 | Q2 | L267 | Published MCQ | What signals an event requiring an interrupt service routine? | Interrupt | Pending source/content audit |
+| 272 | Q3 | L134 | Bank replacement (conditional) | What is a foreign key in a relational database? | A field or combination of fields that references a key in a related table, or the same table. | Pending source/content audit |
+| 272 | Q4 | L017 | Bank replacement (conditional) | A zero-indexed array has 3 rows and 2 columns. Give the valid row and column index ranges and number of elements. | Rows 0–2, columns 0–1; 6 elements. | Pending source/content audit |
+| 273 | Q1 | L272 | Published T/F | A SQL WHERE clause can restrict which rows are returned. | True — It applies a condition to filter records. | Pending source/content audit |
+| 273 | Q2 | L262 | Published MCQ | Which LMC instruction stores the accumulator value in memory? | STA | Pending source/content audit |
+| 273 | Q3 | L096 | Bank replacement (conditional) | What is a mnemonic in assembly language? | A human-readable abbreviation representing a machine instruction’s operation. | Pending source/content audit |
+| 273 | Q4 | L025 | Bank replacement (conditional) | Binary search for 23 in [2,5,8,11,14,17,20,23,26]. Give the midpoint indices checked. | 4 → 6 → 7 (values 14, 20, 23). Found at index 7. | Pending source/content audit |
+| 274 | Q1 | L273 | Published T/F | An interpreter always produces a standalone machine-code executable before executing any source code. | False — An interpreter translates and executes code without requiring a standalone executable to be produced first. | Pending source/content audit |
+| 274 | Q2 | L253 | Published MCQ | Which memory holds frequently used data for fast processor access? | Cache | Pending source/content audit |
+| 274 | Q3 | L114 | Bank replacement (conditional) | What does an interpreter do at runtime? | It translates or analyses source or intermediate instructions and executes them at runtime. | Pending source/content audit |
+| 274 | Q4 | L029 | Bank replacement (conditional) | Use De Morgan’s law to simplify ¬(A ∨ B). Evaluate the result when A = 0 and B = 1. | ¬A ∧ ¬B. Substituting gives 1 ∧ 0 = 0. | Pending source/content audit |
+| 275 | Q1 | L274 | Published T/F | A linker resolves references between compiled program modules. | True — It combines code and libraries needed to build a program. | Pending source/content audit |
+| 275 | Q2 | L237 | Published MCQ | Which test type checks values at and immediately around permitted limits? | Boundary | Pending source/content audit |
+| 275 | Q3 | L138 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 275 | Q4 | L022 | Bank replacement (conditional) | Insert 12 into a binary search tree with root 10 and right child 15. Give its final position. | 12 > 10: go right. 12 < 15: insert as the left child of 15. | Pending source/content audit |
+| 276 | Q1 | L275 | Published T/F | A primary key can contain duplicate values if two records have the same name. | False — A primary key uniquely identifies each record in a table. | Pending source/content audit |
+| 276 | Q2 | L218 | Published MCQ | Which shortest-path algorithm requires non-negative edge weights? | Dijkstra’s | Pending source/content audit |
+| 276 | Q3 | L135 | Bank replacement (conditional) | What is the purpose of an associative entity in a relational database? | It resolves a many-to-many relationship by linking the related entities through a junction entity. | Pending source/content audit |
+| 276 | Q4 | L022 | Bank replacement (conditional) | A binary search tree has root 20, left child 10 and right child 30. Insert 25. Show the comparisons and final position. | 25 > 20: go right. 25 < 30: insert as the left child of 30. | Pending source/content audit |
+| 277 | Q1 | L276 | Published T/F | An entity relationship diagram can show one-to-many relationships between entities. | True — A cardinality label indicates how many related records can exist. | Pending source/content audit |
+| 277 | Q2 | L186 | Published MCQ | Which sorting algorithm combines sorted sublists? | Merge sort | Pending source/content audit |
+| 277 | Q3 | L136 | Bank replacement (conditional) | What does First Normal Form (1NF) require? | Atomic field values and no repeating groups. | Pending source/content audit |
+| 277 | Q4 | L029 | Bank replacement (conditional) | Simplify (A ∧ B) ∨ (A ∧ ¬B), naming the Boolean laws used. | Distributive law: A ∧ (B ∨ ¬B). Complement law: A ∧ 1. Identity law: A. | Pending source/content audit |
+| 278 | Q1 | L277 | Published T/F | Third Normal Form (3NF) permits a non-key attribute to depend transitively on a key through another non-key attribute. | False — 3NF removes such transitive dependencies, reducing redundancy and update anomalies. | Pending source/content audit |
+| 278 | Q2 | L149 | Published MCQ | Which role provides services in a client-server network? | Server | Pending source/content audit |
+| 278 | Q3 | L138 | Bank replacement (conditional) | What does the WHERE clause do in an SQL query? | Filters rows according to a specified condition. | Pending source/content audit |
+| 278 | Q4 | L025 | Bank replacement (conditional) | Binary search for 9 in [1,3,5,7,9,11,13]. Give the midpoint indices checked. | low = 0, high = 6, mid = 3 (7); low = 4, high = 6, mid = 5 (11); low = 4, high = 4, mid = 4 (9). Found. Indices: 3, 5, 4. | Pending source/content audit |
+| 279 | Q1 | L278 | Published T/F | SQL JOIN can combine related data held in separate tables. | True — A joining condition links matching rows. | Pending source/content audit |
+| 279 | Q2 | L095 | Published MCQ | What can cause a stall in an instruction pipeline? | Hazard | Pending source/content audit |
+| 279 | Q3 | L134 | Bank replacement (conditional) | What is the purpose of a foreign key? | It references a key in a related table, or the same table, establishing a relationship between records. | Pending source/content audit |
+| 279 | Q4 | L029 | Bank replacement (conditional) | Use Boolean algebra to simplify A ∨ (¬A ∧ B). | Distributive law: (A ∨ ¬A) ∧ (A ∨ B) = 1 ∧ (A ∨ B) = A ∨ B. | Pending source/content audit |
+| 280 | Q1 | L279 | Published T/F | An SQL DROP statement removes only the rows that satisfy a WHERE condition. | False — DROP removes a database object, such as a table. DELETE with a WHERE clause removes matching rows. | Pending source/content audit |
+| 280 | Q2 | L275 | Published MCQ | Which database key is designated to uniquely identify each record? | Primary key | Pending source/content audit |
+| 280 | Q3 | L109 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 280 | Q4 | L031 | Bank replacement (conditional) | A rising-edge D-type flip-flop has Q = 1 and D = 0 just before a rising clock edge. Give Q immediately after it. | Q = 0, because D = 0 is sampled at the rising edge. | Pending source/content audit |
+| 281 | Q1 | L280 | Published T/F | Assessment feedback on a data topic should identify a corrected method or misconception. | True — The aim is to improve the next response, not just record a mark. | Pending source/content audit |
+| 281 | Q2 | L270 | Published MCQ | Which system software enables an operating system to communicate with a peripheral? | Device driver | Pending source/content audit |
+| 281 | Q3 | L141 | Bank replacement (conditional) | What does consistency mean in a database transaction? | A successful transaction leaves the database in a valid state, satisfying its constraints. | Pending source/content audit |
+| 281 | Q4 | L017 | Bank replacement (conditional) | Given scores = [6,2,9,4], set scores[2] = scores[0]+scores[1]. Give the final array and its sum. | scores[2] = 6 + 2 = 8. Final array: [6,2,8,4]. Sum = 20. | Pending source/content audit |
+| 282 | Q1 | L281 | Published T/F | The atomicity property of ACID allows a transaction to succeed after only some of its changes have been applied. | False — Atomicity requires all operations in a transaction to be committed or none of them. | Pending source/content audit |
+| 282 | Q2 | L261 | Published MCQ | Which addressing mode encodes the operand value within the instruction? | Immediate | Pending source/content audit |
+| 282 | Q3 | L149 | Bank replacement (conditional) | What is the client–server relationship? | A client requests a service or resource from a server. | Pending source/content audit |
+| 282 | Q4 | L025 | Bank replacement (conditional) | Binary search for 13 in an array containing 0–14 at matching indices. Give the midpoint indices checked. | 7 → 11 → 13. Found at index 13. | Pending source/content audit |
+| 283 | Q1 | L282 | Published T/F | A router forwards packets between networks, whereas a conventional switch forwards frames within a LAN. | True — A router uses destination IP addresses. A conventional switch uses destination MAC addresses. | Pending source/content audit |
+| 283 | Q2 | L249 | Published MCQ | Which time complexity describes repeatedly halving the search interval? | Logarithmic | Pending source/content audit |
+| 283 | Q3 | L001 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 283 | Q4 | L148 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 284 | Q1 | L283 | Published T/F | The main purpose of the Domain Name System (DNS) is to encrypt web requests. | False — DNS resolves domain names to records such as IP addresses. | Pending source/content audit |
+| 284 | Q2 | L224 | Published MCQ | In a binary search tree, which subtree contains smaller keys? | Left | Pending source/content audit |
+| 284 | Q3 | L021 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 284 | Q4 | L145 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 285 | Q1 | L284 | Published T/F | Packet switching allows packets from different communications to share network links. | True — Packets are routed through a shared network. | Pending source/content audit |
+| 285 | Q2 | L194 | Published MCQ | Which floating-point component stores the significant binary digits? | Mantissa | Pending source/content audit |
+| 285 | Q3 | L026 | Bank replacement (conditional) | Access requires staff AND authenticated. Authentication is false. Is access allowed? | No. Both conditions must be true for AND to return true. | Pending source/content audit |
+| 285 | Q4 | L147 | Bank replacement (conditional) | Why can an open network port be useful but also increase security risk? | It allows connections to a required service, but can expose that service to unauthorised access attempts or attacks. | Pending source/content audit |
+| 286 | Q1 | L285 | Published T/F | A firewall guarantees protection against all phishing and malware attacks. | False — A firewall filters network traffic according to configured rules. It cannot prevent every type of attack. | Pending source/content audit |
+| 286 | Q2 | L157 | Published MCQ | Which framework governs the processing of personal data in the UK? | UK GDPR | Pending source/content audit |
+| 286 | Q3 | L003 | Bank replacement (conditional) | What is a bitwise mask? | A bit pattern used with bitwise operators to select or modify particular bits. | Pending source/content audit |
+| 286 | Q4 | L003 | Bank replacement (conditional) | Calculate 11011010 AND 00001111. Give the 8-bit binary result and its hexadecimal equivalent. | 00001010₂ = 0A₁₆. The lower four bits, 1010, are retained. | Pending source/content audit |
+| 287 | Q1 | L286 | Published T/F | Lossless compression can reconstruct the original data exactly. | True — Lossy methods discard information and cannot generally restore every bit. | Pending source/content audit |
+| 287 | Q2 | L103 | Published MCQ | Which device category communicates processed results to the user? | Output | Pending source/content audit |
+| 287 | Q3 | L128 | Bank replacement (conditional) | What is overhead in compressed data? | Extra data, such as headers or metadata, needed to represent or decode the compressed data. | Pending source/content audit |
+| 287 | Q4 | L017 | Bank replacement (conditional) | Given [2,3,4,5], double the elements at zero-based indices 1 and 3. Give the final array and sum. | [2,6,4,10]. Sum = 22. | Pending source/content audit |
+| 288 | Q1 | L287 | Published T/F | Run-length encoding (RLE) always reduces file size, even when no consecutive values are repeated. | False — RLE stores repeated values with their run lengths. Short runs may increase the encoded file size. | Pending source/content audit |
+| 288 | Q2 | L283 | Published MCQ | Which service resolves domain names to IP addresses? | DNS | Pending source/content audit |
+| 288 | Q3 | L133 | Bank replacement (conditional) | How do data confidentiality and integrity differ? | Confidentiality prevents unauthorised access to data; integrity protects against unauthorised alteration. | Pending source/content audit |
+| 288 | Q4 | L031 | Bank replacement (conditional) | A rising-edge D-type flip-flop has Q = 0 and D = 1 just before a rising clock edge. Give the new Q and when it changes. | Q becomes 1 at the rising clock edge, not simply when D changes. | Pending source/content audit |
+| 289 | Q1 | L288 | Published T/F | Asymmetric encryption uses a public and private key pair. | True — The private key is kept secret; the public key can be distributed. | Pending source/content audit |
+| 289 | Q2 | L278 | Published MCQ | Which SQL command retrieves records? | SELECT | Pending source/content audit |
+| 289 | Q3 | L130 | Bank replacement (conditional) | Why encrypt data during transmission? | To prevent unauthorised parties from reading its contents. | Pending source/content audit |
+| 289 | Q4 | L003 | Bank replacement (conditional) | Calculate 10110110 AND 00001111. Give the result in binary and hexadecimal. | 00000110₂ = 06₁₆. The mask clears the upper four bits. | Pending source/content audit |
+| 290 | Q1 | L289 | Published T/F | A cryptographic hash value can be decrypted using a key to recover the original data. | False — A cryptographic hash function is designed to be one-way. Hashing is not encryption. | Pending source/content audit |
+| 290 | Q2 | L269 | Published MCQ | Which type of operating system is designed to meet strict timing deadlines? | Real-time | Pending source/content audit |
+| 290 | Q3 | L107 | Bank replacement (conditional) | Which data structure maps virtual memory pages to physical memory frames? | A page table. | Pending source/content audit |
+| 290 | Q4 | L030 | Bank replacement (conditional) | A full adder has A = 1, B = 0 and carry-in = 0. Give the binary total, Sum and carry-out. | 1 + 0 + 0 = 01₂. Sum = 1, carry-out = 0. | Pending source/content audit |
+| 291 | Q1 | L290 | Published T/F | A misconception check is useful when it explains why a tempting answer is wrong. | True — Correcting the reasoning strengthens later retrieval. | Pending source/content audit |
+| 291 | Q2 | L255 | Published MCQ | Which instruction set architecture favours simpler instructions? | RISC | Pending source/content audit |
+| 291 | Q3 | L132 | Bank replacement (conditional) | What does HTTPS protect during data transmission? | Confidentiality and integrity of transmitted data, with authentication of the server. | Pending source/content audit |
+| 291 | Q4 | L017 | Bank replacement (conditional) | Given int[] a = {3,5,7}, create a new array containing these values followed by 9. Give its contents and sum. | [3,5,7,9]. Sum = 24. A fixed-size array requires a new allocation and copying to add an element. | Pending source/content audit |
+| 292 | Q1 | L291 | Published T/F | An HTML form cannot include labels associated with its input elements. | False — The HTML label element can identify an associated form control and improve accessibility. | Pending source/content audit |
+| 292 | Q2 | L233 | Published MCQ | What is a repeated development cycle in Agile called? | Iteration | Pending source/content audit |
+| 292 | Q3 | L152 | Bank replacement (conditional) | Which JavaScript code runs in response to a button click? | A registered click event handler. | Pending source/content audit |
+| 292 | Q4 | L025 | Bank replacement (conditional) | Binary search for 12 in [2,4,6,8,10,12,14]. Give the midpoint indices checked. | 3 (8), then 5 (12). Found at index 5. | Pending source/content audit |
+| 293 | Q1 | L292 | Published T/F | JavaScript can update a page in response to an event while CSS controls its presentation. | True — They have different roles within a web interface. | Pending source/content audit |
+| 293 | Q2 | L201 | Published MCQ | What occurs when different keys map to the same hash-table index? | Collision | Pending source/content audit |
+| 293 | Q3 | L153 | Bank replacement (conditional) | How does an HTTP GET form submission transmit form data? | As query parameters in the request URL. | Pending source/content audit |
+| 293 | Q4 | L017 | Bank replacement (conditional) | A 2D array has 3 rows and 4 columns. Give the total number of elements and last valid zero-based index pair. | 12 elements; last index pair (2,3). | Pending source/content audit |
+| 294 | Q1 | L293 | Published T/F | Server-side code always runs inside the visitor's web browser. | False — Server-side code executes on the server. | Pending source/content audit |
+| 294 | Q2 | L158 | Published MCQ | Which type of access is prohibited under the Computer Misuse Act 1990? | Unauthorised | Pending source/content audit |
+| 294 | Q3 | L155 | Bank replacement (conditional) | Which type of graph represents links with a direction? | A directed graph. | Pending source/content audit |
+| 294 | Q4 | L022 | Bank replacement (conditional) | A binary search tree has root 20, left child 10 and right child 30. Where is 25 inserted? | 25 > 20: go right. 25 < 30: insert as the left child of 30. | Pending source/content audit |
+| 295 | Q1 | L294 | Published T/F | A search-engine index organises information discovered by crawling. | True — It allows relevant content to be retrieved without recrawling every page per search. | Pending source/content audit |
+| 295 | Q2 | L110 | Published MCQ | Which scheduling algorithm allocates processes repeated time slices? | Round Robin | Pending source/content audit |
+| 295 | Q3 | L159 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 295 | Q4 | L029 | Bank replacement (conditional) | Simplify (A ∧ B) ∨ (A ∧ ¬B), naming the Boolean laws used. | Distributive law: A ∧ (B ∨ ¬B). Complement law: A ∧ 1. Identity law: A. | Pending source/content audit |
+| 296 | Q1 | L295 | Published T/F | The Computer Misuse Act 1990 and the Data Protection Act 2018 regulate exactly the same activities. | False — The Computer Misuse Act addresses offences such as unauthorised access. The Data Protection Act concerns the protection and lawful processing of personal data. | Pending source/content audit |
+| 296 | Q2 | L291 | Published MCQ | Which language defines web page structure? | HTML | Pending source/content audit |
+| 296 | Q3 | L073 | Bank replacement (conditional) | Why test inputs at the boundaries of an allowed range? | To detect errors at the limits and check that values outside the range are rejected. | Pending source/content audit |
+| 296 | Q4 | L020 | Bank replacement (conditional) | An empty stack performs push(3), push(7), pop(), push(2). Give the popped value and final stack from bottom to top. | Popped: 7. Final stack: [3,2]. | Pending source/content audit |
+| 297 | Q1 | L296 | Published T/F | An automated decision system can affect people unfairly if its data or rules are biased. | True — Fairness, transparency and privacy are important considerations. | Pending source/content audit |
+| 297 | Q2 | L286 | Published MCQ | Which compression restores the original exactly? | Lossless | Pending source/content audit |
+| 297 | Q3 | L157 | Bank replacement (conditional) | Name one way an organisation can protect personal data stored on a server. | Restrict access to authorised users, or encrypt the stored data. | Pending source/content audit |
+| 297 | Q4 | L008 | Bank replacement (conditional) | Store the ASCII string ABA using 8 bits per character. Calculate its size in bits and bytes. | 3 × 8 = 24 bits = 3 bytes, using the stated 8-bit storage. | Pending source/content audit |
+| 298 | Q1 | L297 | Published T/F | Digital accessibility is relevant only to users who are blind. | False — Accessible design supports users with a range of visual, auditory, physical and cognitive needs. | Pending source/content audit |
+| 298 | Q2 | L277 | Published MCQ | Which normal form removes transitive dependencies of non-key attributes? | 3NF | Pending source/content audit |
+| 298 | Q3 | L068 | Bank replacement (conditional) | Why can pruning reduce an algorithm’s running time? | It avoids exploring branches that cannot lead to a valid solution. | Pending source/content audit |
+| 298 | Q4 | L022 | Bank replacement (conditional) | A binary search tree has root 10, left child 5 and right child 15. Insert 12. Show the comparisons and final position. | 12 > 10: go right. 12 < 15: insert as the left child of 15. | Pending source/content audit |
+| 299 | Q1 | L298 | Published T/F | Backtracking can abandon an unsuccessful branch and explore an alternative. | True — It returns to an earlier decision point to try a different choice. | Pending source/content audit |
+| 299 | Q2 | L263 | Published MCQ | Which LMC instruction branches on zero? | BRZ | Pending source/content audit |
+| 299 | Q3 | L069 | Bank replacement (conditional) | Which chart shows the relationship between two numerical variables? | A scatter graph. | Pending source/content audit |
+| 299 | Q4 | L017 | Bank replacement (conditional) | Given int[] scores = {2,4,6,8}, double the elements at indices 0 and 2. Give the final array and sum. | [4,4,12,8]. Sum = 28. | Pending source/content audit |
+| 300 | Q1 | L299 | Published T/F | An apparent correlation in a data visualisation always proves causation. | False — Correlation does not establish a causal relationship. | Pending source/content audit |
+| 300 | Q2 | L237 | Published MCQ | Which test type checks values at and immediately around permitted limits? | Boundary | Pending source/content audit |
+| 300 | Q3 | L095 | Bank replacement (conditional) | What is a stall in instruction pipelining? | A delay in processing instructions while a required result or resource becomes available. | Pending source/content audit |
+| 300 | Q4 | L025 | Bank replacement (conditional) | Binary search for 13 in [0,1,…,14]. Give the midpoint indices checked. | 7 → 11 → 13. Found at index 13. | Pending source/content audit |
+| 301 | Q1 | L300 | Published T/F | A heuristic can guide a search without guaranteeing the best possible solution. | True — It estimates promising choices to save work. | Pending source/content audit |
+| 301 | Q2 | L216 | Published MCQ | Which value is used to partition elements in quicksort? | Pivot | Pending source/content audit |
+| 301 | Q3 | L074 | Bank replacement (conditional) | Does Big O notation predict an exact running time? | No. It describes how resource requirements grow as input size increases. | Pending source/content audit |
+| 301 | Q4 | L025 | Bank replacement (conditional) | How many successive halvings reduce a search space of 64 candidates to one? | Six: 64 → 32 → 16 → 8 → 4 → 2 → 1. | Pending source/content audit |
+| 302 | Q1 | L301 | Published T/F | For large input sizes n, quadratic time complexity O(n²) grows more slowly than O(n log n). | False — Quadratic growth eventually exceeds n log n growth as input size increases. | Pending source/content audit |
+| 302 | Q2 | L181 | Published MCQ | Which case terminates recursion? | Base case | Pending source/content audit |
+| 302 | Q3 | L073 | Bank replacement (conditional) | What is a loop invariant? | A property that remains true before and after each loop iteration. | Pending source/content audit |
+| 302 | Q4 | L017 | Bank replacement (conditional) | Given a = [4,1,4,2], calculate a[0]+a[2] and count the distinct values. | Sum = 8. Three distinct values: 4, 1 and 2. | Pending source/content audit |
+| 303 | Q1 | L302 | Published T/F | Tracing unfamiliar code involves following the actual order of execution. | True — Each state change must be applied before the next dependent step. | Pending source/content audit |
+| 303 | Q2 | L118 | Published MCQ | Which software development methodology emphasises pair programming? | XP | Pending source/content audit |
+| 303 | Q3 | L232 | Bank replacement (conditional) | What does a file’s ReadLine operation return? | The next line of text from the file, when a line is available. | Pending source/content audit |
+| 303 | Q4 | L017 | Bank replacement (conditional) | Given a = [2,3,5,7], state a[2] and the sum of all elements. | a[2] = 5. Sum = 17. | Pending source/content audit |
+| 304 | Q1 | L303 | Published T/F | Assignment and equality comparison perform the same operation in pseudocode. | False — Assignment stores a value in a variable. Equality comparison tests whether two values are equal. | Pending source/content audit |
+| 304 | Q2 | L299 | Published MCQ | Which chart displays frequencies of grouped continuous numerical data? | Histogram | Pending source/content audit |
+| 304 | Q3 | L138 | Bank replacement (conditional) | What does an INNER JOIN return in SQL? | Rows from the joined tables that satisfy the join condition. | Pending source/content audit |
+| 304 | Q4 | L025 | Bank replacement (conditional) | Binary search for 11 in [1,3,5,7,9,11,13]. Give the midpoint indices checked. | 3 (7), then 5 (11). Found at index 5. | Pending source/content audit |
+| 305 | Q1 | L304 | Published T/F | A final specification check should identify any topic or technique that still needs practice. | True — This supports targeted revision before assessments. | Pending source/content audit |
+| 305 | Q2 | L294 | Published MCQ | Which search-engine process follows hyperlinks to discover web pages? | Crawling | Pending source/content audit |
+| 305 | Q3 | L181 | Bank replacement (conditional) | What is a base case in recursion? | A case that terminates recursion without making another recursive call. | Pending source/content audit |
+| 305 | Q4 | L029 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 306 | Q1 | L305 | Published T/F | After a synoptic assessment, a learner can improve only by memorising the final answers. | False — Correcting methods and explaining misconceptions is more useful. | Pending source/content audit |
+| 306 | Q2 | L285 | Published MCQ | Which security mechanism filters network traffic using rules? | Firewall | Pending source/content audit |
+| 306 | Q3 | L134 | Bank replacement (conditional) | What is a primary key in a relational database? | A field or combination of fields that uniquely identifies each record in a table. | Pending source/content audit |
+| 306 | Q4 | L030 | Bank replacement (conditional) | A half adder has inputs A = 1 and B = 1. Give Sum and Carry. | Sum = 0 (XOR); Carry = 1 (AND). | Pending source/content audit |
+| 307 | Q1 | L306 | Published T/F | The Memory Address Register (MAR) and Memory Data Register (MDR) have different functions. | True — The MAR stores the address of the memory location being accessed. The MDR stores data being transferred to or from memory. | Pending source/content audit |
+| 307 | Q2 | L271 | Published MCQ | Which licensing model permits access to and modification of source code? | Open source | Pending source/content audit |
+| 307 | Q3 | L215 | Bank replacement (conditional) | What does a method mark reward in an exam question? | A correct intermediate step or justified inference, even if the final answer is wrong. | Pending source/content audit |
+| 307 | Q4 | L003 | Bank replacement (conditional) | Convert unsigned binary 01011000 to hexadecimal and denary. | 58₁₆; 88 in denary (64 + 16 + 8). | Pending source/content audit |
+| 308 | Q1 | L307 | Published T/F | A corrected Paper 1 explanation needs no reason linking a feature to its effect. | False — Exam explanations should connect an accurate point to its consequence. | Pending source/content audit |
+| 308 | Q2 | L249 | Published MCQ | Which time complexity describes repeatedly halving the search interval? | Logarithmic | Pending source/content audit |
+| 308 | Q3 | L020 | Bank replacement (conditional) | What does the pop operation do to a non-empty stack? | Removes and returns the top item. | Pending source/content audit |
+| 308 | Q4 | L025 | Bank replacement (conditional) | Binary search for 13 in [1,3,5,7,9,11,13,15]. Give the midpoint indices checked. | 3 → 5 → 6 (values 7, 11, 13). Found at index 6. | Pending source/content audit |
+| 309 | Q1 | L308 | Published T/F | Paper 2 trace tables should reflect variable updates in the algorithm's execution order. | True — Later values can depend on earlier changes. | Pending source/content audit |
+| 309 | Q2 | L220 | Published MCQ | Which search uses cumulative path cost and a heuristic? | A* | Pending source/content audit |
+| 309 | Q3 | L025 | Bank replacement (conditional) | In binary search, what does low > high indicate? | The search interval is empty; the target has not been found. | Pending source/content audit |
+| 309 | Q4 | L017 | Bank replacement (conditional) | Given a = [2,4,6], execute a[1] = a[0]+a[2]. Give the final array. | [2,8,6]. | Pending source/content audit |
+| 310 | Q1 | L309 | Published T/F | Correcting an algorithm's final output without correcting its faulty logic is sufficient to fix the algorithm. | False — The underlying logic error must be corrected and the algorithm retested using suitable test data. | Pending source/content audit |
+| 310 | Q2 | L185 | Published MCQ | Which sort inserts each element into a growing sorted section? | Insertion sort | Pending source/content audit |
+| 310 | Q3 | L182 | Bank replacement (conditional) | What is the auxiliary call-stack space for n simultaneous recursive calls? | O(n), assuming each call uses a constant amount of stack space. | Pending source/content audit |
+| 310 | Q4 | L025 | Bank replacement (conditional) | Binary search for 12 in [2,4,6,8,10,12,14]. Give the midpoint indices checked. | 3 → 5. Found at index 5. | Pending source/content audit |
+| 311 | Q1 | L310 | Published T/F | A terminating recursive function needs a reachable base case. | True — The base case returns without making another recursive call. | Pending source/content audit |
+| 311 | Q2 | L126 | Published MCQ | Which addressing mode places a constant in the instruction? | Immediate | Pending source/content audit |
+| 311 | Q3 | L236 | Bank replacement (conditional) | Why should an array algorithm check for an empty array before accessing index 0? | An empty array has no valid index 0, so accessing it causes an error. | Pending source/content audit |
+| 311 | Q4 | L017 | Bank replacement (conditional) | Given a = [1,1,2,1], count the distinct values and consecutive runs of equal values. | Two distinct values (1 and 2); three runs: [1,1], [2], [1]. | Pending source/content audit |
+| 312 | Q1 | L311 | Published T/F | When tracing an algorithm, assignment statements can be rearranged into alphabetical order without affecting the trace. | False — Variable values must be updated in the actual order of execution. | Pending source/content audit |
+| 312 | Q2 | L298 | Published MCQ | Which technique abandons a failed branch and tries an alternative? | Backtracking | Pending source/content audit |
+| 312 | Q3 | L027 | Bank replacement (conditional) | Use De Morgan’s law to simplify NOT (A AND B). | NOT A OR NOT B. | Pending source/content audit |
+| 312 | Q4 | L029 | Bank replacement (conditional) | Simplify (A ∧ B) ∨ (¬A ∧ B), showing your working. | B ∧ (A ∨ ¬A) = B ∧ 1 = B. | Pending source/content audit |
+| 313 | Q1 | L312 | Published T/F | Before adding two binary floating-point numbers, their mantissas must be expressed using the same exponent. | True — Aligning the exponents ensures corresponding mantissa bits have equal place values. | Pending source/content audit |
+| 313 | Q2 | L299 | Published MCQ | Which chart displays frequencies of grouped continuous numerical data? | Histogram | Pending source/content audit |
+| 313 | Q3 | L110 | Bank replacement (conditional) | What is a time quantum in round-robin scheduling? | The maximum CPU time slice allocated to a process before it may be rescheduled. | Pending source/content audit |
+| 313 | Q4 | L030 | Bank replacement (conditional) | A full adder has A = 1, B = 1 and carry-in = 0. Give Sum and carry-out. | 1 + 1 + 0 = 10₂. Sum = 0, carry-out = 1. | Pending source/content audit |
+| 314 | Q1 | L313 | Published T/F | The Memory Data Register (MDR) stores the address of the next instruction to fetch. | False — The Program Counter (PC) stores that address. The MDR stores data being transferred to or from memory. | Pending source/content audit |
+| 314 | Q2 | L293 | Published MCQ | Where must web form validation occur to prevent bypassing browser checks? | Server | Pending source/content audit |
+| 314 | Q3 | L150 | Bank replacement (conditional) | How does an HTML label’s for attribute identify its associated input? | Its value matches the input element’s id attribute. | Pending source/content audit |
+| 314 | Q4 | L017 | Bank replacement (conditional) | A zero-indexed array has 4 rows and 3 columns. Give the total number of elements and last valid index pair. | 12 elements; last index pair (3,2). | Pending source/content audit |
+| 315 | Q1 | L314 | Published T/F | A SQL WHERE clause filters rows based on a condition. | True — A query can combine it with SELECT and other clauses. | Pending source/content audit |
+| 315 | Q2 | L279 | Published MCQ | Which SQL command removes rows? | DELETE | Pending source/content audit |
+| 315 | Q3 | L127 | Bank replacement (conditional) | What is lossy compression? | Compression that permanently removes some information from the original data. | Pending source/content audit |
+| 315 | Q4 | L003 | Bank replacement (conditional) | Calculate 11010011 AND 00001111. Give the result as an 8-bit binary value and in hexadecimal. | 00000011₂ = 03₁₆. | Pending source/content audit |
+| 316 | Q1 | L315 | Published T/F | A network firewall removes the need to encrypt confidential data. | False — A firewall filters network traffic. Encryption protects the confidentiality of data by converting plaintext into ciphertext. | Pending source/content audit |
+| 316 | Q2 | L256 | Published MCQ | Which processor is designed for highly parallel graphics calculations? | GPU | Pending source/content audit |
+| 316 | Q3 | L215 | Bank replacement (conditional) | Why refer to the scenario when evaluating a computing solution? | The scenario determines which advantages and limitations are relevant. | Pending source/content audit |
+| 316 | Q4 | L030 | Bank replacement (conditional) | A half adder has inputs A = 1 and B = 1. Give Sum and Carry. | Sum = 0 (XOR); Carry = 1 (AND). | Pending source/content audit |
+| 317 | Q1 | L316 | Published T/F | A strong extended response explains why a computer-system feature is suitable for its scenario. | True — Relevant cause-and-effect reasoning earns credit. | Pending source/content audit |
+| 317 | Q2 | L223 | Published MCQ | Which field references the successor in an object-based linked list? | Next | Pending source/content audit |
+| 317 | Q3 | L076 | Bank replacement (conditional) | What does O(1) auxiliary space mean? | The extra memory required is bounded by a constant, regardless of input size. | Pending source/content audit |
+| 317 | Q4 | L017 | Bank replacement (conditional) | Given [1,1,2,3,3], count the distinct values and consecutive runs of equal values. | Three distinct values (1, 2, 3); three runs: [1,1], [2], [3,3]. | Pending source/content audit |
+| 318 | Q1 | L317 | Published T/F | An extended-response question that asks for justification of an algorithm choice can be fully answered using pseudocode alone. | False — A justification must explain why the algorithm is suitable for the problem, using relevant properties or complexity where appropriate. | Pending source/content audit |
+| 318 | Q2 | L187 | Published MCQ | Which search examines elements sequentially? | Linear search | Pending source/content audit |
+| 318 | Q3 | L144 | Bank replacement (conditional) | What is the purpose of the Domain Name System (DNS)? | To resolve domain names to IP addresses, among other DNS records. | Pending source/content audit |
+| 318 | Q4 | L029 | Bank replacement (conditional) | Simplify A ∨ (¬A ∧ B), showing your working. | (A ∨ ¬A) ∧ (A ∨ B) = 1 ∧ (A ∨ B) = A ∨ B. | Pending source/content audit |
+| 319 | Q1 | L318 | Published T/F | Targeted Paper 1 reteaching should address the specific misconception shown by earlier work. | True — Correcting a cause is more useful than repeating an answer. | Pending source/content audit |
+| 319 | Q2 | L134 | Published MCQ | Which database key is designated to uniquely identify each record? | Primary key | Pending source/content audit |
+| 319 | Q3 | L073 | Bank replacement (conditional) | What does a trace table record? | The changing values of variables and any outputs as an algorithm executes. | Pending source/content audit |
+| 319 | Q4 | L025 | Bank replacement (conditional) | Trace binary search for 3 in [1,3,5,7,9]. Give the midpoint indices checked and final result. | mid = 2 (5), then high = 1; mid = 0 (1), then low = 1; mid = 1 (3). Found at index 1. | Pending source/content audit |
+| 320 | Q1 | L319 | Published T/F | Paper 2 reteaching is complete when a learner copies the worked answer without testing a new case. | False — Independent application to a new problem checks whether the method was learned. | Pending source/content audit |
+| 320 | Q2 | L297 | Published MCQ | Which design principle aims to make systems usable by people with disabilities? | Accessibility | Pending source/content audit |
+| 320 | Q3 | L075 | Bank replacement (conditional) | What does O(n²) time complexity describe? | Quadratic growth: the dominant work grows in proportion to the square of the input size. | Pending source/content audit |
+| 320 | Q4 | L030 | Bank replacement (conditional) | A full adder has A = 1, B = 1 and carry-in = 1. Give Sum and carry-out. | 1 + 1 + 1 = 11₂. Sum = 1, carry-out = 1. | Pending source/content audit |
 
-## Checkpoint
+## Next
 
-- 20/300 lesson numbers; 80/1,200 question slots recorded; 76 current questions mapped to preceding teaching, four entry diagnostics not verified against KS4.
-- 57 provisionally retain, 19 review candidates, 4 diagnostics. No replacements selected.
-- All 19 Q1 source mappings are to the immediate previous numbered lesson (including 017 where 016 reuses the method taught explicitly in 014). Q1 length flagged separately, not changed.
-- Early Q2–Q4 source counts (multi-source question counted once per source): 001=6, 002=7, 003=9, 004=1, 005=3, 007=1, 008=1, 009=5, 010=5, 011=5, 012=1, 013=3, 014=3, 016=1, 017=4, 018=2, 019=1. These are partial counts only, not whole-curriculum coverage conclusions.
-- No lesson questions, answers or assets edited. Next: 021–040, followed by successive batches through 320. Only after full mapping: analyse coverage and propose minimal targeted changes for teacher review.
+Continue verifying actual teaching and authored/conditional content from 041–060; review earlier media and delivery exceptions. Once the source audit is complete, calculate topic-level coverage and propose minimal changes to the correct content layer. Do not edit questions or shared renderer during mapping. The 001–020 HTML-only source table is preserved in prior Git history and the terminology audit, but must not be mistaken for the published questions.
