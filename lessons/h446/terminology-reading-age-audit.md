@@ -143,3 +143,27 @@ Contextual pass: 53/300 standard or directly reviewable lessons reviewed through
 
 ## 2026-12-11 — Individual teaching-quality correction: lesson 033 I Do
 User-approved exception to the wording-only pass. Replaced the I Do comment-based explanation with a fixed question and five worked steps: empty array, hash "ab", collision with "ba", linear probing from 6 to 0, and C# hash function. SVGs show actual array locations at each relevant step. Retained the classroom-only password-hashing warning in normal prose. Checked 195 MOD 7 = 6 and (6 + 1) MOD 7 = 0. Verified the committed lesson blob and five step elements; the rest of lesson 033, CSS and JavaScript unchanged. Browser and classroom-size visual checks outstanding. Contextual audit checkpoint remains 055 (036–037 deferred).
+
+## 2026-12-11 — Revised terminology teaching standard: restart at 001
+Plain English explanation → named H446 key term → concrete example → reason to use it → verified OCR evidence where relevant.
+- Retain explicit specification terms and terms genuinely used or credited in OCR assessment, including useful alternative answers. Do not imply that every credited alternative is compulsory.
+- For less familiar terms, teach meaning and purpose before expecting recall. Use simple prose around technical vocabulary, with reading age 12 as a target.
+- Link to the actual question or mark scheme with series, component, question and (when relevant) marks. Distinguish specification evidence, assessment of a related method, and explicit use/credit of a term. Never invent an exam citation. If a supporting term has no verified assessment evidence, teach its purpose without claiming it was assessed.
+- Keep references small and adjacent to the relevant explanation. Avoid repeating citations throughout a lesson. Preserve original exam material and all CSS/JS.
+- Revisit earlier removed vocabulary when verified evidence warrants reinstating it; do not automatically reinstate every specialist term.
+
+### Restart batch 001–008
+| Lesson | Evidence and refinement |
+|---|---|
+| 001 | H446 1.4.1(a), June 2025 H446/01 Q3(a)(i): data type choice and binary conversion |
+| 002 | H446 1.4.1(c–d), June 2024 H446/01 Q4(a)(ii), Q4(e): sign and magnitude, two’s complement and carries |
+| 003 | June 2025 H446/01 Q3(a)(ii–iii), Q3(b), Q3(d)(i–ii): hexadecimal, shifts, masks; nibble explicitly used in Q3(d)(i) mark scheme |
+| 004 | June 2025 H446/01 Q3(c), June 2024 H446/01 Q4(d): mantissa, exponent and normalisation |
+| 005 | June 2024 H446/01 Q4(c): floating-point conversion |
+| 006 | June 2025 H446/01 Q3(c): mantissa alignment in subtraction (related arithmetic method, not addition question); guard bits explained as a supporting technique, not claimed to be a named assessment requirement |
+| 007 | June 2025 H446/01 Q3(c): subtraction and two’s-complement addition method |
+| 008 | June 2022 H446/01 Q5(e)(ii–iii): ASCII and Unicode comparison; code point and encoding explained in context |
+
+Sources: OCR specification v2.7 (2024) and official mark schemes from June 2025, June 2024 and June 2022. Relevant assessment pages inspected. The specification text was accessible but its page screenshot was not. New Learning edited only; script/style/code/SVG blocks protected during main batch; all eight final lesson blobs re-fetched and verified. Inline emphasis and small source links added without CSS or JS changes. Browser/text fit and measured reading age outstanding.
+
+Earlier contextual wording checkpoint remains 055, with 036–037 deferred. Revised evidence-led pass is 008; next 009 onward. The two checkpoints are distinct.
