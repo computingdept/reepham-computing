@@ -128,3 +128,15 @@ Prioritised longer teacher-written explanations in New Learning, I Do, We Do and
 46 distinct wording replacements across 50 occurrences. Protected script, style, pre, code, SVG and You Do sections checked before committing. HTML markup preserved apart from permitted definition/accessibility text attributes. Re-fetched and verified all 20 blob SHAs. No CSS/JS changes. This is a targeted contextual pass, not a complete sentence-by-sentence readability measurement.
 
 Contextual pass: 35/300 lessons reviewed. Next: 036 onwards. Formal reading-age measurement and browser checks remain outstanding.
+
+## 2026-12-11 — Contextual readability pass, batch 036–055
+
+Checked 20 lesson entry points. Reviewed longer teacher-written explanations and vocabulary in 18 standard lessons and edited all 18. Lessons 036 and 037 redirect to guided mind-map presentations whose teaching content is JavaScript-driven; deferred their language review to respect the no-JavaScript-change rule.
+
+- 038–044: OOP classes, objects, attributes, methods, constructors, encapsulation, inheritance, polymorphism and class design.
+- 045–046: recursion, stack frames, base cases and iterative alternatives.
+- 047–055: arrays, lists, stacks, queues, linked lists, BSTs, graph traversal, hash tables and data-structure selection.
+
+46 distinct wording replacements across 46 occurrences. Protected script, style, pre, code, SVG and You Do sections checked before committing; markup preserved except permitted definition/accessibility text. Re-fetched and verified all 18 changed blob SHAs. No CSS or JavaScript changes.
+
+Contextual pass: 53/300 standard or directly reviewable lessons reviewed through lesson 055; 036–037 deferred. Next: 056–075. Formal reading-age measurement and browser checks remain outstanding.
