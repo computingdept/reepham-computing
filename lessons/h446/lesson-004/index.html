@@ -108,14 +108,14 @@
       <div class="nl-stage" hidden>
         <span class="nl-stage-label">STEP 2 OF 4</span>
         <h2>Floating point uses two signed fields</h2>
-        <p>Store a signed binary fraction (the <strong>mantissa</strong>) and a power-of-two scale (the <strong>exponent</strong>). This is floating point: it allows very large and very small values to be stored. <small><strong>OCR evidence:</strong> <a href="https://www.ocr.org.uk/Images/752415-mark-scheme-computer-systems.pdf#page=17" target="_blank" rel="noopener">June 2025 · H446/01 · Q3(c) — mantissa and exponent</a></small></p>
+        <p>Store a signed binary fraction (the <strong>mantissa</strong>) and a power-of-two scale (the <strong>exponent</strong>). This is floating point: it allows very large and very small values to be stored.</p>
         <div class="nl-key">There is no separate sign bit outside these fields and no exponent bias in this format.</div>
         <span class="nl-stage-count">2 of 4</span>
       </div>
       <div class="nl-stage" hidden>
         <span class="nl-stage-label">STEP 3 OF 4</span>
         <h2>Normalise the mantissa</h2>
-        <p>Use as many mantissa bits as possible to store useful detail without changing the value. This is <strong>normalisation</strong>. For a non-zero value, a positive normalised mantissa begins <strong>01</strong>; a negative one begins <strong>10</strong>. <small><strong>OCR evidence:</strong> <a href="https://www.ocr.org.uk/Images/726741-mark-scheme-computer-systems.pdf#page=20" target="_blank" rel="noopener">June 2024 · H446/01 · Q4(d) — 4 marks</a></small></p>
+        <p>Use as many mantissa bits as possible to store useful detail without changing the value. This is <strong>normalisation</strong>. For a non-zero value, a positive normalised mantissa begins <strong>01</strong>; a negative one begins <strong>10</strong>.</p>
         <p>For a non-zero mantissa, if the leading bits are <code>00</code> or <code>11</code>, shift left until normalised. Decrease the exponent by 1 for each shift.</p>
         <span class="nl-stage-count">3 of 4</span>
       </div>
