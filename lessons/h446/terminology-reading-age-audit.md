@@ -370,3 +370,33 @@ Reviewed 18 standard Do Now pages and inspected the entry files for guided mind-
 | 038 | Q1 answer | A local variable is accessible within its declaring subroutine or block. | A local variable can be accessed within the subroutine or block where it is declared. | 037 | Verified |
 
 Checkpoint: 40/300 lesson numbers visited, 38 standard Do Now sections screened, two guided mind-map entry pages set aside. 19 standard lessons modified across 001–040; seven additional targeted fixes outside that range. Next: 041–060. No CSS, JavaScript, curriculum architecture or other curriculum-resource changes.
+
+
+## 2026-12-11 — Do Now systematic review 041–060
+Reviewed all 20 standard Do Now sections. Twelve lessons modified (041, 044, 047, 048, 051, 052, 054, 055, 057, 058, 059, 060); eight unchanged (042, 043, 045, 046, 049, 050, 053, 056). All modified files re-fetched and verified against submitted content. Identical HTML tags within Do Now and content outside Do Now unchanged. No code, CSS, JS, question order or numeric changes. Source mappings below are provisional unless explicit in the question label. Reading age 12 remains an editorial target, not measured; browser rendering unverified. Existing phase headings preserved, including legacy heading VIRTUAL DISPATCH in 044 (outside the agreed question/answer text-only edit scope).
+
+| Lesson | Question | Original wording | Revised wording | Source lesson | Status |
+|---|---|---|---|---|---|
+| 041 | Q4 answer | Each separately instantiated Book stores independent attribute values. | Each Book object stores its own attribute values. | 038–040 | Verified |
+| 044 | Q1 | Which implementation runs when | Which version of the method runs when | 043 | Verified |
+| 044 | Q2 answer | negate both inputs and change OR to AND. | apply NOT to both inputs and change OR to AND. | 027 | Verified |
+| 044 | Q4 answer | Virtual dispatch uses the actual type of each array element. | The version of the method that runs depends on the type of each object. | 043 | Verified |
+| 047 | Q2 answer | A member exposing data through get/set accessors. | A property lets code read or change data using get and set. | 038–041 (provisional) | Verified |
+| 048 | Q3 | What is aliasing between references? | What happens when two references point to the same object? | 047 (provisional) | Verified |
+| 048 | Q3 answer | Two references identify the same object. | Both references give access to the same object. | 047 (provisional) | Verified |
+| 051 | Q3 answer | Value identifying an object instance. | A value that identifies an object. | 038–041 (provisional) | Verified |
+| 051 | Q4 answer | Saving the existing successor first preserves access to node9. | Saving the link to the next node first keeps node9 accessible. | 019 | Verified |
+| 052 | Q3 | What is an invariant of a BST? | What rule must always hold in a BST? | 022 | Verified |
+| 052 | Q3 answer | Left subtree keys less and right keys greater under chosen policy. | Smaller keys are in the left subtree and larger keys are in the right subtree when duplicate keys are not allowed. | 022 | Verified |
+| 054 | Q4 answer | and 23 probes to 4. | and 23 is placed at the next free location, 4. | 023, 033 | Verified |
+| 055 | Q1 answer | Two different keys map to the same bucket. | Two different keys map to the same hash table location. | 023 | Verified |
+| 055 | Q2 answer | When a reference to the insertion node is already known. | When the location of the node needed for insertion is already known. | 019, 051 | Verified |
+| 057 | Q3 answer | Names/labels can repeat; ID enables unambiguous lookup. | Names or labels can repeat. A unique ID identifies one record. | 018 | Verified |
+| 058 | Q3 answer | Different keys map to the same hash bucket. | Different keys map to the same hash table location. | 023 | Verified |
+| 059 | Q1 answer | Information needed for the model/use case. | Information needed for the task. | 018 | Verified |
+| 059 | Q2 answer | To identify instances unambiguously. | To identify each record uniquely. | 018, 057 | Verified |
+| 059 | Q3 | What is a precondition? | What must be true before a calculation can run correctly? | Exact source pending | Verified |
+| 059 | Q3 answer | Assumption that must hold for a calculation to be valid. | Any required condition must be met before the calculation starts. | Exact source pending | Verified |
+| 060 | Q3 answer | An input at/around an important threshold. | An input at or near the limit of an allowed range. | 034 | Verified |
+
+Checkpoint: 60/300 lesson numbers visited; 58 standard Do Now sections screened; 036–037 guided mind maps set aside. 31 standard lessons modified in 001–060, plus seven earlier targeted fixes outside the range. Next 061–080. No other curriculum resources or architecture changed.
