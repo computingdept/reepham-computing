@@ -1,6 +1,6 @@
 # H446 master Do Now retrieval source map — v1
 
-Status: **STAGE 2 — source mapping audit.** 2026-12-11. Teacher agreed to use the map and clarified that Q1 is an immediate recall exercise from the last lesson actually taught; spaced retrieval begins at Q2. Source allocations unchanged. Do not edit lesson questions during Stage 2.
+Status: **SUPERSEDED — historical draft retained for audit only.** Teacher agreed to replace fixed-distance scheduling with an evidence-led mapping of existing Do Now questions. See [do-now-question-map.md](do-now-question-map.md) for the current working audit. Q1 is immediate recall; Q2/Q3 retrieve from any earlier taught lesson; Q4 applies previously taught knowledge. Do not use the historical allocations below to drive question edits.
 
 ## Scope and rules
 
@@ -326,6 +326,6 @@ Status: **STAGE 2 — source mapping audit.** 2026-12-11. Teacher agreed to use 
 | 319 | 318 | 317 | 309 | 303 | — |
 | 320 | 319 | 318 | 314 | 304 | — |
 
-## Approval gate
+## Historical status
 
-Teacher has agreed to proceed with the mapping audit. No lesson edits authorised by this stage alone. Compare each existing question with its allocated source and the actual earlier teaching content, recording pass / change / exception and precise evidence in the existing terminology-reading-age audit or a dedicated question-level audit. Do not silently substitute a different source to justify an existing question.
+This numerical schedule is retained solely as an audit record. The evidence-led question map is now authoritative. Complete the existing-question mapping and curriculum-wide coverage review before proposing changes. No lesson files changed by this supersession.
