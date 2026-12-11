@@ -140,3 +140,6 @@ Checked 20 lesson entry points. Reviewed longer teacher-written explanations and
 46 distinct wording replacements across 46 occurrences. Protected script, style, pre, code, SVG and You Do sections checked before committing; markup preserved except permitted definition/accessibility text. Re-fetched and verified all 18 changed blob SHAs. No CSS or JavaScript changes.
 
 Contextual pass: 53/300 standard or directly reviewable lessons reviewed through lesson 055; 036–037 deferred. Next: 056–075. Formal reading-age measurement and browser checks remain outstanding.
+
+## 2026-12-11 — Individual teaching-quality correction: lesson 033 I Do
+User-approved exception to the wording-only pass. Replaced the I Do comment-based explanation with a fixed question and five worked steps: empty array, hash "ab", collision with "ba", linear probing from 6 to 0, and C# hash function. SVGs show actual array locations at each relevant step. Retained the classroom-only password-hashing warning in normal prose. Checked 195 MOD 7 = 6 and (6 + 1) MOD 7 = 0. Verified the committed lesson blob and five step elements; the rest of lesson 033, CSS and JavaScript unchanged. Browser and classroom-size visual checks outstanding. Contextual audit checkpoint remains 055 (036–037 deferred).
