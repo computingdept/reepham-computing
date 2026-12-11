@@ -138,7 +138,7 @@
 12      endif
 13    next direction
 14    return false
-15  endfunction</code></pre><p>Failed calls unwind to (3,3). Earlier calls remain on the stack. Line 6 continues the loop.</p></div><div class="nl-stage" hidden><span class="nl-stage-label">STEP 11 OF 16</span><h2>Explore another branch</h2><pre class="h13-code"><code>01  function solve(cell)
+15  endfunction</code></pre><p>Failed calls return until execution resumes at (3,3). Earlier calls remain on the stack. Line 6 continues the loop.</p></div><div class="nl-stage" hidden><span class="nl-stage-label">STEP 11 OF 16</span><h2>Explore another branch</h2><pre class="h13-code"><code>01  function solve(cell)
 02    if cell == exitCell then
 03      return true
 04    endif
@@ -180,7 +180,7 @@
 12      endif
 13    next direction
 14    return false
-15  endfunction</code></pre><p>The stack has unwound to (3,5). The next valid neighbour is to the right.</p></div><div class="nl-stage" hidden><span class="nl-stage-label">STEP 14 OF 16</span><h2>Successful base case</h2><pre class="h13-code"><code>01  function solve(cell)
+15  endfunction</code></pre><p>Execution has returned to the call at (3,5). The next valid neighbour is to the right.</p></div><div class="nl-stage" hidden><span class="nl-stage-label">STEP 14 OF 16</span><h2>Successful base case</h2><pre class="h13-code"><code>01  function solve(cell)
 02    if cell == exitCell then
 <mark>03      return true</mark>
 04    endif
