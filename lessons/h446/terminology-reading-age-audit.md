@@ -350,3 +350,23 @@ Reviewed question and answer wording in lessons 001–020. Eleven lessons modifi
 | 020 | Q4 answer | then -1 ends the traversal. | then -1 marks the end of the list. | 019 | Verified |
 
 Systematic checkpoint: 20/300 lesson numbers screened (plus seven earlier targeted corrections outside this range). Next: 021–040, treating 036–037 guided mind maps separately. No wider resource or architecture changes.
+
+
+## 2026-12-11 — Do Now systematic review 021–040
+Reviewed 18 standard Do Now pages and inspected the entry files for guided mind-map lessons 036–037, which have no standard Do Now section in those files and were not edited. Eight lessons modified (023, 025, 028, 030, 032, 033, 034, 038); ten standard lessons unchanged (021, 022, 024, 026, 027, 029, 031, 035, 039, 040). Every edited file re-fetched and verified against submitted content; identical HTML tags within Do Now, and all content outside Do Now preserved. Linear probing retained on established June 2019 H446/01 Q5(d) evidence. Essential technical vocabulary, numerical values, question order and academic challenge retained. Source mappings below are best-fit, provisional unless explicitly labelled in the lesson. Reading age 12 is an editorial target, not a measured score; browser rendering not checked.
+
+| Lesson | Question | Original wording | Revised wording | Source lesson | Status |
+|---|---|---|---|---|---|
+| 023 | Q4 | what bucket does key 17 map to | which hash table location does key 17 map to | 023 | Verified |
+| 025 | Q2 answer | Linear search checks sequentially; binary search repeatedly halves the remaining sorted range. | Linear search checks each item in order. Binary search repeatedly halves the remaining sorted range. | 025 | Verified |
+| 028 | Q2 answer | NOT of an OR becomes AND of the individually negated inputs. | Apply NOT to each input and change OR to AND. | 027 | Verified |
+| 030 | Q2 answer | pad the magnitude to seven bits: | add leading zeros to make the magnitude seven bits: | 002 | Verified |
+| 032 | Q4 answer | Prefixing the magnitude gives sign-and-magnitude | Adding a sign bit before the magnitude gives sign-and-magnitude | 002 | Verified |
+| 033 | Q4 | A five-bucket hash table | A hash table with five locations | 023 | Verified |
+| 033 | Q4 answer | so probes to 3. | so the next location, 3, is checked and used. | 023 | Verified |
+| 034 | Q1 | In a seven-bucket hash table, a collision occurs at bucket 6. Which bucket is checked next by linear probing, and why? | In a hash table with seven locations, a collision occurs at location 6. Which location is checked next by linear probing, and why? | 033 | Verified |
+| 034 | Q1 answer | Bucket 0: | Location 0: | 033 | Verified |
+| 034 | Q1 answer | so probing wraps around. | so the search returns to the start of the table. | 033 | Verified |
+| 038 | Q1 answer | A local variable is accessible within its declaring subroutine or block. | A local variable can be accessed within the subroutine or block where it is declared. | 037 | Verified |
+
+Checkpoint: 40/300 lesson numbers visited, 38 standard Do Now sections screened, two guided mind-map entry pages set aside. 19 standard lessons modified across 001–040; seven additional targeted fixes outside that range. Next: 041–060. No CSS, JavaScript, curriculum architecture or other curriculum-resource changes.
