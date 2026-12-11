@@ -472,3 +472,31 @@ All 20 standard Do Now sections screened. Eleven lessons modified (081, 082, 084
 | 100 | Q2 answer | Actually running independent work at same time. | Carrying out multiple tasks at the same time. | 099 (provisional) | Verified |
 
 Checkpoint: 100/300 lesson numbers visited; 98 standard Do Now sections screened, two guided mind maps set aside. 55 lessons modified during the systematic passes; seven initial targeted fixes also verified, including lesson 099 within this range. Next: 101–120. No other curriculum resources, CSS/JS or architecture changed.
+
+
+## 2026-12-11 — Do Now systematic review 101–120
+All 20 standard Do Now sections screened. Thirteen lessons modified (101, 102, 103, 104, 106, 107, 111, 114, 115, 117, 118, 119, 120); seven unchanged in this pass (105, 108, 109, 110, 112, 113, 116). Every changed file re-fetched and verified against submitted content, with identical HTML tags and content outside Do Now preserved. 104 and 114 received follow-up wording refinements. Apply the refined clarity and curriculum relevance rule. Big O question quoted by the user at local lesson 081 was absent from GitHub main on re-check; local/main version mismatch possible and exact question not edited. Preferred Big O wording: use time complexity, input size and number of operations rather than dominant work or quadratic growth where not needed. No local browser access or reading-age measurement. Source mappings provisional where not explicitly confirmed. No other phases, CSS/JS, curriculum resources or architecture changed.
+
+| Lesson | Question | Original wording | Revised wording | Source lesson | Status |
+|---|---|---|---|---|---|
+| 101 | Q1 answer | A CPU processing unit able to run a hardware thread or more, depending on design. | A processing unit within the CPU that can execute instructions. | 100 (provisional) | Verified |
+| 101 | Q2 answer | Several tasks progress over overlapping time. | Several tasks make progress during the same period of time. | 100 (provisional) | Verified |
+| 102 | Q1 answer | A reduced/regular instruction-set design approach. | A processor design that uses a reduced set of simple instructions. | 099 | Verified |
+| 102 | Q2 answer | Large quantities of similar parallel operations. | Performing many similar operations at the same time. | 100 | Verified |
+| 102 | Q3 answer | Yes. instruction set and core count are independent characteristics. | Yes. The instruction set does not determine the number of cores. | 099–101 | Verified |
+| 103 | Q1 answer | Captures user/environment data. | Collects data from a user or the environment. | Exact source pending | Verified |
+| 103 | Q2 answer | Communicates information or causes action. | Presents information or causes an action. | Exact source pending | Verified |
+| 104 | Q1 answer | Retains contents without power. | Keeps data when the power is switched off. | 103 (provisional) | Verified |
+| 104 | Q2 | What is seek time? | Why can moving to a different track on a magnetic hard disk delay access to data? | 103 (provisional) | Verified |
+| 104 | Q2 answer | Time to position/locate data for a storage access. | The read/write head must move to the correct track. This takes time. | 103 (provisional) | Verified |
+| 106 | Q1 answer | RAM is local working memory; virtual storage presents remote/pooled file storage. | RAM holds programs and data in use. Virtual storage allows users to access storage without needing to know its physical location. | 105 | Verified |
+| 107, 111, 115, 117 | Binary search answer | It discards half the search space using an ordering comparison. | Comparing the target with the middle value allows half the remaining items to be ruled out. | 025, 078 | Verified |
+| 114 | Q1 | Does free-of-charge imply that software is open source? | If software is free to use, does that mean it is open source? | 113 | Verified |
+| 114 | Q1 answer | No. Price is not the same as licence/source rights. | No. Software that costs nothing is not necessarily open source. The licence determines whether users can access and modify the source code. | 113 | Verified |
+| 117 | Q1 answer | Linker resolves modules/symbols; loader maps executable into memory to run. | A linker combines compiled code and resolves references between modules. A loader places the executable program into memory so it can run. | 116 | Verified |
+| 118 | Q1 | Which lifecycle uses relatively fixed sequential stages? | Which software development lifecycle follows a set of stages in order? | 117 | Verified |
+| 119 | Q1 | What is one distinguishing XP practice? | Name one practice used in extreme programming (XP). | 118 | Verified |
+| 119 | Q1 answer | For example TDD, pair programming, CI or frequent refactoring. | For example, writing tests before code, pair programming, regularly combining and testing code, or improving code structure without changing its behaviour. | 118 | Verified |
+| 120 | Q1 answer | Identification, assessment and mitigation of risk. | Identifying risks, assessing them and taking steps to reduce them. | 119 | Verified |
+
+Checkpoint: 120/300 lesson numbers visited; 118 standard Do Now sections screened, two guided mind maps set aside. 68 lessons modified during systematic passes; seven initial targeted fixes also verified, three within this range (099, 110, 111). Next 121–140. Targeted retrospective checks remain outstanding.
