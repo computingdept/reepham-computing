@@ -305,3 +305,19 @@ Screened New Learning and key vocabulary in all 20 lessons. Eight modified (288,
 
 ## 2026-12-11 — Final Year 13 scope screening 306–320
 Screened New Learning and key vocabulary in all 15 lessons; four modified (310, 311, 315, 317), 11 unchanged. 310 unwinding → returning from calls; 311 and 317 invariant → condition that remains true, with the algorithm's required condition preserved; 311 processed prefix → values seen so far; 315 TLS/digest → encryption/hash value. Retain run as a defined group of equal consecutive values (needed for the task and related to named run-length encoding). Targeted web searches did not find qualifying official H446 evidence for invariant/unwinding; no proof of absence. No new additional-term references introduced. All four changes re-fetched and verified; protected script/style/pre/code blocks unchanged. Browser checks, diagram fit, full retrospective source checks and measured reading age remain outstanding. Checkpoint 298/300 screened: Year 13 140/140, Year 12 158/160 (036–037 deferred mind-map pages). NEA 161–180 excluded. Next: inspect the actual content of 036–037 and targeted retrospective consistency checks, not a new whole-site audit.
+
+
+## 2026-12-11 — Do Now refresh: batch 1
+Scope: Do Now only. Preserve question concepts, difficulty and existing layout; update question and model answer together where appropriate. Source lesson references are provisional unless confirmed. No curriculum architecture, SoL, revision guide, assessment, CSS or JavaScript changes.
+
+| Lesson | Question | Original wording | Revised wording | Source lesson | Status |
+|---|---|---|---|---|---|
+| 099 | Q1 | What is instruction set? / Instruction Set Architecture—programmer-visible instruction operations. | What is an instruction set? / The set of instructions a processor can execute. | 098 (provisional) | Committed and re-fetched |
+| 110 | Q1 | Which scheduler preempts a running task when a shorter one arrives? | Which scheduling algorithm pauses a running process when a new process needs less CPU time than the running process has left? | 109 | Committed and re-fetched |
+| 111 | Q1 | In round robin, what happens when a running process's quantum expires but it is unfinished? | In round robin, what happens if a process has not finished when its allocated time runs out? | 110 | Committed and re-fetched |
+| 133 | Q1 | How does hybrid encryption usually protect bulk web traffic? / Use asymmetric establishment/authentication then symmetric traffic keys. | How can asymmetric and symmetric encryption work together to protect web traffic? / Use asymmetric encryption techniques to establish a shared key securely, then use symmetric encryption to protect the data. | 132 | Committed and re-fetched |
+| 154 | Q1 answer | Client checks are bypassable. | Checks in the browser can be bypassed. | 153 | Committed and re-fetched |
+| 181 | Q1 answer | current invocation | current function call | Year 12 functions (exact source pending) | Committed and re-fetched |
+| 268 | Q3 answer | Saving and restoring execution context when changing process. | The CPU saves the state of one process and restores the state of the next. | 267 (provisional) | Committed and re-fetched |
+
+Seven targeted fixes verified on GitHub. Not a complete Do Now screening. Browser rendering and measured reading age outstanding. Next: systematic screening from 001; exclude NEA and handle 036–037 guided mind maps separately.
