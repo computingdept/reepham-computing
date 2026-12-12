@@ -454,6 +454,72 @@ function buildBfsStepper(b,final){
   root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
 }
 
+/* Dijkstra: explicit weighted graph and shortest known distances. */
+function dijkstraStates(b){
+  if(!b||b.type!=='dijkstra-stepper'||typeof b.directed!=='boolean'||!Array.isArray(b.vertices)||b.vertices.length!==4||new Set(b.vertices).size!==4||!b.vertices.every(v=>typeof v==='string'&&/^[A-Z]$/.test(v))||!b.vertices.includes(b.start)||!b.vertices.includes(b.goal)||b.start===b.goal||!Array.isArray(b.edges)||!b.edges.length)return null;
+  const adj=new Map(b.vertices.map(v=>[v,[]])),seenEdges=new Set();
+  for(const e of b.edges){
+    if(!Array.isArray(e)||e.length!==3)return null;
+    const [u,v,w]=e;if(!adj.has(u)||!adj.has(v)||u===v||!Number.isSafeInteger(w)||w<0||w>99)return null;
+    const key=[u,v].sort().join(':');if(seenEdges.has(key))return null;seenEdges.add(key);
+    adj.get(u).push([v,w]);if(!b.directed)adj.get(v).push([u,w]);
+  }
+  const dist=Object.fromEntries(b.vertices.map(v=>[v,v===b.start?0:Infinity])),prev={},visited=[],states=[];
+  const add=(current,checks=[])=>states.push({current,checks,dist:{...dist},prev:{...prev},visited:visited.slice()});
+  add(null);
+  while(visited.length<b.vertices.length){
+    const u=b.vertices.filter(v=>!visited.includes(v)).sort((a,c)=>dist[a]-dist[c]||a.localeCompare(c))[0];
+    if(!Number.isFinite(dist[u]))break;
+    visited.push(u);const checks=[];
+    if(u!==b.goal)for(const [v,w] of adj.get(u).slice().sort((a,c)=>a[0].localeCompare(c[0]))){
+      if(visited.includes(v))continue;
+      const before=dist[v],candidate=dist[u]+w,improved=candidate<before;
+      if(improved){dist[v]=candidate;prev[v]=u;}
+      checks.push({v,w,before,candidate,improved});
+    }
+    add(u,checks);if(u===b.goal)break;
+  }
+  if(!visited.includes(b.goal))return null;
+  const route=[b.goal];while(route[0]!==b.start){const p=prev[route[0]];if(!p||route.includes(p))return null;route.unshift(p);}
+  return {states,route,cost:dist[b.goal]};
+}
+function buildDijkstraStepper(b,final){
+  const {states,route,cost}=dijkstraStates(b),h=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
+  const svgEl=(tag,attrs,value)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(value!==undefined)n.textContent=String(value);return n;};
+  const root=h('div','pilot-step lesson-stepper'),top=h('div','pk-top'),status=h('span','pk-status');top.append(h('h3','','Dijkstra’s algorithm'),status);
+  const svg=svgEl('svg',{viewBox:'0 0 460 134',class:'pilot-visual',role:'img'}),detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');root.append(top,svg,detail);
+  const middle=b.vertices.filter(v=>v!==b.start&&v!==b.goal),positions={[b.start]:[30,66],[middle[0]]:[135,24],[middle[1]]:[135,108],[b.goal]:[240,66]},fmt=x=>Number.isFinite(x)?String(x):'∞';let stage=0;
+  const update=()=>{
+    const s=states[stage],parts=[],last=stage===states.length-1;
+    status.textContent='Step '+(stage+1)+' of '+states.length;
+    const label=(x,y,value,cls,extra={})=>parts.push(svgEl('text',{x,y,'text-anchor':'middle',class:cls,...extra},value));
+    for(const [u,v,w] of b.edges){
+      const [x1,y1]=positions[u],[x2,y2]=positions[v],dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,active=last?route.some((a,i)=>i+1<route.length&&(a===u&&route[i+1]===v||!b.directed&&a===v&&route[i+1]===u)):s.current===u&&s.checks.some(c=>c.v===v&&c.improved)||!b.directed&&s.current===v&&s.checks.some(c=>c.v===u&&c.improved),color=active?'#bd8129':'currentColor';
+      const sx=x1+17*ux,sy=y1+17*uy,ex=x2-17*ux,ey=y2-17*uy;
+      parts.push(svgEl('line',{x1:sx,y1:sy,x2:ex,y2:ey,stroke:color,'stroke-width':active?3:1.8}));
+      if(b.directed)parts.push(svgEl('polygon',{points:[[ex,ey],[ex-8*ux+4*uy,ey-8*uy-4*ux],[ex-8*ux-4*uy,ey-8*uy+4*ux]].map(p=>p.join(',')).join(' '),fill:color}));
+      const mx=(x1+x2)/2-12*uy,my=(y1+y2)/2+12*ux;
+      label(mx,my+5,w,'pv-label',{'font-weight':700});
+    }
+    for(const v of b.vertices){const [x,y]=positions[v];parts.push(svgEl('circle',{cx:x,cy:y,r:16,class:s.visited.includes(v)?'pv-one':'pv-cell'}));if(v===s.current)parts.push(svgEl('circle',{cx:x,cy:y,r:19,fill:'none',stroke:'#bd8129','stroke-width':2.8}));label(x,y+6,v,'pv-value');}
+    label(284,18,'Vertex','pv-axis',{'text-anchor':'start'});label(361,18,'Distance','pv-axis');label(433,18,'Previous','pv-axis');
+    b.vertices.forEach((v,i)=>{const y=43+i*24;label(296,y,v,'pv-label');label(361,y,fmt(s.dist[v]),'pv-value');label(433,y,s.prev[v]||'—','pv-label');});
+    svg.replaceChildren(...parts);svg.setAttribute('aria-label','Visited '+s.visited.join(', ')+'. '+b.vertices.map(v=>v+': distance '+fmt(s.dist[v])+', previous '+(s.prev[v]||'none')).join('; '));
+    const table=h('table','pilot-results-table pilot-comparison-table');table.setAttribute('aria-label','Dijkstra trace table');const head=h('thead'),header=h('tr'),cols=b.vertices.filter(v=>v!==b.start);
+    for(const v of ['Visited',...cols]){const th=h('th','',v);th.scope='col';header.append(th);}head.append(header);table.append(head);
+    const body=h('tbody');for(let i=1;i<=stage;i++){const state=states[i],tr=h('tr',i===stage?'pilot-keep':'');[state.current,...cols.map(v=>fmt(state.dist[v]))].forEach((v,j)=>{const cell=h(j===0?'th':'td','',v);if(j===0)cell.scope='row';tr.append(cell);});body.append(tr);}table.append(body);
+    const content=[h('h3','',s.current?'Visit '+s.current+' (distance '+fmt(s.dist[s.current])+')':'Initial distances')];
+    if(!s.current)content.push(h('p','','Set '+b.start+' to 0 and all other distances to infinity.'));
+    else if(last)content.push(h('p','','Target reached. Follow previous nodes: '+route.slice().reverse().join(' ← ')+'.'));
+    else{const checks=s.checks.map(c=>s.dist[s.current]+' + '+c.w+' = '+c.candidate+(c.improved?' — update '+c.v:' — keep '+c.v+' = '+fmt(c.before)));content.push(h('p','',checks.join('; ')||'No unvisited neighbours.'));}
+    content.push(table);
+    if(last){content.push(h('div','pk-final',route.join(' → ')+'; cost '+cost));}
+    detail.replaceChildren(...content);
+  };
+  root.lessonStepper={canStep(direction){return (direction===1||direction===-1)&&stage+direction>=0&&stage+direction<states.length;},step(direction){if(!this.canStep(direction))return false;stage+=direction;update();return true;}};
+  root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
+}
+
 /* List-based quicksort: first item is the pivot, equal values go right. */
 function quicksortStates(b){
   if(!b||b.type!=='quicksort-stepper'||!Array.isArray(b.values)||b.values.length<2||b.values.length>7||!b.values.every(v=>Number.isInteger(v)&&Math.abs(v)<=999)||!['all','two-levels','left-once'].includes(b.scope))return null;
@@ -1008,12 +1074,12 @@ export function validWorked(replacement) {
   const nonBlank=value=>typeof value==='string'&&value.trim().length>0;
   const blockValid=block=>block&&(
     (['text','code'].includes(block.type)&&nonBlank(block.text))||
-    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||bubblePassStates(block)!==null||insertionStates(block)!==null||mergeStates(block)!==null||quicksortStates(block)!==null||adjacencyStates(block)!==null||bfsStates(block)!==null||
+    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||bubblePassStates(block)!==null||insertionStates(block)!==null||mergeStates(block)!==null||quicksortStates(block)!==null||adjacencyStates(block)!==null||bfsStates(block)!==null||dijkstraStates(block)!==null||
     (block.type==='normalise'&&['beforeMantissa','beforeExponent','afterMantissa','afterExponent'].every(k=>nonBlank(block[k]))&&
       ['mantissaAction','exponentAction'].every(k=>nonBlank(block[k])))
   );
   const w=replacement?.worked;
-  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper','bubble-pass-stepper','insertion-stepper','merge-stepper','quicksort-stepper','adjacency-stepper','bfs-stepper'].includes(b?.type)):[];
+  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper','bubble-pass-stepper','insertion-stepper','merge-stepper','quicksort-stepper','adjacency-stepper','bfs-stepper','dijkstra-stepper'].includes(b?.type)):[];
   if(steppers.length&&(steppers.length!==1||w.steps.length!==1||w.steps[0].blocks.length!==1||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   if(w?.presentation!==undefined&&(w.presentation!=='stepper'||steppers.length||!Array.isArray(w.steps)||w.steps.length<2||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   return Boolean(replacement&&nonBlank(replacement.question)&&w&&Array.isArray(w.steps)&&w.steps.length>=1&&w.steps.length<=5&&
@@ -1054,6 +1120,10 @@ function buildWorked(replacement) {
   const firstBlock=replacement.worked.steps[0].blocks[0];
   if(['hash-lookup-stepper','hash-bucket-stepper'].includes(firstBlock.type)){
     answer.append(buildHashOtherStepper(firstBlock,replacement.worked.final));
+    return answer;
+  }
+  if(firstBlock.type==='dijkstra-stepper'){
+    answer.append(buildDijkstraStepper(firstBlock,replacement.worked.final));
     return answer;
   }
   if(firstBlock.type==='bfs-stepper'){
