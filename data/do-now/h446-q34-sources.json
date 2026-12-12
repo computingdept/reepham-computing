@@ -4902,12 +4902,51 @@
       },
       "q4": {
         "sourceRefs": [
-          "L009",
-          "L010"
+          "L006"
         ],
         "replacement": {
-          "question": "A program reads a mark, loops through five scores and uses if to count passes. Name the three programming constructs.",
-          "answer": "Sequence (instructions in order), iteration (repetition) and selection (if chooses whether to increase the count)."
+          "question": "Add 010000 0011 and 011000 0010. Use a 6-bit two’s-complement fractional mantissa and a 4-bit two’s-complement exponent. Give the normalised result. Show your working.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Align the exponents",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "011000 0010 → 001100 0011"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Shift the second mantissa right once."
+                  }
+                ]
+              },
+              {
+                "title": "2. Add using seven bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  0010000\n+ 0001100\n  ───────\n  0011100",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "3. Check normalisation",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "Remove the extra sign bit. The result begins 01."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "011100 0011",
+              "note": "Check: 4 + 3 = 7."
+            }
+          }
         }
       }
     },
@@ -4919,11 +4958,42 @@
       },
       "q4": {
         "sourceRefs": [
-          "L011"
+          "L004"
         ],
         "replacement": {
-          "question": "In Triple(7), identify the argument. In Triple(int number), identify the parameter.",
-          "answer": "Argument: 7, the value supplied. Parameter: number, the named input in the method declaration."
+          "question": "Normalise 001100 0011. Use a 6-bit two’s-complement fractional mantissa and a 4-bit two’s-complement exponent. Show how both fields change.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Check the leading bits",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "The mantissa begins 00, so it is not normalised."
+                  }
+                ]
+              },
+              {
+                "title": "2. Normalise",
+                "blocks": [
+                  {
+                    "type": "normalise",
+                    "beforeMantissa": "001100",
+                    "beforeExponent": "0011",
+                    "afterMantissa": "011000",
+                    "afterExponent": "0010",
+                    "mantissaAction": "↓ Shift left",
+                    "exponentAction": "↓ Subtract 1"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "011000 0010",
+              "note": "The value remains 3."
+            }
+          }
         }
       }
     },
@@ -4939,12 +5009,49 @@
       },
       "q4": {
         "sourceRefs": [
-          "L009",
-          "L010"
+          "L005"
         ],
         "replacement": {
-          "question": "Which programming construct avoids duplicating instructions that print the same three lines repeatedly? Explain.",
-          "answer": "Iteration: a loop repeats the instructions without needing duplicate statements."
+          "question": "Convert 101000 0010 to denary. Use a 6-bit two’s-complement fractional mantissa and a 4-bit two’s-complement exponent. Show your working.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Read the mantissa",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "101000"
+                  },
+                  {
+                    "type": "text",
+                    "text": "−1 + ¼ = −0.75"
+                  }
+                ]
+              },
+              {
+                "title": "2. Read the exponent",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "0010 = 2"
+                  }
+                ]
+              },
+              {
+                "title": "3. Calculate the value",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "−0.75 × 2²"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "−3"
+            }
+          }
         }
       }
     },
@@ -4960,8 +5067,56 @@
       },
       "q4": {
         "sourceRefs": [
-          "L013"
-        ]
+          "L007"
+        ],
+        "replacement": {
+          "question": "Subtract 010000 0001 from 011000 0010. Use a 6-bit two’s-complement fractional mantissa and a 4-bit two’s-complement exponent. Give the normalised result.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Align the exponents",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "010000 0001 → 001000 0010"
+                  }
+                ]
+              },
+              {
+                "title": "2. Negate the second mantissa",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  1110111\n+ 0000001\n  ───────\n  1111000"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Invert the seven working bits 0001000 and add 1."
+                  }
+                ]
+              },
+              {
+                "title": "3. Add the mantissas",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  0011000\n+ 1111000\n  ───────\n  0010000",
+                    "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "Discard the carry and remove the extra sign bit."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "010000 0010",
+              "note": "Check: 3 − 1 = 2."
+            }
+          }
+        }
       }
     },
     "015": {
@@ -4976,9 +5131,30 @@
       },
       "q4": {
         "sourceRefs": [
-          "L013",
-          "L014"
-        ]
+          "L009",
+          "L010"
+        ],
+        "replacement": {
+          "question": "A school records five test marks. Write C# code to input each integer mark and display how many are 50 or above.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "int passes = 0;\nfor (int i = 0; i < 5; i++)\n{\n    int mark = int.Parse(Console.ReadLine());\n    if (mark >= 50)\n        passes++;\n}\nConsole.WriteLine(passes);",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "CHECK YOUR CODE",
+              "note": "49, 50, 60, 30, 100 → 3."
+            }
+          }
+        }
       }
     },
     "016": {
@@ -4989,11 +5165,38 @@
       },
       "q4": {
         "sourceRefs": [
-          "L014"
+          "L012"
         ],
         "replacement": {
-          "question": "On a 3 × 3 board numbered 1–9 row by row, give the zero-based row and column of square 8. Why reject an occupied square?",
-          "answer": "Row 2, column 1. Rejecting an occupied square prevents overwriting a previous move."
+          "question": "A program updates a game score. Trace the following C# fragment. Give the output after each call and explain the difference.",
+          "questionCode": "int score = 10;\nAdd(score);\nConsole.WriteLine(score);\nAddRef(ref score);\nConsole.WriteLine(score);\n\nstatic void Add(int n) { n += 5; }\nstatic void AddRef(ref int n) { n += 5; }",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Pass by value",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "Add receives a copy. n becomes 15 but score stays 10."
+                  }
+                ]
+              },
+              {
+                "title": "2. Pass by reference",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "AddRef accesses the original score. score becomes 15."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "10, then 15",
+              "note": "The two values appear on separate output lines."
+            }
+          }
         }
       }
     },
@@ -5005,11 +5208,28 @@
       },
       "q4": {
         "sourceRefs": [
-          "L013"
+          "L010"
         ],
         "replacement": {
-          "question": "Why must elements of a C# string[,] array be compatible with string?",
-          "answer": "An array has a declared element type. Every element must be compatible with that type."
+          "question": "A cinema needs to display seat numbers 1 to 8, one per line. Write C# code to display these numbers without writing eight separate output statements.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "for (int seat = 1; seat <= 8; seat++)\n{\n    Console.WriteLine(seat);\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "CHECK YOUR CODE",
+              "note": "Output starts at 1 and ends at 8; eight repetitions."
+            }
+          }
         }
       }
     },
@@ -5025,11 +5245,56 @@
       },
       "q4": {
         "sourceRefs": [
-          "L017"
+          "L006"
         ],
         "replacement": {
-          "question": "A zero-indexed array stores [5, 7, 9]. Which index contains 9, and why?",
-          "answer": "Index 2. The three positions are numbered 0, 1 and 2."
+          "question": "Add 101000 0011 and 010000 0010. Use a 6-bit two’s-complement fractional mantissa and a 4-bit two’s-complement exponent. Give the normalised result.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Align the exponents",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "010000 0010 → 001000 0011"
+                  }
+                ]
+              },
+              {
+                "title": "2. Add using seven bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  1101000\n+ 0001000\n  ───────\n  1110000",
+                    "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "Remove the extra sign bit: 110000."
+                  }
+                ]
+              },
+              {
+                "title": "3. Normalise",
+                "blocks": [
+                  {
+                    "type": "normalise",
+                    "beforeMantissa": "110000",
+                    "beforeExponent": "0011",
+                    "afterMantissa": "100000",
+                    "afterExponent": "0010",
+                    "mantissaAction": "↓ Shift left",
+                    "exponentAction": "↓ Subtract 1"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "100000 0010",
+              "note": "Check: −6 + 2 = −4."
+            }
+          }
         }
       }
     },
@@ -5045,11 +5310,28 @@
       },
       "q4": {
         "sourceRefs": [
-          "L018"
+          "L011"
         ],
         "replacement": {
-          "question": "A program frequently inserts items at the start of a collection. Choose a C# fixed-size array or List<T> and justify your choice.",
-          "answer": "List<T>. Its size can change and items can be inserted without manually creating a new fixed-size array."
+          "question": "A shop awards two loyalty points for each whole pound spent. Write a C# function called Points that accepts an integer amount and returns the number of points earned.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public static int Points(int amount)\n{\n    return amount * 2;\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "CHECK YOUR CODE",
+              "note": "Points(7) returns 14. Points(0) returns 0."
+            }
+          }
         }
       }
     },
@@ -5065,11 +5347,29 @@
       },
       "q4": {
         "sourceRefs": [
-          "L019"
+          "L017",
+          "L009"
         ],
         "replacement": {
-          "question": "Given data = [10, 20, 30, 40], next = [2, -1, 1, 0], start = 3, follow the next pointers until −1. List the data values visited.",
-          "answer": "Indices: 3 → 0 → 2 → 1 → −1. Data: 40 → 10 → 30 → 20. The −1 marks the end."
+          "question": "A weather program stores three daily temperatures in an existing C# integer array called temperatures. Write code to display \"Cold\" if the second temperature is below 5, or \"Not cold\" otherwise.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "if (temperatures[1] < 5)\n    Console.WriteLine(\"Cold\");\nelse\n    Console.WriteLine(\"Not cold\");",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "CHECK YOUR CODE",
+              "note": "Index 1 is the second element. Second value 4 → Cold; 5 → Not cold."
+            }
+          }
         }
       }
     },
