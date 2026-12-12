@@ -70,7 +70,7 @@ function prepareH446DoNowSourceLabels(){
   const edits=updates[n]||{};
   for(let i=0;i<4;i++){
     const card=questions[i],review=reviews[i],source=taught[i];
-    if(edits[i]){
+    if(edits[i]&&!card.hasAttribute('data-bank-managed')){
       const [questionText,answerText]=edits[i];
       const paragraphs=[...card.querySelectorAll('p')];
       if(paragraphs.length){
@@ -263,7 +263,7 @@ function applyReviewedH446Q34Sources(){
       if(bank.course!=='h446'||bank.status!=='reviewed')return;
       const entry=bank.lessons?.[id];
       if(!entry)return;
-      const {validReplacement,replaceDoNowText}=await import('./h446-do-now-q34.js?v=20261210-trace1');
+      const {validReplacement,replaceDoNowText,replaceWorkedDoNow}=await import('./h446-do-now-q34.js?v=20261212-bank1');
       for(const position of [2,3]){
         const source=entry['q'+(position+1)];
         if(!source)continue;
@@ -283,7 +283,18 @@ function applyReviewedH446Q34Sources(){
         }
         const replacement=validReplacement(source);
         if(replacement){
-          const applied=replaceDoNowText(cards[position],reviews[position],answerCards[position],replacement,headingText);
+          const applied=replacement.worked
+            ?replaceWorkedDoNow(cards[position],reviews[position],answerCards[position],replacement,headingText)
+            :replaceDoNowText(cards[position],reviews[position],answerCards[position],replacement,headingText);
+          if(applied&&replacement.worked){
+            section.dataset.workedAnswerStyle='v1';
+            if(!document.querySelector('link[href*="do-now-worked-answers.css"]')){
+              const style=document.createElement('link');
+              style.rel='stylesheet';
+              style.href=new URL('./do-now-worked-answers.css?v=20261212-v1',import.meta.url).href;
+              document.head.append(style);
+            }
+          }
           if(!applied)console.warn('H446 Q'+(position+1)+' replacement retained authored media or unsupported markup:',id);
         }
       }

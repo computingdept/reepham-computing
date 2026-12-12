@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "course": "h446",
   "status": "reviewed",
-  "scope": "Do Now Q3/Q4 source labels and audited retrieval corrections. Q1, Q2, navigation and lesson styles remain independently authored.",
-  "source": "data/do-now/h446-q34-provenance.tsv",
-  "corrections": "data/do-now/h446-q34-corrections.json",
+  "scope": "Authoritative reviewed H446 Q3/Q4 bank. Structured worked records own prompt, answer and working. Legacy records remain unchanged until migrated; Q1/Q2 remain independently published.",
+  "source": "data/do-now/h446-q34-sources.json",
+  "corrections": "Historical provenance/corrections inputs retained for audit only; do not regenerate the bank from them.",
   "lessons": {
     "100": {
       "q3": {
@@ -4576,7 +4576,52 @@
         ],
         "replacement": {
           "question": "Subtract 010000 0010 from 011000 0010. Use a 6-bit two’s-complement fractional mantissa and 4-bit two’s-complement exponent. Give the normalised result.",
-          "answer": "The exponents are both 2. Subtract the mantissas: 011000 − 010000 = 001000. Shift the mantissa left once and decrease the exponent to 1. Result: 010000 0001 (3 − 2 = 1)."
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Check the exponents",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "Both exponents are 0010 = 2."
+                  }
+                ]
+              },
+              {
+                "title": "2. Subtract the mantissas",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  011000\n− 010000\n  ──────\n  001000",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "3. Normalise",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "Shift the mantissa left once. Decrease the exponent by 1."
+                  },
+                  {
+                    "type": "normalise",
+                    "beforeMantissa": "001000",
+                    "beforeExponent": "0010",
+                    "afterMantissa": "010000",
+                    "afterExponent": "0001",
+                    "mantissaAction": "↓ Shift left",
+                    "exponentAction": "↓ Subtract 1"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "010000 0001",
+              "note": "Check: 3 − 2 = 1."
+            }
+          }
         }
       }
     },

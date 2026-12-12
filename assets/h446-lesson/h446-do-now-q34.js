@@ -4,6 +4,7 @@
    is explicitly reviewed. No layout, navigation or other phase changes. */
 export function validReplacement(source) {
   const r=source?.replacement;
+  if(r?.worked)return validWorked(r)?r:null;
   return r&&typeof r.question==='string'&&r.question.trim()
     &&typeof r.answer==='string'&&r.answer.trim()?r:null;
 }
@@ -96,5 +97,88 @@ export function replaceDoNowText(card,review,answerPanel,replacement,headingText
     reviewAnswer.classList.remove('donow-worked-result');
     answerPanel.replaceChildren(...(label?[label]:[]),reviewAnswer);
   }
+  return true;
+}
+
+/* Structured bank records, rendered with the approved worked-answer layout. No HTML from bank data. */
+export function validWorked(replacement) {
+  const nonBlank=value=>typeof value==='string'&&value.trim().length>0;
+  const blockValid=block=>block&&(
+    (['text','code'].includes(block.type)&&nonBlank(block.text))||
+    (block.type==='normalise'&&['beforeMantissa','beforeExponent','afterMantissa','afterExponent'].every(k=>nonBlank(block[k]))&&
+      ['mantissaAction','exponentAction'].every(k=>nonBlank(block[k])))
+  );
+  const w=replacement?.worked;
+  return Boolean(replacement&&nonBlank(replacement.question)&&w&&Array.isArray(w.steps)&&w.steps.length>=1&&w.steps.length<=5&&
+    w.steps.every(step=>step&&nonBlank(step.title)&&Array.isArray(step.blocks)&&step.blocks.length>=1&&step.blocks.length<=4&&step.blocks.every(blockValid))&&
+    w.final&&nonBlank(w.final.label)&&
+    (nonBlank(w.final.value)||nonBlank(w.final.note))&&
+    (w.final.value===undefined||typeof w.final.value==='string')&&
+    (w.final.note===undefined||typeof w.final.note==='string')&&
+    (replacement.questionCode===undefined||nonBlank(replacement.questionCode)));
+}
+function buildWorked(replacement) {
+  if(!validWorked(replacement))return null;
+  const el=(tag,cls,text)=>{
+    const node=document.createElement(tag);
+    if(cls)node.className=cls;
+    if(text!==undefined)node.textContent=text;
+    return node;
+  };
+  const blockNode=block=>{
+    if(block.type==='text')return el('p','',block.text);
+    if(block.type==='code'){
+      const pre=el('pre');
+      if(block.emphasizeLast===true&&block.text.includes('\n')){
+        const i=block.text.lastIndexOf('\n');
+        pre.append(document.createTextNode(block.text.slice(0,i+1)),el('strong','',block.text.slice(i+1)));
+      }else pre.textContent=block.text;
+      return pre;
+    }
+    const grid=el('div','pilot-normalise');
+    grid.setAttribute('aria-label',`Mantissa ${block.beforeMantissa} becomes ${block.afterMantissa}; exponent ${block.beforeExponent} becomes ${block.afterExponent}`);
+    grid.append(el('span','','Mantissa'),el('span','','Exponent'),el('code','',block.beforeMantissa),el('code','',block.beforeExponent),el('span','pilot-shift',block.mantissaAction),el('span','pilot-shift',block.exponentAction),el('code','',block.afterMantissa),el('code','',block.afterExponent));
+    return grid;
+  };
+  const answer=el('div','review-answer worked-pilot');
+  for(const step of replacement.worked.steps){
+    const part=el('div','pilot-step');
+    part.append(el('h3','',step.title),...step.blocks.map(blockNode));
+    answer.append(part);
+  }
+  const final=el('div','pilot-final');
+  final.append(el('span','',replacement.worked.final.label));
+  if(replacement.worked.final.value)final.append(el('code','',replacement.worked.final.value));
+  if(replacement.worked.final.note)final.append(el('p','',replacement.worked.final.note));
+  answer.append(final);
+  return answer;
+}
+export function replaceWorkedDoNow(card,review,answerPanel,replacement,headingText) {
+  const answer=buildWorked(replacement);
+  const label=answerPanel.querySelector('.review-label');
+  const heading=card.querySelector(':scope > strong');
+  const reviewPrompt=review.querySelector('.review-question');
+  const title=review.querySelector(':scope > h2');
+  if(!answer||!heading||!reviewPrompt||!title)return false;
+  const promptNodes=()=>{
+    const nodes=replacement.question.split(/\n+/).filter(Boolean).map(line=>{
+      const p=document.createElement('p');
+      p.textContent=line;return p;
+    });
+    if(replacement.questionCode){
+      const pre=document.createElement('pre');
+      pre.textContent=replacement.questionCode;
+      nodes.push(pre);
+    }
+    return nodes;
+  };
+  card.replaceChildren(heading,...promptNodes());
+  const prompt=document.createElement('div');
+  prompt.className='review-question';
+  prompt.append(...promptNodes());
+  reviewPrompt.replaceWith(prompt);
+  title.textContent=headingText==='RETRIEVAL'?'Retrieval':'Challenge';
+  answerPanel.classList.remove('donow-has-trace');
+  answerPanel.replaceChildren(...(label?[label]:[]),answer);
   return true;
 }
