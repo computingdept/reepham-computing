@@ -498,3 +498,7 @@ L083 Q4 uses the shared BFS stepper: initial queue, one processed vertex per sta
 ### BFS rollout — 12 December 2026
 
 L056/L102/L130 now use the same shared graph/queue/cumulative trace stepper as L083. All 14 new trace rows and three final orders agree with the earlier worked tables; duplicate discoveries remain suppressed. 307 structured answers and 341 stepper states checked forwards/backwards/reset with mock DOM. No renderer, CSS, navigation, prompt, final answer or dependency changes. Teacher agreed to continue; actual L083 and rollout browser fit still require local verification. Next: Dijkstra and A*; preserve exam trace-table practice.
+
+### Dijkstra presentation pilot — 12 December 2026
+
+L084 Q4 opts into a shared four-vertex non-negative weighted graph stepper. Start with zero/infinity distances; visit one vertex per stage, show updates and previous nodes, accumulate the original exam trace table, and reconstruct the final route. All four previous distance rows and final route A→B→C→D cost 6 match exactly; 307 structured answers and 346 stage states tested forward/back/reset in mock DOM. Original question and source L083 preserved. No CSS/navigation changes. Other seven Dijkstra and three A* questions await rollout. Browser fit and weight-label placement remain unverified; LHS review deferred.
