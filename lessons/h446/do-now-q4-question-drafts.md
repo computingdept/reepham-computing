@@ -278,3 +278,82 @@ Prior teaching inspected in L011,013,014,020,025,030,031,038–043,045–046. L0
 | 050 | L040 | A C# class called Ticket has a public integer attribute Price. Write a constructor that accepts an integer price and stores it in Price. Test data: new Ticket(0) and new Ticket(12). | new Ticket(0) → 0; new Ticket(12) → 12 |
 
 Checkpoint: 50/300 Q4 records authored; 036–037 deferred for guided presentation integration. Next: 051–060.
+
+## Batch 051–100 — authored 12 December 2026
+
+Teacher approved 50-question production batches and a later image/visual pass. No new CSS/JS, lesson entry versions or guided presentation changes. Source mapping checked against the existing curriculum audit and selected source New Learning sections. Repetitive low-demand prompts replaced by varied previously taught practical tasks; selected Q3 source/duplication corrections included. Existing matrix, stack, BST, trace-table and C# expected-results formats reused. Newly required graphical resources deferred, not considered visually approved. Source-level shape checks passed; C# not executed, browser and classroom fit not verified. The 036–037 guided exceptions remain deferred. Existing local entry URLs unchanged; pull latest bank before review.
+
+| Lesson | Source | Question | Expected result |
+|---|---|---|---|
+| 051 | L019 | A linked list uses next pointers. Index 0 points to 1; index 1 points to −1. Insert a new node at index 2 at the front. The start pointer is initially 0. Give both assignments and the new traversal order. | 2 → 0 → 1 → null — Set the new link before changing start. |
+| 052 | L003 | An 8-bit register contains 11010110. Clear bits 7 and 2 without altering other bits. Bit 0 is the rightmost bit. Give the operator, mask and result. | AND 01111011 → 01010010 — Mask zeros clear the chosen bits. |
+| 053 | L021 | An undirected graph has edges A–B, A–C and C–D. Draw its adjacency matrix using vertex order A, B, C, D. | Row C: 1, 0, 0, 1 — Each undirected edge appears twice. |
+| 054 | L033 | An empty hash table has indexes 0–6. Use h(k) = k MOD 7 and linear probing to insert 13, 20 and 27 in order. Give the final index of each. | 13 → 6; 20 → 0; 27 → 1 — Wrap from index 6 to index 0. |
+| 055 | L020 | A queue contains 4, 8, 2 from front to rear. Dequeue all three values and push each onto an empty stack. Give the stack's pop order. | 2, 8, 4 — The queue supplies 4, 8, 2; the stack reverses the order. |
+| 056 | L053 | An undirected graph has edges A–B, A–C, B–D and C–E. Trace breadth-first traversal from A, visiting neighbours alphabetically. Show the queue after processing each vertex. | A, B, C, D, E |
+| 057 | L013 + L014 + L047 | An existing integer array grid has 3 rows and 2 columns. Write C# nested loops to fill each cell with ten times its row index plus its column index. | 0 → 0, 1; 1 → 10, 11; 2 → 20, 21 |
+| 058 | L052 | Insert 8, 3, 10, 6 into an empty binary search tree in the order shown. State the parent and child position of 6. | 6 is the right child of 3. |
+| 059 | L025 | A sorted array contains 2, 4, 6, 8, 10. Trace a binary search for 4. Give low, high, mid and the checked value at each step. Indexes start at 0. | Found at index 1. |
+| 060 | L031 | A rising-edge D-type flip-flop starts with Q = 1. At three successive rising edges, D is 0, 1 and 0 respectively. D changes to 1 between the first and second edges. State Q after each edge and after that change. | 0, 0, 1, 0 |
+| 061 | L017 + L009 | An integer array a contains 2, 3, 5, 7. Trace the following C# statements and give the final array. [Source code supplied.] | [2, 7, 0, 7] — The second line reads the updated a[1]. |
+| 062 | L020 | An empty stack performs push(3), push(5), x = pop(), push(8), push(x + 8). Give x, the final stack from bottom to top and top index. | 3, 8, 13 — x = 5; top = 2. |
+| 063 | L027 | Simplify ¬(¬A ∨ B) using Boolean algebra. Name each law used. | A ∧ ¬B |
+| 064 | L009 + L011 | A school checks whether a pupil is eligible for a trip. Write a C# function Eligible that accepts an integer age and a Boolean consent. Return true only if age is at least 16 and consent is true. Test: (15,true), (16,true), (16,false). | Eligible(15, true) → false; Eligible(16, true) → true; Eligible(16, false) → false |
+| 065 | L025 | A sorted array contains 2, 4, 6, 8, 10, 12, 14. Trace a binary search for 11. Give low, high, mid and the checked value at each step. Indexes start at 0. | Not found (−1). |
+| 066 | L010 + L017 | A sensor stores five readings in an existing integer array readings. Write C# code to count the readings greater than 20 and display the count. Test data: [20, 21, 18, 30, 20] and [0, 1, 2, 3, 4]. | 20, 21, 18, 30, 20 → 2; 0, 1, 2, 3, 4 → 0 |
+| 067 | L021 | A directed graph has edges A→B, B→C and C→A. Remove B→C and add C→B. Give the revised adjacency matrix. | C has outgoing edges to A and B. |
+| 068 | L012 | A game stores two integer scores. Write a C# procedure Swap that exchanges the original values of its two parameters. Test data: (4,9) and (0,0). | 4, 9 → 9, 4; 0, 0 → 0, 0 — Call Swap(ref a, ref b). |
+| 069 | L002 | Calculate 27 − 46 using 8-bit two’s-complement arithmetic. Show how subtraction becomes addition. | 11101101 = −19 |
+| 070 | L067 | Merge sort divides the list [8, 3, 6, 1] into single-item lists. Show the sorted pairs and then the final merge, including the comparisons. | 1, 3, 6, 8 |
+| 071 | L011 + L009 | A cinema charges £5 for children under 12 and £8 otherwise. Write a C# function Price that returns the ticket price for an integer age. Test: 11, 12 and 18. | 11 → 5; 12 → 8; 18 → 8 |
+| 072 | L013 + L014 | A classroom grid has an existing C# integer array scores with 3 rows and 2 columns. Write nested loops to calculate and display the total of all six values. Test rows: [1,2], [3,4], [5,6]. | 1,2 / 3,4 / 5,6 → 21 |
+| 073 | L007 | Subtract 010000 0001 from 011000 0011. Use a 6-bit two’s-complement fractional mantissa and a 4-bit exponent. Give the normalised result. | 010100 0011 — Discard carry; already normalised. 6 − 1 = 5. |
+| 074 | L045 | Write a recursive C# function SumTo that returns the sum of integers from 1 to n, for n ≥ 0. The result for 0 is 0. Test: SumTo(0), SumTo(3), SumTo(5). | SumTo(0) → 0; SumTo(3) → 6; SumTo(5) → 15 |
+| 075 | L013 + L014 + L047 | An existing 4 by 3 C# integer array board contains zeros. Write a loop to set the first column to 1 and the last column to 9 in every row. | 0 → 1, 0, 9; 1 → 1, 0, 9; 2 → 1, 0, 9; 3 → 1, 0, 9 |
+| 076 | L003 | An 8-bit two’s-complement integer is 11101000. Apply an arithmetic right shift by two places. Give the binary and denary result. | 11111010 = −6 |
+| 077 | L017 + L010 | An existing integer array marks contains four values. Write C# code to find the largest mark and display it. Test data: [7,3,9,4] and [−5,−2,−8,−3]. | 7, 3, 9, 4 → 9; −5, −2, −8, −3 → −2 |
+| 078 | L075 | Algorithm X performs n² operations. Algorithm Y examines 2ⁿ possibilities. Calculate both counts for n = 3, 6 and 9. State which grows more quickly. | Exponential growth (2ⁿ) — It overtakes quadratic growth as n increases. |
+| 079 | L011 + L017 + L010 | Write a C# function Total that accepts an integer array of exactly three values and returns their sum. Test: [4,2,6] and [−2,2,0]. | 4, 2, 6 → 12; −2, 2, 0 → 0 |
+| 080 | L022 | Insert 10, 15, 12 into an empty binary search tree in the order shown. State the parent and child position of 12. | 12 is the left child of 15. |
+| 081 | L079 | Trace one full left-to-right ascending bubble sort pass on [6, 1, 4, 2]. Give the array after each comparison. | 1, 4, 2, 6 — Largest value is fixed at the right. |
+| 082 | L080 | An insertion sort has a sorted section [2, 5, 8] and next value 4. Trace the shifts needed to insert 4 into [2, 5, 8, 4]. | 2, 4, 5, 8 |
+| 083 | L053 | An undirected graph has edges A–B, A–C, B–D, C–D and D–E. Trace BFS from A, visiting neighbours alphabetically. Show the queue after each vertex. | A, B, C, D, E — Do not add D twice. |
+| 084 | L083 | A directed graph has edges A→B (3), A→C (8), B→C (2), B→D (7), C→D (1). Use Dijkstra's algorithm to find the shortest path from A to D. Show the distances after each visited vertex. | A → B → C → D; cost 6 — Previous nodes: B←A, C←B, D←C. |
+| 085 | L084 | A* has three candidates: B with g = 4, h = 3; C with g = 2, h = 7; D with g = 5, h = 1. Calculate f for each and state which candidate is selected next. | D (f = 6) — Select the lowest f score. |
+| 086 | L041 + L009 | A class Counter has a private integer count. Write a public method Add that accepts an integer amount and only adds it if amount is between 1 and 10 inclusive. Test: start count 3; amounts 0, 1, 10, 11 separately. | 0 → 3; 1 → 4; 10 → 13; 11 → 3 |
+| 087 | L081 | Merge two sorted lists [2, 6, 9] and [1, 5, 8]. Show each comparison and the resulting merged list. | 1, 2, 5, 6, 8, 9 |
+| 088 | L040 | A class Product has public integer attributes Price and Stock. Write a C# constructor that initialises both attributes from integer parameters. Test: new Product(12, 4) and new Product(0, 9). | new Product(12, 4) → 12, 4; new Product(0, 9) → 0, 9 |
+| 089 | L002 | Add 01100100 and 00101000 as 8-bit two’s-complement integers. Give the stored result and explain whether overflow occurs. | 10001100; signed overflow — 140 exceeds +127; stored value represents −116. |
+| 090 | L030 | A full adder is used for one bit position. Complete the Sum and Carry-out values for input triples (A,B,Carry-in): (0,1,1), (1,1,1), (1,0,0). | Sum: 0, 1, 1; carry: 1, 1, 0 |
+| 091 | L003 | A status register contains hexadecimal B6. Toggle its lowest two bits with an XOR mask. Give the mask and new value in binary and hexadecimal. | Mask 03; result B5 |
+| 092 | L003 | Convert hexadecimal D8 to binary. Logically shift the result right by three places. Give the final denary value. | 00011011 = 27 |
+| 093 | L092 | A processor reads the contents of memory address 240, which holds 73. State the value or signal carried by each of the three buses and its direction in this read. | Address 240; data 73 — Address identifies the location; data carries its contents. |
+| 094 | L007 | Subtract 011000 0010 from 010000 0010 using a 6-bit two’s-complement fractional mantissa and 4-bit exponent. Give the normalised result. | 100000 0000 — −1; the exponent decreases for each left shift. |
+| 095 | L009 + L010 + L017 | A computer room has an integer array temps of four readings. Write C# code to display Warning for every reading above 30, then display the number of warnings. Test: [30,31,28,35]. | 30, 31, 28, 35 → Warning; Warning; 2 |
+| 096 | L090 | An accumulator-style CPU begins with ACC = 8. It executes ADD 5, then ADD 3. State the ACC after each instruction and identify the CPU component that performs the arithmetic. | ACC = 16; ALU performs arithmetic. |
+| 097 | L096 | Trace the LMC program below with inputs 6 and 9. Give the accumulator and mailbox X after each instruction and the output. [Source code supplied.] | 15 |
+| 098 | L096 | Trace the LMC program below with input 12. Give the accumulator and mailbox N after each instruction and the output. [Source code supplied.] | 24 — STA copies the accumulator into memory. |
+| 099 | L027 | Simplify ¬(A ∧ ¬B) using Boolean algebra. Name the laws used. | ¬A ∨ B |
+| 100 | L013 + L014 + L047 | An existing integer array image has 4 rows and 3 columns. Write nested loops to count how many cells contain zero. Test rows: [0,1,2], [3,0,0], [4,5,6], [0,7,8]. | 0,1,2 / 3,0,0 / 4,5,6 / 0,7,8 → 4 |
+
+### Deferred visual pass
+
+- L051: Linked-list pointer diagram.
+- L054: Hash table probing diagram.
+- L055: Queue-to-stack transfer sequence.
+- L056: BFS graph and queue.
+- L060: Clock / D / Q timing diagram.
+- L067: Directed graph before/after.
+- L070: Merge sort split/merge visual.
+- L081: Bubble sort array states.
+- L082: Insertion sort shifts.
+- L083: BFS graph and queue.
+- L084: Weighted graph / shortest path.
+- L085: A* candidate graph if useful.
+- L087: Merge sequence.
+- L093: CPU/memory bus diagram.
+- L096: Accumulator trace visual if useful.
+- L097: LMC mailbox visual if useful.
+- L098: LMC mailbox visual if useful.
+
+Checkpoint: 100/300 Q4 records authored; 036–037 guided exceptions and listed new visuals deferred. Next: 101–150.
