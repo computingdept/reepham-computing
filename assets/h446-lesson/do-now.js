@@ -263,7 +263,7 @@ function applyReviewedH446Q34Sources(){
       if(bank.course!=='h446'||bank.status!=='reviewed')return;
       const entry=bank.lessons?.[id];
       if(!entry)return;
-      const {validReplacement,replaceDoNowText,replaceWorkedDoNow}=await import('./h446-do-now-q34.js?v=20261212-merge1');
+      const {validReplacement,replaceDoNowText,replaceWorkedDoNow}=await import('./h446-do-now-q34.js?v=20261212-quicksort1');
       for(const position of [2,3]){
         const source=entry['q'+(position+1)];
         if(!source)continue;

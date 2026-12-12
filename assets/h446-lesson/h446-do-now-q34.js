@@ -297,6 +297,81 @@ function buildTreeStepper(b,final){
 
 
 
+
+/* List-based quicksort: first item is the pivot, equal values go right. */
+function quicksortStates(b){
+  if(!b||b.type!=='quicksort-stepper'||!Array.isArray(b.values)||b.values.length<2||b.values.length>7||!b.values.every(v=>Number.isInteger(v)&&Math.abs(v)<=999)||!['all','two-levels','left-once'].includes(b.scope))return null;
+  const states=[];
+  const sort=(input,depth=0,branch='Whole list')=>{
+    if(input.length<2)return input.slice();
+    const pivot=input[0],left=input.slice(1).filter(v=>v<pivot),right=input.slice(1).filter(v=>v>=pivot);
+    if(b.scope==='all'||depth===0||(depth===1&&(b.scope==='two-levels'||branch==='Smaller sublist')))states.push({kind:'partition',input:input.slice(),pivot,left,right,depth,branch});
+    const sortedLeft=sort(left,depth+1,'Smaller sublist'),sortedRight=sort(right,depth+1,'Greater-or-equal sublist');
+    if(depth===0){states.push({kind:'sorted',pivot,left:sortedLeft,right:sortedRight});states.push({kind:'join',pivot,left:sortedLeft,right:sortedRight,output:[...sortedLeft,pivot,...sortedRight]});}
+    return [...sortedLeft,pivot,...sortedRight];
+  };
+  sort(b.values);
+  return states;
+}
+function buildQuicksortStepper(b,final){
+  const states=quicksortStates(b);
+  const h=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
+  const svgEl=(tag,attrs,value)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(value!==undefined)n.textContent=String(value);return n;};
+  const root=h('div','pilot-step lesson-stepper'),top=h('div','pk-top'),status=h('span','pk-status');
+  top.append(h('h3','','List-based quicksort'),status);
+  const svg=svgEl('svg',{viewBox:'0 0 440 165',class:'pilot-visual',role:'img'});
+  const detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');root.append(top,svg,detail);
+  let stage=0;
+  const update=()=>{
+    const s=states[stage],parts=[],isPartition=s.kind==='partition',isJoin=s.kind==='join';
+    status.textContent='Step '+(stage+1)+' of '+states.length;
+    const label=(x,y,value,cls,extra={})=>parts.push(svgEl('text',{x,y,'text-anchor':'middle',class:cls,...extra},value));
+    const cell=(x,y,v,pivot=false,sorted=false)=>{
+      parts.push(svgEl('rect',{x,y,width:44,height:35,rx:4,class:sorted?'pv-one':'pv-cell'}));
+      if(pivot)parts.push(svgEl('rect',{x:x+2,y:y+2,width:40,height:31,rx:3,fill:'none',stroke:'#bd8129','stroke-width':2.5}));
+      label(x+22,y+24,v,'pv-value');
+    };
+    const drawList=(values,cx,y,pivotIndex=-1,sorted=false)=>{
+      if(!values.length){label(cx,y+24,'Empty','pv-axis');return;}
+      const x0=cx-(values.length*48-4)/2;
+      values.forEach((v,i)=>cell(x0+48*i,y,v,i===pivotIndex,sorted));
+    };
+    if(isPartition){
+      label(220,13,s.depth===0?'Input list':s.branch,'pv-axis');
+      drawList(s.input,220,21,0);
+    }
+    // Lay out groups by their widths so even highly unbalanced partitions fit.
+    const widths=[Math.max(56,s.left.length*48-4),44,Math.max(56,s.right.length*48-4)];
+    const gap=18,total=widths.reduce((a,v)=>a+v,0)+2*gap,start=(440-total)/2;
+    const centers=[start+widths[0]/2,start+widths[0]+gap+22,start+widths[0]+gap+44+gap+widths[2]/2];
+    const y=isPartition?112:36,labY=y-9;
+    if(isPartition){
+      for(const cx of centers)parts.push(svgEl('path',{d:'M220 59 V69 H'+cx+' V88',fill:'none',stroke:'#bd8129','stroke-width':1.5}));
+    }
+    label(centers[0],labY,isPartition?'Smaller':'Sorted left','pv-axis');
+    label(centers[1],labY,'Pivot','pv-axis');
+    label(centers[2],labY,isPartition?'Greater/equal':'Sorted right','pv-axis');
+    drawList(s.left,centers[0],y,-1,!isPartition);drawList([s.pivot],centers[1],y,0,!isPartition);drawList(s.right,centers[2],y,-1,!isPartition);
+    if(isJoin){
+      label(220,100,'Combined sorted list','pv-axis');
+      drawList(s.output,220,112,-1,true);
+    }
+    svg.replaceChildren(...parts);
+    const content=[];
+    if(isPartition){
+      content.push(h('h3','','Partition around '+s.pivot),h('div','pk-equation','pivot = '+s.pivot),h('p','','Put values less than the pivot in the left list; all other values go right. The sublists are not necessarily sorted.'));
+    }else if(s.kind==='sorted'){
+      content.push(h('h3','','Sort the sublists recursively'),h('p','','Lists with zero or one item are already sorted. Continue partitioning larger sublists until they are sorted.'));
+    }else{
+      content.push(h('h3','','Join left, pivot and right'),h('div','pk-final',final.value));if(final.note)content.push(h('p','',final.note));
+    }
+    detail.replaceChildren(...content);
+    svg.setAttribute('aria-label',(isPartition?'Input '+s.input.join(', ')+'. ':'')+'Left '+(s.left.join(', ')||'empty')+'. Pivot '+s.pivot+'. Right '+(s.right.join(', ')||'empty')+(isJoin?'. Combined '+s.output.join(', '):'')+'.');
+  };
+  root.lessonStepper={canStep(direction){return (direction===1||direction===-1)&&stage+direction>=0&&stage+direction<states.length;},step(direction){if(!this.canStep(direction))return false;stage+=direction;update();return true;}};
+  root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
+}
+
 /* Merge sorted runs by comparing only their front items.
    A four-item split exercise additionally models the two singleton merges. */
 function mergeStates(b){
@@ -777,12 +852,12 @@ export function validWorked(replacement) {
   const nonBlank=value=>typeof value==='string'&&value.trim().length>0;
   const blockValid=block=>block&&(
     (['text','code'].includes(block.type)&&nonBlank(block.text))||
-    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||bubblePassStates(block)!==null||insertionStates(block)!==null||mergeStates(block)!==null||
+    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||bubblePassStates(block)!==null||insertionStates(block)!==null||mergeStates(block)!==null||quicksortStates(block)!==null||
     (block.type==='normalise'&&['beforeMantissa','beforeExponent','afterMantissa','afterExponent'].every(k=>nonBlank(block[k]))&&
       ['mantissaAction','exponentAction'].every(k=>nonBlank(block[k])))
   );
   const w=replacement?.worked;
-  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper','bubble-pass-stepper','insertion-stepper','merge-stepper'].includes(b?.type)):[];
+  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper','bubble-pass-stepper','insertion-stepper','merge-stepper','quicksort-stepper'].includes(b?.type)):[];
   if(steppers.length&&(steppers.length!==1||w.steps.length!==1||w.steps[0].blocks.length!==1||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   if(w?.presentation!==undefined&&(w.presentation!=='stepper'||steppers.length||!Array.isArray(w.steps)||w.steps.length<2||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   return Boolean(replacement&&nonBlank(replacement.question)&&w&&Array.isArray(w.steps)&&w.steps.length>=1&&w.steps.length<=5&&
@@ -823,6 +898,10 @@ function buildWorked(replacement) {
   const firstBlock=replacement.worked.steps[0].blocks[0];
   if(['hash-lookup-stepper','hash-bucket-stepper'].includes(firstBlock.type)){
     answer.append(buildHashOtherStepper(firstBlock,replacement.worked.final));
+    return answer;
+  }
+  if(firstBlock.type==='quicksort-stepper'){
+    answer.append(buildQuicksortStepper(firstBlock,replacement.worked.final));
     return answer;
   }
   if(firstBlock.type==='merge-stepper'){

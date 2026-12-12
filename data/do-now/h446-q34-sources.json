@@ -6274,32 +6274,16 @@
                 "title": "Partition and combine",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Stage",
-                      "Left",
-                      "Pivot / right"
+                    "type": "quicksort-stepper",
+                    "values": [
+                      5,
+                      9,
+                      2,
+                      7,
+                      1,
+                      5
                     ],
-                    "rows": [
-                      [
-                        "Partition",
-                        "2,1",
-                        "5 / 9,7,5"
-                      ],
-                      [
-                        "Sort sublists",
-                        "1,2",
-                        "5 / 5,7,9"
-                      ],
-                      [
-                        "Join",
-                        "1,2",
-                        "5,5,7,9"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      2
-                    ]
+                    "scope": "all"
                   }
                 ]
               }
@@ -6601,30 +6585,15 @@
                 "title": "Trace partitions",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Input",
-                      "Pivot",
-                      "Left",
-                      "Right"
+                    "type": "quicksort-stepper",
+                    "values": [
+                      8,
+                      3,
+                      10,
+                      1,
+                      5
                     ],
-                    "rows": [
-                      [
-                        "8,3,10,1,5",
-                        "8",
-                        "3,1,5",
-                        "10"
-                      ],
-                      [
-                        "3,1,5",
-                        "3",
-                        "1",
-                        "5"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      1
-                    ]
+                    "scope": "two-levels"
                   }
                 ]
               }
@@ -9276,30 +9245,16 @@
                 "title": "Partition the lists",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Input",
-                      "Pivot",
-                      "Smaller",
-                      "Greater/equal"
-                    ],
-                    "rows": [
-                      [
-                        "7,4,9,2,7,1",
-                        "7",
-                        "4,2,1",
-                        "9,7"
-                      ],
-                      [
-                        "4,2,1",
-                        "4",
-                        "2,1",
-                        "Empty"
-                      ]
-                    ],
-                    "emphasizeRows": [
+                    "type": "quicksort-stepper",
+                    "values": [
+                      7,
+                      4,
+                      9,
+                      2,
+                      7,
                       1
-                    ]
+                    ],
+                    "scope": "left-once"
                   }
                 ]
               }
@@ -11731,36 +11686,16 @@
                 "title": "Trace the partitions",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Input",
-                      "Pivot",
-                      "Smaller",
-                      "Greater/equal"
+                    "type": "quicksort-stepper",
+                    "values": [
+                      6,
+                      3,
+                      8,
+                      1,
+                      6,
+                      4
                     ],
-                    "rows": [
-                      [
-                        "6,3,8,1,6,4",
-                        "6",
-                        "3,1,4",
-                        "8,6"
-                      ],
-                      [
-                        "3,1,4",
-                        "3",
-                        "1",
-                        "4"
-                      ],
-                      [
-                        "8,6",
-                        "8",
-                        "6",
-                        "Empty"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      2
-                    ]
+                    "scope": "all"
                   }
                 ]
               }
