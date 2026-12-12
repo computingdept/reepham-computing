@@ -437,3 +437,58 @@ Teacher-approved content-first production approach. Prior teaching checked again
 - L149: Weighted graph and route.
 
 Checkpoint: 150/300 Q4 records authored. Next: 151–200.
+
+## Batch 151–200 — authored 12 December 2026
+
+30 eligible Do Now records (151–160, 181–200); 161–180 are NEA lessons and not in the 300-record bank. Teacher-approved content-first production approach. Existing mapping and selected source teaching inspected, including L107,132,140,148,181,182,184–186,198–199 and previously inspected sources. Replaced low-demand Q4 prompts and refined selected Q3 retrievals. No shared CSS, JS or lesson entry changes; new graphics deferred. Source-level shape checks passed; actual C# execution, browser fit and full source-by-source review pending. L036–037 guided exceptions remain deferred.
+
+| Lesson | Source | Question | Expected result |
+|---|---|---|---|
+| 151 | L148 | A laptop sends data wirelessly to a printer on the same wired LAN, then sends a request to a server on another network. Identify which of an access point, switch and router is needed for each stage and the information used by the switch and router. | Switch: MAC; router: destination IP |
+| 152 | L020 | A linear queue has capacity 4, front = 0, rear = 1 and active values 11, 16. Apply dequeue, enqueue 23, enqueue 30, dequeue. Give the removed values, remaining items and final front and rear indexes. | 23, 30 — Removed: 11 then 16; front = 2; rear = 3. |
+| 153 | L090 + L092 | A simplified CPU has PC = 80; memory address 80 contains ADD 4, and ACC initially holds 9. State the MAR, MDR and CIR values during fetch, and ACC after execution. Name the bus used to carry ADD 4 from memory. | ACC = 13; data bus carries ADD 4 |
+| 154 | L134 + L140 | Customer records have IDs 10 and 20. Orders contain (OrderID, CustomerID): (1,10), (2,30), (3,20). Identify the primary and foreign keys and the order that violates referential integrity. | Reject order 2 — Customer.CustomerID and Order.OrderID are primary keys; Order.CustomerID is a foreign key. |
+| 155 | L011 + L010 + L017 | Write a C# function CountAbove that accepts an integer array of four readings and an integer threshold. Return how many readings are strictly greater than the threshold. Test [4,8,8,12] with thresholds 8 and 12. | 8 → 1; 12 → 0 |
+| 156 | L003 | An 8-bit register contains 10111001. Clear bits 5 and 0, then set bit 2 without changing any other bits. Give the two masks and the final register value. | AND DE; OR 04; result 9C |
+| 157 | L132 | A client and server have established a shared symmetric session key after server authentication. Identify the purpose of authentication, the session key and symmetric encryption. Explain why validating the connection does not prove the website operator is honest. | The connection is protected; the operator may still be dishonest. — Encryption protects data in transit, not the intentions of the recipient. |
+| 158 | L107 | A system has fixed-size pages of 100 bytes. Its page table maps page 0 to frame 2, page 1 to frame 5 and page 2 to frame 0. For virtual addresses 135 and 214, identify the page, offset and RAM address. RAM address = frame × 100 + offset. | 135 → 535; 214 → 14 — The offset stays the same. |
+| 159 | L075 | Algorithm P performs n² operations and algorithm Q performs 2ⁿ operations. Calculate the operation counts for n = 2, 6 and 10. Which is more efficient by operation count at n = 10? | P: 100 versus 1024 operations |
+| 160 | L136 | An enrolment table has a composite key StudentID + SubjectID and attributes StudentName and SubjectName. Example rows: (2,M,Jo,Maths), (2,C,Jo,Computing), (5,C,Kim,Computing). Identify the partial dependencies and split the table into 2NF. | StudentName depends only on StudentID; SubjectName depends only on SubjectID. |
+| 181 | L011 + L009 | Write a C# function called DiscountPrice that accepts an integer price and a Boolean member. Members receive £3 off, but the returned price must not be negative. Non-members pay the original price. Assume price is non-negative. Test (10,true), (2,true), (10,false). | (10,true) → 7; (2,true) → 0; (10,false) → 10 |
+| 182 | L181 | Trace the recursive C# function below for TriplePower(2). Show the call order and returned values. [Source code supplied.] | 9 |
+| 183 | L182 | Trace the recursive function below for AddOdds(3). Give the return value for each call as the calls finish. [Source code supplied.] | 9 — Each active call keeps its own n. |
+| 184 | L079 | Perform one complete ascending bubble sort pass on [7, 2, 9, 1, 4]. Show the array after each comparison, including comparisons where no swap occurs. | 2,7,1,4,9 — 9 is now fixed at the end. |
+| 185 | L184 | An ascending bubble sort with early exit starts with [1, 3, 2, 5]. Give the array after each pass, the number of comparisons and the pass on which it stops. | Stops on pass 2; 5 comparisons — The second pass makes no swaps. |
+| 186 | L185 | Insertion sort has a sorted section [3, 6, 9] followed by the next value 4. Show the array after every shift and insertion. | 3,4,6,9 |
+| 187 | L186 | Merge the two sorted sublists [2, 5, 9] and [3, 5, 7]. Show the comparisons and output as it grows. If values are equal, take the left value first. | 2,3,5,5,7,9 |
+| 188 | L025 | A sorted array contains 2, 7, 11, 16, 22, 29, 35, 43, 51. Trace a binary search for 43. Give low, high, mid and the checked value at each step. Indexes start at 0. | Found at index 7. |
+| 189 | L021 | A directed graph has edges A→B, A→D, B→C, C→A and D→C. Draw the adjacency matrix using vertex order A, B, C, D. | Row A: 0,1,0,1 — Directed edges do not imply a reverse edge. |
+| 190 | L083 | A directed graph has edges A→B (6), A→C (3), C→B (1), B→D (2), C→D (7). Use Dijkstra's algorithm to find the shortest path from A to D. Show the updated distances after each visited vertex. | A → C → B → D; cost 6 — Previous nodes: C←A, B←C, D←B. |
+| 191 | L010 + L017 | An existing integer array points holds five game scores. Write C# code to find and display the smallest score. Test [9,4,7,4,8] and [−3,0,−7,2,−1]. | 9,4,7,4,8 → 4; −3,0,−7,2,−1 → −7 |
+| 192 | L011 + L009 | Write a C# function ValidPin that receives a string pin and returns true only when the supplied string equals "4826". Test "4826", "4827" and an empty string. | 4826 → true; 4827 → false; Empty string → false — Illustrative comparison only; not a secure real login. |
+| 193 | L002 | Calculate −35 + 19 using 8-bit two’s-complement binary. Show conversion of −35 and the binary addition. | 11110000 = −16 — No signed overflow: operands have different signs. |
+| 194 | L004 | Convert binary fixed-point 101.011 to denary, treating it as unsigned. Show each place value contributing to the total. | 5.375 |
+| 195 | L006 | Add 010100 0010 and 011000 0001. Use 6-bit two’s-complement fractional mantissas and 4-bit two’s-complement exponents. Give the normalised result. | 010000 0011 — 2.5 + 1.5 = 4. |
+| 196 | L013 + L014 + L047 | An existing C# integer array seats has 3 rows and 4 columns. Write nested loops to set every cell to 1 if its row index equals its column index and 0 otherwise. | 0 → 1,0,0,0; 1 → 0,1,0,0; 2 → 0,0,1,0 |
+| 197 | L020 | A stack initially contains 3 and 8 from bottom to top. Apply x = pop(), push(5), push(x), pop(). Give the removed values, x and final top index. | 3,5 — Removed 8 twice; x = 8; top = 1. |
+| 198 | L020 | A linear queue has capacity 5, front = 1 and rear = 2. It contains 6, 9 at indexes 1 and 2. Apply x = dequeue(), enqueue(12), enqueue(x), dequeue(). State the remaining queue and final front and rear indexes. | 12,6 — x = 6; front = 3; rear = 4. |
+| 199 | L198 | An index-based linked list has head = 0, next[0] = 2, next[2] = 1 and next[1] = −1. Insert a new node at index 3 immediately after index 2. Give the two assignments in the correct order and new traversal order. | 0 → 2 → 3 → 1 → null |
+| 200 | L199 | Insert 30, 14, 45, 8 and 22 into an empty binary search tree in the order given. State the parent and side of 8 and 22. | 8: left of 14; 22: right of 14 |
+
+### Deferred visual pass
+
+- L151: Network topology and forwarding.
+- L153: CPU register transfer.
+- L154: Related records and invalid FK.
+- L157: Client/server encryption stages.
+- L158: Page/frame mapping.
+- L160: 2NF table relationships.
+- L183: Recursive call and return states.
+- L184: Bubble sort array states.
+- L185: Bubble sort early exit passes.
+- L186: Insertion sort shifts.
+- L187: Merge sequence.
+- L190: Weighted graph and shortest path.
+- L199: Linked-list pointer changes.
+
+Checkpoint: 180/300 Q4 records authored. Next: 201–250.
