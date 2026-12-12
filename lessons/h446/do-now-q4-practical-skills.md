@@ -353,6 +353,75 @@ Compared all 60 existing slots in the master map and directly read the 18 missin
 
 Batch totals: Strengthen 20; Replace 30; Retain 9; Review 1. No lesson, bank, CSS or JS edits.
 
+## Allocation review — 241–300 (proposal only)
+
+Compared all 60 existing Q4 slots in the master map and directly inspected the three missing authored prompts/answers (242 elementary OR, 283 routing versus switching, 284 shared link advantage). Existing bank repeatedly uses small binary-search traces, single-input adders/flip-flops, array updates and nearly identical Boolean simplifications. Retain useful tasks, diversify with other taught skills and strengthen circuit questions into diagrams. All proposed source numbers precede destinations: numeric check passed. All proposed sources are Year 12, for cumulative retrieval; consider suitable Year 13 sources and actual skill coverage in final balance pass. Declared Q1–Q3 source overlaps: none detected. Adjacent adder proposals 242/243 and other repeated families require spacing review. Master map marks these destinations pending teaching-content audit; exact taught method, specification clauses, answer depth, and runtime layer still require checking. Retain proposals for review; no actual changes to questions.
+
+| Destination | Candidate source | Skill | Decision | Rationale |
+|---|---|---|---|---|
+| 241 | 138 | SQL SELECT/JOIN | Replace | Write filtered query |
+| 242 | 030 | Full adder | Replace | Draw labelled circuit instead of elementary OR recall |
+| 243 | 030 | Adder arithmetic | Strengthen | Complete full truth table or circuit labels rather than one input combination; avoid immediate repeat at 242 by moving one in balance pass |
+| 244 | 025 | Binary search | Retain | Trace midpoint indices; review repeated searches later |
+| 245 | 027 | Boolean algebra | Source correction | Retain simplification if exact laws taught; K-map alternative 029 if appropriate |
+| 246 | 068 | Backtracking | Replace | Trace route and undo choices |
+| 247 | 020 | Stack and queue | Retain | Combined operations |
+| 248 | 031 | D-type flip-flop | Strengthen | Complete a timing diagram using multiple rising edges |
+| 249 | 003 | Shifts and masks | Retain | Two distinct calculations |
+| 250 | 006 | Floating-point addition | Replace | Align exponents and add |
+| 251 | 029 | Karnaugh map | Strengthen | Draw groups and simplified circuit instead of repeated factorisation |
+| 252 | 152 | JavaScript | Replace | Complete click event to change text |
+| 253 | 096 | LMC arithmetic | Replace | Write short LMC program |
+| 254 | 040 | OOP constructor | Replace | Write constructor |
+| 255 | 135 | ERD | Replace | Resolve many-to-many relationship |
+| 256 | 137 | 3NF | Replace | Remove transitive dependency |
+| 257 | 008 | Character storage | Retain | Calculate stated storage; simplify unsupported encoding vocabulary in answer, verify byte relationship |
+| 258 | 007 | Floating-point subtraction | Replace | Align and subtract |
+| 259 | 003 | Bitwise masks | Retain | Calculate result in binary and hex; review spacing after 249 |
+| 260 | 083 | Dijkstra | Replace | Complete next distance-table row |
+| 261 | 043 | Polymorphism | Replace | Complete overridden method |
+| 262 | 138 | SQL JOIN | Replace | Write a two-table query |
+| 263 | 030 | Half adder | Strengthen | Draw half adder and label outputs |
+| 264 | 097 | LMC loops | Replace | Trace countdown with branch and output |
+| 265 | 031 | D-type flip-flop | Strengthen | Draw output over several edges |
+| 266 | 150 | HTML | Replace | Write a labelled input |
+| 267 | 084 | A* | Replace | Calculate g, h, f and select next node |
+| 268 | 136 | Normalisation | Replace | Convert relation to 2NF |
+| 269 | 046 | Recursive programming | Replace | Complete recursive function with base case |
+| 270 | 151 | CSS | Replace | Write a selector and rule |
+| 271 | 029 | Karnaugh map | Replace | Simplify a three-input map |
+| 272 | 126 | Addressing modes | Replace | Calculate loaded value using given addresses |
+| 273 | 139 | SQL UPDATE | Replace | Write conditional UPDATE |
+| 274 | 027 | De Morgan | Source correction | Retain law application; verify earlier 027 rather than K-map source |
+| 275 | 022 | BST insertion | Retain | Show comparison and insertion position |
+| 276 | 005 | Floating-point conversion | Replace | Evaluate signed mantissa and exponent |
+| 277 | 033 | Hash table collision resolution | Replace | Trace linear probing |
+| 278 | 074 | Big O | Replace | Determine complexity of supplied code |
+| 279 | 027 | Boolean simplification | Source correction | Retain if all exact laws established; otherwise adapt |
+| 280 | 128 | Run-length encoding | Replace | Encode and calculate size |
+| 281 | 041 | Encapsulation | Replace | Write a method with input check |
+| 282 | 129 | Dictionary compression | Replace | Encode using supplied dictionary |
+| 283 | 006 | Floating-point addition | Replace | Align exponents and add rather than network device recall |
+| 284 | 152 | JavaScript | Replace | Complete event handler |
+| 285 | 134 | Database keys | Replace | Mark primary and foreign keys |
+| 286 | 030 | Full adder | Replace | Draw circuit; avoid same mask source as Q3 |
+| 287 | 056 | Tree traversal | Replace | Traverse multi-node tree |
+| 288 | 031 | D-type flip-flop | Strengthen | Complete multi-edge timing diagram |
+| 289 | 125 | LMC trace | Replace | Trace accumulator and branch decisions |
+| 290 | 138 | SQL SELECT | Replace | Write query with filtering and sorting |
+| 291 | 042 | Inheritance | Replace | Write a derived class |
+| 292 | 082 | Quicksort | Replace | Partition list around supplied pivot using taught method |
+| 293 | 075 | Big O | Replace | Determine complexity of nested loops |
+| 294 | 022 | BST insertion | Review | Existing prompt duplicates 276 before proposed change; retain if appropriate or strengthen with multiple insertions |
+| 295 | 029 | Karnaugh map | Strengthen | Use map with wraparound grouping and simplify |
+| 296 | 019 | Linked list | Replace | Complete pointer assignments |
+| 297 | 128 | Compression | Strengthen | Calculate RLE storage under given format rather than basic byte count |
+| 298 | 079 | Bubble sort | Replace | Complete one pass |
+| 299 | 045 | Recursion trace | Replace | Trace call and return values |
+| 300 | 155 | PageRank | Replace | Calculate one rank using supplied formula |
+
+Batch totals: Replace 42; Strengthen 8; Retain 6; Source correction 3; Review 1. No lesson, bank, CSS or JS edits.
+
 ## Checkpoint
 
-77 candidate skills (expanded and renumbered from the informal chat list); 48 teaching-evidence entries, 26 title-checked, 3 provisional. 220 Q4 destinations provisionally reviewed, not implemented (Year 12 complete; Year 13 181–240). Source inputs: h446-hub.html; terminology-reading-age-audit.md (including 001–020 New Learning audit); do-now-question-map.md; individual lesson sources checked across the planning batches. Next: continue 241–300 allocation review, then 301–320 and confirm pending catalogue sources, then coverage-balance all 300 destinations before final question generation. No lesson, bank, CSS or JS changes. No browser verification.
+77 candidate skills (expanded and renumbered from the informal chat list); 48 teaching-evidence entries, 26 title-checked, 3 provisional. 280 Q4 destinations provisionally reviewed, not implemented (Year 12 complete; Year 13 181–300). Source inputs: h446-hub.html; terminology-reading-age-audit.md (including 001–020 New Learning audit); do-now-question-map.md; individual lesson sources checked across the planning batches. Next: complete 301–320 allocation review and confirm pending catalogue sources, then coverage-balance all 300 destinations before final question generation. No lesson, bank, CSS or JS changes. No browser verification.
