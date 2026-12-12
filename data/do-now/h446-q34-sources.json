@@ -2108,46 +2108,43 @@
                 "title": "Update the matrix",
                 "blocks": [
                   {
-                    "type": "matrix",
-                    "rowAxis": "From",
-                    "columnAxis": "To",
-                    "rowLabels": [
+                    "type": "adjacency-stepper",
+                    "directed": false,
+                    "vertices": [
                       "P",
                       "Q",
                       "R",
                       "S"
                     ],
-                    "columnLabels": [
-                      "P",
-                      "Q",
-                      "R",
-                      "S"
-                    ],
-                    "values": [
+                    "edges": [
                       [
-                        0,
-                        1,
-                        0,
-                        1
+                        "P",
+                        "Q"
                       ],
                       [
-                        1,
-                        0,
-                        0,
-                        0
+                        "Q",
+                        "R"
                       ],
                       [
-                        0,
-                        0,
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0,
-                        1,
-                        0
+                        "R",
+                        "S"
                       ]
+                    ],
+                    "operations": [
+                      {
+                        "kind": "add",
+                        "edge": [
+                          "P",
+                          "S"
+                        ]
+                      },
+                      {
+                        "kind": "remove",
+                        "edge": [
+                          "Q",
+                          "R"
+                        ]
+                      }
                     ]
                   }
                 ]
@@ -4469,45 +4466,34 @@
                 "title": "Complete the adjacency matrix",
                 "blocks": [
                   {
-                    "type": "matrix",
-                    "rowAxis": "From",
-                    "columnAxis": "To",
-                    "rowLabels": [
+                    "type": "adjacency-stepper",
+                    "directed": true,
+                    "vertices": [
                       "A",
                       "B",
                       "C",
                       "D"
                     ],
-                    "columnLabels": [
-                      "A",
-                      "B",
-                      "C",
-                      "D"
-                    ],
-                    "values": [
+                    "edges": [
                       [
-                        0,
-                        1,
-                        0,
-                        1
+                        "A",
+                        "B"
                       ],
                       [
-                        0,
-                        0,
-                        1,
-                        0
+                        "A",
+                        "D"
                       ],
                       [
-                        1,
-                        0,
-                        0,
-                        0
+                        "B",
+                        "C"
                       ],
                       [
-                        0,
-                        0,
-                        1,
-                        0
+                        "C",
+                        "A"
+                      ],
+                      [
+                        "D",
+                        "C"
                       ]
                     ]
                   }
@@ -5989,46 +5975,47 @@
                 "title": "Complete the matrix",
                 "blocks": [
                   {
-                    "type": "matrix",
-                    "rowAxis": "From",
-                    "columnAxis": "To",
-                    "rowLabels": [
+                    "type": "adjacency-stepper",
+                    "directed": true,
+                    "vertices": [
                       "A",
                       "B",
                       "C",
                       "D"
                     ],
-                    "columnLabels": [
-                      "A",
-                      "B",
-                      "C",
-                      "D"
-                    ],
-                    "values": [
+                    "edges": [
                       [
-                        0,
-                        0,
-                        1,
-                        1
+                        "A",
+                        "C"
                       ],
                       [
-                        1,
-                        0,
-                        0,
-                        0
+                        "B",
+                        "A"
                       ],
                       [
-                        0,
-                        0,
-                        0,
-                        0
+                        "C",
+                        "D"
                       ],
                       [
-                        0,
-                        1,
-                        0,
-                        0
+                        "D",
+                        "B"
                       ]
+                    ],
+                    "operations": [
+                      {
+                        "kind": "add",
+                        "edge": [
+                          "A",
+                          "D"
+                        ]
+                      },
+                      {
+                        "kind": "remove",
+                        "edge": [
+                          "C",
+                          "D"
+                        ]
+                      }
                     ]
                   }
                 ]
@@ -14185,45 +14172,27 @@
                 "title": "1. Place a 1 for each directed edge",
                 "blocks": [
                   {
-                    "type": "matrix",
-                    "rowAxis": "From",
-                    "columnAxis": "To",
-                    "rowLabels": [
+                    "type": "adjacency-stepper",
+                    "directed": true,
+                    "vertices": [
                       "A",
                       "B",
                       "C"
                     ],
-                    "columnLabels": [
-                      "A",
-                      "B",
-                      "C"
-                    ],
-                    "values": [
+                    "edges": [
                       [
-                        0,
-                        1,
-                        0
+                        "A",
+                        "B"
                       ],
                       [
-                        0,
-                        0,
-                        1
+                        "B",
+                        "C"
                       ],
                       [
-                        1,
-                        0,
-                        0
+                        "C",
+                        "A"
                       ]
                     ]
-                  }
-                ]
-              },
-              {
-                "title": "2. Check the direction",
-                "blocks": [
-                  {
-                    "type": "text",
-                    "text": "A → B, B → C and C → A are the only edges. The reverse entries stay 0."
                   }
                 ]
               }
@@ -17850,35 +17819,42 @@
                 "title": "Update directed edges",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "From / to",
+                    "type": "adjacency-stepper",
+                    "directed": true,
+                    "vertices": [
                       "A",
                       "B",
                       "C"
                     ],
-                    "rows": [
+                    "edges": [
                       [
                         "A",
-                        "0",
-                        "1",
-                        "0"
+                        "B"
                       ],
                       [
                         "B",
-                        "0",
-                        "0",
-                        "0"
+                        "C"
                       ],
                       [
                         "C",
-                        "1",
-                        "1",
-                        "0"
+                        "A"
                       ]
                     ],
-                    "emphasizeRows": [
-                      2
+                    "operations": [
+                      {
+                        "kind": "remove",
+                        "edge": [
+                          "B",
+                          "C"
+                        ]
+                      },
+                      {
+                        "kind": "add",
+                        "edge": [
+                          "C",
+                          "B"
+                        ]
+                      }
                     ]
                   }
                 ]

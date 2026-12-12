@@ -303,15 +303,32 @@ function buildTreeStepper(b,final){
    Undirected edges populate both cells; directed edges populate one. */
 function adjacencyStates(b){
   if(!b||b.type!=='adjacency-stepper'||typeof b.directed!=='boolean'||!Array.isArray(b.vertices)||b.vertices.length<3||b.vertices.length>4||!b.vertices.every(v=>typeof v==='string'&&/^[A-Z]$/.test(v))||new Set(b.vertices).size!==b.vertices.length||!Array.isArray(b.edges)||b.edges.length<1)return null;
+  if(b.operations!==undefined&&(!Array.isArray(b.operations)||b.operations.length<1||b.operations.length>6))return null;
   const n=b.vertices.length,values=Array.from({length:n},()=>Array(n).fill(0)),states=[],seen=new Set();
+  const edgeKey=(i,j)=>b.directed?i+':'+j:[i,j].sort((a,c)=>a-c).join(':');
+  let current=[];
   for(const edge of b.edges){
     if(!Array.isArray(edge)||edge.length!==2)return null;
     const [u,v]=edge,i=b.vertices.indexOf(u),j=b.vertices.indexOf(v);
     if(i<0||j<0||i===j)return null;
-    const key=b.directed?i+':'+j:[i,j].sort((a,c)=>a-c).join(':');
-    if(seen.has(key))return null;seen.add(key);
+    const key=edgeKey(i,j);
+    if(seen.has(key))return null;seen.add(key);current.push([u,v]);
     values[i][j]=1;if(!b.directed)values[j][i]=1;
-    states.push({u,v,i,j,values:values.map(row=>row.slice())});
+    if(!b.operations)states.push({u,v,i,j,kind:'record',value:1,edges:b.edges,values:values.map(row=>row.slice())});
+  }
+  if(b.operations){
+    states.push({kind:'initial',edges:current.slice(),values:values.map(row=>row.slice())});
+    for(const op of b.operations){
+      if(!op||!['add','remove'].includes(op.kind)||!Array.isArray(op.edge)||op.edge.length!==2)return null;
+      const [u,v]=op.edge,i=b.vertices.indexOf(u),j=b.vertices.indexOf(v);
+      if(i<0||j<0||i===j)return null;
+      const key=edgeKey(i,j),adding=op.kind==='add';
+      if(adding===seen.has(key))return null;
+      if(adding){seen.add(key);current.push([u,v]);}
+      else{seen.delete(key);current=current.filter(([a,c])=>edgeKey(b.vertices.indexOf(a),b.vertices.indexOf(c))!==key);}
+      const value=adding?1:0;values[i][j]=value;if(!b.directed)values[j][i]=value;
+      states.push({u,v,i,j,kind:op.kind,value,edges:current.slice(),values:values.map(row=>row.slice())});
+    }
   }
   return states;
 }
@@ -319,7 +336,7 @@ function buildAdjacencyStepper(b,final){
   const states=adjacencyStates(b),h=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
   const svgEl=(tag,attrs,value)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(value!==undefined)n.textContent=String(value);return n;};
   const root=h('div','pilot-step lesson-stepper'),top=h('div','pk-top'),status=h('span','pk-status');
-  top.append(h('h3','','Construct the adjacency matrix'),status);
+  top.append(h('h3','',b.operations?'Update the adjacency matrix':'Construct the adjacency matrix'),status);
   const svg=svgEl('svg',{viewBox:'0 0 460 210',class:'pilot-visual',role:'img'});
   const detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');root.append(top,svg,detail);
   const positions=b.vertices.length===3?[[105,44],[44,167],[166,167]]:[[44,50],[166,50],[44,164],[166,164]];
@@ -330,14 +347,14 @@ function buildAdjacencyStepper(b,final){
     const label=(x,y,value,cls,extra={})=>parts.push(svgEl('text',{x,y,'text-anchor':'middle',class:cls,...extra},value));
     label(105,17,b.directed?'Directed graph':'Undirected graph','pv-axis');
     label(340,17,'Adjacency matrix','pv-axis');
-    for(const [k,[u,v]] of b.edges.entries()){
+    for(const [k,[u,v]] of state.edges.entries()){
       const i=b.vertices.indexOf(u),j=b.vertices.indexOf(v),[x1,y1]=positions[i],[x2,y2]=positions[j],dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len;
-      const active=k===stage,color=active?'#bd8129':'currentColor';
+      const active=state.kind==='record'?k===stage:state.kind==='add'&&u===state.u&&v===state.v,color=active?'#bd8129':'currentColor';
       // Offset opposed directed edges so their arrowheads remain distinct.
-      const offset=b.directed&&b.edges.some(e=>e[0]===v&&e[1]===u)?7:0;
+      const offset=b.directed&&state.edges.some(e=>e[0]===v&&e[1]===u)?7:0;
       const sx=x1+ux*20-uy*offset,sy=y1+uy*20+ux*offset,ex=x2-ux*20-uy*offset,ey=y2-uy*20+ux*offset;
-      parts.push(svgEl('line',{x1:sx,y1:sy,x2:ex,y2:ey,stroke:color,'stroke-width':active?3.5:2,opacity:k>stage?.45:1}));
-      if(b.directed)parts.push(svgEl('polygon',{points:[[ex,ey],[ex-9*ux+4*uy,ey-9*uy-4*ux],[ex-9*ux-4*uy,ey-9*uy+4*ux]].map(p=>p.join(',')).join(' '),fill:color,opacity:k>stage?.45:1}));
+      parts.push(svgEl('line',{x1:sx,y1:sy,x2:ex,y2:ey,stroke:color,'stroke-width':active?3.5:2,opacity:state.kind==='record'&&k>stage?.45:1}));
+      if(b.directed)parts.push(svgEl('polygon',{points:[[ex,ey],[ex-9*ux+4*uy,ey-9*uy-4*ux],[ex-9*ux-4*uy,ey-9*uy+4*ux]].map(p=>p.join(',')).join(' '),fill:color,opacity:state.kind==='record'&&k>stage?.45:1}));
     }
     b.vertices.forEach((v,i)=>{const [x,y]=positions[i];parts.push(svgEl('circle',{cx:x,cy:y,r:19,class:'pv-cell'}));label(x,y+7,v,'pv-value');});
     const cell=34,x0=280,y0=56;
@@ -354,10 +371,17 @@ function buildAdjacencyStepper(b,final){
     }
     parts.push(svgEl('text',{x:241,y:y0+n*cell/2,'text-anchor':'middle',transform:'rotate(-90 241 '+(y0+n*cell/2)+')',class:'pv-axis'},'From'));
     svg.replaceChildren(...parts);
-    const arrow=b.directed?' → ':' – ',content=[h('h3','','Record edge '+state.u+arrow+state.v),h('div','pk-equation','['+state.u+','+state.v+'] = 1'+(b.directed?'':'   ['+state.v+','+state.u+'] = 1')),h('p','',b.directed?'Only the outgoing edge is recorded.':'An undirected edge is recorded in both directions.')];
+    const arrow=b.directed?' → ':' – ',content=[];
+    const initial=state.kind==='initial',action=initial?'Original graph':({record:'Record',add:'Add',remove:'Remove'}[state.kind]+' edge '+state.u+arrow+state.v);
+    content.push(h('h3','',action));
+    if(initial)content.push(h('p','','Start with the original connections and their matrix entries.'));
+    else{
+      content.push(h('div','pk-equation','['+state.u+','+state.v+'] = '+state.value+(b.directed?'':'   ['+state.v+','+state.u+'] = '+state.value));
+      content.push(h('p','',state.kind==='remove'?(b.directed?'Remove only this directed edge.':'Remove both directions of the edge.'):(b.directed?'Only the outgoing edge is recorded.':'An undirected edge is recorded in both directions.')));
+    }
     if(stage===states.length-1)content.push(h('h3','','Final adjacency matrix'));
     detail.replaceChildren(...content);
-    svg.setAttribute('aria-label','Edge '+state.u+arrow+state.v+'. Matrix with rows and columns '+b.vertices.join(', ')+': '+state.values.map(row=>row.join(', ')).join('; '));
+    svg.setAttribute('aria-label',action+'. Matrix with rows and columns '+b.vertices.join(', ')+': '+state.values.map(row=>row.join(', ')).join('; '));
   };
   root.lessonStepper={canStep(direction){return (direction===1||direction===-1)&&stage+direction>=0&&stage+direction<states.length;},step(direction){if(!this.canStep(direction))return false;stage+=direction;update();return true;}};
   root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
