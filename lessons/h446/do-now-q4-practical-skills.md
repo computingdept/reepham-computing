@@ -1,0 +1,124 @@
+# H446 Q4 practical retrieval skills — working catalogue
+
+2026-12-12. Teacher-approved direction: Q4 is a short practical challenge (draw, calculate, trace, code or complete), not another MCQ or definition-only question. This is a planning supplement to [the authoritative master question map](do-now-question-map.md), not a replacement or a runtime bank. The older fixed-distance retrieval map remains superseded.
+
+## Scope and rules
+
+- 300 teaching lesson numbers: 001–160 and 181–320. Exclude NEA 161–180. 001/181 entry diagnostic treatment and 036–037 guided routes must be reconciled with master map before edits.
+- Only retrieve previously taught methods. The numbered order is a planning proxy, not a record of actual delivery. First source must be strictly earlier than destination; early-course exceptions for spacing only, never premature content. Do not impose fixed retrieval windows.
+- Q1 immediate recall; Q2/Q3 spaced knowledge from across earlier teaching; Q4 practical application. Preserve suitable existing questions and answers. Prefer varied, cumulative practice; weight floating point, Boolean logic/circuits, C#, OOP and other difficult skills, without dropping LMC, web and database work. 2–3 minutes target. Separate answer reveal. C# for general programming, LMC/SQL/HTML/CSS/JavaScript as appropriate.
+- E = evidence from inspected New Learning or existing documented teaching audit; T = title checked directly, exact method/earliest source still to verify; P = provisional hub or range. E is evidence of teaching at that source, not proof no earlier lesson taught it. Specification references are candidate section-level mappings, not independently verified exact clauses. Check exact clauses, question/answer, and evidence before implementation. No new unfamiliar terminology.
+- Runtime banks are authoritative as documented in master map: published Q1/Q2 and conditional Q3/Q4 replacement; authored fallback/media guard may alter actual displayed content. Do not edit HTML alone without resolving layer. Preserve CSS/JS and all other phases. Use existing Skills Hub where applicable, but no lab launch needed during Do Now. Specific skill URLs pending verification.
+
+## Catalogue
+
+| ID | Skill | Candidate teaching source | H446 section (provisional) | Evidence | Example challenge |
+|---|---|---|---|---|---|
+| S01 | Unsigned conversion and range | 001 | 1.4.1 | E | Convert a denary number to 8-bit binary |
+| S02 | Signed binary and two’s complement | 002 | 1.4.1 | E | Represent a negative integer |
+| S03 | Binary addition/subtraction and overflow | 002 | 1.4.1 | E | Calculate and identify overflow |
+| S04 | Hexadecimal conversion | 003 | 1.4.1 | E | Convert hexadecimal to binary |
+| S05 | Logical shifts | 003 | 1.4.1 | E | Shift an 8-bit value |
+| S06 | Bitwise masks | 003 | 1.4.1 | E | Apply AND mask |
+| S07 | Floating-point normalisation | 004 | 1.4.1 | E | Normalise supplied mantissa/exponent |
+| S08 | Floating-point conversion | 005 | 1.4.1 | E | Convert mantissa and exponent to denary; denary to float taught 004 |
+| S09 | Floating-point addition | 006 | 1.4.1 | E | Align exponents, add and normalise |
+| S10 | Floating-point subtraction | 007 | 1.4.1 | E | Subtract and normalise |
+| S11 | C# sequence/selection | 009 | 2.2.1 | E | Write a short if/else fragment |
+| S12 | C# iteration | 010 | 2.2.1 | E | Write a loop |
+| S13 | Functions and procedures | 011 | 2.2.1 | E | Write a short function |
+| S14 | Scope and parameter passing | 012 | 2.2.1 | E | Trace parameter changes |
+| S15 | 2D arrays | 013 | 1.4.2 / 2.2.1 | E | Read or change an indexed cell |
+| S16 | Nested loops | 014 | 2.2.1 | E | Trace nested loops over a small array |
+| S17 | Input/move validation | 015 | 2.2.1 | E | Write a condition to reject an occupied cell |
+| S18 | 1D arrays | 017 | 1.4.2 / 2.2.1 | E | Declare and initialise an array |
+| S19 | Records and lists | 018 | 1.4.2 | E | Complete a record or list operation |
+| S20 | Linked lists | 019 | 1.4.2 | E | Follow next pointers |
+| S21 | Stacks | 020 | 1.4.2 | T | Trace push and pop |
+| S22 | Queues | 020 | 1.4.2 | T | Trace enqueue and dequeue |
+| S23 | Graphs | 021 | 1.4.2 | T | Draw a directed graph from given edges |
+| S24 | Binary search trees | 022 | 1.4.2 | T | Insert a value in a BST |
+| S25 | Hash tables | 023 | 1.4.2 | T | Calculate a hash index and place a value |
+| S26 | Binary search | 025 | 2.3.1 | T | Complete one search iteration |
+| S27 | Logic gates and truth tables | 026 | 1.4.3 | T | Complete a truth table |
+| S28 | Boolean simplification | 027 | 1.4.3 | T | Simplify an expression |
+| S29 | Karnaugh maps | 028 | 1.4.3 | T | Group cells and simplify |
+| S30 | K-map to logic circuit | 029 | 1.4.3 | T | Draw the simplified circuit |
+| S31 | Half adder | 030 | 1.4.3 | T | Draw a labelled half adder |
+| S32 | Full adder | 030 | 1.4.3 | T | Draw a labelled full adder |
+| S33 | D-type flip-flop | 031 | 1.4.3 | T | Draw the flip-flop or complete a timing diagram; verify exact taught form |
+| S34 | OOP class and object | 038 | 1.2.4 / 2.2.1 | T | Declare a class and create an instance |
+| S35 | OOP attributes and methods | 039 | 1.2.4 / 2.2.1 | T | Write a field and method |
+| S36 | OOP constructors | 040 | 1.2.4 / 2.2.1 | T | Write a constructor |
+| S37 | Encapsulation | 041 | 1.2.4 / 2.2.1 | T | Use a private attribute and public method |
+| S38 | Inheritance | 042 | 1.2.4 / 2.2.1 | T | Declare a derived class |
+| S39 | Polymorphism | 043 | 1.2.4 / 2.2.1 | T | Override an inherited method |
+| S40 | Class modelling | 044 | 1.2.4 / 2.2.1 | T | Complete a class diagram |
+| S41 | Recursion tracing | 045 | 2.2.1 | T | Trace calls and returns |
+| S42 | Recursive programming | 046 | 2.2.1 | T | Complete a recursive method |
+| S43 | In-order traversal | 052 | 2.3.1 | E | List nodes in in-order; earlier source possible |
+| S44 | Post-order/breadth-first traversal | 056 | 2.3.1 | T | List visited nodes |
+| S45 | Pre-order traversal | 052–056 | 2.3.1 | P | List visited nodes; exact source pending |
+| S46 | Abstraction | 059 | 2.1.1 | T | Select relevant model details |
+| S47 | Backtracking | 068 | 2.2.2 | E | Trace decisions and backtrack |
+| S48 | Algorithm design/flowcharts | 072 | 2.1 / 2.2.1 | P | Complete a flowchart; verify notation teaching |
+| S49 | Trace tables and boundary testing | 073 | 2.2.1 / 2.3.1 | E | Complete rows or supply boundary inputs; earlier trace teaching possible |
+| S50 | Big O basic | 074 | 2.3.1 | T | Determine complexity of code |
+| S51 | Big O quadratic/exponential | 075 | 2.3.1 | T | Determine complexity of nested loops or recurrence |
+| S52 | Linear search | 077 | 2.3.1 | T | Trace linear search |
+| S53 | Bubble sort | 079 | 2.3.1 | T | Complete one pass |
+| S54 | Insertion sort | 080 | 2.3.1 | T | Insert one item |
+| S55 | Merge sort | 081 | 2.3.1 | T | Merge two sorted lists |
+| S56 | Quicksort | 082 | 2.3.1 | T | Partition around pivot |
+| S57 | Dijkstra | 083 | 2.3.1 | T | Complete next distance-table row |
+| S58 | A* | 084 | 2.3.1 | T | Calculate g, h and f |
+| S59 | Debugging algorithms | 086 | 2.2.1 | T | Correct one error |
+| S60 | LMC instructions and arithmetic | 096 | 1.2.4 | E | Write code to add two inputs |
+| S61 | LMC branches and loops | 097 | 1.2.4 | E | Complete a countdown loop |
+| S62 | CPU scheduling | 109–110 | 1.2.1 | P | Complete a scheduling timeline; exact algorithm teaching pending |
+| S63 | LMC BRP and PC tracing | 125 | 1.2.4 | E | Trace ACC and PC, or use BRP |
+| S64 | Addressing modes | 126 | 1.2.4 | E | Calculate immediate/direct/indirect/indexed result |
+| S65 | Run-length encoding | 128 | 1.3.1 | E | Encode a short sequence |
+| S66 | Dictionary compression | 129 | 1.3.1 | E | Encode using supplied dictionary |
+| S67 | Primary/foreign keys | 134 | 1.3.2 | E | Mark keys in two tables |
+| S68 | Entity relationship diagrams | 135 | 1.3.2 | E | Resolve a many-to-many relationship |
+| S69 | 1NF and 2NF | 136 | 1.3.2 | E | Remove repeating groups or partial dependencies |
+| S70 | 3NF | 137 | 1.3.2 | E | Remove transitive dependency |
+| S71 | SQL SELECT WHERE ORDER BY JOIN | 138 | 1.3.2 | E | Write a short SELECT or JOIN |
+| S72 | SQL INSERT UPDATE DELETE | 139 | 1.3.2 | E | Write an update with condition |
+| S73 | HTML | 150 | 1.3.4 | E | Write a label and input or link |
+| S74 | CSS | 151 | 1.3.4 | E | Write a selector rule |
+| S75 | JavaScript | 152 | 1.3.4 | E | Change page text on click |
+| S76 | Integrated web form | 153 | 1.3.4 | E | Complete input constraints |
+| S77 | PageRank | 155 | 1.3.4 | E | Calculate one rank using supplied formula |
+
+## Initial allocation review — 001–020 (proposal only)
+
+Based on the existing master question map, including conditional bank prompts and authored fallbacks. No selected replacement is final until overall coverage and actual teaching are verified. Preserve Q1–Q3 in this Q4 planning pass. Exact replacement questions/answers not yet authored.
+
+| Destination | Candidate skill | Review decision |
+|---|---|---|
+| 001 | Entry diagnostic | Keep pending KS4 prerequisite confirmation |
+| 002 | Unsigned conversion | Retain 200 conversion; check rendered bank |
+| 003 | Binary addition | Retain overflow calculation |
+| 004 | Logical shifts | Retain shift calculation |
+| 005 | Bitwise masks | Retain calculation; check terminology in answer |
+| 006 | Hexadecimal and shifts | Retain authored task; check answer |
+| 007 | Two’s complement subtraction | Retain authored calculation; check bit width and answer |
+| 008 | Floating-point subtraction | Retain calculation |
+| 009 | Signed binary conversion | Retain authored calculation; check answer |
+| 010 | C# selection | Retain output trace |
+| 011 | C# selection/iteration | Candidate replace naming constructs with short code or trace from 009/010 |
+| 012 | Functions | Candidate replace identifying parameter/argument with short function from 011 |
+| 013 | Iteration | Candidate replace naming construct with short loop from 010 |
+| 014 | 2D arrays | Retain board update; check actual authored prompt and answer |
+| 015 | Floating-point addition | Candidate replace elementary index recall with calculation from 006 |
+| 016 | 2D arrays/validation | Review source mismatch; 013/014 indexing and 015 move validation |
+| 017 | Floating-point conversion | Candidate replace premature general array rule with calculation from 005 |
+| 018 | Arrays | Candidate strengthen index recall to short array operation from 017 |
+| 019 | Records/lists | Candidate strengthen collection-choice question to practical operation from 018 |
+| 020 | Linked lists | Retain pointer trace provisionally; review overlap with Q1/Q3 |
+
+## Checkpoint
+
+77 candidate skills (expanded and renumbered from the informal chat list); 40 teaching-evidence entries, 34 title-checked, 3 provisional. 20 Q4 destinations provisionally reviewed, not implemented. Source inputs: h446-hub.html; terminology-reading-age-audit.md (including 001–020 New Learning audit); do-now-question-map.md; individual lesson sources checked across the planning batches. Next: continue 021–040 allocation review and confirm pending catalogue sources, then coverage-balance all 300 destinations before final question generation. No lesson, bank, CSS or JS changes. No browser verification.
