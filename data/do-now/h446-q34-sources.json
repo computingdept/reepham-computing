@@ -5454,42 +5454,13 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace the adders",
+                "title": "Trace the connected full adders",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Column",
-                      "A,B,Cin",
-                      "Sum",
-                      "Carry-out"
-                    ],
-                    "rows": [
-                      [
-                        "Right",
-                        "1,1,0",
-                        "0",
-                        "1"
-                      ],
-                      [
-                        "Left",
-                        "1,1,1",
-                        "1",
-                        "1"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      1
-                    ]
-                  }
-                ]
-              },
-              {
-                "title": "Combine the bits",
-                "blocks": [
-                  {
-                    "type": "code",
-                    "text": "  11\n+ 11\n ───\n 110"
+                    "type": "adder-chain-stepper",
+                    "a": "11",
+                    "b": "11",
+                    "carryIn": 0
                   }
                 ]
               }
@@ -7919,42 +7890,13 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace each column",
+                "title": "Trace the connected full adders",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Column",
-                      "A,B,Cin",
-                      "Sum",
-                      "Carry-out"
-                    ],
-                    "rows": [
-                      [
-                        "Right",
-                        "0,1,1",
-                        "0",
-                        "1"
-                      ],
-                      [
-                        "Left",
-                        "1,1,1",
-                        "1",
-                        "1"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      1
-                    ]
-                  }
-                ]
-              },
-              {
-                "title": "Combine the output bits",
-                "blocks": [
-                  {
-                    "type": "code",
-                    "text": "  10\n+ 11\n+  1\n ───\n 110"
+                    "type": "adder-chain-stepper",
+                    "a": "10",
+                    "b": "11",
+                    "carryIn": 1
                   }
                 ]
               }
@@ -8653,42 +8595,13 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace the columns",
+                "title": "Trace the connected full adders",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Column",
-                      "A,B,Cin",
-                      "Sum",
-                      "Carry-out"
-                    ],
-                    "rows": [
-                      [
-                        "Right",
-                        "1,1,1",
-                        "1",
-                        "1"
-                      ],
-                      [
-                        "Left",
-                        "0,1,1",
-                        "0",
-                        "1"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      1
-                    ]
-                  }
-                ]
-              },
-              {
-                "title": "Combine bits",
-                "blocks": [
-                  {
-                    "type": "code",
-                    "text": "  01\n+ 11\n+  1\n ───\n 101"
+                    "type": "adder-chain-stepper",
+                    "a": "01",
+                    "b": "11",
+                    "carryIn": 1
                   }
                 ]
               }
@@ -10741,42 +10654,13 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace columns",
+                "title": "Trace the connected full adders",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Column",
-                      "A,B,Cin",
-                      "Sum",
-                      "Carry-out"
-                    ],
-                    "rows": [
-                      [
-                        "Right",
-                        "0,0,0",
-                        "0",
-                        "0"
-                      ],
-                      [
-                        "Left",
-                        "1,1,0",
-                        "0",
-                        "1"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      1
-                    ]
-                  }
-                ]
-              },
-              {
-                "title": "Combine bits",
-                "blocks": [
-                  {
-                    "type": "code",
-                    "text": "  10\n+ 10\n ───\n 100"
+                    "type": "adder-chain-stepper",
+                    "a": "10",
+                    "b": "10",
+                    "carryIn": 0
                   }
                 ]
               }
@@ -11865,42 +11749,13 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace each column",
+                "title": "Trace the connected full adders",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Column",
-                      "A,B,Cin",
-                      "Sum",
-                      "Carry-out"
-                    ],
-                    "rows": [
-                      [
-                        "Right",
-                        "1,0,1",
-                        "0",
-                        "1"
-                      ],
-                      [
-                        "Left",
-                        "0,1,1",
-                        "0",
-                        "1"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      1
-                    ]
-                  }
-                ]
-              },
-              {
-                "title": "Combine the output bits",
-                "blocks": [
-                  {
-                    "type": "code",
-                    "text": "  01\n+ 10\n+  1\n ───\n 100"
+                    "type": "adder-chain-stepper",
+                    "a": "01",
+                    "b": "10",
+                    "carryIn": 1
                   }
                 ]
               }
