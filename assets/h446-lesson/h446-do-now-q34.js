@@ -521,11 +521,47 @@ function buildDijkstraStepper(b,final){
 }
 
 /* Connected full adders, rightmost bit first. */
+function fullAdderGateValues(a,b,cin){
+  const s1=a^b,c1=a&b,sum=s1^cin,c2=s1&cin,cout=c1|c2;
+  return {a,b,cin,s1,c1,c2,sum,cout,total:a+b+cin};
+}
 function adderChainStates(b){
   if(!b||b.type!=='adder-chain-stepper'||typeof b.a!=='string'||typeof b.b!=='string'||!(/^[01]{2}$/).test(b.a)||!(/^[01]{2}$/).test(b.b)||![0,1].includes(b.carryIn))return null;
   const cols=[];let carry=b.carryIn;
-  for(let i=1;i>=0;i--){const a=Number(b.a[i]),v=Number(b.b[i]),cin=carry,total=a+v+cin,sum=total%2;carry=Math.floor(total/2);cols.push({a,b:v,cin,sum,cout:carry,total});}
+  for(let i=1;i>=0;i--){const c=fullAdderGateValues(Number(b.a[i]),Number(b.b[i]),carry);cols.push(c);carry=c.cout;}
   return {cols,result:String(carry)+cols.slice().reverse().map(c=>c.sum).join('')};
+}
+/* Actual gate symbols: two XOR, two AND and one OR. Signals are calculated
+   from the explicit input triple, not extracted from answer text. */
+function fullAdderCircuit(c,svgEl){
+  const parts=[],amber='#bd8129';
+  const label=(x,y,v,size=13,extra={})=>parts.push(svgEl('text',{x,y,'font-size':size,'font-weight':600,fill:'currentColor','text-anchor':'middle',...extra},v));
+  const wire=(d,active=false)=>parts.push(svgEl('path',{d,fill:'none',stroke:active?amber:'currentColor','stroke-width':active?2.6:1.7,'stroke-linejoin':'round'}));
+  const dot=(x,y)=>parts.push(svgEl('circle',{cx:x,cy:y,r:3,fill:'currentColor'}));
+  // Input wires and explicit fan-out points. A crossing without a dot is not a junction.
+  wire('M 24 33 H 100 M 54 33 V 100 H 100 M 24 63 H 100 M 76 63 V 130 H 100');
+  dot(54,33);dot(76,63);
+  wire('M 150 48 H 235 M 186 48 V 112 H 235',true);dot(186,48);
+  wire('M 24 179 H 208 V 78 H 235 M 208 142 H 235');dot(208,142);
+  wire('M 150 115 H 165 V 198 H 331 V 151 H 350',true);
+  wire('M 285 127 H 350',true);
+  wire('M 285 63 H 430 M 400 139 H 430',true);
+  function gate(type,x,y){
+    const d=type==='AND'?'M 0 -23 H 25 A 25 23 0 0 1 25 23 H 0 Z':'M 0 -23 Q 30 -23 50 0 Q 30 23 0 23 Q 15 0 0 -23 Z';
+    parts.push(svgEl('path',{d,transform:'translate('+x+' '+y+')',class:'pv-cell',stroke:amber,'stroke-width':2}));
+    if(type==='XOR')parts.push(svgEl('path',{d:'M -7 -23 Q 8 0 -7 23',transform:'translate('+x+' '+y+')',fill:'none',stroke:amber,'stroke-width':2}));
+    label(x+25,y+4,type,11);
+  }
+  gate('XOR',100,48);gate('AND',100,115);gate('XOR',235,63);gate('AND',235,127);gate('OR',350,139);
+  label(16,25,'A',12);label(16,42,c.a,17);
+  label(16,55,'B',12);label(16,73,c.b,17);
+  label(32,166,'Cin',12);label(15,184,c.cin,17);
+  label(170,35,'S₁ = '+c.s1,15);
+  label(175,190,'C₁ = '+c.c1,15);
+  label(312,117,'C₂ = '+c.c2,15);
+  label(405,46,'Sum',13);label(442,68,c.sum,20);
+  label(417,122,'Cout',13);label(442,144,c.cout,20);
+  return parts;
 }
 function buildAdderChainStepper(b,final){
   const {cols,result}=adderChainStates(b),h=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
@@ -534,28 +570,40 @@ function buildAdderChainStepper(b,final){
   const svg=svgEl('svg',{viewBox:'0 0 460 164',class:'pilot-visual',role:'img'}),detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');root.append(top,svg,detail);
   let stage=0;
   const update=()=>{
-    status.textContent='Step '+(stage+1)+' of 3';const parts=[],label=(x,y,v,cls,extra={})=>parts.push(svgEl('text',{x,y,class:cls,'text-anchor':'middle',...extra},v));
+    status.textContent='Step '+(stage+1)+' of 5';
+    const parts=[],label=(x,y,v,cls,extra={})=>parts.push(svgEl('text',{x,y,class:cls,'text-anchor':'middle',...extra},v));
     const line=(x1,y1,x2,y2,active=false)=>parts.push(svgEl('line',{x1,y1,x2,y2,stroke:active?'#bd8129':'currentColor','stroke-width':active?3:1.8}));
-    for(const [i,c] of cols.entries()){
-      const x=i===0?320:140,shown=stage>=i,active=stage===i;
-      parts.push(svgEl('rect',{x:x-56,y:62,width:112,height:56,rx:5,class:shown?'pv-one':'pv-cell'}));
-      if(active)parts.push(svgEl('rect',{x:x-59,y:59,width:118,height:62,rx:6,fill:'none',stroke:'#bd8129','stroke-width':2.5}));
-      label(x,84,'Full adder','pv-label');label(x,105,i===0?'Right bit':'Left bit','pv-axis');
-      for(const [dx,v,name] of [[-28,c.a,'A'],[28,c.b,'B']]){label(x+dx,16,name,'pv-axis');label(x+dx,36,v,'pv-value');line(x+dx,40,x+dx,62);}
-      line(x,118,x,138,active);label(x,157,shown?'Sum '+c.sum:'Sum ?','pv-value');
+    const expanded=stage===1||stage===3,known=stage===0?0:stage<3?1:2,content=[];
+    if(expanded){
+      const i=stage===1?0:1,c=cols[i];
+      svg.setAttribute('viewBox','0 0 460 215');svg.replaceChildren(...fullAdderCircuit(c,svgEl));
+      svg.setAttribute('aria-label',(i===0?'Right':'Left')+' full-adder circuit. A='+c.a+', B='+c.b+', carry-in='+c.cin+'. First XOR gives '+c.s1+', first AND gives '+c.c1+', second XOR gives sum '+c.sum+', second AND gives '+c.c2+', OR gives carry-out '+c.cout+'.');
+      content.push(h('h3','',i===0?'Inside the right full adder':'Inside the left full adder'),
+        h('p','','First half adder: '+c.a+' XOR '+c.b+' = '+c.s1+'; '+c.a+' AND '+c.b+' = '+c.c1+'.'),
+        h('p','','Second half adder: '+c.s1+' XOR '+c.cin+' = '+c.sum+' (Sum); '+c.s1+' AND '+c.cin+' = '+c.c2+'.'),
+        h('div','pk-equation',c.c1+' OR '+c.c2+' = '+c.cout+' (Carry-out)'));
+    }else{
+      svg.setAttribute('viewBox','0 0 460 164');
+      for(const [i,c] of cols.entries()){
+        const x=i===0?320:140,shown=known>i,active=stage===0&&i===0||stage===2&&i===1;
+        parts.push(svgEl('rect',{x:x-56,y:62,width:112,height:56,rx:5,class:shown?'pv-one':'pv-cell'}));
+        if(active)parts.push(svgEl('rect',{x:x-59,y:59,width:118,height:62,rx:6,fill:'none',stroke:'#bd8129','stroke-width':2.5}));
+        label(x,84,'Full adder','pv-label');label(x,105,i===0?'Right bit':'Left bit','pv-axis');
+        for(const [dx,v,name] of [[-28,c.a,'A'],[28,c.b,'B']]){label(x+dx,16,name,'pv-axis');label(x+dx,36,v,'pv-value');line(x+dx,40,x+dx,62);}
+        line(x,118,x,138);label(x,157,shown?'Sum '+c.sum:'Sum ?','pv-value');
+      }
+      line(440,90,376,90,stage===0);parts.push(svgEl('polygon',{points:'376,90 385,85 385,95',fill:stage===0?'#bd8129':'currentColor'}));label(419,70,'Cin','pv-axis');label(419,113,b.carryIn,'pv-value');
+      line(264,90,196,90,stage===2);parts.push(svgEl('polygon',{points:'196,90 205,85 205,95',fill:stage===2?'#bd8129':'currentColor'}));label(230,70,'Carry','pv-axis');label(230,113,known>0?cols[0].cout:'?','pv-value');
+      line(84,90,20,90,stage===4);parts.push(svgEl('polygon',{points:'20,90 29,85 29,95',fill:stage===4?'#bd8129':'currentColor'}));label(48,70,'Cout','pv-axis');label(48,113,known>1?cols[1].cout:'?','pv-value');
+      svg.replaceChildren(...parts);svg.setAttribute('aria-label','Initial carry-in '+b.carryIn+(known>0?'; right sum '+cols[0].sum+', carry '+cols[0].cout:'; right outputs unknown')+(known>1?'; left sum '+cols[1].sum+', carry '+cols[1].cout:'; left outputs unknown'));
+      if(stage===0)content.push(h('h3','','Start with the right column'),h('p','','A = '+cols[0].a+', B = '+cols[0].b+', Carry-in = '+cols[0].cin+'. Trace the five gates to find both outputs.'));
+      if(stage===2)content.push(h('h3','','Pass the carry to the left column'),h('div','pk-equation','Right Cout = Left Cin = '+cols[0].cout),h('p','','Now trace the left full adder using this carry.'));
     }
-    line(440,90,376,90,stage===0);parts.push(svgEl('polygon',{points:'376,90 385,85 385,95',fill:stage===0?'#bd8129':'currentColor'}));label(419,70,'Cin','pv-axis');label(419,113,b.carryIn,'pv-value');
-    line(264,90,196,90,stage===1);parts.push(svgEl('polygon',{points:'196,90 205,85 205,95',fill:stage===1?'#bd8129':'currentColor'}));label(230,70,'Carry','pv-axis');label(230,113,cols[0].cout,'pv-value');
-    line(84,90,20,90,stage>=1);parts.push(svgEl('polygon',{points:'20,90 29,85 29,95',fill:stage>=1?'#bd8129':'currentColor'}));label(48,70,'Cout','pv-axis');label(48,113,stage>=1?cols[1].cout:'?','pv-value');
-    svg.replaceChildren(...parts);svg.setAttribute('aria-label','Right adder sum '+cols[0].sum+', carry '+cols[0].cout+(stage>=1?'; left adder sum '+cols[1].sum+', carry '+cols[1].cout:'; left adder not yet processed'));
-    const content=[];
-    if(stage<2){const c=cols[stage];content.push(h('h3','',stage===0?'Process the right column':'Pass the carry to the left column'),h('div','pk-equation',c.a+' + '+c.b+' + '+c.cin+' = '+c.total.toString(2).padStart(2,'0')+'₂'),h('p','','Sum = '+c.sum+'; carry-out = '+c.cout+'.'));}
-    const rows=cols.slice(0,stage===0?1:2).map((c,i)=>[i===0?'Right':'Left',[c.a,c.b,c.cin].join(','),String(c.sum),String(c.cout)]);
-    content.push(buildVisual({type:'comparison-table',columns:['Column','A,B,Cin','Sum','Carry-out'],rows,emphasizeRows:[rows.length-1]}));
-    if(stage===2)content.push(h('h3','','Combine carry-out and sum bits'),h('div','pk-final',final.value));
+    if(known){const rows=cols.slice(0,known).map((c,i)=>[i===0?'Right':'Left',[c.a,c.b,c.cin].join(','),String(c.sum),String(c.cout)]);content.push(buildVisual({type:'comparison-table',columns:['Column','A,B,Cin','Sum','Carry-out'],rows,emphasizeRows:[known-1]}));}
+    if(stage===4)content.push(h('h3','','Combine carry-out and sum bits'),h('div','pk-final',final.value));
     detail.replaceChildren(...content);
   };
-  root.lessonStepper={canStep(direction){return (direction===1||direction===-1)&&stage+direction>=0&&stage+direction<3;},step(direction){if(!this.canStep(direction))return false;stage+=direction;update();return true;}};
+  root.lessonStepper={canStep(direction){return (direction===1||direction===-1)&&stage+direction>=0&&stage+direction<5;},step(direction){if(!this.canStep(direction))return false;stage+=direction;update();return true;}};
   root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
 }
 
