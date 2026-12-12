@@ -41,11 +41,11 @@
 | S25 | Hash tables | 023 | 1.4.2 | T | Calculate a hash index and place a value |
 | S26 | Binary search | 025 | 2.3.1 | T | Complete one search iteration |
 | S27 | Logic gates and truth tables | 026 | 1.4.3 | E | Complete a truth table |
-| S28 | Boolean simplification | 027 | 1.4.3 | T | Simplify an expression |
+| S28 | Boolean simplification | 027 | 1.4.3 | E | Simplify an expression |
 | S29 | Karnaugh maps | 028 | 1.4.3 | E | Group cells and simplify |
 | S30 | K-map to logic circuit | 029 | 1.4.3 | E | Draw the simplified circuit |
-| S31 | Half adder | 030 | 1.4.3 | T | Draw a labelled half adder |
-| S32 | Full adder | 030 | 1.4.3 | T | Draw a labelled full adder |
+| S31 | Half adder | 030 | 1.4.3 | E | Draw a labelled half adder |
+| S32 | Full adder | 030 | 1.4.3 | E | Draw a labelled full adder |
 | S33 | D-type flip-flop | 031 | 1.4.3 | T | Draw the flip-flop or complete a timing diagram; verify exact taught form |
 | S34 | OOP class and object | 038 | 1.2.4 / 2.2.1 | E | Declare a class and create an instance |
 | S35 | OOP attributes and methods | 039 | 1.2.4 / 2.2.1 | E | Write a field and method |
@@ -53,29 +53,29 @@
 | S37 | Encapsulation | 041 | 1.2.4 / 2.2.1 | T | Use a private attribute and public method |
 | S38 | Inheritance | 042 | 1.2.4 / 2.2.1 | T | Declare a derived class |
 | S39 | Polymorphism | 043 | 1.2.4 / 2.2.1 | T | Override an inherited method |
-| S40 | Class modelling | 044 | 1.2.4 / 2.2.1 | T | Complete a class diagram |
+| S40 | Class modelling | 044 | 1.2.4 / 2.2.1 | E | Complete a class diagram |
 | S41 | Recursion tracing | 045 | 2.2.1 | T | Trace calls and returns |
 | S42 | Recursive programming | 046 | 2.2.1 | T | Complete a recursive method |
 | S43 | In-order traversal | 052 | 2.3.1 | E | List nodes in in-order; earlier source possible |
-| S44 | Post-order/breadth-first traversal | 056 | 2.3.1 | T | List visited nodes |
+| S44 | Post-order/breadth-first traversal | 056 | 2.3.1 | E | List visited nodes |
 | S45 | Pre-order traversal | 052–056 | 2.3.1 | P | List visited nodes; exact source pending |
-| S46 | Abstraction | 059 | 2.1.1 | T | Select relevant model details |
+| S46 | Abstraction | 059 | 2.1.1 | E | Select relevant model details |
 | S47 | Backtracking | 068 | 2.2.2 | E | Trace decisions and backtrack |
 | S48 | Algorithm design/flowcharts | 072 | 2.1 / 2.2.1 | P | Complete a flowchart; verify notation teaching |
 | S49 | Trace tables and boundary testing | 073 | 2.2.1 / 2.3.1 | E | Complete rows or supply boundary inputs; earlier trace teaching possible |
 | S50 | Big O basic | 074 | 2.3.1 | T | Determine complexity of code |
 | S51 | Big O quadratic/exponential | 075 | 2.3.1 | T | Determine complexity of nested loops or recurrence |
-| S52 | Linear search | 077 | 2.3.1 | T | Trace linear search |
+| S52 | Linear search | 077 | 2.3.1 | E | Trace linear search |
 | S53 | Bubble sort | 079 | 2.3.1 | T | Complete one pass |
 | S54 | Insertion sort | 080 | 2.3.1 | T | Insert one item |
 | S55 | Merge sort | 081 | 2.3.1 | T | Merge two sorted lists |
 | S56 | Quicksort | 082 | 2.3.1 | T | Partition around pivot |
 | S57 | Dijkstra | 083 | 2.3.1 | T | Complete next distance-table row |
 | S58 | A* | 084 | 2.3.1 | T | Calculate g, h and f |
-| S59 | Debugging algorithms | 086 | 2.2.1 | T | Correct one error |
+| S59 | Debugging algorithms | 086 | 2.2.1 | E | Correct one error |
 | S60 | LMC instructions and arithmetic | 096 | 1.2.4 | E | Write code to add two inputs |
 | S61 | LMC branches and loops | 097 | 1.2.4 | E | Complete a countdown loop |
-| S62 | CPU scheduling | 109–110 | 1.2.1 | P | Complete a scheduling timeline; exact algorithm teaching pending |
+| S62 | CPU scheduling | 109–110 | 1.2.1 | E | Complete FCFS/SJF/SRT or round robin timeline; use matching lesson |
 | S63 | LMC BRP and PC tracing | 125 | 1.2.4 | E | Trace ACC and PC, or use BRP |
 | S64 | Addressing modes | 126 | 1.2.4 | E | Calculate immediate/direct/indirect/indexed result |
 | S65 | Run-length encoding | 128 | 1.3.1 | E | Encode a short sequence |
@@ -422,6 +422,55 @@ Compared all 60 existing Q4 slots in the master map and directly inspected the t
 
 Batch totals: Replace 42; Strengthen 8; Retain 6; Source correction 3; Review 1. No lesson, bank, CSS or JS edits.
 
+## Allocation review — 301–320 (proposal only)
+
+Reviewed 20 existing master-map Q4 slots and directly inspected missing authored 305 (Boolean simplification and answer; identical to earlier recurring tasks). Added less-represented skills: linear search, class modelling, nested loops, CPU scheduling, in-order traversal, debugging, validation and abstraction. Direct New Learning evidence checked in 027 (De Morgan, double negation, distributive, associative, commutative; complement/identity not explicitly established there), 030 (complete five-gate full adder and two-gate half adder), 044 (class model), 052 (BST insertion and in-order), 056 (post-order and breadth-first), 059 (abstraction and simple SQL filtering), 072 (algorithm design, no flowchart evidence in inspected section), 077 (linear search), 086 (loop-bound debugging), 109 (FCFS/SJF/SRT), 110 (round robin), 120 (trace tables). Exact pre-order and flowchart teaching remain pending; do not force either. 031 timing-diagram evidence still pending full check. All proposals remain provisional. No lesson/bank changes.
+
+| Destination | Candidate source | Skill | Decision | Rationale |
+|---|---|---|---|---|
+| 301 | 077 | Linear search | Replace | Write a search returning the first matching index or -1 |
+| 302 | 044 | Class modelling | Replace | Complete a class diagram with attributes, methods and relationship |
+| 303 | 014 | Nested loops | Replace | Trace nested loops over a small array |
+| 304 | 109 | CPU scheduling | Replace | Draw a short FCFS/SJF timeline |
+| 305 | 029 | Karnaugh map | Strengthen | Group cells and simplify a three-input map rather than repeat identical factorisation |
+| 306 | 030 | Half adder | Strengthen | Draw and label the two gates |
+| 307 | 003 | Hexadecimal conversion | Retain | Convert to hex and denary |
+| 308 | 052 | In-order traversal | Replace | Traverse a supplied BST |
+| 309 | 110 | Round robin scheduling | Replace | Complete a short timeline given time slice and arrival order |
+| 310 | 086 | Debugging | Replace | Correct loop bound and provide a test |
+| 311 | 018 | Records and lists | Replace | Complete a record declaration or list operation; verify exact method |
+| 312 | 027 | Boolean algebra | Strengthen | Apply taught distributive and De Morgan laws in a different expression; avoid same Q3 source by moving in balance pass |
+| 313 | 137 | 3NF | Replace | Remove transitive dependency |
+| 314 | 096 | LMC arithmetic | Replace | Write short program |
+| 315 | 003 | Bitwise masks | Retain | Calculate binary and hex result; consider different mask purpose |
+| 316 | 031 | D-type flip-flop | Replace | Complete timing diagram |
+| 317 | 015 | Validation | Replace | Write condition rejecting occupied cell in small grid |
+| 318 | 059 | Abstraction | Replace | Select fields needed to solve a concrete problem and draw simplified model |
+| 319 | 025 | Binary search | Retain | Trace successful search; review frequency |
+| 320 | 006 | Floating-point addition | Replace | Align exponents, add and normalise |
+
+Batch totals: Replace 14; Strengthen 3; Retain 3.
+
+## Whole-curriculum preliminary coverage check — 2026-12-12
+
+PASS: 300 distinct destination rows, no NEA 161–180 sources/destinations, all numbered candidate sources precede destination (001 entry exception). For 001–020 source numbers reconstructed from review notes; 030 alternatives and multi-source tasks counted under first listed source. This is a source-family proxy, not a question-level coverage guarantee. 299/299 non-entry slots classified. 181 is a Year 12 retrieval entry. 139/140 Year 13 proposals use only Year 12 sources: strong cumulative retrieval, but too little explicit Year 13 skill progression. Balance pass should introduce more Year 13 taught variants without losing spaced Year 12 coverage.
+
+| Source family | Year 12 | Year 13 | Total |
+|---|---:|---:|---:|
+| Number representation and arithmetic | 28 | 16 | 44 |
+| C# procedural programming and testing | 16 | 12 | 28 |
+| Data structures and traversal | 19 | 16 | 35 |
+| Searching, sorting, complexity and pathfinding | 19 | 18 | 37 |
+| Logic, Boolean algebra and circuits | 30 | 24 | 54 |
+| OOP and recursion | 18 | 11 | 29 |
+| Computational thinking / modelling | 0 | 1 | 1 |
+| LMC, addressing and scheduling | 9 | 11 | 20 |
+| Compression | 2 | 5 | 7 |
+| Databases and SQL | 12 | 15 | 27 |
+| Web development and PageRank | 6 | 11 | 17 |
+
+Most frequent current declared Q4 source labels: L025: 34; L017: 30; L020: 24; L030: 20; L031: 16; L029: 12. Most frequent proposed primary source labels: L030: 18; L031: 13; L006: 11; L029: 11; L003: 10; L007: 9. Consecutive same-primary-source destinations: 5, 6, 11, 31, 41, 231, 243. Not automatically errors; review purpose, vary tasks and use actual taught sequence. Broad counts are not individual skill counts: e.g. 030 includes half/full adders. Need exact per-skill IDs, frequency, gap review, explicit Year 13 advanced variants, and verification of source/topic evidence before generation. Pre-order and flowchart unresolved; inspect before allocation. Do not claim complete coverage based on this table. No changes to the master map, runtime banks, lesson files, CSS or JS.
+
 ## Checkpoint
 
-77 candidate skills (expanded and renumbered from the informal chat list); 48 teaching-evidence entries, 26 title-checked, 3 provisional. 280 Q4 destinations provisionally reviewed, not implemented (Year 12 complete; Year 13 181–300). Source inputs: h446-hub.html; terminology-reading-age-audit.md (including 001–020 New Learning audit); do-now-question-map.md; individual lesson sources checked across the planning batches. Next: complete 301–320 allocation review and confirm pending catalogue sources, then coverage-balance all 300 destinations before final question generation. No lesson, bank, CSS or JS changes. No browser verification.
+77 candidate skills (expanded and renumbered from the informal chat list); 57 teaching-evidence entries, 18 title-checked, 2 provisional. 300 Q4 destinations provisionally reviewed, not implemented (both years complete). Source inputs: h446-hub.html; terminology-reading-age-audit.md (including 001–020 New Learning audit); do-now-question-map.md; individual lesson sources checked across the planning batches. Next: resolve frequency and skill-level coverage gaps, increase explicit Year 13 progression, verify source evidence and exact specification clauses before question generation. No lesson, bank, CSS or JS changes. No browser verification.
