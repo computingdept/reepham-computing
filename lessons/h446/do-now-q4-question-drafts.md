@@ -2,6 +2,10 @@
 
 Status: draft review, not published. Authority for allocation: [balanced v3](do-now-q4-practical-skills.md); compare [existing master question map](do-now-question-map.md). Preserve Q1–Q3, shared presentation, NEA 161–180 and guided/specialist routes. Only use earlier taught content. Each question is a 2–3 minute target, with separate answer reveal. Retain matching existing prompts/answers where useful; RHS-authored retrieval, not attributed as actual OCR exam questions. Exact displayed content still requires browser/runtime check.
 
+## Approved Q4 programming rule — 12 December 2026
+
+For code-writing challenges, use a short meaningful scenario, clear requirements and only necessary inputs/assumptions. Students select the construct and write the C# code independently. Do not supply the algorithm or starter code unless tracing, debugging or code completion is the intended skill. Keep questions achievable within 2–3 minutes, and model formatted code and useful test cases on the separate answer screen. Retain non-programming practical challenge types unchanged.
+
 ## Batch 001–010 — 2026-12-12
 
 Source evidence: direct New Learning checks in 001, 002, 003, 006, 007, 009, 010; authored Do Now answers in 001, 002, 003, 006, 007, 009, 010; current conditional bank prompts/answers read from master map. H446 specification clauses checked against [official OCR PDF](https://www.ocr.org.uk/images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf) text (1.4.1(b)–(i), 2.2.1(a)); H446 spec screenshot request failed, parsed text accessible. [J277 specification](https://www.ocr.org.uk/Images/558027-specification-gcse-computer-science-j277.pdf), 1.2.4 numbers, confirms GCSE unsigned range, conversions, addition/overflow; actual individual prerequisites not guaranteed. [H446/01 June 2017 mark scheme](https://www.ocr.org.uk/Images/472539-mark-scheme-computing-principles.pdf), Q6(a)–(d), supports conversion, shift and floating-point subtraction working including normalisation (page 13 screenshot checked); [H446/01 SAM](https://www.ocr.org.uk/Images/170852-unit-h446-1-computer-systems-sample-assessment-materials.pdf) search evidence supports integer two’s-complement subtraction; exact Paper 2 selection question/mark scheme evidence pending. No claim that every task was individually matched to an OCR question. No lesson or live bank changes. All answers checked by arithmetic or reasoning.
@@ -69,7 +73,7 @@ Reason: remove unnecessary use of nibble in this answer; do not change the 003 t
 Reason: existing 11110110 conversion is identical to 006 Q3. Retain the signed-binary skill, vary the method.
 
 ### 010 — C# selection (conditional bank; refine)
-**Proposed question:** The integer variable mark already exists. Write C# code to display "Distinction" for marks of 80 or more, "Pass" for marks of 50 or more but below 80, and "Fail" otherwise.
+**Implemented question:** A school uses a program to award students a result based on their mark. 80 or above: Distinction. 50–79: Pass. Below 50: Fail. Write C# code that displays the correct result. Assume the integer variable mark already contains the student’s mark.
 
 **Model answer:**
 ```csharp
@@ -88,8 +92,8 @@ else
 ```
 Test: 80 → Distinction; 50 → Pass; 49 → Fail. Check highest threshold first.
 
-Reason: preserve scenario and selection concept; replace tracing one branch with writing short C# fragment. Keep exact code layout for separate answer reveal; runtime formatting pending.
+Reason: preserve scenario and selection concept; replace tracing one branch with writing short C# fragment. Keep exact code layout for separate answer reveal; runtime formatting uses the approved worked-answer style; local browser verification pending.
 
 ## Checkpoint
 
-10/300 drafted/reviewed; 7 retain, 1 answer-only refinement, 2 question/answer refinements. All proposed numbered sources earlier than destination; six early-course source overlaps retained as documented in v3. No new content introduced before teaching. 001 GCSE diagnostic, not an assumption of universal prior attainment. Exact source-level bank and authored markup compatibility, OCR selection exam evidence and classroom fit remain pending before implementation. Next: 011–020.
+10/300 drafted/reviewed; 7 retain, 1 answer-only refinement, 2 question/answer refinements. All proposed numbered sources earlier than destination; six early-course source overlaps retained as documented in v3. No new content introduced before teaching. 001 GCSE diagnostic, not an assumption of universal prior attainment. Exact source-level bank and authored markup compatibility, OCR selection exam evidence and classroom fit remain pending before implementation. L010 scenario-based Q4 implemented and committed; L009 remains draft. Other implementation decisions unchanged. Next: 011–020.
