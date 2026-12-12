@@ -477,3 +477,6 @@ Teacher requested removal of the additional RHS navigation. L030 K-map now expos
 
 ### L030 exam-style graphical question — 12 December 2026
 Replaced instructional wording with a truth table, blank labelled K-map and Complete/Simplify tasks; no grouping instruction. Both question views render the same structured bank resource. Source L028, worked answer and global navigation unchanged. Added validated course-neutral prompt resource type and scoped CSS. Updated mapping and draft audit. Actual browser/TV/mobile fit pending.
+
+### L031 worked-answer pilot — 12 December 2026
+Teacher screenshot showed Q3 text-only BST and Q4 original authored fallback. Committed bank already contained structured Q4; exact deployment/caching cause unconfirmed because live site inaccessible from this environment. Added bounded reusable BST stepper using existing shared SVG styles and navigation, migrated L031 Q3 and expanded Q4 alignment, negation, binary addition and normalisation. Refreshed the shared module import versions and L031 script URL; no CSS changes. Live browser and classroom fit still require verification. Do not expand until teacher review.
