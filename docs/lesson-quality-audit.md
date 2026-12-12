@@ -457,3 +457,7 @@ Teacher identified L030 ASCII K-map as insufficient. Reviewed L001–030 visual 
 
 ### L030 K-map progressive working — 12 December 2026
 Teacher approved a single manually stepped SVG to improve classroom fit. L030 only: map cells now show Boolean terms and outputs, four steps reveal grouping, changing/constant inputs and algebra, final Q=B appears on final step. Previous/Next/Replay controls; no auto-play. Bank-owned data; no duplicate lesson content. Existing static matrix/stack/queue renderer retained; scoped CSS and cache versions. Other questions and source mapping unchanged. Schema validated; physical screen fit not confirmed. Current stepper deliberately restricted to two variables and a single two-cell group.
+
+
+### L030 Boolean comparison refinement — 12 December 2026
+Teacher approved explicit Boolean comparison in step 3. The bank now shows (¬A ∧ B) and (A ∧ B), followed by ¬A → A (remove) and B → B (keep). No changes to the question, grouping, final answer, navigation, renderer, CSS or other records. All bank replacements validated; local visual fit pending.

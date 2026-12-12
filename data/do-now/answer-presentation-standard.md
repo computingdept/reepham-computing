@@ -34,3 +34,5 @@ For inherently visual skills, show the actual operation or grouping; do not repl
 
 ### Complex visual answers: manual stepper pilot (12 December 2026)
 Use one persistent SVG rather than duplicate maps for complex visual working where classroom fit would suffer. Show the Boolean input expression and output in each K-map cell, then manually reveal grouping, constant/changing variables and Boolean simplification. Previous/Next/Replay controls stay inside the answer screen; no auto-play and no changes to the five-stage Do Now navigation. Store the stages and final expression in the existing bank. L030 uses a two-variable, single rectangular two-cell group pilot; broader map sizes, wrapped and multiple groups remain future work. Keep simpler tasks static. Verify projector and phone fit before broader rollout. J277 integration pending.
+
+When comparing grouped K-map cells, explicitly show their Boolean expressions and compare each variable as a literal (e.g. ¬A → A changes; B → B is unchanged). Do not rely solely on binary values or prose. Keep the comparison compact and show algebraic simplification in the following step.
