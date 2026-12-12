@@ -128,42 +128,59 @@
                 "title": "Trace the queue",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Processed",
-                      "Newly added",
-                      "Queue after"
+                    "type": "bfs-stepper",
+                    "vertices": [
+                      "A",
+                      "B",
+                      "C",
+                      "D",
+                      "E"
                     ],
-                    "rows": [
+                    "edges": [
                       [
                         "A",
-                        "B, D",
-                        "B, D"
+                        "B"
+                      ],
+                      [
+                        "A",
+                        "D"
                       ],
                       [
                         "B",
-                        "C",
-                        "D, C"
-                      ],
-                      [
-                        "D",
-                        "E",
-                        "C, E"
+                        "C"
                       ],
                       [
                         "C",
-                        "—",
                         "E"
                       ],
                       [
-                        "E",
-                        "—",
-                        "Empty"
+                        "D",
+                        "E"
                       ]
                     ],
-                    "emphasizeRows": [
-                      4
-                    ]
+                    "positions": [
+                      [
+                        32,
+                        72
+                      ],
+                      [
+                        100,
+                        28
+                      ],
+                      [
+                        180,
+                        28
+                      ],
+                      [
+                        100,
+                        116
+                      ],
+                      [
+                        236,
+                        100
+                      ]
+                    ],
+                    "start": "A"
                   }
                 ]
               }
@@ -1869,37 +1886,50 @@
                 "title": "Track the queue",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Processed",
-                      "Newly added",
-                      "Queue after"
+                    "type": "bfs-stepper",
+                    "vertices": [
+                      "A",
+                      "B",
+                      "C",
+                      "D"
                     ],
-                    "rows": [
+                    "edges": [
                       [
                         "A",
-                        "C,D",
-                        "C,D"
+                        "C"
+                      ],
+                      [
+                        "A",
+                        "D"
                       ],
                       [
                         "C",
-                        "B",
-                        "D,B"
-                      ],
-                      [
-                        "D",
-                        "—",
                         "B"
                       ],
                       [
-                        "B",
-                        "—",
-                        "Empty"
+                        "D",
+                        "B"
                       ]
                     ],
-                    "emphasizeRows": [
-                      3
-                    ]
+                    "positions": [
+                      [
+                        32,
+                        72
+                      ],
+                      [
+                        228,
+                        72
+                      ],
+                      [
+                        130,
+                        28
+                      ],
+                      [
+                        130,
+                        116
+                      ]
+                    ],
+                    "start": "A"
                   }
                 ]
               }
@@ -17101,42 +17131,55 @@
                 "title": "Trace the BFS queue",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Processed",
-                      "Newly added",
-                      "Queue after"
+                    "type": "bfs-stepper",
+                    "vertices": [
+                      "A",
+                      "B",
+                      "C",
+                      "D",
+                      "E"
                     ],
-                    "rows": [
+                    "edges": [
                       [
                         "A",
-                        "B, C",
-                        "B, C"
+                        "B"
+                      ],
+                      [
+                        "A",
+                        "C"
                       ],
                       [
                         "B",
-                        "D",
-                        "C, D"
+                        "D"
                       ],
                       [
                         "C",
-                        "E",
-                        "D, E"
-                      ],
-                      [
-                        "D",
-                        "—",
                         "E"
-                      ],
-                      [
-                        "E",
-                        "—",
-                        "Empty"
                       ]
                     ],
-                    "emphasizeRows": [
-                      4
-                    ]
+                    "positions": [
+                      [
+                        32,
+                        72
+                      ],
+                      [
+                        124,
+                        28
+                      ],
+                      [
+                        124,
+                        116
+                      ],
+                      [
+                        224,
+                        28
+                      ],
+                      [
+                        224,
+                        116
+                      ]
+                    ],
+                    "start": "A"
                   }
                 ]
               }
