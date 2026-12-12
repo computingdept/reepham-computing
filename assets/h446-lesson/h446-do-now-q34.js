@@ -235,6 +235,52 @@ function buildKmapStepper(b,final){
   root.addEventListener('lesson-stepper-reset',()=>{step=0;update();});
   update();return root;
 }
+function validTreeStepper(b){
+  if(!b||b.type!=='bst-stepper'||!Array.isArray(b.nodes)||b.nodes.length<2||b.nodes.length>7)return false;
+  const used=new Map(),slots=new Set();
+  for(const [i,n] of b.nodes.entries()){
+    if(!n||!Number.isInteger(n.value)||used.has(n.value)||typeof n.explanation!=='string'||!n.explanation.trim())return false;
+    if(i===0){if(n.parent!==null||n.side!=='root')return false;used.set(n.value,{path:'',low:-Infinity,high:Infinity});continue;}
+    const parent=used.get(n.parent);
+    if(!parent||!['left','right'].includes(n.side)||slots.has(n.parent+':'+n.side))return false;
+    const left=n.side==='left',path=parent.path+(left?'L':'R'),low=left?parent.low:n.parent,high=left?n.parent:parent.high;
+    if(path.length>2||n.value<=low||n.value>=high)return false;
+    slots.add(n.parent+':'+n.side);used.set(n.value,{path,low,high});
+  }
+  return true;
+}
+function buildTreeStepper(b,final){
+  const h=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
+  const svgEl=(tag,attrs,value)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(value!==undefined)n.textContent=String(value);return n;};
+  const root=h('div','pilot-step lesson-stepper'),top=h('div','pk-top'),status=h('span','pk-status');
+  top.append(h('h3','','Construct the binary search tree'),status);
+  const s=svgEl('svg',{viewBox:'0 0 400 218',class:'pilot-visual',role:'img'});
+  const detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');root.append(top,s,detail);
+  const positions=new Map();
+  for(const [i,n] of b.nodes.entries()){
+    if(i===0)positions.set(n.value,{x:200,y:32,depth:0});
+    else {const p=positions.get(n.parent),offset=p.depth===0?100:50;positions.set(n.value,{x:p.x+(n.side==='left'?-offset:offset),y:p.y+76,depth:p.depth+1});}
+  }
+  let step=0;
+  const update=()=>{
+    const visible=b.nodes.slice(0,step+1),current=visible[step];
+    status.textContent='Step '+(step+1)+' of '+b.nodes.length;
+    s.setAttribute('aria-label',visible.map(n=>n.side==='root'?n.value+' is root':n.value+' is '+n.side+' child of '+n.parent).join('; '));
+    const edges=[],nodes=[];
+    for(const n of visible){
+      const p=positions.get(n.value);
+      if(n.parent!==null){const q=positions.get(n.parent);edges.push(svgEl('line',{x1:q.x,y1:q.y,x2:p.x,y2:p.y,stroke:'currentColor','stroke-width':2,opacity:.65}));}
+      nodes.push(svgEl('circle',{cx:p.x,cy:p.y,r:24,class:n===current?'pv-one':'pv-cell'}),svgEl('text',{x:p.x,y:p.y+8,'text-anchor':'middle',class:'pv-value'},n.value));
+    }
+    s.replaceChildren(...edges,...nodes);
+    const content=[h('h3','','Insert '+current.value),h('p','',current.explanation)];
+    if(step===b.nodes.length-1){content.push(h('p','pk-final',final.value));if(final.note)content.push(h('p','',final.note));}
+    detail.replaceChildren(...content);
+  };
+  root.lessonStepper={canStep(direction){return (direction===1||direction===-1)&&step+direction>=0&&step+direction<b.nodes.length;},step(direction){if(!this.canStep(direction))return false;step+=direction;update();return true;}};
+  root.addEventListener('lesson-stepper-reset',()=>{step=0;update();});
+  update();return root;
+}
 function validQuestionResources(r){
   if(!r||r.type!=='truth-table-kmap')return false;
   const bit=x=>x==='0'||x==='1',unique=a=>new Set(a).size===a.length;
@@ -267,12 +313,12 @@ export function validWorked(replacement) {
   const nonBlank=value=>typeof value==='string'&&value.trim().length>0;
   const blockValid=block=>block&&(
     (['text','code'].includes(block.type)&&nonBlank(block.text))||
-    validVisual(block)||validKmapStepper(block)||
+    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||
     (block.type==='normalise'&&['beforeMantissa','beforeExponent','afterMantissa','afterExponent'].every(k=>nonBlank(block[k]))&&
       ['mantissaAction','exponentAction'].every(k=>nonBlank(block[k])))
   );
   const w=replacement?.worked;
-  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>b?.type==='kmap-stepper'):[];
+  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper'].includes(b?.type)):[];
   if(steppers.length&&(steppers.length!==1||w.steps.length!==1||w.steps[0].blocks.length!==1||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   return Boolean(replacement&&nonBlank(replacement.question)&&w&&Array.isArray(w.steps)&&w.steps.length>=1&&w.steps.length<=5&&
     w.steps.every(step=>step&&nonBlank(step.title)&&Array.isArray(step.blocks)&&step.blocks.length>=1&&step.blocks.length<=4&&step.blocks.every(blockValid))&&
@@ -310,6 +356,10 @@ function buildWorked(replacement) {
   };
   const answer=el('div','review-answer worked-pilot');
   const firstBlock=replacement.worked.steps[0].blocks[0];
+  if(firstBlock.type==='bst-stepper'){
+    answer.append(buildTreeStepper(firstBlock,replacement.worked.final));
+    return answer;
+  }
   if(firstBlock.type==='kmap-stepper'){
     answer.append(buildKmapStepper(firstBlock,replacement.worked.final));
     return answer;
