@@ -171,15 +171,81 @@ function buildVisual(block){
   block.states.forEach((state,i)=>{const x=x0+i*colW+(colW-cellW)/2;label(s,x+cellW/2,18,state.operation,'pv-label');state.cells.forEach((v,j)=>{const y=y0+(c-1-j)*cellH;rect(s,x,y,cellW,cellH-3,j===state.top?'pv-one':'pv-cell',4);if(v!==null)label(s,x+cellW/2,y+22,v,'pv-value');});label(s,x+cellW/2,y0+c*cellH+20,`top = ${state.top}`,'pv-axis');if(state.removed!==undefined)label(s,x+cellW/2,y0+c*cellH+40,`out: ${state.removed}`,'pv-output');});
   return s;
 }
+function validKmapStepper(b){
+  const str=s=>typeof s==='string'&&s.trim().length>0;
+  if(!b||b.type!=='kmap-stepper'||!str(b.rowAxis)||!str(b.columnAxis)||b.rowAxis===b.columnAxis||JSON.stringify(b.rowLabels)!=='["0","1"]'||JSON.stringify(b.columnLabels)!=='["0","1"]'||!validVisual({...b,type:'matrix'}))return false;
+  // Initial pilot: one two-cell rectangular group in a two-variable map.
+  if(!Array.isArray(b.groups)||b.groups.length!==1||b.groups[0].rows*b.groups[0].cols!==2)return false;
+  const g=b.groups[0];
+  if(b.values.flat().filter(n=>n===1).length!==2)return false;
+  return Array.isArray(b.stages)&&b.stages.length===4&&b.stages.every(s=>s&&str(s.title)&&[s.lines,s.equations].some(a=>Array.isArray(a)&&a.length>0)&&[s.lines,s.equations].every(a=>a===undefined||Array.isArray(a)&&a.length>=1&&a.length<=3&&a.every(str)));
+}
+function buildKmapStepper(b,final){
+  const h=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+  const svgEl=(tag,attrs,text)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!==undefined)n.textContent=String(text);return n;};
+  const root=h('div','pilot-kmap-stepper'),s=svgEl('svg',{viewBox:'0 0 360 207',class:'pilot-kmap-svg',role:'img'});
+  const txt=(x,y,text,cls)=>svgEl('text',{x,y,'text-anchor':'middle',class:cls},text);
+  const group=b.groups[0],inside=(i,j)=>i>=group.row&&i<group.row+group.rows&&j>=group.col&&j<group.col+group.cols;
+  const rowChanges=group.rows>1,colChanges=group.cols>1;
+  s.append(txt(210,17,b.columnAxis,'pv-axis'),txt(25,125,b.rowAxis,'pv-axis'));
+  const rowAxes=[],colAxes=[],cells=[];
+  for(let i=0;i<2;i++){const a=txt(66,93+i*76,b.rowLabels[i],'pv-axis');rowAxes.push(a);s.append(a);}
+  for(let j=0;j<2;j++){const a=txt(150+j*120,41,b.columnLabels[j],'pv-axis');colAxes.push(a);s.append(a);}
+  for(let i=0;i<2;i++)for(let j=0;j<2;j++){
+    const x=90+j*120,y=50+i*76,box=svgEl('rect',{x,y,width:120,height:76,class:'pv-cell'});
+    const a=txt(x+29,y+25,(i===0?'¬':'')+b.rowAxis,'pk-term'),and=txt(x+60,y+25,'∧','pk-term'),c=txt(x+91,y+25,(j===0?'¬':'')+b.columnAxis,'pk-term');
+    const v=txt(x+60,y+60,b.values[i][j],'pk-value');
+    s.append(box,a,and,c,v);cells.push({i,j,box,a,c,v,and});
+  }
+  const outline=svgEl('rect',{x:90+group.col*120+5,y:50+group.row*76+5,width:group.cols*120-10,height:group.rows*76-10,rx:14,class:'pv-group'});
+  s.append(outline);
+  const top=h('div','pk-top'),status=h('span','pk-status');
+  top.append(h('h3','','Worked Karnaugh map'),status);
+  const detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');
+  const nav=h('div','pk-nav'),prev=h('button','pk-button','Previous'),next=h('button','pk-button','Next step');
+  prev.type=next.type='button';nav.append(prev,next);
+  root.append(top,s,detail,nav);
+  let step=0;
+  const update=()=>{
+    const stage=b.stages[step],show=step>=1,compare=step>=2;
+    status.textContent=`Step ${step+1} of ${b.stages.length}`;
+    s.setAttribute('aria-label',`${b.rowAxis} rows, ${b.columnAxis} columns; ${b.values.map(row=>row.join(' ')).join('; ')}. ${stage.title}`);
+    outline.setAttribute('visibility',show?'visible':'hidden');
+    for(const {i,j,box,a,c,and,v} of cells){
+      const grouped=show&&inside(i,j);
+      box.setAttribute('class',grouped?'pv-one':'pv-cell');
+      v.setAttribute('class',grouped?'pk-value pk-group-value':'pk-value');
+      a.setAttribute('class','pk-term'+(grouped&&compare?(rowChanges?' pk-changes':' pk-kept'):''));
+      c.setAttribute('class','pk-term'+(grouped&&compare?(colChanges?' pk-changes':' pk-kept'):''));
+      and.setAttribute('class','pk-term'+(grouped&&compare?' pk-muted':''));
+    }
+    rowAxes.forEach((a,i)=>a.setAttribute('class','pv-axis'+(compare?(rowChanges?' pk-muted':i===group.row?' pk-kept':''):'')));
+    colAxes.forEach((a,i)=>a.setAttribute('class','pv-axis'+(compare?(colChanges?' pk-muted':i===group.col?' pk-kept':''):'')));
+    const content=[h('h3','',stage.title)];
+    for(const line of stage.lines||[])content.push(h('p','',line));
+    for(const eq of stage.equations||[])content.push(h('p','pk-equation',eq));
+    if(step===b.stages.length-1){
+      content.push(h('div','pk-final',final.value));
+      if(final.note)content.push(h('p','',final.note));
+    }
+    detail.replaceChildren(...content);
+    prev.disabled=step===0;next.textContent=step===b.stages.length-1?'Replay':'Next step';
+  };
+  prev.addEventListener('click',event=>{event.stopPropagation();step=Math.max(0,step-1);update();});
+  next.addEventListener('click',event=>{event.stopPropagation();step=(step+1)%b.stages.length;update();});
+  update();return root;
+}
 export function validWorked(replacement) {
   const nonBlank=value=>typeof value==='string'&&value.trim().length>0;
   const blockValid=block=>block&&(
     (['text','code'].includes(block.type)&&nonBlank(block.text))||
-    validVisual(block)||
+    validVisual(block)||validKmapStepper(block)||
     (block.type==='normalise'&&['beforeMantissa','beforeExponent','afterMantissa','afterExponent'].every(k=>nonBlank(block[k]))&&
       ['mantissaAction','exponentAction'].every(k=>nonBlank(block[k])))
   );
   const w=replacement?.worked;
+  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>b?.type==='kmap-stepper'):[];
+  if(steppers.length&&(steppers.length!==1||w.steps.length!==1||w.steps[0].blocks.length!==1||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   return Boolean(replacement&&nonBlank(replacement.question)&&w&&Array.isArray(w.steps)&&w.steps.length>=1&&w.steps.length<=5&&
     w.steps.every(step=>step&&nonBlank(step.title)&&Array.isArray(step.blocks)&&step.blocks.length>=1&&step.blocks.length<=4&&step.blocks.every(blockValid))&&
     w.final&&nonBlank(w.final.label)&&
@@ -214,6 +280,11 @@ function buildWorked(replacement) {
     return grid;
   };
   const answer=el('div','review-answer worked-pilot');
+  const firstBlock=replacement.worked.steps[0].blocks[0];
+  if(firstBlock.type==='kmap-stepper'){
+    answer.append(buildKmapStepper(firstBlock,replacement.worked.final));
+    return answer;
+  }
   for(const step of replacement.worked.steps){
     const part=el('div','pilot-step');
     part.append(el('h3','',step.title),...step.blocks.map(blockNode));

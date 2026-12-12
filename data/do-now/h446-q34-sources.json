@@ -6015,10 +6015,10 @@
           "worked": {
             "steps": [
               {
-                "title": "1. Complete the map · 2. Group the 1s",
+                "title": "Worked Karnaugh map",
                 "blocks": [
                   {
-                    "type": "matrix",
+                    "type": "kmap-stepper",
                     "rowAxis": "A",
                     "columnAxis": "B",
                     "rowLabels": [
@@ -6039,7 +6039,6 @@
                         1
                       ]
                     ],
-                    "showBefore": true,
                     "groups": [
                       {
                         "row": 0,
@@ -6047,34 +6046,34 @@
                         "rows": 2,
                         "cols": 1
                       }
-                    ]
-                  }
-                ]
-              },
-              {
-                "title": "3. Identify which inputs stay the same",
-                "blocks": [
-                  {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Input",
-                      "Values in group",
-                      "Decision"
                     ],
-                    "rows": [
-                      [
-                        "A",
-                        "0 → 1",
-                        "Remove A"
-                      ],
-                      [
-                        "B",
-                        "1 → 1",
-                        "Keep B"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      1
+                    "stages": [
+                      {
+                        "title": "1. Complete the map",
+                        "lines": [
+                          "Match each Boolean expression to its truth table output."
+                        ]
+                      },
+                      {
+                        "title": "2. Group the adjacent 1s",
+                        "equations": [
+                          "Q = (¬A ∧ B) ∨ (A ∧ B)"
+                        ]
+                      },
+                      {
+                        "title": "3. Identify what changes",
+                        "lines": [
+                          "A changes from 0 to 1 → remove A.",
+                          "B remains 1 → keep B."
+                        ]
+                      },
+                      {
+                        "title": "4. Simplify the expression",
+                        "equations": [
+                          "Q = B ∧ (¬A ∨ A)",
+                          "Q = B ∧ 1"
+                        ]
+                      }
                     ]
                   }
                 ]

@@ -453,3 +453,7 @@ Balanced v3 allocations implemented; all nine earlier teaching sources inspected
 
 ### H446 Q4 visual refinement — 12 December 2026
 Teacher identified L030 ASCII K-map as insufficient. Reviewed L001–030 visual tasks; L023 queue, L025 adjacency matrix, L026 stack and L030 K-map now use structured diagrams/tables in the same bank. L030 complete and grouped maps, explicit constant/changing inputs and final Q=B. Existing teaching SVG conventions inspected in L020/021/028; those SVGs are inline, not reusable modules, so central safe data-driven renderer uses equivalent visual conventions. Only four Q4 working records changed; prompts, final answers, source mapping, other bank records, Q1–Q3 and other phases unchanged. Shared CSS/JS scoped to structured visuals; four lesson cache-version updates. No J277 changes. Future wrapped groups need extension. Local visual QA outstanding.
+
+
+### L030 K-map progressive working — 12 December 2026
+Teacher approved a single manually stepped SVG to improve classroom fit. L030 only: map cells now show Boolean terms and outputs, four steps reveal grouping, changing/constant inputs and algebra, final Q=B appears on final step. Previous/Next/Replay controls; no auto-play. Bank-owned data; no duplicate lesson content. Existing static matrix/stack/queue renderer retained; scoped CSS and cache versions. Other questions and source mapping unchanged. Schema validated; physical screen fit not confirmed. Current stepper deliberately restricted to two variables and a single two-cell group.

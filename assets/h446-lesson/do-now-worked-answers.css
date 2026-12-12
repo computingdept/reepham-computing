@@ -105,3 +105,23 @@ body #do-now[data-worked-answer-style="v1"] .pilot-results-table tbody td {
 body #do-now[data-worked-answer-style="v1"] .pilot-comparison-table tbody td {color:var(--ink);font-weight:400}
 body #do-now[data-worked-answer-style="v1"] .pilot-comparison-table .pilot-keep td:last-child {color:var(--green-dark);font-weight:750}
 @media(max-width:600px){#do-now[data-worked-answer-style="v1"] .pilot-visual-pair {grid-template-columns:1fr} #do-now[data-worked-answer-style="v1"] .pilot-visual {max-height:none}}
+
+/* Compact teacher-controlled K-map steps; one persistent SVG, no auto-play. */
+#do-now[data-worked-answer-style="v1"] .pilot-kmap-stepper {display:grid;gap:clamp(5px,.8vh,10px);min-width:0}
+#do-now[data-worked-answer-style="v1"] .pk-top,#do-now[data-worked-answer-style="v1"] .pk-nav {display:flex;align-items:center;justify-content:space-between;gap:8px}
+#do-now[data-worked-answer-style="v1"] .pk-status {font:600 clamp(15px,1.2vw,19px)/1.2 Arial,sans-serif;color:var(--muted)}
+#do-now[data-worked-answer-style="v1"] .pilot-kmap-svg {display:block;width:100%;height:auto;max-height:clamp(150px,30vh,270px);color:var(--ink);margin:auto}
+#do-now[data-worked-answer-style="v1"] .pk-term {font:500 17px Arial,sans-serif;fill:currentColor}
+#do-now[data-worked-answer-style="v1"] .pk-value {font:750 29px Arial,sans-serif;fill:currentColor}
+#do-now[data-worked-answer-style="v1"] .pk-group-value {fill:#183d2f}
+#do-now[data-worked-answer-style="v1"] .pk-kept {fill:#177447;font-weight:750}
+#do-now[data-worked-answer-style="v1"] .pk-changes {text-decoration:line-through;opacity:.55}
+#do-now[data-worked-answer-style="v1"] .pk-muted {opacity:.6}
+#do-now[data-worked-answer-style="v1"] .pk-detail {display:grid;align-content:start;gap:4px;border-top:1px solid var(--line);padding-top:6px;min-height:clamp(104px,15vh,150px)}
+body #do-now[data-worked-answer-style="v1"] .pk-detail .pk-equation {font:600 clamp(19px,1.6vw,26px)/1.2 ui-monospace,Consolas,monospace!important}
+#do-now[data-worked-answer-style="v1"] .pk-final {font:800 clamp(25px,2.2vw,36px)/1.1 ui-monospace,Consolas,monospace;color:var(--green-dark)}
+#do-now[data-worked-answer-style="v1"] .pk-button {font:700 clamp(16px,1.25vw,20px)/1.2 Arial,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer}
+#do-now[data-worked-answer-style="v1"] .pk-button:last-child {background:var(--green-dark,#183d2f);color:#fff;border-color:var(--green-dark,#183d2f)}
+#do-now[data-worked-answer-style="v1"] .pk-button:disabled {opacity:.45;cursor:default}
+#do-now[data-worked-answer-style="v1"] .pk-button:focus-visible {outline:3px solid #bd8129;outline-offset:2px}
+@media(max-width:600px){#do-now[data-worked-answer-style="v1"] .pilot-kmap-svg {max-height:none} #do-now[data-worked-answer-style="v1"] .pk-detail {min-height:110px}}
