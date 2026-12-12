@@ -376,7 +376,7 @@ function buildAdjacencyStepper(b,final){
     content.push(h('h3','',action));
     if(initial)content.push(h('p','','Start with the original connections and their matrix entries.'));
     else{
-      content.push(h('div','pk-equation','['+state.u+','+state.v+'] = '+state.value+(b.directed?'':'   ['+state.v+','+state.u+'] = '+state.value));
+      content.push(h('div','pk-equation','['+state.u+','+state.v+'] = '+state.value+(b.directed?'':'   ['+state.v+','+state.u+'] = '+state.value)));
       content.push(h('p','',state.kind==='remove'?(b.directed?'Remove only this directed edge.':'Remove both directions of the edge.'):(b.directed?'Only the outgoing edge is recorded.':'An undirected edge is recorded in both directions.')));
     }
     if(stage===states.length-1)content.push(h('h3','','Final adjacency matrix'));
