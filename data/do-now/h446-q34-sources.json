@@ -2764,7 +2764,7 @@
           "L028"
         ],
         "replacement": {
-          "question": "The truth table below represents the output Q.\na) Complete the Karnaugh map.\nb) Simplify the Boolean expression for Q using the Karnaugh map.\nShow your working.",
+          "question": "The following Karnaugh map represents a logic circuit.\nSimplify the Boolean expression using the Karnaugh map. Show your groupings and working.",
           "worked": {
             "steps": [
               {
@@ -2802,19 +2802,13 @@
                     ],
                     "stages": [
                       {
-                        "title": "1. Complete the map",
-                        "lines": [
-                          "Transfer the truth table outputs."
-                        ]
-                      },
-                      {
-                        "title": "2. Group the adjacent 1s",
+                        "title": "1. Group the adjacent 1s",
                         "equations": [
                           "Q = (¬A ∧ ¬B) ∨ (A ∧ ¬B)"
                         ]
                       },
                       {
-                        "title": "3. Compare the expressions",
+                        "title": "2. Compare the expressions",
                         "equations": [
                           "(¬A ∧ ¬B)    |    (A ∧ ¬B)",
                           "¬A → A: changes — remove A",
@@ -2822,13 +2816,14 @@
                         ]
                       },
                       {
-                        "title": "4. Simplify",
+                        "title": "3. Simplify",
                         "equations": [
                           "Q = ¬B ∧ (¬A ∨ A)",
                           "Q = ¬B ∧ 1"
                         ]
                       }
-                    ]
+                    ],
+                    "presentation": "simplify"
                   }
                 ]
               }
@@ -2839,34 +2834,7 @@
             }
           },
           "questionResources": {
-            "type": "truth-table-kmap",
-            "columns": [
-              "A",
-              "B",
-              "Q"
-            ],
-            "rows": [
-              [
-                "0",
-                "0",
-                "1"
-              ],
-              [
-                "0",
-                "1",
-                "0"
-              ],
-              [
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "1",
-                "1",
-                "0"
-              ]
-            ],
+            "type": "completed-kmap",
             "rowAxis": "A",
             "columnAxis": "B",
             "rowLabels": [
@@ -2876,6 +2844,16 @@
             "columnLabels": [
               "0",
               "1"
+            ],
+            "values": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
             ]
           }
         }
@@ -5203,7 +5181,7 @@
           "L028"
         ],
         "replacement": {
-          "question": "The truth table below represents output Q.\na) Complete the Karnaugh map.\nb) Simplify Q using the map. Show your working.",
+          "question": "The following Karnaugh map represents a logic circuit.\nSimplify the Boolean expression using the Karnaugh map. Show your groupings and working.",
           "worked": {
             "steps": [
               {
@@ -5241,19 +5219,13 @@
                     ],
                     "stages": [
                       {
-                        "title": "1. Complete the map",
-                        "lines": [
-                          "Transfer the truth table outputs."
-                        ]
-                      },
-                      {
-                        "title": "2. Group the adjacent 1s",
+                        "title": "1. Group the adjacent 1s",
                         "equations": [
                           "Q = (¬A ∧ B) ∨ (A ∧ B)"
                         ]
                       },
                       {
-                        "title": "3. Compare the expressions",
+                        "title": "2. Compare the expressions",
                         "equations": [
                           "(¬A ∧ B)    |    (A ∧ B)",
                           "¬A → A: changes — remove A",
@@ -5261,13 +5233,14 @@
                         ]
                       },
                       {
-                        "title": "4. Simplify",
+                        "title": "3. Simplify",
                         "equations": [
                           "Q = B ∧ (¬A ∨ A)",
                           "Q = B ∧ 1"
                         ]
                       }
-                    ]
+                    ],
+                    "presentation": "simplify"
                   }
                 ]
               }
@@ -5278,34 +5251,7 @@
             }
           },
           "questionResources": {
-            "type": "truth-table-kmap",
-            "columns": [
-              "A",
-              "B",
-              "Q"
-            ],
-            "rows": [
-              [
-                "0",
-                "0",
-                "0"
-              ],
-              [
-                "0",
-                "1",
-                "1"
-              ],
-              [
-                "1",
-                "0",
-                "0"
-              ],
-              [
-                "1",
-                "1",
-                "1"
-              ]
-            ],
+            "type": "completed-kmap",
             "rowAxis": "A",
             "columnAxis": "B",
             "rowLabels": [
@@ -5315,6 +5261,16 @@
             "columnLabels": [
               "0",
               "1"
+            ],
+            "values": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ]
             ]
           }
         }
@@ -7761,7 +7717,7 @@
           "L029"
         ],
         "replacement": {
-          "question": "The truth table below represents output Q.\na) Complete the Karnaugh map.\nb) Simplify Q using the map. Show your working.",
+          "question": "The following Karnaugh map represents a logic circuit.\nSimplify the Boolean expression using the Karnaugh map. Show your groupings and working.",
           "worked": {
             "steps": [
               {
@@ -7799,19 +7755,13 @@
                     ],
                     "stages": [
                       {
-                        "title": "1. Complete the map",
-                        "lines": [
-                          "Transfer the truth table outputs."
-                        ]
-                      },
-                      {
-                        "title": "2. Group the adjacent 1s",
+                        "title": "1. Group the adjacent 1s",
                         "equations": [
                           "Q = (A ∧ ¬B) ∨ (A ∧ B)"
                         ]
                       },
                       {
-                        "title": "3. Compare the expressions",
+                        "title": "2. Compare the expressions",
                         "equations": [
                           "(A ∧ ¬B)    |    (A ∧ B)",
                           "A → A: unchanged — keep A",
@@ -7819,13 +7769,14 @@
                         ]
                       },
                       {
-                        "title": "4. Simplify",
+                        "title": "3. Simplify",
                         "equations": [
                           "Q = A ∧ (¬B ∨ B)",
                           "Q = A ∧ 1"
                         ]
                       }
-                    ]
+                    ],
+                    "presentation": "simplify"
                   }
                 ]
               }
@@ -7836,34 +7787,7 @@
             }
           },
           "questionResources": {
-            "type": "truth-table-kmap",
-            "columns": [
-              "A",
-              "B",
-              "Q"
-            ],
-            "rows": [
-              [
-                "0",
-                "0",
-                "0"
-              ],
-              [
-                "0",
-                "1",
-                "0"
-              ],
-              [
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "1",
-                "1",
-                "1"
-              ]
-            ],
+            "type": "completed-kmap",
             "rowAxis": "A",
             "columnAxis": "B",
             "rowLabels": [
@@ -7873,6 +7797,16 @@
             "columnLabels": [
               "0",
               "1"
+            ],
+            "values": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
             ]
           }
         }
@@ -9290,7 +9224,7 @@
           "L203"
         ],
         "replacement": {
-          "question": "Q = 1 for ABC = 000, 001, 100 and 101. Q = 0 otherwise.\na) Complete the Karnaugh map.\nb) Simplify Q using the map. Show your working.",
+          "question": "The following Karnaugh map represents a logic circuit.\nSimplify the Boolean expression using the Karnaugh map. Show your groupings and working.",
           "worked": {
             "steps": [
               {
@@ -9334,20 +9268,13 @@
                     ],
                     "stages": [
                       {
-                        "title": "1. Complete the map",
+                        "title": "1. Group the adjacent 1s",
                         "lines": [
-                          "Transfer the four 1s to their matching input combinations."
+                          "The four adjacent 1s form one group."
                         ]
                       },
                       {
-                        "title": "2. Group the adjacent 1s",
-                        "equations": [
-                          "Q = (¬A ∧ ¬B ∧ ¬C) ∨ (¬A ∧ ¬B ∧ C)",
-                          "    ∨ (A ∧ ¬B ∧ ¬C) ∨ (A ∧ ¬B ∧ C)"
-                        ]
-                      },
-                      {
-                        "title": "3. Compare the grouped literals",
+                        "title": "2. Compare the grouped literals",
                         "equations": [
                           "¬A → A: changes — remove A",
                           "¬B → ¬B: unchanged — keep ¬B",
@@ -9355,13 +9282,14 @@
                         ]
                       },
                       {
-                        "title": "4. Simplify",
+                        "title": "3. Simplify",
                         "equations": [
                           "Q = ¬B ∧ (¬A ∨ A) ∧ (¬C ∨ C)",
                           "Q = ¬B ∧ 1 ∧ 1"
                         ]
                       }
-                    ]
+                    ],
+                    "presentation": "simplify"
                   }
                 ]
               }
@@ -9372,7 +9300,7 @@
             }
           },
           "questionResources": {
-            "type": "blank-kmap",
+            "type": "completed-kmap",
             "rowAxis": "A",
             "columnAxis": "BC",
             "rowLabels": [
@@ -9384,6 +9312,20 @@
               "01",
               "11",
               "10"
+            ],
+            "values": [
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                0
+              ]
             ]
           }
         }
@@ -11858,14 +11800,14 @@
           "L203"
         ],
         "replacement": {
-          "question": "A three-input Boolean output Q is 1 for ABC = 010, 011, 110 and 111, and 0 for all other combinations. Draw a Karnaugh map and simplify Q. Use A for rows and BC for columns in the order 00, 01, 11, 10.",
+          "question": "The following Karnaugh map represents a logic circuit.\nSimplify the Boolean expression using the Karnaugh map. Show your groupings and working.",
           "worked": {
             "steps": [
               {
-                "title": "Complete the map and group the four 1s",
+                "title": "Worked Karnaugh map",
                 "blocks": [
                   {
-                    "type": "matrix",
+                    "type": "kmap-stepper",
                     "rowAxis": "A",
                     "columnAxis": "BC",
                     "rowLabels": [
@@ -11899,40 +11841,31 @@
                         "rows": 2,
                         "cols": 2
                       }
-                    ]
-                  }
-                ]
-              },
-              {
-                "title": "Compare the variables",
-                "blocks": [
-                  {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Input",
-                      "Within group",
-                      "Decision"
                     ],
-                    "rows": [
-                      [
-                        "A",
-                        "0 and 1",
-                        "Remove A"
-                      ],
-                      [
-                        "B",
-                        "Always 1",
-                        "Keep B"
-                      ],
-                      [
-                        "C",
-                        "0 and 1",
-                        "Remove C"
-                      ]
+                    "stages": [
+                      {
+                        "title": "1. Group the adjacent 1s",
+                        "lines": [
+                          "The four adjacent 1s form one group."
+                        ]
+                      },
+                      {
+                        "title": "2. Compare the grouped literals",
+                        "equations": [
+                          "¬A → A: changes — remove A",
+                          "B → B: unchanged — keep B",
+                          "¬C → C: changes — remove C"
+                        ]
+                      },
+                      {
+                        "title": "3. Simplify",
+                        "equations": [
+                          "Q = B ∧ (¬A ∨ A) ∧ (¬C ∨ C)",
+                          "Q = B ∧ 1 ∧ 1"
+                        ]
+                      }
                     ],
-                    "emphasizeRows": [
-                      2
-                    ]
+                    "presentation": "simplify"
                   }
                 ]
               }
@@ -11941,6 +11874,35 @@
               "label": "FINAL ANSWER",
               "value": "Q = B"
             }
+          },
+          "questionResources": {
+            "type": "completed-kmap",
+            "rowAxis": "A",
+            "columnAxis": "BC",
+            "rowLabels": [
+              "0",
+              "1"
+            ],
+            "columnLabels": [
+              "00",
+              "01",
+              "11",
+              "10"
+            ],
+            "values": [
+              [
+                0,
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                1
+              ]
+            ]
           }
         }
       }
@@ -14269,7 +14231,7 @@
           "L028"
         ],
         "replacement": {
-          "question": "The truth table below represents the output Q.\na) Complete the Karnaugh map.\nb) Simplify the Boolean expression for Q using the Karnaugh map.\nShow your working.",
+          "question": "The following Karnaugh map represents a logic circuit.\nSimplify the Boolean expression using the Karnaugh map. Show your groupings and working.",
           "worked": {
             "steps": [
               {
@@ -14307,19 +14269,13 @@
                     ],
                     "stages": [
                       {
-                        "title": "1. Complete the map",
-                        "lines": [
-                          "Match each Boolean expression to its truth table output."
-                        ]
-                      },
-                      {
-                        "title": "2. Group the adjacent 1s",
+                        "title": "1. Group the adjacent 1s",
                         "equations": [
                           "Q = (¬A ∧ B) ∨ (A ∧ B)"
                         ]
                       },
                       {
-                        "title": "3. Compare the grouped expressions",
+                        "title": "2. Compare the grouped expressions",
                         "equations": [
                           "(¬A ∧ B)    |    (A ∧ B)",
                           "¬A → A: changes — remove A",
@@ -14327,13 +14283,14 @@
                         ]
                       },
                       {
-                        "title": "4. Simplify the expression",
+                        "title": "3. Simplify the expression",
                         "equations": [
                           "Q = B ∧ (¬A ∨ A)",
                           "Q = B ∧ 1"
                         ]
                       }
-                    ]
+                    ],
+                    "presentation": "simplify"
                   }
                 ]
               }
@@ -14344,34 +14301,7 @@
             }
           },
           "questionResources": {
-            "type": "truth-table-kmap",
-            "columns": [
-              "A",
-              "B",
-              "Q"
-            ],
-            "rows": [
-              [
-                "0",
-                "0",
-                "0"
-              ],
-              [
-                "0",
-                "1",
-                "1"
-              ],
-              [
-                "1",
-                "0",
-                "0"
-              ],
-              [
-                "1",
-                "1",
-                "1"
-              ]
-            ],
+            "type": "completed-kmap",
             "rowAxis": "A",
             "columnAxis": "B",
             "rowLabels": [
@@ -14381,6 +14311,16 @@
             "columnLabels": [
               "0",
               "1"
+            ],
+            "values": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ]
             ]
           }
         }
