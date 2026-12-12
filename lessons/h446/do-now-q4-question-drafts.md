@@ -357,3 +357,83 @@ Teacher approved 50-question production batches and a later image/visual pass. N
 - L098: LMC mailbox visual if useful.
 
 Checkpoint: 100/300 Q4 records authored; 036–037 guided exceptions and listed new visuals deferred. Next: 101–150.
+
+## Batch 101–150 — authored 12 December 2026
+
+Teacher-approved content-first production approach. Prior teaching checked against existing source audit and selected New Learning sections (099, 101, 103–106, 134, 136, 143 and previously inspected sources). Replaced repeated low-demand Q4 prompts and corrected selected Q3 retrievals. Existing visual/trace formats reused where possible; new graphics deferred. No shared CSS, JS or lesson entry changes. Structural checks passed; actual C# execution, browser fit and full source-by-source review remain pending. 036–037 exceptions remain deferred.
+
+| Lesson | Source | Question | Expected result |
+|---|---|---|---|
+| 101 | L013 + L014 + L047 | An existing C# integer array grid has 3 rows and 4 columns. Write nested loops to count the values greater than 5. Test rows: [1,6,2,8], [5,9,0,4], [7,5,3,6]. | 1,6,2,8 / 5,9,0,4 / 7,5,3,6 → 5 |
+| 102 | L053 | An undirected graph has edges A–B, A–D, B–C, C–E and D–E. Trace breadth-first traversal from A, visiting neighbours alphabetically. Show the queue after processing each vertex. | A, B, D, C, E |
+| 103 | L101 | A processor must complete 18 independent jobs. Each job takes 2 seconds. Calculate the ideal completion time on one core and on three identical cores. Assume no overhead. | 36 s versus 12 s — Ideal speed-up = 36 ÷ 12 = 3. |
+| 104 | L009 + L010 + L017 | Four temperature readings are stored in the integer array readings. Write C# code to display the highest reading. Test: [24,18,29,21] and [−8,−3,−10,−6]. | 24,18,29,21 → 29; −8,−3,−10,−6 → −3 |
+| 105 | L031 | A rising-edge D-type flip-flop starts with Q = 0. D = 1 at the first rising edge, then D changes to 0. The clock falls, then rises while D = 0. Give Q after each event. | 1, 1, 1, 0 — Only rising edges sample D. |
+| 106 | L030 | Two full adders add the unsigned 2-bit values 11 and 10. The initial carry-in is 0. Give the sum bit and carry-out for each column, then the complete binary result. | 101₂ = 5 |
+| 107 | L025 | A sorted array contains 3, 8, 12, 17, 24, 30, 41, 49. Trace a binary search for 18. Give low, high, mid and the checked value at each step. Indexes start at 0. | Not found (−1). |
+| 108 | L022 | Insert 25, 10, 40, 32 and 50 into an empty binary search tree. State the parent and child position of 32 and 50. | 32: left of 40; 50: right of 40 |
+| 109 | L077 | Trace a linear search for 14 in [9, 2, 14, 7, 14]. Give the indexes checked, return value and number of comparisons. | Index 2; 3 comparisons — The first matching value ends this search. |
+| 110 | L002 | Represent −52 in 8-bit two’s complement. Then give its value after an arithmetic right shift by one position. | 11100110 = −26 — Copy the sign bit. |
+| 111 | L026 + L027 | Complete a truth table for Q = ¬(A ∨ B) ∧ C for the four cases where C = 1. Then state Q for all cases where C = 0. | C = 1: 1, 0, 0, 0; C = 0: always 0 |
+| 112 | L017 + L010 | An existing integer array values stores four readings. Write C# code to replace every negative value with 0. Test: [−2,4,0,−7] and [1,2,3,4]. | −2,4,0,−7 → 0,4,0,0; 1,2,3,4 → 1,2,3,4 |
+| 113 | L020 | An empty stack receives push(12), push(5), x = pop(), push(7), push(x + 1). Give x, final top index and stack bottom to top. | 12, 7, 6 — x = 5; top = 2. |
+| 114 | L019 | A linked list has start = 2 and next[2] = 0, next[0] = 3, next[3] = 1, next[1] = −1. Give the single assignment needed to remove the node immediately after index 0, then give the new traversal order. | next[0] = 1 — No array elements need to move. |
+| 115 | L020 | An empty linear queue has front = 0 and rear = −1. Enqueue 5, enqueue 8, dequeue, enqueue 12, dequeue. Give the remaining value and final front and rear indexes. | 12 — Front = 2; rear = 2. |
+| 116 | L003 | A register contains hexadecimal 9D. Set bits 6 and 1 without changing any other bits. Give the bitwise operator, binary mask and new hexadecimal value. | OR 01000010 → DF |
+| 117 | L079 | Trace one complete left-to-right ascending bubble sort pass on [8, 3, 5, 2, 6]. Show the array after each comparison. | 3,5,2,6,8 |
+| 118 | L022 | A BST contains root 30, left child 12 and right child 45. Node 12 has children 7 and 20. Delete leaf 7. State which child pointer changes and give the remaining tree in words. | 12's left pointer becomes −1 — 30 remains root; 12 and 45 are its children; 20 is right child of 12. |
+| 119 | L011 + L017 + L010 | Write a C# function FindFirst that accepts an integer array of four elements and a target. Return the index of the first match, or −1 if there is no match. Test array [6,2,6,9]; targets 6 and 4. | 6 → 0; 4 → −1 |
+| 120 | L006 | Add 010000 0010 and 010100 0001 using a 6-bit two’s-complement fractional mantissa and 4-bit exponent. Give the normalised result. | 011010 0010 — 2 + 1.25 = 3.25; already normalised. |
+| 121 | L027 | Simplify ¬(¬A ∧ ¬B) using Boolean algebra. Name the laws applied. | A ∨ B |
+| 122 | L013 + L014 + L047 | An existing C# integer array scores has 3 rows and 3 columns. Write a loop to add only the values on the main diagonal and display the sum. Test rows: [2,4,6], [1,5,3], [9,8,7]. | 2,4,6 / 1,5,3 / 9,8,7 → 14 — Diagonal row and column indexes are equal. |
+| 123 | L033 | An empty hash table has indexes 0–4. Insert 9, 14, 4 and 6 using h(k) = k MOD 5 and linear probing. Give final index of each. | 9→4; 14→0; 4→1; 6→2 |
+| 124 | L019 | An array-based linked list has start = 1, next[1] = 3, next[3] = 0 and next[0] = −1. Insert a new node at index 2 at the front. Give the pointer assignments in order and new list. | 2 → 1 → 3 → 0 → null |
+| 125 | L090 + L092 | A simplified CPU has PC = 120 and memory location 120 contains ADD 7. After fetching and decoding, it adds 7 to ACC = 5. State the MAR, MDR, CIR and final ACC values. | ACC = 12 — The address 120 is not the instruction contents. |
+| 126 | L011 + L009 | A delivery company charges £4 plus £2 for each parcel. Write a C# function Charge that returns the cost for an integer parcel count. Test: 0, 1 and 5 parcels. | 0 → 4; 1 → 6; 5 → 14 |
+| 127 | L104 | A wildlife camera stores many photographs outdoors and is moved frequently. Choose HDD, optical disc or flash storage for the camera. Explain the choice using two physical properties and give one reason another medium is less suitable. | Flash storage — Retains photographs without power and is robust to movement. |
+| 128 | L022 | Insert 50, 25, 75, 35 and 60 into an empty BST. State the parent and side of the last two inserted values. | 35: right of 25; 60: left of 75 |
+| 129 | L003 | Apply XOR with mask 10101010 to 11001100. Apply the same mask again to the result. Give both results and explain the effect. | First: 01100110; second: 11001100 — Each selected bit is toggled twice. |
+| 130 | L053 | An undirected graph has edges A–C, A–D, C–B and D–B. Trace BFS starting at A, visiting neighbours alphabetically. Show how duplicate visits are avoided. | A, C, D, B — B was discovered when C was processed. |
+| 131 | L001 + L003 | Convert hexadecimal 3E and 27 to unsigned binary, add them using 8 bits and give the result in hexadecimal. | 65₁₆ (101 denary) |
+| 132 | L075 | Two algorithms perform n² and 2ⁿ operations respectively. Complete the operation counts for n = 4, 5 and 8. Which has the lower count at n = 8? | n² at n = 8 — Exponential growth increases faster. |
+| 133 | L011 + L017 + L010 | Write a C# function CountMatches that takes an integer array of five elements and a target, returning how many times the target occurs. Test array [2,7,2,9,2]; targets 2 and 4. | 2 → 3; 4 → 0 |
+| 134 | L021 | An undirected graph has vertices P, Q, R and S with edges P–Q, Q–R and R–S. Add P–S and remove Q–R. Draw the updated adjacency matrix. | P–Q, P–S, R–S — Each edge has two matching matrix entries. |
+| 135 | L012 | Write a C# procedure Increase that accepts an integer by reference and increases it by 4 only if its current value is below 10. Test separate calls: 9, 10 and 15. | 9 → 13; 10 → 10; 15 → 15 — Use ref in both the method declaration and call. |
+| 136 | L025 | A sorted array contains 4, 9, 15, 19, 23, 31, 42, 50, 68. Trace a binary search for 42. Give low, high, mid and the checked value at each step. Indexes start at 0. | Found at index 6. |
+| 137 | L134 | A library flat file contains MemberID, MemberName and BookID. Rows are (7,Ada,B1), (7,Ada,B2), (9,Sam,B1). Split the data into Member and Loan tables. Identify the member primary key and loan foreign key. | Member.MemberID is PK; Loan.MemberID is FK — The member name is stored once. |
+| 138 | L105 | A computer opens a program from a network drive, executes it, and then loses power. State which of RAM, ROM/firmware and virtual storage is used for each purpose and what is retained after power loss. | RAM is volatile — Virtual storage is not virtual memory. |
+| 139 | L081 | Merge the sorted lists [1, 4, 10] and [2, 3, 7]. Show each comparison and the resulting list. | 1,2,3,4,7,10 |
+| 140 | L020 | A stack initially contains 2 and 6 from bottom to top. Execute push(9), pop(), pop(), push(4), push(7). Give the two removed values and final stack. | 2, 4, 7 — Removed 9 then 6; top = 2. |
+| 141 | L096 | Trace the LMC program below with inputs 17 and 8. Give ACC and mailbox N after each instruction, and the output. [Source code supplied.] | 25 |
+| 142 | L010 + L073 | Trace the C# fragment below. Give the value of total after each iteration and the output. [Source code supplied.] | 30 |
+| 143 | L007 | Subtract 011000 0001 from 010000 0010 using a 6-bit two’s-complement fractional mantissa and 4-bit exponent. Give the normalised result. | 010000 0000 — 2 − 1.5 = 0.5. |
+| 144 | L002 | Add 10110000 and 11011000 as 8-bit two’s-complement numbers. Give the stored binary result, denary result and whether overflow occurred. | 10001000 = −120 — No overflow; −120 is within −128 to 127. |
+| 145 | L028 | The truth table below represents the output Q. a) Complete the Karnaugh map. b) Simplify the Boolean expression for Q using the Karnaugh map. Show your working. | Q = ¬B |
+| 146 | L027 | Simplify (A ∧ B) ∨ (A ∧ C) using a named Boolean law. Then apply De Morgan's law to the negation of your simplified result. | ¬A ∨ (¬B ∧ ¬C) — The last two steps use De Morgan. |
+| 147 | L143 | A browser sends an HTTP request over TCP/IP. Identify what TCP adds, what IP adds, and what the local link adds. Explain which information changes at each link in the model taught. | The link frame changes at each hop — TCP ports identify communicating applications; IP addresses support network delivery. |
+| 148 | L136 | A table Enrolment has rows (12,M,Ada,Maths), (12,A,Ada,Art), (14,M,Ben,Maths). Its composite key is StudentID + CourseID. Identify the two partial dependencies and split it into 2NF tables. | StudentName depends on StudentID; CourseTitle depends on CourseID |
+| 149 | L083 | A directed graph has edges A→B (4), A→C (2), C→B (1), B→D (3), C→D (8). Use Dijkstra's algorithm to find the shortest route from A to D. Show the distance updates. | A → C → B → D; cost 6 — Previous nodes: C←A, B←C, D←B. |
+| 150 | L040 | A class called Device has public integer attributes ID and Power. Write a C# constructor that initialises them using two integer parameters. Test: new Device(3,50) and new Device(8,0). | new Device(3,50) → 3,50; new Device(8,0) → 8,0 |
+
+### Deferred visual pass
+
+- L102: BFS graph and queue.
+- L103: Multicore waves.
+- L105: Clock / D / Q timing diagram.
+- L106: Connected full adders.
+- L111: Logic circuit if useful.
+- L114: Linked-list removal.
+- L117: Bubble sort array states.
+- L118: BST before/after leaf removal.
+- L123: Hash probing diagram.
+- L124: Linked-list insertion.
+- L125: CPU register transfer.
+- L130: BFS graph and queue.
+- L137: Related tables/key links.
+- L139: Merge sequence.
+- L141: LMC mailbox visual if useful.
+- L147: TCP/IP encapsulation.
+- L148: 2NF table relationships.
+- L149: Weighted graph and route.
+
+Checkpoint: 150/300 Q4 records authored. Next: 151–200.
