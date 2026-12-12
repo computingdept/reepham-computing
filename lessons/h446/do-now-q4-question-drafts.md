@@ -492,3 +492,80 @@ Checkpoint: 150/300 Q4 records authored. Next: 151–200.
 - L199: Linked-list pointer changes.
 
 Checkpoint: 180/300 Q4 records authored. Next: 201–250.
+
+## Batch 201–250 — authored 12 December 2026
+
+50 Q4 records. Existing curriculum mapping and selected New Learning sources checked (L201–203,216,218,220,225,233,237,240 and previously inspected sources). Quicksort tasks explicitly follow the taught separate-list partition method. Existing shared formats reused; no CSS, JS or lesson entry changes. Q3 duplicates and incorrect source mappings selectively corrected. Source-level shape checks passed; full individual source verification, C# execution, browser rendering and classroom fit pending. New graphics and 036–037 exceptions remain deferred.
+
+| Lesson | Source | Question | Expected result |
+|---|---|---|---|
+| 201 | L033 | An empty hash table has six locations, 0–5. Insert 11, 17, 23 and 6 using h(k) = k MOD 6 and linear probing. Give the stored index of every key. | 11→5; 17→0; 23→1; 6→2 |
+| 202 | L027 | Simplify ¬(¬A ∨ (B ∧ C)) using Boolean algebra. Name the laws. | A ∧ (¬B ∨ ¬C) — De Morgan; double negation; De Morgan. |
+| 203 | L028 | The truth table below represents output Q. a) Complete the Karnaugh map. b) Simplify Q using the map. Show your working. | Q = B |
+| 204 | L030 | Two connected full adders add unsigned 11 and 11 with initial carry-in 0. Give the sum and carry-out at each bit position, and the complete binary result. | 110₂ = 6 |
+| 205 | L010 + L017 | A sensor array readings contains five integers. Write C# code to calculate and display the sum of the readings below zero. Test [−2,4,−5,0,3] and [1,2,3,4,5]. | −2,4,−5,0,3 → −7; 1,2,3,4,5 → 0 |
+| 206 | L020 | An undo stack holds action IDs 10 and 20, oldest first. The user performs action 30, undoes twice, performs action 40, then undoes once. State which actions are undone and what remains. | 10 remains — Undone in order: 30,20,40. |
+| 207 | L013 + L014 | An existing 3 by 4 C# integer array grid starts at zero. Write nested loops to store the product of the row and column indexes in each cell. | 0 → 0,0,0,0; 1 → 0,1,2,3; 2 → 0,2,4,6 |
+| 208 | L009 + L010 + L017 | Write C# code to total only the even values in an existing array a of four integers. Display the total. Test [3,4,6,1] and [1,3,5,7]. | 3,4,6,1 → 10; 1,3,5,7 → 0 |
+| 209 | L004 | Convert unsigned fixed-point binary 110.101 to denary. Then multiply the result by 2². Show the place values and calculation. | 26.5 |
+| 210 | L017 + L011 + L009 | An existing C# integer array scores has exactly four elements. Write a function ReadScore accepting the array and an integer index. Return −1 for an invalid index; otherwise return the requested value. Test [8,3,6,9] with indexes −1, 3 and 4. | −1 → −1; 3 → 9; 4 → −1 |
+| 211 | L201 | A seven-location hash table uses h(k) = k MOD 7 and linear probing. Index 5 contains 12, index 6 contains 19 and index 0 contains 26; all others are empty. Trace a lookup for 26 and then for 33. | 26 found; 33 absent — The lookup stops on a match or the first empty location. |
+| 212 | L021 | A directed graph has edges A→C, B→A, C→D and D→B. Add A→D and remove C→D. Draw the updated adjacency matrix in order A,B,C,D. | A→C, A→D, B→A, D→B |
+| 213 | L007 | Subtract 010100 0001 from 011000 0010 using 6-bit two’s-complement fractional mantissas and 4-bit exponents. Give the normalised result. | 011100 0001 — 3 − 1.25 = 1.75. |
+| 214 | L002 | Add −70 and −65 as 8-bit two’s-complement integers. The encodings are 10111010 and 10111111. Give the stored result and explain overflow. | 01111001; signed overflow — −135 is outside −128 to 127; stored result is +121. |
+| 215 | L202 | Simplify ¬(A ∨ ¬(B ∧ C)) using Boolean algebra. Name each law. | ¬A ∧ B ∧ C |
+| 216 | L009 + L011 | Write a C# function InRange that accepts integer seconds and returns true only for values 1 to 60 inclusive. Test 0, 1, 60, 61. | 0 → false; 1 → true; 60 → true; 61 → false |
+| 217 | L216 | Use the first item as pivot in the taught list-based quicksort. Partition [5,9,2,7,1,5] into smaller and greater-or-equal lists. Show the sorted sublists and combined result. | 1,2,5,5,7,9 — Values equal to the pivot go in the right list in this version. |
+| 218 | L083 | A directed graph has edges A→B (2), A→C (7), B→C (3), B→D (8), C→D (1). Use Dijkstra's algorithm to find the shortest route from A to D. | A → B → C → D; cost 6 — Previous nodes: B←A, C←B, D←C. |
+| 219 | L218 | A weighted undirected graph has edges S–A=4, S–B=7, A–B=1, A–G=8, B–G=2. Trace Dijkstra from S to G. Give the final route and cost. | S → A → B → G; cost 7 — Previous nodes: A←S, B←A, G←B. |
+| 220 | L011 + L012 | Write a C# procedure Award that accepts an integer score by reference and an integer bonus. Add the bonus only if it is positive. Test starting score 10, bonuses −2, 0 and 5 in separate calls. | −2 → 10; 0 → 10; 5 → 15 — Use ref in the call for score. |
+| 221 | L220 | A* candidates have the following g and h values: P (5,4), Q (3,2), R (6,1). Compute f for each and select the next candidate. Then Q finds a route to R with g=4. Recalculate R's f. | Select Q first; R's revised f = 5 |
+| 222 | L216 | Trace the first two partition levels of list-based quicksort for [8,3,10,1,5]. Use the first item of each non-trivial list as pivot, placing smaller items left. | 1,3,5,8,10 — Lists of length 0 or 1 are already sorted. |
+| 223 | L198 | A linked list has head=1, next[1]=4, next[4]=2 and next[2]=−1. Insert new node index 3 after node 1. Give the two pointer assignments, then the new traversal order. | 1 → 3 → 4 → 2 → null |
+| 224 | L052 | Insert 10, 20, 30 into an empty binary search tree in the order shown. State the parent and side of 30. | 30 is the right child of 20; the tree is unbalanced. |
+| 225 | L041 | A class Wallet has a private integer balance. Write a public C# method Spend that accepts an integer amount and subtracts it only if amount is positive and no greater than balance. Test starting balance 20; amounts 0, 20 and 21 separately. | 0 → 20; 20 → 0; 21 → 20 |
+| 226 | L056 | A binary tree has root A, children B and C. B has children D and E; C has right child F. Give the post-order and breadth-first traversals. | Post-order: D,E,B,F,C,A; breadth-first: A,B,C,D,E,F |
+| 227 | L011 + L073 | Trace the function below for Check(3) and Check(6). It is intended to return twice the input. Identify the incorrect line and give the corrected line. [Source code supplied.] | Replace return n + 2; with return n * 2; |
+| 228 | L041 | A class Book has a private Boolean field onLoan. Write a C# method Borrow that returns false if the book is already on loan. Otherwise set onLoan to true and return true. Test separately with onLoan false and true. | false → true; true; true → false; true |
+| 229 | L011 + L009 | Write a C# function Delivery that accepts an integer order total. Return 0 for totals of £50 or more and 4 otherwise. Test 49,50,51. | 49 → 4; 50 → 0; 51 → 0 |
+| 230 | L012 | Trace the C# code below. State the two printed values and give the one-line change needed to make the first printed value 15. [Source code supplied.] | Output: 10 then 15 — Change the first call to balance = Add(balance, 5); |
+| 231 | L012 | Write a C# procedure ClampMinimum that accepts an integer by reference. If it is negative, change the original value to zero. Test −1, 0 and 6. | −1 → 0; 0 → 0; 6 → 6 |
+| 232 | L010 | Trace the following C# loop. Show n and total after each iteration and state the output. [Source code supplied.] | 30 — The loop stops when n is no longer greater than 1. |
+| 233 | L117 | A school wants a new booking system. Staff can review a working version every fortnight, but requirements are likely to change. Compare a sequential development approach with iterative development and recommend one for this project. | Iterative development — The school can review working increments and refine requirements. |
+| 234 | L011 + L009 | A club accepts membership applications from ages 12 to 17 inclusive. Write a C# function IsEligible returning a Boolean. Test ages 11,12,17,18. | 11 → false; 12 → true; 17 → true; 18 → false |
+| 235 | L009 + L011 | A validation function accepts integer marks from 0 to 80 inclusive. Give four tests at or immediately outside the two boundaries and one ordinary valid test. State the expected Boolean result for each. | −1 and 81 rejected; 0,40,80 accepted |
+| 236 | L017 + L010 | An existing C# integer array stock contains four values. Write code to subtract 1 from every positive value, leaving zero unchanged. Test [0,3,1,5] and [0,0,0,0]. | 0,3,1,5 → 0,2,0,4; 0,0,0,0 → 0,0,0,0 |
+| 237 | L009 + L011 | A function should return true for scores from 0 to 100 inclusive. It currently returns score > 0 && score < 100. Choose tests that reveal both faults and write the corrected Boolean expression. | score >= 0 && score <= 100 |
+| 238 | L083 | A directed graph has edges A→B (5), A→C (2), C→B (2), C→D (9), B→D (3). Use Dijkstra's algorithm to find the shortest path to D from A. | A → C → B → D; cost 7 |
+| 239 | L013 + L014 | An existing 3 by 3 C# integer array board holds game scores. Write nested loops to count cells that contain 0 and cells that contain 1 separately. Test rows [0,1,2], [1,0,1], [2,2,0]. | 0 → 3; 1 → 3 |
+| 240 | L009 + L026 | A validator incorrectly accepts seconds when seconds >= 1 \|\| seconds <= 60. Trace the expression for 0, 30 and 61, then correct it. | seconds >= 1 && seconds <= 60 — Both bounds must be satisfied. |
+| 241 | L240 | A booking service uses ValidateRequest, CheckCapacity, SaveBooking and SendConfirmation. Give the execution order and state what should happen when capacity is unavailable or saving fails. | Validate → Check → Save → Confirm — Only confirm after a successful save. |
+| 242 | L027 | Simplify (X ∨ Y) ∧ (X ∨ Z) using a named Boolean law. Then negate the simplified expression and apply De Morgan's law. | ¬X ∧ (¬Y ∨ ¬Z) |
+| 243 | L030 | Two full adders add unsigned 10 and 11, with an initial carry-in of 1. Give the sum and carry-out in both columns and the complete result. | 110₂ = 6 |
+| 244 | L025 | A sorted array contains 1, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40. Trace a binary search for 28. Give low, high, mid and the checked value at each step. Indexes start at 0. | Found at index 7. |
+| 245 | L029 | The truth table below represents output Q. a) Complete the Karnaugh map. b) Simplify Q using the map. Show your working. | Q = A |
+| 246 | L017 + L010 | An existing C# integer array x contains four values. Write a loop to double values at even indexes only. Display the total of the modified array. Test [2,4,6,8]. | 2,4,6,8 → 4,4,12,8; 28 |
+| 247 | L020 | A stack contains 4,9,2 from bottom to top and a queue contains 7,8 from front to rear. Pop from the stack, enqueue the returned value, then dequeue once. Give both final structures and the removed queue value. | Stack: 4,9; queue: 8,2 — Queue removed 7. |
+| 248 | L031 | A rising-edge D-type flip-flop starts at Q=1. At successive rising edges D=0,1,1. Between the second and third edges D briefly changes to 0 and returns to 1. Give Q at the three edges and during the brief change. | 0,1,1,1 — No rising edge occurs during the brief change. |
+| 249 | L003 | An 8-bit register contains 00010110. Logically shift left twice, then use AND to keep only the four least significant bits. Give the final binary and denary value. | 00001000 = 8 |
+| 250 | L025 | A sorted array contains 2, 6, 10, 14, 18, 22, 26, 30, 34, 38, 42. Trace a binary search for 25. Give low, high, mid and the checked value at each step. Indexes start at 0. | Not found (−1). |
+
+### Deferred visual pass
+
+- L201: Hash table insertion and probing.
+- L204: Connected full adders.
+- L211: Hash lookup probing.
+- L217: List-based quicksort partition.
+- L218: Weighted graph and path.
+- L219: Weighted graph and previous nodes.
+- L221: A* candidate updates.
+- L222: Quicksort sublists.
+- L223: Linked-list pointers.
+- L226: Tree traversal diagram.
+- L233: Development cycles.
+- L238: Weighted graph and shortest path.
+- L241: Booking dependency flow.
+- L243: Connected full adders.
+- L248: Clock / D / Q timing diagram.
+
+Checkpoint: 230/300 Q4 records authored. Next: 251–300.
