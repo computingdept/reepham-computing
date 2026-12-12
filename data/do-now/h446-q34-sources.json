@@ -3158,42 +3158,43 @@
                 "title": "Update recorded distances",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Visited",
+                    "type": "dijkstra-stepper",
+                    "vertices": [
+                      "A",
                       "B",
                       "C",
                       "D"
                     ],
-                    "rows": [
+                    "edges": [
                       [
                         "A",
-                        "4",
-                        "2",
-                        "∞"
+                        "B",
+                        4
+                      ],
+                      [
+                        "A",
+                        "C",
+                        2
                       ],
                       [
                         "C",
-                        "3",
-                        "2",
-                        "10"
+                        "B",
+                        1
                       ],
                       [
                         "B",
-                        "3",
-                        "2",
-                        "6"
+                        "D",
+                        3
                       ],
                       [
+                        "C",
                         "D",
-                        "3",
-                        "2",
-                        "6"
+                        8
                       ]
                     ],
-                    "emphasizeRows": [
-                      3
-                    ]
+                    "directed": true,
+                    "start": "A",
+                    "goal": "D"
                   }
                 ]
               }
@@ -4557,42 +4558,43 @@
                 "title": "Update shortest known distances",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Visited",
+                    "type": "dijkstra-stepper",
+                    "vertices": [
+                      "A",
                       "B",
                       "C",
                       "D"
                     ],
-                    "rows": [
+                    "edges": [
                       [
                         "A",
-                        "6",
-                        "3",
-                        "∞"
+                        "B",
+                        6
+                      ],
+                      [
+                        "A",
+                        "C",
+                        3
                       ],
                       [
                         "C",
-                        "4",
-                        "3",
-                        "10"
+                        "B",
+                        1
                       ],
                       [
                         "B",
-                        "4",
-                        "3",
-                        "6"
+                        "D",
+                        2
                       ],
                       [
+                        "C",
                         "D",
-                        "4",
-                        "3",
-                        "6"
+                        7
                       ]
                     ],
-                    "emphasizeRows": [
-                      3
-                    ]
+                    "directed": true,
+                    "start": "A",
+                    "goal": "D"
                   }
                 ]
               }
@@ -6336,42 +6338,43 @@
                 "title": "Trace distances",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Visited",
+                    "type": "dijkstra-stepper",
+                    "vertices": [
+                      "A",
                       "B",
                       "C",
                       "D"
                     ],
-                    "rows": [
+                    "edges": [
                       [
                         "A",
-                        "2",
-                        "7",
-                        "∞"
+                        "B",
+                        2
+                      ],
+                      [
+                        "A",
+                        "C",
+                        7
                       ],
                       [
                         "B",
-                        "2",
-                        "5",
-                        "10"
+                        "C",
+                        3
+                      ],
+                      [
+                        "B",
+                        "D",
+                        8
                       ],
                       [
                         "C",
-                        "2",
-                        "5",
-                        "6"
-                      ],
-                      [
                         "D",
-                        "2",
-                        "5",
-                        "6"
+                        1
                       ]
                     ],
-                    "emphasizeRows": [
-                      3
-                    ]
+                    "directed": true,
+                    "start": "A",
+                    "goal": "D"
                   }
                 ]
               }
@@ -6407,42 +6410,43 @@
                 "title": "Update shortest distances",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Visited",
+                    "type": "dijkstra-stepper",
+                    "vertices": [
+                      "S",
                       "A",
                       "B",
                       "G"
                     ],
-                    "rows": [
+                    "edges": [
                       [
                         "S",
-                        "4",
-                        "7",
-                        "∞"
+                        "A",
+                        4
+                      ],
+                      [
+                        "S",
+                        "B",
+                        7
                       ],
                       [
                         "A",
-                        "4",
-                        "5",
-                        "12"
+                        "B",
+                        1
+                      ],
+                      [
+                        "A",
+                        "G",
+                        8
                       ],
                       [
                         "B",
-                        "4",
-                        "5",
-                        "7"
-                      ],
-                      [
                         "G",
-                        "4",
-                        "5",
-                        "7"
+                        2
                       ]
                     ],
-                    "emphasizeRows": [
-                      3
-                    ]
+                    "directed": false,
+                    "start": "S",
+                    "goal": "G"
                   }
                 ]
               }
@@ -6529,8 +6533,158 @@
           "worked": {
             "steps": [
               {
-                "title": "Calculate and update scores",
+                "title": "Calculate f for P",
                 "blocks": [
+                  {
+                    "type": "text",
+                    "text": "f = g + h = 5 + 4 = 9."
+                  },
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Node",
+                      "g",
+                      "h",
+                      "f"
+                    ],
+                    "rows": [
+                      [
+                        "P",
+                        "5",
+                        "4",
+                        "9"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Calculate f for Q",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "f = g + h = 3 + 2 = 5."
+                  },
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Node",
+                      "g",
+                      "h",
+                      "f"
+                    ],
+                    "rows": [
+                      [
+                        "P",
+                        "5",
+                        "4",
+                        "9"
+                      ],
+                      [
+                        "Q",
+                        "3",
+                        "2",
+                        "5"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Calculate f for R",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "f = g + h = 6 + 1 = 7."
+                  },
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Node",
+                      "g",
+                      "h",
+                      "f"
+                    ],
+                    "rows": [
+                      [
+                        "P",
+                        "5",
+                        "4",
+                        "9"
+                      ],
+                      [
+                        "Q",
+                        "3",
+                        "2",
+                        "5"
+                      ],
+                      [
+                        "R",
+                        "6",
+                        "1",
+                        "7"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Select the lowest f score",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "Q has the lowest f score (5), so select Q next."
+                  },
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Node",
+                      "g",
+                      "h",
+                      "f"
+                    ],
+                    "rows": [
+                      [
+                        "P",
+                        "5",
+                        "4",
+                        "9"
+                      ],
+                      [
+                        "Q",
+                        "3",
+                        "2",
+                        "5"
+                      ],
+                      [
+                        "R",
+                        "6",
+                        "1",
+                        "7"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Recalculate f for R",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "g falls from 6 to 4; h stays 1. New f = 4 + 1 = 5."
+                  },
                   {
                     "type": "comparison-table",
                     "columns": [
@@ -6575,7 +6729,8 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "Select Q first; R's revised f = 5"
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -7512,42 +7667,43 @@
                 "title": "Trace the distances",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Visited",
+                    "type": "dijkstra-stepper",
+                    "vertices": [
+                      "A",
                       "B",
                       "C",
                       "D"
                     ],
-                    "rows": [
+                    "edges": [
                       [
                         "A",
-                        "5",
-                        "2",
-                        "∞"
+                        "B",
+                        5
+                      ],
+                      [
+                        "A",
+                        "C",
+                        2
                       ],
                       [
                         "C",
-                        "4",
-                        "2",
-                        "11"
+                        "B",
+                        2
                       ],
                       [
                         "B",
-                        "4",
-                        "2",
-                        "7"
+                        "D",
+                        3
                       ],
                       [
+                        "C",
                         "D",
-                        "4",
-                        "2",
-                        "7"
+                        9
                       ]
                     ],
-                    "emphasizeRows": [
-                      3
-                    ]
+                    "directed": true,
+                    "start": "A",
+                    "goal": "D"
                   }
                 ]
               }
@@ -10733,42 +10889,43 @@
                 "title": "Update distances",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Visited",
+                    "type": "dijkstra-stepper",
+                    "vertices": [
+                      "A",
                       "B",
                       "C",
                       "D"
                     ],
-                    "rows": [
+                    "edges": [
                       [
                         "A",
-                        "5",
-                        "3",
-                        "∞"
+                        "B",
+                        5
+                      ],
+                      [
+                        "A",
+                        "C",
+                        3
                       ],
                       [
                         "C",
-                        "4",
-                        "3",
-                        "10"
+                        "B",
+                        1
                       ],
                       [
                         "B",
-                        "4",
-                        "3",
-                        "6"
+                        "D",
+                        2
                       ],
                       [
+                        "C",
                         "D",
-                        "4",
-                        "3",
-                        "6"
+                        7
                       ]
                     ],
-                    "emphasizeRows": [
-                      3
-                    ]
+                    "directed": true,
+                    "start": "A",
+                    "goal": "D"
                   }
                 ]
               }
@@ -11108,8 +11265,158 @@
           "worked": {
             "steps": [
               {
-                "title": "Calculate and revise f",
+                "title": "Calculate f for B",
                 "blocks": [
+                  {
+                    "type": "text",
+                    "text": "f = g + h = 3 + 5 = 8."
+                  },
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Node",
+                      "g",
+                      "h",
+                      "f"
+                    ],
+                    "rows": [
+                      [
+                        "B",
+                        "3",
+                        "5",
+                        "8"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Calculate f for C",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "f = g + h = 6 + 1 = 7."
+                  },
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Node",
+                      "g",
+                      "h",
+                      "f"
+                    ],
+                    "rows": [
+                      [
+                        "B",
+                        "3",
+                        "5",
+                        "8"
+                      ],
+                      [
+                        "C",
+                        "6",
+                        "1",
+                        "7"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Calculate f for D",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "f = g + h = 4 + 4 = 8."
+                  },
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Node",
+                      "g",
+                      "h",
+                      "f"
+                    ],
+                    "rows": [
+                      [
+                        "B",
+                        "3",
+                        "5",
+                        "8"
+                      ],
+                      [
+                        "C",
+                        "6",
+                        "1",
+                        "7"
+                      ],
+                      [
+                        "D",
+                        "4",
+                        "4",
+                        "8"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Select the lowest f score",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "C has the lowest f score (7), so select C next."
+                  },
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Node",
+                      "g",
+                      "h",
+                      "f"
+                    ],
+                    "rows": [
+                      [
+                        "B",
+                        "3",
+                        "5",
+                        "8"
+                      ],
+                      [
+                        "C",
+                        "6",
+                        "1",
+                        "7"
+                      ],
+                      [
+                        "D",
+                        "4",
+                        "4",
+                        "8"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Recalculate f for B",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "g falls from 3 to 1; h stays 5. New f = 1 + 5 = 6."
+                  },
                   {
                     "type": "comparison-table",
                     "columns": [
@@ -11154,7 +11461,8 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "Select C initially; B's revised f = 6"
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -12573,42 +12881,43 @@
                 "title": "Update recorded distances",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Visited",
+                    "type": "dijkstra-stepper",
+                    "vertices": [
+                      "S",
                       "A",
                       "B",
                       "G"
                     ],
-                    "rows": [
+                    "edges": [
                       [
                         "S",
-                        "3",
-                        "8",
-                        "∞"
+                        "A",
+                        3
+                      ],
+                      [
+                        "S",
+                        "B",
+                        8
                       ],
                       [
                         "A",
-                        "3",
-                        "5",
-                        "12"
+                        "B",
+                        2
+                      ],
+                      [
+                        "A",
+                        "G",
+                        9
                       ],
                       [
                         "B",
-                        "3",
-                        "5",
-                        "9"
-                      ],
-                      [
                         "G",
-                        "3",
-                        "5",
-                        "9"
+                        4
                       ]
                     ],
-                    "emphasizeRows": [
-                      3
-                    ]
+                    "directed": false,
+                    "start": "S",
+                    "goal": "G"
                   }
                 ]
               }
@@ -18891,8 +19200,117 @@
           "worked": {
             "steps": [
               {
-                "title": "Calculate f = g + h",
+                "title": "Calculate f for B",
                 "blocks": [
+                  {
+                    "type": "text",
+                    "text": "f = g + h = 4 + 3 = 7."
+                  },
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Node",
+                      "g",
+                      "h",
+                      "f"
+                    ],
+                    "rows": [
+                      [
+                        "B",
+                        "4",
+                        "3",
+                        "7"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Calculate f for C",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "f = g + h = 2 + 7 = 9."
+                  },
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Node",
+                      "g",
+                      "h",
+                      "f"
+                    ],
+                    "rows": [
+                      [
+                        "B",
+                        "4",
+                        "3",
+                        "7"
+                      ],
+                      [
+                        "C",
+                        "2",
+                        "7",
+                        "9"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Calculate f for D",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "f = g + h = 5 + 1 = 6."
+                  },
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Node",
+                      "g",
+                      "h",
+                      "f"
+                    ],
+                    "rows": [
+                      [
+                        "B",
+                        "4",
+                        "3",
+                        "7"
+                      ],
+                      [
+                        "C",
+                        "2",
+                        "7",
+                        "9"
+                      ],
+                      [
+                        "D",
+                        "5",
+                        "1",
+                        "6"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Select the lowest f score",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "D has the lowest f score (6), so select D next."
+                  },
                   {
                     "type": "comparison-table",
                     "columns": [
@@ -18932,7 +19350,8 @@
               "label": "FINAL ANSWER",
               "value": "D (f = 6)",
               "note": "Select the lowest f score."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
