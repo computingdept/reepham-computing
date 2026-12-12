@@ -4922,8 +4922,62 @@
       },
       "q4": {
         "sourceRefs": [
-          "L023"
-        ]
+          "L033"
+        ],
+        "replacement": {
+          "question": "An empty hash table has six locations, 0–5. Insert 11, 17, 23 and 6 using h(k) = k MOD 6 and linear probing. Give the stored index of every key.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace the collisions",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Key",
+                      "Hash",
+                      "Indexes checked",
+                      "Stored at"
+                    ],
+                    "rows": [
+                      [
+                        "11",
+                        "5",
+                        "5",
+                        "5"
+                      ],
+                      [
+                        "17",
+                        "5",
+                        "5,0",
+                        "0"
+                      ],
+                      [
+                        "23",
+                        "5",
+                        "5,0,1",
+                        "1"
+                      ],
+                      [
+                        "6",
+                        "0",
+                        "0,1,2",
+                        "2"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "11→5; 17→0; 23→1; 6→2"
+            }
+          }
+        }
       }
     },
     "202": {
@@ -4935,22 +4989,160 @@
       "q4": {
         "sourceRefs": [
           "L027"
-        ]
+        ],
+        "replacement": {
+          "question": "Simplify ¬(¬A ∨ (B ∧ C)) using Boolean algebra. Name the laws.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Apply De Morgan and double negation",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "¬(¬A ∨ (B ∧ C))\n= ¬¬A ∧ ¬(B ∧ C)\n= A ∧ ¬(B ∧ C)\n= A ∧ (¬B ∨ ¬C)",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "A ∧ (¬B ∨ ¬C)",
+              "note": "De Morgan; double negation; De Morgan."
+            }
+          }
+        }
       }
     },
     "203": {
       "q3": {
         "sourceRefs": [
           "L026"
-        ]
+        ],
+        "replacement": {
+          "question": "When does XOR produce a 1 for two inputs?",
+          "answer": "When the two inputs differ."
+        }
       },
       "q4": {
         "sourceRefs": [
           "L028"
         ],
         "replacement": {
-          "question": "A changes from 0 to 1 while B remains 1. Which variable stays constant?",
-          "answer": "B stays constant at 1."
+          "question": "The truth table below represents output Q.\na) Complete the Karnaugh map.\nb) Simplify Q using the map. Show your working.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Worked Karnaugh map",
+                "blocks": [
+                  {
+                    "type": "kmap-stepper",
+                    "rowAxis": "A",
+                    "columnAxis": "B",
+                    "rowLabels": [
+                      "0",
+                      "1"
+                    ],
+                    "columnLabels": [
+                      "0",
+                      "1"
+                    ],
+                    "values": [
+                      [
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1
+                      ]
+                    ],
+                    "groups": [
+                      {
+                        "row": 0,
+                        "col": 1,
+                        "rows": 2,
+                        "cols": 1
+                      }
+                    ],
+                    "stages": [
+                      {
+                        "title": "1. Complete the map",
+                        "lines": [
+                          "Transfer the truth table outputs."
+                        ]
+                      },
+                      {
+                        "title": "2. Group the adjacent 1s",
+                        "equations": [
+                          "Q = (¬A ∧ B) ∨ (A ∧ B)"
+                        ]
+                      },
+                      {
+                        "title": "3. Compare the expressions",
+                        "equations": [
+                          "(¬A ∧ B)    |    (A ∧ B)",
+                          "¬A → A: changes — remove A",
+                          "B → B: unchanged — keep B"
+                        ]
+                      },
+                      {
+                        "title": "4. Simplify",
+                        "equations": [
+                          "Q = B ∧ (¬A ∨ A)",
+                          "Q = B ∧ 1"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Q = B"
+            }
+          },
+          "questionResources": {
+            "type": "truth-table-kmap",
+            "columns": [
+              "A",
+              "B",
+              "Q"
+            ],
+            "rows": [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rowAxis": "A",
+            "columnAxis": "B",
+            "rowLabels": [
+              "0",
+              "1"
+            ],
+            "columnLabels": [
+              "0",
+              "1"
+            ]
+          }
         }
       }
     },
@@ -4963,7 +5155,58 @@
       "q4": {
         "sourceRefs": [
           "L030"
-        ]
+        ],
+        "replacement": {
+          "question": "Two connected full adders add unsigned 11 and 11 with initial carry-in 0. Give the sum and carry-out at each bit position, and the complete binary result.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace the adders",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Column",
+                      "A,B,Cin",
+                      "Sum",
+                      "Carry-out"
+                    ],
+                    "rows": [
+                      [
+                        "Right",
+                        "1,1,0",
+                        "0",
+                        "1"
+                      ],
+                      [
+                        "Left",
+                        "1,1,1",
+                        "1",
+                        "1"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Combine the bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  11\n+ 11\n ───\n 110"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "110₂ = 6"
+            }
+          }
+        }
       }
     },
     "205": {
@@ -4974,8 +5217,45 @@
       },
       "q4": {
         "sourceRefs": [
-          "L010"
-        ]
+          "L010",
+          "L017"
+        ],
+        "replacement": {
+          "question": "A sensor array readings contains five integers. Write C# code to count the readings below zero and display their total (sum).\nTest [−2,4,−5,0,3] and [1,2,3,4,5].",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "int total = 0;\nfor (int i = 0; i < 5; i++)\n    if (readings[i] < 0) total += readings[i];\nConsole.WriteLine(total);",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Readings",
+                  "Output"
+                ],
+                "rows": [
+                  [
+                    "−2,4,−5,0,3",
+                    "−7"
+                  ],
+                  [
+                    "1,2,3,4,5",
+                    "0"
+                  ]
+                ]
+              }
+            }
+          }
+        }
       }
     },
     "206": {
@@ -4993,8 +5273,85 @@
           "L020"
         ],
         "replacement": {
-          "question": "Which data structure supports Undo, and why?",
-          "answer": "A stack, because the most recent operation is undone first (LIFO)."
+          "question": "An undo stack holds action IDs 10 and 20, oldest first. The user performs action 30, undoes twice, performs action 40, then undoes once. State which actions are undone and what remains.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Follow the stack",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
+                      {
+                        "operation": "Start",
+                        "cells": [
+                          10,
+                          20,
+                          null
+                        ],
+                        "top": 1
+                      },
+                      {
+                        "operation": "Push 30",
+                        "cells": [
+                          10,
+                          20,
+                          30
+                        ],
+                        "top": 2
+                      },
+                      {
+                        "operation": "Undo",
+                        "cells": [
+                          10,
+                          20,
+                          null
+                        ],
+                        "top": 1,
+                        "removed": 30
+                      },
+                      {
+                        "operation": "Undo",
+                        "cells": [
+                          10,
+                          null,
+                          null
+                        ],
+                        "top": 0,
+                        "removed": 20
+                      },
+                      {
+                        "operation": "Push 40",
+                        "cells": [
+                          10,
+                          40,
+                          null
+                        ],
+                        "top": 1
+                      },
+                      {
+                        "operation": "Undo",
+                        "cells": [
+                          10,
+                          null,
+                          null
+                        ],
+                        "top": 0,
+                        "removed": 40
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "10 remains",
+              "note": "Undone in order: 30,20,40."
+            }
+          }
         }
       }
     },
@@ -5004,17 +5361,54 @@
           "L010"
         ],
         "replacement": {
-          "question": "How many iterations does for (int i = 0; i < 6; i++) execute?",
-          "answer": "Six iterations, with i taking values 0 to 5."
+          "question": "When is the condition of a while loop evaluated?",
+          "answer": "Before each iteration."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L010"
+          "L013",
+          "L014"
         ],
         "replacement": {
-          "question": "An outer loop runs four times. An inner loop runs four times per outer iteration. How many inner iterations occur?",
-          "answer": "4 × 4 = 16."
+          "question": "An existing 3 by 4 C# integer array grid starts at zero. Write nested loops to store the product of the row and column indexes in each cell.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "for (int r = 0; r < 3; r++)\n    for (int c = 0; c < 4; c++)\n        grid[r,c] = r * c;",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Row",
+                  "Values"
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "0,0,0,0"
+                  ],
+                  [
+                    "1",
+                    "0,1,2,3"
+                  ],
+                  [
+                    "2",
+                    "0,2,4,6"
+                  ]
+                ]
+              }
+            }
+          }
         }
       }
     },
@@ -5030,11 +5424,45 @@
       },
       "q4": {
         "sourceRefs": [
-          "L009"
+          "L009",
+          "L010",
+          "L017"
         ],
         "replacement": {
-          "question": "Starting with total = 0, add only the even values in [3,4,6]. Give the final total.",
-          "answer": "4 + 6 = 10."
+          "question": "Write C# code to total only the even values in an existing array a of four integers. Display the total.\nTest [3,4,6,1] and [1,3,5,7].",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "int total = 0;\nfor (int i = 0; i < 4; i++)\n    if (a[i] % 2 == 0) total += a[i];\nConsole.WriteLine(total);",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Input",
+                  "Output"
+                ],
+                "rows": [
+                  [
+                    "3,4,6,1",
+                    "10"
+                  ],
+                  [
+                    "1,3,5,7",
+                    "0"
+                  ]
+                ]
+              }
+            }
+          }
         }
       }
     },
@@ -5051,7 +5479,28 @@
       "q4": {
         "sourceRefs": [
           "L004"
-        ]
+        ],
+        "replacement": {
+          "question": "Convert unsigned fixed-point binary 110.101 to denary. Then multiply the result by 2². Show the place values and calculation.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Convert and scale",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "110.101₂ = 4 + 2 + 0.5 + 0.125\n= 6.625\n6.625 × 4 = 26.5",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "26.5"
+            }
+          }
+        }
       }
     },
     "210": {
@@ -5066,11 +5515,49 @@
       },
       "q4": {
         "sourceRefs": [
-          "L017"
+          "L017",
+          "L011",
+          "L009"
         ],
         "replacement": {
-          "question": "What happens when C# code accesses a[3] in a three-element array?",
-          "answer": "An IndexOutOfRangeException: the valid indices are 0, 1 and 2."
+          "question": "An existing C# integer array scores has exactly four elements. Write a function ReadScore accepting the array and an integer index. Return −1 for an invalid index; otherwise return the requested value.\nTest [8,3,6,9] with indexes −1, 3 and 4.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public static int ReadScore(int[] scores, int index)\n{\n    if (index < 0 || index >= 4) return -1;\n    return scores[index];\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Index",
+                  "Return"
+                ],
+                "rows": [
+                  [
+                    "−1",
+                    "−1"
+                  ],
+                  [
+                    "3",
+                    "9"
+                  ],
+                  [
+                    "4",
+                    "−1"
+                  ]
+                ]
+              }
+            }
+          }
         }
       }
     },
@@ -5080,17 +5567,56 @@
           "L020"
         ],
         "replacement": {
-          "question": "Push A, B, C onto a stack in that order. Which item is popped first?",
-          "answer": "C. A stack uses last in, first out (LIFO)."
+          "question": "What happens to the top index after a successful pop?",
+          "answer": "It decreases by one."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L023"
+          "L201"
         ],
         "replacement": {
-          "question": "A five-bucket hash table uses h(k) = k MOD 5. What is the initial bucket index for key 12?",
-          "answer": "2, because 12 MOD 5 = 2."
+          "question": "A seven-location hash table uses h(k) = k MOD 7 and linear probing. Index 5 contains 12, index 6 contains 19 and index 0 contains 26; all others are empty. Trace a lookup for 26 and then for 33.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace the lookups",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Key",
+                      "Starting index",
+                      "Indexes checked",
+                      "Result"
+                    ],
+                    "rows": [
+                      [
+                        "26",
+                        "5",
+                        "5,6,0",
+                        "Found at 0"
+                      ],
+                      [
+                        "33",
+                        "5",
+                        "5,6,0,1",
+                        "Not found"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "26 found; 33 absent",
+              "note": "The lookup stops on a match or the first empty location."
+            }
+          }
         }
       }
     },
@@ -5106,8 +5632,67 @@
       },
       "q4": {
         "sourceRefs": [
-          "L189"
-        ]
+          "L021"
+        ],
+        "replacement": {
+          "question": "A directed graph has edges A→C, B→A, C→D and D→B. Add A→D and remove C→D. Draw the updated adjacency matrix in order A,B,C,D.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Complete the matrix",
+                "blocks": [
+                  {
+                    "type": "matrix",
+                    "rowAxis": "From",
+                    "columnAxis": "To",
+                    "rowLabels": [
+                      "A",
+                      "B",
+                      "C",
+                      "D"
+                    ],
+                    "columnLabels": [
+                      "A",
+                      "B",
+                      "C",
+                      "D"
+                    ],
+                    "values": [
+                      [
+                        0,
+                        0,
+                        1,
+                        1
+                      ],
+                      [
+                        1,
+                        0,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0,
+                        0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "A→C, A→D, B→A, D→B"
+            }
+          }
+        }
       }
     },
     "213": {
@@ -5118,15 +5703,29 @@
       },
       "q4": {
         "sourceRefs": [
-          "L004"
+          "L007"
         ],
         "replacement": {
-          "question": "Convert 0.1100₂ × 2³ to denary.",
-          "answer": "0.75 × 8 = 6.",
-          "steps": [
-            "0.1100₂ = 1/2 + 1/4 = 0.75.",
-            "2³ = 8; multiply 0.75 × 8 = 6."
-          ]
+          "question": "Subtract 010100 0001 from 011000 0010 using 6-bit two’s-complement fractional mantissas and 4-bit exponents. Give the normalised result.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Align and subtract",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "B: 010100 0001 → 001010 0010\nNegate B: 110110\n  011000\n+ 110110\n  ──────\n  001110\n001110 0010 → 011100 0001",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "011100 0001",
+              "note": "3 − 1.25 = 1.75."
+            }
+          }
         }
       }
     },
@@ -5138,15 +5737,29 @@
       },
       "q4": {
         "sourceRefs": [
-          "L004"
+          "L002"
         ],
         "replacement": {
-          "question": "Convert 0.1000₂ × 2³ to denary.",
-          "answer": "0.5 × 8 = 4.",
-          "steps": [
-            "0.1000₂ = 1/2 = 0.5.",
-            "2³ = 8; multiply 0.5 × 8 = 4."
-          ]
+          "question": "Add −70 and −65 as 8-bit two’s-complement integers. The encodings are 10111010 and 10111111. Give the stored result and explain overflow.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Add and check range",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  10111010\n+ 10111111\n  ────────\n  01111001",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "01111001; signed overflow",
+              "note": "−135 is outside −128 to 127; stored result is +121."
+            }
+          }
         }
       }
     },
@@ -5156,14 +5769,35 @@
           "L020"
         ],
         "replacement": {
-          "question": "Push A, B, C onto an empty stack, then pop once. List the remaining items from bottom to top.",
-          "answer": "A, B. C is removed first because the stack uses LIFO."
+          "question": "What value indicates an empty array-based stack in the taught model?",
+          "answer": "top = −1."
         }
       },
       "q4": {
         "sourceRefs": [
           "L202"
-        ]
+        ],
+        "replacement": {
+          "question": "Simplify ¬(A ∨ ¬(B ∧ C)) using Boolean algebra. Name each law.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Apply the laws",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "¬(A ∨ ¬(B ∧ C))\n= ¬A ∧ ¬¬(B ∧ C)   De Morgan\n= ¬A ∧ (B ∧ C)     Double negation",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "¬A ∧ B ∧ C"
+            }
+          }
+        }
       }
     },
     "216": {
@@ -5174,8 +5808,53 @@
       },
       "q4": {
         "sourceRefs": [
-          "L009"
-        ]
+          "L009",
+          "L011"
+        ],
+        "replacement": {
+          "question": "Write a C# function InRange that accepts integer seconds and returns true only for values 1 to 60 inclusive.\nTest 0, 1, 60, 61.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public static bool InRange(int seconds)\n{\n    return seconds >= 1 && seconds <= 60;\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Seconds",
+                  "Return"
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "false"
+                  ],
+                  [
+                    "1",
+                    "true"
+                  ],
+                  [
+                    "60",
+                    "true"
+                  ],
+                  [
+                    "61",
+                    "false"
+                  ]
+                ]
+              }
+            }
+          }
+        }
       }
     },
     "217": {
@@ -5189,13 +5868,49 @@
           "L216"
         ],
         "replacement": {
-          "question": "Quicksort partitions an array over indices 0–6. The pivot finishes at index 3. Give the two remaining recursive index ranges.",
-          "answer": "0–2 and 4–6. Exclude the pivot at index 3.",
-          "steps": [
-            "The pivot is fixed at index 3.",
-            "The left range ends at 3 − 1 = 2: 0–2.",
-            "The right range starts at 3 + 1 = 4: 4–6."
-          ]
+          "question": "Use the first item as pivot in the taught list-based quicksort. Partition [5,9,2,7,1,5] into smaller and greater-or-equal lists. Show the sorted sublists and combined result.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Partition and combine",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Stage",
+                      "Left",
+                      "Pivot / right"
+                    ],
+                    "rows": [
+                      [
+                        "Partition",
+                        "2,1",
+                        "5 / 9,7,5"
+                      ],
+                      [
+                        "Sort sublists",
+                        "1,2",
+                        "5 / 5,7,9"
+                      ],
+                      [
+                        "Join",
+                        "1,2",
+                        "5,5,7,9"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "1,2,5,5,7,9",
+              "note": "Values equal to the pivot go in the right list in this version."
+            }
+          }
         }
       }
     },
@@ -5205,8 +5920,8 @@
           "L017"
         ],
         "replacement": {
-          "question": "What is the first valid index of a non-empty C# array?",
-          "answer": "0."
+          "question": "Why is the length of a zero-indexed array not a valid index?",
+          "answer": "The largest valid index is length − 1."
         }
       },
       "q4": {
@@ -5214,23 +5929,70 @@
           "L083"
         ],
         "replacement": {
-          "question": "Edge A–B has cost 3 and B–C has cost 5. Calculate the path cost from A via B to C.",
-          "answer": "3 + 5 = 8.",
-          "steps": [
-            "Cost A → B = 3.",
-            "Add cost B → C = 5: 3 + 5 = 8."
-          ]
+          "question": "A directed graph has edges A→B (2), A→C (7), B→C (3), B→D (8), C→D (1). Use Dijkstra's algorithm to find the shortest route from A to D.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace distances",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Visited",
+                      "B",
+                      "C",
+                      "D"
+                    ],
+                    "rows": [
+                      [
+                        "A",
+                        "2",
+                        "7",
+                        "∞"
+                      ],
+                      [
+                        "B",
+                        "2",
+                        "5",
+                        "10"
+                      ],
+                      [
+                        "C",
+                        "2",
+                        "5",
+                        "6"
+                      ],
+                      [
+                        "D",
+                        "2",
+                        "5",
+                        "6"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "A → B → C → D; cost 6",
+              "note": "Previous nodes: B←A, C←B, D←C."
+            }
+          }
         }
       }
     },
     "219": {
       "q3": {
         "sourceRefs": [
-          "L218"
+          "L025"
         ],
         "replacement": {
-          "question": "What is the predecessor of a vertex on a path?",
-          "answer": "The vertex immediately before it on that path."
+          "question": "What must be true of an array before binary search is used?",
+          "answer": "It must be sorted by the search key."
         }
       },
       "q4": {
@@ -5238,8 +6000,59 @@
           "L218"
         ],
         "replacement": {
-          "question": "The distance to A is 3, edge A–B costs 4 and B’s current tentative distance is 10. Give B’s updated distance and predecessor.",
-          "answer": "3 + 4 = 7, which is less than 10. Set B’s distance to 7 and predecessor to A."
+          "question": "A weighted undirected graph has edges S–A=4, S–B=7, A–B=1, A–G=8, B–G=2. Trace Dijkstra from S to G. Give the final route and cost.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Update shortest distances",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Visited",
+                      "A",
+                      "B",
+                      "G"
+                    ],
+                    "rows": [
+                      [
+                        "S",
+                        "4",
+                        "7",
+                        "∞"
+                      ],
+                      [
+                        "A",
+                        "4",
+                        "5",
+                        "12"
+                      ],
+                      [
+                        "B",
+                        "4",
+                        "5",
+                        "7"
+                      ],
+                      [
+                        "G",
+                        "4",
+                        "5",
+                        "7"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "S → A → B → G; cost 7",
+              "note": "Previous nodes: A←S, B←A, G←B."
+            }
+          }
         }
       }
     },
@@ -5251,15 +6064,49 @@
       },
       "q4": {
         "sourceRefs": [
-          "L218"
+          "L011",
+          "L012"
         ],
         "replacement": {
-          "question": "Starting at S, edge S–A costs 4 and edge A–G costs 2. Calculate the path cost S → A → G.",
-          "answer": "4 + 2 = 6.",
-          "steps": [
-            "Cost S → A = 4.",
-            "Add cost A → G = 2: 4 + 2 = 6."
-          ]
+          "question": "Write a C# procedure Award that accepts an integer score by reference and an integer bonus. Add the bonus only if it is positive.\nTest starting score 10, bonuses −2, 0 and 5 in separate calls.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public static void Award(ref int score, int bonus)\n{\n    if (bonus > 0) score += bonus;\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Bonus",
+                  "Final score"
+                ],
+                "rows": [
+                  [
+                    "−2",
+                    "10"
+                  ],
+                  [
+                    "0",
+                    "10"
+                  ],
+                  [
+                    "5",
+                    "15"
+                  ]
+                ]
+              },
+              "note": "Use ref in the call for score."
+            }
+          }
         }
       }
     },
@@ -5269,8 +6116,8 @@
           "L218"
         ],
         "replacement": {
-          "question": "A route S–A–G has edge costs 2 and 5. What is its total path cost?",
-          "answer": "7, because 2 + 5 = 7."
+          "question": "What does the previous node record during Dijkstra's algorithm?",
+          "answer": "The preceding vertex on the best known route."
         }
       },
       "q4": {
@@ -5278,8 +6125,58 @@
           "L220"
         ],
         "replacement": {
-          "question": "The true minimum remaining cost from A is 4. Is a heuristic estimate h(A) = 6 admissible? Explain.",
-          "answer": "No. It overestimates the true minimum remaining cost."
+          "question": "A* candidates have the following g and h values: P (5,4), Q (3,2), R (6,1). Compute f for each and select the next candidate. Then Q finds a route to R with g=4. Recalculate R's f.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Calculate and update scores",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Node",
+                      "g",
+                      "h",
+                      "f"
+                    ],
+                    "rows": [
+                      [
+                        "P",
+                        "5",
+                        "4",
+                        "9"
+                      ],
+                      [
+                        "Q",
+                        "3",
+                        "2",
+                        "5"
+                      ],
+                      [
+                        "R",
+                        "6",
+                        "1",
+                        "7"
+                      ],
+                      [
+                        "R updated",
+                        "4",
+                        "1",
+                        "5"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Select Q first; R's revised f = 5"
+            }
+          }
         }
       }
     },
@@ -5298,28 +6195,99 @@
           "L216"
         ],
         "replacement": {
-          "question": "Quicksort partitions indices 0–4, placing the pivot at index 2. Give the two remaining recursive index ranges.",
-          "answer": "0–1 and 3–4.",
-          "steps": [
-            "The pivot is fixed at index 2.",
-            "Left range: 0–1. Right range: 3–4."
-          ]
+          "question": "Trace the first two partition levels of list-based quicksort for [8,3,10,1,5]. Use the first item of each non-trivial list as pivot, placing smaller items left.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace partitions",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Input",
+                      "Pivot",
+                      "Left",
+                      "Right"
+                    ],
+                    "rows": [
+                      [
+                        "8,3,10,1,5",
+                        "8",
+                        "3,1,5",
+                        "10"
+                      ],
+                      [
+                        "3,1,5",
+                        "3",
+                        "1",
+                        "5"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "1,3,5,8,10",
+              "note": "Lists of length 0 or 1 are already sorted."
+            }
+          }
         }
       }
     },
     "223": {
       "q3": {
         "sourceRefs": [
-          "L198"
-        ]
+          "L019"
+        ],
+        "replacement": {
+          "question": "What identifies the first node of an array-based linked list?",
+          "answer": "The start (head) pointer."
+        }
       },
       "q4": {
         "sourceRefs": [
           "L198"
         ],
         "replacement": {
-          "question": "Why set a new linked-list node’s Next pointer before replacing the previous node’s Next pointer?",
-          "answer": "Otherwise the original successor may become unreachable, losing access to the remaining nodes."
+          "question": "A linked list has head=1, next[1]=4, next[4]=2 and next[2]=−1. Insert new node index 3 after node 1. Give the two pointer assignments, then the new traversal order.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Preserve the old link",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Step",
+                      "Assignment"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "next[3] = next[1] (4)"
+                      ],
+                      [
+                        "2",
+                        "next[1] = 3"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "1 → 3 → 4 → 2 → null"
+            }
+          }
         }
       }
     },
@@ -5334,24 +6302,54 @@
           "L052"
         ],
         "replacement": {
-          "question": "Insert 10, 20, 30 in order into an empty binary search tree without rebalancing. Describe its shape.",
-          "answer": "A right-leaning chain: root 10, right child 20, then right child 30.",
-          "steps": [
-            "Insert 10 as root.",
-            "20 > 10: insert as its right child.",
-            "30 > 10 and 30 > 20: insert as the right child of 20."
-          ]
+          "question": "Insert 10, 20, 30 into an empty binary search tree in the order shown. State the parent and side of 30.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Construct the tree",
+                "blocks": [
+                  {
+                    "type": "bst-stepper",
+                    "nodes": [
+                      {
+                        "value": 10,
+                        "parent": null,
+                        "side": "root",
+                        "explanation": "10 is root."
+                      },
+                      {
+                        "value": 20,
+                        "parent": 10,
+                        "side": "right",
+                        "explanation": "20 > 10."
+                      },
+                      {
+                        "value": 30,
+                        "parent": 20,
+                        "side": "right",
+                        "explanation": "30 > 10 and 30 > 20."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "30 is the right child of 20; the tree is unbalanced."
+            }
+          }
         }
       }
     },
     "225": {
       "q3": {
         "sourceRefs": [
-          "L190"
+          "L012"
         ],
         "replacement": {
           "question": "What is a local variable?",
-          "answer": "A variable declared within a method or block, accessible only within its scope."
+          "answer": "A variable declared in a method or block, accessible within its scope."
         }
       },
       "q4": {
@@ -5359,8 +6357,44 @@
           "L041"
         ],
         "replacement": {
-          "question": "An object has Balance = 20. Deposit(5) adds 5 to Balance. Give the new value.",
-          "answer": "25."
+          "question": "A class Wallet has a private integer balance. Write a public C# method Spend that accepts an integer amount and subtracts it only if amount is positive and no greater than balance.\nTest starting balance 20; amounts 0, 20 and 21 separately.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public void Spend(int amount)\n{\n    if (amount > 0 && amount <= balance)\n        balance -= amount;\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Amount",
+                  "Final balance"
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "20"
+                  ],
+                  [
+                    "20",
+                    "0"
+                  ],
+                  [
+                    "21",
+                    "20"
+                  ]
+                ]
+              }
+            }
+          }
         }
       }
     },
@@ -5375,52 +6409,149 @@
           "L056"
         ],
         "replacement": {
-          "question": "A binary tree has root R and only one left child L. Give its postorder traversal.",
-          "answer": "L, then R.",
-          "steps": [
-            "Postorder visits left, right, then root.",
-            "Visit L, skip the absent right child, then visit R."
-          ]
+          "question": "A binary tree has root A, children B and C. B has children D and E; C has right child F. Give the post-order and breadth-first traversals.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace the traversals",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Method",
+                      "Working order"
+                    ],
+                    "rows": [
+                      [
+                        "Post-order",
+                        "D,E,B,F,C,A"
+                      ],
+                      [
+                        "Breadth-first",
+                        "A,B,C,D,E,F"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Post-order: D,E,B,F,C,A; breadth-first: A,B,C,D,E,F"
+            }
+          }
         }
       }
     },
     "227": {
       "q3": {
         "sourceRefs": [
-          "L190"
+          "L012"
         ],
         "replacement": {
-          "question": "If a C# local variable shadows a field, which does the unqualified name refer to?",
-          "answer": "The local variable. Use this.fieldName to refer to the instance field."
+          "question": "What does passing an integer by value mean?",
+          "answer": "The method receives a copy; changing it does not change the caller's variable."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L086"
+          "L011",
+          "L073"
         ],
         "replacement": {
-          "question": "A function returns an unexpected value. What should a trace record to help locate the fault?",
-          "answer": "The inputs, important variable changes at each step and the value returned."
+          "question": "Trace the function below for Check(3) and Check(6). It is intended to return twice the input. Identify the incorrect line and give the corrected line.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace and debug",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Call",
+                      "Expected",
+                      "Actual"
+                    ],
+                    "rows": [
+                      [
+                        "Check(3)",
+                        "6",
+                        "5"
+                      ],
+                      [
+                        "Check(6)",
+                        "12",
+                        "8"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Replace return n + 2; with return n * 2;"
+            }
+          },
+          "questionCode": "int Check(int n)\n{\n    return n + 2;\n}"
         }
       }
     },
     "228": {
       "q3": {
         "sourceRefs": [
-          "L046"
+          "L048"
         ],
         "replacement": {
-          "question": "Which C# collection can store a variable number of Book objects?",
-          "answer": "List<Book>, which stores references to Book objects when Book is a class."
+          "question": "Which C# collection can grow as objects are added?",
+          "answer": "A List<T>."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L057"
+          "L041"
         ],
         "replacement": {
-          "question": "A Borrow method must reject a book already on loan. Give a test with its expected result.",
-          "answer": "Set OnLoan = true, call Borrow(), expect false and check that OnLoan remains true."
+          "question": "A class Book has a private Boolean field onLoan. Write a C# method Borrow that returns false if the book is already on loan. Otherwise set onLoan to true and return true.\nTest separately with onLoan false and true.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public bool Borrow()\n{\n    if (onLoan) return false;\n    onLoan = true;\n    return true;\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Initial onLoan",
+                  "Return; final onLoan"
+                ],
+                "rows": [
+                  [
+                    "false",
+                    "true; true"
+                  ],
+                  [
+                    "true",
+                    "false; true"
+                  ]
+                ]
+              }
+            }
+          }
         }
       }
     },
@@ -5432,11 +6563,48 @@
       },
       "q4": {
         "sourceRefs": [
-          "L192"
+          "L011",
+          "L009"
         ],
         "replacement": {
-          "question": "A function doubles its integer argument and returns the result. What is returned for argument 7?",
-          "answer": "14."
+          "question": "Write a C# function Delivery that accepts an integer order total. Return 0 for totals of £50 or more and 4 otherwise.\nTest 49,50,51.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public static int Delivery(int total)\n{\n    if (total >= 50) return 0;\n    return 4;\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Total",
+                  "Return"
+                ],
+                "rows": [
+                  [
+                    "49",
+                    "4"
+                  ],
+                  [
+                    "50",
+                    "0"
+                  ],
+                  [
+                    "51",
+                    "0"
+                  ]
+                ]
+              }
+            }
+          }
         }
       }
     },
@@ -5452,11 +6620,58 @@
       },
       "q4": {
         "sourceRefs": [
-          "L192"
+          "L012"
         ],
         "replacement": {
-          "question": "Why does Deposit(balance,5); leave the caller’s int balance unchanged when the method only returns an updated value?",
-          "answer": "The int is passed by value, so the method receives a copy. The return value is discarded; assign it back to balance to update the caller."
+          "question": "Trace the C# code below. State the two printed values and give the one-line change needed to make the first printed value 15.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Track caller and return values",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Statement",
+                      "Caller balance",
+                      "Returned value"
+                    ],
+                    "rows": [
+                      [
+                        "balance = 10",
+                        "10",
+                        "—"
+                      ],
+                      [
+                        "Add(balance,5)",
+                        "10",
+                        "15 (discarded)"
+                      ],
+                      [
+                        "Print balance",
+                        "10",
+                        "—"
+                      ],
+                      [
+                        "Print Add(balance,5)",
+                        "10",
+                        "15"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Output: 10 then 15",
+              "note": "Change the first call to balance = Add(balance, 5);"
+            }
+          },
+          "questionCode": "int Add(int b, int x) { return b + x; }\nint balance = 10;\nAdd(balance, 5);\nConsole.WriteLine(balance);\nConsole.WriteLine(Add(balance, 5));"
         }
       }
     },
@@ -5472,22 +6687,58 @@
       },
       "q4": {
         "sourceRefs": [
-          "L192"
+          "L012"
         ],
         "replacement": {
-          "question": "Why can passing a parameter using ref in C# make a method harder to debug?",
-          "answer": "The method can change the caller’s variable as a side effect, without returning a value."
+          "question": "Write a C# procedure ClampMinimum that accepts an integer by reference. If it is negative, change the original value to zero.\nTest −1, 0 and 6.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public static void ClampMinimum(ref int value)\n{\n    if (value < 0) value = 0;\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Before",
+                  "After"
+                ],
+                "rows": [
+                  [
+                    "−1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "6",
+                    "6"
+                  ]
+                ]
+              }
+            }
+          }
         }
       }
     },
     "232": {
       "q3": {
         "sourceRefs": [
-          "L010"
+          "L181"
         ],
         "replacement": {
-          "question": "When is a while loop’s condition evaluated?",
-          "answer": "Before each iteration. The body executes only while the Boolean condition is true."
+          "question": "What is the purpose of a base case in recursion?",
+          "answer": "To return without making another recursive call."
         }
       },
       "q4": {
@@ -5495,19 +6746,71 @@
           "L010"
         ],
         "replacement": {
-          "question": "A while loop starts with count = 0 and repeats while count < 2, adding 1 each time. How many iterations run?",
-          "answer": "Two iterations, with count changing from 0 to 1 and then to 2."
+          "question": "Trace the following C# loop. Show n and total after each iteration and state the output.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace iteration",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Iteration",
+                      "n",
+                      "total"
+                    ],
+                    "rows": [
+                      [
+                        "Start",
+                        "16",
+                        "0"
+                      ],
+                      [
+                        "1",
+                        "8",
+                        "16"
+                      ],
+                      [
+                        "2",
+                        "4",
+                        "24"
+                      ],
+                      [
+                        "3",
+                        "2",
+                        "28"
+                      ],
+                      [
+                        "4",
+                        "1",
+                        "30"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      4
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "30",
+              "note": "The loop stops when n is no longer greater than 1."
+            }
+          },
+          "questionCode": "int n = 16, total = 0;\nwhile (n > 1)\n{\n    total += n;\n    n /= 2;\n}\nConsole.WriteLine(total);"
         }
       }
     },
     "233": {
       "q3": {
         "sourceRefs": [
-          "L073"
+          "L009"
         ],
         "replacement": {
-          "question": "Why is boundary-value testing useful?",
-          "answer": "Errors often occur at the limits of valid input ranges. Boundary tests check values at and around these limits."
+          "question": "What does the operator >= test?",
+          "answer": "Whether the left value is greater than or equal to the right value."
         }
       },
       "q4": {
@@ -5515,8 +6818,41 @@
           "L117"
         ],
         "replacement": {
-          "question": "If requirements change frequently, what is the risk of fixing all requirements before implementation?",
-          "answer": "Design and code may need significant reworking when requirements change."
+          "question": "A school wants a new booking system. Staff can review a working version every fortnight, but requirements are likely to change. Compare a sequential development approach with iterative development and recommend one for this project.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Compare the approaches",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Approach",
+                      "Impact on this project"
+                    ],
+                    "rows": [
+                      [
+                        "Sequential",
+                        "Changes may require revisiting completed stages"
+                      ],
+                      [
+                        "Iterative",
+                        "Frequent feedback can guide the next version"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Iterative development",
+              "note": "The school can review working increments and refine requirements."
+            }
+          }
         }
       }
     },
@@ -5528,11 +6864,52 @@
       },
       "q4": {
         "sourceRefs": [
-          "L119"
+          "L011",
+          "L009"
         ],
         "replacement": {
-          "question": "Why analyse risks before developing a system that depends on untested hardware?",
-          "answer": "Technical feasibility problems can be identified before expensive implementation."
+          "question": "A club accepts membership applications from ages 12 to 17 inclusive. Write a C# function IsEligible returning a Boolean.\nTest ages 11,12,17,18.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public static bool IsEligible(int age)\n{\n    return age >= 12 && age <= 17;\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Age",
+                  "Return"
+                ],
+                "rows": [
+                  [
+                    "11",
+                    "false"
+                  ],
+                  [
+                    "12",
+                    "true"
+                  ],
+                  [
+                    "17",
+                    "true"
+                  ],
+                  [
+                    "18",
+                    "false"
+                  ]
+                ]
+              }
+            }
+          }
         }
       }
     },
@@ -5544,11 +6921,56 @@
       },
       "q4": {
         "sourceRefs": [
-          "L073"
+          "L009",
+          "L011"
         ],
         "replacement": {
-          "question": "Valid ages are 12–16 inclusive. Give the four test values immediately inside and outside the two boundaries.",
-          "answer": "11, 12, 16, 17. The values 12 and 16 are valid; 11 and 17 are invalid."
+          "question": "A validation function accepts integer marks from 0 to 80 inclusive. Give four tests at or immediately outside the two boundaries and one ordinary valid test. State the expected Boolean result for each.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Choose boundary and normal tests",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Input",
+                      "Expected"
+                    ],
+                    "rows": [
+                      [
+                        "−1",
+                        "false"
+                      ],
+                      [
+                        "0",
+                        "true"
+                      ],
+                      [
+                        "40",
+                        "true"
+                      ],
+                      [
+                        "80",
+                        "true"
+                      ],
+                      [
+                        "81",
+                        "false"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      4
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "−1 and 81 rejected; 0,40,80 accepted"
+            }
+          }
         }
       }
     },
@@ -5558,14 +6980,51 @@
           "L017"
         ],
         "replacement": {
-          "question": "What is the last valid index of a four-element C# array?",
-          "answer": "3. The indexes run from 0 to 3."
+          "question": "What are the valid indexes for a four-element zero-indexed array?",
+          "answer": "0,1,2,3."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L017"
-        ]
+          "L017",
+          "L010"
+        ],
+        "replacement": {
+          "question": "An existing C# integer array stock contains four values. Write code to subtract 1 from every positive value, leaving zero unchanged.\nTest [0,3,1,5] and [0,0,0,0].",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "for (int i = 0; i < 4; i++)\n    if (stock[i] > 0) stock[i]--;",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Before",
+                  "After"
+                ],
+                "rows": [
+                  [
+                    "0,3,1,5",
+                    "0,2,0,4"
+                  ],
+                  [
+                    "0,0,0,0",
+                    "0,0,0,0"
+                  ]
+                ]
+              }
+            }
+          }
+        }
       }
     },
     "237": {
@@ -5580,11 +7039,62 @@
       },
       "q4": {
         "sourceRefs": [
-          "L121"
+          "L009",
+          "L011"
         ],
         "replacement": {
-          "question": "A validator accepts scores from 0 to 100 inclusive. Give two boundary inputs and one invalid input.",
-          "answer": "Boundary inputs: 0 and 100. An invalid input is −1 or 101."
+          "question": "A function should return true for scores from 0 to 100 inclusive. It currently returns score > 0 && score < 100. Choose tests that reveal both faults and write the corrected Boolean expression.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Test the boundaries",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Input",
+                      "Expected",
+                      "Actual"
+                    ],
+                    "rows": [
+                      [
+                        "−1",
+                        "false",
+                        "false"
+                      ],
+                      [
+                        "0",
+                        "true",
+                        "false"
+                      ],
+                      [
+                        "50",
+                        "true",
+                        "true"
+                      ],
+                      [
+                        "100",
+                        "true",
+                        "false"
+                      ],
+                      [
+                        "101",
+                        "false",
+                        "false"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      4
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "score >= 0 && score <= 100"
+            }
+          }
         }
       }
     },
@@ -5601,7 +7111,61 @@
       "q4": {
         "sourceRefs": [
           "L083"
-        ]
+        ],
+        "replacement": {
+          "question": "A directed graph has edges A→B (5), A→C (2), C→B (2), C→D (9), B→D (3). Use Dijkstra's algorithm to find the shortest path to D from A.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace the distances",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Visited",
+                      "B",
+                      "C",
+                      "D"
+                    ],
+                    "rows": [
+                      [
+                        "A",
+                        "5",
+                        "2",
+                        "∞"
+                      ],
+                      [
+                        "C",
+                        "4",
+                        "2",
+                        "11"
+                      ],
+                      [
+                        "B",
+                        "4",
+                        "2",
+                        "7"
+                      ],
+                      [
+                        "D",
+                        "4",
+                        "2",
+                        "7"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "A → C → B → D; cost 7"
+            }
+          }
+        }
       }
     },
     "239": {
@@ -5616,31 +7180,110 @@
       },
       "q4": {
         "sourceRefs": [
-          "L061"
+          "L013",
+          "L014"
         ],
         "replacement": {
-          "question": "Why is caching the square of an integer safer than caching changing attendance data?",
-          "answer": "The square of the same integer never changes; cached attendance data can become outdated."
+          "question": "An existing 3 by 3 C# integer array board holds game scores. Write nested loops to count cells that contain 0 and cells that contain 1 separately.\nTest rows [0,1,2], [1,0,1], [2,2,0].",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "int zeros = 0, ones = 0;\nfor (int r = 0; r < 3; r++)\n    for (int c = 0; c < 3; c++)\n        if (board[r,c] == 0) zeros++;\n        else if (board[r,c] == 1) ones++;",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Value",
+                  "Count"
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "3"
+                  ],
+                  [
+                    "1",
+                    "3"
+                  ]
+                ]
+              }
+            }
+          }
         }
       }
     },
     "240": {
       "q3": {
         "sourceRefs": [
-          "L073"
+          "L011"
         ],
         "replacement": {
-          "question": "An integer input must be at least 1. Give the invalid value immediately below this boundary.",
-          "answer": "0."
+          "question": "What is the difference between a function and a procedure?",
+          "answer": "A function returns a value; a procedure does not."
         }
       },
       "q4": {
         "sourceRefs": [
+          "L009",
           "L026"
         ],
         "replacement": {
-          "question": "For seconds = 61, evaluate seconds >= 1 || seconds <= 60.",
-          "answer": "True. The first condition is true, so the OR expression is true."
+          "question": "A validator incorrectly accepts seconds when seconds >= 1 || seconds <= 60. Trace the expression for 0, 30 and 61, then correct it.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Evaluate the conditions",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Seconds",
+                      ">= 1",
+                      "<= 60",
+                      "OR"
+                    ],
+                    "rows": [
+                      [
+                        "0",
+                        "false",
+                        "true",
+                        "true"
+                      ],
+                      [
+                        "30",
+                        "true",
+                        "true",
+                        "true"
+                      ],
+                      [
+                        "61",
+                        "true",
+                        "false",
+                        "true"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "seconds >= 1 && seconds <= 60",
+              "note": "Both bounds must be satisfied."
+            }
+          }
         }
       }
     },
@@ -5659,8 +7302,49 @@
           "L240"
         ],
         "replacement": {
-          "question": "Why must a booking be saved before confirmation is sent?",
-          "answer": "The save may fail. A confirmation must reflect a successful booking."
+          "question": "A booking service uses ValidateRequest, CheckCapacity, SaveBooking and SendConfirmation. Give the execution order and state what should happen when capacity is unavailable or saving fails.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace the possible outcomes",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Result",
+                      "Next action"
+                    ],
+                    "rows": [
+                      [
+                        "Invalid request",
+                        "Stop"
+                      ],
+                      [
+                        "Valid; no capacity",
+                        "Stop"
+                      ],
+                      [
+                        "Capacity available; save fails",
+                        "Stop; no confirmation"
+                      ],
+                      [
+                        "Successful save",
+                        "Send confirmation"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Validate → Check → Save → Confirm",
+              "note": "Only confirm after a successful save."
+            }
+          }
         }
       }
     },
@@ -5676,8 +7360,29 @@
       },
       "q4": {
         "sourceRefs": [
-          "L026"
-        ]
+          "L027"
+        ],
+        "replacement": {
+          "question": "Simplify (X ∨ Y) ∧ (X ∨ Z) using a named Boolean law. Then negate the simplified expression and apply De Morgan's law.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Factor and negate",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "(X ∨ Y) ∧ (X ∨ Z)\n= X ∨ (Y ∧ Z)   Distribution\n¬(X ∨ (Y ∧ Z))\n= ¬X ∧ ¬(Y ∧ Z)\n= ¬X ∧ (¬Y ∨ ¬Z)",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "¬X ∧ (¬Y ∨ ¬Z)"
+            }
+          }
+        }
       }
     },
     "243": {
@@ -5691,12 +7396,55 @@
           "L030"
         ],
         "replacement": {
-          "question": "A full adder has A = 1, B = 1 and carry-in = 1. Give Sum and carry-out, showing binary addition.",
-          "answer": "1 + 1 + 1 = 11₂. Sum = 1, carry-out = 1.",
-          "steps": [
-            "Add the three inputs: 1 + 1 + 1 = 11₂.",
-            "Read the right bit as Sum = 1 and the left bit as carry-out = 1."
-          ]
+          "question": "Two full adders add unsigned 10 and 11, with an initial carry-in of 1. Give the sum and carry-out in both columns and the complete result.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace each column",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Column",
+                      "A,B,Cin",
+                      "Sum",
+                      "Carry-out"
+                    ],
+                    "rows": [
+                      [
+                        "Right",
+                        "0,1,1",
+                        "0",
+                        "1"
+                      ],
+                      [
+                        "Left",
+                        "1,1,1",
+                        "1",
+                        "1"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Combine the output bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  10\n+ 11\n+  1\n ───\n 110"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "110₂ = 6"
+            }
+          }
         }
       }
     },
@@ -5715,13 +7463,8 @@
           "L025"
         ],
         "replacement": {
-          "question": "Binary search for 13 in an array containing 0–14 at matching indices. Use integer midpoints and give the indices checked.",
-          "answer": "low = 0, high = 14, mid = 7; low = 8, high = 14, mid = 11; low = 12, high = 14, mid = 13. Found. Indices: 7, 11, 13.",
-          "steps": [
-            "low = 0, high = 14; mid = (0 + 14) DIV 2 = 7. Value = 7. 7 < 13: set low = 8.",
-            "low = 8, high = 14; mid = (8 + 14) DIV 2 = 11. Value = 11. 11 < 13: set low = 12.",
-            "low = 12, high = 14; mid = (12 + 14) DIV 2 = 13. Value = 13. 13 = 13: found."
-          ],
+          "question": "A sorted array contains 1, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40. Trace a binary search for 28. Give low, high, mid and the checked value at each step. Indexes start at 0.",
+          "answer": "Found at index 7.",
           "trace": {
             "columns": [
               "Step",
@@ -5735,30 +7478,38 @@
               [
                 "1",
                 "0",
-                "14",
-                "7",
-                "7",
-                "low = 8"
+                "10",
+                "5",
+                "20",
+                "Low = 6"
               ],
               [
                 "2",
+                "6",
+                "10",
                 "8",
-                "14",
-                "11",
-                "11",
-                "low = 12"
+                "32",
+                "High = 7"
               ],
               [
                 "3",
-                "12",
-                "14",
-                "13",
-                "13",
+                "6",
+                "7",
+                "6",
+                "24",
+                "Low = 7"
+              ],
+              [
+                "4",
+                "7",
+                "7",
+                "7",
+                "28",
                 "Found"
               ]
             ],
-            "note": "",
-            "result": "7 → 11 → 13. Found at index 13."
+            "result": "Found at index 7.",
+            "note": "Stop when the middle value matches."
           }
         }
       }
@@ -5774,13 +7525,120 @@
           "L029"
         ],
         "replacement": {
-          "question": "Simplify F = (¬A ∧ ¬B) ∨ (¬A ∧ B). Name the Boolean laws used.",
-          "answer": "Distributive law: ¬A ∧ (¬B ∨ B). Complement law: ¬A ∧ 1. Identity law: ¬A. The adjacent K-map cells differ only in B.",
-          "steps": [
-            "Apply the distributive law: ¬A ∧ (¬B ∨ B).",
-            "Apply the complement law: ¬A ∧ 1.",
-            "Apply the identity law: ¬A."
-          ]
+          "question": "The truth table below represents output Q.\na) Complete the Karnaugh map.\nb) Simplify Q using the map. Show your working.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Worked Karnaugh map",
+                "blocks": [
+                  {
+                    "type": "kmap-stepper",
+                    "rowAxis": "A",
+                    "columnAxis": "B",
+                    "rowLabels": [
+                      "0",
+                      "1"
+                    ],
+                    "columnLabels": [
+                      "0",
+                      "1"
+                    ],
+                    "values": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        1,
+                        1
+                      ]
+                    ],
+                    "groups": [
+                      {
+                        "row": 1,
+                        "col": 0,
+                        "rows": 1,
+                        "cols": 2
+                      }
+                    ],
+                    "stages": [
+                      {
+                        "title": "1. Complete the map",
+                        "lines": [
+                          "Transfer the truth table outputs."
+                        ]
+                      },
+                      {
+                        "title": "2. Group the adjacent 1s",
+                        "equations": [
+                          "Q = (A ∧ ¬B) ∨ (A ∧ B)"
+                        ]
+                      },
+                      {
+                        "title": "3. Compare the expressions",
+                        "equations": [
+                          "(A ∧ ¬B)    |    (A ∧ B)",
+                          "A → A: unchanged — keep A",
+                          "¬B → B: changes — remove B"
+                        ]
+                      },
+                      {
+                        "title": "4. Simplify",
+                        "equations": [
+                          "Q = A ∧ (¬B ∨ B)",
+                          "Q = A ∧ 1"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Q = A"
+            }
+          },
+          "questionResources": {
+            "type": "truth-table-kmap",
+            "columns": [
+              "A",
+              "B",
+              "Q"
+            ],
+            "rows": [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rowAxis": "A",
+            "columnAxis": "B",
+            "rowLabels": [
+              "0",
+              "1"
+            ],
+            "columnLabels": [
+              "0",
+              "1"
+            ]
+          }
         }
       }
     },
@@ -5796,11 +7654,40 @@
       },
       "q4": {
         "sourceRefs": [
-          "L017"
+          "L017",
+          "L010"
         ],
         "replacement": {
-          "question": "Given int[] x = {2,4,6,8}, double the elements at indices 0 and 2. Give the final array and its sum.",
-          "answer": "[4,4,12,8]. Sum = 28. Indices 1 and 3 remain unchanged."
+          "question": "An existing C# integer array x contains four values. Write a loop to double values at even indexes only. Display the total of the modified array.\nTest [2,4,6,8].",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "int total = 0;\nfor (int i = 0; i < 4; i++)\n{\n    if (i % 2 == 0) x[i] *= 2;\n    total += x[i];\n}\nConsole.WriteLine(total);",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Input",
+                  "Final array; output"
+                ],
+                "rows": [
+                  [
+                    "2,4,6,8",
+                    "4,4,12,8; 28"
+                  ]
+                ]
+              }
+            }
+          }
         }
       }
     },
@@ -5810,8 +7697,8 @@
           "L216"
         ],
         "replacement": {
-          "question": "In the taught quicksort partition method, which element reaches its final sorted position?",
-          "answer": "The pivot, under the specified partition method."
+          "question": "In the taught list-based quicksort, where do values equal to the pivot go?",
+          "answer": "In the right (greater-or-equal) sublist."
         }
       },
       "q4": {
@@ -5819,8 +7706,90 @@
           "L020"
         ],
         "replacement": {
-          "question": "Push 4, 9, 2 onto an empty stack. Pop once and enqueue that value into queue [7,8]. Dequeue once. Give the final stack and queue.",
-          "answer": "Stack (bottom to top): [4,9]. Pop returns 2; the queue becomes [7,8,2], then dequeue removes 7. Queue (front to rear): [8,2]."
+          "question": "A stack contains 4,9,2 from bottom to top and a queue contains 7,8 from front to rear. Pop from the stack, enqueue the returned value, then dequeue once. Give both final structures and the removed queue value.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Stack",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
+                      {
+                        "operation": "Start",
+                        "cells": [
+                          4,
+                          9,
+                          2
+                        ],
+                        "top": 2
+                      },
+                      {
+                        "operation": "Pop",
+                        "cells": [
+                          4,
+                          9,
+                          null
+                        ],
+                        "top": 1,
+                        "removed": 2
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Queue",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "queue",
+                    "capacity": 3,
+                    "states": [
+                      {
+                        "operation": "Start",
+                        "cells": [
+                          7,
+                          8,
+                          null
+                        ],
+                        "front": 0,
+                        "rear": 1
+                      },
+                      {
+                        "operation": "Enqueue 2",
+                        "cells": [
+                          7,
+                          8,
+                          2
+                        ],
+                        "front": 0,
+                        "rear": 2
+                      },
+                      {
+                        "operation": "Dequeue",
+                        "cells": [
+                          null,
+                          8,
+                          2
+                        ],
+                        "front": 1,
+                        "rear": 2,
+                        "removed": 7
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Stack: 4,9; queue: 8,2",
+              "note": "Queue removed 7."
+            }
+          }
         }
       }
     },
@@ -5835,8 +7804,54 @@
           "L031"
         ],
         "replacement": {
-          "question": "A rising-edge D-type flip-flop samples D = 1. D changes to 0 between edges. Give Q after the first edge, between edges and after the next rising edge.",
-          "answer": "1, 1, 0. Q holds its value between rising edges and samples D = 0 at the next rising edge."
+          "question": "A rising-edge D-type flip-flop starts at Q=1. At successive rising edges D=0,1,1. Between the second and third edges D briefly changes to 0 and returns to 1. Give Q at the three edges and during the brief change.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace the stored output",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Event",
+                      "D",
+                      "Q"
+                    ],
+                    "rows": [
+                      [
+                        "Rise 1",
+                        "0",
+                        "0"
+                      ],
+                      [
+                        "Rise 2",
+                        "1",
+                        "1"
+                      ],
+                      [
+                        "Brief change",
+                        "0",
+                        "1"
+                      ],
+                      [
+                        "Rise 3",
+                        "1",
+                        "1"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "0,1,1,1",
+              "note": "No rising edge occurs during the brief change."
+            }
+          }
         }
       }
     },
@@ -5855,13 +7870,25 @@
           "L003"
         ],
         "replacement": {
-          "question": "Logically shift 00010110 left by two bits in an 8-bit register. Then calculate 00110110 AND 00001111. Give both binary results.",
-          "answer": "Left shift: 01011000 (zero-filled). AND: 00000110.",
-          "steps": [
-            "Shift 00010110 left once: 00101100.",
-            "Shift left again: 01011000.",
-            "AND 00110110 with 00001111: preserve the lower four bits → 00000110."
-          ]
+          "question": "An 8-bit register contains 00010110. Logically shift left twice, then use AND to keep only the four least significant bits. Give the final binary and denary value.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Shift and mask",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "00010110\n→ 00101100\n→ 01011000\n& 00001111\n  ────────\n  00001000",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "00001000 = 8"
+            }
+          }
         }
       }
     },
@@ -5871,8 +7898,8 @@
           "L084"
         ],
         "replacement": {
-          "question": "Which evaluation function selects the next frontier node in A* search?",
-          "answer": "The lowest f(n), where f(n) = g(n) + h(n): cumulative path cost plus estimated remaining cost."
+          "question": "What does h(n) estimate in A*?",
+          "answer": "The remaining cost from node n to the goal."
         }
       },
       "q4": {
@@ -5880,13 +7907,8 @@
           "L025"
         ],
         "replacement": {
-          "question": "Binary search for 27 in an array containing 0–30 at matching indices. Give the midpoint indices checked.",
-          "answer": "low = 0, high = 30, mid = 15; low = 16, high = 30, mid = 23; low = 24, high = 30, mid = 27. Found. Indices: 15, 23, 27.",
-          "steps": [
-            "low = 0, high = 30; mid = (0 + 30) DIV 2 = 15. Value = 15. 15 < 27: set low = 16.",
-            "low = 16, high = 30; mid = (16 + 30) DIV 2 = 23. Value = 23. 23 < 27: set low = 24.",
-            "low = 24, high = 30; mid = (24 + 30) DIV 2 = 27. Value = 27. 27 = 27: found."
-          ],
+          "question": "A sorted array contains 2, 6, 10, 14, 18, 22, 26, 30, 34, 38, 42. Trace a binary search for 25. Give low, high, mid and the checked value at each step. Indexes start at 0.",
+          "answer": "Not found (−1).",
           "trace": {
             "columns": [
               "Step",
@@ -5900,30 +7922,30 @@
               [
                 "1",
                 "0",
-                "30",
-                "15",
-                "15",
-                "low = 16"
+                "10",
+                "5",
+                "22",
+                "Low = 6"
               ],
               [
                 "2",
-                "16",
-                "30",
-                "23",
-                "23",
-                "low = 24"
+                "6",
+                "10",
+                "8",
+                "34",
+                "High = 7"
               ],
               [
                 "3",
-                "24",
-                "30",
-                "27",
-                "27",
-                "Found"
+                "6",
+                "7",
+                "6",
+                "26",
+                "High = 5"
               ]
             ],
-            "note": "",
-            "result": "15 → 23 → 27. Found at index 27."
+            "result": "Not found (−1).",
+            "note": "Stop: low = 6 > high = 5."
           }
         }
       }
