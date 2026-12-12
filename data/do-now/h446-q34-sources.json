@@ -1568,40 +1568,13 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace the register values",
+                "title": "Trace the registers and buses",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Register",
-                      "Value",
-                      "Reason"
-                    ],
-                    "rows": [
-                      [
-                        "MAR",
-                        "120",
-                        "Address to read"
-                      ],
-                      [
-                        "MDR",
-                        "ADD 7",
-                        "Contents read"
-                      ],
-                      [
-                        "CIR",
-                        "ADD 7",
-                        "Instruction decoded"
-                      ],
-                      [
-                        "ACC",
-                        "12",
-                        "5 + 7"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      3
-                    ]
+                    "type": "cpu-fetch-stepper",
+                    "pc": 120,
+                    "acc": 5,
+                    "operand": 7
                   }
                 ]
               }
