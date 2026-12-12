@@ -1,5 +1,5 @@
 /* Shared Lesson Summary standard for eligible H446 and J277 lessons.
-   Today's recap is read from the existing objectives, not a duplicate bank.
+   H446 recaps use the central Exit Ticket table; J277 keeps its existing objectives.
    Next topics come from existing curriculum data and authored lesson content. */
 // Read existing literal curriculum data without executing hub scripts.
 function curriculumFromHub(html,course){
@@ -47,7 +47,45 @@ async function getText(url){
   if(!response.ok)throw new Error('Curriculum source unavailable: '+url);
   return response.text();
 }
-async function nextLessonContent(course,id){
+function parseH446ExitTable(csv){
+  const lines=csv.replace(/^\uFEFF/,'').trimEnd().split(/\r?\n/);
+  const header='course,lesson_id,year_group,status,summary_1,summary_2,summary_3,next_lesson_id,next_preview_override,source_path,notes';
+  const parse=line=>{
+    if(!/^"(?:[^"]|"")*"(?:,"(?:[^"]|"")*")*$/.test(line))throw new Error('Invalid H446 exit CSV row');
+    return [...line.matchAll(/"((?:[^"]|"")*)"/g)].map(m=>m[1].replace(/""/g,'"'));
+  };
+  if(parse(lines.shift()).join(',')!==header)throw new Error('Unexpected H446 exit CSV header');
+  const records=new Map();
+  for(const line of lines){
+    const fields=parse(line);
+    if(fields.length!==11)throw new Error('Unexpected H446 exit CSV field count');
+    const [course,key,year,status,b1,b2,b3,nextKey,preview,source]=fields;
+    const id=Number(key),summary=[b1,b2,b3];
+    const protectedEnding=['protected_guided','protected_assessment','protected_review'].includes(status);
+    if(course!=='H446'||!/^\d{3}$/.test(key)||!((id>=1&&id<=160)||(id>=181&&id<=320))||year!==(id<=160?'12':'13')||records.has(id))throw new Error('Invalid or duplicate H446 exit lesson ID: '+key);
+    if(!protectedEnding&&!['retained','proposed'].includes(status))throw new Error('Unknown H446 exit status: '+status);
+    if(protectedEnding?summary.some(Boolean):summary.some(x=>!x.trim()||x.length>180)||summary.join(' ').length>500)throw new Error('Invalid H446 exit recap: '+key);
+    if(nextKey&&(!/^\d{3}$/.test(nextKey)||Number(nextKey)!==id+1||id===160||id===320))throw new Error('Invalid H446 exit next ID: '+key);
+    if(preview.length>240||source!==`lessons/h446/lesson-${key}/${status==='protected_guided'?'guided':'index'}.html`)throw new Error('Invalid H446 exit source: '+key);
+    records.set(id,{status,protectedEnding,summary,nextId:nextKey?Number(nextKey):null,preview});
+  }
+  if(records.size!==300)throw new Error('Incomplete H446 exit table');
+  for(const [id,record] of records){
+    const expected=id!==160&&id!==320&&records.has(id+1)?id+1:null;
+    if(record.nextId!==expected)throw new Error('Missing or inconsistent H446 exit sequence: '+id);
+  }
+  return records;
+}
+function h446PreviewDetail(records,id,nextId,authoredDetail){
+  const current=records?.get(id),next=records?.get(nextId);
+  if(current?.nextId!==nextId)return authoredDetail;
+  return current.preview||(next?.status==='proposed'?next.summary[0]:authoredDetail);
+}
+async function readH446ExitTable(){
+  const root=new URL('../../',import.meta.url);
+  return parseH446ExitTable(await getText(new URL('data/exit-ticket/h446.csv',root)));
+}
+async function nextLessonContent(course,id,h446Table){
   const root=new URL('../../',import.meta.url);
   const [hub,bankText]=await Promise.all([
     getText(new URL(course+'-hub.html',root)),
@@ -66,7 +104,7 @@ async function nextLessonContent(course,id){
   const title=doc.querySelector('#overview h1')?.textContent.trim().replace(/^Lesson\s+\d{3}\s*[·:–—-]\s*/i,'');
   const objective=readObjectives(doc.getElementById('overview'))[0];
   if(!title||!objective||title.length>110||objective.length>240)return null;
-  return {next:title,detail:objective};
+  return {next:title,detail:h446PreviewDetail(h446Table,id,next.id,objective)};
 }
 // Older H446 pages use a plain list under the explicitly labelled objectives.
 function readObjectives(overview){
@@ -99,7 +137,14 @@ export async function prepareExitSummary(){
   if(!match||!page||!overview||page.dataset.exitSummary==='true')return false;
   const course=match[1].toLowerCase(),id=Number(match[2]);
   if(!eligibleLesson(course,id,document))return false;
-  const objectives=readObjectives(overview).map(value=>{
+  // H446 only: independent recap text, with the original source as fallback.
+  const h446Table=course==='h446'?await readH446ExitTable().catch(error=>{
+    console.warn('H446 exit table unavailable; using existing objectives:',error);
+    return null;
+  }):null;
+  const record=h446Table?.get(id);
+  if(record?.protectedEnding)return false;
+  const objectives=(record?.summary||readObjectives(overview)).map(value=>{
     const text=value.replace(/[;.]$/,'');
     return text?text[0].toUpperCase()+text.slice(1):'';
   }).filter(Boolean);
@@ -107,7 +152,7 @@ export async function prepareExitSummary(){
   if(objectives.length<1||objectives.length>5||objectives.some(x=>x.length>180)||objectives.join(' ').length>500)return false;
   // The recap depends only on this lesson. Do not revert to a legacy ticket
   // merely because the next lesson cannot be verified or fetched.
-  const content=await nextLessonContent(course,id).catch(error=>{
+  const content=await nextLessonContent(course,id,h446Table).catch(error=>{
     console.warn('Next lesson preview unavailable:',error);
     return null;
   });
