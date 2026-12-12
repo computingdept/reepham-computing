@@ -18691,41 +18691,58 @@
                 "title": "Trace the queue",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Processed",
-                      "Newly added",
-                      "Queue after"
+                    "type": "bfs-stepper",
+                    "vertices": [
+                      "A",
+                      "B",
+                      "C",
+                      "D",
+                      "E"
                     ],
-                    "rows": [
+                    "edges": [
                       [
                         "A",
-                        "B, C",
-                        "B, C"
+                        "B"
+                      ],
+                      [
+                        "A",
+                        "C"
                       ],
                       [
                         "B",
-                        "D",
-                        "C, D"
+                        "D"
                       ],
                       [
                         "C",
-                        "—",
                         "D"
                       ],
                       [
                         "D",
-                        "E",
                         "E"
-                      ],
-                      [
-                        "E",
-                        "—",
-                        "Empty"
                       ]
                     ],
-                    "emphasizeRows": [
-                      4
+                    "start": "A",
+                    "positions": [
+                      [
+                        32,
+                        72
+                      ],
+                      [
+                        100,
+                        32
+                      ],
+                      [
+                        100,
+                        112
+                      ],
+                      [
+                        168,
+                        72
+                      ],
+                      [
+                        236,
+                        72
+                      ]
                     ]
                   }
                 ]
