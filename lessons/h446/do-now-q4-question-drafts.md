@@ -6,6 +6,8 @@ Status: draft review, not published. Authority for allocation: [balanced v3](do-
 
 For code-writing challenges, use a short meaningful scenario, clear requirements and only necessary inputs/assumptions. Students select the construct and write the C# code independently. Do not supply the algorithm or starter code unless tracing, debugging or code completion is the intended skill. Keep questions achievable within 2–3 minutes, and model formatted code and useful test cases on the separate answer screen. Retain non-programming practical challenge types unchanged.
 
+**Test-data rule (approved 12 December 2026):** Supply meaningful input values on the question screen where appropriate; include boundary values for selection and validation, and representative inputs for functions and other code-writing tasks. Put expected outputs or return values on the answer screen only. Do not add artificial test inputs to tracing questions or self-contained output tasks. Test data must not supply the algorithm.
+
 ## Batch 001–010 — 2026-12-12
 
 Source evidence: direct New Learning checks in 001, 002, 003, 006, 007, 009, 010; authored Do Now answers in 001, 002, 003, 006, 007, 009, 010; current conditional bank prompts/answers read from master map. H446 specification clauses checked against [official OCR PDF](https://www.ocr.org.uk/images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf) text (1.4.1(b)–(i), 2.2.1(a)); H446 spec screenshot request failed, parsed text accessible. [J277 specification](https://www.ocr.org.uk/Images/558027-specification-gcse-computer-science-j277.pdf), 1.2.4 numbers, confirms GCSE unsigned range, conversions, addition/overflow; actual individual prerequisites not guaranteed. [H446/01 June 2017 mark scheme](https://www.ocr.org.uk/Images/472539-mark-scheme-computing-principles.pdf), Q6(a)–(d), supports conversion, shift and floating-point subtraction working including normalisation (page 13 screenshot checked); [H446/01 SAM](https://www.ocr.org.uk/Images/170852-unit-h446-1-computer-systems-sample-assessment-materials.pdf) search evidence supports integer two’s-complement subtraction; exact Paper 2 selection question/mark scheme evidence pending. No claim that every task was individually matched to an OCR question. No lesson or live bank changes. All answers checked by arithmetic or reasoning.
@@ -203,6 +205,15 @@ else
 ```
 Index 1 is the second element. Tests: second value 4 → Cold; 5 → Not cold. No array mutation required; taught access and selection only.
 
+
+## Test-data refinement — 12 December 2026
+
+001–020 reviewed for the new rule. Only 010, 015, 019 and 020 require refinement. 016 already provides trace inputs; 017 already specifies the required sequence. Calculation tasks unchanged. Live bank remains the sole authority.
+
+- 010: Test data (one mark at a time): 49, 50, 79, 80. Expected: Test the highest threshold first. 49 → Fail; 50 → Pass; 79 → Pass; 80 → Distinction.
+- 015: Test data (enter in this order): 49, 50, 60, 30, 100. Expected: 49, 50, 60, 30, 100 → 3.
+- 019: Test data: Points(0) and Points(7). Expected: Points(0) returns 0. Points(7) returns 14.
+- 020: Test data (two separate runs): [8, 4, 9] and [8, 5, 9]. Expected: Index 1 is the second element. [8, 4, 9] → Cold; [8, 5, 9] → Not cold.
 
 ## Checkpoint
 
