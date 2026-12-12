@@ -180,3 +180,80 @@ The proposed recaps preserve the existing lesson topics; they are not a new spec
 
 ### Cumulative status: 001–160
 160/300 mapped routes reviewed. 87 keep existing recap, 68 proposed recap improvements, 5 guided/assessment exceptions. Year 12 taught-route audit complete; 20 NEA slots excluded. Next: 181–320 (Year 13). Proposed content not published, no changes to HTML, other phases, CSS/JS or J277. Actual classroom display and an exit-only text source remain outstanding.
+
+## Year 13 completion: 181–320
+
+All 140 published routes fetched and inspected for title, objective text, exit section, shared engine and assessment/timing markers. All have an objective list, exit section and shared script. Retain the Lesson 225 exemplar unchanged. Review classifications concern summary wording and eligibility, not complete classroom or specification validation.
+
+- Retain existing wording (85): 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 215, 216, 217, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 230, 231, 233, 234, 235, 236, 237, 238, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 262, 267, 274, 278, 283, 284, 285, 296, 303, 316, 317, 318, 319, 320.
+- Proposed recap improvements (46): 201, 229, 232, 239, 261, 263, 264, 265, 266, 268, 269, 270, 271, 272, 273, 275, 276, 277, 279, 281, 282, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 297, 298, 299, 300, 301, 302, 304, 307, 309, 310, 311, 312, 313, 314, 315.
+- Protected timed/assessment endings (9): 212, 213, 214, 222, 250, 280, 305, 306, 308.
+
+| Lesson | Proposed three-point recap (not published) |
+| --- | --- |
+| 201 | Calculate a hash-table index; Resolve collisions by checking successive positions (linear probing); Explain what makes a good hash-table design |
+| 229 | Recognise procedural, object-oriented and functional styles; Compare how paradigms organise data and operations, including languages that support several styles; Distinguish method overriding from hiding when using base-class references |
+| 232 | Read OCR pseudocode for opening and closing files; Trace readLine and end-of-file conditions; Write file output using openWrite, writeLine and close |
+| 239 | Identify inputs, outputs and preconditions; Explain how caching works and its benefits and drawbacks; Explain why reusable components are needed |
+| 261 | Explain immediate, direct, indirect and indexed addressing; Calculate the value retrieved using a memory table; Distinguish general assembly notation from LMC instructions |
+| 263 | Distinguish BRP, BRZ and BRA; Trace a counter-controlled LMC loop; Explain how a negative accumulator stops the loop |
+| 264 | Explain how an operating system manages access to hardware; Explain process, memory, file and device management; Explain how permissions and isolation protect data |
+| 265 | Trace INP and STA in LMC; Explain Ready, Running and Waiting process states; Explain how a print queue manages jobs from several programs |
+| 266 | Explain how a page table maps pages to frames; Calculate page numbers, offsets and physical addresses; Explain page faults and how segmentation differs from paging |
+| 268 | Trace FCFS, SJF and SRT scheduling; Trace round robin and multilevel feedback queues; Compare responsiveness, waiting times and switching overhead |
+| 269 | Explain real-time operating system deadlines; Describe embedded and distributed operating systems; Distinguish multi-user systems from multitasking |
+| 270 | Explain how BIOS starts the boot process; Explain how device drivers allow an OS to communicate with hardware; Explain uses and resource costs of virtual machines |
+| 271 | Distinguish application software from utilities; Explain rights associated with open-source licensing; Compare open and closed source using cost, support and suitability |
+| 272 | Identify primary and foreign keys; Use INNER JOIN to retrieve matching records; Filter joined results using WHERE |
+| 273 | Explain how a compiler translates source code; Explain how an interpreter executes program statements; Explain how an assembler translates assembly instructions |
+| 275 | Distinguish entities, attributes and records; Explain primary and foreign keys; Explain how indexes support searches and foreign keys link tables |
+| 276 | Draw entity relationship diagrams; Represent one-to-many relationships using a foreign key; Resolve many-to-many relationships using a linking table |
+| 277 | Explain 1NF and 2NF, including partial dependencies; Remove transitive dependencies to reach 3NF; Explain the benefits and costs of database indexing |
+| 279 | Use INSERT and DELETE to change records; Distinguish DELETE from DROP TABLE; Use LIKE with % and _ wildcards |
+| 281 | Distinguish data capture, validation, verification and referential integrity; Explain atomicity, consistency, isolation and durability; Explain how transactions and locking protect shared records |
+| 282 | Distinguish LANs and WANs; Compare client-server and peer-to-peer models; Explain the roles of network interface cards, switches, access points and routers |
+| 286 | Explain how lossless compression preserves the original data; Explain how lossy compression discards some information; Choose a compression method for a given application |
+| 287 | Encode and decode consecutive repeated values using RLE; Explain how dictionary coding replaces repeated strings; Compare storage savings and overheads |
+| 288 | Explain symmetric encryption and its key-sharing problem; Explain public and private keys in asymmetric encryption; Explain why secure connections can combine the two methods |
+| 289 | Explain the purpose of a fixed-length cryptographic hash; Explain integrity checking and hash collisions; Explain why passwords need suitable one-way hashing and a unique random value |
+| 290 | Identify and explain specific misconceptions; Correct errors using worked examples; Apply corrected knowledge to a new problem |
+| 291 | Construct HTML documents using head and body elements; Explain how labels and names identify form inputs; Distinguish client-side checks from server-side validation and explain GET limitations |
+| 292 | Use CSS selectors and declarations to control appearance; Use JavaScript events to update page elements; Distinguish HTML structure, CSS presentation and JavaScript behaviour |
+| 293 | Explain client-side processing and why checks can be bypassed; Explain how server-side processing validates and protects records; Compare processing choices using speed, security and workload |
+| 294 | Explain crawling and indexing; Explain how PageRank uses links between pages; Explain damping, repeated calculation and other ranking signals |
+| 295 | Identify the four Acts named in H446 and distinguish historical from current data protection law; Explain principles for handling personal data; Distinguish computer misuse, copyright and investigatory powers |
+| 297 | Evaluate energy use, hardware lifetime and electronic waste; Evaluate censorship and freedom of expression; Explain accessible design using contrast, labels and keyboard access |
+| 298 | Trace a backtracking algorithm that chooses or skips values; Identify dead ends using the stopping conditions; Return to earlier decisions and explore alternative branches |
+| 299 | Explain how data mining finds useful patterns; Choose suitable charts for different types of data; Interpret relationships without assuming causation |
+| 300 | Explain why a heuristic may not find the best solution; Compare local and total route costs using a model; Explain how pipelining overlaps stages and why delays affect throughput |
+| 301 | Identify growth in the number of operations using Big O; Distinguish time complexity from space complexity; Explain why Big O describes growth rather than exact runtime |
+| 302 | Identify the sorted-input precondition; Trace how the algorithm counts distinct values; Evaluate time and space complexity and test empty, equal and distinct values |
+| 304 | Demonstrate knowledge using unfamiliar questions rather than topic checklists alone; Connect Paper 1 knowledge with Paper 2 algorithms and programming; Identify specific misconceptions for targeted revision |
+| 307 | Identify the precise error in an exam response; Show full working and explain the method; Apply the corrected method to a new problem |
+| 309 | Identify errors in problem reading, algorithm state or pseudocode; Explain bound updates, recursive returns and data-structure operations; Retest the method with new data |
+| 310 | Trace recursive calls and returned values; Identify the base case and progress towards it; Explain how recursion uses call-stack memory |
+| 311 | Distinguish runs of equal adjacent values from unique values; Trace a counter that counts runs; Test empty, all-equal, alternating and separated-repeat arrays |
+| 312 | Normalise signed binary mantissas and adjust exponents; Convert negative integers to eight-bit two's complement; Simplify Boolean expressions and show each law used |
+| 313 | Trace LMC accumulator and mailbox values; Schedule processes and label Gantt chart boundaries; Distinguish processor performance factors from OS services |
+| 314 | Explain primary and foreign keys; Use INNER JOIN and WHERE to retrieve matching records; Explain the roles of HTML, CSS, JavaScript and server-side checks |
+| 315 | Explain the roles of DNS, IP and TCP; Compare run-length, dictionary and lossy compression; Distinguish hashing from symmetric and asymmetric encryption |
+
+### Specific exceptions and verification notes
+- 266: third objective is visibly truncated at “fragmentatio”. The New Learning phase contains the complete explanation and worked address calculation. The proposed recap is based on that actual content. Do not change the Objectives phase in this task.
+- 298–302 and 304: inspected New Learning as well as overview to expand very short or generic headings into useful lesson-specific recaps. 303 remains sufficiently concise.
+- 229 and 201: preserve the concepts already taught, including method hiding and linear probing, rather than introduce new concepts. The proposals clarify where needed.
+- Protected assessment/timed endings above remain unchanged, including 222 whose closed-book timing triggers the protection. Feedback lessons 215, 307 and 309 remain normal teaching/reteaching candidates. Prior lesson previews of assessments may still be generated by the central renderer; no change made.
+- 320: final taught lesson; the next preview is omitted by the current sequence logic. Do not invent a next lesson.
+- Proposals do not change legal content or claim independent specification verification.
+
+## Final course-wide audit status
+300/300 mapped routes inspected (160 Year 12, 140 Year 13); 20 protected Year 12 NEA slots outside the mapped teaching routes.
+
+| Decision | Year 12 | Year 13 | Total |
+| --- | ---: | ---: | ---: |
+| Retain recap | 87 | 85 | 172 |
+| Proposed recap changes | 68 | 46 | 114 |
+| Guided or assessment exceptions | 5 | 9 | 14 |
+| Total | 160 | 140 | 300 |
+
+All proposals are documentation only. No lesson HTML, objective text, shared CSS/JavaScript or J277 source changed. The shared generator currently derives text from the overview and does not support exit-only overrides. A separately approved H446-only override source and narrowly scoped exit renderer change would be needed to publish proposed wording without changing other phases. Retain fallback to existing objectives and verified curriculum sequencing; never override protected assessment or NEA endings. Browser verification remains outstanding. No claims that proposed text is already live.
