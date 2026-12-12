@@ -1017,7 +1017,7 @@
 | 270 | Q1 | L269 | Published T/F | All operating systems must provide a graphical user interface. | False — Some systems use a command-line interface or run without a GUI. | Pending source/content audit |
 | 270 | Q2 | L141 | Published MCQ | Which ACID property requires all-or-nothing transaction completion? | Atomicity | Pending source/content audit |
 | 270 | Q3 | L105 | Bank replacement (conditional) | Which type of memory retains startup routines when power is removed? | ROM or firmware flash. | Authored; local visual verification pending |
-| 270 | Q4 | L203 | Authoritative structured bank | A three-input Boolean output Q is 1 for ABC = 000, 001, 100 and 101, and 0 for all other combinations. Draw a Karnaugh map and simplify Q. Use A for rows and BC for columns in the order 00, 01, 11, 10. | Q = ¬B | Authored; local visual verification pending; deferred visual: Three-input blank K-map question resource |
+| 270 | Q4 | L203 | Authoritative structured bank | Q = 1 for ABC = 000, 001, 100 and 101. Q = 0 otherwise. a) Complete the Karnaugh map. b) Simplify Q using the map. Show your working. | Q = ¬B | Three-input stepper pilot; local visual verification pending |
 | 271 | Q1 | L270 | Published T/F | A device driver provides an interface between the OS and hardware. | True — Drivers let the system operate particular devices. | Pending source/content audit |
 | 271 | Q2 | L086 | Published MCQ | Which type of error causes incorrect results despite valid syntax? | Logic error | Pending source/content audit |
 | 271 | Q3 | L112 | Bank replacement (conditional) | What is utility software? | System software that maintains, protects or manages the computer system. | Pending source/content audit |
