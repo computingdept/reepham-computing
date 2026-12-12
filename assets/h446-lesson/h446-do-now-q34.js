@@ -269,7 +269,7 @@ function buildTreeStepper(b,final){
     const edges=[],nodes=[];
     for(const n of visible){
       const p=positions.get(n.value);
-      if(n.parent!==null){const q=positions.get(n.parent);edges.push(svgEl('line',{x1:q.x,y1:q.y,x2:p.x,y2:p.y,stroke:'currentColor','stroke-width':2,opacity:.65}));}
+      if(n.parent!==null){const q=positions.get(n.parent);const dx=p.x-q.x,dy=p.y-q.y,len=Math.hypot(dx,dy),ox=24*dx/len,oy=24*dy/len;edges.push(svgEl('line',{x1:q.x+ox,y1:q.y+oy,x2:p.x-ox,y2:p.y-oy,stroke:'currentColor','stroke-width':2,opacity:.65}));}
       nodes.push(svgEl('circle',{cx:p.x,cy:p.y,r:24,class:n===current?'pv-one':'pv-cell'}),svgEl('text',{x:p.x,y:p.y+8,'text-anchor':'middle',class:'pv-value'},n.value));
     }
     s.replaceChildren(...edges,...nodes);
