@@ -218,3 +218,23 @@ Index 1 is the second element. Tests: second value 4 → Cold; 5 → Not cold. N
 ## Checkpoint
 
 20/300 drafted and implemented in the authoritative bank; first batch 7 retain, 1 answer-only refinement, 2 question/answer refinements; second batch 10 replacements. All proposed numbered sources earlier than destination; six early-course source overlaps retained as documented in v3. No new content introduced before teaching. 001 GCSE diagnostic, not an assumption of universal prior attainment. Exact source-level bank and authored markup compatibility, OCR selection exam evidence and classroom fit remain pending before implementation. L001–020 Q4 migrated into the authoritative bank; L008 teacher-approved visual reference. L009 now uses the −45 task. L011–020 implemented; local visual checks pending. Next: 021–030.
+
+
+## Batch 021–030 — implemented 12 December 2026
+
+Balanced v3 allocation used, not the superseded preliminary list. Source New Learning directly inspected: L004,010,011,013,014,017,020,021,028. The specific programming constructs and data-structure operations are evidenced there. The questions are RHS-authored, not attributed to exam papers. Preserve Q1–Q3. Test data supplied for code-writing tasks where useful, trace data provided for L024. Model code and expected results table use the shared renderer. L025 and L030 show text-aligned matrix/map rather than SVG; grouping described explicitly in L030. Visual QA outstanding.
+
+| Lesson | Teaching source | Question | Expected result |
+|---|---|---|---|
+| 021 | L013 + L010 + L014 | A cinema stores seat numbers in an existing C# integer array called seats with 2 rows and 3 columns. Write nested loops to display all six seat numbers, one per line, in row order. Test data: row 0 = 10, 11, 12; row 1 = 20, 21, 22. | 10, 11, 12 / 20, 21, 22 → 10, 11, 12, 20, 21, 22 |
+| 022 | L011 | A garden designer needs to calculate the area of a square plot. Write a C# function called Area that accepts an integer side length and returns the area in square metres. Test data: Area(3) and Area(5). | Area(3) → 9; Area(5) → 25 |
+| 023 | L020 | An empty linear queue has front = 0 and rear = −1. Apply these operations in order: enqueue 6, enqueue 9, dequeue, enqueue 12. Give the removed value, remaining queue from front to rear, and final front and rear indexes. | 9, 12 |
+| 024 | L014 | A program displays row and column indexes using nested loops. Trace the code. Write the four output lines in the correct order. | 4 output lines |
+| 025 | L021 | A directed graph has vertices A, B and C. Its edges are A → B, B → C and C → A. Draw the 3 × 3 adjacency matrix using A, B, C as both row and column labels. A row is the starting vertex. | 3 directed edges |
+| 026 | L020 | An empty stack has top = −1. Apply: push 5, push 8, pop, push 3, pop. Give the two values removed, the remaining stack and the final top index. | Remaining: 5 |
+| 027 | L004 | Normalise 11100000 0011 using an 8-bit two’s-complement fractional mantissa and a 4-bit two’s-complement exponent. Show each change to the mantissa and exponent. | 10000000 0001 |
+| 028 | L011 | A sports club displays a message when a member arrives. Write a C# procedure called Welcome that accepts a string name and displays Welcome followed by the name. Test data: Welcome("Sam") and Welcome("Alex"). | Welcome("Sam") → Welcome Sam; Welcome("Alex") → Welcome Alex |
+| 029 | L017 | A science class records four whole-number temperatures: 12, 15, 18, 20. Write C# code to declare and initialise an integer array called readings with these values, then display its third element. | 12, 15, 18, 20 → 18 |
+| 030 | L028 | Draw a two-input Karnaugh map for Q. A labels the rows and B labels the columns. Truth table: AB = 00 → 0; 01 → 1; 10 → 0; 11 → 1. Group the adjacent 1s and write the simplified expression. | Q = B |
+
+Checkpoint: 30/300 structured Q4 records, 001–030. Next 031–040; no redesign or changes to shared renderer.

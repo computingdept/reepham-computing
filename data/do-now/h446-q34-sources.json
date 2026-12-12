@@ -5478,8 +5478,43 @@
       },
       "q4": {
         "sourceRefs": [
-          "L019"
-        ]
+          "L013",
+          "L010",
+          "L014"
+        ],
+        "replacement": {
+          "question": "A cinema stores seat numbers in an existing C# integer array called seats with 2 rows and 3 columns.\nWrite nested loops to display all six seat numbers, one per line, in row order.\nTest data: row 0 = 10, 11, 12; row 1 = 20, 21, 22.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "for (int r = 0; r < 2; r++)\n{\n    for (int c = 0; c < 3; c++)\n        Console.WriteLine(seats[r,c]);\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Input rows",
+                  "Output order"
+                ],
+                "rows": [
+                  [
+                    "10, 11, 12 / 20, 21, 22",
+                    "10, 11, 12, 20, 21, 22"
+                  ]
+                ]
+              },
+              "note": "Each number appears on a separate line."
+            }
+          }
+        }
       }
     },
     "022": {
@@ -5490,11 +5525,43 @@
       },
       "q4": {
         "sourceRefs": [
-          "L021"
+          "L011"
         ],
         "replacement": {
-          "question": "An undirected graph has vertices A, B, C, D and edges A–B, A–C, C–D. Write its adjacency list.",
-          "answer": "A: B, C; B: A; C: A, D; D: C. Each undirected edge appears at both ends."
+          "question": "A garden designer needs to calculate the area of a square plot.\nWrite a C# function called Area that accepts an integer side length and returns the area in square metres.\nTest data: Area(3) and Area(5).",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public static int Area(int side)\n{\n    return side * side;\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Function call",
+                  "Return value"
+                ],
+                "rows": [
+                  [
+                    "Area(3)",
+                    "9"
+                  ],
+                  [
+                    "Area(5)",
+                    "25"
+                  ]
+                ]
+              }
+            }
+          }
         }
       }
     },
@@ -5511,8 +5578,38 @@
       },
       "q4": {
         "sourceRefs": [
-          "L022"
-        ]
+          "L020"
+        ],
+        "replacement": {
+          "question": "An empty linear queue has front = 0 and rear = −1. Apply these operations in order: enqueue 6, enqueue 9, dequeue, enqueue 12.\nGive the removed value, remaining queue from front to rear, and final front and rear indexes.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Follow the operations",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "Operation     Front Rear\nEnqueue 6       0    0\nEnqueue 9       0    1\nDequeue         1    1\nEnqueue 12      1    2"
+                  }
+                ]
+              },
+              {
+                "title": "2. Read the queue",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "The dequeue removes 6. The active items occupy indexes 1 and 2."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "9, 12",
+              "note": "Removed: 6. Front = 1; rear = 2."
+            }
+          }
+        }
       }
     },
     "024": {
@@ -5527,16 +5624,38 @@
       },
       "q4": {
         "sourceRefs": [
-          "L020"
+          "L014"
         ],
         "replacement": {
-          "question": "Push 4 then 8 onto a stack, then pop once. What value is removed, and what remains?",
-          "answer": "8 is removed; 4 remains. A stack is LIFO.",
-          "steps": [
-            "Push 4: [4].",
-            "Push 8: [4, 8].",
-            "Pop the top item: 8 is removed; [4] remains."
-          ]
+          "question": "A program displays row and column indexes using nested loops.\nTrace the code. Write the four output lines in the correct order.",
+          "questionCode": "for (int r = 0; r < 2; r++)\n    for (int c = 0; c < 2; c++)\n        Console.WriteLine(r + \":\" + c);",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Follow the outer loop",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "For r = 0, c runs from 0 to 1. For r = 1, c starts at 0 again."
+                  }
+                ]
+              },
+              {
+                "title": "2. Record each output",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "0:0\n0:1\n1:0\n1:1"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "4 output lines",
+              "note": "The inner loop runs twice for each outer-loop iteration."
+            }
+          }
         }
       }
     },
@@ -5548,8 +5667,38 @@
       },
       "q4": {
         "sourceRefs": [
-          "L017"
-        ]
+          "L021"
+        ],
+        "replacement": {
+          "question": "A directed graph has vertices A, B and C. Its edges are A → B, B → C and C → A.\nDraw the 3 × 3 adjacency matrix using A, B, C as both row and column labels. A row is the starting vertex.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Place a 1 for each edge",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "Set A,B; B,C; C,A to 1. All other cells are 0."
+                  }
+                ]
+              },
+              {
+                "title": "2. Complete the matrix",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "     A B C\n A   0 1 0\n B   0 0 1\n C   1 0 0"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "3 directed edges",
+              "note": "Do not mirror the entries for a directed graph."
+            }
+          }
+        }
       }
     },
     "026": {
@@ -5564,53 +5713,36 @@
       },
       "q4": {
         "sourceRefs": [
-          "L025"
+          "L020"
         ],
         "replacement": {
-          "question": "Binary search for 23 in [2, 7, 11, 16, 23, 31, 44]. Give the zero-based indices checked, in order.",
-          "answer": "3 → 5 → 4 (values 16 → 31 → 23). Each comparison narrows the sorted search interval.",
-          "steps": [
-            "low = 0, high = 6; mid = (0 + 6) DIV 2 = 3. Value = 16. 16 < 23: set low = 4.",
-            "low = 4, high = 6; mid = (4 + 6) DIV 2 = 5. Value = 31. 31 > 23: set high = 4.",
-            "low = 4, high = 4; mid = (4 + 4) DIV 2 = 4. Value = 23. 23 = 23: found."
-          ],
-          "trace": {
-            "columns": [
-              "Step",
-              "Low",
-              "High",
-              "Mid",
-              "Value",
-              "Action"
+          "question": "An empty stack has top = −1. Apply: push 5, push 8, pop, push 3, pop.\nGive the two values removed, the remaining stack and the final top index.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Follow the stack",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "Operation    Stack     Top\nPush 5       [5]        0\nPush 8       [5, 8]     1\nPop          [5]        0\nPush 3       [5, 3]     1\nPop          [5]        0"
+                  }
+                ]
+              },
+              {
+                "title": "2. Read the removed values",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "The first pop removes 8; the second removes 3."
+                  }
+                ]
+              }
             ],
-            "rows": [
-              [
-                "1",
-                "0",
-                "6",
-                "3",
-                "16",
-                "low = 4"
-              ],
-              [
-                "2",
-                "4",
-                "6",
-                "5",
-                "31",
-                "high = 4"
-              ],
-              [
-                "3",
-                "4",
-                "4",
-                "4",
-                "23",
-                "Found"
-              ]
-            ],
-            "note": "",
-            "result": "3 → 5 → 4. Found at index 4."
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Remaining: 5",
+              "note": "Removed in order: 8, 3. Top = 0."
+            }
           }
         }
       }
@@ -5621,8 +5753,39 @@
       },
       "q4": {
         "sourceRefs": [
-          "L026"
-        ]
+          "L004"
+        ],
+        "replacement": {
+          "question": "Normalise 11100000 0011 using an 8-bit two’s-complement fractional mantissa and a 4-bit two’s-complement exponent.\nShow each change to the mantissa and exponent.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Check the leading bits",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "A negative normalised mantissa begins 10. Shift left while it begins 11."
+                  }
+                ]
+              },
+              {
+                "title": "2. Shift and decrease the exponent",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "Mantissa   Exponent\n11100000   0011\n11000000   0010\n10000000   0001",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "10000000 0001",
+              "note": "The value stays −2."
+            }
+          }
+        }
       }
     },
     "028": {
@@ -5631,8 +5794,44 @@
       },
       "q4": {
         "sourceRefs": [
-          "L004"
-        ]
+          "L011"
+        ],
+        "replacement": {
+          "question": "A sports club displays a message when a member arrives.\nWrite a C# procedure called Welcome that accepts a string name and displays Welcome followed by the name.\nTest data: Welcome(\"Sam\") and Welcome(\"Alex\").",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public static void Welcome(string name)\n{\n    Console.WriteLine(\"Welcome \" + name);\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Procedure call",
+                  "Output"
+                ],
+                "rows": [
+                  [
+                    "Welcome(\"Sam\")",
+                    "Welcome Sam"
+                  ],
+                  [
+                    "Welcome(\"Alex\")",
+                    "Welcome Alex"
+                  ]
+                ]
+              }
+            }
+          }
+        }
       }
     },
     "029": {
@@ -5647,16 +5846,40 @@
       },
       "q4": {
         "sourceRefs": [
-          "L006"
+          "L017"
         ],
         "replacement": {
-          "question": "Add 01000000 0011 and 01000000 0010 using an 8-bit two’s-complement fractional mantissa and 4-bit two’s-complement exponent. Show alignment and the normalised result.",
-          "answer": "Align both exponents to 3: shift the second mantissa right, 01000000 → 00100000. Add: 01000000 + 00100000 = 01100000. Result: 01100000 0011, already normalised (0.75 × 2³ = 6).",
-          "steps": [
-            "Align the exponents to 3: shift the second mantissa right to 00100000.",
-            "Add the mantissas: 01000000 + 00100000 = 01100000.",
-            "The result is already normalised: 01100000 0011."
-          ]
+          "question": "A science class records four whole-number temperatures: 12, 15, 18, 20.\nWrite C# code to declare and initialise an integer array called readings with these values, then display its third element.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "int[] readings = {12, 15, 18, 20};\nConsole.WriteLine(readings[2]);",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Input array",
+                  "Output"
+                ],
+                "rows": [
+                  [
+                    "12, 15, 18, 20",
+                    "18"
+                  ]
+                ]
+              },
+              "note": "Array indexes start at 0."
+            }
+          }
         }
       }
     },
@@ -5668,8 +5891,37 @@
       },
       "q4": {
         "sourceRefs": [
-          "L007"
-        ]
+          "L028"
+        ],
+        "replacement": {
+          "question": "Draw a two-input Karnaugh map for Q. A labels the rows and B labels the columns.\nTruth table: AB = 00 → 0; 01 → 1; 10 → 0; 11 → 1.\nGroup the adjacent 1s and write the simplified expression.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Fill the Karnaugh map",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "       B\n       0  1\nA  0   0  1\n   1   0  1"
+                  }
+                ]
+              },
+              {
+                "title": "2. Group the right-hand column",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "The two 1s are adjacent. B stays 1 while A changes. Keep B and leave out A."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Q = B"
+            }
+          }
+        }
       }
     },
     "031": {

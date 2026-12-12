@@ -444,3 +444,8 @@ Teacher approved meaningful test inputs on the question screen, with expected ou
 ### Expected results + shared Do Now standard — 12 December 2026
 
 Teacher approved replacing the tiny Check your code label with a same-size Expected results heading and aligned test table. Six H446 Q4 entries L010/015/016/017/019/020 now hold explicit two-column tests; unchanged code, inputs, source references and unrelated questions. L016 uses calls/output; L017 has no input and displays its required output sequence. Shared renderer accepts C# and ERL code styling and validates the tests structure; scoped CSS only for expected results. Six lesson files changed solely to bust asset caches. Shared standards updated for J277 parallel work; no J277 content or renderer migration in this commit. Actual classroom/mobile visual QA pending.
+
+
+### H446 Q4 bank L021–030 — 12 December 2026
+
+Balanced v3 allocations implemented; all nine earlier teaching sources inspected. Ten Q4 records migrated, with content-free shells. C# nested loops, function, procedure, and 1D array questions include test data and expected results; nested-loop trace, linear queue, stack, directed adjacency matrix, negative normalisation and two-input K-map included. Verified source chronology, schema and unchanged Q1–Q3 markup; model results checked by logic. L025/L030 use aligned text grids; no shared rendering changes. Existing source-specific visuals replaced only for Q4 where the approved allocation changes the task. No C# execution or local projector/mobile test performed. 30/300 migrated. Next L031–040.
