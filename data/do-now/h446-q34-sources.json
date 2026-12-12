@@ -18822,42 +18822,43 @@
                 "title": "Update shortest known distances",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Visited",
+                    "type": "dijkstra-stepper",
+                    "vertices": [
+                      "A",
                       "B",
                       "C",
                       "D"
                     ],
-                    "rows": [
+                    "edges": [
                       [
                         "A",
-                        "3",
-                        "8",
-                        "∞"
+                        "B",
+                        3
+                      ],
+                      [
+                        "A",
+                        "C",
+                        8
                       ],
                       [
                         "B",
-                        "3",
-                        "5",
-                        "10"
+                        "C",
+                        2
+                      ],
+                      [
+                        "B",
+                        "D",
+                        7
                       ],
                       [
                         "C",
-                        "3",
-                        "5",
-                        "6"
-                      ],
-                      [
                         "D",
-                        "3",
-                        "5",
-                        "6"
+                        1
                       ]
                     ],
-                    "emphasizeRows": [
-                      3
-                    ]
+                    "directed": true,
+                    "start": "A",
+                    "goal": "D"
                   }
                 ]
               }
