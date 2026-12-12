@@ -377,7 +377,8 @@ function applyReviewedH446MindMapQ34(){
     if(!Array.isArray(refs)||!refs.length||!refs.every(ref=>/^L\d{3}$/.test(ref)&&Number(ref.slice(1))<lesson))continue;
     items[n-1].label="Q"+n+" · "+(n===3?"RETRIEVAL":"CHALLENGE")+" · TAUGHT · "+refs.join(" + ");
     const replacement=validReplacement(source);
-    if(replacement){
+    // Keep a complete authored question/answer pair until this guided engine can render structured working.
+    if(replacement&&!replacement.worked&&!replacement.trace){
      items[n-1].text=replacement.question;
      items[n-1].answer=replacement.answer;
      delete items[n-1].explanation;
