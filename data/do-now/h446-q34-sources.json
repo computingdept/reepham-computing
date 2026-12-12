@@ -9290,14 +9290,14 @@
           "L203"
         ],
         "replacement": {
-          "question": "A three-input Boolean output Q is 1 for ABC = 000, 001, 100 and 101, and 0 for all other combinations. Draw a Karnaugh map and simplify Q. Use A for rows and BC for columns in the order 00, 01, 11, 10.",
+          "question": "Q = 1 for ABC = 000, 001, 100 and 101. Q = 0 otherwise.\na) Complete the Karnaugh map.\nb) Simplify Q using the map. Show your working.",
           "worked": {
             "steps": [
               {
-                "title": "Complete the map and group the four 1s",
+                "title": "Worked Karnaugh map",
                 "blocks": [
                   {
-                    "type": "matrix",
+                    "type": "kmap-stepper",
                     "rowAxis": "A",
                     "columnAxis": "BC",
                     "rowLabels": [
@@ -9331,39 +9331,36 @@
                         "rows": 2,
                         "cols": 2
                       }
-                    ]
-                  }
-                ]
-              },
-              {
-                "title": "Compare the variables in the group",
-                "blocks": [
-                  {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Input",
-                      "Within group",
-                      "Decision"
                     ],
-                    "rows": [
-                      [
-                        "A",
-                        "0 and 1",
-                        "Remove A"
-                      ],
-                      [
-                        "B",
-                        "Always 0",
-                        "Keep ¬B"
-                      ],
-                      [
-                        "C",
-                        "0 and 1",
-                        "Remove C"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      1
+                    "stages": [
+                      {
+                        "title": "1. Complete the map",
+                        "lines": [
+                          "Transfer the four 1s to their matching input combinations."
+                        ]
+                      },
+                      {
+                        "title": "2. Group the adjacent 1s",
+                        "equations": [
+                          "Q = (¬A ∧ ¬B ∧ ¬C) ∨ (¬A ∧ ¬B ∧ C)",
+                          "    ∨ (A ∧ ¬B ∧ ¬C) ∨ (A ∧ ¬B ∧ C)"
+                        ]
+                      },
+                      {
+                        "title": "3. Compare the grouped literals",
+                        "equations": [
+                          "¬A → A: changes — remove A",
+                          "¬B → ¬B: unchanged — keep ¬B",
+                          "¬C → C: changes — remove C"
+                        ]
+                      },
+                      {
+                        "title": "4. Simplify",
+                        "equations": [
+                          "Q = ¬B ∧ (¬A ∨ A) ∧ (¬C ∨ C)",
+                          "Q = ¬B ∧ 1 ∧ 1"
+                        ]
+                      }
                     ]
                   }
                 ]
@@ -9373,6 +9370,21 @@
               "label": "FINAL ANSWER",
               "value": "Q = ¬B"
             }
+          },
+          "questionResources": {
+            "type": "blank-kmap",
+            "rowAxis": "A",
+            "columnAxis": "BC",
+            "rowLabels": [
+              "0",
+              "1"
+            ],
+            "columnLabels": [
+              "00",
+              "01",
+              "11",
+              "10"
+            ]
           }
         }
       }
