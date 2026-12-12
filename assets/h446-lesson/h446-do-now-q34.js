@@ -294,6 +294,59 @@ function buildTreeStepper(b,final){
 
 
 
+
+/* Adjacent comparison visualisation for one ascending bubble-sort pass. */
+function bubblePassStates(b){
+  if(!b||b.type!=='bubble-pass-stepper'||!Array.isArray(b.values)||b.values.length<2||b.values.length>8||!b.values.every(v=>Number.isInteger(v)&&Math.abs(v)<=999))return null;
+  const cells=b.values.slice(),states=[];
+  for(let i=0;i<cells.length-1;i++){
+    const before=cells.slice(),swap=cells[i]>cells[i+1];
+    if(swap)[cells[i],cells[i+1]]=[cells[i+1],cells[i]];
+    states.push({i,before,after:cells.slice(),swap});
+  }
+  return states;
+}
+function buildBubblePassStepper(b,final){
+  const states=bubblePassStates(b);
+  const h=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
+  const svgEl=(tag,attrs,value)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(value!==undefined)n.textContent=value;return n;};
+  const root=h('div','pilot-step lesson-stepper'),top=h('div','pk-top'),status=h('span','pk-status');
+  top.append(h('h3','','One ascending bubble sort pass'),status);
+  const width=24+b.values.length*60;
+  const svg=svgEl('svg',{viewBox:'0 0 '+width+' 154',class:'pilot-visual',role:'img'});
+  const detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');root.append(top,svg,detail);
+  let stage=0;
+  const update=()=>{
+    const {i,before,after,swap}=states[stage],parts=[],last=stage===states.length-1;
+    status.textContent='Step '+(stage+1)+' of '+states.length;
+    const label=(x,y,value,cls,extra={})=>parts.push(svgEl('text',{x,y,'text-anchor':'middle',class:cls,...extra},value));
+    for(let j=0;j<before.length;j++){
+      const x=12+j*60,cx=x+27,selected=j===i||j===i+1;
+      label(cx,15,j,'pv-axis');
+      parts.push(svgEl('rect',{x,y:24,width:54,height:42,rx:5,class:'pv-cell'}));
+      if(selected)parts.push(svgEl('rect',{x:x+2,y:26,width:50,height:38,rx:4,fill:'none',stroke:'#bd8129','stroke-width':2.5}));
+      label(cx,51,before[j],'pv-value');
+      parts.push(svgEl('rect',{x,y:104,width:54,height:42,rx:5,class:(last&&j===after.length-1)||(selected&&swap)?'pv-one':'pv-cell'}));
+      if(selected&&!swap)parts.push(svgEl('rect',{x:x+2,y:106,width:50,height:38,rx:4,fill:'none',stroke:'#bd8129','stroke-width':2}));
+      label(cx,131,after[j],'pv-value');
+    }
+    const cx=12+i*60+27;
+    if(swap){
+      parts.push(svgEl('path',{d:'M'+cx+' 69 L'+(cx+60)+' 100 M'+(cx+60)+' 69 L'+cx+' 100',fill:'none',stroke:'#bd8129','stroke-width':2.5}));
+      for(const x of [cx,cx+60])parts.push(svgEl('path',{d:'M'+(x-5)+' 94 L'+x+' 100 L'+(x+5)+' 94',fill:'none',stroke:'#bd8129','stroke-width':2}));
+    }else{
+      for(const x of [cx,cx+60])parts.push(svgEl('path',{d:'M'+x+' 70 V99 M'+(x-5)+' 93 L'+x+' 99 L'+(x+5)+' 93',fill:'none',stroke:'#bd8129','stroke-width':2}));
+    }
+    svg.replaceChildren(...parts);
+    const content=[h('h3','','Compare indexes '+i+' and '+(i+1)),h('div','pk-equation',before[i]+(swap?' > ':' ≤ ')+before[i+1]+' — '+(swap?'swap':'no swap')),h('p','',swap?'Move the larger value to the right.':'The pair is already in ascending order.')];
+    if(last){content.push(h('div','pk-final',final.value));if(final.note)content.push(h('p','',final.note));}
+    detail.replaceChildren(...content);
+    svg.setAttribute('aria-label','Before: '+before.join(', ')+'. Compare indexes '+i+' and '+(i+1)+'. '+(swap?'Swap.':'No swap.')+' After: '+after.join(', ')+'.');
+  };
+  root.lessonStepper={canStep(direction){return (direction===1||direction===-1)&&stage+direction>=0&&stage+direction<states.length;},step(direction){if(!this.canStep(direction))return false;stage+=direction;update();return true;}};
+  root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
+}
+
 /* Hash-table insertion: derive explicit probe states from authored keys. */
 function hashInsertStates(b){
   if(!b||b.type!=='hash-insert-stepper'||!Number.isInteger(b.capacity)||b.capacity<3||b.capacity>7||!Array.isArray(b.keys)||b.keys.length<2||b.keys.length>b.capacity||!b.keys.every(k=>Number.isInteger(k)&&k>=0&&k<=999)||new Set(b.keys).size!==b.keys.length)return null;
@@ -576,12 +629,12 @@ export function validWorked(replacement) {
   const nonBlank=value=>typeof value==='string'&&value.trim().length>0;
   const blockValid=block=>block&&(
     (['text','code'].includes(block.type)&&nonBlank(block.text))||
-    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||
+    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||bubblePassStates(block)!==null||
     (block.type==='normalise'&&['beforeMantissa','beforeExponent','afterMantissa','afterExponent'].every(k=>nonBlank(block[k]))&&
       ['mantissaAction','exponentAction'].every(k=>nonBlank(block[k])))
   );
   const w=replacement?.worked;
-  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper'].includes(b?.type)):[];
+  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper','bubble-pass-stepper'].includes(b?.type)):[];
   if(steppers.length&&(steppers.length!==1||w.steps.length!==1||w.steps[0].blocks.length!==1||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   if(w?.presentation!==undefined&&(w.presentation!=='stepper'||steppers.length||!Array.isArray(w.steps)||w.steps.length<2||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   return Boolean(replacement&&nonBlank(replacement.question)&&w&&Array.isArray(w.steps)&&w.steps.length>=1&&w.steps.length<=5&&
@@ -622,6 +675,10 @@ function buildWorked(replacement) {
   const firstBlock=replacement.worked.steps[0].blocks[0];
   if(['hash-lookup-stepper','hash-bucket-stepper'].includes(firstBlock.type)){
     answer.append(buildHashOtherStepper(firstBlock,replacement.worked.final));
+    return answer;
+  }
+  if(firstBlock.type==='bubble-pass-stepper'){
+    answer.append(buildBubblePassStepper(firstBlock,replacement.worked.final));
     return answer;
   }
   if(firstBlock.type==='hash-insert-stepper'){
