@@ -1,0 +1,397 @@
+# H446 Do Now visual audit — baseline 12 December 2026
+
+## Scope and gates
+
+300 eligible lessons (001–160, 181–320); 600 Q3/Q4 slots. NEA 161–180 excluded. Audit of the canonical bank, existing mapping, deferred notes and current renderer contract. No renderer, CSS, JavaScript, question bank or lesson entry changes in this audit. Skill routing is a first-pass classification from prompt and stored block types, not final pedagogical or visual approval. Text-only Q3 definitions stay concise. Authored Q3 content must be opened before changing it. Do not infer diagrams from prose at runtime. Use explicit structured data, one navigation system, and the existing shared answer presentation standard. Keep 036–037 deferred as agreed. J277 development is separate; no uncoordinated shared edits.
+
+## Inventory and compatibility
+
+- Q4: 300/300 structured worked or legacy trace records.
+- Q3: 243 bank replacements; 57 authored slots requiring inspection.
+- 97 distinct Q4 lessons explicitly flagged in prior batch notes for later visual consideration. These are not an exhaustive visual backlog.
+- Mirrored source-contract checks: 543 bank records pass; 0 invalid; 57 authored slots not checked. This is a manual JS mirror of current validator conditions, not execution of the renderer or browser test.
+- No live/local classroom verification, individual source/answer accuracy verification or C#/SQL execution claimed.
+
+### Compatibility exceptions (repair before rollout)
+
+- No schema failures in mirrored checks.
+- L036/037 use a separate guided presentation engine; bank compatibility alone does not establish display.
+- Legacy text/trace replacements can be blocked by existing authored media guards. Verify actual overlay and navigation in browser.
+
+## Skill groups (each slot assigned one primary group)
+
+| Skill | Q4 count | Q3 count | Q4 lessons | Q3 lessons |
+|---|---:|---:|---|---|
+| Binary arithmetic and masks | 31 | 11 | 001, 002, 003, 004, 005, 006, 007, 009, 032, 035, 052, 069, 076, 089, 091, 092, 110, 116, 131, 144, 156, 193, 214, 249, 257, 259, 263, 286, 289, 297, 307 | 003, 004, 005, 006, 114, 124, 140, 193, 194, 209, 286 |
+| Floating/fixed point | 18 | 0 | 008, 011, 012, 013, 014, 018, 027, 031, 073, 094, 120, 143, 194, 195, 209, 213, 271, 315 | — |
+| Karnaugh maps | 7 | 0 | 030, 037, 145, 203, 245, 270, 312 | — |
+| Adders | 7 | 5 | 090, 106, 204, 243, 254, 290, 306 | 041, 097, 110, 125, 137 |
+| Flip-flops | 6 | 6 | 048, 060, 105, 248, 252, 288 | 042, 044, 089, 120, 196, 312 |
+| Stacks and queues | 17 | 18 | 023, 026, 034, 046, 049, 055, 062, 113, 115, 140, 152, 197, 198, 206, 247, 296, 320 | 032, 033, 038, 040, 045, 050, 056, 065, 091, 109, 119, 132, 138, 142, 146, 181, 215, 308 |
+| Trees | 10 | 12 | 058, 080, 108, 118, 128, 200, 224, 226, 275, 294 | 024, 031, 034, 052, 055, 074, 076, 090, 096, 112, 122, 130 |
+| Linked lists | 5 | 8 | 051, 114, 124, 199, 223 | 019, 020, 021, 080, 108, 118, 206, 223 |
+| Hash tables | 6 | 4 | 033, 054, 123, 201, 211, 300 | 023, 054, 058, 134 |
+| Sorting | 16 | 3 | 070, 081, 082, 087, 117, 139, 184, 185, 186, 187, 217, 222, 260, 262, 268, 308 | 082, 212, 247 |
+| Searching | 10 | 15 | 036, 059, 065, 107, 136, 188, 244, 250, 255, 282 | 039, 070, 071, 078, 084, 111, 121, 133, 145, 152, 157, 199, 210, 219, 309 |
+| Graphs and pathfinding | 21 | 4 | 025, 053, 056, 067, 083, 084, 085, 102, 130, 134, 149, 189, 190, 212, 218, 219, 221, 238, 292, 298, 319 | 221, 222, 238, 250 |
+| Recursion traces | 3 | 7 | 182, 183, 310 | 048, 182, 198, 232, 246, 305, 310 |
+| CPU and LMC | 9 | 3 | 093, 096, 097, 098, 125, 141, 153, 258, 273 | 092, 094, 255 |
+| Scheduling | 3 | 3 | 264, 280, 313 | 265, 267, 268 |
+| Memory mapping | 4 | 3 | 158, 265, 316, 318 | 260, 290, 313 |
+| Databases and SQL | 9 | 8 | 137, 148, 154, 160, 276, 277, 278, 304, 317 | 150, 151, 158, 272, 277, 279, 304, 306 |
+| Networking and security | 7 | 2 | 138, 147, 151, 157, 283, 284, 285 | 159, 291 |
+| Parallel processing | 10 | 2 | 016, 040, 072, 103, 122, 210, 237, 239, 253, 266 | 256, 258 |
+| Compression | 2 | 3 | 287, 311 | 287, 315, 318 |
+| File handling | 1 | 1 | 303 | 303 |
+| Boolean algebra | 12 | 2 | 063, 099, 111, 121, 146, 202, 215, 242, 251, 267, 295, 305 | 141, 320 |
+| Trace and array states | 7 | 7 | 024, 061, 109, 142, 227, 232, 240 | 073, 079, 106, 144, 218, 311, 319 |
+| Programming | 67 | 1 | 010, 015, 017, 019, 020, 021, 022, 028, 029, 038, 039, 041, 042, 043, 044, 045, 050, 057, 064, 066, 068, 071, 074, 075, 077, 079, 086, 088, 095, 100, 101, 104, 112, 119, 126, 133, 135, 150, 155, 181, 191, 192, 196, 205, 207, 208, 216, 220, 225, 228, 229, 230, 231, 234, 236, 246, 256, 261, 269, 272, 281, 291, 293, 299, 302, 309, 314 | 208 |
+| Complexity | 4 | 4 | 078, 132, 159, 301 | 077, 113, 251, 301 |
+| Other / concise explanation | 8 | 111 | 047, 127, 129, 233, 235, 241, 274, 279 | 002, 008, 013, 014, 015, 018, 026, 029, 035, 046, 047, 049, 051, 057, 059, 060, 061, 062, 063, 064, 066, 067, 068, 069, 072, 075, 081, 083, 085, 086, 087, 088, 093, 098, 099, 100, 101, 102, 103, 104, 105, 115, 116, 117, 123, 127, 128, 131, 135, 136, 139, 143, 147, 148, 149, 155, 156, 160, 183, 186, 188, 203, 207, 211, 225, 227, 228, 230, 231, 233, 236, 237, 239, 240, 241, 242, 244, 249, 253, 254, 259, 261, 263, 264, 266, 269, 270, 271, 273, 274, 276, 278, 280, 281, 282, 285, 288, 289, 292, 293, 294, 296, 297, 298, 299, 300, 302, 307, 314, 316, 317 |
+| Authored Q3 (inspect HTML) | 0 | 57 | — | 001, 007, 009, 010, 011, 012, 016, 017, 022, 025, 027, 028, 030, 036, 037, 043, 053, 095, 107, 126, 129, 153, 154, 184, 185, 187, 189, 190, 191, 192, 195, 197, 200, 201, 202, 204, 205, 213, 214, 216, 217, 220, 224, 226, 229, 234, 235, 243, 245, 248, 252, 257, 262, 275, 283, 284, 295 |
+
+## Reuse-first implementation order
+
+| Priority | Visual family | Existing format / proposed action | Pilot |
+|---|---|---|---|
+| 1 | Binary and floating point | Existing aligned code and normalise blocks; review significant operations, alignment, carry and consistency before adding UI | 031, 315 |
+| 2 | Karnaugh maps | Existing 2-input stepper and resource; extend reviewed schema for 3/4 input only as needed; no duplicate controls | 030, 270 |
+| 3 | Stack / queue / recursion | Existing structure-trace; reuse where valid; assess call-stack labels/returns separately | 032, 055, 310 |
+| 4 | Trees and linked lists | Existing depth-2 BST stepper; add reusable pointer/operation diagrams only for missing actions | 031, 114, 118 |
+| 5 | Hash table | Existing comparison table plus explicit indexed cell states for probes; prefer static states if readable | 054 |
+| 6 | Sorting and searching | Existing trace tables; reusable array states where operations need visuals | 081, 082, 087, 217 |
+| 7 | Graphs and pathfinding | Existing matrix/trace tables; graph resource plus shortest-path or BFS state, no invented edges for A* score-only questions | 053, 056, 084 |
+| 8 | Logic and clock | Static linked adders / labelled timing states before animation | 106, 060 |
+| 9 | CPU / scheduling / memory | Reuse existing table formats; explicit register, timeline or page mapping diagrams where educationally useful | 125, 313, 158 |
+| 10 | Database / networking / other | Static related-table or network diagrams where needed; retain SQL code/results and concise conceptual answers | 137, 147 |
+
+Before each rollout: verify question/answer and earlier source; approve one pilot at localhost; validate data centrally; check four-card and answer views, 1366×768, 1920×1080, 1280×720 and phone; ensure no clipping or duplicate controls. Mark each lesson independently as authored / compatible / locally verified / exception. No animation for its own sake.
+
+## Q3 candidates for visual working review
+
+Heuristic shortlist, not automatic replacements. Definitions and simple single-step recall may not require a diagram.
+
+- 005: Convert 11110110 from 8-bit two’s complement to denary. Show the signed place values.
+- 006: Convert 11110110 from 8-bit two’s complement to denary. Show the signed place values.
+- 050: What does Enqueue do in a queue?
+- 079: In the zero-indexed array [6, 2, 4], what value is stored at index 1?
+- 109: Enqueue X, then Y, onto an empty queue. Dequeue once. What remains?
+- 119: What happens to the front index after dequeue in a linear queue?
+- 134: What does a hash function calculate from a key in a hash table?
+- 144: What is the purpose of a trace table?
+- 146: Why is an empty-stack check needed before pop?
+- 181: What does pop return from a non-empty stack?
+- 193: Convert unsigned binary 00110100 to denary.
+- 212: In insertion sort, which elements shift right to make room for the next key?
+- 215: What value indicates an empty array-based stack in the taught model?
+- 308: What does the pop operation do to a non-empty stack?
+- 319: What does a trace table record?
+
+## Per-lesson routing and deferred notes
+
+| Lesson | Q3 skill | Q3 format | Q3 contract check | Q4 skill | Q4 format | Q4 contract check | Explicit deferred Q4 note |
+|---|---|---|---|---|---|---|---|
+| 001 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Binary arithmetic and masks | text | pass | — |
+| 002 | Other / concise explanation | legacy-steps | pass | Binary arithmetic and masks | code | pass | — |
+| 003 | Binary arithmetic and masks | text-only | pass | Binary arithmetic and masks | code, text | pass | — |
+| 004 | Binary arithmetic and masks | text-only | pass | Binary arithmetic and masks | code, text | pass | — |
+| 005 | Binary arithmetic and masks | legacy-steps | pass | Binary arithmetic and masks | code | pass | — |
+| 006 | Binary arithmetic and masks | legacy-steps | pass | Binary arithmetic and masks | code, text | pass | — |
+| 007 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Binary arithmetic and masks | code, text | pass | — |
+| 008 | Other / concise explanation | legacy-steps | pass | Floating/fixed point | text, code, normalise | pass | — |
+| 009 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Binary arithmetic and masks | code | pass | — |
+| 010 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Programming | code | pass | — |
+| 011 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Floating/fixed point | code, text | pass | — |
+| 012 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Floating/fixed point | text, normalise | pass | — |
+| 013 | Other / concise explanation | text-only | pass | Floating/fixed point | code, text | pass | — |
+| 014 | Other / concise explanation | text-only | pass | Floating/fixed point | code, text | pass | — |
+| 015 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 016 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Parallel processing | text | pass | — |
+| 017 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Programming | code | pass | — |
+| 018 | Other / concise explanation | text-only | pass | Floating/fixed point | code, text, normalise | pass | — |
+| 019 | Linked lists | text-only | pass | Programming | code | pass | — |
+| 020 | Linked lists | text-only | pass | Programming | code | pass | — |
+| 021 | Linked lists | text-only | pass | Programming | code | pass | — |
+| 022 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Programming | code | pass | — |
+| 023 | Hash tables | text-only | pass | Stacks and queues | structure-trace, text | pass | — |
+| 024 | Trees | text-only | pass | Trace and array states | text, code | pass | — |
+| 025 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Graphs and pathfinding | matrix, text | pass | — |
+| 026 | Other / concise explanation | text-only | pass | Stacks and queues | structure-trace, text | pass | — |
+| 027 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Floating/fixed point | text, code | pass | — |
+| 028 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Programming | code | pass | — |
+| 029 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 030 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Karnaugh maps | kmap-stepper | pass | — |
+| 031 | Trees | bst-stepper | pass | Floating/fixed point | code, text, normalise | pass | — |
+| 032 | Stacks and queues | structure-trace | pass | Binary arithmetic and masks | code, text | pass | — |
+| 033 | Stacks and queues | structure-trace | pass | Hash tables | code, comparison-table | pass | — |
+| 034 | Trees | bst-stepper | pass | Stacks and queues | structure-trace | pass | — |
+| 035 | Other / concise explanation | comparison-table | pass | Binary arithmetic and masks | text, code | pass | — |
+| 036 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Searching | legacy-trace | pass | — |
+| 037 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Karnaugh maps | kmap-stepper | pass | — |
+| 038 | Stacks and queues | structure-trace | pass | Programming | code | pass | — |
+| 039 | Searching | text-only | pass | Programming | code | pass | — |
+| 040 | Stacks and queues | structure-trace | pass | Parallel processing | code | pass | — |
+| 041 | Adders | code | pass | Programming | code | pass | — |
+| 042 | Flip-flops | text-only | pass | Programming | code | pass | — |
+| 043 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Programming | code | pass | — |
+| 044 | Flip-flops | comparison-table | pass | Programming | code | pass | — |
+| 045 | Stacks and queues | structure-trace | pass | Programming | code | pass | — |
+| 046 | Other / concise explanation | comparison-table | pass | Stacks and queues | structure-trace, code | pass | — |
+| 047 | Other / concise explanation | text-only | pass | Other / concise explanation | code, comparison-table | pass | — |
+| 048 | Recursion traces | text-only | pass | Flip-flops | comparison-table | pass | — |
+| 049 | Other / concise explanation | text-only | pass | Stacks and queues | structure-trace | pass | — |
+| 050 | Stacks and queues | text-only | pass | Programming | code | pass | — |
+| 051 | Other / concise explanation | text-only | pass | Linked lists | comparison-table | pass | Linked-list pointer diagram |
+| 052 | Trees | text-only | pass | Binary arithmetic and masks | code | pass | — |
+| 053 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Graphs and pathfinding | matrix | pass | — |
+| 054 | Hash tables | text-only | pass | Hash tables | comparison-table | pass | Hash table probing diagram |
+| 055 | Trees | text-only | pass | Stacks and queues | structure-trace | pass | Queue-to-stack transfer sequence |
+| 056 | Stacks and queues | text-only | pass | Graphs and pathfinding | comparison-table | pass | BFS graph and queue |
+| 057 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 058 | Hash tables | text-only | pass | Trees | bst-stepper | pass | — |
+| 059 | Other / concise explanation | text-only | pass | Searching | legacy-trace | pass | — |
+| 060 | Other / concise explanation | text-only | pass | Flip-flops | comparison-table | pass | Clock / D / Q timing diagram |
+| 061 | Other / concise explanation | text-only | pass | Trace and array states | comparison-table | pass | — |
+| 062 | Other / concise explanation | text-only | pass | Stacks and queues | structure-trace | pass | — |
+| 063 | Other / concise explanation | text-only | pass | Boolean algebra | code | pass | — |
+| 064 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 065 | Stacks and queues | text-only | pass | Searching | legacy-trace | pass | — |
+| 066 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 067 | Other / concise explanation | text-only | pass | Graphs and pathfinding | comparison-table | pass | Directed graph before/after |
+| 068 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 069 | Other / concise explanation | text-only | pass | Binary arithmetic and masks | code | pass | — |
+| 070 | Searching | text-only | pass | Sorting | comparison-table | pass | Merge sort split/merge visual |
+| 071 | Searching | text-only | pass | Programming | code | pass | — |
+| 072 | Other / concise explanation | text-only | pass | Parallel processing | code | pass | — |
+| 073 | Trace and array states | text-only | pass | Floating/fixed point | code | pass | — |
+| 074 | Trees | text-only | pass | Programming | code | pass | — |
+| 075 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 076 | Trees | text-only | pass | Binary arithmetic and masks | code | pass | — |
+| 077 | Complexity | text-only | pass | Programming | code | pass | — |
+| 078 | Searching | legacy-steps | pass | Complexity | comparison-table | pass | — |
+| 079 | Trace and array states | text-only | pass | Programming | code | pass | — |
+| 080 | Linked lists | text-only | pass | Trees | bst-stepper | pass | — |
+| 081 | Other / concise explanation | text-only | pass | Sorting | comparison-table | pass | Bubble sort array states |
+| 082 | Sorting | text-only | pass | Sorting | comparison-table | pass | Insertion sort shifts |
+| 083 | Other / concise explanation | text-only | pass | Graphs and pathfinding | comparison-table | pass | BFS graph and queue |
+| 084 | Searching | text-only | pass | Graphs and pathfinding | comparison-table | pass | Weighted graph / shortest path |
+| 085 | Other / concise explanation | text-only | pass | Graphs and pathfinding | comparison-table | pass | A* candidate graph if useful |
+| 086 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 087 | Other / concise explanation | text-only | pass | Sorting | comparison-table | pass | Merge sequence |
+| 088 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 089 | Flip-flops | text-only | pass | Binary arithmetic and masks | code | pass | — |
+| 090 | Trees | text-only | pass | Adders | comparison-table | pass | — |
+| 091 | Stacks and queues | text-only | pass | Binary arithmetic and masks | code | pass | — |
+| 092 | CPU and LMC | text-only | pass | Binary arithmetic and masks | code | pass | — |
+| 093 | Other / concise explanation | text-only | pass | CPU and LMC | comparison-table | pass | CPU/memory bus diagram |
+| 094 | CPU and LMC | text-only | pass | Floating/fixed point | code | pass | — |
+| 095 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Programming | code | pass | — |
+| 096 | Trees | text-only | pass | CPU and LMC | comparison-table | pass | Accumulator trace visual if useful |
+| 097 | Adders | text-only | pass | CPU and LMC | comparison-table | pass | LMC mailbox visual if useful |
+| 098 | Other / concise explanation | text-only | pass | CPU and LMC | comparison-table | pass | LMC mailbox visual if useful |
+| 099 | Other / concise explanation | text-only | pass | Boolean algebra | code | pass | — |
+| 100 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 101 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 102 | Other / concise explanation | text-only | pass | Graphs and pathfinding | comparison-table | pass | BFS graph and queue |
+| 103 | Other / concise explanation | text-only | pass | Parallel processing | code | pass | Multicore waves |
+| 104 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 105 | Other / concise explanation | text-only | pass | Flip-flops | comparison-table | pass | Clock / D / Q timing diagram |
+| 106 | Trace and array states | text-only | pass | Adders | comparison-table, code | pass | Connected full adders |
+| 107 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Searching | legacy-trace | pass | — |
+| 108 | Linked lists | text-only | pass | Trees | bst-stepper | pass | — |
+| 109 | Stacks and queues | text-only | pass | Trace and array states | comparison-table | pass | — |
+| 110 | Adders | text-only | pass | Binary arithmetic and masks | code | pass | — |
+| 111 | Searching | text-only | pass | Boolean algebra | comparison-table | pass | Logic circuit if useful |
+| 112 | Trees | text-only | pass | Programming | code | pass | — |
+| 113 | Complexity | text-only | pass | Stacks and queues | structure-trace | pass | — |
+| 114 | Binary arithmetic and masks | text-only | pass | Linked lists | comparison-table | pass | Linked-list removal |
+| 115 | Other / concise explanation | text-only | pass | Stacks and queues | structure-trace | pass | — |
+| 116 | Other / concise explanation | text-only | pass | Binary arithmetic and masks | code | pass | — |
+| 117 | Other / concise explanation | text-only | pass | Sorting | comparison-table | pass | Bubble sort array states |
+| 118 | Linked lists | text-only | pass | Trees | comparison-table | pass | BST before/after leaf removal |
+| 119 | Stacks and queues | text-only | pass | Programming | code | pass | — |
+| 120 | Flip-flops | text-only | pass | Floating/fixed point | code | pass | — |
+| 121 | Searching | text-only | pass | Boolean algebra | code | pass | — |
+| 122 | Trees | text-only | pass | Parallel processing | code | pass | — |
+| 123 | Other / concise explanation | text-only | pass | Hash tables | comparison-table | pass | Hash probing diagram |
+| 124 | Binary arithmetic and masks | text-only | pass | Linked lists | comparison-table | pass | Linked-list insertion |
+| 125 | Adders | text-only | pass | CPU and LMC | comparison-table | pass | CPU register transfer |
+| 126 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Programming | code | pass | — |
+| 127 | Other / concise explanation | text-only | pass | Other / concise explanation | comparison-table | pass | — |
+| 128 | Other / concise explanation | text-only | pass | Trees | bst-stepper | pass | — |
+| 129 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Other / concise explanation | code | pass | — |
+| 130 | Trees | text-only | pass | Graphs and pathfinding | comparison-table | pass | BFS graph and queue |
+| 131 | Other / concise explanation | text-only | pass | Binary arithmetic and masks | code | pass | — |
+| 132 | Stacks and queues | text-only | pass | Complexity | comparison-table | pass | — |
+| 133 | Searching | text-only | pass | Programming | code | pass | — |
+| 134 | Hash tables | text-only | pass | Graphs and pathfinding | matrix | pass | — |
+| 135 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 136 | Other / concise explanation | text-only | pass | Searching | legacy-trace | pass | — |
+| 137 | Adders | text-only | pass | Databases and SQL | comparison-table | pass | Related tables/key links |
+| 138 | Stacks and queues | text-only | pass | Networking and security | comparison-table | pass | — |
+| 139 | Other / concise explanation | text-only | pass | Sorting | comparison-table | pass | Merge sequence |
+| 140 | Binary arithmetic and masks | text-only | pass | Stacks and queues | structure-trace | pass | — |
+| 141 | Boolean algebra | text-only | pass | CPU and LMC | comparison-table | pass | LMC mailbox visual if useful |
+| 142 | Stacks and queues | text-only | pass | Trace and array states | comparison-table | pass | — |
+| 143 | Other / concise explanation | text-only | pass | Floating/fixed point | code | pass | — |
+| 144 | Trace and array states | text-only | pass | Binary arithmetic and masks | code | pass | — |
+| 145 | Searching | text-only | pass | Karnaugh maps | kmap-stepper | pass | — |
+| 146 | Stacks and queues | text-only | pass | Boolean algebra | code | pass | — |
+| 147 | Other / concise explanation | text-only | pass | Networking and security | comparison-table | pass | TCP/IP encapsulation |
+| 148 | Other / concise explanation | text-only | pass | Databases and SQL | comparison-table | pass | 2NF table relationships |
+| 149 | Other / concise explanation | text-only | pass | Graphs and pathfinding | comparison-table | pass | Weighted graph and route |
+| 150 | Databases and SQL | text-only | pass | Programming | code | pass | — |
+| 151 | Databases and SQL | text-only | pass | Networking and security | comparison-table | pass | Network topology and forwarding |
+| 152 | Searching | text-only | pass | Stacks and queues | structure-trace | pass | — |
+| 153 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | CPU and LMC | comparison-table | pass | CPU register transfer |
+| 154 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Databases and SQL | comparison-table | pass | Related records and invalid FK |
+| 155 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 156 | Other / concise explanation | text-only | pass | Binary arithmetic and masks | code | pass | — |
+| 157 | Searching | text-only | pass | Networking and security | comparison-table | pass | Client/server encryption stages |
+| 158 | Databases and SQL | text-only | pass | Memory mapping | comparison-table | pass | Page/frame mapping |
+| 159 | Networking and security | text-only | pass | Complexity | comparison-table | pass | — |
+| 160 | Other / concise explanation | text-only | pass | Databases and SQL | comparison-table | pass | 2NF table relationships |
+| 181 | Stacks and queues | text-only | pass | Programming | code | pass | — |
+| 182 | Recursion traces | text-only | pass | Recursion traces | structure-trace, code | pass | — |
+| 183 | Other / concise explanation | text-only | pass | Recursion traces | comparison-table | pass | Recursive call and return states |
+| 184 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Sorting | comparison-table | pass | Bubble sort array states |
+| 185 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Sorting | comparison-table | pass | Bubble sort early exit passes |
+| 186 | Other / concise explanation | text-only | pass | Sorting | comparison-table | pass | Insertion sort shifts |
+| 187 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Sorting | comparison-table | pass | Merge sequence |
+| 188 | Other / concise explanation | text-only | pass | Searching | legacy-trace | pass | — |
+| 189 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Graphs and pathfinding | matrix | pass | — |
+| 190 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Graphs and pathfinding | comparison-table | pass | Weighted graph and shortest path |
+| 191 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Programming | code | pass | — |
+| 192 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Programming | code | pass | — |
+| 193 | Binary arithmetic and masks | text-only | pass | Binary arithmetic and masks | code | pass | — |
+| 194 | Binary arithmetic and masks | text-only | pass | Floating/fixed point | code | pass | — |
+| 195 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Floating/fixed point | code, normalise | pass | — |
+| 196 | Flip-flops | text-only | pass | Programming | code | pass | — |
+| 197 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Stacks and queues | structure-trace | pass | — |
+| 198 | Recursion traces | text-only | pass | Stacks and queues | structure-trace | pass | — |
+| 199 | Searching | text-only | pass | Linked lists | comparison-table | pass | Linked-list pointer changes |
+| 200 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Trees | bst-stepper | pass | — |
+| 201 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Hash tables | comparison-table | pass | Hash table insertion and probing |
+| 202 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Boolean algebra | code | pass | — |
+| 203 | Other / concise explanation | text-only | pass | Karnaugh maps | kmap-stepper | pass | — |
+| 204 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Adders | comparison-table, code | pass | Connected full adders |
+| 205 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Programming | code | pass | — |
+| 206 | Linked lists | text-only | pass | Stacks and queues | structure-trace | pass | — |
+| 207 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 208 | Programming | text-only | pass | Programming | code | pass | — |
+| 209 | Binary arithmetic and masks | text-only | pass | Floating/fixed point | code | pass | — |
+| 210 | Searching | text-only | pass | Parallel processing | code | pass | — |
+| 211 | Other / concise explanation | text-only | pass | Hash tables | comparison-table | pass | Hash lookup probing |
+| 212 | Sorting | text-only | pass | Graphs and pathfinding | matrix | pass | — |
+| 213 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Floating/fixed point | code | pass | — |
+| 214 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Binary arithmetic and masks | code | pass | — |
+| 215 | Stacks and queues | text-only | pass | Boolean algebra | code | pass | — |
+| 216 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Programming | code | pass | — |
+| 217 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Sorting | comparison-table | pass | List-based quicksort partition |
+| 218 | Trace and array states | text-only | pass | Graphs and pathfinding | comparison-table | pass | Weighted graph and path |
+| 219 | Searching | text-only | pass | Graphs and pathfinding | comparison-table | pass | Weighted graph and previous nodes |
+| 220 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Programming | code | pass | — |
+| 221 | Graphs and pathfinding | text-only | pass | Graphs and pathfinding | comparison-table | pass | A* candidate updates |
+| 222 | Graphs and pathfinding | text-only | pass | Sorting | comparison-table | pass | Quicksort sublists |
+| 223 | Linked lists | text-only | pass | Linked lists | comparison-table | pass | Linked-list pointers |
+| 224 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Trees | bst-stepper | pass | — |
+| 225 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 226 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Trees | comparison-table | pass | Tree traversal diagram |
+| 227 | Other / concise explanation | text-only | pass | Trace and array states | comparison-table | pass | — |
+| 228 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 229 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Programming | code | pass | — |
+| 230 | Other / concise explanation | text-only | pass | Programming | comparison-table | pass | — |
+| 231 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 232 | Recursion traces | text-only | pass | Trace and array states | comparison-table | pass | — |
+| 233 | Other / concise explanation | text-only | pass | Other / concise explanation | comparison-table | pass | Development cycles |
+| 234 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Programming | code | pass | — |
+| 235 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Other / concise explanation | comparison-table | pass | — |
+| 236 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 237 | Other / concise explanation | text-only | pass | Parallel processing | comparison-table | pass | — |
+| 238 | Graphs and pathfinding | text-only | pass | Graphs and pathfinding | comparison-table | pass | Weighted graph and shortest path |
+| 239 | Other / concise explanation | text-only | pass | Parallel processing | code | pass | — |
+| 240 | Other / concise explanation | text-only | pass | Trace and array states | comparison-table | pass | — |
+| 241 | Other / concise explanation | text-only | pass | Other / concise explanation | comparison-table | pass | Booking dependency flow |
+| 242 | Other / concise explanation | text-only | pass | Boolean algebra | code | pass | — |
+| 243 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Adders | comparison-table, code | pass | Connected full adders |
+| 244 | Other / concise explanation | text-only | pass | Searching | legacy-trace | pass | — |
+| 245 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Karnaugh maps | kmap-stepper | pass | — |
+| 246 | Recursion traces | text-only | pass | Programming | code | pass | — |
+| 247 | Sorting | text-only | pass | Stacks and queues | structure-trace | pass | — |
+| 248 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Flip-flops | comparison-table | pass | Clock / D / Q timing diagram |
+| 249 | Other / concise explanation | text-only | pass | Binary arithmetic and masks | code | pass | — |
+| 250 | Graphs and pathfinding | text-only | pass | Searching | legacy-trace | pass | — |
+| 251 | Complexity | text-only | pass | Boolean algebra | code | pass | — |
+| 252 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Flip-flops | comparison-table | pass | Clock/D/Q timing diagram |
+| 253 | Other / concise explanation | text-only | pass | Parallel processing | comparison-table | pass | Parallel and dependent task timeline |
+| 254 | Other / concise explanation | text-only | pass | Adders | comparison-table, code | pass | Connected full adders |
+| 255 | CPU and LMC | text-only | pass | Searching | legacy-trace | pass | — |
+| 256 | Parallel processing | text-only | pass | Programming | code | pass | — |
+| 257 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Binary arithmetic and masks | code | pass | — |
+| 258 | Parallel processing | text-only | pass | CPU and LMC | comparison-table | pass | CPU register transfer |
+| 259 | Other / concise explanation | text-only | pass | Binary arithmetic and masks | code | pass | — |
+| 260 | Memory mapping | text-only | pass | Sorting | comparison-table | pass | Bubble sort array states |
+| 261 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 262 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Sorting | comparison-table | pass | Merge sequence |
+| 263 | Other / concise explanation | text-only | pass | Binary arithmetic and masks | code | pass | — |
+| 264 | Other / concise explanation | text-only | pass | Scheduling | comparison-table | pass | Scheduling timeline |
+| 265 | Scheduling | text-only | pass | Memory mapping | comparison-table | pass | Page/frame mapping |
+| 266 | Other / concise explanation | text-only | pass | Parallel processing | code | pass | — |
+| 267 | Scheduling | text-only | pass | Boolean algebra | code | pass | — |
+| 268 | Scheduling | text-only | pass | Sorting | comparison-table | pass | Quicksort sublists |
+| 269 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 270 | Other / concise explanation | text-only | pass | Karnaugh maps | matrix, comparison-table | pass | Three-input blank K-map question resource |
+| 271 | Other / concise explanation | text-only | pass | Floating/fixed point | code | pass | — |
+| 272 | Databases and SQL | text-only | pass | Programming | code | pass | — |
+| 273 | Other / concise explanation | text-only | pass | CPU and LMC | comparison-table | pass | LMC mailbox states |
+| 274 | Other / concise explanation | text-only | pass | Other / concise explanation | comparison-table | pass | — |
+| 275 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Trees | bst-stepper | pass | — |
+| 276 | Other / concise explanation | text-only | pass | Databases and SQL | comparison-table | pass | Key relationships |
+| 277 | Databases and SQL | text-only | pass | Databases and SQL | comparison-table | pass | 2NF relationships |
+| 278 | Other / concise explanation | text-only | pass | Databases and SQL | code, comparison-table | pass | — |
+| 279 | Databases and SQL | text-only | pass | Other / concise explanation | code, comparison-table | pass | Join links |
+| 280 | Other / concise explanation | text-only | pass | Scheduling | comparison-table | pass | SRT scheduling timeline |
+| 281 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 282 | Other / concise explanation | text-only | pass | Searching | legacy-trace | pass | — |
+| 283 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Networking and security | comparison-table | pass | Network topology |
+| 284 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Networking and security | comparison-table | pass | Packet reassembly |
+| 285 | Other / concise explanation | text-only | pass | Networking and security | comparison-table | pass | Network defence layers |
+| 286 | Binary arithmetic and masks | text-only | pass | Binary arithmetic and masks | code | pass | — |
+| 287 | Compression | text-only | pass | Compression | code | pass | — |
+| 288 | Other / concise explanation | text-only | pass | Flip-flops | comparison-table | pass | Clock/D/Q timing diagram |
+| 289 | Other / concise explanation | text-only | pass | Binary arithmetic and masks | code | pass | — |
+| 290 | Memory mapping | text-only | pass | Adders | comparison-table, code | pass | Connected full adders |
+| 291 | Networking and security | text-only | pass | Programming | code | pass | — |
+| 292 | Other / concise explanation | text-only | pass | Graphs and pathfinding | comparison-table | pass | Weighted graph and path |
+| 293 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 294 | Other / concise explanation | text-only | pass | Trees | bst-stepper | pass | — |
+| 295 | Authored Q3 (inspect HTML) | authored | authored: inspect lesson | Boolean algebra | code | pass | — |
+| 296 | Other / concise explanation | text-only | pass | Stacks and queues | structure-trace | pass | — |
+| 297 | Other / concise explanation | text-only | pass | Binary arithmetic and masks | code | pass | — |
+| 298 | Other / concise explanation | text-only | pass | Graphs and pathfinding | comparison-table | pass | A* candidate updates |
+| 299 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 300 | Other / concise explanation | text-only | pass | Hash tables | comparison-table | pass | Hash probing diagram |
+| 301 | Complexity | text-only | pass | Complexity | comparison-table | pass | — |
+| 302 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 303 | File handling | text-only | pass | File handling | comparison-table | pass | File cursor and line-read states |
+| 304 | Databases and SQL | text-only | pass | Databases and SQL | code, comparison-table | pass | — |
+| 305 | Recursion traces | text-only | pass | Boolean algebra | code | pass | — |
+| 306 | Databases and SQL | text-only | pass | Adders | comparison-table, code | pass | Connected full adders |
+| 307 | Other / concise explanation | text-only | pass | Binary arithmetic and masks | code | pass | — |
+| 308 | Stacks and queues | text-only | pass | Sorting | comparison-table | pass | Quicksort partition states |
+| 309 | Searching | text-only | pass | Programming | code | pass | — |
+| 310 | Recursion traces | text-only | pass | Recursion traces | comparison-table | pass | Recursive call stack and returns |
+| 311 | Trace and array states | text-only | pass | Compression | code | pass | RLE runs and encoded storage |
+| 312 | Flip-flops | text-only | pass | Karnaugh maps | matrix, comparison-table | pass | Three-input blank K-map resource and literal comparison |
+| 313 | Memory mapping | text-only | pass | Scheduling | comparison-table | pass | Round-robin scheduling timeline |
+| 314 | Other / concise explanation | text-only | pass | Programming | code | pass | — |
+| 315 | Compression | text-only | pass | Floating/fixed point | code | pass | — |
+| 316 | Other / concise explanation | text-only | pass | Memory mapping | comparison-table | pass | Page/frame mapping |
+| 317 | Other / concise explanation | text-only | pass | Databases and SQL | comparison-table | pass | Database key relationships |
+| 318 | Compression | text-only | pass | Memory mapping | comparison-table | pass | DNS and routing diagram |
+| 319 | Trace and array states | text-only | pass | Graphs and pathfinding | comparison-table | pass | Weighted graph and shortest path |
+| 320 | Boolean algebra | text-only | pass | Stacks and queues | structure-trace | pass | — |
+
+## Progress
+
+Audit baseline committed. All visual implementation, browser checks and pedagogical sign-off pending except previously teacher-verified pilots. Next: review compatibility exceptions and pilot aligned binary/floating-point working; preserve existing agreed designs.
