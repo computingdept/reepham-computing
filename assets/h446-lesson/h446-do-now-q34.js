@@ -292,27 +292,31 @@ function buildTreeStepper(b,final){
   update();return root;
 }
 
-/* Explicit linked-list insertion after an existing non-tail node.
+/* Explicit linked-list front/middle insertion or removal after an existing node.
    Array indices are node labels, not the values held in those nodes. */
 function validLinkedListStepper(b){
   if(!b||b.type!=='linked-list-stepper'||!['head','start'].includes(b.pointer)||!Array.isArray(b.nodes)||b.nodes.length<2||b.nodes.length>4)return false;
   const valid=n=>Number.isInteger(n)&&n>=0&&n<=99;
-  return b.nodes.every(valid)&&new Set(b.nodes).size===b.nodes.length&&valid(b.insert)&&!b.nodes.includes(b.insert)&&b.nodes.indexOf(b.after)>=0&&b.nodes.indexOf(b.after)<b.nodes.length-1;
+  if(!b.nodes.every(valid)||new Set(b.nodes).size!==b.nodes.length)return false;
+  if(b.remove!==undefined){const at=b.nodes.indexOf(b.after);return b.insert===undefined&&valid(b.remove)&&at>=0&&at+2<b.nodes.length&&b.nodes[at+1]===b.remove;}
+  return valid(b.insert)&&!b.nodes.includes(b.insert)&&(b.after===null||(b.nodes.indexOf(b.after)>=0&&b.nodes.indexOf(b.after)<b.nodes.length-1));
 }
 function buildLinkedListStepper(b,final){
   const h=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
   const svgEl=(tag,attrs,value)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(value!==undefined)n.textContent=String(value);return n;};
   const root=h('div','pilot-step lesson-stepper'),top=h('div','pk-top'),status=h('span','pk-status');
-  top.append(h('h3','','Insert after node '+b.after),status);
-  const order=b.nodes.slice(),at=order.indexOf(b.after),successor=order[at+1];
-  order.splice(at+1,0,b.insert);
-  const x=new Map(order.map((v,i)=>[v,86+80*i])),nullX=86+80*order.length,width=nullX+30;
+  const removing=b.remove!==undefined,front=b.after===null,stageCount=removing?2:3;
+  top.append(h('h3','',removing?'Remove node '+b.remove:front?'Insert at the front':'Insert after node '+b.after),status);
+  const order=b.nodes.slice(),at=order.indexOf(b.after),successor=order[at+(removing?2:1)];
+  if(removing)order.splice(at+1,1);else order.splice(at+1,0,b.insert);
+  const layout=removing?b.nodes:order;
+  const x=new Map(layout.map((v,i)=>[v,86+80*i])),nullX=86+80*layout.length,width=nullX+30;
   const svg=svgEl('svg',{viewBox:'0 0 '+width+' 152',class:'pilot-visual',role:'img'});
   const detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');root.append(top,svg,detail);
   let stage=0;
   const update=()=>{
-    status.textContent='Step '+(stage+1)+' of 3';
-    const active=stage===2?order:b.nodes;
+    status.textContent='Step '+(stage+1)+' of '+stageCount;
+    const finished=stage===stageCount-1,active=finished?order:b.nodes;
     const edge=(points,highlight)=>{
       const color=highlight?'#bd8129':'currentColor',sw=highlight?3:1.8;
       const last=points[points.length-1],prev=points[points.length-2],dx=last[0]-prev[0],dy=last[1]-prev[1],len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len;
@@ -321,33 +325,37 @@ function buildLinkedListStepper(b,final){
     };
     const label=(cx,cy,value,size=14)=>svg.append(svgEl('text',{x:cx,y:cy,'text-anchor':'middle',fill:'currentColor','font-size':size,'font-family':'Arial, sans-serif'},value));
     const node=(v,y)=>{
-      const cx=x.get(v),fresh=v===b.insert;
+      const cx=x.get(v),fresh=v===(removing?b.remove:b.insert);
       svg.append(svgEl('rect',{x:cx-20,y:y-18,width:40,height:36,rx:5,class:fresh?'pv-one':'pv-cell'}),svgEl('text',{x:cx,y:y+8,'text-anchor':'middle',class:'pv-value'},v));
       if(fresh)svg.append(svgEl('rect',{x:cx-20,y:y-18,width:40,height:36,rx:5,fill:'none',stroke:'#bd8129','stroke-width':2}));
     };
     svg.replaceChildren();
-    label(22,20,b.pointer,15);edge([[22,26],[22,46],[x.get(active[0])-20,46]],false);
+    label(22,20,b.pointer,15);edge([[22,26],[22,46],[x.get(active[0])-20,46]],finished&&front);
     active.forEach((v,i)=>{
       const target=active[i+1],end=target===undefined?nullX-18:x.get(target)-20;
-      edge([[x.get(v)+20,46],[end,46]],stage===2&&v===b.after);
+      edge([[x.get(v)+20,46],[end,46]],finished&&v===b.after);
     });
-    if(stage===1)edge([[x.get(b.insert)+20,111],[x.get(successor),111],[x.get(successor),64]],true);
+    if(!removing&&stage===1)edge([[x.get(b.insert)+20,111],[x.get(successor),111],[x.get(successor),64]],true);
     active.forEach(v=>node(v,46));label(nullX,51,'null',15);
-    if(stage<2){node(b.insert,111);label(x.get(b.insert),145,'New node',13);}
-    const titles=['Original linked list','Preserve the old link','Connect the new node'];
-    const explanations=[
+    if(!removing&&!finished){node(b.insert,111);label(x.get(b.insert),145,'New node',13);}
+    if(removing&&finished){node(b.remove,111);label(x.get(b.remove),145,'Bypassed node',13);}
+    const titles=removing?['Original linked list','Bypass the removed node']:['Original linked list','Preserve the old link','Connect the new node'];
+    const explanations=removing?[
+      'Node '+b.after+' currently points to node '+b.remove+'. The following node is '+successor+'.',
+      'Node '+b.after+' now points to '+successor+'. Node '+b.remove+' is no longer reachable from '+b.pointer+'. Its stored pointer need not be cleared.'
+    ]:[
       'The new node is prepared but is not yet in the list.',
-      'Copy the old next pointer ('+successor+') into the new node before changing node '+b.after+'.',
-      'Update the previous node to point to the new node. The old successor is still reachable.'
+      front?'Copy the current '+b.pointer+' pointer ('+successor+') into the new node first.':'Copy the old next pointer ('+successor+') into the new node before changing node '+b.after+'.',
+      front?'Move '+b.pointer+' to the new node. The old first node is still reachable.':'Update the previous node to point to the new node. The old successor is still reachable.'
     ];
     const content=[h('h3','',titles[stage])];
-    if(stage>0)content.push(h('p','pk-equation',stage===1?'next['+b.insert+'] = next['+b.after+']':'next['+b.after+'] = '+b.insert));
+    if(stage>0)content.push(h('p','pk-equation',removing?'next['+b.after+'] = next['+b.remove+']':stage===1?'next['+b.insert+'] = '+(front?b.pointer:'next['+b.after+']'):front?b.pointer+' = '+b.insert:'next['+b.after+'] = '+b.insert));
     content.push(h('p','',explanations[stage]));
-    if(stage===2){content.push(h('p','pk-final',final.value));if(final.note)content.push(h('p','',final.note));}
+    if(finished){content.push(h('p','pk-final',final.value));if(final.note)content.push(h('p','',final.note));}
     detail.replaceChildren(...content);
-    svg.setAttribute('aria-label',b.pointer+' points to '+active.join(' then ')+' then null.'+(stage===0?' New node '+b.insert+' is not connected.':stage===1?' New node '+b.insert+' points to '+successor+'.':' New node is now in the list.'));
+    svg.setAttribute('aria-label',b.pointer+' points to '+active.join(' then ')+' then null.'+(removing?(finished?' Node '+b.remove+' is bypassed.':' Node '+b.remove+' is to be removed.'):stage===0?' New node '+b.insert+' is not connected.':stage===1?' New node '+b.insert+' points to '+successor+'.':' New node is now in the list.'));
   };
-  root.lessonStepper={canStep(direction){return (direction===1||direction===-1)&&stage+direction>=0&&stage+direction<3;},step(direction){if(!this.canStep(direction))return false;stage+=direction;update();return true;}};
+  root.lessonStepper={canStep(direction){return (direction===1||direction===-1)&&stage+direction>=0&&stage+direction<stageCount;},step(direction){if(!this.canStep(direction))return false;stage+=direction;update();return true;}};
   root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});
   update();return root;
 }
