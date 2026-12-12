@@ -215,6 +215,75 @@ Accelerated review using the authoritative existing question map, including its 
 
 Batch totals: Retain 18; Strengthen 6; Source correction 2; Replace 32; Verify 2. These are review decisions, not final question selections. No Skills Hub links or exact specification clauses independently verified in this batch.
 
+## Allocation review — 101–160 (proposal only)
+
+Accelerated comparison against the master map. Reviewed all 60 existing Q4 slots; the eight pending authored prompts and answers (142, 144–147, 149, 152, 158) were read directly in their HTML Do Now sections. All eight are basic recall (trace-table purpose, byte size, AND-gate identity/output, TCP/IP layer, FIFO/LIFO, memory management); no suitable practical task found. The remaining 52 master-map prompts are also elementary recall or near-duplicate exercises in the context of this rotation. All 60 proposed for replacement or strengthening, not a final decision to rewrite every slot; preserve any useful current content if wider balance supports it. Conditional runtime overrides remain to be tested. No Q1–Q3 changes. Numeric prior-source check passed for all 60; source overlaps with Q1–Q3: 133 Q3. Source selection is provisional: exact teaching, specification clauses, depth and actual delivery still need checking. CPU scheduling (109) remains a title-level candidate; precise taught algorithm and worked example must be verified. Web skills allocated only after 150–153; database skills after 134–139; PageRank after 155. No NEA destinations.
+
+| Destination | Candidate source | Skill | Proposed task (not final question) |
+|---|---|---|---|
+| 101 | 046 | Recursive programming | Complete a recursive method |
+| 102 | 006 | Floating-point addition | Align exponents and add |
+| 103 | 096 | LMC arithmetic | Write a program to add two inputs |
+| 104 | 029 | Karnaugh map | Simplify a three-input map |
+| 105 | 040 | OOP constructors | Write a constructor |
+| 106 | 031 | D-type flip-flop | Complete a multi-edge timing diagram |
+| 107 | 082 | Quicksort | Partition a short list using a specified pivot and taught method |
+| 108 | 011 | C# functions | Write a function returning the larger of two values |
+| 109 | 030 | Full adder | Draw and label the circuit |
+| 110 | 083 | Dijkstra | Complete one row of shortest-path working |
+| 111 | 097 | LMC branches | Trace a short countdown loop |
+| 112 | 007 | Floating-point subtraction | Subtract and normalise |
+| 113 | 042 | Inheritance | Complete a derived class |
+| 114 | 084 | A* | Calculate g, h and f for candidate nodes |
+| 115 | 027 | Boolean algebra | Simplify using taught laws |
+| 116 | 003 | Bitwise masks | Apply a mask and convert result to hexadecimal |
+| 117 | 109 | CPU scheduling | Complete one scheduling timeline; verify precise algorithm taught |
+| 118 | 045 | Recursion tracing | Trace returns from a recursive function |
+| 119 | 030 | Half adder | Draw the circuit |
+| 120 | 041 | Encapsulation | Write a private attribute and public access method |
+| 121 | 081 | Merge sort | Merge two sorted lists |
+| 122 | 004 | Floating-point normalisation | Normalise a supplied number |
+| 123 | 073 | Trace tables | Complete a short trace table |
+| 124 | 028 | Karnaugh map | Group and simplify a small map |
+| 125 | 043 | Polymorphism | Complete an overridden method |
+| 126 | 097 | LMC branching | Complete a conditional branch instruction |
+| 127 | 020 | Stack and queue | Trace a combined operation |
+| 128 | 126 | Addressing modes | Calculate the value loaded using indexed addressing |
+| 129 | 005 | Floating-point conversion | Convert mantissa and exponent to denary |
+| 130 | 128 | Run-length encoding | Encode a short sequence |
+| 131 | 031 | D-type flip-flop | Draw the symbol and complete output values |
+| 132 | 129 | Dictionary compression | Encode using a supplied dictionary |
+| 133 | 074 | Big O | Determine complexity of short code |
+| 134 | 125 | LMC program trace | Trace accumulator and program counter |
+| 135 | 006 | Floating-point addition | Add and normalise |
+| 136 | 134 | Database keys | Identify primary and foreign keys in given tables |
+| 137 | 135 | Entity relationship diagrams | Draw a one-to-many relationship |
+| 138 | 136 | Normalisation 1NF/2NF | Remove partial dependencies from a small table |
+| 139 | 137 | Third normal form | Remove a transitive dependency |
+| 140 | 138 | SQL SELECT | Write a query with WHERE and ORDER BY |
+| 141 | 030 | Full adder | Draw a complete labelled circuit |
+| 142 | 139 | SQL UPDATE | Write an update with a WHERE clause |
+| 143 | 029 | Karnaugh map | Group and simplify |
+| 144 | 096 | LMC arithmetic | Write a short program |
+| 145 | 138 | SQL JOIN | Join two tables using matching keys |
+| 146 | 136 | Normalisation | Convert a small table to 2NF |
+| 147 | 011 | C# function | Write a short function |
+| 148 | 137 | Third normal form | Identify and remove a transitive dependency |
+| 149 | 084 | A* | Complete one f-score calculation and choice |
+| 150 | 007 | Floating-point subtraction | Calculate and normalise |
+| 151 | 139 | SQL INSERT | Insert one row with specified column names |
+| 152 | 150 | HTML | Write a labelled input or hyperlink |
+| 153 | 151 | CSS | Write a class-selector rule |
+| 154 | 152 | JavaScript | Complete code to change displayed text |
+| 155 | 153 | Web form validation | Complete input constraints |
+| 156 | 030 | Half/full adder | Draw one circuit, balancing previous allocations |
+| 157 | 155 | PageRank | Calculate one rank using supplied formula |
+| 158 | 135 | ERD | Resolve a many-to-many relationship |
+| 159 | 152 | JavaScript | Write a click handler or complete supplied code |
+| 160 | 138 | SQL JOIN | Write a short query with two tables |
+
+Batch: 60 provisional replacement/strengthening candidates; 8 previously unknown authored prompts inspected. No bank, lesson, CSS or JS edits.
+
 ## Checkpoint
 
-77 candidate skills (expanded and renumbered from the informal chat list); 48 teaching-evidence entries, 26 title-checked, 3 provisional. 100 Q4 destinations provisionally reviewed, not implemented. Source inputs: h446-hub.html; terminology-reading-age-audit.md (including 001–020 New Learning audit); do-now-question-map.md; individual lesson sources checked across the planning batches. Next: continue 101–160 allocation review and confirm pending catalogue sources, then coverage-balance all 300 destinations before final question generation. No lesson, bank, CSS or JS changes. No browser verification.
+77 candidate skills (expanded and renumbered from the informal chat list); 48 teaching-evidence entries, 26 title-checked, 3 provisional. 160 Q4 destinations provisionally reviewed, not implemented (Year 12 allocation pass complete). Source inputs: h446-hub.html; terminology-reading-age-audit.md (including 001–020 New Learning audit); do-now-question-map.md; individual lesson sources checked across the planning batches. Next: continue 181–240 allocation review, excluding NEA 161–180 and confirm pending catalogue sources, then coverage-balance all 300 destinations before final question generation. No lesson, bank, CSS or JS changes. No browser verification.
