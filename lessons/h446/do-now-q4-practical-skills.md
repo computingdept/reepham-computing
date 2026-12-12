@@ -38,24 +38,24 @@
 | S22 | Queues | 020 | 1.4.2 | E | Trace enqueue and dequeue |
 | S23 | Graphs | 021 | 1.4.2 | E | Draw a directed graph from given edges |
 | S24 | Binary search trees | 022 | 1.4.2 | T | Insert a value in a BST |
-| S25 | Hash tables | 023 | 1.4.2 | T | Calculate a hash index and place a value |
-| S26 | Binary search | 025 | 2.3.1 | T | Complete one search iteration |
+| S25 | Hash tables | 023 | 1.4.2 | E | Calculate a hash index and place a value |
+| S26 | Binary search | 025 | 2.3.1 | E | Complete one search iteration |
 | S27 | Logic gates and truth tables | 026 | 1.4.3 | E | Complete a truth table |
 | S28 | Boolean simplification | 027 | 1.4.3 | E | Simplify an expression |
 | S29 | Karnaugh maps | 028 | 1.4.3 | E | Group cells and simplify |
 | S30 | K-map to logic circuit | 029 | 1.4.3 | E | Draw the simplified circuit |
 | S31 | Half adder | 030 | 1.4.3 | E | Draw a labelled half adder |
 | S32 | Full adder | 030 | 1.4.3 | E | Draw a labelled full adder |
-| S33 | D-type flip-flop | 031 | 1.4.3 | T | Draw the flip-flop or complete a timing diagram; verify exact taught form |
+| S33 | D-type flip-flop | 031 | 1.4.3 | E | Draw the flip-flop or complete the rising-edge timing diagram modelled in 031 |
 | S34 | OOP class and object | 038 | 1.2.4 / 2.2.1 | E | Declare a class and create an instance |
 | S35 | OOP attributes and methods | 039 | 1.2.4 / 2.2.1 | E | Write a field and method |
-| S36 | OOP constructors | 040 | 1.2.4 / 2.2.1 | T | Write a constructor |
-| S37 | Encapsulation | 041 | 1.2.4 / 2.2.1 | T | Use a private attribute and public method |
-| S38 | Inheritance | 042 | 1.2.4 / 2.2.1 | T | Declare a derived class |
-| S39 | Polymorphism | 043 | 1.2.4 / 2.2.1 | T | Override an inherited method |
+| S36 | OOP constructors | 040 | 1.2.4 / 2.2.1 | E | Write a constructor |
+| S37 | Encapsulation | 041 | 1.2.4 / 2.2.1 | E | Use a private attribute and public method |
+| S38 | Inheritance | 042 | 1.2.4 / 2.2.1 | E | Declare a derived class |
+| S39 | Polymorphism | 043 | 1.2.4 / 2.2.1 | E | Override an inherited method |
 | S40 | Class modelling | 044 | 1.2.4 / 2.2.1 | E | Complete a class diagram |
-| S41 | Recursion tracing | 045 | 2.2.1 | T | Trace calls and returns |
-| S42 | Recursive programming | 046 | 2.2.1 | T | Complete a recursive method |
+| S41 | Recursion tracing | 045 | 2.2.1 | E | Trace calls and returns |
+| S42 | Recursive programming | 046 | 2.2.1 | E | Complete a recursive method |
 | S43 | In-order traversal | 052 | 2.3.1 | E | List nodes in in-order; earlier source possible |
 | S44 | Post-order/breadth-first traversal | 056 | 2.3.1 | E | List visited nodes |
 | S45 | Pre-order traversal | 052–056 | 2.3.1 | P | List visited nodes; exact source pending |
@@ -471,7 +471,7 @@ PASS: 300 distinct destination rows, no NEA 161–180 sources/destinations, all 
 
 Most frequent current declared Q4 source labels: L025: 34; L017: 30; L020: 24; L030: 20; L031: 16; L029: 12. Most frequent proposed primary source labels: L030: 18; L031: 13; L006: 11; L029: 11; L003: 10; L007: 9. Consecutive same-primary-source destinations: 5, 6, 11, 31, 41, 231, 243. Not automatically errors; review purpose, vary tasks and use actual taught sequence. Broad counts are not individual skill counts: e.g. 030 includes half/full adders. Need exact per-skill IDs, frequency, gap review, explicit Year 13 advanced variants, and verification of source/topic evidence before generation. Pre-order and flowchart unresolved; inspect before allocation. Do not claim complete coverage based on this table. No changes to the master map, runtime banks, lesson files, CSS or JS.
 
-## Balanced allocation v2 — 2026-12-12 (current planning table)
+## Balanced allocation v3 — 2026-12-12 (current planning table)
 
 Supersedes the earlier proposed allocations for planning only; the historical batches remain above for audit. No questions or runtime sources changed. Use the 300-row table below for generation after evidence gate. Primary skill IDs are assigned manually by intended task, not inferred solely from source lesson; composite skills are counted once, under primary ID. Added seven skills to original 77 (S78–S84); S45 pre-order and S48 flowchart remain unallocated until exact teaching established. Advanced Year 13 variants are deliberately introduced alongside long-term Year 12 retrieval. Source numbers are candidate evidence locations; specific methods must be confirmed, especially title-level Year 13 variants. Newly verified New Learning: 224 recursive BST insertion, 226 post-order/BFS, 236 algorithm contract and maximum trace, 243 recursive maze stack, 244 throughput model, 247 instruction pipeline, 249 time/space, 268 scheduling, 278 nested SELECT, 279 LIKE. Do not claim evidence for other revised variants solely from hub titles. The table is a proposal, not final approved question bank. Preserve suitable existing questions wherever their exact task matches. 036–037 rendering and 001/181 entry exceptions remain protected. Existing Q1–Q3 not edited.
 
@@ -501,72 +501,72 @@ Supersedes the earlier proposed allocations for planning only; the historical ba
 | 008 | S10 | Floating-point subtraction | 007 | Floating-point subtraction | Q1 |
 | 009 | S02 | Signed binary and two’s complement | 002 | Signed binary conversion | — |
 | 010 | S11 | C# sequence/selection | 009 | C# selection | Q1 |
-| 011 | S12 | C# iteration | 009 + 010 | C# selection/iteration | Q1, Q2 |
-| 012 | S13 | Functions and procedures | 011 | Functions | Q1 |
-| 013 | S12 | C# iteration | 010 | Iteration | Q2 |
-| 014 | S15 | 2D arrays | 013 | 2D arrays | Q1 |
-| 015 | S09 | Floating-point addition | 006 | Floating-point addition | — |
-| 016 | S17 | Input/move validation | 013 + 014 + 015 | 2D arrays/validation | Q1, Q2 |
-| 017 | S08 | Floating-point conversion | 005 | Floating-point conversion | — |
-| 018 | S18 | 1D arrays | 017 | Arrays | Q1, Q3 |
-| 019 | S19 | Records and lists | 018 | Records/lists | Q1, Q3 |
-| 020 | S20 | Linked lists | 019 | Linked lists | Q1, Q3 |
-| 021 | S22 | Queues | 020 | Stack/queue operations | Q1 |
-| 022 | S23 | Graphs | 021 | Adjacency matrix | Q1 |
-| 023 | S24 | Binary search trees | 022 | Binary search tree | Q1, Q3 |
-| 024 | S21 | Stacks | 020 | Stack trace | Q2 |
-| 025 | S20 | Linked lists | 019 | Linked list | Q2 |
-| 026 | S26 | Binary search | 025 | Binary search | Q1 |
-| 027 | S27 | Logic gates and truth tables | 026 | Boolean expression | Q1 |
-| 028 | S07 | Floating-point normalisation | 004 | Floating-point normalisation | — |
-| 029 | S09 | Floating-point addition | 006 | Floating-point addition | — |
+| 011 | S09 | Floating-point addition | 006 | Floating-point addition | — |
+| 012 | S07 | Floating-point normalisation | 004 | Floating-point normalisation | — |
+| 013 | S08 | Floating-point conversion | 005 | Floating-point conversion | — |
+| 014 | S10 | Floating-point subtraction | 007 | Floating-point subtraction | — |
+| 015 | S12 | C# iteration | 009 + 010 | C# selection/iteration | — |
+| 016 | S14 | Scope and parameter passing | 012 | Parameter passing | — |
+| 017 | S12 | C# iteration | 010 | Iteration | — |
+| 018 | S09 | Floating-point addition | 006 | Floating-point addition | — |
+| 019 | S13 | Functions and procedures | 011 | nested calls | — |
+| 020 | S18 | 1D arrays | 017 + 009 | Array assignments | — |
+| 021 | S16 | Nested loops | 013 + 010 + 014 | 2D arrays and loops | — |
+| 022 | S13 | Functions and procedures | 011 | C# function | — |
+| 023 | S22 | Queues | 020 | Stack and queue | — |
+| 024 | S16 | Nested loops | 014 | Trace nested loops | — |
+| 025 | S23 | Graphs | 021 | Adjacency matrix | — |
+| 026 | S21 | Stacks | 020 | Stack trace | — |
+| 027 | S07 | Floating-point normalisation | 004 | Floating-point normalisation | — |
+| 028 | S13 | Functions and procedures | 011 | Functions | — |
+| 029 | S18 | 1D arrays | 017 | Arrays | — |
 | 030 | S29 | Karnaugh maps | 028 | Group and simplify a two-input map | — |
-| 031 | S10 | Floating-point subtraction | 007 | Floating-point subtraction | — |
+| 031 | S15 | 2D arrays | 013 | 2D arrays | — |
 | 032 | S31 | Half adder | 030 | Half adder | — |
 | 033 | S30 | K-map to logic circuit | 029 | Karnaugh map | — |
 | 034 | S33 | D-type flip-flop | 031 | D-type flip-flop | — |
-| 035 | S32 | Full adder | 030 | Full adder | Q2 |
+| 035 | S21 | Stacks | 020 | Stack operations | — |
 | 036 | S26 | Binary search | 025 | Binary search | — |
 | 037 | S29 | Karnaugh maps | 029 | Karnaugh map | — |
-| 038 | S14 | Scope and parameter passing | 012 | Parameter passing | — |
+| 038 | S17 | Input/move validation | 013 + 014 + 015 | 2D arrays/validation | — |
 | 039 | S32 | Full adder | 030 | Full adder | — |
 | 040 | S34 | OOP class and object | 038 | C# class/object | — |
 | 041 | S35 | OOP attributes and methods | 039 | Write or trace an instance method | — |
-| 042 | S37 | Encapsulation | 041 | Encapsulation | Q1 |
-| 043 | S38 | Inheritance | 042 | Inheritance | Q1 |
-| 044 | S39 | Polymorphism | 043 | Polymorphism | Q1 |
-| 045 | S13 | Functions and procedures | 011 | Retain nested calls | — |
-| 046 | S41 | Recursion tracing | 045 | Recursion | Q1 |
-| 047 | S16 | Nested loops | 013 + 010 + 014 | 2D arrays and loops | — |
+| 042 | S09 | Floating-point addition | 006 | Floating-point addition | — |
+| 043 | S29 | Karnaugh maps | 028 | Karnaugh map | — |
+| 044 | S32 | Full adder | 030 | Full adder | — |
+| 045 | S19 | Records and lists | 018 | Records/lists | — |
+| 046 | S20 | Linked lists | 019 | Linked-list insertion | — |
+| 047 | S22 | Queues | 020 | Stack/queue operations | — |
 | 048 | S33 | D-type flip-flop | 031 | D-type flip-flop | — |
-| 049 | S21 | Stacks | 020 | Stack operations | — |
-| 050 | S09 | Floating-point addition | 006 | Floating-point addition | — |
-| 051 | S20 | Linked lists | 019 | Linked-list insertion | — |
-| 052 | S29 | Karnaugh maps | 028 | Karnaugh map | — |
-| 053 | S23 | Graphs | 021 | Adjacency matrix | — |
+| 049 | S32 | Full adder | 030 | Full adder | — |
+| 050 | S37 | Encapsulation | 041 | Encapsulation | — |
+| 051 | S41 | Recursion tracing | 045 | Recursion | — |
+| 052 | S38 | Inheritance | 042 | Inheritance | — |
+| 053 | S20 | Linked lists | 019 | Linked list | — |
 | 054 | S25 | Hash tables | 033 | Hash collision resolution | — |
-| 055 | S22 | Queues | 020 | Stack and queue | — |
+| 055 | S24 | Binary search trees | 022 | Binary search tree | — |
 | 056 | S44 | Post-order/breadth-first traversal | 053 | Breadth-first graph traversal | — |
 | 057 | S15 | 2D arrays | 047 | 2D array trace | — |
 | 058 | S24 | Binary search trees | 052 | BST insertion | — |
 | 059 | S26 | Binary search | 025 | Binary search | — |
-| 060 | S32 | Full adder | 030 | Full adder | — |
-| 061 | S18 | 1D arrays | 017 + 009 | Array assignments | — |
-| 062 | S21 | Stacks | 020 | Stack trace | — |
+| 060 | S39 | Polymorphism | 043 | Polymorphism | — |
+| 061 | S20 | Linked lists | 019 | Linked lists | — |
+| 062 | S26 | Binary search | 025 | Binary search | — |
 | 063 | S28 | Boolean simplification | 027 | Apply De Morgan and double negation; avoid unverified named laws | — |
 | 064 | S33 | D-type flip-flop | 031 | D-type flip-flop | — |
 | 065 | S26 | Binary search | 025 | Binary search | — |
 | 066 | S36 | OOP constructors | 040 | Write a constructor | — |
 | 067 | S40 | Class modelling | 044 | Complete class diagram from a short scenario | — |
 | 068 | S31 | Half adder | 030 | Half adder | — |
-| 069 | S13 | Functions and procedures | 011 | C# function | — |
+| 069 | S23 | Graphs | 021 | Adjacency matrix | — |
 | 070 | S47 | Backtracking | 068 | Trace a decision and backtrack | — |
 | 071 | S29 | Karnaugh maps | 029 | Karnaugh map | — |
 | 072 | S39 | Polymorphism | 043 | Polymorphism | — |
 | 073 | S46 | Abstraction | 059 | Select relevant fields for a model | — |
 | 074 | S41 | Recursion tracing | 045 | Recursion | — |
-| 075 | S16 | Nested loops | 014 | Trace nested loops | — |
-| 076 | S07 | Floating-point normalisation | 004 | Floating-point normalisation | — |
+| 075 | S21 | Stacks | 020 | Stack trace | — |
+| 076 | S27 | Logic gates and truth tables | 026 | Boolean expression | — |
 | 077 | S33 | D-type flip-flop | 031 | Draw D-type symbol or timing diagram | — |
 | 078 | S37 | Encapsulation | 041 | Encapsulation | — |
 | 079 | S49 | Trace tables and boundary testing | 073 | Trace tables and boundary tests | — |
@@ -589,13 +589,13 @@ Supersedes the earlier proposed allocations for planning only; the historical ba
 | 096 | S31 | Half adder | 030 | Half adder | — |
 | 097 | S10 | Floating-point subtraction | 007 | Floating-point subtraction | — |
 | 098 | S60 | LMC instructions and arithmetic | 096 | LMC arithmetic | — |
-| 099 | S52 | Linear search | 077 | Trace a linear search including not-found result | Q2 |
+| 099 | S36 | OOP constructors | 040 | OOP constructors | — |
 | 100 | S61 | LMC branches and loops | 097 | LMC branches and loops | — |
 | 101 | S42 | Recursive programming | 046 | Recursive programming | — |
 | 102 | S09 | Floating-point addition | 006 | Floating-point addition | — |
 | 103 | S60 | LMC instructions and arithmetic | 096 | LMC arithmetic | — |
 | 104 | S30 | K-map to logic circuit | 029 | Group map and draw simplified circuit | — |
-| 105 | S36 | OOP constructors | 040 | OOP constructors | — |
+| 105 | S52 | Linear search | 077 | Trace a linear search including not-found result | — |
 | 106 | S33 | D-type flip-flop | 031 | D-type flip-flop | — |
 | 107 | S56 | Quicksort | 082 | Quicksort | — |
 | 108 | S59 | Debugging algorithms | 086 | Correct a loop-bound error | — |
@@ -605,11 +605,11 @@ Supersedes the earlier proposed allocations for planning only; the historical ba
 | 112 | S19 | Records and lists | 018 | Complete a list operation | — |
 | 113 | S38 | Inheritance | 042 | Inheritance | — |
 | 114 | S58 | A* | 084 | Calculate g, h and f | — |
-| 115 | S27 | Logic gates and truth tables | 026 | Draw a circuit and complete truth table | Q3 |
+| 115 | S31 | Half adder | 030 | Draw half adder | — |
 | 116 | S06 | Bitwise masks | 003 | Bitwise masks | — |
 | 117 | S62 | CPU scheduling | 109 | Complete FCFS/SJF timeline | — |
 | 118 | S41 | Recursion tracing | 045 | Recursion tracing | — |
-| 119 | S31 | Half adder | 030 | Draw half adder | — |
+| 119 | S27 | Logic gates and truth tables | 026 | Draw a circuit and complete truth table | — |
 | 120 | S37 | Encapsulation | 041 | Encapsulation | — |
 | 121 | S55 | Merge sort | 081 | Merge sort | — |
 | 122 | S07 | Floating-point normalisation | 004 | Floating-point normalisation | — |
@@ -656,10 +656,10 @@ Supersedes the earlier proposed allocations for planning only; the historical ba
 | 183 | S71 | SQL SELECT WHERE ORDER BY JOIN | 138 | SQL SELECT/JOIN | — |
 | 184 | S33 | D-type flip-flop | 031 | D-type flip-flop | — |
 | 185 | S75 | JavaScript | 152 | JavaScript | — |
-| 186 | S54 | Insertion sort | 185 | Retain insertion task; overlap with Q1 to review | Q1 |
+| 186 | S29 | Karnaugh maps | 029 | Karnaugh map | — |
 | 187 | S69 | 1NF and 2NF | 136 | 1NF/2NF | — |
 | 188 | S60 | LMC instructions and arithmetic | 096 | LMC arithmetic | — |
-| 189 | S29 | Karnaugh maps | 029 | Karnaugh map | — |
+| 189 | S54 | Insertion sort | 185 | insertion task | — |
 | 190 | S57 | Dijkstra | 083 | Dijkstra | — |
 | 191 | S36 | OOP constructors | 040 | OOP constructor | — |
 | 192 | S74 | CSS | 151 | CSS | — |
@@ -668,15 +668,15 @@ Supersedes the earlier proposed allocations for planning only; the historical ba
 | 195 | S10 | Floating-point subtraction | 007 | Floating-point subtraction | — |
 | 196 | S73 | HTML | 150 | HTML | — |
 | 197 | S38 | Inheritance | 042 | Inheritance | — |
-| 198 | S22 | Queues | 197 | Trace queue operations using taught representation | Q1 |
+| 198 | S64 | Addressing modes | 126 | Addressing modes | — |
 | 199 | S20 | Linked lists | 019 | Complete two pointer assignments | — |
-| 200 | S24 | Binary search trees | 199 | Insert a node; show comparison path | Q1 |
+| 200 | S31 | Half adder | 030 | Half adder | — |
 | 201 | S25 | Hash tables | 033 | Resolve collisions by linear probing | — |
 | 202 | S72 | SQL INSERT UPDATE DELETE | 139 | SQL UPDATE | — |
 | 203 | S29 | Karnaugh maps | 028 | Complete and simplify K-map | — |
-| 204 | S64 | Addressing modes | 126 | Addressing modes | — |
+| 204 | S22 | Queues | 197 | Trace queue operations using taught representation | — |
 | 205 | S13 | Functions and procedures | 191 | Write a short C# function | — |
-| 206 | S31 | Half adder | 030 | Half adder | — |
+| 206 | S24 | Binary search trees | 199 | Insert a node; show comparison path | — |
 | 207 | S50 | Big O basic | 189 | Compare time complexity of short search/sort examples | — |
 | 208 | S12 | C# iteration | 010 | Write a loop summing qualifying values; use selection and arrays already taught | — |
 | 209 | S07 | Floating-point normalisation | 194 | Normalise signed mantissa and adjust exponent | — |
@@ -687,27 +687,27 @@ Supersedes the earlier proposed allocations for planning only; the historical ba
 | 214 | S66 | Dictionary compression | 129 | Encode with supplied dictionary | — |
 | 215 | S28 | Boolean simplification | 202 | Apply De Morgan to expression; retain existing if evidence matches | — |
 | 216 | S39 | Polymorphism | 043 | Polymorphism | — |
-| 217 | S56 | Quicksort | 216 | Give recursive index ranges from specified partition method | Q1 |
+| 217 | S75 | JavaScript | 152 | JavaScript | — |
 | 218 | S70 | 3NF | 137 | 3NF | — |
 | 219 | S57 | Dijkstra | 083 | Update distance and previous node | — |
-| 220 | S75 | JavaScript | 152 | JavaScript | — |
+| 220 | S56 | Quicksort | 216 | Give recursive index ranges from specified partition method | — |
 | 221 | S58 | A* | 084 | Calculate g, h and f and select next node | — |
 | 222 | S55 | Merge sort | 186 | Merge two sorted runs | — |
-| 223 | S20 | Linked lists | 198 | Complete linked-list pointer assignments | Q3 |
+| 223 | S14 | Scope and parameter passing | 192 | Trace pass-by-value and return assignment | — |
 | 224 | S24 | Binary search trees | 052 | Draw insertion result | — |
 | 225 | S37 | Encapsulation | 041 | Encapsulation | — |
 | 226 | S44 | Post-order/breadth-first traversal | 056 | Post-order traversal of multi-node tree | — |
 | 227 | S59 | Debugging algorithms | 210 | Correct a loop error and test | — |
 | 228 | S17 | Input/move validation | 057 | Supply test and expected result for borrowing method | — |
 | 229 | S60 | LMC instructions and arithmetic | 096 | LMC arithmetic | — |
-| 230 | S14 | Scope and parameter passing | 192 | Trace pass-by-value and return assignment | — |
+| 230 | S20 | Linked lists | 198 | Complete linked-list pointer assignments | — |
 | 231 | S36 | OOP constructors | 040 | Write constructor; avoid consecutive parameter tasks | — |
 | 232 | S09 | Floating-point addition | 006 | Floating-point addition | — |
 | 233 | S71 | SQL SELECT WHERE ORDER BY JOIN | 138 | SQL JOIN | — |
 | 234 | S33 | D-type flip-flop | 031 | D-type flip-flop | — |
 | 235 | S49 | Trace tables and boundary testing | 073 | Retain boundary inputs | — |
 | 236 | S73 | HTML | 150 | HTML | — |
-| 237 | S84 | Algorithm documentation and tracing | 236 | Document algorithm input/output and trace a short maximum-finding algorithm | Q1 |
+| 237 | S28 | Boolean simplification | 027 | Boolean algebra | — |
 | 238 | S57 | Dijkstra | 218 | Complete one distance-table update | — |
 | 239 | S77 | PageRank | 155 | PageRank | — |
 | 240 | S11 | C# sequence/selection | 009 | C# selection | — |
@@ -715,7 +715,7 @@ Supersedes the earlier proposed allocations for planning only; the historical ba
 | 242 | S32 | Full adder | 204 | Draw full-adder circuit, verify taught form | — |
 | 243 | S08 | Floating-point conversion | 005 | Convert signed floating-point representation to denary; avoid adjacent adders | — |
 | 244 | S26 | Binary search | 025 | Binary search | — |
-| 245 | S28 | Boolean simplification | 027 | Boolean algebra | — |
+| 245 | S84 | Algorithm documentation and tracing | 236 | Document algorithm input/output and trace a short maximum-finding algorithm | — |
 | 246 | S47 | Backtracking | 243 | Trace maze and recursive call stack | — |
 | 247 | S21 | Stacks | 020 | Stack and queue | — |
 | 248 | S33 | D-type flip-flop | 031 | Complete D-type timing diagram | — |
@@ -734,13 +734,13 @@ Supersedes the earlier proposed allocations for planning only; the historical ba
 | 261 | S39 | Polymorphism | 043 | Complete override | — |
 | 262 | S71 | SQL SELECT WHERE ORDER BY JOIN | 138 | SQL JOIN | — |
 | 263 | S31 | Half adder | 030 | Half adder | — |
-| 264 | S61 | LMC branches and loops | 263 | Trace LMC countdown and output | Q1 |
+| 264 | S74 | CSS | 151 | Write CSS | — |
 | 265 | S33 | D-type flip-flop | 031 | D-type flip-flop | — |
 | 266 | S73 | HTML | 150 | HTML | — |
 | 267 | S58 | A* | 221 | Calculate f scores and choose next node | — |
 | 268 | S69 | 1NF and 2NF | 136 | Convert to 2NF | — |
 | 269 | S42 | Recursive programming | 183 | Complete recursive method | — |
-| 270 | S74 | CSS | 151 | Write CSS | — |
+| 270 | S61 | LMC branches and loops | 263 | Trace LMC countdown and output | — |
 | 271 | S29 | Karnaugh maps | 203 | Simplify three-input K-map | — |
 | 272 | S64 | Addressing modes | 261 | Calculate loaded value from supplied addressing mode | — |
 | 273 | S72 | SQL INSERT UPDATE DELETE | 139 | SQL UPDATE | — |
@@ -881,8 +881,14 @@ Supersedes the earlier proposed allocations for planning only; the historical ba
 | S83 | Time and space complexity | 0 | 3 | 3 |
 | S84 | Algorithm documentation and tracing | 0 | 1 | 1 |
 
-Validation: 300 distinct destinations; 299 numbered prior-source allocations; no NEA sources/destinations; 82/84 catalogue IDs allocated at least once (S45 Pre-order traversal; S48 Algorithm design/flowcharts not allocated). Year 13: 81/140 solely Year 12, 59/140 include Year 13 source. Consecutive same primary skill IDs: none. Same-source overlaps flagged in table (35 destinations); early-course/meaningful immediate practice may be justified, otherwise redistribute after checking actual Q1–Q3 content. Frequency is not mastery evidence; no fixed spacing threshold. Remaining: exact source and specification evidence, separate answer and runtime checks, question authoring. No bank/HTML/CSS/JS changes.
+Validation: 300 distinct destinations; 299 numbered prior-source allocations; no NEA sources/destinations; 82/84 catalogue IDs allocated at least once (S45 Pre-order traversal; S48 Algorithm design/flowcharts not allocated). Year 13: 81/140 solely Year 12, 59/140 include Year 13 source. Consecutive same primary skill IDs: none. Same-source overlaps flagged in table (6 destinations, all 002–010). These early-course candidates are preserved provisionally because fewer prior teaching methods exist and the Q4 application may be distinct from recall. Verify actual questions and answers before finalising. Frequency is not mastery evidence; no fixed spacing threshold. Remaining: exact source and specification evidence, separate answer and runtime checks, question authoring. No bank/HTML/CSS/JS changes.
+
+### v3 spacing and evidence checkpoint
+
+Swapped 29 pairs of candidate tasks within their respective year: 035 ↔ 049; 042 ↔ 050; 043 ↔ 052; 044 ↔ 060; 046 ↔ 051; 099 ↔ 105; 115 ↔ 119; 186 ↔ 189; 198 ↔ 204; 200 ↔ 206; 217 ↔ 220; 223 ↔ 230; 237 ↔ 245; 264 ↔ 270; 011 ↔ 015; 012 ↔ 028; 013 ↔ 017; 014 ↔ 031; 016 ↔ 038; 018 ↔ 029; 019 ↔ 045; 020 ↔ 061; 021 ↔ 047; 022 ↔ 069; 023 ↔ 055; 024 ↔ 075; 025 ↔ 053; 026 ↔ 062; 027 ↔ 076. Preserves every primary-skill frequency and the 81 Year 12 / 59 Year 13 source balance, with no same-skill adjacent slots or future sources. Declared same-source Q1–Q3 overlaps reduced from 35 to 6 (002, 003, 004, 005, 008, 010); no overlaps remain from 011 onwards. Different source references can still cover the same topic; exact question-level checks remain necessary. Moved tasks are proposals, not a decision to replace any existing valid question without comparison. No change to guided 036–037, NEA or entry diagnostics.
+
+Direct New Learning evidence rechecked: 023 fixed collision slots (not linear probing), 025 binary search bounds and trace, 031 rising-edge sampling and multi-edge diagram/table, 040 constructors, 041 encapsulation and controlled deposit, 042 derived-class syntax, 043 virtual/override, 045 recursive calls/returns, 046 recursive method and debugging. 030 half/full adder construction confirmed in preceding pass. 022 ordering and pointers inspected; exact insertion task evidence remains to verify or use 052 when eligible. Pre-order and flowchart searches in 022, 053, 055, 056, 062, 072, 120, 224, 226, 236 found no explicit terms in inspected teaching/practice text; repository search returned no relevant H446 matches. Not proof of absence across all materials. S45 and S48 remain unallocated, record potential teaching coverage gap rather than introducing unverified content. No exact OCR clause/exam-evidence verification performed in this spacing pass. Specific candidate sources and methods still require evidence gate during question authoring; 001 KS4 prerequisites and runtime/display rules remain pending. No question banks, lesson files, CSS or JS changed.
 
 ## Checkpoint
 
-77 candidate skills (expanded and renumbered from the informal chat list); 57 teaching-evidence entries, 18 title-checked, 2 provisional. 300 Q4 destinations provisionally reviewed, not implemented (both years complete). Source inputs: h446-hub.html; terminology-reading-age-audit.md (including 001–020 New Learning audit); do-now-question-map.md; individual lesson sources checked across the planning batches. Balanced v2 added. Next: resolve flagged unallocated skills and overlap, verify specific source evidence and exact specification clauses before question generation. No lesson, bank, CSS or JS changes. No browser verification.
+77 candidate skills (expanded and renumbered from the informal chat list); 66 teaching-evidence entries, 9 title-checked, 2 provisional. 300 Q4 destinations provisionally reviewed, not implemented (both years complete). Source inputs: h446-hub.html; terminology-reading-age-audit.md (including 001–020 New Learning audit); do-now-question-map.md; individual lesson sources checked across the planning batches. Balanced v3 replaces v2 planning table; 84 catalogue IDs including seven additions, 82 allocated. Next: author practical questions and model answers in controlled batches after verifying exact source, specification and exam evidence; preserve matching existing tasks. Two unallocated skills remain pending separate evidence, six early-course overlaps flagged. No lesson, bank, CSS or JS changes. No browser verification.
