@@ -1,0 +1,57 @@
+
+/* Opt-in H446 worked answers, derived from teacher-approved L008. No effect on other lessons or phases. */
+body #do-now[data-worked-answer-style="v1"] .donow-review-question .review-question,
+body #do-now[data-worked-answer-style="v1"] .donow-review-question .review-question p {
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:clamp(22px,1.9vw,31px)!important;
+  font-weight:400!important;line-height:1.3!important;margin:0;
+}
+body #do-now[data-worked-answer-style="v1"] .donow-review-question .review-question code {
+  font-family:ui-monospace,Consolas,monospace;font-size:1em;
+}
+#do-now[data-worked-answer-style="v1"] .worked-pilot {
+  display:grid;gap:clamp(6px,1vh,12px);color:var(--ink);
+  font:400 clamp(18px,1.45vw,24px)/1.24 Arial,Helvetica,sans-serif;
+}
+#do-now[data-worked-answer-style="v1"] .pilot-step {
+  display:grid;gap:4px;border-bottom:1px solid var(--line);padding-bottom:clamp(5px,.8vh,10px);
+}
+#do-now[data-worked-answer-style="v1"] .worked-pilot h3 {
+  color:var(--green-dark);font-size:clamp(19px,1.5vw,25px);line-height:1.2;margin:0;font-weight:750;
+}
+body #do-now[data-worked-answer-style="v1"] .worked-pilot p {
+  font:inherit!important;margin:0!important;
+}
+#do-now[data-worked-answer-style="v1"] .worked-pilot pre {
+  margin:0;padding:4px 12px;width:max-content;max-width:100%;overflow-x:auto;
+  font:500 clamp(23px,2.1vw,34px)/1.12 ui-monospace,Consolas,monospace;
+  color:var(--ink);background:transparent;border:0;box-shadow:none;white-space:pre;
+}
+#do-now[data-worked-answer-style="v1"] .worked-pilot code {
+  font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;
+  color:inherit;background:none;padding:0;border:0;
+}
+#do-now[data-worked-answer-style="v1"] .pilot-normalise {
+  display:grid;grid-template-columns:max-content max-content;gap:3px clamp(18px,3vw,50px);
+  width:max-content;max-width:100%;padding:3px 12px;
+}
+#do-now[data-worked-answer-style="v1"] .pilot-normalise > span {
+  font-size:clamp(14px,1.15vw,19px);color:var(--muted);
+}
+#do-now[data-worked-answer-style="v1"] .pilot-normalise > code {
+  font-size:clamp(23px,2.1vw,34px);line-height:1.12;
+}
+#do-now[data-worked-answer-style="v1"] .pilot-normalise > code:nth-last-child(-n+2) {
+  color:var(--green-dark);font-weight:750;
+}
+#do-now[data-worked-answer-style="v1"] .pilot-final {display:grid;gap:3px}
+#do-now[data-worked-answer-style="v1"] .pilot-final > span {
+  font-size:13px;letter-spacing:.05em;color:var(--green-dark);font-weight:800;
+}
+#do-now[data-worked-answer-style="v1"] .pilot-final > code {
+  font-size:clamp(25px,2.25vw,36px);font-weight:800;color:var(--green-dark);
+}
+@media(max-width:900px){
+  #do-now[data-worked-answer-style="v1"] .worked-pilot{font-size:18px}
+  #do-now[data-worked-answer-style="v1"] .pilot-normalise{gap:3px 18px}
+}
