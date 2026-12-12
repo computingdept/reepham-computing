@@ -494,3 +494,7 @@ Teacher reported L067 unchanged. Root cause: missing closing parenthesis in the 
 ### BFS presentation pilot — 12 December 2026
 
 L083 Q4 uses the shared BFS stepper: initial queue, one processed vertex per stage, graph highlights, current queue, cumulative trace table and final traversal order. Existing question, source L053, final answer and all other bank records preserved. All five trace rows matched the previous answer; duplicate D is explicitly skipped at C. Full shared renderer parsed and 307 structured answers rendered; 324 stepper states checked forwards/backwards and reset via mock DOM. No CSS/navigation changes. Browser fit remains unverified; L056/L102/L130 await pilot approval. LHS/dependency review remains deferred.
+
+### BFS rollout — 12 December 2026
+
+L056/L102/L130 now use the same shared graph/queue/cumulative trace stepper as L083. All 14 new trace rows and three final orders agree with the earlier worked tables; duplicate discoveries remain suppressed. 307 structured answers and 341 stepper states checked forwards/backwards/reset with mock DOM. No renderer, CSS, navigation, prompt, final answer or dependency changes. Teacher agreed to continue; actual L083 and rollout browser fit still require local verification. Next: Dijkstra and A*; preserve exam trace-table practice.
