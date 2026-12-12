@@ -602,20 +602,33 @@
           "worked": {
             "steps": [
               {
-                "title": "Convert and shift",
+                "title": "1. Convert +52 to −52",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "52 = 00110100\nInvert: 11001011\nAdd 1:  11001100\nShift:  11100110",
+                    "text": "52:     00110100\nInvert: 11001011\nAdd 1:  11001100",
                     "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Arithmetic right shift",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "Before: 11001100\nAfter:  11100110",
+                    "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "Copy the sign bit."
                   }
                 ]
               }
             ],
             "final": {
               "label": "FINAL ANSWER",
-              "value": "11100110 = −26",
-              "note": "Copy the sign bit."
+              "value": "11100110 = −26"
             }
           }
         }
@@ -999,11 +1012,21 @@
           "worked": {
             "steps": [
               {
-                "title": "Convert and apply mask",
+                "title": "1. Convert hexadecimal and select mask",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "9D = 10011101\n  10011101\n| 01000010\n  ────────\n  11011111 = DF",
+                    "text": "9D = 10011101\nMask: 01000010",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Apply OR",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  10011101\n| 01000010\n  ────────\n  11011111",
                     "emphasizeLast": true
                   }
                 ]
@@ -1011,7 +1034,8 @@
             ],
             "final": {
               "label": "FINAL ANSWER",
-              "value": "OR 01000010 → DF"
+              "value": "OR 01000010 → DF",
+              "note": "The mask sets bits 6 and 1."
             }
           }
         }
@@ -1216,12 +1240,34 @@
           "worked": {
             "steps": [
               {
-                "title": "Align and add",
+                "title": "1. Align the exponents",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "B: 010100 0001 → 001010 0010\n  010000\n+ 001010\n  ──────\n  011010",
+                    "text": "A: 010000 0010\nB: 010100 0001\n   001010 0010"
+                  }
+                ]
+              },
+              {
+                "title": "2. Add using seven working bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  0010000\n+ 0001010\n  ───────\n  0011010",
                     "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "3. Normalise",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "0011010 → 011010"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Remove the extra sign bit; the mantissa is already normalised."
                   }
                 ]
               }
@@ -1229,7 +1275,7 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "011010 0010",
-              "note": "2 + 1.25 = 3.25; already normalised."
+              "note": "Check: 2 + 1.25 = 3.25."
             }
           }
         }
@@ -1809,11 +1855,31 @@
           "worked": {
             "steps": [
               {
-                "title": "Convert and add",
+                "title": "1. Convert both values",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "3E = 00111110\n27 = 00100111\n  00111110\n+ 00100111\n  ────────\n  01100101 = 65₁₆",
+                    "text": "3E = 00111110\n27 = 00100111",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Add the binary values",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  00111110\n+ 00100111\n  ────────\n  01100101",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "3. Convert to hexadecimal",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "0110 0101\n 6    5",
                     "emphasizeLast": true
                   }
                 ]
@@ -2577,11 +2643,44 @@
           "worked": {
             "steps": [
               {
-                "title": "Align, subtract and normalise",
+                "title": "1. Align the exponents",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "B: 011000 0001 → 001100 0010\nNegate B: 110100\n  010000\n+ 110100\n  ──────\n  000100\n000100 0010 → 001000 0001\n            → 010000 0000",
+                    "text": "A: 010000 0010\nB: 011000 0001\n   001100 0010"
+                  }
+                ]
+              },
+              {
+                "title": "2. Negate B using seven working bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "B:      0001100\nInvert: 1110011\nAdd 1:  1110100",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "3. Add using seven working bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  0010000\n+ 1110100\n  ───────\n  0000100",
+                    "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "Discard the carry beyond seven bits."
+                  }
+                ]
+              },
+              {
+                "title": "4. Normalise",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "Mantissa  Exponent\n000100    0010\n001000    0001\n010000    0000",
                     "emphasizeLast": true
                   }
                 ]
@@ -2590,7 +2689,7 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "010000 0000",
-              "note": "2 − 1.5 = 0.5."
+              "note": "Check: 2 − 1.5 = 0.5."
             }
           }
         }
@@ -2615,11 +2714,25 @@
           "worked": {
             "steps": [
               {
-                "title": "Add and check range",
+                "title": "1. Add the binary values",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "  10110000 = −80\n+ 11011000 = −40\n  ────────\n  10001000 = −120",
+                    "text": "  10110000\n+ 11011000\n  ────────\n  10001000",
+                    "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "Discard the carry beyond eight bits."
+                  }
+                ]
+              },
+              {
+                "title": "2. Check the signed range",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "−80 + (−40) = −120",
                     "emphasizeLast": true
                   }
                 ]
@@ -3398,11 +3511,21 @@
           "worked": {
             "steps": [
               {
-                "title": "Apply both masks",
+                "title": "1. Clear bits 5 and 0 using AND",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "  10111001\n& 11011110\n  ────────\n  10011000\n| 00000100\n  ────────\n  10011100",
+                    "text": "  10111001\n& 11011110\n  ────────\n  10011000",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Set bit 2 using OR",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  10011000\n| 00000100\n  ────────\n  10011100",
                     "emphasizeLast": true
                   }
                 ]
@@ -4429,7 +4552,34 @@
         ],
         "replacement": {
           "question": "Convert unsigned binary 00110100 to denary.",
-          "answer": "52 (32 + 16 + 4)."
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Identify the set bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "00110100\n32 + 16 + 4",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Add the values",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "32 + 16 + 4 = 52",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "52"
+            }
+          }
         }
       },
       "q4": {
@@ -4441,11 +4591,21 @@
           "worked": {
             "steps": [
               {
-                "title": "Convert and add",
+                "title": "1. Convert +35 to −35",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "35 = 00100011\nInvert: 11011100\nAdd 1:  11011101\n  11011101\n+ 00010011\n  ────────\n  11110000",
+                    "text": "35:     00100011\nInvert: 11011100\nAdd 1:  11011101",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Add +19",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  11011101\n+ 00010011\n  ────────\n  11110000",
                     "emphasizeLast": true
                   }
                 ]
@@ -4479,11 +4639,21 @@
           "worked": {
             "steps": [
               {
-                "title": "Use binary place values",
+                "title": "1. Identify the non-zero place values",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "101.011₂\n= 4 + 1 + 1/4 + 1/8\n= 5 + 0.375\n= 5.375",
+                    "text": "101.011₂ = 4 + 1 + 1/4 + 1/8",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Add the values",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "5 + 0.375 = 5.375",
                     "emphasizeLast": true
                   }
                 ]
@@ -4512,20 +4682,21 @@
           "worked": {
             "steps": [
               {
-                "title": "1. Align exponents",
+                "title": "1. Align the exponents",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "B: 011000 0001\n → 001100 0010"
+                    "text": "A: 010100 0010\nB: 011000 0001\n   001100 0010"
                   }
                 ]
               },
               {
-                "title": "2. Add with a sign-extension bit",
+                "title": "2. Add using seven working bits",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "  0010100\n+ 0001100\n  ───────\n  0100000"
+                    "text": "  0010100\n+ 0001100\n  ───────\n  0100000",
+                    "emphasizeLast": true
                   }
                 ]
               },
@@ -4538,7 +4709,7 @@
                     "beforeExponent": "0010",
                     "afterMantissa": "010000",
                     "afterExponent": "0011",
-                    "mantissaAction": "↓ Shift right once",
+                    "mantissaAction": "↓ Shift right",
                     "exponentAction": "↓ Add 1"
                   }
                 ]
@@ -4547,7 +4718,7 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "010000 0011",
-              "note": "2.5 + 1.5 = 4."
+              "note": "Check: 2.5 + 1.5 = 4."
             }
           }
         }
@@ -5485,11 +5656,21 @@
           "worked": {
             "steps": [
               {
-                "title": "Convert and scale",
+                "title": "1. Convert fixed point to denary",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "110.101₂ = 4 + 2 + 0.5 + 0.125\n= 6.625\n6.625 × 4 = 26.5",
+                    "text": "110.101₂ = 4 + 2 + 0.5 + 0.125\n= 6.625",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Multiply by the scale factor",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "6.625 × 2² = 6.625 × 4\n= 26.5",
                     "emphasizeLast": true
                   }
                 ]
@@ -5710,12 +5891,49 @@
           "worked": {
             "steps": [
               {
-                "title": "Align and subtract",
+                "title": "1. Align the exponents",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "B: 010100 0001 → 001010 0010\nNegate B: 110110\n  011000\n+ 110110\n  ──────\n  001110\n001110 0010 → 011100 0001",
+                    "text": "A: 011000 0010\nB: 010100 0001\n   001010 0010"
+                  }
+                ]
+              },
+              {
+                "title": "2. Negate B using seven working bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "B:      0001010\nInvert: 1110101\nAdd 1:  1110110",
                     "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "3. Add using seven working bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  0011000\n+ 1110110\n  ───────\n  0001110",
+                    "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "Discard the carry beyond seven bits."
+                  }
+                ]
+              },
+              {
+                "title": "4. Normalise",
+                "blocks": [
+                  {
+                    "type": "normalise",
+                    "beforeMantissa": "001110",
+                    "beforeExponent": "0010",
+                    "afterMantissa": "011100",
+                    "afterExponent": "0001",
+                    "mantissaAction": "↓ Shift left",
+                    "exponentAction": "↓ Subtract 1"
                   }
                 ]
               }
@@ -5723,7 +5941,7 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "011100 0001",
-              "note": "3 − 1.25 = 1.75."
+              "note": "Check: 3 − 1.25 = 1.75."
             }
           }
         }
@@ -5744,11 +5962,25 @@
           "worked": {
             "steps": [
               {
-                "title": "Add and check range",
+                "title": "1. Add the binary values",
                 "blocks": [
                   {
                     "type": "code",
                     "text": "  10111010\n+ 10111111\n  ────────\n  01111001",
+                    "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "Discard the carry beyond eight bits."
+                  }
+                ]
+              },
+              {
+                "title": "2. Check the signed range",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "−70 + (−65) = −135\n−135 < −128",
                     "emphasizeLast": true
                   }
                 ]
@@ -5757,7 +5989,7 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "01111001; signed overflow",
-              "note": "−135 is outside −128 to 127; stored result is +121."
+              "note": "The stored result represents +121."
             }
           }
         }
@@ -7874,11 +8106,25 @@
           "worked": {
             "steps": [
               {
-                "title": "Shift and mask",
+                "title": "1. Logically shift left twice",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "00010110\n→ 00101100\n→ 01011000\n& 00001111\n  ────────\n  00001000",
+                    "text": "00010110\n00101100\n01011000",
+                    "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "Insert 0 on the right at each shift."
+                  }
+                ]
+              },
+              {
+                "title": "2. Keep the four lowest bits using AND",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  01011000\n& 00001111\n  ────────\n  00001000",
                     "emphasizeLast": true
                   }
                 ]
@@ -8306,11 +8552,21 @@
           "worked": {
             "steps": [
               {
-                "title": "Calculate each part",
+                "title": "1. Calculate each part",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "120 × 8 = 960 bits\n30 × 16 = 480 bits\n960 + 480 = 1440 bits\n1440 ÷ 8 = 180 bytes",
+                    "text": "120 × 8 = 960 bits\n30 × 16 = 480 bits",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Add and convert to bytes",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "960 + 480 = 1440 bits\n1440 ÷ 8 = 180 bytes",
                     "emphasizeLast": true
                   }
                 ]
@@ -8318,7 +8574,7 @@
             ],
             "final": {
               "label": "FINAL ANSWER",
-              "value": "180 bytes"
+              "value": "1440 bits = 180 bytes"
             }
           }
         }
@@ -8409,11 +8665,21 @@
           "worked": {
             "steps": [
               {
-                "title": "AND then XOR",
+                "title": "1. Clear the two high bits using AND",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "  10101101\n& 00111111\n  ────────\n  00101101\n⊕ 00000100\n  ────────\n  00101001",
+                    "text": "  10101101\n& 00111111\n  ────────\n  00101101",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Toggle bit 2 using XOR",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  00101101\n⊕ 00000100\n  ────────\n  00101001",
                     "emphasizeLast": true
                   }
                 ]
@@ -8636,11 +8902,21 @@
           "worked": {
             "steps": [
               {
-                "title": "Negate and add",
+                "title": "1. Convert +38 to −38",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "38 = 00100110\nInvert: 11011001\nAdd 1:  11011010\n  00010101\n+ 11011010\n  ────────\n  11101111",
+                    "text": "38:     00100110\nInvert: 11011001\nAdd 1:  11011010",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Add to +21",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  00010101\n+ 11011010\n  ────────\n  11101111",
                     "emphasizeLast": true
                   }
                 ]
@@ -9116,12 +9392,48 @@
           "worked": {
             "steps": [
               {
-                "title": "Align and subtract",
+                "title": "1. Align the exponents",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "B: 010000 0001 → 001000 0010\nNegate B: 111000\n  011100\n+ 111000\n  ──────\n  010100",
+                    "text": "A: 011100 0010\nB: 010000 0001\n   001000 0010"
+                  }
+                ]
+              },
+              {
+                "title": "2. Negate B using seven working bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "B:      0001000\nInvert: 1110111\nAdd 1:  1111000",
                     "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "3. Add using seven working bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  0011100\n+ 1111000\n  ───────\n  0010100",
+                    "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "Discard the carry beyond seven bits."
+                  }
+                ]
+              },
+              {
+                "title": "4. Normalise",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "0010100 → 010100"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Remove the extra sign bit; the mantissa is already normalised."
                   }
                 ]
               }
@@ -9129,7 +9441,7 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "010100 0010",
-              "note": "3.5 − 1 = 2.5."
+              "note": "Check: 3.5 − 1 = 2.5."
             }
           }
         }
@@ -10002,11 +10314,25 @@
           "worked": {
             "steps": [
               {
-                "title": "Convert, shift and mask",
+                "title": "1. Convert and logically shift right twice",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "F2 = 11110010\n→ 01111001\n→ 00111100\n⊕ 00001111\n  ────────\n  00110011",
+                    "text": "F2 = 11110010\n     01111001\n     00111100",
+                    "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "Insert 0 on the left at each shift."
+                  }
+                ]
+              },
+              {
+                "title": "2. Apply XOR",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  00111100\n⊕ 00001111\n  ────────\n  00110011",
                     "emphasizeLast": true
                   }
                 ]
@@ -10142,12 +10468,26 @@
           "worked": {
             "steps": [
               {
-                "title": "Use signed place values",
+                "title": "1. Convert using signed place values",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "10010110 = −128 + 16 + 4 + 2\n= −106\nShift 1: 11001011 = −53\nShift 2: 11100101 = −27",
+                    "text": "−128 + 16 + 4 + 2 = −106",
                     "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Arithmetic right shifts",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "10010110 = −106\n11001011 = −53\n11100101 = −27",
+                    "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "Copy the sign bit. Negative odd values round down."
                   }
                 ]
               }
@@ -10603,11 +10943,21 @@
           "worked": {
             "steps": [
               {
-                "title": "Compare storage",
+                "title": "1. Calculate the two file sizes",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "240 × 8 = 1920 bits = 240 bytes\n240 × 16 = 3840 bits = 480 bytes\n480 − 240 = 240 bytes",
+                    "text": "240 × 8 = 1920 bits = 240 bytes\n240 × 16 = 3840 bits = 480 bytes",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Calculate the difference",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "480 − 240 = 240 bytes",
                     "emphasizeLast": true
                   }
                 ]
@@ -11737,28 +12087,45 @@
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "011000 0001\n→ 001100 0010\n→ 000110 0011",
+                    "text": "A: 010000 0011\nB: 011000 0001\n   001100 0010\n   000110 0011"
+                  }
+                ]
+              },
+              {
+                "title": "2. Negate B using seven working bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "B:      0000110\nInvert: 1111001\nAdd 1:  1111010",
                     "emphasizeLast": true
                   }
                 ]
               },
               {
-                "title": "2. Negate and add",
+                "title": "3. Add using seven working bits",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "Negate 000110: invert 111001 + 1 = 111010\n  010000\n+ 111010\n  ──────\n  001010",
+                    "text": "  0010000\n+ 1111010\n  ───────\n  0001010",
                     "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "Discard the carry beyond seven bits."
                   }
                 ]
               },
               {
-                "title": "3. Normalise",
+                "title": "4. Normalise",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "001010 0011\n→ 010100 0010",
-                    "emphasizeLast": true
+                    "type": "normalise",
+                    "beforeMantissa": "001010",
+                    "beforeExponent": "0011",
+                    "afterMantissa": "010100",
+                    "afterExponent": "0010",
+                    "mantissaAction": "↓ Shift left",
+                    "exponentAction": "↓ Subtract 1"
                   }
                 ]
               }
@@ -11766,7 +12133,7 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "010100 0010",
-              "note": "4 − 1.5 = 2.5; discard the carry."
+              "note": "Check: 4 − 1.5 = 2.5."
             }
           }
         }
@@ -12249,7 +12616,35 @@
         ],
         "replacement": {
           "question": "Represent −18 using 8-bit sign-and-magnitude and 8-bit two’s complement.",
-          "answer": "Sign-and-magnitude: 10010010. Two’s complement: 00010010 → invert to 11101101 → add 1 to give 11101110."
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Sign and magnitude",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "Sign | Magnitude\n  1  | 0010010",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Two’s complement",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "18:     00010010\nInvert: 11101101\nAdd 1:  11101110",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "10010010 (sign and magnitude)",
+              "note": "11101110 (two’s complement)."
+            }
+          }
         }
       },
       "q4": {
@@ -12296,7 +12691,34 @@
         ],
         "replacement": {
           "question": "Represent −26 using 8-bit two’s complement. Show your method.",
-          "answer": "+26 = 00011010; invert to 11100101; add 1 to give 11100110."
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Convert +26 to binary",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "26 = 16 + 8 + 2\n00011010",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Invert and add 1",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  11100101\n+ 00000001\n  ────────\n  11100110",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "11100110"
+            }
+          }
         }
       },
       "q4": {
@@ -12312,20 +12734,22 @@
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "10110000  → 176\n01100000  → 96"
+                    "text": "Before: 10110000\nAfter:  01100000",
+                    "emphasizeLast": true
                   },
                   {
                     "type": "text",
-                    "text": "Discard the leftmost 1. Insert 0 on the right."
+                    "text": "Discard the leftmost 1; insert 0 on the right."
                   }
                 ]
               },
               {
-                "title": "2. Check the range",
+                "title": "2. Check the unsigned range",
                 "blocks": [
                   {
-                    "type": "text",
-                    "text": "176 × 2 = 352, which exceeds 255."
+                    "type": "code",
+                    "text": "176 × 2 = 352\n352 > 255",
+                    "emphasizeLast": true
                   }
                 ]
               }
@@ -12333,7 +12757,7 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "01100000 = 96",
-              "note": "The fixed-width result is not twice the original value."
+              "note": "The lost bit means the stored result is not twice the original."
             }
           }
         }
@@ -12346,12 +12770,34 @@
         ],
         "replacement": {
           "question": "Convert 11110110 from 8-bit two’s complement to denary. Show the signed place values.",
-          "answer": "−128 + 64 + 32 + 16 + 4 + 2 = −10.",
-          "steps": [
-            "The leading 1 has signed place value −128.",
-            "Add the remaining set bits: 64 + 32 + 16 + 4 + 2 = 118.",
-            "−128 + 118 = −10."
-          ]
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Identify the signed place values",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "11110110\n−128 + 64 + 32 + 16 + 4 + 2",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Add the values",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "−128 + 118 = −10",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "−10"
+            }
+          }
         }
       },
       "q4": {
@@ -12398,12 +12844,34 @@
         ],
         "replacement": {
           "question": "Convert 11110110 from 8-bit two’s complement to denary. Show the signed place values.",
-          "answer": "−128 + 64 + 32 + 16 + 4 + 2 = −10.",
-          "steps": [
-            "The leading 1 has signed place value −128.",
-            "Add the remaining set bits: 64 + 32 + 16 + 4 + 2 = 118.",
-            "−128 + 118 = −10."
-          ]
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Identify the signed place values",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "11110110\n−128 + 64 + 32 + 16 + 4 + 2",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Add the values",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "−128 + 118 = −10",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "−10"
+            }
+          }
         }
       },
       "q4": {
@@ -12419,7 +12887,8 @@
                 "blocks": [
                   {
                     "type": "code",
-                    "text": " A     D\n1010  1101"
+                    "text": " A     D\n1010  1101",
+                    "emphasizeLast": true
                   }
                 ]
               },
@@ -12428,11 +12897,12 @@
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "10101101\n01010110"
+                    "text": "Before: 10101101\nAfter:  01010110",
+                    "emphasizeLast": true
                   },
                   {
                     "type": "text",
-                    "text": "Insert 0 on the left and discard the rightmost bit."
+                    "text": "Insert 0 on the left; discard the rightmost 1."
                   }
                 ]
               },
@@ -12440,8 +12910,9 @@
                 "title": "3. Convert to denary",
                 "blocks": [
                   {
-                    "type": "text",
-                    "text": "64 + 16 + 4 + 2 = 86"
+                    "type": "code",
+                    "text": "64 + 16 + 4 + 2 = 86",
+                    "emphasizeLast": true
                   }
                 ]
               }
@@ -12469,15 +12940,12 @@
           "worked": {
             "steps": [
               {
-                "title": "1. Represent the values",
+                "title": "1. Convert +29 to −29",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "+18 = 00010010\n+29 = 00011101\n−29 = 11100011"
-                  },
-                  {
-                    "type": "text",
-                    "text": "Invert the bits of +29 and add 1."
+                    "text": "29:     00011101\nInvert: 11100010\nAdd 1:  11100011",
+                    "emphasizeLast": true
                   }
                 ]
               },
@@ -12495,7 +12963,7 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "11110101 = −11",
-              "note": "18 − 29 = 18 + (−29)"
+              "note": "18 − 29 = 18 + (−29)."
             }
           }
         }
@@ -12524,31 +12992,41 @@
           "worked": {
             "steps": [
               {
-                "title": "1. Check the exponents",
+                "title": "1. Align the exponents",
                 "blocks": [
                   {
-                    "type": "text",
-                    "text": "Both exponents are 0010 = 2."
+                    "type": "code",
+                    "text": "A: 011000 0010\nB: 010000 0010"
                   }
                 ]
               },
               {
-                "title": "2. Subtract the mantissas",
+                "title": "2. Negate B using seven working bits",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "  011000\n− 010000\n  ──────\n  001000",
+                    "text": "B:      0010000\nInvert: 1101111\nAdd 1:  1110000",
                     "emphasizeLast": true
                   }
                 ]
               },
               {
-                "title": "3. Normalise",
+                "title": "3. Add using seven working bits",
                 "blocks": [
                   {
-                    "type": "text",
-                    "text": "Shift the mantissa left once. Decrease the exponent by 1."
+                    "type": "code",
+                    "text": "  0011000\n+ 1110000\n  ───────\n  0001000",
+                    "emphasizeLast": true
                   },
+                  {
+                    "type": "text",
+                    "text": "Discard the carry beyond seven bits."
+                  }
+                ]
+              },
+              {
+                "title": "4. Normalise",
+                "blocks": [
                   {
                     "type": "normalise",
                     "beforeMantissa": "001000",
@@ -12689,16 +13167,12 @@
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "011000 0010 → 001100 0011"
-                  },
-                  {
-                    "type": "text",
-                    "text": "Shift the second mantissa right once."
+                    "text": "A: 010000 0011\nB: 011000 0010\n   001100 0011"
                   }
                 ]
               },
               {
-                "title": "2. Add using seven bits",
+                "title": "2. Add using seven working bits",
                 "blocks": [
                   {
                     "type": "code",
@@ -12708,11 +13182,15 @@
                 ]
               },
               {
-                "title": "3. Check normalisation",
+                "title": "3. Normalise",
                 "blocks": [
                   {
+                    "type": "code",
+                    "text": "0011100 → 011100"
+                  },
+                  {
                     "type": "text",
-                    "text": "Remove the extra sign bit. The result begins 01."
+                    "text": "Remove the extra sign bit; the mantissa is already normalised."
                   }
                 ]
               }
@@ -12854,25 +13332,22 @@
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "010000 0001 → 001000 0010"
+                    "text": "A: 011000 0010\nB: 010000 0001\n   001000 0010"
                   }
                 ]
               },
               {
-                "title": "2. Negate the second mantissa",
+                "title": "2. Negate B using seven working bits",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "  1110111\n+ 0000001\n  ───────\n  1111000"
-                  },
-                  {
-                    "type": "text",
-                    "text": "Invert the seven working bits 0001000 and add 1."
+                    "text": "B:      0001000\nInvert: 1110111\nAdd 1:  1111000",
+                    "emphasizeLast": true
                   }
                 ]
               },
               {
-                "title": "3. Add the mantissas",
+                "title": "3. Add using seven working bits",
                 "blocks": [
                   {
                     "type": "code",
@@ -12881,7 +13356,20 @@
                   },
                   {
                     "type": "text",
-                    "text": "Discard the carry and remove the extra sign bit."
+                    "text": "Discard the carry beyond seven bits."
+                  }
+                ]
+              },
+              {
+                "title": "4. Normalise",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "0010000 → 010000"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Remove the extra sign bit; the mantissa is already normalised."
                   }
                 ]
               }
@@ -13070,21 +13558,17 @@
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "010000 0010 → 001000 0011"
+                    "text": "A: 101000 0011\nB: 010000 0010\n   001000 0011"
                   }
                 ]
               },
               {
-                "title": "2. Add using seven bits",
+                "title": "2. Add using seven working bits",
                 "blocks": [
                   {
                     "type": "code",
                     "text": "  1101000\n+ 0001000\n  ───────\n  1110000",
                     "emphasizeLast": true
-                  },
-                  {
-                    "type": "text",
-                    "text": "Remove the extra sign bit: 110000."
                   }
                 ]
               },
@@ -13940,34 +14424,40 @@
           "worked": {
             "steps": [
               {
-                "title": "1. Align exponents",
+                "title": "1. Align the exponents",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "Mantissa  Exponent\n010000    0010\n001000    0011"
-                  },
-                  {
-                    "type": "text",
-                    "text": "Arithmetic right shift B once; increase its exponent by 1."
+                    "text": "A: 010100 0011\nB: 010000 0010\n   001000 0011"
                   }
                 ]
               },
               {
-                "title": "2. Negate B and add",
+                "title": "2. Negate B using seven working bits",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "Invert: 110111; +1: 111000\n  010100\n+ 111000\n  ──────\n  001100",
+                    "text": "B:      0001000\nInvert: 1110111\nAdd 1:  1111000",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "3. Add using seven working bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  0010100\n+ 1111000\n  ───────\n  0001100",
                     "emphasizeLast": true
                   },
                   {
                     "type": "text",
-                    "text": "Discard the carry beyond six bits."
+                    "text": "Discard the carry beyond seven bits."
                   }
                 ]
               },
               {
-                "title": "3. Normalise",
+                "title": "4. Normalise",
                 "blocks": [
                   {
                     "type": "normalise",
@@ -16887,11 +17377,21 @@
           "worked": {
             "steps": [
               {
-                "title": "Negate 46 and add",
+                "title": "1. Convert +46 to −46",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "  46 = 00101110\nInvert: 11010001\nAdd 1:  11010010\n  00011011\n+ 11010010\n  ────────\n  11101101",
+                    "text": "46:     00101110\nInvert: 11010001\nAdd 1:  11010010",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Add to +27",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  00011011\n+ 11010010\n  ────────\n  11101101",
                     "emphasizeLast": true
                   }
                 ]
@@ -17105,12 +17605,48 @@
           "worked": {
             "steps": [
               {
-                "title": "Align and subtract",
+                "title": "1. Align the exponents",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "B: 010000 0001\n→ 001000 0010\n→ 000100 0011\nNegate B: 111100\n  011000\n+ 111100\n  ──────\n  010100",
+                    "text": "A: 011000 0011\nB: 010000 0001\n   001000 0010\n   000100 0011"
+                  }
+                ]
+              },
+              {
+                "title": "2. Negate B using seven working bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "B:      0000100\nInvert: 1111011\nAdd 1:  1111100",
                     "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "3. Add using seven working bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  0011000\n+ 1111100\n  ───────\n  0010100",
+                    "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "Discard the carry beyond seven bits."
+                  }
+                ]
+              },
+              {
+                "title": "4. Normalise",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "0010100 → 010100"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Remove the extra sign bit; the mantissa is already normalised."
                   }
                 ]
               }
@@ -17118,7 +17654,7 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "010100 0011",
-              "note": "Discard carry; already normalised. 6 − 1 = 5."
+              "note": "Check: 6 − 1 = 5."
             }
           }
         }
@@ -17261,12 +17797,26 @@
           "worked": {
             "steps": [
               {
-                "title": "Copy the sign bit at each shift",
+                "title": "1. First arithmetic right shift",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "11101000 = −24\n11110100 = −12\n11111010 = −6",
+                    "text": "Before: 11101000 = −24\nAfter:  11110100 = −12",
                     "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Second arithmetic right shift",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "Before: 11110100\nAfter:  11111010",
+                    "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "Copy the sign bit (1) on each shift."
                   }
                 ]
               }
@@ -18041,11 +18591,21 @@
           "worked": {
             "steps": [
               {
-                "title": "Add and check range",
+                "title": "1. Add the binary values",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "  01100100  (+100)\n+ 00101000  (+40)\n  ────────\n  10001100",
+                    "text": "  01100100\n+ 00101000\n  ────────\n  10001100",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Check the signed range",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "100 + 40 = 140\n140 > 127",
                     "emphasizeLast": true
                   }
                 ]
@@ -18054,7 +18614,7 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "10001100; signed overflow",
-              "note": "140 exceeds +127; stored value represents −116."
+              "note": "The stored value represents −116."
             }
           }
         }
@@ -18143,11 +18703,31 @@
           "worked": {
             "steps": [
               {
-                "title": "Convert and apply XOR",
+                "title": "1. Convert the original value",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "B6 = 10110110\n  10110110\n⊕ 00000011\n  ────────\n  10110101 = B5",
+                    "text": "B6 = 10110110",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Apply XOR",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  10110110\n⊕ 00000011\n  ────────\n  10110101",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "3. Convert to hexadecimal",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "1011 0101\n B    5",
                     "emphasizeLast": true
                   }
                 ]
@@ -18155,7 +18735,7 @@
             ],
             "final": {
               "label": "FINAL ANSWER",
-              "value": "Mask 03; result B5"
+              "value": "Mask 00000011 (03); result 10110101 (B5)"
             }
           }
         }
@@ -18180,11 +18760,35 @@
           "worked": {
             "steps": [
               {
-                "title": "Convert and shift",
+                "title": "1. Convert hexadecimal to binary",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "D8 = 11011000\n→ 01101100\n→ 00110110\n→ 00011011\n16 + 8 + 2 + 1 = 27",
+                    "text": "D8 = 11011000",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Shift right three places",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "11011000\n01101100\n00110110\n00011011",
+                    "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "Insert 0 on the left at each shift."
+                  }
+                ]
+              },
+              {
+                "title": "3. Convert to denary",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "16 + 8 + 2 + 1 = 27",
                     "emphasizeLast": true
                   }
                 ]
@@ -18278,11 +18882,40 @@
           "worked": {
             "steps": [
               {
-                "title": "Negate, add and normalise",
+                "title": "1. Align the exponents",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "Negate 011000: 101000\n  010000\n+ 101000\n  ──────\n  111000\n111000 0010 → 110000 0001\n            → 100000 0000",
+                    "text": "A: 010000 0010\nB: 011000 0010"
+                  }
+                ]
+              },
+              {
+                "title": "2. Negate B using seven working bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "B:      0011000\nInvert: 1100111\nAdd 1:  1101000",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "3. Add using seven working bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  0010000\n+ 1101000\n  ───────\n  1111000",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "4. Normalise",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "Mantissa  Exponent\n111000    0010\n110000    0001\n100000    0000",
                     "emphasizeLast": true
                   }
                 ]
@@ -18291,7 +18924,7 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "100000 0000",
-              "note": "−1; the exponent decreases for each left shift."
+              "note": "Check: 2 − 3 = −1."
             }
           }
         }
