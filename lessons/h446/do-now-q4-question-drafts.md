@@ -94,6 +94,116 @@ Test: 80 → Distinction; 50 → Pass; 49 → Fail. Check highest threshold firs
 
 Reason: preserve scenario and selection concept; replace tracing one branch with writing short C# fragment. Keep exact code layout for separate answer reveal; runtime formatting uses the approved worked-answer style; local browser verification pending.
 
+## Batch 011–020 — 12 December 2026
+
+Balanced v3 sources retained, not a new mapping audit. All ten Q4 tasks replace the existing less practical prompts. Teaching evidence directly rechecked in 004, 005, 006, 007, 010, 011, 012, 017 (and 009 from batch 001–010). Exact OCR spec references use previously checked H446 1.4.1(g),(h), 2.2.1(a),(b),(c),(d), 1.4.2(a); question-specific mark scheme matching for programming remains pending. Questions are RHS-authored, not OCR quotations. Q1–Q3 remain untouched. Known existing Q3 sequencing concerns in 013/014/019 logged in the master map; outside Q4 scope.
+
+| Destination | Source | Skill | Spec | Evidence |
+|---|---|---|---|---|
+| 011 | 006 | Floating-point addition | 1.4.1(g),(h) | NL 1–4 align, widen, add, normalise |
+| 012 | 004 | Floating-point normalisation | 1.4.1(g),(h) | NL 2–3 signed fields and shift |
+| 013 | 005 | Floating-point conversion | 1.4.1(g) | NL 1–4 signed fraction and exponent |
+| 014 | 007 | Floating-point subtraction | 1.4.1(g),(h) | NL 1–4 align, negate, add, normalise |
+| 015 | 009 + 010 | Selection/iteration | 2.2.1(a) | 009 NL 3–4, 010 NL 2 count-controlled loop |
+| 016 | 012 | Parameter passing | 2.2.1(d) | NL 3–4 value and ref |
+| 017 | 010 | Iteration | 2.2.1(a) | NL 2 count-controlled loop |
+| 018 | 006 | Floating-point addition | 1.4.1(g),(h) | NL 1–4 signed arithmetic |
+| 019 | 011 | Functions | 2.2.1(c),(d) | NL 3–4 return and parameter |
+| 020 | 017 + 009 | Array access and selection | 1.4.2(a), 2.2.1(a) | 017 NL 1 access; 009 NL 3 selection |
+
+### 011 — floating-point addition
+**Question:** Add 010000 0011 and 011000 0010. Use a 6-bit two’s-complement fractional mantissa and a 4-bit two’s-complement exponent. Give the normalised result. Show your working.
+
+**Model answer:** Align to exponent 3: 011000 at exponent 2 becomes 001100 at exponent 3. Sign-extend both to seven bits, add 0010000 + 0001100 = 0011100. Remove the redundant extra sign bit. Result: 011100 0011. Check: 4 + 3 = 7.
+
+### 012 — floating-point normalisation
+**Question:** Normalise 001100 0011. Use a 6-bit two’s-complement fractional mantissa and a 4-bit two’s-complement exponent. Show how both fields change.
+
+**Model answer:** Mantissa begins 00. Shift left once: 001100 → 011000. Decrease exponent: 0011 → 0010. Result 011000 0010. Value remains 3.
+
+### 013 — floating-point conversion
+**Question:** Convert 101000 0010 to denary. Use a 6-bit two’s-complement fractional mantissa and a 4-bit two’s-complement exponent. Show your working.
+
+**Model answer:** Mantissa = −1 + 1/4 = −0.75. Exponent = 2. Value = −0.75 × 2² = −3.
+
+### 014 — floating-point subtraction
+**Question:** Subtract 010000 0001 from 011000 0010. Use a 6-bit two’s-complement fractional mantissa and a 4-bit two’s-complement exponent. Give the normalised result.
+
+**Model answer:** Align to exponent 2: second mantissa 010000 → 001000. Negate aligned mantissa using seven working bits: 0001000 → 1111000. Add 0011000 + 1111000 = 0010000 (discard carry). Remove extra sign bit. Result 010000 0010. Check: 3 − 1 = 2.
+
+### 015 — count passes
+**Question:** A school records five test marks. Write C# code to input each integer mark and display how many are 50 or above.
+
+**Model answer:**
+```csharp
+int passes = 0;
+for (int i = 0; i < 5; i++)
+{
+    int mark = int.Parse(Console.ReadLine());
+    if (mark >= 50)
+        passes++;
+}
+Console.WriteLine(passes);
+```
+Test: 49, 50, 60, 30, 100 → 3. No array or untaught constructs required.
+
+### 016 — parameter passing (intentional tracing)
+**Question:** A program updates a game score. Trace the following C# fragment. Give the output after each call and explain the difference.
+
+```csharp
+int score = 10;
+Add(score);
+Console.WriteLine(score);
+AddRef(ref score);
+Console.WriteLine(score);
+
+static void Add(int n) { n += 5; }
+static void AddRef(ref int n) { n += 5; }
+```
+**Model answer:** Add receives a copy: local n becomes 15; score stays 10. AddRef accesses the original score, which becomes 15. Output 10 then 15. Snippet assumes both methods are defined in the same class or as local methods; no requirement to write a full program.
+
+### 017 — count-controlled loop
+**Question:** A cinema needs to display seat numbers 1 to 8, one per line. Write C# code to display these numbers without writing eight separate output statements.
+
+**Model answer:**
+```csharp
+for (int seat = 1; seat <= 8; seat++)
+{
+    Console.WriteLine(seat);
+}
+```
+Output starts at 1 and ends at 8; eight repetitions.
+
+### 018 — signed floating-point addition
+**Question:** Add 101000 0011 and 010000 0010. Use a 6-bit two’s-complement fractional mantissa and a 4-bit two’s-complement exponent. Give the normalised result.
+
+**Model answer:** Align exponent 3: positive mantissa 010000 → 001000. Sign-extend to seven bits: 1101000 + 0001000 = 1110000. Remove extra sign bit: 110000. Shift left to normalise: 100000; exponent decreases to 0010. Result 100000 0010. Check: −6 + 2 = −4.
+
+### 019 — function
+**Question:** A shop awards two loyalty points for each whole pound spent. Write a C# function called Points that accepts an integer amount and returns the number of points earned.
+
+**Model answer:**
+```csharp
+public static int Points(int amount)
+{
+    return amount * 2;
+}
+```
+Points(7) returns 14. Points(0) returns 0.
+
+### 020 — array access
+**Question:** A weather program stores three daily temperatures in an existing C# integer array called temperatures. Write code to display "Cold" if the second temperature is below 5, or "Not cold" otherwise.
+
+**Model answer:**
+```csharp
+if (temperatures[1] < 5)
+    Console.WriteLine("Cold");
+else
+    Console.WriteLine("Not cold");
+```
+Index 1 is the second element. Tests: second value 4 → Cold; 5 → Not cold. No array mutation required; taught access and selection only.
+
+
 ## Checkpoint
 
-10/300 drafted/reviewed; 7 retain, 1 answer-only refinement, 2 question/answer refinements. All proposed numbered sources earlier than destination; six early-course source overlaps retained as documented in v3. No new content introduced before teaching. 001 GCSE diagnostic, not an assumption of universal prior attainment. Exact source-level bank and authored markup compatibility, OCR selection exam evidence and classroom fit remain pending before implementation. L010 scenario-based Q4 implemented and committed; L009 remains draft. Other implementation decisions unchanged. Next: 011–020.
+20/300 drafted/reviewed; first batch 7 retain, 1 answer-only refinement, 2 question/answer refinements; second batch 10 replacements. All proposed numbered sources earlier than destination; six early-course source overlaps retained as documented in v3. No new content introduced before teaching. 001 GCSE diagnostic, not an assumption of universal prior attainment. Exact source-level bank and authored markup compatibility, OCR selection exam evidence and classroom fit remain pending before implementation. L010 scenario-based Q4 implemented and committed; L009 remains draft. Other implementation decisions unchanged. Next: implement 011–020 after checking legacy overrides and authored media guard.
