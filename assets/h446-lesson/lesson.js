@@ -1060,9 +1060,9 @@ function canResumeTeachingPhase(id,page){
   }
   return true;
 }
-function enterTeachingPhase(id){
+function enterTeachingPhase(id,{restart=false}={}){
   const page=document.getElementById(id);
-  if(!canResumeTeachingPhase(id,page)||!visitedTeachingPhases.has(id))resetPhaseState(id);
+  if(restart||!canResumeTeachingPhase(id,page)||!visitedTeachingPhases.has(id))resetPhaseState(id);
   if(canResumeTeachingPhase(id,page))visitedTeachingPhases.add(id);
 }
 
@@ -1070,6 +1070,7 @@ function resetPhaseState(id){
   const page=document.getElementById(id);
   if(!page)return;
   (resumeNumberedLesson?page:document).querySelectorAll('details.answers').forEach(d=>d.open=false);
+  if(resumeNumberedLesson)page.querySelectorAll('.lesson-stepper').forEach(stepper=>stepper.dispatchEvent(new Event('lesson-stepper-reset')));
   if(id==='overview')objectivesNavigation.reset(page);
   if(id==='do-now')doNowNavigation.reset(page);
   if(id==='new-learning')newLearningNavigation.reset(page);
@@ -1482,7 +1483,7 @@ function updateControl(){
   syncClassroomFocus();
   updateMobileLessonStatus();
 }
-function showPage(id){
+function showPage(id,{restart=false}={}){
   if(!order.includes(id))id='do-now';
   current=id;
   pages.forEach(p=>p.classList.toggle('active',p.id===id));
@@ -1491,7 +1492,7 @@ function showPage(id){
     b.classList.toggle('active',active);
     if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   });
-  enterTeachingPhase(id);
+  enterTeachingPhase(id,{restart});
   updateSignals(id);
   history.replaceState(null,'','#'+id);
   updateControl();
@@ -1674,7 +1675,6 @@ function next(){
   const destination=order[(order.indexOf(current)+1)%order.length];
   if(current==='exit'&&destination==='do-now'&&resumeNumberedLesson){
     visitedTeachingPhases.clear();
-    document.querySelectorAll('#do-now .lesson-stepper').forEach(stepper=>stepper.dispatchEvent(new Event('lesson-stepper-reset')));
   }
   showPage(destination);
 }
@@ -2154,7 +2154,8 @@ window.H446OptionalBridge={
   refresh(){updateControl();}
 };
 
-nav.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+// Direct phase tabs restart; sequential arrows and swipes preserve progress.
+nav.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page,{restart:resumeNumberedLesson})));
 advance.addEventListener('click',next);
 previous.addEventListener('click',previousAction);
 document.querySelectorAll('details.answers').forEach(d=>d.addEventListener('toggle',updateControl));
