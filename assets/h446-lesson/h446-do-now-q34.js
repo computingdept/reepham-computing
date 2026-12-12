@@ -291,6 +291,67 @@ function buildTreeStepper(b,final){
   root.addEventListener('lesson-stepper-reset',()=>{step=0;update();});
   update();return root;
 }
+
+/* Explicit linked-list insertion after an existing non-tail node.
+   Array indices are node labels, not the values held in those nodes. */
+function validLinkedListStepper(b){
+  if(!b||b.type!=='linked-list-stepper'||!['head','start'].includes(b.pointer)||!Array.isArray(b.nodes)||b.nodes.length<2||b.nodes.length>4)return false;
+  const valid=n=>Number.isInteger(n)&&n>=0&&n<=99;
+  return b.nodes.every(valid)&&new Set(b.nodes).size===b.nodes.length&&valid(b.insert)&&!b.nodes.includes(b.insert)&&b.nodes.indexOf(b.after)>=0&&b.nodes.indexOf(b.after)<b.nodes.length-1;
+}
+function buildLinkedListStepper(b,final){
+  const h=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
+  const svgEl=(tag,attrs,value)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(value!==undefined)n.textContent=String(value);return n;};
+  const root=h('div','pilot-step lesson-stepper'),top=h('div','pk-top'),status=h('span','pk-status');
+  top.append(h('h3','','Insert after node '+b.after),status);
+  const order=b.nodes.slice(),at=order.indexOf(b.after),successor=order[at+1];
+  order.splice(at+1,0,b.insert);
+  const x=new Map(order.map((v,i)=>[v,86+80*i])),nullX=86+80*order.length,width=nullX+30;
+  const svg=svgEl('svg',{viewBox:'0 0 '+width+' 152',class:'pilot-visual',role:'img'});
+  const detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');root.append(top,svg,detail);
+  let stage=0;
+  const update=()=>{
+    status.textContent='Step '+(stage+1)+' of 3';
+    const active=stage===2?order:b.nodes;
+    const edge=(points,highlight)=>{
+      const color=highlight?'#bd8129':'currentColor',sw=highlight?3:1.8;
+      const last=points[points.length-1],prev=points[points.length-2],dx=last[0]-prev[0],dy=last[1]-prev[1],len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len;
+      const left=[last[0]-8*ux+4*uy,last[1]-8*uy-4*ux],right=[last[0]-8*ux-4*uy,last[1]-8*uy+4*ux];
+      svg.append(svgEl('polyline',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:color,'stroke-width':sw,'stroke-linecap':'round','stroke-linejoin':'round'}),svgEl('polygon',{points:[last,left,right].map(p=>p.join(',')).join(' '),fill:color}));
+    };
+    const label=(cx,cy,value,size=14)=>svg.append(svgEl('text',{x:cx,y:cy,'text-anchor':'middle',fill:'currentColor','font-size':size,'font-family':'Arial, sans-serif'},value));
+    const node=(v,y)=>{
+      const cx=x.get(v),fresh=v===b.insert;
+      svg.append(svgEl('rect',{x:cx-20,y:y-18,width:40,height:36,rx:5,class:fresh?'pv-one':'pv-cell'}),svgEl('text',{x:cx,y:y+8,'text-anchor':'middle',class:'pv-value'},v));
+      if(fresh)svg.append(svgEl('rect',{x:cx-20,y:y-18,width:40,height:36,rx:5,fill:'none',stroke:'#bd8129','stroke-width':2}));
+    };
+    svg.replaceChildren();
+    label(22,20,b.pointer,15);edge([[22,26],[22,46],[x.get(active[0])-20,46]],false);
+    active.forEach((v,i)=>{
+      const target=active[i+1],end=target===undefined?nullX-18:x.get(target)-20;
+      edge([[x.get(v)+20,46],[end,46]],stage===2&&v===b.after);
+    });
+    if(stage===1)edge([[x.get(b.insert)+20,111],[x.get(successor),111],[x.get(successor),64]],true);
+    active.forEach(v=>node(v,46));label(nullX,51,'null',15);
+    if(stage<2){node(b.insert,111);label(x.get(b.insert),145,'New node',13);}
+    const titles=['Original linked list','Preserve the old link','Connect the new node'];
+    const explanations=[
+      'The new node is prepared but is not yet in the list.',
+      'Copy the old next pointer ('+successor+') into the new node before changing node '+b.after+'.',
+      'Update the previous node to point to the new node. The old successor is still reachable.'
+    ];
+    const content=[h('h3','',titles[stage])];
+    if(stage>0)content.push(h('p','pk-equation',stage===1?'next['+b.insert+'] = next['+b.after+']':'next['+b.after+'] = '+b.insert));
+    content.push(h('p','',explanations[stage]));
+    if(stage===2){content.push(h('p','pk-final',final.value));if(final.note)content.push(h('p','',final.note));}
+    detail.replaceChildren(...content);
+    svg.setAttribute('aria-label',b.pointer+' points to '+active.join(' then ')+' then null.'+(stage===0?' New node '+b.insert+' is not connected.':stage===1?' New node '+b.insert+' points to '+successor+'.':' New node is now in the list.'));
+  };
+  root.lessonStepper={canStep(direction){return (direction===1||direction===-1)&&stage+direction>=0&&stage+direction<3;},step(direction){if(!this.canStep(direction))return false;stage+=direction;update();return true;}};
+  root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});
+  update();return root;
+}
+
 function validQuestionResources(r){
   if(!r)return false;
   if(r.type==='completed-kmap')return /^[A-Z]$/.test(r.rowAxis)&&/^[A-Z]{1,2}$/.test(r.columnAxis)&&new Set(r.rowAxis+r.columnAxis).size===1+r.columnAxis.length&&JSON.stringify(r.rowLabels)==='["0","1"]'&&JSON.stringify(r.columnLabels)===JSON.stringify(r.columnAxis.length===2?['00','01','11','10']:['0','1'])&&Object.keys(r).every(k=>['type','rowAxis','columnAxis','rowLabels','columnLabels','values'].includes(k))&&validVisual({...r,type:'matrix'});
@@ -332,12 +393,12 @@ export function validWorked(replacement) {
   const nonBlank=value=>typeof value==='string'&&value.trim().length>0;
   const blockValid=block=>block&&(
     (['text','code'].includes(block.type)&&nonBlank(block.text))||
-    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||
+    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validLinkedListStepper(block)||
     (block.type==='normalise'&&['beforeMantissa','beforeExponent','afterMantissa','afterExponent'].every(k=>nonBlank(block[k]))&&
       ['mantissaAction','exponentAction'].every(k=>nonBlank(block[k])))
   );
   const w=replacement?.worked;
-  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper'].includes(b?.type)):[];
+  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper'].includes(b?.type)):[];
   if(steppers.length&&(steppers.length!==1||w.steps.length!==1||w.steps[0].blocks.length!==1||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   if(w?.presentation!==undefined&&(w.presentation!=='stepper'||steppers.length||!Array.isArray(w.steps)||w.steps.length<2||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   return Boolean(replacement&&nonBlank(replacement.question)&&w&&Array.isArray(w.steps)&&w.steps.length>=1&&w.steps.length<=5&&
@@ -376,6 +437,10 @@ function buildWorked(replacement) {
   };
   const answer=el('div','review-answer worked-pilot');
   const firstBlock=replacement.worked.steps[0].blocks[0];
+  if(firstBlock.type==='linked-list-stepper'){
+    answer.append(buildLinkedListStepper(firstBlock,replacement.worked.final));
+    return answer;
+  }
   if(firstBlock.type==='bst-stepper'){
     answer.append(buildTreeStepper(firstBlock,replacement.worked.final));
     return answer;

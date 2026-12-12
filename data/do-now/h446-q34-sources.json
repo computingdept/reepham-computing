@@ -6866,25 +6866,15 @@
                 "title": "Insert after node 1",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "Before  head → [1] → [4] → [2] → null\nAfter   head → [1] → [3] → [4] → [2] → null"
-                  },
-                  {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Order",
-                      "Assignment"
+                    "type": "linked-list-stepper",
+                    "pointer": "head",
+                    "nodes": [
+                      1,
+                      4,
+                      2
                     ],
-                    "rows": [
-                      [
-                        "1",
-                        "next[3] = next[1] (4)"
-                      ],
-                      [
-                        "2",
-                        "next[1] = 3"
-                      ]
-                    ]
+                    "insert": 3,
+                    "after": 1
                   }
                 ]
               }
