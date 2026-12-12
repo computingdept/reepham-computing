@@ -320,6 +320,7 @@ export function validWorked(replacement) {
   const w=replacement?.worked;
   const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper'].includes(b?.type)):[];
   if(steppers.length&&(steppers.length!==1||w.steps.length!==1||w.steps[0].blocks.length!==1||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
+  if(w?.presentation!==undefined&&(w.presentation!=='stepper'||steppers.length||!Array.isArray(w.steps)||w.steps.length<2||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   return Boolean(replacement&&nonBlank(replacement.question)&&w&&Array.isArray(w.steps)&&w.steps.length>=1&&w.steps.length<=5&&
     w.steps.every(step=>step&&nonBlank(step.title)&&Array.isArray(step.blocks)&&step.blocks.length>=1&&step.blocks.length<=4&&step.blocks.every(blockValid))&&
     w.final&&nonBlank(w.final.label)&&
@@ -364,11 +365,11 @@ function buildWorked(replacement) {
     answer.append(buildKmapStepper(firstBlock,replacement.worked.final));
     return answer;
   }
-  for(const step of replacement.worked.steps){
+  const parts=replacement.worked.steps.map(step=>{
     const part=el('div','pilot-step');
     part.append(el('h3','',step.title),...step.blocks.map(blockNode));
-    answer.append(part);
-  }
+    return part;
+  });
   const results=replacement.worked.final.tests;
   const final=el('div',results?'pilot-final pilot-expected-results':'pilot-final');
   final.append(el(results?'h3':'span','',replacement.worked.final.label));
@@ -392,7 +393,26 @@ function buildWorked(replacement) {
   }
   if(replacement.worked.final.value)final.append(el('code','',replacement.worked.final.value));
   if(replacement.worked.final.note)final.append(el('p','',replacement.worked.final.note));
-  answer.append(final);
+  if(replacement.worked.presentation==='stepper'){
+    // Opt-in only. Reuse existing styles, block rendering and main lesson arrows.
+    const root=el('div','pilot-kmap-stepper lesson-stepper'),top=el('div','pk-top');
+    const status=el('span','pk-status'),detail=el('div','pk-detail');
+    top.append(el('h3','','Worked calculation'),status);
+    detail.setAttribute('aria-live','polite');
+    root.append(top,detail);answer.append(root);
+    let index=0;
+    const update=()=>{
+      status.textContent=`Step ${index+1} of ${parts.length}`;
+      detail.replaceChildren(parts[index],...(index===parts.length-1?[final]:[]));
+    };
+    root.lessonStepper={
+      canStep(direction){return (direction===1||direction===-1)&&index+direction>=0&&index+direction<parts.length;},
+      step(direction){if(!this.canStep(direction))return false;index+=direction;update();return true;}
+    };
+    root.addEventListener('lesson-stepper-reset',()=>{index=0;update();});
+    update();return answer;
+  }
+  answer.append(...parts,final);
   return answer;
 }
 export function replaceWorkedDoNow(card,review,answerPanel,replacement,headingText) {
