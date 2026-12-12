@@ -259,3 +259,22 @@ Source New Learning directly checked in L002,003,007,012,020,023,025,029,038,039
 | 040 | L039 | A C# class called GamePlayer has a public integer attribute Score. Write an instance method called GivePoints that accepts another GamePlayer object and adds 5 to that object’s score. Test data: the other player starts with 0 or 12 points. | 0 → 5; 12 → 17. The calling object’s score does not change. |
 
 Checkpoint: 40/300 Q4 records migrated. Next: 041–050.
+
+## Batch 041–050 — implemented 12 December 2026
+
+Prior teaching inspected in L011,013,014,020,025,030,031,038–043,045–046. L010 loop source retained for 046 Q3 from previous reviewed mapping. Q4 code tasks use C# and explicit test results where appropriate; recursion uses active-call stack states and aligned return values, and array/flip-flop traces use existing tables. L047 Q4 now cites both array and loop teaching. L050 Q4 remapped from L020 to L040 to avoid duplication with Q3. L044 Q3 duplicate removed; L047 Q3 removed untaught array-is-object assertion; L048 Q3 now uses taught recursion instead of aliasing. No changes to Q1/Q2, shared CSS/JS or guided lessons 036–037 (teacher-approved deferred exceptions). Entry scripts updated to the existing bst1 version. C# outputs reasoned, not executed. Classroom/mobile fit remains to be checked locally.
+
+| Lesson | Teaching source | Question | Expected result |
+|---|---|---|---|
+| 041 | L038 | A library stores the title and page count of a book. Write a C# class called Book with public attributes Title (string) and Pages (int). Create an object called novel, set its title to River and its page count to 240, then display the title. | novel.Title → River; novel.Pages → 240 — Output: River. Object-use statements belong in the calling code. |
+| 042 | L041 | An Account has a private integer balance. Write a public C# method Deposit that accepts an integer amount and adds it to balance only if it is greater than zero. Test data: starting balance 5; separate calls with 7, 0 and −4. | 7 → 12; 0 → 5; −4 → 5 |
+| 043 | L042 | A class called Vehicle contains a public method Start(). Write a C# subclass called Bus with a public method Stop() that displays Stopping. Create a Bus object called schoolBus and call both methods. | schoolBus.Start() → Inherited Start runs; schoolBus.Stop() → Displays Stopping |
+| 044 | L043 | The C# class Shape has a public virtual string method Name(). Write a subclass called Circle that overrides Name() to return Circle. Test data: Shape item = new Circle(); Console.WriteLine(item.Name()); | item.Name() → Circle — The actual object is a Circle. |
+| 045 | L011 | A school club charges £3 per session. Write a C# function called Cost that accepts the number of sessions as an integer and returns the total cost. Test data: Cost(0), Cost(4) and Cost(7). | Cost(0) → 0; Cost(4) → 12; Cost(7) → 21 |
+| 046 | L045 | The C# function below calculates a power of two. Trace PowerTwo(2). Show the order of calls and returns. [C# source supplied.] | 4 |
+| 047 | L013 + L014 | An existing C# integer array called seats has 4 rows and 3 columns, initially all zero. Write a loop that stores the numbers 1 to 4 in the last column, in row order. | Last column: 1, 2, 3, 4 |
+| 048 | L031 | A rising-edge D-type flip-flop initially stores Q = 0. At the first rising clock edge D = 1. D then changes to 0 before the falling edge. At the next rising edge D = 0. State Q after each of these four events. | Q: 1, 1, 1, 0 |
+| 049 | L020 | A stack contains 4 and 7 from bottom to top (top = 1). Apply push(9), x = pop(), push(6), push(x), pop(). Give the final stack from bottom to top, the value of x and the final top index. | 4, 7, 6 — x = 9; top = 2. |
+| 050 | L040 | A C# class called Ticket has a public integer attribute Price. Write a constructor that accepts an integer price and stores it in Price. Test data: new Ticket(0) and new Ticket(12). | new Ticket(0) → 0; new Ticket(12) → 12 |
+
+Checkpoint: 50/300 Q4 records authored; 036–037 deferred for guided presentation integration. Next: 051–060.
