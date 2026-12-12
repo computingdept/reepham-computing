@@ -4603,8 +4603,8 @@
           "L009"
         ],
         "replacement": {
-          "question": "Given mark = 85: if mark >= 80, print Distinction; else if mark >= 50, print Pass; otherwise print Fail. Give the output and explain why.",
-          "answer": "Distinction. The first condition is true, so its branch executes and the remaining branches are skipped."
+          "question": "A school uses a program to award students a result based on their mark. 80 or above: Distinction. 50–79: Pass. Below 50: Fail. Write C# code that displays the correct result. Assume the integer variable mark already contains the student’s mark.",
+          "answer": "if (mark >= 80)\n    Console.WriteLine(\"Distinction\");\nelse if (mark >= 50)\n    Console.WriteLine(\"Pass\");\nelse\n    Console.WriteLine(\"Fail\");\nTest the highest threshold first. 80 → Distinction; 50 → Pass; 49 → Fail."
         }
       }
     },
