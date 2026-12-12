@@ -86,3 +86,22 @@ body #do-now[data-worked-answer-style="v1"] .pilot-results-table thead th {
 body #do-now[data-worked-answer-style="v1"] .pilot-results-table tbody td {
   font-weight:750;color:var(--green-dark);
 }
+
+/* Structured visual working: follows the taught grid, group and pointer conventions. */
+#do-now[data-worked-answer-style="v1"] .pilot-visual {display:block;width:100%;height:auto;max-height:clamp(140px,29vh,260px);overflow:visible;color:var(--ink)}
+#do-now[data-worked-answer-style="v1"] .pilot-visual-single {width:min(100%,330px)}
+#do-now[data-worked-answer-style="v1"] .pilot-visual-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+#do-now[data-worked-answer-style="v1"] .pilot-visual-panel {min-width:0;display:grid;gap:4px}
+#do-now[data-worked-answer-style="v1"] .pilot-visual-panel h4 {font:700 clamp(17px,1.35vw,22px)/1.2 Arial,Helvetica,sans-serif;margin:0;color:var(--ink);text-align:center}
+#do-now[data-worked-answer-style="v1"] .pilot-visual-pair .pilot-visual {max-height:clamp(115px,21vh,195px)}
+#do-now[data-worked-answer-style="v1"] .pv-cell {fill:none;stroke:var(--line,#90b2a1);stroke-width:1.6}
+#do-now[data-worked-answer-style="v1"] .pv-one {fill:#e3f2e8;stroke:#90b2a1;stroke-width:1.6}
+#do-now[data-worked-answer-style="v1"] .pv-group {fill:none;stroke:#bd8129;stroke-width:3.5}
+#do-now[data-worked-answer-style="v1"] .pv-axis {font:700 15px Arial,sans-serif;fill:currentColor}
+#do-now[data-worked-answer-style="v1"] .pv-label {font:600 16px Arial,sans-serif;fill:currentColor}
+#do-now[data-worked-answer-style="v1"] .pv-value {font:750 23px Arial,sans-serif;fill:#183d2f}
+#do-now[data-worked-answer-style="v1"] .pv-cell + .pv-value {fill:currentColor}
+#do-now[data-worked-answer-style="v1"] .pv-output {font:700 16px Arial,sans-serif;fill:currentColor}
+body #do-now[data-worked-answer-style="v1"] .pilot-comparison-table tbody td {color:var(--ink);font-weight:400}
+body #do-now[data-worked-answer-style="v1"] .pilot-comparison-table .pilot-keep td:last-child {color:var(--green-dark);font-weight:750}
+@media(max-width:600px){#do-now[data-worked-answer-style="v1"] .pilot-visual-pair {grid-template-columns:1fr} #do-now[data-worked-answer-style="v1"] .pilot-visual {max-height:none}}

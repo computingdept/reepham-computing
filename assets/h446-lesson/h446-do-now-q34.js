@@ -108,10 +108,74 @@ function validExpectedResults(tests) {
     tests.columns.every(nonBlank)&&Array.isArray(tests.rows)&&tests.rows.length>=1&&tests.rows.length<=6&&
     tests.rows.every(row=>Array.isArray(row)&&row.length===2&&row.every(nonBlank)));
 }
+function validVisual(block){
+  const str=x=>typeof x==='string'&&x.trim().length>0;
+  const int=x=>Number.isInteger(x);
+  if(block.type==='matrix'){
+    const rows=block.rowLabels,cols=block.columnLabels,v=block.values;
+    if(!Array.isArray(rows)||!Array.isArray(cols)||rows.length<2||rows.length>4||cols.length<2||cols.length>4||!rows.every(str)||!cols.every(str)||!str(block.rowAxis)||!str(block.columnAxis)||!Array.isArray(v)||v.length!==rows.length||!v.every(row=>Array.isArray(row)&&row.length===cols.length&&row.every(n=>n===0||n===1)))return false;
+    return block.groups===undefined||Array.isArray(block.groups)&&block.groups.every(g=>g&&[g.row,g.col,g.rows,g.cols].every(int)&&g.row>=0&&g.col>=0&&g.rows>0&&g.cols>0&&g.row+g.rows<=rows.length&&g.col+g.cols<=cols.length&&[1,2,4,8,16].includes(g.rows*g.cols)&&v.slice(g.row,g.row+g.rows).every(row=>row.slice(g.col,g.col+g.cols).every(n=>n===1)));
+  }
+  if(block.type==='comparison-table'){
+    return Array.isArray(block.columns)&&block.columns.length>=2&&block.columns.length<=4&&block.columns.every(str)&&Array.isArray(block.rows)&&block.rows.length>0&&block.rows.length<=6&&block.rows.every(row=>Array.isArray(row)&&row.length===block.columns.length&&row.every(str))&&(block.emphasizeRows===undefined||Array.isArray(block.emphasizeRows)&&block.emphasizeRows.every(i=>int(i)&&i>=0&&i<block.rows.length));
+  }
+  if(block.type==='structure-trace'){
+    const c=block.capacity;
+    return ['stack','queue'].includes(block.kind)&&int(c)&&c>=1&&c<=5&&Array.isArray(block.states)&&block.states.length>=1&&block.states.length<=6&&block.states.every(s=>{
+      if(!s||!str(s.operation)||!Array.isArray(s.cells)||s.cells.length!==c||!s.cells.every(n=>n===null||int(n))||(s.removed!==undefined&&!int(s.removed)))return false;
+      if(block.kind==='stack')return int(s.top)&&s.top>=-1&&s.top<c&&s.cells.every((n,i)=>i<=s.top?n!==null:n===null);
+      return int(s.front)&&int(s.rear)&&s.front>=0&&s.front<=c&&s.rear>=-1&&s.rear<c&&s.front<=s.rear+1&&s.cells.every((n,i)=>i>=s.front&&i<=s.rear?n!==null:n===null);
+    });
+  }
+  return false;
+}
+function buildVisual(block){
+  if(!validVisual(block))return null;
+  const h=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+  const svgEl=(tag,attrs,text)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [key,val] of Object.entries(attrs))n.setAttribute(key,String(val));if(text!==undefined)n.textContent=String(text);return n;};
+  const svg=(w,h,label)=>svgEl('svg',{class:'pilot-visual',viewBox:`0 0 ${w} ${h}`,role:'img','aria-label':label});
+  const label=(parent,x,y,text,cls='pv-label',extra={})=>parent.append(svgEl('text',{x,y,class:cls,'text-anchor':'middle',...extra},text));
+  const rect=(parent,x,y,w,h,cls,rx=0)=>parent.append(svgEl('rect',{x,y,width:w,height:h,rx,class:cls}));
+  if(block.type==='comparison-table'){
+    const table=h('table','pilot-results-table pilot-comparison-table');
+    table.setAttribute('aria-label','Compare inputs in the group');
+    const head=h('thead'),tr=h('tr');for(const v of block.columns){const cell=h('th','',v);cell.scope='col';tr.append(cell);}head.append(tr);table.append(head);
+    const body=h('tbody');block.rows.forEach((row,i)=>{const tr=h('tr',block.emphasizeRows?.includes(i)?'pilot-keep':'');row.forEach((v,j)=>{const cell=h(j===0?'th':'td','',v);if(j===0)cell.scope='row';tr.append(cell);});body.append(tr);});table.append(body);return table;
+  }
+  if(block.type==='matrix'){
+    const nr=block.rowLabels.length,nc=block.columnLabels.length,cell=48,x0=74,y0=51,w=x0+nc*cell+8,height=y0+nr*cell+8;
+    const map=(showGroups)=>{
+      const groupDesc=showGroups&&block.groups?.length?'; grouped cells '+block.groups.map(g=>`rows ${g.row+1} to ${g.row+g.rows}, columns ${g.col+1} to ${g.col+g.cols}`).join('; '):'';
+      const s=svg(w,height,`${block.rowAxis} rows, ${block.columnAxis} columns; ${block.values.map(row=>row.join(' ')).join('; ')}${groupDesc}`);
+      label(s,x0+nc*cell/2,16,`${block.columnAxis} columns`,'pv-axis');
+      label(s,6,31,`${block.rowAxis} rows`,'pv-axis',{'text-anchor':'start'});
+      block.columnLabels.forEach((v,j)=>label(s,x0+(j+.5)*cell,y0-8,v,'pv-axis'));
+      block.rowLabels.forEach((v,i)=>label(s,x0-17,y0+(i+.5)*cell+6,v,'pv-axis'));
+      block.values.forEach((row,i)=>row.forEach((v,j)=>{rect(s,x0+j*cell,y0+i*cell,cell,cell,v===1?'pv-one':'pv-cell');label(s,x0+(j+.5)*cell,y0+(i+.5)*cell+8,v,'pv-value');}));
+      if(showGroups)for(const g of block.groups||[])rect(s,x0+g.col*cell+3,y0+g.row*cell+3,g.cols*cell-6,g.rows*cell-6,'pv-group',12);
+      return s;
+    };
+    if(block.showBefore){const pair=h('div','pilot-visual-pair');for(const [title,grouped] of [['Complete map',false],['Grouped 1s',true]]){const panel=h('div','pilot-visual-panel');panel.append(h('h4','',title),map(grouped));pair.append(panel);}return pair;}
+    const panel=h('div','pilot-visual-single');panel.append(map(true));return panel;
+  }
+  if(block.kind==='queue'){
+    const c=block.capacity,w=510,rowH=40,x0=156,cell=48,y0=32,s=svg(w,y0+block.states.length*rowH+6,'Linear queue states, with array cells and front and rear indexes. '+block.states.map(s=>`${s.operation}: ${s.cells.map(v=>v??'empty').join(', ')}, front ${s.front}, rear ${s.rear}${s.removed===undefined?'':', removed '+s.removed}`).join('; '));
+    label(s,5,18,'Operation','pv-axis',{'text-anchor':'start'});for(let i=0;i<c;i++)label(s,x0+(i+.5)*cell,18,i,'pv-axis');
+    const fx=x0+c*cell+40,rx=fx+68;label(s,fx,18,'Front','pv-axis');label(s,rx,18,'Rear','pv-axis');
+    block.states.forEach((state,i)=>{const y=y0+i*rowH;label(s,5,y+24,state.operation+(state.removed!==undefined?` (${state.removed})`:''),'pv-label',{'text-anchor':'start'});state.cells.forEach((v,j)=>{rect(s,x0+j*cell,y,cell-4,rowH-6,v===null?'pv-cell':'pv-one',4);if(v!==null)label(s,x0+j*cell+(cell-4)/2,y+24,v,'pv-value');});label(s,fx,y+24,state.front,'pv-value');label(s,rx,y+24,state.rear,'pv-value');});
+    return s;
+  }
+  const c=block.capacity,n=block.states.length,colW=100,cellW=58,cellH=34,x0=35,y0=30,w=x0+n*colW+5,height=y0+c*cellH+53;
+  const s=svg(w,height,'Stack states from bottom to top. '+block.states.map(s=>`${s.operation}: ${s.cells.map(v=>v??'empty').join(', ')}, top ${s.top}${s.removed===undefined?'':', removed '+s.removed}`).join('; '));
+  for(let i=0;i<c;i++)label(s,15,y0+(c-1-i)*cellH+22,i,'pv-axis');
+  block.states.forEach((state,i)=>{const x=x0+i*colW+(colW-cellW)/2;label(s,x+cellW/2,18,state.operation,'pv-label');state.cells.forEach((v,j)=>{const y=y0+(c-1-j)*cellH;rect(s,x,y,cellW,cellH-3,j===state.top?'pv-one':'pv-cell',4);if(v!==null)label(s,x+cellW/2,y+22,v,'pv-value');});label(s,x+cellW/2,y0+c*cellH+20,`top = ${state.top}`,'pv-axis');if(state.removed!==undefined)label(s,x+cellW/2,y0+c*cellH+40,`out: ${state.removed}`,'pv-output');});
+  return s;
+}
 export function validWorked(replacement) {
   const nonBlank=value=>typeof value==='string'&&value.trim().length>0;
   const blockValid=block=>block&&(
     (['text','code'].includes(block.type)&&nonBlank(block.text))||
+    validVisual(block)||
     (block.type==='normalise'&&['beforeMantissa','beforeExponent','afterMantissa','afterExponent'].every(k=>nonBlank(block[k]))&&
       ['mantissaAction','exponentAction'].every(k=>nonBlank(block[k])))
   );
@@ -134,6 +198,7 @@ function buildWorked(replacement) {
     return node;
   };
   const blockNode=block=>{
+    if(['matrix','comparison-table','structure-trace'].includes(block.type))return buildVisual(block);
     if(block.type==='text')return el('p','',block.text);
     if(block.type==='code'){
       const pre=el('pre',['csharp','erl'].includes(block.language)?'donow-source-code':'');

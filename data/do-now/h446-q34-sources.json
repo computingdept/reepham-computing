@@ -5585,11 +5585,55 @@
           "worked": {
             "steps": [
               {
-                "title": "1. Follow the operations",
+                "title": "1. Follow the queue",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "Operation     Front Rear\nEnqueue 6       0    0\nEnqueue 9       0    1\nDequeue         1    1\nEnqueue 12      1    2"
+                    "type": "structure-trace",
+                    "kind": "queue",
+                    "capacity": 3,
+                    "states": [
+                      {
+                        "operation": "Enqueue 6",
+                        "cells": [
+                          6,
+                          null,
+                          null
+                        ],
+                        "front": 0,
+                        "rear": 0
+                      },
+                      {
+                        "operation": "Enqueue 9",
+                        "cells": [
+                          6,
+                          9,
+                          null
+                        ],
+                        "front": 0,
+                        "rear": 1
+                      },
+                      {
+                        "operation": "Dequeue",
+                        "cells": [
+                          null,
+                          9,
+                          null
+                        ],
+                        "front": 1,
+                        "rear": 1,
+                        "removed": 6
+                      },
+                      {
+                        "operation": "Enqueue 12",
+                        "cells": [
+                          null,
+                          9,
+                          12
+                        ],
+                        "front": 1,
+                        "rear": 2
+                      }
+                    ]
                   }
                 ]
               },
@@ -5598,7 +5642,7 @@
                 "blocks": [
                   {
                     "type": "text",
-                    "text": "The dequeue removes 6. The active items occupy indexes 1 and 2."
+                    "text": "Dequeue removes 6. The active items now occupy indexes 1 and 2."
                   }
                 ]
               }
@@ -5674,20 +5718,48 @@
           "worked": {
             "steps": [
               {
-                "title": "1. Place a 1 for each edge",
+                "title": "1. Place a 1 for each directed edge",
                 "blocks": [
                   {
-                    "type": "text",
-                    "text": "Set A,B; B,C; C,A to 1. All other cells are 0."
+                    "type": "matrix",
+                    "rowAxis": "From",
+                    "columnAxis": "To",
+                    "rowLabels": [
+                      "A",
+                      "B",
+                      "C"
+                    ],
+                    "columnLabels": [
+                      "A",
+                      "B",
+                      "C"
+                    ],
+                    "values": [
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        1,
+                        0,
+                        0
+                      ]
+                    ]
                   }
                 ]
               },
               {
-                "title": "2. Complete the matrix",
+                "title": "2. Check the direction",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "     A B C\n A   0 1 0\n B   0 0 1\n C   1 0 0"
+                    "type": "text",
+                    "text": "A → B, B → C and C → A are the only edges. The reverse entries stay 0."
                   }
                 ]
               }
@@ -5723,8 +5795,53 @@
                 "title": "1. Follow the stack",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "Operation    Stack     Top\nPush 5       [5]        0\nPush 8       [5, 8]     1\nPop          [5]        0\nPush 3       [5, 3]     1\nPop          [5]        0"
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 2,
+                    "states": [
+                      {
+                        "operation": "Push 5",
+                        "cells": [
+                          5,
+                          null
+                        ],
+                        "top": 0
+                      },
+                      {
+                        "operation": "Push 8",
+                        "cells": [
+                          5,
+                          8
+                        ],
+                        "top": 1
+                      },
+                      {
+                        "operation": "Pop",
+                        "cells": [
+                          5,
+                          null
+                        ],
+                        "top": 0,
+                        "removed": 8
+                      },
+                      {
+                        "operation": "Push 3",
+                        "cells": [
+                          5,
+                          3
+                        ],
+                        "top": 1
+                      },
+                      {
+                        "operation": "Pop",
+                        "cells": [
+                          5,
+                          null
+                        ],
+                        "top": 0,
+                        "removed": 3
+                      }
+                    ]
                   }
                 ]
               },
@@ -5898,20 +6015,67 @@
           "worked": {
             "steps": [
               {
-                "title": "1. Fill the Karnaugh map",
+                "title": "1. Complete the map · 2. Group the 1s",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "       B\n       0  1\nA  0   0  1\n   1   0  1"
+                    "type": "matrix",
+                    "rowAxis": "A",
+                    "columnAxis": "B",
+                    "rowLabels": [
+                      "0",
+                      "1"
+                    ],
+                    "columnLabels": [
+                      "0",
+                      "1"
+                    ],
+                    "values": [
+                      [
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1
+                      ]
+                    ],
+                    "showBefore": true,
+                    "groups": [
+                      {
+                        "row": 0,
+                        "col": 1,
+                        "rows": 2,
+                        "cols": 1
+                      }
+                    ]
                   }
                 ]
               },
               {
-                "title": "2. Group the right-hand column",
+                "title": "3. Identify which inputs stay the same",
                 "blocks": [
                   {
-                    "type": "text",
-                    "text": "The two 1s are adjacent. B stays 1 while A changes. Keep B and leave out A."
+                    "type": "comparison-table",
+                    "columns": [
+                      "Input",
+                      "Values in group",
+                      "Decision"
+                    ],
+                    "rows": [
+                      [
+                        "A",
+                        "0 → 1",
+                        "Remove A"
+                      ],
+                      [
+                        "B",
+                        "1 → 1",
+                        "Keep B"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
+                    ]
                   }
                 ]
               }
