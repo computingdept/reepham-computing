@@ -520,6 +520,45 @@ function buildDijkstraStepper(b,final){
   root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
 }
 
+/* Connected full adders, rightmost bit first. */
+function adderChainStates(b){
+  if(!b||b.type!=='adder-chain-stepper'||typeof b.a!=='string'||typeof b.b!=='string'||!(/^[01]{2}$/).test(b.a)||!(/^[01]{2}$/).test(b.b)||![0,1].includes(b.carryIn))return null;
+  const cols=[];let carry=b.carryIn;
+  for(let i=1;i>=0;i--){const a=Number(b.a[i]),v=Number(b.b[i]),cin=carry,total=a+v+cin,sum=total%2;carry=Math.floor(total/2);cols.push({a,b:v,cin,sum,cout:carry,total});}
+  return {cols,result:String(carry)+cols.slice().reverse().map(c=>c.sum).join('')};
+}
+function buildAdderChainStepper(b,final){
+  const {cols,result}=adderChainStates(b),h=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
+  const svgEl=(tag,attrs,value)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(value!==undefined)n.textContent=String(value);return n;};
+  const root=h('div','pilot-step lesson-stepper'),top=h('div','pk-top'),status=h('span','pk-status');top.append(h('h3','','Connected full adders'),status);
+  const svg=svgEl('svg',{viewBox:'0 0 460 164',class:'pilot-visual',role:'img'}),detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');root.append(top,svg,detail);
+  let stage=0;
+  const update=()=>{
+    status.textContent='Step '+(stage+1)+' of 3';const parts=[],label=(x,y,v,cls,extra={})=>parts.push(svgEl('text',{x,y,class:cls,'text-anchor':'middle',...extra},v));
+    const line=(x1,y1,x2,y2,active=false)=>parts.push(svgEl('line',{x1,y1,x2,y2,stroke:active?'#bd8129':'currentColor','stroke-width':active?3:1.8}));
+    for(const [i,c] of cols.entries()){
+      const x=i===0?320:140,shown=stage>=i,active=stage===i;
+      parts.push(svgEl('rect',{x:x-56,y:62,width:112,height:56,rx:5,class:shown?'pv-one':'pv-cell'}));
+      if(active)parts.push(svgEl('rect',{x:x-59,y:59,width:118,height:62,rx:6,fill:'none',stroke:'#bd8129','stroke-width':2.5}));
+      label(x,84,'Full adder','pv-label');label(x,105,i===0?'Right bit':'Left bit','pv-axis');
+      for(const [dx,v,name] of [[-28,c.a,'A'],[28,c.b,'B']]){label(x+dx,16,name,'pv-axis');label(x+dx,36,v,'pv-value');line(x+dx,40,x+dx,62);}
+      line(x,118,x,138,active);label(x,157,shown?'Sum '+c.sum:'Sum ?','pv-value');
+    }
+    line(440,90,376,90,stage===0);parts.push(svgEl('polygon',{points:'376,90 385,85 385,95',fill:stage===0?'#bd8129':'currentColor'}));label(419,70,'Cin','pv-axis');label(419,113,b.carryIn,'pv-value');
+    line(264,90,196,90,stage===1);parts.push(svgEl('polygon',{points:'196,90 205,85 205,95',fill:stage===1?'#bd8129':'currentColor'}));label(230,70,'Carry','pv-axis');label(230,113,cols[0].cout,'pv-value');
+    line(84,90,20,90,stage>=1);parts.push(svgEl('polygon',{points:'20,90 29,85 29,95',fill:stage>=1?'#bd8129':'currentColor'}));label(48,70,'Cout','pv-axis');label(48,113,stage>=1?cols[1].cout:'?','pv-value');
+    svg.replaceChildren(...parts);svg.setAttribute('aria-label','Right adder sum '+cols[0].sum+', carry '+cols[0].cout+(stage>=1?'; left adder sum '+cols[1].sum+', carry '+cols[1].cout:'; left adder not yet processed'));
+    const content=[];
+    if(stage<2){const c=cols[stage];content.push(h('h3','',stage===0?'Process the right column':'Pass the carry to the left column'),h('div','pk-equation',c.a+' + '+c.b+' + '+c.cin+' = '+c.total.toString(2).padStart(2,'0')+'₂'),h('p','','Sum = '+c.sum+'; carry-out = '+c.cout+'.'));}
+    const rows=cols.slice(0,stage===0?1:2).map((c,i)=>[i===0?'Right':'Left',[c.a,c.b,c.cin].join(','),String(c.sum),String(c.cout)]);
+    content.push(buildVisual({type:'comparison-table',columns:['Column','A,B,Cin','Sum','Carry-out'],rows,emphasizeRows:[rows.length-1]}));
+    if(stage===2)content.push(h('h3','','Combine carry-out and sum bits'),h('div','pk-final',final.value));
+    detail.replaceChildren(...content);
+  };
+  root.lessonStepper={canStep(direction){return (direction===1||direction===-1)&&stage+direction>=0&&stage+direction<3;},step(direction){if(!this.canStep(direction))return false;stage+=direction;update();return true;}};
+  root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
+}
+
 /* List-based quicksort: first item is the pivot, equal values go right. */
 function quicksortStates(b){
   if(!b||b.type!=='quicksort-stepper'||!Array.isArray(b.values)||b.values.length<2||b.values.length>7||!b.values.every(v=>Number.isInteger(v)&&Math.abs(v)<=999)||!['all','two-levels','left-once'].includes(b.scope))return null;
@@ -1074,12 +1113,12 @@ export function validWorked(replacement) {
   const nonBlank=value=>typeof value==='string'&&value.trim().length>0;
   const blockValid=block=>block&&(
     (['text','code'].includes(block.type)&&nonBlank(block.text))||
-    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||bubblePassStates(block)!==null||insertionStates(block)!==null||mergeStates(block)!==null||quicksortStates(block)!==null||adjacencyStates(block)!==null||bfsStates(block)!==null||dijkstraStates(block)!==null||
+    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||bubblePassStates(block)!==null||insertionStates(block)!==null||mergeStates(block)!==null||quicksortStates(block)!==null||adjacencyStates(block)!==null||bfsStates(block)!==null||dijkstraStates(block)!==null||adderChainStates(block)!==null||
     (block.type==='normalise'&&['beforeMantissa','beforeExponent','afterMantissa','afterExponent'].every(k=>nonBlank(block[k]))&&
       ['mantissaAction','exponentAction'].every(k=>nonBlank(block[k])))
   );
   const w=replacement?.worked;
-  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper','bubble-pass-stepper','insertion-stepper','merge-stepper','quicksort-stepper','adjacency-stepper','bfs-stepper','dijkstra-stepper'].includes(b?.type)):[];
+  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper','bubble-pass-stepper','insertion-stepper','merge-stepper','quicksort-stepper','adjacency-stepper','bfs-stepper','dijkstra-stepper','adder-chain-stepper'].includes(b?.type)):[];
   if(steppers.length&&(steppers.length!==1||w.steps.length!==1||w.steps[0].blocks.length!==1||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   if(w?.presentation!==undefined&&(w.presentation!=='stepper'||steppers.length||!Array.isArray(w.steps)||w.steps.length<2||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   return Boolean(replacement&&nonBlank(replacement.question)&&w&&Array.isArray(w.steps)&&w.steps.length>=1&&w.steps.length<=5&&
@@ -1120,6 +1159,10 @@ function buildWorked(replacement) {
   const firstBlock=replacement.worked.steps[0].blocks[0];
   if(['hash-lookup-stepper','hash-bucket-stepper'].includes(firstBlock.type)){
     answer.append(buildHashOtherStepper(firstBlock,replacement.worked.final));
+    return answer;
+  }
+  if(firstBlock.type==='adder-chain-stepper'){
+    answer.append(buildAdderChainStepper(firstBlock,replacement.worked.final));
     return answer;
   }
   if(firstBlock.type==='dijkstra-stepper'){
