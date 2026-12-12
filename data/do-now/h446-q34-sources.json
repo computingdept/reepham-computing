@@ -1529,41 +1529,13 @@
                 "title": "Trace the probes",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Key",
-                      "Hash",
-                      "Indexes checked",
-                      "Stored at"
-                    ],
-                    "rows": [
-                      [
-                        "9",
-                        "4",
-                        "4",
-                        "4"
-                      ],
-                      [
-                        "14",
-                        "4",
-                        "4,0",
-                        "0"
-                      ],
-                      [
-                        "4",
-                        "4",
-                        "4,0,1",
-                        "1"
-                      ],
-                      [
-                        "6",
-                        "1",
-                        "1,2",
-                        "2"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      3
+                    "type": "hash-insert-stepper",
+                    "capacity": 5,
+                    "keys": [
+                      9,
+                      14,
+                      4,
+                      6
                     ]
                   }
                 ]
@@ -5456,41 +5428,13 @@
                 "title": "Trace the collisions",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Key",
-                      "Hash",
-                      "Indexes checked",
-                      "Stored at"
-                    ],
-                    "rows": [
-                      [
-                        "11",
-                        "5",
-                        "5",
-                        "5"
-                      ],
-                      [
-                        "17",
-                        "5",
-                        "5,0",
-                        "0"
-                      ],
-                      [
-                        "23",
-                        "5",
-                        "5,0,1",
-                        "1"
-                      ],
-                      [
-                        "6",
-                        "0",
-                        "0,1,2",
-                        "2"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      3
+                    "type": "hash-insert-stepper",
+                    "capacity": 6,
+                    "keys": [
+                      11,
+                      17,
+                      23,
+                      6
                     ]
                   }
                 ]
@@ -6137,29 +6081,19 @@
                 "title": "Trace the lookups",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Key",
-                      "Starting index",
-                      "Indexes checked",
-                      "Result"
+                    "type": "hash-lookup-stepper",
+                    "cells": [
+                      26,
+                      null,
+                      null,
+                      null,
+                      null,
+                      12,
+                      19
                     ],
-                    "rows": [
-                      [
-                        "26",
-                        "5",
-                        "5,6,0",
-                        "Found at 0"
-                      ],
-                      [
-                        "33",
-                        "5",
-                        "5,6,0,1",
-                        "Not found"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      1
+                    "keys": [
+                      26,
+                      33
                     ]
                   }
                 ]
@@ -11525,47 +11459,14 @@
                 "title": "Trace the probes",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Key",
-                      "Hash",
-                      "Checks",
-                      "Stored at"
-                    ],
-                    "rows": [
-                      [
-                        "6",
-                        "6",
-                        "6",
-                        "6"
-                      ],
-                      [
-                        "13",
-                        "6",
-                        "6,0",
-                        "0"
-                      ],
-                      [
-                        "20",
-                        "6",
-                        "6,0,1",
-                        "1"
-                      ],
-                      [
-                        "1",
-                        "1",
-                        "1,2",
-                        "2"
-                      ],
-                      [
-                        "8",
-                        "1",
-                        "1,2,3",
-                        "3"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      4
+                    "type": "hash-insert-stepper",
+                    "capacity": 7,
+                    "keys": [
+                      6,
+                      13,
+                      20,
+                      1,
+                      8
                     ]
                   }
                 ]
@@ -15419,57 +15320,13 @@
                 "title": "1. Calculate the hash indexes",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "8 MOD 5  = 3\n13 MOD 5 = 3\n6 MOD 5  = 1"
-                  }
-                ]
-              },
-              {
-                "title": "2. Place the values",
-                "blocks": [
-                  {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Row",
-                      "Slot 0",
-                      "Slot 1",
-                      "Slot 2"
-                    ],
-                    "rows": [
-                      [
-                        "0",
-                        "—",
-                        "—",
-                        "—"
-                      ],
-                      [
-                        "1",
-                        "6",
-                        "—",
-                        "—"
-                      ],
-                      [
-                        "2",
-                        "—",
-                        "—",
-                        "—"
-                      ],
-                      [
-                        "3",
-                        "8",
-                        "13",
-                        "—"
-                      ],
-                      [
-                        "4",
-                        "—",
-                        "—",
-                        "—"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      1,
-                      3
+                    "type": "hash-bucket-stepper",
+                    "rows": 5,
+                    "slots": 3,
+                    "keys": [
+                      8,
+                      13,
+                      6
                     ]
                   }
                 ]

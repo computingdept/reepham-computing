@@ -340,6 +340,73 @@ function buildHashInsertStepper(b,final){
   root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
 }
 
+
+function hashLookupStates(b){
+  const valid=k=>Number.isInteger(k)&&k>=0&&k<=999;
+  if(!b||b.type!=='hash-lookup-stepper'||!Array.isArray(b.cells)||b.cells.length<3||b.cells.length>7||!b.cells.every(k=>k===null||valid(k))||!Array.isArray(b.keys)||b.keys.length<1||b.keys.length>4||!b.keys.every(valid))return null;
+  const capacity=b.cells.length,states=[];
+  for(const key of b.keys){
+    const start=key%capacity,checks=[];let index=start,found=false;
+    for(let i=0;i<capacity;i++){checks.push(index);if(b.cells[index]===key){found=true;break;}if(b.cells[index]===null)break;index=(index+1)%capacity;}
+    states.push({key,start,checks,index:checks[checks.length-1],found});
+  }
+  return states;
+}
+function hashBucketStates(b){
+  const valid=k=>Number.isInteger(k)&&k>=0&&k<=999;
+  if(!b||b.type!=='hash-bucket-stepper'||!Number.isInteger(b.rows)||b.rows<2||b.rows>6||!Number.isInteger(b.slots)||b.slots<2||b.slots>3||!Array.isArray(b.keys)||b.keys.length<2||b.keys.length>5||!b.keys.every(valid)||new Set(b.keys).size!==b.keys.length)return null;
+  const cells=Array.from({length:b.rows},()=>Array(b.slots).fill(null)),states=[];
+  for(const key of b.keys){const row=key%b.rows,slot=cells[row].indexOf(null);if(slot===-1)return null;cells[row][slot]=key;states.push({key,row,slot,cells:cells.map(r=>r.slice())});}
+  return states;
+}
+function buildHashOtherStepper(b,final){
+  const lookup=b.type==='hash-lookup-stepper',states=lookup?hashLookupStates(b):hashBucketStates(b);
+  const h=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
+  const svgEl=(tag,attrs,value)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(value!==undefined)n.textContent=value;return n;};
+  const root=h('div','pilot-step lesson-stepper'),top=h('div','pk-top'),status=h('span','pk-status');
+  top.append(h('h3','',lookup?'Search using linear probing':'Insert into fixed buckets'),status);
+  const width=lookup?24+b.cells.length*59:300,height=lookup?120:32+b.rows*35;
+  const svg=svgEl('svg',{viewBox:'0 0 '+width+' '+height,class:'pilot-visual',role:'img'});
+  const detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');root.append(top,svg,detail);
+  let stage=0;
+  const update=()=>{
+    const state=states[stage],parts=[],label=(x,y,value,cls,extra={})=>parts.push(svgEl('text',{x,y,'text-anchor':'middle',class:cls,...extra},value));
+    status.textContent='Step '+(stage+1)+' of '+states.length;
+    const content=[h('h3','',(lookup?'Find ':'Insert ')+state.key)];
+    if(lookup){
+      const {key,start,index,checks,found}=state;
+      for(let i=0;i<b.cells.length;i++){
+        const x=12+i*59,cx=x+27,probe=checks.indexOf(i),end=i===index;
+        label(cx,20,i,'pv-axis');
+        parts.push(svgEl('rect',{x,y:32,width:54,height:47,rx:5,class:end&&found?'pv-one':'pv-cell'}));
+        label(cx,62,b.cells[i]===null?'—':b.cells[i],b.cells[i]===null?'pv-axis':'pv-value');
+        if(probe>=0&&!(end&&found))parts.push(svgEl('rect',{x:x+2,y:34,width:50,height:43,rx:4,fill:'none',stroke:'#bd8129','stroke-width':2.5,'stroke-dasharray':end?'5 3':'none'}));
+        if(probe>=0){parts.push(svgEl('circle',{cx,cy:99,r:10,fill:end&&found?'#234b3a':'#bd8129'}));label(cx,103,probe+1,'',{'font-size':13,'font-weight':700,fill:'white'});}
+      }
+      content.push(h('div','pk-equation',key+' MOD '+b.cells.length+' = '+start),h('p','','Check indexes '+checks.join(' → ')+'. '+(found?'Matching key.':b.cells[index]===null?'Empty location: stop.':'All locations checked.')),h('div','pk-final',found?'Found at index '+index:'Not found'));
+      svg.setAttribute('aria-label','Search for '+key+'. Checked '+checks.join(', ')+'. '+(found?'Found at '+index:'Not found')+'. Table unchanged.');
+    }else{
+      const {key,row,slot,cells}=state;
+      for(let j=0;j<b.slots;j++)label(107+j*65,20,'Slot '+j,'pv-axis');
+      for(let i=0;i<b.rows;i++){
+        const y=30+i*35;label(37,y+22,'Row '+i,'pv-axis');
+        for(let j=0;j<b.slots;j++){
+          const x=78+j*65,hit=i===row&&j===slot,occupied=i===row&&j<slot;
+          parts.push(svgEl('rect',{x,y,width:59,height:32,rx:4,class:hit?'pv-one':'pv-cell'}));
+          if(occupied)parts.push(svgEl('rect',{x:x+2,y:y+2,width:55,height:28,rx:3,fill:'none',stroke:'#bd8129','stroke-width':2}));
+          label(x+29.5,y+23,cells[i][j]===null?'—':cells[i][j],cells[i][j]===null?'pv-axis':'pv-value');
+        }
+      }
+      content.push(h('div','pk-equation',key+' MOD '+b.rows+' = '+row),h('p','',slot===0?'Slot 0 in this row is free.':'Earlier slots in this row are occupied. Use the next free slot in the same row.'),h('div','pk-final','Row '+row+', slot '+slot));
+      svg.setAttribute('aria-label','After inserting '+key+' into row '+row+', slot '+slot+'. '+cells.map((r,i)=>'row '+i+': '+r.map(v=>v===null?'empty':v).join(', ')).join('; '));
+    }
+    if(stage===states.length-1){content.push(h('h3','','Final answer'),h('div','pk-final',final.value));}
+    svg.replaceChildren(...parts);detail.replaceChildren(...content);
+  };
+  root.lessonStepper={canStep(direction){return (direction===1||direction===-1)&&stage+direction>=0&&stage+direction<states.length;},step(direction){if(!this.canStep(direction))return false;stage+=direction;update();return true;}};
+  root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
+}
+
 /* Small, explicit depth-two binary trees: leaf deletion and traversal.
    The traversal sequence is derived from authored child links, not prose. */
 function treeOperationData(b){
@@ -509,12 +576,12 @@ export function validWorked(replacement) {
   const nonBlank=value=>typeof value==='string'&&value.trim().length>0;
   const blockValid=block=>block&&(
     (['text','code'].includes(block.type)&&nonBlank(block.text))||
-    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||
+    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||
     (block.type==='normalise'&&['beforeMantissa','beforeExponent','afterMantissa','afterExponent'].every(k=>nonBlank(block[k]))&&
       ['mantissaAction','exponentAction'].every(k=>nonBlank(block[k])))
   );
   const w=replacement?.worked;
-  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper'].includes(b?.type)):[];
+  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper'].includes(b?.type)):[];
   if(steppers.length&&(steppers.length!==1||w.steps.length!==1||w.steps[0].blocks.length!==1||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   if(w?.presentation!==undefined&&(w.presentation!=='stepper'||steppers.length||!Array.isArray(w.steps)||w.steps.length<2||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   return Boolean(replacement&&nonBlank(replacement.question)&&w&&Array.isArray(w.steps)&&w.steps.length>=1&&w.steps.length<=5&&
@@ -553,6 +620,10 @@ function buildWorked(replacement) {
   };
   const answer=el('div','review-answer worked-pilot');
   const firstBlock=replacement.worked.steps[0].blocks[0];
+  if(['hash-lookup-stepper','hash-bucket-stepper'].includes(firstBlock.type)){
+    answer.append(buildHashOtherStepper(firstBlock,replacement.worked.final));
+    return answer;
+  }
   if(firstBlock.type==='hash-insert-stepper'){
     answer.append(buildHashInsertStepper(firstBlock,replacement.worked.final));
     return answer;
