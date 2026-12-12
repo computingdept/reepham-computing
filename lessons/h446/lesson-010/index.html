@@ -52,7 +52,7 @@
         <article class="donow-question"><strong>1 · LAST LESSON</strong><p>What is the difference between <code>=</code> and <code>==</code> in C#?</p></article>
         <article class="donow-question"><strong>2 · 2–3 LESSONS BACK</strong><p>Give one reason Unicode may be chosen instead of standard ASCII.</p></article>
         <article class="donow-question"><strong>3 · EARLIER RETRIEVAL</strong><p>Convert <code>01011000 0011</code> to denary using an 8-bit two’s-complement mantissa and a 4-bit two’s-complement exponent.</p></article>
-        <article class="donow-question"><strong>4 · CHALLENGE</strong><p>Given mark = 85: if mark &gt;= 80, print Distinction; else if mark &gt;= 50, print Pass; otherwise print Fail. Give the output and explain why.</p></article>
+        <article class="donow-question"><strong>4 · CHALLENGE</strong><p>A school uses a program to award students a result based on their mark.</p><p>80 or above: Distinction<br>50–79: Pass<br>Below 50: Fail</p><p><strong>Write</strong> C# code that displays the correct result. Assume the integer variable <code>mark</code> already contains the student’s mark.</p></article>
       </div>
     </div>
 
@@ -72,13 +72,13 @@
     </div></div>
 
     <div class="donow-stage" hidden><div class="donow-review">
-      <article class="donow-review-question"><span class="review-number">QUESTION 4 OF 4</span><h2>Challenge</h2><p class="review-question">Given mark = 85: if mark &gt;= 80, print Distinction; else if mark &gt;= 50, print Pass; otherwise print Fail. Give the output and explain why.</p></article>
-      <article class="donow-review-answer"><span class="review-label">ANSWER</span><div class="review-answer worked-pilot"><div class="pilot-step"><h3>1. Start with mark = 85</h3><pre>if (mark &gt;= 80)
+      <article class="donow-review-question"><span class="review-number">QUESTION 4 OF 4</span><h2>Challenge</h2><div class="review-question"><p>A school uses a program to award students a result based on their mark.</p><p>80 or above: Distinction<br>50–79: Pass<br>Below 50: Fail</p><p><strong>Write</strong> C# code that displays the correct result. Assume the integer variable <code>mark</code> already contains the student’s mark.</p></div></article>
+      <article class="donow-review-answer"><span class="review-label">ANSWER</span><div class="review-answer worked-pilot"><div class="pilot-step"><h3>Model C# code</h3><pre>if (mark &gt;= 80)
     Console.WriteLine("Distinction");
 else if (mark &gt;= 50)
     Console.WriteLine("Pass");
 else
-    Console.WriteLine("Fail");</pre></div><div class="pilot-step"><h3>2. Test the first condition</h3><p>85 ≥ 80 is true. The first branch runs; the others are skipped.</p></div><div class="pilot-final"><span>FINAL ANSWER</span><code>Distinction</code></div></div></article>
+    Console.WriteLine("Fail");</pre></div><div class="pilot-final"><span>CHECK YOUR CODE</span><p>Test the highest threshold first.</p><p><code>80</code> → Distinction<br><code>50</code> → Pass<br><code>49</code> → Fail</p></div></div></article>
     </div></div>
   </div>
 </section>
