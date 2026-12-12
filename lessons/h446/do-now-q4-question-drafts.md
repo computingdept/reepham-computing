@@ -240,3 +240,22 @@ Balanced v3 allocation used, not the superseded preliminary list. Source New Lea
 Checkpoint: 30/300 structured Q4 records, 001–030. Next 031–040; no redesign or changes to shared renderer.
 
 L030 later refined to structured truth table and blank map, OCR-style original task; existing worked SVG and final answer retained.
+
+## Batch 031–040 — implemented 12 December 2026
+
+Source New Learning directly checked in L002,003,007,012,020,023,025,029,038,039. Preserve Q1–Q3. L033 uses fixed collision slots already taught in L023, not linear probing. L035 moves from L030 to L003 to avoid repeating the Q2 adder topic. L039 and L040 retain recent sources but apply the concepts through original code-writing tasks. L037 uses the existing single-group K-map resource and stepper; overlapping and wrapped groups not introduced. L036 uses the approved six-column trace format. No shared renderer, CSS or JS changes. C# output reasoned, not executed. Classroom/mobile fit and deployment not verified.
+
+| Lesson | Teaching source | Question | Expected result |
+|---|---|---|---|
+| 031 | L007 | Subtract 010000 0010 from 010100 0011. Use a 6-bit two’s-complement fractional mantissa and a 4-bit two’s-complement exponent. Give the normalised result. Show your working. | 011000 0010. Check: 5 − 2 = 3. |
+| 032 | L002 | Represent −13 using 8-bit two’s complement and 8-bit sign and magnitude. Show your working. | 11110011 (two’s complement). 10001101 (sign and magnitude). |
+| 033 | L023 | A hash table has five rows, each with three storage slots. The hash function is h(k) = k MOD 5. Insert 8, 13 and 6 in order. Values with the same hash index occupy the next free slot in that row. State each value’s row and slot, numbered from 0. | 8: (3, 0); 13: (3, 1); 6: (1, 0). 8 and 13 collide but are stored in separate slots. |
+| 034 | L020 | A linear queue stores print job numbers. Initially, front = 0 and rear = −1. Enqueue 21, enqueue 34, dequeue, enqueue 18, dequeue. Give the removed values, remaining queue and final front and rear indexes. | Remaining: 18. Removed: 21, 34. Front = 2; rear = 2. |
+| 035 | L003 | An 8-bit register contains 10100110. A program must toggle only bits 0 and 3. Bit 0 is the rightmost bit. State the bitwise operator and an 8-bit mask. Calculate the new register value. | XOR 00001001 → 10101111 |
+| 036 | L025 | A sorted array contains 4, 9, 15, 21, 27, 32, 40, 55. Indexes start at 0. Trace a binary search for 40. Show the low, high and mid indexes at each step. | Found at index 6 after three comparisons. |
+| 037 | L029 | The truth table below represents the output Q. a) Complete the Karnaugh map. b) Simplify the Boolean expression for Q using the Karnaugh map. Show your working. [Truth table and blank labelled map.] | Q = ¬A |
+| 038 | L012 | A game increases a player’s score by 10. Write a C# procedure called Bonus that changes the original integer score passed to it. Test data: score = 0 and score = 25 (separate calls). | 0 → 10; 25 → 35. Use ref in the declaration and call. |
+| 039 | L038 | An existing C# class called Book has public attributes Title (string) and Pages (int). Write code to create two separate Book objects called first and second. Set their titles to Sun and Moon and page counts to 80 and 120. Display the second book’s page count. | first.Pages → 80; second.Pages → 120. Output: 120. Each object has its own attributes. |
+| 040 | L039 | A C# class called GamePlayer has a public integer attribute Score. Write an instance method called GivePoints that accepts another GamePlayer object and adds 5 to that object’s score. Test data: the other player starts with 0 or 12 points. | 0 → 5; 12 → 17. The calling object’s score does not change. |
+
+Checkpoint: 40/300 Q4 records migrated. Next: 041–050.
