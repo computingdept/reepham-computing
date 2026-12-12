@@ -471,6 +471,418 @@ PASS: 300 distinct destination rows, no NEA 161–180 sources/destinations, all 
 
 Most frequent current declared Q4 source labels: L025: 34; L017: 30; L020: 24; L030: 20; L031: 16; L029: 12. Most frequent proposed primary source labels: L030: 18; L031: 13; L006: 11; L029: 11; L003: 10; L007: 9. Consecutive same-primary-source destinations: 5, 6, 11, 31, 41, 231, 243. Not automatically errors; review purpose, vary tasks and use actual taught sequence. Broad counts are not individual skill counts: e.g. 030 includes half/full adders. Need exact per-skill IDs, frequency, gap review, explicit Year 13 advanced variants, and verification of source/topic evidence before generation. Pre-order and flowchart unresolved; inspect before allocation. Do not claim complete coverage based on this table. No changes to the master map, runtime banks, lesson files, CSS or JS.
 
+## Balanced allocation v2 — 2026-12-12 (current planning table)
+
+Supersedes the earlier proposed allocations for planning only; the historical batches remain above for audit. No questions or runtime sources changed. Use the 300-row table below for generation after evidence gate. Primary skill IDs are assigned manually by intended task, not inferred solely from source lesson; composite skills are counted once, under primary ID. Added seven skills to original 77 (S78–S84); S45 pre-order and S48 flowchart remain unallocated until exact teaching established. Advanced Year 13 variants are deliberately introduced alongside long-term Year 12 retrieval. Source numbers are candidate evidence locations; specific methods must be confirmed, especially title-level Year 13 variants. Newly verified New Learning: 224 recursive BST insertion, 226 post-order/BFS, 236 algorithm contract and maximum trace, 243 recursive maze stack, 244 throughput model, 247 instruction pipeline, 249 time/space, 268 scheduling, 278 nested SELECT, 279 LIKE. Do not claim evidence for other revised variants solely from hub titles. The table is a proposal, not final approved question bank. Preserve suitable existing questions wherever their exact task matches. 036–037 rendering and 001/181 entry exceptions remain protected. Existing Q1–Q3 not edited.
+
+### Added skills
+
+| ID | Skill | Candidate source | Evidence |
+|---|---|---|---|
+| S78 | Character storage calculation | 008 | T |
+| S79 | Performance modelling | 244 | E |
+| S80 | Instruction pipelining | 247 | E |
+| S81 | Nested SQL SELECT | 278 | E |
+| S82 | SQL LIKE filtering | 279 | E |
+| S83 | Time and space complexity | 249 | E |
+| S84 | Algorithm documentation and tracing | 236 | E |
+
+### Current allocation
+
+| Destination | Skill ID | Primary skill | Candidate source(s) | Task direction (not final prompt) | Same-source Q1–Q3 |
+|---|---|---|---|---|---|
+| 001 | Entry | Entry diagnostic | KS4 pending | Entry diagnostic | — |
+| 002 | S01 | Unsigned conversion and range | 001 | Unsigned conversion | Q1, Q3 |
+| 003 | S03 | Binary addition/subtraction and overflow | 002 | Binary addition | Q1, Q3 |
+| 004 | S05 | Logical shifts | 003 | Logical shifts | Q1 |
+| 005 | S06 | Bitwise masks | 003 | Bitwise masks | Q2 |
+| 006 | S04 | Hexadecimal conversion | 003 | Hexadecimal and shifts | — |
+| 007 | S03 | Binary addition/subtraction and overflow | 002 | Two’s complement subtraction | — |
+| 008 | S10 | Floating-point subtraction | 007 | Floating-point subtraction | Q1 |
+| 009 | S02 | Signed binary and two’s complement | 002 | Signed binary conversion | — |
+| 010 | S11 | C# sequence/selection | 009 | C# selection | Q1 |
+| 011 | S12 | C# iteration | 009 + 010 | C# selection/iteration | Q1, Q2 |
+| 012 | S13 | Functions and procedures | 011 | Functions | Q1 |
+| 013 | S12 | C# iteration | 010 | Iteration | Q2 |
+| 014 | S15 | 2D arrays | 013 | 2D arrays | Q1 |
+| 015 | S09 | Floating-point addition | 006 | Floating-point addition | — |
+| 016 | S17 | Input/move validation | 013 + 014 + 015 | 2D arrays/validation | Q1, Q2 |
+| 017 | S08 | Floating-point conversion | 005 | Floating-point conversion | — |
+| 018 | S18 | 1D arrays | 017 | Arrays | Q1, Q3 |
+| 019 | S19 | Records and lists | 018 | Records/lists | Q1, Q3 |
+| 020 | S20 | Linked lists | 019 | Linked lists | Q1, Q3 |
+| 021 | S22 | Queues | 020 | Stack/queue operations | Q1 |
+| 022 | S23 | Graphs | 021 | Adjacency matrix | Q1 |
+| 023 | S24 | Binary search trees | 022 | Binary search tree | Q1, Q3 |
+| 024 | S21 | Stacks | 020 | Stack trace | Q2 |
+| 025 | S20 | Linked lists | 019 | Linked list | Q2 |
+| 026 | S26 | Binary search | 025 | Binary search | Q1 |
+| 027 | S27 | Logic gates and truth tables | 026 | Boolean expression | Q1 |
+| 028 | S07 | Floating-point normalisation | 004 | Floating-point normalisation | — |
+| 029 | S09 | Floating-point addition | 006 | Floating-point addition | — |
+| 030 | S29 | Karnaugh maps | 028 | Group and simplify a two-input map | — |
+| 031 | S10 | Floating-point subtraction | 007 | Floating-point subtraction | — |
+| 032 | S31 | Half adder | 030 | Half adder | — |
+| 033 | S30 | K-map to logic circuit | 029 | Karnaugh map | — |
+| 034 | S33 | D-type flip-flop | 031 | D-type flip-flop | — |
+| 035 | S32 | Full adder | 030 | Full adder | Q2 |
+| 036 | S26 | Binary search | 025 | Binary search | — |
+| 037 | S29 | Karnaugh maps | 029 | Karnaugh map | — |
+| 038 | S14 | Scope and parameter passing | 012 | Parameter passing | — |
+| 039 | S32 | Full adder | 030 | Full adder | — |
+| 040 | S34 | OOP class and object | 038 | C# class/object | — |
+| 041 | S35 | OOP attributes and methods | 039 | Write or trace an instance method | — |
+| 042 | S37 | Encapsulation | 041 | Encapsulation | Q1 |
+| 043 | S38 | Inheritance | 042 | Inheritance | Q1 |
+| 044 | S39 | Polymorphism | 043 | Polymorphism | Q1 |
+| 045 | S13 | Functions and procedures | 011 | Retain nested calls | — |
+| 046 | S41 | Recursion tracing | 045 | Recursion | Q1 |
+| 047 | S16 | Nested loops | 013 + 010 + 014 | 2D arrays and loops | — |
+| 048 | S33 | D-type flip-flop | 031 | D-type flip-flop | — |
+| 049 | S21 | Stacks | 020 | Stack operations | — |
+| 050 | S09 | Floating-point addition | 006 | Floating-point addition | — |
+| 051 | S20 | Linked lists | 019 | Linked-list insertion | — |
+| 052 | S29 | Karnaugh maps | 028 | Karnaugh map | — |
+| 053 | S23 | Graphs | 021 | Adjacency matrix | — |
+| 054 | S25 | Hash tables | 033 | Hash collision resolution | — |
+| 055 | S22 | Queues | 020 | Stack and queue | — |
+| 056 | S44 | Post-order/breadth-first traversal | 053 | Breadth-first graph traversal | — |
+| 057 | S15 | 2D arrays | 047 | 2D array trace | — |
+| 058 | S24 | Binary search trees | 052 | BST insertion | — |
+| 059 | S26 | Binary search | 025 | Binary search | — |
+| 060 | S32 | Full adder | 030 | Full adder | — |
+| 061 | S18 | 1D arrays | 017 + 009 | Array assignments | — |
+| 062 | S21 | Stacks | 020 | Stack trace | — |
+| 063 | S28 | Boolean simplification | 027 | Apply De Morgan and double negation; avoid unverified named laws | — |
+| 064 | S33 | D-type flip-flop | 031 | D-type flip-flop | — |
+| 065 | S26 | Binary search | 025 | Binary search | — |
+| 066 | S36 | OOP constructors | 040 | Write a constructor | — |
+| 067 | S40 | Class modelling | 044 | Complete class diagram from a short scenario | — |
+| 068 | S31 | Half adder | 030 | Half adder | — |
+| 069 | S13 | Functions and procedures | 011 | C# function | — |
+| 070 | S47 | Backtracking | 068 | Trace a decision and backtrack | — |
+| 071 | S29 | Karnaugh maps | 029 | Karnaugh map | — |
+| 072 | S39 | Polymorphism | 043 | Polymorphism | — |
+| 073 | S46 | Abstraction | 059 | Select relevant fields for a model | — |
+| 074 | S41 | Recursion tracing | 045 | Recursion | — |
+| 075 | S16 | Nested loops | 014 | Trace nested loops | — |
+| 076 | S07 | Floating-point normalisation | 004 | Floating-point normalisation | — |
+| 077 | S33 | D-type flip-flop | 031 | Draw D-type symbol or timing diagram | — |
+| 078 | S37 | Encapsulation | 041 | Encapsulation | — |
+| 079 | S49 | Trace tables and boundary testing | 073 | Trace tables and boundary tests | — |
+| 080 | S24 | Binary search trees | 022 | BST insertion | — |
+| 081 | S50 | Big O basic | 074 | Big O | — |
+| 082 | S09 | Floating-point addition | 006 | Floating-point addition | — |
+| 083 | S44 | Post-order/breadth-first traversal | 053 | Breadth-first traversal | — |
+| 084 | S32 | Full adder | 030 | Full adder | — |
+| 085 | S43 | In-order traversal | 052 | Give in-order traversal of a BST | — |
+| 086 | S53 | Bubble sort | 079 | Bubble sort | — |
+| 087 | S54 | Insertion sort | 080 | Insertion sort | — |
+| 088 | S55 | Merge sort | 081 | Merge sort | — |
+| 089 | S56 | Quicksort | 082 | Quicksort | — |
+| 090 | S57 | Dijkstra | 083 | Dijkstra | — |
+| 091 | S58 | A* | 084 | Calculate g, h and f | — |
+| 092 | S04 | Hexadecimal conversion | 003 | Convert hexadecimal to binary and denary | — |
+| 093 | S33 | D-type flip-flop | 031 | D-type flip-flop | — |
+| 094 | S42 | Recursive programming | 046 | Recursive programming | — |
+| 095 | S51 | Big O quadratic/exponential | 075 | Big O | — |
+| 096 | S31 | Half adder | 030 | Half adder | — |
+| 097 | S10 | Floating-point subtraction | 007 | Floating-point subtraction | — |
+| 098 | S60 | LMC instructions and arithmetic | 096 | LMC arithmetic | — |
+| 099 | S52 | Linear search | 077 | Trace a linear search including not-found result | Q2 |
+| 100 | S61 | LMC branches and loops | 097 | LMC branches and loops | — |
+| 101 | S42 | Recursive programming | 046 | Recursive programming | — |
+| 102 | S09 | Floating-point addition | 006 | Floating-point addition | — |
+| 103 | S60 | LMC instructions and arithmetic | 096 | LMC arithmetic | — |
+| 104 | S30 | K-map to logic circuit | 029 | Group map and draw simplified circuit | — |
+| 105 | S36 | OOP constructors | 040 | OOP constructors | — |
+| 106 | S33 | D-type flip-flop | 031 | D-type flip-flop | — |
+| 107 | S56 | Quicksort | 082 | Quicksort | — |
+| 108 | S59 | Debugging algorithms | 086 | Correct a loop-bound error | — |
+| 109 | S32 | Full adder | 030 | Full adder | — |
+| 110 | S57 | Dijkstra | 083 | Dijkstra | — |
+| 111 | S61 | LMC branches and loops | 097 | LMC branches | — |
+| 112 | S19 | Records and lists | 018 | Complete a list operation | — |
+| 113 | S38 | Inheritance | 042 | Inheritance | — |
+| 114 | S58 | A* | 084 | Calculate g, h and f | — |
+| 115 | S27 | Logic gates and truth tables | 026 | Draw a circuit and complete truth table | Q3 |
+| 116 | S06 | Bitwise masks | 003 | Bitwise masks | — |
+| 117 | S62 | CPU scheduling | 109 | Complete FCFS/SJF timeline | — |
+| 118 | S41 | Recursion tracing | 045 | Recursion tracing | — |
+| 119 | S31 | Half adder | 030 | Draw half adder | — |
+| 120 | S37 | Encapsulation | 041 | Encapsulation | — |
+| 121 | S55 | Merge sort | 081 | Merge sort | — |
+| 122 | S07 | Floating-point normalisation | 004 | Floating-point normalisation | — |
+| 123 | S49 | Trace tables and boundary testing | 073 | Complete a trace table | — |
+| 124 | S29 | Karnaugh maps | 028 | Karnaugh map | — |
+| 125 | S39 | Polymorphism | 043 | Polymorphism | — |
+| 126 | S14 | Scope and parameter passing | 012 | Trace by-reference and by-value changes | — |
+| 127 | S22 | Queues | 020 | Stack and queue | — |
+| 128 | S64 | Addressing modes | 126 | Addressing modes | — |
+| 129 | S08 | Floating-point conversion | 005 | Floating-point conversion | — |
+| 130 | S65 | Run-length encoding | 128 | Run-length encoding | — |
+| 131 | S33 | D-type flip-flop | 031 | D-type flip-flop | — |
+| 132 | S66 | Dictionary compression | 129 | Dictionary compression | — |
+| 133 | S51 | Big O quadratic/exponential | 075 | Determine complexity of nested loops | — |
+| 134 | S63 | LMC BRP and PC tracing | 125 | LMC program trace | — |
+| 135 | S09 | Floating-point addition | 006 | Floating-point addition | — |
+| 136 | S67 | Primary/foreign keys | 134 | Database keys | — |
+| 137 | S68 | Entity relationship diagrams | 135 | Entity relationship diagrams | — |
+| 138 | S69 | 1NF and 2NF | 136 | Normalisation 1NF/2NF | — |
+| 139 | S70 | 3NF | 137 | Third normal form | — |
+| 140 | S71 | SQL SELECT WHERE ORDER BY JOIN | 138 | SQL SELECT | — |
+| 141 | S62 | CPU scheduling | 110 | Complete round robin scheduling timeline | — |
+| 142 | S72 | SQL INSERT UPDATE DELETE | 139 | SQL UPDATE | — |
+| 143 | S69 | 1NF and 2NF | 136 | Remove partial dependencies | — |
+| 144 | S60 | LMC instructions and arithmetic | 096 | LMC arithmetic | — |
+| 145 | S71 | SQL SELECT WHERE ORDER BY JOIN | 138 | SQL JOIN | — |
+| 146 | S69 | 1NF and 2NF | 136 | Normalisation | — |
+| 147 | S11 | C# sequence/selection | 009 | Write a compound selection condition | — |
+| 148 | S70 | 3NF | 137 | Normalise to 3NF | — |
+| 149 | S58 | A* | 084 | A* | — |
+| 150 | S10 | Floating-point subtraction | 007 | Floating-point subtraction | — |
+| 151 | S72 | SQL INSERT UPDATE DELETE | 139 | SQL INSERT | — |
+| 152 | S73 | HTML | 150 | HTML | — |
+| 153 | S74 | CSS | 151 | CSS | — |
+| 154 | S75 | JavaScript | 152 | JavaScript | — |
+| 155 | S76 | Integrated web form | 153 | Web form validation | — |
+| 156 | S32 | Full adder | 030 | Draw full adder with carry-in/out | — |
+| 157 | S77 | PageRank | 155 | PageRank | — |
+| 158 | S68 | Entity relationship diagrams | 135 | ERD | — |
+| 159 | S75 | JavaScript | 152 | JavaScript | — |
+| 160 | S71 | SQL SELECT WHERE ORDER BY JOIN | 138 | SQL JOIN | — |
+| 181 | S09 | Floating-point addition | 006 | Floating-point addition | — |
+| 182 | S32 | Full adder | 030 | Full adder | — |
+| 183 | S71 | SQL SELECT WHERE ORDER BY JOIN | 138 | SQL SELECT/JOIN | — |
+| 184 | S33 | D-type flip-flop | 031 | D-type flip-flop | — |
+| 185 | S75 | JavaScript | 152 | JavaScript | — |
+| 186 | S54 | Insertion sort | 185 | Retain insertion task; overlap with Q1 to review | Q1 |
+| 187 | S69 | 1NF and 2NF | 136 | 1NF/2NF | — |
+| 188 | S60 | LMC instructions and arithmetic | 096 | LMC arithmetic | — |
+| 189 | S29 | Karnaugh maps | 029 | Karnaugh map | — |
+| 190 | S57 | Dijkstra | 083 | Dijkstra | — |
+| 191 | S36 | OOP constructors | 040 | OOP constructor | — |
+| 192 | S74 | CSS | 151 | CSS | — |
+| 193 | S03 | Binary addition/subtraction and overflow | 002 | Signed addition and overflow | — |
+| 194 | S61 | LMC branches and loops | 097 | Trace LMC loop | — |
+| 195 | S10 | Floating-point subtraction | 007 | Floating-point subtraction | — |
+| 196 | S73 | HTML | 150 | HTML | — |
+| 197 | S38 | Inheritance | 042 | Inheritance | — |
+| 198 | S22 | Queues | 197 | Trace queue operations using taught representation | Q1 |
+| 199 | S20 | Linked lists | 019 | Complete two pointer assignments | — |
+| 200 | S24 | Binary search trees | 199 | Insert a node; show comparison path | Q1 |
+| 201 | S25 | Hash tables | 033 | Resolve collisions by linear probing | — |
+| 202 | S72 | SQL INSERT UPDATE DELETE | 139 | SQL UPDATE | — |
+| 203 | S29 | Karnaugh maps | 028 | Complete and simplify K-map | — |
+| 204 | S64 | Addressing modes | 126 | Addressing modes | — |
+| 205 | S13 | Functions and procedures | 191 | Write a short C# function | — |
+| 206 | S31 | Half adder | 030 | Half adder | — |
+| 207 | S50 | Big O basic | 189 | Compare time complexity of short search/sort examples | — |
+| 208 | S12 | C# iteration | 010 | Write a loop summing qualifying values; use selection and arrays already taught | — |
+| 209 | S07 | Floating-point normalisation | 194 | Normalise signed mantissa and adjust exponent | — |
+| 210 | S68 | Entity relationship diagrams | 135 | ERD | — |
+| 211 | S25 | Hash tables | 201 | Trace collision handling using taught method | — |
+| 212 | S65 | Run-length encoding | 128 | Run-length encoding | — |
+| 213 | S08 | Floating-point conversion | 005 | Floating-point conversion | — |
+| 214 | S66 | Dictionary compression | 129 | Encode with supplied dictionary | — |
+| 215 | S28 | Boolean simplification | 202 | Apply De Morgan to expression; retain existing if evidence matches | — |
+| 216 | S39 | Polymorphism | 043 | Polymorphism | — |
+| 217 | S56 | Quicksort | 216 | Give recursive index ranges from specified partition method | Q1 |
+| 218 | S70 | 3NF | 137 | 3NF | — |
+| 219 | S57 | Dijkstra | 083 | Update distance and previous node | — |
+| 220 | S75 | JavaScript | 152 | JavaScript | — |
+| 221 | S58 | A* | 084 | Calculate g, h and f and select next node | — |
+| 222 | S55 | Merge sort | 186 | Merge two sorted runs | — |
+| 223 | S20 | Linked lists | 198 | Complete linked-list pointer assignments | Q3 |
+| 224 | S24 | Binary search trees | 052 | Draw insertion result | — |
+| 225 | S37 | Encapsulation | 041 | Encapsulation | — |
+| 226 | S44 | Post-order/breadth-first traversal | 056 | Post-order traversal of multi-node tree | — |
+| 227 | S59 | Debugging algorithms | 210 | Correct a loop error and test | — |
+| 228 | S17 | Input/move validation | 057 | Supply test and expected result for borrowing method | — |
+| 229 | S60 | LMC instructions and arithmetic | 096 | LMC arithmetic | — |
+| 230 | S14 | Scope and parameter passing | 192 | Trace pass-by-value and return assignment | — |
+| 231 | S36 | OOP constructors | 040 | Write constructor; avoid consecutive parameter tasks | — |
+| 232 | S09 | Floating-point addition | 006 | Floating-point addition | — |
+| 233 | S71 | SQL SELECT WHERE ORDER BY JOIN | 138 | SQL JOIN | — |
+| 234 | S33 | D-type flip-flop | 031 | D-type flip-flop | — |
+| 235 | S49 | Trace tables and boundary testing | 073 | Retain boundary inputs | — |
+| 236 | S73 | HTML | 150 | HTML | — |
+| 237 | S84 | Algorithm documentation and tracing | 236 | Document algorithm input/output and trace a short maximum-finding algorithm | Q1 |
+| 238 | S57 | Dijkstra | 218 | Complete one distance-table update | — |
+| 239 | S77 | PageRank | 155 | PageRank | — |
+| 240 | S11 | C# sequence/selection | 009 | C# selection | — |
+| 241 | S71 | SQL SELECT WHERE ORDER BY JOIN | 138 | SQL SELECT/JOIN | — |
+| 242 | S32 | Full adder | 204 | Draw full-adder circuit, verify taught form | — |
+| 243 | S08 | Floating-point conversion | 005 | Convert signed floating-point representation to denary; avoid adjacent adders | — |
+| 244 | S26 | Binary search | 025 | Binary search | — |
+| 245 | S28 | Boolean simplification | 027 | Boolean algebra | — |
+| 246 | S47 | Backtracking | 243 | Trace maze and recursive call stack | — |
+| 247 | S21 | Stacks | 020 | Stack and queue | — |
+| 248 | S33 | D-type flip-flop | 031 | Complete D-type timing diagram | — |
+| 249 | S05 | Logical shifts | 003 | Shifts and masks | — |
+| 250 | S79 | Performance modelling | 244 | Predict throughput and unfinished requests in first second | — |
+| 251 | S30 | K-map to logic circuit | 203 | Group map and draw simplified circuit | — |
+| 252 | S75 | JavaScript | 152 | Write JavaScript | — |
+| 253 | S60 | LMC instructions and arithmetic | 096 | LMC arithmetic | — |
+| 254 | S36 | OOP constructors | 040 | Write constructor | — |
+| 255 | S68 | Entity relationship diagrams | 135 | ERD | — |
+| 256 | S70 | 3NF | 137 | Normalise to third normal form | — |
+| 257 | S78 | Character storage calculation | 008 | Character storage | — |
+| 258 | S10 | Floating-point subtraction | 195 | Align exponents and subtract; check method | — |
+| 259 | S06 | Bitwise masks | 003 | Bitwise masks | — |
+| 260 | S57 | Dijkstra | 219 | Complete Dijkstra table including previous node | — |
+| 261 | S39 | Polymorphism | 043 | Complete override | — |
+| 262 | S71 | SQL SELECT WHERE ORDER BY JOIN | 138 | SQL JOIN | — |
+| 263 | S31 | Half adder | 030 | Half adder | — |
+| 264 | S61 | LMC branches and loops | 263 | Trace LMC countdown and output | Q1 |
+| 265 | S33 | D-type flip-flop | 031 | D-type flip-flop | — |
+| 266 | S73 | HTML | 150 | HTML | — |
+| 267 | S58 | A* | 221 | Calculate f scores and choose next node | — |
+| 268 | S69 | 1NF and 2NF | 136 | Convert to 2NF | — |
+| 269 | S42 | Recursive programming | 183 | Complete recursive method | — |
+| 270 | S74 | CSS | 151 | Write CSS | — |
+| 271 | S29 | Karnaugh maps | 203 | Simplify three-input K-map | — |
+| 272 | S64 | Addressing modes | 261 | Calculate loaded value from supplied addressing mode | — |
+| 273 | S72 | SQL INSERT UPDATE DELETE | 139 | SQL UPDATE | — |
+| 274 | S28 | Boolean simplification | 202 | Apply De Morgan law | — |
+| 275 | S24 | Binary search trees | 224 | Trace comparisons and insert a node | — |
+| 276 | S08 | Floating-point conversion | 005 | Floating-point conversion | — |
+| 277 | S25 | Hash tables | 201 | Trace collision handling | — |
+| 278 | S83 | Time and space complexity | 249 | Determine time and extra-space complexity | — |
+| 279 | S27 | Logic gates and truth tables | 026 | Draw logic gates for a supplied expression | — |
+| 280 | S65 | Run-length encoding | 128 | Run-length encode and compare size | — |
+| 281 | S37 | Encapsulation | 225 | Correct or complete encapsulated method; verify teaching | — |
+| 282 | S66 | Dictionary compression | 129 | Dictionary compression | — |
+| 283 | S09 | Floating-point addition | 195 | Floating-point addition with unequal exponents | — |
+| 284 | S75 | JavaScript | 152 | Write JavaScript event handler | — |
+| 285 | S67 | Primary/foreign keys | 275 | Identify primary and foreign keys | — |
+| 286 | S32 | Full adder | 204 | Draw full adder | — |
+| 287 | S44 | Post-order/breadth-first traversal | 226 | Compare post-order and breadth-first sequences | — |
+| 288 | S33 | D-type flip-flop | 031 | Multi-edge timing diagram | — |
+| 289 | S63 | LMC BRP and PC tracing | 262 | Trace LMC accumulator and PC; verify exact example | — |
+| 290 | S81 | Nested SQL SELECT | 278 | Write nested SELECT | — |
+| 291 | S38 | Inheritance | 042 | Write derived class | — |
+| 292 | S56 | Quicksort | 217 | Partition list using taught pivot method | — |
+| 293 | S83 | Time and space complexity | 249 | Calculate time and extra-space complexity | — |
+| 294 | S68 | Entity relationship diagrams | 276 | Resolve many-to-many ERD | — |
+| 295 | S29 | Karnaugh maps | 203 | Simplify a wraparound K-map | — |
+| 296 | S20 | Linked lists | 223 | Complete object reference assignments | — |
+| 297 | S65 | Run-length encoding | 287 | Calculate RLE storage using given format | — |
+| 298 | S53 | Bubble sort | 184 | Complete one bubble-sort pass | — |
+| 299 | S41 | Recursion tracing | 182 | Trace recursive calls and returns | — |
+| 300 | S77 | PageRank | 294 | Calculate rank from supplied formula; verify exact teaching | — |
+| 301 | S52 | Linear search | 187 | Write linear search returning index or -1 | — |
+| 302 | S40 | Class modelling | 044 | Complete class diagram | — |
+| 303 | S16 | Nested loops | 014 | Trace nested loops | — |
+| 304 | S62 | CPU scheduling | 268 | Draw SRT or round robin timeline, specify arrivals and tie rule | — |
+| 305 | S29 | Karnaugh maps | 203 | Group and simplify three-input K-map | — |
+| 306 | S31 | Half adder | 030 | Draw half adder | — |
+| 307 | S04 | Hexadecimal conversion | 003 | Retain binary to hex/denary | — |
+| 308 | S43 | In-order traversal | 052 | In-order traversal | — |
+| 309 | S62 | CPU scheduling | 268 | Complete round robin timeline with different inputs | — |
+| 310 | S59 | Debugging algorithms | 210 | Debug loop and supply test | — |
+| 311 | S19 | Records and lists | 196 | Complete record or list operation; verify exact teaching | — |
+| 312 | S80 | Instruction pipelining | 247 | Complete pipeline timeline and compare cycles | — |
+| 313 | S70 | 3NF | 277 | Normalise to 3NF | — |
+| 314 | S60 | LMC instructions and arithmetic | 262 | Write LMC program adding two inputs | — |
+| 315 | S06 | Bitwise masks | 003 | Retain mask calculation | — |
+| 316 | S33 | D-type flip-flop | 204 | Complete timing diagram; verify exact form | — |
+| 317 | S82 | SQL LIKE filtering | 279 | Write SQL LIKE query | — |
+| 318 | S46 | Abstraction | 238 | Choose relevant data for abstract model | — |
+| 319 | S83 | Time and space complexity | 301 | Analyse time/space complexity of supplied code | — |
+| 320 | S09 | Floating-point addition | 006 | Align exponents and add | — |
+
+### Frequency by primary skill ID
+
+| Skill ID | Skill | Year 12 | Year 13 | Total |
+|---|---|---:|---:|---:|
+| S01 | Unsigned conversion and range | 1 | 0 | 1 |
+| S02 | Signed binary and two’s complement | 1 | 0 | 1 |
+| S03 | Binary addition/subtraction and overflow | 2 | 1 | 3 |
+| S04 | Hexadecimal conversion | 2 | 1 | 3 |
+| S05 | Logical shifts | 1 | 1 | 2 |
+| S06 | Bitwise masks | 2 | 2 | 4 |
+| S07 | Floating-point normalisation | 3 | 1 | 4 |
+| S08 | Floating-point conversion | 2 | 3 | 5 |
+| S09 | Floating-point addition | 6 | 4 | 10 |
+| S10 | Floating-point subtraction | 4 | 2 | 6 |
+| S11 | C# sequence/selection | 2 | 1 | 3 |
+| S12 | C# iteration | 2 | 1 | 3 |
+| S13 | Functions and procedures | 3 | 1 | 4 |
+| S14 | Scope and parameter passing | 2 | 1 | 3 |
+| S15 | 2D arrays | 2 | 0 | 2 |
+| S16 | Nested loops | 2 | 1 | 3 |
+| S17 | Input/move validation | 1 | 1 | 2 |
+| S18 | 1D arrays | 2 | 0 | 2 |
+| S19 | Records and lists | 2 | 1 | 3 |
+| S20 | Linked lists | 3 | 3 | 6 |
+| S21 | Stacks | 3 | 1 | 4 |
+| S22 | Queues | 3 | 1 | 4 |
+| S23 | Graphs | 2 | 0 | 2 |
+| S24 | Binary search trees | 3 | 3 | 6 |
+| S25 | Hash tables | 1 | 3 | 4 |
+| S26 | Binary search | 4 | 1 | 5 |
+| S27 | Logic gates and truth tables | 2 | 1 | 3 |
+| S28 | Boolean simplification | 1 | 3 | 4 |
+| S29 | Karnaugh maps | 5 | 5 | 10 |
+| S30 | K-map to logic circuit | 2 | 1 | 3 |
+| S31 | Half adder | 4 | 3 | 7 |
+| S32 | Full adder | 6 | 3 | 9 |
+| S33 | D-type flip-flop | 7 | 6 | 13 |
+| S34 | OOP class and object | 1 | 0 | 1 |
+| S35 | OOP attributes and methods | 1 | 0 | 1 |
+| S36 | OOP constructors | 2 | 3 | 5 |
+| S37 | Encapsulation | 3 | 2 | 5 |
+| S38 | Inheritance | 2 | 2 | 4 |
+| S39 | Polymorphism | 3 | 2 | 5 |
+| S40 | Class modelling | 1 | 1 | 2 |
+| S41 | Recursion tracing | 3 | 1 | 4 |
+| S42 | Recursive programming | 2 | 1 | 3 |
+| S43 | In-order traversal | 1 | 1 | 2 |
+| S44 | Post-order/breadth-first traversal | 2 | 2 | 4 |
+| S45 | Pre-order traversal | 0 | 0 | 0 |
+| S46 | Abstraction | 1 | 1 | 2 |
+| S47 | Backtracking | 1 | 1 | 2 |
+| S48 | Algorithm design/flowcharts | 0 | 0 | 0 |
+| S49 | Trace tables and boundary testing | 2 | 1 | 3 |
+| S50 | Big O basic | 1 | 1 | 2 |
+| S51 | Big O quadratic/exponential | 2 | 0 | 2 |
+| S52 | Linear search | 1 | 1 | 2 |
+| S53 | Bubble sort | 1 | 1 | 2 |
+| S54 | Insertion sort | 1 | 1 | 2 |
+| S55 | Merge sort | 2 | 1 | 3 |
+| S56 | Quicksort | 2 | 2 | 4 |
+| S57 | Dijkstra | 2 | 4 | 6 |
+| S58 | A* | 3 | 2 | 5 |
+| S59 | Debugging algorithms | 1 | 2 | 3 |
+| S60 | LMC instructions and arithmetic | 3 | 4 | 7 |
+| S61 | LMC branches and loops | 2 | 2 | 4 |
+| S62 | CPU scheduling | 2 | 2 | 4 |
+| S63 | LMC BRP and PC tracing | 1 | 1 | 2 |
+| S64 | Addressing modes | 1 | 2 | 3 |
+| S65 | Run-length encoding | 1 | 3 | 4 |
+| S66 | Dictionary compression | 1 | 2 | 3 |
+| S67 | Primary/foreign keys | 1 | 1 | 2 |
+| S68 | Entity relationship diagrams | 2 | 3 | 5 |
+| S69 | 1NF and 2NF | 3 | 2 | 5 |
+| S70 | 3NF | 2 | 3 | 5 |
+| S71 | SQL SELECT WHERE ORDER BY JOIN | 3 | 4 | 7 |
+| S72 | SQL INSERT UPDATE DELETE | 2 | 2 | 4 |
+| S73 | HTML | 1 | 3 | 4 |
+| S74 | CSS | 1 | 2 | 3 |
+| S75 | JavaScript | 2 | 4 | 6 |
+| S76 | Integrated web form | 1 | 0 | 1 |
+| S77 | PageRank | 1 | 2 | 3 |
+| S78 | Character storage calculation | 0 | 1 | 1 |
+| S79 | Performance modelling | 0 | 1 | 1 |
+| S80 | Instruction pipelining | 0 | 1 | 1 |
+| S81 | Nested SQL SELECT | 0 | 1 | 1 |
+| S82 | SQL LIKE filtering | 0 | 1 | 1 |
+| S83 | Time and space complexity | 0 | 3 | 3 |
+| S84 | Algorithm documentation and tracing | 0 | 1 | 1 |
+
+Validation: 300 distinct destinations; 299 numbered prior-source allocations; no NEA sources/destinations; 82/84 catalogue IDs allocated at least once (S45 Pre-order traversal; S48 Algorithm design/flowcharts not allocated). Year 13: 81/140 solely Year 12, 59/140 include Year 13 source. Consecutive same primary skill IDs: none. Same-source overlaps flagged in table (35 destinations); early-course/meaningful immediate practice may be justified, otherwise redistribute after checking actual Q1–Q3 content. Frequency is not mastery evidence; no fixed spacing threshold. Remaining: exact source and specification evidence, separate answer and runtime checks, question authoring. No bank/HTML/CSS/JS changes.
+
 ## Checkpoint
 
-77 candidate skills (expanded and renumbered from the informal chat list); 57 teaching-evidence entries, 18 title-checked, 2 provisional. 300 Q4 destinations provisionally reviewed, not implemented (both years complete). Source inputs: h446-hub.html; terminology-reading-age-audit.md (including 001–020 New Learning audit); do-now-question-map.md; individual lesson sources checked across the planning batches. Next: resolve frequency and skill-level coverage gaps, increase explicit Year 13 progression, verify source evidence and exact specification clauses before question generation. No lesson, bank, CSS or JS changes. No browser verification.
+77 candidate skills (expanded and renumbered from the informal chat list); 57 teaching-evidence entries, 18 title-checked, 2 provisional. 300 Q4 destinations provisionally reviewed, not implemented (both years complete). Source inputs: h446-hub.html; terminology-reading-age-audit.md (including 001–020 New Learning audit); do-now-question-map.md; individual lesson sources checked across the planning batches. Balanced v2 added. Next: resolve flagged unallocated skills and overlap, verify specific source evidence and exact specification clauses before question generation. No lesson, bank, CSS or JS changes. No browser verification.
