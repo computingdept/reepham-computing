@@ -2579,56 +2579,22 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace LMC",
+                "title": "Trace each LMC instruction",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Instruction",
-                      "ACC",
-                      "N",
-                      "Output"
+                    "type": "lmc-stepper",
+                    "program": [
+                      "INP",
+                      "STA N",
+                      "INP",
+                      "ADD N",
+                      "OUT",
+                      "HLT",
+                      "N DAT 0"
                     ],
-                    "rows": [
-                      [
-                        "INP",
-                        "17",
-                        "0",
-                        "—"
-                      ],
-                      [
-                        "STA N",
-                        "17",
-                        "17",
-                        "—"
-                      ],
-                      [
-                        "INP",
-                        "8",
-                        "17",
-                        "—"
-                      ],
-                      [
-                        "ADD N",
-                        "25",
-                        "17",
-                        "—"
-                      ],
-                      [
-                        "OUT",
-                        "25",
-                        "17",
-                        "25"
-                      ],
-                      [
-                        "HLT",
-                        "25",
-                        "17",
-                        "—"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      5
+                    "inputs": [
+                      17,
+                      8
                     ]
                   }
                 ]
@@ -9637,56 +9603,22 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace LMC",
+                "title": "Trace each LMC instruction",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Instruction",
-                      "ACC",
-                      "X",
-                      "Output"
+                    "type": "lmc-stepper",
+                    "program": [
+                      "INP",
+                      "STA X",
+                      "INP",
+                      "ADD X",
+                      "OUT",
+                      "HLT",
+                      "X DAT 0"
                     ],
-                    "rows": [
-                      [
-                        "INP",
-                        "4",
-                        "0",
-                        "—"
-                      ],
-                      [
-                        "STA X",
-                        "4",
-                        "4",
-                        "—"
-                      ],
-                      [
-                        "INP",
-                        "13",
-                        "4",
-                        "—"
-                      ],
-                      [
-                        "ADD X",
-                        "17",
-                        "4",
-                        "—"
-                      ],
-                      [
-                        "OUT",
-                        "17",
-                        "4",
-                        "17"
-                      ],
-                      [
-                        "HLT",
-                        "17",
-                        "4",
-                        "—"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      5
+                    "inputs": [
+                      4,
+                      13
                     ]
                   }
                 ]
@@ -19830,56 +19762,21 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace load and store",
+                "title": "Trace each LMC instruction",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Instruction",
-                      "ACC",
-                      "N",
-                      "Output"
+                    "type": "lmc-stepper",
+                    "program": [
+                      "INP",
+                      "STA N",
+                      "LDA N",
+                      "ADD N",
+                      "OUT",
+                      "HLT",
+                      "N DAT 0"
                     ],
-                    "rows": [
-                      [
-                        "INP",
-                        "12",
-                        "0",
-                        "—"
-                      ],
-                      [
-                        "STA N",
-                        "12",
-                        "12",
-                        "—"
-                      ],
-                      [
-                        "LDA N",
-                        "12",
-                        "12",
-                        "—"
-                      ],
-                      [
-                        "ADD N",
-                        "24",
-                        "12",
-                        "—"
-                      ],
-                      [
-                        "OUT",
-                        "24",
-                        "12",
-                        "24"
-                      ],
-                      [
-                        "HLT",
-                        "24",
-                        "12",
-                        "—"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      5
+                    "inputs": [
+                      12
                     ]
                   }
                 ]
