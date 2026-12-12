@@ -173,31 +173,40 @@ function buildVisual(block){
 }
 function validKmapStepper(b){
   const str=s=>typeof s==='string'&&s.trim().length>0;
-  if(!b||b.type!=='kmap-stepper'||!str(b.rowAxis)||!str(b.columnAxis)||b.rowAxis===b.columnAxis||JSON.stringify(b.rowLabels)!=='["0","1"]'||JSON.stringify(b.columnLabels)!=='["0","1"]'||!validVisual({...b,type:'matrix'}))return false;
-  // Initial pilot: one two-cell rectangular group in a two-variable map.
-  if(!Array.isArray(b.groups)||b.groups.length!==1||b.groups[0].rows*b.groups[0].cols!==2)return false;
-  const g=b.groups[0];
-  if(b.values.flat().filter(n=>n===1).length!==2)return false;
+  if(!b||b.type!=='kmap-stepper'||!/^[A-Z]$/.test(b.rowAxis)||!/^[A-Z]{1,2}$/.test(b.columnAxis)||new Set(b.rowAxis+b.columnAxis).size!==1+b.columnAxis.length||JSON.stringify(b.rowLabels)!=='["0","1"]'||!validVisual({...b,type:'matrix'}))return false;
+  const three=b.columnAxis.length===2;
+  const labels=three?['00','01','11','10']:['0','1'];
+  if(JSON.stringify(b.columnLabels)!==JSON.stringify(labels))return false;
+  // Reviewed pilot: a single rectangular group covering every 1.
+  // Three-input maps use a group of four, leaving one constant literal.
+  const size=three?4:2;
+  if(!Array.isArray(b.groups)||b.groups.length!==1||b.groups[0].rows*b.groups[0].cols!==size)return false;
+  if(b.values.flat().filter(n=>n===1).length!==size)return false;
   return Array.isArray(b.stages)&&b.stages.length===4&&b.stages.every(s=>s&&str(s.title)&&[s.lines,s.equations].some(a=>Array.isArray(a)&&a.length>0)&&[s.lines,s.equations].every(a=>a===undefined||Array.isArray(a)&&a.length>=1&&a.length<=3&&a.every(str)));
 }
 function buildKmapStepper(b,final){
   const h=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
   const svgEl=(tag,attrs,text)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!==undefined)n.textContent=String(text);return n;};
-  const root=h('div','pilot-kmap-stepper lesson-stepper'),s=svgEl('svg',{viewBox:'0 0 360 207',class:'pilot-kmap-svg',role:'img'});
+  const three=b.columnAxis.length===2;
+  const root=h('div','pilot-kmap-stepper lesson-stepper'),s=svgEl('svg',{viewBox:three?'0 0 585 207':'0 0 360 207',class:'pilot-kmap-svg',role:'img'});
   const txt=(x,y,text,cls)=>svgEl('text',{x,y,'text-anchor':'middle',class:cls},text);
   const group=b.groups[0],inside=(i,j)=>i>=group.row&&i<group.row+group.rows&&j>=group.col&&j<group.col+group.cols;
   const rowChanges=group.rows>1,colChanges=group.cols>1;
-  s.append(txt(210,17,b.columnAxis,'pv-axis'),txt(25,125,b.rowAxis,'pv-axis'));
+  const startX=three?75:90,cellWidth=120;
+  const columnChanges=[...b.columnAxis].map((_,k)=>new Set(b.columnLabels.slice(group.col,group.col+group.cols).map(v=>v[k])).size>1);
+  s.append(txt(startX+b.columnLabels.length*cellWidth/2,17,b.columnAxis,'pv-axis'),txt(25,125,b.rowAxis,'pv-axis'));
   const rowAxes=[],colAxes=[],cells=[];
-  for(let i=0;i<2;i++){const a=txt(66,93+i*76,b.rowLabels[i],'pv-axis');rowAxes.push(a);s.append(a);}
-  for(let j=0;j<2;j++){const a=txt(150+j*120,41,b.columnLabels[j],'pv-axis');colAxes.push(a);s.append(a);}
-  for(let i=0;i<2;i++)for(let j=0;j<2;j++){
-    const x=90+j*120,y=50+i*76,box=svgEl('rect',{x,y,width:120,height:76,class:'pv-cell'});
-    const a=txt(x+29,y+25,(i===0?'¬':'')+b.rowAxis,'pk-term'),and=txt(x+60,y+25,'∧','pk-term'),c=txt(x+91,y+25,(j===0?'¬':'')+b.columnAxis,'pk-term');
+  for(let i=0;i<2;i++){const a=txt(startX-24,93+i*76,b.rowLabels[i],'pv-axis');rowAxes.push(a);s.append(a);}
+  for(let j=0;j<b.columnLabels.length;j++){const a=txt(startX+j*cellWidth+60,41,b.columnLabels[j],'pv-axis');colAxes.push(a);s.append(a);}
+  for(let i=0;i<2;i++)for(let j=0;j<b.columnLabels.length;j++){
+    const x=startX+j*cellWidth,y=50+i*76,box=svgEl('rect',{x,y,width:cellWidth,height:76,class:'pv-cell'});
+    const vars=[b.rowAxis,...b.columnAxis],bits=b.rowLabels[i]+b.columnLabels[j];
+    const offsets=three?[18,60,102]:[29,91],terms=vars.map((v,k)=>txt(x+offsets[k],y+25,(bits[k]==='0'?'¬':'')+v,'pk-term'));
+    const ands=(three?[39,81]:[60]).map(o=>txt(x+o,y+25,'∧','pk-term'));
     const v=txt(x+60,y+60,b.values[i][j],'pk-value');
-    s.append(box,a,and,c,v);cells.push({i,j,box,a,c,v,and});
+    s.append(box,...terms,...ands,v);cells.push({i,j,box,terms,ands,v});
   }
-  const outline=svgEl('rect',{x:90+group.col*120+5,y:50+group.row*76+5,width:group.cols*120-10,height:group.rows*76-10,rx:14,class:'pv-group'});
+  const outline=svgEl('rect',{x:startX+group.col*cellWidth+5,y:50+group.row*76+5,width:group.cols*cellWidth-10,height:group.rows*76-10,rx:14,class:'pv-group'});
   s.append(outline);
   const top=h('div','pk-top'),status=h('span','pk-status');
   top.append(h('h3','','Worked Karnaugh map'),status);
@@ -209,13 +218,13 @@ function buildKmapStepper(b,final){
     status.textContent=`Step ${step+1} of ${b.stages.length}`;
     s.setAttribute('aria-label',`${b.rowAxis} rows, ${b.columnAxis} columns; ${b.values.map(row=>row.join(' ')).join('; ')}. ${stage.title}`);
     outline.setAttribute('visibility',show?'visible':'hidden');
-    for(const {i,j,box,a,c,and,v} of cells){
+    for(const {i,j,box,terms,ands,v} of cells){
       const grouped=show&&inside(i,j);
       box.setAttribute('class',grouped?'pv-one':'pv-cell');
       v.setAttribute('class',grouped?'pk-value pk-group-value':'pk-value');
-      a.setAttribute('class','pk-term'+(grouped&&compare?(rowChanges?' pk-changes':' pk-kept'):''));
-      c.setAttribute('class','pk-term'+(grouped&&compare?(colChanges?' pk-changes':' pk-kept'):''));
-      and.setAttribute('class','pk-term'+(grouped&&compare?' pk-muted':''));
+      const changes=[rowChanges,...columnChanges];
+      terms.forEach((term,k)=>term.setAttribute('class','pk-term'+(grouped&&compare?(changes[k]?' pk-changes':' pk-kept'):'')));
+      ands.forEach(and=>and.setAttribute('class','pk-term'+(grouped&&compare?' pk-muted':'')));
     }
     rowAxes.forEach((a,i)=>a.setAttribute('class','pv-axis'+(compare?(rowChanges?' pk-muted':i===group.row?' pk-kept':''):'')));
     colAxes.forEach((a,i)=>a.setAttribute('class','pv-axis'+(compare?(colChanges?' pk-muted':i===group.col?' pk-kept':''):'')));
@@ -282,7 +291,9 @@ function buildTreeStepper(b,final){
   update();return root;
 }
 function validQuestionResources(r){
-  if(!r||r.type!=='truth-table-kmap')return false;
+  if(!r)return false;
+  if(r.type==='blank-kmap')return /^[A-Z]$/.test(r.rowAxis)&&/^[A-Z]{2}$/.test(r.columnAxis)&&new Set(r.rowAxis+r.columnAxis).size===3&&JSON.stringify(r.rowLabels)==='["0","1"]'&&JSON.stringify(r.columnLabels)==='["00","01","11","10"]'&&Object.keys(r).every(k=>['type','rowAxis','columnAxis','rowLabels','columnLabels'].includes(k));
+  if(r.type!=='truth-table-kmap')return false;
   const bit=x=>x==='0'||x==='1',unique=a=>new Set(a).size===a.length;
   return typeof r.rowAxis==='string'&&/^[A-Z]$/.test(r.rowAxis)&&typeof r.columnAxis==='string'&&/^[A-Z]$/.test(r.columnAxis)&&r.rowAxis!==r.columnAxis&&
     Array.isArray(r.columns)&&r.columns.length===3&&r.columns[0]===r.rowAxis&&r.columns[1]===r.columnAxis&&/^[A-Z]$/.test(r.columns[2])&&unique(r.columns)&&
@@ -298,16 +309,19 @@ function buildQuestionResources(r){
     const body=el('tbody');for(const row of rows){const tr=el('tr');for(const value of row)tr.append(el('td','',value));body.append(tr);}t.append(body);figure.append(caption,t);return figure;
   };
   const group=el('div','donow-question-resources');
-  group.append(table('Truth table',r.columns,r.rows));
+  const blankOnly=r.type==='blank-kmap';
+  if(!blankOnly)group.append(table('Truth table',r.columns,r.rows));
   const panel=el('div','donow-resource-panel'),caption=el('h3','donow-resource-title','Karnaugh map');
   const ns='http://www.w3.org/2000/svg',svgEl=(tag,attrs,text)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!==undefined)n.textContent=text;return n;};
-  const s=svgEl('svg',{viewBox:'0 0 168 132',class:'donow-blank-kmap',role:'img','aria-label':`Blank two-input Karnaugh map. ${r.rowAxis} rows, ${r.columnAxis} columns, both labelled 0 and 1.`});
+  const s=svgEl('svg',{viewBox:blankOnly?'0 0 268 132':'0 0 168 132',class:'donow-blank-kmap',role:'img','aria-label':`Blank Karnaugh map. ${r.rowAxis} rows: ${r.rowLabels.join(', ')}; ${r.columnAxis} columns: ${r.columnLabels.join(', ')}.`});
   const text=(x,y,value)=>svgEl('text',{x,y,'text-anchor':'middle',class:'donow-resource-axis'},value);
-  s.append(text(111,15,r.columnAxis),text(12,83,r.rowAxis));
+  s.append(text(60+r.columnLabels.length*25+1,15,r.columnAxis),text(12,83,r.rowAxis));
   r.columnLabels.forEach((v,j)=>s.append(text(85+j*50,35,v)));
   r.rowLabels.forEach((v,i)=>s.append(text(44,70+i*44,v)));
-  for(let i=0;i<2;i++)for(let j=0;j<2;j++)s.append(svgEl('rect',{x:60+j*50,y:40+i*44,width:50,height:44,class:'donow-resource-cell'}));
-  panel.append(caption,s);group.append(panel);return group;
+  for(let i=0;i<2;i++)for(let j=0;j<r.columnLabels.length;j++)s.append(svgEl('rect',{x:60+j*50,y:40+i*44,width:50,height:44,class:'donow-resource-cell'}));
+  panel.append(caption,s);
+  if(blankOnly)return panel;
+  group.append(panel);return group;
 }
 export function validWorked(replacement) {
   const nonBlank=value=>typeof value==='string'&&value.trim().length>0;
