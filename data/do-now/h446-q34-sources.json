@@ -59,31 +59,61 @@
     "101": {
       "q3": {
         "sourceRefs": [
-          "L100"
+          "L095"
         ],
         "replacement": {
-          "question": "Why might one instruction need to wait for another?",
-          "answer": "A data dependency means it needs a result produced by another instruction."
+          "question": "Why might a pipelined instruction wait for another instruction?",
+          "answer": "It needs a result that the earlier instruction has not yet produced."
         }
       },
       "q4": {
         "sourceRefs": [
+          "L013",
+          "L014",
           "L047"
         ],
         "replacement": {
-          "question": "How many elements are in a 3 × 4 array?",
-          "answer": "12 elements."
+          "question": "An existing C# integer array grid has 3 rows and 4 columns. Write nested loops to count the values greater than 5.\nTest rows: [1,6,2,8], [5,9,0,4], [7,5,3,6].",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "int count = 0;\nfor (int r = 0; r < 3; r++)\n    for (int c = 0; c < 4; c++)\n        if (grid[r,c] > 5) count++;\nConsole.WriteLine(count);",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Input rows",
+                  "Output"
+                ],
+                "rows": [
+                  [
+                    "1,6,2,8 / 5,9,0,4 / 7,5,3,6",
+                    "5"
+                  ]
+                ]
+              }
+            }
+          }
         }
       }
     },
     "102": {
       "q3": {
         "sourceRefs": [
-          "L101"
+          "L099"
         ],
         "replacement": {
-          "question": "Can a RISC processor have multiple cores?",
-          "answer": "Yes. Instruction set architecture and core count are independent characteristics."
+          "question": "What is one typical difference between RISC and CISC instructions?",
+          "answer": "RISC uses more regular, often simple instructions; CISC may combine operations in more complex instructions."
         }
       },
       "q4": {
@@ -91,58 +121,161 @@
           "L053"
         ],
         "replacement": {
-          "question": "An undirected graph has edges A–B, A–C and B–D. Give the breadth-first traversal from A, visiting B before C.",
-          "answer": "A, B, C, D.",
-          "steps": [
-            "Visit A first; enqueue B, then C.",
-            "Visit B; enqueue its unvisited neighbour D.",
-            "Visit C, then D. Order: A, B, C, D."
-          ]
+          "question": "An undirected graph has edges A–B, A–D, B–C, C–E and D–E. Trace breadth-first traversal from A, visiting neighbours alphabetically. Show the queue after processing each vertex.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace the queue",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Processed",
+                      "Newly added",
+                      "Queue after"
+                    ],
+                    "rows": [
+                      [
+                        "A",
+                        "B, D",
+                        "B, D"
+                      ],
+                      [
+                        "B",
+                        "C",
+                        "D, C"
+                      ],
+                      [
+                        "D",
+                        "E",
+                        "C, E"
+                      ],
+                      [
+                        "C",
+                        "—",
+                        "E"
+                      ],
+                      [
+                        "E",
+                        "—",
+                        "Empty"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      4
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "A, B, D, C, E"
+            }
+          }
         }
       }
     },
     "103": {
       "q3": {
-        "priorStage": "GCSE",
+        "sourceRefs": [
+          "L090"
+        ],
         "replacement": {
-          "question": "What is an actuator?",
-          "answer": "An output device that converts a control signal into a physical action, such as movement."
+          "question": "Which register holds the address of a memory location to access?",
+          "answer": "Memory Address Register (MAR)."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L047"
+          "L101"
         ],
         "replacement": {
-          "question": "How many cells are in a display grid with 2 rows and 3 columns?",
-          "answer": "6 cells."
+          "question": "A processor must complete 18 independent jobs. Each job takes 2 seconds. Calculate the ideal completion time on one core and on three identical cores. Assume no overhead.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Calculate waves and times",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "1 core: 18 × 2 = 36 s\n3 cores: 18 ÷ 3 = 6 waves\n6 × 2 = 12 s",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "36 s versus 12 s",
+              "note": "Ideal speed-up = 36 ÷ 12 = 3."
+            }
+          }
         }
       }
     },
     "104": {
       "q3": {
-        "priorStage": "GCSE",
+        "sourceRefs": [
+          "L103"
+        ],
         "replacement": {
-          "question": "How does optical storage read data?",
-          "answer": "A laser detects changes in reflected light from the disc."
+          "question": "Why is a touchscreen both an input and output device?",
+          "answer": "It detects touches and displays information."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L001"
+          "L009",
+          "L010",
+          "L017"
         ],
         "replacement": {
-          "question": "How many bits are in one byte?",
-          "answer": "8 bits."
+          "question": "Four temperature readings are stored in the integer array readings. Write C# code to display the highest reading.\nTest: [24,18,29,21] and [−8,−3,−10,−6].",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "int highest = readings[0];\nfor (int i = 1; i < 4; i++)\n    if (readings[i] > highest)\n        highest = readings[i];\nConsole.WriteLine(highest);",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Input",
+                  "Output"
+                ],
+                "rows": [
+                  [
+                    "24,18,29,21",
+                    "29"
+                  ],
+                  [
+                    "−8,−3,−10,−6",
+                    "−3"
+                  ]
+                ]
+              }
+            }
+          }
         }
       }
     },
     "105": {
       "q3": {
-        "priorStage": "GCSE",
+        "sourceRefs": [
+          "L092"
+        ],
         "replacement": {
-          "question": "What type of storage can present a remote network drive as a local drive?",
-          "answer": "Virtual storage."
+          "question": "Which bus carries the contents read from memory?",
+          "answer": "Data bus."
         }
       },
       "q4": {
@@ -150,8 +283,54 @@
           "L031"
         ],
         "replacement": {
-          "question": "A rising-edge D-type flip-flop has D = 0 and Q = 1 before a rising clock edge. Give Q immediately after it.",
-          "answer": "Q = 0. D is sampled at the rising clock edge."
+          "question": "A rising-edge D-type flip-flop starts with Q = 0. D = 1 at the first rising edge, then D changes to 0. The clock falls, then rises while D = 0. Give Q after each event.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace Q",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Event",
+                      "D",
+                      "Q"
+                    ],
+                    "rows": [
+                      [
+                        "First rise",
+                        "1",
+                        "1"
+                      ],
+                      [
+                        "D changes",
+                        "0",
+                        "1"
+                      ],
+                      [
+                        "Clock falls",
+                        "0",
+                        "1"
+                      ],
+                      [
+                        "Second rise",
+                        "0",
+                        "0"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "1, 1, 1, 0",
+              "note": "Only rising edges sample D."
+            }
+          }
         }
       }
     },
@@ -161,14 +340,65 @@
           "L017"
         ],
         "replacement": {
-          "question": "Why can an array provide direct access using an index?",
-          "answer": "The element address can be calculated using the base address, index and element size."
+          "question": "An array has five elements and starts at index 0. What is its last valid index?",
+          "answer": "4."
         }
       },
       "q4": {
         "sourceRefs": [
           "L030"
-        ]
+        ],
+        "replacement": {
+          "question": "Two full adders add the unsigned 2-bit values 11 and 10. The initial carry-in is 0. Give the sum bit and carry-out for each column, then the complete binary result.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace each column",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Column",
+                      "Inputs A,B,Cin",
+                      "Sum",
+                      "Carry-out"
+                    ],
+                    "rows": [
+                      [
+                        "Right",
+                        "1,0,0",
+                        "1",
+                        "0"
+                      ],
+                      [
+                        "Left",
+                        "1,1,0",
+                        "0",
+                        "1"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Combine the bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  11\n+ 10\n ───\n 101"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "101₂ = 5"
+            }
+          }
+        }
       }
     },
     "107": {
@@ -180,7 +410,49 @@
       "q4": {
         "sourceRefs": [
           "L025"
-        ]
+        ],
+        "replacement": {
+          "question": "A sorted array contains 3, 8, 12, 17, 24, 30, 41, 49. Trace a binary search for 18. Give low, high, mid and the checked value at each step. Indexes start at 0.",
+          "answer": "Not found (−1).",
+          "trace": {
+            "columns": [
+              "Step",
+              "Low",
+              "High",
+              "Mid",
+              "Value",
+              "Action"
+            ],
+            "rows": [
+              [
+                "1",
+                "0",
+                "7",
+                "3",
+                "17",
+                "Low = 4"
+              ],
+              [
+                "2",
+                "4",
+                "7",
+                "5",
+                "30",
+                "High = 4"
+              ],
+              [
+                "3",
+                "4",
+                "4",
+                "4",
+                "24",
+                "High = 3"
+              ]
+            ],
+            "result": "Not found (−1).",
+            "note": "Stop: low = 4 > high = 3."
+          }
+        }
       }
     },
     "108": {
@@ -189,8 +461,8 @@
           "L019"
         ],
         "replacement": {
-          "question": "Besides data, what does a singly linked-list node store?",
-          "answer": "A reference or index identifying the next node, or a sentinel indicating the end."
+          "question": "What does a next pointer of −1 mean in the array-based linked list?",
+          "answer": "There is no next node."
         }
       },
       "q4": {
@@ -198,8 +470,55 @@
           "L022"
         ],
         "replacement": {
-          "question": "In a binary search tree, where are values smaller than the current node stored?",
-          "answer": "In its left subtree."
+          "question": "Insert 25, 10, 40, 32 and 50 into an empty binary search tree. State the parent and child position of 32 and 50.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Construct the tree",
+                "blocks": [
+                  {
+                    "type": "bst-stepper",
+                    "nodes": [
+                      {
+                        "value": 25,
+                        "parent": null,
+                        "side": "root",
+                        "explanation": "25 becomes the root."
+                      },
+                      {
+                        "value": 10,
+                        "parent": 25,
+                        "side": "left",
+                        "explanation": "10 < 25."
+                      },
+                      {
+                        "value": 40,
+                        "parent": 25,
+                        "side": "right",
+                        "explanation": "40 > 25."
+                      },
+                      {
+                        "value": 32,
+                        "parent": 40,
+                        "side": "left",
+                        "explanation": "32 > 25, then 32 < 40."
+                      },
+                      {
+                        "value": 50,
+                        "parent": 40,
+                        "side": "right",
+                        "explanation": "50 > 25, then 50 > 40."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "32: left of 40; 50: right of 40"
+            }
+          }
         }
       }
     },
@@ -216,26 +535,89 @@
       "q4": {
         "sourceRefs": [
           "L077"
-        ]
+        ],
+        "replacement": {
+          "question": "Trace a linear search for 14 in [9, 2, 14, 7, 14]. Give the indexes checked, return value and number of comparisons.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace the search",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Index",
+                      "Value",
+                      "Action"
+                    ],
+                    "rows": [
+                      [
+                        "0",
+                        "9",
+                        "Continue"
+                      ],
+                      [
+                        "1",
+                        "2",
+                        "Continue"
+                      ],
+                      [
+                        "2",
+                        "14",
+                        "Return index"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Index 2; 3 comparisons",
+              "note": "The first matching value ends this search."
+            }
+          }
+        }
       }
     },
     "110": {
       "q3": {
         "sourceRefs": [
           "L030"
-        ]
+        ],
+        "replacement": {
+          "question": "Which two logic operations are used in a half adder?",
+          "answer": "XOR for sum and AND for carry."
+        }
       },
       "q4": {
         "sourceRefs": [
-          "L001"
+          "L002"
         ],
         "replacement": {
-          "question": "Convert unsigned binary 1010 to denary.",
-          "answer": "10.",
-          "steps": [
-            "Select the place values of the 1 bits: 8, 2.",
-            "Add them: 8 + 2 = 10."
-          ]
+          "question": "Represent −52 in 8-bit two’s complement. Then give its value after an arithmetic right shift by one position.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Convert and shift",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "52 = 00110100\nInvert: 11001011\nAdd 1:  11001100\nShift:  11100110",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "11100110 = −26",
+              "note": "Copy the sign bit."
+            }
+          }
         }
       }
     },
@@ -245,14 +627,69 @@
           "L025"
         ],
         "replacement": {
-          "question": "Why does binary search require sorted data?",
-          "answer": "Comparing the target with the middle element allows approximately half the remaining search interval to be discarded."
+          "question": "Why must binary search use sorted data?",
+          "answer": "The order ensures the rejected half cannot contain the target."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L026"
-        ]
+          "L026",
+          "L027"
+        ],
+        "replacement": {
+          "question": "Complete a truth table for Q = ¬(A ∨ B) ∧ C for the four cases where C = 1. Then state Q for all cases where C = 0.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Evaluate the expression",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "A",
+                      "B",
+                      "¬(A ∨ B)",
+                      "Q"
+                    ],
+                    "rows": [
+                      [
+                        "0",
+                        "0",
+                        "1",
+                        "1"
+                      ],
+                      [
+                        "0",
+                        "1",
+                        "0",
+                        "0"
+                      ],
+                      [
+                        "1",
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      [
+                        "1",
+                        "1",
+                        "0",
+                        "0"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "C = 1: 1, 0, 0, 0; C = 0: always 0"
+            }
+          }
+        }
       }
     },
     "112": {
@@ -267,8 +704,45 @@
       },
       "q4": {
         "sourceRefs": [
-          "L017"
-        ]
+          "L017",
+          "L010"
+        ],
+        "replacement": {
+          "question": "An existing integer array values stores four readings. Write C# code to replace every negative value with 0.\nTest: [−2,4,0,−7] and [1,2,3,4].",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "for (int i = 0; i < 4; i++)\n    if (values[i] < 0) values[i] = 0;",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Before",
+                  "After"
+                ],
+                "rows": [
+                  [
+                    "−2,4,0,−7",
+                    "0,4,0,0"
+                  ],
+                  [
+                    "1,2,3,4",
+                    "1,2,3,4"
+                  ]
+                ]
+              }
+            }
+          }
+        }
       }
     },
     "113": {
@@ -284,21 +758,87 @@
       "q4": {
         "sourceRefs": [
           "L020"
-        ]
+        ],
+        "replacement": {
+          "question": "An empty stack receives push(12), push(5), x = pop(), push(7), push(x + 1). Give x, final top index and stack bottom to top.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Follow the stack",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
+                      {
+                        "operation": "Push 12",
+                        "cells": [
+                          12,
+                          null,
+                          null
+                        ],
+                        "top": 0
+                      },
+                      {
+                        "operation": "Push 5",
+                        "cells": [
+                          12,
+                          5,
+                          null
+                        ],
+                        "top": 1
+                      },
+                      {
+                        "operation": "Pop to x",
+                        "cells": [
+                          12,
+                          null,
+                          null
+                        ],
+                        "top": 0,
+                        "removed": 5
+                      },
+                      {
+                        "operation": "Push 7",
+                        "cells": [
+                          12,
+                          7,
+                          null
+                        ],
+                        "top": 1
+                      },
+                      {
+                        "operation": "Push 6",
+                        "cells": [
+                          12,
+                          7,
+                          6
+                        ],
+                        "top": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "12, 7, 6",
+              "note": "x = 5; top = 2."
+            }
+          }
+        }
       }
     },
     "114": {
       "q3": {
         "sourceRefs": [
-          "L001"
+          "L002"
         ],
         "replacement": {
-          "question": "Convert unsigned binary 1010 to denary.",
-          "answer": "10, because 8 + 2 = 10.",
-          "steps": [
-            "Select the place values of the 1 bits: 8, 2.",
-            "Add them: 8 + 2 = 10."
-          ]
+          "question": "What is the range of signed 8-bit two’s-complement integers?",
+          "answer": "−128 to 127."
         }
       },
       "q4": {
@@ -306,21 +846,138 @@
           "L019"
         ],
         "replacement": {
-          "question": "Besides data, what must a node in a singly linked list store?",
-          "answer": "A pointer or reference to the next node."
+          "question": "A linked list has start = 2 and next[2] = 0, next[0] = 3, next[3] = 1, next[1] = −1. Give the single assignment needed to remove the node immediately after index 0, then give the new traversal order.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Follow and update links",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Stage",
+                      "Traversal / assignment"
+                    ],
+                    "rows": [
+                      [
+                        "Before",
+                        "2 → 0 → 3 → 1"
+                      ],
+                      [
+                        "Update",
+                        "next[0] = next[3]"
+                      ],
+                      [
+                        "After",
+                        "2 → 0 → 1"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "next[0] = 1",
+              "note": "No array elements need to move."
+            }
+          }
         }
       }
     },
     "115": {
       "q3": {
         "sourceRefs": [
-          "L026"
-        ]
+          "L040"
+        ],
+        "replacement": {
+          "question": "When does a constructor run?",
+          "answer": "When a new object is instantiated."
+        }
       },
       "q4": {
         "sourceRefs": [
           "L020"
-        ]
+        ],
+        "replacement": {
+          "question": "An empty linear queue has front = 0 and rear = −1. Enqueue 5, enqueue 8, dequeue, enqueue 12, dequeue. Give the remaining value and final front and rear indexes.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Follow the queue",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "queue",
+                    "capacity": 3,
+                    "states": [
+                      {
+                        "operation": "Enqueue 5",
+                        "cells": [
+                          5,
+                          null,
+                          null
+                        ],
+                        "front": 0,
+                        "rear": 0
+                      },
+                      {
+                        "operation": "Enqueue 8",
+                        "cells": [
+                          5,
+                          8,
+                          null
+                        ],
+                        "front": 0,
+                        "rear": 1
+                      },
+                      {
+                        "operation": "Dequeue",
+                        "cells": [
+                          null,
+                          8,
+                          null
+                        ],
+                        "front": 1,
+                        "rear": 1,
+                        "removed": 5
+                      },
+                      {
+                        "operation": "Enqueue 12",
+                        "cells": [
+                          null,
+                          8,
+                          12
+                        ],
+                        "front": 1,
+                        "rear": 2
+                      },
+                      {
+                        "operation": "Dequeue",
+                        "cells": [
+                          null,
+                          null,
+                          12
+                        ],
+                        "front": 2,
+                        "rear": 2,
+                        "removed": 8
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "12",
+              "note": "Front = 2; rear = 2."
+            }
+          }
+        }
       }
     },
     "116": {
@@ -329,26 +986,100 @@
           "L017"
         ],
         "replacement": {
-          "question": "Why can an array provide direct access using an index?",
-          "answer": "The element address can be calculated using the base address, index and element size."
+          "question": "Which index selects the second element of a zero-indexed array?",
+          "answer": "Index 1."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L030"
-        ]
+          "L003"
+        ],
+        "replacement": {
+          "question": "A register contains hexadecimal 9D. Set bits 6 and 1 without changing any other bits. Give the bitwise operator, binary mask and new hexadecimal value.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Convert and apply mask",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "9D = 10011101\n  10011101\n| 01000010\n  ────────\n  11011111 = DF",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "OR 01000010 → DF"
+            }
+          }
+        }
       }
     },
     "117": {
       "q3": {
         "sourceRefs": [
-          "L020"
-        ]
+          "L041"
+        ],
+        "replacement": {
+          "question": "Why use a public method to update a private field?",
+          "answer": "The method can check or control changes to the field."
+        }
       },
       "q4": {
         "sourceRefs": [
-          "L025"
-        ]
+          "L079"
+        ],
+        "replacement": {
+          "question": "Trace one complete left-to-right ascending bubble sort pass on [8, 3, 5, 2, 6]. Show the array after each comparison.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace adjacent comparisons",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Pair",
+                      "Action",
+                      "Array"
+                    ],
+                    "rows": [
+                      [
+                        "8,3",
+                        "Swap",
+                        "3,8,5,2,6"
+                      ],
+                      [
+                        "8,5",
+                        "Swap",
+                        "3,5,8,2,6"
+                      ],
+                      [
+                        "8,2",
+                        "Swap",
+                        "3,5,2,8,6"
+                      ],
+                      [
+                        "8,6",
+                        "Swap",
+                        "3,5,2,6,8"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "3,5,2,6,8"
+            }
+          }
+        }
       }
     },
     "118": {
@@ -357,8 +1088,8 @@
           "L019"
         ],
         "replacement": {
-          "question": "Besides data, what does a singly linked-list node store?",
-          "answer": "A reference or index identifying the next node, or a sentinel indicating the end."
+          "question": "Why does a linked list not have to begin at array index 0?",
+          "answer": "The start pointer identifies its first node."
         }
       },
       "q4": {
@@ -366,8 +1097,49 @@
           "L022"
         ],
         "replacement": {
-          "question": "In a binary search tree, where are values smaller than the current node stored?",
-          "answer": "In its left subtree."
+          "question": "A BST contains root 30, left child 12 and right child 45. Node 12 has children 7 and 20. Delete leaf 7. State which child pointer changes and give the remaining tree in words.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Locate and remove the leaf",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Step",
+                      "Comparison / action"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "7 < 30: go left"
+                      ],
+                      [
+                        "2",
+                        "7 < 12: go left"
+                      ],
+                      [
+                        "3",
+                        "7 has no children"
+                      ],
+                      [
+                        "4",
+                        "Set left link of 12 to null"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "12's left pointer becomes −1",
+              "note": "30 remains root; 12 and 45 are its children; 20 is right child of 12."
+            }
+          }
         }
       }
     },
@@ -377,33 +1149,89 @@
           "L020"
         ],
         "replacement": {
-          "question": "Enqueue X, then Y, onto an empty queue. Dequeue once. What remains?",
-          "answer": "Y remains at the front. X was removed first because a queue is FIFO."
+          "question": "What happens to the front index after dequeue in a linear queue?",
+          "answer": "It increases by one."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L077"
-        ]
+          "L011",
+          "L017",
+          "L010"
+        ],
+        "replacement": {
+          "question": "Write a C# function FindFirst that accepts an integer array of four elements and a target. Return the index of the first match, or −1 if there is no match.\nTest array [6,2,6,9]; targets 6 and 4.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public static int FindFirst(int[] a, int target)\n{\n    for (int i = 0; i < 4; i++)\n        if (a[i] == target) return i;\n    return -1;\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Target",
+                  "Return"
+                ],
+                "rows": [
+                  [
+                    "6",
+                    "0"
+                  ],
+                  [
+                    "4",
+                    "−1"
+                  ]
+                ]
+              }
+            }
+          }
+        }
       }
     },
     "120": {
       "q3": {
         "sourceRefs": [
-          "L030"
-        ]
+          "L031"
+        ],
+        "replacement": {
+          "question": "Which clock transition updates a rising-edge D-type flip-flop?",
+          "answer": "The transition from 0 to 1."
+        }
       },
       "q4": {
         "sourceRefs": [
-          "L001"
+          "L007"
         ],
         "replacement": {
-          "question": "Convert unsigned binary 1010 to denary.",
-          "answer": "10.",
-          "steps": [
-            "Select the place values of the 1 bits: 8, 2.",
-            "Add them: 8 + 2 = 10."
-          ]
+          "question": "Add 010000 0010 and 010100 0001 using a 6-bit two’s-complement fractional mantissa and 4-bit exponent. Give the normalised result.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Align and add",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "B: 010100 0001 → 001010 0010\n  010000\n+ 001010\n  ──────\n  011010",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "011010 0010",
+              "note": "2 + 1.25 = 3.25; already normalised."
+            }
+          }
         }
       }
     },
@@ -413,30 +1241,86 @@
           "L025"
         ],
         "replacement": {
-          "question": "Why does binary search require sorted data?",
-          "answer": "Comparing the target with the middle element allows approximately half the remaining search interval to be discarded."
+          "question": "What does low > high mean during binary search?",
+          "answer": "The search interval is empty and the target was not found."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L026"
-        ]
+          "L027"
+        ],
+        "replacement": {
+          "question": "Simplify ¬(¬A ∧ ¬B) using Boolean algebra. Name the laws applied.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Apply one law at a time",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "¬(¬A ∧ ¬B)\n= ¬¬A ∨ ¬¬B   De Morgan\n= A ∨ B        Double negation",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "A ∨ B"
+            }
+          }
+        }
       }
     },
     "122": {
       "q3": {
         "sourceRefs": [
-          "L022"
+          "L052"
         ],
         "replacement": {
-          "question": "In a binary search tree, where are keys smaller than the current node’s key stored?",
-          "answer": "In its left subtree."
+          "question": "What order does inorder traversal of a BST with distinct keys produce?",
+          "answer": "Ascending order."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L017"
-        ]
+          "L013",
+          "L014",
+          "L047"
+        ],
+        "replacement": {
+          "question": "An existing C# integer array scores has 3 rows and 3 columns. Write a loop to add only the values on the main diagonal and display the sum.\nTest rows: [2,4,6], [1,5,3], [9,8,7].",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "int total = 0;\nfor (int i = 0; i < 3; i++)\n    total += scores[i,i];\nConsole.WriteLine(total);",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Input rows",
+                  "Output"
+                ],
+                "rows": [
+                  [
+                    "2,4,6 / 1,5,3 / 9,8,7",
+                    "14"
+                  ]
+                ]
+              },
+              "note": "Diagonal row and column indexes are equal."
+            }
+          }
+        }
       }
     },
     "123": {
@@ -445,28 +1329,78 @@
           "L077"
         ],
         "replacement": {
-          "question": "What is the worst-case time complexity of linear search?",
-          "answer": "O(n). It may need to examine every element."
+          "question": "When does a linear search reach its worst case?",
+          "answer": "When it has to check every item, for example when the target is absent."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L020"
-        ]
+          "L033"
+        ],
+        "replacement": {
+          "question": "An empty hash table has indexes 0–4. Insert 9, 14, 4 and 6 using h(k) = k MOD 5 and linear probing. Give final index of each.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace the probes",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Key",
+                      "Hash",
+                      "Indexes checked",
+                      "Stored at"
+                    ],
+                    "rows": [
+                      [
+                        "9",
+                        "4",
+                        "4",
+                        "4"
+                      ],
+                      [
+                        "14",
+                        "4",
+                        "4,0",
+                        "0"
+                      ],
+                      [
+                        "4",
+                        "4",
+                        "4,0,1",
+                        "1"
+                      ],
+                      [
+                        "6",
+                        "1",
+                        "1,2",
+                        "2"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "9→4; 14→0; 4→1; 6→2"
+            }
+          }
+        }
       }
     },
     "124": {
       "q3": {
         "sourceRefs": [
-          "L001"
+          "L002"
         ],
         "replacement": {
-          "question": "Convert unsigned binary 1010 to denary.",
-          "answer": "10, because 8 + 2 = 10.",
-          "steps": [
-            "Select the place values of the 1 bits: 8, 2.",
-            "Add them: 8 + 2 = 10."
-          ]
+          "question": "How is a negative value formed in fixed-width two’s complement?",
+          "answer": "Invert all bits of the positive value and add 1."
         }
       },
       "q4": {
@@ -474,8 +1408,40 @@
           "L019"
         ],
         "replacement": {
-          "question": "Besides data, what must a node in a singly linked list store?",
-          "answer": "A pointer or reference to the next node."
+          "question": "An array-based linked list has start = 1, next[1] = 3, next[3] = 0 and next[0] = −1. Insert a new node at index 2 at the front. Give the pointer assignments in order and new list.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Change pointers",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Step",
+                      "Assignment"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "next[2] = start (1)"
+                      ],
+                      [
+                        "2",
+                        "start = 2"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "2 → 1 → 3 → 0 → null"
+            }
+          }
         }
       }
     },
@@ -485,18 +1451,65 @@
           "L030"
         ],
         "replacement": {
-          "question": "A full adder has A = 1, B = 1 and carry-in = 0. State both outputs.",
-          "answer": "Sum = 0; carry-out = 1.",
-          "steps": [
-            "Add the three inputs: 1 + 1 + 0 = 10₂.",
-            "Read the right bit as Sum = 0 and the left bit as carry-out = 1."
-          ]
+          "question": "What additional input distinguishes a full adder from a half adder?",
+          "answer": "Carry-in."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L090"
-        ]
+          "L090",
+          "L092"
+        ],
+        "replacement": {
+          "question": "A simplified CPU has PC = 120 and memory location 120 contains ADD 7. After fetching and decoding, it adds 7 to ACC = 5. State the MAR, MDR, CIR and final ACC values.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace the register values",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Register",
+                      "Value",
+                      "Reason"
+                    ],
+                    "rows": [
+                      [
+                        "MAR",
+                        "120",
+                        "Address to read"
+                      ],
+                      [
+                        "MDR",
+                        "ADD 7",
+                        "Contents read"
+                      ],
+                      [
+                        "CIR",
+                        "ADD 7",
+                        "Instruction decoded"
+                      ],
+                      [
+                        "ACC",
+                        "12",
+                        "5 + 7"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "ACC = 12",
+              "note": "The address 120 is not the instruction contents."
+            }
+          }
+        }
       }
     },
     "126": {
@@ -507,28 +1520,106 @@
       },
       "q4": {
         "sourceRefs": [
-          "L011"
+          "L011",
+          "L009"
         ],
         "replacement": {
-          "question": "What is a parameter in a function?",
-          "answer": "A named input in the function definition that receives a supplied argument."
+          "question": "A delivery company charges £4 plus £2 for each parcel. Write a C# function Charge that returns the cost for an integer parcel count.\nTest: 0, 1 and 5 parcels.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public static int Charge(int parcels)\n{\n    return 4 + 2 * parcels;\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Parcels",
+                  "Return"
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "4"
+                  ],
+                  [
+                    "1",
+                    "6"
+                  ],
+                  [
+                    "5",
+                    "14"
+                  ]
+                ]
+              }
+            }
+          }
         }
       }
     },
     "127": {
       "q3": {
         "sourceRefs": [
-          "L074"
+          "L077"
         ],
         "replacement": {
-          "question": "What is the worst-case time complexity of linear search?",
-          "answer": "O(n), since it may need to examine every element."
+          "question": "What return value can an unsuccessful array search use?",
+          "answer": "−1, since it is not a valid index."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L105"
-        ]
+          "L104"
+        ],
+        "replacement": {
+          "question": "A wildlife camera stores many photographs outdoors and is moved frequently. Choose HDD, optical disc or flash storage for the camera. Explain the choice using two physical properties and give one reason another medium is less suitable.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Compare the alternatives",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Medium",
+                      "Relevant property"
+                    ],
+                    "rows": [
+                      [
+                        "HDD",
+                        "Moving heads and platters; vulnerable to movement"
+                      ],
+                      [
+                        "Optical",
+                        "Requires a disc and laser drive"
+                      ],
+                      [
+                        "Flash",
+                        "No moving read/write parts; non-volatile"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Flash storage",
+              "note": "Retains photographs without power and is robust to movement."
+            }
+          }
+        }
       }
     },
     "128": {
@@ -537,8 +1628,8 @@
           "L011"
         ],
         "replacement": {
-          "question": "What is a parameter in a function declaration?",
-          "answer": "A named input that receives an argument when the function is called."
+          "question": "What is the difference between a parameter and an argument?",
+          "answer": "The parameter is named in the definition; an argument is the value supplied in the call."
         }
       },
       "q4": {
@@ -546,8 +1637,55 @@
           "L022"
         ],
         "replacement": {
-          "question": "Which subtree of a binary search tree holds values smaller than the current node?",
-          "answer": "The left subtree."
+          "question": "Insert 50, 25, 75, 35 and 60 into an empty BST. State the parent and side of the last two inserted values.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Construct the tree",
+                "blocks": [
+                  {
+                    "type": "bst-stepper",
+                    "nodes": [
+                      {
+                        "value": 50,
+                        "parent": null,
+                        "side": "root",
+                        "explanation": "50 is root."
+                      },
+                      {
+                        "value": 25,
+                        "parent": 50,
+                        "side": "left",
+                        "explanation": "25 < 50."
+                      },
+                      {
+                        "value": 75,
+                        "parent": 50,
+                        "side": "right",
+                        "explanation": "75 > 50."
+                      },
+                      {
+                        "value": 35,
+                        "parent": 25,
+                        "side": "right",
+                        "explanation": "35 < 50, then 35 > 25."
+                      },
+                      {
+                        "value": 60,
+                        "parent": 75,
+                        "side": "left",
+                        "explanation": "60 > 50, then 60 < 75."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "35: right of 25; 60: left of 75"
+            }
+          }
         }
       }
     },
@@ -559,11 +1697,29 @@
       },
       "q4": {
         "sourceRefs": [
-          "L030"
+          "L003"
         ],
         "replacement": {
-          "question": "A full adder adds 1 + 1 with carry-in = 0. Give the sum bit and carry-out.",
-          "answer": "Sum = 0, carry-out = 1 (binary result 10)."
+          "question": "Apply XOR with mask 10101010 to 11001100. Apply the same mask again to the result. Give both results and explain the effect.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Apply the mask twice",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  11001100\n⊕ 10101010\n  ────────\n  01100110\n⊕ 10101010\n  ────────\n  11001100",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "First: 01100110; second: 11001100",
+              "note": "Each selected bit is toggled twice."
+            }
+          }
         }
       }
     },
@@ -573,14 +1729,64 @@
           "L022"
         ],
         "replacement": {
-          "question": "In a binary search tree, which subtree contains smaller keys?",
-          "answer": "The left subtree of the current node."
+          "question": "What does a leaf node have no pointers to?",
+          "answer": "Child nodes."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L020"
-        ]
+          "L053"
+        ],
+        "replacement": {
+          "question": "An undirected graph has edges A–C, A–D, C–B and D–B. Trace BFS starting at A, visiting neighbours alphabetically. Show how duplicate visits are avoided.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Track the queue",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Processed",
+                      "Newly added",
+                      "Queue after"
+                    ],
+                    "rows": [
+                      [
+                        "A",
+                        "C,D",
+                        "C,D"
+                      ],
+                      [
+                        "C",
+                        "B",
+                        "D,B"
+                      ],
+                      [
+                        "D",
+                        "—",
+                        "B"
+                      ],
+                      [
+                        "B",
+                        "—",
+                        "Empty"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "A, C, D, B",
+              "note": "B was discovered when C was processed."
+            }
+          }
+        }
       }
     },
     "131": {
@@ -589,50 +1795,151 @@
           "L030"
         ],
         "replacement": {
-          "question": "A full adder has A = 1, B = 1 and carry-in = 0. State both outputs.",
-          "answer": "Sum = 0; carry-out = 1.",
-          "steps": [
-            "Add the three inputs: 1 + 1 + 0 = 10₂.",
-            "Read the right bit as Sum = 0 and the left bit as carry-out = 1."
-          ]
+          "question": "Why might an addition circuit need a carry-in?",
+          "answer": "A previous, less significant column can generate a carry."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L001"
-        ]
+          "L001",
+          "L003"
+        ],
+        "replacement": {
+          "question": "Convert hexadecimal 3E and 27 to unsigned binary, add them using 8 bits and give the result in hexadecimal.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Convert and add",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "3E = 00111110\n27 = 00100111\n  00111110\n+ 00100111\n  ────────\n  01100101 = 65₁₆",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "65₁₆ (101 denary)"
+            }
+          }
+        }
       }
     },
     "132": {
       "q3": {
         "sourceRefs": [
           "L020"
-        ]
+        ],
+        "replacement": {
+          "question": "What does a linear queue's rear index identify?",
+          "answer": "The newest item in the queue."
+        }
       },
       "q4": {
         "sourceRefs": [
-          "L074"
+          "L075"
         ],
         "replacement": {
-          "question": "Which standard searching algorithm has worst-case time complexity O(n)?",
-          "answer": "Linear search (also called sequential search)."
+          "question": "Two algorithms perform n² and 2ⁿ operations respectively. Complete the operation counts for n = 4, 5 and 8. Which has the lower count at n = 8?",
+          "worked": {
+            "steps": [
+              {
+                "title": "Compare growth",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "n",
+                      "n²",
+                      "2ⁿ"
+                    ],
+                    "rows": [
+                      [
+                        "4",
+                        "16",
+                        "16"
+                      ],
+                      [
+                        "5",
+                        "25",
+                        "32"
+                      ],
+                      [
+                        "8",
+                        "64",
+                        "256"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "n² at n = 8",
+              "note": "Exponential growth increases faster."
+            }
+          }
         }
       }
     },
     "133": {
       "q3": {
         "sourceRefs": [
-          "L074"
+          "L078"
         ],
         "replacement": {
           "question": "State the worst-case time complexity of binary search on a sorted array.",
-          "answer": "O(log n). Each comparison eliminates approximately half the remaining search interval."
+          "answer": "O(log n)."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L077"
-        ]
+          "L011",
+          "L017",
+          "L010"
+        ],
+        "replacement": {
+          "question": "Write a C# function CountMatches that takes an integer array of five elements and a target, returning how many times the target occurs.\nTest array [2,7,2,9,2]; targets 2 and 4.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public static int CountMatches(int[] a, int target)\n{\n    int count = 0;\n    for (int i = 0; i < 5; i++)\n        if (a[i] == target) count++;\n    return count;\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Target",
+                  "Return"
+                ],
+                "rows": [
+                  [
+                    "2",
+                    "3"
+                  ],
+                  [
+                    "4",
+                    "0"
+                  ]
+                ]
+              }
+            }
+          }
+        }
       }
     },
     "134": {
@@ -647,23 +1954,124 @@
       },
       "q4": {
         "sourceRefs": [
-          "L030"
-        ]
+          "L021"
+        ],
+        "replacement": {
+          "question": "An undirected graph has vertices P, Q, R and S with edges P–Q, Q–R and R–S. Add P–S and remove Q–R. Draw the updated adjacency matrix.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Update the matrix",
+                "blocks": [
+                  {
+                    "type": "matrix",
+                    "rowAxis": "From",
+                    "columnAxis": "To",
+                    "rowLabels": [
+                      "P",
+                      "Q",
+                      "R",
+                      "S"
+                    ],
+                    "columnLabels": [
+                      "P",
+                      "Q",
+                      "R",
+                      "S"
+                    ],
+                    "values": [
+                      [
+                        0,
+                        1,
+                        0,
+                        1
+                      ],
+                      [
+                        1,
+                        0,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        1,
+                        0,
+                        1,
+                        0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "P–Q, P–S, R–S",
+              "note": "Each edge has two matching matrix entries."
+            }
+          }
+        }
       }
     },
     "135": {
       "q3": {
         "sourceRefs": [
           "L105"
-        ]
+        ],
+        "replacement": {
+          "question": "What does volatile memory lose when power is removed?",
+          "answer": "Its stored contents."
+        }
       },
       "q4": {
         "sourceRefs": [
-          "L030"
+          "L012"
         ],
         "replacement": {
-          "question": "Which item is removed first from a FIFO queue?",
-          "answer": "The item at the front, which was added earliest among the remaining items."
+          "question": "Write a C# procedure Increase that accepts an integer by reference and increases it by 4 only if its current value is below 10.\nTest separate calls: 9, 10 and 15.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public static void Increase(ref int value)\n{\n    if (value < 10) value += 4;\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Before",
+                  "After"
+                ],
+                "rows": [
+                  [
+                    "9",
+                    "13"
+                  ],
+                  [
+                    "10",
+                    "10"
+                  ],
+                  [
+                    "15",
+                    "15"
+                  ]
+                ]
+              },
+              "note": "Use ref in both the method declaration and call."
+            }
+          }
         }
       }
     },
@@ -671,27 +2079,105 @@
       "q3": {
         "sourceRefs": [
           "L077"
-        ]
+        ],
+        "replacement": {
+          "question": "Why is linear search suitable for an unsorted array?",
+          "answer": "It checks individual elements without relying on their ordering."
+        }
       },
       "q4": {
         "sourceRefs": [
-          "L074"
-        ]
+          "L025"
+        ],
+        "replacement": {
+          "question": "A sorted array contains 4, 9, 15, 19, 23, 31, 42, 50, 68. Trace a binary search for 42. Give low, high, mid and the checked value at each step. Indexes start at 0.",
+          "answer": "Found at index 6.",
+          "trace": {
+            "columns": [
+              "Step",
+              "Low",
+              "High",
+              "Mid",
+              "Value",
+              "Action"
+            ],
+            "rows": [
+              [
+                "1",
+                "0",
+                "8",
+                "4",
+                "23",
+                "Low = 5"
+              ],
+              [
+                "2",
+                "5",
+                "8",
+                "6",
+                "42",
+                "Found"
+              ]
+            ],
+            "result": "Found at index 6.",
+            "note": "Stop when the middle value matches."
+          }
+        }
       }
     },
     "137": {
       "q3": {
         "sourceRefs": [
           "L030"
-        ]
+        ],
+        "replacement": {
+          "question": "What is the carry-out when all three full-adder inputs are 1?",
+          "answer": "1; the total is 11 in binary."
+        }
       },
       "q4": {
         "sourceRefs": [
           "L134"
         ],
         "replacement": {
-          "question": "What is a composite key in a relational database?",
-          "answer": "A key made from two or more attributes that together uniquely identify a record."
+          "question": "A library flat file contains MemberID, MemberName and BookID. Rows are (7,Ada,B1), (7,Ada,B2), (9,Sam,B1). Split the data into Member and Loan tables. Identify the member primary key and loan foreign key.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Separate repeated details",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Table",
+                      "Attributes",
+                      "Rows"
+                    ],
+                    "rows": [
+                      [
+                        "Member",
+                        "MemberID, MemberName",
+                        "7,Ada; 9,Sam"
+                      ],
+                      [
+                        "Loan",
+                        "MemberID, BookID",
+                        "7,B1; 7,B2; 9,B1"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Member.MemberID is PK; Loan.MemberID is FK",
+              "note": "The member name is stored once."
+            }
+          }
         }
       }
     },
@@ -701,57 +2187,312 @@
           "L020"
         ],
         "replacement": {
-          "question": "Which element is removed first from a FIFO queue?",
-          "answer": "The element added earliest, at the front of the queue."
+          "question": "What does front > rear indicate in a linear queue?",
+          "answer": "The queue is empty."
         }
       },
       "q4": {
         "sourceRefs": [
           "L105"
-        ]
+        ],
+        "replacement": {
+          "question": "A computer opens a program from a network drive, executes it, and then loses power. State which of RAM, ROM/firmware and virtual storage is used for each purpose and what is retained after power loss.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Match storage to purpose",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Purpose",
+                      "Storage",
+                      "Power loss"
+                    ],
+                    "rows": [
+                      [
+                        "Running program",
+                        "RAM",
+                        "Contents lost"
+                      ],
+                      [
+                        "Startup routines",
+                        "ROM / firmware",
+                        "Retained"
+                      ],
+                      [
+                        "Remote program file",
+                        "Virtual storage",
+                        "Retained on remote device"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "RAM is volatile",
+              "note": "Virtual storage is not virtual memory."
+            }
+          }
+        }
       }
     },
     "139": {
       "q3": {
         "sourceRefs": [
-          "L074"
+          "L078"
         ],
         "replacement": {
-          "question": "State the worst-case time complexity of binary search on a sorted array.",
-          "answer": "O(log n). Each comparison eliminates approximately half the remaining search interval."
+          "question": "Which search discards about half of the remaining sorted range at each comparison?",
+          "answer": "Binary search."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L077"
-        ]
+          "L081"
+        ],
+        "replacement": {
+          "question": "Merge the sorted lists [1, 4, 10] and [2, 3, 7]. Show each comparison and the resulting list.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Merge from the front",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Left",
+                      "Right",
+                      "Output"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "2",
+                        "1"
+                      ],
+                      [
+                        "4",
+                        "2",
+                        "1,2"
+                      ],
+                      [
+                        "4",
+                        "3",
+                        "1,2,3"
+                      ],
+                      [
+                        "4",
+                        "7",
+                        "1,2,3,4"
+                      ],
+                      [
+                        "10",
+                        "7",
+                        "1,2,3,4,7"
+                      ],
+                      [
+                        "10",
+                        "—",
+                        "1,2,3,4,7,10"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      5
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "1,2,3,4,7,10"
+            }
+          }
+        }
       }
     },
     "140": {
       "q3": {
         "sourceRefs": [
-          "L001"
-        ]
+          "L003"
+        ],
+        "replacement": {
+          "question": "How many binary bits does each hexadecimal digit represent?",
+          "answer": "Four."
+        }
       },
       "q4": {
         "sourceRefs": [
           "L020"
-        ]
+        ],
+        "replacement": {
+          "question": "A stack initially contains 2 and 6 from bottom to top. Execute push(9), pop(), pop(), push(4), push(7). Give the two removed values and final stack.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace the stack",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
+                      {
+                        "operation": "Start",
+                        "cells": [
+                          2,
+                          6,
+                          null
+                        ],
+                        "top": 1
+                      },
+                      {
+                        "operation": "Push 9",
+                        "cells": [
+                          2,
+                          6,
+                          9
+                        ],
+                        "top": 2
+                      },
+                      {
+                        "operation": "Pop",
+                        "cells": [
+                          2,
+                          6,
+                          null
+                        ],
+                        "top": 1,
+                        "removed": 9
+                      },
+                      {
+                        "operation": "Pop",
+                        "cells": [
+                          2,
+                          null,
+                          null
+                        ],
+                        "top": 0,
+                        "removed": 6
+                      },
+                      {
+                        "operation": "Push 4",
+                        "cells": [
+                          2,
+                          4,
+                          null
+                        ],
+                        "top": 1
+                      },
+                      {
+                        "operation": "Push 7",
+                        "cells": [
+                          2,
+                          4,
+                          7
+                        ],
+                        "top": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "2, 4, 7",
+              "note": "Removed 9 then 6; top = 2."
+            }
+          }
+        }
       }
     },
     "141": {
       "q3": {
         "sourceRefs": [
           "L026"
-        ]
+        ],
+        "replacement": {
+          "question": "Which logic gate gives 1 only when its two inputs differ?",
+          "answer": "XOR."
+        }
       },
       "q4": {
         "sourceRefs": [
-          "L090"
+          "L096"
         ],
         "replacement": {
-          "question": "What is the purpose of the accumulator register?",
-          "answer": "To hold working data and intermediate results from ALU operations."
+          "question": "Trace the LMC program below with inputs 17 and 8. Give ACC and mailbox N after each instruction, and the output.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace LMC",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Instruction",
+                      "ACC",
+                      "N",
+                      "Output"
+                    ],
+                    "rows": [
+                      [
+                        "INP",
+                        "17",
+                        "0",
+                        "—"
+                      ],
+                      [
+                        "STA N",
+                        "17",
+                        "17",
+                        "—"
+                      ],
+                      [
+                        "INP",
+                        "8",
+                        "17",
+                        "—"
+                      ],
+                      [
+                        "ADD N",
+                        "25",
+                        "17",
+                        "—"
+                      ],
+                      [
+                        "OUT",
+                        "25",
+                        "17",
+                        "25"
+                      ],
+                      [
+                        "HLT",
+                        "25",
+                        "17",
+                        "—"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      5
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "25"
+            }
+          },
+          "questionCode": "INP\nSTA N\nINP\nADD N\nOUT\nHLT\nN DAT 0"
         }
       }
     },
@@ -759,12 +2500,62 @@
       "q3": {
         "sourceRefs": [
           "L020"
-        ]
+        ],
+        "replacement": {
+          "question": "What is the top index of an empty array-based stack in the taught model?",
+          "answer": "−1."
+        }
       },
       "q4": {
         "sourceRefs": [
+          "L010",
           "L073"
-        ]
+        ],
+        "replacement": {
+          "question": "Trace the C# fragment below. Give the value of total after each iteration and the output.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace the loop",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "i",
+                      "total"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "3"
+                      ],
+                      [
+                        "2",
+                        "9"
+                      ],
+                      [
+                        "3",
+                        "18"
+                      ],
+                      [
+                        "4",
+                        "30"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "30"
+            }
+          },
+          "questionCode": "int total = 0;\nfor (int i = 1; i <= 4; i++)\n    total += i * 3;\nConsole.WriteLine(total);"
+        }
       }
     },
     "143": {
@@ -773,17 +2564,35 @@
           "L090"
         ],
         "replacement": {
-          "question": "What is the purpose of the accumulator register?",
-          "answer": "It holds intermediate values and results of arithmetic or logic operations."
+          "question": "What is the role of the CIR?",
+          "answer": "It holds the current instruction."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L074"
+          "L007"
         ],
         "replacement": {
-          "question": "Which has better worst-case time complexity on a sorted array: linear search or binary search?",
-          "answer": "Binary search: O(log n), compared with O(n) for linear search."
+          "question": "Subtract 011000 0001 from 010000 0010 using a 6-bit two’s-complement fractional mantissa and 4-bit exponent. Give the normalised result.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Align, subtract and normalise",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "B: 011000 0001 → 001100 0010\nNegate B: 110100\n  010000\n+ 110100\n  ──────\n  000100\n000100 0010 → 001000 0001\n            → 010000 0000",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "010000 0000",
+              "note": "2 − 1.5 = 0.5."
+            }
+          }
         }
       }
     },
@@ -799,36 +2608,199 @@
       },
       "q4": {
         "sourceRefs": [
-          "L001"
-        ]
+          "L002"
+        ],
+        "replacement": {
+          "question": "Add 10110000 and 11011000 as 8-bit two’s-complement numbers. Give the stored binary result, denary result and whether overflow occurred.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Add and check range",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  10110000 = −80\n+ 11011000 = −40\n  ────────\n  10001000 = −120",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "10001000 = −120",
+              "note": "No overflow; −120 is within −128 to 127."
+            }
+          }
+        }
       }
     },
     "145": {
       "q3": {
         "sourceRefs": [
-          "L074"
+          "L078"
         ],
         "replacement": {
-          "question": "Which search has lower worst-case time complexity on a sorted array: linear or binary?",
-          "answer": "Binary search: O(log n), compared with O(n) for linear search."
+          "question": "What is the worst-case time complexity of binary search?",
+          "answer": "O(log n)."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L026"
-        ]
+          "L028"
+        ],
+        "replacement": {
+          "question": "The output Q is 1 for inputs AB = 00 and 10, and 0 otherwise. Complete a Karnaugh map and simplify Q.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Worked Karnaugh map",
+                "blocks": [
+                  {
+                    "type": "kmap-stepper",
+                    "rowAxis": "A",
+                    "columnAxis": "B",
+                    "rowLabels": [
+                      "0",
+                      "1"
+                    ],
+                    "columnLabels": [
+                      "0",
+                      "1"
+                    ],
+                    "values": [
+                      [
+                        1,
+                        0
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ],
+                    "groups": [
+                      {
+                        "row": 0,
+                        "col": 0,
+                        "rows": 2,
+                        "cols": 1
+                      }
+                    ],
+                    "stages": [
+                      {
+                        "title": "1. Complete the map",
+                        "lines": [
+                          "Transfer the truth table outputs."
+                        ]
+                      },
+                      {
+                        "title": "2. Group the adjacent 1s",
+                        "equations": [
+                          "Q = (¬A ∧ ¬B) ∨ (A ∧ ¬B)"
+                        ]
+                      },
+                      {
+                        "title": "3. Compare the expressions",
+                        "equations": [
+                          "¬A → A: changes — remove A",
+                          "¬B → ¬B: unchanged — keep ¬B"
+                        ]
+                      },
+                      {
+                        "title": "4. Simplify",
+                        "equations": [
+                          "Q = ¬B ∧ (¬A ∨ A)",
+                          "Q = ¬B ∧ 1"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Q = ¬B"
+            }
+          },
+          "questionResources": {
+            "type": "truth-table-kmap",
+            "columns": [
+              "A",
+              "B",
+              "Q"
+            ],
+            "rows": [
+              [
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1",
+                "0"
+              ]
+            ],
+            "rowAxis": "A",
+            "columnAxis": "B",
+            "rowLabels": [
+              "0",
+              "1"
+            ],
+            "columnLabels": [
+              "0",
+              "1"
+            ]
+          }
+        }
       }
     },
     "146": {
       "q3": {
         "sourceRefs": [
           "L020"
-        ]
+        ],
+        "replacement": {
+          "question": "Why is an empty-stack check needed before pop?",
+          "answer": "There is no item to remove when the stack is empty."
+        }
       },
       "q4": {
         "sourceRefs": [
-          "L026"
-        ]
+          "L027"
+        ],
+        "replacement": {
+          "question": "Simplify (A ∧ B) ∨ (A ∧ C) using a named Boolean law. Then apply De Morgan's law to the negation of your simplified result.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Factor and negate",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "(A ∧ B) ∨ (A ∧ C)\n= A ∧ (B ∨ C)   Distributive\n¬(A ∧ (B ∨ C))\n= ¬A ∨ ¬(B ∨ C)\n= ¬A ∨ (¬B ∧ ¬C)",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "¬A ∨ (¬B ∧ ¬C)",
+              "note": "The last two steps use De Morgan."
+            }
+          }
+        }
       }
     },
     "147": {
@@ -844,22 +2816,111 @@
       "q4": {
         "sourceRefs": [
           "L143"
-        ]
+        ],
+        "replacement": {
+          "question": "A browser sends an HTTP request over TCP/IP. Identify what TCP adds, what IP adds, and what the local link adds. Explain which information changes at each link in the model taught.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace encapsulation",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Stage",
+                      "Added information"
+                    ],
+                    "rows": [
+                      [
+                        "Application",
+                        "HTTP message"
+                      ],
+                      [
+                        "Transport",
+                        "TCP header including ports"
+                      ],
+                      [
+                        "Internet",
+                        "IP header including addresses"
+                      ],
+                      [
+                        "Link",
+                        "Frame header and trailer"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "The link frame changes at each hop",
+              "note": "TCP ports identify communicating applications; IP addresses support network delivery."
+            }
+          }
+        }
       }
     },
     "148": {
       "q3": {
         "sourceRefs": [
           "L026"
-        ]
+        ],
+        "replacement": {
+          "question": "What is the output of a NOT gate when its input is 0?",
+          "answer": "1."
+        }
       },
       "q4": {
         "sourceRefs": [
-          "L134"
+          "L136"
         ],
         "replacement": {
-          "question": "What is a foreign key used for in a relational database?",
-          "answer": "To reference a key in a related table, establishing a relationship between records."
+          "question": "A table Enrolment has rows (12,M,Ada,Maths), (12,A,Ada,Art), (14,M,Ben,Maths). Its composite key is StudentID + CourseID. Identify the two partial dependencies and split it into 2NF tables.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Remove partial dependencies",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Table",
+                      "Key",
+                      "Other attributes"
+                    ],
+                    "rows": [
+                      [
+                        "Student",
+                        "StudentID",
+                        "StudentName"
+                      ],
+                      [
+                        "Course",
+                        "CourseID",
+                        "CourseTitle"
+                      ],
+                      [
+                        "Enrolment",
+                        "StudentID + CourseID",
+                        "—"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "StudentName depends on StudentID; CourseTitle depends on CourseID"
+            }
+          }
         }
       }
     },
@@ -869,14 +2930,69 @@
           "L143"
         ],
         "replacement": {
-          "question": "Which TCP/IP layer handles routing IP packets between networks?",
-          "answer": "The internet layer."
+          "question": "What information in the TCP header identifies communicating applications?",
+          "answer": "Port numbers."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L020"
-        ]
+          "L083"
+        ],
+        "replacement": {
+          "question": "A directed graph has edges A→B (4), A→C (2), C→B (1), B→D (3), C→D (8). Use Dijkstra's algorithm to find the shortest route from A to D. Show the distance updates.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Update recorded distances",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Visited",
+                      "B",
+                      "C",
+                      "D"
+                    ],
+                    "rows": [
+                      [
+                        "A",
+                        "4",
+                        "2",
+                        "∞"
+                      ],
+                      [
+                        "C",
+                        "3",
+                        "2",
+                        "10"
+                      ],
+                      [
+                        "B",
+                        "3",
+                        "2",
+                        "6"
+                      ],
+                      [
+                        "D",
+                        "3",
+                        "2",
+                        "6"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "A → C → B → D; cost 6",
+              "note": "Previous nodes: C←A, B←C, D←B."
+            }
+          }
+        }
       }
     },
     "150": {
@@ -886,16 +3002,48 @@
         ],
         "replacement": {
           "question": "What is the purpose of a foreign key?",
-          "answer": "It references a key in a related table (or the same table), establishing a relationship between records."
+          "answer": "It links a record to a key in a related table."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L105"
+          "L040"
         ],
         "replacement": {
-          "question": "Which main memory is volatile: RAM or ROM?",
-          "answer": "RAM. It loses its contents when power is removed."
+          "question": "A class called Device has public integer attributes ID and Power. Write a C# constructor that initialises them using two integer parameters.\nTest: new Device(3,50) and new Device(8,0).",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public Device(int id, int power)\n{\n    ID = id;\n    Power = power;\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Creation",
+                  "ID, Power"
+                ],
+                "rows": [
+                  [
+                    "new Device(3,50)",
+                    "3,50"
+                  ],
+                  [
+                    "new Device(8,0)",
+                    "8,0"
+                  ]
+                ]
+              }
+            }
+          }
         }
       }
     },
