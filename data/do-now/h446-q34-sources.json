@@ -304,39 +304,30 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace Q",
+                "title": "Trace the clock, data and stored output",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Event",
-                      "D",
-                      "Q"
-                    ],
-                    "rows": [
-                      [
-                        "First rise",
-                        "1",
-                        "1"
-                      ],
-                      [
-                        "D changes",
-                        "0",
-                        "1"
-                      ],
-                      [
-                        "Clock falls",
-                        "0",
-                        "1"
-                      ],
-                      [
-                        "Second rise",
-                        "0",
-                        "0"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      3
+                    "type": "flipflop-stepper",
+                    "initialQ": 0,
+                    "initialD": 1,
+                    "events": [
+                      {
+                        "kind": "rise",
+                        "label": "First rise"
+                      },
+                      {
+                        "kind": "data",
+                        "d": 0,
+                        "label": "D changes"
+                      },
+                      {
+                        "kind": "fall",
+                        "label": "Clock falls"
+                      },
+                      {
+                        "kind": "rise",
+                        "label": "Second rise"
+                      }
                     ]
                   }
                 ]
@@ -8251,39 +8242,44 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace the stored output",
+                "title": "Trace the clock, data and stored output",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Event",
-                      "D",
-                      "Q"
-                    ],
-                    "rows": [
-                      [
-                        "Rise 1",
-                        "0",
-                        "0"
-                      ],
-                      [
-                        "Rise 2",
-                        "1",
-                        "1"
-                      ],
-                      [
-                        "Brief change",
-                        "0",
-                        "1"
-                      ],
-                      [
-                        "Rise 3",
-                        "1",
-                        "1"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      3
+                    "type": "flipflop-stepper",
+                    "initialQ": 1,
+                    "initialD": 0,
+                    "events": [
+                      {
+                        "kind": "rise",
+                        "label": "Rise 1"
+                      },
+                      {
+                        "kind": "fall"
+                      },
+                      {
+                        "kind": "data",
+                        "d": 1
+                      },
+                      {
+                        "kind": "rise",
+                        "label": "Rise 2"
+                      },
+                      {
+                        "kind": "data",
+                        "d": 0,
+                        "label": "Brief change"
+                      },
+                      {
+                        "kind": "fall"
+                      },
+                      {
+                        "kind": "data",
+                        "d": 1
+                      },
+                      {
+                        "kind": "rise",
+                        "label": "Rise 3"
+                      }
                     ]
                   }
                 ]
@@ -8459,44 +8455,35 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace the stored bit",
+                "title": "Trace the clock, data and stored output",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Event",
-                      "D",
-                      "Q"
-                    ],
-                    "rows": [
-                      [
-                        "Rise 1",
-                        "1",
-                        "1"
-                      ],
-                      [
-                        "D changes",
-                        "0",
-                        "1"
-                      ],
-                      [
-                        "Fall",
-                        "0",
-                        "1"
-                      ],
-                      [
-                        "D changes",
-                        "1",
-                        "1"
-                      ],
-                      [
-                        "Rise 2",
-                        "1",
-                        "1"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      4
+                    "type": "flipflop-stepper",
+                    "initialQ": 0,
+                    "initialD": 1,
+                    "events": [
+                      {
+                        "kind": "rise",
+                        "label": "Rise 1"
+                      },
+                      {
+                        "kind": "data",
+                        "d": 0,
+                        "label": "D changes"
+                      },
+                      {
+                        "kind": "fall",
+                        "label": "Fall"
+                      },
+                      {
+                        "kind": "data",
+                        "d": 1,
+                        "label": "D changes"
+                      },
+                      {
+                        "kind": "rise",
+                        "label": "Rise 2"
+                      }
                     ]
                   }
                 ]
@@ -10537,39 +10524,40 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace the output",
+                "title": "Trace the clock, data and stored output",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Event",
-                      "D",
-                      "Q"
-                    ],
-                    "rows": [
-                      [
-                        "Rise 1",
-                        "0",
-                        "0"
-                      ],
-                      [
-                        "D changes",
-                        "1",
-                        "0"
-                      ],
-                      [
-                        "Rise 2",
-                        "1",
-                        "1"
-                      ],
-                      [
-                        "Rise 3",
-                        "0",
-                        "0"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      3
+                    "type": "flipflop-stepper",
+                    "initialQ": 1,
+                    "initialD": 0,
+                    "events": [
+                      {
+                        "kind": "rise",
+                        "label": "Rise 1"
+                      },
+                      {
+                        "kind": "data",
+                        "d": 1,
+                        "label": "D changes"
+                      },
+                      {
+                        "kind": "fall"
+                      },
+                      {
+                        "kind": "rise",
+                        "label": "Rise 2"
+                      },
+                      {
+                        "kind": "fall"
+                      },
+                      {
+                        "kind": "data",
+                        "d": 0
+                      },
+                      {
+                        "kind": "rise",
+                        "label": "Rise 3"
+                      }
                     ]
                   }
                 ]
@@ -16621,45 +16609,30 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace the stored output",
+                "title": "Trace the clock, data and stored output",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Event",
-                      "D",
-                      "Q",
-                      "Action"
-                    ],
-                    "rows": [
-                      [
-                        "Rising edge 1",
-                        "1",
-                        "1",
-                        "Copy D"
-                      ],
-                      [
-                        "D changes",
-                        "0",
-                        "1",
-                        "Hold"
-                      ],
-                      [
-                        "Falling edge",
-                        "0",
-                        "1",
-                        "Hold"
-                      ],
-                      [
-                        "Rising edge 2",
-                        "0",
-                        "0",
-                        "Copy D"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      0,
-                      3
+                    "type": "flipflop-stepper",
+                    "initialQ": 0,
+                    "initialD": 1,
+                    "events": [
+                      {
+                        "kind": "rise",
+                        "label": "Rising edge 1"
+                      },
+                      {
+                        "kind": "data",
+                        "d": 0,
+                        "label": "D changes"
+                      },
+                      {
+                        "kind": "fall",
+                        "label": "Falling edge"
+                      },
+                      {
+                        "kind": "rise",
+                        "label": "Rising edge 2"
+                      }
                     ]
                   }
                 ]
