@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-base.css?v=dc51cfd62494">
 <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-classroom.css?v=20261205-notes-row1">
 <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-print.css?v=464c7f849fd0">
-<meta name="lesson-status" content="ready"><style>.ready-badge{display:inline-block;background:#e4f3e8;color:#155735;font-size:12px;font-weight:850;padding:3px 7px;border-radius:5px;letter-spacing:.06em;white-space:nowrap}</style></head>
+<meta name="lesson-status" content="ready"><style>.ready-badge{display:inline-block;background:#e4f3e8;color:#155735;font-size:12px;font-weight:850;padding:3px 7px;border-radius:5px;letter-spacing:.06em;white-space:nowrap}</style><link rel="stylesheet" href="../../../assets/h446-lesson/do-now-worked-answers.css?v=20261212-v1"></head>
 <body>
 <a class="skip" href="#main">Skip to lesson</a>
 
@@ -45,14 +45,14 @@
 
 <main id="main">
 
-<section id="do-now" class="page phase-donow" data-phase-time="5 minutes">
+<section id="do-now" data-worked-answer-style="v1" class="page phase-donow" data-phase-time="5 minutes">
   <div class="donow-deck">
     <div class="donow-stage">
       <div class="donow-questions">
         <article class="donow-question"><strong>1 · LAST LESSON</strong><p>What is the difference between <code>=</code> and <code>==</code> in C#?</p></article>
         <article class="donow-question"><strong>2 · 2–3 LESSONS BACK</strong><p>Give one reason Unicode may be chosen instead of standard ASCII.</p></article>
         <article class="donow-question"><strong>3 · EARLIER RETRIEVAL</strong><p>Convert <code>01011000 0011</code> to denary using an 8-bit two’s-complement mantissa and a 4-bit two’s-complement exponent.</p></article>
-        <article class="donow-question"><strong>4 · CHALLENGE</strong><p>mark=85. The selection is: if mark &gt;= 80 then print("Distinction"); else if mark &gt;= 50 then print("Pass"); else print("Fail"). Determine the output and explain which branch runs.</p></article>
+        <article class="donow-question"><strong>4 · CHALLENGE</strong><p>Given mark = 85: if mark &gt;= 80, print Distinction; else if mark &gt;= 50, print Pass; otherwise print Fail. Give the output and explain why.</p></article>
       </div>
     </div>
 
@@ -68,12 +68,17 @@
 
     <div class="donow-stage" hidden><div class="donow-review">
       <article class="donow-review-question"><span class="review-number">QUESTION 3 OF 4</span><h2>Earlier retrieval</h2><p class="review-question">Convert <code>01011000 0011</code> to denary using an 8-bit two’s-complement mantissa and a 4-bit two’s-complement exponent.</p></article>
-      <article class="donow-review-answer"><span class="review-label">ANSWER</span><p class="review-answer"><strong>5.5</strong></p><p class="review-explain">Mantissa <code>01011000 = 0.6875</code>; exponent <code>0011 = 3</code>; <code>0.6875 × 2³ = 5.5</code>.</p></article>
+      <article class="donow-review-answer"><span class="review-label">ANSWER</span><div class="review-answer worked-pilot"><div class="pilot-step"><h3>1. Read the mantissa</h3><pre>01011000</pre><p>0.5 + 0.125 + 0.0625 = 0.6875</p></div><div class="pilot-step"><h3>2. Read the exponent</h3><pre>0011 = 3</pre></div><div class="pilot-step"><h3>3. Calculate the value</h3><pre>0.6875 × 2³</pre></div><div class="pilot-final"><span>FINAL ANSWER</span><code>5.5</code></div></div></article>
     </div></div>
 
     <div class="donow-stage" hidden><div class="donow-review">
-      <article class="donow-review-question"><span class="review-number">QUESTION 4 OF 4</span><h2>Challenge</h2><p class="review-question">mark=85. The selection is: if mark &gt;= 80 then print("Distinction"); else if mark &gt;= 50 then print("Pass"); else print("Fail"). Determine the output and explain which branch runs.</p></article>
-      <article class="donow-review-answer"><span class="review-label">ANSWER</span><p class="review-answer">Distinction. The first condition is true, so its branch runs and the later branches are skipped.</p><p class="review-explain">Conditions are tested top to bottom. The first true branch runs, so the later branch is skipped.</p></article>
+      <article class="donow-review-question"><span class="review-number">QUESTION 4 OF 4</span><h2>Challenge</h2><p class="review-question">Given mark = 85: if mark &gt;= 80, print Distinction; else if mark &gt;= 50, print Pass; otherwise print Fail. Give the output and explain why.</p></article>
+      <article class="donow-review-answer"><span class="review-label">ANSWER</span><div class="review-answer worked-pilot"><div class="pilot-step"><h3>1. Start with mark = 85</h3><pre>if (mark &gt;= 80)
+    Console.WriteLine("Distinction");
+else if (mark &gt;= 50)
+    Console.WriteLine("Pass");
+else
+    Console.WriteLine("Fail");</pre></div><div class="pilot-step"><h3>2. Test the first condition</h3><p>85 ≥ 80 is true. The first branch runs; the others are skipped.</p></div><div class="pilot-final"><span>FINAL ANSWER</span><code>Distinction</code></div></div></article>
     </div></div>
   </div>
 </section>
