@@ -513,7 +513,8 @@ export function replaceWorkedDoNow(card,review,answerPanel,replacement,headingTe
   const heading=card.querySelector(':scope > strong');
   const reviewPrompt=review.querySelector('.review-question');
   const title=review.querySelector(':scope > h2');
-  if(!answer||!heading||!reviewPrompt||!title)return false;
+  // Legacy Year 12 review cards have no separate h2; the heading is optional.
+  if(!answer||!heading||!reviewPrompt)return false;
   const promptNodes=()=>{
     const nodes=replacement.question.split(/\n+/).filter(Boolean).map(line=>{
       const p=document.createElement('p');
@@ -541,7 +542,7 @@ export function replaceWorkedDoNow(card,review,answerPanel,replacement,headingTe
   prompt.className='review-question';
   prompt.append(...promptNodes());
   reviewPrompt.replaceWith(prompt);
-  title.textContent=headingText==='RETRIEVAL'?'Retrieval':'Challenge';
+  if(title)title.textContent=headingText==='RETRIEVAL'?'Retrieval':'Challenge';
   answerPanel.classList.remove('donow-has-trace');
   answerPanel.replaceChildren(...(label?[label]:[]),answer);
   return true;
