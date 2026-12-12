@@ -34,21 +34,21 @@
 | S18 | 1D arrays | 017 | 1.4.2 / 2.2.1 | E | Declare and initialise an array |
 | S19 | Records and lists | 018 | 1.4.2 | E | Complete a record or list operation |
 | S20 | Linked lists | 019 | 1.4.2 | E | Follow next pointers |
-| S21 | Stacks | 020 | 1.4.2 | T | Trace push and pop |
-| S22 | Queues | 020 | 1.4.2 | T | Trace enqueue and dequeue |
-| S23 | Graphs | 021 | 1.4.2 | T | Draw a directed graph from given edges |
+| S21 | Stacks | 020 | 1.4.2 | E | Trace push and pop |
+| S22 | Queues | 020 | 1.4.2 | E | Trace enqueue and dequeue |
+| S23 | Graphs | 021 | 1.4.2 | E | Draw a directed graph from given edges |
 | S24 | Binary search trees | 022 | 1.4.2 | T | Insert a value in a BST |
 | S25 | Hash tables | 023 | 1.4.2 | T | Calculate a hash index and place a value |
 | S26 | Binary search | 025 | 2.3.1 | T | Complete one search iteration |
-| S27 | Logic gates and truth tables | 026 | 1.4.3 | T | Complete a truth table |
+| S27 | Logic gates and truth tables | 026 | 1.4.3 | E | Complete a truth table |
 | S28 | Boolean simplification | 027 | 1.4.3 | T | Simplify an expression |
-| S29 | Karnaugh maps | 028 | 1.4.3 | T | Group cells and simplify |
-| S30 | K-map to logic circuit | 029 | 1.4.3 | T | Draw the simplified circuit |
+| S29 | Karnaugh maps | 028 | 1.4.3 | E | Group cells and simplify |
+| S30 | K-map to logic circuit | 029 | 1.4.3 | E | Draw the simplified circuit |
 | S31 | Half adder | 030 | 1.4.3 | T | Draw a labelled half adder |
 | S32 | Full adder | 030 | 1.4.3 | T | Draw a labelled full adder |
 | S33 | D-type flip-flop | 031 | 1.4.3 | T | Draw the flip-flop or complete a timing diagram; verify exact taught form |
-| S34 | OOP class and object | 038 | 1.2.4 / 2.2.1 | T | Declare a class and create an instance |
-| S35 | OOP attributes and methods | 039 | 1.2.4 / 2.2.1 | T | Write a field and method |
+| S34 | OOP class and object | 038 | 1.2.4 / 2.2.1 | E | Declare a class and create an instance |
+| S35 | OOP attributes and methods | 039 | 1.2.4 / 2.2.1 | E | Write a field and method |
 | S36 | OOP constructors | 040 | 1.2.4 / 2.2.1 | T | Write a constructor |
 | S37 | Encapsulation | 041 | 1.2.4 / 2.2.1 | T | Use a private attribute and public method |
 | S38 | Inheritance | 042 | 1.2.4 / 2.2.1 | T | Declare a derived class |
@@ -119,6 +119,33 @@ Based on the existing master question map, including conditional bank prompts an
 | 019 | Records/lists | Candidate strengthen collection-choice question to practical operation from 018 |
 | 020 | Linked lists | Retain pointer trace provisionally; review overlap with Q1/Q3 |
 
+## Allocation review — 021–040 (proposal only)
+
+Compared existing Q4 prompts, Q1/Q3 and master-map flags. Existing suitable questions stay unless cumulative coverage warrants a change. Candidate alternatives are not approved replacements. 036–037 guided route requires runtime compatibility checks; no JS edit authorised. New Learning inspected in 020, 021, 022, 026, 028–031, 038–039; 022 insertion and 030/031 exact diagrams/timing form still require full worked-example check (initial extract included legacy style content). Directly established: 020 array push/pop/enqueue/dequeue; 021 adjacency matrix not adjacency list; 026 gates and expressions; 028 group 1s in K-map; 029 overlap/wraparound and simplification; 031 D/CLK/Q rising-edge symbol; 038 class declaration/instantiation; 039 method and object-state changes.
+
+| Destination | Candidate source | Skill | Review decision |
+|---|---|---|---|
+| 021 | 020 | Stack/queue operations | Replace premature undirected graph question with trace using taught stack or queue operations. |
+| 022 | 021 | Adjacency matrix | Replace adjacency list with matrix completion; taught method is matrix, not list. |
+| 023 | 022 | Binary search tree | Replace premature hashing with BST insertion; exact worked insertion evidence pending. |
+| 024 | 020 | Stack trace | Retain existing push/pop if coverage permits. |
+| 025 | 019 | Linked list | Replace premature binary-search explanation with next-pointer trace; review repetition. |
+| 026 | 025 | Binary search | Retain meaningful index trace provisionally; immediate-source overlap with Q1. |
+| 027 | 026 | Boolean expression | Retain authored practical expression; ensure brackets and answer unambiguous. |
+| 028 | 004 | Floating-point normalisation | Retain authored calculation; verify bit widths and answer. |
+| 029 | 006 | Floating-point addition | Retain alignment and addition. |
+| 030 | 007 or 028 | Floating-point subtraction or K-map | Existing subtraction suitable but repeated in 031; consider K-map with earlier source 028; avoid overlap with Q1 source 029. |
+| 031 | 007 | Floating-point subtraction | Retain or strengthen authored calculation; check actual answer and overlap with 030. |
+| 032 | 030 | Half adder | Candidate replace repeated signed conversion with drawing labelled half adder; source prior to destination and different from Q1. |
+| 033 | 029 | Karnaugh map | Replace premature linear probing with simplify-and-draw task using earlier K-map teaching. |
+| 034 | 031 | D-type flip-flop | Candidate replace queue choice with timing diagram; verify timing example before authoring. |
+| 035 | 030 | Full adder | Candidate upgrade half-adder output task to drawing full adder; Q2 also from 030, so check combined spacing or retain/relocate. |
+| 036 | 025 | Binary search | Guided route: candidate short trace instead of explanation; verify rendering support; no guided JS edit. |
+| 037 | 029 | Karnaugh map | Guided route: candidate complete/simplify map rather than explanation; verify rendering support. |
+| 038 | 012 | Parameter passing | Retain output/state trace provisionally; check challenge demand. |
+| 039 | 030 | Full adder | Candidate replace very recent OOP state question with drawing full adder; avoid repeating if allocated 035; choose one or space variants. |
+| 040 | 038 | C# class/object | Candidate write class declaration/instantiate object rather than repeated 039 state explanation; 038 teaches both. |
+
 ## Checkpoint
 
-77 candidate skills (expanded and renumbered from the informal chat list); 40 teaching-evidence entries, 34 title-checked, 3 provisional. 20 Q4 destinations provisionally reviewed, not implemented. Source inputs: h446-hub.html; terminology-reading-age-audit.md (including 001–020 New Learning audit); do-now-question-map.md; individual lesson sources checked across the planning batches. Next: continue 021–040 allocation review and confirm pending catalogue sources, then coverage-balance all 300 destinations before final question generation. No lesson, bank, CSS or JS changes. No browser verification.
+77 candidate skills (expanded and renumbered from the informal chat list); 48 teaching-evidence entries, 26 title-checked, 3 provisional. 40 Q4 destinations provisionally reviewed, not implemented. Source inputs: h446-hub.html; terminology-reading-age-audit.md (including 001–020 New Learning audit); do-now-question-map.md; individual lesson sources checked across the planning batches. Next: continue 041–060 allocation review and confirm pending catalogue sources, then coverage-balance all 300 destinations before final question generation. No lesson, bank, CSS or JS changes. No browser verification.
