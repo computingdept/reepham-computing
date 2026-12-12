@@ -284,6 +284,75 @@ Accelerated comparison against the master map. Reviewed all 60 existing Q4 slots
 
 Batch: 60 provisional replacement/strengthening candidates; 8 previously unknown authored prompts inspected. No bank, lesson, CSS or JS edits.
 
+## Allocation review — 181–240 (proposal only)
+
+Compared all 60 existing slots in the master map and directly read the 18 missing authored Q4 prompts/answers (182–184, 187, 189, 191–193, 201–202, 204–205, 209, 212, 215–216, 236, 238). These included valid simple traces, basic arithmetic and recall, and a suitable De Morgan simplification. Several declared sources mismatch the authored content (e.g. 189); do not rely on labels alone. Prioritise Year 12 cumulative skills including circuits, floating point, LMC, SQL, normalisation, OOP and web code. Proposed references are earlier than destination (numeric check passed); 59/60 proposed references draw solely on Year 12. Overlap with Q1–Q3 declared source: 186 Q1. Same-source and near-duplicate skills still require final balance review. Existing master-map statuses for these lessons are pending source/content audit; exact teaching evidence and runtime rendering are not established by this review. Retain valid questions where possible; no question/answer generation or implementation yet. NEA 161–180 excluded.
+
+| Destination | Candidate source | Skill | Decision | Rationale |
+|---|---|---|---|---|
+| 181 | 006 | Floating-point addition | Strengthen | Replace elementary nested-call arithmetic with unequal exponent addition |
+| 182 | 030 | Full adder | Replace | Draw labelled circuit instead of two simple function calls |
+| 183 | 138 | SQL SELECT/JOIN | Replace | Write a two-table query; avoid immediate recursion duplication |
+| 184 | 031 | D-type flip-flop | Replace | Complete timing diagram rather than one swap |
+| 185 | 152 | JavaScript | Replace | Write a short click handler |
+| 186 | 185 | Insertion sort | Retain | Insertion and shifts; verify current teaching and consider Q1 overlap |
+| 187 | 136 | 1NF/2NF | Replace | Normalise a small relation instead of counting comparisons |
+| 188 | 096 | LMC arithmetic | Replace | Write a short LMC program |
+| 189 | 029 | Karnaugh map | Replace | Group and simplify instead of counting nested iterations; declared graph source mismatches authored task |
+| 190 | 083 | Dijkstra | Strengthen | Complete a distance-table row; use earlier taught method |
+| 191 | 040 | OOP constructor | Replace | Write a constructor rather than repeated doubling |
+| 192 | 151 | CSS | Replace | Write a class-selector rule |
+| 193 | 002 | Binary arithmetic | Strengthen | Use signed addition with overflow check |
+| 194 | 097 | LMC branches | Replace | Trace a loop rather than evaluate decimal power |
+| 195 | 007 | Floating-point subtraction | Replace | Align unequal exponents and subtract |
+| 196 | 150 | HTML | Replace | Write labelled input rather than elementary array update |
+| 197 | 042 | Inheritance | Replace | Write derived class |
+| 198 | 020 | Queue | Strengthen | Trace a longer sequence including re-enqueue and pointers if taught |
+| 199 | 019 | Linked-list insertion | Retain | Preserve pointer order; use earlier verified insertion source, check exact prompt |
+| 200 | 022 | BST insertion | Retain | Trace insertion comparisons; cite earlier source |
+| 201 | 033 | Hash collision resolution | Strengthen | Insert multiple keys using linear probing |
+| 202 | 139 | SQL UPDATE | Replace | Write a conditional UPDATE instead of one Boolean identity |
+| 203 | 028 | Karnaugh map | Strengthen | Complete and simplify a four-square map |
+| 204 | 126 | Addressing modes | Replace | Calculate indirect/indexed value; avoid recent Boolean repetition |
+| 205 | 011 | C# functions | Replace | Write a short function rather than repeated addition |
+| 206 | 030 | Half adder | Replace | Draw and label circuit |
+| 207 | 074 | Big O | Strengthen | Determine complexity of supplied code, not just multiply counts |
+| 208 | 009 + 010 + 017 | Selection and iteration | Strengthen | Write code counting or summing matching items; verify all constructs |
+| 209 | 004 | Floating-point normalisation | Strengthen | Normalise a signed mantissa and adjust exponent |
+| 210 | 135 | ERD | Replace | Resolve a many-to-many relationship |
+| 211 | 023 | Hash tables | Strengthen | Trace supported collision handling; use 033 if linear probing required |
+| 212 | 128 | Run-length encoding | Replace | Encode and compare size using stated format |
+| 213 | 005 | Floating-point conversion | Strengthen | Interpret signed mantissa and exponent |
+| 214 | 129 | Dictionary compression | Replace | Encode with supplied dictionary |
+| 215 | 027 | Boolean algebra | Retain | Apply De Morgan; verify earlier taught law and preserve authored answer |
+| 216 | 043 | Polymorphism | Replace | Complete method override |
+| 217 | 082 | Quicksort | Retain | Give recursive index ranges; confirm partition method and source 216 if needed |
+| 218 | 137 | 3NF | Replace | Remove transitive dependency instead of adding path weights |
+| 219 | 083 | Dijkstra | Retain | Update distance and previous node; earlier equivalent source to verify |
+| 220 | 152 | JavaScript | Replace | Write code to update displayed text |
+| 221 | 084 | A* | Strengthen | Calculate scores and choose next node rather than terminology |
+| 222 | 081 | Merge sort | Replace | Merge two sorted lists rather than repeat quicksort ranges |
+| 223 | 019 | Linked list | Strengthen | Write pointer assignments rather than explanation only |
+| 224 | 052 | BST insertion | Retain | Draw insertion result |
+| 225 | 041 | Encapsulation | Strengthen | Write a method with a positive-deposit check |
+| 226 | 056 | Tree traversal | Strengthen | Traverse a multi-node tree |
+| 227 | 073 | Trace tables | Strengthen | Complete a trace table to locate a fault |
+| 228 | 057 | Testing a method | Retain | Supply input/state and expected result; verify project teaching |
+| 229 | 096 | LMC arithmetic | Replace | Write a short program rather than double 7 |
+| 230 | 012 | Parameter passing | Strengthen | Trace by-value change and return assignment |
+| 231 | 012 | Parameter passing | Strengthen | Trace a ref parameter; avoid duplication with 230 in balance pass |
+| 232 | 006 | Floating-point addition | Replace | Align and add instead of two loop iterations |
+| 233 | 138 | SQL JOIN | Replace | Write join/filter query instead of development methodology recall |
+| 234 | 031 | D-type flip-flop | Replace | Draw output over multiple rising edges |
+| 235 | 073 | Boundary testing | Retain | Four inside/outside boundary values |
+| 236 | 150 | HTML | Replace | Write form input rather than empty-array explanation |
+| 237 | 121 | Boundary testing | Review | Valid exercise but similar to 235; consider alternative practical skill after checking coverage |
+| 238 | 083 | Dijkstra | Strengthen | Complete a weighted path calculation/table rather than explain missing weights |
+| 239 | 155 | PageRank | Replace | Calculate one rank with supplied formula |
+| 240 | 009 | C# selection | Strengthen | Correct invalid range expression and test it; verify earlier compound condition |
+
+Batch totals: Strengthen 20; Replace 30; Retain 9; Review 1. No lesson, bank, CSS or JS edits.
+
 ## Checkpoint
 
-77 candidate skills (expanded and renumbered from the informal chat list); 48 teaching-evidence entries, 26 title-checked, 3 provisional. 160 Q4 destinations provisionally reviewed, not implemented (Year 12 allocation pass complete). Source inputs: h446-hub.html; terminology-reading-age-audit.md (including 001–020 New Learning audit); do-now-question-map.md; individual lesson sources checked across the planning batches. Next: continue 181–240 allocation review, excluding NEA 161–180 and confirm pending catalogue sources, then coverage-balance all 300 destinations before final question generation. No lesson, bank, CSS or JS changes. No browser verification.
+77 candidate skills (expanded and renumbered from the informal chat list); 48 teaching-evidence entries, 26 title-checked, 3 provisional. 220 Q4 destinations provisionally reviewed, not implemented (Year 12 complete; Year 13 181–240). Source inputs: h446-hub.html; terminology-reading-age-audit.md (including 001–020 New Learning audit); do-now-question-map.md; individual lesson sources checked across the planning batches. Next: continue 241–300 allocation review, then 301–320 and confirm pending catalogue sources, then coverage-balance all 300 destinations before final question generation. No lesson, bank, CSS or JS changes. No browser verification.
