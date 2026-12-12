@@ -518,3 +518,7 @@ Teacher requested actual logic gates in the connected full-adder breakdown. Shar
 ### Approved full-adder gate rollout — 12 December 2026
 
 Teacher approved L106 five-stage gate breakdown. L204/L243/L254/L290/L306 now opt into the identical shared component. Checked original operands, carry-in, all ten trace rows, arithmetic and final answer; verified the same five-stage sequence and final-only result. 307 structured answers and 425 stage states validated forward/back/reset using mock DOM. No renderer/CSS/navigation/question/dependency changes; bank and cache entries updated only. Other five lesson layouts remain locally unverified. L090 is an independent set of single-adder triples, not a connected chain; next adapt the reusable five-gate circuit to that question, then flip-flops.
+
+### Independent full-adder inputs L090 — 12 December 2026
+
+Reuses the approved five-gate circuit and gate evaluation for three independent input triples (not a connected carry chain), one circuit per stage, with cumulative table and final-only summary. Original input triples, all three table rows and final answer checked exactly. 307 structured answers and 428 visualisation states checked forwards/backwards/reset with mock DOM. No question, CSS, navigation or dependency changes. All seven adder Q4s now implemented. Teacher agreed to defer LHS review until RHS complete. L090 browser appearance still requires preview; next D-type flip-flops.
