@@ -295,6 +295,68 @@ function buildTreeStepper(b,final){
 
 
 
+
+/* One insertion into an already sorted prefix. Keep the saved key separate;
+   the array contains duplicate values while larger elements are shifted. */
+function insertionStates(b){
+  if(!b||b.type!=='insertion-stepper'||!Array.isArray(b.values)||b.values.length<2||b.values.length>8||!b.values.every(v=>Number.isInteger(v)&&Math.abs(v)<=999)||b.values.slice(0,-1).some((v,i)=>i>0&&v<b.values[i-1]))return null;
+  const cells=b.values.slice(),key=cells[cells.length-1],states=[];
+  let j=cells.length-2;
+  states.push({kind:'save',before:cells.slice(),after:cells.slice(),from:j+1,to:j+1,key});
+  while(j>=0&&cells[j]>key){
+    const before=cells.slice();cells[j+1]=cells[j];
+    states.push({kind:'shift',before,after:cells.slice(),from:j,to:j+1,key});j--;
+  }
+  const before=cells.slice();cells[j+1]=key;
+  states.push({kind:'insert',before,after:cells.slice(),to:j+1,key});
+  return states;
+}
+function buildInsertionStepper(b,final){
+  const states=insertionStates(b);
+  const h=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
+  const svgEl=(tag,attrs,value)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(value!==undefined)n.textContent=String(value);return n;};
+  const root=h('div','pilot-step lesson-stepper'),top=h('div','pk-top'),status=h('span','pk-status');
+  top.append(h('h3','','Insert into the sorted section'),status);
+  const width=Math.max(270,24+b.values.length*60);
+  const svg=svgEl('svg',{viewBox:'0 0 '+width+' 177',class:'pilot-visual',role:'img'});
+  const detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');root.append(top,svg,detail);
+  let stage=0;
+  const update=()=>{
+    const {kind,before,after,from,to,key}=states[stage],parts=[];
+    status.textContent='Step '+(stage+1)+' of '+states.length;
+    const label=(x,y,value,cls,extra={})=>parts.push(svgEl('text',{x,y,'text-anchor':'middle',class:cls,...extra},value));
+    const center=i=>12+i*60+27;
+    parts.push(svgEl('rect',{x:width-116,y:3,width:104,height:25,rx:4,fill:'none',stroke:'#bd8129','stroke-width':1.7}));
+    label(width-64,20,'key = '+key,'',{'font-size':15,'font-weight':700,fill:'currentColor'});
+    for(let i=0;i<before.length;i++){
+      const x=12+i*60,cx=center(i),selected=kind==='insert'?i===to:i===from;
+      label(cx,44,i,'pv-axis');
+      parts.push(svgEl('rect',{x,y:51,width:54,height:38,rx:5,class:'pv-cell'}));
+      if(selected)parts.push(svgEl('rect',{x:x+2,y:53,width:50,height:34,rx:4,fill:'none',stroke:'#bd8129','stroke-width':2.5}));
+      label(cx,77,before[i],'pv-value');
+      parts.push(svgEl('rect',{x,y:131,width:54,height:38,rx:5,class:kind==='insert'||(kind==='shift'&&i===to)?'pv-one':'pv-cell'}));
+      label(cx,157,after[i],'pv-value');
+    }
+    if(kind==='shift'){
+      const x1=center(from),x2=center(to);
+      parts.push(svgEl('path',{d:'M'+x1+' 92 L'+x2+' 127 M'+(x2-10)+' 126 L'+x2+' 127 L'+(x2-5)+' 118',stroke:'#bd8129','stroke-width':2.5,fill:'none'}));
+    }else if(kind==='insert'){
+      const x=center(to);
+      parts.push(svgEl('path',{d:'M'+x+' 96 V127 M'+(x-5)+' 120 L'+x+' 127 L'+(x+5)+' 120',stroke:'#bd8129','stroke-width':2.5,fill:'none'}));
+      label(Math.min(width-40,x+45),116,'key','',{'font-size':13,fill:'currentColor'});
+    }
+    svg.replaceChildren(...parts);
+    const content=[];
+    if(kind==='save')content.push(h('h3','','Save the key'),h('div','pk-equation','key = '+key),h('p','','Keep the key separately before its original array position is overwritten.'));
+    if(kind==='shift')content.push(h('h3','','Shift '+before[from]+' right'),h('div','pk-equation',before[from]+' > '+key),h('p','','Copy the value at index '+from+' to index '+to+'. The saved key does not change.'));
+    if(kind==='insert')content.push(h('h3','','Insert the saved key'),h('div','pk-equation','array['+to+'] = '+key),h('div','pk-final',final.value));
+    detail.replaceChildren(...content);
+    svg.setAttribute('aria-label',kind+'. Saved key '+key+'. Before: '+before.join(', ')+'. After: '+after.join(', ')+'.');
+  };
+  root.lessonStepper={canStep(direction){return (direction===1||direction===-1)&&stage+direction>=0&&stage+direction<states.length;},step(direction){if(!this.canStep(direction))return false;stage+=direction;update();return true;}};
+  root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
+}
+
 /* Adjacent comparison visualisation for one ascending bubble-sort pass. */
 function bubblePassStates(b){
   if(!b||b.type!=='bubble-pass-stepper'||!Array.isArray(b.values)||b.values.length<2||b.values.length>8||!b.values.every(v=>Number.isInteger(v)&&Math.abs(v)<=999))return null;
@@ -638,12 +700,12 @@ export function validWorked(replacement) {
   const nonBlank=value=>typeof value==='string'&&value.trim().length>0;
   const blockValid=block=>block&&(
     (['text','code'].includes(block.type)&&nonBlank(block.text))||
-    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||bubblePassStates(block)!==null||
+    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||bubblePassStates(block)!==null||insertionStates(block)!==null||
     (block.type==='normalise'&&['beforeMantissa','beforeExponent','afterMantissa','afterExponent'].every(k=>nonBlank(block[k]))&&
       ['mantissaAction','exponentAction'].every(k=>nonBlank(block[k])))
   );
   const w=replacement?.worked;
-  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper','bubble-pass-stepper'].includes(b?.type)):[];
+  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper','bubble-pass-stepper','insertion-stepper'].includes(b?.type)):[];
   if(steppers.length&&(steppers.length!==1||w.steps.length!==1||w.steps[0].blocks.length!==1||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   if(w?.presentation!==undefined&&(w.presentation!=='stepper'||steppers.length||!Array.isArray(w.steps)||w.steps.length<2||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   return Boolean(replacement&&nonBlank(replacement.question)&&w&&Array.isArray(w.steps)&&w.steps.length>=1&&w.steps.length<=5&&
@@ -684,6 +746,10 @@ function buildWorked(replacement) {
   const firstBlock=replacement.worked.steps[0].blocks[0];
   if(['hash-lookup-stepper','hash-bucket-stepper'].includes(firstBlock.type)){
     answer.append(buildHashOtherStepper(firstBlock,replacement.worked.final));
+    return answer;
+  }
+  if(firstBlock.type==='insertion-stepper'){
+    answer.append(buildInsertionStepper(firstBlock,replacement.worked.final));
     return answer;
   }
   if(firstBlock.type==='bubble-pass-stepper'){
