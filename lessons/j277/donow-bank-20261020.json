@@ -3825,7 +3825,7 @@
           "topics": [
             "Recognise and justify embedded examples"
           ],
-          "source_lesson": "L020",
+          "source_lesson": "L127",
           "prerequisite_notes": [],
           "status": "Checked — teacher review before delivery",
           "prerequisite_resolution": ""
@@ -3868,30 +3868,61 @@
           "question_number": 4,
           "role": "Prior learning — challenge",
           "format": "Constructed response",
-          "question": "A computer runs out of free RAM. Explain how virtual memory helps and why using an SSD for it can still slow the computer down.",
+          "question": "A club stores four daily visitor counts in visits, starting at index 0.\nWrite OCR ERL code to calculate and display the total for all four days.\nTest with [3, 0, 5, 2] and [0, 0, 0, 0].",
           "options": [],
           "correct_option": "",
-          "answer": "Virtual memory uses space on secondary storage when RAM is full. Moving data between RAM and the slower SSD adds delays.",
-          "explanation": "Virtual memory uses space on secondary storage when RAM is full. Moving data between RAM and the slower SSD adds delays.",
+          "answer": "Add each value to a running total, then print it after the loop.",
+          "explanation": "Start at zero and include each day once.",
           "check_ids": [
-            "B011.01",
-            "B011.02"
+            "B071.03"
           ],
           "allocated_check_ids": [
-            "B011.01",
-            "B011.02"
+            "B071.03"
           ],
           "spec_points": [
-            "1.2.1"
+            "2.2.3",
+            "2.2.1"
           ],
           "topics": [
-            "Virtual-memory need",
-            "Virtual-memory transfer and performance"
+            "Array traversal and updates"
           ],
-          "source_lesson": "L097, L097",
+          "source_lesson": "L066, L128",
           "prerequisite_notes": [],
-          "status": "Checked — teacher review before delivery",
-          "prerequisite_resolution": ""
+          "status": "Draft — teacher review",
+          "prerequisite_resolution": "",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "total = 0\nfor i = 0 to 3\n    total = total + visits[i]\nnext i\nprint(total)"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "visits",
+                  "Output"
+                ],
+                "rows": [
+                  [
+                    "[3, 0, 5, 2]",
+                    "10"
+                  ],
+                  [
+                    "[0, 0, 0, 0]",
+                    "0"
+                  ]
+                ]
+              },
+              "note": "Indices 0 to 3 cover all four days."
+            }
+          }
         }
       ],
       "teachingAdditions": []
