@@ -538,3 +538,7 @@ Reviewed nine CPU/LMC Q4, three scheduling Q4 and four baseline memory Q4; L318 
 ### Approved LMC rollout — 12 December 2026
 
 Teacher accepted the L097 presentation. L098/L141/L273 now use the same shared straight-line LMC instruction trace. All 18 original instruction rows and final outputs matched; L098 retains the LDA and ADD mailbox sequence. 307 structured answers and 483 stepper states checked forward/back/reset using mock DOM. No renderer, CSS, navigation, question, code or dependency changes. Local browser verification of rollout remains outstanding. Next: CPU register and bus traces.
+
+### CPU fetch–decode–execute pilot L125 — 12 December 2026
+
+L090/L092 teaching rechecked. Shared conceptual immediate-operand ADD trace: PC to MAR, memory read across address/control/data buses to MDR, MDR to CIR, CU decode, ALU result in ACC. Unrequested prior values unknown; PC shows original fetch address, not a complete PC increment trace. Original four register values and final answer matched. 64 input combinations and 307 structured answers, 488 stage states checked forward/back/reset in mock DOM. No CSS/navigation, LHS or dependency changes. Local layout and bus label placement await preview. Other CPU records unchanged.
