@@ -10837,35 +10837,105 @@
       },
       "q4": {
         "sourceRefs": [
-          "L025"
+          "L075"
         ],
         "replacement": {
-          "question": "How many successive halvings reduce a search space of 64 candidates to one?",
-          "answer": "Six: 64 → 32 → 16 → 8 → 4 → 2 → 1."
+          "question": "Algorithm A performs n² operations. Algorithm B performs 2ⁿ operations. Calculate both counts for input sizes 4, 7 and 10. Which algorithm performs fewer operations at n = 10?",
+          "worked": {
+            "steps": [
+              {
+                "title": "Compare operation counts",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "n",
+                      "n²",
+                      "2ⁿ"
+                    ],
+                    "rows": [
+                      [
+                        "4",
+                        "16",
+                        "16"
+                      ],
+                      [
+                        "7",
+                        "49",
+                        "128"
+                      ],
+                      [
+                        "10",
+                        "100",
+                        "1024"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Algorithm A: 100 versus 1024 operations"
+            }
+          }
         }
       }
     },
     "302": {
       "q3": {
         "sourceRefs": [
-          "L073"
+          "L010"
         ],
         "replacement": {
-          "question": "What is a loop invariant?",
-          "answer": "A property that remains true before and after each loop iteration."
+          "question": "When does a while loop stop?",
+          "answer": "When its condition evaluates to false."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L017"
+          "L011",
+          "L017",
+          "L010"
         ],
         "replacement": {
-          "question": "Given a = [4,1,4,2], calculate a[0]+a[2] and count the distinct values.",
-          "answer": "Sum = 8. Three distinct values: 4, 1 and 2.",
-          "steps": [
-            "Read a[0] = 4 and a[2] = 4; add to get 8.",
-            "Remove repeated values from [4,1,4,2]: 4, 1, 2. Count = 3."
-          ]
+          "question": "Write a C# function CountBetween that accepts an array of five integers and returns the number of values from 10 to 20 inclusive.\nTest [9,10,15,20,21] and [0,5,21,22,30].",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public static int CountBetween(int[] a)\n{\n    int count = 0;\n    for (int i = 0; i < 5; i++)\n        if (a[i] >= 10 && a[i] <= 20) count++;\n    return count;\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Input",
+                  "Return"
+                ],
+                "rows": [
+                  [
+                    "9,10,15,20,21",
+                    "3"
+                  ],
+                  [
+                    "0,5,21,22,30",
+                    "0"
+                  ]
+                ]
+              }
+            }
+          }
         }
       }
     },
@@ -10881,11 +10951,63 @@
       },
       "q4": {
         "sourceRefs": [
-          "L017"
+          "L232"
         ],
         "replacement": {
-          "question": "Given a = [2,3,5,7], state a[2] and the sum of all elements.",
-          "answer": "a[2] = 5. Sum = 17."
+          "question": "A text file names.txt contains three lines: Ada, Bo and Cy. The OCR A Level examination pseudocode below reads the file. Trace the output and count after each iteration, then give the final output.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace file reading",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Iteration",
+                      "Line read",
+                      "count",
+                      "Printed"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "Ada",
+                        "1",
+                        "Ada"
+                      ],
+                      [
+                        "2",
+                        "Bo",
+                        "2",
+                        "Bo"
+                      ],
+                      [
+                        "3",
+                        "Cy",
+                        "3",
+                        "Cy"
+                      ],
+                      [
+                        "After loop",
+                        "—",
+                        "3",
+                        "3"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Ada, Bo, Cy, 3 (on separate lines)",
+              "note": "After the third read, endOfFile() is true."
+            }
+          },
+          "questionCode": "f = openRead(\"names.txt\")\ncount = 0\nwhile NOT f.endOfFile()\n    print(f.readLine())\n    count = count + 1\nendwhile\nf.close()\nprint(count)"
         }
       }
     },
@@ -10901,44 +11023,55 @@
       },
       "q4": {
         "sourceRefs": [
-          "L025"
+          "L138"
         ],
         "replacement": {
-          "question": "Binary search for 11 in [1,3,5,7,9,11,13]. Give the midpoint indices checked.",
-          "answer": "3 (7), then 5 (11). Found at index 5.",
-          "steps": [
-            "low = 0, high = 6; mid = (0 + 6) DIV 2 = 3. Value = 7. 7 < 11: set low = 4.",
-            "low = 4, high = 6; mid = (4 + 6) DIV 2 = 5. Value = 11. 11 = 11: found."
-          ],
-          "trace": {
-            "columns": [
-              "Step",
-              "Low",
-              "High",
-              "Mid",
-              "Value",
-              "Action"
+          "question": "Table Result contains (Name,Mark): (Ari,48), (Bo,72), (Cy,50), (Di,82). Write an SQL query returning Name and Mark for marks of at least 50, ordered by Mark from highest to lowest. Give the result.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model SQL",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "SELECT Name, Mark\nFROM Result\nWHERE Mark >= 50\nORDER BY Mark DESC;"
+                  }
+                ]
+              },
+              {
+                "title": "Query result",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Name",
+                      "Mark"
+                    ],
+                    "rows": [
+                      [
+                        "Di",
+                        "82"
+                      ],
+                      [
+                        "Bo",
+                        "72"
+                      ],
+                      [
+                        "Cy",
+                        "50"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      2
+                    ]
+                  }
+                ]
+              }
             ],
-            "rows": [
-              [
-                "1",
-                "0",
-                "6",
-                "3",
-                "7",
-                "low = 4"
-              ],
-              [
-                "2",
-                "4",
-                "6",
-                "5",
-                "11",
-                "Found"
-              ]
-            ],
-            "note": "",
-            "result": "3 → 5. Found at index 5."
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Three records, ordered 82, 72, 50"
+            }
           }
         }
       }
@@ -10955,8 +11088,49 @@
       },
       "q4": {
         "sourceRefs": [
-          "L029"
-        ]
+          "L202"
+        ],
+        "replacement": {
+          "question": "Simplify ¬(¬P ∨ (Q ∧ ¬R)) using Boolean algebra. Name the laws used.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. De Morgan",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "¬(¬P ∨ (Q ∧ ¬R))\n= ¬¬P ∧ ¬(Q ∧ ¬R)",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. De Morgan again",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "= ¬¬P ∧ (¬Q ∨ ¬¬R)",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "3. Double negation",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "= P ∧ (¬Q ∨ R)",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "P ∧ (¬Q ∨ R)"
+            }
+          }
+        }
       }
     },
     "306": {
@@ -10974,19 +11148,66 @@
           "L030"
         ],
         "replacement": {
-          "question": "A half adder has inputs A = 1 and B = 1. Give Sum and Carry.",
-          "answer": "Sum = 0 (XOR); Carry = 1 (AND)."
+          "question": "Two connected full adders add unsigned 01 and 10 with an initial carry-in of 1. Give the sum and carry-out for each column, then the complete binary result.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace each column",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Column",
+                      "A,B,Cin",
+                      "Sum",
+                      "Carry-out"
+                    ],
+                    "rows": [
+                      [
+                        "Right",
+                        "1,0,1",
+                        "0",
+                        "1"
+                      ],
+                      [
+                        "Left",
+                        "0,1,1",
+                        "0",
+                        "1"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Combine the output bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  01\n+ 10\n+  1\n ───\n 100"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "100₂ = 4"
+            }
+          }
         }
       }
     },
     "307": {
       "q3": {
         "sourceRefs": [
-          "L215"
+          "L090"
         ],
         "replacement": {
-          "question": "What does a method mark reward in an exam question?",
-          "answer": "A correct intermediate step or justified inference, even if the final answer is wrong."
+          "question": "Which register holds the instruction currently being decoded or executed?",
+          "answer": "The Current Instruction Register (CIR)."
         }
       },
       "q4": {
@@ -10994,12 +11215,35 @@
           "L003"
         ],
         "replacement": {
-          "question": "Convert unsigned binary 01011000 to hexadecimal and denary.",
-          "answer": "58₁₆; 88 in denary (64 + 16 + 8).",
-          "steps": [
-            "Split 01011000 into 0101 and 1000: hexadecimal 5 and 8.",
-            "Denary place values: 64 + 16 + 8 = 88."
-          ]
+          "question": "An 8-bit register contains hexadecimal C7. Clear bit 7, then set bit 4. Bit 0 is the rightmost bit. Give both masks and the final hexadecimal value.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Clear bit 7 using AND",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "C7 = 11000111\n  11000111\n& 01111111\n  ────────\n  01000111",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Set bit 4 using OR",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  01000111\n| 00010000\n  ────────\n  01010111",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "AND 7F; OR 10; result 57₁₆"
+            }
+          }
         }
       }
     },
@@ -11015,53 +11259,55 @@
       },
       "q4": {
         "sourceRefs": [
-          "L025"
+          "L216"
         ],
         "replacement": {
-          "question": "Binary search for 13 in [1,3,5,7,9,11,13,15]. Give the midpoint indices checked.",
-          "answer": "3 → 5 → 6 (values 7, 11, 13). Found at index 6.",
-          "steps": [
-            "low = 0, high = 7; mid = (0 + 7) DIV 2 = 3. Value = 7. 7 < 13: set low = 4.",
-            "low = 4, high = 7; mid = (4 + 7) DIV 2 = 5. Value = 11. 11 < 13: set low = 6.",
-            "low = 6, high = 7; mid = (6 + 7) DIV 2 = 6. Value = 13. 13 = 13: found."
-          ],
-          "trace": {
-            "columns": [
-              "Step",
-              "Low",
-              "High",
-              "Mid",
-              "Value",
-              "Action"
+          "question": "Use the first item as pivot in the taught list-based quicksort. Partition [6,3,8,1,6,4]. Then partition the smaller sublist using the same rule. Give the final sorted list.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace the partitions",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Input",
+                      "Pivot",
+                      "Smaller",
+                      "Greater/equal"
+                    ],
+                    "rows": [
+                      [
+                        "6,3,8,1,6,4",
+                        "6",
+                        "3,1,4",
+                        "8,6"
+                      ],
+                      [
+                        "3,1,4",
+                        "3",
+                        "1",
+                        "4"
+                      ],
+                      [
+                        "8,6",
+                        "8",
+                        "6",
+                        "Empty"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      2
+                    ]
+                  }
+                ]
+              }
             ],
-            "rows": [
-              [
-                "1",
-                "0",
-                "7",
-                "3",
-                "7",
-                "low = 4"
-              ],
-              [
-                "2",
-                "4",
-                "7",
-                "5",
-                "11",
-                "low = 6"
-              ],
-              [
-                "3",
-                "6",
-                "7",
-                "6",
-                "13",
-                "Found"
-              ]
-            ],
-            "note": "",
-            "result": "3 → 5 → 6. Found at index 6."
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "1,3,4,6,6,8",
+              "note": "Equal values enter the right sublist."
+            }
           }
         }
       }
@@ -11078,11 +11324,41 @@
       },
       "q4": {
         "sourceRefs": [
-          "L017"
+          "L013",
+          "L014",
+          "L047"
         ],
         "replacement": {
-          "question": "Given a = [2,4,6], execute a[1] = a[0]+a[2]. Give the final array.",
-          "answer": "[2,8,6]."
+          "question": "An existing C# integer array grid has 3 rows and 3 columns. Write nested loops to calculate the sum of values in the first and last columns only.\nTest rows [1,2,3], [4,5,6], [7,8,9].",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "int total = 0;\nfor (int r = 0; r < 3; r++)\n    for (int c = 0; c < 3; c++)\n        if (c == 0 || c == 2) total += grid[r,c];",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Input rows",
+                  "Final total"
+                ],
+                "rows": [
+                  [
+                    "1,2,3 / 4,5,6 / 7,8,9",
+                    "30"
+                  ]
+                ]
+              }
+            }
+          }
         }
       }
     },
@@ -11092,51 +11368,64 @@
           "L182"
         ],
         "replacement": {
-          "question": "What is the auxiliary call-stack space for n simultaneous recursive calls?",
-          "answer": "O(n), assuming each call uses a constant amount of stack space."
+          "question": "What must be stored separately for each active recursive call?",
+          "answer": "Its own parameter values and any unfinished operation needed when the call returns."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L025"
+          "L182"
         ],
         "replacement": {
-          "question": "Binary search for 12 in [2,4,6,8,10,12,14]. Give the midpoint indices checked.",
-          "answer": "3 → 5. Found at index 5.",
-          "steps": [
-            "low = 0, high = 6; mid = (0 + 6) DIV 2 = 3. Value = 8. 8 < 12: set low = 4.",
-            "low = 4, high = 6; mid = (4 + 6) DIV 2 = 5. Value = 12. 12 = 12: found."
-          ],
-          "trace": {
-            "columns": [
-              "Step",
-              "Low",
-              "High",
-              "Mid",
-              "Value",
-              "Action"
+          "question": "Trace the recursive C# function below for SumEven(3). Give the order in which calls finish and the value each returns.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Return from each call",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Call",
+                      "Calculation",
+                      "Return"
+                    ],
+                    "rows": [
+                      [
+                        "SumEven(0)",
+                        "Base case",
+                        "0"
+                      ],
+                      [
+                        "SumEven(1)",
+                        "2 + 0",
+                        "2"
+                      ],
+                      [
+                        "SumEven(2)",
+                        "4 + 2",
+                        "6"
+                      ],
+                      [
+                        "SumEven(3)",
+                        "6 + 6",
+                        "12"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
             ],
-            "rows": [
-              [
-                "1",
-                "0",
-                "6",
-                "3",
-                "8",
-                "low = 4"
-              ],
-              [
-                "2",
-                "4",
-                "6",
-                "5",
-                "12",
-                "Found"
-              ]
-            ],
-            "note": "",
-            "result": "3 → 5. Found at index 5."
-          }
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "12",
+              "note": "Calls are made from n=3 down to n=0; returns occur in reverse order."
+            }
+          },
+          "questionCode": "int SumEven(int n)\n{\n    if (n == 0) return 0;\n    return 2*n + SumEven(n - 1);\n}"
         }
       }
     },
@@ -11152,60 +11441,215 @@
       },
       "q4": {
         "sourceRefs": [
-          "L017"
+          "L128"
         ],
         "replacement": {
-          "question": "Given a = [1,1,2,1], count the distinct values and consecutive runs of equal values.",
-          "answer": "Two distinct values (1 and 2); three runs: [1,1], [2], [1]."
+          "question": "Encode AAABBBBBCCAAA using run-length encoding as count then symbol. Each count and symbol uses one byte. Calculate the original and encoded sizes, and the number of bytes saved.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Identify consecutive runs",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "AAA BBBBB CC AAA\n→ 3A 5B 2C 3A",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Compare sizes",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "Original: 3+5+2+3 = 13 bytes\nEncoded: 4 × 2 = 8 bytes\nSaving: 13 − 8 = 5 bytes",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "3A5B2C3A; 5 bytes saved"
+            }
+          }
         }
       }
     },
     "312": {
       "q3": {
         "sourceRefs": [
-          "L027"
+          "L031"
         ],
         "replacement": {
-          "question": "Use De Morgan’s law to simplify NOT (A AND B).",
-          "answer": "NOT A OR NOT B."
+          "question": "At which clock transition does a rising-edge D-type flip-flop sample D?",
+          "answer": "When the clock changes from 0 to 1."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L029"
+          "L203"
         ],
         "replacement": {
-          "question": "Simplify (A ∧ B) ∨ (¬A ∧ B), showing your working.",
-          "answer": "B ∧ (A ∨ ¬A) = B ∧ 1 = B.",
-          "steps": [
-            "Factorise: B ∧ (A ∨ ¬A).",
-            "Apply the complement law: B ∧ 1.",
-            "Apply the identity law: B."
-          ]
+          "question": "A three-input Boolean output Q is 1 for ABC = 010, 011, 110 and 111, and 0 for all other combinations. Draw a Karnaugh map and simplify Q. Use A for rows and BC for columns in the order 00, 01, 11, 10.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Complete the map and group the four 1s",
+                "blocks": [
+                  {
+                    "type": "matrix",
+                    "rowAxis": "A",
+                    "columnAxis": "BC",
+                    "rowLabels": [
+                      "0",
+                      "1"
+                    ],
+                    "columnLabels": [
+                      "00",
+                      "01",
+                      "11",
+                      "10"
+                    ],
+                    "values": [
+                      [
+                        0,
+                        0,
+                        1,
+                        1
+                      ],
+                      [
+                        0,
+                        0,
+                        1,
+                        1
+                      ]
+                    ],
+                    "groups": [
+                      {
+                        "row": 0,
+                        "col": 2,
+                        "rows": 2,
+                        "cols": 2
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Compare the variables",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Input",
+                      "Within group",
+                      "Decision"
+                    ],
+                    "rows": [
+                      [
+                        "A",
+                        "0 and 1",
+                        "Remove A"
+                      ],
+                      [
+                        "B",
+                        "Always 1",
+                        "Keep B"
+                      ],
+                      [
+                        "C",
+                        "0 and 1",
+                        "Remove C"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Q = B"
+            }
+          }
         }
       }
     },
     "313": {
       "q3": {
         "sourceRefs": [
-          "L110"
+          "L105"
         ],
         "replacement": {
-          "question": "What is a time quantum in round-robin scheduling?",
-          "answer": "The maximum CPU time slice allocated to a process before it may be rescheduled."
+          "question": "How does virtual storage differ from virtual memory?",
+          "answer": "Virtual storage presents remote files as storage; virtual memory uses secondary storage to extend apparent memory."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L030"
+          "L110"
         ],
         "replacement": {
-          "question": "A full adder has A = 1, B = 1 and carry-in = 0. Give Sum and carry-out.",
-          "answer": "1 + 1 + 0 = 10₂. Sum = 0, carry-out = 1.",
-          "steps": [
-            "Add the three inputs: 1 + 1 + 0 = 10₂.",
-            "Read the right bit as Sum = 0 and the left bit as carry-out = 1."
-          ]
+          "question": "Three processes A, B and C are ready at time 0, in that order. CPU bursts are 5, 3 and 2 time units. Use round-robin scheduling with a time quantum of 2. Give each execution interval. Ignore switching overhead.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace the ready queue",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Interval",
+                      "Running",
+                      "Ready queue after"
+                    ],
+                    "rows": [
+                      [
+                        "0–2",
+                        "A",
+                        "B,C,A"
+                      ],
+                      [
+                        "2–4",
+                        "B",
+                        "C,A,B"
+                      ],
+                      [
+                        "4–6",
+                        "C",
+                        "A,B"
+                      ],
+                      [
+                        "6–8",
+                        "A",
+                        "B,A"
+                      ],
+                      [
+                        "8–9",
+                        "B",
+                        "A"
+                      ],
+                      [
+                        "9–10",
+                        "A",
+                        "Empty"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      5
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Completion times: C=6, B=9, A=10"
+            }
+          }
         }
       }
     },
@@ -11221,11 +11665,52 @@
       },
       "q4": {
         "sourceRefs": [
-          "L017"
+          "L009",
+          "L011"
         ],
         "replacement": {
-          "question": "A zero-indexed array has 4 rows and 3 columns. Give the total number of elements and last valid index pair.",
-          "answer": "12 elements; last index pair (3,2)."
+          "question": "A library charges a fine of 20 pence for each overdue day. Write a C# function Fine that accepts days overdue and returns the fine in pence, capped at 100 pence. Assume days is non-negative.\nTest 0, 4, 5 and 6.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public static int Fine(int days)\n{\n    int cost = days * 20;\n    if (cost > 100) return 100;\n    return cost;\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Days",
+                  "Return (pence)"
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "4",
+                    "80"
+                  ],
+                  [
+                    "5",
+                    "100"
+                  ],
+                  [
+                    "6",
+                    "100"
+                  ]
+                ]
+              }
+            }
+          }
         }
       }
     },
@@ -11241,36 +11726,114 @@
       },
       "q4": {
         "sourceRefs": [
-          "L003"
+          "L007"
         ],
         "replacement": {
-          "question": "Calculate 11010011 AND 00001111. Give the result as an 8-bit binary value and in hexadecimal.",
-          "answer": "00000011₂ = 03₁₆.",
-          "steps": [
-            "Compare corresponding bits of 11010011 and 00001111. AND gives 1 only when both bits are 1.",
-            "Write the result: 00000011.",
-            "Split into two groups of four: 0000 0011 = 03 in hexadecimal."
-          ]
+          "question": "Subtract 011000 0001 from 010000 0011 using a 6-bit two’s-complement fractional mantissa and 4-bit exponent. Give the normalised result.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Align the exponents",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "011000 0001\n→ 001100 0010\n→ 000110 0011",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Negate and add",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "Negate 000110: invert 111001 + 1 = 111010\n  010000\n+ 111010\n  ──────\n  001010",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "3. Normalise",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "001010 0011\n→ 010100 0010",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "010100 0010",
+              "note": "4 − 1.5 = 2.5; discard the carry."
+            }
+          }
         }
       }
     },
     "316": {
       "q3": {
         "sourceRefs": [
-          "L215"
+          "L114"
         ],
         "replacement": {
-          "question": "Why refer to the scenario when evaluating a computing solution?",
-          "answer": "The scenario determines which advantages and limitations are relevant."
+          "question": "What does an assembler translate?",
+          "answer": "Assembly mnemonics into machine instructions."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L030"
+          "L107"
         ],
         "replacement": {
-          "question": "A half adder has inputs A = 1 and B = 1. Give Sum and Carry.",
-          "answer": "Sum = 0 (XOR); Carry = 1 (AND)."
+          "question": "A virtual memory system has pages of 100 bytes. Page 0 maps to frame 4, page 1 to frame 2 and page 2 is not in RAM. Translate virtual addresses 35 and 168 into physical addresses; explain what happens when address 240 is accessed. Use frame × 100 + offset.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Use the page table",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Virtual",
+                      "Page / offset",
+                      "Frame",
+                      "Physical"
+                    ],
+                    "rows": [
+                      [
+                        "35",
+                        "0 / 35",
+                        "4",
+                        "435"
+                      ],
+                      [
+                        "168",
+                        "1 / 68",
+                        "2",
+                        "268"
+                      ],
+                      [
+                        "240",
+                        "2 / 40",
+                        "Not in RAM",
+                        "Load page first"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "435 and 268; page 2 must be loaded",
+              "note": "The OS updates the page table when the required page is loaded."
+            }
+          }
         }
       }
     },
@@ -11280,42 +11843,149 @@
           "L076"
         ],
         "replacement": {
-          "question": "What does O(1) auxiliary space mean?",
-          "answer": "The extra memory required is bounded by a constant, regardless of input size."
+          "question": "What does O(1) extra space mean?",
+          "answer": "The amount of extra memory does not grow with input size."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L017"
+          "L134",
+          "L140"
         ],
         "replacement": {
-          "question": "Given [1,1,2,3,3], count the distinct values and consecutive runs of equal values.",
-          "answer": "Three distinct values (1, 2, 3); three runs: [1,1], [2], [3,3]."
+          "question": "A Member table has MemberID values 3 and 7. A Loan table contains (LoanID,MemberID): (11,3), (12,9), (13,7). Identify each primary key and the foreign key. Explain which loan violates referential integrity.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Identify keys",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Table",
+                      "Primary key",
+                      "Foreign key"
+                    ],
+                    "rows": [
+                      [
+                        "Member",
+                        "MemberID",
+                        "—"
+                      ],
+                      [
+                        "Loan",
+                        "LoanID",
+                        "MemberID"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Check the references",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "LoanID",
+                      "MemberID",
+                      "Valid"
+                    ],
+                    "rows": [
+                      [
+                        "11",
+                        "3",
+                        "Yes"
+                      ],
+                      [
+                        "12",
+                        "9",
+                        "No"
+                      ],
+                      [
+                        "13",
+                        "7",
+                        "Yes"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Loan 12 is invalid",
+              "note": "MemberID 9 has no matching record in Member."
+            }
+          }
         }
       }
     },
     "318": {
       "q3": {
         "sourceRefs": [
-          "L144"
+          "L128"
         ],
         "replacement": {
-          "question": "What is the purpose of the Domain Name System (DNS)?",
-          "answer": "To resolve domain names to IP addresses, among other DNS records."
+          "question": "What does a run contain in run-length encoding?",
+          "answer": "Consecutive repetitions of the same symbol."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L029"
+          "L144",
+          "L148",
+          "L143"
         ],
         "replacement": {
-          "question": "Simplify A ∨ (¬A ∧ B), showing your working.",
-          "answer": "(A ∨ ¬A) ∧ (A ∨ B) = 1 ∧ (A ∨ B) = A ∨ B.",
-          "steps": [
-            "Apply the distributive law: (A ∨ ¬A) ∧ (A ∨ B).",
-            "Apply the complement law: 1 ∧ (A ∨ B).",
-            "Apply the identity law: A ∨ B."
-          ]
+          "question": "A browser requests a webpage from a named server on another network. Explain the roles of DNS, the destination IP address and the router. State which address a local switch uses to forward Ethernet frames.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Follow the request",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Component / data",
+                      "Role"
+                    ],
+                    "rows": [
+                      [
+                        "DNS",
+                        "Resolve the server's hostname to an IP address"
+                      ],
+                      [
+                        "Destination IP",
+                        "Identify the destination network/host"
+                      ],
+                      [
+                        "Router",
+                        "Forward packets towards that destination"
+                      ],
+                      [
+                        "Switch",
+                        "Forward local frames using MAC addresses"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "DNS resolves names; routers use IP; switches use MAC"
+            }
+          }
         }
       }
     },
@@ -11331,53 +12001,61 @@
       },
       "q4": {
         "sourceRefs": [
-          "L025"
+          "L218"
         ],
         "replacement": {
-          "question": "Trace binary search for 3 in [1,3,5,7,9]. Give the midpoint indices checked and final result.",
-          "answer": "mid = 2 (5), then high = 1; mid = 0 (1), then low = 1; mid = 1 (3). Found at index 1.",
-          "steps": [
-            "low = 0, high = 4; mid = (0 + 4) DIV 2 = 2. Value = 5. 5 > 3: set high = 1.",
-            "low = 0, high = 1; mid = (0 + 1) DIV 2 = 0. Value = 1. 1 < 3: set low = 1.",
-            "low = 1, high = 1; mid = (1 + 1) DIV 2 = 1. Value = 3. 3 = 3: found."
-          ],
-          "trace": {
-            "columns": [
-              "Step",
-              "Low",
-              "High",
-              "Mid",
-              "Value",
-              "Action"
+          "question": "An undirected weighted graph has edges S–A=3, S–B=8, A–B=2, A–G=9, B–G=4. Use Dijkstra's algorithm from S to G. Show the updated distances and give the shortest route and cost.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Update recorded distances",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Visited",
+                      "A",
+                      "B",
+                      "G"
+                    ],
+                    "rows": [
+                      [
+                        "S",
+                        "3",
+                        "8",
+                        "∞"
+                      ],
+                      [
+                        "A",
+                        "3",
+                        "5",
+                        "12"
+                      ],
+                      [
+                        "B",
+                        "3",
+                        "5",
+                        "9"
+                      ],
+                      [
+                        "G",
+                        "3",
+                        "5",
+                        "9"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
             ],
-            "rows": [
-              [
-                "1",
-                "0",
-                "4",
-                "2",
-                "5",
-                "high = 1"
-              ],
-              [
-                "2",
-                "0",
-                "1",
-                "0",
-                "1",
-                "low = 1"
-              ],
-              [
-                "3",
-                "1",
-                "1",
-                "1",
-                "3",
-                "Found"
-              ]
-            ],
-            "note": "",
-            "result": "2 → 0 → 1. Found at index 1."
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "S → A → B → G; cost 9",
+              "note": "Previous nodes: A←S, B←A, G←B."
+            }
           }
         }
       }
@@ -11385,24 +12063,102 @@
     "320": {
       "q3": {
         "sourceRefs": [
-          "L075"
+          "L027"
         ],
         "replacement": {
-          "question": "What does O(n²) time complexity describe?",
-          "answer": "Quadratic growth: the dominant work grows in proportion to the square of the input size."
+          "question": "What happens when De Morgan's law is applied to NOT (A OR B)?",
+          "answer": "The equivalent expression is NOT A AND NOT B."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L030"
+          "L020"
         ],
         "replacement": {
-          "question": "A full adder has A = 1, B = 1 and carry-in = 1. Give Sum and carry-out.",
-          "answer": "1 + 1 + 1 = 11₂. Sum = 1, carry-out = 1.",
-          "steps": [
-            "Add the three inputs: 1 + 1 + 1 = 11₂.",
-            "Read the right bit as Sum = 1 and the left bit as carry-out = 1."
-          ]
+          "question": "A linear queue has capacity 5, front=0 and rear=1, with values 5 and 8. Dequeue into x, enqueue 12, enqueue x, then dequeue again. Give the final queue, the value of x and the final front and rear indexes.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Follow the queue",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "queue",
+                    "capacity": 5,
+                    "states": [
+                      {
+                        "operation": "Start",
+                        "cells": [
+                          5,
+                          8,
+                          null,
+                          null,
+                          null
+                        ],
+                        "front": 0,
+                        "rear": 1
+                      },
+                      {
+                        "operation": "Dequeue to x",
+                        "cells": [
+                          null,
+                          8,
+                          null,
+                          null,
+                          null
+                        ],
+                        "front": 1,
+                        "rear": 1,
+                        "removed": 5
+                      },
+                      {
+                        "operation": "Enqueue 12",
+                        "cells": [
+                          null,
+                          8,
+                          12,
+                          null,
+                          null
+                        ],
+                        "front": 1,
+                        "rear": 2
+                      },
+                      {
+                        "operation": "Enqueue x",
+                        "cells": [
+                          null,
+                          8,
+                          12,
+                          5,
+                          null
+                        ],
+                        "front": 1,
+                        "rear": 3
+                      },
+                      {
+                        "operation": "Dequeue",
+                        "cells": [
+                          null,
+                          null,
+                          12,
+                          5,
+                          null
+                        ],
+                        "front": 2,
+                        "rear": 3,
+                        "removed": 8
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "12,5",
+              "note": "x = 5; front = 2; rear = 3."
+            }
+          }
         }
       }
     },
