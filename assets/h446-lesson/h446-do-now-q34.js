@@ -292,6 +292,67 @@ function buildTreeStepper(b,final){
   update();return root;
 }
 
+
+/* Small, explicit depth-two binary trees: leaf deletion and traversal.
+   The traversal sequence is derived from authored child links, not prose. */
+function treeOperationData(b){
+  if(!b||b.type!=='tree-operation-stepper'||!['delete-leaf','traversals'].includes(b.operation)||!Array.isArray(b.nodes)||b.nodes.length<2||b.nodes.length>7)return null;
+  const nodes=new Map(),slots=new Set();
+  for(const [i,n] of b.nodes.entries()){
+    if(!n||typeof n.value!=='string'||!n.value.trim()||n.value.length>3||nodes.has(n.value))return null;
+    if(i===0){if(n.parent!==null||n.side!=='root')return null;nodes.set(n.value,{...n,x:200,y:32,depth:0,left:null,right:null});continue;}
+    const p=nodes.get(n.parent);
+    if(!p||p.depth>=2||!['left','right'].includes(n.side)||slots.has(n.parent+':'+n.side))return null;
+    const offset=p.depth===0?100:50;
+    nodes.set(n.value,{...n,x:p.x+(n.side==='left'?-offset:offset),y:p.y+76,depth:p.depth+1,left:null,right:null});
+    p[n.side]=n.value;slots.add(n.parent+':'+n.side);
+  }
+  const root=b.nodes[0].value,target=nodes.get(b.target);
+  if(b.operation==='delete-leaf'&&(!target||target.parent===null||target.left!==null||target.right!==null))return null;
+  const post=v=>v===null?[]:[...post(nodes.get(v).left),...post(nodes.get(v).right),v];
+  const breadth=[],queue=[root];
+  while(queue.length){const v=queue.shift(),n=nodes.get(v);breadth.push(v);for(const child of [n.left,n.right])if(child!==null)queue.push(child);}
+  return {nodes,root,target,post:post(root),breadth,postLeft:post(nodes.get(root).left)};
+}
+function validTreeOperationStepper(b){return treeOperationData(b)!==null;}
+function buildTreeOperationStepper(b,final){
+  const data=treeOperationData(b),{nodes,root:rootValue,target,post,breadth,postLeft}=data,del=b.operation==='delete-leaf';
+  const h=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
+  const svgEl=(tag,attrs,value)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(value!==undefined)n.textContent=String(value);return n;};
+  const root=h('div','pilot-step lesson-stepper'),top=h('div','pk-top'),status=h('span','pk-status');
+  top.append(h('h3','',del?'Delete a leaf':'Trace the binary tree'),status);
+  const s=svgEl('svg',{viewBox:'0 0 400 218',class:'pilot-visual',role:'img'});
+  const detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');root.append(top,s,detail);
+  const stages=del?3:4;let stage=0;
+  const path=[];if(del){let n=target;while(n){path.unshift(n.value);n=nodes.get(n.parent);}}
+  const upper=breadth.filter(v=>nodes.get(v).depth<2);
+  const update=()=>{
+    status.textContent='Step '+(stage+1)+' of '+stages;
+    const visited=del?[]:[postLeft,post,upper,breadth][stage];
+    const visible=[...nodes.values()].filter(n=>!(del&&stage===2&&n.value===target.value));
+    const edges=[],labels=[];
+    for(const n of visible){
+      const highlighted=del?(stage===0?n.value===rootValue:stage===1?path.includes(n.value):n.value===target.parent):visited.includes(n.value);
+      if(n.parent!==null){const p=nodes.get(n.parent),dx=n.x-p.x,dy=n.y-p.y,len=Math.hypot(dx,dy),ox=24*dx/len,oy=24*dy/len;const selected=del&&stage===1&&path.includes(n.value);
+        edges.push(svgEl('line',{x1:p.x+ox,y1:p.y+oy,x2:n.x-ox,y2:n.y-oy,stroke:selected?'#bd8129':'currentColor','stroke-width':selected?3:2,opacity:selected?1:.65}));}
+      labels.push(svgEl('circle',{cx:n.x,cy:n.y,r:24,class:highlighted?'pv-one':'pv-cell'}),svgEl('text',{x:n.x,y:n.y+8,'text-anchor':'middle',class:'pv-value'},n.value));
+      if(!del&&highlighted){labels.push(svgEl('circle',{cx:n.x+29,cy:n.y-20,r:11,fill:'#bd8129'}),svgEl('text',{x:n.x+29,y:n.y-16,'text-anchor':'middle',fill:'white','font-size':13,'font-weight':700},visited.indexOf(n.value)+1));}
+      if(del&&stage===1&&n.value===target.value)labels.push(svgEl('circle',{cx:n.x,cy:n.y,r:27,fill:'none',stroke:'#bd8129','stroke-width':2.5}));
+    }
+    if(del&&stage===2){const p=nodes.get(target.parent);edges.push(svgEl('line',{x1:p.x+(target.side==='left'?-13:13),y1:p.y+20,x2:target.x,y2:target.y-24,stroke:'#bd8129','stroke-width':2,'stroke-dasharray':'5 4'}));labels.push(svgEl('text',{x:target.x,y:target.y+5,'text-anchor':'middle',fill:'currentColor','font-size':17,'font-weight':700},'−1'));}
+    s.replaceChildren(...edges,...labels);
+    const titles=del?['Original tree','Locate the leaf','Clear the parent pointer']:['Post-order: left subtree','Post-order: complete the tree','Breadth-first: first two levels','Breadth-first: complete the tree'];
+    const explanation=del?['Start at the root.','Follow '+path.join(' → ')+'. Node '+target.value+' has no children.', 'Set the '+target.side+' child pointer of '+target.parent+' to −1. The other links stay unchanged.']:['Visit the left subtree: left, right, then root.','Complete the right subtree, then visit the root of the whole tree.','Visit the root, then its children from left to right.','Visit the remaining level from left to right.'];
+    const content=[h('h3','',titles[stage]),h('p','',explanation[stage])];
+    if(!del&&stage!==stages-1)content.push(h('div','pk-final',visited.join(', ')));
+    if(stage===stages-1){for(const line of final.value.split('\n'))content.push(h('div','pk-final',line));if(final.note)content.push(h('p','',final.note));}
+    detail.replaceChildren(...content);
+    s.setAttribute('aria-label',visible.map(n=>n.parent===null?n.value+' is root':n.value+' is '+n.side+' child of '+n.parent).join('; ')+(del?(stage===2?'; '+target.parent+' '+target.side+' pointer is −1':''): '; Visit order: '+visited.join(', ')));
+  };
+  root.lessonStepper={canStep(direction){return (direction===1||direction===-1)&&stage+direction>=0&&stage+direction<stages;},step(direction){if(!this.canStep(direction))return false;stage+=direction;update();return true;}};
+  root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
+}
+
 /* Explicit linked-list front/middle insertion or removal after an existing node.
    Array indices are node labels, not the values held in those nodes. */
 function validLinkedListStepper(b){
@@ -401,12 +462,12 @@ export function validWorked(replacement) {
   const nonBlank=value=>typeof value==='string'&&value.trim().length>0;
   const blockValid=block=>block&&(
     (['text','code'].includes(block.type)&&nonBlank(block.text))||
-    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validLinkedListStepper(block)||
+    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||
     (block.type==='normalise'&&['beforeMantissa','beforeExponent','afterMantissa','afterExponent'].every(k=>nonBlank(block[k]))&&
       ['mantissaAction','exponentAction'].every(k=>nonBlank(block[k])))
   );
   const w=replacement?.worked;
-  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper'].includes(b?.type)):[];
+  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper'].includes(b?.type)):[];
   if(steppers.length&&(steppers.length!==1||w.steps.length!==1||w.steps[0].blocks.length!==1||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   if(w?.presentation!==undefined&&(w.presentation!=='stepper'||steppers.length||!Array.isArray(w.steps)||w.steps.length<2||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   return Boolean(replacement&&nonBlank(replacement.question)&&w&&Array.isArray(w.steps)&&w.steps.length>=1&&w.steps.length<=5&&
@@ -445,6 +506,10 @@ function buildWorked(replacement) {
   };
   const answer=el('div','review-answer worked-pilot');
   const firstBlock=replacement.worked.steps[0].blocks[0];
+  if(firstBlock.type==='tree-operation-stepper'){
+    answer.append(buildTreeOperationStepper(firstBlock,replacement.worked.final));
+    return answer;
+  }
   if(firstBlock.type==='linked-list-stepper'){
     answer.append(buildLinkedListStepper(firstBlock,replacement.worked.final));
     return answer;

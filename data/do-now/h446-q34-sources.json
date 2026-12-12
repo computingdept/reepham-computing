@@ -1262,19 +1262,43 @@
                 "title": "Locate and remove leaf 7",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "     Before               After\n       30                  30\n      /  \\                /  \\\n    12    45            12    45\n   /  \\                   \\\n  7    20                  20"
-                  },
-                  {
-                    "type": "text",
-                    "text": "7 < 30, then 7 < 12. Node 7 is a leaf, so clear the left child pointer of node 12."
+                    "type": "tree-operation-stepper",
+                    "operation": "delete-leaf",
+                    "target": "7",
+                    "nodes": [
+                      {
+                        "value": "30",
+                        "parent": null,
+                        "side": "root"
+                      },
+                      {
+                        "value": "12",
+                        "parent": "30",
+                        "side": "left"
+                      },
+                      {
+                        "value": "45",
+                        "parent": "30",
+                        "side": "right"
+                      },
+                      {
+                        "value": "7",
+                        "parent": "12",
+                        "side": "left"
+                      },
+                      {
+                        "value": "20",
+                        "parent": "12",
+                        "side": "right"
+                      }
+                    ]
                   }
                 ]
               }
             ],
             "final": {
               "label": "FINAL ANSWER",
-              "value": "12’s left pointer = −1; root 30; children 12 (left), 45 (right); 20 right of 12"
+              "value": "12’s left pointer = −1\nRoot 30; children 12 and 45\n20 is the right child of 12"
             }
           }
         }
@@ -6989,24 +7013,39 @@
                 "title": "Follow the tree in each order",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "       A\n      / \\\n     B   C\n    / \\   \\\n   D   E   F"
-                  },
-                  {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Method",
-                      "Visit order"
-                    ],
-                    "rows": [
-                      [
-                        "Post-order (left, right, root)",
-                        "D, E, B, F, C, A"
-                      ],
-                      [
-                        "Breadth-first (level by level)",
-                        "A, B, C, D, E, F"
-                      ]
+                    "type": "tree-operation-stepper",
+                    "operation": "traversals",
+                    "nodes": [
+                      {
+                        "value": "A",
+                        "parent": null,
+                        "side": "root"
+                      },
+                      {
+                        "value": "B",
+                        "parent": "A",
+                        "side": "left"
+                      },
+                      {
+                        "value": "C",
+                        "parent": "A",
+                        "side": "right"
+                      },
+                      {
+                        "value": "D",
+                        "parent": "B",
+                        "side": "left"
+                      },
+                      {
+                        "value": "E",
+                        "parent": "B",
+                        "side": "right"
+                      },
+                      {
+                        "value": "F",
+                        "parent": "C",
+                        "side": "right"
+                      }
                     ]
                   }
                 ]
@@ -7014,7 +7053,7 @@
             ],
             "final": {
               "label": "FINAL ANSWER",
-              "value": "Post-order: D,E,B,F,C,A; breadth-first: A,B,C,D,E,F"
+              "value": "Post-order: D, E, B, F, C, A\nBreadth-first: A, B, C, D, E, F"
             }
           }
         }
