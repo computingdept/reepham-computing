@@ -17523,44 +17523,40 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace Q",
+                "title": "Trace the clock, data and stored output",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Event",
-                      "D",
-                      "Q",
-                      "Action"
-                    ],
-                    "rows": [
-                      [
-                        "Edge 1",
-                        "0",
-                        "0",
-                        "Copy"
-                      ],
-                      [
-                        "D changes",
-                        "1",
-                        "0",
-                        "Hold"
-                      ],
-                      [
-                        "Edge 2",
-                        "1",
-                        "1",
-                        "Copy"
-                      ],
-                      [
-                        "Edge 3",
-                        "0",
-                        "0",
-                        "Copy"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      3
+                    "type": "flipflop-stepper",
+                    "initialQ": 1,
+                    "initialD": 0,
+                    "events": [
+                      {
+                        "kind": "rise",
+                        "label": "Edge 1"
+                      },
+                      {
+                        "kind": "data",
+                        "d": 1,
+                        "label": "D changes"
+                      },
+                      {
+                        "kind": "fall"
+                      },
+                      {
+                        "kind": "rise",
+                        "label": "Edge 2"
+                      },
+                      {
+                        "kind": "fall"
+                      },
+                      {
+                        "kind": "data",
+                        "d": 0
+                      },
+                      {
+                        "kind": "rise",
+                        "label": "Edge 3"
+                      }
                     ]
                   }
                 ]
