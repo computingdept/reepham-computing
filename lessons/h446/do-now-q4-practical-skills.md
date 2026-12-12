@@ -146,6 +146,75 @@ Compared existing Q4 prompts, Q1/Q3 and master-map flags. Existing suitable ques
 | 039 | 030 | Full adder | Candidate replace very recent OOP state question with drawing full adder; avoid repeating if allocated 035; choose one or space variants. |
 | 040 | 038 | C# class/object | Candidate write class declaration/instantiate object rather than repeated 039 state explanation; 038 teaches both. |
 
+## Allocation review — 041–100 (proposal only)
+
+Accelerated review using the authoritative existing question map, including its source-level teaching evidence and flagged issues. No new full lesson reads in this batch. Select practical tasks, retain strong existing ones, and reduce repetition of elementary arrays, binary search, stacks and single-edge flip-flop questions. Candidate replacements require exact earlier teaching and specification checks before publication; source numbers are not proof of content or actual delivery. No fixed retrieval interval. Q1–Q3 remain unchanged by this Q4 planning pass. Numeric earlier-source check passed for all 60 destinations. Source overlap with existing Q1–Q3: 042 Q1; 043 Q1; 044 Q1; 046 Q1; retain only if purposeful after overall balance review. Different source labels may still cover the same topic. All conditional bank and authored fallback changes require runtime-layer checks.
+
+| Destination | Candidate source | Skill | Decision | Rationale |
+|---|---|---|---|---|
+| 041 | 038 | Object state | Retain | Separate object state trace |
+| 042 | 041 | Encapsulation | Retain | Positive-only deposit trace |
+| 043 | 042 | Inheritance | Strengthen | Write a derived class instead of naming inherited methods; verify syntax taught |
+| 044 | 043 | Polymorphism | Retain | Trace overridden method output |
+| 045 | 011 | Functions | Retain | Nested function calls |
+| 046 | 045 | Recursion | Retain | Recursive return trace; immediate Q1 source overlap acceptable provisionally |
+| 047 | 013 + 010 + 014 | 2D arrays and loops | Source correction | Retain practical column trace with complete source references |
+| 048 | 031 | D-type flip-flop | Strengthen | Draw Q on a supplied timing diagram |
+| 049 | 020 | Stack operations | Retain | Multi-step trace |
+| 050 | 006 | Floating-point addition | Replace | Avoid stack/queue overlap with Q3 and retrieve neglected arithmetic |
+| 051 | 019 | Linked-list insertion | Retain | Two pointer assignments |
+| 052 | 028 | Karnaugh map | Replace | Avoid same BST source as Q3 |
+| 053 | 021 | Adjacency matrix | Retain | Complete matrix row |
+| 054 | 033 | Hash collision resolution | Source correction | Retain linear probing task; taught in 033 |
+| 055 | 020 | Stack and queue | Retain | Combined data structure trace |
+| 056 | 053 | Breadth-first graph traversal | Retain | Earlier graph teaching |
+| 057 | 047 | 2D array trace | Retain | Calculate last row |
+| 058 | 052 | BST insertion | Retain | Trace two insertions |
+| 059 | 025 | Binary search | Retain | Full small trace |
+| 060 | 030 | Full adder | Replace | Draw circuit rather than assume simultaneous flip-flop sampling |
+| 061 | 017 + 009 | Array assignments | Retain | Trace dependent assignments |
+| 062 | 020 | Stack trace | Retain | Supplied peek definition and arithmetic |
+| 063 | 027 | Boolean algebra | Verify | Check taught complement/identity laws or ask a supported simplification |
+| 064 | 031 | D-type flip-flop | Strengthen | Complete timing diagram instead of explaining one edge |
+| 065 | 025 | Binary search | Retain | Not-found trace |
+| 066 | 040 | Constructor | Replace | Write constructor instead of repeated stack trace |
+| 067 | 007 | Floating-point subtraction | Replace | Avoid repeat of 065 binary search |
+| 068 | 030 | Half adder | Replace | Draw circuit instead of repeated stack trace |
+| 069 | 011 | C# function | Replace | Write short function; avoid same array source as Q3 |
+| 070 | 068 | Backtracking | Replace | Trace decision point and undo a failed branch |
+| 071 | 029 | Karnaugh map | Replace | Simplify a map with wraparound grouping |
+| 072 | 043 | Polymorphism | Replace | Write or complete an override, subject to syntax evidence |
+| 073 | 003 | Bitwise masks | Replace | Calculate result of a mask, not another simple stack |
+| 074 | 045 | Recursion | Replace | Trace recursive calls and returns |
+| 075 | 042 | Inheritance | Replace | Write a derived class; verify exact syntax taught |
+| 076 | 004 | Floating-point normalisation | Replace | Avoid repeated binary search |
+| 077 | 031 | D-type flip-flop | Replace | Draw and label D/CLK/Q or complete a timing diagram |
+| 078 | 041 | Encapsulation | Replace | Write private attribute and public method; avoid Q3 search duplication |
+| 079 | 073 | Trace tables and boundary tests | Replace | Complete a trace or give boundary values |
+| 080 | 022 | BST insertion | Retain | Show comparisons and insertion position |
+| 081 | 074 | Big O | Replace | Determine complexity of a short fragment; verify taught form |
+| 082 | 006 | Floating-point addition | Replace | Align unequal exponents and add |
+| 083 | 053 | Breadth-first traversal | Retain | Graph traversal; check Q3 overlap with graph topic |
+| 084 | 030 | Full adder | Replace | Draw labelled full-adder circuit |
+| 085 | 029 | Karnaugh map | Replace | Simplify map and draw gates |
+| 086 | 079 | Bubble sort | Replace | Complete one pass; verify worked method |
+| 087 | 080 | Insertion sort | Replace | Insert next item; verify worked method |
+| 088 | 081 | Merge sort | Replace | Merge two sorted lists; verify worked method |
+| 089 | 082 | Quicksort | Replace | Partition a short list using specified pivot; verify taught partition method |
+| 090 | 083 | Dijkstra | Replace | Complete one distance-table row; verify worked method |
+| 091 | 084 | A* | Replace | Calculate g, h, f values; verify worked method |
+| 092 | 003 | Binary/hexadecimal and shifts | Strengthen | Combine conversion with shift or mask |
+| 093 | 031 | D-type flip-flop | Strengthen | Multi-edge timing diagram; avoid repeated single-step question |
+| 094 | 046 | Recursive programming | Replace | Complete short recursive method; verify taught syntax |
+| 095 | 075 | Big O | Replace | Determine quadratic complexity; verify code examples |
+| 096 | 030 | Half adder | Strengthen | Draw circuit and label outputs instead of single input case |
+| 097 | 007 | Floating-point subtraction | Replace | Unequal-exponent subtraction, not duplicate stack task |
+| 098 | 096 | LMC arithmetic | Replace | Write short LMC add-two-inputs program; Q1 is branching and loops 097 |
+| 099 | 027 | Boolean algebra | Verify | Use supported laws and a different expression from 063; check exact taught laws |
+| 100 | 097 | LMC branches and loops | Replace | Trace a short countdown loop; avoid elementary multiplication |
+
+Batch totals: Retain 18; Strengthen 6; Source correction 2; Replace 32; Verify 2. These are review decisions, not final question selections. No Skills Hub links or exact specification clauses independently verified in this batch.
+
 ## Checkpoint
 
-77 candidate skills (expanded and renumbered from the informal chat list); 48 teaching-evidence entries, 26 title-checked, 3 provisional. 40 Q4 destinations provisionally reviewed, not implemented. Source inputs: h446-hub.html; terminology-reading-age-audit.md (including 001–020 New Learning audit); do-now-question-map.md; individual lesson sources checked across the planning batches. Next: continue 041–060 allocation review and confirm pending catalogue sources, then coverage-balance all 300 destinations before final question generation. No lesson, bank, CSS or JS changes. No browser verification.
+77 candidate skills (expanded and renumbered from the informal chat list); 48 teaching-evidence entries, 26 title-checked, 3 provisional. 100 Q4 destinations provisionally reviewed, not implemented. Source inputs: h446-hub.html; terminology-reading-age-audit.md (including 001–020 New Learning audit); do-now-question-map.md; individual lesson sources checked across the planning batches. Next: continue 101–160 allocation review and confirm pending catalogue sources, then coverage-balance all 300 destinations before final question generation. No lesson, bank, CSS or JS changes. No browser verification.
