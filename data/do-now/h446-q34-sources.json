@@ -6135,12 +6135,48 @@
         ],
         "replacement": {
           "question": "Insert 40, 20, 60, 30 into an empty binary search tree. Identify 30’s parent and child position.",
-          "answer": "30 is the right child of 20: 30 is less than 40 but greater than 20.",
-          "steps": [
-            "Insert 40 as the root.",
-            "20 < 40: insert on the left; 60 > 40: insert on the right.",
-            "30 < 40: go left. 30 > 20: insert on the right of 20."
-          ]
+          "worked": {
+            "steps": [
+              {
+                "title": "Construct the binary search tree",
+                "blocks": [
+                  {
+                    "type": "bst-stepper",
+                    "nodes": [
+                      {
+                        "value": 40,
+                        "parent": null,
+                        "side": "root",
+                        "explanation": "The tree is empty. Insert 40 as the root."
+                      },
+                      {
+                        "value": 20,
+                        "parent": 40,
+                        "side": "left",
+                        "explanation": "20 < 40. Insert 20 as the left child of 40."
+                      },
+                      {
+                        "value": 60,
+                        "parent": 40,
+                        "side": "right",
+                        "explanation": "60 > 40. Insert 60 as the right child of 40."
+                      },
+                      {
+                        "value": 30,
+                        "parent": 20,
+                        "side": "right",
+                        "explanation": "30 < 40, so go left. 30 > 20, so go right."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "30 is the right child of 20."
+            }
+          }
         }
       },
       "q4": {
@@ -6155,17 +6191,26 @@
                 "title": "1. Align exponents",
                 "blocks": [
                   {
+                    "type": "code",
+                    "text": "Mantissa  Exponent\n010000    0010\n001000    0011"
+                  },
+                  {
                     "type": "text",
-                    "text": "Shift the second mantissa right once: 010000 → 001000. Both exponents are now 0011."
+                    "text": "Arithmetic right shift B once; increase its exponent by 1."
                   }
                 ]
               },
               {
-                "title": "2. Negate and add",
+                "title": "2. Negate B and add",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "Second: 001000 → 111000\n  010100\n+ 111000\n  ──────\n  001100"
+                    "text": "Invert: 110111; +1: 111000\n  010100\n+ 111000\n  ──────\n  001100",
+                    "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "Discard the carry beyond six bits."
                   }
                 ]
               },
