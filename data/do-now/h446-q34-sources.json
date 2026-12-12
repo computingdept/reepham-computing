@@ -7195,11 +7195,24 @@
         ],
         "replacement": {
           "question": "A full adder has A = 1, B = 1 and CarryIn = 0. Calculate Sum and CarryOut.",
-          "answer": "Sum = 0; CarryOut = 1, because 1 + 1 + 0 = 10 in binary.",
-          "steps": [
-            "Add the three inputs: 1 + 1 + 0 = 10₂.",
-            "Read the right bit as Sum = 0 and the left bit as carry-out = 1."
-          ]
+          "worked": {
+            "steps": [
+              {
+                "title": "Add the three input bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  1\n  1\n+ 0\n ──\n 10"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Sum = 0; Carry-out = 1",
+              "note": "The right bit is the sum; the left bit is the carry."
+            }
+          }
         }
       },
       "q4": {
@@ -7207,8 +7220,46 @@
           "L038"
         ],
         "replacement": {
-          "question": "Two separate Book objects have titles Dune and 1984. The first title changes to Foundation. What is the second title, and why?",
-          "answer": "1984. Each separately instantiated Book object has its own attribute values."
+          "question": "A library stores the title and page count of a book. Write a C# class called Book with public attributes Title (string) and Pages (int). Create an object called novel, set its title to River and its page count to 240, then display the title.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "class Book\n{\n    public string Title = \"\";\n    public int Pages;\n}",
+                    "language": "csharp"
+                  },
+                  {
+                    "type": "code",
+                    "text": "Book novel = new Book();\nnovel.Title = \"River\";\nnovel.Pages = 240;\nConsole.WriteLine(novel.Title);",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Expression",
+                  "Value"
+                ],
+                "rows": [
+                  [
+                    "novel.Title",
+                    "River"
+                  ],
+                  [
+                    "novel.Pages",
+                    "240"
+                  ]
+                ]
+              },
+              "note": "Output: River. Object-use statements belong in the calling code."
+            }
+          }
         }
       }
     },
@@ -7227,13 +7278,44 @@
           "L041"
         ],
         "replacement": {
-          "question": "An Account has balance 5. Deposit(amount) accepts positive amounts only. Trace Deposit(7), Deposit(-4), Deposit(3). Give the final balance.",
-          "answer": "5 → 12 → 12 (negative deposit rejected) → 15. Final balance: 15.",
-          "steps": [
-            "Start balance = 5. Deposit(7): 5 + 7 = 12.",
-            "Deposit(-4): reject the negative amount; balance stays 12.",
-            "Deposit(3): 12 + 3 = 15."
-          ]
+          "question": "An Account has a private integer balance. Write a public C# method Deposit that accepts an integer amount and adds it to balance only if it is greater than zero.\nTest data: starting balance 5; separate calls with 7, 0 and −4.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public void Deposit(int amount)\n{\n    if (amount > 0)\n        balance += amount;\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Amount (start balance 5)",
+                  "Final balance"
+                ],
+                "rows": [
+                  [
+                    "7",
+                    "12"
+                  ],
+                  [
+                    "0",
+                    "5"
+                  ],
+                  [
+                    "−4",
+                    "5"
+                  ]
+                ]
+              }
+            }
+          }
         }
       }
     },
@@ -7248,8 +7330,45 @@
           "L042"
         ],
         "replacement": {
-          "question": "Dog inherits Animal’s public Eat() method and defines public Bark(). Which methods can a Dog object call, and which is inherited?",
-          "answer": "Eat() and Bark(). Eat() is inherited from Animal; Bark() is defined in Dog."
+          "question": "A class called Vehicle contains a public method Start(). Write a C# subclass called Bus with a public method Stop() that displays Stopping.\nCreate a Bus object called schoolBus and call both methods.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "class Bus : Vehicle\n{\n    public void Stop()\n    {\n        Console.WriteLine(\"Stopping\");\n    }\n}",
+                    "language": "csharp"
+                  },
+                  {
+                    "type": "code",
+                    "text": "Bus schoolBus = new Bus();\nschoolBus.Start();\nschoolBus.Stop();",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Method call",
+                  "Behaviour"
+                ],
+                "rows": [
+                  [
+                    "schoolBus.Start()",
+                    "Inherited Start runs"
+                  ],
+                  [
+                    "schoolBus.Stop()",
+                    "Displays Stopping"
+                  ]
+                ]
+              }
+            }
+          }
         }
       }
     },
@@ -7259,8 +7378,44 @@
           "L031"
         ],
         "replacement": {
-          "question": "A rising-edge D-type flip-flop stores Q = 0. D becomes 1 between rising edges. What is Q?",
-          "answer": "Q remains 0 until the next triggering rising edge."
+          "question": "A rising-edge D-type flip-flop stores Q = 1. D is 0 when the clock falls, then D is 0 at the next rising edge. State Q after each edge.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace the clock edges",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Clock edge",
+                      "D",
+                      "Q after edge"
+                    ],
+                    "rows": [
+                      [
+                        "Falling",
+                        "0",
+                        "1"
+                      ],
+                      [
+                        "Rising",
+                        "0",
+                        "0"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "1, 0",
+              "note": "Q holds on falling edges."
+            }
+          }
         }
       },
       "q4": {
@@ -7268,8 +7423,37 @@
           "L043"
         ],
         "replacement": {
-          "question": "An Animal array holds a Dog then a Cat. Both override Sound(), returning Woof and Meow respectively. A loop prints each Sound() result. Give the output in order.",
-          "answer": "Woof, then Meow. The overridden method is selected using the actual type of each object."
+          "question": "The C# class Shape has a public virtual string method Name(). Write a subclass called Circle that overrides Name() to return Circle.\nTest data: Shape item = new Circle(); Console.WriteLine(item.Name());",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "class Circle : Shape\n{\n    public override string Name()\n    {\n        return \"Circle\";\n    }\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Call",
+                  "Output"
+                ],
+                "rows": [
+                  [
+                    "item.Name()",
+                    "Circle"
+                  ]
+                ]
+              },
+              "note": "The actual object is a Circle."
+            }
+          }
         }
       }
     },
@@ -7277,44 +7461,321 @@
       "q3": {
         "sourceRefs": [
           "L020"
-        ]
+        ],
+        "replacement": {
+          "question": "Values 4, 7 and 9 have been pushed onto an empty stack in that order. Which value is popped first?",
+          "worked": {
+            "steps": [
+              {
+                "title": "Follow the stack",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
+                      {
+                        "operation": "Before pop",
+                        "cells": [
+                          4,
+                          7,
+                          9
+                        ],
+                        "top": 2
+                      },
+                      {
+                        "operation": "Pop",
+                        "cells": [
+                          4,
+                          7,
+                          null
+                        ],
+                        "top": 1,
+                        "removed": 9
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "9",
+              "note": "Last in, first out."
+            }
+          }
+        }
       },
       "q4": {
         "sourceRefs": [
           "L011"
-        ]
+        ],
+        "replacement": {
+          "question": "A school club charges £3 per session. Write a C# function called Cost that accepts the number of sessions as an integer and returns the total cost.\nTest data: Cost(0), Cost(4) and Cost(7).",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public static int Cost(int sessions)\n{\n    return sessions * 3;\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Function call",
+                  "Return value"
+                ],
+                "rows": [
+                  [
+                    "Cost(0)",
+                    "0"
+                  ],
+                  [
+                    "Cost(4)",
+                    "12"
+                  ],
+                  [
+                    "Cost(7)",
+                    "21"
+                  ]
+                ]
+              }
+            }
+          }
+        }
       }
     },
     "046": {
       "q3": {
         "sourceRefs": [
           "L010"
-        ]
+        ],
+        "replacement": {
+          "question": "A loop repeatedly halves n starting at 40 using integer division. List the next three values.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace the variable",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Iteration",
+                      "n"
+                    ],
+                    "rows": [
+                      [
+                        "Start",
+                        "40"
+                      ],
+                      [
+                        "1",
+                        "20"
+                      ],
+                      [
+                        "2",
+                        "10"
+                      ],
+                      [
+                        "3",
+                        "5"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "20, 10, 5"
+            }
+          }
+        }
       },
       "q4": {
         "sourceRefs": [
           "L045"
-        ]
+        ],
+        "replacement": {
+          "question": "The C# function below calculates a power of two. Trace PowerTwo(2). Show the order of calls and returns.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Follow the active calls",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
+                      {
+                        "operation": "Call 2",
+                        "cells": [
+                          2,
+                          null,
+                          null
+                        ],
+                        "top": 0
+                      },
+                      {
+                        "operation": "Call 1",
+                        "cells": [
+                          2,
+                          1,
+                          null
+                        ],
+                        "top": 1
+                      },
+                      {
+                        "operation": "Call 0",
+                        "cells": [
+                          2,
+                          1,
+                          0
+                        ],
+                        "top": 2
+                      },
+                      {
+                        "operation": "Return 1",
+                        "cells": [
+                          2,
+                          1,
+                          null
+                        ],
+                        "top": 1
+                      },
+                      {
+                        "operation": "Return 2",
+                        "cells": [
+                          2,
+                          null,
+                          null
+                        ],
+                        "top": 0
+                      },
+                      {
+                        "operation": "Return 4",
+                        "cells": [
+                          null,
+                          null,
+                          null
+                        ],
+                        "top": -1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "2. Calculate the returned values",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "PowerTwo(0) = 1\nPowerTwo(1) = 2 × 1 = 2\nPowerTwo(2) = 2 × 2 = 4"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "4"
+            }
+          },
+          "questionCode": "int PowerTwo(int n)\n{\n    if (n == 0) return 1;\n    return 2 * PowerTwo(n - 1);\n}"
+        }
       }
     },
     "047": {
       "q3": {
         "sourceRefs": [
-          "L017",
           "L038"
         ],
         "replacement": {
           "question": "What is the difference between an object reference and the object itself?",
-          "answer": "A reference identifies an object; the object contains its own state. An array is also an object in C#."
+          "answer": "A reference identifies an object. The object stores its own attribute values."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L013"
+          "L013",
+          "L014"
         ],
         "replacement": {
-          "question": "A zero-indexed 4 × 3 array a starts with zeros. For r = 0 to 3 inclusive, set a[r,2] = r + 1. Give the last column from top to bottom.",
-          "answer": "1, 2, 3, 4. Column index 2 is the last column; each row receives r + 1."
+          "question": "An existing C# integer array called seats has 4 rows and 3 columns, initially all zero. Write a loop that stores the numbers 1 to 4 in the last column, in row order.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "for (int r = 0; r < 4; r++)\n{\n    seats[r, 2] = r + 1;\n}",
+                    "language": "csharp"
+                  }
+                ]
+              },
+              {
+                "title": "Final array",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Row",
+                      "Col 0",
+                      "Col 1",
+                      "Col 2"
+                    ],
+                    "rows": [
+                      [
+                        "0",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      [
+                        "1",
+                        "0",
+                        "0",
+                        "2"
+                      ],
+                      [
+                        "2",
+                        "0",
+                        "0",
+                        "3"
+                      ],
+                      [
+                        "3",
+                        "0",
+                        "0",
+                        "4"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      0,
+                      1,
+                      2,
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Last column: 1, 2, 3, 4"
+            }
+          }
         }
       }
     },
@@ -7324,14 +7785,69 @@
           "L046"
         ],
         "replacement": {
-          "question": "What is aliasing in object references?",
-          "answer": "Two or more references refer to the same object."
+          "question": "Why must a recursive call move towards its base case?",
+          "answer": "So that the recursion eventually stops instead of making more calls indefinitely."
         }
       },
       "q4": {
         "sourceRefs": [
           "L031"
-        ]
+        ],
+        "replacement": {
+          "question": "A rising-edge D-type flip-flop initially stores Q = 0. At the first rising clock edge D = 1. D then changes to 0 before the falling edge. At the next rising edge D = 0.\nState Q after each of these four events.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace the stored output",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Event",
+                      "D",
+                      "Q",
+                      "Action"
+                    ],
+                    "rows": [
+                      [
+                        "Rising edge 1",
+                        "1",
+                        "1",
+                        "Copy D"
+                      ],
+                      [
+                        "D changes",
+                        "0",
+                        "1",
+                        "Hold"
+                      ],
+                      [
+                        "Falling edge",
+                        "0",
+                        "1",
+                        "Hold"
+                      ],
+                      [
+                        "Rising edge 2",
+                        "0",
+                        "0",
+                        "Copy D"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      0,
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Q: 1, 1, 1, 0"
+            }
+          }
+        }
       }
     },
     "049": {
@@ -7349,14 +7865,90 @@
           "L020"
         ],
         "replacement": {
-          "question": "An empty stack performs push(A), push(B), push(C), x=pop(), push(D), push(x), pop(). Give the final stack from bottom to top.",
-          "answer": "A, B, D. The first pop stores C in x. After pushing D and then C, the final pop removes C.",
-          "steps": [
-            "Push A, B, C: [A, B, C].",
-            "x = pop(): x = C; stack = [A, B].",
-            "Push D, then x: [A, B, D, C].",
-            "Pop: remove C; stack = [A, B, D]."
-          ]
+          "question": "A stack contains 4 and 7 from bottom to top (top = 1). Apply push(9), x = pop(), push(6), push(x), pop().\nGive the final stack from bottom to top, the value of x and the final top index.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Follow the stack",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 4,
+                    "states": [
+                      {
+                        "operation": "Start",
+                        "cells": [
+                          4,
+                          7,
+                          null,
+                          null
+                        ],
+                        "top": 1
+                      },
+                      {
+                        "operation": "Push 9",
+                        "cells": [
+                          4,
+                          7,
+                          9,
+                          null
+                        ],
+                        "top": 2
+                      },
+                      {
+                        "operation": "Pop to x",
+                        "cells": [
+                          4,
+                          7,
+                          null,
+                          null
+                        ],
+                        "top": 1,
+                        "removed": 9
+                      },
+                      {
+                        "operation": "Push 6",
+                        "cells": [
+                          4,
+                          7,
+                          6,
+                          null
+                        ],
+                        "top": 2
+                      },
+                      {
+                        "operation": "Push x",
+                        "cells": [
+                          4,
+                          7,
+                          6,
+                          9
+                        ],
+                        "top": 3
+                      },
+                      {
+                        "operation": "Pop",
+                        "cells": [
+                          4,
+                          7,
+                          6,
+                          null
+                        ],
+                        "top": 2,
+                        "removed": 9
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "4, 7, 6",
+              "note": "x = 9; top = 2."
+            }
+          }
         }
       }
     },
@@ -7372,11 +7964,43 @@
       },
       "q4": {
         "sourceRefs": [
-          "L020"
+          "L040"
         ],
         "replacement": {
-          "question": "An empty queue performs enqueue(A), enqueue(B), enqueue(C), x=dequeue(), enqueue(x), dequeue(). Give the final queue from front to rear.",
-          "answer": "C, A. The first dequeue removes A into x; A is added at the rear, then B is removed."
+          "question": "A C# class called Ticket has a public integer attribute Price. Write a constructor that accepts an integer price and stores it in Price.\nTest data: new Ticket(0) and new Ticket(12).",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public Ticket(int price)\n{\n    Price = price;\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Object creation",
+                  "Price attribute"
+                ],
+                "rows": [
+                  [
+                    "new Ticket(0)",
+                    "0"
+                  ],
+                  [
+                    "new Ticket(12)",
+                    "12"
+                  ]
+                ]
+              }
+            }
+          }
         }
       }
     },
