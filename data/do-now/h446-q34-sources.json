@@ -529,7 +529,48 @@
         ],
         "replacement": {
           "question": "Enqueue X, then Y, onto an empty queue. Dequeue once. What remains?",
-          "answer": "Y remains at the front. X was removed first because a queue is FIFO."
+          "worked": {
+            "steps": [
+              {
+                "title": "Follow the queue",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Operation",
+                      "Front",
+                      "Rear"
+                    ],
+                    "rows": [
+                      [
+                        "Enqueue X",
+                        "X",
+                        "X"
+                      ],
+                      [
+                        "Enqueue Y",
+                        "X",
+                        "Y"
+                      ],
+                      [
+                        "Dequeue X",
+                        "Y",
+                        "Y"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Y remains",
+              "note": "X was removed first (FIFO)."
+            }
+          }
         }
       },
       "q4": {
@@ -777,13 +818,22 @@
           "worked": {
             "steps": [
               {
-                "title": "Follow the stack",
+                "title": "1. Start and first operations",
                 "blocks": [
                   {
                     "type": "structure-trace",
                     "kind": "stack",
                     "capacity": 3,
                     "states": [
+                      {
+                        "operation": "Start",
+                        "cells": [
+                          null,
+                          null,
+                          null
+                        ],
+                        "top": -1
+                      },
                       {
                         "operation": "Push 12",
                         "cells": [
@@ -793,6 +843,27 @@
                         ],
                         "top": 0
                       },
+                      {
+                        "operation": "Push 5",
+                        "cells": [
+                          12,
+                          5,
+                          null
+                        ],
+                        "top": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "2. Continue the stack",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
                       {
                         "operation": "Push 5",
                         "cells": [
@@ -820,6 +891,27 @@
                           null
                         ],
                         "top": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "3. Finish the stack",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
+                      {
+                        "operation": "Push 7",
+                        "cells": [
+                          12,
+                          7,
+                          null
+                        ],
+                        "top": 1
                       },
                       {
                         "operation": "Push 6",
@@ -839,7 +931,8 @@
               "label": "FINAL ANSWER",
               "value": "12, 7, 6",
               "note": "x = 5; top = 2."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -920,13 +1013,23 @@
           "worked": {
             "steps": [
               {
-                "title": "Follow the queue",
+                "title": "1. Start and first operations",
                 "blocks": [
                   {
                     "type": "structure-trace",
                     "kind": "queue",
                     "capacity": 3,
                     "states": [
+                      {
+                        "operation": "Start",
+                        "cells": [
+                          null,
+                          null,
+                          null
+                        ],
+                        "front": 0,
+                        "rear": -1
+                      },
                       {
                         "operation": "Enqueue 5",
                         "cells": [
@@ -937,6 +1040,28 @@
                         "front": 0,
                         "rear": 0
                       },
+                      {
+                        "operation": "Enqueue 8",
+                        "cells": [
+                          5,
+                          8,
+                          null
+                        ],
+                        "front": 0,
+                        "rear": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "2. Continue the queue",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "queue",
+                    "capacity": 3,
+                    "states": [
                       {
                         "operation": "Enqueue 8",
                         "cells": [
@@ -967,6 +1092,28 @@
                         ],
                         "front": 1,
                         "rear": 2
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "3. Finish the queue",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "queue",
+                    "capacity": 3,
+                    "states": [
+                      {
+                        "operation": "Enqueue 12",
+                        "cells": [
+                          null,
+                          8,
+                          12
+                        ],
+                        "front": 1,
+                        "rear": 2
                       },
                       {
                         "operation": "Dequeue",
@@ -988,7 +1135,8 @@
               "label": "FINAL ANSWER",
               "value": "12",
               "note": "Front = 2; rear = 2."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -2403,7 +2551,7 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace the stack",
+                "title": "1. Start and first operations",
                 "blocks": [
                   {
                     "type": "structure-trace",
@@ -2437,6 +2585,28 @@
                         ],
                         "top": 1,
                         "removed": 9
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "2. Continue the stack",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
+                      {
+                        "operation": "Pop",
+                        "cells": [
+                          2,
+                          6,
+                          null
+                        ],
+                        "top": 1,
+                        "removed": 9
                       },
                       {
                         "operation": "Pop",
@@ -2448,6 +2618,27 @@
                         "top": 0,
                         "removed": 6
                       },
+                      {
+                        "operation": "Push 4",
+                        "cells": [
+                          2,
+                          4,
+                          null
+                        ],
+                        "top": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "3. Finish the stack",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
                       {
                         "operation": "Push 4",
                         "cells": [
@@ -2475,7 +2666,8 @@
               "label": "FINAL ANSWER",
               "value": "2, 4, 7",
               "note": "Removed 9 then 6; top = 2."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -3220,7 +3412,7 @@
           "worked": {
             "steps": [
               {
-                "title": "Follow the queue",
+                "title": "1. Start and first operations",
                 "blocks": [
                   {
                     "type": "structure-trace",
@@ -3250,6 +3442,29 @@
                         "rear": 1,
                         "removed": 11
                       },
+                      {
+                        "operation": "Enqueue 23",
+                        "cells": [
+                          null,
+                          16,
+                          23,
+                          null
+                        ],
+                        "front": 1,
+                        "rear": 2
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "2. Finish the queue",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "queue",
+                    "capacity": 4,
+                    "states": [
                       {
                         "operation": "Enqueue 23",
                         "cells": [
@@ -3293,7 +3508,8 @@
               "label": "FINAL ANSWER",
               "value": "23, 30",
               "note": "Removed: 11 then 16; front = 2; rear = 3."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -3829,9 +4045,10 @@
         "replacement": {
           "question": "Trace the recursive C# function below for TriplePower(2). Show the call order and returned values.",
           "worked": {
+            "presentation": "stepper",
             "steps": [
               {
-                "title": "1. Follow the calls",
+                "title": "1. Build the call stack (boxes show n)",
                 "blocks": [
                   {
                     "type": "structure-trace",
@@ -3864,7 +4081,23 @@
                           0
                         ],
                         "top": 2
-                      },
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "TriplePower(2): 3 × ?; TriplePower(1): 3 × ?. Base case: TriplePower(0) returns 1."
+                  }
+                ]
+              },
+              {
+                "title": "2. Return from TriplePower(0)",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
                       {
                         "operation": "Return 1",
                         "cells": [
@@ -3873,7 +4106,24 @@
                           null
                         ],
                         "top": 1
-                      },
+                      }
+                    ]
+                  },
+                  {
+                    "type": "code",
+                    "text": "TriplePower(0) = 1 (base case)",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "3. Return from TriplePower(1)",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
                       {
                         "operation": "Return 3",
                         "cells": [
@@ -3882,7 +4132,24 @@
                           null
                         ],
                         "top": 0
-                      },
+                      }
+                    ]
+                  },
+                  {
+                    "type": "code",
+                    "text": "TriplePower(1) = 3 × 1 = 3",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "4. Return from TriplePower(2)",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
                       {
                         "operation": "Return 9",
                         "cells": [
@@ -3893,15 +4160,15 @@
                         "top": -1
                       }
                     ]
-                  }
-                ]
-              },
-              {
-                "title": "2. Calculate returns",
-                "blocks": [
+                  },
                   {
                     "type": "code",
-                    "text": "TriplePower(0) = 1\nTriplePower(1) = 3 × 1 = 3\nTriplePower(2) = 3 × 3 = 9"
+                    "text": "TriplePower(2) = 3 × 3 = 9",
+                    "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "No active calls remain."
                   }
                 ]
               }
@@ -3932,45 +4199,137 @@
         "replacement": {
           "question": "Trace the recursive function below for AddOdds(3). Give the return value for each call as the calls finish.",
           "worked": {
+            "presentation": "stepper",
             "steps": [
               {
-                "title": "Return from each call",
+                "title": "1. Build the call stack (boxes show n)",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Call",
-                      "Calculation",
-                      "Return"
-                    ],
-                    "rows": [
-                      [
-                        "AddOdds(1)",
-                        "Base case",
-                        "1"
-                      ],
-                      [
-                        "AddOdds(2)",
-                        "3 + 1",
-                        "4"
-                      ],
-                      [
-                        "AddOdds(3)",
-                        "5 + 4",
-                        "9"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      2
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
+                      {
+                        "operation": "Call 3",
+                        "cells": [
+                          3,
+                          null,
+                          null
+                        ],
+                        "top": 0
+                      },
+                      {
+                        "operation": "Call 2",
+                        "cells": [
+                          3,
+                          2,
+                          null
+                        ],
+                        "top": 1
+                      },
+                      {
+                        "operation": "Call 1",
+                        "cells": [
+                          3,
+                          2,
+                          1
+                        ],
+                        "top": 2
+                      }
                     ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "AddOdds(3): 5 + ?; AddOdds(2): 3 + ?. Base case: AddOdds(1) returns 1."
+                  }
+                ]
+              },
+              {
+                "title": "2. Return from AddOdds(1)",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
+                      {
+                        "operation": "Return 1",
+                        "cells": [
+                          3,
+                          2,
+                          null
+                        ],
+                        "top": 1
+                      }
+                    ]
+                  },
+                  {
+                    "type": "code",
+                    "text": "AddOdds(1) = 1 (base case)",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "3. Return from AddOdds(2)",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
+                      {
+                        "operation": "Return 4",
+                        "cells": [
+                          3,
+                          null,
+                          null
+                        ],
+                        "top": 0
+                      }
+                    ]
+                  },
+                  {
+                    "type": "code",
+                    "text": "AddOdds(2) = 3 + 1 = 4",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "4. Return from AddOdds(3)",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
+                      {
+                        "operation": "Return 9",
+                        "cells": [
+                          null,
+                          null,
+                          null
+                        ],
+                        "top": -1
+                      }
+                    ]
+                  },
+                  {
+                    "type": "code",
+                    "text": "AddOdds(3) = 5 + 4 = 9",
+                    "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "No active calls remain."
                   }
                 ]
               }
             ],
             "final": {
               "label": "FINAL ANSWER",
-              "value": "9",
-              "note": "Each active call keeps its own n."
+              "value": "9"
             }
           },
           "questionCode": "int AddOdds(int n)\n{\n    if (n == 1) return 1;\n    return (2*n - 1) + AddOdds(n - 1);\n}"
@@ -4778,7 +5137,7 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace the stack",
+                "title": "1. Start and first operations",
                 "blocks": [
                   {
                     "type": "structure-trace",
@@ -4804,6 +5163,27 @@
                         "top": 0,
                         "removed": 8
                       },
+                      {
+                        "operation": "Push 5",
+                        "cells": [
+                          3,
+                          5,
+                          null
+                        ],
+                        "top": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "2. Finish the stack",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
                       {
                         "operation": "Push 5",
                         "cells": [
@@ -4841,7 +5221,8 @@
               "label": "FINAL ANSWER",
               "value": "3,5",
               "note": "Removed 8 twice; x = 8; top = 1."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -4865,7 +5246,7 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace the queue",
+                "title": "1. Start and first operations",
                 "blocks": [
                   {
                     "type": "structure-trace",
@@ -4897,6 +5278,30 @@
                         "rear": 2,
                         "removed": 6
                       },
+                      {
+                        "operation": "Enqueue 12",
+                        "cells": [
+                          null,
+                          null,
+                          9,
+                          12,
+                          null
+                        ],
+                        "front": 2,
+                        "rear": 3
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "2. Finish the queue",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "queue",
+                    "capacity": 5,
+                    "states": [
                       {
                         "operation": "Enqueue 12",
                         "cells": [
@@ -4943,7 +5348,8 @@
               "label": "FINAL ANSWER",
               "value": "12,6",
               "note": "x = 6; front = 3; rear = 4."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -5407,7 +5813,7 @@
           "worked": {
             "steps": [
               {
-                "title": "Follow the stack",
+                "title": "1. Start and first operations",
                 "blocks": [
                   {
                     "type": "structure-trace",
@@ -5441,6 +5847,28 @@
                         ],
                         "top": 1,
                         "removed": 30
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "2. Continue the stack",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
+                      {
+                        "operation": "Undo",
+                        "cells": [
+                          10,
+                          20,
+                          null
+                        ],
+                        "top": 1,
+                        "removed": 30
                       },
                       {
                         "operation": "Undo",
@@ -5452,6 +5880,27 @@
                         "top": 0,
                         "removed": 20
                       },
+                      {
+                        "operation": "Push 40",
+                        "cells": [
+                          10,
+                          40,
+                          null
+                        ],
+                        "top": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "3. Finish the stack",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
                       {
                         "operation": "Push 40",
                         "cells": [
@@ -5480,7 +5929,8 @@
               "label": "FINAL ANSWER",
               "value": "10 remains",
               "note": "Undone in order: 30,20,40."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -7880,7 +8330,7 @@
           "worked": {
             "steps": [
               {
-                "title": "Stack",
+                "title": "1. Pop from the stack",
                 "blocks": [
                   {
                     "type": "structure-trace",
@@ -7907,11 +8357,15 @@
                         "removed": 2
                       }
                     ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "The returned value is 2."
                   }
                 ]
               },
               {
-                "title": "Queue",
+                "title": "2. Enqueue 2, then dequeue",
                 "blocks": [
                   {
                     "type": "structure-trace",
@@ -7958,7 +8412,8 @@
               "label": "FINAL ANSWER",
               "value": "Stack: 4,9; queue: 8,2",
               "note": "Queue removed 7."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -10814,7 +11269,7 @@
           "worked": {
             "steps": [
               {
-                "title": "Follow the stack",
+                "title": "1. Start and first operations",
                 "blocks": [
                   {
                     "type": "structure-trace",
@@ -10839,6 +11294,28 @@
                         ],
                         "top": 2
                       },
+                      {
+                        "operation": "Pop to x",
+                        "cells": [
+                          2,
+                          5,
+                          null
+                        ],
+                        "top": 1,
+                        "removed": 8
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "2. Finish the stack",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
                       {
                         "operation": "Pop to x",
                         "cells": [
@@ -10877,7 +11354,8 @@
               "label": "FINAL ANSWER",
               "value": "2,9",
               "note": "Removed 8 then 5; x = 8; top = 1."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -11688,50 +12166,180 @@
         "replacement": {
           "question": "Trace the recursive C# function below for SumEven(3). Give the order in which calls finish and the value each returns.",
           "worked": {
+            "presentation": "stepper",
             "steps": [
               {
-                "title": "Return from each call",
+                "title": "1. Build the call stack (boxes show n)",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Call",
-                      "Calculation",
-                      "Return"
-                    ],
-                    "rows": [
-                      [
-                        "SumEven(0)",
-                        "Base case",
-                        "0"
-                      ],
-                      [
-                        "SumEven(1)",
-                        "2 + 0",
-                        "2"
-                      ],
-                      [
-                        "SumEven(2)",
-                        "4 + 2",
-                        "6"
-                      ],
-                      [
-                        "SumEven(3)",
-                        "6 + 6",
-                        "12"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      3
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 4,
+                    "states": [
+                      {
+                        "operation": "Call 3",
+                        "cells": [
+                          3,
+                          null,
+                          null,
+                          null
+                        ],
+                        "top": 0
+                      },
+                      {
+                        "operation": "Call 2",
+                        "cells": [
+                          3,
+                          2,
+                          null,
+                          null
+                        ],
+                        "top": 1
+                      },
+                      {
+                        "operation": "Call 1",
+                        "cells": [
+                          3,
+                          2,
+                          1,
+                          null
+                        ],
+                        "top": 2
+                      },
+                      {
+                        "operation": "Call 0",
+                        "cells": [
+                          3,
+                          2,
+                          1,
+                          0
+                        ],
+                        "top": 3
+                      }
                     ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "SumEven(3): 6 + ?; SumEven(2): 4 + ?; SumEven(1): 2 + ?. Base case: SumEven(0) returns 0."
+                  }
+                ]
+              },
+              {
+                "title": "2. Return from SumEven(0)",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 4,
+                    "states": [
+                      {
+                        "operation": "Return 0",
+                        "cells": [
+                          3,
+                          2,
+                          1,
+                          null
+                        ],
+                        "top": 2
+                      }
+                    ]
+                  },
+                  {
+                    "type": "code",
+                    "text": "SumEven(0) = 0 (base case)",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "3. Return from SumEven(1)",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 4,
+                    "states": [
+                      {
+                        "operation": "Return 2",
+                        "cells": [
+                          3,
+                          2,
+                          null,
+                          null
+                        ],
+                        "top": 1
+                      }
+                    ]
+                  },
+                  {
+                    "type": "code",
+                    "text": "SumEven(1) = 2 + 0 = 2",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "4. Return from SumEven(2)",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 4,
+                    "states": [
+                      {
+                        "operation": "Return 6",
+                        "cells": [
+                          3,
+                          null,
+                          null,
+                          null
+                        ],
+                        "top": 0
+                      }
+                    ]
+                  },
+                  {
+                    "type": "code",
+                    "text": "SumEven(2) = 4 + 2 = 6",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "5. Return from SumEven(3)",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 4,
+                    "states": [
+                      {
+                        "operation": "Return 12",
+                        "cells": [
+                          null,
+                          null,
+                          null,
+                          null
+                        ],
+                        "top": -1
+                      }
+                    ]
+                  },
+                  {
+                    "type": "code",
+                    "text": "SumEven(3) = 6 + 6 = 12",
+                    "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "No active calls remain."
                   }
                 ]
               }
             ],
             "final": {
               "label": "FINAL ANSWER",
-              "value": "12",
-              "note": "Calls are made from n=3 down to n=0; returns occur in reverse order."
+              "value": "12"
             }
           },
           "questionCode": "int SumEven(int n)\n{\n    if (n == 0) return 0;\n    return 2*n + SumEven(n - 1);\n}"
@@ -12426,7 +13034,7 @@
           "worked": {
             "steps": [
               {
-                "title": "Follow the queue",
+                "title": "1. Start and first operations",
                 "blocks": [
                   {
                     "type": "structure-trace",
@@ -12458,6 +13066,30 @@
                         "rear": 1,
                         "removed": 5
                       },
+                      {
+                        "operation": "Enqueue 12",
+                        "cells": [
+                          null,
+                          8,
+                          12,
+                          null,
+                          null
+                        ],
+                        "front": 1,
+                        "rear": 2
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "2. Finish the queue",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "queue",
+                    "capacity": 5,
+                    "states": [
                       {
                         "operation": "Enqueue 12",
                         "cells": [
@@ -12504,7 +13136,8 @@
               "label": "FINAL ANSWER",
               "value": "12,5",
               "note": "x = 5; front = 2; rear = 3."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -13805,13 +14438,23 @@
           "worked": {
             "steps": [
               {
-                "title": "1. Follow the queue",
+                "title": "1. Start and first operations",
                 "blocks": [
                   {
                     "type": "structure-trace",
                     "kind": "queue",
                     "capacity": 3,
                     "states": [
+                      {
+                        "operation": "Start",
+                        "cells": [
+                          null,
+                          null,
+                          null
+                        ],
+                        "front": 0,
+                        "rear": -1
+                      },
                       {
                         "operation": "Enqueue 6",
                         "cells": [
@@ -13822,6 +14465,28 @@
                         "front": 0,
                         "rear": 0
                       },
+                      {
+                        "operation": "Enqueue 9",
+                        "cells": [
+                          6,
+                          9,
+                          null
+                        ],
+                        "front": 0,
+                        "rear": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "2. Finish the queue",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "queue",
+                    "capacity": 3,
+                    "states": [
                       {
                         "operation": "Enqueue 9",
                         "cells": [
@@ -13856,22 +14521,14 @@
                     ]
                   }
                 ]
-              },
-              {
-                "title": "2. Read the queue",
-                "blocks": [
-                  {
-                    "type": "text",
-                    "text": "Dequeue removes 6. The active items now occupy indexes 1 and 2."
-                  }
-                ]
               }
             ],
             "final": {
               "label": "FINAL ANSWER",
               "value": "9, 12",
               "note": "Removed: 6. Front = 1; rear = 2."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -14012,13 +14669,21 @@
           "worked": {
             "steps": [
               {
-                "title": "1. Follow the stack",
+                "title": "1. Start and first operations",
                 "blocks": [
                   {
                     "type": "structure-trace",
                     "kind": "stack",
                     "capacity": 2,
                     "states": [
+                      {
+                        "operation": "Start",
+                        "cells": [
+                          null,
+                          null
+                        ],
+                        "top": -1
+                      },
                       {
                         "operation": "Push 5",
                         "cells": [
@@ -14027,6 +14692,26 @@
                         ],
                         "top": 0
                       },
+                      {
+                        "operation": "Push 8",
+                        "cells": [
+                          5,
+                          8
+                        ],
+                        "top": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "2. Continue the stack",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 2,
+                    "states": [
                       {
                         "operation": "Push 8",
                         "cells": [
@@ -14051,6 +14736,26 @@
                           3
                         ],
                         "top": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "3. Finish the stack",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 2,
+                    "states": [
+                      {
+                        "operation": "Push 3",
+                        "cells": [
+                          5,
+                          3
+                        ],
+                        "top": 1
                       },
                       {
                         "operation": "Pop",
@@ -14064,22 +14769,14 @@
                     ]
                   }
                 ]
-              },
-              {
-                "title": "2. Read the removed values",
-                "blocks": [
-                  {
-                    "type": "text",
-                    "text": "The first pop removes 8; the second removes 3."
-                  }
-                ]
               }
             ],
             "final": {
               "label": "FINAL ANSWER",
               "value": "Remaining: 5",
               "note": "Removed in order: 8, 3. Top = 0."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -14453,13 +15150,22 @@
           "worked": {
             "steps": [
               {
-                "title": "Follow the stack",
+                "title": "1. Start and first operations",
                 "blocks": [
                   {
                     "type": "structure-trace",
                     "kind": "stack",
                     "capacity": 3,
                     "states": [
+                      {
+                        "operation": "Start",
+                        "cells": [
+                          null,
+                          null,
+                          null
+                        ],
+                        "top": -1
+                      },
                       {
                         "operation": "Push 4",
                         "cells": [
@@ -14469,6 +15175,27 @@
                         ],
                         "top": 0
                       },
+                      {
+                        "operation": "Push 7",
+                        "cells": [
+                          4,
+                          7,
+                          null
+                        ],
+                        "top": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "2. Continue the stack",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
                       {
                         "operation": "Push 7",
                         "cells": [
@@ -14487,6 +15214,28 @@
                         ],
                         "top": 2
                       },
+                      {
+                        "operation": "Pop",
+                        "cells": [
+                          4,
+                          7,
+                          null
+                        ],
+                        "top": 1,
+                        "removed": 9
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "3. Finish the stack",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
                       {
                         "operation": "Pop",
                         "cells": [
@@ -14515,7 +15264,8 @@
               "label": "FINAL ANSWER",
               "value": "6, 7, 4",
               "note": "Top = 2. Removed: 9."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       },
@@ -14579,13 +15329,24 @@
           "worked": {
             "steps": [
               {
-                "title": "Follow the queue",
+                "title": "1. Start and first operations",
                 "blocks": [
                   {
                     "type": "structure-trace",
                     "kind": "queue",
                     "capacity": 4,
                     "states": [
+                      {
+                        "operation": "Start",
+                        "cells": [
+                          null,
+                          null,
+                          null,
+                          null
+                        ],
+                        "front": 0,
+                        "rear": -1
+                      },
                       {
                         "operation": "Enqueue 4",
                         "cells": [
@@ -14597,6 +15358,29 @@
                         "front": 0,
                         "rear": 0
                       },
+                      {
+                        "operation": "Enqueue 7",
+                        "cells": [
+                          4,
+                          7,
+                          null,
+                          null
+                        ],
+                        "front": 0,
+                        "rear": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "2. Continue the queue",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "queue",
+                    "capacity": 4,
+                    "states": [
                       {
                         "operation": "Enqueue 7",
                         "cells": [
@@ -14630,6 +15414,30 @@
                         "front": 1,
                         "rear": 2,
                         "removed": 4
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "3. Finish the queue",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "queue",
+                    "capacity": 4,
+                    "states": [
+                      {
+                        "operation": "Dequeue",
+                        "cells": [
+                          null,
+                          7,
+                          9,
+                          null
+                        ],
+                        "front": 1,
+                        "rear": 2,
+                        "removed": 4
                       },
                       {
                         "operation": "Enqueue 6",
@@ -14651,7 +15459,8 @@
               "label": "FINAL ANSWER",
               "value": "7, 9, 6",
               "note": "Front = 1; rear = 3. Removed: 4."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       },
@@ -14786,13 +15595,23 @@
           "worked": {
             "steps": [
               {
-                "title": "1. Follow the queue",
+                "title": "1. Start and first operations",
                 "blocks": [
                   {
                     "type": "structure-trace",
                     "kind": "queue",
                     "capacity": 3,
                     "states": [
+                      {
+                        "operation": "Start",
+                        "cells": [
+                          null,
+                          null,
+                          null
+                        ],
+                        "front": 0,
+                        "rear": -1
+                      },
                       {
                         "operation": "Enqueue 21",
                         "cells": [
@@ -14803,6 +15622,28 @@
                         "front": 0,
                         "rear": 0
                       },
+                      {
+                        "operation": "Enqueue 34",
+                        "cells": [
+                          21,
+                          34,
+                          null
+                        ],
+                        "front": 0,
+                        "rear": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "2. Continue the queue",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "queue",
+                    "capacity": 3,
+                    "states": [
                       {
                         "operation": "Enqueue 34",
                         "cells": [
@@ -14833,6 +15674,28 @@
                         ],
                         "front": 1,
                         "rear": 2
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "3. Finish the queue",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "queue",
+                    "capacity": 3,
+                    "states": [
+                      {
+                        "operation": "Enqueue 18",
+                        "cells": [
+                          null,
+                          34,
+                          18
+                        ],
+                        "front": 1,
+                        "rear": 2
                       },
                       {
                         "operation": "Dequeue",
@@ -14854,7 +15717,8 @@
               "label": "FINAL ANSWER",
               "value": "Remaining: 18",
               "note": "Removed: 21, 34. Front = 2; rear = 2."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -15297,13 +16161,21 @@
           "worked": {
             "steps": [
               {
-                "title": "Follow the stack",
+                "title": "1. Start and first operations",
                 "blocks": [
                   {
                     "type": "structure-trace",
                     "kind": "stack",
                     "capacity": 2,
                     "states": [
+                      {
+                        "operation": "Start",
+                        "cells": [
+                          null,
+                          null
+                        ],
+                        "top": -1
+                      },
                       {
                         "operation": "Push 4",
                         "cells": [
@@ -15312,6 +16184,26 @@
                         ],
                         "top": 0
                       },
+                      {
+                        "operation": "Push 7",
+                        "cells": [
+                          4,
+                          7
+                        ],
+                        "top": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "2. Finish the stack",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 2,
+                    "states": [
                       {
                         "operation": "Push 7",
                         "cells": [
@@ -15346,7 +16238,8 @@
               "label": "FINAL ANSWER",
               "value": "9",
               "note": "7 was removed; 9 is now on top."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       },
@@ -15814,9 +16707,10 @@
         "replacement": {
           "question": "The C# function below calculates a power of two. Trace PowerTwo(2). Show the order of calls and returns.",
           "worked": {
+            "presentation": "stepper",
             "steps": [
               {
-                "title": "1. Follow the active calls",
+                "title": "1. Build the call stack (boxes show n)",
                 "blocks": [
                   {
                     "type": "structure-trace",
@@ -15849,7 +16743,23 @@
                           0
                         ],
                         "top": 2
-                      },
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "PowerTwo(2): 2 × ?; PowerTwo(1): 2 × ?. Base case: PowerTwo(0) returns 1."
+                  }
+                ]
+              },
+              {
+                "title": "2. Return from PowerTwo(0)",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
                       {
                         "operation": "Return 1",
                         "cells": [
@@ -15858,7 +16768,24 @@
                           null
                         ],
                         "top": 1
-                      },
+                      }
+                    ]
+                  },
+                  {
+                    "type": "code",
+                    "text": "PowerTwo(0) = 1 (base case)",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "3. Return from PowerTwo(1)",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
                       {
                         "operation": "Return 2",
                         "cells": [
@@ -15867,7 +16794,24 @@
                           null
                         ],
                         "top": 0
-                      },
+                      }
+                    ]
+                  },
+                  {
+                    "type": "code",
+                    "text": "PowerTwo(1) = 2 × 1 = 2",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "4. Return from PowerTwo(2)",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
                       {
                         "operation": "Return 4",
                         "cells": [
@@ -15878,15 +16822,15 @@
                         "top": -1
                       }
                     ]
-                  }
-                ]
-              },
-              {
-                "title": "2. Calculate the returned values",
-                "blocks": [
+                  },
                   {
                     "type": "code",
-                    "text": "PowerTwo(0) = 1\nPowerTwo(1) = 2 × 1 = 2\nPowerTwo(2) = 2 × 2 = 4"
+                    "text": "PowerTwo(2) = 2 × 2 = 4",
+                    "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "No active calls remain."
                   }
                 ]
               }
@@ -16074,7 +17018,7 @@
           "worked": {
             "steps": [
               {
-                "title": "Follow the stack",
+                "title": "1. Start and first operations",
                 "blocks": [
                   {
                     "type": "structure-trace",
@@ -16111,6 +17055,29 @@
                         ],
                         "top": 1,
                         "removed": 9
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "2. Continue the stack",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 4,
+                    "states": [
+                      {
+                        "operation": "Pop to x",
+                        "cells": [
+                          4,
+                          7,
+                          null,
+                          null
+                        ],
+                        "top": 1,
+                        "removed": 9
                       },
                       {
                         "operation": "Push 6",
@@ -16122,6 +17089,28 @@
                         ],
                         "top": 2
                       },
+                      {
+                        "operation": "Push x",
+                        "cells": [
+                          4,
+                          7,
+                          6,
+                          9
+                        ],
+                        "top": 3
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "3. Finish the stack",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 4,
+                    "states": [
                       {
                         "operation": "Push x",
                         "cells": [
@@ -16152,7 +17141,8 @@
               "label": "FINAL ANSWER",
               "value": "4, 7, 6",
               "note": "x = 9; top = 2."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -16457,9 +17447,92 @@
         "replacement": {
           "question": "A queue contains 4, 8, 2 from front to rear. Dequeue all three values and push each onto an empty stack. Give the stack's pop order.",
           "worked": {
+            "presentation": "stepper",
             "steps": [
               {
-                "title": "Transfer into the stack",
+                "title": "1. Dequeue the values in FIFO order",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "queue",
+                    "capacity": 3,
+                    "states": [
+                      {
+                        "operation": "Start",
+                        "cells": [
+                          4,
+                          8,
+                          2
+                        ],
+                        "front": 0,
+                        "rear": 2
+                      },
+                      {
+                        "operation": "Dequeue",
+                        "cells": [
+                          null,
+                          8,
+                          2
+                        ],
+                        "front": 1,
+                        "rear": 2,
+                        "removed": 4
+                      },
+                      {
+                        "operation": "Dequeue",
+                        "cells": [
+                          null,
+                          null,
+                          2
+                        ],
+                        "front": 2,
+                        "rear": 2,
+                        "removed": 8
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "2. Dequeue the final value",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "queue",
+                    "capacity": 3,
+                    "states": [
+                      {
+                        "operation": "Dequeue",
+                        "cells": [
+                          null,
+                          null,
+                          2
+                        ],
+                        "front": 2,
+                        "rear": 2,
+                        "removed": 8
+                      },
+                      {
+                        "operation": "Dequeue",
+                        "cells": [
+                          null,
+                          null,
+                          null
+                        ],
+                        "front": 3,
+                        "rear": 2,
+                        "removed": 2
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "Values transfer in order: 4, 8, 2."
+                  }
+                ]
+              },
+              {
+                "title": "3. Push the values onto the stack",
                 "blocks": [
                   {
                     "type": "structure-trace",
@@ -16492,7 +17565,19 @@
                           2
                         ],
                         "top": 2
-                      },
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "4. Pop the values in LIFO order",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
                       {
                         "operation": "Pop",
                         "cells": [
@@ -16524,6 +17609,10 @@
                         "removed": 4
                       }
                     ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "The most recently pushed value is removed first."
                   }
                 ]
               }
@@ -16932,13 +18021,22 @@
           "worked": {
             "steps": [
               {
-                "title": "Follow the stack",
+                "title": "1. Start and first operations",
                 "blocks": [
                   {
                     "type": "structure-trace",
                     "kind": "stack",
                     "capacity": 3,
                     "states": [
+                      {
+                        "operation": "Start",
+                        "cells": [
+                          null,
+                          null,
+                          null
+                        ],
+                        "top": -1
+                      },
                       {
                         "operation": "Push 3",
                         "cells": [
@@ -16948,6 +18046,27 @@
                         ],
                         "top": 0
                       },
+                      {
+                        "operation": "Push 5",
+                        "cells": [
+                          3,
+                          5,
+                          null
+                        ],
+                        "top": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "2. Continue the stack",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
                       {
                         "operation": "Push 5",
                         "cells": [
@@ -16975,6 +18094,27 @@
                           null
                         ],
                         "top": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "3. Finish the stack",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
+                      {
+                        "operation": "Push 8",
+                        "cells": [
+                          3,
+                          8,
+                          null
+                        ],
+                        "top": 1
                       },
                       {
                         "operation": "Push 13",
@@ -16994,7 +18134,8 @@
               "label": "FINAL ANSWER",
               "value": "3, 8, 13",
               "note": "x = 5; top = 2."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
