@@ -9007,34 +9007,40 @@
       },
       "q4": {
         "sourceRefs": [
-          "L028"
+          "L203"
         ],
         "replacement": {
-          "question": "The truth table below represents output Q.\na) Complete the Karnaugh map.\nb) Simplify Q using the map. Show your working.",
+          "question": "A three-input Boolean output Q is 1 for ABC = 000, 001, 100 and 101, and 0 for all other combinations. Draw a Karnaugh map and simplify Q. Use A for rows and BC for columns in the order 00, 01, 11, 10.",
           "worked": {
             "steps": [
               {
-                "title": "Worked Karnaugh map",
+                "title": "Complete the map and group the four 1s",
                 "blocks": [
                   {
-                    "type": "kmap-stepper",
+                    "type": "matrix",
                     "rowAxis": "A",
-                    "columnAxis": "B",
+                    "columnAxis": "BC",
                     "rowLabels": [
                       "0",
                       "1"
                     ],
                     "columnLabels": [
-                      "0",
-                      "1"
+                      "00",
+                      "01",
+                      "11",
+                      "10"
                     ],
                     "values": [
                       [
                         1,
+                        1,
+                        0,
                         0
                       ],
                       [
                         1,
+                        1,
+                        0,
                         0
                       ]
                     ],
@@ -9043,37 +9049,41 @@
                         "row": 0,
                         "col": 0,
                         "rows": 2,
-                        "cols": 1
+                        "cols": 2
                       }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Compare the variables in the group",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Input",
+                      "Within group",
+                      "Decision"
                     ],
-                    "stages": [
-                      {
-                        "title": "1. Complete the map",
-                        "lines": [
-                          "Transfer the truth table outputs."
-                        ]
-                      },
-                      {
-                        "title": "2. Group the adjacent 1s",
-                        "equations": [
-                          "Q = (¬A ∧ ¬B) ∨ (A ∧ ¬B)"
-                        ]
-                      },
-                      {
-                        "title": "3. Compare the expressions",
-                        "equations": [
-                          "(¬A ∧ ¬B)    |    (A ∧ ¬B)",
-                          "¬A → A: changes — remove A",
-                          "¬B → ¬B: unchanged — keep ¬B"
-                        ]
-                      },
-                      {
-                        "title": "4. Simplify",
-                        "equations": [
-                          "Q = ¬B ∧ (¬A ∨ A)",
-                          "Q = ¬B ∧ 1"
-                        ]
-                      }
+                    "rows": [
+                      [
+                        "A",
+                        "0 and 1",
+                        "Remove A"
+                      ],
+                      [
+                        "B",
+                        "Always 0",
+                        "Keep ¬B"
+                      ],
+                      [
+                        "C",
+                        "0 and 1",
+                        "Remove C"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
                     ]
                   }
                 ]
@@ -9083,46 +9093,6 @@
               "label": "FINAL ANSWER",
               "value": "Q = ¬B"
             }
-          },
-          "questionResources": {
-            "type": "truth-table-kmap",
-            "columns": [
-              "A",
-              "B",
-              "Q"
-            ],
-            "rows": [
-              [
-                "0",
-                "0",
-                "1"
-              ],
-              [
-                "0",
-                "1",
-                "0"
-              ],
-              [
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "1",
-                "1",
-                "0"
-              ]
-            ],
-            "rowAxis": "A",
-            "columnAxis": "B",
-            "rowLabels": [
-              "0",
-              "1"
-            ],
-            "columnLabels": [
-              "0",
-              "1"
-            ]
           }
         }
       }
@@ -10164,7 +10134,8 @@
       },
       "q4": {
         "sourceRefs": [
-          "L002"
+          "L002",
+          "L003"
         ],
         "replacement": {
           "question": "An 8-bit signed two’s-complement register contains 10010110. Represent its value in denary, then arithmetically shift right twice and give the result.",
@@ -10391,7 +10362,7 @@
           "L014"
         ],
         "replacement": {
-          "question": "An existing C# integer array grid has 3 rows and 4 columns. Write nested loops to count non-zero cells in the last column only, using a single condition on the column index.\nTest rows [1,0,2,4], [0,1,0,0], [9,9,9,2].",
+          "question": "An existing C# integer array grid has 3 rows and 4 columns. Write nested loops to count non-zero cells on the perimeter (first or last row or column). Test rows [1,0,2,4], [0,1,0,0], [9,9,9,2].",
           "worked": {
             "steps": [
               {
@@ -10399,7 +10370,7 @@
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "int count = 0;\nfor (int r = 0; r < 3; r++)\n    for (int c = 0; c < 4; c++)\n        if (c == 3 && grid[r,c] != 0) count++;",
+                    "text": "int count = 0;\nfor (int r = 0; r < 3; r++)\n    for (int c = 0; c < 4; c++)\n        if ((r == 0 || r == 2 || c == 0 || c == 3)\n            && grid[r,c] != 0) count++;",
                     "language": "csharp"
                   }
                 ]
@@ -10415,7 +10386,7 @@
                 "rows": [
                   [
                     "1,0,2,4 / 0,1,0,0 / 9,9,9,2",
-                    "2"
+                    "7"
                   ]
                 ]
               }
