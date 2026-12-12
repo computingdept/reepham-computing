@@ -370,42 +370,13 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace each column",
+                "title": "Trace the connected full adders",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Column",
-                      "Inputs A,B,Cin",
-                      "Sum",
-                      "Carry-out"
-                    ],
-                    "rows": [
-                      [
-                        "Right",
-                        "1,0,0",
-                        "1",
-                        "0"
-                      ],
-                      [
-                        "Left",
-                        "1,1,0",
-                        "0",
-                        "1"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      1
-                    ]
-                  }
-                ]
-              },
-              {
-                "title": "Combine the bits",
-                "blocks": [
-                  {
-                    "type": "code",
-                    "text": "  11\n+ 10\n ───\n 101"
+                    "type": "adder-chain-stepper",
+                    "a": "11",
+                    "b": "10",
+                    "carryIn": 0
                   }
                 ]
               }
