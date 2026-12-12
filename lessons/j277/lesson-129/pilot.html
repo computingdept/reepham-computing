@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J277 Lesson 129 · Teacher review</title>
+<iframe title="Lesson 129 review" style="position:fixed;inset:0;width:100%;height:100%;border:0" hidden></iframe>
+<p role="status">Loading teacher preview…</p>
+<script type="module">
+import {validWorked, replaceWorkedDoNow} from '../../../assets/h446-lesson/h446-do-now-q34.js';
+const frame=document.querySelector('iframe');
+const status=document.querySelector('[role=status]');
+async function preview(){
+  const bank=await (await fetch('../donow-bank-20261020.json',{cache:'no-store'})).json();
+  const q=bank.lessons['129'].questions[3];
+  if(!validWorked(q)) throw Error('Invalid Q4 model');
+  frame.src='./index.html#do-now';
+  for(let attempt=0;attempt<300;attempt++){
+    await new Promise(resolve=>setTimeout(resolve,100));
+    const doc=frame.contentDocument;
+    const section=doc?.querySelector('#do-now');
+    if(!section) continue;
+    const fourth=selector=>section.querySelectorAll(selector)[3];
+    const card=fourth('.donow-question');
+    if(!card || !fourth('.donow-review-answer')) continue;
+    const css=doc.createElement('link');
+    css.rel='stylesheet';
+    css.href='../../../assets/h446-lesson/do-now-worked-answers.css';
+    await new Promise((resolve,reject)=>{
+      css.onload=resolve;
+      css.onerror=()=>reject(Error('Worked answer stylesheet unavailable'));
+      doc.head.append(css);
+    });
+    section.dataset.workedAnswerStyle='v1';
+    if(!replaceWorkedDoNow(card,fourth('.donow-review-question'),fourth('.donow-review-answer'),q,'CHALLENGE'))
+      throw Error('Unrecognised lesson layout');
+    status.hidden=true;
+    frame.hidden=false;
+    frame.contentWindow.dispatchEvent(new Event('resize'));
+    frame.contentWindow.focus();
+    return;
+  }
+  throw Error('Lesson 129 did not load');
+}
+preview().catch(error=>status.textContent=error.message);
+</script>
+</html>
