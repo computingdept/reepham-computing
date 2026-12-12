@@ -522,3 +522,7 @@ Teacher approved L106 five-stage gate breakdown. L204/L243/L254/L290/L306 now op
 ### Independent full-adder inputs L090 — 12 December 2026
 
 Reuses the approved five-gate circuit and gate evaluation for three independent input triples (not a connected carry chain), one circuit per stage, with cumulative table and final-only summary. Original input triples, all three table rows and final answer checked exactly. 307 structured answers and 428 visualisation states checked forwards/backwards/reset with mock DOM. No question, CSS, navigation or dependency changes. All seven adder Q4s now implemented. Teacher agreed to defer LHS review until RHS complete. L090 browser appearance still requires preview; next D-type flip-flops.
+
+### D-type flip-flop timing pilot L060 — 12 December 2026
+
+L031 source rechecked: copy D only on rising clock edges, hold otherwise. L060 Q4 opts into shared CLK/D/Q schematic timing diagram and cumulative requested-event trace; Q revealed progressively. Unspecified falling edges and final data change placed schematically between stated events, not additional answer rows; no exact timing implied. Original four event rows and final answer matched. 16 rule-transition tests, 307 structured answers and 433 visualisation states checked forward/back/reset with mock DOM. No CSS/navigation, LHS or dependency changes. L060 browser fit awaits preview, remaining five Q4 records unchanged.
