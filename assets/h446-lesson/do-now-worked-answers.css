@@ -55,3 +55,14 @@ body #do-now[data-worked-answer-style="v1"] .worked-pilot p {
   #do-now[data-worked-answer-style="v1"] .worked-pilot{font-size:18px}
   #do-now[data-worked-answer-style="v1"] .pilot-normalise{gap:3px 18px}
 }
+
+/* Code only: preserve larger binary working, keep source lines readable within cards. */
+#do-now[data-worked-answer-style="v1"] .donow-source-code {
+  max-width:100%;width:max-content;overflow-x:auto;margin:4px 0;padding:4px 0;
+  font:500 clamp(15px,1.35vw,23px)/1.25 ui-monospace,Consolas,monospace;
+  white-space:pre;color:var(--ink);background:transparent;border:0;box-shadow:none;
+}
+#do-now[data-worked-answer-style="v1"] .worked-pilot pre.donow-source-code {
+  font-size:clamp(16px,1.4vw,24px);padding-left:0;padding-right:0;
+}
+#do-now[data-worked-answer-style="v1"] .pilot-final p {white-space:pre-line}

@@ -4415,7 +4415,28 @@
         "priorStage": "GCSE"
       },
       "q4": {
-        "priorStage": "GCSE"
+        "priorStage": "GCSE",
+        "replacement": {
+          "question": "A student says: “The largest unsigned 8-bit value is 256 because 2⁸ = 256.” Explain the mistake.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Number of different patterns",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "There are 256 different bit patterns. The unsigned range starts at zero."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "0–255",
+              "note": "256 needs nine bits: 100000000₂."
+            }
+          }
+        }
       }
     },
     "002": {
@@ -4439,7 +4460,33 @@
         ],
         "replacement": {
           "question": "Write 200 as unsigned 8-bit binary. Explain why 300 cannot fit in eight bits.",
-          "answer": "200 = 128 + 64 + 8 = 11001000. Eight unsigned bits represent 0–255. The value 300 requires at least nine bits."
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Choose place values",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "200 = 128 + 64 + 8"
+                  }
+                ]
+              },
+              {
+                "title": "2. Write eight bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "11001000"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "11001000",
+              "note": "Eight unsigned bits represent 0–255. The value 300 needs at least nine bits."
+            }
+          }
         }
       }
     },
@@ -4459,12 +4506,34 @@
         ],
         "replacement": {
           "question": "Add 01110000 and 00100000 as 8-bit two’s-complement integers. Give the stored result and explain any overflow.",
-          "answer": "10010000. The denary sum is 112 + 32 = 144, outside the signed range −128 to 127. Signed overflow occurs; the stored result represents −112.",
-          "steps": [
-            "Interpret 01110000 as 112 and 00100000 as 32.",
-            "Add: 112 + 32 = 144; the stored 8-bit result is 10010000.",
-            "144 exceeds the signed maximum of 127. Signed overflow occurs; the stored bits represent −112."
-          ]
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Add the binary values",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  01110000\n+ 00100000\n  ────────\n  10010000",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Check the signed range",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "112 + 32 = 144, outside −128 to 127."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "10010000",
+              "note": "Signed overflow occurs. The stored bits represent −112."
+            }
+          }
         }
       }
     },
@@ -4484,12 +4553,37 @@
         ],
         "replacement": {
           "question": "Logically shift unsigned 10110000 left by one bit. Give the stored result and explain why it is not twice the original value.",
-          "answer": "01100000 = 96. The leftmost 1 is discarded. The mathematical result, 176 × 2 = 352, exceeds the unsigned 8-bit maximum of 255.",
-          "steps": [
-            "Start with 10110000 (176).",
-            "Move each bit one place left, discard the leftmost 1 and insert a 0 on the right: 01100000.",
-            "The stored value is 96. The mathematical result 352 exceeds 255."
-          ]
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Shift left one place",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "10110000  → 176\n01100000  → 96"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Discard the leftmost 1. Insert 0 on the right."
+                  }
+                ]
+              },
+              {
+                "title": "2. Check the range",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "176 × 2 = 352, which exceeds 255."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "01100000 = 96",
+              "note": "The fixed-width result is not twice the original value."
+            }
+          }
         }
       }
     },
@@ -4514,12 +4608,34 @@
         ],
         "replacement": {
           "question": "Calculate 10110110 AND 00001111. Give the result in binary and hexadecimal.",
-          "answer": "00000110₂ = 06₁₆. The mask clears the upper nibble and preserves the lower nibble, 0110.",
-          "steps": [
-            "Compare corresponding bits of 10110110 and 00001111. AND gives 1 only when both bits are 1.",
-            "Write the result: 00000110.",
-            "Split into two groups of four: 0000 0110 = 06 in hexadecimal."
-          ]
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Apply AND bit by bit",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "    10110110\nAND 00001111\n    ────────\n    00000110",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "2. Convert each group of four",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "0000  0110\n  0     6"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "00000110₂ = 06₁₆",
+              "note": "The mask clears the upper four bits and keeps the lower four bits."
+            }
+          }
         }
       }
     },
@@ -4541,7 +4657,49 @@
       "q4": {
         "sourceRefs": [
           "L003"
-        ]
+        ],
+        "replacement": {
+          "question": "Convert AD₁₆ to binary, then logically shift the 8-bit value right once. Give the final denary value.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Convert hexadecimal to binary",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": " A     D\n1010  1101"
+                  }
+                ]
+              },
+              {
+                "title": "2. Logically shift right once",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "10101101\n01010110"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Insert 0 on the left and discard the rightmost bit."
+                  }
+                ]
+              },
+              {
+                "title": "3. Convert to denary",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "64 + 16 + 4 + 2 = 86"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "86"
+            }
+          }
+        }
       }
     },
     "007": {
@@ -4553,7 +4711,42 @@
       "q4": {
         "sourceRefs": [
           "L002"
-        ]
+        ],
+        "replacement": {
+          "question": "Use 8-bit two’s complement to calculate 18 − 29. Show how subtraction becomes addition.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Represent the values",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "+18 = 00010010\n+29 = 00011101\n−29 = 11100011"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Invert the bits of +29 and add 1."
+                  }
+                ]
+              },
+              {
+                "title": "2. Add −29 to +18",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  00010010\n+ 11100011\n  ────────\n  11110101",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "11110101 = −11",
+              "note": "18 − 29 = 18 + (−29)"
+            }
+          }
+        }
       }
     },
     "008": {
@@ -4634,7 +4827,38 @@
       "q4": {
         "sourceRefs": [
           "L002"
-        ]
+        ],
+        "replacement": {
+          "question": "Represent −45 as an 8-bit two’s-complement binary number. Show your working.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Write +45",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "00101101"
+                  }
+                ]
+              },
+              {
+                "title": "2. Invert the bits and add 1",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  11010010\n+ 00000001\n  ────────\n  11010011",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "11010011",
+              "note": "−128 + 64 + 16 + 2 + 1 = −45."
+            }
+          }
+        }
       }
     },
     "010": {
@@ -4648,8 +4872,25 @@
           "L009"
         ],
         "replacement": {
-          "question": "A school uses a program to award students a result based on their mark. 80 or above: Distinction. 50–79: Pass. Below 50: Fail. Write C# code that displays the correct result. Assume the integer variable mark already contains the student’s mark.",
-          "answer": "if (mark >= 80)\n    Console.WriteLine(\"Distinction\");\nelse if (mark >= 50)\n    Console.WriteLine(\"Pass\");\nelse\n    Console.WriteLine(\"Fail\");\nTest the highest threshold first. 80 → Distinction; 50 → Pass; 49 → Fail."
+          "question": "A school uses a program to award students a result based on their mark.\n80 or above: Distinction\n50–79: Pass\nBelow 50: Fail\nWrite C# code that displays the correct result. Assume the integer variable mark already contains the student’s mark.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "csharp",
+                    "text": "if (mark >= 80)\n    Console.WriteLine(\"Distinction\");\nelse if (mark >= 50)\n    Console.WriteLine(\"Pass\");\nelse\n    Console.WriteLine(\"Fail\");"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "CHECK YOUR CODE",
+              "note": "Test the highest threshold first.\n80 → Distinction; 50 → Pass; 49 → Fail."
+            }
+          }
         }
       }
     },

@@ -128,7 +128,7 @@ function buildWorked(replacement) {
   const blockNode=block=>{
     if(block.type==='text')return el('p','',block.text);
     if(block.type==='code'){
-      const pre=el('pre');
+      const pre=el('pre',block.language==='csharp'?'donow-source-code':'');
       if(block.emphasizeLast===true&&block.text.includes('\n')){
         const i=block.text.lastIndexOf('\n');
         pre.append(document.createTextNode(block.text.slice(0,i+1)),el('strong','',block.text.slice(i+1)));
@@ -163,10 +163,15 @@ export function replaceWorkedDoNow(card,review,answerPanel,replacement,headingTe
   const promptNodes=()=>{
     const nodes=replacement.question.split(/\n+/).filter(Boolean).map(line=>{
       const p=document.createElement('p');
-      p.textContent=line;return p;
+      if(line.startsWith('Write ')){
+        const command=document.createElement('strong');command.textContent='Write';
+        p.append(command,document.createTextNode(line.slice(5)));
+      }else p.textContent=line;
+      return p;
     });
     if(replacement.questionCode){
       const pre=document.createElement('pre');
+      pre.className='donow-source-code';
       pre.textContent=replacement.questionCode;
       nodes.push(pre);
     }
