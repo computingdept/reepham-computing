@@ -654,3 +654,46 @@ Checkpoint: 230/300 Q4 records authored. Next: 251–300.
 - L300: Hash probing diagram.
 
 Checkpoint: 280/300 Q4 records authored. Next: 301–320.
+
+## Batch 301–320 — authored 12 December 2026
+
+20 Q4 records. Existing curriculum mapping and selected New Learning sources checked, including L110,127,144,232,236 and previously inspected sources. Tasks cover complexity, C#, OCR A Level file-handling pseudocode as taught, SQL, Boolean algebra, full adders, bitwise masks, quicksort, recursion, RLE, Karnaugh maps, scheduling, floating point, paging, relational databases, networking, Dijkstra and queues. No shared CSS, JS or lesson entry changes. Nine Q3 retrievals refined. Final batch structural checks passed. Entire central bank inventory: 300 eligible lessons, 300 nonblank Q4 prompts, 300 structured worked/trace records; no missing records. 161–180 remain excluded NEA lessons. This inventory does not establish live rendering or full content verification. C#/SQL execution, individual source and answer review, graphical resource completion, renderer compatibility and classroom/mobile fit remain pending. 036–037 guided exceptions remain deferred.
+
+| Lesson | Source | Question | Expected result |
+|---|---|---|---|
+| 301 | L075 | Algorithm A performs n² operations. Algorithm B performs 2ⁿ operations. Calculate both counts for input sizes 4, 7 and 10. Which algorithm performs fewer operations at n = 10? | Algorithm A: 100 versus 1024 operations |
+| 302 | L011 + L017 + L010 | Write a C# function CountBetween that accepts an array of five integers and returns the number of values from 10 to 20 inclusive. Test [9,10,15,20,21] and [0,5,21,22,30]. | 9,10,15,20,21 → 3; 0,5,21,22,30 → 0 |
+| 303 | L232 | A text file names.txt contains three lines: Ada, Bo and Cy. The OCR A Level examination pseudocode below reads the file. Trace the output and count after each iteration, then give the final output. [Source code supplied.] | Ada, Bo, Cy, 3 (on separate lines) — After the third read, endOfFile() is true. |
+| 304 | L138 | Table Result contains (Name,Mark): (Ari,48), (Bo,72), (Cy,50), (Di,82). Write an SQL query returning Name and Mark for marks of at least 50, ordered by Mark from highest to lowest. Give the result. | Three records, ordered 82, 72, 50 |
+| 305 | L202 | Simplify ¬(¬P ∨ (Q ∧ ¬R)) using Boolean algebra. Name the laws used. | P ∧ (¬Q ∨ R) |
+| 306 | L030 | Two connected full adders add unsigned 01 and 10 with an initial carry-in of 1. Give the sum and carry-out for each column, then the complete binary result. | 100₂ = 4 |
+| 307 | L003 | An 8-bit register contains hexadecimal C7. Clear bit 7, then set bit 4. Bit 0 is the rightmost bit. Give both masks and the final hexadecimal value. | AND 7F; OR 10; result 57₁₆ |
+| 308 | L216 | Use the first item as pivot in the taught list-based quicksort. Partition [6,3,8,1,6,4]. Then partition the smaller sublist using the same rule. Give the final sorted list. | 1,3,4,6,6,8 — Equal values enter the right sublist. |
+| 309 | L013 + L014 + L047 | An existing C# integer array grid has 3 rows and 3 columns. Write nested loops to calculate the sum of values in the first and last columns only. Test rows [1,2,3], [4,5,6], [7,8,9]. | 1,2,3 / 4,5,6 / 7,8,9 → 30 |
+| 310 | L182 | Trace the recursive C# function below for SumEven(3). Give the order in which calls finish and the value each returns. [Source code supplied.] | 12 — Calls are made from n=3 down to n=0; returns occur in reverse order. |
+| 311 | L128 | Encode AAABBBBBCCAAA using run-length encoding as count then symbol. Each count and symbol uses one byte. Calculate the original and encoded sizes, and the number of bytes saved. | 3A5B2C3A; 5 bytes saved |
+| 312 | L203 | A three-input Boolean output Q is 1 for ABC = 010, 011, 110 and 111, and 0 for all other combinations. Draw a Karnaugh map and simplify Q. Use A for rows and BC for columns in the order 00, 01, 11, 10. | Q = B |
+| 313 | L110 | Three processes A, B and C are ready at time 0, in that order. CPU bursts are 5, 3 and 2 time units. Use round-robin scheduling with a time quantum of 2. Give each execution interval. Ignore switching overhead. | Completion times: C=6, B=9, A=10 |
+| 314 | L009 + L011 | A library charges a fine of 20 pence for each overdue day. Write a C# function Fine that accepts days overdue and returns the fine in pence, capped at 100 pence. Assume days is non-negative. Test 0, 4, 5 and 6. | 0 → 0; 4 → 80; 5 → 100; 6 → 100 |
+| 315 | L007 | Subtract 011000 0001 from 010000 0011 using a 6-bit two’s-complement fractional mantissa and 4-bit exponent. Give the normalised result. | 010100 0010 — 4 − 1.5 = 2.5; discard the carry. |
+| 316 | L107 | A virtual memory system has pages of 100 bytes. Page 0 maps to frame 4, page 1 to frame 2 and page 2 is not in RAM. Translate virtual addresses 35 and 168 into physical addresses; explain what happens when address 240 is accessed. Use frame × 100 + offset. | 435 and 268; page 2 must be loaded — The OS updates the page table when the required page is loaded. |
+| 317 | L134 + L140 | A Member table has MemberID values 3 and 7. A Loan table contains (LoanID,MemberID): (11,3), (12,9), (13,7). Identify each primary key and the foreign key. Explain which loan violates referential integrity. | Loan 12 is invalid — MemberID 9 has no matching record in Member. |
+| 318 | L144 + L148 + L143 | A browser requests a webpage from a named server on another network. Explain the roles of DNS, the destination IP address and the router. State which address a local switch uses to forward Ethernet frames. | DNS resolves names; routers use IP; switches use MAC |
+| 319 | L218 | An undirected weighted graph has edges S–A=3, S–B=8, A–B=2, A–G=9, B–G=4. Use Dijkstra's algorithm from S to G. Show the updated distances and give the shortest route and cost. | S → A → B → G; cost 9 — Previous nodes: A←S, B←A, G←B. |
+| 320 | L020 | A linear queue has capacity 5, front=0 and rear=1, with values 5 and 8. Dequeue into x, enqueue 12, enqueue x, then dequeue again. Give the final queue, the value of x and the final front and rear indexes. | 12,5 — x = 5; front = 2; rear = 3. |
+
+### Deferred visual pass
+
+- L303: File cursor and line-read states.
+- L306: Connected full adders.
+- L308: Quicksort partition states.
+- L310: Recursive call stack and returns.
+- L311: RLE runs and encoded storage.
+- L312: Three-input blank K-map resource and literal comparison.
+- L313: Round-robin scheduling timeline.
+- L316: Page/frame mapping.
+- L317: Database key relationships.
+- L318: DNS and routing diagram.
+- L319: Weighted graph and shortest path.
+
+Checkpoint: 300/300 Q4 records authored. Question-writing phase complete. Next: consolidate deferred visual requirements and audit reusable renderer compatibility before visual implementation. Keep lesson navigation, source ownership and approved classroom presentation standard intact.
