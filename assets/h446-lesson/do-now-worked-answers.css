@@ -66,3 +66,23 @@ body #do-now[data-worked-answer-style="v1"] .worked-pilot p {
   font-size:clamp(16px,1.4vw,24px);padding-left:0;padding-right:0;
 }
 #do-now[data-worked-answer-style="v1"] .pilot-final p {white-space:pre-line}
+
+/* Expected results are a model-answer section, not footnote metadata. */
+#do-now[data-worked-answer-style="v1"] .pilot-expected-results {
+  gap:clamp(4px,.7vh,8px);min-width:0;
+}
+body #do-now[data-worked-answer-style="v1"] .pilot-results-table {
+  width:100%;border-collapse:collapse;table-layout:auto;
+  font:400 clamp(18px,1.45vw,24px)/1.22 Arial,Helvetica,sans-serif;
+  color:var(--ink);margin:0;
+}
+body #do-now[data-worked-answer-style="v1"] .pilot-results-table :is(th,td) {
+  font:inherit;text-align:left;padding:clamp(3px,.55vh,6px) 8px;
+  border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere;
+}
+body #do-now[data-worked-answer-style="v1"] .pilot-results-table thead th {
+  font-weight:700;color:var(--ink);
+}
+body #do-now[data-worked-answer-style="v1"] .pilot-results-table tbody td {
+  font-weight:750;color:var(--green-dark);
+}

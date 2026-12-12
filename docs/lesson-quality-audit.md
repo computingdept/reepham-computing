@@ -439,3 +439,8 @@ Teacher confirmed L008 bank-rendered preview works and approved migration. All 2
 ### H446 Q4 test-data refinement — 12 December 2026
 
 Teacher approved meaningful test inputs on the question screen, with expected outputs on the answer screen. Reviewed L001–020. Only L010, L015, L019 and L020 Q4 changed: selection thresholds 49/50/79/80; five marks 49/50/60/30/100; loyalty points calls 0 and 7; temperature arrays with second elements 4 and 5. L016 already supplies trace data and L017 specifies its output sequence. Verified expected outcomes by direct calculation/logic; no C# execution or browser rendering performed. All model code, source references, other records, lesson HTML, CSS and JS unchanged. Next L021–030; apply test-data rule where appropriate.
+
+
+### Expected results + shared Do Now standard — 12 December 2026
+
+Teacher approved replacing the tiny Check your code label with a same-size Expected results heading and aligned test table. Six H446 Q4 entries L010/015/016/017/019/020 now hold explicit two-column tests; unchanged code, inputs, source references and unrelated questions. L016 uses calls/output; L017 has no input and displays its required output sequence. Shared renderer accepts C# and ERL code styling and validates the tests structure; scoped CSS only for expected results. Six lesson files changed solely to bust asset caches. Shared standards updated for J277 parallel work; no J277 content or renderer migration in this commit. Actual classroom/mobile visual QA pending.

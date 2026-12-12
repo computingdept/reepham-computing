@@ -101,6 +101,13 @@ export function replaceDoNowText(card,review,answerPanel,replacement,headingText
 }
 
 /* Structured bank records, rendered with the approved worked-answer layout. No HTML from bank data. */
+/* Reviewed expected results: two labelled columns, never inferred from prose. */
+function validExpectedResults(tests) {
+  const nonBlank=value=>typeof value==='string'&&value.trim().length>0;
+  return Boolean(tests&&Array.isArray(tests.columns)&&tests.columns.length===2&&
+    tests.columns.every(nonBlank)&&Array.isArray(tests.rows)&&tests.rows.length>=1&&tests.rows.length<=6&&
+    tests.rows.every(row=>Array.isArray(row)&&row.length===2&&row.every(nonBlank)));
+}
 export function validWorked(replacement) {
   const nonBlank=value=>typeof value==='string'&&value.trim().length>0;
   const blockValid=block=>block&&(
@@ -112,7 +119,8 @@ export function validWorked(replacement) {
   return Boolean(replacement&&nonBlank(replacement.question)&&w&&Array.isArray(w.steps)&&w.steps.length>=1&&w.steps.length<=5&&
     w.steps.every(step=>step&&nonBlank(step.title)&&Array.isArray(step.blocks)&&step.blocks.length>=1&&step.blocks.length<=4&&step.blocks.every(blockValid))&&
     w.final&&nonBlank(w.final.label)&&
-    (nonBlank(w.final.value)||nonBlank(w.final.note))&&
+    (nonBlank(w.final.value)||nonBlank(w.final.note)||validExpectedResults(w.final.tests))&&
+    (w.final.tests===undefined||validExpectedResults(w.final.tests))&&
     (w.final.value===undefined||typeof w.final.value==='string')&&
     (w.final.note===undefined||typeof w.final.note==='string')&&
     (replacement.questionCode===undefined||nonBlank(replacement.questionCode)));
@@ -128,7 +136,7 @@ function buildWorked(replacement) {
   const blockNode=block=>{
     if(block.type==='text')return el('p','',block.text);
     if(block.type==='code'){
-      const pre=el('pre',block.language==='csharp'?'donow-source-code':'');
+      const pre=el('pre',['csharp','erl'].includes(block.language)?'donow-source-code':'');
       if(block.emphasizeLast===true&&block.text.includes('\n')){
         const i=block.text.lastIndexOf('\n');
         pre.append(document.createTextNode(block.text.slice(0,i+1)),el('strong','',block.text.slice(i+1)));
@@ -146,8 +154,27 @@ function buildWorked(replacement) {
     part.append(el('h3','',step.title),...step.blocks.map(blockNode));
     answer.append(part);
   }
-  const final=el('div','pilot-final');
-  final.append(el('span','',replacement.worked.final.label));
+  const results=replacement.worked.final.tests;
+  const final=el('div',results?'pilot-final pilot-expected-results':'pilot-final');
+  final.append(el(results?'h3':'span','',replacement.worked.final.label));
+  if(results){
+    const table=el('table','pilot-results-table');
+    table.setAttribute('aria-label','Expected results');
+    const head=el('thead'),header=el('tr');
+    for(const value of results.columns){
+      const th=el('th','',value);
+      th.scope='col';header.append(th);
+    }
+    head.append(header);table.append(head);
+    const body=el('tbody');
+    for(const row of results.rows){
+      const tr=el('tr');
+      const input=el('th','',row[0]);input.scope='row';
+      tr.append(input,el('td','',row[1]));
+      body.append(tr);
+    }
+    table.append(body);final.append(table);
+  }
   if(replacement.worked.final.value)final.append(el('code','',replacement.worked.final.value));
   if(replacement.worked.final.note)final.append(el('p','',replacement.worked.final.note));
   answer.append(final);
