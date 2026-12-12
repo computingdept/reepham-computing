@@ -3054,8 +3054,8 @@
           "L134"
         ],
         "replacement": {
-          "question": "What is a foreign key in a relational database?",
-          "answer": "A field or combination of fields that references a key in a related table, or the same table."
+          "question": "What does a primary key identify in a relational table?",
+          "answer": "A record uniquely."
         }
       },
       "q4": {
@@ -3063,8 +3063,48 @@
           "L148"
         ],
         "replacement": {
-          "question": "What is the role of a router?",
-          "answer": "It forwards packets between networks using IP addresses."
+          "question": "A laptop sends data wirelessly to a printer on the same wired LAN, then sends a request to a server on another network. Identify which of an access point, switch and router is needed for each stage and the information used by the switch and router.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace the network devices",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Stage",
+                      "Device",
+                      "Role"
+                    ],
+                    "rows": [
+                      [
+                        "Wireless to LAN",
+                        "Access point",
+                        "Connect wireless station to LAN"
+                      ],
+                      [
+                        "Within wired LAN",
+                        "Switch",
+                        "Forward frames using MAC addresses"
+                      ],
+                      [
+                        "Between networks",
+                        "Router",
+                        "Forward packets using IP addresses"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Switch: MAC; router: destination IP"
+            }
+          }
         }
       }
     },
@@ -3081,7 +3121,88 @@
       "q4": {
         "sourceRefs": [
           "L020"
-        ]
+        ],
+        "replacement": {
+          "question": "A linear queue has capacity 4, front = 0, rear = 1 and active values 11, 16. Apply dequeue, enqueue 23, enqueue 30, dequeue. Give the removed values, remaining items and final front and rear indexes.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Follow the queue",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "queue",
+                    "capacity": 4,
+                    "states": [
+                      {
+                        "operation": "Start",
+                        "cells": [
+                          11,
+                          16,
+                          null,
+                          null
+                        ],
+                        "front": 0,
+                        "rear": 1
+                      },
+                      {
+                        "operation": "Dequeue",
+                        "cells": [
+                          null,
+                          16,
+                          null,
+                          null
+                        ],
+                        "front": 1,
+                        "rear": 1,
+                        "removed": 11
+                      },
+                      {
+                        "operation": "Enqueue 23",
+                        "cells": [
+                          null,
+                          16,
+                          23,
+                          null
+                        ],
+                        "front": 1,
+                        "rear": 2
+                      },
+                      {
+                        "operation": "Enqueue 30",
+                        "cells": [
+                          null,
+                          16,
+                          23,
+                          30
+                        ],
+                        "front": 1,
+                        "rear": 3
+                      },
+                      {
+                        "operation": "Dequeue",
+                        "cells": [
+                          null,
+                          null,
+                          23,
+                          30
+                        ],
+                        "front": 2,
+                        "rear": 3,
+                        "removed": 16
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "23, 30",
+              "note": "Removed: 11 then 16; front = 2; rear = 3."
+            }
+          }
+        }
       }
     },
     "153": {
@@ -3092,11 +3213,57 @@
       },
       "q4": {
         "sourceRefs": [
-          "L094"
+          "L090",
+          "L092"
         ],
         "replacement": {
-          "question": "What does a cache hit mean?",
-          "answer": "The requested data or instruction is already in the cache."
+          "question": "A simplified CPU has PC = 80; memory address 80 contains ADD 4, and ACC initially holds 9. State the MAR, MDR and CIR values during fetch, and ACC after execution. Name the bus used to carry ADD 4 from memory.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace the registers",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Register",
+                      "Value",
+                      "Purpose"
+                    ],
+                    "rows": [
+                      [
+                        "MAR",
+                        "80",
+                        "Address requested"
+                      ],
+                      [
+                        "MDR",
+                        "ADD 4",
+                        "Contents read"
+                      ],
+                      [
+                        "CIR",
+                        "ADD 4",
+                        "Instruction held"
+                      ],
+                      [
+                        "ACC",
+                        "13",
+                        "9 + 4"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "ACC = 13; data bus carries ADD 4"
+            }
+          }
         }
       }
     },
@@ -3108,11 +3275,53 @@
       },
       "q4": {
         "sourceRefs": [
-          "L134"
+          "L134",
+          "L140"
         ],
         "replacement": {
-          "question": "What is a foreign key in a relational database?",
-          "answer": "An attribute or combination of attributes that references a key in a related table."
+          "question": "Customer records have IDs 10 and 20. Orders contain (OrderID, CustomerID): (1,10), (2,30), (3,20). Identify the primary and foreign keys and the order that violates referential integrity.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Check the foreign keys",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "OrderID",
+                      "CustomerID",
+                      "Valid?"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "10",
+                        "Yes"
+                      ],
+                      [
+                        "2",
+                        "30",
+                        "No"
+                      ],
+                      [
+                        "3",
+                        "20",
+                        "Yes"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Reject order 2",
+              "note": "Customer.CustomerID and Order.OrderID are primary keys; Order.CustomerID is a foreign key."
+            }
+          }
         }
       }
     },
@@ -3128,42 +3337,93 @@
       },
       "q4": {
         "sourceRefs": [
-          "L025"
+          "L011",
+          "L010",
+          "L017"
         ],
         "replacement": {
-          "question": "What condition must data meet before binary search can be used?",
-          "answer": "The data must be sorted in the order used by the search."
+          "question": "Write a C# function CountAbove that accepts an integer array of four readings and an integer threshold. Return how many readings are strictly greater than the threshold.\nTest [4,8,8,12] with thresholds 8 and 12.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public static int CountAbove(int[] a, int threshold)\n{\n    int count = 0;\n    for (int i = 0; i < 4; i++)\n        if (a[i] > threshold) count++;\n    return count;\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Threshold",
+                  "Return"
+                ],
+                "rows": [
+                  [
+                    "8",
+                    "1"
+                  ],
+                  [
+                    "12",
+                    "0"
+                  ]
+                ]
+              }
+            }
+          }
         }
       }
     },
     "156": {
       "q3": {
         "sourceRefs": [
-          "L134"
+          "L140"
         ],
         "replacement": {
-          "question": "What is a foreign key in a relational database?",
-          "answer": "A field or combination of fields that references a key in a related table, or the same table."
+          "question": "Why might a database index increase storage requirements?",
+          "answer": "The index itself must be stored and maintained when records change."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L148"
+          "L003"
         ],
         "replacement": {
-          "question": "What is the role of a router?",
-          "answer": "It forwards packets between networks using IP addresses."
+          "question": "An 8-bit register contains 10111001. Clear bits 5 and 0, then set bit 2 without changing any other bits. Give the two masks and the final register value.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Apply both masks",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  10111001\n& 11011110\n  ────────\n  10011000\n| 00000100\n  ────────\n  10011100",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "AND DE; OR 04; result 9C"
+            }
+          }
         }
       }
     },
     "157": {
       "q3": {
         "sourceRefs": [
-          "L074"
+          "L078"
         ],
         "replacement": {
           "question": "State the worst-case time complexity of binary search on a sorted array.",
-          "answer": "O(log n), because each comparison eliminates approximately half the remaining search interval."
+          "answer": "O(log n)."
         }
       },
       "q4": {
@@ -3171,8 +3431,45 @@
           "L132"
         ],
         "replacement": {
-          "question": "Why does HTTPS not guarantee that a website is trustworthy?",
-          "answer": "HTTPS protects data in transit and authenticates the server, but does not guarantee that its operator is trustworthy."
+          "question": "A client and server have established a shared symmetric session key after server authentication. Identify the purpose of authentication, the session key and symmetric encryption. Explain why validating the connection does not prove the website operator is honest.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Explain the protection",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Stage",
+                      "Purpose"
+                    ],
+                    "rows": [
+                      [
+                        "Authentication",
+                        "Check server identity"
+                      ],
+                      [
+                        "Shared session key",
+                        "Both ends obtain matching secret key material"
+                      ],
+                      [
+                        "Symmetric encryption",
+                        "Protect application data in transit"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "The connection is protected; the operator may still be dishonest.",
+              "note": "Encryption protects data in transit, not the intentions of the recipient."
+            }
+          }
         }
       }
     },
@@ -3189,7 +3486,50 @@
       "q4": {
         "sourceRefs": [
           "L107"
-        ]
+        ],
+        "replacement": {
+          "question": "A system has fixed-size pages of 100 bytes. Its page table maps page 0 to frame 2, page 1 to frame 5 and page 2 to frame 0. For virtual addresses 135 and 214, identify the page, offset and RAM address. RAM address = frame × 100 + offset.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Apply the page table",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Virtual",
+                      "Page / offset",
+                      "Frame",
+                      "RAM address"
+                    ],
+                    "rows": [
+                      [
+                        "135",
+                        "1 / 35",
+                        "5",
+                        "535"
+                      ],
+                      [
+                        "214",
+                        "2 / 14",
+                        "0",
+                        "14"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "135 → 535; 214 → 14",
+              "note": "The offset stays the same."
+            }
+          }
+        }
       }
     },
     "159": {
@@ -3198,17 +3538,57 @@
           "L132"
         ],
         "replacement": {
-          "question": "Why does an HTTPS padlock not guarantee that a website is trustworthy?",
-          "answer": "HTTPS encrypts data in transit and authenticates the connection, but does not guarantee that the website operator is honest."
+          "question": "Why is a symmetric session key used once a secure connection is established?",
+          "answer": "It encrypts the application data transmitted during the connection."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L074"
+          "L075"
         ],
         "replacement": {
-          "question": "What is the worst-case time complexity of binary search?",
-          "answer": "O(log n) for sorted data with direct indexed access."
+          "question": "Algorithm P performs n² operations and algorithm Q performs 2ⁿ operations. Calculate the operation counts for n = 2, 6 and 10. Which is more efficient by operation count at n = 10?",
+          "worked": {
+            "steps": [
+              {
+                "title": "Compare growth",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "n",
+                      "n²",
+                      "2ⁿ"
+                    ],
+                    "rows": [
+                      [
+                        "2",
+                        "4",
+                        "4"
+                      ],
+                      [
+                        "6",
+                        "36",
+                        "64"
+                      ],
+                      [
+                        "10",
+                        "100",
+                        "1024"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "P: 100 versus 1024 operations"
+            }
+          }
         }
       }
     },
@@ -3218,17 +3598,57 @@
           "L107"
         ],
         "replacement": {
-          "question": "What is the purpose of memory management in an operating system?",
-          "answer": "To allocate and reclaim memory for processes and protect their memory from unauthorised access."
+          "question": "What is the difference between a page and a segment?",
+          "answer": "Pages have a fixed size; segments have variable sizes and represent logical regions such as code or data."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L140"
+          "L136"
         ],
         "replacement": {
-          "question": "What is referential integrity in a relational database?",
-          "answer": "Every non-null foreign key must reference an existing key in the related table."
+          "question": "An enrolment table has a composite key StudentID + SubjectID and attributes StudentName and SubjectName. Example rows: (2,M,Jo,Maths), (2,C,Jo,Computing), (5,C,Kim,Computing). Identify the partial dependencies and split the table into 2NF.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Separate the dependencies",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Table",
+                      "Key",
+                      "Non-key attributes"
+                    ],
+                    "rows": [
+                      [
+                        "Student",
+                        "StudentID",
+                        "StudentName"
+                      ],
+                      [
+                        "Subject",
+                        "SubjectID",
+                        "SubjectName"
+                      ],
+                      [
+                        "Enrolment",
+                        "StudentID + SubjectID",
+                        "—"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "StudentName depends only on StudentID; SubjectName depends only on SubjectID."
+            }
+          }
         }
       }
     },
@@ -3238,38 +3658,158 @@
           "L020"
         ],
         "replacement": {
-          "question": "Push A, B, C onto a stack in that order. Which item is popped first?",
-          "answer": "C. A stack uses last in, first out (LIFO)."
+          "question": "What does pop return from a non-empty stack?",
+          "answer": "The last item pushed that has not already been removed."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L011"
+          "L011",
+          "L009"
         ],
         "replacement": {
-          "question": "AddTwo(x) returns x + 2. Calculate AddTwo(AddTwo(3)), showing both function calls.",
-          "answer": "AddTwo(3) = 5; AddTwo(5) = 7.",
-          "steps": [
-            "Evaluate the inner call: AddTwo(3) = 3 + 2 = 5.",
-            "Pass 5 into the outer call: AddTwo(5) = 5 + 2 = 7."
-          ]
+          "question": "Write a C# function called DiscountPrice that accepts an integer price and a Boolean member. Members receive £3 off, but the returned price must not be negative. Non-members pay the original price. Assume price is non-negative.\nTest (10,true), (2,true), (10,false).",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public static int DiscountPrice(int price, bool member)\n{\n    if (!member) return price;\n    if (price < 3) return 0;\n    return price - 3;\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Call",
+                  "Return"
+                ],
+                "rows": [
+                  [
+                    "(10,true)",
+                    "7"
+                  ],
+                  [
+                    "(2,true)",
+                    "0"
+                  ],
+                  [
+                    "(10,false)",
+                    "10"
+                  ]
+                ]
+              }
+            }
+          }
         }
       }
     },
     "182": {
       "q3": {
         "sourceRefs": [
-          "L020"
+          "L045"
         ],
         "replacement": {
-          "question": "A stack contains P, Q, R from bottom to top. Pop once. What is now on top?",
-          "answer": "Q. Popping removes R, the top element."
+          "question": "What stops a recursive function from making another call?",
+          "answer": "Reaching its base case."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L011"
-        ]
+          "L181"
+        ],
+        "replacement": {
+          "question": "Trace the recursive C# function below for TriplePower(2). Show the call order and returned values.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Follow the calls",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
+                      {
+                        "operation": "Call 2",
+                        "cells": [
+                          2,
+                          null,
+                          null
+                        ],
+                        "top": 0
+                      },
+                      {
+                        "operation": "Call 1",
+                        "cells": [
+                          2,
+                          1,
+                          null
+                        ],
+                        "top": 1
+                      },
+                      {
+                        "operation": "Call 0",
+                        "cells": [
+                          2,
+                          1,
+                          0
+                        ],
+                        "top": 2
+                      },
+                      {
+                        "operation": "Return 1",
+                        "cells": [
+                          2,
+                          1,
+                          null
+                        ],
+                        "top": 1
+                      },
+                      {
+                        "operation": "Return 3",
+                        "cells": [
+                          2,
+                          null,
+                          null
+                        ],
+                        "top": 0
+                      },
+                      {
+                        "operation": "Return 9",
+                        "cells": [
+                          null,
+                          null,
+                          null
+                        ],
+                        "top": -1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "2. Calculate returns",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "TriplePower(0) = 1\nTriplePower(1) = 3 × 1 = 3\nTriplePower(2) = 3 × 3 = 9"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "9"
+            }
+          },
+          "questionCode": "int TriplePower(int n)\n{\n    if (n == 0) return 1;\n    return 3 * TriplePower(n - 1);\n}"
+        }
       }
     },
     "183": {
@@ -3278,15 +3818,60 @@
           "L010"
         ],
         "replacement": {
-          "question": "Starting at n = 40, a loop halves n using integer division. Give the next three values.",
-          "answer": "20, 10, 5."
+          "question": "What is the next value after 40 is halved using integer division three times?",
+          "answer": "5 (40 → 20 → 10 → 5)."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L181",
           "L182"
-        ]
+        ],
+        "replacement": {
+          "question": "Trace the recursive function below for AddOdds(3). Give the return value for each call as the calls finish.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Return from each call",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Call",
+                      "Calculation",
+                      "Return"
+                    ],
+                    "rows": [
+                      [
+                        "AddOdds(1)",
+                        "Base case",
+                        "1"
+                      ],
+                      [
+                        "AddOdds(2)",
+                        "3 + 1",
+                        "4"
+                      ],
+                      [
+                        "AddOdds(3)",
+                        "5 + 4",
+                        "9"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "9",
+              "note": "Each active call keeps its own n."
+            }
+          },
+          "questionCode": "int AddOdds(int n)\n{\n    if (n == 1) return 1;\n    return (2*n - 1) + AddOdds(n - 1);\n}"
+        }
       }
     },
     "184": {
@@ -3298,7 +3883,57 @@
       "q4": {
         "sourceRefs": [
           "L079"
-        ]
+        ],
+        "replacement": {
+          "question": "Perform one complete ascending bubble sort pass on [7, 2, 9, 1, 4]. Show the array after each comparison, including comparisons where no swap occurs.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Compare adjacent values",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Pair",
+                      "Action",
+                      "Array"
+                    ],
+                    "rows": [
+                      [
+                        "7,2",
+                        "Swap",
+                        "2,7,9,1,4"
+                      ],
+                      [
+                        "7,9",
+                        "No swap",
+                        "2,7,9,1,4"
+                      ],
+                      [
+                        "9,1",
+                        "Swap",
+                        "2,7,1,9,4"
+                      ],
+                      [
+                        "9,4",
+                        "Swap",
+                        "2,7,1,4,9"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "2,7,1,4,9",
+              "note": "9 is now fixed at the end."
+            }
+          }
+        }
       }
     },
     "185": {
@@ -3312,8 +3947,47 @@
           "L184"
         ],
         "replacement": {
-          "question": "How can bubble sort stop early when the data is already sorted?",
-          "answer": "Use a flag to track swaps. Stop when a complete pass makes no swaps."
+          "question": "An ascending bubble sort with early exit starts with [1, 3, 2, 5]. Give the array after each pass, the number of comparisons and the pass on which it stops.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace complete passes",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Pass",
+                      "Comparisons",
+                      "Array",
+                      "Swaps?"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "3",
+                        "1,2,3,5",
+                        "Yes"
+                      ],
+                      [
+                        "2",
+                        "2",
+                        "1,2,3,5",
+                        "No"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Stops on pass 2; 5 comparisons",
+              "note": "The second pass makes no swaps."
+            }
+          }
         }
       }
     },
@@ -3332,13 +4006,48 @@
           "L185"
         ],
         "replacement": {
-          "question": "Insertion sort has a sorted section [4,7,9]. Insert 6. Give its position and the values shifted.",
-          "answer": "Insert 6 between 4 and 7. Shift 9, then 7, one position right.",
-          "steps": [
-            "Compare 6 with 9: shift 9 right.",
-            "Compare 6 with 7: shift 7 right.",
-            "6 > 4: insert 6 after 4 → [4, 6, 7, 9]."
-          ]
+          "question": "Insertion sort has a sorted section [3, 6, 9] followed by the next value 4. Show the array after every shift and insertion.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Save and insert the key",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Action",
+                      "Array"
+                    ],
+                    "rows": [
+                      [
+                        "Save key 4",
+                        "3,6,9,4"
+                      ],
+                      [
+                        "Shift 9",
+                        "3,6,9,9"
+                      ],
+                      [
+                        "Shift 6",
+                        "3,6,6,9"
+                      ],
+                      [
+                        "Insert 4",
+                        "3,4,6,9"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "3,4,6,9"
+            }
+          }
         }
       }
     },
@@ -3350,9 +4059,67 @@
       },
       "q4": {
         "sourceRefs": [
-          "L181",
           "L186"
-        ]
+        ],
+        "replacement": {
+          "question": "Merge the two sorted sublists [2, 5, 9] and [3, 5, 7]. Show the comparisons and output as it grows. If values are equal, take the left value first.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace the merge",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Left front",
+                      "Right front",
+                      "Output"
+                    ],
+                    "rows": [
+                      [
+                        "2",
+                        "3",
+                        "2"
+                      ],
+                      [
+                        "5",
+                        "3",
+                        "2,3"
+                      ],
+                      [
+                        "5",
+                        "5",
+                        "2,3,5"
+                      ],
+                      [
+                        "9",
+                        "5",
+                        "2,3,5,5"
+                      ],
+                      [
+                        "9",
+                        "7",
+                        "2,3,5,5,7"
+                      ],
+                      [
+                        "9",
+                        "—",
+                        "2,3,5,5,7,9"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      5
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "2,3,5,5,7,9"
+            }
+          }
+        }
       }
     },
     "188": {
@@ -3370,12 +4137,46 @@
           "L025"
         ],
         "replacement": {
-          "question": "Calculate the integer midpoint when low = 2 and high = 8.",
-          "answer": "5, using (2 + 8) DIV 2.",
-          "steps": [
-            "Add the bounds: 2 + 8 = 10.",
-            "Calculate 10 DIV 2 = 5."
-          ]
+          "question": "A sorted array contains 2, 7, 11, 16, 22, 29, 35, 43, 51. Trace a binary search for 43. Give low, high, mid and the checked value at each step. Indexes start at 0.",
+          "answer": "Found at index 7.",
+          "trace": {
+            "columns": [
+              "Step",
+              "Low",
+              "High",
+              "Mid",
+              "Value",
+              "Action"
+            ],
+            "rows": [
+              [
+                "1",
+                "0",
+                "8",
+                "4",
+                "22",
+                "Low = 5"
+              ],
+              [
+                "2",
+                "5",
+                "8",
+                "6",
+                "35",
+                "Low = 7"
+              ],
+              [
+                "3",
+                "7",
+                "8",
+                "7",
+                "43",
+                "Found"
+              ]
+            ],
+            "result": "Found at index 7.",
+            "note": "Stop when the middle value matches."
+          }
         }
       }
     },
@@ -3388,7 +4189,67 @@
       "q4": {
         "sourceRefs": [
           "L021"
-        ]
+        ],
+        "replacement": {
+          "question": "A directed graph has edges A→B, A→D, B→C, C→A and D→C. Draw the adjacency matrix using vertex order A, B, C, D.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Complete the adjacency matrix",
+                "blocks": [
+                  {
+                    "type": "matrix",
+                    "rowAxis": "From",
+                    "columnAxis": "To",
+                    "rowLabels": [
+                      "A",
+                      "B",
+                      "C",
+                      "D"
+                    ],
+                    "columnLabels": [
+                      "A",
+                      "B",
+                      "C",
+                      "D"
+                    ],
+                    "values": [
+                      [
+                        0,
+                        1,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        1,
+                        0,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1,
+                        0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Row A: 0,1,0,1",
+              "note": "Directed edges do not imply a reverse edge."
+            }
+          }
+        }
       }
     },
     "190": {
@@ -3402,8 +4263,59 @@
           "L083"
         ],
         "replacement": {
-          "question": "Why does Dijkstra’s algorithm next select the unvisited node with the smallest tentative distance?",
-          "answer": "With non-negative edge weights, no shorter path to that node can be found via the other unvisited nodes. Its shortest distance can be finalised."
+          "question": "A directed graph has edges A→B (6), A→C (3), C→B (1), B→D (2), C→D (7). Use Dijkstra's algorithm to find the shortest path from A to D. Show the updated distances after each visited vertex.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Update shortest known distances",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Visited",
+                      "B",
+                      "C",
+                      "D"
+                    ],
+                    "rows": [
+                      [
+                        "A",
+                        "6",
+                        "3",
+                        "∞"
+                      ],
+                      [
+                        "C",
+                        "4",
+                        "3",
+                        "10"
+                      ],
+                      [
+                        "B",
+                        "4",
+                        "3",
+                        "6"
+                      ],
+                      [
+                        "D",
+                        "4",
+                        "3",
+                        "6"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "A → C → B → D; cost 6",
+              "note": "Previous nodes: C←A, B←C, D←B."
+            }
+          }
         }
       }
     },
@@ -3415,8 +4327,45 @@
       },
       "q4": {
         "sourceRefs": [
-          "L010"
-        ]
+          "L010",
+          "L017"
+        ],
+        "replacement": {
+          "question": "An existing integer array points holds five game scores. Write C# code to find and display the smallest score.\nTest [9,4,7,4,8] and [−3,0,−7,2,−1].",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "int smallest = points[0];\nfor (int i = 1; i < 5; i++)\n    if (points[i] < smallest) smallest = points[i];\nConsole.WriteLine(smallest);",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Input",
+                  "Output"
+                ],
+                "rows": [
+                  [
+                    "9,4,7,4,8",
+                    "4"
+                  ],
+                  [
+                    "−3,0,−7,2,−1",
+                    "−7"
+                  ]
+                ]
+              }
+            }
+          }
+        }
       }
     },
     "192": {
@@ -3427,8 +4376,50 @@
       },
       "q4": {
         "sourceRefs": [
-          "L011"
-        ]
+          "L011",
+          "L009"
+        ],
+        "replacement": {
+          "question": "Write a C# function ValidPin that receives a string pin and returns true only when the supplied string equals \"4826\".\nTest \"4826\", \"4827\" and an empty string.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public static bool ValidPin(string pin)\n{\n    return pin == \"4826\";\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Input",
+                  "Return"
+                ],
+                "rows": [
+                  [
+                    "4826",
+                    "true"
+                  ],
+                  [
+                    "4827",
+                    "false"
+                  ],
+                  [
+                    "Empty string",
+                    "false"
+                  ]
+                ]
+              },
+              "note": "Illustrative comparison only; not a secure real login."
+            }
+          }
+        }
       }
     },
     "193": {
@@ -3437,18 +4428,36 @@
           "L001"
         ],
         "replacement": {
-          "question": "Convert unsigned binary 00001010 to denary.",
-          "answer": "10, because 8 + 2 = 10.",
-          "steps": [
-            "Select the place values of the 1 bits: 8, 2.",
-            "Add them: 8 + 2 = 10."
-          ]
+          "question": "Convert unsigned binary 00110100 to denary.",
+          "answer": "52 (32 + 16 + 4)."
         }
       },
       "q4": {
         "sourceRefs": [
           "L002"
-        ]
+        ],
+        "replacement": {
+          "question": "Calculate −35 + 19 using 8-bit two’s-complement binary. Show conversion of −35 and the binary addition.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Convert and add",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "35 = 00100011\nInvert: 11011100\nAdd 1:  11011101\n  11011101\n+ 00010011\n  ────────\n  11110000",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "11110000 = −16",
+              "note": "No signed overflow: operands have different signs."
+            }
+          }
+        }
       }
     },
     "194": {
@@ -3457,12 +4466,8 @@
           "L004"
         ],
         "replacement": {
-          "question": "Convert the binary fraction 0.1₂ to denary.",
-          "answer": "0.5, because the first fractional bit has a place value of 2⁻¹.",
-          "steps": [
-            "The first fractional binary place has value 2⁻¹.",
-            "1 × 2⁻¹ = 0.5."
-          ]
+          "question": "What is the place value of the second digit after a binary point?",
+          "answer": "2⁻² = 0.25."
         }
       },
       "q4": {
@@ -3470,12 +4475,25 @@
           "L004"
         ],
         "replacement": {
-          "question": "Calculate the denary value of 0.5 × 2³.",
-          "answer": "0.5 × 8 = 4.",
-          "steps": [
-            "Evaluate 2³ = 8.",
-            "Multiply 0.5 × 8 = 4."
-          ]
+          "question": "Convert binary fixed-point 101.011 to denary, treating it as unsigned. Show each place value contributing to the total.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Use binary place values",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "101.011₂\n= 4 + 1 + 1/4 + 1/8\n= 5 + 0.375\n= 5.375",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "5.375"
+            }
+          }
         }
       }
     },
@@ -3490,24 +4508,106 @@
           "L006"
         ],
         "replacement": {
-          "question": "Add the binary fractions 0.1000₂ and 0.0100₂.",
-          "answer": "0.1100₂ = 0.75 in denary."
+          "question": "Add 010100 0010 and 011000 0001. Use 6-bit two’s-complement fractional mantissas and 4-bit two’s-complement exponents. Give the normalised result.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Align exponents",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "B: 011000 0001\n → 001100 0010"
+                  }
+                ]
+              },
+              {
+                "title": "2. Add with a sign-extension bit",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  0010100\n+ 0001100\n  ───────\n  0100000"
+                  }
+                ]
+              },
+              {
+                "title": "3. Normalise",
+                "blocks": [
+                  {
+                    "type": "normalise",
+                    "beforeMantissa": "0100000",
+                    "beforeExponent": "0010",
+                    "afterMantissa": "010000",
+                    "afterExponent": "0011",
+                    "mantissaAction": "↓ Shift right once",
+                    "exponentAction": "↓ Add 1"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "010000 0011",
+              "note": "2.5 + 1.5 = 4."
+            }
+          }
         }
       }
     },
     "196": {
       "q3": {
         "sourceRefs": [
-          "L017"
-        ]
+          "L031"
+        ],
+        "replacement": {
+          "question": "What happens to Q of a rising-edge D-type flip-flop between rising clock edges?",
+          "answer": "It holds its value."
+        }
       },
       "q4": {
         "sourceRefs": [
-          "L017"
+          "L013",
+          "L014",
+          "L047"
         ],
         "replacement": {
-          "question": "Given a = [1,2,3], execute a[0] = a[1]+a[2]. Give the resulting array.",
-          "answer": "[5,2,3], because 2 + 3 = 5."
+          "question": "An existing C# integer array seats has 3 rows and 4 columns. Write nested loops to set every cell to 1 if its row index equals its column index and 0 otherwise.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "for (int r = 0; r < 3; r++)\n    for (int c = 0; c < 4; c++)\n        if (r == c) seats[r,c] = 1;\n        else seats[r,c] = 0;",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Row",
+                  "Values"
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "1,0,0,0"
+                  ],
+                  [
+                    "1",
+                    "0,1,0,0"
+                  ],
+                  [
+                    "2",
+                    "0,0,1,0"
+                  ]
+                ]
+              }
+            }
+          }
         }
       }
     },
@@ -3522,8 +4622,75 @@
           "L020"
         ],
         "replacement": {
-          "question": "Push 2, then 5 onto an empty stack. Pop once. Which value is removed?",
-          "answer": "5, the last item pushed (LIFO)."
+          "question": "A stack initially contains 3 and 8 from bottom to top. Apply x = pop(), push(5), push(x), pop(). Give the removed values, x and final top index.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace the stack",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "stack",
+                    "capacity": 3,
+                    "states": [
+                      {
+                        "operation": "Start",
+                        "cells": [
+                          3,
+                          8,
+                          null
+                        ],
+                        "top": 1
+                      },
+                      {
+                        "operation": "Pop to x",
+                        "cells": [
+                          3,
+                          null,
+                          null
+                        ],
+                        "top": 0,
+                        "removed": 8
+                      },
+                      {
+                        "operation": "Push 5",
+                        "cells": [
+                          3,
+                          5,
+                          null
+                        ],
+                        "top": 1
+                      },
+                      {
+                        "operation": "Push x",
+                        "cells": [
+                          3,
+                          5,
+                          8
+                        ],
+                        "top": 2
+                      },
+                      {
+                        "operation": "Pop",
+                        "cells": [
+                          3,
+                          5,
+                          null
+                        ],
+                        "top": 1,
+                        "removed": 8
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "3,5",
+              "note": "Removed 8 twice; x = 8; top = 1."
+            }
+          }
         }
       }
     },
@@ -3542,8 +4709,90 @@
           "L020"
         ],
         "replacement": {
-          "question": "A queue contains A, B, C from front to rear. Dequeue once, then enqueue D. Give the final order from front to rear.",
-          "answer": "B, C, D. A is removed and D joins the rear."
+          "question": "A linear queue has capacity 5, front = 1 and rear = 2. It contains 6, 9 at indexes 1 and 2. Apply x = dequeue(), enqueue(12), enqueue(x), dequeue(). State the remaining queue and final front and rear indexes.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Trace the queue",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "queue",
+                    "capacity": 5,
+                    "states": [
+                      {
+                        "operation": "Start",
+                        "cells": [
+                          null,
+                          6,
+                          9,
+                          null,
+                          null
+                        ],
+                        "front": 1,
+                        "rear": 2
+                      },
+                      {
+                        "operation": "Dequeue to x",
+                        "cells": [
+                          null,
+                          null,
+                          9,
+                          null,
+                          null
+                        ],
+                        "front": 2,
+                        "rear": 2,
+                        "removed": 6
+                      },
+                      {
+                        "operation": "Enqueue 12",
+                        "cells": [
+                          null,
+                          null,
+                          9,
+                          12,
+                          null
+                        ],
+                        "front": 2,
+                        "rear": 3
+                      },
+                      {
+                        "operation": "Enqueue x",
+                        "cells": [
+                          null,
+                          null,
+                          9,
+                          12,
+                          6
+                        ],
+                        "front": 2,
+                        "rear": 4
+                      },
+                      {
+                        "operation": "Dequeue",
+                        "cells": [
+                          null,
+                          null,
+                          null,
+                          12,
+                          6
+                        ],
+                        "front": 3,
+                        "rear": 4,
+                        "removed": 9
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "12,6",
+              "note": "x = 6; front = 3; rear = 4."
+            }
+          }
         }
       }
     },
@@ -3553,8 +4802,8 @@
           "L025"
         ],
         "replacement": {
-          "question": "What condition must an array satisfy before binary search can be used?",
-          "answer": "It must be sorted by the search key."
+          "question": "What happens if low exceeds high during binary search?",
+          "answer": "The target was not found."
         }
       },
       "q4": {
@@ -3562,12 +4811,43 @@
           "L198"
         ],
         "replacement": {
-          "question": "Insert node X between A and B in a singly linked list. What must X.next point to before updating A.next?",
-          "answer": "B. Then set A.next to X, preserving access to B.",
-          "steps": [
-            "Set X.next = B to preserve access to B.",
-            "Set A.next = X. The chain is A → X → B."
-          ]
+          "question": "An index-based linked list has head = 0, next[0] = 2, next[2] = 1 and next[1] = −1. Insert a new node at index 3 immediately after index 2. Give the two assignments in the correct order and new traversal order.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Update the next pointers",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Step",
+                      "Assignment",
+                      "Purpose"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "next[3] = next[2]",
+                        "Preserve link to node 1"
+                      ],
+                      [
+                        "2",
+                        "next[2] = 3",
+                        "Link in new node"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "0 → 2 → 3 → 1 → null"
+            }
+          }
         }
       }
     },
@@ -3582,12 +4862,55 @@
           "L199"
         ],
         "replacement": {
-          "question": "A binary search tree has root 20, left child 10 and right child 30. Where is 25 inserted?",
-          "answer": "As the left child of 30: 25 > 20 and 25 < 30.",
-          "steps": [
-            "25 > 20: move to the right child, 30.",
-            "25 < 30: insert as the left child of 30."
-          ]
+          "question": "Insert 30, 14, 45, 8 and 22 into an empty binary search tree in the order given. State the parent and side of 8 and 22.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Construct the binary search tree",
+                "blocks": [
+                  {
+                    "type": "bst-stepper",
+                    "nodes": [
+                      {
+                        "value": 30,
+                        "parent": null,
+                        "side": "root",
+                        "explanation": "Insert 30 as root."
+                      },
+                      {
+                        "value": 14,
+                        "parent": 30,
+                        "side": "left",
+                        "explanation": "14 < 30."
+                      },
+                      {
+                        "value": 45,
+                        "parent": 30,
+                        "side": "right",
+                        "explanation": "45 > 30."
+                      },
+                      {
+                        "value": 8,
+                        "parent": 14,
+                        "side": "left",
+                        "explanation": "8 < 30, then 8 < 14."
+                      },
+                      {
+                        "value": 22,
+                        "parent": 14,
+                        "side": "right",
+                        "explanation": "22 < 30, then 22 > 14."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "8: left of 14; 22: right of 14"
+            }
+          }
         }
       }
     },
