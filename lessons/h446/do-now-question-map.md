@@ -137,7 +137,7 @@
 | 030 | Q1 | L029 | Published T/F | Grouping four adjacent 1s in a valid Karnaugh map group retains every input variable in the resulting term. | False — Input variables that change within the group are eliminated; only those with constant values are retained. | REVIEW — Keep topic; check whether question is accessible as immediate recall. |
 | 030 | Q2 | L002 | Published MCQ | Which bit represents the sign in sign-and-magnitude binary? | Most significant bit | Initial source/content screen; retain provisionally |
 | 030 | Q3 | L022 | Authored HTML / guided JS | Insert 40,20,60,10,30,50 into BST. | Authored answer | Initial source/content screen; retain provisionally |
-| 030 | Q4 | L028 | Authoritative structured bank | The truth table below represents the output Q. [Truth table: 00→0, 01→1, 10→0, 11→1; labelled blank K-map.] a) Complete the Karnaugh map. b) Simplify the Boolean expression for Q using the Karnaugh map. Show your working. | Q = B | Implemented; local visual verification pending |
+| 030 | Q4 | L028 | Authoritative structured bank | The following Karnaugh map represents a logic circuit. Simplify the Boolean expression using the Karnaugh map. Show your groupings and working. | Q = B | Completed map; three-stage simplification; local visual verification pending |
 | 031 | Q1 | L030 | Published T/F | A full adder has two data inputs and a carry-in input. | True — It produces two outputs: a sum bit and a carry-out bit. | Initial source/content screen; retain provisionally |
 | 031 | Q2 | L027 | Published MCQ | Using De Morgan’s law, which operator replaces OR in ¬(A∨B)? | AND | Initial source/content screen; retain provisionally |
 | 031 | Q3 | L022 | Bank replacement (conditional) | Insert 40, 20, 60, 30 into an empty binary search tree. Identify 30’s parent and child position. | 30 is the right child of 20: 30 is less than 40 but greater than 20. | Initial source/content screen; retain provisionally |
@@ -597,7 +597,7 @@
 | 145 | Q1 | L144 | Published T/F | The Domain Name System (DNS) can resolve a domain name to an IP address. | True — DNS allows users to identify network destinations using domain names rather than numeric IP addresses. | Pending source/content audit |
 | 145 | Q2 | L137 | Published MCQ | Which normal form removes transitive dependencies of non-key attributes? | 3NF | Pending source/content audit |
 | 145 | Q3 | L078 | Bank replacement (conditional) | What is the worst-case time complexity of binary search? | O(log n). | Authored; local visual verification pending |
-| 145 | Q4 | L028 | Authoritative structured bank | The truth table below represents the output Q. a) Complete the Karnaugh map. b) Simplify the Boolean expression for Q using the Karnaugh map. Show your working. | Q = ¬B | Authored; local visual verification pending |
+| 145 | Q4 | L028 | Authoritative structured bank | The following Karnaugh map represents a logic circuit. Simplify the Boolean expression using the Karnaugh map. Show your groupings and working. | Q = ¬B | Completed map; three-stage simplification; local visual verification pending |
 | 146 | Q1 | L145 | Published T/F | Packet switching requires a dedicated communication circuit between sender and receiver for the duration of the transfer. | False — Packet switching divides data into packets that can travel independently over shared network links. A dedicated circuit is not required. | Pending source/content audit |
 | 146 | Q2 | L131 | Published MCQ | Which encryption method uses a public-private key pair? | Asymmetric | Pending source/content audit |
 | 146 | Q3 | L020 | Bank replacement (conditional) | Why is an empty-stack check needed before pop? | There is no item to remove when the stack is empty. | Authored; local visual verification pending |
@@ -749,7 +749,7 @@
 | 203 | Q1 | L202 | Published T/F | De Morgan's law transforms NOT (A OR B) into (NOT A) AND (NOT B). | True — Negation distributes across OR while changing it to AND. | Pending source/content audit |
 | 203 | Q2 | L160 | Published MCQ | Which Act covers interception of communications? | RIPA | Pending source/content audit |
 | 203 | Q3 | L026 | Bank replacement (conditional) | When does XOR produce a 1 for two inputs? | When the two inputs differ. | Authored; local visual verification pending |
-| 203 | Q4 | L028 | Authoritative structured bank | The truth table below represents output Q. a) Complete the Karnaugh map. b) Simplify Q using the map. Show your working. | Q = B | Authored; local visual verification pending |
+| 203 | Q4 | L028 | Authoritative structured bank | The following Karnaugh map represents a logic circuit. Simplify the Boolean expression using the Karnaugh map. Show your groupings and working. | Q = B | Completed map; three-stage simplification; local visual verification pending |
 | 204 | Q1 | L203 | Published T/F | A valid group of four 1s in a Karnaugh map retains every input variable in the simplified term. | False — Input variables that change within the group are eliminated from the simplified term. | Pending source/content audit |
 | 204 | Q2 | L144 | Published MCQ | Which service resolves domain names to IP addresses? | DNS | Pending source/content audit |
 | 204 | Q3 | L002 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
@@ -917,7 +917,7 @@
 | 245 | Q1 | L244 | Published T/F | Tasks can execute concurrently when their dependencies allow their execution to overlap. | True — Concurrency allows tasks to make progress during overlapping periods; they need not execute simultaneously. | Pending source/content audit |
 | 245 | Q2 | L155 | Published MCQ | Which algorithm ranks web pages using hyperlinks? | PageRank | Pending source/content audit |
 | 245 | Q3 | L117 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
-| 245 | Q4 | L029 | Authoritative structured bank | The truth table below represents output Q. a) Complete the Karnaugh map. b) Simplify Q using the map. Show your working. | Q = A | Authored; local visual verification pending |
+| 245 | Q4 | L029 | Authoritative structured bank | The following Karnaugh map represents a logic circuit. Simplify the Boolean expression using the Karnaugh map. Show your groupings and working. | Q = A | Completed map; three-stage simplification; local visual verification pending |
 | 246 | Q1 | L245 | Published T/F | The only factor when selecting a software development methodology is the programmer’s personal preference. | False — Requirements, risks, available resources and deadlines affect the choice of methodology. | Pending source/content audit |
 | 246 | Q2 | L116 | Published MCQ | Which tool combines separately compiled modules? | Linker | Pending source/content audit |
 | 246 | Q3 | L181 | Bank replacement (conditional) | What is a base case in recursion? | A case that returns a result or terminates without making another recursive call. | Pending source/content audit |
@@ -1017,7 +1017,7 @@
 | 270 | Q1 | L269 | Published T/F | All operating systems must provide a graphical user interface. | False — Some systems use a command-line interface or run without a GUI. | Pending source/content audit |
 | 270 | Q2 | L141 | Published MCQ | Which ACID property requires all-or-nothing transaction completion? | Atomicity | Pending source/content audit |
 | 270 | Q3 | L105 | Bank replacement (conditional) | Which type of memory retains startup routines when power is removed? | ROM or firmware flash. | Authored; local visual verification pending |
-| 270 | Q4 | L203 | Authoritative structured bank | Q = 1 for ABC = 000, 001, 100 and 101. Q = 0 otherwise. a) Complete the Karnaugh map. b) Simplify Q using the map. Show your working. | Q = ¬B | Three-input stepper pilot; local visual verification pending |
+| 270 | Q4 | L203 | Authoritative structured bank | The following Karnaugh map represents a logic circuit. Simplify the Boolean expression using the Karnaugh map. Show your groupings and working. | Q = ¬B | Completed map; three-stage simplification; local visual verification pending |
 | 271 | Q1 | L270 | Published T/F | A device driver provides an interface between the OS and hardware. | True — Drivers let the system operate particular devices. | Pending source/content audit |
 | 271 | Q2 | L086 | Published MCQ | Which type of error causes incorrect results despite valid syntax? | Logic error | Pending source/content audit |
 | 271 | Q3 | L112 | Bank replacement (conditional) | What is utility software? | System software that maintains, protects or manages the computer system. | Pending source/content audit |
@@ -1185,7 +1185,7 @@
 | 312 | Q1 | L311 | Published T/F | When tracing an algorithm, assignment statements can be rearranged into alphabetical order without affecting the trace. | False — Variable values must be updated in the actual order of execution. | Pending source/content audit |
 | 312 | Q2 | L298 | Published MCQ | Which technique abandons a failed branch and tries an alternative? | Backtracking | Pending source/content audit |
 | 312 | Q3 | L031 | Bank replacement (conditional) | At which clock transition does a rising-edge D-type flip-flop sample D? | When the clock changes from 0 to 1. | Authored; local visual verification pending |
-| 312 | Q4 | L203 | Authoritative structured bank | A three-input Boolean output Q is 1 for ABC = 010, 011, 110 and 111, and 0 for all other combinations. Draw a Karnaugh map and simplify Q. Use A for rows and BC for columns in the order 00, 01, 11, 10. | Q = B | Authored; local visual verification pending; deferred visual: Three-input blank K-map resource and literal comparison |
+| 312 | Q4 | L203 | Authoritative structured bank | The following Karnaugh map represents a logic circuit. Simplify the Boolean expression using the Karnaugh map. Show your groupings and working. | Q = B | Completed map; three-stage simplification; local visual verification pending |
 | 313 | Q1 | L312 | Published T/F | Before adding two binary floating-point numbers, their mantissas must be expressed using the same exponent. | True — Aligning the exponents ensures corresponding mantissa bits have equal place values. | Pending source/content audit |
 | 313 | Q2 | L299 | Published MCQ | Which chart displays frequencies of grouped continuous numerical data? | Histogram | Pending source/content audit |
 | 313 | Q3 | L105 | Bank replacement (conditional) | How does virtual storage differ from virtual memory? | Virtual storage presents remote files as storage; virtual memory uses secondary storage to extend apparent memory. | Authored; local visual verification pending |
