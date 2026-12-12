@@ -607,6 +607,30 @@ function buildAdderChainStepper(b,final){
   root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
 }
 
+/* Independent full-adder input triples share the approved gate circuit. */
+function adderInputStates(b){
+  if(!b||b.type!=='adder-input-stepper'||!Array.isArray(b.inputs)||b.inputs.length<1||b.inputs.length>5||!b.inputs.every(t=>Array.isArray(t)&&t.length===3&&t.every(v=>v===0||v===1)))return null;
+  return b.inputs.map(t=>fullAdderGateValues(...t));
+}
+function buildAdderInputStepper(b,final){
+  const states=adderInputStates(b),h=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
+  const svgEl=(tag,attrs,value)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(value!==undefined)n.textContent=String(value);return n;};
+  const root=h('div','pilot-step lesson-stepper'),top=h('div','pk-top'),status=h('span','pk-status');top.append(h('h3','','Trace a full adder'),status);
+  const svg=svgEl('svg',{viewBox:'0 0 460 215',class:'pilot-visual',role:'img'}),detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');root.append(top,svg,detail);
+  let stage=0;
+  const update=()=>{
+    const c=states[stage],last=stage===states.length-1;status.textContent='Step '+(stage+1)+' of '+states.length;
+    svg.replaceChildren(...fullAdderCircuit(c,svgEl));
+    svg.setAttribute('aria-label','A='+c.a+', B='+c.b+', carry-in='+c.cin+'. First XOR='+c.s1+', first AND='+c.c1+', second XOR (sum)='+c.sum+', second AND='+c.c2+', OR (carry-out)='+c.cout+'.');
+    const rows=states.slice(0,stage+1).map(v=>[[v.a,v.b,v.cin].join(', '),v.total.toString(2).padStart(2,'0'),String(v.sum),String(v.cout)]);
+    const content=[h('h3','','Inputs: '+[c.a,c.b,c.cin].join(', ')),h('div','pk-equation',c.a+' + '+c.b+' + '+c.cin+' = '+c.total.toString(2).padStart(2,'0')+'₂'),h('p','','Sum = '+c.sum+'; carry-out = '+c.cout+'. Each input triple is independent.'),buildVisual({type:'comparison-table',columns:['Inputs','Binary total','Sum','Carry-out'],rows,emphasizeRows:[stage]})];
+    if(last)content.push(h('div','pk-final',final.value));
+    detail.replaceChildren(...content);
+  };
+  root.lessonStepper={canStep(direction){return (direction===1||direction===-1)&&stage+direction>=0&&stage+direction<states.length;},step(direction){if(!this.canStep(direction))return false;stage+=direction;update();return true;}};
+  root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
+}
+
 /* List-based quicksort: first item is the pivot, equal values go right. */
 function quicksortStates(b){
   if(!b||b.type!=='quicksort-stepper'||!Array.isArray(b.values)||b.values.length<2||b.values.length>7||!b.values.every(v=>Number.isInteger(v)&&Math.abs(v)<=999)||!['all','two-levels','left-once'].includes(b.scope))return null;
@@ -1161,12 +1185,12 @@ export function validWorked(replacement) {
   const nonBlank=value=>typeof value==='string'&&value.trim().length>0;
   const blockValid=block=>block&&(
     (['text','code'].includes(block.type)&&nonBlank(block.text))||
-    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||bubblePassStates(block)!==null||insertionStates(block)!==null||mergeStates(block)!==null||quicksortStates(block)!==null||adjacencyStates(block)!==null||bfsStates(block)!==null||dijkstraStates(block)!==null||adderChainStates(block)!==null||
+    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||bubblePassStates(block)!==null||insertionStates(block)!==null||mergeStates(block)!==null||quicksortStates(block)!==null||adjacencyStates(block)!==null||bfsStates(block)!==null||dijkstraStates(block)!==null||adderChainStates(block)!==null||adderInputStates(block)!==null||
     (block.type==='normalise'&&['beforeMantissa','beforeExponent','afterMantissa','afterExponent'].every(k=>nonBlank(block[k]))&&
       ['mantissaAction','exponentAction'].every(k=>nonBlank(block[k])))
   );
   const w=replacement?.worked;
-  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper','bubble-pass-stepper','insertion-stepper','merge-stepper','quicksort-stepper','adjacency-stepper','bfs-stepper','dijkstra-stepper','adder-chain-stepper'].includes(b?.type)):[];
+  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper','bubble-pass-stepper','insertion-stepper','merge-stepper','quicksort-stepper','adjacency-stepper','bfs-stepper','dijkstra-stepper','adder-chain-stepper','adder-input-stepper'].includes(b?.type)):[];
   if(steppers.length&&(steppers.length!==1||w.steps.length!==1||w.steps[0].blocks.length!==1||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   if(w?.presentation!==undefined&&(w.presentation!=='stepper'||steppers.length||!Array.isArray(w.steps)||w.steps.length<2||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   return Boolean(replacement&&nonBlank(replacement.question)&&w&&Array.isArray(w.steps)&&w.steps.length>=1&&w.steps.length<=5&&
@@ -1207,6 +1231,10 @@ function buildWorked(replacement) {
   const firstBlock=replacement.worked.steps[0].blocks[0];
   if(['hash-lookup-stepper','hash-bucket-stepper'].includes(firstBlock.type)){
     answer.append(buildHashOtherStepper(firstBlock,replacement.worked.final));
+    return answer;
+  }
+  if(firstBlock.type==='adder-input-stepper'){
+    answer.append(buildAdderInputStepper(firstBlock,replacement.worked.final));
     return answer;
   }
   if(firstBlock.type==='adder-chain-stepper'){
