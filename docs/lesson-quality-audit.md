@@ -469,3 +469,7 @@ Teacher approved central navigation. Existing showPage reset on every entry was 
 
 ### Direct phase tabs versus sequential navigation — 12 December 2026
 Teacher clarified that clicking any main phase tab should restart only that selected phase, while Previous/Next arrows preserve progress. Added an explicit restart option to the shared engine; phase resets also reset opt-in manual steppers. Removed duplicate Do Now-only reset at the full lesson cycle. Both course navigation-state simulations passed direct selection, active-tab restart, sequential return, preservation of unrelated phases, assessment reset and lesson restart. No content, CSS or question-bank changes. H446 L030 and J277 L001 cache keys updated for preview; remaining pages use the same shared engine on cache revalidation. Real browser/mobile QA outstanding.
+
+
+### Single navigation system — 12 December 2026
+Teacher requested removal of the additional RHS navigation. L030 K-map now exposes a bounded stepper interface to the shared lesson engine, which handles both arrows and the next-action label; hidden steppers cannot capture navigation. At final nested step Next proceeds to Objectives, at initial nested step Previous returns to Q3. The step indicator remains; direct phase-tab restart and sequential resume retained. Asynchronous bank completion refreshes main controls. No bank/content changes. Removed obsolete local-button CSS. Existing custom steppers not migrated wholesale; actual browser/mobile fit pending.

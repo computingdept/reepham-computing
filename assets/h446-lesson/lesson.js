@@ -1316,6 +1316,19 @@ function syncClassroomFocus(){
   }
 }
 
+/* Nested worked steps opt into the existing lesson arrows. Hidden answer
+   screens cannot capture navigation; boundaries fall through to the phase. */
+function activeLessonStepper(page){
+  if(!page)return null;
+  for(const node of page.querySelectorAll('.lesson-stepper')){
+    if(!node.closest('[hidden]')&&node.lessonStepper)return node.lessonStepper;
+  }
+  return null;
+}
+function stepWithinLesson(page,direction){
+  return activeLessonStepper(page)?.step(direction)===true;
+}
+
 function updateControl(){
   const page=document.getElementById(current);
   let label='Continue →';
@@ -1473,11 +1486,13 @@ function updateControl(){
       label='Back to Do Now';
     }
   }
+  const nestedStepper=activeLessonStepper(page);
+  if(nestedStepper?.canStep(1))label='Next step →';
   advance.textContent=label;
   teacherNextAction.textContent=label.replace(/[←→]/g,'').trim();
   teacherNextAction.title=teacherNextAction.textContent;
   advance.title=teacherNextAction.textContent;
-  const canStepBackInDoNow=current==='do-now'&&doNowNavigation.canBack(page);
+  const canStepBackInDoNow=current==='do-now'&&(doNowNavigation.canBack(page)||nestedStepper?.canStep(-1));
   previous.disabled=(order.indexOf(current)===0&&!canStepBackInDoNow)||(current==='you-do'&&page?.dataset.assessmentMode==='true');
   document.getElementById('page-count').textContent=(order.indexOf(current)+1)+' / '+order.length;
   syncClassroomFocus();
@@ -1500,6 +1515,7 @@ function showPage(id,{restart=false}={}){
 }
 function next(){
   const page=document.getElementById(current);
+  if(stepWithinLesson(page,1)){updateControl();return;}
   // Phone objectives show the key terms as a reference list; do not require
   // twelve separate reveal swipes before the student can reach New Learning.
   if(current==='overview'&&objectivesNavigation.skip(page)){
@@ -1680,6 +1696,7 @@ function next(){
 }
 function previousAction(){
   const page=document.getElementById(current);
+  if(stepWithinLesson(page,-1)){updateControl();return;}
   if(current==='do-now'){
     if(doNowNavigation.step(page,-1))updateControl();
     return;
@@ -2487,7 +2504,7 @@ if(document.getElementById('exit')&&
 /* Do Now sources and phase navigation configuration are maintained in the
    shared phase module. The platform retains the synchronous stage engine. */
 if(document.getElementById('do-now')&&/^\/lessons\/(?:h446|j277)\/lesson-\d{3}(?:\/|\.html|$)/i.test(location.pathname)){
-  import('./do-now.js?v=20261212-nav1')
+  import('./do-now.js?v=20261212-one-nav1')
     .then(({prepareDoNow,createDoNowNavigation})=>{
       doNowNavigation=createDoNowNavigation(createStageNavigator);
       prepareDoNow();
