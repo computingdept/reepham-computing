@@ -235,6 +235,34 @@ function buildKmapStepper(b,final){
   root.addEventListener('lesson-stepper-reset',()=>{step=0;update();});
   update();return root;
 }
+function validQuestionResources(r){
+  if(!r||r.type!=='truth-table-kmap')return false;
+  const bit=x=>x==='0'||x==='1',unique=a=>new Set(a).size===a.length;
+  return typeof r.rowAxis==='string'&&/^[A-Z]$/.test(r.rowAxis)&&typeof r.columnAxis==='string'&&/^[A-Z]$/.test(r.columnAxis)&&r.rowAxis!==r.columnAxis&&
+    Array.isArray(r.columns)&&r.columns.length===3&&r.columns[0]===r.rowAxis&&r.columns[1]===r.columnAxis&&/^[A-Z]$/.test(r.columns[2])&&unique(r.columns)&&
+    Array.isArray(r.rows)&&r.rows.length===4&&r.rows.every(row=>Array.isArray(row)&&row.length===3&&row.every(bit))&&unique(r.rows.map(row=>row[0]+row[1]))&&
+    JSON.stringify(r.rowLabels)==='["0","1"]'&&JSON.stringify(r.columnLabels)==='["0","1"]';
+}
+function buildQuestionResources(r){
+  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+  const table=(title,columns,rows)=>{
+    const figure=el('div','donow-resource-panel'),caption=el('h3','donow-resource-title',title),t=el('table','donow-resource-table');
+    t.setAttribute('aria-label',title);
+    const head=el('thead'),tr=el('tr');for(const value of columns){const th=el('th','',value);th.scope='col';tr.append(th);}head.append(tr);t.append(head);
+    const body=el('tbody');for(const row of rows){const tr=el('tr');for(const value of row)tr.append(el('td','',value));body.append(tr);}t.append(body);figure.append(caption,t);return figure;
+  };
+  const group=el('div','donow-question-resources');
+  group.append(table('Truth table',r.columns,r.rows));
+  const panel=el('div','donow-resource-panel'),caption=el('h3','donow-resource-title','Karnaugh map');
+  const ns='http://www.w3.org/2000/svg',svgEl=(tag,attrs,text)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!==undefined)n.textContent=text;return n;};
+  const s=svgEl('svg',{viewBox:'0 0 168 132',class:'donow-blank-kmap',role:'img','aria-label':`Blank two-input Karnaugh map. ${r.rowAxis} rows, ${r.columnAxis} columns, both labelled 0 and 1.`});
+  const text=(x,y,value)=>svgEl('text',{x,y,'text-anchor':'middle',class:'donow-resource-axis'},value);
+  s.append(text(111,15,r.columnAxis),text(12,83,r.rowAxis));
+  r.columnLabels.forEach((v,j)=>s.append(text(85+j*50,35,v)));
+  r.rowLabels.forEach((v,i)=>s.append(text(44,70+i*44,v)));
+  for(let i=0;i<2;i++)for(let j=0;j<2;j++)s.append(svgEl('rect',{x:60+j*50,y:40+i*44,width:50,height:44,class:'donow-resource-cell'}));
+  panel.append(caption,s);group.append(panel);return group;
+}
 export function validWorked(replacement) {
   const nonBlank=value=>typeof value==='string'&&value.trim().length>0;
   const blockValid=block=>block&&(
@@ -253,7 +281,8 @@ export function validWorked(replacement) {
     (w.final.tests===undefined||validExpectedResults(w.final.tests))&&
     (w.final.value===undefined||typeof w.final.value==='string')&&
     (w.final.note===undefined||typeof w.final.note==='string')&&
-    (replacement.questionCode===undefined||nonBlank(replacement.questionCode)));
+    (replacement.questionCode===undefined||nonBlank(replacement.questionCode))&&
+    (replacement.questionResources===undefined||validQuestionResources(replacement.questionResources)));
 }
 function buildWorked(replacement) {
   if(!validWorked(replacement))return null;
@@ -326,12 +355,17 @@ export function replaceWorkedDoNow(card,review,answerPanel,replacement,headingTe
   const promptNodes=()=>{
     const nodes=replacement.question.split(/\n+/).filter(Boolean).map(line=>{
       const p=document.createElement('p');
-      if(line.startsWith('Write ')){
-        const command=document.createElement('strong');command.textContent='Write';
-        p.append(command,document.createTextNode(line.slice(5)));
+      const match=line.match(/^([a-z]\) )?(Write|Complete|Simplify)(?= )/);
+      if(match){
+        if(match[1])p.append(document.createTextNode(match[1]));
+        const command=document.createElement('strong');command.textContent=match[2];
+        p.append(command,document.createTextNode(line.slice(match[0].length)));
       }else p.textContent=line;
       return p;
     });
+    if(replacement.questionResources){
+      nodes.splice(1,0,buildQuestionResources(replacement.questionResources));
+    }
     if(replacement.questionCode){
       const pre=document.createElement('pre');
       pre.className='donow-source-code';

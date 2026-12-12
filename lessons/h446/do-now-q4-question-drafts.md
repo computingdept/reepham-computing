@@ -235,6 +235,8 @@ Balanced v3 allocation used, not the superseded preliminary list. Source New Lea
 | 027 | L004 | Normalise 11100000 0011 using an 8-bit two’s-complement fractional mantissa and a 4-bit two’s-complement exponent. Show each change to the mantissa and exponent. | 10000000 0001 |
 | 028 | L011 | A sports club displays a message when a member arrives. Write a C# procedure called Welcome that accepts a string name and displays Welcome followed by the name. Test data: Welcome("Sam") and Welcome("Alex"). | Welcome("Sam") → Welcome Sam; Welcome("Alex") → Welcome Alex |
 | 029 | L017 | A science class records four whole-number temperatures: 12, 15, 18, 20. Write C# code to declare and initialise an integer array called readings with these values, then display its third element. | 12, 15, 18, 20 → 18 |
-| 030 | L028 | Draw a two-input Karnaugh map for Q. A labels the rows and B labels the columns. Truth table: AB = 00 → 0; 01 → 1; 10 → 0; 11 → 1. Group the adjacent 1s and write the simplified expression. | Q = B |
+| 030 | L028 | The truth table below represents the output Q. [Truth table: 00→0, 01→1, 10→0, 11→1; labelled blank K-map.] a) Complete the Karnaugh map. b) Simplify the Boolean expression for Q using the Karnaugh map. Show your working. | Q = B |
 
 Checkpoint: 30/300 structured Q4 records, 001–030. Next 031–040; no redesign or changes to shared renderer.
+
+L030 later refined to structured truth table and blank map, OCR-style original task; existing worked SVG and final answer retained.

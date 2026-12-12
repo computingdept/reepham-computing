@@ -124,3 +124,17 @@ body #do-now[data-worked-answer-style="v1"] .pk-detail .pk-equation {font:600 cl
 
 /* Steppers use the existing lesson arrows; no local navigation row. */
 #do-now[data-worked-answer-style="v1"] .lesson-stepper {min-width:0}
+
+/* Reviewed question resources: labelled data and blank working grids only. */
+#do-now[data-worked-answer-style="v1"] .donow-question-resources {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(8px,1.2vw,18px);width:100%;max-width:560px;align-items:start;margin:6px 0}
+#do-now[data-worked-answer-style="v1"] .donow-resource-panel {min-width:0;display:grid;gap:3px;justify-items:center}
+body #do-now[data-worked-answer-style="v1"] .donow-resource-title {font:700 clamp(16px,1.25vw,21px)/1.2 Arial,sans-serif;margin:0;color:var(--ink)}
+body #do-now[data-worked-answer-style="v1"] .donow-resource-table {width:100%;max-width:215px;border-collapse:collapse;table-layout:fixed;margin:0;font:500 clamp(16px,1.3vw,22px)/1.13 Arial,sans-serif;color:var(--ink)}
+body #do-now[data-worked-answer-style="v1"] .donow-resource-table :is(th,td) {padding:2px 4px;text-align:center;border:1px solid var(--line);font:inherit}
+body #do-now[data-worked-answer-style="v1"] .donow-resource-table th {font-weight:750;background:#edf3ef}
+#do-now[data-worked-answer-style="v1"] .donow-blank-kmap {display:block;width:100%;max-width:215px;height:auto;max-height:clamp(105px,18vh,170px);color:var(--ink)}
+#do-now[data-worked-answer-style="v1"] .donow-resource-axis {fill:currentColor;font:700 17px Arial,sans-serif}
+#do-now[data-worked-answer-style="v1"] .donow-resource-cell {fill:none;stroke:currentColor;stroke-width:1.2}
+#do-now[data-worked-answer-style="v1"] :is(.donow-question,.review-question):has(.donow-question-resources) p {margin-bottom:3px!important}
+#do-now[data-worked-answer-style="v1"] :is(.donow-question,.review-question):has(.donow-question-resources) p strong {font:inherit;font-weight:800;background:linear-gradient(transparent 45%,#fff0a0 45%,#fff0a0 90%,transparent 90%)}
+@media(max-width:420px){#do-now[data-worked-answer-style="v1"] .donow-question-resources {gap:8px} #do-now[data-worked-answer-style="v1"] .donow-resource-title {font-size:15px}}

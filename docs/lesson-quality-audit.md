@@ -473,3 +473,7 @@ Teacher clarified that clicking any main phase tab should restart only that sele
 
 ### Single navigation system — 12 December 2026
 Teacher requested removal of the additional RHS navigation. L030 K-map now exposes a bounded stepper interface to the shared lesson engine, which handles both arrows and the next-action label; hidden steppers cannot capture navigation. At final nested step Next proceeds to Objectives, at initial nested step Previous returns to Q3. The step indicator remains; direct phase-tab restart and sequential resume retained. Asynchronous bank completion refreshes main controls. No bank/content changes. Removed obsolete local-button CSS. Existing custom steppers not migrated wholesale; actual browser/mobile fit pending.
+
+
+### L030 exam-style graphical question — 12 December 2026
+Replaced instructional wording with a truth table, blank labelled K-map and Complete/Simplify tasks; no grouping instruction. Both question views render the same structured bank resource. Source L028, worked answer and global navigation unchanged. Added validated course-neutral prompt resource type and scoped CSS. Updated mapping and draft audit. Actual browser/TV/mobile fit pending.
