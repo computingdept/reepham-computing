@@ -569,3 +569,88 @@ Checkpoint: 180/300 Q4 records authored. Next: 201–250.
 - L248: Clock / D / Q timing diagram.
 
 Checkpoint: 230/300 Q4 records authored. Next: 251–300.
+
+## Batch 251–300 — authored 12 December 2026
+
+50 Q4 records. Existing curriculum mapping and selected New Learning sources checked (L109,114,128,138,141,145,147,153,155,157 and previously inspected sources). Broadened repeated Q4 prompts to scheduling, page mapping, compression, SQL, networking, data structures, code and calculations. Existing shared formats reused; no CSS, JS or lesson entry changes. Q3 source mappings selectively corrected. Source-level shape checks passed; full individual source verification, C# and SQL execution, browser rendering and classroom fit pending. New graphics and 036–037 exceptions remain deferred.
+
+| Lesson | Source | Question | Expected result |
+|---|---|---|---|
+| 251 | L202 | Use Boolean algebra to simplify ¬(A ∨ ¬B) ∨ ¬(A ∨ ¬C). Name the laws used. | ¬A ∧ (B ∨ C) — De Morgan, double negation and distribution. |
+| 252 | L031 | A rising-edge D-type flip-flop starts at Q=0. D is 1 at the first rising edge, changes to 0 before a falling edge, then changes to 1 before the next rising edge. State Q after each event. | 1,1,1,1,1 — Only a rising edge samples D. |
+| 253 | L101 | Six independent tasks each take 4 seconds. A final task takes 3 seconds and needs every earlier result. Calculate ideal total time with one, two and three identical cores. | 27 s, 15 s, 11 s — The final dependent task cannot start early. |
+| 254 | L030 | Two full adders add unsigned 01 and 11 with initial carry-in 1. Show the sum and carry-out at each bit position and the complete result. | 101₂ = 5 |
+| 255 | L025 | A sorted array contains 3, 7, 12, 18, 25, 31, 39, 46, 54. Trace a binary search for 7. Give low, high, mid and the checked value at each step. Indexes start at 0. | Found at index 1. |
+| 256 | L010 + L017 | An existing integer array a contains four values. Write C# code to replace only positive values at odd indexes with twice their original value. Test [3,4,6,−2] and [1,0,3,5]. | 3,4,6,−2 → 3,8,6,−2; 1,0,3,5 → 1,0,3,10 |
+| 257 | L008 + L001 | A text file contains 120 characters stored using 8 bits each and 30 additional characters stored using 16 bits each. Ignoring headers, calculate the total storage in bits and bytes. | 180 bytes |
+| 258 | L090 + L092 | A simplified processor has PC=64, ACC=11 and memory[64]=ADD 6. Give the MAR, MDR and CIR values during fetch, and the final ACC. Identify which bus carries the instruction from memory. | ACC = 17; data bus |
+| 259 | L003 | An 8-bit status register contains 10101101. Clear its two most significant bits, then toggle bit 2. Give both masks and the final hexadecimal result. | AND 3F; XOR 04; result 29 |
+| 260 | L079 | Trace one ascending bubble sort pass on [4,9,2,7,3]. Give the array after every comparison, including where no swap occurs. | 4,2,7,3,9 |
+| 261 | L011 + L017 + L010 | Write a C# function CountNegative accepting an array of five integers. Return how many elements are negative. Test [−1,0,4,−3,2] and [0,1,2,3,4]. | −1,0,4,−3,2 → 2; 0,1,2,3,4 → 0 |
+| 262 | L186 | Merge the sorted lists [1,6,8] and [2,4,9]. Show each comparison and the growing result. | 1,2,4,6,8,9 |
+| 263 | L002 | Subtract 38 from 21 using 8-bit two’s-complement arithmetic. Show the conversion of −38 and the addition. | 11101111 = −17 |
+| 264 | L109 | Three jobs arrive: A at 0 with burst 5, B at 1 with burst 2 and C at 2 with burst 1. Trace non-preemptive first come first served and shortest job first. Give each execution interval. | FCFS: A,B,C; SJF: A,C,B — Both finish at time 8. |
+| 265 | L107 | A page size is 200 bytes. Page 0 maps to frame 3, page 1 to frame 0 and page 2 to frame 4. Translate virtual addresses 175, 260 and 425. Use physical address = frame × 200 + offset. | 775,60,825 |
+| 266 | L013 + L014 | An existing 4 by 3 integer array grid contains scores. Write nested loops to set each negative value to zero, preserving every other value. Test rows [−1,2,0], [3,−4,5], [0,6,−2], [1,2,3]. | 0 → 0,2,0; 1 → 3,0,5; 2 → 0,6,0; 3 → 1,2,3 |
+| 267 | L202 | Simplify (P ∧ Q) ∨ (P ∧ R), then negate your result and use De Morgan's law. | ¬P ∨ (¬Q ∧ ¬R) — Distribution followed by De Morgan. |
+| 268 | L216 | Use the first item as pivot in the taught list-based quicksort. Show the first partition of [7,4,9,2,7,1] and the first partition of its smaller sublist. | Sorted result: 1,2,4,7,7,9 |
+| 269 | L009 + L011 | A temperature alarm should activate when a reading is below 5 or above 30. Write a C# function Alarm returning a Boolean. Test 4,5,30,31. | 4 → true; 5 → false; 30 → false; 31 → true |
+| 270 | L203 | A three-input Boolean output Q is 1 for ABC = 000, 001, 100 and 101, and 0 for all other combinations. Draw a Karnaugh map and simplify Q. Use A for rows and BC for columns in the order 00, 01, 11, 10. | Q = ¬B |
+| 271 | L007 | Subtract 010000 0001 from 011100 0010 using 6-bit two’s-complement fractional mantissas and 4-bit exponents. Give the normalised result. | 010100 0010 — 3.5 − 1 = 2.5. |
+| 272 | L013 + L014 | An existing C# integer array marks has 3 rows and 2 columns. Write nested loops to count all marks that are at least 50. Test rows [49,50], [72,12], [50,48]. | 49,50 / 72,12 / 50,48 → 3 |
+| 273 | L096 | Trace the LMC program below for inputs 4 and 13. Give ACC and mailbox X after each instruction and the output. [Source code supplied.] | 17 |
+| 274 | L114 | A developer is testing source code interactively, preparing a translated executable for release, and converting assembly mnemonics to machine instructions. Choose the appropriate translator for each and justify. | Interpreter; compiler; assembler |
+| 275 | L199 | Insert 40, 20, 55, 30 into an empty binary search tree in order. State the parent and side of 30. | 30 is the right child of 20. |
+| 276 | L134 + L140 | A Pupil table has IDs 2,4,6. Enrolment records (PupilID,CourseID) are (2,A), (5,B), (6,A). Identify the invalid foreign key, explain why it fails and give a valid replacement that links to pupil 4. | Change (5,B) to (4,B) — Pupil 5 does not exist in the parent table. |
+| 277 | L136 | A table OrderLine has composite key OrderID + ProductID. It also stores ProductName, Quantity and OrderDate. ProductName depends only on ProductID; OrderDate depends only on OrderID. Split the table into 2NF. | Quantity remains in OrderLine — OrderID and ProductID also link to the parent tables. |
+| 278 | L138 | Table Pupil contains (Name,Year): (Sam,12), (Ada,13), (Ben,12), (Jo,12). Write SQL to return the names of year 12 pupils in alphabetical order. Give the output. | Ben, Jo, Sam |
+| 279 | L138 | Tables Pupil(PupilID,Name) and Enrolment(PupilID,Course) contain pupils (2,Ada),(5,Ben) and enrolments (2,Maths),(2,Art),(5,Computing). Write an INNER JOIN to return names and courses. | Three joined rows — The same pupil can have multiple enrolments. |
+| 280 | L109 | Three processes A, B and C arrive at times 0,1,3 with CPU bursts 6,3,1. Trace shortest remaining time scheduling. Give the intervals, assuming a running job is not preempted on a tie. | A,B,C,A; all finish at 10 |
+| 281 | L041 | A class Account has a private integer balance. Write a public C# method Withdraw returning false if amount is not positive or exceeds balance. Otherwise subtract amount and return true. Start balance 20; test 0,20,21 separately. | 0 → false; 20; 20 → true; 0; 21 → false; 20 |
+| 282 | L025 | A sorted array contains 5, 11, 16, 24, 33, 41, 50, 62. Trace a binary search for 34. Give low, high, mid and the checked value at each step. Indexes start at 0. | Not found (−1). |
+| 283 | L148 | A wireless laptop sends a document to a wired printer on the same LAN and later accesses a remote server. Explain the roles of the access point, switch and router and identify the address type each forwarding device uses. | Access point and switch for local delivery; router for remote network |
+| 284 | L145 | A message is split into packets 1,2,3,4. Packets arrive in order 3,1,4; packet 2 is missing. Explain how reliable TCP delivery handles this and why packet switching can produce this arrival order. | Original data reconstructed in order — Packets can take different routes or experience different delays. |
+| 285 | L147 | A school's server must accept a required web service but block other incoming connections. Explain how a firewall, encryption and authentication address different risks. | Use all three — Permitting required traffic does not by itself make the service secure. |
+| 286 | L003 | An 8-bit register stores F2 in hexadecimal. Apply a logical right shift by two positions, then XOR with 00001111. Give the final hexadecimal and binary result. | 00110011 = 33₁₆ |
+| 287 | L128 | Encode AAAAABBCCCCA using run-length encoding as a count followed by a symbol. Each count and symbol occupies one byte. Compare encoded and original sizes. | 5A2B4C1A; 4 bytes saved |
+| 288 | L031 | A rising-edge D-type flip-flop starts at Q=1. D is 0 at rise 1, changes to 1 between edges, is 1 at rise 2, then 0 at rise 3. Give Q after each rise and after the intermediate change. | 0,0,1,0 |
+| 289 | L002 + L003 | An 8-bit signed two’s-complement register contains 10010110. Represent its value in denary, then arithmetically shift right twice and give the result. | 11100101 = −27 |
+| 290 | L030 | Two full adders add unsigned 10 and 10, initial carry-in 0. Show the input triple and output pair for each bit position, then combine the result. | 100₂ = 4 |
+| 291 | L017 + L010 | An existing integer array a contains three values. Write C# code to create a new four-element array b, copy all values in order and append 12. Test a = [3,5,7]. | 3,5,7 → 3,5,7,12 |
+| 292 | L083 | A directed graph has A→B (5), A→C (3), C→B (1), C→D (7), B→D (2). Trace Dijkstra from A to D and state the shortest route. | A → C → B → D; cost 6 |
+| 293 | L013 + L014 | An existing C# integer array grid has 3 rows and 4 columns. Write nested loops to count non-zero cells on the perimeter (first or last row or column). Test rows [1,0,2,4], [0,1,0,0], [9,9,9,2]. | 1,0,2,4 / 0,1,0,0 / 9,9,9,2 → 7 |
+| 294 | L199 | Insert 35, 18, 48, 12, 25 into an empty binary search tree in order. State the parent and side of 25. | 25 is the right child of 18. |
+| 295 | L202 | Simplify ¬(¬A ∧ (B ∨ C)) using Boolean algebra. Name the laws used. | A ∨ (¬B ∧ ¬C) — De Morgan and double negation. |
+| 296 | L020 | A stack begins with values 2,5 from bottom to top. Execute push(8), x=pop(), pop(), push(x+1). Give the removed values, x and final stack. | 2,9 — Removed 8 then 5; x = 8; top = 1. |
+| 297 | L008 + L001 | A file uses 8-bit codes for 240 characters. A different encoding uses 16 bits for each of the same characters. Calculate the file size in bytes for both formats and the extra storage. | 240 bytes versus 480 bytes — Extra 240 bytes, ignoring headers. |
+| 298 | L220 | A* has candidates B with g=3,h=5, C with g=6,h=1, and D with g=4,h=4. Calculate each f and select the next candidate. A new route reduces B's g to 1; give B's revised f. | Select C initially; B's revised f = 6 |
+| 299 | L045 | Write a recursive C# function Power3 that returns 3 raised to the power n for a non-negative integer n. The result at n=0 is 1. Test n=0,2,3. | 0 → 1; 2 → 9; 3 → 27 |
+| 300 | L033 | A hash table has indexes 0–6. Use h(k)=k MOD 7 with linear probing to insert 6,13,20,1 and 8 in that order. Give final indexes and explain where wrap-around occurs. | 6→6; 13→0; 20→1; 1→2; 8→3 — After index 6 the next check is index 0. |
+
+### Deferred visual pass
+
+- L252: Clock/D/Q timing diagram.
+- L253: Parallel and dependent task timeline.
+- L254: Connected full adders.
+- L258: CPU register transfer.
+- L260: Bubble sort array states.
+- L262: Merge sequence.
+- L264: Scheduling timeline.
+- L265: Page/frame mapping.
+- L268: Quicksort sublists.
+- L270: Three-input blank K-map question resource.
+- L273: LMC mailbox states.
+- L276: Key relationships.
+- L277: 2NF relationships.
+- L279: Join links.
+- L280: SRT scheduling timeline.
+- L283: Network topology.
+- L284: Packet reassembly.
+- L285: Network defence layers.
+- L288: Clock/D/Q timing diagram.
+- L290: Connected full adders.
+- L292: Weighted graph and path.
+- L298: A* candidate updates.
+- L300: Hash probing diagram.
+
+Checkpoint: 280/300 Q4 records authored. Next: 301–320.
