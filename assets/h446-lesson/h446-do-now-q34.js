@@ -749,6 +749,54 @@ function buildLmcStepper(b,final){
   root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
 }
 
+/* Conceptual immediate-operand ADD trace, following L090/L092.
+   Unrequested register contents remain unknown; PC increment is not modelled. */
+function cpuFetchStates(b){
+  if(!b||b.type!=='cpu-fetch-stepper'||![b.pc,b.acc,b.operand].every(v=>Number.isSafeInteger(v)&&v>=0)||!Number.isSafeInteger(b.acc+b.operand))return null;
+  const instruction='ADD '+b.operand,result=b.acc+b.operand;
+  return {instruction,result,states:[
+    {title:'Copy the instruction address',mar:b.pc,mdr:null,cir:null,acc:b.acc,rows:1,explanation:'Copy PC into MAR. MAR holds the address, not the instruction.'},
+    {title:'Read the instruction from memory',mar:b.pc,mdr:instruction,cir:null,acc:b.acc,rows:2,explanation:'Address bus carries '+b.pc+'; control bus signals READ. The data bus returns '+instruction+' to MDR.'},
+    {title:'Copy MDR into CIR',mar:b.pc,mdr:instruction,cir:instruction,acc:b.acc,rows:3,explanation:'CIR holds the current instruction.'},
+    {title:'Decode the instruction',mar:b.pc,mdr:instruction,cir:instruction,acc:b.acc,rows:3,explanation:'The CU interprets ADD '+b.operand+' and directs the ALU to add '+b.operand+' to ACC.'},
+    {title:'Execute the instruction',mar:b.pc,mdr:instruction,cir:instruction,acc:result,rows:4,explanation:'The ALU calculates '+b.acc+' + '+b.operand+' = '+result+'. Store the result in ACC.'}
+  ]};
+}
+function buildCpuFetchStepper(b,final){
+  const {instruction,result,states}=cpuFetchStates(b),h=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
+  const svgEl=(tag,attrs,value)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(value!==undefined)n.textContent=String(value);return n;};
+  const root=h('div','pilot-step lesson-stepper'),top=h('div','pk-top'),status=h('span','pk-status');top.append(h('h3','','Fetch–decode–execute'),status);
+  const svg=svgEl('svg',{viewBox:'0 0 460 220',class:'pilot-visual',role:'img'}),detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');root.append(top,svg,detail);
+  let stage=0;
+  const update=()=>{
+    const s=states[stage],parts=[],amber='#bd8129';status.textContent='Step '+(stage+1)+' of '+states.length;
+    const label=(x,y,v,size=13,extra={})=>parts.push(svgEl('text',{x,y,fill:'currentColor','font-size':size,'text-anchor':'middle',...extra},v));
+    const rect=(x,y,w,ht,cls)=>parts.push(svgEl('rect',{x,y,width:w,height:ht,rx:5,class:cls}));
+    const arrow=(d,x,y,dir,active)=>{const color=active?amber:'currentColor';parts.push(svgEl('path',{d,fill:'none',stroke:color,'stroke-width':active?2.8:1.4,opacity:active?1:.45,'stroke-linejoin':'round'}));const points=dir==='right'?[[x,y],[x-7,y-4],[x-7,y+4]]:dir==='left'?[[x,y],[x+7,y-4],[x+7,y+4]]:dir==='down'?[[x,y],[x-4,y-7],[x+4,y-7]]:[[x,y],[x-4,y+7],[x+4,y+7]];parts.push(svgEl('polygon',{points:points.map(p=>p.join(',')).join(' '),fill:color,opacity:active?1:.45}));};
+    parts.push(svgEl('rect',{x:5,y:12,width:230,height:201,rx:7,fill:'none',stroke:'currentColor','stroke-width':1,opacity:.45}));label(23,26,'CPU',12,{'text-anchor':'start','font-weight':700});
+    const reg=(x,y,name,value,active)=>{rect(x,y,94,42,value===null?'pv-cell':'pv-one');if(active)parts.push(svgEl('rect',{x,y,width:94,height:42,rx:5,fill:'none',stroke:amber,'stroke-width':2.2}));label(x+47,y+14,name,12,{'font-weight':700});label(x+47,y+32,value===null?'—':value,17,{'font-weight':700});};
+    reg(16,34,'PC',b.pc,stage===0);reg(126,34,'MAR',s.mar,stage<=1);
+    reg(126,101,'MDR',s.mdr,stage===1||stage===2);reg(16,101,'CIR',s.cir,stage===2||stage===3);
+    reg(16,166,'CU',stage>=3?'ADD':'—',stage===3);reg(126,166,'ACC',s.acc,stage===4);
+    arrow('M110 55 H126',126,55,'right',stage===0);
+    arrow('M126 122 H110',110,122,'left',stage===2);
+    arrow('M63 143 V166',63,166,'down',stage===3);
+    rect(357,37,98,119,'pv-cell');label(406,52,'Memory',13,{'font-weight':700});label(406,70,'Address '+b.pc,12);label(406,93,instruction,17,{'font-weight':700});
+    arrow('M220 55 H357',357,55,'right',stage===1);label(289,47,'Address bus',12);if(stage===1)label(289,69,b.pc,14,{'font-weight':700});
+    arrow('M235 89 H357',357,89,'right',stage===1);label(292,82,'Control bus',12);if(stage===1)label(292,103,'READ',13,{'font-weight':700});
+    arrow('M357 122 H220',220,122,'left',stage===1);label(290,117,'Data bus',12);if(stage===1)label(291,139,instruction,14,{'font-weight':700});
+    rect(270,166,76,42,stage===4?'pv-one':'pv-cell');label(308,180,'ALU',12,{'font-weight':700});label(308,198,stage===4?b.acc+' + '+b.operand:'—',15);
+    arrow('M270 187 H220',220,187,'left',stage===4);
+    svg.replaceChildren(...parts);svg.setAttribute('aria-label',s.title+'. '+s.explanation+' MAR '+s.mar+', MDR '+(s.mdr??'unknown')+', CIR '+(s.cir??'unknown')+', ACC '+s.acc+'.');
+    const rows=[['MAR',String(b.pc),'Address to read'],['MDR',instruction,'Contents read'],['CIR',instruction,'Current instruction'],['ACC',String(result),b.acc+' + '+b.operand]].slice(0,s.rows);
+    const content=[h('h3','',s.title),h('p','',s.explanation),buildVisual({type:'comparison-table',columns:['Register','Value','Reason'],rows,emphasizeRows:[rows.length-1]})];
+    if(stage===states.length-1){content.push(h('div','pk-final',final.value));if(final.note)content.push(h('p','',final.note));}
+    detail.replaceChildren(...content);
+  };
+  root.lessonStepper={canStep(direction){return (direction===1||direction===-1)&&stage+direction>=0&&stage+direction<states.length;},step(direction){if(!this.canStep(direction))return false;stage+=direction;update();return true;}};
+  root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
+}
+
 /* List-based quicksort: first item is the pivot, equal values go right. */
 function quicksortStates(b){
   if(!b||b.type!=='quicksort-stepper'||!Array.isArray(b.values)||b.values.length<2||b.values.length>7||!b.values.every(v=>Number.isInteger(v)&&Math.abs(v)<=999)||!['all','two-levels','left-once'].includes(b.scope))return null;
@@ -1303,12 +1351,12 @@ export function validWorked(replacement) {
   const nonBlank=value=>typeof value==='string'&&value.trim().length>0;
   const blockValid=block=>block&&(
     (['text','code'].includes(block.type)&&nonBlank(block.text))||
-    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||bubblePassStates(block)!==null||insertionStates(block)!==null||mergeStates(block)!==null||quicksortStates(block)!==null||adjacencyStates(block)!==null||bfsStates(block)!==null||dijkstraStates(block)!==null||adderChainStates(block)!==null||adderInputStates(block)!==null||flipflopStates(block)!==null||lmcStates(block)!==null||
+    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||bubblePassStates(block)!==null||insertionStates(block)!==null||mergeStates(block)!==null||quicksortStates(block)!==null||adjacencyStates(block)!==null||bfsStates(block)!==null||dijkstraStates(block)!==null||adderChainStates(block)!==null||adderInputStates(block)!==null||flipflopStates(block)!==null||lmcStates(block)!==null||cpuFetchStates(block)!==null||
     (block.type==='normalise'&&['beforeMantissa','beforeExponent','afterMantissa','afterExponent'].every(k=>nonBlank(block[k]))&&
       ['mantissaAction','exponentAction'].every(k=>nonBlank(block[k])))
   );
   const w=replacement?.worked;
-  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper','bubble-pass-stepper','insertion-stepper','merge-stepper','quicksort-stepper','adjacency-stepper','bfs-stepper','dijkstra-stepper','adder-chain-stepper','adder-input-stepper','flipflop-stepper','lmc-stepper'].includes(b?.type)):[];
+  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper','bubble-pass-stepper','insertion-stepper','merge-stepper','quicksort-stepper','adjacency-stepper','bfs-stepper','dijkstra-stepper','adder-chain-stepper','adder-input-stepper','flipflop-stepper','lmc-stepper','cpu-fetch-stepper'].includes(b?.type)):[];
   if(steppers.length&&(steppers.length!==1||w.steps.length!==1||w.steps[0].blocks.length!==1||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   if(w?.presentation!==undefined&&(w.presentation!=='stepper'||steppers.length||!Array.isArray(w.steps)||w.steps.length<2||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   return Boolean(replacement&&nonBlank(replacement.question)&&w&&Array.isArray(w.steps)&&w.steps.length>=1&&w.steps.length<=5&&
@@ -1349,6 +1397,10 @@ function buildWorked(replacement) {
   const firstBlock=replacement.worked.steps[0].blocks[0];
   if(['hash-lookup-stepper','hash-bucket-stepper'].includes(firstBlock.type)){
     answer.append(buildHashOtherStepper(firstBlock,replacement.worked.final));
+    return answer;
+  }
+  if(firstBlock.type==='cpu-fetch-stepper'){
+    answer.append(buildCpuFetchStepper(firstBlock,replacement.worked.final));
     return answer;
   }
   if(firstBlock.type==='lmc-stepper'){
