@@ -19781,56 +19781,22 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace the LMC state",
+                "title": "Trace each LMC instruction",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Instruction",
-                      "ACC",
-                      "X",
-                      "Output"
+                    "type": "lmc-stepper",
+                    "program": [
+                      "INP",
+                      "STA X",
+                      "INP",
+                      "ADD X",
+                      "OUT",
+                      "HLT",
+                      "X DAT 0"
                     ],
-                    "rows": [
-                      [
-                        "INP",
-                        "6",
-                        "0",
-                        "—"
-                      ],
-                      [
-                        "STA X",
-                        "6",
-                        "6",
-                        "—"
-                      ],
-                      [
-                        "INP",
-                        "9",
-                        "6",
-                        "—"
-                      ],
-                      [
-                        "ADD X",
-                        "15",
-                        "6",
-                        "—"
-                      ],
-                      [
-                        "OUT",
-                        "15",
-                        "6",
-                        "15"
-                      ],
-                      [
-                        "HLT",
-                        "15",
-                        "6",
-                        "—"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      5
+                    "inputs": [
+                      6,
+                      9
                     ]
                   }
                 ]
