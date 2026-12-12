@@ -182,7 +182,8 @@ function validKmapStepper(b){
   const size=three?4:2;
   if(!Array.isArray(b.groups)||b.groups.length!==1||b.groups[0].rows*b.groups[0].cols!==size)return false;
   if(b.values.flat().filter(n=>n===1).length!==size)return false;
-  return Array.isArray(b.stages)&&b.stages.length===4&&b.stages.every(s=>s&&str(s.title)&&[s.lines,s.equations].some(a=>Array.isArray(a)&&a.length>0)&&[s.lines,s.equations].every(a=>a===undefined||Array.isArray(a)&&a.length>=1&&a.length<=3&&a.every(str)));
+  if(b.presentation!==undefined&&b.presentation!=='simplify')return false;
+  return Array.isArray(b.stages)&&b.stages.length===(b.presentation==='simplify'?3:4)&&b.stages.every(s=>s&&str(s.title)&&[s.lines,s.equations].some(a=>Array.isArray(a)&&a.length>0)&&[s.lines,s.equations].every(a=>a===undefined||Array.isArray(a)&&a.length>=1&&a.length<=3&&a.every(str)));
 }
 function buildKmapStepper(b,final){
   const h=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
@@ -214,7 +215,7 @@ function buildKmapStepper(b,final){
   root.append(top,s,detail);
   let step=0;
   const update=()=>{
-    const stage=b.stages[step],show=step>=1,compare=step>=2;
+    const stage=b.stages[step],offset=b.presentation==='simplify'?1:0,show=step+offset>=1,compare=step+offset>=2;
     status.textContent=`Step ${step+1} of ${b.stages.length}`;
     s.setAttribute('aria-label',`${b.rowAxis} rows, ${b.columnAxis} columns; ${b.values.map(row=>row.join(' ')).join('; ')}. ${stage.title}`);
     outline.setAttribute('visibility',show?'visible':'hidden');
@@ -292,6 +293,7 @@ function buildTreeStepper(b,final){
 }
 function validQuestionResources(r){
   if(!r)return false;
+  if(r.type==='completed-kmap')return /^[A-Z]$/.test(r.rowAxis)&&/^[A-Z]{1,2}$/.test(r.columnAxis)&&new Set(r.rowAxis+r.columnAxis).size===1+r.columnAxis.length&&JSON.stringify(r.rowLabels)==='["0","1"]'&&JSON.stringify(r.columnLabels)===JSON.stringify(r.columnAxis.length===2?['00','01','11','10']:['0','1'])&&Object.keys(r).every(k=>['type','rowAxis','columnAxis','rowLabels','columnLabels','values'].includes(k))&&validVisual({...r,type:'matrix'});
   if(r.type==='blank-kmap')return /^[A-Z]$/.test(r.rowAxis)&&/^[A-Z]{2}$/.test(r.columnAxis)&&new Set(r.rowAxis+r.columnAxis).size===3&&JSON.stringify(r.rowLabels)==='["0","1"]'&&JSON.stringify(r.columnLabels)==='["00","01","11","10"]'&&Object.keys(r).every(k=>['type','rowAxis','columnAxis','rowLabels','columnLabels'].includes(k));
   if(r.type!=='truth-table-kmap')return false;
   const bit=x=>x==='0'||x==='1',unique=a=>new Set(a).size===a.length;
@@ -309,18 +311,21 @@ function buildQuestionResources(r){
     const body=el('tbody');for(const row of rows){const tr=el('tr');for(const value of row)tr.append(el('td','',value));body.append(tr);}t.append(body);figure.append(caption,t);return figure;
   };
   const group=el('div','donow-question-resources');
-  const blankOnly=r.type==='blank-kmap';
-  if(!blankOnly)group.append(table('Truth table',r.columns,r.rows));
+  const completed=r.type==='completed-kmap',mapOnly=completed||r.type==='blank-kmap';
+  if(!mapOnly)group.append(table('Truth table',r.columns,r.rows));
   const panel=el('div','donow-resource-panel'),caption=el('h3','donow-resource-title','Karnaugh map');
   const ns='http://www.w3.org/2000/svg',svgEl=(tag,attrs,text)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!==undefined)n.textContent=text;return n;};
-  const s=svgEl('svg',{viewBox:blankOnly?'0 0 268 132':'0 0 168 132',class:'donow-blank-kmap',role:'img','aria-label':`Blank Karnaugh map. ${r.rowAxis} rows: ${r.rowLabels.join(', ')}; ${r.columnAxis} columns: ${r.columnLabels.join(', ')}.`});
+  const s=svgEl('svg',{viewBox:r.columnLabels.length===4?'0 0 268 132':'0 0 168 132',class:'donow-blank-kmap',role:'img','aria-label':`${completed?'Completed':'Blank'} Karnaugh map. ${r.rowAxis} rows: ${r.rowLabels.join(', ')}; ${r.columnAxis} columns: ${r.columnLabels.join(', ')}.${completed?' Outputs by row: '+r.values.map(row=>row.join(' ')).join('; '):''}`});
   const text=(x,y,value)=>svgEl('text',{x,y,'text-anchor':'middle',class:'donow-resource-axis'},value);
   s.append(text(60+r.columnLabels.length*25+1,15,r.columnAxis),text(12,83,r.rowAxis));
   r.columnLabels.forEach((v,j)=>s.append(text(85+j*50,35,v)));
   r.rowLabels.forEach((v,i)=>s.append(text(44,70+i*44,v)));
-  for(let i=0;i<2;i++)for(let j=0;j<r.columnLabels.length;j++)s.append(svgEl('rect',{x:60+j*50,y:40+i*44,width:50,height:44,class:'donow-resource-cell'}));
+  for(let i=0;i<2;i++)for(let j=0;j<r.columnLabels.length;j++){
+    s.append(svgEl('rect',{x:60+j*50,y:40+i*44,width:50,height:44,class:'donow-resource-cell'}));
+    if(completed)s.append(text(85+j*50,70+i*44,String(r.values[i][j])));
+  }
   panel.append(caption,s);
-  if(blankOnly)return panel;
+  if(mapOnly)return panel;
   group.append(panel);return group;
 }
 export function validWorked(replacement) {
