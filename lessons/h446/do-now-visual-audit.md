@@ -534,3 +534,7 @@ Teacher approved L060. L048/L105/L248/L252/L288 now use the same shared timing d
 ### CPU and LMC — L097 pilot — 12 December 2026
 
 Reviewed nine CPU/LMC Q4, three scheduling Q4 and four baseline memory Q4; L318 has since become networking and is routed there instead. Checked L096 teaching conventions for INP/STA/LDA/ADD/OUT/HLT. L097 shared straight-line LMC pilot highlights each instruction, shows ACC, named mailbox, remaining input and cumulative output, and accumulates the exam trace table. Six original trace rows and final output 15 matched. 25 alternative input pairs checked; 307 structured answers and 465 stage states checked forward/back/reset in mock DOM. No question, code, CSS/navigation or source dependency changes. LMC support limited to reviewed straight-line subset and one data mailbox; no branches, SUB or overflow behaviour claimed. Browser fit unverified. Next: remaining three LMC records, register/bus trace, scheduling and page mapping.
+
+### Approved LMC rollout — 12 December 2026
+
+Teacher accepted the L097 presentation. L098/L141/L273 now use the same shared straight-line LMC instruction trace. All 18 original instruction rows and final outputs matched; L098 retains the LDA and ADD mailbox sequence. 307 structured answers and 483 stepper states checked forward/back/reset using mock DOM. No renderer, CSS, navigation, question, code or dependency changes. Local browser verification of rollout remains outstanding. Next: CPU register and bus traces.
