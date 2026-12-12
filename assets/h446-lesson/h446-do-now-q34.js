@@ -298,11 +298,17 @@ function buildTreeStepper(b,final){
 /* Adjacent comparison visualisation for one ascending bubble-sort pass. */
 function bubblePassStates(b){
   if(!b||b.type!=='bubble-pass-stepper'||!Array.isArray(b.values)||b.values.length<2||b.values.length>8||!b.values.every(v=>Number.isInteger(v)&&Math.abs(v)<=999))return null;
+  if(b.earlyExit!==undefined&&typeof b.earlyExit!=='boolean')return null;
   const cells=b.values.slice(),states=[];
-  for(let i=0;i<cells.length-1;i++){
-    const before=cells.slice(),swap=cells[i]>cells[i+1];
-    if(swap)[cells[i],cells[i+1]]=[cells[i+1],cells[i]];
-    states.push({i,before,after:cells.slice(),swap});
+  for(let pass=1;pass<=(b.earlyExit?cells.length-1:1);pass++){
+    let changed=false;
+    const end=cells.length-pass;
+    for(let i=0;i<end;i++){
+      const before=cells.slice(),swap=cells[i]>cells[i+1];
+      if(swap){[cells[i],cells[i+1]]=[cells[i+1],cells[i]];changed=true;}
+      states.push({i,before,after:cells.slice(),swap,pass,passEnd:i===end-1,passSwapped:changed,comparisons:i+1,fixedFrom:i===end-1?end:end+1});
+    }
+    if(!b.earlyExit||!changed)break;
   }
   return states;
 }
@@ -311,14 +317,14 @@ function buildBubblePassStepper(b,final){
   const h=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
   const svgEl=(tag,attrs,value)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(value!==undefined)n.textContent=value;return n;};
   const root=h('div','pilot-step lesson-stepper'),top=h('div','pk-top'),status=h('span','pk-status');
-  top.append(h('h3','','One ascending bubble sort pass'),status);
+  top.append(h('h3','',b.earlyExit?'Bubble sort with early exit':'One ascending bubble sort pass'),status);
   const width=24+b.values.length*60;
   const svg=svgEl('svg',{viewBox:'0 0 '+width+' 154',class:'pilot-visual',role:'img'});
   const detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');root.append(top,svg,detail);
   let stage=0;
   const update=()=>{
-    const {i,before,after,swap}=states[stage],parts=[],last=stage===states.length-1;
-    status.textContent='Step '+(stage+1)+' of '+states.length;
+    const {i,before,after,swap,pass,passEnd,passSwapped,comparisons,fixedFrom}=states[stage],parts=[],last=stage===states.length-1;
+    status.textContent='Step '+(stage+1)+' of '+states.length+(b.earlyExit?' · Pass '+pass:'');
     const label=(x,y,value,cls,extra={})=>parts.push(svgEl('text',{x,y,'text-anchor':'middle',class:cls,...extra},value));
     for(let j=0;j<before.length;j++){
       const x=12+j*60,cx=x+27,selected=j===i||j===i+1;
@@ -326,7 +332,7 @@ function buildBubblePassStepper(b,final){
       parts.push(svgEl('rect',{x,y:24,width:54,height:42,rx:5,class:'pv-cell'}));
       if(selected)parts.push(svgEl('rect',{x:x+2,y:26,width:50,height:38,rx:4,fill:'none',stroke:'#bd8129','stroke-width':2.5}));
       label(cx,51,before[j],'pv-value');
-      parts.push(svgEl('rect',{x,y:104,width:54,height:42,rx:5,class:(last&&j===after.length-1)||(selected&&swap)?'pv-one':'pv-cell'}));
+      parts.push(svgEl('rect',{x,y:104,width:54,height:42,rx:5,class:j>=fixedFrom||(selected&&swap)?'pv-one':'pv-cell'}));
       if(selected&&!swap)parts.push(svgEl('rect',{x:x+2,y:106,width:50,height:38,rx:4,fill:'none',stroke:'#bd8129','stroke-width':2}));
       label(cx,131,after[j],'pv-value');
     }
@@ -339,7 +345,10 @@ function buildBubblePassStepper(b,final){
     }
     svg.replaceChildren(...parts);
     const content=[h('h3','','Compare indexes '+i+' and '+(i+1)),h('div','pk-equation',before[i]+(swap?' > ':' ≤ ')+before[i+1]+' — '+(swap?'swap':'no swap')),h('p','',swap?'Move the larger value to the right.':'The pair is already in ascending order.')];
-    if(last){content.push(h('div','pk-final',final.value));if(final.note)content.push(h('p','',final.note));}
+    if(b.earlyExit&&passEnd){
+      content.push(h('div','pk-final','Pass '+pass+': '+after.join(', ')),h('p','',comparisons+' comparisons; '+(passSwapped?'at least one swap.':'no swaps — stop.')));
+    }
+    if(last){content.push(h('div','pk-final',final.value));if(final.note&&!b.earlyExit)content.push(h('p','',final.note));}
     detail.replaceChildren(...content);
     svg.setAttribute('aria-label','Before: '+before.join(', ')+'. Compare indexes '+i+' and '+(i+1)+'. '+(swap?'Swap.':'No swap.')+' After: '+after.join(', ')+'.');
   };
