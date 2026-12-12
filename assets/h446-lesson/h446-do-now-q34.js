@@ -183,7 +183,7 @@ function validKmapStepper(b){
 function buildKmapStepper(b,final){
   const h=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
   const svgEl=(tag,attrs,text)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!==undefined)n.textContent=String(text);return n;};
-  const root=h('div','pilot-kmap-stepper'),s=svgEl('svg',{viewBox:'0 0 360 207',class:'pilot-kmap-svg',role:'img'});
+  const root=h('div','pilot-kmap-stepper lesson-stepper'),s=svgEl('svg',{viewBox:'0 0 360 207',class:'pilot-kmap-svg',role:'img'});
   const txt=(x,y,text,cls)=>svgEl('text',{x,y,'text-anchor':'middle',class:cls},text);
   const group=b.groups[0],inside=(i,j)=>i>=group.row&&i<group.row+group.rows&&j>=group.col&&j<group.col+group.cols;
   const rowChanges=group.rows>1,colChanges=group.cols>1;
@@ -202,7 +202,7 @@ function buildKmapStepper(b,final){
   const top=h('div','pk-top'),status=h('span','pk-status');
   top.append(h('h3','','Worked Karnaugh map'),status);
   const detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');
-  const nav=h('div','pk-nav'),prev=h('button','pk-button','Previous'),next=h('button','pk-button','Next step');
+  const nav=h('div','pk-nav lesson-stepper-nav'),prev=h('button','pk-button','Previous'),next=h('button','pk-button','Next step');
   prev.type=next.type='button';nav.append(prev,next);
   root.append(top,s,detail,nav);
   let step=0;
@@ -233,6 +233,7 @@ function buildKmapStepper(b,final){
   };
   prev.addEventListener('click',event=>{event.stopPropagation();step=Math.max(0,step-1);update();});
   next.addEventListener('click',event=>{event.stopPropagation();step=(step+1)%b.stages.length;update();});
+  root.addEventListener('lesson-stepper-reset',()=>{step=0;update();});
   update();return root;
 }
 export function validWorked(replacement) {

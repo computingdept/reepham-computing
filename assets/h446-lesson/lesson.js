@@ -1045,10 +1045,31 @@ function prepareVocabulary(){
 
   page.dataset.vocabPrepared='true';
 }
+/* In-session phase position: the existing DOM is the source of truth.
+   Do not reset a visited teaching phase just because its parent page was hidden.
+   Timed assessments, optional resources and non-numbered legacy lessons keep
+   their original reset contract. A new lesson cycle starts at fresh Do Now. */
+const resumeNumberedLesson=/^\/lessons\/(?:h446|j277)\/lesson-\d{3}(?:\/|\.html|$)/i.test(location.pathname);
+const visitedTeachingPhases=new Set();
+function canResumeTeachingPhase(id,page){
+  if(!resumeNumberedLesson||!page||!['do-now','overview','new-learning','i-do','we-do','you-do','vocabulary','exit'].includes(id))return false;
+  if(page.dataset.assessmentMode==='true'||/closed.?book|original timed|timed assessment|mock|45 minutes|35 minutes/i.test(page.dataset.phaseTime||''))return false;
+  if(id==='you-do'){
+    const match=location.pathname.match(/^\/lessons\/h446\/lesson-(\d{3})/i);
+    if(match&&[212,213,214,222,243,247,250,280,305,306,308].includes(Number(match[1])))return false;
+  }
+  return true;
+}
+function enterTeachingPhase(id){
+  const page=document.getElementById(id);
+  if(!canResumeTeachingPhase(id,page)||!visitedTeachingPhases.has(id))resetPhaseState(id);
+  if(canResumeTeachingPhase(id,page))visitedTeachingPhases.add(id);
+}
+
 function resetPhaseState(id){
   const page=document.getElementById(id);
   if(!page)return;
-  document.querySelectorAll('details.answers').forEach(d=>d.open=false);
+  (resumeNumberedLesson?page:document).querySelectorAll('details.answers').forEach(d=>d.open=false);
   if(id==='overview')objectivesNavigation.reset(page);
   if(id==='do-now')doNowNavigation.reset(page);
   if(id==='new-learning')newLearningNavigation.reset(page);
@@ -1470,7 +1491,7 @@ function showPage(id){
     b.classList.toggle('active',active);
     if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   });
-  resetPhaseState(id);
+  enterTeachingPhase(id);
   updateSignals(id);
   history.replaceState(null,'','#'+id);
   updateControl();
@@ -1650,7 +1671,12 @@ function next(){
   }
   const answers=[...page.querySelectorAll('details.answers:not([open])')];
   if(answers.length){answers.forEach(d=>d.open=true);updateControl();return;}
-  showPage(order[(order.indexOf(current)+1)%order.length]);
+  const destination=order[(order.indexOf(current)+1)%order.length];
+  if(current==='exit'&&destination==='do-now'&&resumeNumberedLesson){
+    visitedTeachingPhases.clear();
+    document.querySelectorAll('#do-now .lesson-stepper').forEach(stepper=>stepper.dispatchEvent(new Event('lesson-stepper-reset')));
+  }
+  showPage(destination);
 }
 function previousAction(){
   const page=document.getElementById(current);
@@ -1662,6 +1688,7 @@ function previousAction(){
     if(window.H446Optional?.step?.(current,-1)){updateControl();return;}
     const prior=order[Math.max(0,order.indexOf(current)-1)];
     showPage(prior);
+    if(resumeNumberedLesson&&prior==='you-do')return;
     if(prior==='you-do'){
       const yp=document.getElementById('you-do');
       if(yp?.dataset.assessmentMode!=='true'){
@@ -1713,6 +1740,7 @@ function previousAction(){
   // rather than restarting pupils at the first question.
   if(current==='vocabulary'){
     showPage('you-do');
+    if(resumeNumberedLesson)return;
     const youPage=document.getElementById('you-do');
     if(h446OpenYouDoNotes(youPage))return;
     if(youPage?.dataset.welcomeGroupedReview==='true'){
@@ -2458,7 +2486,7 @@ if(document.getElementById('exit')&&
 /* Do Now sources and phase navigation configuration are maintained in the
    shared phase module. The platform retains the synchronous stage engine. */
 if(document.getElementById('do-now')&&/^\/lessons\/(?:h446|j277)\/lesson-\d{3}(?:\/|\.html|$)/i.test(location.pathname)){
-  import('./do-now.js?v=20261212-kmap1')
+  import('./do-now.js?v=20261212-nav1')
     .then(({prepareDoNow,createDoNowNavigation})=>{
       doNowNavigation=createDoNowNavigation(createStageNavigator);
       prepareDoNow();

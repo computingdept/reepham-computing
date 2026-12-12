@@ -461,3 +461,7 @@ Teacher approved a single manually stepped SVG to improve classroom fit. L030 on
 
 ### L030 Boolean comparison refinement — 12 December 2026
 Teacher approved explicit Boolean comparison in step 3. The bank now shows (¬A ∧ B) and (A ∧ B), followed by ¬A → A (remove) and B → B (keep). No changes to the question, grouping, final answer, navigation, renderer, CSS or other records. All bank replacements validated; local visual fit pending.
+
+
+### Shared J277/H446 phase resume and stepper positioning — 12 December 2026
+Teacher approved central navigation. Existing showPage reset on every entry was the cause of lost phase position. Numbered courses now use an in-session visited set and retain phase DOM state; first visits and explicit full lesson restarts reset; assessment/timed/optional phases retain safeguards. Scope details reset to entering phase, bypass numbered backward-to-final You Do overrides. L030 uses opt-in bottom-left stepper controls. Two preview lessons receive asset cache-version changes (H446 030 and J277 001); other lesson URLs load the shared engine on refresh/cache revalidation. No curriculum/bank changes. Browser and phone visual verification pending; not a blanket migration of custom steppers.

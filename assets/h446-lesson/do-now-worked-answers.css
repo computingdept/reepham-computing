@@ -125,3 +125,10 @@ body #do-now[data-worked-answer-style="v1"] .pk-detail .pk-equation {font:600 cl
 #do-now[data-worked-answer-style="v1"] .pk-button:disabled {opacity:.45;cursor:default}
 #do-now[data-worked-answer-style="v1"] .pk-button:focus-visible {outline:3px solid #bd8129;outline-offset:2px}
 @media(max-width:600px){#do-now[data-worked-answer-style="v1"] .pilot-kmap-svg {max-height:none} #do-now[data-worked-answer-style="v1"] .pk-detail {min-height:110px}}
+
+/* Shared opt-in answer stepper: bottom-left of the answer panel, normal flow
+   on short screens and phones. Do not overlap content or global navigation. */
+#do-now[data-worked-answer-style="v1"] .donow-review-answer:has(.lesson-stepper) > .worked-pilot {flex:1;min-height:0;align-content:stretch}
+#do-now[data-worked-answer-style="v1"] .lesson-stepper {display:flex;flex-direction:column;align-items:stretch;min-height:0}
+#do-now[data-worked-answer-style="v1"] .lesson-stepper-nav {margin-top:auto;justify-content:flex-start;gap:8px;flex-wrap:wrap;padding-top:6px}
+@media(max-width:900px){#do-now[data-worked-answer-style="v1"] .donow-review-answer:has(.lesson-stepper) > .worked-pilot {min-height:auto} #do-now[data-worked-answer-style="v1"] .lesson-stepper-nav {margin-top:8px}}
