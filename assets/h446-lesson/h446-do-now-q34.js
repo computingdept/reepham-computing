@@ -296,6 +296,83 @@ function buildTreeStepper(b,final){
 
 
 
+
+/* Merge sorted runs by comparing only their front items.
+   A four-item split exercise additionally models the two singleton merges. */
+function mergeStates(b){
+  const valid=a=>Array.isArray(a)&&a.length>0&&a.length<=4&&a.every(v=>Number.isInteger(v)&&Math.abs(v)<=999);
+  if(!b||b.type!=='merge-stepper')return null;
+  const states=[];
+  let left,right;
+  if(b.values!==undefined){
+    if(!valid(b.values)||b.values.length!==4||b.left!==undefined||b.right!==undefined)return null;
+    const [a,c,d,e]=b.values;
+    states.push({kind:'split',values:b.values.slice()});
+    left=[a,c].sort((x,y)=>x-y);right=[d,e].sort((x,y)=>x-y);
+    states.push({kind:'pair',left:[a],right:[c],output:left.slice(),take:a<=c?'left':'right',pair:1});
+    states.push({kind:'pair',left:[d],right:[e],output:right.slice(),take:d<=e?'left':'right',pair:2});
+  }else{
+    if(!valid(b.left)||!valid(b.right)||b.left.length+b.right.length>8||[b.left,b.right].some(a=>a.some((v,i)=>i>0&&v<a[i-1])))return null;
+    left=b.left.slice();right=b.right.slice();
+  }
+  const output=[];
+  while(left.length||right.length){
+    const l=left.slice(),r=right.slice(),take=!right.length||(left.length&&left[0]<=right[0])?'left':'right';
+    const chosen=(take==='left'?left:right).shift();output.push(chosen);
+    states.push({kind:l.length&&r.length?'compare':'append',left:l,right:r,output:output.slice(),take,chosen});
+  }
+  return states;
+}
+function buildMergeStepper(b,final){
+  const states=mergeStates(b),h=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
+  const svgEl=(tag,attrs,value)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(value!==undefined)n.textContent=String(value);return n;};
+  const root=h('div','pilot-step lesson-stepper'),top=h('div','pk-top'),status=h('span','pk-status');
+  top.append(h('h3','','Merge sorted lists'),status);
+  const svg=svgEl('svg',{viewBox:'0 0 440 155',class:'pilot-visual',role:'img'});
+  const detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');root.append(top,svg,detail);
+  let stage=0;
+  const update=()=>{
+    const s=states[stage],parts=[];
+    status.textContent='Step '+(stage+1)+' of '+states.length;
+    const label=(x,y,value,cls,extra={})=>parts.push(svgEl('text',{x,y,'text-anchor':'middle',class:cls,...extra},value));
+    const cell=(x,y,v,selected,chosen)=>{
+      parts.push(svgEl('rect',{x,y,width:47,height:37,rx:4,class:chosen?'pv-one':'pv-cell'}));
+      if(selected)parts.push(svgEl('rect',{x:x+2,y:y+2,width:43,height:33,rx:3,fill:'none',stroke:'#bd8129','stroke-width':2}));
+      label(x+23.5,y+25,v,'pv-value');
+    };
+    const content=[];
+    if(s.kind==='split'){
+      label(220,17,'Split into single-item lists','pv-axis');
+      s.values.forEach((v,i)=>cell(95+i*67,37,v,false,false));
+      for(const x of [85,219])parts.push(svgEl('path',{d:'M'+x+' 82 V91 H'+(x+124)+' V82',fill:'none',stroke:'currentColor','stroke-width':1.5}));
+      label(147,112,'First pair','pv-axis');label(281,112,'Second pair','pv-axis');
+      content.push(h('h3','','Divide the list'),h('p','','Each single-item list is already sorted. Merge the two pairs first.'));
+      svg.setAttribute('aria-label','Split '+s.values.join(', ')+' into four single-item lists.');
+    }else{
+      label(110,17,'Left list','pv-axis');label(330,17,'Right list','pv-axis');
+      for(const [side,values,x0] of [['left',s.left,6],['right',s.right,226]]){
+        if(!values.length)label(x0+100,51,'Empty','pv-axis');
+        values.forEach((v,i)=>cell(x0+i*51,26,v,i===0,i===0&&side===s.take));
+      }
+      label(220,96,'Merged output','pv-axis');
+      const x0=(440-(s.output.length*51-4))/2;
+      s.output.forEach((v,i)=>cell(x0+i*51,105,v,false,s.kind==='pair'||i===s.output.length-1));
+      if(s.kind==='pair'){
+        content.push(h('h3','','Merge pair '+s.pair),h('div','pk-equation',s.left[0]+' vs '+s.right[0]),h('p','','Take the smaller value first, then copy the remaining value.'),h('div','pk-final',s.output.join(', ')));
+      }else if(s.kind==='compare'){
+        content.push(h('h3','','Compare the front items'),h('div','pk-equation',s.left[0]+(s.left[0]===s.right[0]?' = ':s.left[0]<s.right[0]?' < ':' > ')+s.right[0]),h('p','',(s.left[0]===s.right[0]?'Equal values: take from the left. ':'Take '+s.chosen+' from the '+s.take+'. ')+'Append it to the output.'));
+      }else{
+        content.push(h('h3','','Copy the remaining item'),h('p','','The '+(s.take==='left'?'right':'left')+' list is empty. Copy '+s.chosen+' without another comparison.'));
+      }
+      if(stage===states.length-1){content.push(h('div','pk-final',final.value));if(final.note)content.push(h('p','',final.note));}
+      svg.setAttribute('aria-label','Left list '+(s.left.join(', ')||'empty')+'. Right list '+(s.right.join(', ')||'empty')+'. Take from '+s.take+'. Merged output '+s.output.join(', ')+'.');
+    }
+    svg.replaceChildren(...parts);detail.replaceChildren(...content);
+  };
+  root.lessonStepper={canStep(direction){return (direction===1||direction===-1)&&stage+direction>=0&&stage+direction<states.length;},step(direction){if(!this.canStep(direction))return false;stage+=direction;update();return true;}};
+  root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
+}
+
 /* One insertion into an already sorted prefix. Keep the saved key separate;
    the array contains duplicate values while larger elements are shifted. */
 function insertionStates(b){
@@ -700,12 +777,12 @@ export function validWorked(replacement) {
   const nonBlank=value=>typeof value==='string'&&value.trim().length>0;
   const blockValid=block=>block&&(
     (['text','code'].includes(block.type)&&nonBlank(block.text))||
-    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||bubblePassStates(block)!==null||insertionStates(block)!==null||
+    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||bubblePassStates(block)!==null||insertionStates(block)!==null||mergeStates(block)!==null||
     (block.type==='normalise'&&['beforeMantissa','beforeExponent','afterMantissa','afterExponent'].every(k=>nonBlank(block[k]))&&
       ['mantissaAction','exponentAction'].every(k=>nonBlank(block[k])))
   );
   const w=replacement?.worked;
-  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper','bubble-pass-stepper','insertion-stepper'].includes(b?.type)):[];
+  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper','bubble-pass-stepper','insertion-stepper','merge-stepper'].includes(b?.type)):[];
   if(steppers.length&&(steppers.length!==1||w.steps.length!==1||w.steps[0].blocks.length!==1||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   if(w?.presentation!==undefined&&(w.presentation!=='stepper'||steppers.length||!Array.isArray(w.steps)||w.steps.length<2||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   return Boolean(replacement&&nonBlank(replacement.question)&&w&&Array.isArray(w.steps)&&w.steps.length>=1&&w.steps.length<=5&&
@@ -746,6 +823,10 @@ function buildWorked(replacement) {
   const firstBlock=replacement.worked.steps[0].blocks[0];
   if(['hash-lookup-stepper','hash-bucket-stepper'].includes(firstBlock.type)){
     answer.append(buildHashOtherStepper(firstBlock,replacement.worked.final));
+    return answer;
+  }
+  if(firstBlock.type==='merge-stepper'){
+    answer.append(buildMergeStepper(firstBlock,replacement.worked.final));
     return answer;
   }
   if(firstBlock.type==='insertion-stepper'){
