@@ -10,11 +10,11 @@
 - Ordinary lessons load the shared do-now.js through lesson.js. The guided presentations 036–037 load these same banks through presentation.js. Q1 and Q2 replace authored questions when the published entries pass runtime validation. Q3/Q4 replacement is conditional: the shared renderer retains authored media-rich or incompatible markup; source labels may still change. A missing replacement leaves the authored question/answer in place. This is a source-level inventory, not a browser execution report.
 - Lesson 181 is explicitly a Year 12 diagnostic in the Q1 renderer; 001 is GCSE diagnostic. Treat these as entry exceptions, not invented preceding lessons. Exclude 161–180 NEA.
 - Q1 immediate accessible recall; Q2/Q3 retrieve across all earlier teaching, without fixed distance windows; Q4 challenging application. Keep as much existing material as possible. No replacements chosen during inventory. Check actual teaching, correct labels, coverage, spacing, vocabulary, and answer quality before proposing targeted changes.
-- Current bank sources are declarations, not independently proven teaching evidence. First 120 lesson numbers have an initial targeted source/content screen, including guided JS teaching and HTML fallbacks. Explicit issues are marked REVIEW. Remaining lessons await teaching-content verification. Rows marked provisionally retain still need the complete cross-curriculum coverage review. For conditional bank replacements, actual rendered question needs DOM/browser verification; for remaining authored questions, read fallback content before judging. GCSE prerequisites remain unverified unless confirmed separately.
+- Current bank sources are declarations, not independently proven teaching evidence. First 140 lesson numbers have an initial targeted source/content screen, including guided JS teaching and HTML fallbacks. Explicit issues are marked REVIEW. Remaining lessons await teaching-content verification. Rows marked provisionally retain still need the complete cross-curriculum coverage review. For conditional bank replacements, actual rendered question needs DOM/browser verification; for remaining authored questions, read fallback content before judging. GCSE prerequisites remain unverified unless confirmed separately.
 
 ## Inventory
 
-300 teaching lesson rows × 4 question slots = 1200; 300 published Q1, 300 published Q2, 441 conditional Q3/Q4 replacements, 159 authored Q3/Q4 slots. 0 missing source labels; 0 numbered source references not earlier than destination (numeric check only, does not establish teaching). 156 targeted review flags in 001–120; not an exhaustive audit or count of necessary replacements.
+300 teaching lesson rows × 4 question slots = 1200; 300 published Q1, 300 published Q2, 441 conditional Q3/Q4 replacements, 159 authored Q3/Q4 slots. 0 missing source labels; 0 numbered source references not earlier than destination (numeric check only, does not establish teaching). 195 targeted review flags in 001–140; not an exhaustive audit or count of necessary replacements.
 
 | Lesson | Slot | Declared source | Content layer | Current question / bank prompt | Current answer / bank answer | Audit status |
 |---|---|---|---|---|---|---|
@@ -498,86 +498,86 @@
 | 120 | Q2 | L116 | Published MCQ | Which tool combines separately compiled modules? | Linker | Provisionally retain — 116 NL step 2 linker |
 | 120 | Q3 | L030 | Authored HTML / guided JS | A full adder receives A=1, B=1 and carry-in=0. What are sum and carry-out? | Sum 0 and carry-out 1. | REVIEW — 030 NL full adder; REVIEW identical 110 Q3/116 Q4 |
 | 120 | Q4 | L001 | Bank replacement (conditional) | Convert unsigned binary 1010 to denary. | 10. | REVIEW — 001 NL unsigned place values; REVIEW identical 110 Q4/114 Q3, very low challenge |
-| 121 | Q1 | L120 | Published T/F | A trace table should record variable changes in the order the algorithm executes them. | True — Following the actual execution order is essential to tracing a program. | Pending source/content audit |
-| 121 | Q2 | L113 | Published MCQ | Which licensing model permits access to and modification of source code? | Open source | Pending source/content audit |
-| 121 | Q3 | L025 | Bank replacement (conditional) | Why does binary search require sorted data? | Comparing the target with the middle element allows approximately half the remaining search interval to be discarded. | Pending source/content audit |
-| 121 | Q4 | L026 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
-| 122 | Q1 | L121 | Published T/F | Validation proves that a user's data is factually correct. | False — Validation checks whether input satisfies defined rules, not whether it is true. | Pending source/content audit |
-| 122 | Q2 | L107 | Published MCQ | Which technique maps virtual pages to frames? | Paging | Pending source/content audit |
-| 122 | Q3 | L022 | Bank replacement (conditional) | In a binary search tree, where are keys smaller than the current node’s key stored? | In its left subtree. | Pending source/content audit |
-| 122 | Q4 | L017 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
-| 123 | Q1 | L122 | Published T/F | A development method should be selected using the project's requirements and constraints. | True — Risk, deadlines and changing requirements affect which approach fits. | Pending source/content audit |
-| 123 | Q2 | L101 | Published MCQ | What describes multiple cores working simultaneously? | Parallelism | Pending source/content audit |
-| 123 | Q3 | L077 | Bank replacement (conditional) | What is the worst-case time complexity of linear search? | O(n). It may need to examine every element. | Pending source/content audit |
-| 123 | Q4 | L020 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
-| 124 | Q1 | L123 | Published T/F | Procedural programming and object-oriented programming organise programs in exactly the same way. | False — Procedural programming organises code around procedures and functions. Object-oriented programming encapsulates attributes and methods in objects. | Pending source/content audit |
-| 124 | Q2 | L086 | Published MCQ | Which type of error causes incorrect results despite valid syntax? | Logic error | Pending source/content audit |
-| 124 | Q3 | L001 | Bank replacement (conditional) | Convert unsigned binary 1010 to denary. | 10, because 8 + 2 = 10. | Pending source/content audit |
-| 124 | Q4 | L019 | Bank replacement (conditional) | Besides data, what must a node in a singly linked list store? | A pointer or reference to the next node. | Pending source/content audit |
-| 125 | Q1 | L124 | Published T/F | A procedural program can use modules to separate related tasks. | True — Modularity reduces duplication and makes code easier to maintain. | Pending source/content audit |
-| 125 | Q2 | L074 | Published MCQ | Which Big O notation represents linear time complexity? | O(n) | Pending source/content audit |
-| 125 | Q3 | L030 | Bank replacement (conditional) | A full adder has A = 1, B = 1 and carry-in = 0. State both outputs. | Sum = 0; carry-out = 1. | Pending source/content audit |
-| 125 | Q4 | L090 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
-| 126 | Q1 | L125 | Published T/F | An operand in an LMC instruction can never specify a memory address. | False — Instructions such as LDA and STA use an operand to specify a memory address. | Pending source/content audit |
-| 126 | Q2 | L062 | Published MCQ | What describes a task that relies on another task’s completion? | Dependency | Pending source/content audit |
-| 126 | Q3 | L001 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
-| 126 | Q4 | L011 | Bank replacement (conditional) | What is a parameter in a function? | A named input in the function definition that receives a supplied argument. | Pending source/content audit |
-| 127 | Q1 | L126 | Published T/F | Immediate addressing uses a value contained in the instruction itself. | True — Direct addressing instead supplies an address of the operand. | Pending source/content audit |
-| 127 | Q2 | L038 | Published MCQ | What is an instance of a class called? | Object | Pending source/content audit |
-| 127 | Q3 | L074 | Bank replacement (conditional) | What is the worst-case time complexity of linear search? | O(n), since it may need to examine every element. | Pending source/content audit |
-| 127 | Q4 | L105 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
-| 128 | Q1 | L127 | Published T/F | Lossy compression allows the original data to be reconstructed exactly in every case. | False — Lossless compression allows exact reconstruction. Lossy compression discards some information. | Pending source/content audit |
-| 128 | Q2 | L124 | Published MCQ | Which programming paradigm organises code around procedures? | Procedural | Pending source/content audit |
-| 128 | Q3 | L011 | Bank replacement (conditional) | What is a parameter in a function declaration? | A named input that receives an argument when the function is called. | Pending source/content audit |
-| 128 | Q4 | L022 | Bank replacement (conditional) | Which subtree of a binary search tree holds values smaller than the current node? | The left subtree. | Pending source/content audit |
-| 129 | Q1 | L128 | Published T/F | Run-length encoding can represent a repeated run by storing a value and a count. | True — Long runs may compress well but short alternating sequences may not. | Pending source/content audit |
-| 129 | Q2 | L121 | Published MCQ | Which process checks that input values are allowed? | Validation | Pending source/content audit |
-| 129 | Q3 | L105 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
-| 129 | Q4 | L030 | Bank replacement (conditional) | A full adder adds 1 + 1 with carry-in = 0. Give the sum bit and carry-out. | Sum = 0, carry-out = 1 (binary result 10). | Pending source/content audit |
-| 130 | Q1 | L129 | Published T/F | Dictionary-based compression stores every repeated sequence in full each time it occurs. | False — Repeated sequences can be replaced by references to entries in a dictionary. | Pending source/content audit |
-| 130 | Q2 | L115 | Published MCQ | Which compilation stage generates target code? | Code generation | Pending source/content audit |
-| 130 | Q3 | L022 | Bank replacement (conditional) | In a binary search tree, which subtree contains smaller keys? | The left subtree of the current node. | Pending source/content audit |
-| 130 | Q4 | L020 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
-| 131 | Q1 | L130 | Published T/F | Symmetric encryption uses the same shared secret key for encryption and decryption. | True — Both parties need secure access to the key. | Pending source/content audit |
-| 131 | Q2 | L109 | Published MCQ | Which scheduler runs jobs in arrival order? | FCFS | Pending source/content audit |
-| 131 | Q3 | L030 | Bank replacement (conditional) | A full adder has A = 1, B = 1 and carry-in = 0. State both outputs. | Sum = 0; carry-out = 1. | Pending source/content audit |
-| 131 | Q4 | L001 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
-| 132 | Q1 | L131 | Published T/F | Both keys used in asymmetric encryption must be kept secret. | False — The public key may be distributed. The private key must be kept secret. | Pending source/content audit |
-| 132 | Q2 | L096 | Published MCQ | Which LMC instruction accepts an input? | INP | Pending source/content audit |
-| 132 | Q3 | L020 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
-| 132 | Q4 | L074 | Bank replacement (conditional) | Which standard searching algorithm has worst-case time complexity O(n)? | Linear search (also called sequential search). | Pending source/content audit |
-| 133 | Q1 | L132 | Published T/F | Hybrid encryption can use public-key techniques to establish a symmetric session key. | True — Fast symmetric encryption then protects the bulk data. | Pending source/content audit |
-| 133 | Q2 | L082 | Published MCQ | Which value partitions an array in quicksort? | Pivot | Pending source/content audit |
-| 133 | Q3 | L074 | Bank replacement (conditional) | State the worst-case time complexity of binary search on a sorted array. | O(log n). Each comparison eliminates approximately half the remaining search interval. | Pending source/content audit |
-| 133 | Q4 | L077 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
-| 134 | Q1 | L133 | Published T/F | A cryptographic hash value can be decrypted to recover the original message. | False — A cryptographic hash function is designed to be one-way. It is not an encryption algorithm. | Pending source/content audit |
-| 134 | Q2 | L070 | Published MCQ | What is an estimate used to guide a search called? | Heuristic | Pending source/content audit |
-| 134 | Q3 | L023 | Bank replacement (conditional) | What does a hash function calculate from a key in a hash table? | A hash value used to select a storage index or bucket. | Pending source/content audit |
-| 134 | Q4 | L030 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
-| 135 | Q1 | L134 | Published T/F | A primary key uniquely identifies a row in a relational database table. | True — It must distinguish each record. | Pending source/content audit |
-| 135 | Q2 | L047 | Published MCQ | In the 2D array board[row, column], what does the second index select? | Column | Pending source/content audit |
-| 135 | Q3 | L105 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
-| 135 | Q4 | L030 | Bank replacement (conditional) | Which item is removed first from a FIFO queue? | The item at the front, which was added earliest among the remaining items. | Pending source/content audit |
-| 136 | Q1 | L135 | Published T/F | A many-to-many relationship can be represented using a single foreign key in either of the two original tables. | False — A linking table contains foreign keys referencing both original tables, creating two one-to-many relationships. | Pending source/content audit |
-| 136 | Q2 | L132 | Published MCQ | Which approach combines symmetric and asymmetric encryption? | Hybrid | Pending source/content audit |
-| 136 | Q3 | L077 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
-| 136 | Q4 | L074 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
-| 137 | Q1 | L136 | Published T/F | Second Normal Form (2NF) requires a table to be in 1NF with no partial dependencies of non-key attributes on a composite candidate key. | True — Each non-key attribute must depend on the whole key rather than only part of it. | Pending source/content audit |
-| 137 | Q2 | L129 | Published MCQ | Which compression technique replaces repeated sequences with dictionary references? | Dictionary-based | Pending source/content audit |
-| 137 | Q3 | L030 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
-| 137 | Q4 | L134 | Bank replacement (conditional) | What is a composite key in a relational database? | A key made from two or more attributes that together uniquely identify a record. | Pending source/content audit |
-| 138 | Q1 | L137 | Published T/F | Third Normal Form (3NF) allows a non-key attribute to depend transitively on a key through another non-key attribute. | False — 3NF removes such transitive dependencies. | Pending source/content audit |
-| 138 | Q2 | L123 | Published MCQ | Which paradigm organises code around objects? | OOP | Pending source/content audit |
-| 138 | Q3 | L020 | Bank replacement (conditional) | Which element is removed first from a FIFO queue? | The element added earliest, at the front of the queue. | Pending source/content audit |
-| 138 | Q4 | L105 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
-| 139 | Q1 | L138 | Published T/F | A SQL JOIN can combine rows from related tables using a matching condition. | True — It supports retrieving fields stored in separate tables. | Pending source/content audit |
-| 139 | Q2 | L117 | Published MCQ | Which software development model follows sequential stages? | Waterfall | Pending source/content audit |
-| 139 | Q3 | L074 | Bank replacement (conditional) | State the worst-case time complexity of binary search on a sorted array. | O(log n). Each comparison eliminates approximately half the remaining search interval. | Pending source/content audit |
-| 139 | Q4 | L077 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
-| 140 | Q1 | L139 | Published T/F | An SQL DELETE statement without a WHERE clause removes only one row from a table. | False — Without a WHERE clause, DELETE removes all rows if the statement executes successfully. | Pending source/content audit |
-| 140 | Q2 | L104 | Published MCQ | Which storage typically uses magnetic platters? | HDD | Pending source/content audit |
-| 140 | Q3 | L001 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
-| 140 | Q4 | L020 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
+| 121 | Q1 | L120 | Published T/F | A trace table should record variable changes in the order the algorithm executes them. | True — Following the actual execution order is essential to tracing a program. | Provisionally retain — 120 NL step 2 trace assignments in execution order |
+| 121 | Q2 | L113 | Published MCQ | Which licensing model permits access to and modification of source code? | Open source | Provisionally retain — 113 NL step 1 licence rights and worked modification example |
+| 121 | Q3 | L025 | Bank replacement (conditional) | Why does binary search require sorted data? | Comparing the target with the middle element allows approximately half the remaining search interval to be discarded. | REVIEW — 025 NL sorted comparisons; REVIEW repeats 111 Q3 and 107/117 Q4; prefer precise authored explanation if retained |
+| 121 | Q4 | L026 | Authored HTML / guided JS | An OR gate has inputs 0 and 1. What is the output? | 1. | REVIEW — 026 NL OR gate; REVIEW identical 111 Q4/115 Q3 and low challenge |
+| 122 | Q1 | L121 | Published T/F | Validation proves that a user's data is factually correct. | False — Validation checks whether input satisfies defined rules, not whether it is true. | Provisionally retain — 121 NL step 1 valid ranges/types; validation tests rules rather than factual truth |
+| 122 | Q2 | L107 | Published MCQ | Which technique maps virtual pages to frames? | Paging | Provisionally retain — 107 NL step 1 pages/frames and step 3 mapping |
+| 122 | Q3 | L022 | Bank replacement (conditional) | In a binary search tree, where are keys smaller than the current node’s key stored? | In its left subtree. | REVIEW — 022 NL smaller-left rule; REVIEW repeats 108 Q4/112 Q3/118 Q4 |
+| 122 | Q4 | L017 | Authored HTML / guided JS | Why can an array provide direct indexed access? | Its element locations can be calculated from base address and index. | REVIEW — REVIEW 017 teaches indexed access but not explicit base-address calculation; identical 112 Q4 and 106/116 Q3 |
+| 123 | Q1 | L122 | Published T/F | A development method should be selected using the project's requirements and constraints. | True — Risk, deadlines and changing requirements affect which approach fits. | Provisionally retain — 122 NL steps 1–2 requirements, risk and method choice |
+| 123 | Q2 | L101 | Published MCQ | What describes multiple cores working simultaneously? | Parallelism | Provisionally retain — 101 NL steps 1–2 simultaneous independent cores |
+| 123 | Q3 | L077 | Bank replacement (conditional) | What is the worst-case time complexity of linear search? | O(n). It may need to examine every element. | REVIEW — 077 NL step 3 worst-case O(n); REVIEW identical 113 Q3 and 109/119 Q4 |
+| 123 | Q4 | L020 | Authored HTML / guided JS | After pushing A then B onto a stack, which is popped first? | B, because a stack is LIFO. | REVIEW — 020 NL stack LIFO; REVIEW identical 107/117 Q3 and 113 Q4 |
+| 124 | Q1 | L123 | Published T/F | Procedural programming and object-oriented programming organise programs in exactly the same way. | False — Procedural programming organises code around procedures and functions. Object-oriented programming encapsulates attributes and methods in objects. | Provisionally retain — 123 NL steps 1,3 procedures vs objects |
+| 124 | Q2 | L086 | Published MCQ | Which type of error causes incorrect results despite valid syntax? | Logic error | Provisionally retain — 086 vocabulary logic error produces wrong result despite running |
+| 124 | Q3 | L001 | Bank replacement (conditional) | Convert unsigned binary 1010 to denary. | 10, because 8 + 2 = 10. | REVIEW — 001 NL unsigned place values; REVIEW identical 114 Q3 and 110/120 Q4 |
+| 124 | Q4 | L019 | Bank replacement (conditional) | Besides data, what must a node in a singly linked list store? | A pointer or reference to the next node. | REVIEW — 019 NL step 2 next pointer; REVIEW identical 114 Q4 and repeats 108/118 Q3 |
+| 125 | Q1 | L124 | Published T/F | A procedural program can use modules to separate related tasks. | True — Modularity reduces duplication and makes code easier to maintain. | Provisionally retain — 124 NL steps 1–3 reusable procedures and scope |
+| 125 | Q2 | L074 | Published MCQ | Which Big O notation represents linear time complexity? | O(n) | Provisionally retain — 074 NL step 2 linear O(n) |
+| 125 | Q3 | L030 | Bank replacement (conditional) | A full adder has A = 1, B = 1 and carry-in = 0. State both outputs. | Sum = 0; carry-out = 1. | REVIEW — 030 NL full adder; REVIEW identical 110/120 Q3 and 106/116 Q4 |
+| 125 | Q4 | L090 | Authored HTML / guided JS | Why is the program counter important in a stored-program computer? | It tracks the address of the next instruction to fetch. | REVIEW — 090 NL step 3 PC address; REVIEW basic recall rather than challenge |
+| 126 | Q1 | L125 | Published T/F | An operand in an LMC instruction can never specify a memory address. | False — Instructions such as LDA and STA use an operand to specify a memory address. | Provisionally retain — 125 NL step 2 and I Do LDA/STA mailbox address |
+| 126 | Q2 | L062 | Published MCQ | What describes a task that relies on another task’s completion? | Dependency | Provisionally retain — 062 NL steps 4–5 task dependencies |
+| 126 | Q3 | L001 | Authored HTML / guided JS | How many bits are in three bytes? | 24. | Provisionally retain — 001 vocabulary byte = eight bits; application 3×8 |
+| 126 | Q4 | L011 | Bank replacement (conditional) | What is a parameter in a function? | A named input in the function definition that receives a supplied argument. | REVIEW — 011 NL steps 3–4 parameter; REVIEW definition rather than challenge |
+| 127 | Q1 | L126 | Published T/F | Immediate addressing uses a value contained in the instruction itself. | True — Direct addressing instead supplies an address of the operand. | Provisionally retain — 126 NL step 1 immediate literal vs direct address |
+| 127 | Q2 | L038 | Published MCQ | What is an instance of a class called? | Object | Provisionally retain — 038 NL object instance |
+| 127 | Q3 | L074 | Bank replacement (conditional) | What is the worst-case time complexity of linear search? | O(n), since it may need to examine every element. | REVIEW — 074 NL step 2 linear scan O(n); REVIEW explicit worst case taught 077; repeated 123 Q3 |
+| 127 | Q4 | L105 | Authored HTML / guided JS | Which memory is typically volatile: RAM or ROM? | RAM. | REVIEW — 105 NL step 1 volatile RAM; REVIEW simple recall |
+| 128 | Q1 | L127 | Published T/F | Lossy compression allows the original data to be reconstructed exactly in every case. | False — Lossless compression allows exact reconstruction. Lossy compression discards some information. | Provisionally retain — 127 NL step 2 lossless vs lossy |
+| 128 | Q2 | L124 | Published MCQ | Which programming paradigm organises code around procedures? | Procedural | Provisionally retain — 124 NL step 2 procedures and functions |
+| 128 | Q3 | L011 | Bank replacement (conditional) | What is a parameter in a function declaration? | A named input that receives an argument when the function is called. | REVIEW — 011 NL step 4 parameter; REVIEW repeats 126 Q4 |
+| 128 | Q4 | L022 | Bank replacement (conditional) | Which subtree of a binary search tree holds values smaller than the current node? | The left subtree. | REVIEW — 022 NL step 1 smaller keys left; REVIEW repeated definition rather than challenge |
+| 129 | Q1 | L128 | Published T/F | Run-length encoding can represent a repeated run by storing a value and a count. | True — Long runs may compress well but short alternating sequences may not. | Provisionally retain — 128 NL steps 1–3 run counts and symbols |
+| 129 | Q2 | L121 | Published MCQ | Which process checks that input values are allowed? | Validation | Provisionally retain — 121 NL step 1 input constraints |
+| 129 | Q3 | L105 | Authored HTML / guided JS | Which memory is typically volatile: RAM or ROM? | RAM. | REVIEW — 105 NL step 1 volatile RAM; REVIEW identical 127 Q4 |
+| 129 | Q4 | L030 | Bank replacement (conditional) | A full adder adds 1 + 1 with carry-in = 0. Give the sum bit and carry-out. | Sum = 0, carry-out = 1 (binary result 10). | REVIEW — 030 NL full adder; REVIEW repeats 125 Q3 and earlier identical calculation |
+| 130 | Q1 | L129 | Published T/F | Dictionary-based compression stores every repeated sequence in full each time it occurs. | False — Repeated sequences can be replaced by references to entries in a dictionary. | Provisionally retain — 129 NL steps 1–3 dictionary references; keep concept |
+| 130 | Q2 | L115 | Published MCQ | Which compilation stage generates target code? | Code generation | Provisionally retain — 115 NL step 3 code generation |
+| 130 | Q3 | L022 | Bank replacement (conditional) | In a binary search tree, which subtree contains smaller keys? | The left subtree of the current node. | REVIEW — 022 NL step 1 smaller-left ordering; REVIEW repeated across 122/128 |
+| 130 | Q4 | L020 | Authored HTML / guided JS | In a queue, what does FIFO stand for? | First in, first out. | REVIEW — 020 NL queue FIFO; REVIEW definition rather than challenge |
+| 131 | Q1 | L130 | Published T/F | Symmetric encryption uses the same shared secret key for encryption and decryption. | True — Both parties need secure access to the key. | Provisionally retain — 130 NL steps 1–3 shared secret |
+| 131 | Q2 | L109 | Published MCQ | Which scheduler runs jobs in arrival order? | FCFS | Provisionally retain — 109 NL step 1 FCFS |
+| 131 | Q3 | L030 | Bank replacement (conditional) | A full adder has A = 1, B = 1 and carry-in = 0. State both outputs. | Sum = 0; carry-out = 1. | REVIEW — 030 NL full adder; REVIEW identical 125 Q3/129 Q4 |
+| 131 | Q4 | L001 | Authored HTML / guided JS | How many bits are in three bytes? | 24. | REVIEW — 001 vocabulary byte = eight bits; REVIEW identical 126 Q3 and low challenge |
+| 132 | Q1 | L131 | Published T/F | Both keys used in asymmetric encryption must be kept secret. | False — The public key may be distributed. The private key must be kept secret. | Provisionally retain — 131 NL steps 1–2 public/private roles |
+| 132 | Q2 | L096 | Published MCQ | Which LMC instruction accepts an input? | INP | Provisionally retain — 096 NL step 2 INP |
+| 132 | Q3 | L020 | Authored HTML / guided JS | In a queue, what does FIFO stand for? | First in, first out. | REVIEW — 020 NL queue FIFO; REVIEW identical 130 Q4 |
+| 132 | Q4 | L074 | Bank replacement (conditional) | Which standard searching algorithm has worst-case time complexity O(n)? | Linear search (also called sequential search). | REVIEW — 074 NL step 2 linear scan O(n); REVIEW explicit worst case taught 077; repeats 127/123 Q3 |
+| 133 | Q1 | L132 | Published T/F | Hybrid encryption can use public-key techniques to establish a symmetric session key. | True — Fast symmetric encryption then protects the bulk data. | Provisionally retain — 132 NL steps 1–3 establish secret symmetric traffic keys |
+| 133 | Q2 | L082 | Published MCQ | Which value partitions an array in quicksort? | Pivot | Provisionally retain — 082 NL step 1 pivot partition |
+| 133 | Q3 | L074 | Bank replacement (conditional) | State the worst-case time complexity of binary search on a sorted array. | O(log n). Each comparison eliminates approximately half the remaining search interval. | REVIEW — 074 NL step 2 halving O(log n); REVIEW binary search worst-case specifically taught 078; source supports growth concept not full named algorithm |
+| 133 | Q4 | L077 | Authored HTML / guided JS | When does a linear search stop? | On a match or after examining all items. | REVIEW — 077 NL steps 1–2 linear search stop; REVIEW basic recall and closely related Q3 |
+| 134 | Q1 | L133 | Published T/F | A cryptographic hash value can be decrypted to recover the original message. | False — A cryptographic hash function is designed to be one-way. It is not an encryption algorithm. | Provisionally retain — 133 worked answer hashing one way, not decryption |
+| 134 | Q2 | L070 | Published MCQ | What is an estimate used to guide a search called? | Heuristic | Provisionally retain — 070 NL steps 1–2 heuristic estimate |
+| 134 | Q3 | L023 | Bank replacement (conditional) | What does a hash function calculate from a key in a hash table? | A hash value used to select a storage index or bucket. | Provisionally retain — 023 NL step 2 hash determines row/index |
+| 134 | Q4 | L030 | Authored HTML / guided JS | What are the outputs of a half adder when A=1 and B=1? | Sum 0, carry 1. | REVIEW — 030 NL half-adder sum/carry; REVIEW repeated elementary adder exercise |
+| 135 | Q1 | L134 | Published T/F | A primary key uniquely identifies a row in a relational database table. | True — It must distinguish each record. | Provisionally retain — 134 NL step 3 primary key identifies row |
+| 135 | Q2 | L047 | Published MCQ | In the 2D array board[row, column], what does the second index select? | Column | Provisionally retain — 047 NL steps 1–2 second index column |
+| 135 | Q3 | L105 | Authored HTML / guided JS | What does ROM stand for? | Read-only memory. | REVIEW — 105 NL step 1 ROM; REVIEW acronym recall repeated 138 Q4 |
+| 135 | Q4 | L030 | Bank replacement (conditional) | Which item is removed first from a FIFO queue? | The item at the front, which was added earliest among the remaining items. | REVIEW — REVIEW declared 030 adders source mismatches bank FIFO queue prompt; 020/050 explicitly teach FIFO. Simple recall not challenge. |
+| 136 | Q1 | L135 | Published T/F | A many-to-many relationship can be represented using a single foreign key in either of the two original tables. | False — A linking table contains foreign keys referencing both original tables, creating two one-to-many relationships. | Provisionally retain — 135 NL steps 2–3 many-to-many resolved via linking table |
+| 136 | Q2 | L132 | Published MCQ | Which approach combines symmetric and asymmetric encryption? | Hybrid | Provisionally retain — 132 NL steps 1–3 hybrid key establishment and encryption |
+| 136 | Q3 | L077 | Authored HTML / guided JS | When does a linear search stop? | On a match or after examining all items. | REVIEW — 077 NL steps 1–2 linear search stop; REVIEW identical 133 Q4 |
+| 136 | Q4 | L074 | Authored HTML / guided JS | In Big O notation, what is binary search worst-case complexity? | O(log n) for sorted random-access data. | REVIEW — 074 NL step 2 halving O(log n); REVIEW repeats 133 Q3; 078 explicitly teaches binary-search worst case |
+| 137 | Q1 | L136 | Published T/F | Second Normal Form (2NF) requires a table to be in 1NF with no partial dependencies of non-key attributes on a composite candidate key. | True — Each non-key attribute must depend on the whole key rather than only part of it. | REVIEW — 136 NL steps 1–3 1NF composite key and partial dependencies; REVIEW complex Q1 wording candidate key/non-key attributes not needed for quick recall |
+| 137 | Q2 | L129 | Published MCQ | Which compression technique replaces repeated sequences with dictionary references? | Dictionary-based | Provisionally retain — 129 NL steps 2–3 dictionary references |
+| 137 | Q3 | L030 | Authored HTML / guided JS | What are the outputs of a half adder when A=1 and B=1? | Sum 0, carry 1. | REVIEW — 030 NL half-adder; REVIEW identical 134 Q4 |
+| 137 | Q4 | L134 | Bank replacement (conditional) | What is a composite key in a relational database? | A key made from two or more attributes that together uniquely identify a record. | REVIEW — REVIEW 134 NL primary/foreign keys; skill link mentions composite keys but explicit definition not established in inspected lesson. 136 NL step 2 explicitly teaches composite key before 137. Correct source if retained. |
+| 138 | Q1 | L137 | Published T/F | Third Normal Form (3NF) allows a non-key attribute to depend transitively on a key through another non-key attribute. | False — 3NF removes such transitive dependencies. | Provisionally retain — 137 NL steps 1–3 transitive dependencies |
+| 138 | Q2 | L123 | Published MCQ | Which paradigm organises code around objects? | OOP | Provisionally retain — 123 NL step 3 OOP |
+| 138 | Q3 | L020 | Bank replacement (conditional) | Which element is removed first from a FIFO queue? | The element added earliest, at the front of the queue. | REVIEW — 020 NL FIFO earliest item; REVIEW identical 135 Q4 |
+| 138 | Q4 | L105 | Authored HTML / guided JS | What does ROM stand for? | Read-only memory. | REVIEW — 105 NL step 1 ROM; REVIEW identical 135 Q3, simple recall |
+| 139 | Q1 | L138 | Published T/F | A SQL JOIN can combine rows from related tables using a matching condition. | True — It supports retrieving fields stored in separate tables. | Provisionally retain — 138 NL step 3 INNER JOIN matching keys |
+| 139 | Q2 | L117 | Published MCQ | Which software development model follows sequential stages? | Waterfall | Provisionally retain — 117 NL step 1 sequential Waterfall |
+| 139 | Q3 | L074 | Bank replacement (conditional) | State the worst-case time complexity of binary search on a sorted array. | O(log n). Each comparison eliminates approximately half the remaining search interval. | REVIEW — 074 NL step 2 repeated halving; REVIEW identical 133 Q3 and 136 Q4; specific binary-search complexity taught 078 |
+| 139 | Q4 | L077 | Authored HTML / guided JS | When does a linear search stop? | On a match or after examining all items. | REVIEW — 077 NL steps 1–2 linear search stop; REVIEW identical 133 Q4/136 Q3 and low challenge |
+| 140 | Q1 | L139 | Published T/F | An SQL DELETE statement without a WHERE clause removes only one row from a table. | False — Without a WHERE clause, DELETE removes all rows if the statement executes successfully. | Provisionally retain — 139 NL step 3 DELETE WHERE key; consequence of no WHERE consistent with filter semantics |
+| 140 | Q2 | L104 | Published MCQ | Which storage typically uses magnetic platters? | HDD | Provisionally retain — 104 NL step 1 magnetic platters |
+| 140 | Q3 | L001 | Authored HTML / guided JS | How many bits are in one byte? | Eight. | REVIEW — 001 vocabulary byte eight bits; REVIEW repeats 104 Q4 and 126/131 byte questions |
+| 140 | Q4 | L020 | Authored HTML / guided JS | What data structure uses LIFO? | Stack. | REVIEW — 020 NL stack LIFO; REVIEW elementary recall rather than challenge |
 | 141 | Q1 | L140 | Published T/F | Referential integrity prevents a non-null foreign key from referencing a record that does not exist. | True — A foreign key value must match a referenced key value unless a permitted NULL is used. | Pending source/content audit |
 | 141 | Q2 | L090 | Published MCQ | Which CPU component coordinates instruction execution? | Control unit | Pending source/content audit |
 | 141 | Q3 | L026 | Authored HTML / guided JS | Read authored question during content audit | Authored answer | Pending source/content audit |
@@ -1221,7 +1221,7 @@
 
 ## Next
 
-Continue verifying actual teaching and authored/conditional content from 121–140; review earlier media and delivery exceptions. Once the source audit is complete, calculate topic-level coverage and propose minimal changes to the correct content layer. Do not edit questions or shared renderer during mapping. The 001–020 HTML-only source table is preserved in prior Git history and the terminology audit, but must not be mistaken for the published questions.
+Continue verifying actual teaching and authored/conditional content from 141–160; review earlier media and delivery exceptions. Once the source audit is complete, calculate topic-level coverage and propose minimal changes to the correct content layer. Do not edit questions or shared renderer during mapping. The 001–020 HTML-only source table is preserved in prior Git history and the terminology audit, but must not be mistaken for the published questions.
 
 
 ## 2026-12-12 — 041–060 checkpoint
@@ -1242,3 +1242,8 @@ Continue verifying actual teaching and authored/conditional content from 121–1
 ## 2026-12-12 — 101–120 checkpoint
 
 80 question rows screened against published banks, inspected prior teaching and authored fallbacks. All 20 lesson files contain four question/review/answer cards and no inspected Q3/Q4 media guard. Repeated elementary Q3/Q4 prompts in the 107–120 sequence are particularly prominent; preserve valid recall where it improves coverage, but review challenge demand and balance after the full map. GCSE prerequisites, source gaps, actual teaching order and runtime rendering remain unverified where noted. No question bank, HTML, CSS or JS edits.
+
+
+## 2026-12-12 — 121–140 checkpoint
+
+80 question rows screened against central banks, earlier teaching and authored fallback text; 20 missing authored prompt/answer pairs filled. Four question/review/answer cards present in all 20 lesson files, with no Q3/Q4 media guard detected in the inspected markup. Repetitive elementary Q3/Q4 retrieval is the main issue, alongside inaccurate source labels (135 Q4 and 137 Q4) and insufficient evidence for array memory address calculation. Q1 is generally consistent with immediately preceding teaching. Candidate flags are not selected replacements. Actual teaching sequence, conditional rendering and some source evidence remain to confirm. No changes to lesson files, question banks, CSS or JS.
