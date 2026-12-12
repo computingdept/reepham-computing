@@ -694,6 +694,61 @@ function buildFlipflopStepper(b,final){
   root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
 }
 
+/* Straight-line LMC traces: only the reviewed instructions and one
+   explicitly declared data mailbox. No inferred opcodes or addresses. */
+function lmcStates(b){
+  if(!b||b.type!=='lmc-stepper'||!Array.isArray(b.program)||b.program.length<3||b.program.length>8||!b.program.every(x=>typeof x==='string')||!Array.isArray(b.inputs)||!b.inputs.every(v=>Number.isInteger(v)&&v>=0&&v<=999))return null;
+  const dat=b.program.at(-1).match(/^([A-Z][A-Z0-9]*) DAT (\d{1,3})$/);
+  if(!dat||b.program.at(-2)!=='HLT')return null;
+  const mailbox=dat[1],initial=Number(dat[2]),states=[];let acc=0,mem=initial,inputIndex=0;
+  for(const [pc,line] of b.program.slice(0,-1).entries()){
+    const [op,arg]=line.split(' ');let output=null,explanation='';
+    if(op==='INP'&&!arg&&line==='INP'){
+      if(inputIndex>=b.inputs.length)return null;
+      acc=b.inputs[inputIndex++];explanation='Read the next input into ACC.';
+    }else if(op==='OUT'&&!arg&&line==='OUT'){output=acc;explanation='Copy ACC to the output.';}
+    else if(op==='HLT'&&line==='HLT'&&pc===b.program.length-2){explanation='Stop. ACC and the data mailbox are unchanged.';}
+    else if(['STA','LDA','ADD'].includes(op)&&arg===mailbox&&line===op+' '+mailbox){
+      if(op==='STA'){mem=acc;explanation='Copy ACC into mailbox '+mailbox+'.';}
+      if(op==='LDA'){acc=mem;explanation='Load the contents of '+mailbox+' into ACC.';}
+      if(op==='ADD'){const before=acc;acc+=mem;explanation=before+' + '+mem+' = '+acc+'. Store the result in ACC.';}
+    }else return null;
+    if(acc>999)return null;
+    states.push({pc,line,acc,mem,output,inputIndex,explanation});
+  }
+  if(inputIndex!==b.inputs.length)return null;
+  return {mailbox,initial,states};
+}
+function buildLmcStepper(b,final){
+  const {mailbox,initial,states}=lmcStates(b),h=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
+  const svgEl=(tag,attrs,value)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(value!==undefined)n.textContent=String(value);return n;};
+  const root=h('div','pilot-step lesson-stepper'),top=h('div','pk-top'),status=h('span','pk-status');top.append(h('h3','','Little Man Computer'),status);
+  const svg=svgEl('svg',{viewBox:'0 0 460 176',class:'pilot-visual',role:'img'}),detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');root.append(top,svg,detail);
+  let stage=0;
+  const update=()=>{
+    const s=states[stage],last=stage===states.length-1,parts=[];
+    status.textContent='Step '+(stage+1)+' of '+states.length;
+    const label=(x,y,v,extra={})=>parts.push(svgEl('text',{x,y,fill:'currentColor','font-size':15,'text-anchor':'middle',...extra},v));
+    const rect=(x,y,w,ht,cls)=>parts.push(svgEl('rect',{x,y,width:w,height:ht,rx:4,class:cls}));
+    label(108,15,'Program',{'font-weight':700});
+    b.program.forEach((line,i)=>{const y=33+i*20;if(i===s.pc){rect(17,y-14,180,19,'pv-one');parts.push(svgEl('rect',{x:17,y:y-14,width:180,height:19,rx:4,fill:'none',stroke:'#bd8129','stroke-width':1.8}));}label(27,y,i,{'text-anchor':'start','font-size':12});label(57,y,line,{'text-anchor':'start','font-family':'monospace','font-weight':i===s.pc?700:400});});
+    const card=(x,y,title,value,active)=>{label(x+50,y,title,{'font-size':13,'font-weight':600});rect(x,y+5,100,35,active?'pv-one':'pv-cell');label(x+50,y+30,value,{'font-size':21,'font-weight':700});};
+    const op=s.line.split(' ')[0];
+    card(226,18,'ACC',s.acc,['INP','LDA','ADD'].includes(op));card(342,18,'Mailbox '+mailbox,s.mem,op==='STA');
+    card(226,88,'Input left',b.inputs.slice(s.inputIndex).join(', ')||'—',op==='INP');
+    const output=states.slice(0,stage+1).filter(v=>v.output!==null).map(v=>v.output).join(', ');
+    card(342,88,'Output',output||'—',op==='OUT');
+    label(334,153,op==='HLT'?'HALTED':s.line,{'font-family':'monospace','font-weight':700,'font-size':17});
+    svg.replaceChildren(...parts);svg.setAttribute('aria-label','Instruction '+s.line+'. ACC '+s.acc+'. Mailbox '+mailbox+' '+s.mem+'. Remaining input '+(b.inputs.slice(s.inputIndex).join(', ')||'none')+'. Output '+(output||'none'));
+    const rows=states.slice(0,stage+1).map(v=>[v.line,String(v.acc),String(v.mem),v.output===null?'—':String(v.output)]);
+    const content=[h('p','',s.explanation),buildVisual({type:'comparison-table',columns:['Instruction','ACC',mailbox,'Output'],rows,emphasizeRows:[stage]})];
+    if(last){content.push(h('div','pk-final',final.value));if(final.note)content.push(h('p','',final.note));}
+    detail.replaceChildren(...content);
+  };
+  root.lessonStepper={canStep(direction){return (direction===1||direction===-1)&&stage+direction>=0&&stage+direction<states.length;},step(direction){if(!this.canStep(direction))return false;stage+=direction;update();return true;}};
+  root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
+}
+
 /* List-based quicksort: first item is the pivot, equal values go right. */
 function quicksortStates(b){
   if(!b||b.type!=='quicksort-stepper'||!Array.isArray(b.values)||b.values.length<2||b.values.length>7||!b.values.every(v=>Number.isInteger(v)&&Math.abs(v)<=999)||!['all','two-levels','left-once'].includes(b.scope))return null;
@@ -1248,12 +1303,12 @@ export function validWorked(replacement) {
   const nonBlank=value=>typeof value==='string'&&value.trim().length>0;
   const blockValid=block=>block&&(
     (['text','code'].includes(block.type)&&nonBlank(block.text))||
-    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||bubblePassStates(block)!==null||insertionStates(block)!==null||mergeStates(block)!==null||quicksortStates(block)!==null||adjacencyStates(block)!==null||bfsStates(block)!==null||dijkstraStates(block)!==null||adderChainStates(block)!==null||adderInputStates(block)!==null||flipflopStates(block)!==null||
+    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||bubblePassStates(block)!==null||insertionStates(block)!==null||mergeStates(block)!==null||quicksortStates(block)!==null||adjacencyStates(block)!==null||bfsStates(block)!==null||dijkstraStates(block)!==null||adderChainStates(block)!==null||adderInputStates(block)!==null||flipflopStates(block)!==null||lmcStates(block)!==null||
     (block.type==='normalise'&&['beforeMantissa','beforeExponent','afterMantissa','afterExponent'].every(k=>nonBlank(block[k]))&&
       ['mantissaAction','exponentAction'].every(k=>nonBlank(block[k])))
   );
   const w=replacement?.worked;
-  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper','bubble-pass-stepper','insertion-stepper','merge-stepper','quicksort-stepper','adjacency-stepper','bfs-stepper','dijkstra-stepper','adder-chain-stepper','adder-input-stepper','flipflop-stepper'].includes(b?.type)):[];
+  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper','bubble-pass-stepper','insertion-stepper','merge-stepper','quicksort-stepper','adjacency-stepper','bfs-stepper','dijkstra-stepper','adder-chain-stepper','adder-input-stepper','flipflop-stepper','lmc-stepper'].includes(b?.type)):[];
   if(steppers.length&&(steppers.length!==1||w.steps.length!==1||w.steps[0].blocks.length!==1||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   if(w?.presentation!==undefined&&(w.presentation!=='stepper'||steppers.length||!Array.isArray(w.steps)||w.steps.length<2||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   return Boolean(replacement&&nonBlank(replacement.question)&&w&&Array.isArray(w.steps)&&w.steps.length>=1&&w.steps.length<=5&&
@@ -1294,6 +1349,10 @@ function buildWorked(replacement) {
   const firstBlock=replacement.worked.steps[0].blocks[0];
   if(['hash-lookup-stepper','hash-bucket-stepper'].includes(firstBlock.type)){
     answer.append(buildHashOtherStepper(firstBlock,replacement.worked.final));
+    return answer;
+  }
+  if(firstBlock.type==='lmc-stepper'){
+    answer.append(buildLmcStepper(firstBlock,replacement.worked.final));
     return answer;
   }
   if(firstBlock.type==='flipflop-stepper'){
