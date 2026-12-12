@@ -6146,7 +6146,51 @@
       "q4": {
         "sourceRefs": [
           "L007"
-        ]
+        ],
+        "replacement": {
+          "question": "Subtract 010000 0010 from 010100 0011. Use a 6-bit two’s-complement fractional mantissa and a 4-bit two’s-complement exponent.\nGive the normalised result. Show your working.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Align exponents",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "Shift the second mantissa right once: 010000 → 001000. Both exponents are now 0011."
+                  }
+                ]
+              },
+              {
+                "title": "2. Negate and add",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "Second: 001000 → 111000\n  010100\n+ 111000\n  ──────\n  001100"
+                  }
+                ]
+              },
+              {
+                "title": "3. Normalise",
+                "blocks": [
+                  {
+                    "type": "normalise",
+                    "beforeMantissa": "001100",
+                    "beforeExponent": "0011",
+                    "afterMantissa": "011000",
+                    "afterExponent": "0010",
+                    "mantissaAction": "↓ Shift left",
+                    "exponentAction": "↓ Subtract 1"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "011000 0010",
+              "note": "Check: 5 − 2 = 3."
+            }
+          }
+        }
       }
     },
     "032": {
@@ -6167,7 +6211,46 @@
       "q4": {
         "sourceRefs": [
           "L002"
-        ]
+        ],
+        "replacement": {
+          "question": "Represent −13 using 8-bit two’s complement and 8-bit sign and magnitude.\nShow your working.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Convert +13",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "13 = 8 + 4 + 1\n00001101"
+                  }
+                ]
+              },
+              {
+                "title": "2. Two’s complement",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "Invert: 11110010\nAdd 1:  11110011"
+                  }
+                ]
+              },
+              {
+                "title": "3. Sign and magnitude",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "Set the sign bit to 1. Keep the seven magnitude bits: 0001101."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "11110011 (two’s complement)",
+              "note": "10001101 (sign and magnitude)."
+            }
+          }
+        }
       }
     },
     "033": {
@@ -6185,13 +6268,75 @@
           "L023"
         ],
         "replacement": {
-          "question": "An empty five-bucket hash table uses h(k) = k MOD 5 and linear probing. Insert 7, 12 and 17 in order. Give their final indices.",
-          "answer": "All three hash to index 2. Store 7 at 2; 12 probes to 3; 17 probes past 2 and 3 to 4.",
-          "steps": [
-            "7 MOD 5 = 2: store 7 at index 2.",
-            "12 MOD 5 = 2: index 2 is occupied, so store 12 at index 3.",
-            "17 MOD 5 = 2: indices 2 and 3 are occupied, so store 17 at index 4."
-          ]
+          "question": "A hash table has five rows, each with three storage slots. The hash function is h(k) = k MOD 5.\nInsert 8, 13 and 6 in order. Values with the same hash index occupy the next free slot in that row.\nState each value’s row and slot, numbered from 0.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Calculate the hash indexes",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "8 MOD 5  = 3\n13 MOD 5 = 3\n6 MOD 5  = 1"
+                  }
+                ]
+              },
+              {
+                "title": "2. Place the values",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Row",
+                      "Slot 0",
+                      "Slot 1",
+                      "Slot 2"
+                    ],
+                    "rows": [
+                      [
+                        "0",
+                        "—",
+                        "—",
+                        "—"
+                      ],
+                      [
+                        "1",
+                        "6",
+                        "—",
+                        "—"
+                      ],
+                      [
+                        "2",
+                        "—",
+                        "—",
+                        "—"
+                      ],
+                      [
+                        "3",
+                        "8",
+                        "13",
+                        "—"
+                      ],
+                      [
+                        "4",
+                        "—",
+                        "—",
+                        "—"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1,
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "8: (3, 0); 13: (3, 1); 6: (1, 0)",
+              "note": "8 and 13 collide but are stored in separate slots."
+            }
+          }
         }
       }
     },
@@ -6210,8 +6355,80 @@
           "L020"
         ],
         "replacement": {
-          "question": "A print server processes jobs in submission order. Choose a data structure and explain why a stack is unsuitable.",
-          "answer": "Queue: FIFO processes the earliest job first. A stack uses LIFO and would process the most recently added job first."
+          "question": "A linear queue stores print job numbers. Initially, front = 0 and rear = −1.\nEnqueue 21, enqueue 34, dequeue, enqueue 18, dequeue.\nGive the removed values, remaining queue and final front and rear indexes.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Follow the queue",
+                "blocks": [
+                  {
+                    "type": "structure-trace",
+                    "kind": "queue",
+                    "capacity": 3,
+                    "states": [
+                      {
+                        "operation": "Enqueue 21",
+                        "cells": [
+                          21,
+                          null,
+                          null
+                        ],
+                        "front": 0,
+                        "rear": 0
+                      },
+                      {
+                        "operation": "Enqueue 34",
+                        "cells": [
+                          21,
+                          34,
+                          null
+                        ],
+                        "front": 0,
+                        "rear": 1
+                      },
+                      {
+                        "operation": "Dequeue",
+                        "cells": [
+                          null,
+                          34,
+                          null
+                        ],
+                        "front": 1,
+                        "rear": 1,
+                        "removed": 21
+                      },
+                      {
+                        "operation": "Enqueue 18",
+                        "cells": [
+                          null,
+                          34,
+                          18
+                        ],
+                        "front": 1,
+                        "rear": 2
+                      },
+                      {
+                        "operation": "Dequeue",
+                        "cells": [
+                          null,
+                          null,
+                          18
+                        ],
+                        "front": 2,
+                        "rear": 2,
+                        "removed": 34
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Remaining: 18",
+              "note": "Removed: 21, 34. Front = 2; rear = 2."
+            }
+          }
         }
       }
     },
@@ -6232,16 +6449,36 @@
       },
       "q4": {
         "sourceRefs": [
-          "L030"
+          "L003"
         ],
         "replacement": {
-          "question": "For a half adder, Sum = A XOR B and Carry = A AND B. Calculate both outputs for (0,1), (1,0), (1,1). Explain the final carry.",
-          "answer": "(0,1): Sum 1, Carry 0; (1,0): Sum 1, Carry 0; (1,1): Sum 0, Carry 1. Since 1 + 1 = 10₂, the sum bit is 0 and the carry bit is 1.",
-          "steps": [
-            "A = 0, B = 1: XOR = 1, AND = 0.",
-            "A = 1, B = 0: XOR = 1, AND = 0.",
-            "A = 1, B = 1: XOR = 0, AND = 1; 1 + 1 = 10₂."
-          ]
+          "question": "An 8-bit register contains 10100110. A program must toggle only bits 0 and 3. Bit 0 is the rightmost bit.\nState the bitwise operator and an 8-bit mask. Calculate the new register value.",
+          "worked": {
+            "steps": [
+              {
+                "title": "1. Select the operator and mask",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "XOR flips bits where the mask contains 1. Set bits 3 and 0."
+                  }
+                ]
+              },
+              {
+                "title": "2. Apply the mask",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  10100110\n⊕ 00001001\n  ────────\n  10101111"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "XOR 00001001 → 10101111"
+            }
+          }
         }
       }
     },
@@ -6254,7 +6491,49 @@
       "q4": {
         "sourceRefs": [
           "L025"
-        ]
+        ],
+        "replacement": {
+          "question": "A sorted array contains 4, 9, 15, 21, 27, 32, 40, 55. Indexes start at 0.\nTrace a binary search for 40. Show the low, high and mid indexes at each step.",
+          "answer": "Found at index 6 after three comparisons.",
+          "trace": {
+            "columns": [
+              "Step",
+              "Low",
+              "High",
+              "Mid",
+              "Value",
+              "Action"
+            ],
+            "rows": [
+              [
+                "1",
+                "0",
+                "7",
+                "3",
+                "21",
+                "Low = 4"
+              ],
+              [
+                "2",
+                "4",
+                "7",
+                "5",
+                "32",
+                "Low = 6"
+              ],
+              [
+                "3",
+                "6",
+                "7",
+                "6",
+                "40",
+                "Found"
+              ]
+            ],
+            "result": "Found at index 6 after three comparisons.",
+            "note": "Integer division rounds the midpoint down. Stop when the middle value matches."
+          }
+        }
       }
     },
     "037": {
@@ -6266,7 +6545,123 @@
       "q4": {
         "sourceRefs": [
           "L029"
-        ]
+        ],
+        "replacement": {
+          "question": "The truth table below represents the output Q.\na) Complete the Karnaugh map.\nb) Simplify the Boolean expression for Q using the Karnaugh map.\nShow your working.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Worked Karnaugh map",
+                "blocks": [
+                  {
+                    "type": "kmap-stepper",
+                    "rowAxis": "A",
+                    "columnAxis": "B",
+                    "rowLabels": [
+                      "0",
+                      "1"
+                    ],
+                    "columnLabels": [
+                      "0",
+                      "1"
+                    ],
+                    "values": [
+                      [
+                        1,
+                        1
+                      ],
+                      [
+                        0,
+                        0
+                      ]
+                    ],
+                    "groups": [
+                      {
+                        "row": 0,
+                        "col": 0,
+                        "rows": 1,
+                        "cols": 2
+                      }
+                    ],
+                    "stages": [
+                      {
+                        "title": "1. Complete the map",
+                        "lines": [
+                          "Match each Boolean expression to its truth table output."
+                        ]
+                      },
+                      {
+                        "title": "2. Group the adjacent 1s",
+                        "equations": [
+                          "Q = (¬A ∧ ¬B) ∨ (¬A ∧ B)"
+                        ]
+                      },
+                      {
+                        "title": "3. Compare the grouped expressions",
+                        "equations": [
+                          "(¬A ∧ ¬B)    |    (¬A ∧ B)",
+                          "¬A → ¬A: unchanged — keep ¬A",
+                          "¬B → B: changes — remove B"
+                        ]
+                      },
+                      {
+                        "title": "4. Simplify the expression",
+                        "equations": [
+                          "Q = ¬A ∧ (¬B ∨ B)",
+                          "Q = ¬A ∧ 1"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Q = ¬A"
+            }
+          },
+          "questionResources": {
+            "type": "truth-table-kmap",
+            "columns": [
+              "A",
+              "B",
+              "Q"
+            ],
+            "rows": [
+              [
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "0"
+              ]
+            ],
+            "rowAxis": "A",
+            "columnAxis": "B",
+            "rowLabels": [
+              "0",
+              "1"
+            ],
+            "columnLabels": [
+              "0",
+              "1"
+            ]
+          }
+        }
       }
     },
     "038": {
@@ -6280,8 +6675,51 @@
           "L012"
         ],
         "replacement": {
-          "question": "A caller’s int total = 5 is passed by value to a method. The method sets its parameter to 9. Give the caller’s total and explain why.",
-          "answer": "5. The method changes its local copy, not the caller’s integer."
+          "question": "A game increases a player’s score by 10. Write a C# procedure called Bonus that changes the original integer score passed to it.\nTest data: score = 0 and score = 25 (separate calls).",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public static void Bonus(ref int score)\n{\n    score += 10;\n}",
+                    "language": "csharp"
+                  }
+                ]
+              },
+              {
+                "title": "Example call",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "Bonus(ref score);",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Score before call",
+                  "Score after call"
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "10"
+                  ],
+                  [
+                    "25",
+                    "35"
+                  ]
+                ]
+              },
+              "note": "Use ref in the declaration and call."
+            }
+          }
         }
       }
     },
@@ -6300,8 +6738,41 @@
           "L038"
         ],
         "replacement": {
-          "question": "Two separate Student objects have Name values Ada and Ben. The second changes to Eve. What is the first Name, and why?",
-          "answer": "Ada. Each object has its own attribute values; changing one instance does not change the other."
+          "question": "An existing C# class called Book has public attributes Title (string) and Pages (int).\nWrite code to create two separate Book objects called first and second. Set their titles to Sun and Moon and page counts to 80 and 120. Display the second book’s page count.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "Book first = new Book();\nfirst.Title = \"Sun\";\nfirst.Pages = 80;\nBook second = new Book();\nsecond.Title = \"Moon\";\nsecond.Pages = 120;\nConsole.WriteLine(second.Pages);",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Expression",
+                  "Value"
+                ],
+                "rows": [
+                  [
+                    "first.Pages",
+                    "80"
+                  ],
+                  [
+                    "second.Pages",
+                    "120"
+                  ]
+                ]
+              },
+              "note": "Output: 120. Each object has its own attributes."
+            }
+          }
         }
       }
     },
@@ -6316,8 +6787,41 @@
           "L039"
         ],
         "replacement": {
-          "question": "Charizard has 1000 HP and Squirtle has 1800 HP. Charizard attacks Squirtle for 160 damage. Why does Charizard’s HP remain unchanged?",
-          "answer": "Each Pokémon object stores its own attributes. Only Squirtle’s HP changes, so Charizard remains at 1000 HP."
+          "question": "A C# class called GamePlayer has a public integer attribute Score.\nWrite an instance method called GivePoints that accepts another GamePlayer object and adds 5 to that object’s score.\nTest data: the other player starts with 0 or 12 points.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model C# code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "public void GivePoints(GamePlayer other)\n{\n    other.Score += 5;\n}",
+                    "language": "csharp"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "Expected results",
+              "tests": {
+                "columns": [
+                  "Other player before call",
+                  "Other player after call"
+                ],
+                "rows": [
+                  [
+                    "0",
+                    "5"
+                  ],
+                  [
+                    "12",
+                    "17"
+                  ]
+                ]
+              },
+              "note": "The calling object’s score does not change."
+            }
+          }
         }
       }
     },
