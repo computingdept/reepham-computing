@@ -9,6 +9,8 @@
   let opener;
   let workedSource;
   let returnScope;
+  let workedObserver;
+  let closeForNavigation = false;
 
   function prepareZoomTarget(target, image) {
     if (target.hasAttribute("data-classroom-zoom")) return;
@@ -103,26 +105,16 @@
         <strong>Learning diagram</strong>
         <button type="button" class="rhsc-visual-zoom-close" aria-label="Close enlarged diagram">✕ Close</button>
       </div>
-      <div class="rhsc-visual-zoom-canvas" tabindex="0"></div>
-      <div class="rhsc-visual-zoom-navigation" hidden aria-label="Worked answer navigation">
-        <button type="button" data-zoom-step="-1" aria-label="Previous step">← Previous</button>
-        <span class="rhsc-visual-zoom-progress" aria-live="polite"></span>
-        <button type="button" data-zoom-step="1" aria-label="Next step">Next →</button>
-      </div>`;
+      <div class="rhsc-visual-zoom-canvas" tabindex="0"></div>`;
     document.body.appendChild(dialog);
     dialog.querySelector(".rhsc-visual-zoom-close").addEventListener("click", () => dialog.close());
-    dialog.querySelectorAll("[data-zoom-step]").forEach(button => {
-      button.addEventListener("click", () => stepWorked(Number(button.dataset.zoomStep)));
-    });
-    // Forward only to the original worked-answer stepper, never to the next
-    // lesson phase. PageUp/PageDown support common classroom clickers.
+    // Static fallback modal must not advance a hidden lesson.
     dialog.addEventListener("keydown", event => {
-      const direction = ["ArrowLeft","PageUp"].includes(event.key) ? -1 :
-        ["ArrowRight","PageDown"].includes(event.key) ? 1 : 0;
-      if (!direction) return;
-      event.preventDefault();
-      event.stopPropagation();
-      stepWorked(direction);
+      if (dialog.classList.contains("rhsc-docked-zoom")) return;
+      if (["ArrowLeft","ArrowRight","PageUp","PageDown"].includes(event.key)) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
     });
     dialog.querySelector(".rhsc-visual-zoom-canvas").addEventListener("click", event => {
       // A second tap returns to the same lesson step. Keep selected code open
@@ -142,10 +134,14 @@
       dialog.querySelector(".rhsc-visual-zoom-canvas").replaceChildren();
       dialog.querySelector(".rhsc-visual-zoom-toolbar strong").textContent = "Learning diagram";
       dialog.setAttribute("aria-label", "Enlarged learning diagram");
-      dialog.classList.remove("rhsc-worked-mode");
-      dialog.querySelector(".rhsc-visual-zoom-navigation").hidden = true;
+      workedObserver?.disconnect();
+      workedObserver = null;
+      dialog.classList.remove("rhsc-worked-mode","rhsc-docked-zoom");
+      document.body.classList.remove("rhsc-docked-zoom-open");
+      for (const p of ["--zoom-top","--zoom-right","--zoom-bottom","--zoom-left"]) dialog.style.removeProperty(p);
       const focusTarget = opener?.isConnected ? opener : returnScope?.querySelector(selector);
-      focusTarget?.focus({preventScroll: true});
+      if (!closeForNavigation) focusTarget?.focus({preventScroll: true});
+      closeForNavigation = false;
       opener = null;
       workedSource = null;
       returnScope = null;
@@ -226,26 +222,88 @@
       if(node.getAttribute("role")==="button") node.removeAttribute("role");
     });
     dialog.querySelector(".rhsc-visual-zoom-canvas").replaceChildren(copy);
-    const stepper=workedSource.lessonStepper;
-    const navigation=dialog.querySelector(".rhsc-visual-zoom-navigation");
-    navigation.hidden=!stepper;
-    if(stepper){
-      navigation.querySelectorAll("[data-zoom-step]").forEach(button => {
-        button.disabled=!stepper.canStep(Number(button.dataset.zoomStep));
-      });
-      const status=workedSource.querySelector(".pk-status, [data-step-status], .lesson-step-status");
-      navigation.querySelector(".rhsc-visual-zoom-progress").textContent=status?.textContent || "Worked answer";
-    }
   }
 
-  function stepWorked(direction) {
-    const stepper=workedSource?.lessonStepper;
-    if (!dialog?.open || !stepper?.canStep(direction)) return false;
-    if (stepper.step(direction)!==true) return false;
-    window.H446OptionalBridge?.refresh?.();
-    refreshWorked();
-    return true;
+  // Use the original navigation DOM in its existing location. A non-modal
+  // overlay occupies only the teaching area; the footer is never cloned,
+  // moved, resized or made inert by a top-layer modal.
+  function dockBounds() {
+    const nav=document.querySelector(".navwrap");
+    const previous=document.getElementById("previous"),next=document.getElementById("advance");
+    if (!nav || !previous || !next || !nav.contains(previous) || !nav.contains(next)) return null;
+    const r=nav.getBoundingClientRect(),w=window.innerWidth,h=window.innerHeight;
+    const visible=node=>{const b=node.getBoundingClientRect();return b.width>0&&b.height>0&&b.top>=0&&b.bottom<=h+2&&b.left>=0&&b.right<=w+2;};
+    if (!visible(previous)||!visible(next)) return null;
+    let top=0,right=0,bottom=0,left=0;
+    if (r.width>=w*.8 && r.bottom>=h-3 && r.height<h*.5) bottom=Math.max(0,h-r.top);
+    else if (r.width>=w*.8 && r.top<=3 && r.height<h*.5) top=Math.max(0,r.bottom);
+    else if (r.left<=3 && r.height>=h*.8 && r.width<w*.5) left=Math.max(0,r.right);
+    else return null;
+    for (const header of document.querySelectorAll(".signal-wrap, .phase-meta, .lesson-header")) {
+      const b=header.getBoundingClientRect();
+      if (b.width>0 && b.height>0 && b.top>=0 && b.top<=top+8 && b.bottom<h-bottom-160) top=Math.max(top,b.bottom);
+    }
+    if (h-top-bottom<160||w-left-right<160) return null;
+    return {top,right,bottom,left};
   }
+
+  function positionDock(bounds) {
+    for (const [key,value] of Object.entries(bounds)) dialog.style.setProperty("--zoom-"+key,Math.ceil(value)+"px");
+  }
+
+  function openViewer(modal) {
+    const bounds=dockBounds();
+    if (bounds) {
+      modal.classList.add("rhsc-docked-zoom");
+      positionDock(bounds);
+      document.body.classList.add("rhsc-docked-zoom-open");
+      modal.show();
+      if (workedSource) {
+        workedObserver=new MutationObserver(()=>{
+          if (modal.open && workedSource?.isConnected) refreshWorked();
+        });
+        workedObserver.observe(workedSource,{subtree:true,childList:true,characterData:true,attributes:true});
+      }
+    } else modal.showModal();
+    modal.querySelector(".rhsc-visual-zoom-close").focus({preventScroll:true});
+  }
+
+  function dockedOpen() {
+    return dialog?.open && dialog.classList.contains("rhsc-docked-zoom");
+  }
+  function closeBeforeNavigation() {
+    closeForNavigation=true;
+    workedObserver?.disconnect();
+    dialog.close();
+  }
+
+  // At a stepper boundary allow the normal original navigation to continue
+  // to the next question/phase, closing only the enlargement.
+  document.addEventListener("click",event=>{
+    if (!dockedOpen()) return;
+    const control=event.target.closest?.("#previous, #advance");
+    if (control) {
+      const direction=control.id==="previous"?-1:1;
+      if (!workedSource?.lessonStepper?.canStep(direction)) closeBeforeNavigation();
+    } else if (event.target.closest?.(".navwrap [data-page], .navwrap a")) closeBeforeNavigation();
+  },true);
+
+  document.addEventListener("keydown",event=>{
+    if (!dockedOpen()) return;
+    if (event.key==="Escape") {
+      event.preventDefault();event.stopImmediatePropagation();dialog.close();return;
+    }
+    if (event.altKey||event.ctrlKey||event.metaKey||event.shiftKey) return;
+    const direction=["ArrowLeft","PageUp"].includes(event.key)?-1:["ArrowRight","PageDown"].includes(event.key)?1:0;
+    if (!direction || event.target.closest?.("input,textarea,select,[contenteditable='true']")) return;
+    event.preventDefault();event.stopImmediatePropagation();
+    document.getElementById(direction<0?"previous":"advance")?.click();
+  },true);
+  window.addEventListener("resize",()=>{
+    if (!dockedOpen()) return;
+    const bounds=dockBounds();
+    if (bounds) positionDock(bounds); else dialog.close();
+  });
 
   function enlarge(figure) {
     const code = figure.hasAttribute("data-classroom-code-zoom");
@@ -262,8 +320,7 @@
       modal.querySelector(".rhsc-visual-zoom-toolbar strong").textContent = "Worked answer";
       modal.setAttribute("aria-label","Enlarged worked answer");
       refreshWorked();
-      modal.showModal();
-      modal.querySelector(".rhsc-visual-zoom-close").focus();
+      openViewer(modal);
       return;
     }
     const expanded = image.cloneNode(true);
@@ -285,8 +342,7 @@
       if (label?.startsWith("Enlarge ")) expanded.setAttribute("aria-label", label.slice(8));
     }
     modal.querySelector(".rhsc-visual-zoom-canvas").replaceChildren(expanded);
-    modal.showModal();
-    modal.querySelector(".rhsc-visual-zoom-close").focus();
+    openViewer(modal);
   }
 
   document.addEventListener("click", event => {
