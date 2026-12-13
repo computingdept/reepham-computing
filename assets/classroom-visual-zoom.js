@@ -7,6 +7,8 @@
   const selector = "[data-classroom-zoom]";
   let dialog;
   let opener;
+  let workedSource;
+  let returnScope;
 
   function prepareZoomTarget(target, image) {
     if (target.hasAttribute("data-classroom-zoom")) return;
@@ -101,16 +103,26 @@
         <strong>Learning diagram</strong>
         <button type="button" class="rhsc-visual-zoom-close" aria-label="Close enlarged diagram">✕ Close</button>
       </div>
-      <div class="rhsc-visual-zoom-canvas" tabindex="0"></div>`;
+      <div class="rhsc-visual-zoom-canvas" tabindex="0"></div>
+      <div class="rhsc-visual-zoom-navigation" hidden aria-label="Worked answer navigation">
+        <button type="button" data-zoom-step="-1" aria-label="Previous step">← Previous</button>
+        <span class="rhsc-visual-zoom-progress" aria-live="polite"></span>
+        <button type="button" data-zoom-step="1" aria-label="Next step">Next →</button>
+      </div>`;
     document.body.appendChild(dialog);
     dialog.querySelector(".rhsc-visual-zoom-close").addEventListener("click", () => dialog.close());
-    // During the opt-in screen-fit pilot, arrows must not advance the lesson
-    // behind the modal even when the enlarged canvas has keyboard focus.
+    dialog.querySelectorAll("[data-zoom-step]").forEach(button => {
+      button.addEventListener("click", () => stepWorked(Number(button.dataset.zoomStep)));
+    });
+    // Forward only to the original worked-answer stepper, never to the next
+    // lesson phase. PageUp/PageDown support common classroom clickers.
     dialog.addEventListener("keydown", event => {
-      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-        event.preventDefault();
-        event.stopPropagation();
-      }
+      const direction = ["ArrowLeft","PageUp"].includes(event.key) ? -1 :
+        ["ArrowRight","PageDown"].includes(event.key) ? 1 : 0;
+      if (!direction) return;
+      event.preventDefault();
+      event.stopPropagation();
+      stepWorked(direction);
     });
     dialog.querySelector(".rhsc-visual-zoom-canvas").addEventListener("click", event => {
       // A second tap returns to the same lesson step. Keep selected code open
@@ -130,8 +142,14 @@
       dialog.querySelector(".rhsc-visual-zoom-canvas").replaceChildren();
       dialog.querySelector(".rhsc-visual-zoom-toolbar strong").textContent = "Learning diagram";
       dialog.setAttribute("aria-label", "Enlarged learning diagram");
-      opener?.focus({preventScroll: true});
+      dialog.classList.remove("rhsc-worked-mode");
+      dialog.querySelector(".rhsc-visual-zoom-navigation").hidden = true;
+      const focusTarget = opener?.isConnected ? opener : returnScope?.querySelector(selector);
+      focusTarget?.focus({preventScroll: true});
       opener = null;
+      workedSource = null;
+      returnScope = null;
+      window.H446OptionalBridge?.refresh?.();
     });
     return dialog;
   }
@@ -139,7 +157,8 @@
   function snapshotSvgState(source, clone) {
     const properties = ["display", "visibility", "opacity", "fill", "fill-opacity",
       "stroke", "stroke-width", "stroke-opacity", "stroke-dasharray", "stroke-dashoffset",
-      "font-family", "font-size", "font-weight", "text-anchor"];
+      "font-family", "font-size", "font-weight", "text-anchor",
+      "color", "text-decoration"];
     const originals = [source, ...source.querySelectorAll("*")];
     const copies = [clone, ...clone.querySelectorAll("*")];
     const idMap = new Map();
@@ -169,6 +188,65 @@
     });
   }
 
+  function workedPanelFor(figure, image) {
+    const stepper = image.closest(".lesson-stepper");
+    if (stepper?.lessonStepper && typeof stepper.lessonStepper.step === "function" &&
+        typeof stepper.lessonStepper.canStep === "function") return stepper;
+    const panel = image.closest(".worked-pilot, .donow-review-answer, .nl-explanation, .ido-explanation, .wedo-explanation, .j277-model-explanation, .answer-pane, .solution-card");
+    // Do not make inert copies of arbitrary interactive controls or editors.
+    if (panel && !panel.querySelector("button, input, textarea, select, iframe, [contenteditable='true'], [data-interactive], [data-flowchart-code]")) return panel;
+    return null;
+  }
+
+  function refreshWorked() {
+    if (!workedSource || !dialog) return;
+    const copy = workedSource.cloneNode(true);
+    copy.classList.add("rhsc-zoom-worked");
+    copy.removeAttribute("id");
+    // HTML IDs must not duplicate the live lesson. SVG references are remapped
+    // by snapshotSvgState so arrowheads/clip paths still point into the copy.
+    const originals = [...workedSource.querySelectorAll("svg")];
+    const clones = [...copy.querySelectorAll("svg")];
+    originals.forEach((source,index) => {
+      const clone=clones[index];
+      snapshotSvgState(source,clone);
+      clone.removeAttribute("width");
+      clone.removeAttribute("height");
+      clone.removeAttribute("data-classroom-zoom-fit");
+      clone.setAttribute("role","img");
+      const label=clone.getAttribute("aria-label");
+      if(label?.startsWith("Enlarge ")) clone.setAttribute("aria-label",label.slice(8));
+    });
+    copy.querySelectorAll("[id]").forEach(node => {
+      if (!node.closest("svg")) node.removeAttribute("id");
+    });
+    [copy,...copy.querySelectorAll(selector)].forEach(node => {
+      node.removeAttribute("data-classroom-zoom");
+      node.removeAttribute("tabindex");
+      if(node.getAttribute("role")==="button") node.removeAttribute("role");
+    });
+    dialog.querySelector(".rhsc-visual-zoom-canvas").replaceChildren(copy);
+    const stepper=workedSource.lessonStepper;
+    const navigation=dialog.querySelector(".rhsc-visual-zoom-navigation");
+    navigation.hidden=!stepper;
+    if(stepper){
+      navigation.querySelectorAll("[data-zoom-step]").forEach(button => {
+        button.disabled=!stepper.canStep(Number(button.dataset.zoomStep));
+      });
+      const status=workedSource.querySelector(".pk-status, [data-step-status], .lesson-step-status");
+      navigation.querySelector(".rhsc-visual-zoom-progress").textContent=status?.textContent || "Worked answer";
+    }
+  }
+
+  function stepWorked(direction) {
+    const stepper=workedSource?.lessonStepper;
+    if (!dialog?.open || !stepper?.canStep(direction)) return false;
+    if (stepper.step(direction)!==true) return false;
+    window.H446OptionalBridge?.refresh?.();
+    refreshWorked();
+    return true;
+  }
+
   function enlarge(figure) {
     const code = figure.hasAttribute("data-classroom-code-zoom");
     const image = code ? figure : figure.matches("svg, img") ? figure : figure.querySelector("svg, img");
@@ -177,6 +255,17 @@
     const modal = ensureDialog();
     if (modal.open) return;
     opener = figure;
+    returnScope = image.closest(".lesson-stepper, .worked-pilot, .donow-review-answer, .page");
+    workedSource = code ? null : workedPanelFor(figure,image);
+    if (workedSource) {
+      modal.classList.add("rhsc-worked-mode");
+      modal.querySelector(".rhsc-visual-zoom-toolbar strong").textContent = "Worked answer";
+      modal.setAttribute("aria-label","Enlarged worked answer");
+      refreshWorked();
+      modal.showModal();
+      modal.querySelector(".rhsc-visual-zoom-close").focus();
+      return;
+    }
     const expanded = image.cloneNode(true);
     if (image.matches('svg[data-classroom-zoom-state="snapshot"]')) snapshotSvgState(image, expanded);
     expanded.removeAttribute("width");
