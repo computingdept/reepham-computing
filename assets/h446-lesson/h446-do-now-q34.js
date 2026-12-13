@@ -113,6 +113,7 @@ function validVisual(block){
   const int=x=>Number.isInteger(x);
   if(block.type==='simple-diagram'){
     if(block.kind==='logic-gate')return ['AND','OR'].includes(block.gate)&&[1,2].includes(block.reveal);
+    if(block.kind==='logic-circuit')return ['AND','OR'].includes(block.first)&&['AND','OR'].includes(block.second)&&[1,2].includes(block.reveal);
     if(block.kind==='mesh')return [1,2].includes(block.reveal);
     if(block.kind==='sequence')return ['input','process','output'].every(k=>str(block[k])&&block[k].length<=28)&&[1,2].includes(block.reveal);
     if(block.kind==='hierarchy')return str(block.root)&&block.root.length<=22&&Array.isArray(block.children)&&block.children.length===3&&block.children.every(v=>str(v)&&v.length<=20)&&[1,2].includes(block.reveal);
@@ -191,7 +192,25 @@ function buildVisual(block){
     const line=(x1,y1,x2,y2,color=green,dash=false)=>s.append(svgEl('line',{x1,y1,x2,y2,stroke:color,'stroke-width':2,...(dash?{'stroke-dasharray':'5 4'}:{})}));
     const node=(x,y,w,h,v,rx=4)=>{s.append(svgEl('rect',{x,y,width:w,height:h,rx,fill:'#e3f2e8',stroke:border,'stroke-width':1.6}));t(x+w/2,y+h/2+6,v);};
     const arrow=(x,y1,y2)=>{line(x,y1,x,y2);s.append(svgEl('path',{d:'M'+(x-5)+' '+(y2-6)+' L'+x+' '+y2+' L'+(x+5)+' '+(y2-6),stroke:green,fill:'none','stroke-width':2}));};
-    if(block.kind==='logic-gate'){
+    if(block.kind==='logic-circuit'){
+      const gate=(x,y,kind)=>{
+        const and=kind==='AND';
+        const d=and?'M0 -36 H46 A36 36 0 0 1 46 36 H0 Z':'M0 -36 Q57 -43 82 0 Q57 43 0 36 Q24 0 0 -36 Z';
+        s.append(svgEl('path',{d,transform:'translate('+x+' '+y+')',fill:'#e3f2e8',stroke:ink,'stroke-width':2.3}));
+        t(x+40,y+6,kind,15);
+        return and?x:x+13;
+      };
+      const first=gate(90,57,block.first);
+      line(32,39,first,39);line(32,75,first,75);t(18,44,'A');t(18,80,'B');
+      line(172,57,240,57);t(207,45,'X',15);
+      if(block.reveal===2){
+        const second=gate(305,75,block.second);
+        line(240,57,second,57);line(245,93,second,93);t(231,99,'C');
+        line(387,75,478,75);t(496,81,'Q');
+        t(260,163,'Q = (A '+block.first+' B) '+block.second+' C',18);
+      }else t(260,163,'X = A '+block.first+' B',18);
+      s.setAttribute('aria-label',block.reveal===1?'First gate: A '+block.first+' B gives X':'A '+block.first+' B gives X; X '+block.second+' C gives Q');
+    }else if(block.kind==='logic-gate'){
       const and=block.gate==='AND';
       line(48,54,and?176:179,54);line(48,112,and?176:179,112);line(and?304:330,83,470,83);
       const path=and?'M176 32 H253 A51 51 0 0 1 253 134 H176 Z':'M160 32 Q270 19 330 83 Q270 147 160 134 Q213 83 160 32 Z';
