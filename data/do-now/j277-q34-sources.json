@@ -5794,16 +5794,79 @@
         ],
         "replacement": {
           "question": "Add 00000101 and 00000110. Give the 8-bit binary result.",
-          "answer": "00001011. 5 + 6 = 11."
+          "answer": "00001011. 5 + 6 = 11.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Align the bits",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "mode": "addition",
+                    "a": "00000101",
+                    "b": "00000110",
+                    "reveal": 0
+                  },
+                  {
+                    "type": "text",
+                    "text": "Start at the rightmost column."
+                  }
+                ]
+              },
+              {
+                "title": "Add the two rightmost columns",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "mode": "addition",
+                    "a": "00000101",
+                    "b": "00000110",
+                    "reveal": 2
+                  },
+                  {
+                    "type": "text",
+                    "text": "Write 1 in the 1s and 2s columns."
+                  }
+                ]
+              },
+              {
+                "title": "Complete the next two columns",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "mode": "addition",
+                    "a": "00000101",
+                    "b": "00000110",
+                    "reveal": 4
+                  },
+                  {
+                    "type": "text",
+                    "text": "The 4s column gives 0 and carries 1 into the 8s column."
+                  }
+                ]
+              },
+              {
+                "title": "Complete the remaining columns",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "mode": "addition",
+                    "a": "00000101",
+                    "b": "00000110",
+                    "reveal": 8
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "00001011",
+              "note": "5 + 6 = 11."
+            }
+          }
         },
-        "auditNote": "Avoid a third hexadecimal task; retrieve earlier binary addition.",
-        "answerVisual": {
-          "type": "binary-place-grid",
-          "mode": "addition",
-          "a": "00000101",
-          "b": "00000110",
-          "reveal": 8
-        }
+        "auditNote": "Avoid a third hexadecimal task; retrieve earlier binary addition."
       },
       "q4": {
         "sourceRefs": [
@@ -5869,19 +5932,53 @@
         ],
         "replacement": {
           "question": "Convert binary 00010110 to denary.",
-          "answer": "22, because 16 + 4 + 2 = 22."
-        },
-        "auditNote": "Q2 already tests decimal storage units; retrieve earlier binary conversion.",
-        "answerVisual": {
-          "type": "binary-place-grid",
-          "rows": [
-            {
-              "label": "Binary",
-              "bits": "00010110"
+          "answer": "22, because 16 + 4 + 2 = 22.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Identify the active place values",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "rows": [
+                      {
+                        "label": "Binary",
+                        "bits": "00010110"
+                      }
+                    ],
+                    "showValue": false
+                  },
+                  {
+                    "type": "text",
+                    "text": "The 16, 4 and 2 columns contain 1."
+                  }
+                ]
+              },
+              {
+                "title": "Add the active place values",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "rows": [
+                      {
+                        "label": "Binary",
+                        "bits": "00010110"
+                      }
+                    ],
+                    "showValue": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "22",
+              "note": "16 + 4 + 2 = 22."
             }
-          ],
-          "showValue": true
-        }
+          }
+        },
+        "auditNote": "Q2 already tests decimal storage units; retrieve earlier binary conversion."
       },
       "q4": {
         "sourceRefs": [
@@ -6135,16 +6232,79 @@
         ],
         "replacement": {
           "question": "Add 00010111 and 00000110. Give the 8-bit binary result.",
-          "answer": "00011101; 23 + 6 = 29."
+          "answer": "00011101; 23 + 6 = 29.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Align the bits",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "mode": "addition",
+                    "a": "00010111",
+                    "b": "00000110",
+                    "reveal": 0
+                  },
+                  {
+                    "type": "text",
+                    "text": "Start at the rightmost column."
+                  }
+                ]
+              },
+              {
+                "title": "Add the two rightmost columns",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "mode": "addition",
+                    "a": "00010111",
+                    "b": "00000110",
+                    "reveal": 2
+                  },
+                  {
+                    "type": "text",
+                    "text": "In the 2s column, 1 + 1 gives 0 and a carry of 1."
+                  }
+                ]
+              },
+              {
+                "title": "Complete the next two columns",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "mode": "addition",
+                    "a": "00010111",
+                    "b": "00000110",
+                    "reveal": 4
+                  },
+                  {
+                    "type": "text",
+                    "text": "The 4s column gives 1 and carries 1 into the 8s column."
+                  }
+                ]
+              },
+              {
+                "title": "Complete the remaining columns",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "mode": "addition",
+                    "a": "00010111",
+                    "b": "00000110",
+                    "reveal": 8
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "00011101",
+              "note": "23 + 6 = 29."
+            }
+          }
         },
-        "auditNote": "Final combined retrieval review: exchange existing Q3 with L027; all teaching dependencies precede destination.",
-        "answerVisual": {
-          "type": "binary-place-grid",
-          "mode": "addition",
-          "a": "00010111",
-          "b": "00000110",
-          "reveal": 8
-        }
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L027; all teaching dependencies precede destination."
       },
       "q4": {
         "sourceRefs": [
@@ -7784,27 +7944,63 @@
         ],
         "replacement": {
           "question": "A text file has 240 characters at 8 bits per character. Find its size in bits and bytes.",
-          "answer": "1,920 bits and 240 bytes."
-        },
-        "auditNote": "Final combined retrieval review: exchange existing Q3 with L007; all teaching dependencies precede destination.",
-        "answerVisual": {
-          "type": "numerical-calculation",
-          "mode": "formula",
-          "factors": [
-            {
-              "label": "Characters",
-              "value": 240
-            },
-            {
-              "label": "Bits per character",
-              "value": 8
+          "answer": "1,920 bits and 240 bytes.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Calculate the total bits",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Characters",
+                        "value": 240
+                      },
+                      {
+                        "label": "Bits per character",
+                        "value": 8
+                      }
+                    ],
+                    "unit": "bits",
+                    "showResult": true
+                  }
+                ]
+              },
+              {
+                "title": "Convert bits to bytes",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Characters",
+                        "value": 240
+                      },
+                      {
+                        "label": "Bits per character",
+                        "value": 8
+                      }
+                    ],
+                    "divisor": 8,
+                    "divisorLabel": "Bits per byte",
+                    "unit": "bytes",
+                    "showResult": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "240 bytes",
+              "note": "1,920 bits ÷ 8 = 240 bytes."
             }
-          ],
-          "divisor": 8,
-          "divisorLabel": "Bits per byte",
-          "unit": "bytes",
-          "showResult": true
-        }
+          }
+        },
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L007; all teaching dependencies precede destination."
       },
       "q4": {
         "sourceRefs": [
@@ -9152,27 +9348,63 @@
         ],
         "replacement": {
           "question": "A text file has 180 characters at 8 bits per character. Find its size in bits and bytes.",
-          "answer": "1,440 bits and 180 bytes."
-        },
-        "auditNote": "Relocated existing Q3 from L042 to spread retrieval across different source lessons.",
-        "answerVisual": {
-          "type": "numerical-calculation",
-          "mode": "formula",
-          "factors": [
-            {
-              "label": "Characters",
-              "value": 180
-            },
-            {
-              "label": "Bits per character",
-              "value": 8
+          "answer": "1,440 bits and 180 bytes.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Calculate the total bits",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Characters",
+                        "value": 180
+                      },
+                      {
+                        "label": "Bits per character",
+                        "value": 8
+                      }
+                    ],
+                    "unit": "bits",
+                    "showResult": true
+                  }
+                ]
+              },
+              {
+                "title": "Convert bits to bytes",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Characters",
+                        "value": 180
+                      },
+                      {
+                        "label": "Bits per character",
+                        "value": 8
+                      }
+                    ],
+                    "divisor": 8,
+                    "divisorLabel": "Bits per byte",
+                    "unit": "bytes",
+                    "showResult": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "180 bytes",
+              "note": "1,440 bits ÷ 8 = 180 bytes."
             }
-          ],
-          "divisor": 8,
-          "divisorLabel": "Bits per byte",
-          "unit": "bytes",
-          "showResult": true
-        }
+          }
+        },
+        "auditNote": "Relocated existing Q3 from L042 to spread retrieval across different source lessons."
       },
       "q4": {
         "sourceRefs": [
@@ -13400,14 +13632,77 @@
         ],
         "replacement": {
           "question": "Add 00010111 and 00000110. Give the 8-bit binary result.",
-          "answer": "00011101; 23 + 6 = 29."
-        },
-        "answerVisual": {
-          "type": "binary-place-grid",
-          "mode": "addition",
-          "a": "00010111",
-          "b": "00000110",
-          "reveal": 8
+          "answer": "00011101; 23 + 6 = 29.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Align the bits",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "mode": "addition",
+                    "a": "00010111",
+                    "b": "00000110",
+                    "reveal": 0
+                  },
+                  {
+                    "type": "text",
+                    "text": "Start at the rightmost column."
+                  }
+                ]
+              },
+              {
+                "title": "Add the two rightmost columns",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "mode": "addition",
+                    "a": "00010111",
+                    "b": "00000110",
+                    "reveal": 2
+                  },
+                  {
+                    "type": "text",
+                    "text": "In the 2s column, 1 + 1 gives 0 and a carry of 1."
+                  }
+                ]
+              },
+              {
+                "title": "Complete the next two columns",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "mode": "addition",
+                    "a": "00010111",
+                    "b": "00000110",
+                    "reveal": 4
+                  },
+                  {
+                    "type": "text",
+                    "text": "The 4s column gives 1 and carries 1 into the 8s column."
+                  }
+                ]
+              },
+              {
+                "title": "Complete the remaining columns",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "mode": "addition",
+                    "a": "00010111",
+                    "b": "00000110",
+                    "reveal": 8
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "00011101",
+              "note": "23 + 6 = 29."
+            }
+          }
         }
       },
       "q4": {
@@ -13509,31 +13804,71 @@
         ],
         "replacement": {
           "question": "A 60 × 20 bitmap uses 4 bits per pixel. Find its pixel data size in bytes.",
-          "answer": "60 × 20 × 4 = 4,800 bits; divide by 8 = 600 bytes."
-        },
-        "auditNote": "Relocated existing Q3 from L089 to spread retrieval across different source lessons.",
-        "answerVisual": {
-          "type": "numerical-calculation",
-          "mode": "formula",
-          "factors": [
-            {
-              "label": "Width",
-              "value": 60
-            },
-            {
-              "label": "Height",
-              "value": 20
-            },
-            {
-              "label": "Bits per pixel",
-              "value": 4
+          "answer": "60 × 20 × 4 = 4,800 bits; divide by 8 = 600 bytes.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Calculate the total bits",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Width",
+                        "value": 60
+                      },
+                      {
+                        "label": "Height",
+                        "value": 20
+                      },
+                      {
+                        "label": "Bits per pixel",
+                        "value": 4
+                      }
+                    ],
+                    "unit": "bits",
+                    "showResult": true
+                  }
+                ]
+              },
+              {
+                "title": "Convert bits to bytes",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Width",
+                        "value": 60
+                      },
+                      {
+                        "label": "Height",
+                        "value": 20
+                      },
+                      {
+                        "label": "Bits per pixel",
+                        "value": 4
+                      }
+                    ],
+                    "divisor": 8,
+                    "divisorLabel": "Bits per byte",
+                    "unit": "bytes",
+                    "showResult": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "600 bytes",
+              "note": "4,800 bits ÷ 8 = 600 bytes."
             }
-          ],
-          "divisor": 8,
-          "divisorLabel": "Bits per byte",
-          "unit": "bytes",
-          "showResult": true
-        }
+          }
+        },
+        "auditNote": "Relocated existing Q3 from L089 to spread retrieval across different source lessons."
       },
       "q4": {
         "sourceRefs": [
