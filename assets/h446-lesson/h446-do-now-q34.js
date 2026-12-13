@@ -111,8 +111,14 @@ function validExpectedResults(tests) {
 function validVisual(block){
   const str=x=>typeof x==='string'&&x.trim().length>0;
   const int=x=>Number.isInteger(x);
+  if(block.type==='array-index-grid'){
+    return Array.isArray(block.values)&&block.values.length>=2&&block.values.length<=6&&block.values.every(v=>int(v)&&Math.abs(v)<=999)&&int(block.index)&&block.index>=0&&block.index<block.values.length&&str(block.name)&&block.name.length<=18;
+  }
+  if(block.type==='star-topology-grid'){
+    return int(block.endpoints)&&block.endpoints>=3&&block.endpoints<=6&&[1,2].includes(block.reveal);
+  }
   if(block.type==='selection-flowchart'){
-    return ['input','condition','yes','no'].every(k=>str(block[k])&&block[k].length<=26)&&[1,2].includes(block.reveal);
+    return ['input','condition','yes','no'].every(k=>str(block[k])&&block[k].length<=26)&&[1,2].includes(block.reveal)&&(block.mode===undefined||block.mode==='validation');
   }
   if(block.type==='linear-search-grid'){
     return Array.isArray(block.values)&&block.values.length>=2&&block.values.length<=6&&block.values.every(v=>int(v)&&Math.abs(v)<=999)&&int(block.target)&&int(block.checked)&&block.checked>=1&&block.checked<=block.values.length&&(block.values.indexOf(block.target)<0||block.checked<=block.values.indexOf(block.target)+1);
@@ -171,6 +177,21 @@ function buildVisual(block){
   const svg=(w,h,label)=>svgEl('svg',{class:'pilot-visual',viewBox:`0 0 ${w} ${h}`,role:'img','aria-label':label});
   const label=(parent,x,y,text,cls='pv-label',extra={})=>parent.append(svgEl('text',{x,y,class:cls,'text-anchor':'middle',...extra},text));
   const rect=(parent,x,y,w,h,cls,rx=0)=>parent.append(svgEl('rect',{x,y,width:w,height:h,rx,class:cls}));
+  if(block.type==='array-index-grid'){
+    const {values,index,name}=block,s=svg(520,130,name+': '+values.join(', ')+'; index '+index+' contains '+values[index]);
+    const cell=Math.min(82,Math.floor(440/values.length)),gap=5,x0=(520-(cell*values.length+gap*(values.length-1)))/2;
+    label(s,260,20,name+' — index '+index,'pv-axis');
+    values.forEach((value,j)=>{const x=x0+j*(cell+gap);label(s,x+cell/2,44,String(j),'pv-axis');rect(s,x,52,cell,44,j===index?'pv-one':'pv-cell',4);if(j===index)s.append(svgEl('rect',{x,y:52,width:cell,height:44,rx:4,fill:'none',stroke:'#16754c','stroke-width':3}));label(s,x+cell/2,81,String(value),'pv-value');});
+    label(s,260,121,name+'['+index+'] = '+values[index],'pv-value');return s;
+  }
+  if(block.type==='star-topology-grid'){
+    const s=svg(520,220,'Star topology: '+block.endpoints+' computers connected to a central switch'+(block.reveal===1?'; connections not yet drawn':''));
+    const cx=260,cy=110,points=Array.from({length:block.endpoints},(_,i)=>{const angle=-Math.PI/2+(i+.5)*2*Math.PI/block.endpoints;return [cx+185*Math.cos(angle),cy+78*Math.sin(angle)];});
+    if(block.reveal===2)points.forEach(([x,y])=>s.append(svgEl('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:'#48685b','stroke-width':2.5})));
+    rect(s,212,88,96,44,'pv-one',5);label(s,cx,115,'Switch','pv-label');
+    points.forEach(([x,y],i)=>{rect(s,x-36,y-17,72,34,'pv-cell',4);label(s,x,y+5,'PC '+(i+1),'pv-label');});
+    return s;
+  }
   if(block.type==='selection-flowchart'){
     const s=svg(520,276,'Selection flowchart: input '+block.input+', decision '+block.condition+(block.reveal===2?', Yes '+block.yes+', No '+block.no:''));
     const ink='#183d2f',green='#16754c',border='#90b2a1';
@@ -185,7 +206,14 @@ function buildVisual(block){
     shape('176,47 359,47 344,78 161,78');t(260,68,block.input);
     arrow(260,78,260,88);
     shape('260,88 366,123 260,158 154,123','#e3f2e8');t(260,128,block.condition,16);
-    if(block.reveal===2){
+    if(block.reveal===2&&block.mode==='validation'){
+      arrow(260,158,260,181);t(281,171,'Yes',15);
+      shape('176,182 359,182 344,213 161,213');t(260,203,block.yes,16);
+      arrow(260,213,260,241);terminal(242,'End');
+      s.append(svgEl('path',{d:'M366 123 H459 V62 H359',stroke:green,fill:'none','stroke-width':1.6}));
+      arrow(379,62,359,62);t(413,113,'No',15);t(452,150,block.no,13);
+      s.setAttribute('aria-label','Validation flowchart: '+block.input+'; '+block.condition+'; Yes '+block.yes+' then End; No returns to input.');
+    }else if(block.reveal===2){
       arrow(154,123,122,123);arrow(122,123,122,174);t(132,113,'Yes',15);
       arrow(366,123,398,123);arrow(398,123,398,174);t(389,113,'No',15);
       shape('43,175 213,175 201,209 31,209');t(122,197,block.yes,16);
@@ -1902,7 +1930,7 @@ function buildWorked(replacement) {
     return node;
   };
   const blockNode=block=>{
-    if(['matrix','comparison-table','structure-trace','erd','network-route','network-process','binary-place-grid','numerical-calculation','selection-flowchart','linear-search-grid'].includes(block.type))return buildVisual(block);
+    if(['matrix','comparison-table','structure-trace','erd','network-route','network-process','binary-place-grid','numerical-calculation','selection-flowchart','linear-search-grid','array-index-grid','star-topology-grid'].includes(block.type))return buildVisual(block);
     if(block.type==='text')return el('p','',block.text);
     if(block.type==='code'){
       const pre=el('pre',['csharp','erl'].includes(block.language)?'donow-source-code':'');
