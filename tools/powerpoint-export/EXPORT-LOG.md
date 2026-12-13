@@ -29,3 +29,11 @@
 - Confirmed that no PowerPoint was written on failure. Fail-closed behaviour passed for this connection error; real lesson rendering and desktop PowerPoint playback remain untested.
 - Next step: run the same exporter from the local development machine with the website serving on port 8000. Inspect the final lesson summary, central question bank output, stage counts and navigation before approval.
 - No lesson, shared renderer or curriculum files were changed.
+
+## Local acceptance attempt — optional resource handling (v0.2)
+
+- Local Lesson 045 reached the renderer and the required Exit Summary wait, but the exporter stopped because same-folder `catch-up.json` and `exam-practice.json` returned HTTP 404.
+- Verified `assets/h446-lesson/optional-resources.js`: its loader returns null on non-OK responses and installs a phase only when resource data exists. `lesson.js` also documents that empty optional phases are not registered.
+- Corrected the standalone exporter to allow only exact HTTP 404 responses for these two same-folder optional JSON files when their phase is absent. Warnings remain in the JSON audit. Other HTTP failures, failed requests, renderer fallback warnings and the required Exit Summary gate remain fatal. Registered optional phases are explicitly rejected by the current eight-phase pilot rather than omitted.
+- Nine targeted regression checks and Python compilation passed. Revised v0.2 ZIP supplied separately. Real Lesson 045 export and desktop playback remain pending the local rerun.
+- No lesson, shared CSS/JS or curriculum files changed.
