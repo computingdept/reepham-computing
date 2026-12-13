@@ -111,6 +111,12 @@ function validExpectedResults(tests) {
 function validVisual(block){
   const str=x=>typeof x==='string'&&x.trim().length>0;
   const int=x=>Number.isInteger(x);
+  if(block.type==='simple-diagram'){
+    if(block.kind==='mesh')return [1,2].includes(block.reveal);
+    if(block.kind==='sequence')return ['input','process','output'].every(k=>str(block[k])&&block[k].length<=28)&&[1,2].includes(block.reveal);
+    if(block.kind==='hierarchy')return str(block.root)&&block.root.length<=22&&Array.isArray(block.children)&&block.children.length===3&&block.children.every(v=>str(v)&&v.length<=20)&&[1,2].includes(block.reveal);
+    return false;
+  }
   if(block.type==='array-index-grid'){
     return Array.isArray(block.values)&&block.values.length>=2&&block.values.length<=6&&block.values.every(v=>int(v)&&Math.abs(v)<=999)&&int(block.index)&&block.index>=0&&block.index<block.values.length&&str(block.name)&&block.name.length<=18;
   }
@@ -177,6 +183,36 @@ function buildVisual(block){
   const svg=(w,h,label)=>svgEl('svg',{class:'pilot-visual',viewBox:`0 0 ${w} ${h}`,role:'img','aria-label':label});
   const label=(parent,x,y,text,cls='pv-label',extra={})=>parent.append(svgEl('text',{x,y,class:cls,'text-anchor':'middle',...extra},text));
   const rect=(parent,x,y,w,h,cls,rx=0)=>parent.append(svgEl('rect',{x,y,width:w,height:h,rx,class:cls}));
+  if(block.type==='simple-diagram'){
+    const s=svg(520,block.kind==='sequence'?240:190,block.kind+' diagram, stage '+block.reveal);
+    const ink='#183d2f',green='#16754c',border='#90b2a1';
+    const t=(x,y,v,size=17)=>s.append(svgEl('text',{x,y,'text-anchor':'middle','font-family':'Arial,sans-serif','font-size':size,'font-weight':700,fill:ink},v));
+    const line=(x1,y1,x2,y2,color=green,dash=false)=>s.append(svgEl('line',{x1,y1,x2,y2,stroke:color,'stroke-width':2,...(dash?{'stroke-dasharray':'5 4'}:{})}));
+    const node=(x,y,w,h,v,rx=4)=>{s.append(svgEl('rect',{x,y,width:w,height:h,rx,fill:'#e3f2e8',stroke:border,'stroke-width':1.6}));t(x+w/2,y+h/2+6,v);};
+    const arrow=(x,y1,y2)=>{line(x,y1,x,y2);s.append(svgEl('path',{d:'M'+(x-5)+' '+(y2-6)+' L'+x+' '+y2+' L'+(x+5)+' '+(y2-6),stroke:green,fill:'none','stroke-width':2}));};
+    if(block.kind==='mesh'){
+      const pts=[[105,39],[415,39],[105,145],[415,145]];
+      const names=['A','B','C','D'];
+      for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
+        const failed=block.reveal===2&&i===0&&j===1, route=block.reveal===2&&((i===0&&j===2)||(i===1&&j===2));
+        line(...pts[i],...pts[j],failed?'#b45309':route?'#16754c':'#90b2a1',failed);
+      }
+      pts.forEach(([x,y],i)=>node(x-26,y-17,52,34,names[i]));
+      if(block.reveal===2){t(260,22,'A–B link fails',16);t(260,181,'Alternative route: A → C → B',17);}
+      else t(260,181,'Each device connects to the other three',17);
+      s.setAttribute('aria-label',block.reveal===2?'Four-device mesh; A to B link failed; alternative A to C to B':'Four-device full mesh with six links');
+    }else if(block.kind==='hierarchy'){
+      node(170,8,180,38,block.root);
+      if(block.reveal===2){line(260,46,260,75);line(86,75,434,75);[86,260,434].forEach((x,i)=>{line(x,75,x,101);node(x-80,101,160,44,block.children[i]);});t(260,177,'Links show subproblems, not execution order',15);}
+      s.setAttribute('aria-label',block.root+(block.reveal===2?' decomposed into '+block.children.join(', '):''));
+    }else{
+      const para=(y,v)=>{s.append(svgEl('polygon',{points:'158,'+y+' 382,'+y+' 362,'+(y+32)+' 138,'+(y+32),fill:'#f1f6f2',stroke:border,'stroke-width':1.6}));t(260,y+22,v,16);};
+      node(208,4,104,28,'Start',14);arrow(260,32,46);para(46,block.input);
+      if(block.reveal===2){arrow(260,78,92);node(138,92,244,34,block.process);arrow(260,126,140);para(140,block.output);arrow(260,172,190);node(208,190,104,30,'End',15);}
+      s.setAttribute('aria-label','Start; '+block.input+(block.reveal===2?'; '+block.process+'; '+block.output+'; End':''));
+    }
+    return s;
+  }
   if(block.type==='array-index-grid'){
     const {values,index,name}=block,s=svg(520,130,name+': '+values.join(', ')+'; index '+index+' contains '+values[index]);
     const cell=Math.min(82,Math.floor(440/values.length)),gap=5,x0=(520-(cell*values.length+gap*(values.length-1)))/2;
@@ -1930,7 +1966,7 @@ function buildWorked(replacement) {
     return node;
   };
   const blockNode=block=>{
-    if(['matrix','comparison-table','structure-trace','erd','network-route','network-process','binary-place-grid','numerical-calculation','selection-flowchart','linear-search-grid','array-index-grid','star-topology-grid'].includes(block.type))return buildVisual(block);
+    if(['matrix','comparison-table','structure-trace','erd','network-route','network-process','binary-place-grid','numerical-calculation','selection-flowchart','linear-search-grid','array-index-grid','star-topology-grid','simple-diagram'].includes(block.type))return buildVisual(block);
     if(block.type==='text')return el('p','',block.text);
     if(block.type==='code'){
       const pre=el('pre',['csharp','erl'].includes(block.language)?'donow-source-code':'');
