@@ -161,11 +161,11 @@ function applyPublishedH446Q1(){
    replaced. On load failure the authored question stays available. A teacher
    may temporarily use ?h446-q2-original=1 to inspect that authored fallback.
    Q1, Q3, Q4, all J277 lessons and lesson navigation are untouched. */
-function applyPublishedH446Q2(){
+function applyPublishedH446Q2(course='h446'){
   if(new URLSearchParams(location.search).get('h446-q2-original')==='1')return;
-  const match=location.pathname.match(/\/lessons\/h446\/lesson-(\d{3})(?:\/|\.html|$)/i);
-  if(!match)return;
-  const id=match[1];
+  const match=location.pathname.match(/\/lessons\/(h446|j277)\/lesson-(\d{3})(?:\/|\.html|$)/i);
+  if(!match||match[1]!==course||(course==='j277'&&match[2]!=='129'))return;
+  const id=match[2];
   const section=document.querySelector('#do-now');
   const cards=section?.querySelectorAll('.donow-questions .donow-question');
   const stages=section?.querySelectorAll('.donow-stage');
@@ -176,12 +176,12 @@ function applyPublishedH446Q2(){
   const reviewQuestion=review?.querySelector('.review-question')
     ||review?.querySelector(':scope > p');
   if(!cardQuestion||!reviewQuestion||!answerPanel)return;
-  fetch('../../../data/do-now/q2-published/h446.json',{cache:'no-store'})
+  fetch('../../../data/do-now/q2-published/'+course+'.json',{cache:'no-store'})
     .then(response=>{
       if(!response.ok)throw Error('Published H446 Q2 bank unavailable');
       return response.json();
     }).then(bank=>{
-      if(bank.course!=='h446'||bank.status!=='published')return;
+      if(bank.course!==course||bank.status!=='published')return;
       const entry=bank.lessons?.[id];
       if(!entry||typeof entry.question!=='string'||!entry.explanation
         ||!Array.isArray(entry.options)||entry.options.length!==4
@@ -238,29 +238,30 @@ function applyPublishedH446Q2(){
         style.href='../../../assets/h446-lesson/h446-q2.css';
         document.head.append(style);
       }
-      section.dataset.h446Q2Published='true';
+      if(course==='h446')section.dataset.h446Q2Published='true';
+      else section.dataset.j277Q2Published='true';
     }).catch(error=>console.warn('H446 Q2 bank unavailable; authored fallback retained:',error));
 }
 
 /* All H446 Do Now Q3/Q4 sources and reviewed retrieval corrections.
    Q1/Q2, lesson presentation and navigation are not changed here.
    If the bank is unavailable the authored Do Now remains functional. */
-function applyReviewedH446Q34Sources(){
-  const match=location.pathname.match(/\/lessons\/h446\/lesson-(\d{3})(?:\/|\.html|$)/i);
-  if(!match)return;
-  const id=match[1],number=Number(id);
+function applyReviewedH446Q34Sources(course='h446'){
+  const match=location.pathname.match(/\/lessons\/(h446|j277)\/lesson-(\d{3})(?:\/|\.html|$)/i);
+  if(!match||match[1]!==course||(course==='j277'&&match[2]!=='129'))return;
+  const id=match[2],number=Number(id);
   const section=document.querySelector('#do-now');
   const cards=[...(section?.querySelectorAll('.donow-questions .donow-question')||[])];
   const reviews=[...(section?.querySelectorAll('.donow-review-question')||[])];
   if(cards.length!==4||reviews.length!==4)return;
   const answerCards=[...(section.querySelectorAll('.donow-review-answer')||[])];
   if(answerCards.length!==4)return;
-  fetch('../../../data/do-now/h446-q34-sources.json',{cache:'no-store'})
+  fetch('../../../data/do-now/'+course+'-q34-sources.json',{cache:'no-store'})
     .then(response=>{
       if(!response.ok)throw Error('H446 Q3/Q4 source bank unavailable');
       return response.json();
     }).then(async bank=>{
-      if(bank.course!=='h446'||bank.status!=='reviewed')return;
+      if(bank.course!==course||bank.status!=='reviewed')return;
       const entry=bank.lessons?.[id];
       if(!entry)return;
       const {validReplacement,replaceDoNowText,replaceWorkedDoNow}=await import('./h446-do-now-q34.js?v=20261213-networksvg1');
@@ -277,7 +278,7 @@ function applyReviewedH446Q34Sources(){
           reviews[position].querySelector('.review-number')];
         for(const [index,heading] of headings.entries()){
           if(!heading)continue;
-          heading.classList.add('h446-origin-heading');
+          heading.classList.add(course+'-origin-heading');
           heading.textContent=(index===0?String(position+1):'QUESTION '+(position+1)+' OF 4')
             +' · '+headingText+' · '+sourceLabel;
         }
@@ -298,8 +299,10 @@ function applyReviewedH446Q34Sources(){
           if(!applied)console.warn('H446 Q'+(position+1)+' replacement retained authored media or unsupported markup:',id);
         }
       }
-      section.dataset.h446Q34Reviewed='true';
-      window.H446OptionalBridge?.refresh?.();
+      if(course==='h446'){
+        section.dataset.h446Q34Reviewed='true';
+        window.H446OptionalBridge?.refresh?.();
+      }else section.dataset.j277Q34Reviewed='true';
     }).catch(error=>console.warn('H446 Q3/Q4 authored headings retained:',error));
 }
 
@@ -371,6 +374,8 @@ export function prepareDoNow(){
   applyPublishedH446Q1();
   applyPublishedH446Q2();
   applyReviewedH446Q34Sources();
+  applyPublishedH446Q2('j277');
+  applyReviewedH446Q34Sources('j277');
 }
 
 // The phase owns its stage contract; the platform owns generic button/keyboard/swipe mechanics.
