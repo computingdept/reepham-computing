@@ -20,7 +20,7 @@
       "sourceRefs": [
         "L100"
       ],
-      "statement": "Unsigned binary 00101101 is 45 in denary.",
+      "statement": "The 8-bit binary number 00101101 is 45 in denary.",
       "correct": true,
       "explanation": "45, because 32 + 8 + 4 + 1 = 45."
     },
@@ -29,10 +29,10 @@
       "sourceRefs": [
         "L101"
       ],
-      "statement": "Adding 11111111 and 00000001 as unsigned 8-bit numbers causes no overflow.",
+      "statement": "Adding the non-negative 8-bit binary numbers 11111111 and 00000001 causes no overflow.",
       "correct": false,
       "explanation": "The sum is 256, which needs nine bits. The eight stored bits would be 00000000.",
-      "correction": "The sum causes overflow because 256 is too large for eight unsigned bits."
+      "correction": "The sum causes overflow because 256 needs nine bits."
     },
     "103": {
       "id": "J277-L103-Q1",
@@ -174,9 +174,9 @@
       "sourceRefs": [
         "L116"
       ],
-      "statement": "A local variable can normally only be accessed within the subprogram or scope where it is declared.",
+      "statement": "A local variable declared inside a function can only be used within that function.",
       "correct": true,
-      "explanation": "A local variable is not available throughout the whole program."
+      "explanation": "Scope means where a variable can be used. A local variable in a function is not available directly in the main program."
     },
     "118": {
       "id": "J277-L118-Q1",
@@ -231,7 +231,7 @@
       ],
       "statement": "Authentication checks whether a user is who they claim to be.",
       "correct": true,
-      "explanation": "For example, a system can check the user's login credentials."
+      "explanation": "For example, a system can check a username and password."
     },
     "124": {
       "id": "J277-L124-Q1",
@@ -323,7 +323,7 @@
       "sourceRefs": [
         "L132"
       ],
-      "statement": "The unsigned binary number 00101101 equals 45 in denary.",
+      "statement": "The 8-bit binary number 00101101 is 45 in denary.",
       "correct": true,
       "explanation": "45, because 32 + 8 + 4 + 1 = 45."
     },
@@ -370,7 +370,7 @@
       ],
       "statement": "Using a longer computer password is enough to prevent SQL injection.",
       "correct": false,
-      "explanation": "SQL injection occurs when unsafe input changes an SQL query.",
+      "explanation": "SQL injection occurs when unsafe input changes an SQL query. The attack is not prevented by password length.",
       "correction": "A longer password does not prevent SQL injection; input must be handled safely."
     },
     "139": {
@@ -415,9 +415,9 @@
       "sourceRefs": [
         "L142"
       ],
-      "statement": "Proprietary software is normally licensed to users, but its source code is controlled by its owner.",
+      "statement": "Copyright law protects software against unauthorised copying and distribution.",
       "correct": true,
-      "explanation": "Users receive rights to use the software under its licence."
+      "explanation": "Software is an original work. Copying and distribution must follow the law and the licence conditions."
     },
     "144": {
       "id": "J277-L144-Q1",
@@ -463,10 +463,10 @@
       "sourceRefs": [
         "L147"
       ],
-      "statement": "An interpreter must create a standalone executable before any code can run.",
+      "statement": "An interpreter must create a separate executable file before it can run any code.",
       "correct": false,
       "explanation": "An interpreter translates and executes code as the program runs.",
-      "correction": "An interpreter does not need to create a standalone executable before running code."
+      "correction": "An interpreter translates and executes code as the program runs, without needing to create a separate executable file."
     },
     "149": {
       "id": "J277-L149-Q1",
@@ -530,9 +530,9 @@
       "sourceRefs": [
         "L154"
       ],
-      "statement": "Encryption converts plaintext into ciphertext that is difficult to read without the key.",
+      "statement": "Encryption converts readable data (plaintext) into ciphertext that is difficult to read without the key.",
       "correct": true,
-      "explanation": "Someone who intercepts ciphertext cannot easily read the original message without the correct key."
+      "explanation": "Someone who intercepts ciphertext cannot easily read the original data without the correct key."
     },
     "156": {
       "id": "J277-L156-Q1",
@@ -637,7 +637,7 @@
       "sourceRefs": [
         "L001"
       ],
-      "statement": "The unsigned binary number 00101101 is 46 in denary.",
+      "statement": "The 8-bit binary number 00101101 is 46 in denary.",
       "correct": false,
       "correction": "It is 45 in denary.",
       "explanation": "32 + 8 + 4 + 1 = 45."
@@ -677,7 +677,7 @@
       ],
       "statement": "Image metadata stores the colour code of every pixel.",
       "correct": false,
-      "correction": "Metadata includes image width, height and colour depth.",
+      "correction": "Image metadata describes the image, for example its width, height and colour depth. Pixel data stores the individual colours.",
       "explanation": "Pixel data stores the colours. Metadata stores information about the image."
     },
     "007": {
@@ -818,9 +818,9 @@
       "sourceRefs": [
         "L020"
       ],
-      "statement": "A thermostat controller is an embedded system that controls temperature.",
+      "statement": "In ERL, int(input(\"Age?\")) converts valid whole-number input into an integer.",
       "correct": true,
-      "explanation": "It is part of a larger heating system and performs a specific task."
+      "explanation": "input() returns text. int() converts valid numeric text to an integer."
     },
     "022": {
       "id": "J277-L022-Q1",
@@ -922,7 +922,7 @@
       "sourceRefs": [
         "L031"
       ],
-      "statement": "A brute-force password attack works by asking the owner for permission.",
+      "statement": "A brute-force password attack tries to gain access by asking the account owner for permission.",
       "correct": false,
       "explanation": "A brute-force attack tries many possible passwords until one works.",
       "correction": "Brute force involves trying many possible passwords."
@@ -1160,10 +1160,10 @@
       "sourceRefs": [
         "L056"
       ],
-      "statement": "Selection runs every branch of an IF statement.",
+      "statement": "In nested selection, the inner IF condition is always checked, even when its branch is not reached.",
       "correct": false,
-      "explanation": "The condition determines which branch runs.",
-      "correction": "Selection chooses which instructions to run based on a condition."
+      "explanation": "An inner IF is checked only if execution reaches that instruction.",
+      "correction": "Nested selection places one IF inside another. The inner condition is checked only when its branch is reached."
     },
     "058": {
       "id": "J277-L058-Q1",
@@ -1227,9 +1227,9 @@
       "sourceRefs": [
         "L063"
       ],
-      "statement": "Concatenating 'AB' and '12' gives 'AB12'.",
+      "statement": "Joining the strings \"AB\" and \"12\" gives \"AB12\".",
       "correct": true,
-      "explanation": "AB12, with no automatically inserted space."
+      "explanation": "Concatenation joins strings without automatically adding a space."
     },
     "065": {
       "id": "J277-L065-Q1",
@@ -1312,9 +1312,9 @@
       "sourceRefs": [
         "L072"
       ],
-      "statement": "Closing a file releases resources and helps finish saving data.",
+      "statement": "A program should close a file when it has finished reading or writing it.",
       "correct": true,
-      "explanation": "Closing a file releases the file handle and allows buffered writes to complete."
+      "explanation": "Closing the file releases it when the program no longer needs access."
     },
     "074": {
       "id": "J277-L074-Q1",
@@ -1343,7 +1343,7 @@
       ],
       "statement": "Authentication checks whether a user is who they claim to be.",
       "correct": true,
-      "explanation": "For example, a system can check a user's login credentials."
+      "explanation": "For example, a system can check a username and password."
     },
     "077": {
       "id": "J277-L077-Q1",
@@ -1400,7 +1400,7 @@
       ],
       "statement": "A syntax error breaks a programming language's rules.",
       "correct": true,
-      "explanation": "A syntax error breaks the language's rules. The affected code cannot be translated or run correctly."
+      "explanation": "For example, a missing closing bracket breaks the language's rules and can prevent the code from running."
     },
     "083": {
       "id": "J277-L083-Q1",
@@ -1467,7 +1467,7 @@
       ],
       "statement": "A NOT gate has one input and its symbol has a small circle at the output.",
       "correct": true,
-      "explanation": "The circle shows that the input is inverted."
+      "explanation": "The circle shows that the output is the opposite of the input."
     },
     "090": {
       "id": "J277-L090-Q1",
@@ -1506,7 +1506,7 @@
       "statement": "A compiler translates source code only after the executable has run.",
       "correct": false,
       "explanation": "A compiler translates source code before the resulting program runs.",
-      "correction": "Compiled code can run again without recompiling unchanged source code."
+      "correction": "A compiler translates source code before the resulting program runs."
     },
     "094": {
       "id": "J277-L094-Q1",
