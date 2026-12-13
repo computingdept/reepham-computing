@@ -8949,32 +8949,30 @@
           "worked": {
             "steps": [
               {
-                "title": "Compare schedules",
+                "title": "Trace the CPU schedule",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Algorithm",
-                      "First",
-                      "Second",
-                      "Third"
+                    "type": "scheduling-stepper",
+                    "algorithms": [
+                      "FCFS",
+                      "SJF"
                     ],
-                    "rows": [
-                      [
-                        "FCFS",
-                        "A: 0–5",
-                        "B: 5–7",
-                        "C: 7–8"
-                      ],
-                      [
-                        "SJF",
-                        "A: 0–5",
-                        "C: 5–6",
-                        "B: 6–8"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      1
+                    "jobs": [
+                      {
+                        "id": "A",
+                        "arrival": 0,
+                        "burst": 5
+                      },
+                      {
+                        "id": "B",
+                        "arrival": 1,
+                        "burst": 2
+                      },
+                      {
+                        "id": "C",
+                        "arrival": 2,
+                        "burst": 1
+                      }
                     ]
                   }
                 ]
@@ -9942,39 +9940,29 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace remaining time",
+                "title": "Trace the CPU schedule",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Interval",
-                      "Running",
-                      "Reason"
+                    "type": "scheduling-stepper",
+                    "algorithms": [
+                      "SRT"
                     ],
-                    "rows": [
-                      [
-                        "0–1",
-                        "A",
-                        "Only ready job"
-                      ],
-                      [
-                        "1–4",
-                        "B",
-                        "3 < A remaining 5; tie at 3"
-                      ],
-                      [
-                        "4–5",
-                        "C",
-                        "Shortest ready"
-                      ],
-                      [
-                        "5–10",
-                        "A",
-                        "Finish remaining 5"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      3
+                    "jobs": [
+                      {
+                        "id": "A",
+                        "arrival": 0,
+                        "burst": 6
+                      },
+                      {
+                        "id": "B",
+                        "arrival": 1,
+                        "burst": 3
+                      },
+                      {
+                        "id": "C",
+                        "arrival": 3,
+                        "burst": 1
+                      }
                     ]
                   }
                 ]
@@ -12114,49 +12102,30 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace the ready queue",
+                "title": "Trace the CPU schedule",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Interval",
-                      "Running",
-                      "Ready queue after"
+                    "type": "scheduling-stepper",
+                    "algorithms": [
+                      "RR"
                     ],
-                    "rows": [
-                      [
-                        "0–2",
-                        "A",
-                        "B,C,A"
-                      ],
-                      [
-                        "2–4",
-                        "B",
-                        "C,A,B"
-                      ],
-                      [
-                        "4–6",
-                        "C",
-                        "A,B"
-                      ],
-                      [
-                        "6–8",
-                        "A",
-                        "B,A"
-                      ],
-                      [
-                        "8–9",
-                        "B",
-                        "A"
-                      ],
-                      [
-                        "9–10",
-                        "A",
-                        "Empty"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      5
+                    "quantum": 2,
+                    "jobs": [
+                      {
+                        "id": "A",
+                        "arrival": 0,
+                        "burst": 5
+                      },
+                      {
+                        "id": "B",
+                        "arrival": 0,
+                        "burst": 3
+                      },
+                      {
+                        "id": "C",
+                        "arrival": 0,
+                        "burst": 2
+                      }
                     ]
                   }
                 ]
