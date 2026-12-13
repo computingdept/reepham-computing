@@ -39,3 +39,22 @@ Status: source-level reconciliation complete; final classroom and curriculum sig
 4. Obtain teacher approval, record final source version, regenerate the table against the approved sources and verify parity before changing any live loader.
 
 No CSS, JavaScript, live bank or lesson edits as part of this export. The source lock is a versioned checkpoint, not a prohibition on documented corrections.
+
+## Consolidated development checkpoint — 13 December 2026
+
+The mapping review is complete as a classification and reconciliation exercise. The combined `do_now.csv` now has 34 columns and 1,856 unique rows. Original 30 columns were preserved exactly at field level, including all question and answer content, original spec references, retrieval links, worked JSON and source records. Four appended fields carry review status, candidate specification points JSON, source lesson scope and review notes. The original spec_points_json is deliberately unchanged: candidate data is not approved mapping data.
+
+- Previous table blob: 96136d16668b303be8174751d1c8c421f49cc2aa
+- Consolidated table blob: a5caacefd525cf260d2d276f7d13b6d85ec11bc3
+- Review sidecar blob: f66d077be32803d35698ddffeb30bbf41cea7d56
+- Table commit: ba3aefd39bafe2b0906828ac1b039c220a164e1c
+- Read-back verification: 1,856/1,856 rows match the original 30 fields; 1,856/1,856 appended metadata records match the review sidecar. H446 1200; J277 656. 1825 non-exception declared/candidate mappings, 9 entry exceptions, 22 pedagogical exceptions. Zero unclassified slots.
+
+Development baseline locked at this checkpoint. Do not restart or redesign the Do Now phase. Any future correction should be evidence-led, documented and followed by regeneration or reconciliation of the database snapshot. No CSS, JS, lesson files or live question banks changed.
+
+### Final acceptance checks (not claimed passed)
+
+- Teacher verification of exact OCR question scope, candidate and declared mappings, earlier teaching and exceptions.
+- Formal reading-age review of prompts and explanations at target 12, keeping technical terms; see the seven long H446 prompts in do_now_specification_review.md.
+- Browser/classroom verification of actual displayed prompts, protected/legacy routes, answer alignment, code execution, fixed navigation, forward/back stepping, enlargement and fit. The local server and classroom display have not been tested in this consolidation.
+- Only after approval, reconcile any evidence-led corrections and verify live-source parity before considering a loader migration. Existing published sources remain live. This checkpoint is a database development baseline, not final classroom or curriculum approval.
