@@ -526,7 +526,81 @@
         ],
         "replacement": {
           "question": "A 2D array called grid contains:\nRow 0: 11, 12\nRow 1: 21, 22\nGive the value of grid[1,0] and the indexes of 12.",
-          "answer": "grid[1,0] is 21. The value 12 is at grid[0,1]."
+          "answer": "grid[1,0] is 21. The value 12 is at grid[0,1].",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Find row 1, then column 0",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Row index",
+                      "Column 0",
+                      "Column 1"
+                    ],
+                    "rows": [
+                      [
+                        "0",
+                        "11",
+                        "12"
+                      ],
+                      [
+                        "1",
+                        "21",
+                        "22"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      1
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "The first value in row 1 is 21."
+                  }
+                ]
+              },
+              {
+                "title": "Locate the value 12",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Row index",
+                      "Column 0",
+                      "Column 1"
+                    ],
+                    "rows": [
+                      [
+                        "0",
+                        "11",
+                        "12"
+                      ],
+                      [
+                        "1",
+                        "21",
+                        "22"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      0
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "12 is in row 0, column 1."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "grid[1,0] = 21; grid[0,1] = 12",
+              "note": "The first index selects the row; the second selects the column."
+            }
+          }
         },
         "auditNote": "Keep OCR ERL indexing; remove non-ERL array initialisation."
       },
@@ -1314,7 +1388,29 @@
         ],
         "replacement": {
           "question": "What does a diamond represent in a flowchart?",
-          "answer": "A decision or condition with alternative paths."
+          "answer": "A decision or condition with alternative paths.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Find the diamond in this example",
+                "blocks": [
+                  {
+                    "type": "selection-flowchart",
+                    "input": "Input age",
+                    "condition": "age >= 16",
+                    "yes": "Display Adult",
+                    "no": "Display Child",
+                    "reveal": 2
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Decision",
+              "note": "A diamond represents a condition, with alternative paths such as Yes and No."
+            }
+          }
         },
         "auditNote": "Relocated existing Q3 from L120 to spread retrieval across different source lessons."
       },
@@ -13562,7 +13658,30 @@
         ],
         "replacement": {
           "question": "Why is indentation useful?",
-          "answer": "Indentation shows which instructions belong to each block, making code easier to read."
+          "answer": "Indentation shows which instructions belong to each block, making code easier to read.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Indent the instructions inside the IF",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "if score >= 10 then\n    print(\"Pass\")\nendif\nprint(\"Finished\")"
+                  },
+                  {
+                    "type": "text",
+                    "text": "The indented instruction belongs to the IF. The final instruction is outside it."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Indentation shows code blocks",
+              "note": "It helps the reader see which instructions belong together."
+            }
+          }
         },
         "auditNote": "Relocated existing Q3 from L084 to spread retrieval across different source lessons. Clarified indentation answer."
       },
@@ -14411,7 +14530,45 @@
         ],
         "replacement": {
           "question": "Tickets cost £5 each. Correct this code: total = tickets + 5.",
-          "answer": "total = tickets * 5. Multiply the number of tickets by the price."
+          "answer": "total = tickets * 5. Multiply the number of tickets by the price.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Identify the wrong operator",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "total = tickets + 5"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Adding 5 does not calculate the cost of every ticket."
+                  }
+                ]
+              },
+              {
+                "title": "Multiply tickets by the price",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "total = tickets * 5"
+                  },
+                  {
+                    "type": "text",
+                    "text": "For example, 3 tickets cost 3 × £5 = £15."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "total = tickets * 5",
+              "note": "Multiply the number of tickets by the price."
+            }
+          }
         },
         "auditNote": "Relocated existing Q3 from L095 to spread retrieval across different source lessons."
       }
@@ -14441,7 +14598,121 @@
         ],
         "replacement": {
           "question": "List all input combinations for a truth table with three Boolean inputs, in binary order.",
-          "answer": "000, 001, 010, 011, 100, 101, 110, 111. There are eight combinations."
+          "answer": "000, 001, 010, 011, 100, 101, 110, 111. There are eight combinations.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "List the combinations starting with 0",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "A",
+                      "B",
+                      "C"
+                    ],
+                    "rows": [
+                      [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      [
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      [
+                        "0",
+                        "1",
+                        "0"
+                      ],
+                      [
+                        "0",
+                        "1",
+                        "1"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "Keep A at 0 and vary B and C in binary order."
+                  }
+                ]
+              },
+              {
+                "title": "List the combinations starting with 1",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "A",
+                      "B",
+                      "C"
+                    ],
+                    "rows": [
+                      [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      [
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      [
+                        "0",
+                        "1",
+                        "0"
+                      ],
+                      [
+                        "0",
+                        "1",
+                        "1"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "A",
+                      "B",
+                      "C"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "0",
+                        "0"
+                      ],
+                      [
+                        "1",
+                        "0",
+                        "1"
+                      ],
+                      [
+                        "1",
+                        "1",
+                        "0"
+                      ],
+                      [
+                        "1",
+                        "1",
+                        "1"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "000, 001, 010, 011, 100, 101, 110, 111",
+              "note": "2^3 = 8 combinations."
+            }
+          }
         },
         "auditNote": "Three-input combinations explicitly taught in L090, not the two-input lesson L089."
       },
@@ -14662,7 +14933,64 @@
         ],
         "specPoints": [
           "1.2.4 Numbers"
-        ]
+        ],
+        "replacement": {
+          "question": "Convert binary 10010110 to hexadecimal, using four-bit groups.",
+          "answer": "96: 1001 0110.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Split the binary into two groups",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "High four bits",
+                      "Low four bits"
+                    ],
+                    "rows": [
+                      [
+                        "1001",
+                        "0110"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Convert each group using 8, 4, 2, 1",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Binary",
+                      "Place values",
+                      "Hex"
+                    ],
+                    "rows": [
+                      [
+                        "1001",
+                        "8 + 1",
+                        "9"
+                      ],
+                      [
+                        "0110",
+                        "4 + 2",
+                        "6"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "96",
+              "note": "1001 = 9; 0110 = 6."
+            }
+          }
+        }
       },
       "q4": {
         "sourceRefs": [
@@ -14740,7 +15068,95 @@
         ],
         "replacement": {
           "question": "An array contains 5, 1 and 3. A running total starts at 0. Give the total after adding each value in order.",
-          "answer": "5, 6, 9. Final total: 9."
+          "answer": "5, 6, 9. Final total: 9.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Start at zero and add the first value",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Value added",
+                      "Running total"
+                    ],
+                    "rows": [
+                      [
+                        "Start",
+                        "0"
+                      ],
+                      [
+                        "5",
+                        "5"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Add the second value",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Value added",
+                      "Running total"
+                    ],
+                    "rows": [
+                      [
+                        "Start",
+                        "0"
+                      ],
+                      [
+                        "5",
+                        "5"
+                      ],
+                      [
+                        "1",
+                        "6"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Add the final value",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Value added",
+                      "Running total"
+                    ],
+                    "rows": [
+                      [
+                        "Start",
+                        "0"
+                      ],
+                      [
+                        "5",
+                        "5"
+                      ],
+                      [
+                        "1",
+                        "6"
+                      ],
+                      [
+                        "3",
+                        "9"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "5, 6, 9",
+              "note": "Final total = 9."
+            }
+          }
         },
         "auditNote": "Use plain array data rather than a non-ERL assignment literal."
       },
