@@ -237,6 +237,21 @@ function applyPublishedH446Q2(course='h446'){
       explanation.className='h446-q2-explain';
       explanation.textContent=entry.explanation;
       answerPanel.replaceChildren(...(label?[label]:[]),verdict,explanation);
+      // Optional, explicitly authored J277 Q2 visual; text fallback remains usable.
+      if(course==='j277'&&entry.answerVisual){
+        import('./h446-do-now-q34.js?v=20261213-j277q2visual1').then(({buildDoNowVisual})=>{
+          const visual=buildDoNowVisual(entry.answerVisual);
+          if(!visual||!explanation.isConnected||explanation.parentNode!==answerPanel)return;
+          section.dataset.workedAnswerStyle='v1';
+          if(!document.querySelector('link[href*="do-now-worked-answers.css"]')){
+            const style=document.createElement('link');
+            style.rel='stylesheet';
+            style.href=new URL('./do-now-worked-answers.css?v=20261212-qresource1',import.meta.url).href;
+            document.head.append(style);
+          }
+          explanation.before(visual);
+        }).catch(error=>console.warn('J277 Q2 visual unavailable; text answer retained:',error));
+      }
       // Load the approved course-specific Q2 presentation at its point of use.
       // J277 lesson loaders may still reference older classroom-polish assets.
       const styleId=course==='j277'?'j277-q2-style':'h446-q2-style';
