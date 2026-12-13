@@ -112,6 +112,7 @@ function validVisual(block){
   const str=x=>typeof x==='string'&&x.trim().length>0;
   const int=x=>Number.isInteger(x);
   if(block.type==='simple-diagram'){
+    if(block.kind==='logic-gate')return ['AND','OR'].includes(block.gate)&&[1,2].includes(block.reveal);
     if(block.kind==='mesh')return [1,2].includes(block.reveal);
     if(block.kind==='sequence')return ['input','process','output'].every(k=>str(block[k])&&block[k].length<=28)&&[1,2].includes(block.reveal);
     if(block.kind==='hierarchy')return str(block.root)&&block.root.length<=22&&Array.isArray(block.children)&&block.children.length===3&&block.children.every(v=>str(v)&&v.length<=20)&&[1,2].includes(block.reveal);
@@ -190,7 +191,14 @@ function buildVisual(block){
     const line=(x1,y1,x2,y2,color=green,dash=false)=>s.append(svgEl('line',{x1,y1,x2,y2,stroke:color,'stroke-width':2,...(dash?{'stroke-dasharray':'5 4'}:{})}));
     const node=(x,y,w,h,v,rx=4)=>{s.append(svgEl('rect',{x,y,width:w,height:h,rx,fill:'#e3f2e8',stroke:border,'stroke-width':1.6}));t(x+w/2,y+h/2+6,v);};
     const arrow=(x,y1,y2)=>{line(x,y1,x,y2);s.append(svgEl('path',{d:'M'+(x-5)+' '+(y2-6)+' L'+x+' '+y2+' L'+(x+5)+' '+(y2-6),stroke:green,fill:'none','stroke-width':2}));};
-    if(block.kind==='mesh'){
+    if(block.kind==='logic-gate'){
+      const and=block.gate==='AND';
+      line(48,54,and?176:179,54);line(48,112,and?176:179,112);line(and?304:330,83,470,83);
+      const path=and?'M176 32 H253 A51 51 0 0 1 253 134 H176 Z':'M160 32 Q270 19 330 83 Q270 147 160 134 Q213 83 160 32 Z';
+      s.append(svgEl('path',{d:path,fill:'#e3f2e8',stroke:ink,'stroke-width':2.3}));
+      t(30,60,'A');t(30,118,'B');t(488,89,'Q');t(258,166,block.reveal===2?block.gate+' · Q = A '+block.gate+' B':block.gate,19);
+      s.setAttribute('aria-label',block.gate+' gate with inputs A and B and output Q');
+    }else if(block.kind==='mesh'){
       const pts=[[105,39],[415,39],[105,145],[415,145]];
       const names=['A','B','C','D'];
       for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
