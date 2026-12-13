@@ -1263,57 +1263,73 @@
           "1.2.4 Numbers"
         ],
         "skillId": "S02",
-        "auditNote": "Staged for teacher review; publication remains gated to L129. OCR J277 v3.1 (May 2026), pp. 8–9. No shared renderer edits.",
+        "auditNote": "Reviewed numerical pilot enabled. Uses reusable SVG addition grid with carries in receiving columns, matching Skills Builder. Teacher classroom preview pending.",
         "replacement": {
           "question": "An unsigned 8-bit counter adds 255 and 16. Show the binary addition, including carries. Give the true sum and the 8 stored bits. Explain the overflow.",
           "worked": {
             "presentation": "stepper",
             "steps": [
               {
-                "title": "Convert the two numbers",
+                "title": "Align the eight-bit numbers",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "  11111111   (255)\n+ 00010000   (16)"
+                    "type": "binary-place-grid",
+                    "mode": "addition",
+                    "a": "11111111",
+                    "b": "00010000",
+                    "reveal": 0
+                  },
+                  {
+                    "type": "text",
+                    "text": "255 = 11111111 and 16 = 00010000. Begin at the 1s column."
                   }
                 ]
               },
               {
-                "title": "Add from the right",
+                "title": "Complete the four rightmost columns",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "  11111111\n+ 00010000\n  --------\n      1111"
+                    "type": "binary-place-grid",
+                    "mode": "addition",
+                    "a": "11111111",
+                    "b": "00010000",
+                    "reveal": 4
                   },
                   {
                     "type": "text",
-                    "text": "The four rightmost columns have no carry."
+                    "text": "Each column gives 1 + 0 = 1. There are no carries yet."
                   }
                 ]
               },
               {
-                "title": "Continue the carries",
+                "title": "Add the 16s column",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": " 1111       carry\n  11111111\n+ 00010000\n-----------\n 100001111"
+                    "type": "binary-place-grid",
+                    "mode": "addition",
+                    "a": "11111111",
+                    "b": "00010000",
+                    "reveal": 5
                   },
                   {
                     "type": "text",
-                    "text": "The 16 column produces a carry. It continues through the remaining columns."
+                    "text": "1 + 1 = 10 in binary. Write 0 and place the carry 1 under the 32s column."
                   }
                 ]
               },
               {
-                "title": "Check the eight stored bits",
+                "title": "Continue the carries to the left",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "1 | 00001111"
+                    "type": "binary-place-grid",
+                    "mode": "addition",
+                    "a": "11111111",
+                    "b": "00010000",
+                    "reveal": 8
                   },
                   {
                     "type": "text",
-                    "text": "The ninth bit cannot fit in the 8-bit counter."
+                    "text": "Each remaining column has 1 + 0 + 1 = 10. The carry leaves the eighth bit."
                   }
                 ]
               }
