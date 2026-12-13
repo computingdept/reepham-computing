@@ -111,6 +111,12 @@ function validExpectedResults(tests) {
 function validVisual(block){
   const str=x=>typeof x==='string'&&x.trim().length>0;
   const int=x=>Number.isInteger(x);
+  if(block.type==='selection-flowchart'){
+    return ['input','condition','yes','no'].every(k=>str(block[k])&&block[k].length<=26)&&[1,2].includes(block.reveal);
+  }
+  if(block.type==='linear-search-grid'){
+    return Array.isArray(block.values)&&block.values.length>=2&&block.values.length<=6&&block.values.every(v=>int(v)&&Math.abs(v)<=999)&&int(block.target)&&int(block.checked)&&block.checked>=1&&block.checked<=block.values.length&&(block.values.indexOf(block.target)<0||block.checked<=block.values.indexOf(block.target)+1);
+  }
   if(block.type==='numerical-calculation'){
     const count=v=>int(v)&&v>0&&v<=1000000000;
     if(block.mode==='capacity')return Array.isArray(block.depths)&&block.depths.length>=1&&block.depths.length<=2&&block.depths.every(v=>int(v)&&v>=1&&v<=16)&&['characters','colours'].includes(block.unit)&&(block.required===undefined||count(block.required));
@@ -165,6 +171,39 @@ function buildVisual(block){
   const svg=(w,h,label)=>svgEl('svg',{class:'pilot-visual',viewBox:`0 0 ${w} ${h}`,role:'img','aria-label':label});
   const label=(parent,x,y,text,cls='pv-label',extra={})=>parent.append(svgEl('text',{x,y,class:cls,'text-anchor':'middle',...extra},text));
   const rect=(parent,x,y,w,h,cls,rx=0)=>parent.append(svgEl('rect',{x,y,width:w,height:h,rx,class:cls}));
+  if(block.type==='selection-flowchart'){
+    const s=svg(520,276,'Selection flowchart: input '+block.input+', decision '+block.condition+(block.reveal===2?', Yes '+block.yes+', No '+block.no:''));
+    const ink='#183d2f',green='#16754c',border='#90b2a1';
+    const t=(x,y,v,size=17)=>s.append(svgEl('text',{x,y,'text-anchor':'middle','font-size':size,'font-family':'Arial,sans-serif','font-weight':700,fill:ink},v));
+    const shape=(points,fill='#f1f6f2')=>s.append(svgEl('polygon',{points,fill,stroke:border,'stroke-width':1.7}));
+    const arrow=(x1,y1,x2,y2)=>{
+      const angle=Math.atan2(y2-y1,x2-x1),h=7;
+      s.append(svgEl('path',{d:'M'+x1+' '+y1+' L'+x2+' '+y2+' M'+(x2-h*Math.cos(angle-.55))+' '+(y2-h*Math.sin(angle-.55))+' L'+x2+' '+y2+' L'+(x2-h*Math.cos(angle+.55))+' '+(y2-h*Math.sin(angle+.55)),fill:'none',stroke:green,'stroke-width':1.6}));
+    };
+    const terminal=(y,v)=>{s.append(svgEl('rect',{x:210,y,width:100,height:28,rx:14,fill:'#e3f2e8',stroke:border,'stroke-width':1.7}));t(260,y+19,v,16);};
+    terminal(4,'Start');arrow(260,32,260,46);
+    shape('176,47 359,47 344,78 161,78');t(260,68,block.input);
+    arrow(260,78,260,88);
+    shape('260,88 366,123 260,158 154,123','#e3f2e8');t(260,128,block.condition,16);
+    if(block.reveal===2){
+      arrow(154,123,122,123);arrow(122,123,122,174);t(132,113,'Yes',15);
+      arrow(366,123,398,123);arrow(398,123,398,174);t(389,113,'No',15);
+      shape('43,175 213,175 201,209 31,209');t(122,197,block.yes,16);
+      shape('319,175 489,175 477,209 307,209');t(398,197,block.no,16);
+      arrow(122,209,122,227);arrow(398,209,398,227);
+      s.append(svgEl('path',{d:'M122 227 H398',stroke:green,fill:'none','stroke-width':1.6}));
+      arrow(260,227,260,241);terminal(242,'End');
+    }
+    return s;
+  }
+  if(block.type==='linear-search-grid'){
+    const {values,target,checked}=block, i=checked-1, found=values[i]===target, done=found||checked===values.length;
+    const s=svg(520,160,'Linear search for '+target+'; checked '+values.slice(0,checked).join(', ')+(found?'; found at index '+i:done?'; not found':''));
+    const cell=Math.min(74,Math.floor(430/values.length)),gap=6,x0=(520-(cell*values.length+gap*(values.length-1)))/2;
+    label(s,260,21,'Target: '+target,'pv-axis');
+    values.forEach((v,j)=>{const x=x0+j*(cell+gap);label(s,x+cell/2,47,String(j),'pv-axis');rect(s,x,55,cell,43,j===i&&found?'pv-one':'pv-cell',4);if(j===i)s.append(svgEl('rect',{x,y:55,width:cell,height:43,rx:4,fill:'none',stroke:'#16754c','stroke-width':3}));label(s,x+cell/2,83,String(v),'pv-value');label(s,x+cell/2,117,j<checked?(v===target?'Match':'No match'):'—','pv-axis');});
+    label(s,260,148,found?'Found at index '+i:done?'Not found':values[i]+' ≠ '+target+'; move right','pv-value');return s;
+  }
   if(block.type==='numerical-calculation'){
     const ink='#183d2f', muted='#48685b', border='#90b2a1', active='#e3f2e8', pale='#f1f6f2', green='#16754c';
     const fmt=n=>n.toLocaleString('en-GB',{maximumFractionDigits:6});
@@ -1863,7 +1902,7 @@ function buildWorked(replacement) {
     return node;
   };
   const blockNode=block=>{
-    if(['matrix','comparison-table','structure-trace','erd','network-route','network-process','binary-place-grid','numerical-calculation'].includes(block.type))return buildVisual(block);
+    if(['matrix','comparison-table','structure-trace','erd','network-route','network-process','binary-place-grid','numerical-calculation','selection-flowchart','linear-search-grid'].includes(block.type))return buildVisual(block);
     if(block.type==='text')return el('p','',block.text);
     if(block.type==='code'){
       const pre=el('pre',['csharp','erl'].includes(block.language)?'donow-source-code':'');
