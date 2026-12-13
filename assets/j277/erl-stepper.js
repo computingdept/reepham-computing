@@ -13,27 +13,55 @@ export function buildErlStepper(worked,renderPanel){
   root.innerHTML=renderPanel({code,activeLines:[frames[0].line-1],execution:frames});
   const panel=root.querySelector('[data-nl-execution]');
   if(!panel)return null;
-  const state=document.createElement('div');state.className='erl-stepper-state';
-  state.setAttribute('aria-label','Execution values');
-  const fields=keys.filter(key=>key!=='output').map(key=>{
-    const cell=document.createElement('div'),label=document.createElement('span'),value=document.createElement('strong');
-    label.textContent=key;value.setAttribute('data-nl-exec-value',key);cell.append(label,value);state.append(cell);return value;
+  const codeArea=document.createElement('div'),side=document.createElement('div');
+  codeArea.className='erl-stepper-code';side.className='erl-stepper-side';
+  codeArea.append(...Array.from(root.children));root.append(codeArea,side);
+  const fields=[];
+  // Trace table records assignments/parameter values, not the synthetic
+  // returned-value field or terminal output. Scope exits are not assignments.
+  const variables=keys.filter(key=>key!=='output'&&key!=='returned');
+  const rows=[];
+  const table=document.createElement('table'),head=document.createElement('thead'),header=document.createElement('tr'),body=document.createElement('tbody');
+  table.className='erl-stepper-trace';table.setAttribute('aria-label','Trace table');
+  const caption=document.createElement('caption');caption.textContent='Trace table';table.append(caption);
+  for(const name of ['Line',...variables]){
+    const th=document.createElement('th');th.scope='col';th.textContent=name;header.append(th);
+  }
+  head.append(header);table.append(head,body);
+  const known=value=>value!==undefined&&value!==null&&value!=='—'&&value!=='Out of scope';
+  frames.forEach((frame,i)=>{
+    const previous=i?frames[i-1].values:{};
+    const changes=variables.map(key=>known(frame.values[key])&&frame.values[key]!==previous[key]?String(frame.values[key]):'');
+    if(!changes.some(value=>value!==''))return;
+    const row=document.createElement('tr'),values=[String(frame.line),...changes];
+    const cells=values.map(()=>{const td=document.createElement('td');row.append(td);return td;});
+    body.append(row);rows.push({frame:i,cells,values});
   });
-  if(state.children.length)root.append(state);
+  if(variables.length)side.append(table);
   if(keys.includes('output')){
     const terminal=document.createElement('div'),label=document.createElement('span'),output=document.createElement('pre');
     terminal.className='erl-stepper-terminal';
     label.textContent='Terminal output';output.setAttribute('data-nl-exec-value','output');
     output.setAttribute('aria-label','Terminal output');
-    terminal.append(label,output);root.append(terminal);fields.push(output);
+    terminal.append(label,output);side.append(terminal);fields.push(output);
   }
   const execution=attachErlExecution(panel,frames,fields);
   if(!execution)return null;
+  const status=panel.nextElementSibling;
+  if(status?.classList.contains('nl-exec-status'))root.append(status);
+  const show=n=>{
+    execution.show(n);
+    for(const row of rows){
+      const visible=row.frame<=execution.at;
+      row.cells.forEach((cell,i)=>{cell.textContent=visible?row.values[i]:'';});
+    }
+  };
+  show(0);
   root.lessonStepper={
     canStep(direction){return (direction===1||direction===-1)&&execution.at+direction>=0&&execution.at+direction<=execution.last;},
-    step(direction){if(!this.canStep(direction))return false;execution.show(execution.at+direction);return true;}
+    step(direction){if(!this.canStep(direction))return false;show(execution.at+direction);return true;}
   };
-  root.addEventListener('lesson-stepper-reset',()=>execution.show(0));
+  root.addEventListener('lesson-stepper-reset',()=>show(0));
   return root;
 }
 
@@ -59,7 +87,10 @@ export async function installDoNowErlStepper(renderPanel){
       const answer=answers[position],original=answer?.querySelector('.worked-pilot');
       if(!original||original.querySelector('pre')?.textContent!==worked.steps[0].blocks[0].text)continue;
       const stepper=buildErlStepper(worked,renderPanel);
-      if(stepper)original.replaceWith(stepper);
+      if(stepper){
+        original.replaceWith(stepper);
+        answer.closest('.donow-review')?.classList.add('j277-erl-review');
+      }
     }
     return true;
   };
