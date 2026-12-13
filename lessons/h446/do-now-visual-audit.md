@@ -566,3 +566,7 @@ Teacher approved replacement of compulsory numerical page/frame translation. OCR
 ### Database foundations L137 pilot — 13 December 2026
 
 L134 teaching checked. The nine original database Q4s remain in the database group. L137 uses existing generic stepper: repeated member details, Member table with PK, then separate Member and Loan tables with FK. All source rows and final answer preserved. No new renderer or CSS/navigation edits. 307 structured answers and 539 stage states tested forward/back/reset in mock DOM. Actual classroom fit awaits approval. Remaining: 2NF L148/L160/L277, referential integrity L154/L276/L317, SQL L278/L304; concise Q3 unchanged pending review.
+
+### OCR ERD presentation pilot L137 — 13 December 2026
+
+Added a reusable, validated two/three-entity ERD block to the shared generic worked-answer stepper using OCR plain-line/crow's-foot notation (H446 specification, ERD symbols). L137 retains original prompt, source, table rows and final answer; a fourth stage shows Member one-to-many Loan. Existing styles and navigation retained. Full renderer compiled after removing ES export declarations for the test harness; 307 structured answers rendered and 540 stepper states traversed forwards/backwards/reset in mock DOM (539 baseline). Invalid cardinality rejected; pilot SVG has the expected single relationship and crow's foot at Loan. Real browser fit and local cache verification remain outstanding. Other eight database questions not changed pending teacher preview. No CSS or other lesson content changed.
