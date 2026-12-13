@@ -57,3 +57,34 @@ The >45-word threshold is a review heuristic, not a mandatory limit. Word counts
 ## J277 unresolved-slot manual review — 13 December 2026
 
 All 48 previously unresolved J277 slots individually reviewed from the frozen question snapshot against [OCR J277 v3.1 May 2026](https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf), printed pages 6–21. 39 questions received scope-reviewed references, pending actual teaching dependency and runtime evidence; 6 assessment/revision-skills questions recorded as pedagogical exceptions pending approval; 3 course-entry diagnostics or prior-maths questions retained as entry exceptions pending runtime. No forced technical reference for generic study skills. J277's 490 originally declared and 118 heuristic candidates still require individual review. The earlier table above records initial screening, not the current counts. No live changes.
+
+## H446 remaining-slot reconciliation — 13 December 2026
+
+Processed all 356 remaining H446 slots using frozen Do Now content, existing source lesson scope and targeted review of mixed or ambiguous lesson references. The single-source and multi-source scope candidates are intentionally not labelled verified exact OCR mappings. Protected/authored legacy prompts retain runtime checks. Course-entry and generic exam/revision skills are explicitly classified. No change to original dependency fields, lesson content or live renderer.
+
+| Outcome | Slots |
+|---|---:|
+| entry_exception_runtime_pending | 6 |
+| source_scope_candidate | 250 |
+| legacy_scope_candidate_runtime_pending | 50 |
+| scope_reviewed_dependency_pending | 34 |
+| pedagogical_exception_pending_approval | 16 |
+
+### Current review-table totals (both courses)
+
+| Course / status | Slots |
+|---|---:|
+| H446/entry_exception_runtime_pending | 6 |
+| H446/source_and_lesson_term_candidate | 844 |
+| H446/source_scope_candidate | 250 |
+| H446/legacy_scope_candidate_runtime_pending | 50 |
+| H446/scope_reviewed_dependency_pending | 34 |
+| H446/pedagogical_exception_pending_approval | 16 |
+| J277/entry_exception_runtime_pending | 3 |
+| J277/declared_pending_review | 490 |
+| J277/source_and_vocabulary_candidate | 112 |
+| J277/scope_reviewed_dependency_pending | 39 |
+| J277/pedagogical_exception_pending_approval | 6 |
+| J277/source_and_lesson_term_candidate | 6 |
+
+All 1,856 slots now have either a declared mapping, a candidate mapping, or a documented exception. These statuses are not final curriculum approval. The review is keyed to do_now.csv; approved metadata should be merged only after sign-off. The live source remains unchanged. Formal reading age and classroom/runtime verification remain outstanding.
