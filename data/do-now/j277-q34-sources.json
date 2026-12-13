@@ -1159,6 +1159,51 @@
           "1.2.4 Numbers"
         ],
         "auditNote": "Only L001 precedes this lesson; Q2 checks binary states and Q3 practises conversion."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L001"
+        ],
+        "specPoints": [
+          "1.2.4 Numbers"
+        ],
+        "skillId": "S01",
+        "auditNote": "Staged for teacher review; publication remains gated to L129. OCR J277 v3.1 (May 2026), pp. 8–9. No shared renderer edits.",
+        "replacement": {
+          "question": "Using eight unsigned bits, explain why the maximum value is 255 rather than 256.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Use all eight bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "Place: 128 64 32 16  8  4  2  1\nBit:     1  1  1  1  1  1  1  1"
+                  }
+                ]
+              },
+              {
+                "title": "Add the place values",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "128 + 64 + 32 + 16\n+ 8 + 4 + 2 + 1 = 255"
+                  },
+                  {
+                    "type": "text",
+                    "text": "There are 256 different patterns, including zero."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "255",
+              "note": "The unsigned range is 0 to 255."
+            }
+          }
+        }
       }
     },
     "003": {
@@ -1173,6 +1218,77 @@
         "replacement": {
           "question": "In an unsigned 8-bit number, where are the MSB and LSB?",
           "answer": "MSB: leftmost bit (128). LSB: rightmost bit (1)."
+        }
+      },
+      "q4": {
+        "sourceRefs": [
+          "L002"
+        ],
+        "specPoints": [
+          "1.2.4 Numbers"
+        ],
+        "skillId": "S02",
+        "auditNote": "Staged for teacher review; publication remains gated to L129. OCR J277 v3.1 (May 2026), pp. 8–9. No shared renderer edits.",
+        "replacement": {
+          "question": "An unsigned 8-bit counter adds 255 and 16. Show the binary addition, including carries. Give the true sum and the 8 stored bits. Explain the overflow.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Convert the two numbers",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  11111111   (255)\n+ 00010000   (16)"
+                  }
+                ]
+              },
+              {
+                "title": "Add from the right",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "  11111111\n+ 00010000\n  --------\n      1111"
+                  },
+                  {
+                    "type": "text",
+                    "text": "The four rightmost columns have no carry."
+                  }
+                ]
+              },
+              {
+                "title": "Continue the carries",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": " 1111       carry\n  11111111\n+ 00010000\n-----------\n 100001111"
+                  },
+                  {
+                    "type": "text",
+                    "text": "The 16 column produces a carry. It continues through the remaining columns."
+                  }
+                ]
+              },
+              {
+                "title": "Check the eight stored bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "1 | 00001111"
+                  },
+                  {
+                    "type": "text",
+                    "text": "The ninth bit cannot fit in the 8-bit counter."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "271; stored bits 00001111",
+              "note": "Overflow: the true sum needs nine bits."
+            }
+          }
         }
       }
     },
@@ -1189,6 +1305,56 @@
           "answer": "00001011. 5 + 6 = 11."
         },
         "auditNote": "Avoid a third hexadecimal task; retrieve earlier binary addition."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L003"
+        ],
+        "specPoints": [
+          "1.2.4 Numbers"
+        ],
+        "skillId": "S03",
+        "auditNote": "Staged for teacher review; publication remains gated to L129. OCR J277 v3.1 (May 2026), pp. 8–9. No shared renderer edits.",
+        "replacement": {
+          "question": "Convert hexadecimal 2A to 8-bit binary. Show the two 4-bit groups.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Convert 2",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "Place: 8 4 2 1\nBit:   0 0 1 0"
+                  }
+                ]
+              },
+              {
+                "title": "Convert A",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "A = 10 = 8 + 2\nPlace: 8 4 2 1\nBit:   1 0 1 0"
+                  }
+                ]
+              },
+              {
+                "title": "Join the groups",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "0010 | 1010"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "00101010",
+              "note": "Each hexadecimal digit represents four bits."
+            }
+          }
+        }
       }
     },
     "005": {
@@ -1204,6 +1370,64 @@
           "answer": "22, because 16 + 4 + 2 = 22."
         },
         "auditNote": "Q2 already tests decimal storage units; retrieve earlier binary conversion."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L002"
+        ],
+        "specPoints": [
+          "1.2.4 Numbers"
+        ],
+        "skillId": "S04",
+        "auditNote": "Staged for teacher review; publication remains gated to L129. OCR J277 v3.1 (May 2026), pp. 8–9. No shared renderer edits.",
+        "replacement": {
+          "question": "An 8-bit register contains 00010110. Perform a logical left shift by two places. Give the resulting 8-bit binary number and its denary value.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Shift left once",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "00010110\n00101100"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Move every bit one place left. Fill the rightmost position with zero."
+                  }
+                ]
+              },
+              {
+                "title": "Shift left again",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "00101100\n01011000"
+                  }
+                ]
+              },
+              {
+                "title": "Convert to denary",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "64 + 16 + 8 = 88"
+                  },
+                  {
+                    "type": "text",
+                    "text": "No 1 bits were discarded."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "01011000 = 88",
+              "note": "22 × 4 = 88."
+            }
+          }
+        }
       }
     },
     "006": {
@@ -1219,6 +1443,47 @@
           "answer": "96."
         },
         "auditNote": "Relocated existing Q3 from L030 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L004"
+        ],
+        "specPoints": [
+          "1.2.4 Characters"
+        ],
+        "skillId": "S06",
+        "auditNote": "Staged for teacher review; publication remains gated to L129. OCR J277 v3.1 (May 2026), pp. 8–9. No shared renderer edits.",
+        "replacement": {
+          "question": "A character code uses 6 bits. How many characters can it represent? Explain whether it can represent 65 characters.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Count possible patterns",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "2 × 2 × 2 × 2 × 2 × 2\n= 64"
+                  }
+                ]
+              },
+              {
+                "title": "Compare with the requirement",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "65 characters need 65 different codes. Six bits provide only 64."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "64 characters; no",
+              "note": "Six bits cannot represent 65 distinct characters."
+            }
+          }
+        }
       }
     },
     "007": {
@@ -1234,6 +1499,77 @@
           "answer": "The leftmost bit, because it has the greatest place value (128)."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L028; all teaching dependencies precede destination."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L005"
+        ],
+        "specPoints": [
+          "1.2.3",
+          "1.2.4 Images"
+        ],
+        "skillId": "S07",
+        "auditNote": "Staged for teacher review; publication remains gated to L129. OCR J277 v3.1 (May 2026), pp. 8–9. No shared renderer edits.",
+        "replacement": {
+          "question": "(a) A bitmap uses 5 bits per pixel. How many colours are possible at 5 and 6 bits?\n(b) A 50 × 20 image doubles in width and height. At the same colour depth, explain how its pixel count and size change.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Calculate colour capacity",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "5 bits: 2^5 = 32\n6 bits: 2^6 = 64"
+                  }
+                ]
+              },
+              {
+                "title": "Calculate the pixel counts",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Image",
+                      "Width × height",
+                      "Pixels"
+                    ],
+                    "rows": [
+                      [
+                        "Original",
+                        "50 × 20",
+                        "1,000"
+                      ],
+                      [
+                        "Larger",
+                        "100 × 40",
+                        "4,000"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Compare raw pixel data",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "4,000 ÷ 1,000 = 4"
+                  },
+                  {
+                    "type": "text",
+                    "text": "The number of bits per pixel stays the same."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "32 and 64 colours; 4× the pixel data",
+              "note": "The comparison excludes headers and compression."
+            }
+          }
+        }
       }
     },
     "008": {
@@ -1249,6 +1585,47 @@
           "answer": "00011101; 23 + 6 = 29."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L027; all teaching dependencies precede destination."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L004"
+        ],
+        "specPoints": [
+          "1.2.3"
+        ],
+        "skillId": "S05",
+        "auditNote": "Staged for teacher review; publication remains gated to L129. OCR J277 v3.1 (May 2026), pp. 8–9. No shared renderer edits.",
+        "replacement": {
+          "question": "A school saves four text files. Each file is 2,500 bytes. Calculate the total size in bytes and KB. Use 1 KB = 1,000 bytes.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Calculate total bytes",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "4 × 2,500 = 10,000 bytes"
+                  }
+                ]
+              },
+              {
+                "title": "Convert bytes to KB",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "10,000 ÷ 1,000 = 10 KB"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "10,000 bytes = 10 KB",
+              "note": "Use decimal storage units as stated."
+            }
+          }
+        }
       }
     },
     "009": {
@@ -1264,6 +1641,57 @@
           "answer": "Unicode supports far more characters than standard ASCII."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L030; all teaching dependencies precede destination."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L006"
+        ],
+        "specPoints": [
+          "1.2.3",
+          "1.2.4 Sound"
+        ],
+        "skillId": "S08",
+        "auditNote": "Staged for teacher review; publication remains gated to L129. OCR J277 v3.1 (May 2026), pp. 8–9. No shared renderer edits.",
+        "replacement": {
+          "question": "A mono clip uses 2,000 samples/s for 3 s at 8 bits/sample. Calculate its raw size in bytes, excluding headers and compression.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Calculate the number of samples",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "2,000 × 3 = 6,000 samples"
+                  }
+                ]
+              },
+              {
+                "title": "Calculate the size in bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "6,000 × 8 = 48,000 bits"
+                  }
+                ]
+              },
+              {
+                "title": "Convert to bytes",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "48,000 ÷ 8 = 6,000 bytes"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "6,000 bytes",
+              "note": "No headers or compression included."
+            }
+          }
+        }
       }
     },
     "010": {
@@ -1279,6 +1707,48 @@
           "answer": "A character set assigns it a numerical code, stored in binary."
         },
         "auditNote": "Relocated existing Q3 from L036 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L007"
+        ],
+        "specPoints": [
+          "1.2.3",
+          "1.2.5"
+        ],
+        "skillId": "S09",
+        "auditNote": "Staged for teacher review; publication remains gated to L129. OCR J277 v3.1 (May 2026), pp. 8–9. No shared renderer edits.",
+        "replacement": {
+          "question": "A program file is 800 KB. After compression it is 500 KB. Calculate the storage saved in KB. Explain why lossless compression should be used for the program.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Calculate storage saved",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "800 − 500 = 300 KB"
+                  }
+                ]
+              },
+              {
+                "title": "Choose the compression type",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "Lossless compression restores the original data exactly. Lossy compression may remove information needed by the program."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "300 KB; lossless",
+              "note": "The program must be restored without losing any code."
+            }
+          }
+        }
       }
     },
     "011": {
