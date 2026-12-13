@@ -111,6 +111,10 @@ function validExpectedResults(tests) {
 function validVisual(block){
   const str=x=>typeof x==='string'&&x.trim().length>0;
   const int=x=>Number.isInteger(x);
+  if(block.type==='erd'){
+    const e=block.entities,r=block.relationships;
+    return Array.isArray(e)&&e.length>=2&&e.length<=3&&e.every(n=>str(n)&&n.length<=16)&&new Set(e).size===e.length&&Array.isArray(r)&&r.length===e.length-1&&r.every((link,i)=>link&&link.from===e[i]&&link.to===e[i+1]&&['one','many'].includes(link.fromCardinality)&&['one','many'].includes(link.toCardinality));
+  }
   if(block.type==='matrix'){
     const rows=block.rowLabels,cols=block.columnLabels,v=block.values;
     if(!Array.isArray(rows)||!Array.isArray(cols)||rows.length<2||rows.length>4||cols.length<2||cols.length>4||!rows.every(str)||!cols.every(str)||!str(block.rowAxis)||!str(block.columnAxis)||!Array.isArray(v)||v.length!==rows.length||!v.every(row=>Array.isArray(row)&&row.length===cols.length&&row.every(n=>n===0||n===1)))return false;
@@ -136,6 +140,25 @@ function buildVisual(block){
   const svg=(w,h,label)=>svgEl('svg',{class:'pilot-visual',viewBox:`0 0 ${w} ${h}`,role:'img','aria-label':label});
   const label=(parent,x,y,text,cls='pv-label',extra={})=>parent.append(svgEl('text',{x,y,class:cls,'text-anchor':'middle',...extra},text));
   const rect=(parent,x,y,w,h,cls,rx=0)=>parent.append(svgEl('rect',{x,y,width:w,height:h,rx,class:cls}));
+  if(block.type==='erd'){
+    // OCR H446 ERD symbols: a plain end for one, a three-pronged end for many.
+    const n=block.entities.length,boxW=132,gap=64,margin=10,w=2*margin+n*boxW+(n-1)*gap,y=17,boxH=48,mid=y+boxH/2;
+    const description=block.relationships.map(r=>r.from+' '+r.fromCardinality+' to '+r.toCardinality+' '+r.to).join('; ');
+    const s=svg(w,82,description);
+    const line=(d)=>s.append(svgEl('path',{d,fill:'none',stroke:'#173c31','stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+    block.relationships.forEach((r,i)=>{
+      const left=margin+i*(boxW+gap)+boxW,right=left+gap;
+      line('M'+left+' '+mid+' H'+right);
+      if(r.fromCardinality==='many')line('M'+left+' '+(mid-10)+' L'+(left+18)+' '+mid+' L'+left+' '+(mid+10));
+      if(r.toCardinality==='many')line('M'+right+' '+(mid-10)+' L'+(right-18)+' '+mid+' L'+right+' '+(mid+10));
+    });
+    block.entities.forEach((name,i)=>{
+      const x=margin+i*(boxW+gap);
+      s.append(svgEl('rect',{x,y,width:boxW,height:boxH,fill:'#ffffff',stroke:'#173c31','stroke-width':2}));
+      s.append(svgEl('text',{x:x+boxW/2,y:mid+6,'text-anchor':'middle','font-family':'Arial,sans-serif','font-size':18,'font-weight':700,fill:'#173c31'},name));
+    });
+    return s;
+  }
   if(block.type==='comparison-table'){
     const table=h('table','pilot-results-table pilot-comparison-table');
     table.setAttribute('aria-label','Compare inputs in the group');
@@ -1565,7 +1588,7 @@ function buildWorked(replacement) {
     return node;
   };
   const blockNode=block=>{
-    if(['matrix','comparison-table','structure-trace'].includes(block.type))return buildVisual(block);
+    if(['matrix','comparison-table','structure-trace','erd'].includes(block.type))return buildVisual(block);
     if(block.type==='text')return el('p','',block.text);
     if(block.type==='code'){
       const pre=el('pre',['csharp','erl'].includes(block.language)?'donow-source-code':'');
@@ -1698,7 +1721,7 @@ function buildWorked(replacement) {
     // Opt-in only. Reuse existing styles, block rendering and main lesson arrows.
     const root=el('div','pilot-kmap-stepper lesson-stepper'),top=el('div','pk-top');
     const status=el('span','pk-status'),detail=el('div','pk-detail');
-    top.append(el('h3','','Worked calculation'),status);
+    top.append(el('h3','',replacement.worked.steps.some(s=>s.blocks.some(b=>b.type==='erd'))?'Worked answer':'Worked calculation'),status);
     detail.setAttribute('aria-live','polite');
     root.append(top,detail);answer.append(root);
     let index=0;
