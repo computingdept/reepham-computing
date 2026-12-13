@@ -14967,88 +14967,122 @@
           "2.2.3"
         ],
         "replacement": {
-          "question": "An array contains 5, 1 and 3. A running total starts at 0. Give the total after adding each value in order.",
+          "question": "Trace the following OCR ERL code. Give the value of total after each addition.",
+          "questionCode": "array scores = [5, 1, 3]\ntotal = 0\nfor i = 0 to 2\n    total = total + scores[i]\nnext i",
           "answer": "5, 6, 9. Final total: 9.",
           "worked": {
-            "presentation": "stepper",
+            "stepperType": "j277-erl-stepper",
             "steps": [
               {
-                "title": "Start at zero and add the first value",
+                "title": "Trace the code",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Value added",
-                      "Running total"
-                    ],
-                    "rows": [
-                      [
-                        "Start",
-                        "0"
-                      ],
-                      [
-                        "5",
-                        "5"
-                      ]
-                    ]
+                    "type": "code",
+                    "language": "erl",
+                    "text": "array scores = [5, 1, 3]\ntotal = 0\nfor i = 0 to 2\n    total = total + scores[i]\nnext i"
                   }
                 ]
+              }
+            ],
+            "execution": [
+              {
+                "line": 1,
+                "description": "Set up the array.",
+                "values": {
+                  "scores": "[5, 1, 3]",
+                  "i": "—",
+                  "total": "—"
+                }
               },
               {
-                "title": "Add the second value",
-                "blocks": [
-                  {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Value added",
-                      "Running total"
-                    ],
-                    "rows": [
-                      [
-                        "Start",
-                        "0"
-                      ],
-                      [
-                        "5",
-                        "5"
-                      ],
-                      [
-                        "1",
-                        "6"
-                      ]
-                    ]
-                  }
-                ]
+                "line": 2,
+                "description": "Set total to zero.",
+                "values": {
+                  "scores": "[5, 1, 3]",
+                  "i": "—",
+                  "total": "0"
+                }
               },
               {
-                "title": "Add the final value",
-                "blocks": [
-                  {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Value added",
-                      "Running total"
-                    ],
-                    "rows": [
-                      [
-                        "Start",
-                        "0"
-                      ],
-                      [
-                        "5",
-                        "5"
-                      ],
-                      [
-                        "1",
-                        "6"
-                      ],
-                      [
-                        "3",
-                        "9"
-                      ]
-                    ]
-                  }
-                ]
+                "line": 3,
+                "description": "Visit index 0.",
+                "values": {
+                  "scores": "[5, 1, 3]",
+                  "i": "0",
+                  "total": "0"
+                }
+              },
+              {
+                "line": 4,
+                "description": "Add scores[0] = 5.",
+                "values": {
+                  "scores": "[5, 1, 3]",
+                  "i": "0",
+                  "total": "5"
+                }
+              },
+              {
+                "line": 5,
+                "description": "Move to the next index.",
+                "values": {
+                  "scores": "[5, 1, 3]",
+                  "i": "0",
+                  "total": "5"
+                }
+              },
+              {
+                "line": 3,
+                "description": "Visit index 1.",
+                "values": {
+                  "scores": "[5, 1, 3]",
+                  "i": "1",
+                  "total": "5"
+                }
+              },
+              {
+                "line": 4,
+                "description": "Add scores[1] = 1.",
+                "values": {
+                  "scores": "[5, 1, 3]",
+                  "i": "1",
+                  "total": "6"
+                }
+              },
+              {
+                "line": 5,
+                "description": "Move to the next index.",
+                "values": {
+                  "scores": "[5, 1, 3]",
+                  "i": "1",
+                  "total": "6"
+                }
+              },
+              {
+                "line": 3,
+                "description": "Visit index 2.",
+                "values": {
+                  "scores": "[5, 1, 3]",
+                  "i": "2",
+                  "total": "6"
+                }
+              },
+              {
+                "line": 4,
+                "description": "Add scores[2] = 3.",
+                "values": {
+                  "scores": "[5, 1, 3]",
+                  "i": "2",
+                  "total": "9"
+                }
+              },
+              {
+                "line": 5,
+                "description": "Move to the next index.",
+                "values": {
+                  "scores": "[5, 1, 3]",
+                  "i": "2",
+                  "total": "9"
+                }
               }
             ],
             "final": {
@@ -15058,7 +15092,7 @@
             }
           }
         },
-        "auditNote": "Use plain array data rather than a non-ERL assignment literal."
+        "auditNote": "Use plain array data rather than a non-ERL assignment literal. L099 corrected to actual array traversal using the taught L066 FOR loop and approved L067 Q4 trace contract; no printed output requested."
       },
       "q4": {
         "sourceRefs": [
