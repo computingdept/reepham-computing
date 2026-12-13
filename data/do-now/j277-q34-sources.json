@@ -10256,73 +10256,25 @@
           "2.4.1"
         ],
         "skillId": "S44",
-        "auditNote": "Approved combined-logic standard: circuit followed by progressive 8-row truth table. Local visual check pending.",
+        "auditNote": "Teacher-approved connected circuit and truth table; evaluate each row gate by gate, no redundant final answer; local visual check pending.",
         "replacement": {
           "question": "Draw and label the logic circuit for Q = (A AND B) OR C. Label the first gate output X and complete its truth table.",
           "worked": {
-            "presentation": "stepper",
             "steps": [
               {
-                "title": "Draw the first gate",
+                "title": "Evaluate the circuit",
                 "blocks": [
                   {
-                    "type": "simple-diagram",
-                    "kind": "logic-circuit",
+                    "type": "logic-circuit-stepper",
                     "first": "AND",
-                    "second": "OR",
-                    "reveal": 1
-                  }
-                ]
-              },
-              {
-                "title": "Connect the second gate",
-                "blocks": [
-                  {
-                    "type": "simple-diagram",
-                    "kind": "logic-circuit",
-                    "first": "AND",
-                    "second": "OR",
-                    "reveal": 2
-                  }
-                ]
-              },
-              {
-                "title": "List all eight input combinations",
-                "blocks": [
-                  {
-                    "type": "logic-truth-table",
-                    "first": "AND",
-                    "second": "OR",
-                    "reveal": 0
-                  }
-                ]
-              },
-              {
-                "title": "Calculate X = A AND B",
-                "blocks": [
-                  {
-                    "type": "logic-truth-table",
-                    "first": "AND",
-                    "second": "OR",
-                    "reveal": 1
-                  }
-                ]
-              },
-              {
-                "title": "Calculate Q = X OR C",
-                "blocks": [
-                  {
-                    "type": "logic-truth-table",
-                    "first": "AND",
-                    "second": "OR",
-                    "reveal": 2
+                    "second": "OR"
                   }
                 ]
               }
             ],
             "final": {
               "label": "FINAL ANSWER",
-              "value": "Q: 0, 1, 0, 1, 0, 1, 1, 1",
+              "value": "Completed truth table",
               "note": "X = A AND B; Q = X OR C."
             }
           }
