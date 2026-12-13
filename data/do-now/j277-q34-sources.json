@@ -1560,6 +1560,94 @@
         "specPoints": [
           "2.2.1"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L090"
+        ],
+        "specPoints": [
+          "2.4.1"
+        ],
+        "skillId": "S43",
+        "auditNote": "Q4 allocation batch L121–142; local classroom preview pending.",
+        "replacement": {
+          "question": "X = A AND B. Q = X OR C. For rows 000, 011, 110 and 111, give (X,Q). Explain why the X column helps.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Calculate X = A AND B",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "A B C",
+                      "X"
+                    ],
+                    "rows": [
+                      [
+                        "000",
+                        "0"
+                      ],
+                      [
+                        "011",
+                        "0"
+                      ],
+                      [
+                        "110",
+                        "1"
+                      ],
+                      [
+                        "111",
+                        "1"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Calculate Q = X OR C",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "A B C",
+                      "X",
+                      "Q"
+                    ],
+                    "rows": [
+                      [
+                        "000",
+                        "0",
+                        "0"
+                      ],
+                      [
+                        "011",
+                        "0",
+                        "1"
+                      ],
+                      [
+                        "110",
+                        "1",
+                        "1"
+                      ],
+                      [
+                        "111",
+                        "1",
+                        "1"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "(0,0), (0,1), (1,1), (1,1)",
+              "note": "X shows the intermediate result, making Q easier to check."
+            }
+          }
+        }
       }
     },
     "123": {
@@ -1570,6 +1658,68 @@
         "specPoints": [
           "2.2.1"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L011"
+        ],
+        "specPoints": [
+          "1.1.2"
+        ],
+        "skillId": "S50",
+        "auditNote": "Q4 allocation batch L121–142; local classroom preview pending.",
+        "replacement": {
+          "question": "A school computer will run several programs at once. CPU A has 2 cores, 3 GHz clock speed and 4 MB cache. CPU B has 4 cores, 3 GHz and 8 MB cache. Which is more suitable? Explain two reasons.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Compare the specifications",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Feature",
+                      "CPU A",
+                      "CPU B"
+                    ],
+                    "rows": [
+                      [
+                        "Cores",
+                        "2",
+                        "4"
+                      ],
+                      [
+                        "Clock speed",
+                        "3 GHz",
+                        "3 GHz"
+                      ],
+                      [
+                        "Cache",
+                        "4 MB",
+                        "8 MB"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Choose for the workload",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "More cores can help run several tasks at once. A larger cache can hold more frequently used data or instructions."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "CPU B",
+              "note": "The benefit depends on the programs; clock speeds are equal."
+            }
+          }
+        }
       }
     },
     "124": {
@@ -1581,6 +1731,121 @@
           "2.2.1"
         ],
         "auditNote": "Comparison operators and Boolean results explicitly taught in L053."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L056"
+        ],
+        "specPoints": [
+          "2.2.1"
+        ],
+        "skillId": "S19",
+        "auditNote": "Q4 allocation batch L121–142; local classroom preview pending.",
+        "replacement": {
+          "question": "A sports club checks age and membership. Under 12: display Too young. Otherwise, members see Team and other people see Solo.\nWrite nested IF statements using age and member. Test (11,true), (12,false) and (12,true).",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "if age >= 12 then\n    if member then\n        print(\"Team\")\n    else\n        print(\"Solo\")\n    endif\nelse\n    print(\"Too young\")\nendif"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Too young; Solo; Team",
+              "note": "Age and membership are supplied variables."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 1,
+                "description": "11 >= 12 is false.",
+                "values": {
+                  "age": "11",
+                  "member": "true",
+                  "output": ""
+                },
+                "run": 1
+              },
+              {
+                "line": 8,
+                "description": "Run the outer ELSE.",
+                "values": {
+                  "age": "11",
+                  "member": "true",
+                  "output": "Too young"
+                },
+                "run": 1
+              },
+              {
+                "line": 1,
+                "description": "12 >= 12 is true.",
+                "values": {
+                  "age": "12",
+                  "member": "false",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 2,
+                "description": "member is false.",
+                "values": {
+                  "age": "12",
+                  "member": "false",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 5,
+                "description": "Display the matching message.",
+                "values": {
+                  "age": "12",
+                  "member": "false",
+                  "output": "Solo"
+                },
+                "run": 2
+              },
+              {
+                "line": 1,
+                "description": "12 >= 12 is true.",
+                "values": {
+                  "age": "12",
+                  "member": "true",
+                  "output": ""
+                },
+                "run": 3
+              },
+              {
+                "line": 2,
+                "description": "member is true.",
+                "values": {
+                  "age": "12",
+                  "member": "true",
+                  "output": ""
+                },
+                "run": 3
+              },
+              {
+                "line": 3,
+                "description": "Display the matching message.",
+                "values": {
+                  "age": "12",
+                  "member": "true",
+                  "output": "Team"
+                },
+                "run": 3
+              }
+            ]
+          }
+        }
       }
     },
     "125": {
@@ -1591,6 +1856,151 @@
         "specPoints": [
           "2.2.3"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L107"
+        ],
+        "specPoints": [
+          "2.1.2",
+          "2.2.1"
+        ],
+        "skillId": "S35",
+        "auditNote": "Q4 allocation batch L121–142; local classroom preview pending.",
+        "replacement": {
+          "question": "Complete a trace table for the code. Record i, total and the values displayed.",
+          "questionCode": "total = 0\nfor i = 1 to 3\n    total = total + i\n    if total >= 3 then\n        print(total)\n    endif\nnext i",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "total = 0\nfor i = 1 to 3\n    total = total + i\n    if total >= 3 then\n        print(total)\n    endif\nnext i"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "3, then 6",
+              "note": "The first total is 1, so it is not printed."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 1,
+                "description": "Start total at zero.",
+                "values": {
+                  "i": "—",
+                  "total": "0",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Enter the next iteration.",
+                "values": {
+                  "i": "1",
+                  "total": "0",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Add 1.",
+                "values": {
+                  "i": "1",
+                  "total": "1",
+                  "output": ""
+                }
+              },
+              {
+                "line": 4,
+                "description": "Is 1 at least 3?",
+                "values": {
+                  "i": "1",
+                  "total": "1",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Enter the next iteration.",
+                "values": {
+                  "i": "2",
+                  "total": "1",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Add 2.",
+                "values": {
+                  "i": "2",
+                  "total": "3",
+                  "output": ""
+                }
+              },
+              {
+                "line": 4,
+                "description": "Is 3 at least 3?",
+                "values": {
+                  "i": "2",
+                  "total": "3",
+                  "output": ""
+                }
+              },
+              {
+                "line": 5,
+                "description": "Display the total.",
+                "values": {
+                  "i": "2",
+                  "total": "3",
+                  "output": "3"
+                }
+              },
+              {
+                "line": 2,
+                "description": "Enter the next iteration.",
+                "values": {
+                  "i": "3",
+                  "total": "3",
+                  "output": "3"
+                }
+              },
+              {
+                "line": 3,
+                "description": "Add 3.",
+                "values": {
+                  "i": "3",
+                  "total": "6",
+                  "output": "3"
+                }
+              },
+              {
+                "line": 4,
+                "description": "Is 6 at least 3?",
+                "values": {
+                  "i": "3",
+                  "total": "6",
+                  "output": "3"
+                }
+              },
+              {
+                "line": 5,
+                "description": "Display the total.",
+                "values": {
+                  "i": "3",
+                  "total": "6",
+                  "output": "3\n6"
+                }
+              }
+            ]
+          }
+        }
       }
     },
     "126": {
@@ -1601,6 +2011,133 @@
         "specPoints": [
           "2.3.2"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L122",
+          "L058"
+        ],
+        "specPoints": [
+          "2.3.1",
+          "2.2.1"
+        ],
+        "skillId": "S33",
+        "auditNote": "Q4 allocation batch L121–142; local classroom preview pending.",
+        "replacement": {
+          "question": "A survey accepts whole-number ratings from 2 to 6 inclusive. Write a validation loop that keeps asking until a valid rating is entered.\nTest input sequences 1,2 and 7,6.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "rating = int(input(\"Rating?\"))\nwhile rating < 2 OR rating > 6\n    rating = int(input(\"Try again:\"))\nendwhile\nprint(\"Accepted\")"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Both tests finish with Accepted",
+              "note": "Assume numeric input; 2 and 6 are valid boundaries."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 1,
+                "description": "Read the first rating.",
+                "values": {
+                  "rating": "1",
+                  "output": ""
+                },
+                "run": 1
+              },
+              {
+                "line": 2,
+                "description": "Rating is outside the range.",
+                "values": {
+                  "rating": "1",
+                  "output": ""
+                },
+                "run": 1
+              },
+              {
+                "line": 3,
+                "description": "Read the next rating.",
+                "values": {
+                  "rating": "2",
+                  "output": ""
+                },
+                "run": 1
+              },
+              {
+                "line": 2,
+                "description": "Rating is within the range.",
+                "values": {
+                  "rating": "2",
+                  "output": ""
+                },
+                "run": 1
+              },
+              {
+                "line": 5,
+                "description": "Display Accepted.",
+                "values": {
+                  "rating": "2",
+                  "output": "Accepted"
+                },
+                "run": 1
+              },
+              {
+                "line": 1,
+                "description": "Read the first rating.",
+                "values": {
+                  "rating": "7",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 2,
+                "description": "Rating is outside the range.",
+                "values": {
+                  "rating": "7",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 3,
+                "description": "Read the next rating.",
+                "values": {
+                  "rating": "6",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 2,
+                "description": "Rating is within the range.",
+                "values": {
+                  "rating": "6",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 5,
+                "description": "Display Accepted.",
+                "values": {
+                  "rating": "6",
+                  "output": "Accepted"
+                },
+                "run": 2
+              }
+            ]
+          }
+        }
       }
     },
     "127": {
@@ -1611,6 +2148,84 @@
         "specPoints": [
           "1.3.1"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L124"
+        ],
+        "specPoints": [
+          "2.3.2"
+        ],
+        "skillId": "S34",
+        "auditNote": "Q4 allocation batch L121–142; local classroom preview pending.",
+        "replacement": {
+          "question": "Marks must be whole numbers from 0 to 100. Classify test inputs 50, 0, 100, 101 and \"fifty\" as normal, boundary, invalid or erroneous. Give expected outcomes.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Valid test data",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Input",
+                      "Test type",
+                      "Outcome"
+                    ],
+                    "rows": [
+                      [
+                        "50",
+                        "Normal",
+                        "Accept"
+                      ],
+                      [
+                        "0",
+                        "Boundary",
+                        "Accept"
+                      ],
+                      [
+                        "100",
+                        "Boundary",
+                        "Accept"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Rejected test data",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Input",
+                      "Test type",
+                      "Outcome"
+                    ],
+                    "rows": [
+                      [
+                        "101",
+                        "Invalid",
+                        "Reject"
+                      ],
+                      [
+                        "fifty",
+                        "Erroneous",
+                        "Reject"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Accept 50, 0, 100; reject 101 and fifty",
+              "note": "Validation cannot prove the mark is genuine."
+            }
+          }
+        }
       }
     },
     "128": {
@@ -1939,6 +2554,172 @@
           "answer": "It stores website resources and provides them when clients request them."
         },
         "auditNote": "Relocated existing Q3 from L133 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L128"
+        ],
+        "specPoints": [
+          "2.2.1",
+          "2.2.3"
+        ],
+        "skillId": "S25",
+        "auditNote": "Q4 allocation batch L121–142; local classroom preview pending.",
+        "replacement": {
+          "question": "The scores array contains [3, 8, 5, 9]. Write ERL using a FOR loop to count and display how many scores are at least 6.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "array scores = [3, 8, 5, 9]\ncount = 0\nfor i = 0 to 3\n    if scores[i] >= 6 then\n        count = count + 1\n    endif\nnext i\nprint(count)"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "2",
+              "note": "Indexes 0 to 3 are visited."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 1,
+                "description": "Create the scores array.",
+                "values": {
+                  "i": "—",
+                  "scores[i]": "—",
+                  "count": "—",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Set count to zero.",
+                "values": {
+                  "i": "—",
+                  "scores[i]": "—",
+                  "count": "0",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Visit the next index.",
+                "values": {
+                  "i": "0",
+                  "scores[i]": "3",
+                  "count": "0",
+                  "output": ""
+                }
+              },
+              {
+                "line": 4,
+                "description": "3 >= 6 is false.",
+                "values": {
+                  "i": "0",
+                  "scores[i]": "3",
+                  "count": "0",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Visit the next index.",
+                "values": {
+                  "i": "1",
+                  "scores[i]": "8",
+                  "count": "0",
+                  "output": ""
+                }
+              },
+              {
+                "line": 4,
+                "description": "8 >= 6 is true.",
+                "values": {
+                  "i": "1",
+                  "scores[i]": "8",
+                  "count": "0",
+                  "output": ""
+                }
+              },
+              {
+                "line": 5,
+                "description": "Increase count.",
+                "values": {
+                  "i": "1",
+                  "scores[i]": "8",
+                  "count": "1",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Visit the next index.",
+                "values": {
+                  "i": "2",
+                  "scores[i]": "5",
+                  "count": "1",
+                  "output": ""
+                }
+              },
+              {
+                "line": 4,
+                "description": "5 >= 6 is false.",
+                "values": {
+                  "i": "2",
+                  "scores[i]": "5",
+                  "count": "1",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Visit the next index.",
+                "values": {
+                  "i": "3",
+                  "scores[i]": "9",
+                  "count": "1",
+                  "output": ""
+                }
+              },
+              {
+                "line": 4,
+                "description": "9 >= 6 is true.",
+                "values": {
+                  "i": "3",
+                  "scores[i]": "9",
+                  "count": "1",
+                  "output": ""
+                }
+              },
+              {
+                "line": 5,
+                "description": "Increase count.",
+                "values": {
+                  "i": "3",
+                  "scores[i]": "9",
+                  "count": "2",
+                  "output": ""
+                }
+              },
+              {
+                "line": 8,
+                "description": "Display the count.",
+                "values": {
+                  "i": "3",
+                  "scores[i]": "9",
+                  "count": "2",
+                  "output": "2"
+                }
+              }
+            ]
+          }
+        }
       }
     },
     "131": {
@@ -1954,6 +2735,72 @@
           "answer": "It identifies a network interface for addressing and routing. Four denary numbers separated by dots."
         },
         "auditNote": "Relocated existing Q3 from L132 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L073"
+        ],
+        "specPoints": [
+          "2.2.3"
+        ],
+        "skillId": "S31",
+        "auditNote": "Q4 allocation batch L121–142; local classroom preview pending.",
+        "replacement": {
+          "question": "The Books table contains:\nTitle | Author | Pages\nMaze | Ali | 80\nOcean | Kim | 120\nStars | Lee | 100\nWrite SQL to retrieve Title and Author for books with at least 100 pages. Give the results.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Write the query",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "SELECT Title, Author\nFROM Books\nWHERE Pages >= 100"
+                  }
+                ]
+              },
+              {
+                "title": "Select matching records",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Title",
+                      "Author",
+                      "Pages",
+                      "Match"
+                    ],
+                    "rows": [
+                      [
+                        "Maze",
+                        "Ali",
+                        "80",
+                        "No"
+                      ],
+                      [
+                        "Ocean",
+                        "Kim",
+                        "120",
+                        "Yes"
+                      ],
+                      [
+                        "Stars",
+                        "Lee",
+                        "100",
+                        "Yes"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Ocean, Kim; Stars, Lee",
+              "note": "Only the selected fields appear in the result."
+            }
+          }
+        }
       }
     },
     "132": {
@@ -1969,6 +2816,79 @@
           "answer": "It forwards data between different networks using IP addresses."
         },
         "auditNote": "Relocated existing Q3 from L131 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L125"
+        ],
+        "specPoints": [
+          "2.3.2",
+          "2.2.1"
+        ],
+        "skillId": "S36",
+        "auditNote": "Q4 allocation batch L121–142; local classroom preview pending.",
+        "replacement": {
+          "question": "A program should add extra points to a starting score of 10. Find and correct the logic error. Test with extra = 4 and give the expected output.",
+          "questionCode": "total = 10\nextra = int(input(\"Extra?\"))\ntotal = total - extra\nprint(total)",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "total = 10\nextra = int(input(\"Extra?\"))\ntotal = total + extra\nprint(total)"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "14",
+              "note": "Change subtraction to addition."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 1,
+                "description": "Start with 10.",
+                "values": {
+                  "total": "10",
+                  "extra": "—",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Read the test input.",
+                "values": {
+                  "total": "10",
+                  "extra": "4",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Add 4 instead of subtracting.",
+                "values": {
+                  "total": "14",
+                  "extra": "4",
+                  "output": ""
+                }
+              },
+              {
+                "line": 4,
+                "description": "Display corrected total.",
+                "values": {
+                  "total": "14",
+                  "extra": "4",
+                  "output": "14"
+                }
+              }
+            ]
+          }
+        }
       }
     },
     "133": {
@@ -1984,6 +2904,81 @@
           "answer": "Users share limited bandwidth, so each may get a lower data transfer rate."
         },
         "auditNote": "Relocated existing Q3 from L130 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L068"
+        ],
+        "specPoints": [
+          "2.2.3"
+        ],
+        "skillId": "S27",
+        "auditNote": "Q4 allocation batch L121–142; local classroom preview pending.",
+        "replacement": {
+          "question": "A library stores a record for each book: its title, number of pages and whether it is on loan. Suggest a meaningful field name and data type for each.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Identify the fields",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Field",
+                      "Example"
+                    ],
+                    "rows": [
+                      [
+                        "title",
+                        "Maze"
+                      ],
+                      [
+                        "pages",
+                        "120"
+                      ],
+                      [
+                        "onLoan",
+                        "true"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Choose data types",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Field",
+                      "Type"
+                    ],
+                    "rows": [
+                      [
+                        "title",
+                        "String"
+                      ],
+                      [
+                        "pages",
+                        "Integer"
+                      ],
+                      [
+                        "onLoan",
+                        "Boolean"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "title: String; pages: Integer; onLoan: Boolean",
+              "note": "A record groups related fields."
+            }
+          }
+        }
       }
     },
     "134": {
@@ -1994,6 +2989,53 @@
         "specPoints": [
           "1.3.2"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L025"
+        ],
+        "specPoints": [
+          "1.3.1"
+        ],
+        "skillId": "S45",
+        "auditNote": "Q4 allocation batch L121–142; local classroom preview pending.",
+        "replacement": {
+          "question": "Draw a star network with four computers and a central switch. Explain what happens if one computer's cable breaks, then if the switch fails.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Place the devices",
+                "blocks": [
+                  {
+                    "type": "star-topology-grid",
+                    "endpoints": 4,
+                    "reveal": 1
+                  }
+                ]
+              },
+              {
+                "title": "Connect to the switch",
+                "blocks": [
+                  {
+                    "type": "star-topology-grid",
+                    "endpoints": 4,
+                    "reveal": 2
+                  },
+                  {
+                    "type": "text",
+                    "text": "One broken cable affects that computer. A failed switch stops communication through the switch."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Cable: one computer; switch: all four",
+              "note": "The failure cases are separate."
+            }
+          }
+        }
       }
     },
     "135": {
@@ -2009,6 +3051,59 @@
           "answer": "It uses pulses of light. It can transmit data quickly over long distances."
         },
         "auditNote": "Match taught fibre-optic explanation and specification mapping."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L101"
+        ],
+        "specPoints": [
+          "1.2.4"
+        ],
+        "skillId": "S04",
+        "auditNote": "Q4 allocation batch L121–142; local classroom preview pending.",
+        "replacement": {
+          "question": "Use two separate copies of 10010101. Perform one logical left shift on the first and one logical right shift on the second. State which bits are discarded.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Logical left shift",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "mode": "shift",
+                    "bits": "10010101",
+                    "direction": "left"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Discard the leftmost 1; fill the right with 0."
+                  }
+                ]
+              },
+              {
+                "title": "Logical right shift",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "mode": "shift",
+                    "bits": "10010101",
+                    "direction": "right"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Start again with the original byte. Discard the rightmost 1."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Left: 00101010; right: 01001010",
+              "note": "Logical shifts discard bits that leave the byte."
+            }
+          }
+        }
       }
     },
     "136": {
@@ -2019,6 +3114,102 @@
         "specPoints": [
           "1.3.2"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L051",
+          "L053"
+        ],
+        "specPoints": [
+          "2.2.1"
+        ],
+        "skillId": "S15",
+        "auditNote": "Q4 allocation batch L121–142; local classroom preview pending.",
+        "replacement": {
+          "question": "Cinema tickets cost £4 each. Write a program to input a whole-number quantity, calculate the cost and display it. Test quantities 2 and 5.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "tickets = int(input(\"Tickets?\"))\ncost = tickets * 4\nprint(cost)"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "8; 20",
+              "note": "Each test is a separate run."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 1,
+                "description": "Read the number of tickets.",
+                "values": {
+                  "tickets": "2",
+                  "cost": "—",
+                  "output": ""
+                },
+                "run": 1
+              },
+              {
+                "line": 2,
+                "description": "Multiply by 4.",
+                "values": {
+                  "tickets": "2",
+                  "cost": "8",
+                  "output": ""
+                },
+                "run": 1
+              },
+              {
+                "line": 3,
+                "description": "Display the cost.",
+                "values": {
+                  "tickets": "2",
+                  "cost": "8",
+                  "output": "8"
+                },
+                "run": 1
+              },
+              {
+                "line": 1,
+                "description": "Read the number of tickets.",
+                "values": {
+                  "tickets": "5",
+                  "cost": "—",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 2,
+                "description": "Multiply by 4.",
+                "values": {
+                  "tickets": "5",
+                  "cost": "20",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 3,
+                "description": "Display the cost.",
+                "values": {
+                  "tickets": "5",
+                  "cost": "20",
+                  "output": "20"
+                },
+                "run": 2
+              }
+            ]
+          }
+        }
       }
     },
     "137": {
@@ -2029,6 +3220,58 @@
         "specPoints": [
           "1.3.2"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L024",
+          "L134"
+        ],
+        "specPoints": [
+          "1.3.1",
+          "1.3.2"
+        ],
+        "skillId": "S46",
+        "auditNote": "Q4 allocation batch L121–142; local classroom preview pending.",
+        "replacement": {
+          "question": "A browser needs to contact a website on another network. Explain the DNS lookup and identify the device that connects networks.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Find the IP address",
+                "blocks": [
+                  {
+                    "type": "network-process",
+                    "kind": "dns-routing",
+                    "stage": 0
+                  },
+                  {
+                    "type": "text",
+                    "text": "DNS translates the domain name into an IP address."
+                  }
+                ]
+              },
+              {
+                "title": "Connect the networks",
+                "blocks": [
+                  {
+                    "type": "network-route",
+                    "route": "remote"
+                  },
+                  {
+                    "type": "text",
+                    "text": "A router forwards data between networks."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "DNS returns the IP address; router connects networks",
+              "note": "DNS does not deliver the web page."
+            }
+          }
+        }
       }
     },
     "138": {
@@ -2044,6 +3287,131 @@
           "answer": "Without the key, an attacker cannot easily read ciphertext. Encryption does not prevent theft or deletion."
         },
         "auditNote": "Relocated existing Q3 from L140 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L057"
+        ],
+        "specPoints": [
+          "2.2.1"
+        ],
+        "skillId": "S20",
+        "auditNote": "Q4 allocation batch L121–142; local classroom preview pending.",
+        "replacement": {
+          "question": "A pupil earns 3 points each day for 4 days. Write ERL using a FOR loop and a running total. Display the final total.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "total = 0\nfor day = 1 to 4\n    total = total + 3\nnext day\nprint(total)"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "12",
+              "note": "The total increases once per day."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 1,
+                "description": "Start at zero.",
+                "values": {
+                  "day": "—",
+                  "total": "0",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Start the next day.",
+                "values": {
+                  "day": "1",
+                  "total": "0",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Add 3.",
+                "values": {
+                  "day": "1",
+                  "total": "3",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Start the next day.",
+                "values": {
+                  "day": "2",
+                  "total": "3",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Add 3.",
+                "values": {
+                  "day": "2",
+                  "total": "6",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Start the next day.",
+                "values": {
+                  "day": "3",
+                  "total": "6",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Add 3.",
+                "values": {
+                  "day": "3",
+                  "total": "9",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Start the next day.",
+                "values": {
+                  "day": "4",
+                  "total": "9",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Add 3.",
+                "values": {
+                  "day": "4",
+                  "total": "12",
+                  "output": ""
+                }
+              },
+              {
+                "line": 5,
+                "description": "Display the total.",
+                "values": {
+                  "day": "4",
+                  "total": "12",
+                  "output": "12"
+                }
+              }
+            ]
+          }
+        }
       }
     },
     "139": {
@@ -2059,6 +3427,169 @@
           "answer": "Access to source code, with modification and redistribution under the licence terms."
         },
         "auditNote": "Relocated existing Q3 from L145 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L089"
+        ],
+        "specPoints": [
+          "2.2.1",
+          "2.1.2"
+        ],
+        "skillId": "S22",
+        "auditNote": "Q4 allocation batch L121–142; local classroom preview pending.",
+        "replacement": {
+          "question": "Trace the nested loops. Record a, b and each value displayed.",
+          "questionCode": "for a = 1 to 2\n    for b = 1 to 3\n        print(a * 10 + b)\n    next b\nnext a",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "for a = 1 to 2\n    for b = 1 to 3\n        print(a * 10 + b)\n    next b\nnext a"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "11, 12, 13, 21, 22, 23",
+              "note": "The inner loop runs three times for each outer iteration."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 1,
+                "description": "Start the outer loop.",
+                "values": {
+                  "a": "1",
+                  "b": "—",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Start the inner iteration.",
+                "values": {
+                  "a": "1",
+                  "b": "1",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Display the value.",
+                "values": {
+                  "a": "1",
+                  "b": "1",
+                  "output": "11"
+                }
+              },
+              {
+                "line": 2,
+                "description": "Start the inner iteration.",
+                "values": {
+                  "a": "1",
+                  "b": "2",
+                  "output": "11"
+                }
+              },
+              {
+                "line": 3,
+                "description": "Display the value.",
+                "values": {
+                  "a": "1",
+                  "b": "2",
+                  "output": "11\n12"
+                }
+              },
+              {
+                "line": 2,
+                "description": "Start the inner iteration.",
+                "values": {
+                  "a": "1",
+                  "b": "3",
+                  "output": "11\n12"
+                }
+              },
+              {
+                "line": 3,
+                "description": "Display the value.",
+                "values": {
+                  "a": "1",
+                  "b": "3",
+                  "output": "11\n12\n13"
+                }
+              },
+              {
+                "line": 1,
+                "description": "Start the outer loop.",
+                "values": {
+                  "a": "2",
+                  "b": "—",
+                  "output": "11\n12\n13"
+                }
+              },
+              {
+                "line": 2,
+                "description": "Start the inner iteration.",
+                "values": {
+                  "a": "2",
+                  "b": "1",
+                  "output": "11\n12\n13"
+                }
+              },
+              {
+                "line": 3,
+                "description": "Display the value.",
+                "values": {
+                  "a": "2",
+                  "b": "1",
+                  "output": "11\n12\n13\n21"
+                }
+              },
+              {
+                "line": 2,
+                "description": "Start the inner iteration.",
+                "values": {
+                  "a": "2",
+                  "b": "2",
+                  "output": "11\n12\n13\n21"
+                }
+              },
+              {
+                "line": 3,
+                "description": "Display the value.",
+                "values": {
+                  "a": "2",
+                  "b": "2",
+                  "output": "11\n12\n13\n21\n22"
+                }
+              },
+              {
+                "line": 2,
+                "description": "Start the inner iteration.",
+                "values": {
+                  "a": "2",
+                  "b": "3",
+                  "output": "11\n12\n13\n21\n22"
+                }
+              },
+              {
+                "line": 3,
+                "description": "Display the value.",
+                "values": {
+                  "a": "2",
+                  "b": "3",
+                  "output": "11\n12\n13\n21\n22\n23"
+                }
+              }
+            ]
+          }
+        }
       }
     },
     "140": {
@@ -2074,6 +3605,131 @@
           "answer": "Transferring web resources between a browser and a web server."
         },
         "auditNote": "Relocated existing Q3 from L138 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L020",
+          "L053"
+        ],
+        "specPoints": [
+          "2.2.1",
+          "2.2.2"
+        ],
+        "skillId": "S16",
+        "auditNote": "Q4 allocation batch L121–142; local classroom preview pending.",
+        "replacement": {
+          "question": "Write ERL to input two whole numbers, convert them to integers, add them and display the total. Test (4,7) and (12,3).",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "first = int(input(\"First?\"))\nsecond = int(input(\"Second?\"))\ntotal = first + second\nprint(total)"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "11; 15",
+              "note": "int converts numeric text to an integer."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 1,
+                "description": "Convert the first input to an integer.",
+                "values": {
+                  "first": "4",
+                  "second": "—",
+                  "total": "—",
+                  "output": ""
+                },
+                "run": 1
+              },
+              {
+                "line": 2,
+                "description": "Convert the second input to an integer.",
+                "values": {
+                  "first": "4",
+                  "second": "7",
+                  "total": "—",
+                  "output": ""
+                },
+                "run": 1
+              },
+              {
+                "line": 3,
+                "description": "Add the integers.",
+                "values": {
+                  "first": "4",
+                  "second": "7",
+                  "total": "11",
+                  "output": ""
+                },
+                "run": 1
+              },
+              {
+                "line": 4,
+                "description": "Display the total.",
+                "values": {
+                  "first": "4",
+                  "second": "7",
+                  "total": "11",
+                  "output": "11"
+                },
+                "run": 1
+              },
+              {
+                "line": 1,
+                "description": "Convert the first input to an integer.",
+                "values": {
+                  "first": "12",
+                  "second": "—",
+                  "total": "—",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 2,
+                "description": "Convert the second input to an integer.",
+                "values": {
+                  "first": "12",
+                  "second": "3",
+                  "total": "—",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 3,
+                "description": "Add the integers.",
+                "values": {
+                  "first": "12",
+                  "second": "3",
+                  "total": "15",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 4,
+                "description": "Display the total.",
+                "values": {
+                  "first": "12",
+                  "second": "3",
+                  "total": "15",
+                  "output": "15"
+                },
+                "run": 2
+              }
+            ]
+          }
+        }
       }
     },
     "141": {
@@ -2089,6 +3745,96 @@
           "answer": "To reduce unauthorised access and possible damage."
         },
         "auditNote": "Relocated existing Q3 from L142 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L074"
+        ],
+        "specPoints": [
+          "2.2.3",
+          "2.2.1"
+        ],
+        "skillId": "S32",
+        "auditNote": "Q4 allocation batch L121–142; local classroom preview pending.",
+        "replacement": {
+          "question": "A game rolls a number from 1 to 6 inclusive. Write ERL to display Win for 5 or 6 and Try again otherwise. State the possible outcomes.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "roll = random(1,6)\nif roll >= 5 then\n    print(\"Win\")\nelse\n    print(\"Try again\")\nendif"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "1–4: Try again; 5–6: Win",
+              "note": "The random runs shown are examples."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 1,
+                "description": "Generate a possible random value.",
+                "values": {
+                  "roll": "4",
+                  "output": ""
+                },
+                "run": 1
+              },
+              {
+                "line": 2,
+                "description": "4 >= 5 is false.",
+                "values": {
+                  "roll": "4",
+                  "output": ""
+                },
+                "run": 1
+              },
+              {
+                "line": 5,
+                "description": "Display the matching result.",
+                "values": {
+                  "roll": "4",
+                  "output": "Try again"
+                },
+                "run": 1
+              },
+              {
+                "line": 1,
+                "description": "Generate a possible random value.",
+                "values": {
+                  "roll": "6",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 2,
+                "description": "6 >= 5 is true.",
+                "values": {
+                  "roll": "6",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 3,
+                "description": "Display the matching result.",
+                "values": {
+                  "roll": "6",
+                  "output": "Win"
+                },
+                "run": 2
+              }
+            ]
+          }
+        }
       }
     },
     "142": {
@@ -2104,6 +3850,63 @@
           "answer": "Capturing data while it is being transmitted."
         },
         "auditNote": "Relocated existing Q3 from L141 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L053"
+        ],
+        "specPoints": [
+          "2.2.1"
+        ],
+        "skillId": "S17",
+        "auditNote": "Q4 allocation batch L121–142; local classroom preview pending.",
+        "replacement": {
+          "question": "Evaluate these ERL expressions: 19 DIV 4, 19 MOD 4, and (19 + 5) DIV 4. Show the working.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Whole-number division",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Expression",
+                      "Working",
+                      "Result"
+                    ],
+                    "rows": [
+                      [
+                        "19 DIV 4",
+                        "4 × 4 = 16",
+                        "4"
+                      ],
+                      [
+                        "19 MOD 4",
+                        "19 − 16",
+                        "3"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Evaluate brackets first",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "(19 + 5) DIV 4 = 24 DIV 4 = 6."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "4; 3; 6",
+              "note": "DIV gives the whole-number quotient; MOD gives the remainder."
+            }
+          }
+        }
       }
     },
     "143": {
