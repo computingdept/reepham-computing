@@ -1168,18 +1168,24 @@
           "1.2.4 Numbers"
         ],
         "skillId": "S01",
-        "auditNote": "Staged for teacher review; publication remains gated to L129. OCR J277 v3.1 (May 2026), pp. 8–9. No shared renderer edits.",
+        "auditNote": "Reviewed numerical pilot enabled; SVG visual uses the shared binary-place-grid component. Teacher classroom preview pending. OCR J277 v3.1 (May 2026), pp. 8–9.",
         "replacement": {
           "question": "Using eight unsigned bits, explain why the maximum value is 255 rather than 256.",
           "worked": {
             "presentation": "stepper",
             "steps": [
               {
-                "title": "Use all eight bits",
+                "title": "Set all eight bits to 1",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "Place: 128 64 32 16  8  4  2  1\nBit:     1  1  1  1  1  1  1  1"
+                    "type": "binary-place-grid",
+                    "rows": [
+                      {
+                        "label": "Largest pattern",
+                        "bits": "11111111"
+                      }
+                    ],
+                    "showValue": false
                   }
                 ]
               },
@@ -1187,12 +1193,41 @@
                 "title": "Add the place values",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "128 + 64 + 32 + 16\n+ 8 + 4 + 2 + 1 = 255"
+                    "type": "binary-place-grid",
+                    "rows": [
+                      {
+                        "label": "Largest pattern",
+                        "bits": "11111111"
+                      }
+                    ],
+                    "showValue": true
                   },
                   {
                     "type": "text",
-                    "text": "There are 256 different patterns, including zero."
+                    "text": "128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255."
+                  }
+                ]
+              },
+              {
+                "title": "Compare the smallest and largest values",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "rows": [
+                      {
+                        "label": "Smallest pattern",
+                        "bits": "00000000"
+                      },
+                      {
+                        "label": "Largest pattern",
+                        "bits": "11111111"
+                      }
+                    ],
+                    "showValue": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "There are 256 patterns, including zero."
                   }
                 ]
               }
@@ -1314,36 +1349,39 @@
           "1.2.4 Numbers"
         ],
         "skillId": "S03",
-        "auditNote": "Staged for teacher review; publication remains gated to L129. OCR J277 v3.1 (May 2026), pp. 8–9. No shared renderer edits.",
+        "auditNote": "Reviewed numerical pilot enabled; SVG visual uses the shared binary-place-grid component. Teacher classroom preview pending. OCR J277 v3.1 (May 2026), pp. 8–9.",
         "replacement": {
           "question": "Convert hexadecimal 2A to 8-bit binary. Show the two 4-bit groups.",
           "worked": {
             "presentation": "stepper",
             "steps": [
               {
-                "title": "Convert 2",
+                "title": "Convert the high nibble",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "Place: 8 4 2 1\nBit:   0 0 1 0"
+                    "type": "binary-place-grid",
+                    "mode": "hex",
+                    "hex": "2A",
+                    "reveal": 1
+                  },
+                  {
+                    "type": "text",
+                    "text": "2 = 0010 using 8, 4, 2, 1."
                   }
                 ]
               },
               {
-                "title": "Convert A",
+                "title": "Convert the low nibble",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "A = 10 = 8 + 2\nPlace: 8 4 2 1\nBit:   1 0 1 0"
-                  }
-                ]
-              },
-              {
-                "title": "Join the groups",
-                "blocks": [
+                    "type": "binary-place-grid",
+                    "mode": "hex",
+                    "hex": "2A",
+                    "reveal": 2
+                  },
                   {
-                    "type": "code",
-                    "text": "0010 | 1010"
+                    "type": "text",
+                    "text": "A = 10 = 8 + 2, so the low nibble is 1010."
                   }
                 ]
               }
@@ -1379,7 +1417,7 @@
           "1.2.4 Numbers"
         ],
         "skillId": "S04",
-        "auditNote": "Staged for teacher review; publication remains gated to L129. OCR J277 v3.1 (May 2026), pp. 8–9. No shared renderer edits.",
+        "auditNote": "Reviewed numerical pilot enabled; SVG visual uses the shared binary-place-grid component. Teacher classroom preview pending. OCR J277 v3.1 (May 2026), pp. 8–9.",
         "replacement": {
           "question": "An 8-bit register contains 00010110. Perform a logical left shift by two places. Give the resulting 8-bit binary number and its denary value.",
           "worked": {
@@ -1389,12 +1427,14 @@
                 "title": "Shift left once",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "00010110\n00101100"
+                    "type": "binary-place-grid",
+                    "mode": "shift",
+                    "bits": "00010110",
+                    "direction": "left"
                   },
                   {
                     "type": "text",
-                    "text": "Move every bit one place left. Fill the rightmost position with zero."
+                    "text": "Move each bit one place left. Discard the leftmost bit and fill the right with zero."
                   }
                 ]
               },
@@ -1402,8 +1442,14 @@
                 "title": "Shift left again",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "00101100\n01011000"
+                    "type": "binary-place-grid",
+                    "mode": "shift",
+                    "bits": "00101100",
+                    "direction": "left"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Repeat the same process using the result of the first shift."
                   }
                 ]
               },
@@ -1411,12 +1457,18 @@
                 "title": "Convert to denary",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "64 + 16 + 8 = 88"
+                    "type": "binary-place-grid",
+                    "rows": [
+                      {
+                        "label": "After two shifts",
+                        "bits": "01011000"
+                      }
+                    ],
+                    "showValue": true
                   },
                   {
                     "type": "text",
-                    "text": "No 1 bits were discarded."
+                    "text": "64 + 16 + 8 = 88. No 1 bits were discarded."
                   }
                 ]
               }
