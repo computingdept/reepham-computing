@@ -237,11 +237,16 @@ function applyPublishedH446Q2(course='h446'){
       explanation.className='h446-q2-explain';
       explanation.textContent=entry.explanation;
       answerPanel.replaceChildren(...(label?[label]:[]),verdict,explanation);
-      if(!document.getElementById('h446-q2-style')){
+      // Load the approved course-specific Q2 presentation at its point of use.
+      // J277 lesson loaders may still reference older classroom-polish assets.
+      const styleId=course==='j277'?'j277-q2-style':'h446-q2-style';
+      if(!document.getElementById(styleId)){
         const style=document.createElement('link');
-        style.id='h446-q2-style';
+        style.id=styleId;
         style.rel='stylesheet';
-        style.href='../../../assets/h446-lesson/h446-q2.css';
+        style.href=course==='j277'
+          ?'../../../assets/j277/do-now-q2.css?v=20261213-q2-global1'
+          :'../../../assets/h446-lesson/h446-q2.css';
         document.head.append(style);
       }
       if(course==='h446')section.dataset.h446Q2Published='true';
