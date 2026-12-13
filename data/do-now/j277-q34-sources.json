@@ -3947,6 +3947,93 @@
           "answer": "Downloading email from a mail server to a device."
         },
         "auditNote": "Relocated existing Q3 from L139 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L108"
+        ],
+        "specPoints": [
+          "2.1.3"
+        ],
+        "skillId": "S37",
+        "auditNote": "Q4 allocation batch L145–164; local classroom preview pending.",
+        "replacement": {
+          "question": "Use linear search to look for 8 in [5, 3, 9, 2]. List the values checked, the number of comparisons and the result.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Check index 0",
+                "blocks": [
+                  {
+                    "type": "linear-search-grid",
+                    "values": [
+                      5,
+                      3,
+                      9,
+                      2
+                    ],
+                    "target": 8,
+                    "checked": 1
+                  }
+                ]
+              },
+              {
+                "title": "Check index 1",
+                "blocks": [
+                  {
+                    "type": "linear-search-grid",
+                    "values": [
+                      5,
+                      3,
+                      9,
+                      2
+                    ],
+                    "target": 8,
+                    "checked": 2
+                  }
+                ]
+              },
+              {
+                "title": "Check index 2",
+                "blocks": [
+                  {
+                    "type": "linear-search-grid",
+                    "values": [
+                      5,
+                      3,
+                      9,
+                      2
+                    ],
+                    "target": 8,
+                    "checked": 3
+                  }
+                ]
+              },
+              {
+                "title": "Check index 3",
+                "blocks": [
+                  {
+                    "type": "linear-search-grid",
+                    "values": [
+                      5,
+                      3,
+                      9,
+                      2
+                    ],
+                    "target": 8,
+                    "checked": 4
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "5, 3, 9, 2; 4 comparisons; not found",
+              "note": "All four values must be checked when the target is absent."
+            }
+          }
+        }
       }
     },
     "146": {
@@ -3962,6 +4049,39 @@
           "answer": "Each pixel has a colour code stored in binary."
         },
         "auditNote": "Relocated existing Q3 from L163 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L145",
+          "L090"
+        ],
+        "specPoints": [
+          "2.4.1"
+        ],
+        "skillId": "S44",
+        "auditNote": "Q4 allocation batch L145–164; local classroom preview pending.",
+        "replacement": {
+          "question": "Draw and label the logic circuit for Q = (A OR B) AND C. Label the output of the first gate X and complete its truth table.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Evaluate the circuit",
+                "blocks": [
+                  {
+                    "type": "logic-circuit-stepper",
+                    "first": "OR",
+                    "second": "AND"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Completed truth table",
+              "note": "X = A OR B; Q = X AND C."
+            }
+          }
+        }
       }
     },
     "147": {
@@ -3972,6 +4092,90 @@
         "specPoints": [
           "2.2.1"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L054"
+        ],
+        "specPoints": [
+          "2.2.1",
+          "2.4.1"
+        ],
+        "skillId": "S42",
+        "auditNote": "Q4 allocation batch L145–164; local classroom preview pending.",
+        "replacement": {
+          "question": "A game allows entry when member AND NOT banned is true. Evaluate the condition for (true,false), (true,true) and (false,false), in that order.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Reverse banned",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "member",
+                      "banned",
+                      "NOT banned"
+                    ],
+                    "rows": [
+                      [
+                        "true",
+                        "false",
+                        "true"
+                      ],
+                      [
+                        "true",
+                        "true",
+                        "false"
+                      ],
+                      [
+                        "false",
+                        "false",
+                        "true"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Apply AND",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "member",
+                      "NOT banned",
+                      "Entry"
+                    ],
+                    "rows": [
+                      [
+                        "true",
+                        "true",
+                        "true"
+                      ],
+                      [
+                        "true",
+                        "false",
+                        "false"
+                      ],
+                      [
+                        "false",
+                        "true",
+                        "false"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "true; false; false",
+              "note": "Both parts of the AND condition must be true."
+            }
+          }
+        }
       }
     },
     "148": {
@@ -3982,6 +4186,97 @@
         "specPoints": [
           "2.2.1"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L058"
+        ],
+        "specPoints": [
+          "2.2.1"
+        ],
+        "skillId": "S21",
+        "auditNote": "Q4 allocation batch L145–164; local classroom preview pending.",
+        "replacement": {
+          "question": "Write a WHILE loop that asks for whole numbers until the user enters 0. Then display Finished. Test inputs 3, 1, 0.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "number = int(input(\"Number?\"))\nwhile number != 0\n    number = int(input(\"Number?\"))\nendwhile\nprint(\"Finished\")"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Finished",
+              "note": "Re-prompt inside the loop; zero ends the loop."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 1,
+                "description": "Read 3.",
+                "values": {
+                  "number": "3",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "3 is not 0, so repeat.",
+                "values": {
+                  "number": "3",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Read 1.",
+                "values": {
+                  "number": "1",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "1 is not 0, so repeat.",
+                "values": {
+                  "number": "1",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Read 0.",
+                "values": {
+                  "number": "0",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "0 is the stopping value.",
+                "values": {
+                  "number": "0",
+                  "output": ""
+                }
+              },
+              {
+                "line": 5,
+                "description": "Display Finished.",
+                "values": {
+                  "number": "0",
+                  "output": "Finished"
+                }
+              }
+            ]
+          }
+        }
       }
     },
     "149": {
@@ -3997,6 +4292,87 @@
           "answer": "True or false."
         },
         "auditNote": "Relocated existing Q3 from L151 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L109"
+        ],
+        "specPoints": [
+          "2.1.3"
+        ],
+        "skillId": "S38",
+        "auditNote": "Q4 allocation batch L145–164; local classroom preview pending.",
+        "replacement": {
+          "question": "Use binary search to find 17 in [2, 5, 8, 11, 14, 17, 20]. Show low, high and mid at each comparison. Give the final index.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "First midpoint",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Low",
+                      "High",
+                      "Mid",
+                      "Value"
+                    ],
+                    "rows": [
+                      [
+                        "0",
+                        "6",
+                        "3",
+                        "11"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "17 > 11, so low = 4."
+                  }
+                ]
+              },
+              {
+                "title": "Second midpoint",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Low",
+                      "High",
+                      "Mid",
+                      "Value"
+                    ],
+                    "rows": [
+                      [
+                        "0",
+                        "6",
+                        "3",
+                        "11"
+                      ],
+                      [
+                        "4",
+                        "6",
+                        "5",
+                        "17"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "17 matches. Stop."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Index 5; 2 comparisons",
+              "note": "The list must be sorted."
+            }
+          }
+        }
       }
     },
     "150": {
@@ -4007,6 +4383,113 @@
         "specPoints": [
           "2.2.1"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L056"
+        ],
+        "specPoints": [
+          "2.2.1"
+        ],
+        "skillId": "S18",
+        "auditNote": "Q4 allocation batch L145–164; local classroom preview pending.",
+        "replacement": {
+          "question": "A quiz gives Gold for scores of 8 or more, Silver for 5 to 7 and Bronze otherwise. Write IF/ELSEIF/ELSE using score. Test 8, 5 and 4.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "if score >= 8 then\n    print(\"Gold\")\nelseif score >= 5 then\n    print(\"Silver\")\nelse\n    print(\"Bronze\")\nendif"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Gold; Silver; Bronze",
+              "note": "Only the first matching branch runs."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 1,
+                "description": "8 >= 8 is true.",
+                "values": {
+                  "score": "8",
+                  "output": ""
+                },
+                "run": 1
+              },
+              {
+                "line": 2,
+                "description": "Display Gold.",
+                "values": {
+                  "score": "8",
+                  "output": "Gold"
+                },
+                "run": 1
+              },
+              {
+                "line": 1,
+                "description": "5 >= 8 is false.",
+                "values": {
+                  "score": "5",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 3,
+                "description": "5 >= 5 is true.",
+                "values": {
+                  "score": "5",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 4,
+                "description": "Display the matching result.",
+                "values": {
+                  "score": "5",
+                  "output": "Silver"
+                },
+                "run": 2
+              },
+              {
+                "line": 1,
+                "description": "4 >= 8 is false.",
+                "values": {
+                  "score": "4",
+                  "output": ""
+                },
+                "run": 3
+              },
+              {
+                "line": 3,
+                "description": "4 >= 5 is false.",
+                "values": {
+                  "score": "4",
+                  "output": ""
+                },
+                "run": 3
+              },
+              {
+                "line": 6,
+                "description": "Display the matching result.",
+                "values": {
+                  "score": "4",
+                  "output": "Bronze"
+                },
+                "run": 3
+              }
+            ]
+          }
+        }
       }
     },
     "151": {
@@ -4022,6 +4505,65 @@
           "answer": "A character is one character; a string is a sequence of characters."
         },
         "auditNote": "Relocated existing Q3 from L149 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L063"
+        ],
+        "specPoints": [
+          "2.2.1"
+        ],
+        "skillId": "S23",
+        "auditNote": "Q4 allocation batch L145–164; local classroom preview pending.",
+        "replacement": {
+          "question": "The string word stores Computer. Write ERL to display its length and then three characters starting at index 1. Give the outputs.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "word = \"Computer\"\nprint(word.length)\nprint(word.substring(1,3))"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "8; omp",
+              "note": "The first character has index 0."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 1,
+                "description": "Store the string.",
+                "values": {
+                  "word": "Computer",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "The length is 8.",
+                "values": {
+                  "word": "Computer",
+                  "output": "8"
+                }
+              },
+              {
+                "line": 3,
+                "description": "Read three characters starting at index 1.",
+                "values": {
+                  "word": "Computer",
+                  "output": "8\nomp"
+                }
+              }
+            ]
+          }
+        }
       }
     },
     "152": {
@@ -4032,6 +4574,96 @@
         "specPoints": [
           "2.3.2"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L129"
+        ],
+        "specPoints": [
+          "2.2.3"
+        ],
+        "skillId": "S28",
+        "auditNote": "Q4 allocation batch L145–164; local classroom preview pending.",
+        "replacement": {
+          "question": "Write a function area(width,height) that returns the area of a rectangle. Call it with 4 and 6, store the returned value in result, then display result.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "function area(width,height)\n    return width * height\nendfunction\nresult = area(4,6)\nprint(result)"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "24",
+              "note": "The function returns; the main program prints."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 4,
+                "description": "Call area with arguments 4 and 6.",
+                "values": {
+                  "width": "—",
+                  "height": "—",
+                  "returned": "—",
+                  "result": "—",
+                  "output": ""
+                }
+              },
+              {
+                "line": 1,
+                "description": "Bind the parameters.",
+                "values": {
+                  "width": "4",
+                  "height": "6",
+                  "returned": "—",
+                  "result": "—",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Return the area.",
+                "values": {
+                  "width": "4",
+                  "height": "6",
+                  "returned": "24",
+                  "result": "—",
+                  "output": ""
+                }
+              },
+              {
+                "line": 4,
+                "description": "Store the returned value.",
+                "values": {
+                  "width": "—",
+                  "height": "—",
+                  "returned": "24",
+                  "result": "24",
+                  "output": ""
+                }
+              },
+              {
+                "line": 5,
+                "description": "Display result.",
+                "values": {
+                  "width": "—",
+                  "height": "—",
+                  "returned": "24",
+                  "result": "24",
+                  "output": "24"
+                }
+              }
+            ]
+          }
+        }
       }
     },
     "153": {
@@ -4042,6 +4674,85 @@
         "specPoints": [
           "2.3.1"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L065"
+        ],
+        "specPoints": [
+          "2.2.3"
+        ],
+        "skillId": "S24",
+        "auditNote": "Q4 allocation batch L145–164; local classroom preview pending.",
+        "replacement": {
+          "question": "The array points contains [4, 7, 2, 9]. Write ERL to set index 1 to 10 and index 3 to the value at index 0 plus 2. Display index 3. Give the final array.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "array points = [4, 7, 2, 9]\npoints[1] = 10\npoints[3] = points[0] + 2\nprint(points[3])"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "[4, 10, 2, 6]; output 6",
+              "note": "Array indexes start at zero."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 1,
+                "description": "Create the array.",
+                "values": {
+                  "points[0]": "4",
+                  "points[1]": "7",
+                  "points[2]": "2",
+                  "points[3]": "9",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Change index 1.",
+                "values": {
+                  "points[0]": "4",
+                  "points[1]": "10",
+                  "points[2]": "2",
+                  "points[3]": "9",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Set index 3 to 4 + 2.",
+                "values": {
+                  "points[0]": "4",
+                  "points[1]": "10",
+                  "points[2]": "2",
+                  "points[3]": "6",
+                  "output": ""
+                }
+              },
+              {
+                "line": 4,
+                "description": "Display index 3.",
+                "values": {
+                  "points[0]": "4",
+                  "points[1]": "10",
+                  "points[2]": "2",
+                  "points[3]": "6",
+                  "output": "6"
+                }
+              }
+            ]
+          }
+        }
       }
     },
     "154": {
@@ -4057,6 +4768,73 @@
           "answer": "To explain the code to a reader. It does not affect program execution."
         },
         "auditNote": "Relocated existing Q3 from L156 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L072"
+        ],
+        "specPoints": [
+          "2.2.3"
+        ],
+        "skillId": "S30",
+        "auditNote": "Q4 allocation batch L145–164; local classroom preview pending.",
+        "replacement": {
+          "question": "An existing empty file scores.txt is ready. Write ERL to open it, write 8 and 12 on separate lines and close it. State the final contents.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "file = open(\"scores.txt\")\nfile.writeLine(\"8\")\nfile.writeLine(\"12\")\nfile.close()"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "8\n12",
+              "note": "These lines are saved to a file, not displayed."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 1,
+                "description": "Open the existing empty file.",
+                "values": {
+                  "file": "Open",
+                  "contents": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Write the first line.",
+                "values": {
+                  "file": "Open",
+                  "contents": "8"
+                }
+              },
+              {
+                "line": 3,
+                "description": "Write the second line.",
+                "values": {
+                  "file": "Open",
+                  "contents": "8\n12"
+                }
+              },
+              {
+                "line": 4,
+                "description": "Close the file.",
+                "values": {
+                  "file": "Closed",
+                  "contents": "8\n12"
+                }
+              }
+            ]
+          }
+        }
       }
     },
     "155": {
@@ -4067,6 +4845,49 @@
         "specPoints": [
           "2.3.2"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L052",
+          "L076"
+        ],
+        "specPoints": [
+          "2.2.1",
+          "2.3.1"
+        ],
+        "skillId": "S47",
+        "auditNote": "Q4 allocation batch L145–164; local classroom preview pending.",
+        "replacement": {
+          "question": "A program charges £5 for each ticket. A constant called TICKET_PRICE has already been set to 5. Rewrite the calculations using this constant:\nchildCost = childTickets * 5\nadultCost = adultTickets * 5\nExplain one benefit.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Identify the repeated value",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "Both calculations use the same ticket price, 5."
+                  }
+                ]
+              },
+              {
+                "title": "Use the named constant",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "childCost = childTickets * TICKET_PRICE\nadultCost = adultTickets * TICKET_PRICE"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Both calculations use TICKET_PRICE",
+              "note": "The price is named clearly and can be changed in one place."
+            }
+          }
+        }
       }
     },
     "156": {
@@ -4107,6 +4928,59 @@
           "answer": "The compiler has already produced executable code."
         },
         "auditNote": "Relocated existing Q3 from L160 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L088"
+        ],
+        "specPoints": [
+          "2.4.1"
+        ],
+        "skillId": "S44",
+        "auditNote": "Q4 allocation batch L145–164; local classroom preview pending.",
+        "replacement": {
+          "question": "Draw and label the two-input AND and OR logic gate symbols. Explain when each outputs 1.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "AND gate",
+                "blocks": [
+                  {
+                    "type": "simple-diagram",
+                    "kind": "logic-gate",
+                    "gate": "AND",
+                    "reveal": 2
+                  },
+                  {
+                    "type": "text",
+                    "text": "Both inputs must be 1."
+                  }
+                ]
+              },
+              {
+                "title": "OR gate",
+                "blocks": [
+                  {
+                    "type": "simple-diagram",
+                    "kind": "logic-gate",
+                    "gate": "OR",
+                    "reveal": 2
+                  },
+                  {
+                    "type": "text",
+                    "text": "At least one input must be 1."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "AND: both inputs; OR: at least one input",
+              "note": "Each gate has two inputs and one output."
+            }
+          }
+        }
       }
     },
     "159": {
@@ -4117,6 +4991,58 @@
         "specPoints": [
           "2.4.1"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L106"
+        ],
+        "specPoints": [
+          "2.1.2",
+          "2.3.1"
+        ],
+        "skillId": "S13",
+        "auditNote": "Q4 allocation batch L145–164; local classroom preview pending.",
+        "replacement": {
+          "question": "Draw a flowchart that asks for a whole-number score from 0 to 20 inclusive. If it is valid, display Accepted and end. Otherwise ask again. Label both decision branches.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Add input and decision",
+                "blocks": [
+                  {
+                    "type": "selection-flowchart",
+                    "mode": "validation",
+                    "input": "Input score",
+                    "condition": "0 ≤ score ≤ 20?",
+                    "yes": "Output Accepted",
+                    "no": "Try again",
+                    "reveal": 1
+                  }
+                ]
+              },
+              {
+                "title": "Complete both branches",
+                "blocks": [
+                  {
+                    "type": "selection-flowchart",
+                    "mode": "validation",
+                    "input": "Input score",
+                    "condition": "0 ≤ score ≤ 20?",
+                    "yes": "Output Accepted",
+                    "no": "Try again",
+                    "reveal": 2
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Yes: Accepted and end; No: loop back",
+              "note": "Both 0 and 20 are accepted."
+            }
+          }
+        }
       }
     },
     "160": {
@@ -4132,6 +5058,151 @@
           "answer": "A flat input edge and rounded output edge, with two inputs and one output."
         },
         "auditNote": "Relocated existing Q3 from L158 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L107"
+        ],
+        "specPoints": [
+          "2.1.2",
+          "2.2.1"
+        ],
+        "skillId": "S35",
+        "auditNote": "Q4 allocation batch L145–164; local classroom preview pending.",
+        "replacement": {
+          "question": "Complete a trace table for this code. Record n, count and the final output.",
+          "questionCode": "count = 0\nfor n = 1 to 4\n    if n MOD 2 == 0 then\n        count = count + 1\n    endif\nnext n\nprint(count)",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "count = 0\nfor n = 1 to 4\n    if n MOD 2 == 0 then\n        count = count + 1\n    endif\nnext n\nprint(count)"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "2",
+              "note": "Only n = 2 and n = 4 meet the condition."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 1,
+                "description": "Start count at zero.",
+                "values": {
+                  "n": "—",
+                  "count": "0",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Start the next iteration.",
+                "values": {
+                  "n": "1",
+                  "count": "0",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "1 MOD 2 = 1.",
+                "values": {
+                  "n": "1",
+                  "count": "0",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Start the next iteration.",
+                "values": {
+                  "n": "2",
+                  "count": "0",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "2 MOD 2 = 0.",
+                "values": {
+                  "n": "2",
+                  "count": "0",
+                  "output": ""
+                }
+              },
+              {
+                "line": 4,
+                "description": "Count this even number.",
+                "values": {
+                  "n": "2",
+                  "count": "1",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Start the next iteration.",
+                "values": {
+                  "n": "3",
+                  "count": "1",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "3 MOD 2 = 1.",
+                "values": {
+                  "n": "3",
+                  "count": "1",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Start the next iteration.",
+                "values": {
+                  "n": "4",
+                  "count": "1",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "4 MOD 2 = 0.",
+                "values": {
+                  "n": "4",
+                  "count": "1",
+                  "output": ""
+                }
+              },
+              {
+                "line": 4,
+                "description": "Count this even number.",
+                "values": {
+                  "n": "4",
+                  "count": "2",
+                  "output": ""
+                }
+              },
+              {
+                "line": 7,
+                "description": "Display count.",
+                "values": {
+                  "n": "4",
+                  "count": "2",
+                  "output": "2"
+                }
+              }
+            ]
+          }
+        }
       }
     },
     "161": {
@@ -4142,6 +5213,67 @@
         "specPoints": [
           "1.2.4 Numbers"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L103"
+        ],
+        "specPoints": [
+          "1.2.4"
+        ],
+        "skillId": "S06",
+        "auditNote": "Q4 allocation batch L145–164; local classroom preview pending.",
+        "replacement": {
+          "question": "A character set uses fixed 8-bit codes. How many different characters can it represent? Calculate the raw storage needed for 60 characters in bits and bytes.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Character capacity",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "capacity",
+                    "depths": [
+                      8
+                    ],
+                    "unit": "characters"
+                  }
+                ]
+              },
+              {
+                "title": "Calculate text storage",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Characters",
+                        "value": 60
+                      },
+                      {
+                        "label": "Bits per character",
+                        "value": 8
+                      }
+                    ],
+                    "unit": "bits",
+                    "showResult": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "480 ÷ 8 = 60 bytes."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "256 characters; 480 bits; 60 bytes",
+              "note": "Ignore metadata and assume all codes are exactly 8 bits."
+            }
+          }
+        }
       }
     },
     "162": {
@@ -4157,6 +5289,103 @@
           "answer": "It becomes four times as large because there are four times as many pixels."
         },
         "auditNote": "Relocated existing Q3 from L164 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L075",
+          "L056"
+        ],
+        "specPoints": [
+          "2.3.1",
+          "2.2.1"
+        ],
+        "skillId": "S33",
+        "auditNote": "Q4 allocation batch L145–164; local classroom preview pending.",
+        "replacement": {
+          "question": "A practice login uses fictional username club and password blue. Write ERL using username and password to display Welcome only when both match; otherwise display Denied. Test (club,blue), (club,red), (guest,blue).",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "if username == \"club\" AND password == \"blue\" then\n    print(\"Welcome\")\nelse\n    print(\"Denied\")\nendif"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Welcome; Denied; Denied",
+              "note": "This is a classroom authentication example, not a secure real login."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 1,
+                "description": "Check both fictional credentials.",
+                "values": {
+                  "username": "club",
+                  "password": "blue",
+                  "output": ""
+                },
+                "run": 1
+              },
+              {
+                "line": 2,
+                "description": "Display the result.",
+                "values": {
+                  "username": "club",
+                  "password": "blue",
+                  "output": "Welcome"
+                },
+                "run": 1
+              },
+              {
+                "line": 1,
+                "description": "Check both fictional credentials.",
+                "values": {
+                  "username": "club",
+                  "password": "red",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 4,
+                "description": "Display the result.",
+                "values": {
+                  "username": "club",
+                  "password": "red",
+                  "output": "Denied"
+                },
+                "run": 2
+              },
+              {
+                "line": 1,
+                "description": "Check both fictional credentials.",
+                "values": {
+                  "username": "guest",
+                  "password": "blue",
+                  "output": ""
+                },
+                "run": 3
+              },
+              {
+                "line": 4,
+                "description": "Display the result.",
+                "values": {
+                  "username": "guest",
+                  "password": "blue",
+                  "output": "Denied"
+                },
+                "run": 3
+              }
+            ]
+          }
+        }
       }
     },
     "163": {
@@ -4172,6 +5401,77 @@
           "answer": "Personal data may be used or shared without the person's knowledge or permission."
         },
         "auditNote": "Relocated existing Q3 from L146 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L047"
+        ],
+        "specPoints": [
+          "2.1.1"
+        ],
+        "skillId": "S12",
+        "auditNote": "Q4 allocation batch L145–164; local classroom preview pending.",
+        "replacement": {
+          "question": "A café calculates the total price of drinks. Each drink costs £3. Complete an input-process-output plan. Use 4 drinks as test data.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Identify input and process",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Part",
+                      "Details"
+                    ],
+                    "rows": [
+                      [
+                        "Input",
+                        "Number of drinks"
+                      ],
+                      [
+                        "Process",
+                        "Number of drinks × 3"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Calculate and output",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Part",
+                      "Test data"
+                    ],
+                    "rows": [
+                      [
+                        "Input",
+                        "4"
+                      ],
+                      [
+                        "Process",
+                        "4 × 3"
+                      ],
+                      [
+                        "Output",
+                        "£12"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Input: quantity; process: quantity × 3; output: cost",
+              "note": "For 4 drinks, display £12."
+            }
+          }
+        }
       }
     },
     "164": {
@@ -4187,6 +5487,85 @@
           "answer": "67. C is two places after A."
         },
         "auditNote": "Relocated existing Q3 from L162 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L012"
+        ],
+        "specPoints": [
+          "2.1.1"
+        ],
+        "skillId": "S11",
+        "auditNote": "Q4 allocation batch L145–164; local classroom preview pending.",
+        "replacement": {
+          "question": "A school wants a program to calculate the cost of a trip. It knows the number of pupils, cost per pupil, bus colour and teacher's favourite food. Select the relevant information and split the task into three named parts.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Abstract the relevant data",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Information",
+                      "Use?"
+                    ],
+                    "rows": [
+                      [
+                        "Number of pupils",
+                        "Yes"
+                      ],
+                      [
+                        "Cost per pupil",
+                        "Yes"
+                      ],
+                      [
+                        "Bus colour",
+                        "No"
+                      ],
+                      [
+                        "Teacher's favourite food",
+                        "No"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Decompose the problem",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Part",
+                      "Task"
+                    ],
+                    "rows": [
+                      [
+                        "Input",
+                        "Read pupils and cost per pupil"
+                      ],
+                      [
+                        "Calculate",
+                        "Multiply the two numbers"
+                      ],
+                      [
+                        "Output",
+                        "Display total cost"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Input → Calculate → Output",
+              "note": "Abstraction removes irrelevant details; decomposition splits the task."
+            }
+          }
+        }
       }
     },
     "001": {
