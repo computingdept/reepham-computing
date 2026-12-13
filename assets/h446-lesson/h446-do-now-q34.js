@@ -176,7 +176,7 @@ function buildVisual(block){
       };
       for(let j=0;j<8;j++){
         const dest=j+(left?-1:1);
-        if(dest>=0&&dest<8)arrow(mid(j),84,mid(dest),146,'#507090');
+        if(dest>=0&&dest<8)arrow(mid(j),84,mid(dest),146,'#48685b');
       }
       const discard=left?0:7, fill=left?7:0;
       arrow(mid(discard),84,left?18:504,110,'#b45309');
@@ -189,22 +189,22 @@ function buildVisual(block){
     if(block.mode==='hex'){
       const digits=[...block.hex], values=digits.map(d=>parseInt(d,16));
       const s=svg(520,235,digits.map((d,i)=>i<block.reveal?d+' = '+values[i].toString(2).padStart(4,'0'):d+' not yet revealed').join('; '));
-      const blue='#183f70', muted='#507090', border='#bad0e8';
-      const t=(x,y,text,size=18,weight=700,color=blue)=>s.append(svgEl('text',{x,y,'text-anchor':'middle','font-family':'Arial,sans-serif','font-size':size,'font-weight':weight,fill:color},text));
+      const ink='#183d2f', muted='#48685b', border='#90b2a1';
+      const t=(x,y,text,size=18,weight=700,color=ink)=>s.append(svgEl('text',{x,y,'text-anchor':'middle','font-family':'Arial,sans-serif','font-size':size,'font-weight':weight,fill:color},text));
       const box=(x,y,w,h,fill,stroke=border)=>s.append(svgEl('rect',{x,y,width:w,height:h,rx:6,fill,stroke,'stroke-width':1.5}));
       digits.forEach((digit,i)=>{
         const left=8+i*260, mid=left+122, shown=i<block.reveal, bits=values[i].toString(2).padStart(4,'0');
-        box(left,4,244,205,'#eaf3ff','#c8d9ed');
+        box(left,4,244,205,'#f1f6f2','#b4c9bd');
         t(mid,24,i===0?'HIGH NIBBLE':'LOW NIBBLE',15,700,muted);
         box(mid-36,34,72,40,'#ffffff');
         t(mid,62,digit,27,800);
-        t(mid,95,shown?String(values[i]):'?',20,700);
+        t(mid,95,shown?String(values[i]):'?',20,700,shown?ink:'#727b76');
         s.append(svgEl('path',{d:'M'+mid+' 101 v12 m-5 -5 l5 5 l5 -5',fill:'none',stroke:muted,'stroke-width':1.5}));
         [8,4,2,1].forEach((weight,j)=>{
           const x=left+12+j*56;
           t(x+25,135,String(weight),17,700,muted);
-          box(x,143,50,48,shown&&bits[j]==='1'?'#d0e5fb':'#ffffff');
-          t(x+25,176,shown?bits[j]:'?',27,800);
+          box(x,143,50,48,!shown?'#f1f3f2':bits[j]==='1'?'#e3f2e8':'#ffffff');
+          t(x+25,176,shown?bits[j]:'?',27,800,shown?ink:'#727b76');
         });
       });
       if(block.reveal===2)t(260,229,values.map(v=>v.toString(2).padStart(4,'0')).join('  '),22,800);
