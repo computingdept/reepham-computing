@@ -870,7 +870,7 @@ function schedulingStates(b){
       const start=t,before=remaining[i],others=candidates.filter(v=>v!==i);
       let duration=algorithm==='RR'?Math.min(b.quantum,before):algorithm==='SRT'?1:before;
       remaining[i]-=duration;t+=duration;
-      let reason=algorithm==='RR'?'Run for '+duration+' of quantum '+b.quantum+'.':others.length===0?'Only ready process.':algorithm==='FCFS'?'Earliest arrival among ready processes.':algorithm==='SJF'?'Shortest burst among ready processes.':'Shortest remaining time; keep running process on a tie.';
+      let reason=algorithm==='RR'?'Run for '+duration+' of the '+b.quantum+'-unit time slice.':others.length===0?'Only ready process.':algorithm==='FCFS'?'Earliest arrival among ready processes.':algorithm==='SJF'?'Shortest burst among ready processes.':'Shortest remaining time; keep running process on a tie.';
       if(remaining[i]===0){completion[jobs[i].id]=t;running=-1;reason+=' '+jobs[i].id+' finishes.';}
       else {running=i;if(algorithm==='RR'){queue.push(i);reason+=' '+jobs[i].id+' returns to the queue.';}}
       const next=(algorithm==='RR'?queue:ready()).map(k=>jobs[k].id);
@@ -889,8 +889,15 @@ function buildSchedulingStepper(b,final){
   const svg=svgEl('svg',{viewBox:'0 0 460 132',class:'pilot-visual',role:'img'}),detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');root.append(top,svg,detail);
   const flat=schedules.flatMap((s,si)=>s.intervals.map((interval,ii)=>({si,ii,interval}))),end=Math.max(...schedules.map(s=>s.end));let stage=0;
   const update=()=>{
-    const current=flat[stage],parts=[],x=t=>65+380*t/end,amber='#bd8129',last=stage===flat.length-1;
-    status.textContent='Step '+(stage+1)+' of '+flat.length;
+    const last=stage===flat.length,current=flat[Math.min(stage,flat.length-1)],parts=[],x=t=>65+380*t/end,amber='#bd8129';
+    status.textContent='Step '+(stage+1)+' of '+(flat.length+1);
+    svg.style.display=last?'none':'';
+    if(last){
+      const rows=flat.map(({si,interval:r})=>schedules.length===1?[r.start+'–'+r.end,r.id,r.ready.join(', ')||'Empty']:[schedules[si].algorithm,r.start+'–'+r.end,r.id]);
+      const columns=schedules.length===1?['Interval','Running',schedules[0].algorithm==='RR'?'Ready queue after':'Ready after']:['Algorithm','Interval','Running'];
+      svg.replaceChildren();svg.setAttribute('aria-label','Complete schedule shown in the trace table.');
+      const content=[h('h3','','Completed trace table'),buildVisual({type:'comparison-table',columns,rows,emphasizeRows:[rows.length-1]}),h('div','pk-final',final.value)];if(final.note)content.push(h('p','',final.note));detail.replaceChildren(...content);return;
+    }
     const label=(x,y,v,extra={})=>parts.push(svgEl('text',{x,y,fill:'currentColor','font-size':13,'text-anchor':'middle',...extra},v));
     schedules.forEach((s,si)=>{
       const y=15+si*61;label(5,y+20,s.algorithm,{'text-anchor':'start','font-weight':700});
@@ -913,12 +920,11 @@ function buildSchedulingStepper(b,final){
     }
     const rem=b.jobs.map((j,i)=>j.id+': '+v.remaining[i]).join(' · ');
     content.push(h('p','','Remaining CPU time: '+rem),h('p','',(s.algorithm==='RR'?'Ready queue after: ':'Ready after: ')+(v.ready.join(', ')||'Empty')));
-    const rows=flat.slice(0,stage+1).map(({si,interval:r})=>[schedules[si].algorithm,r.start+'–'+r.end,r.id,r.ready.join(', ')||'Empty']);
-    content.push(buildVisual({type:'comparison-table',columns:['Algorithm','Interval','Running','Ready after'],rows,emphasizeRows:[rows.length-1]}));
-    if(last){content.push(h('div','pk-final',final.value));if(final.note)content.push(h('p','',final.note));}
+    // The Gantt chart already shows the completed execution intervals.
+    // Do not duplicate them in a growing trace table on working stages.
     detail.replaceChildren(...content);
   };
-  root.lessonStepper={canStep(direction){return (direction===1||direction===-1)&&stage+direction>=0&&stage+direction<flat.length;},step(direction){if(!this.canStep(direction))return false;stage+=direction;update();return true;}};
+  root.lessonStepper={canStep(direction){return (direction===1||direction===-1)&&stage+direction>=0&&stage+direction<=flat.length;},step(direction){if(!this.canStep(direction))return false;stage+=direction;update();return true;}};
   root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
 }
 
