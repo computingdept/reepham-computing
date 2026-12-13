@@ -61,3 +61,12 @@ Start each session by reading this plan and the last recorded checkpoint. End ea
 - Teacher confirmed static answer is insufficient; stepper must be visible and interactive.
 - Commit aa4474ec0e006a4a80c1debc25dd4bd7d55c6a97 adds 17 authored execution frames to the existing J277 Q4 record, using the established ERL frame shape (line, description, values). All referenced lines are nonblank and within the 12-line model; final assignments 4, 7, 7 verified. Frames and result re-read from GitHub. This is data preparation, not an interactive implementation or browser test.
 - Actual code renderer and execution navigation remain phase-specific. Next action requires coordinated approval for a small shared integration to reuse the existing ERL code highlighter, execution frames and lesson-stepper navigation in Do Now, without duplicating renderer logic or changing H446 behaviour. No shared JS/CSS edited. Local preview remains static until integration. Pilot remains unapproved.
+
+## Agreed architecture — specification-specific code stepper identifiers
+Approved 13 December 2026.
+- Use `j277-erl-stepper` for OCR ERL execution and reserve `h446-csharp-stepper` for C# execution. These are component/type identifiers, not a requirement for duplicate HTML IDs or duplicate phase renderers.
+- Keep Do Now layout, MCQ presentation, structured-answer infrastructure, generic visualisations and navigation shared. Question banks and retrieval mapping remain specification-specific.
+- Make the existing J277 syntax highlighter, active-line presentation and execution-frame logic reusable across lesson phases; connect to the existing lesson-stepper navigation contract. Do not implement an independent code engine or copy the renderer for each phase. First integration is Do Now; protect existing New Learning, I Do and We Do behaviour.
+- Use explicit opt-in for J277 ERL records. Existing H446 records must render unchanged; the reserved H446 identifier is not authorisation to migrate H446 or change its existing C# implementation.
+- Lesson 129 Q4 is the pilot: 17 execution frames already authored, fixed RHS model code, three calls under Main program, progressive parameter and variable values, final assignments 4, 7, 7. Test forward/back/reset, syntax colours, answer navigation and projector fit before wider rollout.
+- Architectural approval recorded; implementation and browser/regression verification still outstanding. Coordinate any necessary shared module edits with parallel H446 work and avoid unrelated changes.
