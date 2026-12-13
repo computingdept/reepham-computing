@@ -2615,91 +2615,48 @@
           "2.2.1"
         ],
         "skillId": "S15",
-        "auditNote": "Staged for teacher review; publication gate not yet extended. J277 v3.1, previously taught content; classroom validation pending.",
+        "auditNote": "Uses approved Lesson 129 J277 ERL stepper contract; authored execution frames and test outputs, classroom preview pending.",
         "replacement": {
           "question": "Trace the following code and state the output. Explain how total changes.",
           "questionCode": "total = 4\ntotal = total + 6\nprint(total)",
           "worked": {
-            "presentation": "stepper",
+            "stepperType": "j277-erl-stepper",
             "steps": [
               {
-                "title": "Assign the starting value",
+                "title": "Model code",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Line",
-                      "total",
-                      "Output"
-                    ],
-                    "rows": [
-                      [
-                        "1",
-                        "4",
-                        "—"
-                      ]
-                    ]
+                    "type": "code",
+                    "language": "erl",
+                    "text": "total = 4\ntotal = total + 6\nprint(total)"
                   }
                 ]
+              }
+            ],
+            "execution": [
+              {
+                "line": 1,
+                "description": "Assign 4 to total.",
+                "values": {
+                  "total": "4",
+                  "output": ""
+                }
               },
               {
-                "title": "Update total",
-                "blocks": [
-                  {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Line",
-                      "total",
-                      "Output"
-                    ],
-                    "rows": [
-                      [
-                        "1",
-                        "4",
-                        "—"
-                      ],
-                      [
-                        "2",
-                        "10",
-                        "—"
-                      ]
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "The new assignment replaces 4 with 10."
-                  }
-                ]
+                "line": 2,
+                "description": "Read the old total, add 6 and store 10.",
+                "values": {
+                  "total": "10",
+                  "output": ""
+                }
               },
               {
-                "title": "Display the result",
-                "blocks": [
-                  {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Line",
-                      "total",
-                      "Output"
-                    ],
-                    "rows": [
-                      [
-                        "1",
-                        "4",
-                        "—"
-                      ],
-                      [
-                        "2",
-                        "10",
-                        "—"
-                      ],
-                      [
-                        "3",
-                        "10",
-                        "10"
-                      ]
-                    ]
-                  }
-                ]
+                "line": 3,
+                "description": "Display the value held in total.",
+                "values": {
+                  "total": "10",
+                  "output": "10"
+                }
               }
             ],
             "final": {
@@ -2961,11 +2918,11 @@
           "2.2.1"
         ],
         "skillId": "S15",
-        "auditNote": "Previously taught J277 challenge; staged visual worked answer; classroom review pending.",
+        "auditNote": "Uses approved Lesson 129 J277 ERL stepper contract; authored execution frames and test outputs, classroom preview pending.",
         "replacement": {
           "question": "A school activity asks a pupil for their favourite subject and then displays the entered subject.\nWrite an OCR ERL program. Test with Maths and Art.",
           "worked": {
-            "presentation": "stepper",
+            "stepperType": "j277-erl-stepper",
             "steps": [
               {
                 "title": "Model code",
@@ -2976,32 +2933,56 @@
                     "text": "subject = input(\"Favourite subject?\")\nprint(subject)"
                   }
                 ]
+              }
+            ],
+            "execution": [
+              {
+                "line": 1,
+                "description": "Test 1: The user enters Maths.",
+                "values": {
+                  "subject": "—",
+                  "output": ""
+                }
               },
               {
-                "title": "Test the stored value",
-                "blocks": [
-                  {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Input",
-                      "Output"
-                    ],
-                    "rows": [
-                      [
-                        "Maths",
-                        "Maths"
-                      ],
-                      [
-                        "Art",
-                        "Art"
-                      ]
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "Print the variable without quotation marks."
-                  }
-                ]
+                "line": 1,
+                "description": "Test 1: Store the text \"Maths\" in subject.",
+                "values": {
+                  "subject": "\"Maths\"",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Test 1: print(subject) displays Maths.",
+                "values": {
+                  "subject": "\"Maths\"",
+                  "output": "Maths"
+                }
+              },
+              {
+                "line": 1,
+                "description": "Test 2: The user enters Art.",
+                "values": {
+                  "subject": "—",
+                  "output": "Maths"
+                }
+              },
+              {
+                "line": 1,
+                "description": "Test 2: Store the text \"Art\" in subject.",
+                "values": {
+                  "subject": "\"Art\"",
+                  "output": "Maths"
+                }
+              },
+              {
+                "line": 2,
+                "description": "Test 2: print(subject) displays Art.",
+                "values": {
+                  "subject": "\"Art\"",
+                  "output": "Maths\nArt"
+                }
               }
             ],
             "final": {
@@ -3402,11 +3383,11 @@
           "2.2.2"
         ],
         "skillId": "S16",
-        "auditNote": "Previously taught J277 challenge; staged visual worked answer; classroom review pending.",
+        "auditNote": "Uses approved Lesson 129 J277 ERL stepper contract; authored execution frames and test outputs, classroom preview pending.",
         "replacement": {
           "question": "A library asks how many books a pupil has borrowed and displays the number as an integer.\nWrite an OCR ERL program using casting. Test with 3 and 12.",
           "worked": {
-            "presentation": "stepper",
+            "stepperType": "j277-erl-stepper",
             "steps": [
               {
                 "title": "Model code",
@@ -3417,35 +3398,56 @@
                     "text": "books = int(input(\"Books borrowed?\"))\nprint(books)"
                   }
                 ]
+              }
+            ],
+            "execution": [
+              {
+                "line": 1,
+                "description": "Test 1: The user enters 3.",
+                "values": {
+                  "books": "—",
+                  "output": ""
+                }
               },
               {
-                "title": "Test valid numeric inputs",
-                "blocks": [
-                  {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Typed text",
-                      "Integer value",
-                      "Output"
-                    ],
-                    "rows": [
-                      [
-                        "3",
-                        "3",
-                        "3"
-                      ],
-                      [
-                        "12",
-                        "12",
-                        "12"
-                      ]
-                    ]
-                  },
-                  {
-                    "type": "text",
-                    "text": "int() converts valid numeric text to an integer."
-                  }
-                ]
+                "line": 1,
+                "description": "Test 1: int() converts the text \"3\" to the integer 3. Store it in books.",
+                "values": {
+                  "books": "3",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Test 1: print(books) displays 3.",
+                "values": {
+                  "books": "3",
+                  "output": "3"
+                }
+              },
+              {
+                "line": 1,
+                "description": "Test 2: The user enters 12.",
+                "values": {
+                  "books": "—",
+                  "output": "3"
+                }
+              },
+              {
+                "line": 1,
+                "description": "Test 2: int() converts the text \"12\" to the integer 12. Store it in books.",
+                "values": {
+                  "books": "12",
+                  "output": "3"
+                }
+              },
+              {
+                "line": 2,
+                "description": "Test 2: print(books) displays 12.",
+                "values": {
+                  "books": "12",
+                  "output": "3\n12"
+                }
               }
             ],
             "final": {
