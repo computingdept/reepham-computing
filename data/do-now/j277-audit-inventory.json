@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "course": "j277",
   "date": "2026-12-13",
-  "status": "q2-content-preparation-complete-rollout-pending",
-  "notes": "All 164 Q2 records prepared, including KS3 diagnostic and three early-course immediate-prior exceptions. L129 approved pilot only; renderer rollout and actual classroom regression checks outstanding. Q1/Q3/Q4 content audit still outstanding.",
+  "status": "q2-renderer-enabled-browser-check-pending",
+  "notes": "All 164 Q2 records prepared and renderer gate enabled. Component-level DOM tests passed for 164 J277 and 300 H446 records; real classroom browser fit and full phase regression remain outstanding. Q1/Q3/Q4 audit pending.",
   "sources": [
     {
       "path": "lessons/j277/donow-bank-20261020.json",
@@ -15,7 +15,7 @@
     },
     {
       "path": "data/do-now/q2-published/j277.json",
-      "blobSha": "1531f7b67bb6440f3738233d76cc88e0e398b731"
+      "blobSha": "817b448b8ef72a9d3165724b67bde363478a899d"
     },
     {
       "path": "data/do-now/j277-q34-sources.json",
@@ -28,15 +28,15 @@
     "uniqueIds": 656,
     "flagCounts": {
       "source-reference-review": 1,
-      "assessment-or-review-dependency-check": 12,
-      "underflow-distractor-review": 1
+      "assessment-or-review-dependency-check": 12
     },
     "q2": {
       "total": 164,
       "pilotApproved": 1,
-      "retainedStaged": 138,
-      "revisedStaged": 25,
-      "pending": 0
+      "retainedEnabled": 138,
+      "revisedEnabled": 25,
+      "pending": 0,
+      "browserVerification": "pending"
     }
   },
   "records": [
@@ -62,7 +62,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged",
+      "contentAudit": "reviewed-retained-enabled",
       "resolvedReviewReason": "KS3 diagnostic; independent prior teaching evidence not available",
       "sequenceException": "KS3 diagnostic at start of course; prior teaching not independently verified."
     },
@@ -112,7 +112,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged",
+      "contentAudit": "reviewed-retained-enabled",
       "resolvedReviewReason": "Early-course immediate previous lesson exception",
       "sequenceException": "Early-course exception: only one preceding J277 lesson; switch off/on example in L001."
     },
@@ -164,7 +164,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-revised-staged",
+      "contentAudit": "reviewed-revised-enabled",
       "resolvedReviewReason": "Early-course exception; shift not evidenced in L002"
     },
     {
@@ -213,7 +213,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged",
+      "contentAudit": "reviewed-retained-enabled",
       "resolvedReviewReason": "Early-course immediate previous lesson exception",
       "sequenceException": "Early-course retrieval: retain the directly preceding hexadecimal lesson."
     },
@@ -263,7 +263,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged",
+      "contentAudit": "reviewed-retained-enabled",
       "resolvedReviewReason": "Early-course exception; decimal unit source evidence",
       "sequenceException": "Early-course retrieval: retain decimal units taught by L004 teaching addition.",
       "teachingEvidence": "L004 storage units teaching addition"
@@ -314,7 +314,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L006-Q3",
@@ -362,7 +362,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L007-Q3",
@@ -410,7 +410,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L008-Q3",
@@ -458,7 +458,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L009-Q3",
@@ -506,7 +506,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L010-Q3",
@@ -554,7 +554,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-revised-staged"
+      "contentAudit": "reviewed-revised-enabled"
     },
     {
       "id": "J277-L011-Q3",
@@ -602,7 +602,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L012-Q3",
@@ -650,7 +650,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L013-Q3",
@@ -698,7 +698,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged",
+      "contentAudit": "reviewed-retained-enabled",
       "resolvedReviewReason": "Decimal storage calculation not confirmed in L009",
       "teachingEvidence": "L009 capacity for several files teaching addition"
     },
@@ -748,7 +748,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L015-Q3",
@@ -796,7 +796,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L016-Q3",
@@ -844,7 +844,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L017-Q3",
@@ -892,7 +892,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L018-Q3",
@@ -942,7 +942,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L019-Q3",
@@ -990,7 +990,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L020-Q3",
@@ -1038,7 +1038,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L021-Q3",
@@ -1086,7 +1086,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L022-Q3",
@@ -1134,7 +1134,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L023-Q3",
@@ -1182,7 +1182,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L024-Q3",
@@ -1230,7 +1230,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-revised-staged"
+      "contentAudit": "reviewed-revised-enabled"
     },
     {
       "id": "J277-L025-Q3",
@@ -1278,7 +1278,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L026-Q3",
@@ -1326,7 +1326,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L027-Q3",
@@ -1374,7 +1374,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L028-Q3",
@@ -1421,10 +1421,8 @@
         "L002"
       ],
       "formatCandidate": "mcq",
-      "flags": [
-        "underflow-distractor-review"
-      ],
-      "contentAudit": "reviewed-revised-staged"
+      "flags": [],
+      "contentAudit": "reviewed-revised-enabled"
     },
     {
       "id": "J277-L029-Q3",
@@ -1472,7 +1470,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L030-Q3",
@@ -1520,7 +1518,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L031-Q3",
@@ -1568,7 +1566,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-revised-staged"
+      "contentAudit": "reviewed-revised-enabled"
     },
     {
       "id": "J277-L032-Q3",
@@ -1616,7 +1614,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-revised-staged",
+      "contentAudit": "reviewed-revised-enabled",
       "resolvedReviewReason": "Compressed IPv6 notation not evidenced in L027; IPv6 is required"
     },
     {
@@ -1665,7 +1663,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-revised-staged"
+      "contentAudit": "reviewed-revised-enabled"
     },
     {
       "id": "J277-L034-Q3",
@@ -1713,7 +1711,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L035-Q3",
@@ -1763,7 +1761,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged",
+      "contentAudit": "reviewed-retained-enabled",
       "resolvedReviewReason": "Decimal unit teaching not confirmed in L004",
       "teachingEvidence": "L004 storage units teaching addition"
     },
@@ -1815,7 +1813,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L037-Q3",
@@ -1863,7 +1861,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-revised-staged"
+      "contentAudit": "reviewed-revised-enabled"
     },
     {
       "id": "J277-L038-Q3",
@@ -1911,7 +1909,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L039-Q3",
@@ -1959,7 +1957,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-revised-staged"
+      "contentAudit": "reviewed-revised-enabled"
     },
     {
       "id": "J277-L040-Q3",
@@ -2007,7 +2005,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged",
+      "contentAudit": "reviewed-retained-enabled",
       "resolvedReviewReason": "Physical security example not confirmed in L034",
       "teachingEvidence": "L034 physical security teaching addition"
     },
@@ -2057,7 +2055,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L042-Q3",
@@ -2105,7 +2103,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L043-Q3",
@@ -2153,7 +2151,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L044-Q3",
@@ -2201,7 +2199,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L045-Q3",
@@ -2249,7 +2247,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L046-Q3",
@@ -2297,7 +2295,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L047-Q3",
@@ -2345,7 +2343,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L048-Q3",
@@ -2393,7 +2391,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-revised-staged"
+      "contentAudit": "reviewed-revised-enabled"
     },
     {
       "id": "J277-L049-Q3",
@@ -2441,7 +2439,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L050-Q3",
@@ -2491,7 +2489,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L051-Q3",
@@ -2539,7 +2537,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L052-Q3",
@@ -2587,7 +2585,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L053-Q3",
@@ -2635,7 +2633,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L054-Q3",
@@ -2683,7 +2681,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L055-Q3",
@@ -2731,7 +2729,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged",
+      "contentAudit": "reviewed-retained-enabled",
       "resolvedReviewReason": "Structure diagrams required but not evidenced in L048",
       "teachingEvidence": "L048 structure diagrams teaching addition and visual"
     },
@@ -2781,7 +2779,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L057-Q3",
@@ -2829,7 +2827,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-revised-staged"
+      "contentAudit": "reviewed-revised-enabled"
     },
     {
       "id": "J277-L058-Q3",
@@ -2877,7 +2875,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L059-Q3",
@@ -2925,7 +2923,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L060-Q3",
@@ -2973,7 +2971,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L061-Q3",
@@ -3021,7 +3019,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L062-Q3",
@@ -3071,7 +3069,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L063-Q3",
@@ -3119,7 +3117,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L064-Q3",
@@ -3167,7 +3165,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L065-Q3",
@@ -3215,7 +3213,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L066-Q3",
@@ -3263,7 +3261,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-revised-staged"
+      "contentAudit": "reviewed-revised-enabled"
     },
     {
       "id": "J277-L067-Q3",
@@ -3311,7 +3309,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L068-Q3",
@@ -3359,7 +3357,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-revised-staged"
+      "contentAudit": "reviewed-revised-enabled"
     },
     {
       "id": "J277-L069-Q3",
@@ -3407,7 +3405,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L070-Q3",
@@ -3455,7 +3453,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L071-Q3",
@@ -3503,7 +3501,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L072-Q3",
@@ -3551,7 +3549,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged",
+      "contentAudit": "reviewed-retained-enabled",
       "resolvedReviewReason": "Bluetooth required but not evidenced in L026",
       "teachingEvidence": "L026 Ethernet, Wi-Fi and Bluetooth teaching addition"
     },
@@ -3601,7 +3599,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L074-Q3",
@@ -3649,7 +3647,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L075-Q3",
@@ -3697,7 +3695,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L076-Q3",
@@ -3745,7 +3743,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L077-Q3",
@@ -3793,7 +3791,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L078-Q3",
@@ -3841,7 +3839,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L079-Q3",
@@ -3891,7 +3889,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L080-Q3",
@@ -3939,7 +3937,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-revised-staged"
+      "contentAudit": "reviewed-revised-enabled"
     },
     {
       "id": "J277-L081-Q3",
@@ -3987,7 +3985,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L082-Q3",
@@ -4035,7 +4033,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged",
+      "contentAudit": "reviewed-retained-enabled",
       "resolvedReviewReason": "Physical security example not confirmed in L034",
       "teachingEvidence": "L034 physical security teaching addition"
     },
@@ -4085,7 +4083,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L084-Q3",
@@ -4133,7 +4131,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L085-Q3",
@@ -4181,7 +4179,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-revised-staged"
+      "contentAudit": "reviewed-revised-enabled"
     },
     {
       "id": "J277-L086-Q3",
@@ -4229,7 +4227,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L087-Q3",
@@ -4277,7 +4275,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L088-Q3",
@@ -4325,7 +4323,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged",
+      "contentAudit": "reviewed-retained-enabled",
       "resolvedReviewReason": "DIV not evidenced in L053",
       "teachingEvidence": "L053 integer arithmetic and exponentiation teaching addition"
     },
@@ -4375,7 +4373,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged",
+      "contentAudit": "reviewed-retained-enabled",
       "resolvedReviewReason": "Structure diagrams required but not evidenced in L048",
       "teachingEvidence": "L048 structure diagrams teaching addition and visual"
     },
@@ -4426,7 +4424,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L091-Q3",
@@ -4474,7 +4472,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L092-Q3",
@@ -4522,7 +4520,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L093-Q3",
@@ -4570,7 +4568,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged",
+      "contentAudit": "reviewed-retained-enabled",
       "resolvedReviewReason": "Exponentiation not evidenced in L053",
       "teachingEvidence": "L053 integer arithmetic and exponentiation teaching addition"
     },
@@ -4622,7 +4620,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-revised-staged"
+      "contentAudit": "reviewed-revised-enabled"
     },
     {
       "id": "J277-L095-Q3",
@@ -4672,7 +4670,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L096-Q3",
@@ -4720,7 +4718,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L097-Q3",
@@ -4768,7 +4766,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L098-Q3",
@@ -4816,7 +4814,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L099-Q3",
@@ -4864,7 +4862,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L100-Q3",
@@ -4912,7 +4910,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L101-Q3",
@@ -4960,7 +4958,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L102-Q3",
@@ -5009,7 +5007,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L103-Q3",
@@ -5057,7 +5055,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L104-Q3",
@@ -5105,7 +5103,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L105-Q3",
@@ -5153,7 +5151,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L106-Q3",
@@ -5201,7 +5199,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L107-Q3",
@@ -5249,7 +5247,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L108-Q3",
@@ -5297,7 +5295,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L109-Q3",
@@ -5345,7 +5343,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L110-Q3",
@@ -5393,7 +5391,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L111-Q3",
@@ -5441,7 +5439,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-revised-staged"
+      "contentAudit": "reviewed-revised-enabled"
     },
     {
       "id": "J277-L112-Q3",
@@ -5489,7 +5487,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L113-Q3",
@@ -5537,7 +5535,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L114-Q3",
@@ -5585,7 +5583,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L115-Q3",
@@ -5633,7 +5631,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L116-Q3",
@@ -5681,7 +5679,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L117-Q3",
@@ -5729,7 +5727,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L118-Q3",
@@ -5777,7 +5775,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L119-Q3",
@@ -5825,7 +5823,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-revised-staged"
+      "contentAudit": "reviewed-revised-enabled"
     },
     {
       "id": "J277-L120-Q3",
@@ -5875,7 +5873,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-revised-staged"
+      "contentAudit": "reviewed-revised-enabled"
     },
     {
       "id": "J277-L121-Q3",
@@ -5925,7 +5923,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L122-Q3",
@@ -5973,7 +5971,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L123-Q3",
@@ -6021,7 +6019,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L124-Q3",
@@ -6069,7 +6067,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L125-Q3",
@@ -6117,7 +6115,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-revised-staged"
+      "contentAudit": "reviewed-revised-enabled"
     },
     {
       "id": "J277-L126-Q3",
@@ -6165,7 +6163,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L127-Q3",
@@ -6213,7 +6211,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-revised-staged"
+      "contentAudit": "reviewed-revised-enabled"
     },
     {
       "id": "J277-L128-Q3",
@@ -6310,7 +6308,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L130-Q3",
@@ -6358,7 +6356,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L131-Q3",
@@ -6406,7 +6404,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L132-Q3",
@@ -6454,7 +6452,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L133-Q3",
@@ -6502,7 +6500,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L134-Q3",
@@ -6550,7 +6548,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L135-Q3",
@@ -6598,7 +6596,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L136-Q3",
@@ -6646,7 +6644,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-revised-staged"
+      "contentAudit": "reviewed-revised-enabled"
     },
     {
       "id": "J277-L137-Q3",
@@ -6694,7 +6692,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L138-Q3",
@@ -6742,7 +6740,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-revised-staged"
+      "contentAudit": "reviewed-revised-enabled"
     },
     {
       "id": "J277-L139-Q3",
@@ -6790,7 +6788,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L140-Q3",
@@ -6838,7 +6836,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-revised-staged"
+      "contentAudit": "reviewed-revised-enabled"
     },
     {
       "id": "J277-L141-Q3",
@@ -6886,7 +6884,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L142-Q3",
@@ -6934,7 +6932,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L143-Q3",
@@ -6984,7 +6982,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L144-Q3",
@@ -7035,7 +7033,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L145-Q3",
@@ -7083,7 +7081,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L146-Q3",
@@ -7131,7 +7129,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L147-Q3",
@@ -7179,7 +7177,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L148-Q3",
@@ -7227,7 +7225,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L149-Q3",
@@ -7275,7 +7273,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged",
+      "contentAudit": "reviewed-retained-enabled",
       "resolvedReviewReason": "Exponentiation not evidenced in L053",
       "teachingEvidence": "L053 integer arithmetic and exponentiation teaching addition"
     },
@@ -7325,7 +7323,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L151-Q3",
@@ -7373,7 +7371,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L152-Q3",
@@ -7422,7 +7420,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-revised-staged"
+      "contentAudit": "reviewed-revised-enabled"
     },
     {
       "id": "J277-L153-Q3",
@@ -7470,7 +7468,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L154-Q3",
@@ -7518,7 +7516,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L155-Q3",
@@ -7566,7 +7564,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L156-Q3",
@@ -7614,7 +7612,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L157-Q3",
@@ -7662,7 +7660,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L158-Q3",
@@ -7710,7 +7708,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L159-Q3",
@@ -7758,7 +7756,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L160-Q3",
@@ -7806,7 +7804,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L161-Q3",
@@ -7854,7 +7852,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L162-Q3",
@@ -7902,7 +7900,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L163-Q3",
@@ -7950,7 +7948,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "reviewed-retained-staged"
+      "contentAudit": "reviewed-retained-enabled"
     },
     {
       "id": "J277-L164-Q3",
