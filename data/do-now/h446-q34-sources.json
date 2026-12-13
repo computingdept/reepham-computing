@@ -3046,17 +3046,9 @@
                 "title": "Transport layer",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Added information",
-                      "Data"
-                    ],
-                    "rows": [
-                      [
-                        "TCP header (ports)",
-                        "HTTP message"
-                      ]
-                    ]
+                    "type": "network-process",
+                    "kind": "encapsulation",
+                    "stage": 0
                   },
                   {
                     "type": "text",
@@ -3068,17 +3060,9 @@
                 "title": "Internet layer",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Added information",
-                      "Encapsulated data"
-                    ],
-                    "rows": [
-                      [
-                        "IP header (addresses)",
-                        "TCP header + HTTP message"
-                      ]
-                    ]
+                    "type": "network-process",
+                    "kind": "encapsulation",
+                    "stage": 1
                   },
                   {
                     "type": "text",
@@ -3090,19 +3074,9 @@
                 "title": "Link layer",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Frame header",
-                      "Payload",
-                      "Frame trailer"
-                    ],
-                    "rows": [
-                      [
-                        "Local link information",
-                        "IP header + TCP header + HTTP message",
-                        "Error check"
-                      ]
-                    ]
+                    "type": "network-process",
+                    "kind": "encapsulation",
+                    "stage": 2
                   },
                   {
                     "type": "text",
@@ -10703,24 +10677,19 @@
                 "title": "Packets arrive out of order",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Arrival",
-                      "Received so far"
+                    "type": "network-process",
+                    "kind": "packet-recovery",
+                    "stage": 0,
+                    "expected": [
+                      1,
+                      2,
+                      3,
+                      4
                     ],
-                    "rows": [
-                      [
-                        "First",
-                        "3"
-                      ],
-                      [
-                        "Second",
-                        "3, 1"
-                      ],
-                      [
-                        "Third",
-                        "3, 1, 4"
-                      ]
+                    "arrival": [
+                      3,
+                      1,
+                      4
                     ]
                   },
                   {
@@ -10733,18 +10702,19 @@
                 "title": "Recover the missing data",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Expected",
-                      "Received",
-                      "Missing"
+                    "type": "network-process",
+                    "kind": "packet-recovery",
+                    "stage": 1,
+                    "expected": [
+                      1,
+                      2,
+                      3,
+                      4
                     ],
-                    "rows": [
-                      [
-                        "1, 2, 3, 4",
-                        "3, 1, 4",
-                        "2"
-                      ]
+                    "arrival": [
+                      3,
+                      1,
+                      4
                     ]
                   },
                   {
@@ -10757,16 +10727,19 @@
                 "title": "Reassemble the original message",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Before recovery",
-                      "After recovery and ordering"
+                    "type": "network-process",
+                    "kind": "packet-recovery",
+                    "stage": 2,
+                    "expected": [
+                      1,
+                      2,
+                      3,
+                      4
                     ],
-                    "rows": [
-                      [
-                        "3, 1, 4",
-                        "1, 2, 3, 4"
-                      ]
+                    "arrival": [
+                      3,
+                      1,
+                      4
                     ]
                   },
                   {
@@ -13100,17 +13073,9 @@
                 "title": "Resolve the hostname",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Request",
-                      "DNS response"
-                    ],
-                    "rows": [
-                      [
-                        "Server hostname",
-                        "Server IP address"
-                      ]
-                    ]
+                    "type": "network-process",
+                    "kind": "dns-routing",
+                    "stage": 0
                   },
                   {
                     "type": "text",
@@ -13122,21 +13087,9 @@
                 "title": "Send towards the other network",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Information",
-                      "Purpose"
-                    ],
-                    "rows": [
-                      [
-                        "Destination IP",
-                        "Identify the destination host"
-                      ],
-                      [
-                        "Router",
-                        "Forward the packet towards the destination network"
-                      ]
-                    ]
+                    "type": "network-process",
+                    "kind": "dns-routing",
+                    "stage": 1
                   },
                   {
                     "type": "text",
@@ -13148,21 +13101,9 @@
                 "title": "Forward on the local link",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Device",
-                      "Information used"
-                    ],
-                    "rows": [
-                      [
-                        "Switch",
-                        "Destination MAC address"
-                      ],
-                      [
-                        "Router",
-                        "Destination IP address"
-                      ]
-                    ]
+                    "type": "network-process",
+                    "kind": "dns-routing",
+                    "stage": 2
                   },
                   {
                     "type": "text",
