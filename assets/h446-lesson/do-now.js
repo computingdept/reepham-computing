@@ -275,7 +275,7 @@ function applyReviewedH446Q34Sources(course='h446'){
       if(bank.course!==course||bank.status!=='reviewed')return;
       const entry=bank.lessons?.[id];
       if(!entry)return;
-      const {validReplacement,replaceDoNowText,replaceWorkedDoNow,buildDoNowVisual}=await import('./h446-do-now-q34.js?v='+(course==='j277'?'20261213-j277q3visual1':'20261213-networksvg1'));
+      const {validReplacement,replaceDoNowText,replaceWorkedDoNow}=await import('./h446-do-now-q34.js?v='+(course==='j277'?'20261213-j277q3worked1':'20261213-networksvg1'));
       // J277 reviewed Q4: L002–164 excluding protected slots and pending L128 hierarchy.
       const j277Q4Pilot=number>=2&&number<=164&&![18,35,36,50,62,78,79,94,95,113,120,121,128,143,144,156,157].includes(number);
       for(const position of (course==='j277'&&!j277Q4Pilot?[2]:[2,3])){
@@ -307,22 +307,6 @@ function applyReviewedH446Q34Sources(course='h446'){
             ?replaceWorkedDoNow(cards[position],reviews[position],answerCards[position],replacement,headingText)
             :replaceDoNowText(cards[position],reviews[position],answerCards[position],replacement,headingText);
           if(applied&&isJ277Q3)applyHeadings();
-          // J277 Q3 only: add a reviewed, completed visual to the existing answer.
-          // Do not modify prompts, add a stepper, or override authored media.
-          if(applied&&isJ277Q3&&!replacement.worked&&source.answerVisual){
-            const panel=answerCards[position];
-            const visual=buildDoNowVisual(source.answerVisual);
-            if(visual&&!panel.querySelector('svg,img,figure,table,pre,canvas,video,audio,iframe,object,embed,math')){
-              section.dataset.workedAnswerStyle='v1';
-              if(!document.querySelector('link[href*="do-now-worked-answers.css"]')){
-                const style=document.createElement('link');
-                style.rel='stylesheet';
-                style.href=new URL('./do-now-worked-answers.css?v=20261212-qresource1',import.meta.url).href;
-                document.head.append(style);
-              }
-              panel.append(visual);
-            }
-          }
           if(applied&&replacement.worked){
             section.dataset.workedAnswerStyle='v1';
             if(!document.querySelector('link[href*="do-now-worked-answers.css"]')){
