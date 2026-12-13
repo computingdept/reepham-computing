@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "course": "j277",
   "date": "2026-12-13",
-  "status": "structural-audit-and-q2-batch-2",
-  "notes": "Q2: 148 staged including approved pilot; 16 held pending source/sequence decisions. Only L129 currently enabled in shared renderer. No question text duplicated in inventory. Q1/Q3/Q4 content audit and browser regression checks outstanding.",
+  "status": "q2-content-preparation-complete-rollout-pending",
+  "notes": "All 164 Q2 records prepared, including KS3 diagnostic and three early-course immediate-prior exceptions. L129 approved pilot only; renderer rollout and actual classroom regression checks outstanding. Q1/Q3/Q4 content audit still outstanding.",
   "sources": [
     {
       "path": "lessons/j277/donow-bank-20261020.json",
@@ -15,7 +15,7 @@
     },
     {
       "path": "data/do-now/q2-published/j277.json",
-      "blobSha": "2c5b9487d2e0d6b52d356562a9769b4de8cc0f72"
+      "blobSha": "1531f7b67bb6440f3738233d76cc88e0e398b731"
     },
     {
       "path": "data/do-now/j277-q34-sources.json",
@@ -27,21 +27,16 @@
     "questions": 656,
     "uniqueIds": 656,
     "flagCounts": {
-      "KS3-diagnostic-review": 1,
-      "immediately-previous-lesson-review": 4,
       "source-reference-review": 1,
-      "decimal-units-teaching-evidence-review": 2,
-      "storage-calculation-source-review": 1,
       "assessment-or-review-dependency-check": 12,
-      "underflow-distractor-review": 1,
-      "structure-diagram-source-not-evidenced": 2
+      "underflow-distractor-review": 1
     },
     "q2": {
       "total": 164,
       "pilotApproved": 1,
-      "retainedStaged": 124,
-      "revisedStaged": 23,
-      "pending": 16
+      "retainedStaged": 138,
+      "revisedStaged": 25,
+      "pending": 0
     }
   },
   "records": [
@@ -61,16 +56,15 @@
       "id": "J277-L001-Q2",
       "lesson": "001",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "KS3"
       ],
       "formatCandidate": "mcq",
-      "flags": [
-        "KS3-diagnostic-review"
-      ],
-      "contentAudit": "held-source-or-sequence-review",
-      "reviewReason": "KS3 diagnostic; independent prior teaching evidence not available"
+      "flags": [],
+      "contentAudit": "reviewed-retained-staged",
+      "resolvedReviewReason": "KS3 diagnostic; independent prior teaching evidence not available",
+      "sequenceException": "KS3 diagnostic at start of course; prior teaching not independently verified."
     },
     {
       "id": "J277-L001-Q3",
@@ -112,16 +106,15 @@
       "id": "J277-L002-Q2",
       "lesson": "002",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L001"
       ],
       "formatCandidate": "mcq",
-      "flags": [
-        "immediately-previous-lesson-review"
-      ],
-      "contentAudit": "held-source-or-sequence-review",
-      "reviewReason": "Early-course immediate previous lesson exception"
+      "flags": [],
+      "contentAudit": "reviewed-retained-staged",
+      "resolvedReviewReason": "Early-course immediate previous lesson exception",
+      "sequenceException": "Early-course exception: only one preceding J277 lesson; switch off/on example in L001."
     },
     {
       "id": "J277-L002-Q3",
@@ -165,16 +158,14 @@
       "id": "J277-L003-Q2",
       "lesson": "003",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
-        "L002"
+        "L001"
       ],
       "formatCandidate": "mcq",
-      "flags": [
-        "immediately-previous-lesson-review"
-      ],
-      "contentAudit": "held-source-or-sequence-review",
-      "reviewReason": "Early-course exception; shift not evidenced in L002"
+      "flags": [],
+      "contentAudit": "reviewed-revised-staged",
+      "resolvedReviewReason": "Early-course exception; shift not evidenced in L002"
     },
     {
       "id": "J277-L003-Q3",
@@ -216,16 +207,15 @@
       "id": "J277-L004-Q2",
       "lesson": "004",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L003"
       ],
       "formatCandidate": "mcq",
-      "flags": [
-        "immediately-previous-lesson-review"
-      ],
-      "contentAudit": "held-source-or-sequence-review",
-      "reviewReason": "Early-course immediate previous lesson exception"
+      "flags": [],
+      "contentAudit": "reviewed-retained-staged",
+      "resolvedReviewReason": "Early-course immediate previous lesson exception",
+      "sequenceException": "Early-course retrieval: retain the directly preceding hexadecimal lesson."
     },
     {
       "id": "J277-L004-Q3",
@@ -267,17 +257,16 @@
       "id": "J277-L005-Q2",
       "lesson": "005",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L004"
       ],
       "formatCandidate": "mcq",
-      "flags": [
-        "immediately-previous-lesson-review",
-        "decimal-units-teaching-evidence-review"
-      ],
-      "contentAudit": "held-source-or-sequence-review",
-      "reviewReason": "Early-course exception; decimal unit source evidence"
+      "flags": [],
+      "contentAudit": "reviewed-retained-staged",
+      "resolvedReviewReason": "Early-course exception; decimal unit source evidence",
+      "sequenceException": "Early-course retrieval: retain decimal units taught by L004 teaching addition.",
+      "teachingEvidence": "L004 storage units teaching addition"
     },
     {
       "id": "J277-L005-Q3",
@@ -703,16 +692,15 @@
       "id": "J277-L014-Q2",
       "lesson": "014",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L009"
       ],
       "formatCandidate": "mcq",
-      "flags": [
-        "storage-calculation-source-review"
-      ],
-      "contentAudit": "held-source-or-sequence-review",
-      "reviewReason": "Decimal storage calculation not confirmed in L009"
+      "flags": [],
+      "contentAudit": "reviewed-retained-staged",
+      "resolvedReviewReason": "Decimal storage calculation not confirmed in L009",
+      "teachingEvidence": "L009 capacity for several files teaching addition"
     },
     {
       "id": "J277-L014-Q3",
@@ -1622,14 +1610,14 @@
       "id": "J277-L033-Q2",
       "lesson": "033",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L027"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "held-source-or-sequence-review",
-      "reviewReason": "Compressed IPv6 notation not evidenced in L027; IPv6 is required"
+      "contentAudit": "reviewed-revised-staged",
+      "resolvedReviewReason": "Compressed IPv6 notation not evidenced in L027; IPv6 is required"
     },
     {
       "id": "J277-L033-Q3",
@@ -1769,16 +1757,15 @@
       "id": "J277-L036-Q2",
       "lesson": "036",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L004"
       ],
       "formatCandidate": "mcq",
-      "flags": [
-        "decimal-units-teaching-evidence-review"
-      ],
-      "contentAudit": "held-source-or-sequence-review",
-      "reviewReason": "Decimal unit teaching not confirmed in L004"
+      "flags": [],
+      "contentAudit": "reviewed-retained-staged",
+      "resolvedReviewReason": "Decimal unit teaching not confirmed in L004",
+      "teachingEvidence": "L004 storage units teaching addition"
     },
     {
       "id": "J277-L036-Q3",
@@ -2014,14 +2001,15 @@
       "id": "J277-L041-Q2",
       "lesson": "041",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L034"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "held-source-or-sequence-review",
-      "reviewReason": "Physical security example not confirmed in L034"
+      "contentAudit": "reviewed-retained-staged",
+      "resolvedReviewReason": "Physical security example not confirmed in L034",
+      "teachingEvidence": "L034 physical security teaching addition"
     },
     {
       "id": "J277-L041-Q3",
@@ -2737,16 +2725,15 @@
       "id": "J277-L056-Q2",
       "lesson": "056",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L048"
       ],
       "formatCandidate": "mcq",
-      "flags": [
-        "structure-diagram-source-not-evidenced"
-      ],
-      "contentAudit": "held-source-or-sequence-review",
-      "reviewReason": "Structure diagrams required but not evidenced in L048"
+      "flags": [],
+      "contentAudit": "reviewed-retained-staged",
+      "resolvedReviewReason": "Structure diagrams required but not evidenced in L048",
+      "teachingEvidence": "L048 structure diagrams teaching addition and visual"
     },
     {
       "id": "J277-L056-Q3",
@@ -3558,14 +3545,15 @@
       "id": "J277-L073-Q2",
       "lesson": "073",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L026"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "held-source-or-sequence-review",
-      "reviewReason": "Bluetooth required but not evidenced in L026"
+      "contentAudit": "reviewed-retained-staged",
+      "resolvedReviewReason": "Bluetooth required but not evidenced in L026",
+      "teachingEvidence": "L026 Ethernet, Wi-Fi and Bluetooth teaching addition"
     },
     {
       "id": "J277-L073-Q3",
@@ -4041,14 +4029,15 @@
       "id": "J277-L083-Q2",
       "lesson": "083",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L034"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "held-source-or-sequence-review",
-      "reviewReason": "Physical security example not confirmed in L034"
+      "contentAudit": "reviewed-retained-staged",
+      "resolvedReviewReason": "Physical security example not confirmed in L034",
+      "teachingEvidence": "L034 physical security teaching addition"
     },
     {
       "id": "J277-L083-Q3",
@@ -4330,14 +4319,15 @@
       "id": "J277-L089-Q2",
       "lesson": "089",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L053"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "held-source-or-sequence-review",
-      "reviewReason": "DIV not evidenced in L053"
+      "contentAudit": "reviewed-retained-staged",
+      "resolvedReviewReason": "DIV not evidenced in L053",
+      "teachingEvidence": "L053 integer arithmetic and exponentiation teaching addition"
     },
     {
       "id": "J277-L089-Q3",
@@ -4379,16 +4369,15 @@
       "id": "J277-L090-Q2",
       "lesson": "090",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L048"
       ],
       "formatCandidate": "mcq",
-      "flags": [
-        "structure-diagram-source-not-evidenced"
-      ],
-      "contentAudit": "held-source-or-sequence-review",
-      "reviewReason": "Structure diagrams required but not evidenced in L048"
+      "flags": [],
+      "contentAudit": "reviewed-retained-staged",
+      "resolvedReviewReason": "Structure diagrams required but not evidenced in L048",
+      "teachingEvidence": "L048 structure diagrams teaching addition and visual"
     },
     {
       "id": "J277-L090-Q3",
@@ -4575,14 +4564,15 @@
       "id": "J277-L094-Q2",
       "lesson": "094",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L053"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "held-source-or-sequence-review",
-      "reviewReason": "Exponentiation not evidenced in L053"
+      "contentAudit": "reviewed-retained-staged",
+      "resolvedReviewReason": "Exponentiation not evidenced in L053",
+      "teachingEvidence": "L053 integer arithmetic and exponentiation teaching addition"
     },
     {
       "id": "J277-L094-Q3",
@@ -7279,14 +7269,15 @@
       "id": "J277-L150-Q2",
       "lesson": "150",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L053"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "held-source-or-sequence-review",
-      "reviewReason": "Exponentiation not evidenced in L053"
+      "contentAudit": "reviewed-retained-staged",
+      "resolvedReviewReason": "Exponentiation not evidenced in L053",
+      "teachingEvidence": "L053 integer arithmetic and exponentiation teaching addition"
     },
     {
       "id": "J277-L150-Q3",
