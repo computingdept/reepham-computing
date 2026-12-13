@@ -1983,16 +1983,76 @@ function buildQuestionResources(r){
   if(mapOnly)return panel;
   group.append(panel);return group;
 }
+/* Reusable combined logic: draw, then evaluate each row gate by gate. */
+function logicCircuitStates(b){
+  if(!b||b.type!=='logic-circuit-stepper'||!['AND','OR'].includes(b.first)||!['AND','OR'].includes(b.second))return null;
+  const op=(a,c,g)=>g==='AND'?a&c:a|c;
+  const rows=Array.from({length:8},(_,i)=>{
+    const a=i>>2,c=i&1,bv=(i>>1)&1,x=op(a,bv,b.first),q=op(x,c,b.second);
+    return [a,bv,c,x,q];
+  });
+  return [{row:-1,phase:0},{row:-1,phase:1},...rows.flatMap((_,row)=>[{row,phase:2},{row,phase:3}])].map(state=>({...state,rows}));
+}
+function buildLogicCircuitStepper(b){
+  const states=logicCircuitStates(b);
+  const h=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
+  const svgEl=(tag,attrs,value)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(value!==undefined)n.textContent=String(value);return n;};
+  const root=h('div','pilot-step lesson-stepper'),top=h('div','pk-top'),status=h('span','pk-status');
+  top.append(h('h3','','Worked example'),status);
+  const s=svgEl('svg',{viewBox:'0 0 520 326',class:'pilot-visual',role:'img'});
+  const detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');root.append(top,s,detail);
+  let stage=0;
+  const update=()=>{
+    const {row,phase,rows}=states[stage],current=row>=0?rows[row]:null,parts=[];
+    status.textContent='Step '+(stage+1)+' of '+states.length;
+    const ink='#183d2f',green='#16754c',muted='#64748b',amber='#b45309',edge='#90b2a1';
+    const t=(x,y,v,extra={})=>parts.push(svgEl('text',{x,y,'text-anchor':'middle','font-family':'Arial,sans-serif','font-size':17,'font-weight':600,fill:ink,...extra},v));
+    const line=(x1,y1,x2,y2,color=green)=>parts.push(svgEl('line',{x1,y1,x2,y2,stroke:color,'stroke-width':2.5}));
+    const gate=(x,y,kind,active)=>{
+      const and=kind==='AND',path=and?'M0 -32 H42 A32 32 0 0 1 42 32 H0 Z':'M0 -32 Q51 -40 74 0 Q51 40 0 32 Q21 0 0 -32 Z';
+      parts.push(svgEl('path',{d:path,transform:'translate('+x+' '+y+')',fill:active?'#fef3c7':'#e3f2e8',stroke:active?amber:ink,'stroke-width':active?3:2}));
+      t(x+37,y+5,kind,{'font-size':15});
+      return and?x:x+9;
+    };
+    const v=(i,visible=true)=>current&&visible?String(current[i]):'—';
+    const first=gate(97,43,b.first,phase===0||phase===2);
+    line(52,27,first,27);line(52,59,first,59);t(26,32,'A '+v(0));t(26,64,'B '+v(1));
+    line(171,43,265,43);t(218,30,'X '+v(3,phase>=2),{fill:phase===2?amber:green});
+    if(phase>=1){
+      const second=gate(310,59,b.second,phase===1||phase===3);
+      line(265,43,second,43);line(265,75,second,75);t(241,80,'C '+v(2));
+      line(384,59,465,59);t(491,64,'Q '+v(4,phase===3),{fill:phase===3?amber:green});
+    }
+    const headings=['A','B','C','X','Q'],w=88,rh=24,x0=40,y0=104;
+    const visible=(i,j)=>j<3||i<row||i===row&&(j===3&&phase>=2||j===4&&phase===3);
+    const cell=(i,j,val,header=false)=>{
+      const x=x0+j*w,y=y0+(i+1)*rh,active=i===row&&!header,revealed=val!==null;
+      const output=j>=3,focus=active&&((phase===2&&j===3)||(phase===3&&j===4));
+      parts.push(svgEl('rect',{x,y,width:w,height:rh,fill:header?'#e3f2e8':focus?'#fef3c7':active?'#e3f2e8':output&&revealed?'#eef6f0':'#f8faf9',stroke:focus?amber:edge,'stroke-width':focus?2:1}));
+      t(x+w/2,y+17,revealed?val:'—',{'font-size':16,'font-weight':header||active||output&&revealed?700:500,fill:focus?amber:revealed?ink:muted});
+    };
+    headings.forEach((name,j)=>cell(-1,j,name,true));
+    rows.forEach((values,i)=>values.forEach((val,j)=>cell(i,j,visible(i,j)?val:null)));
+    s.replaceChildren(...parts);
+    const title=phase===0?'Draw the first gate':phase===1?'Connect the second gate':'Row '+(row+1)+' of 8 · '+(phase===2?'Calculate X':'Calculate Q');
+    const explanation=phase===0?'X = A '+b.first+' B':phase===1?'Q = X '+b.second+' C':phase===2?current[0]+' '+b.first+' '+current[1]+' = '+current[3]:current[3]+' '+b.second+' '+current[2]+' = '+current[4];
+    detail.replaceChildren(h('h3','',title),h('p','',explanation+(stage===states.length-1?' · Truth table complete.':'')));
+    s.setAttribute('aria-label',title+'. '+explanation+'. '+rows.map((values,i)=>values.map((val,j)=>visible(i,j)?val:'not revealed').join(', ')).join('; '));
+  };
+  root.lessonStepper={canStep(direction){return (direction===1||direction===-1)&&stage+direction>=0&&stage+direction<states.length;},step(direction){if(!this.canStep(direction))return false;stage+=direction;update();return true;}};
+  root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
+}
+
 export function validWorked(replacement) {
   const nonBlank=value=>typeof value==='string'&&value.trim().length>0;
   const blockValid=block=>block&&(
     (['text','code'].includes(block.type)&&nonBlank(block.text))||
-    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||bubblePassStates(block)!==null||insertionStates(block)!==null||mergeStates(block)!==null||quicksortStates(block)!==null||adjacencyStates(block)!==null||bfsStates(block)!==null||dijkstraStates(block)!==null||adderChainStates(block)!==null||adderInputStates(block)!==null||flipflopStates(block)!==null||lmcStates(block)!==null||cpuFetchStates(block)!==null||cpuFocusStates(block)!==null||schedulingStates(block)!==null||memoryConceptStates(block)!==null||
+    validVisual(block)||logicCircuitStates(block)!==null||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||bubblePassStates(block)!==null||insertionStates(block)!==null||mergeStates(block)!==null||quicksortStates(block)!==null||adjacencyStates(block)!==null||bfsStates(block)!==null||dijkstraStates(block)!==null||adderChainStates(block)!==null||adderInputStates(block)!==null||flipflopStates(block)!==null||lmcStates(block)!==null||cpuFetchStates(block)!==null||cpuFocusStates(block)!==null||schedulingStates(block)!==null||memoryConceptStates(block)!==null||
     (block.type==='normalise'&&['beforeMantissa','beforeExponent','afterMantissa','afterExponent'].every(k=>nonBlank(block[k]))&&
       ['mantissaAction','exponentAction'].every(k=>nonBlank(block[k])))
   );
   const w=replacement?.worked;
-  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper','bubble-pass-stepper','insertion-stepper','merge-stepper','quicksort-stepper','adjacency-stepper','bfs-stepper','dijkstra-stepper','adder-chain-stepper','adder-input-stepper','flipflop-stepper','lmc-stepper','cpu-fetch-stepper','cpu-focus-stepper','scheduling-stepper','memory-concept-stepper'].includes(b?.type)):[];
+  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['logic-circuit-stepper','kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper','bubble-pass-stepper','insertion-stepper','merge-stepper','quicksort-stepper','adjacency-stepper','bfs-stepper','dijkstra-stepper','adder-chain-stepper','adder-input-stepper','flipflop-stepper','lmc-stepper','cpu-fetch-stepper','cpu-focus-stepper','scheduling-stepper','memory-concept-stepper'].includes(b?.type)):[];
   if(steppers.length&&(steppers.length!==1||w.steps.length!==1||w.steps[0].blocks.length!==1||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   if(w?.presentation!==undefined&&(w.presentation!=='stepper'||steppers.length||!Array.isArray(w.steps)||w.steps.length<2||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   return Boolean(replacement&&nonBlank(replacement.question)&&w&&Array.isArray(w.steps)&&w.steps.length>=1&&w.steps.length<=5&&
@@ -2031,6 +2091,10 @@ function buildWorked(replacement) {
   };
   const answer=el('div','review-answer worked-pilot');
   const firstBlock=replacement.worked.steps[0].blocks[0];
+  if(firstBlock.type==='logic-circuit-stepper'){
+    answer.append(buildLogicCircuitStepper(firstBlock));
+    return answer;
+  }
   if(['hash-lookup-stepper','hash-bucket-stepper'].includes(firstBlock.type)){
     answer.append(buildHashOtherStepper(firstBlock,replacement.worked.final));
     return answer;
