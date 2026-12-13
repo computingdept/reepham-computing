@@ -181,8 +181,6 @@ function validVisual(block){
   }
   return false;
 }
-/* Public validated SVG builder for other Do Now answer slots. */
-export function buildDoNowVisual(block){return buildVisual(block);}
 function buildVisual(block){
   if(!validVisual(block))return null;
   const h=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
