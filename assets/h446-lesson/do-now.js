@@ -275,9 +275,9 @@ function applyReviewedH446Q34Sources(course='h446'){
       if(bank.course!==course||bank.status!=='reviewed')return;
       const entry=bank.lessons?.[id];
       if(!entry)return;
-      const {validReplacement,replaceDoNowText,replaceWorkedDoNow}=await import('./h446-do-now-q34.js?v='+(course==='j277'?'20261213-j277q4batch4':'20261213-networksvg1'));
-      // J277 reviewed pilot: L002–060 except L018/035/036/050, plus approved L129.
-      const j277Q4Pilot=id==='129'||(number>=2&&number<=60&&![18,35,36,50].includes(number));
+      const {validReplacement,replaceDoNowText,replaceWorkedDoNow}=await import('./h446-do-now-q34.js?v='+(course==='j277'?'20261213-j277q4batch5':'20261213-networksvg1'));
+      // J277 reviewed pilot: L002–090 except L018/035/036/050/062/078/079, plus approved L129.
+      const j277Q4Pilot=id==='129'||(number>=2&&number<=90&&![18,35,36,50,62,78,79].includes(number));
       for(const position of (course==='j277'&&!j277Q4Pilot?[2]:[2,3])){
         const source=entry['q'+(position+1)];
         if(!source)continue;
