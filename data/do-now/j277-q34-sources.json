@@ -1962,6 +1962,77 @@
           "answer": "An SSD has no moving parts, so it does not need to move a head to find data."
         },
         "auditNote": "Relocated existing Q3 from L013 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L003"
+        ],
+        "specPoints": [
+          "1.2.4"
+        ],
+        "skillId": "S03",
+        "auditNote": "Staged for teacher review; publication gate not yet extended. J277 v3.1, previously taught content; classroom validation pending.",
+        "replacement": {
+          "question": "Convert the binary number 10110110 to hexadecimal. Show your working using two 4-bit groups.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Split the byte into nibbles",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "rows": [
+                      {
+                        "label": "Eight-bit number",
+                        "bits": "10110110"
+                      }
+                    ],
+                    "showValue": false
+                  },
+                  {
+                    "type": "text",
+                    "text": "High nibble: 1011. Low nibble: 0110."
+                  }
+                ]
+              },
+              {
+                "title": "Convert each nibble",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Nibble",
+                      "Place-value sum",
+                      "Hex"
+                    ],
+                    "rows": [
+                      [
+                        "1011",
+                        "8 + 2 + 1 = 11",
+                        "B"
+                      ],
+                      [
+                        "0110",
+                        "4 + 2 = 6",
+                        "6"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "Join the two hexadecimal digits in the same order."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "B6",
+              "note": "Four bits represent one hexadecimal digit."
+            }
+          }
+        }
       }
     },
     "012": {
@@ -1972,6 +2043,69 @@
         "specPoints": [
           "1.2.2"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L004"
+        ],
+        "specPoints": "A school document is 3 MB. Calculate its size in KB and bytes. Use decimal units.",
+        "skillId": "S05",
+        "auditNote": "Staged for teacher review; publication gate not yet extended. J277 v3.1, previously taught content; classroom validation pending.",
+        "replacement": {
+          "question": [
+            {
+              "title": "Convert MB to KB",
+              "blocks": [
+                {
+                  "type": "numerical-calculation",
+                  "mode": "formula",
+                  "factors": [
+                    {
+                      "label": "MB",
+                      "value": 3
+                    },
+                    {
+                      "label": "KB per MB",
+                      "value": 1000
+                    }
+                  ],
+                  "unit": "KB",
+                  "showResult": true
+                }
+              ]
+            },
+            {
+              "title": "Convert KB to bytes",
+              "blocks": [
+                {
+                  "type": "numerical-calculation",
+                  "mode": "formula",
+                  "factors": [
+                    {
+                      "label": "Total KB",
+                      "value": 3000
+                    },
+                    {
+                      "label": "Bytes per KB",
+                      "value": 1000
+                    }
+                  ],
+                  "unit": "bytes",
+                  "showResult": true
+                }
+              ]
+            }
+          ],
+          "worked": {
+            "presentation": "stepper",
+            "steps": "3,000 KB = 3,000,000 bytes",
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "2,500 KB = 2,500,000 bytes",
+              "note": "Use 1 MB = 1,000 KB and 1 KB = 1,000 bytes."
+            }
+          }
+        }
       }
     },
     "013": {
@@ -1987,6 +2121,99 @@
           "answer": "RAM loses its contents; ROM keeps its contents because it is non-volatile."
         },
         "auditNote": "Relocated existing Q3 from L011 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L005"
+        ],
+        "specPoints": [
+          "1.2.3",
+          "1.2.4"
+        ],
+        "skillId": "S07",
+        "auditNote": "Staged for teacher review; publication gate not yet extended. J277 v3.1, previously taught content; classroom validation pending.",
+        "replacement": {
+          "question": "An uncompressed bitmap is 40 pixels wide and 30 pixels high. Each pixel uses 4 bits. Calculate the raw image size in bytes. Ignore metadata.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Calculate the pixel count",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Width",
+                        "value": 40
+                      },
+                      {
+                        "label": "Height",
+                        "value": 30
+                      }
+                    ],
+                    "unit": "pixels",
+                    "showResult": true
+                  }
+                ]
+              },
+              {
+                "title": "Calculate the number of bits",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Pixels",
+                        "value": 1200
+                      },
+                      {
+                        "label": "Bits per pixel",
+                        "value": 4
+                      }
+                    ],
+                    "unit": "bits",
+                    "showResult": true
+                  }
+                ]
+              },
+              {
+                "title": "Convert to bytes",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Width",
+                        "value": 40
+                      },
+                      {
+                        "label": "Height",
+                        "value": 30
+                      },
+                      {
+                        "label": "Bits per pixel",
+                        "value": 4
+                      }
+                    ],
+                    "unit": "bytes",
+                    "showResult": true,
+                    "divisor": 8,
+                    "divisorLabel": "Bits per byte"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "600 bytes",
+              "note": "Ignore metadata and compression."
+            }
+          }
+        }
       }
     },
     "014": {
@@ -2002,6 +2229,82 @@
           "answer": "67. C is two places after A, so 65 + 2 = 67."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L037; all teaching dependencies precede destination."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L010"
+        ],
+        "specPoints": [
+          "1.1.1"
+        ],
+        "skillId": "S10",
+        "auditNote": "Staged for teacher review; publication gate not yet extended. J277 v3.1, previously taught content; classroom validation pending.",
+        "replacement": {
+          "question": "A CPU reads the instruction ADD 7 from memory address 120. State what MAR and MDR hold for this memory read, and identify whether each is an address or data.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Identify the memory address",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Register",
+                      "Contents",
+                      "Type"
+                    ],
+                    "rows": [
+                      [
+                        "MAR",
+                        "120",
+                        "Address"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "MAR identifies the location being accessed."
+                  }
+                ]
+              },
+              {
+                "title": "Identify the transferred instruction",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Register",
+                      "Contents",
+                      "Type"
+                    ],
+                    "rows": [
+                      [
+                        "MAR",
+                        "120",
+                        "Address"
+                      ],
+                      [
+                        "MDR",
+                        "ADD 7",
+                        "Data"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "MDR holds the instruction transferred from memory."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "MAR = 120; MDR = ADD 7",
+              "note": "The address identifies a location; the instruction is its contents."
+            }
+          }
+        }
       }
     },
     "015": {
@@ -2017,6 +2320,59 @@
           "answer": "Core count, cache and the type of task also affect performance."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L018; all teaching dependencies precede destination."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L013"
+        ],
+        "specPoints": [
+          "2.1.2"
+        ],
+        "skillId": "S13",
+        "auditNote": "Staged for teacher review; publication gate not yet extended. J277 v3.1, previously taught content; classroom validation pending.",
+        "replacement": {
+          "question": "A game asks for a score. If the score is 10 or more, it displays Pass. Otherwise it displays Retry.\nDraw a flowchart for this algorithm. Label both decision branches.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Input the score and test the condition",
+                "blocks": [
+                  {
+                    "type": "selection-flowchart",
+                    "input": "Input score",
+                    "condition": "score ≥ 10?",
+                    "yes": "Output Pass",
+                    "no": "Output Retry",
+                    "reveal": 1
+                  }
+                ]
+              },
+              {
+                "title": "Complete both branches",
+                "blocks": [
+                  {
+                    "type": "selection-flowchart",
+                    "input": "Input score",
+                    "condition": "score ≥ 10?",
+                    "yes": "Output Pass",
+                    "no": "Output Retry",
+                    "reveal": 2
+                  },
+                  {
+                    "type": "text",
+                    "text": "Yes displays Pass; No displays Retry. Both routes end."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Yes → Pass; No → Retry",
+              "note": "Use terminal, input/output and decision symbols."
+            }
+          }
+        }
       }
     },
     "016": {
@@ -2032,6 +2388,74 @@
           "answer": "Secondary storage is non-volatile, so it keeps data without power."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L025; all teaching dependencies precede destination."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L010"
+        ],
+        "specPoints": [
+          "1.1.1"
+        ],
+        "skillId": "S10",
+        "auditNote": "Staged for teacher review; publication gate not yet extended. J277 v3.1, previously taught content; classroom validation pending.",
+        "replacement": {
+          "question": "The next instruction is at address 240. An addition gives 18. What do the accumulator and Program Counter hold? Explain the difference.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Identify the calculation result",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Register",
+                      "Contents",
+                      "Purpose"
+                    ],
+                    "rows": [
+                      [
+                        "ACC",
+                        "18",
+                        "Calculation result"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Identify the next instruction address",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Register",
+                      "Contents",
+                      "Purpose"
+                    ],
+                    "rows": [
+                      [
+                        "ACC",
+                        "18",
+                        "Calculation result"
+                      ],
+                      [
+                        "PC",
+                        "240",
+                        "Next instruction address"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "ACC = 18; PC = 240",
+              "note": "ACC holds data; PC holds an address."
+            }
+          }
+        }
       }
     },
     "017": {
@@ -2047,6 +2471,113 @@
           "answer": "It permanently removes some information, so the exact original cannot always be restored."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L036; all teaching dependencies precede destination."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L014"
+        ],
+        "specPoints": [
+          "2.1.3"
+        ],
+        "skillId": "S37",
+        "auditNote": "Staged for teacher review; publication gate not yet extended. J277 v3.1, previously taught content; classroom validation pending.",
+        "replacement": {
+          "question": "A list of locker numbers contains [8, 3, 11, 6, 4]. Use linear search to find 6, starting at index 0. Show the values checked, the index found and the number of comparisons.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Comparison 1",
+                "blocks": [
+                  {
+                    "type": "linear-search-grid",
+                    "values": [
+                      8,
+                      3,
+                      11,
+                      6,
+                      4
+                    ],
+                    "target": 6,
+                    "checked": 1
+                  },
+                  {
+                    "type": "text",
+                    "text": "The value does not match 6. Move to the next index."
+                  }
+                ]
+              },
+              {
+                "title": "Comparison 2",
+                "blocks": [
+                  {
+                    "type": "linear-search-grid",
+                    "values": [
+                      8,
+                      3,
+                      11,
+                      6,
+                      4
+                    ],
+                    "target": 6,
+                    "checked": 2
+                  },
+                  {
+                    "type": "text",
+                    "text": "The value does not match 6. Move to the next index."
+                  }
+                ]
+              },
+              {
+                "title": "Comparison 3",
+                "blocks": [
+                  {
+                    "type": "linear-search-grid",
+                    "values": [
+                      8,
+                      3,
+                      11,
+                      6,
+                      4
+                    ],
+                    "target": 6,
+                    "checked": 3
+                  },
+                  {
+                    "type": "text",
+                    "text": "The value does not match 6. Move to the next index."
+                  }
+                ]
+              },
+              {
+                "title": "Comparison 4",
+                "blocks": [
+                  {
+                    "type": "linear-search-grid",
+                    "values": [
+                      8,
+                      3,
+                      11,
+                      6,
+                      4
+                    ],
+                    "target": 6,
+                    "checked": 4
+                  },
+                  {
+                    "type": "text",
+                    "text": "6 matches the target. Stop searching."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Index 3; 4 comparisons",
+              "note": "Values checked: 8, 3, 11, 6."
+            }
+          }
+        }
       }
     },
     "018": {
@@ -2072,6 +2603,110 @@
         "specPoints": [
           "2.2.1"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L016"
+        ],
+        "specPoints": [
+          "2.1.2",
+          "2.2.1"
+        ],
+        "skillId": "S15",
+        "auditNote": "Staged for teacher review; publication gate not yet extended. J277 v3.1, previously taught content; classroom validation pending.",
+        "replacement": {
+          "question": "Trace the following code and state the output. Explain how total changes.",
+          "questionCode": "total = 4\ntotal = total + 6\nprint(total)",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Assign the starting value",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Line",
+                      "total",
+                      "Output"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "4",
+                        "—"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Update total",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Line",
+                      "total",
+                      "Output"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "4",
+                        "—"
+                      ],
+                      [
+                        "2",
+                        "10",
+                        "—"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "The new assignment replaces 4 with 10."
+                  }
+                ]
+              },
+              {
+                "title": "Display the result",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Line",
+                      "total",
+                      "Output"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "4",
+                        "—"
+                      ],
+                      [
+                        "2",
+                        "10",
+                        "—"
+                      ],
+                      [
+                        "3",
+                        "10",
+                        "10"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "10",
+              "note": "The second assignment adds 6 to the original value."
+            }
+          }
+        }
       }
     },
     "020": {
@@ -2082,6 +2717,42 @@
         "specPoints": [
           "2.2.1"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L015"
+        ],
+        "specPoints": [
+          "2.1.3"
+        ],
+        "skillId": "S39",
+        "auditNote": "Staged for teacher review; publication gate not yet extended. J277 v3.1, previously taught content; classroom validation pending.",
+        "replacement": {
+          "question": "A list of scores is [9, 2, 7, 4]. Perform one complete ascending bubble-sort pass, from left to right. Show the list after each comparison.",
+          "worked": {
+            "steps": [
+              {
+                "title": "One ascending bubble sort pass",
+                "blocks": [
+                  {
+                    "type": "bubble-pass-stepper",
+                    "values": [
+                      9,
+                      2,
+                      7,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "2, 7, 4, 9",
+              "note": "The largest value moves to the right after one pass."
+            }
+          }
+        }
       }
     },
     "021": {
