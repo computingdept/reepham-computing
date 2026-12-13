@@ -236,9 +236,8 @@ img[data-classroom-zoom]:focus-visible{outline:3px solid #266b91}
 }
 
 
-/* Shared enlarged worked answers: reserve a permanent footer, and keep
+/* Shared enlarged worked answers: keep
    explanations with their diagrams. No changes to the in-lesson layout. */
-.rhsc-visual-zoom-navigation[hidden]{display:none!important}
 .rhsc-visual-zoom.rhsc-worked-mode[open]{
   display:flex;flex-direction:column;min-height:0;
 }
@@ -268,24 +267,28 @@ img[data-classroom-zoom]:focus-visible{outline:3px solid #266b91}
 .rhsc-zoom-worked th,.rhsc-zoom-worked td{border:1px solid #9eb9ab;padding:6px;text-align:left}
 .rhsc-zoom-worked pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .rhsc-zoom-worked .pilot-visual-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.rhsc-visual-zoom-navigation{
-  flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,48px);
-  padding:10px 16px max(10px,env(safe-area-inset-bottom));
-  border-top:1px solid #c3d8cc;background:#fff;
-}
-.rhsc-visual-zoom-navigation button{
-  border:1px solid #9eb9ab;border-radius:9px;background:#e7f3ea;color:#173d2e;
-  padding:10px 20px;min-height:44px;font:700 17px Arial,sans-serif;cursor:pointer;
-}
-.rhsc-visual-zoom-navigation button:disabled{opacity:.4;cursor:default}
-.rhsc-visual-zoom-navigation button:focus-visible{outline:3px solid #266b91;outline-offset:2px}
-.rhsc-visual-zoom-progress{font:700 16px Arial,sans-serif;text-align:center}
 @media(max-height:740px){
   .rhsc-worked-mode .rhsc-zoom-worked svg{max-height:48dvh}
   .rhsc-zoom-worked .pk-detail{padding:4px 0}
 }
 @media(max-width:600px){
   .rhsc-zoom-worked .pilot-visual-pair{grid-template-columns:1fr}
-  .rhsc-visual-zoom-navigation{gap:8px;padding-inline:8px}
-  .rhsc-visual-zoom-navigation button{padding:8px 12px}
 }
+
+/* Classroom dock: preserve the original footer and button coordinates.
+   The existing navigation remains outside the non-modal dialog. */
+.rhsc-visual-zoom.rhsc-docked-zoom[open]{
+  position:fixed;inset:var(--zoom-top,0px) var(--zoom-right,0px) var(--zoom-bottom,70px) var(--zoom-left,0px);
+  width:auto;height:auto;max-width:none;max-height:none;
+  z-index:75;display:flex;flex-direction:column;
+  margin:0;overflow:hidden;border:0;
+}
+.rhsc-docked-zoom .rhsc-visual-zoom-toolbar{flex:0 0 auto}
+.rhsc-docked-zoom .rhsc-visual-zoom-canvas{
+  flex:1 1 auto;min-height:0;height:auto;overflow:auto;
+}
+.rhsc-docked-zoom .rhsc-zoom-worked svg{
+  max-height:clamp(120px,calc(100dvh - var(--zoom-top,0px) - var(--zoom-bottom,70px) - 220px),560px);
+}
+.rhsc-docked-zoom .rhsc-zoom-worked .pk-detail svg{max-height:28dvh}
+.rhsc-docked-zoom-open{overflow:hidden}
