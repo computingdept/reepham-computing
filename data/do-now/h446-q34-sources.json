@@ -3043,35 +3043,70 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace encapsulation",
+                "title": "Transport layer",
                 "blocks": [
                   {
                     "type": "comparison-table",
                     "columns": [
-                      "Stage",
-                      "Added information"
+                      "Added information",
+                      "Data"
                     ],
                     "rows": [
                       [
-                        "Application",
+                        "TCP header (ports)",
                         "HTTP message"
-                      ],
-                      [
-                        "Transport",
-                        "TCP header including ports"
-                      ],
-                      [
-                        "Internet",
-                        "IP header including addresses"
-                      ],
-                      [
-                        "Link",
-                        "Frame header and trailer"
                       ]
-                    ],
-                    "emphasizeRows": [
-                      3
                     ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "TCP uses ports to identify the communicating applications."
+                  }
+                ]
+              },
+              {
+                "title": "Internet layer",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Added information",
+                      "Encapsulated data"
+                    ],
+                    "rows": [
+                      [
+                        "IP header (addresses)",
+                        "TCP header + HTTP message"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "IP addresses identify the source and destination across networks."
+                  }
+                ]
+              },
+              {
+                "title": "Link layer",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Frame header",
+                      "Payload",
+                      "Frame trailer"
+                    ],
+                    "rows": [
+                      [
+                        "Local link information",
+                        "IP header + TCP header + HTTP message",
+                        "Error check"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "The link frame is replaced for each routed link; it is not carried end to end."
                   }
                 ]
               }
@@ -3080,7 +3115,8 @@
               "label": "FINAL ANSWER",
               "value": "The link frame changes at each hop",
               "note": "TCP ports identify communicating applications; IP addresses support network delivery."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -3376,35 +3412,41 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace the network devices",
+                "title": "Connect the laptop to the wired LAN",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Stage",
-                      "Device",
-                      "Role"
-                    ],
-                    "rows": [
-                      [
-                        "Wireless to LAN",
-                        "Access point",
-                        "Connect wireless station to LAN"
-                      ],
-                      [
-                        "Within wired LAN",
-                        "Switch",
-                        "Forward frames using MAC addresses"
-                      ],
-                      [
-                        "Between networks",
-                        "Router",
-                        "Forward packets using IP addresses"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      2
-                    ]
+                    "type": "network-route",
+                    "route": "local"
+                  },
+                  {
+                    "type": "text",
+                    "text": "The access point connects the wireless laptop to the wired LAN."
+                  }
+                ]
+              },
+              {
+                "title": "Send the document to the printer",
+                "blocks": [
+                  {
+                    "type": "network-route",
+                    "route": "local"
+                  },
+                  {
+                    "type": "text",
+                    "text": "The switch forwards local frames using destination MAC addresses. No router is needed for the same LAN."
+                  }
+                ]
+              },
+              {
+                "title": "Reach a server on another network",
+                "blocks": [
+                  {
+                    "type": "network-route",
+                    "route": "remote"
+                  },
+                  {
+                    "type": "text",
+                    "text": "The local switch forwards the frame towards the router; the router forwards the packet using its destination IP address."
                   }
                 ]
               }
@@ -3412,7 +3454,8 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "Switch: MAC; router: destination IP"
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -10594,35 +10637,41 @@
           "worked": {
             "steps": [
               {
-                "title": "Follow the connections",
+                "title": "Connect the laptop to the wired LAN",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Device",
-                      "Role",
-                      "Address information"
-                    ],
-                    "rows": [
-                      [
-                        "Access point",
-                        "Connect wireless laptop to LAN",
-                        "Local link"
-                      ],
-                      [
-                        "Switch",
-                        "Forward local frames",
-                        "MAC"
-                      ],
-                      [
-                        "Router",
-                        "Forward packets to other network",
-                        "IP"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      2
-                    ]
+                    "type": "network-route",
+                    "route": "local"
+                  },
+                  {
+                    "type": "text",
+                    "text": "The access point connects the wireless laptop to the wired LAN."
+                  }
+                ]
+              },
+              {
+                "title": "Send the document to the printer",
+                "blocks": [
+                  {
+                    "type": "network-route",
+                    "route": "local"
+                  },
+                  {
+                    "type": "text",
+                    "text": "The switch forwards local frames using destination MAC addresses. No router is needed for the same LAN."
+                  }
+                ]
+              },
+              {
+                "title": "Reach a server on another network",
+                "blocks": [
+                  {
+                    "type": "network-route",
+                    "route": "remote"
+                  },
+                  {
+                    "type": "text",
+                    "text": "The local switch forwards the frame towards the router; the router forwards the packet using its destination IP address."
                   }
                 ]
               }
@@ -10630,7 +10679,8 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "Access point and switch for local delivery; router for remote network"
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -10650,31 +10700,78 @@
           "worked": {
             "steps": [
               {
-                "title": "Recover the message",
+                "title": "Packets arrive out of order",
                 "blocks": [
                   {
                     "type": "comparison-table",
                     "columns": [
-                      "Stage",
-                      "Action"
+                      "Arrival",
+                      "Received so far"
                     ],
                     "rows": [
                       [
-                        "Receive",
-                        "Keep received data; identify missing portion"
+                        "First",
+                        "3"
                       ],
                       [
-                        "Recover",
-                        "Retransmit missing data"
+                        "Second",
+                        "3, 1"
                       ],
                       [
-                        "Reassemble",
-                        "Restore order 1,2,3,4"
+                        "Third",
+                        "3, 1, 4"
                       ]
-                    ],
-                    "emphasizeRows": [
-                      2
                     ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "Packet-switched data may follow different routes or experience different delays."
+                  }
+                ]
+              },
+              {
+                "title": "Recover the missing data",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Expected",
+                      "Received",
+                      "Missing"
+                    ],
+                    "rows": [
+                      [
+                        "1, 2, 3, 4",
+                        "3, 1, 4",
+                        "2"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "TCP detects missing data using sequence information and acknowledgements; the sender retransmits it."
+                  }
+                ]
+              },
+              {
+                "title": "Reassemble the original message",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Before recovery",
+                      "After recovery and ordering"
+                    ],
+                    "rows": [
+                      [
+                        "3, 1, 4",
+                        "1, 2, 3, 4"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "TCP delivers data to the application in order. The numbers here are the question's simplified packet labels."
                   }
                 ]
               }
@@ -10683,7 +10780,8 @@
               "label": "FINAL ANSWER",
               "value": "Original data reconstructed in order",
               "note": "Packets can take different routes or experience different delays."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -12999,35 +13097,76 @@
           "worked": {
             "steps": [
               {
-                "title": "Follow the request",
+                "title": "Resolve the hostname",
                 "blocks": [
                   {
                     "type": "comparison-table",
                     "columns": [
-                      "Component / data",
-                      "Role"
+                      "Request",
+                      "DNS response"
                     ],
                     "rows": [
                       [
-                        "DNS",
-                        "Resolve the server's hostname to an IP address"
-                      ],
+                        "Server hostname",
+                        "Server IP address"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "DNS resolves the hostname to an IP address."
+                  }
+                ]
+              },
+              {
+                "title": "Send towards the other network",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Information",
+                      "Purpose"
+                    ],
+                    "rows": [
                       [
                         "Destination IP",
-                        "Identify the destination network/host"
+                        "Identify the destination host"
                       ],
                       [
                         "Router",
-                        "Forward packets towards that destination"
-                      ],
+                        "Forward the packet towards the destination network"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "Routers use destination IP addresses to choose the next hop."
+                  }
+                ]
+              },
+              {
+                "title": "Forward on the local link",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Device",
+                      "Information used"
+                    ],
+                    "rows": [
                       [
                         "Switch",
-                        "Forward local frames using MAC addresses"
+                        "Destination MAC address"
+                      ],
+                      [
+                        "Router",
+                        "Destination IP address"
                       ]
-                    ],
-                    "emphasizeRows": [
-                      3
                     ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "The local switch forwards Ethernet frames; the router forwards IP packets between networks."
                   }
                 ]
               }
@@ -13035,7 +13174,8 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "DNS resolves names; routers use IP; switches use MAC"
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
