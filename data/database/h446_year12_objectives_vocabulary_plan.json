@@ -3832,7 +3832,7 @@
       "id": "089",
       "title": "Processor Architecture",
       "ref": "1.1.1",
-      "state": "candidate_mapping",
+      "state": "applied_preview_pending",
       "objectives": [
         "Inside CPU City Hall, the Control Unit organises operations, the ALU carries out arithmetic and logic, and registers hold immediate working state.",
         "The Memory Warehouse stores program instructions and data. Address, data and control buses connect processor and memory; they carry different kinds of information.",
@@ -3840,40 +3840,46 @@
       ],
       "terms": [
         [
-          "H446-Y12-CAND-260",
+          "H446-VOC-242",
+          "CPU",
+          "The processor that fetches, decodes and executes instructions.",
+          "focus"
+        ],
+        [
+          "H446-VOC-243",
           "ALU",
-          "Arithmetic Logic Unit.",
-          "first_planned_focus"
+          "The part of the CPU that performs arithmetic and logical operations.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-261",
-          "CU",
-          "Control Unit.",
-          "first_planned_focus"
+          "H446-VOC-244",
+          "Control Unit",
+          "The part of the CPU that coordinates instruction processing and generates control signals.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-262",
-          "register",
-          "Small fast CPU state storage.",
-          "first_planned_focus"
+          "H446-VOC-245",
+          "Register",
+          "A small, fast storage location within the processor for data, addresses or instructions.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-263",
-          "bus",
-          "Shared communication pathway.",
-          "first_planned_focus"
+          "H446-VOC-246",
+          "Bus",
+          "A communication pathway that carries signals between components.",
+          "focus"
         ]
       ],
       "source": "lessons/h446/lesson-089/index.html",
       "existingObjectiveCount": 3,
       "existingVocabularyCount": 4,
-      "notes": "Candidate focus mapping; verify lesson source, exact terminology and definition before live application. Supporting terms require evidence or replacement."
+      "notes": "Learning scope retained; supporting term classification pending final H446 audit. Classroom preview pending."
     },
     {
       "id": "090",
       "title": "ALU, Control Unit & Registers",
       "ref": "1.1.1",
-      "state": "candidate_mapping",
+      "state": "applied_preview_pending",
       "objectives": [
         "Control Unit generates control signals and interprets the fetched instruction. It is not the component that performs arithmetic itself.",
         "ALU completes arithmetic and logic such as addition and comparisons; the ACC may hold a result in an accumulator-style model.",
@@ -3881,40 +3887,46 @@
       ],
       "terms": [
         [
-          "H446-Y12-CAND-264",
-          "Control Unit",
-          "Directs instruction execution.",
-          "first_planned_focus"
+          "H446-VOC-247",
+          "Program Counter (PC)",
+          "A register holding the address of the next instruction to be fetched.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-260",
-          "ALU",
-          "Performs arithmetic and logic.",
-          "planned_retrieval"
+          "H446-VOC-248",
+          "Accumulator (ACC)",
+          "A register used to hold intermediate arithmetic and logical results.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-265",
-          "ACC",
-          "Intermediate calculation register.",
-          "first_planned_focus"
+          "H446-VOC-249",
+          "Memory Address Register (MAR)",
+          "A register holding the address of the memory location being accessed.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-266",
-          "PC",
-          "Address of next instruction.",
-          "first_planned_focus"
+          "H446-VOC-250",
+          "Memory Data Register (MDR)",
+          "A register holding data or instructions being transferred to or from memory.",
+          "focus"
+        ],
+        [
+          "H446-VOC-251",
+          "Current Instruction Register (CIR)",
+          "A register holding the instruction currently being decoded or executed.",
+          "focus"
         ]
       ],
       "source": "lessons/h446/lesson-090/index.html",
       "existingObjectiveCount": 3,
       "existingVocabularyCount": 4,
-      "notes": "Candidate focus mapping; verify lesson source, exact terminology and definition before live application. Supporting terms require evidence or replacement."
+      "notes": "Learning scope retained; supporting term classification pending final H446 audit. Classroom preview pending."
     },
     {
       "id": "091",
       "title": "Fetch–Decode–Execute",
       "ref": "1.1.1",
-      "state": "candidate_mapping",
+      "state": "applied_preview_pending",
       "objectives": [
         "Fetch copies the address from PC to MAR; memory read transfers the instruction through MDR into CIR. In a sequential fetch, PC advances.",
         "The Control Unit decodes the current instruction held in CIR and produces the necessary control signals.",
@@ -3922,46 +3934,46 @@
       ],
       "terms": [
         [
-          "H446-Y12-CAND-267",
-          "fetch",
-          "Retrieve next instruction.",
-          "first_planned_focus"
+          "H446-VOC-252",
+          "Fetch-decode-execute cycle",
+          "The repeated process of obtaining an instruction, interpreting it and carrying it out.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-268",
-          "decode",
-          "CU interprets instruction.",
-          "first_planned_focus"
+          "H446-VOC-247",
+          "Program Counter (PC)",
+          "A register holding the address of the next instruction to be fetched.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-269",
-          "execute",
-          "Carry out operation.",
-          "first_planned_focus"
+          "H446-VOC-249",
+          "Memory Address Register (MAR)",
+          "A register holding the address of the memory location being accessed.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-270",
-          "CIR",
-          "Current Instruction Register.",
-          "first_planned_focus"
+          "H446-VOC-250",
+          "Memory Data Register (MDR)",
+          "A register holding data or instructions being transferred to or from memory.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-265",
-          "ACC",
-          "Accumulator.",
-          "planned_retrieval"
+          "H446-VOC-251",
+          "Current Instruction Register (CIR)",
+          "A register holding the instruction currently being decoded or executed.",
+          "focus"
         ]
       ],
       "source": "lessons/h446/lesson-091/index.html",
       "existingObjectiveCount": 3,
       "existingVocabularyCount": 5,
-      "notes": "Candidate focus mapping; verify lesson source, exact terminology and definition before live application. Supporting terms require evidence or replacement."
+      "notes": "Learning scope retained; supporting term classification pending final H446 audit. Classroom preview pending."
     },
     {
       "id": "092",
       "title": "The Three Buses",
       "ref": "1.1.1",
-      "state": "candidate_mapping",
+      "state": "applied_preview_pending",
       "objectives": [
         "Address bus identifies the location the processor wants to access; typically the CPU drives address lines on a simple memory read.",
         "Data bus transfers the contents between memory and processor; for ordinary memory reads the bits travel memory-to-CPU.",
@@ -3969,40 +3981,40 @@
       ],
       "terms": [
         [
-          "H446-Y12-CAND-271",
-          "address bus",
-          "Identifies location.",
-          "first_planned_focus"
+          "H446-VOC-253",
+          "Address bus",
+          "The bus carrying the address of a memory or device location being accessed.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-272",
-          "data bus",
-          "Transfers content bits.",
-          "first_planned_focus"
+          "H446-VOC-254",
+          "Data bus",
+          "The bus carrying data and instructions between components.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-273",
-          "control bus",
-          "Signals requests/status.",
-          "first_planned_focus"
+          "H446-VOC-255",
+          "Control bus",
+          "The bus carrying control signals such as read, write and interrupt signals.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-274",
-          "memory read",
-          "Retrieve contents of addressed location.",
-          "first_planned_focus"
+          "H446-VOC-256",
+          "Memory read",
+          "An operation that retrieves the contents of a specified memory location.",
+          "focus"
         ]
       ],
       "source": "lessons/h446/lesson-092/index.html",
       "existingObjectiveCount": 3,
       "existingVocabularyCount": 4,
-      "notes": "Candidate focus mapping; verify lesson source, exact terminology and definition before live application. Supporting terms require evidence or replacement."
+      "notes": "Learning scope retained; supporting term classification pending final H446 audit. Classroom preview pending."
     },
     {
       "id": "093",
       "title": "Von Neumann & Harvard",
       "ref": "1.1.1",
-      "state": "candidate_mapping",
+      "state": "applied_preview_pending",
       "objectives": [
         "Von Neumann stores programs and their data in a common memory/address space, so instruction fetches and data transfers may contend for shared resources.",
         "Harvard architecture separates instruction and data pathways, potentially allowing simultaneous instruction fetch and data access.",
@@ -4010,40 +4022,40 @@
       ],
       "terms": [
         [
-          "H446-Y12-CAND-275",
-          "Von Neumann",
-          "Shared instruction/data memory organisation.",
-          "first_planned_focus"
+          "H446-VOC-257",
+          "Von Neumann architecture",
+          "A processor architecture in which instructions and data share memory and transfer pathways.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-276",
-          "Harvard",
-          "Separate instruction/data stores or pathways.",
-          "first_planned_focus"
+          "H446-VOC-258",
+          "Harvard architecture",
+          "A processor architecture with separate instruction and data memories and transfer pathways.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-277",
-          "bottleneck",
-          "Limiting shared resource.",
-          "first_planned_focus"
+          "H446-VOC-259",
+          "Von Neumann bottleneck",
+          "A limit on performance caused by competition for the shared transfer pathway between processor and memory.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-278",
-          "combined architecture",
-          "Modern mixed memory hierarchy.",
-          "first_planned_focus"
+          "H446-VOC-260",
+          "Contemporary processor architecture",
+          "Modern processor designs that may combine features of traditional architectures, such as unified main memory and separate caches.",
+          "focus"
         ]
       ],
       "source": "lessons/h446/lesson-093/index.html",
       "existingObjectiveCount": 3,
       "existingVocabularyCount": 4,
-      "notes": "Candidate focus mapping; verify lesson source, exact terminology and definition before live application. Supporting terms require evidence or replacement."
+      "notes": "Learning scope retained; supporting term classification pending final H446 audit. Classroom preview pending."
     },
     {
       "id": "094",
       "title": "Clock, Cores & Cache",
       "ref": "1.1.1",
-      "state": "candidate_mapping",
+      "state": "applied_preview_pending",
       "objectives": [
         "Clock speed counts clock cycles per second; one cycle is not always one complete instruction. Frequency alone cannot predict program performance.",
         "Multiple CPU cores improve performance most for work divided into independently executable threads; a strictly sequential task may gain little.",
@@ -4051,40 +4063,46 @@
       ],
       "terms": [
         [
-          "H446-Y12-CAND-279",
-          "GHz",
-          "Billions of cycles per second.",
-          "first_planned_focus"
+          "H446-VOC-261",
+          "Clock speed",
+          "The number of processor clock cycles per second, measured in hertz.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-280",
-          "core",
-          "CPU execution core.",
-          "first_planned_focus"
+          "H446-VOC-262",
+          "Core",
+          "An individual processing unit within a CPU capable of executing instructions.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-281",
-          "data found in cache",
-          "Data found in CPU cache.",
-          "first_planned_focus"
+          "H446-VOC-174",
+          "Cache",
+          "Storage holding copies of data or results for faster subsequent access.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-282",
-          "instructions per cycle",
-          "Number of instructions completed per clock cycle, which depends on the workload.",
-          "first_planned_focus"
+          "H446-VOC-175",
+          "Cache hit",
+          "When requested data or a result is found in the cache.",
+          "focus"
+        ],
+        [
+          "H446-VOC-263",
+          "Clock cycle",
+          "One period of the processor clock signal.",
+          "focus"
         ]
       ],
       "source": "lessons/h446/lesson-094/index.html",
       "existingObjectiveCount": 3,
       "existingVocabularyCount": 4,
-      "notes": "Candidate focus mapping; verify lesson source, exact terminology and definition before live application. Supporting terms require evidence or replacement."
+      "notes": "Learning scope retained; supporting term classification pending final H446 audit. Classroom preview pending."
     },
     {
       "id": "095",
       "title": "CPU Pipelining",
       "ref": "1.1.1",
-      "state": "candidate_mapping",
+      "state": "applied_preview_pending",
       "objectives": [
         "Pipelining splits instruction processing into stages; several instructions can occupy different stages during the same clock cycle.",
         "With four independent instructions and three one-cycle stages, ideal completion is 3+4−1=6 cycles; without overlap it takes 4×3=12.",
@@ -4092,40 +4110,46 @@
       ],
       "terms": [
         [
-          "H446-Y12-CAND-283",
-          "pipeline",
-          "Stages overlapping different instructions.",
-          "first_planned_focus"
+          "H446-VOC-203",
+          "Pipelining",
+          "Overlapping the stages of successive tasks so that several tasks are in progress at once.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-213",
-          "throughput",
-          "Completed work per time.",
-          "planned_retrieval"
+          "H446-VOC-204",
+          "Throughput",
+          "The amount of work completed per unit of time.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-284",
-          "waiting for data",
-          "Dependency on unavailable result.",
-          "first_planned_focus"
+          "H446-VOC-206",
+          "Pipeline stall",
+          "A delay during which a pipeline stage cannot advance.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-285",
-          "branch delay",
-          "Branch uncertainty interrupting fetch.",
-          "first_planned_focus"
+          "H446-VOC-264",
+          "Data dependency",
+          "A relationship in which an instruction needs data produced by an earlier instruction.",
+          "focus"
+        ],
+        [
+          "H446-VOC-265",
+          "Branch",
+          "An instruction that changes or can change the sequence of instruction execution.",
+          "focus"
         ]
       ],
       "source": "lessons/h446/lesson-095/index.html",
       "existingObjectiveCount": 3,
       "existingVocabularyCount": 4,
-      "notes": "Candidate focus mapping; verify lesson source, exact terminology and definition before live application. Supporting terms require evidence or replacement."
+      "notes": "Learning scope retained; supporting term classification pending final H446 audit. Classroom preview pending."
     },
     {
       "id": "096",
       "title": "LMC: Instructions",
       "ref": "1.1.1",
-      "state": "candidate_mapping",
+      "state": "applied_preview_pending",
       "objectives": [
         "LMC is a teaching model of a stored-program accumulator processor: mailboxes hold instructions or data, and ACC holds the immediate working value.",
         "INP replaces ACC; STA copies ACC into a mailbox; LDA copies a mailbox's contents into ACC; ADD adds mailbox contents to ACC.",
@@ -4133,46 +4157,46 @@
       ],
       "terms": [
         [
-          "H446-Y12-CAND-286",
-          "LMC",
-          "Little Man Computer, simplified stored-program model.",
-          "first_planned_focus"
+          "H446-VOC-266",
+          "Little Man Computer (LMC)",
+          "A simplified model of a stored-program computer used to practise assembly language.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-287",
-          "mailbox",
-          "Memory location.",
-          "first_planned_focus"
+          "H446-VOC-248",
+          "Accumulator (ACC)",
+          "A register used to hold intermediate arithmetic and logical results.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-265",
-          "ACC",
-          "Accumulator for working results.",
-          "planned_retrieval"
+          "H446-VOC-267",
+          "Mailbox",
+          "An addressed memory location in the Little Man Computer that holds an instruction or data.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-288",
+          "H446-VOC-268",
           "STA",
-          "Store ACC into memory.",
-          "first_planned_focus"
+          "An LMC instruction that copies the accumulator contents into a specified mailbox.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-289",
+          "H446-VOC-269",
           "LDA",
-          "Load ACC from memory.",
-          "first_planned_focus"
+          "An LMC instruction that copies the contents of a specified mailbox into the accumulator.",
+          "focus"
         ]
       ],
       "source": "lessons/h446/lesson-096/index.html",
       "existingObjectiveCount": 3,
       "existingVocabularyCount": 5,
-      "notes": "Candidate focus mapping; verify lesson source, exact terminology and definition before live application. Supporting terms require evidence or replacement."
+      "notes": "Learning scope retained; supporting term classification pending final H446 audit. Classroom preview pending. LMC cross-reference 1.2.4(c)."
     },
     {
       "id": "097",
       "title": "LMC: Branches & Loops",
       "ref": "1.1.1",
-      "state": "candidate_mapping",
+      "state": "applied_preview_pending",
       "objectives": [
         "BRA always changes which instruction is fetched next; BRZ branches only when ACC is zero.",
         "The loop's memory variable COUNT changes after SUB ONE and STA COUNT. Reload it with LDA COUNT at each iteration.",
@@ -4180,40 +4204,40 @@
       ],
       "terms": [
         [
-          "H446-Y12-CAND-290",
+          "H446-VOC-270",
           "BRA",
-          "Always branch to label.",
-          "first_planned_focus"
+          "An LMC instruction that branches unconditionally to a specified address.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-291",
+          "H446-VOC-271",
           "BRZ",
-          "Branch if ACC zero.",
-          "first_planned_focus"
+          "An LMC instruction that branches to a specified address if the accumulator is zero.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-292",
-          "label",
-          "Symbolic instruction/memory address.",
-          "first_planned_focus"
+          "H446-VOC-272",
+          "Label",
+          "A symbolic name identifying an instruction or data location in an assembly language program.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-293",
-          "loop",
-          "Repeated control flow.",
-          "first_planned_focus"
+          "H446-VOC-032",
+          "Iteration",
+          "Repeating instructions according to a loop condition or count.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-294",
-          "termination",
-          "Stop condition for loop.",
-          "first_planned_focus"
+          "H446-VOC-195",
+          "Stopping condition",
+          "A condition that causes an algorithm or search branch to stop.",
+          "focus"
         ]
       ],
       "source": "lessons/h446/lesson-097/index.html",
       "existingObjectiveCount": 3,
       "existingVocabularyCount": 5,
-      "notes": "Candidate focus mapping; verify lesson source, exact terminology and definition before live application. Supporting terms require evidence or replacement."
+      "notes": "Learning scope retained; supporting term classification pending final H446 audit. Classroom preview pending. LMC cross-reference 1.2.4(c)."
     },
     {
       "id": "098",
@@ -4235,7 +4259,7 @@
       "id": "099",
       "title": "RISC & CISC",
       "ref": "1.1.2",
-      "state": "candidate_mapping",
+      "state": "applied_preview_pending",
       "objectives": [
         "CISC typically offers a larger/more complex set of instructions, with instructions able to combine operations; RISC generally uses more regular, often simple operations.",
         "RISC load/store designs explicitly move operands between memory and registers and perform ALU work using registers.",
@@ -4243,40 +4267,46 @@
       ],
       "terms": [
         [
-          "H446-Y12-CAND-295",
-          "instruction set",
-          "Programmer-visible machine instruction set.",
-          "first_planned_focus"
+          "H446-VOC-273",
+          "Instruction set",
+          "The set of machine instructions a processor is designed to execute.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-296",
+          "H446-VOC-274",
           "CISC",
-          "Complex Instruction Set Computer.",
-          "first_planned_focus"
+          "A processor design using a relatively large and complex instruction set, often with instructions that perform several operations.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-297",
+          "H446-VOC-275",
           "RISC",
-          "Reduced Instruction Set Computer.",
-          "first_planned_focus"
+          "A processor design using a relatively small and regular instruction set, typically with simple operations.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-298",
-          "load/store",
-          "Explicit memory-register data transfer.",
-          "first_planned_focus"
+          "H446-VOC-276",
+          "Load/store architecture",
+          "A design in which explicit load and store instructions transfer data between registers and memory, while arithmetic operates on registers.",
+          "focus"
+        ],
+        [
+          "H446-VOC-203",
+          "Pipelining",
+          "Overlapping the stages of successive tasks so that several tasks are in progress at once.",
+          "focus"
         ]
       ],
       "source": "lessons/h446/lesson-099/index.html",
       "existingObjectiveCount": 3,
       "existingVocabularyCount": 4,
-      "notes": "Candidate focus mapping; verify lesson source, exact terminology and definition before live application. Supporting terms require evidence or replacement."
+      "notes": "Learning scope retained; supporting term classification pending final H446 audit. Classroom preview pending."
     },
     {
       "id": "100",
       "title": "GPUs",
       "ref": "1.1.2",
-      "state": "candidate_mapping",
+      "state": "applied_preview_pending",
       "objectives": [
         "GPUs have many processing units that can carry out similar operations on large amounts of data at the same time.",
         "Besides graphics, GPUs can accelerate machine learning, physical simulations, image processing and some scientific calculations.",
@@ -4284,40 +4314,40 @@
       ],
       "terms": [
         [
-          "H446-Y12-CAND-299",
+          "H446-VOC-277",
           "GPU",
-          "Graphics Processing Unit.",
-          "first_planned_focus"
+          "A processor designed to perform many similar calculations in parallel, used for graphics and other suitable workloads.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-300",
-          "parallel operations",
-          "Many processing units performing similar operations at the same time.",
-          "first_planned_focus"
+          "H446-VOC-182",
+          "Parallel processing",
+          "Multiple tasks executing simultaneously on separate processing resources.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-213",
-          "throughput",
-          "Total work per time.",
-          "planned_retrieval"
+          "H446-VOC-204",
+          "Throughput",
+          "The amount of work completed per unit of time.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-301",
-          "different routes through code",
-          "Tasks may follow different routes through the code.",
-          "first_planned_focus"
+          "H446-VOC-278",
+          "Data transfer overhead",
+          "The extra time or resources needed to move data between components before or after processing.",
+          "focus"
         ]
       ],
       "source": "lessons/h446/lesson-100/index.html",
       "existingObjectiveCount": 3,
       "existingVocabularyCount": 4,
-      "notes": "Candidate focus mapping; verify lesson source, exact terminology and definition before live application. Supporting terms require evidence or replacement."
+      "notes": "Learning scope retained; supporting term classification pending final H446 audit. Classroom preview pending."
     },
     {
       "id": "101",
       "title": "Multicore & Parallel Systems",
       "ref": "1.1.2",
-      "state": "candidate_mapping",
+      "state": "applied_preview_pending",
       "objectives": [
         "A multicore CPU has two or more processing cores. These can run independent threads at the same time.",
         "Parallel processing can reduce completion time when tasks can be divided; some tasks must run in order.",
@@ -4325,40 +4355,46 @@
       ],
       "terms": [
         [
-          "H446-Y12-CAND-302",
-          "multicore",
-          "Processor with multiple CPU cores.",
-          "first_planned_focus"
+          "H446-VOC-279",
+          "Multicore processor",
+          "A processor containing two or more processing cores.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-190",
-          "parallel processing",
-          "Simultaneous processing of independent tasks.",
-          "planned_retrieval"
+          "H446-VOC-182",
+          "Parallel processing",
+          "Multiple tasks executing simultaneously on separate processing resources.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-303",
-          "dependent tasks",
-          "A sequence of tasks that must run in order.",
-          "first_planned_focus"
+          "H446-VOC-262",
+          "Core",
+          "An individual processing unit within a CPU capable of executing instructions.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-304",
-          "limits of parallel processing",
-          "Tasks that must run in order limit how much faster a program can run.",
-          "first_planned_focus"
+          "H446-VOC-179",
+          "Dependency",
+          "A relationship in which one task requires another task or its result.",
+          "focus"
+        ],
+        [
+          "H446-VOC-183",
+          "Scheduling overhead",
+          "Extra processing time spent organising and coordinating tasks.",
+          "focus"
         ]
       ],
       "source": "lessons/h446/lesson-101/index.html",
       "existingObjectiveCount": 3,
       "existingVocabularyCount": 4,
-      "notes": "Candidate focus mapping; verify lesson source, exact terminology and definition before live application. Supporting terms require evidence or replacement."
+      "notes": "Learning scope retained; supporting term classification pending final H446 audit. Classroom preview pending."
     },
     {
       "id": "102",
       "title": "Choosing Processor Types",
       "ref": "1.1.2",
-      "state": "candidate_mapping",
+      "state": "applied_preview_pending",
       "objectives": [
         "RISC/CISC and CPU/GPU are not a single four-way classification: a processor's instruction set, number of cores and specialist processing hardware are different design properties.",
         "A graphics or machine-learning workload with abundant parallel operations may benefit from a GPU; sequential/control-intensive jobs suit general CPU cores.",
@@ -4366,40 +4402,46 @@
       ],
       "terms": [
         [
-          "H446-Y12-CAND-295",
-          "instruction set",
-          "The machine instructions a processor supports.",
-          "planned_retrieval"
+          "H446-VOC-273",
+          "Instruction set",
+          "The set of machine instructions a processor is designed to execute.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-305",
-          "specialist hardware",
-          "Hardware specialised for particular workloads.",
-          "first_planned_focus"
+          "H446-VOC-274",
+          "CISC",
+          "A processor design using a relatively large and complex instruction set, often with instructions that perform several operations.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-306",
-          "response time",
-          "Time taken to complete a task.",
-          "first_planned_focus"
+          "H446-VOC-275",
+          "RISC",
+          "A processor design using a relatively small and regular instruction set, typically with simple operations.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-213",
-          "throughput",
-          "Amount of work per unit time.",
-          "planned_retrieval"
+          "H446-VOC-277",
+          "GPU",
+          "A processor designed to perform many similar calculations in parallel, used for graphics and other suitable workloads.",
+          "focus"
+        ],
+        [
+          "H446-VOC-279",
+          "Multicore processor",
+          "A processor containing two or more processing cores.",
+          "focus"
         ]
       ],
       "source": "lessons/h446/lesson-102/index.html",
       "existingObjectiveCount": 3,
       "existingVocabularyCount": 4,
-      "notes": "Candidate focus mapping; verify lesson source, exact terminology and definition before live application. Supporting terms require evidence or replacement."
+      "notes": "Learning scope retained; supporting term classification pending final H446 audit. Classroom preview pending."
     },
     {
       "id": "103",
       "title": "Input & Output Devices",
       "ref": "1.1.3",
-      "state": "candidate_mapping",
+      "state": "applied_preview_pending",
       "objectives": [
         "An input device captures data or a user action; an output device communicates information or changes physical conditions.",
         "A temperature sensor measures physical conditions; an actuator controls a physical action; a display shows values to the user.",
@@ -4407,40 +4449,40 @@
       ],
       "terms": [
         [
-          "H446-Y12-CAND-307",
-          "input",
-          "Data entering computer system.",
-          "first_planned_focus"
+          "H446-VOC-280",
+          "Input device",
+          "Hardware that captures data or user actions and sends them to a computer system.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-048",
-          "output",
-          "Information/effect produced.",
-          "planned_retrieval"
+          "H446-VOC-281",
+          "Output device",
+          "Hardware that presents information or causes a physical action in response to computer output.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-308",
-          "sensor",
-          "Measures a physical quantity.",
-          "first_planned_focus"
+          "H446-VOC-282",
+          "Sensor",
+          "An input device that detects or measures a physical quantity or condition.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-309",
-          "actuator",
-          "Creates a physical action.",
-          "first_planned_focus"
+          "H446-VOC-283",
+          "Actuator",
+          "An output device that converts a control signal into physical action.",
+          "focus"
         ]
       ],
       "source": "lessons/h446/lesson-103/index.html",
       "existingObjectiveCount": 3,
       "existingVocabularyCount": 4,
-      "notes": "Candidate focus mapping; verify lesson source, exact terminology and definition before live application. Supporting terms require evidence or replacement."
+      "notes": "Learning scope retained; supporting term classification pending final H446 audit. Classroom preview pending."
     },
     {
       "id": "104",
       "title": "Magnetic, Optical & Flash",
       "ref": "1.1.3",
-      "state": "candidate_mapping",
+      "state": "applied_preview_pending",
       "objectives": [
         "Magnetic hard disks use magnetised regions on spinning platters with moving heads; they can offer large capacity at relatively low cost per GB.",
         "Optical discs are read with a laser, often used for physically distributed or archived/removable media, though capacity and drive availability vary.",
@@ -4448,40 +4490,40 @@
       ],
       "terms": [
         [
-          "H446-Y12-CAND-310",
-          "magnetic",
-          "Storage via magnetisation.",
-          "first_planned_focus"
+          "H446-VOC-284",
+          "Magnetic storage",
+          "Storage that records data using magnetic patterns on a medium.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-311",
-          "optical",
-          "Storage read with laser/light.",
-          "first_planned_focus"
+          "H446-VOC-285",
+          "Optical storage",
+          "Storage that uses a laser to read data from an optical medium.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-312",
-          "flash",
-          "Non-volatile electronic solid-state storage.",
-          "first_planned_focus"
+          "H446-VOC-286",
+          "Flash storage",
+          "Non-volatile electronic storage that can be electrically erased and rewritten.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-313",
-          "cost per GB",
-          "Price relative to capacity.",
-          "first_planned_focus"
+          "H446-VOC-287",
+          "Non-volatile storage",
+          "Storage that retains its contents without electrical power.",
+          "focus"
         ]
       ],
       "source": "lessons/h446/lesson-104/index.html",
       "existingObjectiveCount": 3,
       "existingVocabularyCount": 4,
-      "notes": "Candidate focus mapping; verify lesson source, exact terminology and definition before live application. Supporting terms require evidence or replacement."
+      "notes": "Learning scope retained; supporting term classification pending final H446 audit. Classroom preview pending."
     },
     {
       "id": "105",
       "title": "RAM, ROM & Virtual Storage",
       "ref": "1.1.3",
-      "state": "candidate_mapping",
+      "state": "applied_preview_pending",
       "objectives": [
         "RAM holds currently used programs/data and normally loses content without power; ROM or firmware flash retains startup routines.",
         "OCR virtual storage means logical storage presented from physically remote or pooled devices, such as a network drive or cloud service.",
@@ -4489,34 +4531,40 @@
       ],
       "terms": [
         [
-          "H446-Y12-CAND-314",
+          "H446-VOC-288",
           "RAM",
-          "Volatile working memory.",
-          "first_planned_focus"
+          "Read/write main memory that holds programs and data currently in use and is normally volatile.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-315",
+          "H446-VOC-289",
           "ROM",
-          "Non-volatile storage for relatively fixed code.",
-          "first_planned_focus"
+          "Non-volatile memory used for relatively fixed instructions or data, such as firmware.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-316",
-          "virtual storage",
-          "Remote/pooled physical storage presented logically.",
-          "first_planned_focus"
+          "H446-VOC-290",
+          "Virtual storage",
+          "Storage presented as a logical resource independently of its underlying physical location, such as remote network storage.",
+          "focus"
         ],
         [
-          "H446-Y12-CAND-317",
-          "virtual memory",
-          "OS memory abstraction using paging.",
-          "first_planned_focus"
+          "H446-VOC-291",
+          "Virtual memory",
+          "An operating system memory management technique that provides a logical address space and can use secondary storage for pages not currently in RAM.",
+          "focus"
+        ],
+        [
+          "H446-VOC-292",
+          "Volatile memory",
+          "Memory that loses its contents when power is removed.",
+          "focus"
         ]
       ],
       "source": "lessons/h446/lesson-105/index.html",
       "existingObjectiveCount": 3,
       "existingVocabularyCount": 4,
-      "notes": "Candidate focus mapping; verify lesson source, exact terminology and definition before live application. Supporting terms require evidence or replacement."
+      "notes": "Learning scope retained; supporting term classification pending final H446 audit. Classroom preview pending."
     },
     {
       "id": "106",
