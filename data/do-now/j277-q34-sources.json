@@ -10247,6 +10247,53 @@
           "answer": "60 × 20 × 4 = 4,800 bits; divide by 8 = 600 bytes."
         },
         "auditNote": "Relocated existing Q3 from L089 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L090"
+        ],
+        "specPoints": [
+          "2.4.1"
+        ],
+        "skillId": "S44",
+        "auditNote": "Reusable two-stage logic circuit, local visual check pending.",
+        "replacement": {
+          "question": "Draw and label the logic circuit for Q = (A AND B) OR C. Label the output of the first gate X.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Draw the first gate",
+                "blocks": [
+                  {
+                    "type": "simple-diagram",
+                    "kind": "logic-circuit",
+                    "first": "AND",
+                    "second": "OR",
+                    "reveal": 1
+                  }
+                ]
+              },
+              {
+                "title": "Connect the second gate",
+                "blocks": [
+                  {
+                    "type": "simple-diagram",
+                    "kind": "logic-circuit",
+                    "first": "AND",
+                    "second": "OR",
+                    "reveal": 2
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Q = (A AND B) OR C",
+              "note": "X = A AND B; connect X and C to the OR gate."
+            }
+          }
+        }
       }
     },
     "093": {
