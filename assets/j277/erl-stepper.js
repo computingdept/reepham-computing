@@ -2,11 +2,24 @@
    frame attachment and central lesson-stepper navigation. */
 import {attachErlExecution} from '../h446-lesson/new-learning.js?v=20261213-erl-shared1';
 
+/* A run is a complete execution, not a loop iteration or function call.
+   No run metadata means a single continuous execution (legacy contract). */
+export function planErlRuns(frames){
+  if(!Array.isArray(frames)||!frames.length)return null;
+  const explicit=frames.some(f=>f?.run!==undefined);
+  const runs=frames.map(f=>explicit?f?.run:1);
+  if(runs[0]!==1||runs.some((run,i)=>!Number.isInteger(run)||run<1||(i>0&&run!==runs[i-1]&&run!==runs[i-1]+1)))return null;
+  return {runs,count:runs[runs.length-1]};
+}
+
 export function buildErlStepper(worked,renderPanel){
   const block=worked?.steps?.[0]?.blocks?.[0],frames=worked?.execution;
   if(worked?.stepperType!=='j277-erl-stepper'||block?.type!=='code'||block.language!=='erl'||typeof block.text!=='string'||typeof renderPanel!=='function'||!Array.isArray(frames)||!frames.length)return null;
   const code=block.text.split('\n'),keys=Object.keys(frames[0]?.values||{});
   if(!keys.length||!frames.every(f=>f&&Number.isInteger(f.line)&&f.line>0&&f.line<=code.length&&code[f.line-1].trim()&&typeof f.description==='string'&&f.values&&keys.every(k=>Object.prototype.hasOwnProperty.call(f.values,k))))return null;
+  const plan=planErlRuns(frames);
+  if(!plan)return null;
+  const {runs,count:runCount}=plan;
   const root=document.createElement('div');
   root.className='lesson-stepper';
   root.dataset.stepperType='j277-erl-stepper';
@@ -31,7 +44,7 @@ export function buildErlStepper(worked,renderPanel){
   head.append(header);table.append(head,body);
   const known=value=>value!==undefined&&value!==null&&value!=='—'&&value!=='Out of scope';
   frames.forEach((frame,i)=>{
-    const previous=i?frames[i-1].values:{};
+    const previous=i&&runs[i]===runs[i-1]?frames[i-1].values:{};
     const changes=variables.map(key=>known(frame.values[key])&&frame.values[key]!==previous[key]?String(frame.values[key]):'');
     if(hasOutput){
       const before=String(previous.output??''),after=String(frame.values.output??'');
@@ -41,7 +54,7 @@ export function buildErlStepper(worked,renderPanel){
     if(!changes.some(value=>value!==''))return;
     const row=document.createElement('tr'),values=[String(frame.line),...changes];
     const cells=values.map(()=>{const td=document.createElement('td');row.append(td);return td;});
-    body.append(row);rows.push({frame:i,cells,values});
+    body.append(row);rows.push({frame:i,run:runs[i],row,cells,values});
   });
   if(variables.length||hasOutput)side.append(table);
   if(hasOutput){
@@ -57,8 +70,12 @@ export function buildErlStepper(worked,renderPanel){
   if(status?.classList.contains('nl-exec-status'))root.append(status);
   const show=n=>{
     execution.show(n);
+    const run=runs[execution.at];
+    caption.textContent=runCount>1?'Trace table · Test '+run+' of '+runCount:'Trace table';
     for(const row of rows){
-      const visible=row.frame<=execution.at;
+      const sameRun=row.run===run;
+      row.row.hidden=!sameRun;
+      const visible=sameRun&&row.frame<=execution.at;
       row.cells.forEach((cell,i)=>{cell.textContent=visible?row.values[i]:'';});
     }
   };
