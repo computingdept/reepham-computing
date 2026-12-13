@@ -2918,7 +2918,7 @@
           "2.2.1"
         ],
         "skillId": "S15",
-        "auditNote": "Uses approved Lesson 129 J277 ERL stepper contract; authored execution frames and test outputs, classroom preview pending.",
+        "auditNote": "Approved ERL stepper with explicit independent run boundaries; output and variables are run-local. Classroom review pending.",
         "replacement": {
           "question": "A school activity asks a pupil for their favourite subject and then displays the entered subject.\nWrite an OCR ERL program. Test with Maths and Art.",
           "worked": {
@@ -2942,7 +2942,8 @@
                 "values": {
                   "subject": "—",
                   "output": ""
-                }
+                },
+                "run": 1
               },
               {
                 "line": 1,
@@ -2950,7 +2951,8 @@
                 "values": {
                   "subject": "\"Maths\"",
                   "output": ""
-                }
+                },
+                "run": 1
               },
               {
                 "line": 2,
@@ -2958,31 +2960,35 @@
                 "values": {
                   "subject": "\"Maths\"",
                   "output": "Maths"
-                }
+                },
+                "run": 1
               },
               {
                 "line": 1,
                 "description": "Test 2: The user enters Art.",
                 "values": {
                   "subject": "—",
-                  "output": "Maths"
-                }
+                  "output": ""
+                },
+                "run": 2
               },
               {
                 "line": 1,
                 "description": "Test 2: Store the text \"Art\" in subject.",
                 "values": {
                   "subject": "\"Art\"",
-                  "output": "Maths"
-                }
+                  "output": ""
+                },
+                "run": 2
               },
               {
                 "line": 2,
                 "description": "Test 2: print(subject) displays Art.",
                 "values": {
                   "subject": "\"Art\"",
-                  "output": "Maths\nArt"
-                }
+                  "output": "Art"
+                },
+                "run": 2
               }
             ],
             "final": {
@@ -3383,7 +3389,7 @@
           "2.2.2"
         ],
         "skillId": "S16",
-        "auditNote": "Uses approved Lesson 129 J277 ERL stepper contract; authored execution frames and test outputs, classroom preview pending.",
+        "auditNote": "Approved ERL stepper with explicit independent run boundaries; output and variables are run-local. Classroom review pending.",
         "replacement": {
           "question": "A library asks how many books a pupil has borrowed and displays the number as an integer.\nWrite an OCR ERL program using casting. Test with 3 and 12.",
           "worked": {
@@ -3407,7 +3413,8 @@
                 "values": {
                   "books": "—",
                   "output": ""
-                }
+                },
+                "run": 1
               },
               {
                 "line": 1,
@@ -3415,7 +3422,8 @@
                 "values": {
                   "books": "3",
                   "output": ""
-                }
+                },
+                "run": 1
               },
               {
                 "line": 2,
@@ -3423,31 +3431,35 @@
                 "values": {
                   "books": "3",
                   "output": "3"
-                }
+                },
+                "run": 1
               },
               {
                 "line": 1,
                 "description": "Test 2: The user enters 12.",
                 "values": {
                   "books": "—",
-                  "output": "3"
-                }
+                  "output": ""
+                },
+                "run": 2
               },
               {
                 "line": 1,
                 "description": "Test 2: int() converts the text \"12\" to the integer 12. Store it in books.",
                 "values": {
                   "books": "12",
-                  "output": "3"
-                }
+                  "output": ""
+                },
+                "run": 2
               },
               {
                 "line": 2,
                 "description": "Test 2: print(books) displays 12.",
                 "values": {
                   "books": "12",
-                  "output": "3\n12"
-                }
+                  "output": "12"
+                },
+                "run": 2
               }
             ],
             "final": {
