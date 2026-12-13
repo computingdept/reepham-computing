@@ -1,1 +1,329 @@
-{"159":{"year11":true,"t":"Paper 2: Searching and Sorting","s":"2.1.3","vis":"diagram-spec","highlights":["State","Identify","Explain","Compare","Calculate","Trace","Describe","Write","Evaluate","Justify"],"o":["Compare linear search and binary search, including their prerequisites.","Trace bubble sort, insertion sort and merge sort.","Identify searching and sorting algorithms in given code and explain their steps."],"c":[["Linear search","Checks elements sequentially, regardless of order."],["Binary search","Requires sorted data and repeatedly halves active search range."],["Bubble sort","Adjacent comparisons/swaps move large elements right over passes."],["Insertion and merge","Insertion grows a sorted prefix; merge sorts sublists before combining."]],"visuals":[{"year11":"sorting","year11Extension":true,"y11Version":2,"title":"NEW LEARNING · Paper 2: Searching and Sorting","topic":"Paper 2: Searching and Sorting","caption":"Follow the teaching step","focus":0,"phase":"new-learning","scenario":"model","values":["Linear search","Binary search","Bubble sort","Insertion and merge"]},{"year11":"sorting","year11Extension":true,"y11Version":2,"title":"NEW LEARNING · Paper 2: Searching and Sorting","topic":"Paper 2: Searching and Sorting","caption":"Follow the teaching step","focus":1,"phase":"new-learning","scenario":"model","values":["Linear search","Binary search","Bubble sort","Insertion and merge"]},{"year11":"sorting","year11Extension":true,"y11Version":2,"title":"NEW LEARNING · Paper 2: Searching and Sorting","topic":"Paper 2: Searching and Sorting","caption":"Follow the teaching step","focus":2,"phase":"new-learning","scenario":"model","values":["Linear search","Binary search","Bubble sort","Insertion and merge"]},{"year11":"sorting","year11Extension":true,"y11Version":2,"title":"NEW LEARNING · Paper 2: Searching and Sorting","topic":"Paper 2: Searching and Sorting","caption":"Follow the teaching step","focus":3,"phase":"new-learning","scenario":"model","values":["Linear search","Binary search","Bubble sort","Insertion and merge"]}],"m":{"title":"Paper 2: Searching and Sorting","q":"Trace bubble-sort first pass of [6,1,4,2].","headings":["Understand the problem","Set up the method","Follow the example","Check and explain"],"st":["Compare 6/1 swap → [1,6,4,2].","Compare 6/4 swap → [1,4,6,2].","Compare 6/2 swap → [1,4,2,6].","Conclude 6 has reached the end."]},"idoVisual":{"year11":"sorting","year11Extension":true,"y11Version":2,"title":"I DO · Paper 2: Searching and Sorting","topic":"Paper 2: Searching and Sorting","caption":"Explain each part of the answer","focus":0,"phase":"i-do","scenario":"model","values":["Linear search","Binary search","Bubble sort","Insertion and merge"]},"w":[["Use binary search to find 17 in [3,7,11,17,23].","Found index3."]],"wTitles":["Solve the different example together"],"wVisuals":[{"year11":"sorting","year11Extension":true,"y11Version":2,"title":"WE DO · Paper 2: Searching and Sorting","topic":"Paper 2: Searching and Sorting","caption":"Explain each part of the answer","focus":0,"phase":"we-do","scenario":"guided","values":["Linear search","Binary search","Bubble sort","Insertion and merge"]}],"wSteps":[[["Read the data","low0 high4 mid2=11."],["Set up the solution","17>11 so low3."],["Calculate or trace","mid=(3+4) DIV2=3 value17."],["Check the answer","Found index3."]]],"k":{"q":"Trace an adjacent comparison of two file sizes in a bubble-sort pass.","code":"leftGB = 6\nrightGB = 1\nif leftGB > rightGB then\n    print(\"Swap\")\nendif","p":["Predict the output.","Change leftGB to 0.","Write the three assignments needed to swap the original sizes safely. Why is sorting different from calculating their combined storage?"],"a":"6>1, so Swap prints. With leftGB=0 there is no output. To exchange the original values: temp=leftGB; leftGB=rightGB; rightGB=temp. Sorting reorders file sizes; total storage requires adding them: 6+1=7 GB."},"e":[["Give the array after one bubble pass on [4,3,2,1]. [3 marks]","[3,2,1,4]."],["State the prerequisite for binary search. [1 mark]","The list must be sorted."],["Explain insertion sort in two stages. [3 marks]","Take next key from unsorted section; shift greater prefix elements right and insert key correctly."]],"v":[["Binary search","Searches sorted data by repeatedly checking the middle of the remaining range."],["Linear search","Checks items in order until a match is found or the list ends."],["Bubble sort","Repeatedly compares neighbouring items and swaps those in the wrong order."],["Merge sort","Splits data into smaller lists then combines sorted lists in order."],["Insertion sort","Builds a sorted section by inserting each next item into its correct position."]],"x":["Binary search reliably finds targets in any unsorted list.",false],"r":[["Why might 'faster' alone fail a CPU-performance explanation?","It lacks a mechanism such as reduced cache misses or more parallel independent tasks."],["Name the device that connects networks.","Router."],["Give one benefit of high-level languages.","More readable and often easier to develop/maintain, or portable with suitable runtimes."],["Explain one common index error in zero-based arrays.","Using length instead of length−1 as final index can access outside array bounds."]],"refs":["L158 · retrieval","L154 · retrieval","L147 · retrieval","L157 · retrieval"],"memoryCue":"Linear search: Checks elements sequentially, regardless of order.","retrievalVisuals":[],"examVisuals":[],"requiredVisuals":[null,null,null],"challenge":{"n":159,"coreHint":"Bubble sort compares neighbouring values. Save one in temp before overwriting it.","stretch":{"task":"Write the three assignments to swap leftGB=6 and rightGB=1 using temp.","hint":"Save the original leftGB before overwriting it.","answer":"temp=leftGB; leftGB=rightGB; rightGB=temp gives leftGB=1 and rightGB=6."},"mastery":{"task":"Complete one bubble-sort pass on [6,1,4,2] in OCR-style code and explain where the largest item ends up.","hint":"Compare adjacent indexes; swap when first > second.","answer":"After pass: [1,4,2,6]. The largest6 is last. For [1,2,3], zero swaps."}},"priorExam":null,"visualAuditV2":false,"visualAuditV3":false}}
+{
+  "159": {
+    "year11": true,
+    "t": "Paper 2: Searching and Sorting",
+    "s": "2.1.3",
+    "vis": "diagram-spec",
+    "highlights": [
+      "State",
+      "Identify",
+      "Explain",
+      "Compare",
+      "Calculate",
+      "Trace",
+      "Describe",
+      "Write",
+      "Evaluate",
+      "Justify"
+    ],
+    "o": [
+      "Compare linear search and binary search, including their prerequisites.",
+      "Trace bubble sort, insertion sort and merge sort.",
+      "Identify searching and sorting algorithms in given code and explain their steps."
+    ],
+    "c": [
+      [
+        "Linear search",
+        "Checks elements sequentially, regardless of order."
+      ],
+      [
+        "Binary search",
+        "Requires sorted data and repeatedly halves active search range."
+      ],
+      [
+        "Bubble sort",
+        "Adjacent comparisons/swaps move large elements right over passes."
+      ],
+      [
+        "Insertion and merge",
+        "Insertion grows a sorted prefix; merge sorts sublists before combining."
+      ]
+    ],
+    "visuals": [
+      {
+        "year11": "sorting",
+        "year11Extension": true,
+        "y11Version": 2,
+        "title": "NEW LEARNING · Paper 2: Searching and Sorting",
+        "topic": "Paper 2: Searching and Sorting",
+        "caption": "Follow the teaching step",
+        "focus": 0,
+        "phase": "new-learning",
+        "scenario": "model",
+        "values": [
+          "Linear search",
+          "Binary search",
+          "Bubble sort",
+          "Insertion and merge"
+        ],
+        "approvedFlowchartSvg": "<svg viewBox=\"0 0 520 160\" role=\"img\" aria-label=\"Linear search for 11; checked 8, 4, 11; found at index 2\" xmlns=\"http://www.w3.org/2000/svg\" color=\"#263d51\" data-nl-donow-reuse=\"true\"><text font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#263d51\" x=\"260\" y=\"21\" class=\"pv-axis\" text-anchor=\"middle\">Target: 11</text><text font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#263d51\" x=\"100\" y=\"47\" class=\"pv-axis\" text-anchor=\"middle\">0</text><rect fill=\"none\" stroke=\"#90b2a1\" stroke-width=\"1.6\" x=\"63\" y=\"55\" width=\"74\" height=\"43\" rx=\"4\" class=\"pv-cell\"></rect><text font-family=\"Arial,sans-serif\" font-weight=\"750\" font-size=\"23\" fill=\"#183d2f\" x=\"100\" y=\"83\" class=\"pv-value\" text-anchor=\"middle\">8</text><text font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#263d51\" x=\"100\" y=\"117\" class=\"pv-axis\" text-anchor=\"middle\">No match</text><text font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#263d51\" x=\"180\" y=\"47\" class=\"pv-axis\" text-anchor=\"middle\">1</text><rect fill=\"none\" stroke=\"#90b2a1\" stroke-width=\"1.6\" x=\"143\" y=\"55\" width=\"74\" height=\"43\" rx=\"4\" class=\"pv-cell\"></rect><text font-family=\"Arial,sans-serif\" font-weight=\"750\" font-size=\"23\" fill=\"#183d2f\" x=\"180\" y=\"83\" class=\"pv-value\" text-anchor=\"middle\">4</text><text font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#263d51\" x=\"180\" y=\"117\" class=\"pv-axis\" text-anchor=\"middle\">No match</text><text font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#263d51\" x=\"260\" y=\"47\" class=\"pv-axis\" text-anchor=\"middle\">2</text><rect fill=\"#e3f2e8\" stroke=\"#90b2a1\" stroke-width=\"1.6\" x=\"223\" y=\"55\" width=\"74\" height=\"43\" rx=\"4\" class=\"pv-one\"></rect><rect x=\"223\" y=\"55\" width=\"74\" height=\"43\" rx=\"4\" fill=\"none\" stroke=\"#16754c\" stroke-width=\"3\"></rect><text font-family=\"Arial,sans-serif\" font-weight=\"750\" font-size=\"23\" fill=\"#183d2f\" x=\"260\" y=\"83\" class=\"pv-value\" text-anchor=\"middle\">11</text><text font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#263d51\" x=\"260\" y=\"117\" class=\"pv-axis\" text-anchor=\"middle\">Match</text><text font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#263d51\" x=\"340\" y=\"47\" class=\"pv-axis\" text-anchor=\"middle\">3</text><rect fill=\"none\" stroke=\"#90b2a1\" stroke-width=\"1.6\" x=\"303\" y=\"55\" width=\"74\" height=\"43\" rx=\"4\" class=\"pv-cell\"></rect><text font-family=\"Arial,sans-serif\" font-weight=\"750\" font-size=\"23\" fill=\"#183d2f\" x=\"340\" y=\"83\" class=\"pv-value\" text-anchor=\"middle\">2</text><text font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#263d51\" x=\"340\" y=\"117\" class=\"pv-axis\" text-anchor=\"middle\">—</text><text font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#263d51\" x=\"420\" y=\"47\" class=\"pv-axis\" text-anchor=\"middle\">4</text><rect fill=\"none\" stroke=\"#90b2a1\" stroke-width=\"1.6\" x=\"383\" y=\"55\" width=\"74\" height=\"43\" rx=\"4\" class=\"pv-cell\"></rect><text font-family=\"Arial,sans-serif\" font-weight=\"750\" font-size=\"23\" fill=\"#183d2f\" x=\"420\" y=\"83\" class=\"pv-value\" text-anchor=\"middle\">7</text><text font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#263d51\" x=\"420\" y=\"117\" class=\"pv-axis\" text-anchor=\"middle\">—</text><text font-family=\"Arial,sans-serif\" font-weight=\"750\" font-size=\"23\" fill=\"#183d2f\" x=\"260\" y=\"148\" class=\"pv-value\" text-anchor=\"middle\">Found at index 2</text></svg>",
+        "nlVisualSource": {
+          "component": "linear-search-grid",
+          "source": "assets/h446-lesson/h446-do-now-q34.js",
+          "sourceBlob": "4624e22ab23da8d795d305b0526aa714e4c4a19f",
+          "block": {
+            "type": "linear-search-grid",
+            "values": [
+              8,
+              4,
+              11,
+              2,
+              7
+            ],
+            "target": 11,
+            "checked": 3
+          }
+        }
+      },
+      {
+        "year11": "sorting",
+        "year11Extension": true,
+        "y11Version": 2,
+        "title": "NEW LEARNING · Paper 2: Searching and Sorting",
+        "topic": "Paper 2: Searching and Sorting",
+        "caption": "Follow the teaching step",
+        "focus": 1,
+        "phase": "new-learning",
+        "scenario": "model",
+        "values": [
+          "Linear search",
+          "Binary search",
+          "Bubble sort",
+          "Insertion and merge"
+        ]
+      },
+      {
+        "year11": "sorting",
+        "year11Extension": true,
+        "y11Version": 2,
+        "title": "NEW LEARNING · Paper 2: Searching and Sorting",
+        "topic": "Paper 2: Searching and Sorting",
+        "caption": "Follow the teaching step",
+        "focus": 2,
+        "phase": "new-learning",
+        "scenario": "model",
+        "values": [
+          "Linear search",
+          "Binary search",
+          "Bubble sort",
+          "Insertion and merge"
+        ],
+        "approvedFlowchartSvg": "<svg viewBox=\"0 0 324 154\" role=\"img\" aria-label=\"Before: 2, 5, 1, 8, 4. Compare indexes 3 and 4. Swap. After: 2, 5, 1, 4, 8.\" xmlns=\"http://www.w3.org/2000/svg\" color=\"#263d51\" data-nl-donow-reuse=\"true\"><text font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#263d51\" x=\"39\" y=\"15\" text-anchor=\"middle\" class=\"pv-axis\">0</text><rect fill=\"none\" stroke=\"#90b2a1\" stroke-width=\"1.6\" x=\"12\" y=\"24\" width=\"54\" height=\"42\" rx=\"5\" class=\"pv-cell\"></rect><text font-family=\"Arial,sans-serif\" font-weight=\"750\" font-size=\"23\" fill=\"#183d2f\" x=\"39\" y=\"51\" text-anchor=\"middle\" class=\"pv-value\">2</text><rect fill=\"none\" stroke=\"#90b2a1\" stroke-width=\"1.6\" x=\"12\" y=\"104\" width=\"54\" height=\"42\" rx=\"5\" class=\"pv-cell\"></rect><text font-family=\"Arial,sans-serif\" font-weight=\"750\" font-size=\"23\" fill=\"#183d2f\" x=\"39\" y=\"131\" text-anchor=\"middle\" class=\"pv-value\">2</text><text font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#263d51\" x=\"99\" y=\"15\" text-anchor=\"middle\" class=\"pv-axis\">1</text><rect fill=\"none\" stroke=\"#90b2a1\" stroke-width=\"1.6\" x=\"72\" y=\"24\" width=\"54\" height=\"42\" rx=\"5\" class=\"pv-cell\"></rect><text font-family=\"Arial,sans-serif\" font-weight=\"750\" font-size=\"23\" fill=\"#183d2f\" x=\"99\" y=\"51\" text-anchor=\"middle\" class=\"pv-value\">5</text><rect fill=\"none\" stroke=\"#90b2a1\" stroke-width=\"1.6\" x=\"72\" y=\"104\" width=\"54\" height=\"42\" rx=\"5\" class=\"pv-cell\"></rect><text font-family=\"Arial,sans-serif\" font-weight=\"750\" font-size=\"23\" fill=\"#183d2f\" x=\"99\" y=\"131\" text-anchor=\"middle\" class=\"pv-value\">5</text><text font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#263d51\" x=\"159\" y=\"15\" text-anchor=\"middle\" class=\"pv-axis\">2</text><rect fill=\"none\" stroke=\"#90b2a1\" stroke-width=\"1.6\" x=\"132\" y=\"24\" width=\"54\" height=\"42\" rx=\"5\" class=\"pv-cell\"></rect><text font-family=\"Arial,sans-serif\" font-weight=\"750\" font-size=\"23\" fill=\"#183d2f\" x=\"159\" y=\"51\" text-anchor=\"middle\" class=\"pv-value\">1</text><rect fill=\"none\" stroke=\"#90b2a1\" stroke-width=\"1.6\" x=\"132\" y=\"104\" width=\"54\" height=\"42\" rx=\"5\" class=\"pv-cell\"></rect><text font-family=\"Arial,sans-serif\" font-weight=\"750\" font-size=\"23\" fill=\"#183d2f\" x=\"159\" y=\"131\" text-anchor=\"middle\" class=\"pv-value\">1</text><text font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#263d51\" x=\"219\" y=\"15\" text-anchor=\"middle\" class=\"pv-axis\">3</text><rect fill=\"none\" stroke=\"#90b2a1\" stroke-width=\"1.6\" x=\"192\" y=\"24\" width=\"54\" height=\"42\" rx=\"5\" class=\"pv-cell\"></rect><rect x=\"194\" y=\"26\" width=\"50\" height=\"38\" rx=\"4\" fill=\"none\" stroke=\"#bd8129\" stroke-width=\"2.5\"></rect><text font-family=\"Arial,sans-serif\" font-weight=\"750\" font-size=\"23\" fill=\"#183d2f\" x=\"219\" y=\"51\" text-anchor=\"middle\" class=\"pv-value\">8</text><rect fill=\"#e3f2e8\" stroke=\"#90b2a1\" stroke-width=\"1.6\" x=\"192\" y=\"104\" width=\"54\" height=\"42\" rx=\"5\" class=\"pv-one\"></rect><text font-family=\"Arial,sans-serif\" font-weight=\"750\" font-size=\"23\" fill=\"#183d2f\" x=\"219\" y=\"131\" text-anchor=\"middle\" class=\"pv-value\">4</text><text font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#263d51\" x=\"279\" y=\"15\" text-anchor=\"middle\" class=\"pv-axis\">4</text><rect fill=\"none\" stroke=\"#90b2a1\" stroke-width=\"1.6\" x=\"252\" y=\"24\" width=\"54\" height=\"42\" rx=\"5\" class=\"pv-cell\"></rect><rect x=\"254\" y=\"26\" width=\"50\" height=\"38\" rx=\"4\" fill=\"none\" stroke=\"#bd8129\" stroke-width=\"2.5\"></rect><text font-family=\"Arial,sans-serif\" font-weight=\"750\" font-size=\"23\" fill=\"#183d2f\" x=\"279\" y=\"51\" text-anchor=\"middle\" class=\"pv-value\">4</text><rect fill=\"#e3f2e8\" stroke=\"#90b2a1\" stroke-width=\"1.6\" x=\"252\" y=\"104\" width=\"54\" height=\"42\" rx=\"5\" class=\"pv-one\"></rect><text font-family=\"Arial,sans-serif\" font-weight=\"750\" font-size=\"23\" fill=\"#183d2f\" x=\"279\" y=\"131\" text-anchor=\"middle\" class=\"pv-value\">8</text><path d=\"M219 69 L279 100 M279 69 L219 100\" fill=\"none\" stroke=\"#bd8129\" stroke-width=\"2.5\"></path><path d=\"M214 94 L219 100 L224 94\" fill=\"none\" stroke=\"#bd8129\" stroke-width=\"2\"></path><path d=\"M274 94 L279 100 L284 94\" fill=\"none\" stroke=\"#bd8129\" stroke-width=\"2\"></path></svg>",
+        "nlVisualSource": {
+          "component": "bubble-pass-stepper",
+          "source": "assets/h446-lesson/h446-do-now-q34.js",
+          "sourceBlob": "4624e22ab23da8d795d305b0526aa714e4c4a19f",
+          "block": {
+            "type": "bubble-pass-stepper",
+            "values": [
+              5,
+              2,
+              8,
+              1,
+              4
+            ],
+            "earlyExit": false
+          },
+          "snapshot": 3
+        }
+      },
+      {
+        "year11": "sorting",
+        "year11Extension": true,
+        "y11Version": 2,
+        "title": "NEW LEARNING · Paper 2: Searching and Sorting",
+        "topic": "Paper 2: Searching and Sorting",
+        "caption": "Follow the teaching step",
+        "focus": 3,
+        "phase": "new-learning",
+        "scenario": "model",
+        "values": [
+          "Linear search",
+          "Binary search",
+          "Bubble sort",
+          "Insertion and merge"
+        ]
+      }
+    ],
+    "m": {
+      "title": "Paper 2: Searching and Sorting",
+      "q": "Trace bubble-sort first pass of [6,1,4,2].",
+      "headings": [
+        "Understand the problem",
+        "Set up the method",
+        "Follow the example",
+        "Check and explain"
+      ],
+      "st": [
+        "Compare 6/1 swap → [1,6,4,2].",
+        "Compare 6/4 swap → [1,4,6,2].",
+        "Compare 6/2 swap → [1,4,2,6].",
+        "Conclude 6 has reached the end."
+      ]
+    },
+    "idoVisual": {
+      "year11": "sorting",
+      "year11Extension": true,
+      "y11Version": 2,
+      "title": "I DO · Paper 2: Searching and Sorting",
+      "topic": "Paper 2: Searching and Sorting",
+      "caption": "Explain each part of the answer",
+      "focus": 0,
+      "phase": "i-do",
+      "scenario": "model",
+      "values": [
+        "Linear search",
+        "Binary search",
+        "Bubble sort",
+        "Insertion and merge"
+      ]
+    },
+    "w": [
+      [
+        "Use binary search to find 17 in [3,7,11,17,23].",
+        "Found index3."
+      ]
+    ],
+    "wTitles": [
+      "Solve the different example together"
+    ],
+    "wVisuals": [
+      {
+        "year11": "sorting",
+        "year11Extension": true,
+        "y11Version": 2,
+        "title": "WE DO · Paper 2: Searching and Sorting",
+        "topic": "Paper 2: Searching and Sorting",
+        "caption": "Explain each part of the answer",
+        "focus": 0,
+        "phase": "we-do",
+        "scenario": "guided",
+        "values": [
+          "Linear search",
+          "Binary search",
+          "Bubble sort",
+          "Insertion and merge"
+        ]
+      }
+    ],
+    "wSteps": [
+      [
+        [
+          "Read the data",
+          "low0 high4 mid2=11."
+        ],
+        [
+          "Set up the solution",
+          "17>11 so low3."
+        ],
+        [
+          "Calculate or trace",
+          "mid=(3+4) DIV2=3 value17."
+        ],
+        [
+          "Check the answer",
+          "Found index3."
+        ]
+      ]
+    ],
+    "k": {
+      "q": "Trace an adjacent comparison of two file sizes in a bubble-sort pass.",
+      "code": "leftGB = 6\nrightGB = 1\nif leftGB > rightGB then\n    print(\"Swap\")\nendif",
+      "p": [
+        "Predict the output.",
+        "Change leftGB to 0.",
+        "Write the three assignments needed to swap the original sizes safely. Why is sorting different from calculating their combined storage?"
+      ],
+      "a": "6>1, so Swap prints. With leftGB=0 there is no output. To exchange the original values: temp=leftGB; leftGB=rightGB; rightGB=temp. Sorting reorders file sizes; total storage requires adding them: 6+1=7 GB."
+    },
+    "e": [
+      [
+        "Give the array after one bubble pass on [4,3,2,1]. [3 marks]",
+        "[3,2,1,4]."
+      ],
+      [
+        "State the prerequisite for binary search. [1 mark]",
+        "The list must be sorted."
+      ],
+      [
+        "Explain insertion sort in two stages. [3 marks]",
+        "Take next key from unsorted section; shift greater prefix elements right and insert key correctly."
+      ]
+    ],
+    "v": [
+      [
+        "Binary search",
+        "Searches sorted data by repeatedly checking the middle of the remaining range."
+      ],
+      [
+        "Linear search",
+        "Checks items in order until a match is found or the list ends."
+      ],
+      [
+        "Bubble sort",
+        "Repeatedly compares neighbouring items and swaps those in the wrong order."
+      ],
+      [
+        "Merge sort",
+        "Splits data into smaller lists then combines sorted lists in order."
+      ],
+      [
+        "Insertion sort",
+        "Builds a sorted section by inserting each next item into its correct position."
+      ]
+    ],
+    "x": [
+      "Binary search reliably finds targets in any unsorted list.",
+      false
+    ],
+    "r": [
+      [
+        "Why might 'faster' alone fail a CPU-performance explanation?",
+        "It lacks a mechanism such as reduced cache misses or more parallel independent tasks."
+      ],
+      [
+        "Name the device that connects networks.",
+        "Router."
+      ],
+      [
+        "Give one benefit of high-level languages.",
+        "More readable and often easier to develop/maintain, or portable with suitable runtimes."
+      ],
+      [
+        "Explain one common index error in zero-based arrays.",
+        "Using length instead of length−1 as final index can access outside array bounds."
+      ]
+    ],
+    "refs": [
+      "L158 · retrieval",
+      "L154 · retrieval",
+      "L147 · retrieval",
+      "L157 · retrieval"
+    ],
+    "memoryCue": "Linear search: Checks elements sequentially, regardless of order.",
+    "retrievalVisuals": [],
+    "examVisuals": [],
+    "requiredVisuals": [
+      null,
+      null,
+      null
+    ],
+    "challenge": {
+      "n": 159,
+      "coreHint": "Bubble sort compares neighbouring values. Save one in temp before overwriting it.",
+      "stretch": {
+        "task": "Write the three assignments to swap leftGB=6 and rightGB=1 using temp.",
+        "hint": "Save the original leftGB before overwriting it.",
+        "answer": "temp=leftGB; leftGB=rightGB; rightGB=temp gives leftGB=1 and rightGB=6."
+      },
+      "mastery": {
+        "task": "Complete one bubble-sort pass on [6,1,4,2] in OCR-style code and explain where the largest item ends up.",
+        "hint": "Compare adjacent indexes; swap when first > second.",
+        "answer": "After pass: [1,4,2,6]. The largest6 is last. For [1,2,3], zero swaps."
+      }
+    },
+    "priorExam": null,
+    "visualAuditV2": false,
+    "visualAuditV3": false
+  }
+}
