@@ -15,11 +15,18 @@ export function buildErlStepper(worked,renderPanel){
   if(!panel)return null;
   const state=document.createElement('div');state.className='erl-stepper-state';
   state.setAttribute('aria-label','Execution values');
-  const fields=keys.map(key=>{
+  const fields=keys.filter(key=>key!=='output').map(key=>{
     const cell=document.createElement('div'),label=document.createElement('span'),value=document.createElement('strong');
     label.textContent=key;value.setAttribute('data-nl-exec-value',key);cell.append(label,value);state.append(cell);return value;
   });
-  root.append(state);
+  if(state.children.length)root.append(state);
+  if(keys.includes('output')){
+    const terminal=document.createElement('div'),label=document.createElement('span'),output=document.createElement('pre');
+    terminal.className='erl-stepper-terminal';
+    label.textContent='Terminal output';output.setAttribute('data-nl-exec-value','output');
+    output.setAttribute('aria-label','Terminal output');
+    terminal.append(label,output);root.append(terminal);fields.push(output);
+  }
   const execution=attachErlExecution(panel,frames,fields);
   if(!execution)return null;
   root.lessonStepper={
