@@ -2359,6 +2359,98 @@
         "specPoints": [
           "2.3.2"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L048"
+        ],
+        "specPoints": [
+          "2.1.2"
+        ],
+        "auditNote": "Final migration exception: preserve original structure diagram question and teach hierarchy using the approved nested branch extension.",
+        "replacement": {
+          "question": "Draw a structure diagram: Quiz contains Menu, Play and Results. Play contains Input and Scoring. Why is this not a flowchart of running steps?",
+          "answer": "Quiz branches into Menu, Play and Results. Play branches into Input and Scoring. This shows parts and their hierarchy, rather than the order they run.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Identify the whole system",
+                "blocks": [
+                  {
+                    "type": "simple-diagram",
+                    "kind": "hierarchy",
+                    "root": "Quiz",
+                    "children": [
+                      "Menu",
+                      "Play",
+                      "Results"
+                    ],
+                    "branch": {
+                      "parent": 1,
+                      "children": [
+                        "Input",
+                        "Scoring"
+                      ]
+                    },
+                    "reveal": 1
+                  }
+                ]
+              },
+              {
+                "title": "Break Quiz into its three main parts",
+                "blocks": [
+                  {
+                    "type": "simple-diagram",
+                    "kind": "hierarchy",
+                    "root": "Quiz",
+                    "children": [
+                      "Menu",
+                      "Play",
+                      "Results"
+                    ],
+                    "branch": {
+                      "parent": 1,
+                      "children": [
+                        "Input",
+                        "Scoring"
+                      ]
+                    },
+                    "reveal": 2
+                  }
+                ]
+              },
+              {
+                "title": "Break Play into smaller parts",
+                "blocks": [
+                  {
+                    "type": "simple-diagram",
+                    "kind": "hierarchy",
+                    "root": "Quiz",
+                    "children": [
+                      "Menu",
+                      "Play",
+                      "Results"
+                    ],
+                    "branch": {
+                      "parent": 1,
+                      "children": [
+                        "Input",
+                        "Scoring"
+                      ]
+                    },
+                    "reveal": 3
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Structure, not execution order",
+              "note": "A structure diagram shows how a system is broken down into smaller parts. A flowchart shows the order of instructions and decisions."
+            }
+          }
+        }
       }
     },
     "129": {
