@@ -15,7 +15,7 @@
         ],
         "replacement": {
           "question": "What does a record contain?",
-          "answer": "Named fields about one item or person. Fields can have different data types."
+          "answer": "Named fields holding data about one item or person. The fields can have different data types."
         },
         "auditNote": "Relocated existing Q3 from L101 to spread retrieval across different source lessons."
       },
@@ -156,7 +156,7 @@
         ],
         "replacement": {
           "question": "What is a parameter in a subprogram?",
-          "answer": "A named input that receives a value when the subprogram is called."
+          "answer": "A named variable used to receive a value passed into a subprogram."
         },
         "auditNote": "Relocated existing Q3 from L104 to spread retrieval across different source lessons."
       },
@@ -752,7 +752,11 @@
         ],
         "specPoints": [
           "2.2.3"
-        ]
+        ],
+        "replacement": {
+          "question": "Where can a local variable be accessed?",
+          "answer": "Only within the part of the program where it is declared, such as a subprogram."
+        }
       },
       "q4": {
         "sourceRefs": [
@@ -2732,7 +2736,7 @@
         ],
         "replacement": {
           "question": "What is an IPv4 address used for? How is it usually written?",
-          "answer": "It identifies a network interface for addressing and routing. Four denary numbers separated by dots."
+          "answer": "It identifies a device's network interface so data can be sent to it. It is written as four denary numbers separated by dots."
         },
         "auditNote": "Relocated existing Q3 from L132 to spread retrieval across different source lessons."
       },
@@ -3219,7 +3223,11 @@
         ],
         "specPoints": [
           "1.3.2"
-        ]
+        ],
+        "replacement": {
+          "question": "What does a MAC address identify? How is it usually written?",
+          "answer": "A network interface. Usually 12 hexadecimal digits written in six pairs."
+        }
       },
       "q4": {
         "sourceRefs": [
@@ -4765,7 +4773,7 @@
         ],
         "replacement": {
           "question": "What is the purpose of a comment in code?",
-          "answer": "To explain the code to a reader. It does not affect program execution."
+          "answer": "To explain the code to a person reading it. Comments do not change what the program does."
         },
         "auditNote": "Relocated existing Q3 from L156 to spread retrieval across different source lessons."
       },
@@ -4899,8 +4907,8 @@
           "2.2.3"
         ],
         "replacement": {
-          "question": "What does readLine() do when reading a text file?",
-          "answer": "It reads the next line of text from an opened file."
+          "question": "What does readLine() do when used with an open text file?",
+          "answer": "It reads the next line of text from the file."
         },
         "auditNote": "Relocated existing Q3 from L154 to spread retrieval across different source lessons. Keep the answer to the taught file operation."
       }
@@ -5212,7 +5220,11 @@
         ],
         "specPoints": [
           "1.2.4 Numbers"
-        ]
+        ],
+        "replacement": {
+          "question": "In an 8-bit binary number, which is the most significant bit (MSB) and which is the least significant bit (LSB)?",
+          "answer": "MSB: leftmost bit (place value 128). LSB: rightmost bit (place value 1)."
+        }
       },
       "q4": {
         "sourceRefs": [
@@ -5680,8 +5692,8 @@
         ],
         "auditNote": "Early-course exception; L003 uses legacy adapter, so explicitly supply reviewed MSB/LSB prompt and answer.",
         "replacement": {
-          "question": "In an unsigned 8-bit number, where are the MSB and LSB?",
-          "answer": "MSB: leftmost bit (128). LSB: rightmost bit (1)."
+          "question": "In an 8-bit binary number, which is the most significant bit (MSB) and which is the least significant bit (LSB)?",
+          "answer": "MSB: leftmost bit (place value 128). LSB: rightmost bit (place value 1)."
         }
       },
       "q4": {
@@ -6009,7 +6021,7 @@
           "1.2.4 Numbers"
         ],
         "replacement": {
-          "question": "Which is the most significant bit (MSB) in an unsigned 8-bit number? Explain why.",
+          "question": "Which is the most significant bit (MSB) in an 8-bit binary number? Explain why.",
           "answer": "The leftmost bit, because it has the greatest place value (128)."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L028; all teaching dependencies precede destination."
@@ -6105,7 +6117,7 @@
           "1.2.4 Numbers"
         ],
         "replacement": {
-          "question": "Add 00010111 and 00000110. Give the unsigned 8-bit result.",
+          "question": "Add 00010111 and 00000110. Give the 8-bit binary result.",
           "answer": "00011101; 23 + 6 = 29."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L027; all teaching dependencies precede destination."
@@ -7584,7 +7596,7 @@
           "2.3.2"
         ],
         "replacement": {
-          "question": "An age must be a number. Give an example of erroneous data of the wrong type.",
+          "question": "An age must be entered as an integer. Give one example of erroneous test data of the wrong data type.",
           "answer": "For example, the string \"twelve\"."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L024; all teaching dependencies precede destination."
@@ -7999,7 +8011,7 @@
         ],
         "replacement": {
           "question": "How do wired Ethernet and Wi-Fi transmit data?",
-          "answer": "Ethernet uses cables. Wi-Fi uses radio waves."
+          "answer": "Wired Ethernet uses cables. Wi-Fi uses radio waves."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L032; all teaching dependencies precede destination."
       },
@@ -8215,7 +8227,7 @@
         ],
         "replacement": {
           "question": "What does a MAC address identify? How is it usually written?",
-          "answer": "A network interface. Usually six pairs of hexadecimal digits."
+          "answer": "A network interface. Usually 12 hexadecimal digits written in six pairs."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L033; all teaching dependencies precede destination."
       },
@@ -8898,8 +8910,8 @@
           "1.2.4 Sound"
         ],
         "replacement": {
-          "question": "A sound recording is made longer, but its bit depth stays the same. Does this improve the accuracy of each sample? Explain.",
-          "answer": "No. Bit depth controls how precisely each sample can represent the sound's amplitude. Recording for longer does not change this."
+          "question": "A sound recording is made longer, but its bit depth stays the same. Does this make each sample more accurate? Explain.",
+          "answer": "No. Bit depth controls how precisely each sample represents the sound's amplitude. Recording for longer does not change this."
         },
         "auditNote": "Clarify the difference between recording duration and sample precision."
       },
@@ -10512,7 +10524,7 @@
         ],
         "replacement": {
           "question": "What is an IPv4 address used for? How is it usually written?",
-          "answer": "It identifies a device's network interface for addressing and routing. Four denary numbers separated by dots."
+          "answer": "It identifies a device's network interface so data can be sent to it. It is written as four denary numbers separated by dots."
         },
         "auditNote": "Relocated existing Q3 from L068 to spread retrieval across different source lessons."
       },
@@ -13102,8 +13114,8 @@
           "1.5.1"
         ],
         "replacement": {
-          "question": "Give two examples of operating system file-management tasks.",
-          "answer": "Any two: saving, naming, copying, moving or deleting files and folders."
+          "question": "Give two examples of file-management tasks performed by an operating system.",
+          "answer": "Any two: naming, copying, moving or deleting files and folders."
         },
         "auditNote": "Relocated existing Q3 from L086 to spread retrieval across different source lessons."
       },
@@ -13325,7 +13337,11 @@
         ],
         "specPoints": [
           "1.2.4 Numbers"
-        ]
+        ],
+        "replacement": {
+          "question": "Add 00010111 and 00000110. Give the 8-bit binary result.",
+          "answer": "00011101; 23 + 6 = 29."
+        }
       },
       "q4": {
         "sourceRefs": [
