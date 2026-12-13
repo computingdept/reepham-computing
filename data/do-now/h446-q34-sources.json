@@ -3104,8 +3104,94 @@
           "worked": {
             "steps": [
               {
-                "title": "Remove partial dependencies",
+                "title": "Start with the original table",
                 "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "StudentID",
+                      "CourseID",
+                      "StudentName",
+                      "CourseTitle"
+                    ],
+                    "rows": [
+                      [
+                        "12",
+                        "M",
+                        "Ada",
+                        "Maths"
+                      ],
+                      [
+                        "12",
+                        "A",
+                        "Ada",
+                        "Art"
+                      ],
+                      [
+                        "14",
+                        "M",
+                        "Ben",
+                        "Maths"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "Composite key: StudentID + CourseID."
+                  }
+                ]
+              },
+              {
+                "title": "Identify the partial dependencies",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Part of key",
+                      "Dependent attribute"
+                    ],
+                    "rows": [
+                      [
+                        "StudentID",
+                        "StudentName"
+                      ],
+                      [
+                        "CourseID",
+                        "CourseTitle"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "Each name depends on only part of the composite key. Move it to its own table."
+                  }
+                ]
+              },
+              {
+                "title": "Create the 2NF tables",
+                "blocks": [
+                  {
+                    "type": "erd",
+                    "entities": [
+                      "Student",
+                      "Enrolment",
+                      "Course"
+                    ],
+                    "relationships": [
+                      {
+                        "from": "Student",
+                        "to": "Enrolment",
+                        "fromCardinality": "one",
+                        "toCardinality": "many"
+                      },
+                      {
+                        "from": "Enrolment",
+                        "to": "Course",
+                        "fromCardinality": "many",
+                        "toCardinality": "one"
+                      }
+                    ]
+                  },
                   {
                     "type": "comparison-table",
                     "columns": [
@@ -3129,10 +3215,11 @@
                         "StudentID + CourseID",
                         "—"
                       ]
-                    ],
-                    "emphasizeRows": [
-                      2
                     ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "Both attributes in the Enrolment composite key are also foreign keys."
                   }
                 ]
               }
@@ -3140,7 +3227,8 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "StudentName depends on StudentID; CourseTitle depends on CourseID"
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -3500,7 +3588,77 @@
           "worked": {
             "steps": [
               {
-                "title": "Check the foreign keys",
+                "title": "Identify the relationship and keys",
+                "blocks": [
+                  {
+                    "type": "erd",
+                    "entities": [
+                      "Customer",
+                      "Order"
+                    ],
+                    "relationships": [
+                      {
+                        "from": "Customer",
+                        "to": "Order",
+                        "fromCardinality": "one",
+                        "toCardinality": "many"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Table",
+                      "Primary key",
+                      "Foreign key"
+                    ],
+                    "rows": [
+                      [
+                        "Customer",
+                        "CustomerID",
+                        "—"
+                      ],
+                      [
+                        "Order",
+                        "OrderID",
+                        "CustomerID"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Check the references",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "CustomerID",
+                      "OrderID referencing it"
+                    ],
+                    "rows": [
+                      [
+                        "10",
+                        "1"
+                      ],
+                      [
+                        "30",
+                        "2"
+                      ],
+                      [
+                        "20",
+                        "3"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "Only 10 and 20 exist in Customer. CustomerID 30 has no match."
+                  }
+                ]
+              },
+              {
+                "title": "Check each order",
                 "blocks": [
                   {
                     "type": "comparison-table",
@@ -3525,9 +3683,6 @@
                         "20",
                         "Yes"
                       ]
-                    ],
-                    "emphasizeRows": [
-                      2
                     ]
                   }
                 ]
@@ -3536,7 +3691,8 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "PKs: Customer.CustomerID, Order.OrderID; FK: Order.CustomerID; reject order 2"
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -3828,8 +3984,94 @@
           "worked": {
             "steps": [
               {
-                "title": "Separate the dependencies",
+                "title": "Start with the original table",
                 "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "StudentID",
+                      "SubjectID",
+                      "StudentName",
+                      "SubjectName"
+                    ],
+                    "rows": [
+                      [
+                        "2",
+                        "M",
+                        "Jo",
+                        "Maths"
+                      ],
+                      [
+                        "2",
+                        "C",
+                        "Jo",
+                        "Computing"
+                      ],
+                      [
+                        "5",
+                        "C",
+                        "Kim",
+                        "Computing"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "Composite key: StudentID + SubjectID."
+                  }
+                ]
+              },
+              {
+                "title": "Identify the partial dependencies",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Part of key",
+                      "Dependent attribute"
+                    ],
+                    "rows": [
+                      [
+                        "StudentID",
+                        "StudentName"
+                      ],
+                      [
+                        "SubjectID",
+                        "SubjectName"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "Each name depends on only part of the composite key. Move it to its own table."
+                  }
+                ]
+              },
+              {
+                "title": "Create the 2NF tables",
+                "blocks": [
+                  {
+                    "type": "erd",
+                    "entities": [
+                      "Student",
+                      "Enrolment",
+                      "Subject"
+                    ],
+                    "relationships": [
+                      {
+                        "from": "Student",
+                        "to": "Enrolment",
+                        "fromCardinality": "one",
+                        "toCardinality": "many"
+                      },
+                      {
+                        "from": "Enrolment",
+                        "to": "Subject",
+                        "fromCardinality": "many",
+                        "toCardinality": "one"
+                      }
+                    ]
+                  },
                   {
                     "type": "comparison-table",
                     "columns": [
@@ -3853,10 +4095,11 @@
                         "StudentID + SubjectID",
                         "—"
                       ]
-                    ],
-                    "emphasizeRows": [
-                      2
                     ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "Both attributes in the Enrolment composite key are also foreign keys."
                   }
                 ]
               }
@@ -3864,7 +4107,8 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "StudentName depends only on StudentID; SubjectName depends only on SubjectID."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -9771,6 +10015,30 @@
           "worked": {
             "steps": [
               {
+                "title": "Identify the relationship",
+                "blocks": [
+                  {
+                    "type": "erd",
+                    "entities": [
+                      "Pupil",
+                      "Enrolment"
+                    ],
+                    "relationships": [
+                      {
+                        "from": "Pupil",
+                        "to": "Enrolment",
+                        "fromCardinality": "one",
+                        "toCardinality": "many"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "Enrolment.PupilID must refer to an existing pupil. Valid PupilIDs: 2, 4, 6."
+                  }
+                ]
+              },
+              {
                 "title": "Check the references",
                 "blocks": [
                   {
@@ -9796,9 +10064,40 @@
                         "A",
                         "Yes"
                       ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "PupilID 5 does not exist."
+                  }
+                ]
+              },
+              {
+                "title": "Replace the invalid reference",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "PupilID",
+                      "CourseID",
+                      "Valid"
                     ],
-                    "emphasizeRows": [
-                      2
+                    "rows": [
+                      [
+                        "2",
+                        "A",
+                        "Yes"
+                      ],
+                      [
+                        "4",
+                        "B",
+                        "Yes"
+                      ],
+                      [
+                        "6",
+                        "A",
+                        "Yes"
+                      ]
                     ]
                   }
                 ]
@@ -9808,7 +10107,8 @@
               "label": "FINAL ANSWER",
               "value": "Change (5,B) to (4,B)",
               "note": "Pupil 5 does not exist in the parent table."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -9832,8 +10132,78 @@
           "worked": {
             "steps": [
               {
-                "title": "Remove partial dependencies",
+                "title": "Identify the composite key",
                 "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Key",
+                      "Non-key attributes"
+                    ],
+                    "rows": [
+                      [
+                        "OrderID + ProductID",
+                        "ProductName, Quantity, OrderDate"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "A quantity belongs to an order and product together."
+                  }
+                ]
+              },
+              {
+                "title": "Remove the partial dependencies",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Part of key",
+                      "Dependent attribute"
+                    ],
+                    "rows": [
+                      [
+                        "OrderID",
+                        "OrderDate"
+                      ],
+                      [
+                        "ProductID",
+                        "ProductName"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "Move OrderDate to Order and ProductName to Product."
+                  }
+                ]
+              },
+              {
+                "title": "Create the 2NF tables",
+                "blocks": [
+                  {
+                    "type": "erd",
+                    "entities": [
+                      "Order",
+                      "OrderLine",
+                      "Product"
+                    ],
+                    "relationships": [
+                      {
+                        "from": "Order",
+                        "to": "OrderLine",
+                        "fromCardinality": "one",
+                        "toCardinality": "many"
+                      },
+                      {
+                        "from": "OrderLine",
+                        "to": "Product",
+                        "fromCardinality": "many",
+                        "toCardinality": "one"
+                      }
+                    ]
+                  },
                   {
                     "type": "comparison-table",
                     "columns": [
@@ -9857,9 +10227,6 @@
                         "OrderID + ProductID",
                         "Quantity"
                       ]
-                    ],
-                    "emphasizeRows": [
-                      2
                     ]
                   }
                 ]
@@ -9869,7 +10236,8 @@
               "label": "FINAL ANSWER",
               "value": "Quantity remains in OrderLine",
               "note": "OrderID and ProductID also link to the parent tables."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -9902,7 +10270,46 @@
                 ]
               },
               {
-                "title": "Result",
+                "title": "Apply WHERE Year = 12",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Name",
+                      "Year",
+                      "Keep?"
+                    ],
+                    "rows": [
+                      [
+                        "Sam",
+                        "12",
+                        "Yes"
+                      ],
+                      [
+                        "Ada",
+                        "13",
+                        "No"
+                      ],
+                      [
+                        "Ben",
+                        "12",
+                        "Yes"
+                      ],
+                      [
+                        "Jo",
+                        "12",
+                        "Yes"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "Only the three year 12 records remain."
+                  }
+                ]
+              },
+              {
+                "title": "Select Name and sort alphabetically",
                 "blocks": [
                   {
                     "type": "comparison-table",
@@ -9923,9 +10330,6 @@
                         "3",
                         "Sam"
                       ]
-                    ],
-                    "emphasizeRows": [
-                      2
                     ]
                   }
                 ]
@@ -9934,7 +10338,8 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "Ben, Jo, Sam"
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -11547,7 +11952,46 @@
                 ]
               },
               {
-                "title": "Query result",
+                "title": "Apply WHERE Mark >= 50",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Name",
+                      "Mark",
+                      "Keep?"
+                    ],
+                    "rows": [
+                      [
+                        "Ari",
+                        "48",
+                        "No"
+                      ],
+                      [
+                        "Bo",
+                        "72",
+                        "Yes"
+                      ],
+                      [
+                        "Cy",
+                        "50",
+                        "Yes"
+                      ],
+                      [
+                        "Di",
+                        "82",
+                        "Yes"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "50 is included because the comparison is greater than or equal to."
+                  }
+                ]
+              },
+              {
+                "title": "Sort Mark in descending order",
                 "blocks": [
                   {
                     "type": "comparison-table",
@@ -11568,9 +12012,6 @@
                         "Cy",
                         "50"
                       ]
-                    ],
-                    "emphasizeRows": [
-                      2
                     ]
                   }
                 ]
@@ -11579,7 +12020,8 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "Three records, ordered 82, 72, 50"
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -12426,8 +12868,23 @@
           "worked": {
             "steps": [
               {
-                "title": "Identify keys",
+                "title": "Identify the relationship and keys",
                 "blocks": [
+                  {
+                    "type": "erd",
+                    "entities": [
+                      "Member",
+                      "Loan"
+                    ],
+                    "relationships": [
+                      {
+                        "from": "Member",
+                        "to": "Loan",
+                        "fromCardinality": "one",
+                        "toCardinality": "many"
+                      }
+                    ]
+                  },
                   {
                     "type": "comparison-table",
                     "columns": [
@@ -12446,15 +12903,42 @@
                         "LoanID",
                         "MemberID"
                       ]
-                    ],
-                    "emphasizeRows": [
-                      1
                     ]
                   }
                 ]
               },
               {
                 "title": "Check the references",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "MemberID",
+                      "LoanID referencing it"
+                    ],
+                    "rows": [
+                      [
+                        "3",
+                        "11"
+                      ],
+                      [
+                        "9",
+                        "12"
+                      ],
+                      [
+                        "7",
+                        "13"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "Only 3 and 7 exist in Member. MemberID 9 has no match."
+                  }
+                ]
+              },
+              {
+                "title": "Check each loan",
                 "blocks": [
                   {
                     "type": "comparison-table",
@@ -12479,9 +12963,6 @@
                         "7",
                         "Yes"
                       ]
-                    ],
-                    "emphasizeRows": [
-                      2
                     ]
                   }
                 ]
@@ -12491,7 +12972,8 @@
               "label": "FINAL ANSWER",
               "value": "Loan 12 is invalid",
               "note": "MemberID 9 has no matching record in Member."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
