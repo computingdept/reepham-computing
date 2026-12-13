@@ -844,6 +844,84 @@ function buildCpuFocusStepper(b,final){
   root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
 }
 
+/* Scheduling with integer arrival/burst times and zero switch overhead.
+   SRT keeps the current process on ties. RR supports the simultaneous arrivals
+   used by the reviewed question; other arrival conventions are not assumed. */
+function schedulingStates(b){
+  if(!b||b.type!=='scheduling-stepper'||!Array.isArray(b.jobs)||b.jobs.length<1||b.jobs.length>5||!Array.isArray(b.algorithms)||b.algorithms.length<1||b.algorithms.length>2)return null;
+  const jobs=b.jobs;
+  if(!jobs.every(j=>j&&typeof j.id==='string'&&/^[A-Z][A-Z0-9]?$/.test(j.id)&&Number.isInteger(j.arrival)&&j.arrival>=0&&j.arrival<=50&&Number.isInteger(j.burst)&&j.burst>0&&j.burst<=50)||new Set(jobs.map(j=>j.id)).size!==jobs.length||!b.algorithms.every(a=>['FCFS','SJF','SRT','RR'].includes(a)))return null;
+  if(b.algorithms.includes('RR')&&(!Number.isInteger(b.quantum)||b.quantum<1||jobs.some(j=>j.arrival!==0)))return null;
+  const schedules=[];
+  for(const algorithm of b.algorithms){
+    const remaining=jobs.map(j=>j.burst),intervals=[],completion={};let t=0,running=-1,queue=jobs.map((_,i)=>i),guard=0;
+    const ready=()=>jobs.map((j,i)=>i).filter(i=>jobs[i].arrival<=t&&remaining[i]>0);
+    while(remaining.some(v=>v>0)){
+      if(++guard>500)return null;
+      const candidates=ready();
+      if(!candidates.length){const end=Math.min(...jobs.filter((j,i)=>remaining[i]>0).map(j=>j.arrival));intervals.push({id:'Idle',start:t,end,ready:[],remaining:[...remaining],reason:'No process is ready.'});t=end;running=-1;continue;}
+      let i;
+      if(algorithm==='RR')i=queue.shift();
+      else{
+        const order=[...candidates].sort((a,z)=>(algorithm==='FCFS'?0:remaining[a]-remaining[z])||jobs[a].arrival-jobs[z].arrival||a-z);
+        i=algorithm==='SRT'&&candidates.includes(running)&&remaining[running]===remaining[order[0]]?running:order[0];
+      }
+      if(i===undefined||!candidates.includes(i))return null;
+      const start=t,before=remaining[i],others=candidates.filter(v=>v!==i);
+      let duration=algorithm==='RR'?Math.min(b.quantum,before):algorithm==='SRT'?1:before;
+      remaining[i]-=duration;t+=duration;
+      let reason=algorithm==='RR'?'Run for '+duration+' of quantum '+b.quantum+'.':others.length===0?'Only ready process.':algorithm==='FCFS'?'Earliest arrival among ready processes.':algorithm==='SJF'?'Shortest burst among ready processes.':'Shortest remaining time; keep running process on a tie.';
+      if(remaining[i]===0){completion[jobs[i].id]=t;running=-1;reason+=' '+jobs[i].id+' finishes.';}
+      else {running=i;if(algorithm==='RR'){queue.push(i);reason+=' '+jobs[i].id+' returns to the queue.';}}
+      const next=(algorithm==='RR'?queue:ready()).map(k=>jobs[k].id);
+      const prev=intervals.at(-1);
+      if(algorithm==='SRT'&&prev&&prev.id===jobs[i].id&&prev.end===start){prev.end=t;prev.ready=next;prev.remaining=[...remaining];if(remaining[i]===0&&!prev.reason.includes(' finishes.'))prev.reason+=' '+jobs[i].id+' finishes.';}
+      else intervals.push({id:jobs[i].id,start,end:t,ready:next,remaining:[...remaining],reason});
+    }
+    schedules.push({algorithm,intervals,completion,end:t});
+  }
+  return schedules;
+}
+function buildSchedulingStepper(b,final){
+  const schedules=schedulingStates(b),h=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
+  const svgEl=(tag,attrs,value)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(value!==undefined)n.textContent=String(value);return n;};
+  const root=h('div','pilot-step lesson-stepper'),top=h('div','pk-top'),status=h('span','pk-status');top.append(h('h3','','CPU scheduling'),status);
+  const svg=svgEl('svg',{viewBox:'0 0 460 132',class:'pilot-visual',role:'img'}),detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');root.append(top,svg,detail);
+  const flat=schedules.flatMap((s,si)=>s.intervals.map((interval,ii)=>({si,ii,interval}))),end=Math.max(...schedules.map(s=>s.end));let stage=0;
+  const update=()=>{
+    const current=flat[stage],parts=[],x=t=>65+380*t/end,amber='#bd8129',last=stage===flat.length-1;
+    status.textContent='Step '+(stage+1)+' of '+flat.length;
+    const label=(x,y,v,extra={})=>parts.push(svgEl('text',{x,y,fill:'currentColor','font-size':13,'text-anchor':'middle',...extra},v));
+    schedules.forEach((s,si)=>{
+      const y=15+si*61;label(5,y+20,s.algorithm,{'text-anchor':'start','font-weight':700});
+      parts.push(svgEl('rect',{x:x(0),y,width:380,height:30,rx:3,class:'pv-cell'}));
+      s.intervals.forEach((v,ii)=>{
+        if(si>current.si||(si===current.si&&ii>current.ii))return;
+        const active=si===current.si&&ii===current.ii,w=x(v.end)-x(v.start);
+        parts.push(svgEl('rect',{x:x(v.start),y,width:w,height:30,rx:2,class:'pv-one',stroke:active?amber:'currentColor','stroke-width':active?2.3:1}));
+        label(x(v.start)+w/2,y+20,v.id,{'font-size':w<26?10:15,'font-weight':700});
+        label(x(v.start),y+45,v.start,{'font-size':11});
+        if(ii===s.intervals.length-1||si===current.si&&ii===current.ii)label(x(v.end),y+45,v.end,{'font-size':11});
+      });
+    });
+    svg.setAttribute('viewBox','0 0 460 '+(schedules.length===1?73:132));svg.replaceChildren(...parts);
+    const v=current.interval,s=schedules[current.si];svg.setAttribute('aria-label',s.algorithm+' '+v.id+' runs '+v.start+' to '+v.end+'. Ready after: '+(v.ready.join(', ')||'empty')+'.');
+    const content=[h('h3','',s.algorithm+': '+v.id+' '+v.start+'–'+v.end),h('p','',v.reason)];
+    if(s.algorithm==='SRT'&&v.id!=='Idle'){
+      const arrivals=b.jobs.filter(j=>j.arrival>v.start&&j.arrival<v.end);
+      if(arrivals.length)content.push(h('p','','During this interval: '+arrivals.map(j=>j.id+' arrives at '+j.arrival+' (burst '+j.burst+'). Running '+v.id+' has '+(v.remaining[b.jobs.findIndex(k=>k.id===v.id)]+v.end-j.arrival)+' units remaining.').join(' ')+' A tie does not cause preemption.'));
+    }
+    const rem=b.jobs.map((j,i)=>j.id+': '+v.remaining[i]).join(' · ');
+    content.push(h('p','','Remaining CPU time: '+rem),h('p','',(s.algorithm==='RR'?'Ready queue after: ':'Ready after: ')+(v.ready.join(', ')||'Empty')));
+    const rows=flat.slice(0,stage+1).map(({si,interval:r})=>[schedules[si].algorithm,r.start+'–'+r.end,r.id,r.ready.join(', ')||'Empty']);
+    content.push(buildVisual({type:'comparison-table',columns:['Algorithm','Interval','Running','Ready after'],rows,emphasizeRows:[rows.length-1]}));
+    if(last){content.push(h('div','pk-final',final.value));if(final.note)content.push(h('p','',final.note));}
+    detail.replaceChildren(...content);
+  };
+  root.lessonStepper={canStep(direction){return (direction===1||direction===-1)&&stage+direction>=0&&stage+direction<flat.length;},step(direction){if(!this.canStep(direction))return false;stage+=direction;update();return true;}};
+  root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
+}
+
 /* List-based quicksort: first item is the pivot, equal values go right. */
 function quicksortStates(b){
   if(!b||b.type!=='quicksort-stepper'||!Array.isArray(b.values)||b.values.length<2||b.values.length>7||!b.values.every(v=>Number.isInteger(v)&&Math.abs(v)<=999)||!['all','two-levels','left-once'].includes(b.scope))return null;
@@ -1398,12 +1476,12 @@ export function validWorked(replacement) {
   const nonBlank=value=>typeof value==='string'&&value.trim().length>0;
   const blockValid=block=>block&&(
     (['text','code'].includes(block.type)&&nonBlank(block.text))||
-    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||bubblePassStates(block)!==null||insertionStates(block)!==null||mergeStates(block)!==null||quicksortStates(block)!==null||adjacencyStates(block)!==null||bfsStates(block)!==null||dijkstraStates(block)!==null||adderChainStates(block)!==null||adderInputStates(block)!==null||flipflopStates(block)!==null||lmcStates(block)!==null||cpuFetchStates(block)!==null||cpuFocusStates(block)!==null||
+    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||bubblePassStates(block)!==null||insertionStates(block)!==null||mergeStates(block)!==null||quicksortStates(block)!==null||adjacencyStates(block)!==null||bfsStates(block)!==null||dijkstraStates(block)!==null||adderChainStates(block)!==null||adderInputStates(block)!==null||flipflopStates(block)!==null||lmcStates(block)!==null||cpuFetchStates(block)!==null||cpuFocusStates(block)!==null||schedulingStates(block)!==null||
     (block.type==='normalise'&&['beforeMantissa','beforeExponent','afterMantissa','afterExponent'].every(k=>nonBlank(block[k]))&&
       ['mantissaAction','exponentAction'].every(k=>nonBlank(block[k])))
   );
   const w=replacement?.worked;
-  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper','bubble-pass-stepper','insertion-stepper','merge-stepper','quicksort-stepper','adjacency-stepper','bfs-stepper','dijkstra-stepper','adder-chain-stepper','adder-input-stepper','flipflop-stepper','lmc-stepper','cpu-fetch-stepper','cpu-focus-stepper'].includes(b?.type)):[];
+  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper','bubble-pass-stepper','insertion-stepper','merge-stepper','quicksort-stepper','adjacency-stepper','bfs-stepper','dijkstra-stepper','adder-chain-stepper','adder-input-stepper','flipflop-stepper','lmc-stepper','cpu-fetch-stepper','cpu-focus-stepper','scheduling-stepper'].includes(b?.type)):[];
   if(steppers.length&&(steppers.length!==1||w.steps.length!==1||w.steps[0].blocks.length!==1||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   if(w?.presentation!==undefined&&(w.presentation!=='stepper'||steppers.length||!Array.isArray(w.steps)||w.steps.length<2||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   return Boolean(replacement&&nonBlank(replacement.question)&&w&&Array.isArray(w.steps)&&w.steps.length>=1&&w.steps.length<=5&&
@@ -1444,6 +1522,10 @@ function buildWorked(replacement) {
   const firstBlock=replacement.worked.steps[0].blocks[0];
   if(['hash-lookup-stepper','hash-bucket-stepper'].includes(firstBlock.type)){
     answer.append(buildHashOtherStepper(firstBlock,replacement.worked.final));
+    return answer;
+  }
+  if(firstBlock.type==='scheduling-stepper'){
+    answer.append(buildSchedulingStepper(firstBlock,replacement.worked.final));
     return answer;
   }
   if(firstBlock.type==='cpu-focus-stepper'){
