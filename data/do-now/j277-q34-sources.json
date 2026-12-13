@@ -5796,7 +5796,14 @@
           "question": "Add 00000101 and 00000110. Give the 8-bit binary result.",
           "answer": "00001011. 5 + 6 = 11."
         },
-        "auditNote": "Avoid a third hexadecimal task; retrieve earlier binary addition."
+        "auditNote": "Avoid a third hexadecimal task; retrieve earlier binary addition.",
+        "answerVisual": {
+          "type": "binary-place-grid",
+          "mode": "addition",
+          "a": "00000101",
+          "b": "00000110",
+          "reveal": 8
+        }
       },
       "q4": {
         "sourceRefs": [
@@ -5864,7 +5871,17 @@
           "question": "Convert binary 00010110 to denary.",
           "answer": "22, because 16 + 4 + 2 = 22."
         },
-        "auditNote": "Q2 already tests decimal storage units; retrieve earlier binary conversion."
+        "auditNote": "Q2 already tests decimal storage units; retrieve earlier binary conversion.",
+        "answerVisual": {
+          "type": "binary-place-grid",
+          "rows": [
+            {
+              "label": "Binary",
+              "bits": "00010110"
+            }
+          ],
+          "showValue": true
+        }
       },
       "q4": {
         "sourceRefs": [
@@ -5951,7 +5968,13 @@
           "question": "Convert denary 150 to two-digit hexadecimal.",
           "answer": "96."
         },
-        "auditNote": "Relocated existing Q3 from L030 to spread retrieval across different source lessons."
+        "auditNote": "Relocated existing Q3 from L030 to spread retrieval across different source lessons.",
+        "answerVisual": {
+          "type": "binary-place-grid",
+          "mode": "hex",
+          "hex": "96",
+          "reveal": 2
+        }
       },
       "q4": {
         "sourceRefs": [
@@ -6120,7 +6143,14 @@
           "question": "Add 00010111 and 00000110. Give the 8-bit binary result.",
           "answer": "00011101; 23 + 6 = 29."
         },
-        "auditNote": "Final combined retrieval review: exchange existing Q3 with L027; all teaching dependencies precede destination."
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L027; all teaching dependencies precede destination.",
+        "answerVisual": {
+          "type": "binary-place-grid",
+          "mode": "addition",
+          "a": "00010111",
+          "b": "00000110",
+          "reveal": 8
+        }
       },
       "q4": {
         "sourceRefs": [
@@ -7762,7 +7792,25 @@
           "question": "A text file has 240 characters at 8 bits per character. Find its size in bits and bytes.",
           "answer": "1,920 bits and 240 bytes."
         },
-        "auditNote": "Final combined retrieval review: exchange existing Q3 with L007; all teaching dependencies precede destination."
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L007; all teaching dependencies precede destination.",
+        "answerVisual": {
+          "type": "numerical-calculation",
+          "mode": "formula",
+          "factors": [
+            {
+              "label": "Characters",
+              "value": 240
+            },
+            {
+              "label": "Bits per character",
+              "value": 8
+            }
+          ],
+          "divisor": 8,
+          "divisorLabel": "Bits per byte",
+          "unit": "bytes",
+          "showResult": true
+        }
       },
       "q4": {
         "sourceRefs": [
@@ -9112,7 +9160,25 @@
           "question": "A text file has 180 characters at 8 bits per character. Find its size in bits and bytes.",
           "answer": "1,440 bits and 180 bytes."
         },
-        "auditNote": "Relocated existing Q3 from L042 to spread retrieval across different source lessons."
+        "auditNote": "Relocated existing Q3 from L042 to spread retrieval across different source lessons.",
+        "answerVisual": {
+          "type": "numerical-calculation",
+          "mode": "formula",
+          "factors": [
+            {
+              "label": "Characters",
+              "value": 180
+            },
+            {
+              "label": "Bits per character",
+              "value": 8
+            }
+          ],
+          "divisor": 8,
+          "divisorLabel": "Bits per byte",
+          "unit": "bytes",
+          "showResult": true
+        }
       },
       "q4": {
         "sourceRefs": [
@@ -13341,6 +13407,13 @@
         "replacement": {
           "question": "Add 00010111 and 00000110. Give the 8-bit binary result.",
           "answer": "00011101; 23 + 6 = 29."
+        },
+        "answerVisual": {
+          "type": "binary-place-grid",
+          "mode": "addition",
+          "a": "00010111",
+          "b": "00000110",
+          "reveal": 8
         }
       },
       "q4": {
@@ -13444,7 +13517,29 @@
           "question": "A 60 × 20 bitmap uses 4 bits per pixel. Find its pixel data size in bytes.",
           "answer": "60 × 20 × 4 = 4,800 bits; divide by 8 = 600 bytes."
         },
-        "auditNote": "Relocated existing Q3 from L089 to spread retrieval across different source lessons."
+        "auditNote": "Relocated existing Q3 from L089 to spread retrieval across different source lessons.",
+        "answerVisual": {
+          "type": "numerical-calculation",
+          "mode": "formula",
+          "factors": [
+            {
+              "label": "Width",
+              "value": 60
+            },
+            {
+              "label": "Height",
+              "value": 20
+            },
+            {
+              "label": "Bits per pixel",
+              "value": 4
+            }
+          ],
+          "divisor": 8,
+          "divisorLabel": "Bits per byte",
+          "unit": "bytes",
+          "showResult": true
+        }
       },
       "q4": {
         "sourceRefs": [
