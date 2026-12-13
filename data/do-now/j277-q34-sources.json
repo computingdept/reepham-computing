@@ -2770,6 +2770,70 @@
           "answer": "For example, 12: it is outside the valid range."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L023; all teaching dependencies precede destination."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L016"
+        ],
+        "specPoints": [
+          "2.2.3"
+        ],
+        "skillId": "S24",
+        "auditNote": "Previously taught J277 challenge; staged visual worked answer; classroom review pending.",
+        "replacement": {
+          "question": "An existing array marks contains [6, 12, 9, 4].\nState the value of marks[1]. Then trace the following assignment and state the final array.",
+          "questionCode": "marks[2] = 15",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Read index 1",
+                "blocks": [
+                  {
+                    "type": "array-index-grid",
+                    "values": [
+                      6,
+                      12,
+                      9,
+                      4
+                    ],
+                    "index": 1,
+                    "name": "marks"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Index 0 is the first element. Index 1 contains 12."
+                  }
+                ]
+              },
+              {
+                "title": "Update index 2",
+                "blocks": [
+                  {
+                    "type": "array-index-grid",
+                    "values": [
+                      6,
+                      12,
+                      15,
+                      4
+                    ],
+                    "index": 2,
+                    "name": "marks"
+                  },
+                  {
+                    "type": "text",
+                    "text": "The assignment replaces 9 with 15. Other elements stay the same."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "12; [6, 12, 15, 4]",
+              "note": "Array indexes start at zero."
+            }
+          }
+        }
       }
     },
     "022": {
@@ -2785,6 +2849,94 @@
           "answer": "The CPU carries out the decoded instruction."
         },
         "auditNote": "Final spacing rotation L015/L018/L022."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L017"
+        ],
+        "specPoints": [
+          "2.3.2"
+        ],
+        "skillId": "S34",
+        "auditNote": "Previously taught J277 challenge; staged visual worked answer; classroom review pending.",
+        "replacement": {
+          "question": "A club accepts whole-number ages from 12 to 16 inclusive.\nGive one normal, two valid boundary and one invalid test value. State the expected outcome for each.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Choose a normal value",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Type",
+                      "Age",
+                      "Expected"
+                    ],
+                    "rows": [
+                      [
+                        "Normal",
+                        "14",
+                        "Accept"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Test both valid boundaries",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Type",
+                      "Age",
+                      "Expected"
+                    ],
+                    "rows": [
+                      [
+                        "Boundary",
+                        "12",
+                        "Accept"
+                      ],
+                      [
+                        "Boundary",
+                        "16",
+                        "Accept"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Test outside the range",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Type",
+                      "Age",
+                      "Expected"
+                    ],
+                    "rows": [
+                      [
+                        "Invalid",
+                        "17",
+                        "Reject"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "14, 12, 16 accepted; 17 rejected",
+              "note": "Other suitable values are also valid."
+            }
+          }
+        }
       }
     },
     "023": {
@@ -2800,6 +2952,65 @@
           "answer": "5 and 8 shift right. New list: [2, 3, 5, 8]."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L021; all teaching dependencies precede destination."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L019"
+        ],
+        "specPoints": [
+          "2.2.1"
+        ],
+        "skillId": "S15",
+        "auditNote": "Previously taught J277 challenge; staged visual worked answer; classroom review pending.",
+        "replacement": {
+          "question": "A school activity asks a pupil for their favourite subject and then displays the entered subject.\nWrite an OCR ERL program. Test with Maths and Art.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "subject = input(\"Favourite subject?\")\nprint(subject)"
+                  }
+                ]
+              },
+              {
+                "title": "Test the stored value",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Input",
+                      "Output"
+                    ],
+                    "rows": [
+                      [
+                        "Maths",
+                        "Maths"
+                      ],
+                      [
+                        "Art",
+                        "Art"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "Print the variable without quotation marks."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Both entered subjects are displayed",
+              "note": "input() obtains the value; print() displays it."
+            }
+          }
+        }
       }
     },
     "024": {
@@ -2815,6 +3026,63 @@
           "answer": "A network covering a large geographical area, often linking smaller networks."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L026; all teaching dependencies precede destination."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L013",
+          "L017"
+        ],
+        "specPoints": [
+          "2.1.2",
+          "2.3.1"
+        ],
+        "skillId": "S13",
+        "auditNote": "Previously taught J277 challenge; staged visual worked answer; classroom review pending.",
+        "replacement": {
+          "question": "A club accepts members aged 12 or over. The program asks for an age again until a valid age is entered. It then displays Accepted.\nDraw a flowchart with labelled Yes and No branches.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Input and decision",
+                "blocks": [
+                  {
+                    "type": "selection-flowchart",
+                    "mode": "validation",
+                    "input": "Input age",
+                    "condition": "age ≥ 12?",
+                    "yes": "Output Accepted",
+                    "no": "Try again",
+                    "reveal": 1
+                  }
+                ]
+              },
+              {
+                "title": "Complete the validation loop",
+                "blocks": [
+                  {
+                    "type": "selection-flowchart",
+                    "mode": "validation",
+                    "input": "Input age",
+                    "condition": "age ≥ 12?",
+                    "yes": "Output Accepted",
+                    "no": "Try again",
+                    "reveal": 2
+                  },
+                  {
+                    "type": "text",
+                    "text": "No returns to the input. Yes displays Accepted and ends."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "No → input; Yes → Accepted → End",
+              "note": "The decision must be checked again after each input."
+            }
+          }
+        }
       }
     },
     "025": {
@@ -2830,6 +3098,65 @@
           "answer": "A small, fast storage location inside the CPU that holds data, instructions or addresses."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L016; all teaching dependencies precede destination."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L002"
+        ],
+        "specPoints": [
+          "1.2.4"
+        ],
+        "skillId": "S02",
+        "auditNote": "Previously taught J277 challenge; staged visual worked answer; classroom review pending.",
+        "replacement": {
+          "question": "Add these two unsigned 8-bit binary numbers: 01010101 and 00101110.\nShow the carries, give the 8-bit result and state whether overflow occurs.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Align the numbers",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "mode": "addition",
+                    "a": "01010101",
+                    "b": "00101110",
+                    "reveal": 0
+                  }
+                ]
+              },
+              {
+                "title": "Add the rightmost four columns",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "mode": "addition",
+                    "a": "01010101",
+                    "b": "00101110",
+                    "reveal": 4
+                  }
+                ]
+              },
+              {
+                "title": "Complete the eight columns",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "mode": "addition",
+                    "a": "01010101",
+                    "b": "00101110",
+                    "reveal": 8
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "10000011; no overflow",
+              "note": "85 + 46 = 131, which fits in eight unsigned bits."
+            }
+          }
+        }
       }
     },
     "026": {
@@ -2845,6 +3172,86 @@
           "answer": "For example, the string \"twelve\"."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L024; all teaching dependencies precede destination."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L001"
+        ],
+        "specPoints": [
+          "1.2.4"
+        ],
+        "skillId": "S01",
+        "auditNote": "Previously taught J277 challenge; staged visual worked answer; classroom review pending.",
+        "replacement": {
+          "question": "Convert denary 150 to unsigned 8-bit binary. Show the place values you use.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Start with the largest place value",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "rows": [
+                      {
+                        "label": "Eight-bit number",
+                        "bits": "10000000"
+                      }
+                    ],
+                    "showValue": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "150 − 128 = 22."
+                  }
+                ]
+              },
+              {
+                "title": "Make the remaining 22",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "rows": [
+                      {
+                        "label": "Eight-bit number",
+                        "bits": "00010110"
+                      }
+                    ],
+                    "showValue": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "16 + 4 + 2 = 22."
+                  }
+                ]
+              },
+              {
+                "title": "Combine the place values",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "rows": [
+                      {
+                        "label": "Eight-bit number",
+                        "bits": "10010110"
+                      }
+                    ],
+                    "showValue": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "128 + 16 + 4 + 2 = 150."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "10010110",
+              "note": "The unused place values contain zero."
+            }
+          }
+        }
       }
     },
     "027": {
@@ -2860,6 +3267,59 @@
           "answer": "Each pixel has a colour code stored in binary."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L008; all teaching dependencies precede destination."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L002"
+        ],
+        "specPoints": [
+          "1.2.4"
+        ],
+        "skillId": "S04",
+        "auditNote": "Previously taught J277 challenge; staged visual worked answer; classroom review pending.",
+        "replacement": {
+          "question": "Logically shift unsigned 8-bit 00110001 (a) one place left and (b) one place right. Give each 8-bit result and denary value.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Shift the original number left",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "mode": "shift",
+                    "bits": "00110001",
+                    "direction": "left"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Fill the rightmost bit with zero."
+                  }
+                ]
+              },
+              {
+                "title": "Shift the original number right",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "mode": "shift",
+                    "bits": "00110001",
+                    "direction": "right"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Start again from 00110001. Discard the rightmost 1."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Left: 01100010 = 98; right: 00011000 = 24",
+              "note": "These are two independent shifts."
+            }
+          }
+        }
       }
     },
     "028": {
@@ -2875,6 +3335,53 @@
           "answer": "1,920 bits and 240 bytes."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L007; all teaching dependencies precede destination."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L025"
+        ],
+        "specPoints": [
+          "1.3.1"
+        ],
+        "skillId": "S45",
+        "auditNote": "Previously taught J277 challenge; staged visual worked answer; classroom review pending.",
+        "replacement": {
+          "question": "A school connects four desktop computers using a central switch.\nDraw and label a star network topology for this classroom.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Place the network devices",
+                "blocks": [
+                  {
+                    "type": "star-topology-grid",
+                    "endpoints": 4,
+                    "reveal": 1
+                  }
+                ]
+              },
+              {
+                "title": "Connect each computer to the switch",
+                "blocks": [
+                  {
+                    "type": "star-topology-grid",
+                    "endpoints": 4,
+                    "reveal": 2
+                  },
+                  {
+                    "type": "text",
+                    "text": "Each endpoint has its own connection to the central switch."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Four computers connected to one central switch",
+              "note": "A failed central switch affects the whole star."
+            }
+          }
+        }
       }
     },
     "029": {
@@ -2885,6 +3392,69 @@
         "specPoints": [
           "1.3.1"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L020"
+        ],
+        "specPoints": [
+          "2.2.1",
+          "2.2.2"
+        ],
+        "skillId": "S16",
+        "auditNote": "Previously taught J277 challenge; staged visual worked answer; classroom review pending.",
+        "replacement": {
+          "question": "A library asks how many books a pupil has borrowed and displays the number as an integer.\nWrite an OCR ERL program using casting. Test with 3 and 12.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "books = int(input(\"Books borrowed?\"))\nprint(books)"
+                  }
+                ]
+              },
+              {
+                "title": "Test valid numeric inputs",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Typed text",
+                      "Integer value",
+                      "Output"
+                    ],
+                    "rows": [
+                      [
+                        "3",
+                        "3",
+                        "3"
+                      ],
+                      [
+                        "12",
+                        "12",
+                        "12"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "int() converts valid numeric text to an integer."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "3 and 12",
+              "note": "The tests use valid whole-number input."
+            }
+          }
+        }
       }
     },
     "030": {
@@ -2900,6 +3470,80 @@
           "answer": "The raw sound data size doubles. The sample rate and bit depth are unchanged."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L009; all teaching dependencies precede destination."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L003"
+        ],
+        "specPoints": [
+          "1.2.4"
+        ],
+        "skillId": "S03",
+        "auditNote": "Previously taught J277 challenge; staged visual worked answer; classroom review pending.",
+        "replacement": {
+          "question": "Convert hexadecimal 96 to denary. Show your calculation.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Identify the hexadecimal place values",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Hex digit",
+                      "Place value",
+                      "Value"
+                    ],
+                    "rows": [
+                      [
+                        "9",
+                        "16",
+                        "9 × 16"
+                      ],
+                      [
+                        "6",
+                        "1",
+                        "6 × 1"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Add the place-value totals",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Calculation",
+                      "Result"
+                    ],
+                    "rows": [
+                      [
+                        "9 × 16",
+                        "144"
+                      ],
+                      [
+                        "6 × 1",
+                        "6"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "144 + 6 = 150."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "150",
+              "note": "Hexadecimal is base 16."
+            }
+          }
+        }
       }
     },
     "031": {
