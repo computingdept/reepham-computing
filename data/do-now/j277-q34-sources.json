@@ -24,7 +24,7 @@
           "2.2.3"
         ],
         "replacement": {
-          "question": "A swimming pool charges £4 for visitors under 16 and £7 for visitors aged 16 or over. Write a function ticketCost that accepts a visitor’s age and returns the ticket price in pounds. Assume age is a valid non-negative integer.\nTest ages: 15, 16 and 17.",
+          "question": "A swimming pool charges:\nUnder 16: £4 · 16 or over: £7\nWrite a function ticketCost(age) that returns the ticket price in pounds.\nTest ages: 15, 16, 17.",
           "worked": {
             "steps": [
               {
@@ -33,7 +33,7 @@
                   {
                     "type": "code",
                     "language": "erl",
-                    "text": "function ticketCost(age)\n    if age < 16 then\n        return 4\n    else\n        return 7\n    endif\nendfunction"
+                    "text": "function ticketCost(age)\n    if age < 16 then\n        return 4\n    else\n        return 7\n    endif\nendfunction\n\n// Main program\nprice1 = ticketCost(15)\nprice2 = ticketCost(16)\nprice3 = ticketCost(17)"
                   }
                 ]
               }
