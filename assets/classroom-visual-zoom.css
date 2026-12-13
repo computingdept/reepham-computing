@@ -234,3 +234,58 @@ img[data-classroom-zoom]:focus-visible{outline:3px solid #266b91}
 @media print{
   .rhsc-visual-zoom:has(.rhsc-zoom-code){display:none!important}
 }
+
+
+/* Shared enlarged worked answers: reserve a permanent footer, and keep
+   explanations with their diagrams. No changes to the in-lesson layout. */
+.rhsc-visual-zoom-navigation[hidden]{display:none!important}
+.rhsc-visual-zoom.rhsc-worked-mode[open]{
+  display:flex;flex-direction:column;min-height:0;
+}
+.rhsc-worked-mode .rhsc-visual-zoom-toolbar{flex:0 0 auto}
+.rhsc-worked-mode .rhsc-visual-zoom-canvas{
+  flex:1 1 auto;min-height:0;height:auto;
+  align-items:flex-start;justify-content:center;
+  overflow:auto;padding:12px clamp(12px,3vw,40px);
+}
+.rhsc-worked-mode .rhsc-zoom-worked{
+  box-sizing:border-box;width:min(100%,1100px);min-width:0;
+  min-height:100%;display:flex;flex-direction:column;gap:8px;
+  color:#173d2e;font:500 clamp(16px,2.1vw,26px)/1.35 Arial,sans-serif;
+}
+.rhsc-zoom-worked .pk-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rhsc-zoom-worked .pk-status{font-size:clamp(14px,1.5vw,20px)}
+.rhsc-zoom-worked h3,.rhsc-zoom-worked h4,.rhsc-zoom-worked p{margin:0}
+.rhsc-zoom-worked h3{font-size:clamp(18px,2.2vw,28px)}
+.rhsc-zoom-worked .pk-detail{display:grid;gap:6px;border-top:1px solid #c3d8cc;padding:8px 0;flex:0 0 auto}
+.rhsc-zoom-worked .pk-equation,.rhsc-zoom-worked .pk-final{font-weight:700}
+.rhsc-zoom-worked .pilot-step{display:flex;flex-direction:column;gap:8px;min-width:0}
+.rhsc-worked-mode .rhsc-zoom-worked svg{
+  width:100%;height:auto;max-height:min(55dvh,560px);margin:0 auto;object-fit:contain;
+}
+.rhsc-worked-mode .rhsc-zoom-worked .pk-detail svg{max-height:30dvh}
+.rhsc-zoom-worked table{width:100%;border-collapse:collapse}
+.rhsc-zoom-worked th,.rhsc-zoom-worked td{border:1px solid #9eb9ab;padding:6px;text-align:left}
+.rhsc-zoom-worked pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.rhsc-zoom-worked .pilot-visual-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rhsc-visual-zoom-navigation{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,48px);
+  padding:10px 16px max(10px,env(safe-area-inset-bottom));
+  border-top:1px solid #c3d8cc;background:#fff;
+}
+.rhsc-visual-zoom-navigation button{
+  border:1px solid #9eb9ab;border-radius:9px;background:#e7f3ea;color:#173d2e;
+  padding:10px 20px;min-height:44px;font:700 17px Arial,sans-serif;cursor:pointer;
+}
+.rhsc-visual-zoom-navigation button:disabled{opacity:.4;cursor:default}
+.rhsc-visual-zoom-navigation button:focus-visible{outline:3px solid #266b91;outline-offset:2px}
+.rhsc-visual-zoom-progress{font:700 16px Arial,sans-serif;text-align:center}
+@media(max-height:740px){
+  .rhsc-worked-mode .rhsc-zoom-worked svg{max-height:48dvh}
+  .rhsc-zoom-worked .pk-detail{padding:4px 0}
+}
+@media(max-width:600px){
+  .rhsc-zoom-worked .pilot-visual-pair{grid-template-columns:1fr}
+  .rhsc-visual-zoom-navigation{gap:8px;padding-inline:8px}
+  .rhsc-visual-zoom-navigation button{padding:8px 12px}
+}
