@@ -2250,30 +2250,113 @@
           "worked": {
             "steps": [
               {
-                "title": "Separate repeated details",
+                "title": "Identify repeated member details",
                 "blocks": [
                   {
                     "type": "comparison-table",
                     "columns": [
-                      "Table",
-                      "Attributes",
-                      "Rows"
+                      "MemberID",
+                      "MemberName",
+                      "BookID"
                     ],
                     "rows": [
                       [
-                        "Member",
-                        "MemberID, MemberName",
-                        "7,Ada; 9,Sam"
+                        "7",
+                        "Ada",
+                        "B1"
                       ],
                       [
-                        "Loan",
-                        "MemberID, BookID",
-                        "7,B1; 7,B2; 9,B1"
+                        "7",
+                        "Ada",
+                        "B2"
+                      ],
+                      [
+                        "9",
+                        "Sam",
+                        "B1"
                       ]
                     ],
                     "emphasizeRows": [
+                      0,
                       1
                     ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "Ada's member details appear twice. Store each member once."
+                  }
+                ]
+              },
+              {
+                "title": "Create the Member table",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "MemberID (PK)",
+                      "MemberName"
+                    ],
+                    "rows": [
+                      [
+                        "7",
+                        "Ada"
+                      ],
+                      [
+                        "9",
+                        "Sam"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "MemberID uniquely identifies each member."
+                  }
+                ]
+              },
+              {
+                "title": "Create the Loan table and link the records",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "MemberID (PK)",
+                      "MemberName"
+                    ],
+                    "rows": [
+                      [
+                        "7",
+                        "Ada"
+                      ],
+                      [
+                        "9",
+                        "Sam"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "MemberID (FK)",
+                      "BookID"
+                    ],
+                    "rows": [
+                      [
+                        "7",
+                        "B1"
+                      ],
+                      [
+                        "7",
+                        "B2"
+                      ],
+                      [
+                        "9",
+                        "B1"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "Loan.MemberID links each loan to the matching Member record."
                   }
                 ]
               }
@@ -2282,7 +2365,8 @@
               "label": "FINAL ANSWER",
               "value": "Member.MemberID is PK; Loan.MemberID is FK",
               "note": "The member name is stored once."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
