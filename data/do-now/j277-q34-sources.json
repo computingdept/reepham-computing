@@ -5599,7 +5599,78 @@
         "specPoints": [
           "1.2.4 Numbers"
         ],
-        "auditNote": "Only L001 precedes this lesson; Q2 checks binary states and Q3 practises conversion."
+        "auditNote": "Only L001 precedes this lesson; Q2 checks binary states and Q3 practises conversion.",
+        "replacement": {
+          "question": "Convert denary 150 into eight-bit unsigned binary.",
+          "answer": "10010110.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Start with all bits set to zero",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "rows": [
+                      {
+                        "label": "Place values",
+                        "bits": "00000000"
+                      }
+                    ],
+                    "showValue": false
+                  },
+                  {
+                    "type": "text",
+                    "text": "Start with 150. Work from the highest place value."
+                  }
+                ]
+              },
+              {
+                "title": "Select the 128 column",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "rows": [
+                      {
+                        "label": "128 selected",
+                        "bits": "10000000"
+                      }
+                    ],
+                    "showValue": false
+                  },
+                  {
+                    "type": "text",
+                    "text": "150 − 128 = 22."
+                  }
+                ]
+              },
+              {
+                "title": "Select the remaining place values",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "rows": [
+                      {
+                        "label": "Completed binary",
+                        "bits": "10010110"
+                      }
+                    ],
+                    "showValue": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "22 = 16 + 4 + 2."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "10010110",
+              "note": "128 + 16 + 4 + 2 = 150."
+            }
+          }
+        }
       },
       "q4": {
         "sourceRefs": [
@@ -5693,7 +5764,31 @@
         "auditNote": "Early-course exception; L003 uses legacy adapter, so explicitly supply reviewed MSB/LSB prompt and answer.",
         "replacement": {
           "question": "In an 8-bit binary number, which is the most significant bit (MSB) and which is the least significant bit (LSB)?",
-          "answer": "MSB: leftmost bit (place value 128). LSB: rightmost bit (place value 1)."
+          "answer": "MSB: leftmost bit (place value 128). LSB: rightmost bit (place value 1).",
+          "worked": {
+            "steps": [
+              {
+                "title": "Identify the two end positions",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "rows": [
+                      {
+                        "label": "Both end bits set",
+                        "bits": "10000001"
+                      }
+                    ],
+                    "showValue": false
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "MSB: leftmost; LSB: rightmost",
+              "note": "Place values: 128 and 1 respectively."
+            }
+          }
         }
       },
       "q4": {
@@ -6063,7 +6158,48 @@
         ],
         "replacement": {
           "question": "Convert denary 150 to two-digit hexadecimal.",
-          "answer": "96."
+          "answer": "96.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Divide 150 by 16",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "150 ÷ 16 = 9 remainder 6."
+                  }
+                ]
+              },
+              {
+                "title": "Use the quotient and remainder",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "16s",
+                      "1s"
+                    ],
+                    "rows": [
+                      [
+                        "9",
+                        "6"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "9 × 16 + 6 = 150."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "96",
+              "note": "The two hexadecimal digits are 9 and 6."
+            }
+          }
         },
         "auditNote": "Relocated existing Q3 from L030 to spread retrieval across different source lessons."
       },
@@ -6136,7 +6272,31 @@
         ],
         "replacement": {
           "question": "Which is the most significant bit (MSB) in an 8-bit binary number? Explain why.",
-          "answer": "The leftmost bit, because it has the greatest place value (128)."
+          "answer": "The leftmost bit, because it has the greatest place value (128).",
+          "worked": {
+            "steps": [
+              {
+                "title": "Locate the highest place value",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "rows": [
+                      {
+                        "label": "Highest place value",
+                        "bits": "10000000"
+                      }
+                    ],
+                    "showValue": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Leftmost bit (MSB)",
+              "note": "Its place value is 128, the largest in an 8-bit number."
+            }
+          }
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L028; all teaching dependencies precede destination."
       },
@@ -7531,7 +7691,30 @@
         ],
         "replacement": {
           "question": "Insertion sort: insert 3 into [2, 5, 8]. Which values shift right? Give the new list.",
-          "answer": "5 and 8 shift right. New list: [2, 3, 5, 8]."
+          "answer": "5 and 8 shift right. New list: [2, 3, 5, 8].",
+          "worked": {
+            "steps": [
+              {
+                "title": "Insert 3 into the sorted list",
+                "blocks": [
+                  {
+                    "type": "insertion-stepper",
+                    "values": [
+                      2,
+                      5,
+                      8,
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "[2, 3, 5, 8]",
+              "note": "5 and 8 shift one position right."
+            }
+          }
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L021; all teaching dependencies precede destination."
       },
@@ -8300,7 +8483,37 @@
         ],
         "replacement": {
           "question": "Why can a mesh network keep working when a connection fails?",
-          "answer": "Data can take an alternative route."
+          "answer": "Data can take an alternative route.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Identify the links in a mesh",
+                "blocks": [
+                  {
+                    "type": "simple-diagram",
+                    "kind": "mesh",
+                    "reveal": 1
+                  }
+                ]
+              },
+              {
+                "title": "Follow another route when a link fails",
+                "blocks": [
+                  {
+                    "type": "simple-diagram",
+                    "kind": "mesh",
+                    "reveal": 2
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Alternative route",
+              "note": "Data can travel along another route if a connection fails."
+            }
+          }
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L031; all teaching dependencies precede destination."
       },
