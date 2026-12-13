@@ -232,3 +232,9 @@
 #do-now :where([data-stepper-type="j277-erl-stepper"]) .erl-stepper-state strong{font-size:clamp(17px,1.5vw,23px);color:#193e32}
 #do-now :where([data-stepper-type="j277-erl-stepper"]) .nl-erl-code{font-size:clamp(15px,1.15vw,20px);line-height:1.25}
 #do-now :where([data-stepper-type="j277-erl-stepper"]) .nl-exec-status{margin-top:6px;min-height:2.8em}
+
+/* Optional terminal: output is an execution value, not a variable. Keep
+   three short output lines visible without moving the code between frames. */
+#do-now :where([data-stepper-type="j277-erl-stepper"]) .erl-stepper-terminal{display:grid;gap:3px;margin-top:6px}
+#do-now :where([data-stepper-type="j277-erl-stepper"]) .erl-stepper-terminal > span{font-size:12px;font-weight:750;color:#52675d}
+#do-now :where([data-stepper-type="j277-erl-stepper"]) .erl-stepper-terminal > pre{margin:0;padding:6px 10px;border-radius:7px;background:#242b3a;color:#f4f7fa;font:500 clamp(14px,1.1vw,18px)/1.2 Consolas,Monaco,monospace;min-height:3.6em;box-sizing:content-box;white-space:pre-wrap}
