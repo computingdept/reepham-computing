@@ -18,6 +18,59 @@
           "answer": "Named fields about one item or person. Fields can have different data types."
         },
         "auditNote": "Relocated existing Q3 from L101 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L001"
+        ],
+        "specPoints": [
+          "1.2.4"
+        ],
+        "skillId": "S01",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "Convert 10100110 to denary. Convert denary 93 to unsigned 8-bit binary. Show your place values.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Add the active place values",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "rows": [
+                      {
+                        "label": "Binary",
+                        "bits": "10100110"
+                      }
+                    ],
+                    "showValue": true
+                  }
+                ]
+              },
+              {
+                "title": "Build 93 from place values",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "rows": [
+                      {
+                        "label": "Denary 93",
+                        "bits": "01011101"
+                      }
+                    ],
+                    "showValue": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "166; 01011101",
+              "note": "93 = 64 + 16 + 8 + 4 + 1."
+            }
+          }
+        }
       }
     },
     "101": {
@@ -33,6 +86,64 @@
           "answer": "They identify errors and often show their location."
         },
         "auditNote": "Relocated existing Q3 from L100 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L077"
+        ],
+        "specPoints": [
+          "2.3.2"
+        ],
+        "skillId": "S34",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "Valid ages are 13–18 inclusive. Changing <18 to <=18 fixes a bug. Give three tests near 18 and their expected results. Why retest a value that worked before?",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Test the upper boundary",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Age",
+                      "Expected result"
+                    ],
+                    "rows": [
+                      [
+                        "17",
+                        "Accepted"
+                      ],
+                      [
+                        "18",
+                        "Accepted"
+                      ],
+                      [
+                        "19",
+                        "Rejected"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Retest after the fix",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "Check 17 again to make sure the change has not broken an input that previously worked."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "17 accepted; 18 accepted; 19 rejected",
+              "note": "Testing after a correction checks the change and existing behaviour."
+            }
+          }
+        }
       }
     },
     "102": {
@@ -48,6 +159,89 @@
           "answer": "A named input that receives a value when the subprogram is called."
         },
         "auditNote": "Relocated existing Q3 from L104 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L070"
+        ],
+        "specPoints": [
+          "2.2.3"
+        ],
+        "skillId": "S29",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "Write a procedure welcome(name) that displays the supplied name. Include calls using Sam and Alex.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "procedure welcome(name)\n    print(name)\nendprocedure\nwelcome(\"Sam\")\nwelcome(\"Alex\")"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Sam, then Alex",
+              "note": "Both calls are in the same program run."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 4,
+                "description": "Call welcome.",
+                "values": {
+                  "name": "—",
+                  "output": ""
+                }
+              },
+              {
+                "line": 1,
+                "description": "Parameter receives Sam.",
+                "values": {
+                  "name": "Sam",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Display Sam.",
+                "values": {
+                  "name": "Sam",
+                  "output": "Sam"
+                }
+              },
+              {
+                "line": 5,
+                "description": "Call welcome again.",
+                "values": {
+                  "name": "—",
+                  "output": "Sam"
+                }
+              },
+              {
+                "line": 1,
+                "description": "Parameter receives Alex.",
+                "values": {
+                  "name": "Alex",
+                  "output": "Sam"
+                }
+              },
+              {
+                "line": 2,
+                "description": "Display Alex.",
+                "values": {
+                  "name": "Alex",
+                  "output": "Sam\nAlex"
+                }
+              }
+            ]
+          }
+        }
       }
     },
     "103": {
@@ -58,6 +252,121 @@
         "specPoints": [
           "1.2.4 Images"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L069"
+        ],
+        "specPoints": [
+          "2.2.3"
+        ],
+        "skillId": "S28",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "A shop charges £3 per notebook. Write a function cost(quantity) that returns the total. Test calls with 2 and 5.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "function cost(quantity)\n    return quantity * 3\nendfunction\nfirst = cost(2)\nsecond = cost(5)"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "first = 6; second = 15",
+              "note": "Returning a value is not printing it."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 4,
+                "description": "Call cost with 2.",
+                "values": {
+                  "quantity": "—",
+                  "returned": "—",
+                  "first": "—",
+                  "second": "—"
+                }
+              },
+              {
+                "line": 1,
+                "description": "Bind quantity.",
+                "values": {
+                  "quantity": "2",
+                  "returned": "—",
+                  "first": "—",
+                  "second": "—"
+                }
+              },
+              {
+                "line": 2,
+                "description": "Return 6.",
+                "values": {
+                  "quantity": "2",
+                  "returned": "6",
+                  "first": "—",
+                  "second": "—"
+                }
+              },
+              {
+                "line": 4,
+                "description": "Assign returned value.",
+                "values": {
+                  "quantity": "—",
+                  "returned": "6",
+                  "first": "6",
+                  "second": "—"
+                }
+              },
+              {
+                "line": 5,
+                "description": "Call cost with 5.",
+                "values": {
+                  "quantity": "—",
+                  "returned": "—",
+                  "first": "6",
+                  "second": "—"
+                }
+              },
+              {
+                "line": 1,
+                "description": "Bind quantity.",
+                "values": {
+                  "quantity": "5",
+                  "returned": "—",
+                  "first": "6",
+                  "second": "—"
+                }
+              },
+              {
+                "line": 2,
+                "description": "Return 15.",
+                "values": {
+                  "quantity": "5",
+                  "returned": "15",
+                  "first": "6",
+                  "second": "—"
+                }
+              },
+              {
+                "line": 5,
+                "description": "Assign returned value.",
+                "values": {
+                  "quantity": "—",
+                  "returned": "15",
+                  "first": "6",
+                  "second": "15"
+                }
+              }
+            ]
+          }
+        }
       }
     },
     "104": {
@@ -73,6 +382,65 @@
           "answer": "Unicode supports many more characters than standard ASCII."
         },
         "auditNote": "Relocated existing Q3 from L102 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L101"
+        ],
+        "specPoints": [
+          "1.2.4"
+        ],
+        "skillId": "S02",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "Add the unsigned 8-bit numbers 11010110 and 00111101. Show carries, stored bits and whether overflow occurs.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Align the bits",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "mode": "addition",
+                    "a": "11010110",
+                    "b": "00111101",
+                    "reveal": 0
+                  }
+                ]
+              },
+              {
+                "title": "Add the right-hand columns",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "mode": "addition",
+                    "a": "11010110",
+                    "b": "00111101",
+                    "reveal": 4
+                  }
+                ]
+              },
+              {
+                "title": "Complete the addition",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "mode": "addition",
+                    "a": "11010110",
+                    "b": "00111101",
+                    "reveal": 8
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "275; stored bits 00010011; overflow",
+              "note": "214 + 61 = 275, which needs nine bits."
+            }
+          }
+        }
       }
     },
     "105": {
@@ -83,6 +451,69 @@
         "specPoints": [
           "1.2.4 Sound"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L103"
+        ],
+        "specPoints": [
+          "1.2.4"
+        ],
+        "skillId": "S07",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "A raw bitmap is 60 × 40 pixels with a colour depth of 4 bits. Calculate its size in bytes and the number of possible colours. Ignore metadata.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Find the raw size",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Width",
+                        "value": 60
+                      },
+                      {
+                        "label": "Height",
+                        "value": 40
+                      },
+                      {
+                        "label": "Bits per pixel",
+                        "value": 4
+                      }
+                    ],
+                    "unit": "bytes",
+                    "showResult": true,
+                    "divisor": 8,
+                    "divisorLabel": "Bits per byte"
+                  }
+                ]
+              },
+              {
+                "title": "Find possible colours",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "capacity",
+                    "depths": [
+                      4
+                    ],
+                    "unit": "colours"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "1,200 bytes; 16 colours",
+              "note": "Width × height × colour depth ÷ 8; 2⁴ colours."
+            }
+          }
+        }
       }
     },
     "106": {
@@ -8897,6 +9328,94 @@
         "specPoints": [
           "1.2.4 Numbers"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L089"
+        ],
+        "specPoints": [
+          "2.4.1"
+        ],
+        "skillId": "S43",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "Complete the truth table for Q = A OR B. Use all four input combinations.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "List the inputs",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "A",
+                      "B"
+                    ],
+                    "rows": [
+                      [
+                        "0",
+                        "0"
+                      ],
+                      [
+                        "0",
+                        "1"
+                      ],
+                      [
+                        "1",
+                        "0"
+                      ],
+                      [
+                        "1",
+                        "1"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Apply OR",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "A",
+                      "B",
+                      "Q"
+                    ],
+                    "rows": [
+                      [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      [
+                        "0",
+                        "1",
+                        "1"
+                      ],
+                      [
+                        "1",
+                        "0",
+                        "1"
+                      ],
+                      [
+                        "1",
+                        "1",
+                        "1"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "0, 1, 1, 1",
+              "note": "OR gives 1 when at least one input is 1."
+            }
+          }
+        }
       }
     },
     "092": {
@@ -8922,6 +9441,47 @@
         "specPoints": [
           "2.2.1"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L053"
+        ],
+        "specPoints": [
+          "2.2.1"
+        ],
+        "skillId": "S17",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "A bill uses quantity * unitPrice + fee. If quantity = 3, unitPrice = 4 and fee = 2, calculate the result. Then calculate quantity * (unitPrice + fee).",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Multiply first",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "3 × 4 = 12; 12 + 2 = 14."
+                  }
+                ]
+              },
+              {
+                "title": "Evaluate brackets first",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "4 + 2 = 6; 3 × 6 = 18."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "14; 18",
+              "note": "Brackets change the order of calculation."
+            }
+          }
+        }
       }
     },
     "094": {
@@ -8967,6 +9527,139 @@
           "answer": "000, 001, 010, 011, 100, 101, 110, 111. There are eight combinations."
         },
         "auditNote": "Three-input combinations explicitly taught in L090, not the two-input lesson L089."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L054",
+          "L058"
+        ],
+        "specPoints": [
+          "2.2.1"
+        ],
+        "skillId": "S21",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "This loop should increase count until it reaches 4. Correct the condition and trace the corrected program.",
+          "questionCode": "count = 1\nwhile count >= 4\n    count = count + 1\nendwhile\nprint(count)",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "count = 1\nwhile count < 4\n    count = count + 1\nendwhile\nprint(count)"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "4",
+              "note": "The loop stops when count reaches 4."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 1,
+                "description": "Initialise count.",
+                "values": {
+                  "count": "1",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "1 < 4 is true.",
+                "values": {
+                  "count": "1",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Increase count.",
+                "values": {
+                  "count": "2",
+                  "output": ""
+                }
+              },
+              {
+                "line": 4,
+                "description": "Return to the condition.",
+                "values": {
+                  "count": "2",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "2 < 4 is true.",
+                "values": {
+                  "count": "2",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Increase count.",
+                "values": {
+                  "count": "3",
+                  "output": ""
+                }
+              },
+              {
+                "line": 4,
+                "description": "Return to the condition.",
+                "values": {
+                  "count": "3",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "3 < 4 is true.",
+                "values": {
+                  "count": "3",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Increase count.",
+                "values": {
+                  "count": "4",
+                  "output": ""
+                }
+              },
+              {
+                "line": 4,
+                "description": "Return to the condition.",
+                "values": {
+                  "count": "4",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "4 < 4 is false.",
+                "values": {
+                  "count": "4",
+                  "output": ""
+                }
+              },
+              {
+                "line": 5,
+                "description": "Display the final value.",
+                "values": {
+                  "count": "4",
+                  "output": "4"
+                }
+              }
+            ]
+          }
+        }
       }
     },
     "097": {
@@ -8977,6 +9670,72 @@
         "specPoints": [
           "2.2.2"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L063"
+        ],
+        "specPoints": [
+          "2.2.3"
+        ],
+        "skillId": "S23",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "In OCR ERL, join the strings \"AB\" and \"12\". Then find \"COMPUTER\".substring(1,3). Explain both results.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Join the strings",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "\"AB\" + \"12\" = \"AB12\""
+                  }
+                ]
+              },
+              {
+                "title": "Use zero-based indexes",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Index",
+                      "Character"
+                    ],
+                    "rows": [
+                      [
+                        "0",
+                        "C"
+                      ],
+                      [
+                        "1",
+                        "O"
+                      ],
+                      [
+                        "2",
+                        "M"
+                      ],
+                      [
+                        "3",
+                        "P"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "Start at index 1 and take three characters."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "AB12; OMP",
+              "note": "Concatenation joins strings; substring takes a specified number of characters."
+            }
+          }
+        }
       }
     },
     "098": {
@@ -8987,6 +9746,71 @@
         "specPoints": [
           "1.2.4 Numbers"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L004"
+        ],
+        "specPoints": [
+          "1.2.3"
+        ],
+        "skillId": "S05",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "Use decimal units. A file is 4 MB. Give its size in KB and bytes.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Convert MB to KB",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "MB",
+                        "value": 4
+                      },
+                      {
+                        "label": "KB per MB",
+                        "value": 1000
+                      }
+                    ],
+                    "unit": "KB",
+                    "showResult": true
+                  }
+                ]
+              },
+              {
+                "title": "Convert KB to bytes",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "KB",
+                        "value": 4000
+                      },
+                      {
+                        "label": "Bytes per KB",
+                        "value": 1000
+                      }
+                    ],
+                    "unit": "bytes",
+                    "showResult": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "4,000 KB; 4,000,000 bytes",
+              "note": "Each decimal unit step multiplies by 1,000."
+            }
+          }
+        }
       }
     },
     "099": {
@@ -9002,6 +9826,122 @@
           "answer": "5, 6, 9. Final total: 9."
         },
         "auditNote": "Use plain array data rather than a non-ERL assignment literal."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L065",
+          "L057"
+        ],
+        "specPoints": [
+          "2.2.3"
+        ],
+        "skillId": "S25",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "An array scores contains 2, 4, 6. Write ERL using a FOR loop to increase every element by 1. Give the final array.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "array scores = [2, 4, 6]\nfor i = 0 to 2\n    scores[i] = scores[i] + 1\nnext i"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "[3, 5, 7]",
+              "note": "The indexes are 0, 1 and 2; no output is printed."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 1,
+                "description": "Initialise the array.",
+                "values": {
+                  "scores": "[2, 4, 6]",
+                  "i": "—"
+                }
+              },
+              {
+                "line": 2,
+                "description": "Visit index 0.",
+                "values": {
+                  "scores": "[2, 4, 6]",
+                  "i": "0"
+                }
+              },
+              {
+                "line": 3,
+                "description": "Increase the element by one.",
+                "values": {
+                  "scores": "[3, 4, 6]",
+                  "i": "0"
+                }
+              },
+              {
+                "line": 4,
+                "description": "Advance to the next index.",
+                "values": {
+                  "scores": "[3, 4, 6]",
+                  "i": "0"
+                }
+              },
+              {
+                "line": 2,
+                "description": "Visit index 1.",
+                "values": {
+                  "scores": "[3, 4, 6]",
+                  "i": "1"
+                }
+              },
+              {
+                "line": 3,
+                "description": "Increase the element by one.",
+                "values": {
+                  "scores": "[3, 5, 6]",
+                  "i": "1"
+                }
+              },
+              {
+                "line": 4,
+                "description": "Advance to the next index.",
+                "values": {
+                  "scores": "[3, 5, 6]",
+                  "i": "1"
+                }
+              },
+              {
+                "line": 2,
+                "description": "Visit index 2.",
+                "values": {
+                  "scores": "[3, 5, 6]",
+                  "i": "2"
+                }
+              },
+              {
+                "line": 3,
+                "description": "Increase the element by one.",
+                "values": {
+                  "scores": "[3, 5, 7]",
+                  "i": "2"
+                }
+              },
+              {
+                "line": 4,
+                "description": "Advance to the next index.",
+                "values": {
+                  "scores": "[3, 5, 7]",
+                  "i": "2"
+                }
+              }
+            ]
+          }
+        }
       }
     }
   }
