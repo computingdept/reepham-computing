@@ -112,6 +112,7 @@ function validVisual(block){
   const str=x=>typeof x==='string'&&x.trim().length>0;
   const int=x=>Number.isInteger(x);
   if(block.type==='binary-place-grid'){
+    if(block.mode==='hex')return typeof block.hex==='string'&&/^[0-9A-F]{2}$/.test(block.hex)&&[1,2].includes(block.reveal);
     const rows=block.rows;
     return Array.isArray(rows)&&rows.length>=1&&rows.length<=2&&rows.every(row=>row&&typeof row.bits==='string'&&/^[01]{8}$/.test(row.bits)&&str(row.label)&&row.label.length<=22)&&typeof block.showValue==='boolean';
   }
@@ -155,6 +156,30 @@ function buildVisual(block){
   const label=(parent,x,y,text,cls='pv-label',extra={})=>parent.append(svgEl('text',{x,y,class:cls,'text-anchor':'middle',...extra},text));
   const rect=(parent,x,y,w,h,cls,rx=0)=>parent.append(svgEl('rect',{x,y,width:w,height:h,rx,class:cls}));
   if(block.type==='binary-place-grid'){
+    if(block.mode==='hex'){
+      const digits=[...block.hex], values=digits.map(d=>parseInt(d,16));
+      const s=svg(520,235,digits.map((d,i)=>i<block.reveal?d+' = '+values[i].toString(2).padStart(4,'0'):d+' not yet revealed').join('; '));
+      const blue='#183f70', muted='#507090', border='#bad0e8';
+      const t=(x,y,text,size=18,weight=700,color=blue)=>s.append(svgEl('text',{x,y,'text-anchor':'middle','font-family':'Arial,sans-serif','font-size':size,'font-weight':weight,fill:color},text));
+      const box=(x,y,w,h,fill,stroke=border)=>s.append(svgEl('rect',{x,y,width:w,height:h,rx:6,fill,stroke,'stroke-width':1.5}));
+      digits.forEach((digit,i)=>{
+        const left=8+i*260, mid=left+122, shown=i<block.reveal, bits=values[i].toString(2).padStart(4,'0');
+        box(left,4,244,205,'#eaf3ff','#c8d9ed');
+        t(mid,24,i===0?'HIGH NIBBLE':'LOW NIBBLE',15,700,muted);
+        box(mid-36,34,72,40,'#ffffff');
+        t(mid,62,digit,27,800);
+        t(mid,95,shown?String(values[i]):'?',20,700);
+        s.append(svgEl('path',{d:'M'+mid+' 101 v12 m-5 -5 l5 5 l5 -5',fill:'none',stroke:muted,'stroke-width':1.5}));
+        [8,4,2,1].forEach((weight,j)=>{
+          const x=left+12+j*56;
+          t(x+25,135,String(weight),17,700,muted);
+          box(x,143,50,48,shown&&bits[j]==='1'?'#d0e5fb':'#ffffff');
+          t(x+25,176,shown?bits[j]:'?',27,800);
+        });
+      });
+      if(block.reveal===2)t(260,229,values.map(v=>v.toString(2).padStart(4,'0')).join('  '),22,800);
+      return s;
+    }
     const rows=block.rows, width=520, cell=48, gap=3, x0=12, rowHeight=104;
     const s=svg(width,rows.length*rowHeight+24,rows.map(row=>row.label+': '+row.bits+(block.showValue?' = '+parseInt(row.bits,2):'')).join('; '));
     rows.forEach((row,i)=>{
