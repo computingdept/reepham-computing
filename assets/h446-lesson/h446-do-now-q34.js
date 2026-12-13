@@ -111,6 +111,9 @@ function validExpectedResults(tests) {
 function validVisual(block){
   const str=x=>typeof x==='string'&&x.trim().length>0;
   const int=x=>Number.isInteger(x);
+  if(block.type==='network-route'){
+    return ['local','remote'].includes(block.route);
+  }
   if(block.type==='erd'){
     const e=block.entities,r=block.relationships;
     return Array.isArray(e)&&e.length>=2&&e.length<=3&&e.every(n=>str(n)&&n.length<=16)&&new Set(e).size===e.length&&Array.isArray(r)&&r.length===e.length-1&&r.every((link,i)=>link&&link.from===e[i]&&link.to===e[i+1]&&['one','many'].includes(link.fromCardinality)&&['one','many'].includes(link.toCardinality));
@@ -140,6 +143,27 @@ function buildVisual(block){
   const svg=(w,h,label)=>svgEl('svg',{class:'pilot-visual',viewBox:`0 0 ${w} ${h}`,role:'img','aria-label':label});
   const label=(parent,x,y,text,cls='pv-label',extra={})=>parent.append(svgEl('text',{x,y,class:cls,'text-anchor':'middle',...extra},text));
   const rect=(parent,x,y,w,h,cls,rx=0)=>parent.append(svgEl('rect',{x,y,width:w,height:h,rx,class:cls}));
+  if(block.type==='network-route'){
+    // Reusable schematic for a wireless laptop, wired printer and remote server.
+    const remote=block.route==='remote';
+    const s=svg(510,202,remote?'Laptop via wireless access point and switch, then router to a remote server':'Laptop via wireless access point and switch to a wired printer on the same LAN');
+    const link=(d,active,wifi=false)=>s.append(svgEl('path',{d,fill:'none',stroke:active?'#17663e':'#9ca3af','stroke-width':active?4:2,'stroke-linecap':'round',...(wifi?{'stroke-dasharray':'5 5'}:{})}));
+    const device=(x,y,lines,active)=>{
+      s.append(svgEl('rect',{x,y,width:118,height:46,rx:6,fill:active?'#e4f5ee':'#f4f4f5',stroke:active?'#17663e':'#a1a1aa','stroke-width':2}));
+      lines.forEach((line,i)=>s.append(svgEl('text',{x:x+59,y:y+23+(lines.length===1?6:(i===0?-3:15)),'text-anchor':'middle','font-size':17,'font-weight':700,'font-family':'Arial,sans-serif',fill:'#173c31'},line)));
+    };
+    // All active routes start with the wireless link, then enter the wired LAN.
+    link('M133 57 H196',true,true);link('M314 57 H377',true);
+    link('M436 80 V125',!remote);
+    link('M436 80 V100 H255 V125',remote);
+    link('M196 148 H133',remote);
+    device(15,34,['Laptop'],true);device(196,34,['Access','point'],true);device(377,34,['Switch'],true);
+    device(377,125,['Printer'],!remote);device(196,125,['Router'],remote);device(15,125,['Remote','server'],remote);
+    s.append(svgEl('text',{x:164,y:26,'text-anchor':'middle','font-size':14,fill:'#173c31'},'Wi-Fi'));
+    s.append(svgEl('text',{x:345,y:26,'text-anchor':'middle','font-size':14,fill:'#173c31'},'Wired LAN'));
+    s.append(svgEl('text',{x:74,y:191,'text-anchor':'middle','font-size':14,fill:'#173c31'},'Other network'));
+    return s;
+  }
   if(block.type==='erd'){
     // OCR H446 ERD symbols: a plain end for one, a three-pronged end for many.
     const n=block.entities.length,boxW=132,gap=64,margin=10,w=2*margin+n*boxW+(n-1)*gap,y=17,boxH=48,mid=y+boxH/2;
@@ -1588,7 +1612,7 @@ function buildWorked(replacement) {
     return node;
   };
   const blockNode=block=>{
-    if(['matrix','comparison-table','structure-trace','erd'].includes(block.type))return buildVisual(block);
+    if(['matrix','comparison-table','structure-trace','erd','network-route'].includes(block.type))return buildVisual(block);
     if(block.type==='text')return el('p','',block.text);
     if(block.type==='code'){
       const pre=el('pre',['csharp','erl'].includes(block.language)?'donow-source-code':'');
@@ -1721,7 +1745,7 @@ function buildWorked(replacement) {
     // Opt-in only. Reuse existing styles, block rendering and main lesson arrows.
     const root=el('div','pilot-kmap-stepper lesson-stepper'),top=el('div','pk-top');
     const status=el('span','pk-status'),detail=el('div','pk-detail');
-    top.append(el('h3','',replacement.worked.steps.some(s=>s.blocks.some(b=>b.type==='erd'))?'Worked answer':'Worked calculation'),status);
+    top.append(el('h3','',replacement.worked.steps.some(s=>s.blocks.some(b=>['erd','network-route'].includes(b.type)))?'Worked answer':'Worked calculation'),status);
     detail.setAttribute('aria-live','polite');
     root.append(top,detail);answer.append(root);
     let index=0;
