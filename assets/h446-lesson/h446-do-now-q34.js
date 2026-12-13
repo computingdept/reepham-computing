@@ -111,6 +111,13 @@ function validExpectedResults(tests) {
 function validVisual(block){
   const str=x=>typeof x==='string'&&x.trim().length>0;
   const int=x=>Number.isInteger(x);
+  if(block.type==='network-process'){
+    if(!int(block.stage)||block.stage<0||block.stage>2)return false;
+    if(['encapsulation','dns-routing'].includes(block.kind))return true;
+    if(block.kind!=='packet-recovery')return false;
+    const e=block.expected,a=block.arrival;
+    return Array.isArray(e)&&e.length>=2&&e.length<=5&&e.every(n=>int(n)&&n>=1&&n<=99)&&new Set(e).size===e.length&&Array.isArray(a)&&a.length===e.length-1&&new Set(a).size===a.length&&a.every(n=>e.includes(n));
+  }
   if(block.type==='network-route'){
     return ['local','remote'].includes(block.route);
   }
@@ -143,6 +150,52 @@ function buildVisual(block){
   const svg=(w,h,label)=>svgEl('svg',{class:'pilot-visual',viewBox:`0 0 ${w} ${h}`,role:'img','aria-label':label});
   const label=(parent,x,y,text,cls='pv-label',extra={})=>parent.append(svgEl('text',{x,y,class:cls,'text-anchor':'middle',...extra},text));
   const rect=(parent,x,y,w,h,cls,rx=0)=>parent.append(svgEl('rect',{x,y,width:w,height:h,rx,class:cls}));
+  if(block.type==='network-process'){
+    const stage=block.stage,kind=block.kind;
+    const s=svg(510,kind==='packet-recovery'?154:kind==='encapsulation'?146:165,kind+' stage '+(stage+1));
+    const box=(x,y,w,h,lines,active=false,muted=false)=>{
+      s.append(svgEl('rect',{x,y,width:w,height:h,rx:4,fill:muted?'#f4f4f5':active?'#e4f5ee':'#ffffff',stroke:muted?'#a1a1aa':active?'#17663e':'#64748b','stroke-width':active?2.5:1.5,...(muted?{'stroke-dasharray':'5 4'}:{})}));
+      lines.forEach((v,i)=>s.append(svgEl('text',{x:x+w/2,y:y+h/2+5+(i-(lines.length-1)/2)*18,'text-anchor':'middle','font-family':'Arial,sans-serif','font-size':16,'font-weight':700,fill:'#173c31'},v)));
+    };
+    const note=(x,y,t)=>s.append(svgEl('text',{x,y,'text-anchor':'middle','font-family':'Arial,sans-serif','font-size':15,fill:'#173c31'},t));
+    const arrow=(x1,y1,x2,y2,active=true)=>{
+      const angle=Math.atan2(y2-y1,x2-x1),h=9,c=active?'#17663e':'#9ca3af';
+      s.append(svgEl('path',{d:'M'+x1+' '+y1+' L'+x2+' '+y2+' M'+(x2-h*Math.cos(angle-.5))+' '+(y2-h*Math.sin(angle-.5))+' L'+x2+' '+y2+' L'+(x2-h*Math.cos(angle+.5))+' '+(y2-h*Math.sin(angle+.5)),fill:'none',stroke:c,'stroke-width':2.5,'stroke-linejoin':'round'}));
+    };
+    if(kind==='encapsulation'){
+      const fields=stage===0?[['TCP header','Ports'],['HTTP','Message']]:stage===1?[['IP header','IP addresses'],['TCP header','Ports'],['HTTP','Message']]:[['Frame','Header'],['IP','Header'],['TCP','Header'],['HTTP','Message'],['Frame','Trailer']];
+      const width=490/fields.length;
+      fields.forEach((f,i)=>box(10+i*width,48,width-2,54,f,i===0||(stage===2&&i===fields.length-1)));
+      note(255,24,['TCP segment','IP packet','Link frame'][stage]);
+      note(255,127,['TCP adds its header','IP adds its header','Link adds a header and trailer'][stage]);
+      s.setAttribute('aria-label',fields.map(f=>f.join(' ')).join(', '));return s;
+    }
+    if(kind==='packet-recovery'){
+      const e=block.expected,a=block.arrival,missing=e.find(n=>!a.includes(n)),size=54,gap=12;
+      const row=(values,y,highlight,missingSlot=false)=>{
+        const x=(510-(values.length*size+(values.length-1)*gap))/2;
+        values.forEach((n,i)=>box(x+i*(size+gap),y,size,38,[String(n)],n===highlight,missingSlot&&n===missing));
+      };
+      if(stage===0){note(255,18,'Sent in order');row(e,25,null);note(255,84,'Arrival order');row(a,91,null);}
+      if(stage===1){note(255,18,'Received data');row(a,25,null);note(255,84,'Missing data — retransmit');row([missing],91,missing);}
+      if(stage===2){note(255,18,'Original arrival order + retransmission');row([...a,missing],25,missing);note(255,84,'Delivered in sequence');row(e,91,missing);}
+      s.setAttribute('aria-label',stage===0?'Sent '+e.join(', ')+', received '+a.join(', '):stage===1?'Missing '+missing+' is retransmitted':'Reassembled '+e.join(', '));return s;
+    }
+    if(stage===0){
+      box(15,50,145,60,['Browser'],true);box(350,50,145,60,['DNS server'],true);
+      arrow(160,67,350,67);arrow(350,98,160,98);
+      note(255,55,'Hostname');note(255,123,'Server IP address');
+      s.setAttribute('aria-label','Browser asks DNS for hostname and receives server IP address');
+    }else{
+      const devices=[['Browser'],['Switch'],['Router'],['Remote','server']];
+      devices.forEach((d,i)=>box(10+i*125,51,113,54,d,stage===1?i>=2:i===1||i===2));
+      for(let i=0;i<3;i++)arrow(123+i*125,78,135+i*125,78,stage===1?i===2:i<2);
+      note(255,25,stage===1?'Route towards destination IP':'Local Ethernet forwarding');
+      note(255,134,stage===1?'Router uses destination IP':'Switch uses destination MAC');
+      s.setAttribute('aria-label',stage===1?'Browser via switch and router to remote server; router uses destination IP':'Switch forwards local frames using destination MAC; router uses destination IP');
+    }
+    return s;
+  }
   if(block.type==='network-route'){
     // Reusable schematic for a wireless laptop, wired printer and remote server.
     const remote=block.route==='remote';
@@ -1612,7 +1665,7 @@ function buildWorked(replacement) {
     return node;
   };
   const blockNode=block=>{
-    if(['matrix','comparison-table','structure-trace','erd','network-route'].includes(block.type))return buildVisual(block);
+    if(['matrix','comparison-table','structure-trace','erd','network-route','network-process'].includes(block.type))return buildVisual(block);
     if(block.type==='text')return el('p','',block.text);
     if(block.type==='code'){
       const pre=el('pre',['csharp','erl'].includes(block.language)?'donow-source-code':'');
@@ -1745,7 +1798,7 @@ function buildWorked(replacement) {
     // Opt-in only. Reuse existing styles, block rendering and main lesson arrows.
     const root=el('div','pilot-kmap-stepper lesson-stepper'),top=el('div','pk-top');
     const status=el('span','pk-status'),detail=el('div','pk-detail');
-    top.append(el('h3','',replacement.worked.steps.some(s=>s.blocks.some(b=>['erd','network-route'].includes(b.type)))?'Worked answer':'Worked calculation'),status);
+    top.append(el('h3','',replacement.worked.steps.some(s=>s.blocks.some(b=>['erd','network-route','network-process'].includes(b.type)))?'Worked answer':'Worked calculation'),status);
     detail.setAttribute('aria-live','polite');
     root.append(top,detail);answer.append(root);
     let index=0;
