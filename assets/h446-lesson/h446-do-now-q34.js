@@ -114,6 +114,7 @@ function validVisual(block){
   if(block.type==='binary-place-grid'){
     if(block.mode==='hex')return typeof block.hex==='string'&&/^[0-9A-F]{2}$/.test(block.hex)&&[1,2].includes(block.reveal);
     if(block.mode==='shift')return typeof block.bits==='string'&&/^[01]{8}$/.test(block.bits)&&['left','right'].includes(block.direction);
+    if(block.mode==='addition')return typeof block.a==='string'&&/^[01]{8}$/.test(block.a)&&typeof block.b==='string'&&/^[01]{8}$/.test(block.b)&&int(block.reveal)&&block.reveal>=0&&block.reveal<=8;
     const rows=block.rows;
     return Array.isArray(rows)&&rows.length>=1&&rows.length<=2&&rows.every(row=>row&&typeof row.bits==='string'&&/^[01]{8}$/.test(row.bits)&&str(row.label)&&row.label.length<=22)&&typeof block.showValue==='boolean';
   }
@@ -157,6 +158,44 @@ function buildVisual(block){
   const label=(parent,x,y,text,cls='pv-label',extra={})=>parent.append(svgEl('text',{x,y,class:cls,'text-anchor':'middle',...extra},text));
   const rect=(parent,x,y,w,h,cls,rx=0)=>parent.append(svgEl('rect',{x,y,width:w,height:h,rx,class:cls}));
   if(block.type==='binary-place-grid'){
+    if(block.mode==='addition'){
+      const a=block.a,b=block.b,reveal=block.reveal, result=Array(8).fill(null), carries=Array(8).fill(0);
+      let overflow=0;
+      for(let j=7;j>=8-reveal;j--){
+        const sum=Number(a[j])+Number(b[j])+carries[j];
+        result[j]=sum%2;
+        if(j>0)carries[j-1]=Math.floor(sum/2);else overflow=Math.floor(sum/2);
+      }
+      const done=reveal===8, boundary=8-reveal, s=svg(520,242,'Binary addition; '+reveal+' of 8 columns solved; result '+result.map(v=>v===null?'?':v).join('')+(done?'; overflow '+(overflow?'yes':'no'):''));
+      const x0=87,cell=45,gap=5, mid=j=>x0+j*(cell+gap)+cell/2;
+      const t=(x,y,value,size=20,weight=700,color='#183d2f',anchor='middle')=>s.append(svgEl('text',{x,y,'text-anchor':anchor,'font-family':'Arial,sans-serif','font-size':size,'font-weight':weight,fill:color},value));
+      const box=(x,y,fill,stroke='#90b2a1')=>s.append(svgEl('rect',{x,y,width:cell,height:32,rx:4,fill,stroke,'stroke-width':1.4}));
+      t(6,23,'Place',15,700,'#48685b','start');
+      t(6,62,'First',15,700,'#48685b','start');
+      t(6,103,'+ Second',15,700,'#48685b','start');
+      t(6,150,'Result',15,700,'#48685b','start');
+      t(6,190,'Carry in',15,700,'#48685b','start');
+      for(let j=0;j<8;j++){
+        const x=mid(j)-cell/2;
+        t(mid(j),23,String(2**(7-j)),15,700,'#48685b');
+        for(const [value,y] of [[a[j],40],[b[j],81]]){
+          box(x,y,value==='1'?'#e3f2e8':'#ffffff');
+          t(mid(j),y+24,value,24,800);
+        }
+        const v=result[j];box(x,128,v===null?'#f1f3f2':v===1?'#e3f2e8':'#ffffff',j===boundary?'#16754c':'#90b2a1');
+        t(mid(j),152,v===null?'?':String(v),24,800,v===null?'#727b76':'#183d2f');
+        if(j<7&&carries[j]===1){box(x,168,'#fff4df','#c58b35');t(mid(j),192,'1',23,800,'#92520b');}
+        else t(mid(j),190,'–',18,700,'#727b76');
+      }
+      s.append(svgEl('line',{x1:87,y1:119,x2:482,y2:119,stroke:'#48685b','stroke-width':2}));
+      if(done&&overflow){
+        box(36,128,'#fff4df','#c58b35');t(58.5,152,'1',24,800,'#92520b');
+        t(58.5,174,'9th bit',11,700,'#92520b');
+      }
+      if(done)t(285,231,overflow?'Overflow: yes — ninth bit cannot be stored':'Overflow: no',17,800,overflow?'#92520b':'#183d2f');
+      else t(285,231,reveal===0?'Start with the rightmost column':reveal+' of 8 columns completed',17,700);
+      return s;
+    }
     if(block.mode==='shift'){
       const bits=block.bits, left=block.direction==='left', next=left?bits.slice(1)+'0':'0'+bits.slice(0,-1);
       const s=svg(520,225,'Logical '+block.direction+' shift: '+bits+' becomes '+next+'; discarded bit '+(left?bits[0]:bits[7])+'; zero fills the '+(left?'right':'left')+' end.');
