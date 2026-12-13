@@ -160,11 +160,11 @@ function applyPublishedH446Q1(){
 /* Published H446 Q2 bank. Only the second Do Now card and its answer are
    replaced. On load failure the authored question stays available. A teacher
    may temporarily use ?h446-q2-original=1 to inspect that authored fallback.
-   Q1, Q3, Q4, all J277 lessons and lesson navigation are untouched. */
+   Q1, Q3, Q4 and lesson navigation are untouched. J277 shares the renderer with explicitly scoped early-course exceptions. */
 function applyPublishedH446Q2(course='h446'){
   if(new URLSearchParams(location.search).get('h446-q2-original')==='1')return;
   const match=location.pathname.match(/\/lessons\/(h446|j277)\/lesson-(\d{3})(?:\/|\.html|$)/i);
-  if(!match||match[1]!==course||(course==='j277'&&match[2]!=='129'))return;
+  if(!match||match[1]!==course)return;
   const id=match[2];
   const section=document.querySelector('#do-now');
   const cards=section?.querySelectorAll('.donow-questions .donow-question');
@@ -190,10 +190,16 @@ function applyPublishedH446Q2(course='h446'){
         ||entry.correctIndex<0||entry.correctIndex>3)return;
       const source=entry.taughtIn;
       const sourceNumber=Number(source?.slice(1));
-      const diagnostic=source==='GCSE';
-      if(!diagnostic&&(!/^L\d{3}$/.test(source)
-        ||sourceNumber>=Number(id)-1
-        ||(Number(id)<=160&&sourceNumber>=181)))return;
+      if(course==='j277'){
+        const diagnostic=id==='001'&&source==='KS3'&&entry.diagnostic===true;
+        const earlyException=['002','004','005'].includes(id)&&sourceNumber===Number(id)-1&&typeof entry.sequenceException==='string'&&entry.sequenceException.length>0;
+        if(!diagnostic&&(!/^L\d{3}$/.test(source)||sourceNumber<1||sourceNumber>=Number(id)||(!earlyException&&sourceNumber>=Number(id)-1)))return;
+      }else{
+        const diagnostic=source==='GCSE';
+        if(!diagnostic&&(!/^L\d{3}$/.test(source)
+          ||sourceNumber>=Number(id)-1
+          ||(Number(id)<=160&&sourceNumber>=181)))return;
+      }
       const makeChoices=showCorrect=>{
         const list=document.createElement('ol');
         list.className='h446-q2-options'+(showCorrect?' h446-q2-options--review':'');
