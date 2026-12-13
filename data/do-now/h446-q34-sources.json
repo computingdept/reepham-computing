@@ -2359,6 +2359,30 @@
                     "text": "Loan.MemberID links each loan to the matching Member record."
                   }
                 ]
+              },
+              {
+                "title": "Show the relationship",
+                "blocks": [
+                  {
+                    "type": "erd",
+                    "entities": [
+                      "Member",
+                      "Loan"
+                    ],
+                    "relationships": [
+                      {
+                        "from": "Member",
+                        "to": "Loan",
+                        "fromCardinality": "one",
+                        "toCardinality": "many"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "One member can have many loans. Each loan refers to one member using MemberID."
+                  }
+                ]
               }
             ],
             "final": {
