@@ -2504,7 +2504,7 @@ if(document.getElementById('exit')&&
 /* Do Now sources and phase navigation configuration are maintained in the
    shared phase module. The platform retains the synchronous stage engine. */
 if(document.getElementById('do-now')&&/^\/lessons\/(?:h446|j277)\/lesson-\d{3}(?:\/|\.html|$)/i.test(location.pathname)){
-  import('./do-now.js?v='+(/\/lessons\/j277\/lesson-\d{3}(?:\/|\.html|$)/i.test(location.pathname)?'20261213-j277logictrace1':'20261213-networksvg1'))
+  import('./do-now.js?v='+(/\/lessons\/j277\/lesson-\d{3}(?:\/|\.html|$)/i.test(location.pathname)?'20261213-j277logiccolumns1':'20261213-networksvg1'))
     .then(({prepareDoNow,createDoNowNavigation})=>{
       doNowNavigation=createDoNowNavigation(createStageNavigator);
       prepareDoNow();
@@ -2676,7 +2676,7 @@ if(/^\/lessons\/(?:h446|year[789])\/lesson-\d{3}\//i.test(location.pathname)){
   zoomStyle.href='/assets/classroom-visual-zoom.css?v='+((/^\/lessons\/h446\/lesson-(?:033|048)\//i.test(location.pathname)||document.querySelector('[data-classroom-code-zoom]')||(/^\/lessons\/h446\/lesson-\d{3}\//i.test(location.pathname)&&document.querySelector('#new-learning pre, #i-do pre, #we-do pre')))?'20261129-compat1':document.querySelector('[data-classroom-zoom-fit="screen"]')?'20261129-screenfit1':'20261114-shared-stage1');
   document.head.appendChild(zoomStyle);
   const zoomScript=document.createElement('script');
-  zoomScript.src='/assets/classroom-visual-zoom.js?v='+((/^\/lessons\/h446\/lesson-(?:033|048)\//i.test(location.pathname)||document.querySelector('[data-classroom-code-zoom]')||(/^\/lessons\/h446\/lesson-\d{3}\//i.test(location.pathname)&&document.querySelector('#new-learning pre, #i-do pre, #we-do pre')))?'20261129-compat1':document.querySelector('[data-classroom-zoom-fit="screen"]')?'20261129-screenfit1':'20261114-shared-stage1');
+  zoomScript.src='/assets/classroom-visual-zoom.js?v=20261213-rhszoom1';
   zoomScript.async=true;
   document.body.appendChild(zoomScript);
 }
