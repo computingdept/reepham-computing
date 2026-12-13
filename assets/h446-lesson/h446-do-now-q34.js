@@ -126,7 +126,7 @@ function validVisual(block){
     return Array.isArray(block.values)&&block.values.length>=2&&block.values.length<=6&&block.values.every(v=>int(v)&&Math.abs(v)<=999)&&int(block.index)&&block.index>=0&&block.index<block.values.length&&str(block.name)&&block.name.length<=18;
   }
   if(block.type==='star-topology-grid'){
-    return int(block.endpoints)&&block.endpoints>=3&&block.endpoints<=6&&[1,2].includes(block.reveal);
+    return int(block.endpoints)&&block.endpoints>=3&&block.endpoints<=6&&[1,2].includes(block.reveal)&&(block.failedCable===undefined||(block.reveal===2&&int(block.failedCable)&&block.failedCable>=1&&block.failedCable<=block.endpoints))&&(block.switchFailed===undefined||(block.reveal===2&&block.switchFailed===true&&block.failedCable===undefined));
   }
   if(block.type==='selection-flowchart'){
     return ['input','condition','yes','no'].every(k=>str(block[k])&&block[k].length<=26)&&[1,2].includes(block.reveal)&&(block.mode===undefined||block.mode==='validation');
@@ -269,11 +269,37 @@ function buildVisual(block){
     label(s,260,121,name+'['+index+'] = '+values[index],'pv-value');return s;
   }
   if(block.type==='star-topology-grid'){
-    const s=svg(520,220,'Star topology: '+block.endpoints+' computers connected to a central switch'+(block.reveal===1?'; connections not yet drawn':''));
-    const cx=260,cy=110,points=Array.from({length:block.endpoints},(_,i)=>{const angle=-Math.PI/2+(i+.5)*2*Math.PI/block.endpoints;return [cx+185*Math.cos(angle),cy+78*Math.sin(angle)];});
-    if(block.reveal===2)points.forEach(([x,y])=>s.append(svgEl('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:'#48685b','stroke-width':2.5})));
-    rect(s,212,88,96,44,'pv-one',5);label(s,cx,115,'Switch','pv-label');
-    points.forEach(([x,y],i)=>{rect(s,x-36,y-17,72,34,'pv-cell',4);label(s,x,y+5,'PC '+(i+1),'pv-label');});
+    const failed=block.failedCable,offline=block.switchFailed===true;
+    const description=block.reveal===1?'devices placed, cables not yet drawn':offline?'central switch failed; all computers disconnected':failed?'PC '+failed+' cable broken; other computers remain connected':'all computers connected to central switch';
+    const s=svg(520,266,'Star topology: '+block.endpoints+' computers; '+description);
+    const ink='#183d2f', green='#48685b', red='#a12b2b', grey='#87948e';
+    const line=(x1,y1,x2,y2,colour=green,width=2.4,dash=false)=>s.append(svgEl('line',{x1,y1,x2,y2,stroke:colour,'stroke-width':width,'stroke-linecap':'round',...(dash?{'stroke-dasharray':'5 4'}:{})}));
+    const shape=(x,y,w,h,fill,stroke=ink,rx=4)=>s.append(svgEl('rect',{x,y,width:w,height:h,rx,fill,stroke,'stroke-width':1.8}));
+    const cross=(x,y)=>{line(x-5,y-5,x+5,y+5,red,2.6);line(x-5,y+5,x+5,y-5,red,2.6);};
+    const rowPositions=n=>n===1?[120]:n===2?[54,186]:[40,120,200];
+    const rightCount=Math.ceil(block.endpoints/2),leftCount=Math.floor(block.endpoints/2);
+    const points=[...rowPositions(rightCount).map((y,i)=>({x:425,y,side:1,i,n:rightCount})),...rowPositions(leftCount).map((y,i)=>({x:95,y,side:-1,i,n:leftCount}))].map((p,i)=>({...p,id:i+1}));
+    if(block.reveal===2)points.forEach(({x,y,side,i,n,id})=>{
+      const x1=260+side*53,y1=120+(i-(n-1)/2)*12,x2=x-side*34,y2=y;
+      if(id===failed){
+        const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,length=Math.hypot(dx,dy),gx=dx/length*13,gy=dy/length*13;
+        line(x1,y1,mx-gx,my-gy,red,2.4,true);line(mx+gx,my+gy,x2,y2,red,2.4,true);cross(mx,my);
+      }else line(x1,y1,x2,y2,offline?grey:green,2.4,offline);
+    });
+    // Switch chassis and visible ports are distinct from workstation screens.
+    shape(207,99,106,42,offline?'#fce8e8':'#e3f2e8',offline?red:ink,5);
+    for(let i=0;i<6;i++)shape(216+i*14,115,10,8,offline?'#fff':'#fff',offline?red:green,1);
+    if(offline)cross(260,106);
+    label(s,260,160,offline?'Switch failed':'Switch','pv-label',offline?{fill:red}:{});
+    points.forEach(({x,y,id})=>{
+      const down=offline||id===failed,colour=down?red:ink;
+      shape(x-34,y-20,68,40,down?'#fce8e8':'#f1f6f2',colour,4);
+      shape(x-28,y-14,56,28,'#ffffff',down?red:'#90b2a1',2);
+      line(x,y+20,x,y+27,colour,2);
+      line(x-15,y+28,x+15,y+28,colour,2.5);
+      if(down)cross(x,y);
+      label(s,x,y+45,'PC '+id+(down?' · offline':''),'pv-label',down?{fill:red}:{});
+    });
     return s;
   }
   if(block.type==='selection-flowchart'){
