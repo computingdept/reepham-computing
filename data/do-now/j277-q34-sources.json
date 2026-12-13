@@ -9144,7 +9144,56 @@
         ],
         "specPoints": [
           "1.2.4 Images"
-        ]
+        ],
+        "replacement": {
+          "question": "A bitmap uses 3 bits per pixel. How many colours are possible at 3 bits and at 4 bits?",
+          "answer": "3 bits: 8 colours. 4 bits: 16 colours.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Calculate the number of colours with 3 bits",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "capacity",
+                    "depths": [
+                      3
+                    ],
+                    "unit": "colours"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Each bit has two possible values."
+                  }
+                ]
+              },
+              {
+                "title": "Compare with 4 bits",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "capacity",
+                    "depths": [
+                      3,
+                      4
+                    ],
+                    "unit": "colours"
+                  },
+                  {
+                    "type": "text",
+                    "text": "One additional bit doubles the number of possible colours."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "8 colours; 16 colours",
+              "note": "2^3 = 8; 2^4 = 16."
+            }
+          }
+        }
       },
       "q4": {
         "sourceRefs": [
@@ -9941,7 +9990,29 @@
         ],
         "replacement": {
           "question": "What does a diamond represent in a flowchart?",
-          "answer": "A decision or condition with alternative paths."
+          "answer": "A decision or condition with alternative paths.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Find the diamond in this example",
+                "blocks": [
+                  {
+                    "type": "selection-flowchart",
+                    "input": "Input age",
+                    "condition": "age >= 16",
+                    "yes": "Display Adult",
+                    "no": "Display Child",
+                    "reveal": 2
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Decision",
+              "note": "A diamond represents a condition, with alternative paths such as Yes and No."
+            }
+          }
         },
         "auditNote": "Relocated existing Q3 from L058 to spread retrieval across different source lessons."
       },
@@ -10020,7 +10091,61 @@
         ],
         "specPoints": [
           "1.2.3"
-        ]
+        ],
+        "replacement": {
+          "question": "30 images use 200 KB each. Find the total in KB and MB (1 MB = 1,000 KB).",
+          "answer": "6,000 KB = 6 MB.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Calculate the combined size in KB",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Number of images",
+                        "value": 30
+                      },
+                      {
+                        "label": "KB per image",
+                        "value": 200
+                      }
+                    ],
+                    "unit": "KB",
+                    "showResult": true
+                  }
+                ]
+              },
+              {
+                "title": "Convert KB to MB",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Total KB",
+                        "value": 6000
+                      }
+                    ],
+                    "unit": "MB",
+                    "showResult": true,
+                    "divisor": 1000,
+                    "divisorLabel": "KB per MB"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "6,000 KB = 6 MB",
+              "note": "30 × 200 = 6,000; 6,000 ÷ 1,000 = 6."
+            }
+          }
+        }
       },
       "q4": {
         "sourceRefs": [
@@ -10646,7 +10771,51 @@
         ],
         "specPoints": [
           "2.2.1"
-        ]
+        ],
+        "replacement": {
+          "question": "How does an IF statement choose which code to run?",
+          "answer": "It checks a condition and runs the appropriate branch.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Check the condition in this example",
+                "blocks": [
+                  {
+                    "type": "selection-flowchart",
+                    "input": "Input score",
+                    "condition": "score >= 10",
+                    "yes": "Display Pass",
+                    "no": "Display Retry",
+                    "reveal": 1
+                  }
+                ]
+              },
+              {
+                "title": "Follow the appropriate branch",
+                "blocks": [
+                  {
+                    "type": "selection-flowchart",
+                    "input": "Input score",
+                    "condition": "score >= 10",
+                    "yes": "Display Pass",
+                    "no": "Display Retry",
+                    "reveal": 2
+                  },
+                  {
+                    "type": "text",
+                    "text": "A true condition follows Yes; a false condition follows No."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "The condition selects the branch",
+              "note": "For example, score = 12 follows Yes; score = 7 follows No."
+            }
+          }
+        }
       },
       "q4": {
         "sourceRefs": [
@@ -12140,7 +12309,34 @@
         ],
         "specPoints": [
           "1.3.1"
-        ]
+        ],
+        "replacement": {
+          "question": "What happens in a star network if one workstation cable breaks?",
+          "answer": "Only that workstation usually loses its connection; other workstations can still communicate.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Each workstation has its own cable",
+                "blocks": [
+                  {
+                    "type": "star-topology-grid",
+                    "endpoints": 4,
+                    "reveal": 2
+                  },
+                  {
+                    "type": "text",
+                    "text": "Imagine the cable between PC 1 and the switch breaks. The other cables remain connected."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Only PC 1 loses its connection",
+              "note": "The other workstations can still communicate through the switch."
+            }
+          }
+        }
       },
       "q4": {
         "sourceRefs": [
