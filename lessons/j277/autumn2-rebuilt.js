@@ -2603,7 +2603,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
  <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-base.css?v=20261025-exit-unified1">
  <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-classroom.css?v=20261128-ido-cumulative1">
  <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-print.css?v=20260929-1815">
- <link rel="stylesheet" href="../../../assets/j277/code-first.css?v=20261013-logo1"><link rel="stylesheet" href="../../../assets/j277/classroom-polish.css?v=20261213-j277q2-cachecheck1">${lessonStyles}<link rel="stylesheet" href="../../../assets/j277/new-learning.css?v=20261213-erl1"><link rel="stylesheet" href="../../../assets/classroom-visual-zoom.css?v=20261114-clickclose2"></head>`;
+ <link rel="stylesheet" href="../../../assets/j277/code-first.css?v=20261013-logo1"><link rel="stylesheet" href="../../../assets/j277/classroom-polish.css?v=20261213-j277q2-cachecheck1">${lessonStyles}<link rel="stylesheet" href="../../../assets/j277/new-learning.css?v=20261213-erl-output1"><link rel="stylesheet" href="../../../assets/classroom-visual-zoom.css?v=20261114-clickclose2"></head>`;
  function renderLesson(number,lesson,rhsExistingPriorExam=null){
   // Canonicalise the Year 11 diagram schema before generating any phase.
   // A silent fallback would hide the dedicated SVGs and disable I Do / We Do reveals.
@@ -2716,7 +2716,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
    <div class="nav-tools"><button id="advance" class="control-btn">Continue →</button><button id="previous" class="back-btn">← Previous</button><p id="page-count"></p></div></div>
    <div class="signal-wrap"><div class="signals" aria-label="Classroom routine"><span id="phase-logo" class="signal-tile signal-phase"></span><span id="behaviour-logo" class="signal-tile signal-routine"></span><span id="response-logo" class="signal-tile signal-response"></span></div><div class="signal-meta"><span id="phase-time" class="signal-phase-time"></span><span class="lesson-label">OCR J277 · Lesson ${number}<br>${escape(lesson.t)}</span></div></div>
    <main id="main">${parts.join("")}</main><div class="lesson-footer">Lesson ${number} · ${escape(lesson.t)} <span>Year ${lesson.year11?11:10} · OCR J277 · Original exam-style questions</span></div>
-   ${pilotSetup}${rhsSharedYouDoSetup}${weDoSkillSetup}<script src="../../../assets/h446-lesson/lesson.js?v=${lessonControllerVersion}"></script>${rhsYear11BankActiveSetup}${newLearningSync}${idoSync}${y11Sync}${defaultYouDo}<script type="module">import {installDoNowErlStepper} from "../../../assets/j277/erl-stepper.js?v=20261213-erl1";installDoNowErlStepper(window.J277Autumn2?.renderErlPanel).catch(error=>console.warn("J277 ERL stepper:",error));</script><script src="../../../assets/classroom-visual-zoom.js?v=20261127-flowchart-code1"></script></body></html>`;
+   ${pilotSetup}${rhsSharedYouDoSetup}${weDoSkillSetup}<script src="../../../assets/h446-lesson/lesson.js?v=${lessonControllerVersion}"></script>${rhsYear11BankActiveSetup}${newLearningSync}${idoSync}${y11Sync}${defaultYouDo}<script type="module">import {installDoNowErlStepper} from "../../../assets/j277/erl-stepper.js?v=20261213-erl-output1";installDoNowErlStepper(window.J277Autumn2?.renderErlPanel).catch(error=>console.warn("J277 ERL stepper:",error));</script><script src="../../../assets/classroom-visual-zoom.js?v=20261127-flowchart-code1"></script></body></html>`;
   document.open();document.write(html);document.close();
  }
  function renderAnswers(number,lesson){
