@@ -275,9 +275,9 @@ function applyReviewedH446Q34Sources(course='h446'){
       if(bank.course!==course||bank.status!=='reviewed')return;
       const entry=bank.lessons?.[id];
       if(!entry)return;
-      const {validReplacement,replaceDoNowText,replaceWorkedDoNow}=await import('./h446-do-now-q34.js?v='+(course==='j277'?'20261213-j277truthcolumns1':'20261213-networksvg1'));
-      // J277 reviewed Q4: L002–164 excluding protected slots and pending L128 hierarchy.
-      const j277Q4Pilot=number>=2&&number<=164&&![18,35,36,50,62,78,79,94,95,113,120,121,128,143,144,156,157].includes(number);
+      const {validReplacement,replaceDoNowText,replaceWorkedDoNow}=await import('./h446-do-now-q34.js?v='+(course==='j277'?'20261213-j277hierarchy1':'20261213-networksvg1'));
+      // J277 reviewed Q4: L002–164 excluding protected slots.
+      const j277Q4Pilot=number>=2&&number<=164&&![18,35,36,50,62,78,79,94,95,113,120,121,143,144,156,157].includes(number);
       for(const position of (course==='j277'&&!j277Q4Pilot?[2]:[2,3])){
         const source=entry['q'+(position+1)];
         if(!source)continue;
