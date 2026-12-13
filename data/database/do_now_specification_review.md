@@ -53,3 +53,7 @@ The >45-word threshold is a review heuristic, not a mandatory limit. Word counts
 - Verify actual runtime questions, protected routes, worked steps, code and browser screen fit. No classroom or browser approval claimed.
 - Review prose at target reading age 12, retaining essential terminology. No formal reading-age sign-off claimed.
 - Regenerate the authoritative snapshot only after reviewed mapping and runtime evidence are approved. The published sources remain live.
+
+## J277 unresolved-slot manual review — 13 December 2026
+
+All 48 previously unresolved J277 slots individually reviewed from the frozen question snapshot against [OCR J277 v3.1 May 2026](https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf), printed pages 6–21. 39 questions received scope-reviewed references, pending actual teaching dependency and runtime evidence; 6 assessment/revision-skills questions recorded as pedagogical exceptions pending approval; 3 course-entry diagnostics or prior-maths questions retained as entry exceptions pending runtime. No forced technical reference for generic study skills. J277's 490 originally declared and 118 heuristic candidates still require individual review. The earlier table above records initial screening, not the current counts. No live changes.
