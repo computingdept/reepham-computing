@@ -22,3 +22,10 @@
 - Confirm the three central recap statements and the verified next-lesson preview, rather than the legacy True/False screen.
 - Confirm all phase links, Previous/Continue, vector rendering, no clipping or scrolling, and offline slide-show navigation in desktop PowerPoint.
 - Record source commit, export timestamp, stage counts, warnings, validation results and approval before extending to other lessons. Do not treat a synthetic test as approval of a real lesson.
+
+## Real-site acceptance attempt · 13 December 2026
+
+- Launched the exporter with installed system Chromium and the published Lesson 045 URL. Browser navigation failed with `net::ERR_BLOCKED_BY_ADMINISTRATOR`; local port 8000 is also unavailable in the export environment.
+- Confirmed that no PowerPoint was written on failure. Fail-closed behaviour passed for this connection error; real lesson rendering and desktop PowerPoint playback remain untested.
+- Next step: run the same exporter from the local development machine with the website serving on port 8000. Inspect the final lesson summary, central question bank output, stage counts and navigation before approval.
+- No lesson, shared renderer or curriculum files were changed.
