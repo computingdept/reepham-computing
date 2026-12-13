@@ -113,6 +113,7 @@ function validVisual(block){
   const int=x=>Number.isInteger(x);
   if(block.type==='binary-place-grid'){
     if(block.mode==='hex')return typeof block.hex==='string'&&/^[0-9A-F]{2}$/.test(block.hex)&&[1,2].includes(block.reveal);
+    if(block.mode==='shift')return typeof block.bits==='string'&&/^[01]{8}$/.test(block.bits)&&['left','right'].includes(block.direction);
     const rows=block.rows;
     return Array.isArray(rows)&&rows.length>=1&&rows.length<=2&&rows.every(row=>row&&typeof row.bits==='string'&&/^[01]{8}$/.test(row.bits)&&str(row.label)&&row.label.length<=22)&&typeof block.showValue==='boolean';
   }
@@ -156,6 +157,35 @@ function buildVisual(block){
   const label=(parent,x,y,text,cls='pv-label',extra={})=>parent.append(svgEl('text',{x,y,class:cls,'text-anchor':'middle',...extra},text));
   const rect=(parent,x,y,w,h,cls,rx=0)=>parent.append(svgEl('rect',{x,y,width:w,height:h,rx,class:cls}));
   if(block.type==='binary-place-grid'){
+    if(block.mode==='shift'){
+      const bits=block.bits, left=block.direction==='left', next=left?bits.slice(1)+'0':'0'+bits.slice(0,-1);
+      const s=svg(520,225,'Logical '+block.direction+' shift: '+bits+' becomes '+next+'; discarded bit '+(left?bits[0]:bits[7])+'; zero fills the '+(left?'right':'left')+' end.');
+      const x0=54, cell=46, gap=5, mid=j=>x0+j*(cell+gap)+cell/2;
+      label(s,12,16,'Before','pv-axis',{'text-anchor':'start'});
+      label(s,12,147,'After','pv-axis',{'text-anchor':'start'});
+      for(let j=0;j<8;j++){
+        label(s,mid(j),33,String(2**(7-j)),'pv-axis');
+        rect(s,mid(j)-cell/2,39,cell,42,bits[j]==='1'?'pv-one':'pv-cell',4);
+        label(s,mid(j),67,bits[j],'pv-value');
+        rect(s,mid(j)-cell/2,151,cell,42,next[j]==='1'?'pv-one':'pv-cell',4);
+        label(s,mid(j),179,next[j],'pv-value');
+      }
+      const arrow=(x1,y1,x2,y2,color)=>{
+        const angle=Math.atan2(y2-y1,x2-x1),h=8;
+        s.append(svgEl('path',{d:'M'+x1+' '+y1+' L'+x2+' '+y2+' M'+(x2-h*Math.cos(angle-.55))+' '+(y2-h*Math.sin(angle-.55))+' L'+x2+' '+y2+' L'+(x2-h*Math.cos(angle+.55))+' '+(y2-h*Math.sin(angle+.55)),fill:'none',stroke:color,'stroke-width':1.8,'stroke-linejoin':'round'}));
+      };
+      for(let j=0;j<8;j++){
+        const dest=j+(left?-1:1);
+        if(dest>=0&&dest<8)arrow(mid(j),84,mid(dest),146,'#507090');
+      }
+      const discard=left?0:7, fill=left?7:0;
+      arrow(mid(discard),84,left?18:504,110,'#b45309');
+      label(s,left?29:491,126,'Lost '+bits[discard],'pv-axis');
+      arrow(mid(fill),119,mid(fill),146,'#16754c');
+      label(s,mid(fill),111,'0','pv-axis');
+      label(s,260,217,'Result: '+next+' = '+parseInt(next,2),'pv-value');
+      return s;
+    }
     if(block.mode==='hex'){
       const digits=[...block.hex], values=digits.map(d=>parseInt(d,16));
       const s=svg(520,235,digits.map((d,i)=>i<block.reveal?d+' = '+values[i].toString(2).padStart(4,'0'):d+' not yet revealed').join('; '));
