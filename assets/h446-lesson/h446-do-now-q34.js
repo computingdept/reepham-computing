@@ -112,6 +112,9 @@ function validVisual(block){
   const str=x=>typeof x==='string'&&x.trim().length>0;
   const int=x=>Number.isInteger(x);
   if(block.type==='logic-truth-table'){
+    if(block.mode==='inputs')return [2,3].includes(block.inputs)&&int(block.reveal)&&block.reveal>=1&&block.reveal<=block.inputs;
+    if(block.mode==='gate')return ['AND','OR'].includes(block.gate)&&[1,2,3].includes(block.reveal);
+    if(block.mode==='selected-circuit')return ['AND','OR'].includes(block.first)&&['AND','OR'].includes(block.second)&&Array.isArray(block.combinations)&&block.combinations.length>=1&&block.combinations.length<=8&&block.combinations.every(v=>typeof v==='string'&&/^[01]{3}$/.test(v))&&new Set(block.combinations).size===block.combinations.length&&[1,2].includes(block.reveal);
     return ['AND','OR'].includes(block.first)&&['AND','OR'].includes(block.second)&&[0,1,2].includes(block.reveal);
   }
   if(block.type==='simple-diagram'){
@@ -189,6 +192,31 @@ function buildVisual(block){
   const label=(parent,x,y,text,cls='pv-label',extra={})=>parent.append(svgEl('text',{x,y,class:cls,'text-anchor':'middle',...extra},text));
   const rect=(parent,x,y,w,h,cls,rx=0)=>parent.append(svgEl('rect',{x,y,width:w,height:h,rx,class:cls}));
   if(block.type==='logic-truth-table'){
+    if(block.mode){
+      const op=(a,b,g)=>g==='AND'?a&b:a|b;
+      const inputs=block.mode==='gate'?2:block.mode==='inputs'?block.inputs:3;
+      const heads=['A','B','C'].slice(0,inputs);
+      if(block.mode==='gate')heads.push('Q');
+      if(block.mode==='selected-circuit')heads.push('X','Q');
+      const combinations=block.mode==='selected-circuit'?block.combinations:Array.from({length:2**inputs},(_,i)=>i.toString(2).padStart(inputs,'0'));
+      const active=block.mode==='selected-circuit'?inputs+block.reveal-1:block.reveal-1;
+      const rows=combinations.map(bits=>{
+        const row=bits.split('').map(Number);
+        if(block.mode==='gate')row.push(op(row[0],row[1],block.gate));
+        if(block.mode==='selected-circuit'){const x=op(row[0],row[1],block.first);row.push(x,op(x,row[2],block.second));}
+        return row.map((v,j)=>j<=active?v:null);
+      });
+      const w=Math.min(100,480/heads.length),rh=28,x0=(520-w*heads.length)/2,y0=6;
+      const s=svg(520,(rows.length+1)*rh+12,'Truth table; '+heads.join(', ')+'; '+rows.map(row=>row.map(v=>v===null?'not revealed':v).join(', ')).join('; '));
+      const cell=(i,j,v,header=false)=>{
+        const x=x0+j*w,y=y0+(i+1)*rh,focus=j===active,shown=v!==null;
+        s.append(svgEl('rect',{x,y,width:w,height:rh,fill:focus?'#fef3c7':header?'#e3f2e8':shown?'#eef6f0':'#f8faf9',stroke:focus?'#b45309':'#90b2a1','stroke-width':focus?1.6:1}));
+        s.append(svgEl('text',{x:x+w/2,y:y+20,'text-anchor':'middle','font-family':'Arial,sans-serif','font-size':17,'font-weight':header||focus?700:500,fill:focus?'#92400e':shown?'#183d2f':'#64748b'},shown?v:'—'));
+      };
+      heads.forEach((v,j)=>cell(-1,j,v,true));
+      rows.forEach((row,i)=>row.forEach((v,j)=>cell(i,j,v)));
+      return s;
+    }
     const op=(a,b,gate)=>gate==='AND'?a&b:a|b;
     const rows=Array.from({length:8},(_,i)=>{
       const a=(i>>2)&1,b=(i>>1)&1,c=i&1,x=op(a,b,block.first),q=op(x,c,block.second);
