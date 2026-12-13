@@ -111,6 +111,10 @@ function validExpectedResults(tests) {
 function validVisual(block){
   const str=x=>typeof x==='string'&&x.trim().length>0;
   const int=x=>Number.isInteger(x);
+  if(block.type==='binary-place-grid'){
+    const rows=block.rows;
+    return Array.isArray(rows)&&rows.length>=1&&rows.length<=2&&rows.every(row=>row&&typeof row.bits==='string'&&/^[01]{8}$/.test(row.bits)&&str(row.label)&&row.label.length<=22)&&typeof block.showValue==='boolean';
+  }
   if(block.type==='network-process'){
     if(!int(block.stage)||block.stage<0||block.stage>2)return false;
     if(['encapsulation','dns-routing'].includes(block.kind))return true;
@@ -150,6 +154,23 @@ function buildVisual(block){
   const svg=(w,h,label)=>svgEl('svg',{class:'pilot-visual',viewBox:`0 0 ${w} ${h}`,role:'img','aria-label':label});
   const label=(parent,x,y,text,cls='pv-label',extra={})=>parent.append(svgEl('text',{x,y,class:cls,'text-anchor':'middle',...extra},text));
   const rect=(parent,x,y,w,h,cls,rx=0)=>parent.append(svgEl('rect',{x,y,width:w,height:h,rx,class:cls}));
+  if(block.type==='binary-place-grid'){
+    const rows=block.rows, width=520, cell=48, gap=3, x0=12, rowHeight=104;
+    const s=svg(width,rows.length*rowHeight+24,rows.map(row=>row.label+': '+row.bits+(block.showValue?' = '+parseInt(row.bits,2):'')).join('; '));
+    rows.forEach((row,i)=>{
+      const y=12+i*rowHeight;
+      label(s,x0,y+13,row.label,'pv-axis',{'text-anchor':'start'});
+      [...row.bits].forEach((bit,j)=>{
+        const x=x0+j*(cell+gap),value=2**(7-j);
+        label(s,x+cell/2,y+35,String(value),'pv-axis');
+        rect(s,x,y+41,cell,43,bit==='1'?'pv-one':'pv-cell',4);
+        label(s,x+cell/2,y+69,bit,'pv-value');
+      });
+      if(block.showValue)label(s,470,y+68,String(parseInt(row.bits,2)),'pv-value');
+    });
+    if(block.showValue)label(s,470,47,'Denary','pv-axis');
+    return s;
+  }
   if(block.type==='network-process'){
     const stage=block.stage,kind=block.kind;
     const s=svg(510,kind==='packet-recovery'?154:kind==='encapsulation'?146:165,kind+' stage '+(stage+1));
@@ -1665,7 +1686,7 @@ function buildWorked(replacement) {
     return node;
   };
   const blockNode=block=>{
-    if(['matrix','comparison-table','structure-trace','erd','network-route','network-process'].includes(block.type))return buildVisual(block);
+    if(['matrix','comparison-table','structure-trace','erd','network-route','network-process','binary-place-grid'].includes(block.type))return buildVisual(block);
     if(block.type==='text')return el('p','',block.text);
     if(block.type==='code'){
       const pre=el('pre',['csharp','erl'].includes(block.language)?'donow-source-code':'');
