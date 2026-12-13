@@ -3025,10 +3025,36 @@
                     "type": "star-topology-grid",
                     "endpoints": 4,
                     "reveal": 2
+                  }
+                ]
+              },
+              {
+                "title": "Case A: one cable breaks",
+                "blocks": [
+                  {
+                    "type": "star-topology-grid",
+                    "endpoints": 4,
+                    "reveal": 2,
+                    "failedCable": 1
                   },
                   {
                     "type": "text",
-                    "text": "One broken cable affects that computer. A failed switch stops communication through the switch."
+                    "text": "Only PC 1 loses its network connection."
+                  }
+                ]
+              },
+              {
+                "title": "Case B: the switch fails",
+                "blocks": [
+                  {
+                    "type": "star-topology-grid",
+                    "endpoints": 4,
+                    "reveal": 2,
+                    "switchFailed": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "All four computers lose communication through the switch."
                   }
                 ]
               }
@@ -12322,10 +12348,21 @@
                     "type": "star-topology-grid",
                     "endpoints": 4,
                     "reveal": 2
+                  }
+                ]
+              },
+              {
+                "title": "Break the cable to PC 1",
+                "blocks": [
+                  {
+                    "type": "star-topology-grid",
+                    "endpoints": 4,
+                    "reveal": 2,
+                    "failedCable": 1
                   },
                   {
                     "type": "text",
-                    "text": "Imagine the cable between PC 1 and the switch breaks. The other cables remain connected."
+                    "text": "The other cables remain connected."
                   }
                 ]
               }
@@ -12334,7 +12371,8 @@
               "label": "FINAL ANSWER",
               "value": "Only PC 1 loses its connection",
               "note": "The other workstations can still communicate through the switch."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       },
