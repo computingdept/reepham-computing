@@ -3573,6 +3573,42 @@
           "answer": "Ethernet uses cables. Wi-Fi uses radio waves."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L032; all teaching dependencies precede destination."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L015"
+        ],
+        "specPoints": [
+          "2.1.3"
+        ],
+        "skillId": "S40",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "The first three values in [2, 5, 9, 4] are sorted. Use insertion sort to insert 4 into the sorted section. Show each shift and the final list.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Worked example",
+                "blocks": [
+                  {
+                    "type": "insertion-stepper",
+                    "values": [
+                      2,
+                      5,
+                      9,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "2, 4, 5, 9",
+              "note": "Save 4, shift 9 and 5 right, then insert 4."
+            }
+          }
+        }
       }
     },
     "032": {
@@ -3588,6 +3624,76 @@
           "answer": "Data can take an alternative route."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L031; all teaching dependencies precede destination."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L024"
+        ],
+        "specPoints": [
+          "1.3.1"
+        ],
+        "skillId": "S46",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "A browser needs the IP address for school.example. The DNS lookup returns 192.0.2.10. State what the browser sends to DNS and what it receives.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Request the address",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "From",
+                      "To",
+                      "Data"
+                    ],
+                    "rows": [
+                      [
+                        "Browser",
+                        "DNS server",
+                        "school.example"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "DNS looks up the domain name."
+                  }
+                ]
+              },
+              {
+                "title": "Return the address",
+                "blocks": [
+                  {
+                    "type": "network-process",
+                    "kind": "dns-routing",
+                    "stage": 0
+                  },
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Response",
+                      "Value"
+                    ],
+                    "rows": [
+                      [
+                        "IP address",
+                        "192.0.2.10"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Domain name sent; 192.0.2.10 returned",
+              "note": "The browser can use the returned address to contact the server."
+            }
+          }
+        }
       }
     },
     "033": {
@@ -3603,6 +3709,71 @@
           "answer": "Transferring web resources between a browser and a web server."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L034; all teaching dependencies precede destination."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L004"
+        ],
+        "specPoints": [
+          "1.2.3"
+        ],
+        "skillId": "S05",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "Use decimal units. A file is 3 MB. Give its size in KB and bytes.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Convert to KB",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "MB",
+                        "value": 3
+                      },
+                      {
+                        "label": "KB per MB",
+                        "value": 1000
+                      }
+                    ],
+                    "unit": "KB",
+                    "showResult": true
+                  }
+                ]
+              },
+              {
+                "title": "Convert to bytes",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Total KB",
+                        "value": 3000
+                      },
+                      {
+                        "label": "Bytes per KB",
+                        "value": 1000
+                      }
+                    ],
+                    "unit": "bytes",
+                    "showResult": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "3,000 KB; 3,000,000 bytes",
+              "note": "Each decimal unit step multiplies by 1,000."
+            }
+          }
+        }
       }
     },
     "034": {
@@ -3618,6 +3789,94 @@
           "answer": "A network interface. Usually six pairs of hexadecimal digits."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L033; all teaching dependencies precede destination."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L017"
+        ],
+        "specPoints": [
+          "2.3.2"
+        ],
+        "skillId": "S34",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "A quiz accepts whole-number scores from 0 to 20 inclusive. Give a normal value, both valid boundary values and one invalid value. State the expected outcome for each.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Normal test",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Type",
+                      "Value",
+                      "Expected"
+                    ],
+                    "rows": [
+                      [
+                        "Normal",
+                        "10",
+                        "Accept"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Boundary tests",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Type",
+                      "Value",
+                      "Expected"
+                    ],
+                    "rows": [
+                      [
+                        "Boundary",
+                        "0",
+                        "Accept"
+                      ],
+                      [
+                        "Boundary",
+                        "20",
+                        "Accept"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Invalid test",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Type",
+                      "Value",
+                      "Expected"
+                    ],
+                    "rows": [
+                      [
+                        "Invalid",
+                        "21",
+                        "Reject"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "10, 0, 20 accepted; 21 rejected",
+              "note": "Other suitable normal and invalid values are acceptable."
+            }
+          }
+        }
       }
     },
     "035": {
@@ -3663,6 +3922,97 @@
           "answer": "Any two: capacity, speed, cost, portability, durability or reliability."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L014; all teaching dependencies precede destination."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L019",
+          "L020"
+        ],
+        "specPoints": [
+          "2.2.1",
+          "2.2.2"
+        ],
+        "skillId": "S15",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "A sports club asks how many laps a runner completed and displays the integer number. Write an OCR ERL program. Test with 4 and 9.",
+          "worked": {
+            "stepperType": "j277-erl-stepper",
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "laps = int(input(\"Laps?\"))\nprint(laps)"
+                  }
+                ]
+              }
+            ],
+            "execution": [
+              {
+                "line": 1,
+                "description": "Test 1: enter 4.",
+                "values": {
+                  "laps": "—",
+                  "output": ""
+                },
+                "run": 1
+              },
+              {
+                "line": 1,
+                "description": "Convert the input to integer 4 and store it.",
+                "values": {
+                  "laps": "4",
+                  "output": ""
+                },
+                "run": 1
+              },
+              {
+                "line": 2,
+                "description": "Display 4.",
+                "values": {
+                  "laps": "4",
+                  "output": "4"
+                },
+                "run": 1
+              },
+              {
+                "line": 1,
+                "description": "Test 2: enter 9.",
+                "values": {
+                  "laps": "—",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 1,
+                "description": "Convert the input to integer 9 and store it.",
+                "values": {
+                  "laps": "9",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 2,
+                "description": "Display 9.",
+                "values": {
+                  "laps": "9",
+                  "output": "9"
+                },
+                "run": 2
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "4 and 9 in separate tests",
+              "note": "Each test starts a new program run."
+            }
+          }
+        }
       }
     },
     "038": {
@@ -3678,6 +4028,70 @@
           "answer": "Transferring files between networked computers."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L035; all teaching dependencies precede destination."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L016"
+        ],
+        "specPoints": [
+          "2.2.3"
+        ],
+        "skillId": "S24",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "An existing array scores contains [5, 8, 12, 6]. Trace the two assignments below and state the final contents.",
+          "questionCode": "scores[1] = 10\nscores[3] = 7",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Update index 1",
+                "blocks": [
+                  {
+                    "type": "array-index-grid",
+                    "name": "scores",
+                    "values": [
+                      5,
+                      10,
+                      12,
+                      6
+                    ],
+                    "index": 1
+                  },
+                  {
+                    "type": "text",
+                    "text": "Replace 8 with 10."
+                  }
+                ]
+              },
+              {
+                "title": "Update index 3",
+                "blocks": [
+                  {
+                    "type": "array-index-grid",
+                    "name": "scores",
+                    "values": [
+                      5,
+                      10,
+                      12,
+                      7
+                    ],
+                    "index": 3
+                  },
+                  {
+                    "type": "text",
+                    "text": "Replace 6 with 7."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "[5, 10, 12, 7]",
+              "note": "Indexes begin at zero."
+            }
+          }
+        }
       }
     },
     "039": {
@@ -3693,6 +4107,64 @@
           "answer": "Encryption turns plaintext into ciphertext that is difficult to read without the key."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L040; all teaching dependencies precede destination."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L004"
+        ],
+        "specPoints": [
+          "1.2.4"
+        ],
+        "skillId": "S06",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "A character code uses 7 bits. How many characters can it represent? Explain whether it can represent 129 characters.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Calculate the number of codes",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "capacity",
+                    "depths": [
+                      7
+                    ],
+                    "unit": "characters"
+                  },
+                  {
+                    "type": "text",
+                    "text": "2^7 = 128."
+                  }
+                ]
+              },
+              {
+                "title": "Compare with 129",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "capacity",
+                    "depths": [
+                      7
+                    ],
+                    "unit": "characters",
+                    "required": 129
+                  },
+                  {
+                    "type": "text",
+                    "text": "129 distinct characters need 129 distinct codes."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "128 characters; no",
+              "note": "Seven bits cannot represent 129 distinct characters."
+            }
+          }
+        }
       }
     },
     "040": {
@@ -3708,6 +4180,69 @@
           "answer": "Users get only the permissions they need, reducing unauthorised access and damage."
         },
         "auditNote": "Final combined retrieval review: exchange existing Q3 with L039; all teaching dependencies precede destination."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L009"
+        ],
+        "specPoints": [
+          "1.2.2"
+        ],
+        "skillId": "S49",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "Choose a suitable secondary storage technology for (a) a pupil carrying a laptop on a bus and (b) a school archive needing large capacity at low cost per GB. Justify each choice.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Choose for travel",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Choice",
+                      "Property"
+                    ],
+                    "rows": [
+                      [
+                        "SSD",
+                        "No moving parts"
+                      ],
+                      [
+                        "Benefit",
+                        "More resistant to shocks"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Choose for the archive",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Choice",
+                      "Property"
+                    ],
+                    "rows": [
+                      [
+                        "HDD",
+                        "Large capacity at low cost per GB"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "SSD for travel; HDD for archive",
+              "note": "The best choice depends on the stated requirements."
+            }
+          }
+        }
       }
     },
     "041": {
@@ -3718,6 +4253,64 @@
         "specPoints": [
           "1.2.4 Images"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L005"
+        ],
+        "specPoints": [
+          "1.2.4"
+        ],
+        "skillId": "S07",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "An image is 30 × 20 pixels. Both dimensions double at the same colour depth. What happens to pixel count and raw size? Explain.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Calculate both pixel counts",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "image-scale",
+                    "width": 30,
+                    "height": 20,
+                    "factor": 2
+                  }
+                ]
+              },
+              {
+                "title": "Compare the raw pixel data",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "New pixels",
+                        "value": 2400
+                      }
+                    ],
+                    "unit": "times",
+                    "showResult": true,
+                    "divisor": 600,
+                    "divisorLabel": "Original pixels"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Colour depth has not changed."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "600 → 2,400 pixels; four times the raw size",
+              "note": "Doubling both dimensions multiplies pixel count by four."
+            }
+          }
+        }
       }
     },
     "042": {
@@ -3733,6 +4326,49 @@
           "answer": "It reduces file size using lossless or lossy compression."
         },
         "auditNote": "Relocated existing Q3 from L047 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L025"
+        ],
+        "specPoints": [
+          "1.3.1"
+        ],
+        "skillId": "S45",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "Draw a full mesh network connecting devices A, B, C and D. The A–B link fails. Show one alternative route from A to B.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Connect every pair",
+                "blocks": [
+                  {
+                    "type": "simple-diagram",
+                    "kind": "mesh",
+                    "reveal": 1
+                  }
+                ]
+              },
+              {
+                "title": "Use another route",
+                "blocks": [
+                  {
+                    "type": "simple-diagram",
+                    "kind": "mesh",
+                    "reveal": 2
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "A → C → B (or A → D → B)",
+              "note": "Other links provide alternative routes."
+            }
+          }
+        }
       }
     },
     "043": {
@@ -3743,6 +4379,85 @@
         "specPoints": [
           "1.2.1"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L011"
+        ],
+        "specPoints": [
+          "1.1.2"
+        ],
+        "skillId": "S50",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "CPU A has 4 GHz, 2 cores and 2 MB cache. CPU B has 3 GHz, 8 cores and 8 MB cache. Which feature may favour A for a single-threaded task, and which may favour B for parallel work and frequently reused data?",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Compare the specifications",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Feature",
+                      "A",
+                      "B"
+                    ],
+                    "rows": [
+                      [
+                        "Clock speed",
+                        "4 GHz",
+                        "3 GHz"
+                      ],
+                      [
+                        "Cores",
+                        "2",
+                        "8"
+                      ],
+                      [
+                        "Cache",
+                        "2 MB",
+                        "8 MB"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Match each feature to the task",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Task",
+                      "Potential benefit"
+                    ],
+                    "rows": [
+                      [
+                        "Single-threaded",
+                        "A: higher clock speed"
+                      ],
+                      [
+                        "Parallel",
+                        "B: more cores"
+                      ],
+                      [
+                        "Reused data",
+                        "B: larger cache"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "A: clock speed; B: cores and cache",
+              "note": "Actual performance also depends on the workload and CPU design."
+            }
+          }
+        }
       }
     },
     "044": {
@@ -3758,6 +4473,85 @@
           "answer": "No. Bit depth controls how precisely each sample can represent the sound's amplitude. Recording for longer does not change this."
         },
         "auditNote": "Clarify the difference between recording duration and sample precision."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L006"
+        ],
+        "specPoints": [
+          "1.2.4"
+        ],
+        "skillId": "S08",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "A mono clip uses 1,000 samples/s for 3 s at 8 bits/sample. Calculate its raw size in bytes, excluding headers and compression.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Substitute the values",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Samples per second",
+                        "value": 1000
+                      },
+                      {
+                        "label": "Seconds",
+                        "value": 3
+                      },
+                      {
+                        "label": "Bits per sample",
+                        "value": 8
+                      }
+                    ],
+                    "unit": "bytes",
+                    "showResult": true,
+                    "divisor": 8,
+                    "divisorLabel": "Bits per byte"
+                  }
+                ]
+              },
+              {
+                "title": "Cancel the 8s",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Samples per second",
+                        "value": 1000
+                      },
+                      {
+                        "label": "Seconds",
+                        "value": 3
+                      },
+                      {
+                        "label": "Bytes per sample",
+                        "value": 1
+                      }
+                    ],
+                    "unit": "bytes",
+                    "showResult": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "8 bits per sample = 1 byte per sample."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "3,000 bytes",
+              "note": "Raw mono sound; no headers or compression."
+            }
+          }
+        }
       }
     },
     "045": {
@@ -3768,6 +4562,42 @@
         "specPoints": [
           "1.2.5"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L015"
+        ],
+        "specPoints": [
+          "2.1.3"
+        ],
+        "skillId": "S39",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "Perform one ascending bubble-sort pass from left to right on [8, 3, 6, 2]. Show the list after each comparison.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Worked example",
+                "blocks": [
+                  {
+                    "type": "bubble-pass-stepper",
+                    "values": [
+                      8,
+                      3,
+                      6,
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "3, 6, 2, 8",
+              "note": "The largest value reaches the right-hand end."
+            }
+          }
+        }
       }
     },
     "046": {
@@ -3778,6 +4608,55 @@
         "specPoints": [
           "1.2.5"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L013"
+        ],
+        "specPoints": [
+          "2.1.2"
+        ],
+        "skillId": "S13",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "A program inputs a number, doubles it and displays the result. Draw a flowchart for the algorithm.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Start and input",
+                "blocks": [
+                  {
+                    "type": "simple-diagram",
+                    "kind": "sequence",
+                    "reveal": 1,
+                    "input": "Input number",
+                    "process": "result = number * 2",
+                    "output": "Output result"
+                  }
+                ]
+              },
+              {
+                "title": "Add calculation and output",
+                "blocks": [
+                  {
+                    "type": "simple-diagram",
+                    "kind": "sequence",
+                    "reveal": 2,
+                    "input": "Input number",
+                    "process": "result = number * 2",
+                    "output": "Output result"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Start → input → calculation → output → End",
+              "note": "Use a process rectangle for the calculation."
+            }
+          }
+        }
       }
     },
     "047": {
@@ -3793,6 +4672,74 @@
           "answer": "1,440 bits and 180 bytes."
         },
         "auditNote": "Relocated existing Q3 from L042 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L010"
+        ],
+        "specPoints": [
+          "1.1.1"
+        ],
+        "skillId": "S10",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "A CPU fetches an instruction from memory address 120. The instruction is ADD 9. State the contents of MAR and MDR during this fetch.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Identify the address",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Register",
+                      "Value",
+                      "Meaning"
+                    ],
+                    "rows": [
+                      [
+                        "MAR",
+                        "120",
+                        "Memory address"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Identify the instruction",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Register",
+                      "Value",
+                      "Meaning"
+                    ],
+                    "rows": [
+                      [
+                        "MAR",
+                        "120",
+                        "Memory address"
+                      ],
+                      [
+                        "MDR",
+                        "ADD 9",
+                        "Instruction transferred"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "MAR = 120; MDR = ADD 9",
+              "note": "An address identifies a location, not the contents."
+            }
+          }
+        }
       }
     },
     "048": {
@@ -3808,6 +4755,70 @@
           "answer": "The CPU carries out the decoded instruction."
         },
         "auditNote": "Relocated existing Q3 from L054 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L012"
+        ],
+        "specPoints": [
+          "2.1.1"
+        ],
+        "skillId": "S12",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "A journey calculator uses distance 60 km and speed 30 km/h to calculate time in hours. Complete an input-process-output plan and calculate the output.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Identify input and process",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Part",
+                      "Details"
+                    ],
+                    "rows": [
+                      [
+                        "Input",
+                        "60 km; 30 km/h"
+                      ],
+                      [
+                        "Process",
+                        "distance ÷ speed"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Calculate the output",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Distance (km)",
+                        "value": 60
+                      }
+                    ],
+                    "unit": "hours",
+                    "showResult": true,
+                    "divisor": 30,
+                    "divisorLabel": "Speed (km/h)"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Input: 60, 30; process: divide; output: 2 hours",
+              "note": "IPO separates the data, calculation and result."
+            }
+          }
+        }
       }
     },
     "049": {
@@ -3823,6 +4834,62 @@
           "answer": "A small, fast storage location inside the CPU that holds data, instructions or addresses."
         },
         "auditNote": "Relocated existing Q3 from L055 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L048"
+        ],
+        "specPoints": [
+          "2.1.1",
+          "2.1.2"
+        ],
+        "skillId": "S14",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "A school library system is decomposed into Borrow books, Return books and Search catalogue. Draw a structure diagram showing these three subproblems beneath the main system.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Identify the main problem",
+                "blocks": [
+                  {
+                    "type": "simple-diagram",
+                    "kind": "hierarchy",
+                    "reveal": 1,
+                    "root": "Library system",
+                    "children": [
+                      "Borrow books",
+                      "Return books",
+                      "Search catalogue"
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Connect the subproblems",
+                "blocks": [
+                  {
+                    "type": "simple-diagram",
+                    "kind": "hierarchy",
+                    "reveal": 2,
+                    "root": "Library system",
+                    "children": [
+                      "Borrow books",
+                      "Return books",
+                      "Search catalogue"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Library system with three child tasks",
+              "note": "The links show decomposition, not execution order."
+            }
+          }
+        }
       }
     },
     "050": {
@@ -3848,6 +4915,74 @@
           "answer": "More clock cycles per second may allow more instructions to be processed per second."
         },
         "auditNote": "Relocated existing Q3 from L056 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L049"
+        ],
+        "specPoints": [
+          "2.1.2"
+        ],
+        "skillId": "S35",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "Trace the following OCR ERL code. Complete a trace table and give the output.",
+          "questionCode": "score = 7\nscore = score * 2\nscore = score - 3\nprint(score)",
+          "worked": {
+            "stepperType": "j277-erl-stepper",
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "score = 7\nscore = score * 2\nscore = score - 3\nprint(score)"
+                  }
+                ]
+              }
+            ],
+            "execution": [
+              {
+                "line": 1,
+                "description": "Assign 7 to score.",
+                "values": {
+                  "score": "7",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Double the old value.",
+                "values": {
+                  "score": "14",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Subtract 3 from 14.",
+                "values": {
+                  "score": "11",
+                  "output": ""
+                }
+              },
+              {
+                "line": 4,
+                "description": "Display 11.",
+                "values": {
+                  "score": "11",
+                  "output": "11"
+                }
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "11",
+              "note": "Use the updated value at each assignment."
+            }
+          }
+        }
       }
     },
     "052": {
@@ -3863,6 +4998,73 @@
           "answer": "A decision or condition with alternative paths."
         },
         "auditNote": "Relocated existing Q3 from L058 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L012"
+        ],
+        "specPoints": [
+          "2.1.1"
+        ],
+        "skillId": "S11",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "A journey planner needs to calculate a route using bus stops and bus times. It also receives seat colours and the driver's favourite food. Select the information needed and explain why the other details can be ignored.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Keep relevant information",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Information",
+                      "Reason"
+                    ],
+                    "rows": [
+                      [
+                        "Bus stops",
+                        "Needed for route"
+                      ],
+                      [
+                        "Bus times",
+                        "Needed for timing"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Ignore irrelevant information",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Information",
+                      "Reason"
+                    ],
+                    "rows": [
+                      [
+                        "Seat colours",
+                        "Do not affect route"
+                      ],
+                      [
+                        "Favourite food",
+                        "Does not affect route"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Keep stops and times; ignore seat colours and favourite food",
+              "note": "Abstraction focuses on relevant detail."
+            }
+          }
+        }
       }
     },
     "053": {
@@ -3873,6 +5075,96 @@
         "specPoints": [
           "1.2.3"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L019",
+          "L020"
+        ],
+        "specPoints": [
+          "2.2.1"
+        ],
+        "skillId": "S15",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "A school asks a pupil for their team name and displays it. Write an OCR ERL program using a meaningful variable. Test with Red and Green.",
+          "worked": {
+            "stepperType": "j277-erl-stepper",
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "team = input(\"Team name?\")\nprint(team)"
+                  }
+                ]
+              }
+            ],
+            "execution": [
+              {
+                "line": 1,
+                "description": "Test 1: enter Red.",
+                "values": {
+                  "team": "—",
+                  "output": ""
+                },
+                "run": 1
+              },
+              {
+                "line": 1,
+                "description": "Store the entered text in team.",
+                "values": {
+                  "team": "\"Red\"",
+                  "output": ""
+                },
+                "run": 1
+              },
+              {
+                "line": 2,
+                "description": "Display Red.",
+                "values": {
+                  "team": "\"Red\"",
+                  "output": "Red"
+                },
+                "run": 1
+              },
+              {
+                "line": 1,
+                "description": "Test 2: enter Green.",
+                "values": {
+                  "team": "—",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 1,
+                "description": "Store the entered text in team.",
+                "values": {
+                  "team": "\"Green\"",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 2,
+                "description": "Display Green.",
+                "values": {
+                  "team": "\"Green\"",
+                  "output": "Green"
+                },
+                "run": 2
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Red and Green in separate runs",
+              "note": "Store input before printing it."
+            }
+          }
+        }
       }
     },
     "054": {
@@ -3888,6 +5180,93 @@
           "answer": "Personal data may be used or shared without the person's knowledge or permission."
         },
         "auditNote": "Relocated existing Q3 from L048 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L052"
+        ],
+        "specPoints": [
+          "2.2.1",
+          "2.3.1"
+        ],
+        "skillId": "S47",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "A club charges a fixed £4 booking fee. Use the supplied constant in both missing expressions to calculate and print the totals for £10 and £15 activities.",
+          "questionCode": "const BOOKING_FEE = 4\nfirst = 10 + ...\nsecond = 15 + ...\nprint(first)\nprint(second)",
+          "worked": {
+            "stepperType": "j277-erl-stepper",
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "const BOOKING_FEE = 4\nfirst = 10 + BOOKING_FEE\nsecond = 15 + BOOKING_FEE\nprint(first)\nprint(second)"
+                  }
+                ]
+              }
+            ],
+            "execution": [
+              {
+                "line": 1,
+                "description": "Declare the fixed fee.",
+                "values": {
+                  "BOOKING_FEE": "4",
+                  "first": "—",
+                  "second": "—",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Add the named fee to 10.",
+                "values": {
+                  "BOOKING_FEE": "4",
+                  "first": "14",
+                  "second": "—",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Add the same fee to 15.",
+                "values": {
+                  "BOOKING_FEE": "4",
+                  "first": "14",
+                  "second": "19",
+                  "output": ""
+                }
+              },
+              {
+                "line": 4,
+                "description": "Display first.",
+                "values": {
+                  "BOOKING_FEE": "4",
+                  "first": "14",
+                  "second": "19",
+                  "output": "14"
+                }
+              },
+              {
+                "line": 5,
+                "description": "Display second.",
+                "values": {
+                  "BOOKING_FEE": "4",
+                  "first": "14",
+                  "second": "19",
+                  "output": "14\n19"
+                }
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "14 and 19",
+              "note": "Change the constant definition once to change both calculations."
+            }
+          }
+        }
       }
     },
     "055": {
@@ -3903,6 +5282,69 @@
           "answer": "ROM, because it is non-volatile. RAM is volatile."
         },
         "auditNote": "Relocated existing Q3 from L049 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L053"
+        ],
+        "specPoints": [
+          "2.2.1"
+        ],
+        "skillId": "S17",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "Calculate the results of 23 DIV 5 and 23 MOD 5 in OCR ERL. Show your working.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Find the whole-number quotient",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Expression",
+                      "Working",
+                      "Result"
+                    ],
+                    "rows": [
+                      [
+                        "23 DIV 5",
+                        "5 × 4 = 20",
+                        "4"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Find the remainder",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Expression",
+                      "Working",
+                      "Result"
+                    ],
+                    "rows": [
+                      [
+                        "23 MOD 5",
+                        "23 − 20",
+                        "3"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "DIV = 4; MOD = 3",
+              "note": "DIV gives the integer quotient; MOD gives the remainder."
+            }
+          }
+        }
       }
     },
     "056": {
@@ -3918,6 +5360,104 @@
           "answer": "The owner usually controls the source code. Users must follow the licence terms."
         },
         "auditNote": "Relocated existing Q3 from L051 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L055"
+        ],
+        "specPoints": [
+          "2.2.1"
+        ],
+        "skillId": "S18",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "A game displays Bonus only if a score is at least 10. Write an OCR ERL program using IF without ELSE. Test with scores 9 and 10.",
+          "worked": {
+            "stepperType": "j277-erl-stepper",
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "score = int(input(\"Score?\"))\nif score >= 10 then\n    print(\"Bonus\")\nendif"
+                  }
+                ]
+              }
+            ],
+            "execution": [
+              {
+                "line": 1,
+                "description": "Read test score 9.",
+                "values": {
+                  "score": "9",
+                  "output": ""
+                },
+                "run": 1
+              },
+              {
+                "line": 2,
+                "description": "9 >= 10 is false; skip the print.",
+                "values": {
+                  "score": "9",
+                  "output": ""
+                },
+                "run": 1
+              },
+              {
+                "line": 4,
+                "description": "End the selection; nothing is printed.",
+                "values": {
+                  "score": "9",
+                  "output": ""
+                },
+                "run": 1
+              },
+              {
+                "line": 1,
+                "description": "Start a new run with score 10.",
+                "values": {
+                  "score": "10",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 2,
+                "description": "10 >= 10 is true.",
+                "values": {
+                  "score": "10",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 3,
+                "description": "Display Bonus.",
+                "values": {
+                  "score": "10",
+                  "output": "Bonus"
+                },
+                "run": 2
+              },
+              {
+                "line": 4,
+                "description": "End the selection.",
+                "values": {
+                  "score": "10",
+                  "output": "Bonus"
+                },
+                "run": 2
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "9: no output; 10: Bonus",
+              "note": "Only the true branch executes."
+            }
+          }
+        }
       }
     },
     "057": {
@@ -3928,6 +5468,79 @@
         "specPoints": [
           "1.1.2"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L054"
+        ],
+        "specPoints": [
+          "2.2.1"
+        ],
+        "skillId": "S42",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "A pupil can join a trip if age >= 12 AND permission is true. A second rule is age >= 12 OR permission. Evaluate both rules for (11, true) and (13, false).",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Evaluate the age and permission tests",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Age",
+                      "Age >= 12",
+                      "Permission"
+                    ],
+                    "rows": [
+                      [
+                        "11",
+                        "false",
+                        "true"
+                      ],
+                      [
+                        "13",
+                        "true",
+                        "false"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Combine the Boolean values",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Test",
+                      "AND",
+                      "OR"
+                    ],
+                    "rows": [
+                      [
+                        "11, true",
+                        "false",
+                        "true"
+                      ],
+                      [
+                        "13, false",
+                        "false",
+                        "true"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Both tests: AND false, OR true",
+              "note": "AND needs both conditions; OR needs at least one."
+            }
+          }
+        }
       }
     },
     "058": {
@@ -3943,6 +5556,141 @@
           "answer": "Portability is how easy it is to carry. Durability is how well it resists damage."
         },
         "auditNote": "Relocated existing Q3 from L052 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L056"
+        ],
+        "specPoints": [
+          "2.2.1"
+        ],
+        "skillId": "S19",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "A game allows entry only if age is at least 12. If eligible, it displays Team when teamMember is true, otherwise Solo. If under 12, it displays Too young. Write nested IF code using the supplied variables. Test (11, true), (12, true), (12, false).",
+          "worked": {
+            "stepperType": "j277-erl-stepper",
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "if age >= 12 then\n    if teamMember then\n        print(\"Team\")\n    else\n        print(\"Solo\")\n    endif\nelse\n    print(\"Too young\")\nendif"
+                  }
+                ]
+              }
+            ],
+            "execution": [
+              {
+                "line": 1,
+                "description": "Test the age condition.",
+                "values": {
+                  "age": "11",
+                  "teamMember": "true",
+                  "output": ""
+                },
+                "run": 1
+              },
+              {
+                "line": 7,
+                "description": "Age condition false: choose outer ELSE.",
+                "values": {
+                  "age": "11",
+                  "teamMember": "true",
+                  "output": ""
+                },
+                "run": 1
+              },
+              {
+                "line": 8,
+                "description": "Display Too young.",
+                "values": {
+                  "age": "11",
+                  "teamMember": "true",
+                  "output": "Too young"
+                },
+                "run": 1
+              },
+              {
+                "line": 1,
+                "description": "Test the age condition.",
+                "values": {
+                  "age": "12",
+                  "teamMember": "true",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 2,
+                "description": "Test teamMember inside the age branch.",
+                "values": {
+                  "age": "12",
+                  "teamMember": "true",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 3,
+                "description": "Display Team.",
+                "values": {
+                  "age": "12",
+                  "teamMember": "true",
+                  "output": "Team"
+                },
+                "run": 2
+              },
+              {
+                "line": 1,
+                "description": "Test the age condition.",
+                "values": {
+                  "age": "12",
+                  "teamMember": "false",
+                  "output": ""
+                },
+                "run": 3
+              },
+              {
+                "line": 2,
+                "description": "Test teamMember inside the age branch.",
+                "values": {
+                  "age": "12",
+                  "teamMember": "false",
+                  "output": ""
+                },
+                "run": 3
+              },
+              {
+                "line": 4,
+                "description": "Choose the inner ELSE.",
+                "values": {
+                  "age": "12",
+                  "teamMember": "false",
+                  "output": ""
+                },
+                "run": 3
+              },
+              {
+                "line": 5,
+                "description": "Display Solo.",
+                "values": {
+                  "age": "12",
+                  "teamMember": "false",
+                  "output": "Solo"
+                },
+                "run": 3
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Too young; Team; Solo",
+              "note": "The inner decision is only reached when age is at least 12."
+            }
+          }
+        }
       }
     },
     "059": {
@@ -3953,6 +5701,42 @@
         "specPoints": [
           "2.2.1"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L015"
+        ],
+        "specPoints": [
+          "2.1.3"
+        ],
+        "skillId": "S39",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "Do one bubble-sort pass from left to right, smallest to largest, on [6, 1, 5, 3]. Show the array after each comparison. Which value ends up on the right?",
+          "worked": {
+            "steps": [
+              {
+                "title": "Worked example",
+                "blocks": [
+                  {
+                    "type": "bubble-pass-stepper",
+                    "values": [
+                      6,
+                      1,
+                      5,
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "1, 5, 3, 6",
+              "note": "6 reaches the right end."
+            }
+          }
+        }
       }
     },
     "060": {
@@ -3968,6 +5752,167 @@
           "answer": "It anticipates invalid, unexpected or malicious input and handles it safely."
         },
         "auditNote": "Relocated existing Q3 from L065 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L057"
+        ],
+        "specPoints": [
+          "2.2.1"
+        ],
+        "skillId": "S20",
+        "auditNote": "Q4 allocation batch 031–060; previously taught content; visual/ERL answer staged for review.",
+        "replacement": {
+          "question": "A fundraiser receives £5 on each of four days. Write an OCR ERL FOR loop to calculate and display the total after all four days.",
+          "worked": {
+            "stepperType": "j277-erl-stepper",
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "total = 0\nfor day = 1 to 4\n    total = total + 5\nnext day\nprint(total)"
+                  }
+                ]
+              }
+            ],
+            "execution": [
+              {
+                "line": 1,
+                "description": "Initialise total to zero.",
+                "values": {
+                  "day": "—",
+                  "total": "0",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Begin iteration 1.",
+                "values": {
+                  "day": "1",
+                  "total": "0",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Add 5 to total.",
+                "values": {
+                  "day": "1",
+                  "total": "5",
+                  "output": ""
+                }
+              },
+              {
+                "line": 4,
+                "description": "Move to the next iteration.",
+                "values": {
+                  "day": "1",
+                  "total": "5",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Begin iteration 2.",
+                "values": {
+                  "day": "2",
+                  "total": "5",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Add 5 to total.",
+                "values": {
+                  "day": "2",
+                  "total": "10",
+                  "output": ""
+                }
+              },
+              {
+                "line": 4,
+                "description": "Move to the next iteration.",
+                "values": {
+                  "day": "2",
+                  "total": "10",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Begin iteration 3.",
+                "values": {
+                  "day": "3",
+                  "total": "10",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Add 5 to total.",
+                "values": {
+                  "day": "3",
+                  "total": "15",
+                  "output": ""
+                }
+              },
+              {
+                "line": 4,
+                "description": "Move to the next iteration.",
+                "values": {
+                  "day": "3",
+                  "total": "15",
+                  "output": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Begin iteration 4.",
+                "values": {
+                  "day": "4",
+                  "total": "15",
+                  "output": ""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Add 5 to total.",
+                "values": {
+                  "day": "4",
+                  "total": "20",
+                  "output": ""
+                }
+              },
+              {
+                "line": 4,
+                "description": "The final iteration ends.",
+                "values": {
+                  "day": "4",
+                  "total": "20",
+                  "output": ""
+                }
+              },
+              {
+                "line": 5,
+                "description": "Display the accumulated total.",
+                "values": {
+                  "day": "—",
+                  "total": "20",
+                  "output": "20"
+                }
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "20",
+              "note": "The trace stays continuous throughout the four iterations."
+            }
+          }
+        }
       }
     },
     "061": {
