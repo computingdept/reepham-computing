@@ -36,10 +36,10 @@ chips.forEach(function(chip){
 vocabulary.sort(function(a,b){return b.length-a.length});
 vocabulary=vocabulary.slice(0,20);
 
-function textNodes(root){
+function textNodes(root,blocked=excluded){
   var walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[],node;
   while((node=walk.nextNode())){
-    if(!node.nodeValue.trim()||!node.parentElement||node.parentElement.closest(excluded))continue;
+    if(!node.nodeValue.trim()||!node.parentElement||node.parentElement.closest(blocked))continue;
     nodes.push(node);
   }
   return nodes;
@@ -64,9 +64,14 @@ function markVocabulary(){
     var page=document.getElementById(id);
     if(!page)return;
     var used=new Set(),count=0;
+    // H446 New Learning stages are authored teaching text, not hidden answers.
+    // Mark later steps before they are revealed; preserve all other phase rules.
+    var blocked=id==='new-learning'&&/^\/lessons\/h446\//i.test(location.pathname)
+      ?excluded.replace('[hidden]','[hidden]:not(.nl-stage):not(#new-learning)')
+      :excluded;
     page.querySelectorAll('h2,h3,p,li').forEach(function(block){
-      if(count>=6||block.closest(excluded)||block.querySelector('mark'))return;
-      var nodes=textNodes(block);
+      if(count>=6||block.closest(blocked)||block.querySelector('mark'))return;
+      var nodes=textNodes(block,blocked);
       for(var i=0;i<vocabulary.length;i++){
         var term=vocabulary[i];
         if(used.has(term.toLowerCase()))continue;
