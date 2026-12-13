@@ -1991,7 +1991,7 @@ function logicCircuitStates(b){
     const a=i>>2,c=i&1,bv=(i>>1)&1,x=op(a,bv,b.first),q=op(x,c,b.second);
     return [a,bv,c,x,q];
   });
-  return [{row:-1,phase:0},{row:-1,phase:1},...rows.flatMap((_,row)=>[{row,phase:2},{row,phase:3}])].map(state=>({...state,rows}));
+  return Array.from({length:5},(_,phase)=>({phase,rows}));
 }
 function buildLogicCircuitStepper(b){
   const states=logicCircuitStates(b);
@@ -2003,7 +2003,7 @@ function buildLogicCircuitStepper(b){
   const detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');root.append(top,s,detail);
   let stage=0;
   const update=()=>{
-    const {row,phase,rows}=states[stage],current=row>=0?rows[row]:null,parts=[];
+    const {phase,rows}=states[stage],parts=[];
     status.textContent='Step '+(stage+1)+' of '+states.length;
     const ink='#183d2f',green='#16754c',muted='#64748b',amber='#b45309',edge='#90b2a1';
     const t=(x,y,v,extra={})=>parts.push(svgEl('text',{x,y,'text-anchor':'middle','font-family':'Arial,sans-serif','font-size':17,'font-weight':600,fill:ink,...extra},v));
@@ -2014,28 +2014,28 @@ function buildLogicCircuitStepper(b){
       t(x+37,y+5,kind,{'font-size':15});
       return and?x:x+9;
     };
-    const v=(i,visible=true)=>current&&visible?String(current[i]):'—';
-    const first=gate(97,43,b.first,phase===0||phase===2);
-    line(52,27,first,27);line(52,59,first,59);t(26,32,'A '+v(0));t(26,64,'B '+v(1));
-    line(171,43,265,43);t(218,30,'X '+v(3,phase>=2),{fill:phase===2?amber:green});
+    const first=gate(97,43,b.first,phase===0||phase===3);
+    line(52,27,first,27);line(52,59,first,59);t(26,32,'A');t(26,64,'B');
+    line(171,43,265,43);t(218,30,'X',{fill:phase===3?amber:green});
     if(phase>=1){
-      const second=gate(310,59,b.second,phase===1||phase===3);
-      line(265,43,second,43);line(265,75,second,75);t(241,80,'C '+v(2));
-      line(384,59,465,59);t(491,64,'Q '+v(4,phase===3),{fill:phase===3?amber:green});
+      const second=gate(310,59,b.second,phase===1||phase===4);
+      line(265,43,second,43);line(265,75,second,75);t(241,80,'C');
+      line(384,59,465,59);t(491,64,'Q',{fill:phase===4?amber:green});
     }
     const headings=['A','B','C','X','Q'],w=88,rh=24,x0=40,y0=104;
-    const visible=(i,j)=>j<3||i<row||i===row&&(j===3&&phase>=2||j===4&&phase===3);
+    const visible=(i,j)=>j<3?phase>=2:j===3?phase>=3:phase>=4;
     const cell=(i,j,val,header=false)=>{
-      const x=x0+j*w,y=y0+(i+1)*rh,active=i===row&&!header,revealed=val!==null;
-      const output=j>=3,focus=active&&((phase===2&&j===3)||(phase===3&&j===4));
-      parts.push(svgEl('rect',{x,y,width:w,height:rh,fill:header?'#e3f2e8':focus?'#fef3c7':active?'#e3f2e8':output&&revealed?'#eef6f0':'#f8faf9',stroke:focus?amber:edge,'stroke-width':focus?2:1}));
+      const x=x0+j*w,y=y0+(i+1)*rh,active=phase===2&&j<3,revealed=val!==null;
+      const output=j>=3,focus=(phase===3&&j===3)||(phase===4&&j===4);
+      parts.push(svgEl('rect',{x,y,width:w,height:rh,fill:focus?'#fef3c7':header?'#e3f2e8':active?'#e3f2e8':output&&revealed?'#eef6f0':'#f8faf9',stroke:focus?amber:edge,'stroke-width':focus?2:1}));
       t(x+w/2,y+17,revealed?val:'—',{'font-size':16,'font-weight':header||active||output&&revealed?700:500,fill:focus?amber:revealed?ink:muted});
     };
     headings.forEach((name,j)=>cell(-1,j,name,true));
     rows.forEach((values,i)=>values.forEach((val,j)=>cell(i,j,visible(i,j)?val:null)));
     s.replaceChildren(...parts);
-    const title=phase===0?'Draw the first gate':phase===1?'Connect the second gate':'Row '+(row+1)+' of 8 · '+(phase===2?'Calculate X':'Calculate Q');
-    const explanation=phase===0?'X = A '+b.first+' B':phase===1?'Q = X '+b.second+' C':phase===2?current[0]+' '+b.first+' '+current[1]+' = '+current[3]:current[3]+' '+b.second+' '+current[2]+' = '+current[4];
+    const title=['Draw the first gate','Connect the second gate','List the eight input combinations','Calculate column X','Calculate column Q'][phase];
+    const rule=g=>g==='AND'?'both inputs are 1':'at least one input is 1';
+    const explanation=phase===0?'X = A '+b.first+' B':phase===1?'Q = X '+b.second+' C':phase===2?'List 000 to 111 in binary order.':phase===3?'X = A '+b.first+' B. Write 1 when '+rule(b.first)+'.':'Q = X '+b.second+' C. Write 1 when '+rule(b.second)+'.';
     detail.replaceChildren(h('h3','',title),h('p','',explanation+(stage===states.length-1?' · Truth table complete.':'')));
     s.setAttribute('aria-label',title+'. '+explanation+'. '+rows.map((values,i)=>values.map((val,j)=>visible(i,j)?val:'not revealed').join(', ')).join('; '));
   };
