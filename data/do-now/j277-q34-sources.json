@@ -1520,18 +1520,26 @@
           "1.2.4 Characters"
         ],
         "skillId": "S06",
-        "auditNote": "Staged for teacher review; publication remains gated to L129. OCR J277 v3.1 (May 2026), pp. 8–9. No shared renderer edits.",
+        "auditNote": "Reviewed numerical pilot enabled. Uses shared school-green calculation visual, aligned with Skills Builder; classroom preview pending.",
         "replacement": {
           "question": "A character code uses 6 bits. How many characters can it represent? Explain whether it can represent 65 characters.",
           "worked": {
             "presentation": "stepper",
             "steps": [
               {
-                "title": "Count possible patterns",
+                "title": "Count the possible patterns",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "2 × 2 × 2 × 2 × 2 × 2\n= 64"
+                    "type": "numerical-calculation",
+                    "mode": "capacity",
+                    "depths": [
+                      6
+                    ],
+                    "unit": "characters"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Each bit has two possible values. 2^6 = 64."
                   }
                 ]
               },
@@ -1539,8 +1547,17 @@
                 "title": "Compare with the requirement",
                 "blocks": [
                   {
+                    "type": "numerical-calculation",
+                    "mode": "capacity",
+                    "depths": [
+                      6
+                    ],
+                    "unit": "characters",
+                    "required": 65
+                  },
+                  {
                     "type": "text",
-                    "text": "65 characters need 65 different codes. Six bits provide only 64."
+                    "text": "64 codes are not enough for 65 different characters."
                   }
                 ]
               }
@@ -1577,56 +1594,66 @@
           "1.2.4 Images"
         ],
         "skillId": "S07",
-        "auditNote": "Staged for teacher review; publication remains gated to L129. OCR J277 v3.1 (May 2026), pp. 8–9. No shared renderer edits.",
+        "auditNote": "Reviewed numerical pilot enabled. Uses shared school-green calculation visual, aligned with Skills Builder; classroom preview pending.",
         "replacement": {
           "question": "(a) A bitmap uses 5 bits per pixel. How many colours are possible at 5 and 6 bits?\n(b) A 50 × 20 image doubles in width and height. At the same colour depth, explain how its pixel count and size change.",
           "worked": {
             "presentation": "stepper",
             "steps": [
               {
-                "title": "Calculate colour capacity",
+                "title": "Compare colour capacities",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "5 bits: 2^5 = 32\n6 bits: 2^6 = 64"
-                  }
-                ]
-              },
-              {
-                "title": "Calculate the pixel counts",
-                "blocks": [
-                  {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Image",
-                      "Width × height",
-                      "Pixels"
+                    "type": "numerical-calculation",
+                    "mode": "capacity",
+                    "depths": [
+                      5,
+                      6
                     ],
-                    "rows": [
-                      [
-                        "Original",
-                        "50 × 20",
-                        "1,000"
-                      ],
-                      [
-                        "Larger",
-                        "100 × 40",
-                        "4,000"
-                      ]
-                    ]
-                  }
-                ]
-              },
-              {
-                "title": "Compare raw pixel data",
-                "blocks": [
-                  {
-                    "type": "code",
-                    "text": "4,000 ÷ 1,000 = 4"
+                    "unit": "colours"
                   },
                   {
                     "type": "text",
-                    "text": "The number of bits per pixel stays the same."
+                    "text": "Adding one bit doubles the number of possible colours."
+                  }
+                ]
+              },
+              {
+                "title": "Double both dimensions",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "image-scale",
+                    "width": 50,
+                    "height": 20,
+                    "factor": 2
+                  },
+                  {
+                    "type": "text",
+                    "text": "The rectangles are schematic, not individual pixels. Twice the width and twice the height gives four times the pixels."
+                  }
+                ]
+              },
+              {
+                "title": "Compare the pixel data",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "New pixel count",
+                        "value": 4000
+                      }
+                    ],
+                    "unit": "times",
+                    "showResult": true,
+                    "divisor": 1000,
+                    "divisorLabel": "Original pixel count"
+                  },
+                  {
+                    "type": "text",
+                    "text": "At the same colour depth, four times as many pixels require four times as many bits."
                   }
                 ]
               }
@@ -1662,18 +1689,30 @@
           "1.2.3"
         ],
         "skillId": "S05",
-        "auditNote": "Staged for teacher review; publication remains gated to L129. OCR J277 v3.1 (May 2026), pp. 8–9. No shared renderer edits.",
+        "auditNote": "Reviewed numerical pilot enabled. Uses shared school-green calculation visual, aligned with Skills Builder; classroom preview pending.",
         "replacement": {
           "question": "A school saves four text files. Each file is 2,500 bytes. Calculate the total size in bytes and KB. Use 1 KB = 1,000 bytes.",
           "worked": {
             "presentation": "stepper",
             "steps": [
               {
-                "title": "Calculate total bytes",
+                "title": "Calculate the total bytes",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "4 × 2,500 = 10,000 bytes"
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Number of files",
+                        "value": 4
+                      },
+                      {
+                        "label": "Bytes per file",
+                        "value": 2500
+                      }
+                    ],
+                    "unit": "bytes",
+                    "showResult": true
                   }
                 ]
               },
@@ -1681,8 +1720,18 @@
                 "title": "Convert bytes to KB",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "10,000 ÷ 1,000 = 10 KB"
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Total bytes",
+                        "value": 10000
+                      }
+                    ],
+                    "unit": "KB",
+                    "showResult": true,
+                    "divisor": 1000,
+                    "divisorLabel": "Bytes per KB"
                   }
                 ]
               }
@@ -1719,36 +1768,94 @@
           "1.2.4 Sound"
         ],
         "skillId": "S08",
-        "auditNote": "Staged for teacher review; publication remains gated to L129. OCR J277 v3.1 (May 2026), pp. 8–9. No shared renderer edits.",
+        "auditNote": "Reviewed numerical pilot enabled. Uses shared school-green calculation visual, aligned with Skills Builder; classroom preview pending.",
         "replacement": {
           "question": "A mono clip uses 2,000 samples/s for 3 s at 8 bits/sample. Calculate its raw size in bytes, excluding headers and compression.",
           "worked": {
             "presentation": "stepper",
             "steps": [
               {
-                "title": "Calculate the number of samples",
+                "title": "Substitute into the file-size formula",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "2,000 × 3 = 6,000 samples"
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Samples per second",
+                        "value": 2000
+                      },
+                      {
+                        "label": "Seconds",
+                        "value": 3
+                      },
+                      {
+                        "label": "Bits per sample",
+                        "value": 8
+                      }
+                    ],
+                    "unit": "bytes",
+                    "showResult": false,
+                    "divisor": 8,
+                    "divisorLabel": "Bits per byte"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Multiply sample rate × duration × bit depth, then divide by 8."
                   }
                 ]
               },
               {
-                "title": "Calculate the size in bits",
+                "title": "Cancel the 8s",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "6,000 × 8 = 48,000 bits"
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Samples per second",
+                        "value": 2000
+                      },
+                      {
+                        "label": "Seconds",
+                        "value": 3
+                      },
+                      {
+                        "label": "Bytes per sample",
+                        "value": 1
+                      }
+                    ],
+                    "unit": "bytes",
+                    "showResult": false
+                  },
+                  {
+                    "type": "text",
+                    "text": "8 bits per sample ÷ 8 bits per byte = 1 byte per sample."
                   }
                 ]
               },
               {
-                "title": "Convert to bytes",
+                "title": "Calculate the result",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "48,000 ÷ 8 = 6,000 bytes"
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Samples per second",
+                        "value": 2000
+                      },
+                      {
+                        "label": "Seconds",
+                        "value": 3
+                      },
+                      {
+                        "label": "Bytes per sample",
+                        "value": 1
+                      }
+                    ],
+                    "unit": "bytes",
+                    "showResult": true
                   }
                 ]
               }
@@ -1785,27 +1892,50 @@
           "1.2.5"
         ],
         "skillId": "S09",
-        "auditNote": "Staged for teacher review; publication remains gated to L129. OCR J277 v3.1 (May 2026), pp. 8–9. No shared renderer edits.",
+        "auditNote": "Reviewed numerical pilot enabled. Uses shared school-green calculation visual, aligned with Skills Builder; classroom preview pending.",
         "replacement": {
           "question": "A program file is 800 KB. After compression it is 500 KB. Calculate the storage saved in KB. Explain why lossless compression should be used for the program.",
           "worked": {
             "presentation": "stepper",
             "steps": [
               {
-                "title": "Calculate storage saved",
+                "title": "Calculate the storage saved",
                 "blocks": [
                   {
-                    "type": "code",
-                    "text": "800 − 500 = 300 KB"
+                    "type": "numerical-calculation",
+                    "mode": "compression",
+                    "original": 800,
+                    "compressed": 500,
+                    "unit": "KB"
                   }
                 ]
               },
               {
-                "title": "Choose the compression type",
+                "title": "Choose lossless compression",
                 "blocks": [
                   {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Type",
+                      "What happens when restored"
+                    ],
+                    "rows": [
+                      [
+                        "Lossless",
+                        "Original code restored exactly"
+                      ],
+                      [
+                        "Lossy",
+                        "Some original data is lost"
+                      ]
+                    ],
+                    "emphasizeRows": [
+                      0
+                    ]
+                  },
+                  {
                     "type": "text",
-                    "text": "Lossless compression restores the original data exactly. Lossy compression may remove information needed by the program."
+                    "text": "Program code must be restored without losing information."
                   }
                 ]
               }
