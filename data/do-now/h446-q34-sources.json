@@ -3357,40 +3357,13 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace the registers",
+                "title": "Trace the registers and buses",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Register",
-                      "Value",
-                      "Purpose"
-                    ],
-                    "rows": [
-                      [
-                        "MAR",
-                        "80",
-                        "Address requested"
-                      ],
-                      [
-                        "MDR",
-                        "ADD 4",
-                        "Contents read"
-                      ],
-                      [
-                        "CIR",
-                        "ADD 4",
-                        "Instruction held"
-                      ],
-                      [
-                        "ACC",
-                        "13",
-                        "9 + 4"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      3
-                    ]
+                    "type": "cpu-fetch-stepper",
+                    "pc": 80,
+                    "acc": 9,
+                    "operand": 4
                   }
                 ]
               }
@@ -8707,40 +8680,13 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace registers",
+                "title": "Trace the registers and buses",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Register",
-                      "Value",
-                      "Role"
-                    ],
-                    "rows": [
-                      [
-                        "MAR",
-                        "64",
-                        "Address"
-                      ],
-                      [
-                        "MDR",
-                        "ADD 6",
-                        "Data read"
-                      ],
-                      [
-                        "CIR",
-                        "ADD 6",
-                        "Current instruction"
-                      ],
-                      [
-                        "ACC",
-                        "17",
-                        "11 + 6"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      3
-                    ]
+                    "type": "cpu-fetch-stepper",
+                    "pc": 64,
+                    "acc": 11,
+                    "operand": 6
                   }
                 ]
               }
@@ -19451,35 +19397,13 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace a memory read",
+                "title": "Trace the three buses",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Bus",
-                      "Value / signal",
-                      "Direction"
-                    ],
-                    "rows": [
-                      [
-                        "Address",
-                        "240",
-                        "CPU → memory"
-                      ],
-                      [
-                        "Control",
-                        "Read",
-                        "CPU → memory"
-                      ],
-                      [
-                        "Data",
-                        "73",
-                        "Memory → CPU"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      2
-                    ]
+                    "type": "cpu-focus-stepper",
+                    "mode": "read",
+                    "address": 240,
+                    "value": 73
                   }
                 ]
               }
@@ -19626,34 +19550,15 @@
           "worked": {
             "steps": [
               {
-                "title": "Trace the accumulator",
+                "title": "Trace the ALU and accumulator",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Instruction",
-                      "Calculation",
-                      "ACC"
-                    ],
-                    "rows": [
-                      [
-                        "Initial",
-                        "—",
-                        "8"
-                      ],
-                      [
-                        "ADD 5",
-                        "8 + 5",
-                        "13"
-                      ],
-                      [
-                        "ADD 3",
-                        "13 + 3",
-                        "16"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      2
+                    "type": "cpu-focus-stepper",
+                    "mode": "acc",
+                    "acc": 8,
+                    "operands": [
+                      5,
+                      3
                     ]
                   }
                 ]
