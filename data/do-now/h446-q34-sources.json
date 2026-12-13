@@ -3606,23 +3606,27 @@
           "L107"
         ],
         "replacement": {
-          "question": "A system has fixed-size pages of 100 bytes. Its page table maps page 0 to frame 2, page 1 to frame 5 and page 2 to frame 0. For virtual addresses 135 and 214, identify the page, offset and RAM address. RAM address = frame × 100 + offset.",
+          "question": "A program is split into three equal-sized pages P0, P1 and P2. RAM has six equal-sized locations, numbered 0 to 5. Only locations 0, 2 and 5 are free. Show how the pages can be allocated, using the first free location each time. Explain one benefit of paging.",
           "worked": {
             "steps": [
               {
-                "title": "Translate virtual addresses",
+                "title": "Explain memory management",
                 "blocks": [
                   {
-                    "type": "page-mapping-stepper",
-                    "pageSize": 100,
-                    "frames": [
-                      2,
-                      5,
-                      0
+                    "type": "memory-concept-stepper",
+                    "mode": "allocate",
+                    "ram": [
+                      null,
+                      "Other",
+                      null,
+                      "Other",
+                      "Other",
+                      null
                     ],
-                    "addresses": [
-                      135,
-                      214
+                    "pages": [
+                      "P0",
+                      "P1",
+                      "P2"
                     ]
                   }
                 ]
@@ -3630,8 +3634,8 @@
             ],
             "final": {
               "label": "FINAL ANSWER",
-              "value": "135 → 535; 214 → 14",
-              "note": "The offset stays the same."
+              "value": "P0 → 0; P1 → 2; P2 → 5",
+              "note": "Pages can use separate free blocks in RAM; they do not need to be adjacent."
             }
           }
         }
@@ -8989,24 +8993,26 @@
           "L107"
         ],
         "replacement": {
-          "question": "A page size is 200 bytes. Page 0 maps to frame 3, page 1 to frame 0 and page 2 to frame 4. Translate virtual addresses 175, 260 and 425. Use physical address = frame × 200 + offset.",
+          "question": "An operating system's page table records P0 in RAM location 3, P1 in location 0 and P2 in location 4. State the location of each page and explain why the operating system needs a page table.",
           "worked": {
             "steps": [
               {
-                "title": "Translate virtual addresses",
+                "title": "Explain memory management",
                 "blocks": [
                   {
-                    "type": "page-mapping-stepper",
-                    "pageSize": 200,
-                    "frames": [
-                      3,
-                      0,
-                      4
+                    "type": "memory-concept-stepper",
+                    "mode": "lookup",
+                    "ram": [
+                      "P1",
+                      "Other",
+                      "Other",
+                      "P0",
+                      "P2"
                     ],
-                    "addresses": [
-                      175,
-                      260,
-                      425
+                    "pages": [
+                      "P0",
+                      "P1",
+                      "P2"
                     ]
                   }
                 ]
@@ -9014,7 +9020,8 @@
             ],
             "final": {
               "label": "FINAL ANSWER",
-              "value": "775,60,825"
+              "value": "P0 → 3; P1 → 0; P2 → 4",
+              "note": "The page table records page locations so the OS can locate the required data or instructions."
             }
           }
         }
@@ -9027,7 +9034,7 @@
         ],
         "replacement": {
           "question": "Why might a process wait for a page to be loaded into RAM?",
-          "answer": "The required page is not currently resident in physical memory and must be retrieved."
+          "answer": "The required page is on secondary storage and must be loaded into RAM before it can be used."
         }
       },
       "q4": {
@@ -10437,7 +10444,7 @@
           "L107"
         ],
         "replacement": {
-          "question": "Which data structure maps virtual memory pages to physical memory frames?",
+          "question": "Which data structure records where pages are stored in memory?",
           "answer": "A page table."
         }
       },
@@ -12260,33 +12267,32 @@
           "L107"
         ],
         "replacement": {
-          "question": "A virtual memory system has pages of 100 bytes. Page 0 maps to frame 4, page 1 to frame 2 and page 2 is not in RAM. Translate virtual addresses 35 and 168 into physical addresses; explain what happens when address 240 is accessed. Use frame × 100 + offset.",
+          "question": "RAM is full. It contains pages P0 and P1. Page P2 is on secondary storage and is now needed. P1 is not currently required. Explain how the operating system uses virtual memory to make P2 available, and why this may reduce performance.",
           "worked": {
             "steps": [
               {
-                "title": "Translate virtual addresses",
+                "title": "Explain memory management",
                 "blocks": [
                   {
-                    "type": "page-mapping-stepper",
-                    "pageSize": 100,
-                    "frames": [
-                      4,
-                      2,
-                      null
+                    "type": "memory-concept-stepper",
+                    "mode": "swap",
+                    "ram": [
+                      "P0",
+                      "P1"
                     ],
-                    "addresses": [
-                      35,
-                      168,
-                      240
-                    ]
+                    "secondary": [
+                      "P2"
+                    ],
+                    "incoming": "P2",
+                    "outgoing": "P1"
                   }
                 ]
               }
             ],
             "final": {
               "label": "FINAL ANSWER",
-              "value": "435 and 268; page 2 must be loaded",
-              "note": "The OS updates the page table when the required page is loaded."
+              "value": "Move P1 out; load P2 into RAM; update the page table.",
+              "note": "Secondary storage is slower than RAM, so frequent transfers reduce performance."
             }
           }
         }
