@@ -17,14 +17,15 @@ export function buildErlStepper(worked,renderPanel){
   codeArea.className='erl-stepper-code';side.className='erl-stepper-side';
   codeArea.append(...Array.from(root.children));root.append(codeArea,side);
   const fields=[];
-  // Trace table records assignments/parameter values, not the synthetic
-  // returned-value field or terminal output. Scope exits are not assignments.
+  // Variable changes and newly printed output occupy trace rows in execution
+  // order. The synthetic returned-value field and scope exits are not assignments.
   const variables=keys.filter(key=>key!=='output'&&key!=='returned');
+  const hasOutput=keys.includes('output');
   const rows=[];
   const table=document.createElement('table'),head=document.createElement('thead'),header=document.createElement('tr'),body=document.createElement('tbody');
   table.className='erl-stepper-trace';table.setAttribute('aria-label','Trace table');
   const caption=document.createElement('caption');caption.textContent='Trace table';table.append(caption);
-  for(const name of ['Line',...variables]){
+  for(const name of ['Line',...variables,...(hasOutput?['Output']:[])]){
     const th=document.createElement('th');th.scope='col';th.textContent=name;header.append(th);
   }
   head.append(header);table.append(head,body);
@@ -32,13 +33,18 @@ export function buildErlStepper(worked,renderPanel){
   frames.forEach((frame,i)=>{
     const previous=i?frames[i-1].values:{};
     const changes=variables.map(key=>known(frame.values[key])&&frame.values[key]!==previous[key]?String(frame.values[key]):'');
+    if(hasOutput){
+      const before=String(previous.output??''),after=String(frame.values.output??'');
+      const printed=after===before?'':after.startsWith(before)?after.slice(before.length).replace(/^\n/,''):after;
+      changes.push(printed);
+    }
     if(!changes.some(value=>value!==''))return;
     const row=document.createElement('tr'),values=[String(frame.line),...changes];
     const cells=values.map(()=>{const td=document.createElement('td');row.append(td);return td;});
     body.append(row);rows.push({frame:i,cells,values});
   });
-  if(variables.length)side.append(table);
-  if(keys.includes('output')){
+  if(variables.length||hasOutput)side.append(table);
+  if(hasOutput){
     const terminal=document.createElement('div'),label=document.createElement('span'),output=document.createElement('pre');
     terminal.className='erl-stepper-terminal';
     label.textContent='Terminal output';output.setAttribute('data-nl-exec-value','output');
