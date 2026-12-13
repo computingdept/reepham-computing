@@ -212,12 +212,64 @@
           "worked": {
             "steps": [
               {
-                "title": "Calculate waves and times",
+                "title": "Calculate time on one core",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "1 core: 18 × 2 = 36 s\n3 cores: 18 ÷ 3 = 6 waves\n6 × 2 = 12 s",
+                    "text": "18 × 2 = 36 s",
                     "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "One core completes 18 jobs in sequence."
+                  }
+                ]
+              },
+              {
+                "title": "Divide the jobs between three cores",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Core",
+                      "Number of jobs",
+                      "Time"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "6",
+                        "12 s"
+                      ],
+                      [
+                        "2",
+                        "6",
+                        "12 s"
+                      ],
+                      [
+                        "3",
+                        "6",
+                        "12 s"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "The three cores work at the same time."
+                  }
+                ]
+              },
+              {
+                "title": "Compare the completion times",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "1 core: 36 s\n3 cores: 12 s\n36 ÷ 12 = 3",
+                    "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "The ideal speed-up is 3."
                   }
                 ]
               }
@@ -226,7 +278,8 @@
               "label": "FINAL ANSWER",
               "value": "36 s versus 12 s",
               "note": "Ideal speed-up = 36 ÷ 12 = 3."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -1394,11 +1447,21 @@
           "worked": {
             "steps": [
               {
-                "title": "Apply one law at a time",
+                "title": "Apply De Morgan's law",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "¬(¬A ∧ ¬B)\n= ¬¬A ∨ ¬¬B   De Morgan\n= A ∨ B        Double negation",
+                    "text": "¬(¬A ∧ ¬B)\n= ¬¬A ∨ ¬¬B",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "Apply double negation",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "¬¬A ∨ ¬¬B\n= A ∨ B",
                     "emphasizeLast": true
                   }
                 ]
@@ -1407,7 +1470,8 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "A ∨ B"
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -3005,11 +3069,31 @@
           "worked": {
             "steps": [
               {
-                "title": "Factor and negate",
+                "title": "Apply the distributive law",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "(A ∧ B) ∨ (A ∧ C)\n= A ∧ (B ∨ C)   Distributive\n¬(A ∧ (B ∨ C))\n= ¬A ∨ ¬(B ∨ C)\n= ¬A ∨ (¬B ∧ ¬C)",
+                    "text": "(A ∧ B) ∨ (A ∧ C)\n= A ∧ (B ∨ C)",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "Negate the simplified expression",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "¬(A ∧ (B ∨ C))\n= ¬A ∨ ¬(B ∨ C)",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "Apply De Morgan again",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "¬A ∨ ¬(B ∨ C)\n= ¬A ∨ (¬B ∧ ¬C)",
                     "emphasizeLast": true
                   }
                 ]
@@ -3019,7 +3103,8 @@
               "label": "FINAL ANSWER",
               "value": "A ∧ (B ∨ C) (distribution); negation: ¬A ∨ (¬B ∧ ¬C)",
               "note": "The last two steps use De Morgan."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -5574,11 +5659,31 @@
           "worked": {
             "steps": [
               {
-                "title": "Apply De Morgan and double negation",
+                "title": "Apply De Morgan's law",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "¬(¬A ∨ (B ∧ C))\n= ¬¬A ∧ ¬(B ∧ C)\n= A ∧ ¬(B ∧ C)\n= A ∧ (¬B ∨ ¬C)",
+                    "text": "¬(¬A ∨ (B ∧ C))\n= ¬¬A ∧ ¬(B ∧ C)",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "Apply double negation",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "¬¬A ∧ ¬(B ∧ C)\n= A ∧ ¬(B ∧ C)",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "Apply De Morgan again",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "A ∧ ¬(B ∧ C)\n= A ∧ (¬B ∨ ¬C)",
                     "emphasizeLast": true
                   }
                 ]
@@ -5587,7 +5692,8 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "A ∧ (¬B ∨ ¬C); De Morgan, double negation, De Morgan"
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -6405,11 +6511,21 @@
           "worked": {
             "steps": [
               {
-                "title": "Apply the laws",
+                "title": "Apply De Morgan's law",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "¬(A ∨ ¬(B ∧ C))\n= ¬A ∧ ¬¬(B ∧ C)   De Morgan\n= ¬A ∧ (B ∧ C)     Double negation",
+                    "text": "¬(A ∨ ¬(B ∧ C))\n= ¬A ∧ ¬¬(B ∧ C)",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "Apply double negation",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "¬A ∧ ¬¬(B ∧ C)\n= ¬A ∧ (B ∧ C)",
                     "emphasizeLast": true
                   }
                 ]
@@ -6418,7 +6534,8 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "¬A ∧ B ∧ C"
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -8120,11 +8237,31 @@
           "worked": {
             "steps": [
               {
-                "title": "Factor and negate",
+                "title": "Apply the distributive law",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "(X ∨ Y) ∧ (X ∨ Z)\n= X ∨ (Y ∧ Z)   Distribution\n¬(X ∨ (Y ∧ Z))\n= ¬X ∧ ¬(Y ∧ Z)\n= ¬X ∧ (¬Y ∨ ¬Z)",
+                    "text": "(X ∨ Y) ∧ (X ∨ Z)\n= X ∨ (Y ∧ Z)",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "Negate and apply De Morgan",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "¬(X ∨ (Y ∧ Z))\n= ¬X ∧ ¬(Y ∧ Z)",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "Apply De Morgan again",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "¬X ∧ ¬(Y ∧ Z)\n= ¬X ∧ (¬Y ∨ ¬Z)",
                     "emphasizeLast": true
                   }
                 ]
@@ -8133,7 +8270,8 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "¬X ∧ (¬Y ∨ ¬Z)"
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -8694,11 +8832,31 @@
           "worked": {
             "steps": [
               {
-                "title": "Apply De Morgan and factor",
+                "title": "Apply De Morgan's law",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "¬(A ∨ ¬B) ∨ ¬(A ∨ ¬C)\n= (¬A ∧ B) ∨ (¬A ∧ C)\n= ¬A ∧ (B ∨ C)",
+                    "text": "¬(A ∨ ¬B) ∨ ¬(A ∨ ¬C)\n= (¬A ∧ ¬¬B) ∨ (¬A ∧ ¬¬C)",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "Apply double negation",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "(¬A ∧ ¬¬B) ∨ (¬A ∧ ¬¬C)\n= (¬A ∧ B) ∨ (¬A ∧ C)",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "Apply the distributive law",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "(¬A ∧ B) ∨ (¬A ∧ C)\n= ¬A ∧ (B ∨ C)",
                     "emphasizeLast": true
                   }
                 ]
@@ -8707,7 +8865,8 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "¬A ∧ (B ∨ C); De Morgan, double negation, distribution"
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -8789,7 +8948,63 @@
           "worked": {
             "steps": [
               {
-                "title": "Separate parallel and dependent work",
+                "title": "Separate independent and dependent work",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "Six independent tasks take 4 seconds each. The final 3-second task cannot start until all six finish."
+                  },
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Cores",
+                      "Independent tasks per core"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "6"
+                      ],
+                      [
+                        "2",
+                        "3"
+                      ],
+                      [
+                        "3",
+                        "2"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Calculate the parallel work",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Cores",
+                      "Parallel time"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "6 × 4 = 24 s"
+                      ],
+                      [
+                        "2",
+                        "3 × 4 = 12 s"
+                      ],
+                      [
+                        "3",
+                        "2 × 4 = 8 s"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Add the final dependent task",
                 "blocks": [
                   {
                     "type": "comparison-table",
@@ -8818,9 +9033,6 @@
                         "3 s",
                         "11 s"
                       ]
-                    ],
-                    "emphasizeRows": [
-                      2
                     ]
                   }
                 ]
@@ -8830,7 +9042,8 @@
               "label": "FINAL ANSWER",
               "value": "27 s, 15 s, 11 s",
               "note": "The final dependent task cannot start early."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -9476,11 +9689,31 @@
           "worked": {
             "steps": [
               {
-                "title": "Factor and negate",
+                "title": "Apply the distributive law",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "(P ∧ Q) ∨ (P ∧ R)\n= P ∧ (Q ∨ R)\n¬(P ∧ (Q ∨ R))\n= ¬P ∨ (¬Q ∧ ¬R)",
+                    "text": "(P ∧ Q) ∨ (P ∧ R)\n= P ∧ (Q ∨ R)",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "Negate and apply De Morgan",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "¬(P ∧ (Q ∨ R))\n= ¬P ∨ ¬(Q ∨ R)",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "Apply De Morgan again",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "¬P ∨ ¬(Q ∨ R)\n= ¬P ∨ (¬Q ∧ ¬R)",
                     "emphasizeLast": true
                   }
                 ]
@@ -9490,7 +9723,8 @@
               "label": "FINAL ANSWER",
               "value": "P ∧ (Q ∨ R); negation: ¬P ∨ (¬Q ∧ ¬R)",
               "note": "Distribution followed by De Morgan."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -10389,7 +10623,41 @@
                 ]
               },
               {
-                "title": "Match rows using PupilID",
+                "title": "Match records using PupilID",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "PupilID",
+                      "Pupil.Name",
+                      "Enrolment.Course"
+                    ],
+                    "rows": [
+                      [
+                        "2",
+                        "Ada",
+                        "Maths"
+                      ],
+                      [
+                        "2",
+                        "Ada",
+                        "Art"
+                      ],
+                      [
+                        "5",
+                        "Ben",
+                        "Computing"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "PupilID 2 matches two enrolment records; PupilID 5 matches one."
+                  }
+                ]
+              },
+              {
+                "title": "Return the requested columns",
                 "blocks": [
                   {
                     "type": "comparison-table",
@@ -10410,9 +10678,6 @@
                         "Ben",
                         "Computing"
                       ]
-                    ],
-                    "emphasizeRows": [
-                      2
                     ]
                   }
                 ]
@@ -10422,7 +10687,8 @@
               "label": "FINAL ANSWER",
               "value": "Three joined rows",
               "note": "The same pupil can have multiple enrolments."
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -10886,11 +11152,64 @@
           "worked": {
             "steps": [
               {
-                "title": "Identify consecutive runs",
+                "title": "Identify the consecutive runs",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "AAAAA BB CCCC A\n→ 5A 2B 4C 1A\nOriginal = 12 bytes\nEncoded = 4 × 2 = 8 bytes\nSaving = 12 − 8 = 4 bytes",
+                    "text": "AAAAA  BB  CCCC  A",
+                    "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "Only adjacent identical symbols form a run."
+                  }
+                ]
+              },
+              {
+                "title": "Encode each run",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Run",
+                      "Count",
+                      "Encoded"
+                    ],
+                    "rows": [
+                      [
+                        "AAAAA",
+                        "5",
+                        "5A"
+                      ],
+                      [
+                        "BB",
+                        "2",
+                        "2B"
+                      ],
+                      [
+                        "CCCC",
+                        "4",
+                        "4C"
+                      ],
+                      [
+                        "A",
+                        "1",
+                        "1A"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "Join the count-symbol pairs in their original order."
+                  }
+                ]
+              },
+              {
+                "title": "Compare storage sizes",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "Encoded: 5A2B4C1A\nOriginal: 12 bytes\nEncoded: 4 × 2 = 8 bytes\nSaving: 12 − 8 = 4 bytes",
                     "emphasizeLast": true
                   }
                 ]
@@ -10899,7 +11218,8 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "5A2B4C1A; 4 bytes saved"
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -11311,11 +11631,31 @@
           "worked": {
             "steps": [
               {
-                "title": "Apply De Morgan twice",
+                "title": "Apply De Morgan's law",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "¬(¬A ∧ (B ∨ C))\n= ¬¬A ∨ ¬(B ∨ C)\n= A ∨ (¬B ∧ ¬C)",
+                    "text": "¬(¬A ∧ (B ∨ C))\n= ¬¬A ∨ ¬(B ∨ C)",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "Apply double negation",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "¬¬A ∨ ¬(B ∨ C)\n= A ∨ ¬(B ∨ C)",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "Apply De Morgan again",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "A ∨ ¬(B ∨ C)\n= A ∨ (¬B ∧ ¬C)",
                     "emphasizeLast": true
                   }
                 ]
@@ -11324,7 +11664,8 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "A ∨ (¬B ∧ ¬C); De Morgan and double negation"
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -12149,7 +12490,8 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "P ∧ (¬Q ∨ R)"
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -12530,21 +12872,64 @@
           "worked": {
             "steps": [
               {
-                "title": "1. Identify consecutive runs",
+                "title": "Identify the consecutive runs",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "AAA BBBBB CC AAA\n→ 3A 5B 2C 3A",
+                    "text": "AAA  BBBBB  CC  AAA",
                     "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "Only adjacent identical symbols form a run."
                   }
                 ]
               },
               {
-                "title": "2. Compare sizes",
+                "title": "Encode each run",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Run",
+                      "Count",
+                      "Encoded"
+                    ],
+                    "rows": [
+                      [
+                        "AAA",
+                        "3",
+                        "3A"
+                      ],
+                      [
+                        "BBBBB",
+                        "5",
+                        "5B"
+                      ],
+                      [
+                        "CC",
+                        "2",
+                        "2C"
+                      ],
+                      [
+                        "AAA",
+                        "3",
+                        "3A"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "Join the count-symbol pairs in their original order."
+                  }
+                ]
+              },
+              {
+                "title": "Compare storage sizes",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "Original: 3+5+2+3 = 13 bytes\nEncoded: 4 × 2 = 8 bytes\nSaving: 13 − 8 = 5 bytes",
+                    "text": "Encoded: 3A5B2C3A\nOriginal: 13 bytes\nEncoded: 4 × 2 = 8 bytes\nSaving: 13 − 8 = 5 bytes",
                     "emphasizeLast": true
                   }
                 ]
@@ -12553,7 +12938,8 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "3A5B2C3A; 5 bytes saved"
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -18206,11 +18592,21 @@
           "worked": {
             "steps": [
               {
-                "title": "Apply the laws",
+                "title": "Apply De Morgan's law",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "¬(¬A ∨ B)\n= ¬¬A ∧ ¬B   De Morgan\n= A ∧ ¬B      Double negation",
+                    "text": "¬(¬A ∨ B)\n= ¬¬A ∧ ¬B",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "Apply double negation",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "¬¬A ∧ ¬B\n= A ∧ ¬B",
                     "emphasizeLast": true
                   }
                 ]
@@ -18219,7 +18615,8 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "A ∧ ¬B"
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -20286,11 +20683,21 @@
           "worked": {
             "steps": [
               {
-                "title": "Apply the laws",
+                "title": "Apply De Morgan's law",
                 "blocks": [
                   {
                     "type": "code",
-                    "text": "¬(A ∧ ¬B)\n= ¬A ∨ ¬¬B   De Morgan\n= ¬A ∨ B      Double negation",
+                    "text": "¬(A ∧ ¬B)\n= ¬A ∨ ¬¬B",
+                    "emphasizeLast": true
+                  }
+                ]
+              },
+              {
+                "title": "Apply double negation",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "¬A ∨ ¬¬B\n= ¬A ∨ B",
                     "emphasizeLast": true
                   }
                 ]
@@ -20299,7 +20706,8 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "¬A ∨ B"
-            }
+            },
+            "presentation": "stepper"
           }
         }
       }
