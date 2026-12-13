@@ -1,0 +1,258 @@
+{
+  "003": {
+    "year11": false,
+    "t": "Hexadecimal",
+    "s": "1.2.4",
+    "vis": "diagram-spec",
+    "highlights": [
+      "identify",
+      "convert",
+      "explain",
+      "hexadecimal",
+      "nibble",
+      "binary",
+      "denary"
+    ],
+    "o": [
+      "Identify hexadecimal digits and the range of two-digit hexadecimal numbers.",
+      "Convert between denary and hexadecimal.",
+      "Convert between binary and hexadecimal."
+    ],
+    "c": [
+      [
+        "BINARY",
+        "Start with 128–64–32–16–8–4–2–1 when converting from denary."
+      ],
+      [
+        "SPLIT",
+        "Write eight bits as two groups of four (nibbles)."
+      ],
+      [
+        "8–4–2–1",
+        "Calculate each nibble separately using 8, 4, 2 and 1."
+      ],
+      [
+        "HEX",
+        "Replace nibble values 10–15 with A–F (A=10, B=11, C=12, D=13, E=14, F=15). Hex is a shorter way for people to read binary."
+      ]
+    ],
+    "visuals": [
+      {
+        "y11": "hex",
+        "title": "BINARY",
+        "values": [
+          "10100011"
+        ],
+        "focus": 0,
+        "target": "",
+        "note": "Write one hex digit per nibble. Retain leading zeros in binary groups.",
+        "hide": false
+      },
+      {
+        "y11": "hex",
+        "title": "SPLIT",
+        "values": [
+          "10100011"
+        ],
+        "focus": 1,
+        "target": "",
+        "note": "Write one hex digit per nibble. Retain leading zeros in binary groups.",
+        "hide": false
+      },
+      {
+        "y11": "hex",
+        "title": "8–4–2–1",
+        "values": [
+          "10100011"
+        ],
+        "focus": 2,
+        "target": "",
+        "note": "Write one hex digit per nibble. Retain leading zeros in binary groups.",
+        "hide": false
+      },
+      {
+        "y11": "hex",
+        "title": "HEX",
+        "values": [
+          "10100011"
+        ],
+        "focus": 3,
+        "target": "",
+        "note": "Write one hex digit per nibble. Retain leading zeros in binary groups.",
+        "hide": false
+      }
+    ],
+    "idoVisual": {
+      "y11": "hex",
+      "title": "I DO · Hexadecimal",
+      "values": [
+        "11000111"
+      ],
+      "focus": 0,
+      "target": "",
+      "note": "Write one hex digit per nibble. Retain leading zeros in binary groups.",
+      "hide": true
+    },
+    "m": {
+      "title": "Hexadecimal · worked example",
+      "q": "Convert 11000111 into hexadecimal.",
+      "headings": [
+        "Use place values",
+        "Split into nibbles",
+        "Convert each nibble",
+        "Check the answer"
+      ],
+      "st": [
+        "Use the eight-bit place values: 128 64 32 16 | 8 4 2 1.",
+        "Split the number into two nibbles: 1100 | 0111.",
+        "Use 8–4–2–1 for each nibble: 8 + 4 = 12; 4 + 2 + 1 = 7.",
+        "Look up 12 → C and 7 → 7. Answer: C7."
+      ]
+    },
+    "w": [
+      [
+        "Convert denary 62 into hexadecimal.",
+        "Look up 14 → E. Answer: 3E. The alternative division-by-16 method also works."
+      ],
+      [
+        "Why does hexadecimal make long binary values easier for humans to use?",
+        "Hexadecimal is shorter to read and enter, and each digit corresponds to four binary bits."
+      ]
+    ],
+    "wTitles": [
+      "Guided practice",
+      "Turn & Talk"
+    ],
+    "wVisuals": [
+      {
+        "y11": "hex",
+        "title": "WE DO · Denary to hexadecimal",
+        "values": [
+          "00111110"
+        ],
+        "focus": 0,
+        "target": "",
+        "note": "Write one hex digit per nibble. Retain leading zeros in binary groups.",
+        "hide": true
+      },
+      {
+        "y11": "hex",
+        "title": "TURN & TALK · Four bits per digit",
+        "values": [
+          "10100011"
+        ],
+        "focus": 0,
+        "target": "",
+        "note": "Write one hex digit per nibble. Retain leading zeros in binary groups.",
+        "hide": false
+      }
+    ],
+    "wSteps": [
+      [
+        [
+          "Use place values",
+          "Use the booklet's eight-bit number line: 62 = 32 + 16 + 8 + 4 + 2."
+        ],
+        [
+          "Write binary",
+          "Write binary: 00111110. Split into 0011 | 1110."
+        ],
+        [
+          "Convert each nibble",
+          "With 8–4–2–1, the left nibble is 2 + 1 = 3; the right is 8 + 4 + 2 = 14."
+        ],
+        [
+          "Check the answer",
+          "Look up 14 → E. Answer: 3E. The alternative division-by-16 method also works."
+        ]
+      ],
+      [
+        [
+          "Think and discuss",
+          "Why is a shorter representation useful?"
+        ],
+        [
+          "Check",
+          "Hexadecimal is shorter to read and enter, and each digit corresponds to four binary bits."
+        ]
+      ]
+    ],
+    "k": {
+      "q": "Add one instruction to print the value.",
+      "code": "value = 10 + 5",
+      "p": [],
+      "a": "MODEL OCR ERL\nvalue = 10 + 5\nprint(value)\n\nEXPECTED RESULT\n15"
+    },
+    "e": [
+      [
+        "Convert 10110000 to hexadecimal.",
+        "10110000₂ = 1011 0000₂ = B0₁₆."
+      ],
+      [
+        "Convert hexadecimal A3 to denary.",
+        "A3₁₆ = (10 × 16) + 3 = 163₁₀."
+      ],
+      [
+        "Convert denary 98 to hexadecimal.",
+        "98₁₀ = 6 × 16 + 2 = 62₁₆."
+      ],
+      [
+        "Explain why technicians may prefer hexadecimal to enter a long binary security code.",
+        "It is shorter/easier to read and enter, reduces input errors, and converts directly to binary in 4-bit groups."
+      ]
+    ],
+    "v": [
+      [
+        "Hexadecimal",
+        "Number system using sixteen digits, 0 to 9 and A to F."
+      ],
+      [
+        "Nibble",
+        "Four bits."
+      ],
+      [
+        "Binary",
+        "Number system using digits 0 and 1."
+      ],
+      [
+        "Denary",
+        "Number system using ten digits, 0 to 9."
+      ]
+    ],
+    "x": [
+      "hexadecimal uses less storage space than the equivalent binary value inside the computer.",
+      false,
+      "Hexadecimal is a shorter way to write binary; it does not change how bits are stored."
+    ],
+    "r": [
+      [
+        "Add 00001011 and 00000110 in binary.",
+        "00010001, which is denary 17."
+      ],
+      [
+        "Shift unsigned 00110001 one place left. What is the 8-bit result?\nA) 00110001\nB) 00011000\nC) 01100010\nD) 01100011",
+        "Move each bit left. Fill the empty rightmost position with 0."
+      ],
+      [
+        "In an unsigned 8-bit number, where are the MSB and LSB?",
+        "MSB: leftmost bit (128). LSB: rightmost bit (1)."
+      ],
+      [
+        "An unsigned 8-bit counter adds 255 and 16. Give the true sum and the 8 stored bits. Explain the overflow.",
+        "True sum: 271. Stored bits: 00001111. The sum is greater than 255, so the carry needs a ninth bit."
+      ]
+    ],
+    "refs": [
+      "L002",
+      "L002",
+      "L002",
+      "L002"
+    ],
+    "memoryCue": "Write one hex digit per nibble. Retain leading zeros in binary groups.",
+    "retrievalVisuals": [],
+    "examVisuals": [],
+    "visualAuditV2": false,
+    "visualAuditV3": false,
+    "priorExam": null
+  }
+}
