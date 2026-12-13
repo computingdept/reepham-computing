@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "course": "j277",
   "date": "2026-12-13",
-  "status": "structural-audit-only",
-  "notes": "Teacher approved pilot presentation; full content, curriculum sequence, specification and browser regression validation not yet complete. Source priority reflects published/reviewed records; no question text duplicated. Flags are review candidates, not automatic errors. Q3/Q4 format classification pending except approved ERL pilot.",
+  "status": "structural-audit-and-q2-batch-1",
+  "notes": "Teacher approved pilot presentation. 66 Q2 records reviewed/staged including pilot; only L129 is enabled by current shared renderer. Source evidence checked for this batch; remaining Q2 records and Q1/Q3/Q4 content audit outstanding. No duplicated question text in inventory. Flags are review candidates, not automatic errors.",
   "sources": [
     {
       "path": "lessons/j277/donow-bank-20261020.json",
@@ -15,7 +15,7 @@
     },
     {
       "path": "data/do-now/q2-published/j277.json",
-      "blobSha": "d74402057e4a9f7326b9402ca39ef19cc729e105"
+      "blobSha": "623394e854e6e4e9bc0981b316e7669eb4cd5bbb"
     },
     {
       "path": "data/do-now/j277-q34-sources.json",
@@ -27,10 +27,22 @@
     "questions": 656,
     "uniqueIds": 656,
     "flagCounts": {
+      "KS3-diagnostic-review": 1,
       "immediately-previous-lesson-review": 4,
       "source-reference-review": 1,
-      "question-wording-review-primary-storage-vs-RAM": 1,
-      "assessment-or-review-dependency-check": 12
+      "decimal-units-teaching-evidence-review": 2,
+      "storage-calculation-source-review": 1,
+      "assessment-or-review-dependency-check": 12,
+      "underflow-distractor-review": 1,
+      "question-clarity-review": 1,
+      "structure-diagram-source-not-evidenced": 2
+    },
+    "q2": {
+      "total": 164,
+      "pilotApproved": 1,
+      "retainedStaged": 51,
+      "revisedStaged": 14,
+      "pending": 98
     }
   },
   "records": [
@@ -55,7 +67,9 @@
         "KS3"
       ],
       "formatCandidate": "mcq",
-      "flags": [],
+      "flags": [
+        "KS3-diagnostic-review"
+      ],
       "contentAudit": "pending"
     },
     {
@@ -256,7 +270,8 @@
       ],
       "formatCandidate": "mcq",
       "flags": [
-        "immediately-previous-lesson-review"
+        "immediately-previous-lesson-review",
+        "decimal-units-teaching-evidence-review"
       ],
       "contentAudit": "pending"
     },
@@ -300,13 +315,13 @@
       "id": "J277-L006-Q2",
       "lesson": "006",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L004"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L006-Q3",
@@ -348,13 +363,13 @@
       "id": "J277-L007-Q2",
       "lesson": "007",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L004"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L007-Q3",
@@ -396,13 +411,13 @@
       "id": "J277-L008-Q2",
       "lesson": "008",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L005"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L008-Q3",
@@ -444,13 +459,13 @@
       "id": "J277-L009-Q2",
       "lesson": "009",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L006"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L009-Q3",
@@ -492,13 +507,13 @@
       "id": "J277-L010-Q2",
       "lesson": "010",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L007"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L010-Q3",
@@ -540,15 +555,13 @@
       "id": "J277-L011-Q2",
       "lesson": "011",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L008"
       ],
       "formatCandidate": "mcq",
-      "flags": [
-        "question-wording-review-primary-storage-vs-RAM"
-      ],
-      "contentAudit": "pending"
+      "flags": [],
+      "contentAudit": "reviewed-revised-staged"
     },
     {
       "id": "J277-L011-Q3",
@@ -590,13 +603,13 @@
       "id": "J277-L012-Q2",
       "lesson": "012",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L008"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L012-Q3",
@@ -638,13 +651,13 @@
       "id": "J277-L013-Q2",
       "lesson": "013",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L009"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L013-Q3",
@@ -691,7 +704,9 @@
         "L009"
       ],
       "formatCandidate": "mcq",
-      "flags": [],
+      "flags": [
+        "storage-calculation-source-review"
+      ],
       "contentAudit": "pending"
     },
     {
@@ -734,13 +749,13 @@
       "id": "J277-L015-Q2",
       "lesson": "015",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L010"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L015-Q3",
@@ -782,13 +797,13 @@
       "id": "J277-L016-Q2",
       "lesson": "016",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L010"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L016-Q3",
@@ -830,13 +845,13 @@
       "id": "J277-L017-Q2",
       "lesson": "017",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L010"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L017-Q3",
@@ -878,13 +893,13 @@
       "id": "J277-L018-Q2",
       "lesson": "018",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L011"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L018-Q3",
@@ -928,13 +943,13 @@
       "id": "J277-L019-Q2",
       "lesson": "019",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L013"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L019-Q3",
@@ -976,13 +991,13 @@
       "id": "J277-L020-Q2",
       "lesson": "020",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L013"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L020-Q3",
@@ -1024,13 +1039,13 @@
       "id": "J277-L021-Q2",
       "lesson": "021",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L015"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L021-Q3",
@@ -1072,13 +1087,13 @@
       "id": "J277-L022-Q2",
       "lesson": "022",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L016"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L022-Q3",
@@ -1168,13 +1183,13 @@
       "id": "J277-L024-Q2",
       "lesson": "024",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L017"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L024-Q3",
@@ -1216,13 +1231,13 @@
       "id": "J277-L025-Q2",
       "lesson": "025",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L020"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-revised-staged"
     },
     {
       "id": "J277-L025-Q3",
@@ -1413,7 +1428,9 @@
         "L002"
       ],
       "formatCandidate": "mcq",
-      "flags": [],
+      "flags": [
+        "underflow-distractor-review"
+      ],
       "contentAudit": "pending"
     },
     {
@@ -1648,13 +1665,13 @@
       "id": "J277-L034-Q2",
       "lesson": "034",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L028"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-revised-staged"
     },
     {
       "id": "J277-L034-Q3",
@@ -1696,13 +1713,13 @@
       "id": "J277-L035-Q2",
       "lesson": "035",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L028"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L035-Q3",
@@ -1751,7 +1768,9 @@
         "L004"
       ],
       "formatCandidate": "mcq",
-      "flags": [],
+      "flags": [
+        "decimal-units-teaching-evidence-review"
+      ],
       "contentAudit": "pending"
     },
     {
@@ -1844,13 +1863,13 @@
       "id": "J277-L038-Q2",
       "lesson": "038",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L031"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-revised-staged"
     },
     {
       "id": "J277-L038-Q3",
@@ -1945,7 +1964,9 @@
         "L033"
       ],
       "formatCandidate": "mcq",
-      "flags": [],
+      "flags": [
+        "question-clarity-review"
+      ],
       "contentAudit": "pending"
     },
     {
@@ -2276,13 +2297,13 @@
       "id": "J277-L047-Q2",
       "lesson": "047",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L039"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L047-Q3",
@@ -2372,13 +2393,13 @@
       "id": "J277-L049-Q2",
       "lesson": "049",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L008"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-revised-staged"
     },
     {
       "id": "J277-L049-Q3",
@@ -2420,13 +2441,13 @@
       "id": "J277-L050-Q2",
       "lesson": "050",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L008"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L050-Q3",
@@ -2518,13 +2539,13 @@
       "id": "J277-L052-Q2",
       "lesson": "052",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L009"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L052-Q3",
@@ -2566,13 +2587,13 @@
       "id": "J277-L053-Q2",
       "lesson": "053",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L010"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L053-Q3",
@@ -2614,13 +2635,13 @@
       "id": "J277-L054-Q2",
       "lesson": "054",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L010"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L054-Q3",
@@ -2662,13 +2683,13 @@
       "id": "J277-L055-Q2",
       "lesson": "055",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L010"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L055-Q3",
@@ -2715,7 +2736,9 @@
         "L048"
       ],
       "formatCandidate": "mcq",
-      "flags": [],
+      "flags": [
+        "structure-diagram-source-not-evidenced"
+      ],
       "contentAudit": "pending"
     },
     {
@@ -2758,13 +2781,13 @@
       "id": "J277-L057-Q2",
       "lesson": "057",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L010"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L057-Q3",
@@ -2854,13 +2877,13 @@
       "id": "J277-L059-Q2",
       "lesson": "059",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L014"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L059-Q3",
@@ -2998,13 +3021,13 @@
       "id": "J277-L062-Q2",
       "lesson": "062",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L015"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L062-Q3",
@@ -3096,13 +3119,13 @@
       "id": "J277-L064-Q2",
       "lesson": "064",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L016"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L064-Q3",
@@ -3144,13 +3167,13 @@
       "id": "J277-L065-Q2",
       "lesson": "065",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L017"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L065-Q3",
@@ -3192,13 +3215,13 @@
       "id": "J277-L066-Q2",
       "lesson": "066",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L017"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L066-Q3",
@@ -3240,13 +3263,13 @@
       "id": "J277-L067-Q2",
       "lesson": "067",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L020"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-revised-staged"
     },
     {
       "id": "J277-L067-Q3",
@@ -3384,13 +3407,13 @@
       "id": "J277-L070-Q2",
       "lesson": "070",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L028"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L070-Q3",
@@ -3672,13 +3695,13 @@
       "id": "J277-L076-Q2",
       "lesson": "076",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L028"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L076-Q3",
@@ -3720,13 +3743,13 @@
       "id": "J277-L077-Q2",
       "lesson": "077",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L028"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L077-Q3",
@@ -3914,13 +3937,13 @@
       "id": "J277-L081-Q2",
       "lesson": "081",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L072"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-revised-staged"
     },
     {
       "id": "J277-L081-Q3",
@@ -4058,13 +4081,13 @@
       "id": "J277-L084-Q2",
       "lesson": "084",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L076"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L084-Q3",
@@ -4154,13 +4177,13 @@
       "id": "J277-L086-Q2",
       "lesson": "086",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L039"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-revised-staged"
     },
     {
       "id": "J277-L086-Q3",
@@ -4351,7 +4374,9 @@
         "L048"
       ],
       "formatCandidate": "mcq",
-      "flags": [],
+      "flags": [
+        "structure-diagram-source-not-evidenced"
+      ],
       "contentAudit": "pending"
     },
     {
@@ -4589,13 +4614,13 @@
       "id": "J277-L095-Q2",
       "lesson": "095",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L088"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-revised-staged"
     },
     {
       "id": "J277-L095-Q3",
@@ -4927,13 +4952,13 @@
       "id": "J277-L102-Q2",
       "lesson": "102",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L004"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L102-Q3",
@@ -5072,13 +5097,13 @@
       "id": "J277-L105-Q2",
       "lesson": "105",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L008"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L105-Q3",
@@ -5216,13 +5241,13 @@
       "id": "J277-L108-Q2",
       "lesson": "108",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L007"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L108-Q3",
@@ -5264,13 +5289,13 @@
       "id": "J277-L109-Q2",
       "lesson": "109",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L012"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L109-Q3",
@@ -5312,13 +5337,13 @@
       "id": "J277-L110-Q2",
       "lesson": "110",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L010"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L110-Q3",
@@ -5360,13 +5385,13 @@
       "id": "J277-L111-Q2",
       "lesson": "111",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L072"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L111-Q3",
@@ -5408,13 +5433,13 @@
       "id": "J277-L112-Q2",
       "lesson": "112",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L008"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-revised-staged"
     },
     {
       "id": "J277-L112-Q3",
@@ -5456,13 +5481,13 @@
       "id": "J277-L113-Q2",
       "lesson": "113",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L009"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L113-Q3",
@@ -5504,13 +5529,13 @@
       "id": "J277-L114-Q2",
       "lesson": "114",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L009"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L114-Q3",
@@ -5552,13 +5577,13 @@
       "id": "J277-L115-Q2",
       "lesson": "115",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L016"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L115-Q3",
@@ -5600,13 +5625,13 @@
       "id": "J277-L116-Q2",
       "lesson": "116",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L076"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L116-Q3",
@@ -5648,13 +5673,13 @@
       "id": "J277-L117-Q2",
       "lesson": "117",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L010"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L117-Q3",
@@ -5696,13 +5721,13 @@
       "id": "J277-L118-Q2",
       "lesson": "118",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L010"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L118-Q3",
@@ -5744,13 +5769,13 @@
       "id": "J277-L119-Q2",
       "lesson": "119",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L011"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L119-Q3",
@@ -5842,13 +5867,13 @@
       "id": "J277-L121-Q2",
       "lesson": "121",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L088"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-revised-staged"
     },
     {
       "id": "J277-L121-Q3",
@@ -5892,13 +5917,13 @@
       "id": "J277-L122-Q2",
       "lesson": "122",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L015"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L122-Q3",
@@ -6084,13 +6109,13 @@
       "id": "J277-L126-Q2",
       "lesson": "126",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L088"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-revised-staged"
     },
     {
       "id": "J277-L126-Q3",
@@ -6234,7 +6259,7 @@
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "pilot-approved"
     },
     {
       "id": "J277-L129-Q3",
@@ -6709,13 +6734,13 @@
       "id": "J277-L139-Q2",
       "lesson": "139",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L033"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-revised-staged"
     },
     {
       "id": "J277-L139-Q3",
@@ -6805,13 +6830,13 @@
       "id": "J277-L141-Q2",
       "lesson": "141",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L031"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-revised-staged"
     },
     {
       "id": "J277-L141-Q3",
@@ -6901,13 +6926,13 @@
       "id": "J277-L143-Q2",
       "lesson": "143",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L033"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L143-Q3",
@@ -7050,13 +7075,13 @@
       "id": "J277-L146-Q2",
       "lesson": "146",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L039"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L146-Q3",
@@ -7531,13 +7556,13 @@
       "id": "J277-L156-Q2",
       "lesson": "156",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L076"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L156-Q3",
@@ -7915,13 +7940,13 @@
       "id": "J277-L164-Q2",
       "lesson": "164",
       "slot": 2,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L005"
       ],
       "formatCandidate": "mcq",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L164-Q3",
