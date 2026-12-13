@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "course": "j277",
   "status": "reviewed",
-  "scope": "All 164 Q3 records reviewed or staged, plus approved Q4 pilot L129. Additional Q3 records staged pending combined retrieval review and coordinated rollout; unchanged question text remains in legacy bank.",
+  "scope": "All 164 Q3 records reviewed, including final combined retrieval review and early-course exceptions; Q4 pilot L129 only. Q3 rollout pending renderer enablement.",
   "source": "data/do-now/j277-q34-sources.json",
   "lessons": {
     "100": {
@@ -1147,7 +1147,7 @@
         "specPoints": [],
         "priorStage": "KS3",
         "diagnostic": true,
-        "auditNote": "Prior-knowledge diagnostic; KS3 teaching not independently verified."
+        "auditNote": "KS3 diagnostic; no preceding J277 lesson. Shared diagnostic source is unavoidable."
       }
     },
     "002": {
@@ -1158,7 +1158,7 @@
         "specPoints": [
           "1.2.4 Numbers"
         ],
-        "auditNote": "Early-course exception: limited previously taught lessons."
+        "auditNote": "Only L001 precedes this lesson; Q2 checks binary states and Q3 practises conversion."
       }
     },
     "003": {
@@ -1169,7 +1169,11 @@
         "specPoints": [
           "1.2.4 Numbers"
         ],
-        "auditNote": "Early-course exception: limited previously taught lessons."
+        "auditNote": "Early-course exception; L003 uses legacy adapter, so explicitly supply reviewed MSB/LSB prompt and answer.",
+        "replacement": {
+          "question": "In an unsigned 8-bit number, where are the MSB and LSB?",
+          "answer": "MSB: leftmost bit (128). LSB: rightmost bit (1)."
+        }
       }
     },
     "004": {
@@ -1220,36 +1224,46 @@
     "007": {
       "q3": {
         "sourceRefs": [
-          "L004"
+          "L002"
         ],
         "specPoints": [
-          "1.2.3"
-        ]
+          "1.2.4 Numbers"
+        ],
+        "replacement": {
+          "question": "Which is the most significant bit (MSB) in an unsigned 8-bit number? Explain why.",
+          "answer": "The leftmost bit, because it has the greatest place value (128)."
+        },
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L028; all teaching dependencies precede destination."
       }
     },
     "008": {
       "q3": {
         "sourceRefs": [
-          "L005"
+          "L002"
         ],
         "specPoints": [
-          "1.2.4 Images"
-        ]
+          "1.2.4 Numbers"
+        ],
+        "replacement": {
+          "question": "Add 00010111 and 00000110. Give the unsigned 8-bit result.",
+          "answer": "00011101; 23 + 6 = 29."
+        },
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L027; all teaching dependencies precede destination."
       }
     },
     "009": {
       "q3": {
         "sourceRefs": [
-          "L006"
+          "L004"
         ],
         "specPoints": [
-          "1.2.4 Sound"
+          "1.2.4 Characters"
         ],
         "replacement": {
-          "question": "An uncompressed sound recording is twice as long. The sample rate and bit depth stay the same. What happens to its file size?",
-          "answer": "The raw sound data size doubles. The sample rate and bit depth are unchanged."
+          "question": "Why can Unicode support more writing systems than standard ASCII?",
+          "answer": "Unicode supports far more characters than standard ASCII."
         },
-        "auditNote": "State the raw-data assumption explicitly."
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L030; all teaching dependencies precede destination."
       }
     },
     "010": {
@@ -1310,51 +1324,76 @@
     "014": {
       "q3": {
         "sourceRefs": [
-          "L009"
+          "L004"
         ],
         "specPoints": [
-          "1.2.2"
-        ]
+          "1.2.4 Characters"
+        ],
+        "replacement": {
+          "question": "In ASCII, capital A has code 65. What is C's code? Explain why.",
+          "answer": "67. C is two places after A, so 65 + 2 = 67."
+        },
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L037; all teaching dependencies precede destination."
       }
     },
     "015": {
-      "q3": {
-        "sourceRefs": [
-          "L010"
-        ],
-        "specPoints": [
-          "1.1.1"
-        ]
-      }
-    },
-    "016": {
-      "q3": {
-        "sourceRefs": [
-          "L010"
-        ],
-        "specPoints": [
-          "1.1.1"
-        ]
-      }
-    },
-    "017": {
-      "q3": {
-        "sourceRefs": [
-          "L010"
-        ],
-        "specPoints": [
-          "1.1.1"
-        ]
-      }
-    },
-    "018": {
       "q3": {
         "sourceRefs": [
           "L011"
         ],
         "specPoints": [
           "1.1.2"
-        ]
+        ],
+        "replacement": {
+          "question": "Why might a CPU with a higher clock speed not be faster overall?",
+          "answer": "Core count, cache and the type of task also affect performance."
+        },
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L018; all teaching dependencies precede destination."
+      }
+    },
+    "016": {
+      "q3": {
+        "sourceRefs": [
+          "L009"
+        ],
+        "specPoints": [
+          "1.2.2"
+        ],
+        "replacement": {
+          "question": "Why can secondary storage keep files when the power is switched off?",
+          "answer": "Secondary storage is non-volatile, so it keeps data without power."
+        },
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L025; all teaching dependencies precede destination."
+      }
+    },
+    "017": {
+      "q3": {
+        "sourceRefs": [
+          "L007"
+        ],
+        "specPoints": [
+          "1.2.5"
+        ],
+        "replacement": {
+          "question": "What does lossy compression do?",
+          "answer": "It permanently removes some information, so the exact original cannot always be restored."
+        },
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L036; all teaching dependencies precede destination."
+      }
+    },
+    "018": {
+      "q3": {
+        "sourceRefs": [
+          "L016"
+        ],
+        "specPoints": [
+          "2.2.1"
+        ],
+        "replacement": {
+          "question": "What is the difference between input and output?",
+          "answer": "Input enters a program; output is information the program produces."
+        },
+        "auditNote": "Final spacing rotation L015/L018/L022."
       }
     },
     "019": {
@@ -1380,86 +1419,121 @@
     "021": {
       "q3": {
         "sourceRefs": [
-          "L015"
+          "L017"
         ],
         "specPoints": [
-          "2.1.3"
-        ]
+          "2.3.2"
+        ],
+        "replacement": {
+          "question": "Valid ages are integers from 13 to 18. Give one invalid integer.",
+          "answer": "For example, 12: it is outside the valid range."
+        },
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L023; all teaching dependencies precede destination."
       }
     },
     "022": {
       "q3": {
         "sourceRefs": [
-          "L016"
+          "L010"
         ],
         "specPoints": [
-          "2.2.1"
-        ]
+          "1.1.1"
+        ],
+        "replacement": {
+          "question": "What happens during the execute stage of the fetch–decode–execute cycle?",
+          "answer": "The CPU carries out the decoded instruction."
+        },
+        "auditNote": "Final spacing rotation L015/L018/L022."
       }
     },
     "023": {
       "q3": {
         "sourceRefs": [
-          "L017"
+          "L015"
         ],
         "specPoints": [
-          "2.3.2"
-        ]
+          "2.1.3"
+        ],
+        "replacement": {
+          "question": "Insertion sort: insert 3 into [2, 5, 8]. Which values shift right? Give the new list.",
+          "answer": "5 and 8 shift right. New list: [2, 3, 5, 8]."
+        },
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L021; all teaching dependencies precede destination."
       }
     },
     "024": {
-      "q3": {
-        "sourceRefs": [
-          "L017"
-        ],
-        "specPoints": [
-          "2.3.2"
-        ]
-      }
-    },
-    "025": {
-      "q3": {
-        "sourceRefs": [
-          "L009"
-        ],
-        "specPoints": [
-          "1.2.2"
-        ],
-        "replacement": {
-          "question": "Why can secondary storage keep files when the power is switched off?",
-          "answer": "Secondary storage is non-volatile, so it keeps data without power."
-        },
-        "auditNote": "L020 teaches variables and data types, not embedded systems; revisit earlier storage knowledge."
-      }
-    },
-    "026": {
       "q3": {
         "sourceRefs": [
           "L021"
         ],
         "specPoints": [
           "1.3.1"
-        ]
+        ],
+        "replacement": {
+          "question": "What is a WAN?",
+          "answer": "A network covering a large geographical area, often linking smaller networks."
+        },
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L026; all teaching dependencies precede destination."
+      }
+    },
+    "025": {
+      "q3": {
+        "sourceRefs": [
+          "L010"
+        ],
+        "specPoints": [
+          "1.1.1"
+        ],
+        "replacement": {
+          "question": "What is a CPU register?",
+          "answer": "A small, fast storage location inside the CPU that holds data, instructions or addresses."
+        },
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L016; all teaching dependencies precede destination."
+      }
+    },
+    "026": {
+      "q3": {
+        "sourceRefs": [
+          "L017"
+        ],
+        "specPoints": [
+          "2.3.2"
+        ],
+        "replacement": {
+          "question": "An age must be a number. Give an example of erroneous data of the wrong type.",
+          "answer": "For example, the string \"twelve\"."
+        },
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L024; all teaching dependencies precede destination."
       }
     },
     "027": {
       "q3": {
         "sourceRefs": [
-          "L002"
+          "L005"
         ],
         "specPoints": [
-          "1.2.4 Numbers"
-        ]
+          "1.2.4 Images"
+        ],
+        "replacement": {
+          "question": "How does a bitmap represent pixel colours?",
+          "answer": "Each pixel has a colour code stored in binary."
+        },
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L008; all teaching dependencies precede destination."
       }
     },
     "028": {
       "q3": {
         "sourceRefs": [
-          "L002"
+          "L004"
         ],
         "specPoints": [
-          "1.2.4 Numbers"
-        ]
+          "1.2.3"
+        ],
+        "replacement": {
+          "question": "A text file has 240 characters at 8 bits per character. Find its size in bits and bytes.",
+          "answer": "1,920 bits and 240 bytes."
+        },
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L007; all teaching dependencies precede destination."
       }
     },
     "029": {
@@ -1475,121 +1549,166 @@
     "030": {
       "q3": {
         "sourceRefs": [
-          "L004"
+          "L006"
         ],
         "specPoints": [
-          "1.2.4 Characters"
+          "1.2.4 Sound"
         ],
         "replacement": {
-          "question": "Why can Unicode support more writing systems than standard ASCII?",
-          "answer": "Unicode supports far more characters than standard ASCII."
+          "question": "An uncompressed sound recording is twice as long. The sample rate and bit depth stay the same. What happens to its file size?",
+          "answer": "The raw sound data size doubles. The sample rate and bit depth are unchanged."
         },
-        "auditNote": "Relocated existing Q3 from L006 to spread retrieval across different source lessons."
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L009; all teaching dependencies precede destination."
       }
     },
     "031": {
-      "q3": {
-        "sourceRefs": [
-          "L025"
-        ],
-        "specPoints": [
-          "1.3.1"
-        ]
-      }
-    },
-    "032": {
       "q3": {
         "sourceRefs": [
           "L026"
         ],
         "specPoints": [
           "1.3.2"
-        ]
+        ],
+        "replacement": {
+          "question": "How do wired Ethernet and Wi-Fi transmit data?",
+          "answer": "Ethernet uses cables. Wi-Fi uses radio waves."
+        },
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L032; all teaching dependencies precede destination."
+      }
+    },
+    "032": {
+      "q3": {
+        "sourceRefs": [
+          "L025"
+        ],
+        "specPoints": [
+          "1.3.1"
+        ],
+        "replacement": {
+          "question": "Why can a mesh network keep working when a connection fails?",
+          "answer": "Data can take an alternative route."
+        },
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L031; all teaching dependencies precede destination."
       }
     },
     "033": {
+      "q3": {
+        "sourceRefs": [
+          "L028"
+        ],
+        "specPoints": [
+          "1.3.2"
+        ],
+        "replacement": {
+          "question": "What is HTTP used for?",
+          "answer": "Transferring web resources between a browser and a web server."
+        },
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L034; all teaching dependencies precede destination."
+      }
+    },
+    "034": {
       "q3": {
         "sourceRefs": [
           "L027"
         ],
         "specPoints": [
           "1.3.2"
-        ]
-      }
-    },
-    "034": {
-      "q3": {
-        "sourceRefs": [
-          "L028"
         ],
-        "specPoints": [
-          "1.3.2"
-        ]
+        "replacement": {
+          "question": "What does a MAC address identify? How is it usually written?",
+          "answer": "A network interface. Usually six pairs of hexadecimal digits."
+        },
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L033; all teaching dependencies precede destination."
       }
     },
     "035": {
-      "q3": {
-        "sourceRefs": [
-          "L028"
-        ],
-        "specPoints": [
-          "1.3.2"
-        ]
-      }
-    },
-    "036": {
-      "q3": {
-        "sourceRefs": [
-          "L007"
-        ],
-        "specPoints": [
-          "1.2.5"
-        ],
-        "replacement": {
-          "question": "What does lossy compression do?",
-          "answer": "It permanently removes some information, so the exact original cannot always be restored."
-        },
-        "auditNote": "Relocated existing Q3 from L010 to spread retrieval across different source lessons."
-      }
-    },
-    "037": {
-      "q3": {
-        "sourceRefs": [
-          "L004"
-        ],
-        "specPoints": [
-          "1.2.4 Characters"
-        ]
-      }
-    },
-    "038": {
       "q3": {
         "sourceRefs": [
           "L031"
         ],
         "specPoints": [
           "1.4.1"
-        ]
+        ],
+        "replacement": {
+          "question": "What is data interception?",
+          "answer": "Capturing data while it is being transmitted."
+        },
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L038; all teaching dependencies precede destination."
+      }
+    },
+    "036": {
+      "q3": {
+        "sourceRefs": [
+          "L010"
+        ],
+        "specPoints": [
+          "1.1.1"
+        ],
+        "replacement": {
+          "question": "What does the Program Counter hold?",
+          "answer": "The address of the next instruction to be fetched."
+        },
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L017; all teaching dependencies precede destination."
+      }
+    },
+    "037": {
+      "q3": {
+        "sourceRefs": [
+          "L009"
+        ],
+        "specPoints": [
+          "1.2.2"
+        ],
+        "replacement": {
+          "question": "Give two factors to consider when choosing a storage device.",
+          "answer": "Any two: capacity, speed, cost, portability, durability or reliability."
+        },
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L014; all teaching dependencies precede destination."
+      }
+    },
+    "038": {
+      "q3": {
+        "sourceRefs": [
+          "L028"
+        ],
+        "specPoints": [
+          "1.3.2"
+        ],
+        "replacement": {
+          "question": "What is FTP used for?",
+          "answer": "Transferring files between networked computers."
+        },
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L035; all teaching dependencies precede destination."
       }
     },
     "039": {
-      "q3": {
-        "sourceRefs": [
-          "L032"
-        ],
-        "specPoints": [
-          "1.4.2"
-        ]
-      }
-    },
-    "040": {
       "q3": {
         "sourceRefs": [
           "L033"
         ],
         "specPoints": [
           "1.3.2"
-        ]
+        ],
+        "replacement": {
+          "question": "How does encryption protect transmitted data?",
+          "answer": "Encryption turns plaintext into ciphertext that is difficult to read without the key."
+        },
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L040; all teaching dependencies precede destination."
+      }
+    },
+    "040": {
+      "q3": {
+        "sourceRefs": [
+          "L032"
+        ],
+        "specPoints": [
+          "1.4.2"
+        ],
+        "replacement": {
+          "question": "Why use different user access levels?",
+          "answer": "Users get only the permissions they need, reducing unauthorised access and damage."
+        },
+        "auditNote": "Final combined retrieval review: exchange existing Q3 with L039; all teaching dependencies precede destination."
       }
     },
     "041": {
