@@ -529,6 +529,92 @@
           "answer": "grid[1,0] is 21. The value 12 is at grid[0,1]."
         },
         "auditNote": "Keep OCR ERL indexing; remove non-ERL array initialisation."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L104"
+        ],
+        "specPoints": [
+          "1.2.4"
+        ],
+        "skillId": "S08",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "Mono recording A: 4,000 samples/s, 2 s, 8 bits/sample. Recording B: 8,000 samples/s, 1 s, 8 bits/sample. Calculate each raw size in bytes. Which has the higher sample rate?",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Recording A",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Samples/s",
+                        "value": 4000
+                      },
+                      {
+                        "label": "Seconds",
+                        "value": 2
+                      },
+                      {
+                        "label": "Bits/sample",
+                        "value": 8
+                      }
+                    ],
+                    "unit": "bytes",
+                    "showResult": true,
+                    "divisor": 8,
+                    "divisorLabel": "Bits per byte"
+                  }
+                ]
+              },
+              {
+                "title": "Recording B",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Samples/s",
+                        "value": 8000
+                      },
+                      {
+                        "label": "Seconds",
+                        "value": 1
+                      },
+                      {
+                        "label": "Bits/sample",
+                        "value": 8
+                      }
+                    ],
+                    "unit": "bytes",
+                    "showResult": true,
+                    "divisor": 8,
+                    "divisorLabel": "Bits per byte"
+                  }
+                ]
+              },
+              {
+                "title": "Compare",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "B samples more often. It can represent changes in the sound more accurately. Both have the same bit depth."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "8,000 bytes each; B has higher sample rate",
+              "note": "Different durations can result in equal file sizes."
+            }
+          }
+        }
       }
     },
     "107": {
@@ -539,6 +625,50 @@
         "specPoints": [
           "1.2.2"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L007"
+        ],
+        "specPoints": [
+          "1.2.5"
+        ],
+        "skillId": "S09",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "A file is reduced from 800 KB to 600 KB by compression. Calculate the storage saved and the percentage reduction.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Find space saved",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "compression",
+                    "original": 800,
+                    "compressed": 600,
+                    "unit": "KB"
+                  }
+                ]
+              },
+              {
+                "title": "Calculate percentage reduction",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "200 ÷ 800 × 100 = 25%."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "200 KB; 25%",
+              "note": "Divide the saving by the original size."
+            }
+          }
+        }
       }
     },
     "108": {
@@ -554,6 +684,65 @@
           "answer": "A small, fast storage location inside the CPU that holds data, instructions or addresses."
         },
         "auditNote": "Relocated existing Q3 from L118 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L072"
+        ],
+        "specPoints": [
+          "2.2.3"
+        ],
+        "skillId": "S30",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "An existing empty file teams.txt is ready to use. Write ERL to open it, write Red as a line and close it. State the final file contents.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "file = open(\"teams.txt\")\nfile.writeLine(\"Red\")\nfile.close()"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Red",
+              "note": "Writing to a file is not terminal output."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 1,
+                "description": "Open the existing empty file.",
+                "values": {
+                  "file": "Open",
+                  "contents": ""
+                }
+              },
+              {
+                "line": 2,
+                "description": "Write Red.",
+                "values": {
+                  "file": "Open",
+                  "contents": "\"Red\""
+                }
+              },
+              {
+                "line": 3,
+                "description": "Close the file.",
+                "values": {
+                  "file": "Closed",
+                  "contents": "\"Red\""
+                }
+              }
+            ]
+          }
+        }
       }
     },
     "109": {
@@ -564,6 +753,79 @@
         "specPoints": [
           "2.2.3"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L102"
+        ],
+        "specPoints": [
+          "1.2.4"
+        ],
+        "skillId": "S03",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "Convert binary 11001001 to hexadecimal. Convert hexadecimal 3E to denary. Show your working.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Split the byte",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "rows": [
+                      {
+                        "label": "Binary",
+                        "bits": "11001001"
+                      }
+                    ],
+                    "showValue": false
+                  },
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Nibble",
+                      "Sum",
+                      "Hex"
+                    ],
+                    "rows": [
+                      [
+                        "1100",
+                        "8 + 4 = 12",
+                        "C"
+                      ],
+                      [
+                        "1001",
+                        "8 + 1 = 9",
+                        "9"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Convert hexadecimal",
+                "blocks": [
+                  {
+                    "type": "binary-place-grid",
+                    "mode": "hex",
+                    "hex": "3E",
+                    "reveal": 2
+                  },
+                  {
+                    "type": "text",
+                    "text": "3 × 16 + 14 = 62."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "C9; 62",
+              "note": "Each hexadecimal digit represents four bits."
+            }
+          }
+        }
       }
     },
     "110": {
@@ -579,6 +841,107 @@
           "answer": "Use a return statement to return the new array."
         },
         "auditNote": "Replace yes/no recall with a short application of the verified array-return teaching addition."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L083"
+        ],
+        "specPoints": [
+          "2.1.3"
+        ],
+        "skillId": "S38",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "Use binary search to look for 13 in [2, 5, 8, 11, 14, 17, 20]. Show low, high and midpoint indexes until the search ends.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "First midpoint",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Low",
+                      "High",
+                      "Mid",
+                      "Value"
+                    ],
+                    "rows": [
+                      [
+                        "0",
+                        "6",
+                        "3",
+                        "11"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "13 > 11, so low = 4."
+                  }
+                ]
+              },
+              {
+                "title": "Second midpoint",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Low",
+                      "High",
+                      "Mid",
+                      "Value"
+                    ],
+                    "rows": [
+                      [
+                        "4",
+                        "6",
+                        "5",
+                        "17"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "13 < 17, so high = 4."
+                  }
+                ]
+              },
+              {
+                "title": "Final midpoint",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Low",
+                      "High",
+                      "Mid",
+                      "Value"
+                    ],
+                    "rows": [
+                      [
+                        "4",
+                        "4",
+                        "4",
+                        "14"
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "13 < 14, so high = 3. Low is now greater than high."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Not found; three comparisons",
+              "note": "No search interval remains."
+            }
+          }
+        }
       }
     },
     "111": {
@@ -589,6 +952,43 @@
         "specPoints": [
           "1.2.1"
         ]
+      },
+      "q4": {
+        "sourceRefs": [
+          "L084"
+        ],
+        "specPoints": [
+          "2.1.3"
+        ],
+        "skillId": "S39",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "Perform one ascending bubble-sort pass from left to right on [7, 4, 9, 2, 6]. Show the list after each comparison.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Worked example",
+                "blocks": [
+                  {
+                    "type": "bubble-pass-stepper",
+                    "values": [
+                      7,
+                      4,
+                      9,
+                      2,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "4, 7, 2, 6, 9",
+              "note": "The largest value reaches the right-hand end."
+            }
+          }
+        }
       }
     },
     "112": {
@@ -604,6 +1004,43 @@
           "answer": "The table from which data is retrieved."
         },
         "auditNote": "Relocated existing Q3 from L113 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L085"
+        ],
+        "specPoints": [
+          "2.1.3"
+        ],
+        "skillId": "S40",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "The first four values in [2, 5, 7, 10, 3] are sorted. Insert 3 using insertion sort. Show each shift.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Worked example",
+                "blocks": [
+                  {
+                    "type": "insertion-stepper",
+                    "values": [
+                      2,
+                      5,
+                      7,
+                      10,
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "2, 3, 5, 7, 10",
+              "note": "Save 3, shift 10, 7 and 5 right, then insert."
+            }
+          }
+        }
       }
     },
     "113": {
@@ -634,6 +1071,46 @@
           "answer": "Shared code can be reused, tested and changed in one place."
         },
         "auditNote": "Relocated existing Q3 from L115 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L086"
+        ],
+        "specPoints": [
+          "2.1.3"
+        ],
+        "skillId": "S41",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "Merge sorted lists [1, 6, 10] and [2, 4, 9]. Show the order in which values are selected and the final list.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Worked example",
+                "blocks": [
+                  {
+                    "type": "merge-stepper",
+                    "left": [
+                      1,
+                      6,
+                      10
+                    ],
+                    "right": [
+                      2,
+                      4,
+                      9
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "1, 2, 4, 6, 9, 10",
+              "note": "Compare the front values and select the smaller."
+            }
+          }
+        }
       }
     },
     "115": {
@@ -649,6 +1126,77 @@
           "answer": "An SSD has no moving parts, so it does not need to move a head to find data."
         },
         "auditNote": "Relocated existing Q3 from L114 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L074"
+        ],
+        "specPoints": [
+          "2.2.3"
+        ],
+        "skillId": "S32",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "A simulation needs a random integer between 4 and 8 inclusive. Write ERL to generate and display it. State all possible outputs.",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "move = random(4,8)\nprint(move)"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "4, 5, 6, 7 or 8",
+              "note": "These are possible results, not guaranteed results."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 1,
+                "description": "Example run generates 4.",
+                "values": {
+                  "move": "4",
+                  "output": ""
+                },
+                "run": 1
+              },
+              {
+                "line": 2,
+                "description": "Display the example result.",
+                "values": {
+                  "move": "4",
+                  "output": "4"
+                },
+                "run": 1
+              },
+              {
+                "line": 1,
+                "description": "Another possible run generates 8.",
+                "values": {
+                  "move": "8",
+                  "output": ""
+                },
+                "run": 2
+              },
+              {
+                "line": 2,
+                "description": "Display the example result.",
+                "values": {
+                  "move": "8",
+                  "output": "8"
+                },
+                "run": 2
+              }
+            ]
+          }
+        }
       }
     },
     "116": {
@@ -664,6 +1212,92 @@
           "answer": "It can hold more frequently used data and instructions, reducing slower accesses to RAM."
         },
         "auditNote": "Relocated existing Q3 from L119 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L009"
+        ],
+        "specPoints": [
+          "1.2.2",
+          "1.2.3"
+        ],
+        "skillId": "S49",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "A folder contains 20 images of 200 KB each. Calculate the total in KB and MB using decimal units. Choose a portable device: a 2 MB memory card or an 8 GB USB flash drive.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Total size",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Images",
+                        "value": 20
+                      },
+                      {
+                        "label": "KB each",
+                        "value": 200
+                      }
+                    ],
+                    "unit": "KB",
+                    "showResult": true
+                  }
+                ]
+              },
+              {
+                "title": "Convert to MB",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "KB",
+                        "value": 4000
+                      }
+                    ],
+                    "unit": "MB",
+                    "showResult": true,
+                    "divisor": 1000,
+                    "divisorLabel": "KB per MB"
+                  }
+                ]
+              },
+              {
+                "title": "Select a device",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Device",
+                      "Fits?"
+                    ],
+                    "rows": [
+                      [
+                        "2 MB card",
+                        "No"
+                      ],
+                      [
+                        "8 GB USB flash drive",
+                        "Yes"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "4,000 KB = 4 MB; USB flash drive",
+              "note": "Both are portable, but only the USB drive has enough capacity."
+            }
+          }
+        }
       }
     },
     "117": {
@@ -679,6 +1313,58 @@
           "answer": "A decision or condition with alternative paths."
         },
         "auditNote": "Relocated existing Q3 from L120 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L067"
+        ],
+        "specPoints": [
+          "2.2.3"
+        ],
+        "skillId": "S26",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "A 2D array grid contains:\nRow 0: 3, 6\nRow 1: 8, 2\nTrace the update and give the new values of grid[1,0] and result.",
+          "questionCode": "grid[1,0] = grid[0,1] + 4\nresult = grid[1,0] + grid[1,1]",
+          "worked": {
+            "steps": [
+              {
+                "title": "Model code",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "language": "erl",
+                    "text": "grid[1,0] = grid[0,1] + 4\nresult = grid[1,0] + grid[1,1]"
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "grid[1,0] = 10; result = 12",
+              "note": "The first index selects the row."
+            },
+            "stepperType": "j277-erl-stepper",
+            "execution": [
+              {
+                "line": 1,
+                "description": "Read grid[0,1] = 6 and store 10 at row 1, column 0.",
+                "values": {
+                  "grid": "[3, 6]; [10, 2]",
+                  "result": "—"
+                }
+              },
+              {
+                "line": 2,
+                "description": "Add 10 and 2.",
+                "values": {
+                  "grid": "[3, 6]; [10, 2]",
+                  "result": "12"
+                }
+              }
+            ]
+          }
+        }
       }
     },
     "118": {
@@ -694,6 +1380,74 @@
           "answer": "They show what values represent, making code easier to read and maintain."
         },
         "auditNote": "Relocated existing Q3 from L108 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L010"
+        ],
+        "specPoints": [
+          "1.1.1"
+        ],
+        "skillId": "S10",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "The next instruction is at address 360. An addition gives 27. What do the accumulator and Program Counter hold? Explain the difference.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Calculation result",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Register",
+                      "Contents",
+                      "Purpose"
+                    ],
+                    "rows": [
+                      [
+                        "ACC",
+                        "27",
+                        "Calculation result"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Next instruction address",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Register",
+                      "Contents",
+                      "Purpose"
+                    ],
+                    "rows": [
+                      [
+                        "ACC",
+                        "27",
+                        "Calculation result"
+                      ],
+                      [
+                        "PC",
+                        "360",
+                        "Next instruction address"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "ACC = 27; PC = 360",
+              "note": "ACC holds data; PC holds an address."
+            }
+          }
+        }
       }
     },
     "119": {
@@ -709,6 +1463,68 @@
           "answer": "To execute instructions and process data."
         },
         "auditNote": "Relocated existing Q3 from L116 to spread retrieval across different source lessons."
+      },
+      "q4": {
+        "sourceRefs": [
+          "L073"
+        ],
+        "specPoints": [
+          "2.2.3"
+        ],
+        "skillId": "S31",
+        "auditNote": "Q4 allocation batch L091–120; classroom preview pending.",
+        "replacement": {
+          "question": "The Games table contains:\nTitle | Score\nMaze | 25\nRace | 45\nQuiz | 40\nWrite SQL to retrieve titles with scores of at least 40. Give the results.",
+          "worked": {
+            "presentation": "stepper",
+            "steps": [
+              {
+                "title": "Write the query",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "SELECT Title\nFROM Games\nWHERE Score >= 40"
+                  }
+                ]
+              },
+              {
+                "title": "Filter rows",
+                "blocks": [
+                  {
+                    "type": "comparison-table",
+                    "columns": [
+                      "Title",
+                      "Score",
+                      "Match"
+                    ],
+                    "rows": [
+                      [
+                        "Maze",
+                        "25",
+                        "No"
+                      ],
+                      [
+                        "Race",
+                        "45",
+                        "Yes"
+                      ],
+                      [
+                        "Quiz",
+                        "40",
+                        "Yes"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "Race; Quiz",
+              "note": "The condition includes 40."
+            }
+          }
+        }
       }
     },
     "120": {
