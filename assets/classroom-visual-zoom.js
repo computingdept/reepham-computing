@@ -2,6 +2,8 @@
    Works with the existing SVG; no duplicate artwork or external dependency. */
 (() => {
   "use strict";
+  if (window.__rhscClassroomZoomInstalled) return;
+  window.__rhscClassroomZoomInstalled = true;
   const selector = "[data-classroom-zoom]";
   let dialog;
   let opener;
@@ -57,6 +59,38 @@
     });
   }
 
+  // Common course rule: dynamically rendered teaching artwork can be enlarged.
+  const teachingSvgSelector = "svg.pilot-visual, svg[role='img'], svg[aria-label], .donow-review-answer svg[viewBox], .review-answer svg[viewBox], .nl-explanation svg[viewBox], .ido-explanation svg[viewBox], .wedo-explanation svg[viewBox], .j277-model-explanation svg[viewBox], .answer-pane svg[viewBox], .solution-card svg[viewBox]";
+  function prepareDynamicTeachingSvg(image) {
+    if (!image.matches(teachingSvgSelector) || !image.closest(".page, .answer-page") ||
+        image.matches("[aria-hidden='true'], .icon, .iconimg, .lucide, [data-icon]") ||
+        image.closest("a, button, [data-no-zoom], [data-interactive], [data-flowchart-code], [contenteditable='true'], .rhsc-visual-zoom, [aria-hidden='true']") ||
+        image.querySelector("a, button, [role='button'], [tabindex], [onclick], [data-interactive], foreignObject input, foreignObject select, foreignObject textarea")) return false;
+    const existing = image.closest(selector);
+    if (!existing && image.closest("[role='button'], [onclick]")) return false;
+    if (!image.hasAttribute("viewBox")) return false;
+    const vb=image.viewBox?.baseVal;
+    if (!existing && vb && vb.width<=40 && vb.height<=40 && !image.classList.contains("pilot-visual")) return false;
+    image.setAttribute("data-classroom-zoom-fit", "screen");
+    image.setAttribute("data-classroom-zoom-state", "snapshot");
+    if (!existing) prepareZoomTarget(image,image);
+    return true;
+  }
+
+  function installDynamicTeachingZoom() {
+    if (!/^\/lessons\/(?:j277|h446)\/lesson-\d{3}(?:\/|\.html|$)/i.test(location.pathname)) return;
+    const scan = node => {
+      if (node.nodeType!==1 || node.closest(".rhsc-visual-zoom")) return;
+      if (node.matches("svg")) prepareDynamicTeachingSvg(node);
+      else node.querySelectorAll(teachingSvgSelector).forEach(prepareDynamicTeachingSvg);
+    };
+    scan(document.body);
+    const observer = new MutationObserver(records => {
+      for (const record of records) for (const node of record.addedNodes) scan(node);
+    });
+    observer.observe(document.body,{childList:true,subtree:true});
+  }
+
   function ensureDialog() {
     if (dialog) return dialog;
     dialog = document.createElement("dialog");
@@ -73,7 +107,6 @@
     // During the opt-in screen-fit pilot, arrows must not advance the lesson
     // behind the modal even when the enlarged canvas has keyboard focus.
     dialog.addEventListener("keydown", event => {
-      if (!dialog.querySelector('svg[data-classroom-zoom-fit="screen"], .rhsc-zoom-code')) return;
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         event.preventDefault();
         event.stopPropagation();
@@ -140,6 +173,7 @@
     const code = figure.hasAttribute("data-classroom-code-zoom");
     const image = code ? figure : figure.matches("svg, img") ? figure : figure.querySelector("svg, img");
     if (!image) return;
+    if (image.matches("svg")) prepareDynamicTeachingSvg(image);
     const modal = ensureDialog();
     if (modal.open) return;
     opener = figure;
@@ -176,9 +210,13 @@
       enlarge(event.target);
     }
   });
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", enhanceTeachingFigures, {once:true});
-  } else {
+  const initialise = () => {
     enhanceTeachingFigures();
+    installDynamicTeachingZoom();
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialise, {once:true});
+  } else {
+    initialise();
   }
 })();
