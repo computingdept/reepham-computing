@@ -1,8 +1,38 @@
 {
   "course": "j277",
   "status": "published",
-  "scope": "Reviewed Q2 records prepared in batches. Existing live renderer still restricts J277 to L129 until a coordinated rollout; other records are staged.",
+  "scope": "Reviewed Q2 records staged in batches; only approved L129 is currently enabled by the shared renderer. Outstanding source and early-course exceptions are tracked in the audit inventory.",
   "lessons": {
+    "100": {
+      "question": "What does an IDE's run-time environment let you do?",
+      "options": [
+        "Print code",
+        "Route packets",
+        "Archive files",
+        "Run the program"
+      ],
+      "correctIndex": 3,
+      "explanation": "It lets you run the program and inspect its behaviour or output.",
+      "taughtIn": "L093",
+      "specPoints": [
+        "2.5.2"
+      ]
+    },
+    "101": {
+      "question": "What does a character set assign to each character?",
+      "options": [
+        "A code",
+        "A font",
+        "A file",
+        "A pixel"
+      ],
+      "correctIndex": 0,
+      "explanation": "A character set defines characters and the codes used to represent them.",
+      "taughtIn": "L004",
+      "specPoints": [
+        "1.2.4 Characters"
+      ]
+    },
     "102": {
       "question": "In ASCII, capital A has code 65. What is D's code?",
       "options": [
@@ -18,6 +48,36 @@
         "1.2.4 Characters"
       ]
     },
+    "103": {
+      "question": "How many different codes can 7 bits represent?",
+      "options": [
+        "7",
+        "64",
+        "128",
+        "256"
+      ],
+      "correctIndex": 2,
+      "explanation": "There are 2^7 = 128 different patterns.",
+      "taughtIn": "L004",
+      "specPoints": [
+        "1.2.4 Characters"
+      ]
+    },
+    "104": {
+      "question": "Virtual memory can slow programs because it uses slower ____.",
+      "options": [
+        "Cache",
+        "Registers",
+        "RAM",
+        "Secondary storage"
+      ],
+      "correctIndex": 3,
+      "explanation": "Moving data between RAM and slower secondary storage adds delays.",
+      "taughtIn": "L097",
+      "specPoints": [
+        "1.2.1"
+      ]
+    },
     "105": {
       "question": "Which instructions and data does RAM hold?",
       "options": [
@@ -31,6 +91,36 @@
       "taughtIn": "L008",
       "specPoints": [
         "1.2.1"
+      ]
+    },
+    "106": {
+      "question": "What does WHERE do in an SQL SELECT statement?",
+      "options": [
+        "Sorts rows",
+        "Filters rows",
+        "Joins tables",
+        "Names columns"
+      ],
+      "correctIndex": 1,
+      "explanation": "WHERE keeps rows that meet the stated condition.",
+      "taughtIn": "L073",
+      "specPoints": [
+        "2.2.3"
+      ]
+    },
+    "107": {
+      "question": "In OCR ERL, which value can random(1,6) return?",
+      "options": [
+        "0",
+        "7",
+        "6",
+        "1.5"
+      ],
+      "correctIndex": 2,
+      "explanation": "It can return any integer from 1 to 6, including both endpoints.",
+      "taughtIn": "L074",
+      "specPoints": [
+        "2.2.3"
       ]
     },
     "108": {
@@ -213,6 +303,21 @@
         "1.1.2"
       ]
     },
+    "120": {
+      "question": "What is the purpose of pseudocode?",
+      "options": [
+        "Run the program",
+        "Encrypt the code",
+        "Install the program",
+        "Describe the steps of an algorithm"
+      ],
+      "correctIndex": 3,
+      "explanation": "Pseudocode describes algorithm steps using clear, structured language.",
+      "taughtIn": "L049",
+      "specPoints": [
+        "2.1.2"
+      ]
+    },
     "121": {
       "question": "Which logic gate is a triangle with a small circle at its output?",
       "options": [
@@ -243,6 +348,51 @@
         "2.1.3"
       ]
     },
+    "123": {
+      "question": "What must high-level code be translated into for the CPU to execute it?",
+      "options": [
+        "Comments",
+        "Pseudocode",
+        "Machine code",
+        "Flowcharts"
+      ],
+      "correctIndex": 2,
+      "explanation": "A CPU executes machine instructions. High-level code must be translated.",
+      "taughtIn": "L091",
+      "specPoints": [
+        "2.5.1"
+      ]
+    },
+    "124": {
+      "question": "Merge the sorted lists [1,5] and [4,6] in ascending order.",
+      "options": [
+        "[1,5,4,6]",
+        "[4,6,1,5]",
+        "[6,5,4,1]",
+        "[1,4,5,6]"
+      ],
+      "correctIndex": 3,
+      "explanation": "Keep taking the smaller next item from the two sorted lists.",
+      "taughtIn": "L086",
+      "specPoints": [
+        "2.1.3"
+      ]
+    },
+    "125": {
+      "question": "What is an IDE's editor mainly used for?",
+      "options": [
+        "Writing code",
+        "Running code",
+        "Translating code",
+        "Checking for run-time errors"
+      ],
+      "correctIndex": 0,
+      "explanation": "The editor lets a programmer write and change source code.",
+      "taughtIn": "L093",
+      "specPoints": [
+        "2.5.2"
+      ]
+    },
     "126": {
       "question": "Which logic gate has a flat input edge and a rounded output edge?",
       "options": [
@@ -254,6 +404,36 @@
       "correctIndex": 1,
       "explanation": "A standard AND symbol has a flat input edge and a rounded output edge.",
       "taughtIn": "L088",
+      "specPoints": [
+        "2.4.1"
+      ]
+    },
+    "127": {
+      "question": "A = 1 and B = 0. What is A AND B?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "10"
+      ],
+      "correctIndex": 2,
+      "explanation": "AND outputs 1 only when both inputs are 1.",
+      "taughtIn": "L089",
+      "specPoints": [
+        "2.4.1"
+      ]
+    },
+    "128": {
+      "question": "How many input combinations do three Boolean inputs have?",
+      "options": [
+        "3",
+        "6",
+        "9",
+        "8"
+      ],
+      "correctIndex": 3,
+      "explanation": "Each input has two possible values, so 2^3 = 8 combinations.",
+      "taughtIn": "L090",
       "specPoints": [
         "2.4.1"
       ]
@@ -273,6 +453,141 @@
         "1.1.3"
       ]
     },
+    "130": {
+      "question": "Which is an advantage of high-level languages?",
+      "options": [
+        "Direct hardware control",
+        "Easier to read",
+        "No translation needed",
+        "Always faster to run"
+      ],
+      "correctIndex": 1,
+      "explanation": "High-level code is closer to human language and is usually easier to read and maintain.",
+      "taughtIn": "L091",
+      "specPoints": [
+        "2.5.1"
+      ]
+    },
+    "131": {
+      "question": "When does a compiler translate a whole program?",
+      "options": [
+        "During execution",
+        "After execution",
+        "Before execution",
+        "Never"
+      ],
+      "correctIndex": 2,
+      "explanation": "A compiler translates the program before execution, producing code that can run again.",
+      "taughtIn": "L092",
+      "specPoints": [
+        "2.5.1"
+      ]
+    },
+    "132": {
+      "question": "What does an IDE's run-time environment let you do?",
+      "options": [
+        "Print code",
+        "Route packets",
+        "Archive files",
+        "Run the program"
+      ],
+      "correctIndex": 3,
+      "explanation": "It lets you run the program and inspect its behaviour or output.",
+      "taughtIn": "L093",
+      "specPoints": [
+        "2.5.2"
+      ]
+    },
+    "133": {
+      "question": "The Internet connects many different ____.",
+      "options": [
+        "Networks",
+        "Documents",
+        "Printers",
+        "Programs"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Internet connects computer networks around the world.",
+      "taughtIn": "L024",
+      "specPoints": [
+        "1.3.1"
+      ]
+    },
+    "134": {
+      "question": "What do shared computing standards help devices achieve?",
+      "options": [
+        "Isolation",
+        "Compatibility",
+        "Compression",
+        "Encryption"
+      ],
+      "correctIndex": 1,
+      "explanation": "Agreed rules and interfaces let products from different makers communicate.",
+      "taughtIn": "L029",
+      "specPoints": [
+        "1.3.2"
+      ]
+    },
+    "135": {
+      "question": "A mesh network can use alternative ____ if a link fails.",
+      "options": [
+        "IP addresses",
+        "Protocols",
+        "Routes",
+        "File formats"
+      ],
+      "correctIndex": 2,
+      "explanation": "Alternative routes can keep communication working after some links fail.",
+      "taughtIn": "L025",
+      "specPoints": [
+        "1.3.1"
+      ]
+    },
+    "136": {
+      "question": "Phishing messages often appear to come from what type of source?",
+      "options": [
+        "Random",
+        "Unknown",
+        "Hidden",
+        "Trusted"
+      ],
+      "correctIndex": 3,
+      "explanation": "A fake trusted message tricks someone into revealing data or taking an unsafe action.",
+      "taughtIn": "L030",
+      "specPoints": [
+        "1.4.1"
+      ]
+    },
+    "137": {
+      "question": "A brute-force attack repeatedly guesses ____.",
+      "options": [
+        "Passwords",
+        "Backups",
+        "Routers",
+        "Files"
+      ],
+      "correctIndex": 0,
+      "explanation": "A brute-force attack repeatedly tries possible passwords to gain access.",
+      "taughtIn": "L031",
+      "specPoints": [
+        "1.4.1"
+      ]
+    },
+    "138": {
+      "question": "What does a firewall filter?",
+      "options": [
+        "Display settings",
+        "Network traffic",
+        "Stored files",
+        "CPU instructions"
+      ],
+      "correctIndex": 1,
+      "explanation": "A firewall uses rules to allow or block network traffic.",
+      "taughtIn": "L032",
+      "specPoints": [
+        "1.4.2"
+      ]
+    },
     "139": {
       "question": "Authorised testing of a system for security weaknesses is ____.",
       "options": [
@@ -286,6 +601,21 @@
       "taughtIn": "L033",
       "specPoints": [
         "1.4.2"
+      ]
+    },
+    "140": {
+      "question": "What do different layers in a network protocol stack separate?",
+      "options": [
+        "File formats",
+        "Passwords",
+        "Physical cables",
+        "Communication tasks"
+      ],
+      "correctIndex": 3,
+      "explanation": "Separate tasks and clear interfaces make development and fault-finding easier.",
+      "taughtIn": "L029",
+      "specPoints": [
+        "1.3.2"
       ]
     },
     "141": {
@@ -303,6 +633,21 @@
         "1.4.1"
       ]
     },
+    "142": {
+      "question": "What is anti-malware designed to detect?",
+      "options": [
+        "Hardware faults",
+        "Malware",
+        "Weak passwords",
+        "Software licences"
+      ],
+      "correctIndex": 1,
+      "explanation": "Anti-malware detects and may quarantine or remove malware. It needs updates.",
+      "taughtIn": "L032",
+      "specPoints": [
+        "1.4.2"
+      ]
+    },
     "143": {
       "question": "Why use a different password for each account?",
       "options": [
@@ -316,6 +661,36 @@
       "taughtIn": "L033",
       "specPoints": [
         "1.4.2"
+      ]
+    },
+    "144": {
+      "question": "What environmental problem can frequent device replacement increase?",
+      "options": [
+        "Reforestation",
+        "Energy efficiency",
+        "Recycling rates",
+        "E-waste"
+      ],
+      "correctIndex": 3,
+      "explanation": "Making replacements uses resources and energy; disposing of old devices adds waste.",
+      "taughtIn": "L040",
+      "specPoints": [
+        "1.6.1"
+      ]
+    },
+    "145": {
+      "question": "Which issue concerns whether a computing decision is fair and right?",
+      "options": [
+        "Ethical",
+        "Technical",
+        "Performance",
+        "Storage"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ethics considers fairness, responsibility and effects on people, even when an action is legal.",
+      "taughtIn": "L040",
+      "specPoints": [
+        "1.6.1"
       ]
     },
     "146": {
@@ -333,6 +708,126 @@
         "1.5.2"
       ]
     },
+    "147": {
+      "question": "Copyright restricts which type of software copying?",
+      "options": [
+        "Permitted",
+        "Licensed",
+        "Unauthorised",
+        "Legally exempt"
+      ],
+      "correctIndex": 2,
+      "explanation": "Copyright protects original software and restricts copying or sharing without permission, subject to the licence and legal exceptions.",
+      "taughtIn": "L043",
+      "specPoints": [
+        "1.6.1"
+      ]
+    },
+    "148": {
+      "question": "Q = (A AND B) OR C. A=1, B=0, C=1. What is Q?",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "10"
+      ],
+      "correctIndex": 2,
+      "explanation": "A AND B is 0. Then 0 OR 1 is 1.",
+      "taughtIn": "L090",
+      "specPoints": [
+        "2.4.1"
+      ]
+    },
+    "149": {
+      "question": "Which data type stores the number of pupils in a class?",
+      "options": [
+        "Integer",
+        "Real",
+        "Boolean",
+        "Character"
+      ],
+      "correctIndex": 0,
+      "explanation": "An integer stores a whole-number count.",
+      "taughtIn": "L052",
+      "specPoints": [
+        "2.2.2"
+      ]
+    },
+    "151": {
+      "question": "What is the result of NOT true?",
+      "options": [
+        "true",
+        "unknown",
+        "false",
+        "maybe"
+      ],
+      "correctIndex": 2,
+      "explanation": "NOT reverses a Boolean value: true becomes false.",
+      "taughtIn": "L054",
+      "specPoints": [
+        "2.2.1"
+      ]
+    },
+    "152": {
+      "question": "What are the named parts of a record called?",
+      "options": [
+        "Indexes",
+        "Records",
+        "Tables",
+        "Fields"
+      ],
+      "correctIndex": 3,
+      "explanation": "A record groups fields about one entity; fields can use different data types.",
+      "taughtIn": "L068",
+      "specPoints": [
+        "2.2.3"
+      ]
+    },
+    "153": {
+      "question": "A 2D array grid contains row 0: 11, 12; row 1: 21, 22. What is grid[1,0]?",
+      "options": [
+        "21",
+        "11",
+        "12",
+        "22"
+      ],
+      "correctIndex": 0,
+      "explanation": "Row 1 is the second row. Column 0 is its first value: 21.",
+      "taughtIn": "L067",
+      "specPoints": [
+        "2.2.3"
+      ]
+    },
+    "154": {
+      "question": "Which data structure can be passed to a subprogram in OCR ERL?",
+      "options": [
+        "Flowchart",
+        "Array",
+        "Structure diagram",
+        "Truth table"
+      ],
+      "correctIndex": 1,
+      "explanation": "A subprogram can receive an array as an argument for processing.",
+      "taughtIn": "L071",
+      "specPoints": [
+        "2.2.3"
+      ]
+    },
+    "155": {
+      "question": "What does FROM specify in an SQL SELECT statement?",
+      "options": [
+        "Condition",
+        "Sort order",
+        "Table",
+        "Operator"
+      ],
+      "correctIndex": 2,
+      "explanation": "FROM specifies the table from which data is retrieved.",
+      "taughtIn": "L073",
+      "specPoints": [
+        "2.2.3"
+      ]
+    },
     "156": {
       "question": "What does indentation help show in a program?",
       "options": [
@@ -346,6 +841,111 @@
       "taughtIn": "L076",
       "specPoints": [
         "2.3.1"
+      ]
+    },
+    "157": {
+      "question": "Q = (A AND B) OR C. A=1, B=1, C=0. What is Q?",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "10"
+      ],
+      "correctIndex": 0,
+      "explanation": "1 AND 1 is 1. Then 1 OR 0 is 1.",
+      "taughtIn": "L090",
+      "specPoints": [
+        "2.4.1"
+      ]
+    },
+    "158": {
+      "question": "What is an IDE's editor mainly used for?",
+      "options": [
+        "Running code",
+        "Writing code",
+        "Translating code",
+        "Checking run-time errors"
+      ],
+      "correctIndex": 1,
+      "explanation": "The editor lets a programmer write and change source code.",
+      "taughtIn": "L093",
+      "specPoints": [
+        "2.5.2"
+      ]
+    },
+    "159": {
+      "question": "A = 1 and B = 0. What is A AND B?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "10"
+      ],
+      "correctIndex": 2,
+      "explanation": "AND outputs 1 only when both inputs are 1.",
+      "taughtIn": "L089",
+      "specPoints": [
+        "2.4.1"
+      ]
+    },
+    "160": {
+      "question": "Which is an advantage of high-level languages?",
+      "options": [
+        "Direct hardware control",
+        "No translation needed",
+        "Always faster to run",
+        "Easier to read"
+      ],
+      "correctIndex": 3,
+      "explanation": "High-level code is closer to human language and is usually easier to read and maintain.",
+      "taughtIn": "L091",
+      "specPoints": [
+        "2.5.1"
+      ]
+    },
+    "161": {
+      "question": "What does an IDE's run-time environment let you do?",
+      "options": [
+        "Run the program",
+        "Print code",
+        "Route packets",
+        "Archive files"
+      ],
+      "correctIndex": 0,
+      "explanation": "It lets you run the program and inspect its behaviour or output.",
+      "taughtIn": "L093",
+      "specPoints": [
+        "2.5.2"
+      ]
+    },
+    "162": {
+      "question": "What does a character set assign to each character?",
+      "options": [
+        "A font",
+        "A code",
+        "A file",
+        "A pixel"
+      ],
+      "correctIndex": 1,
+      "explanation": "A character set defines characters and the codes used to represent them.",
+      "taughtIn": "L004",
+      "specPoints": [
+        "1.2.4 Characters"
+      ]
+    },
+    "163": {
+      "question": "How many different codes can 7 bits represent?",
+      "options": [
+        "7",
+        "64",
+        "128",
+        "256"
+      ],
+      "correctIndex": 2,
+      "explanation": "There are 2^7 = 128 different patterns.",
+      "taughtIn": "L004",
+      "specPoints": [
+        "1.2.4 Characters"
       ]
     },
     "164": {
@@ -604,6 +1204,21 @@
         "2.2.3"
       ]
     },
+    "023": {
+      "question": "During which stage does iterative testing take place?",
+      "options": [
+        "Planning",
+        "Delivery",
+        "Development",
+        "Maintenance"
+      ],
+      "correctIndex": 2,
+      "explanation": "Iterative testing checks and fixes parts of a program as it is developed.",
+      "taughtIn": "L017",
+      "specPoints": [
+        "2.3.2"
+      ]
+    },
     "024": {
       "question": "Valid ages are 13–18. Which is normal test data?",
       "options": [
@@ -632,6 +1247,111 @@
       "taughtIn": "L020",
       "specPoints": [
         "2.2.1"
+      ]
+    },
+    "026": {
+      "question": "If fixed bandwidth is shared equally among more users, what happens to each share?",
+      "options": [
+        "Increases",
+        "Decreases",
+        "Doubles",
+        "Stays the same"
+      ],
+      "correctIndex": 1,
+      "explanation": "More users sharing the same bandwidth means less bandwidth per user.",
+      "taughtIn": "L021",
+      "specPoints": [
+        "1.3.1"
+      ]
+    },
+    "027": {
+      "question": "A server ____ services to clients.",
+      "options": [
+        "Requests",
+        "Deletes",
+        "Provides",
+        "Blocks"
+      ],
+      "correctIndex": 2,
+      "explanation": "Clients request shared services or resources from the server.",
+      "taughtIn": "L022",
+      "specPoints": [
+        "1.3.1"
+      ]
+    },
+    "028": {
+      "question": "What does a router connect?",
+      "options": [
+        "Files",
+        "Programs",
+        "Registers",
+        "Networks"
+      ],
+      "correctIndex": 3,
+      "explanation": "A router forwards data between networks using IP addresses.",
+      "taughtIn": "L023",
+      "specPoints": [
+        "1.3.1"
+      ]
+    },
+    "029": {
+      "question": "What happens when unsigned 8-bit addition gives 248 + 16?",
+      "options": [
+        "Overflow occurs",
+        "The result fits in 8 bits",
+        "The result is 255",
+        "The result is zero"
+      ],
+      "correctIndex": 0,
+      "explanation": "248 + 16 = 264, which is greater than the largest unsigned 8-bit value, 255.",
+      "taughtIn": "L002",
+      "specPoints": [
+        "1.2.4 Numbers"
+      ]
+    },
+    "030": {
+      "question": "Cloud storage keeps files on remote ____.",
+      "options": [
+        "Registers",
+        "Servers",
+        "Clients",
+        "Cables"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cloud storage uses remote servers accessed over a network.",
+      "taughtIn": "L024",
+      "specPoints": [
+        "1.3.1"
+      ]
+    },
+    "031": {
+      "question": "If a star network's central switch fails, what do connected devices lose?",
+      "options": [
+        "Stored files",
+        "Passwords",
+        "Network connection",
+        "Disk capacity"
+      ],
+      "correctIndex": 2,
+      "explanation": "Devices relying on the switch can no longer communicate through it.",
+      "taughtIn": "L025",
+      "specPoints": [
+        "1.3.1"
+      ]
+    },
+    "032": {
+      "question": "Which transmission medium carries data using pulses of light?",
+      "options": [
+        "Copper",
+        "Wi-Fi",
+        "Bluetooth",
+        "Optical fibre"
+      ],
+      "correctIndex": 3,
+      "explanation": "Optical fibre carries data using light.",
+      "taughtIn": "L026",
+      "specPoints": [
+        "1.3.2"
       ]
     },
     "034": {
@@ -664,6 +1384,21 @@
         "1.3.2"
       ]
     },
+    "037": {
+      "question": "Which threat encrypts files and demands payment?",
+      "options": [
+        "Ransomware",
+        "Firewall",
+        "Antivirus",
+        "Backup"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ransomware is harmful software that can lock files and demand payment.",
+      "taughtIn": "L030",
+      "specPoints": [
+        "1.4.1"
+      ]
+    },
     "038": {
       "question": "What is the main effect of a denial-of-service attack?",
       "options": [
@@ -679,6 +1414,111 @@
         "1.4.1"
       ]
     },
+    "039": {
+      "question": "What is anti-malware designed to detect?",
+      "options": [
+        "Hardware",
+        "Passwords",
+        "Malware",
+        "Licences"
+      ],
+      "correctIndex": 2,
+      "explanation": "Anti-malware detects and may quarantine or remove malware. It needs updates.",
+      "taughtIn": "L032",
+      "specPoints": [
+        "1.4.2"
+      ]
+    },
+    "040": {
+      "question": "Why use a different password for each account?",
+      "options": [
+        "Reduce bandwidth use",
+        "Reduce network delay",
+        "Save storage space",
+        "Limit damage from a breach"
+      ],
+      "correctIndex": 3,
+      "explanation": "A leaked password cannot be used to access another account with a different password.",
+      "taughtIn": "L033",
+      "specPoints": [
+        "1.4.2"
+      ]
+    },
+    "042": {
+      "question": "How many bytes are in 72 bits?",
+      "options": [
+        "72",
+        "9",
+        "8",
+        "576"
+      ],
+      "correctIndex": 1,
+      "explanation": "72 ÷ 8 = 9 bytes.",
+      "taughtIn": "L004",
+      "specPoints": [
+        "1.2.3"
+      ]
+    },
+    "043": {
+      "question": "Bitmap pixel colours are stored as ____ codes.",
+      "options": [
+        "Analogue",
+        "Audio",
+        "Binary",
+        "Decimal"
+      ],
+      "correctIndex": 2,
+      "explanation": "A bitmap stores a binary colour code for each pixel.",
+      "taughtIn": "L005",
+      "specPoints": [
+        "1.2.4 Images"
+      ]
+    },
+    "044": {
+      "question": "An operating system supports multitasking by sharing processor ____.",
+      "options": [
+        "Storage",
+        "Power",
+        "Files",
+        "Time"
+      ],
+      "correctIndex": 3,
+      "explanation": "The OS shares processor time among running programs.",
+      "taughtIn": "L037",
+      "specPoints": [
+        "1.5.1"
+      ]
+    },
+    "045": {
+      "question": "Which storage technology does a USB flash drive use?",
+      "options": [
+        "Flash",
+        "Optical",
+        "Magnetic",
+        "Volatile"
+      ],
+      "correctIndex": 0,
+      "explanation": "A USB flash drive uses non-volatile solid-state memory, with no moving parts.",
+      "taughtIn": "L009",
+      "specPoints": [
+        "1.2.2"
+      ]
+    },
+    "046": {
+      "question": "Which task is part of operating system file management?",
+      "options": [
+        "Calculating",
+        "Renaming files",
+        "Routing packets",
+        "Encoding sound"
+      ],
+      "correctIndex": 1,
+      "explanation": "File management includes naming, moving, saving and deleting files and folders.",
+      "taughtIn": "L038",
+      "specPoints": [
+        "1.5.1"
+      ]
+    },
     "047": {
       "question": "What is the output of encrypting plaintext?",
       "options": [
@@ -692,6 +1532,21 @@
       "taughtIn": "L039",
       "specPoints": [
         "1.5.2"
+      ]
+    },
+    "048": {
+      "question": "What determines whether an action is legal?",
+      "options": [
+        "Popularity",
+        "Speed",
+        "Cost",
+        "Law"
+      ],
+      "correctIndex": 3,
+      "explanation": "Legal issues concern what the law allows or prohibits.",
+      "taughtIn": "L040",
+      "specPoints": [
+        "1.6.1"
       ]
     },
     "049": {
@@ -722,6 +1577,21 @@
       "taughtIn": "L008",
       "specPoints": [
         "1.2.1"
+      ]
+    },
+    "051": {
+      "question": "Copyright restricts which type of software copying?",
+      "options": [
+        "Permitted",
+        "Licensed",
+        "Unauthorised",
+        "Legally exempt"
+      ],
+      "correctIndex": 2,
+      "explanation": "Copyright protects original software and restricts copying or sharing without permission, subject to the licence and legal exceptions.",
+      "taughtIn": "L043",
+      "specPoints": [
+        "1.6.1"
       ]
     },
     "052": {
@@ -799,6 +1669,21 @@
         "1.1.1"
       ]
     },
+    "058": {
+      "question": "What is the purpose of pseudocode?",
+      "options": [
+        "Run the program",
+        "Describe the steps of an algorithm",
+        "Encrypt the code",
+        "Install the program"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pseudocode describes algorithm steps using clear, structured language.",
+      "taughtIn": "L049",
+      "specPoints": [
+        "2.1.2"
+      ]
+    },
     "059": {
       "question": "Search [7, 2, 9, 4] for 4 using linear search from the start. How many comparisons?",
       "options": [
@@ -814,6 +1699,36 @@
         "2.1.3"
       ]
     },
+    "060": {
+      "question": "Which data type stores the number of pupils in a class?",
+      "options": [
+        "Real",
+        "Boolean",
+        "Character",
+        "Integer"
+      ],
+      "correctIndex": 3,
+      "explanation": "An integer stores a whole-number count.",
+      "taughtIn": "L052",
+      "specPoints": [
+        "2.2.2"
+      ]
+    },
+    "061": {
+      "question": "What is 4 + 3 * 2?",
+      "options": [
+        "10",
+        "14",
+        "20",
+        "24"
+      ],
+      "correctIndex": 0,
+      "explanation": "Multiplication comes first: 3 × 2 = 6, then 4 + 6 = 10.",
+      "taughtIn": "L053",
+      "specPoints": [
+        "2.2.1"
+      ]
+    },
     "062": {
       "question": "Insert 6 into the sorted list [2, 5, 8]. Which list remains sorted?",
       "options": [
@@ -827,6 +1742,21 @@
       "taughtIn": "L015",
       "specPoints": [
         "2.1.3"
+      ]
+    },
+    "063": {
+      "question": "What is the result of NOT true?",
+      "options": [
+        "true",
+        "unknown",
+        "false",
+        "maybe"
+      ],
+      "correctIndex": 2,
+      "explanation": "NOT reverses a Boolean value: true becomes false.",
+      "taughtIn": "L054",
+      "specPoints": [
+        "2.2.1"
       ]
     },
     "064": {
@@ -889,6 +1819,36 @@
         "2.2.2"
       ]
     },
+    "068": {
+      "question": "What does a router connect?",
+      "options": [
+        "Files",
+        "Programs",
+        "Registers",
+        "Networks"
+      ],
+      "correctIndex": 3,
+      "explanation": "Routers forward data between networks using IP addresses.",
+      "taughtIn": "L023",
+      "specPoints": [
+        "1.3.1"
+      ]
+    },
+    "069": {
+      "question": "Why retest a program after fixing an error?",
+      "options": [
+        "Check the fix works",
+        "Change the design",
+        "Add new features",
+        "Delete old files"
+      ],
+      "correctIndex": 0,
+      "explanation": "Retesting checks that the error has been fixed and that the program still works correctly.",
+      "taughtIn": "L061",
+      "specPoints": [
+        "2.3.2"
+      ]
+    },
     "070": {
       "question": "What does SMTP send?",
       "options": [
@@ -899,6 +1859,66 @@
       ],
       "correctIndex": 1,
       "explanation": "SMTP sends email from clients to servers and between mail servers.",
+      "taughtIn": "L028",
+      "specPoints": [
+        "1.3.2"
+      ]
+    },
+    "071": {
+      "question": "In OCR ERL, s = \"VARIABLE\". What is s.substring(1,3)?",
+      "options": [
+        "VAR",
+        "RIA",
+        "ARI",
+        "RIAB"
+      ],
+      "correctIndex": 2,
+      "explanation": "Indexes start at 0. Start at index 1 and take 3 characters.",
+      "taughtIn": "L063",
+      "specPoints": [
+        "2.2.3"
+      ]
+    },
+    "072": {
+      "question": "Phishing messages often appear to come from what type of source?",
+      "options": [
+        "Random",
+        "Unknown",
+        "Hidden",
+        "Trusted"
+      ],
+      "correctIndex": 3,
+      "explanation": "A fake trusted message tricks someone into revealing data or taking an unsafe action.",
+      "taughtIn": "L030",
+      "specPoints": [
+        "1.4.1"
+      ]
+    },
+    "074": {
+      "question": "What does a MAC address identify?",
+      "options": [
+        "Website",
+        "Network interface",
+        "User account",
+        "Folder"
+      ],
+      "correctIndex": 1,
+      "explanation": "A MAC address identifies a network interface for local network communication.",
+      "taughtIn": "L027",
+      "specPoints": [
+        "1.3.2"
+      ]
+    },
+    "075": {
+      "question": "HTTP is mainly used to transfer ____.",
+      "options": [
+        "Email",
+        "IP addresses",
+        "Web pages",
+        "DNS records"
+      ],
+      "correctIndex": 2,
+      "explanation": "HTTP transfers resources between web clients and servers.",
       "taughtIn": "L028",
       "specPoints": [
         "1.3.2"
@@ -934,6 +1954,51 @@
         "1.3.2"
       ]
     },
+    "078": {
+      "question": "Where can a local variable be accessed?",
+      "options": [
+        "Throughout the program",
+        "Within its own scope",
+        "Across the network",
+        "In every subprogram"
+      ],
+      "correctIndex": 1,
+      "explanation": "A local variable is accessible only within its defining scope.",
+      "taughtIn": "L070",
+      "specPoints": [
+        "2.2.3"
+      ]
+    },
+    "079": {
+      "question": "SQL injection can change which part of a database operation?",
+      "options": [
+        "Clock speed",
+        "Storage capacity",
+        "SQL query",
+        "Network cable"
+      ],
+      "correctIndex": 2,
+      "explanation": "SQL injection lets unsafe input alter a query and may expose or change data.",
+      "taughtIn": "L031",
+      "specPoints": [
+        "1.4.1"
+      ]
+    },
+    "080": {
+      "question": "Which access rights should a user be given?",
+      "options": [
+        "Administrator rights",
+        "Unlimited rights",
+        "No rights",
+        "Only those needed"
+      ],
+      "correctIndex": 3,
+      "explanation": "Limited permissions reduce unwanted access and damage.",
+      "taughtIn": "L032",
+      "specPoints": [
+        "1.4.2"
+      ]
+    },
     "081": {
       "question": "Which file operation allows a program to access an existing text file?",
       "options": [
@@ -945,6 +2010,21 @@
       "correctIndex": 0,
       "explanation": "Open the file before reading from or writing to it.",
       "taughtIn": "L072",
+      "specPoints": [
+        "2.2.3"
+      ]
+    },
+    "082": {
+      "question": "What does FROM specify in an SQL SELECT statement?",
+      "options": [
+        "Condition",
+        "Table",
+        "Sort order",
+        "Operator"
+      ],
+      "correctIndex": 1,
+      "explanation": "FROM specifies the table from which data is retrieved.",
+      "taughtIn": "L073",
       "specPoints": [
         "2.2.3"
       ]
@@ -964,6 +2044,21 @@
         "2.3.1"
       ]
     },
+    "085": {
+      "question": "An operating system supports multitasking by sharing processor ____.",
+      "options": [
+        "Time",
+        "Storage",
+        "Power",
+        "Files"
+      ],
+      "correctIndex": 0,
+      "explanation": "The OS shares processor time and manages memory for running applications.",
+      "taughtIn": "L037",
+      "specPoints": [
+        "1.5.1"
+      ]
+    },
     "086": {
       "question": "Which task is typically performed by utility software?",
       "options": [
@@ -979,6 +2074,81 @@
         "1.5.2"
       ]
     },
+    "087": {
+      "question": "What does algorithmic thinking involve?",
+      "options": [
+        "Guessing a solution",
+        "Deleting data",
+        "Planning ordered steps",
+        "Decorating a screen"
+      ],
+      "correctIndex": 2,
+      "explanation": "It means developing a clear method to solve a problem.",
+      "taughtIn": "L046",
+      "specPoints": [
+        "2.1.1"
+      ]
+    },
+    "088": {
+      "question": "Copyright restricts which type of software copying?",
+      "options": [
+        "Permitted",
+        "Licensed",
+        "Legally exempt",
+        "Unauthorised"
+      ],
+      "correctIndex": 3,
+      "explanation": "Copyright protects original software and restricts copying or sharing without permission, subject to the licence and legal exceptions.",
+      "taughtIn": "L043",
+      "specPoints": [
+        "1.6.1"
+      ]
+    },
+    "091": {
+      "question": "What is denary 182 in unsigned 8-bit binary?",
+      "options": [
+        "10101110",
+        "11010110",
+        "10110110",
+        "01101101"
+      ],
+      "correctIndex": 2,
+      "explanation": "128 + 32 + 16 + 4 + 2 = 182.",
+      "taughtIn": "L001",
+      "specPoints": [
+        "1.2.4 Numbers"
+      ]
+    },
+    "092": {
+      "question": "Which data type stores the number of pupils in a class?",
+      "options": [
+        "Real",
+        "Boolean",
+        "Character",
+        "Integer"
+      ],
+      "correctIndex": 3,
+      "explanation": "An integer stores a whole-number count.",
+      "taughtIn": "L052",
+      "specPoints": [
+        "2.2.2"
+      ]
+    },
+    "093": {
+      "question": "Merge the sorted lists [2, 7] and [4, 6] in ascending order.",
+      "options": [
+        "[2,4,6,7]",
+        "[2,7,4,6]",
+        "[4,6,2,7]",
+        "[7,6,4,2]"
+      ],
+      "correctIndex": 0,
+      "explanation": "Keep taking the smaller next item from the two sorted lists.",
+      "taughtIn": "L086",
+      "specPoints": [
+        "2.1.3"
+      ]
+    },
     "095": {
       "question": "Which logic gate has a flat input edge and a rounded output edge?",
       "options": [
@@ -992,6 +2162,66 @@
       "taughtIn": "L088",
       "specPoints": [
         "2.4.1"
+      ]
+    },
+    "096": {
+      "question": "A = 1 and B = 0. What is A AND B?",
+      "options": [
+        "1",
+        "2",
+        "10",
+        "0"
+      ],
+      "correctIndex": 3,
+      "explanation": "AND outputs 1 only when both inputs are 1.",
+      "taughtIn": "L089",
+      "specPoints": [
+        "2.4.1"
+      ]
+    },
+    "097": {
+      "question": "Q = (A AND B) OR C. A=1, B=0, C=1. What is Q?",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "10"
+      ],
+      "correctIndex": 0,
+      "explanation": "A AND B is 0. Then 0 OR 1 is 1.",
+      "taughtIn": "L090",
+      "specPoints": [
+        "2.4.1"
+      ]
+    },
+    "098": {
+      "question": "Which is an advantage of high-level languages?",
+      "options": [
+        "Direct hardware control",
+        "Easier to read",
+        "No translation needed",
+        "Always faster to run"
+      ],
+      "correctIndex": 1,
+      "explanation": "High-level code is closer to human language and is usually easier to read and maintain.",
+      "taughtIn": "L091",
+      "specPoints": [
+        "2.5.1"
+      ]
+    },
+    "099": {
+      "question": "When does a compiler translate a whole program?",
+      "options": [
+        "During execution",
+        "After execution",
+        "Before execution",
+        "Never"
+      ],
+      "correctIndex": 2,
+      "explanation": "A compiler translates the program before execution, producing code that can run again.",
+      "taughtIn": "L092",
+      "specPoints": [
+        "2.5.1"
       ]
     }
   }
