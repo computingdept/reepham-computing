@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "course": "j277",
   "date": "2026-12-13",
-  "status": "q2-renderer-enabled-browser-check-pending",
-  "notes": "All 164 Q2 records prepared and renderer gate enabled. Component-level DOM tests passed for 164 J277 and 300 H446 records; real classroom browser fit and full phase regression remain outstanding. Q1/Q3/Q4 audit pending.",
+  "status": "q3-batch-1-staged",
+  "notes": "Q2 renderer enabled; Q3 batch 1 content staged with Q3/Q4 L129 pilot preserved. Teacher proceeded after Q2 styling fix, but full classroom regression not independently tested. Q3 overlap follow-up and rollout pending.",
   "sources": [
     {
       "path": "lessons/j277/donow-bank-20261020.json",
@@ -19,7 +19,7 @@
     },
     {
       "path": "data/do-now/j277-q34-sources.json",
-      "blobSha": "65f1ad10ec65e0ebdc53e7f3932c44ce471c72f2"
+      "blobSha": "65bcb8d336356582c18eadb837362ddbd2138c15"
     }
   ],
   "summary": {
@@ -37,6 +37,15 @@
       "revisedEnabled": 25,
       "pending": 0,
       "browserVerification": "pending"
+    },
+    "q3": {
+      "total": 164,
+      "retainedStaged": 30,
+      "relocatedStaged": 6,
+      "revisedStaged": 4,
+      "pilotReviewed": 1,
+      "pending": 123,
+      "q2SourceOverlapBatch1": 23
     }
   },
   "records": [
@@ -70,13 +79,15 @@
       "id": "J277-L001-Q3",
       "lesson": "001",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "KS3"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged",
+      "auditNote": "Prior-knowledge diagnostic; KS3 teaching not independently verified.",
+      "retrievalSpacingNote": "Q2 and Q3 share a teaching source; check combined retrieval diet before rollout, taking early-course constraints into account."
     },
     {
       "id": "J277-L001-Q4",
@@ -120,13 +131,15 @@
       "id": "J277-L002-Q3",
       "lesson": "002",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L001"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged",
+      "auditNote": "Early-course exception: limited previously taught lessons.",
+      "retrievalSpacingNote": "Q2 and Q3 share a teaching source; check combined retrieval diet before rollout, taking early-course constraints into account."
     },
     {
       "id": "J277-L002-Q4",
@@ -171,13 +184,14 @@
       "id": "J277-L003-Q3",
       "lesson": "003",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L002"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged",
+      "auditNote": "Early-course exception: limited previously taught lessons."
     },
     {
       "id": "J277-L003-Q4",
@@ -221,13 +235,14 @@
       "id": "J277-L004-Q3",
       "lesson": "004",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
-        "L003"
+        "L002"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-revised-staged",
+      "auditNote": "Avoid a third hexadecimal task; retrieve earlier binary addition."
     },
     {
       "id": "J277-L004-Q4",
@@ -272,13 +287,14 @@
       "id": "J277-L005-Q3",
       "lesson": "005",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
-        "L004"
+        "L001"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-revised-staged",
+      "auditNote": "Q2 already tests decimal storage units; retrieve earlier binary conversion."
     },
     {
       "id": "J277-L005-Q4",
@@ -320,13 +336,14 @@
       "id": "J277-L006-Q3",
       "lesson": "006",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
-        "L004"
+        "L003"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-relocated-staged",
+      "auditNote": "Relocated existing Q3 from L030 to spread retrieval across different source lessons."
     },
     {
       "id": "J277-L006-Q4",
@@ -368,13 +385,14 @@
       "id": "J277-L007-Q3",
       "lesson": "007",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L004"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged",
+      "retrievalSpacingNote": "Q2 and Q3 share a teaching source; check combined retrieval diet before rollout, taking early-course constraints into account."
     },
     {
       "id": "J277-L007-Q4",
@@ -416,13 +434,14 @@
       "id": "J277-L008-Q3",
       "lesson": "008",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L005"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged",
+      "retrievalSpacingNote": "Q2 and Q3 share a teaching source; check combined retrieval diet before rollout, taking early-course constraints into account."
     },
     {
       "id": "J277-L008-Q4",
@@ -464,13 +483,15 @@
       "id": "J277-L009-Q3",
       "lesson": "009",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L006"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-revised-staged",
+      "auditNote": "State the raw-data assumption explicitly.",
+      "retrievalSpacingNote": "Q2 and Q3 share a teaching source; check combined retrieval diet before rollout, taking early-course constraints into account."
     },
     {
       "id": "J277-L009-Q4",
@@ -512,13 +533,14 @@
       "id": "J277-L010-Q3",
       "lesson": "010",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
-        "L007"
+        "L004"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-relocated-staged",
+      "auditNote": "Relocated existing Q3 from L036 to spread retrieval across different source lessons."
     },
     {
       "id": "J277-L010-Q4",
@@ -560,13 +582,14 @@
       "id": "J277-L011-Q3",
       "lesson": "011",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
-        "L008"
+        "L009"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-relocated-staged",
+      "auditNote": "Relocated existing Q3 from L013 to spread retrieval across different source lessons."
     },
     {
       "id": "J277-L011-Q4",
@@ -608,13 +631,13 @@
       "id": "J277-L012-Q3",
       "lesson": "012",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L009"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L012-Q4",
@@ -656,13 +679,14 @@
       "id": "J277-L013-Q3",
       "lesson": "013",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
-        "L009"
+        "L008"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-relocated-staged",
+      "auditNote": "Relocated existing Q3 from L011 to spread retrieval across different source lessons."
     },
     {
       "id": "J277-L013-Q4",
@@ -706,13 +730,14 @@
       "id": "J277-L014-Q3",
       "lesson": "014",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L009"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged",
+      "retrievalSpacingNote": "Q2 and Q3 share a teaching source; check combined retrieval diet before rollout, taking early-course constraints into account."
     },
     {
       "id": "J277-L014-Q4",
@@ -754,13 +779,14 @@
       "id": "J277-L015-Q3",
       "lesson": "015",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L010"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged",
+      "retrievalSpacingNote": "Q2 and Q3 share a teaching source; check combined retrieval diet before rollout, taking early-course constraints into account."
     },
     {
       "id": "J277-L015-Q4",
@@ -802,13 +828,14 @@
       "id": "J277-L016-Q3",
       "lesson": "016",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L010"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged",
+      "retrievalSpacingNote": "Q2 and Q3 share a teaching source; check combined retrieval diet before rollout, taking early-course constraints into account."
     },
     {
       "id": "J277-L016-Q4",
@@ -850,13 +877,14 @@
       "id": "J277-L017-Q3",
       "lesson": "017",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L010"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged",
+      "retrievalSpacingNote": "Q2 and Q3 share a teaching source; check combined retrieval diet before rollout, taking early-course constraints into account."
     },
     {
       "id": "J277-L017-Q4",
@@ -898,13 +926,14 @@
       "id": "J277-L018-Q3",
       "lesson": "018",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L011"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged",
+      "retrievalSpacingNote": "Q2 and Q3 share a teaching source; check combined retrieval diet before rollout, taking early-course constraints into account."
     },
     {
       "id": "J277-L018-Q4",
@@ -948,13 +977,13 @@
       "id": "J277-L019-Q3",
       "lesson": "019",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L016"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L019-Q4",
@@ -996,13 +1025,13 @@
       "id": "J277-L020-Q3",
       "lesson": "020",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L016"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L020-Q4",
@@ -1044,13 +1073,14 @@
       "id": "J277-L021-Q3",
       "lesson": "021",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L015"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged",
+      "retrievalSpacingNote": "Q2 and Q3 share a teaching source; check combined retrieval diet before rollout, taking early-course constraints into account."
     },
     {
       "id": "J277-L021-Q4",
@@ -1092,13 +1122,14 @@
       "id": "J277-L022-Q3",
       "lesson": "022",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L016"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged",
+      "retrievalSpacingNote": "Q2 and Q3 share a teaching source; check combined retrieval diet before rollout, taking early-course constraints into account."
     },
     {
       "id": "J277-L022-Q4",
@@ -1140,13 +1171,14 @@
       "id": "J277-L023-Q3",
       "lesson": "023",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L017"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged",
+      "retrievalSpacingNote": "Q2 and Q3 share a teaching source; check combined retrieval diet before rollout, taking early-course constraints into account."
     },
     {
       "id": "J277-L023-Q4",
@@ -1188,13 +1220,14 @@
       "id": "J277-L024-Q3",
       "lesson": "024",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L017"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged",
+      "retrievalSpacingNote": "Q2 and Q3 share a teaching source; check combined retrieval diet before rollout, taking early-course constraints into account."
     },
     {
       "id": "J277-L024-Q4",
@@ -1236,13 +1269,14 @@
       "id": "J277-L025-Q3",
       "lesson": "025",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
-        "L020"
+        "L009"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-revised-staged",
+      "auditNote": "L020 teaches variables and data types, not embedded systems; revisit earlier storage knowledge."
     },
     {
       "id": "J277-L025-Q4",
@@ -1284,13 +1318,14 @@
       "id": "J277-L026-Q3",
       "lesson": "026",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L021"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged",
+      "retrievalSpacingNote": "Q2 and Q3 share a teaching source; check combined retrieval diet before rollout, taking early-course constraints into account."
     },
     {
       "id": "J277-L026-Q4",
@@ -1332,13 +1367,13 @@
       "id": "J277-L027-Q3",
       "lesson": "027",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L002"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L027-Q4",
@@ -1380,13 +1415,13 @@
       "id": "J277-L028-Q3",
       "lesson": "028",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L002"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L028-Q4",
@@ -1428,13 +1463,13 @@
       "id": "J277-L029-Q3",
       "lesson": "029",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L024"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L029-Q4",
@@ -1476,13 +1511,14 @@
       "id": "J277-L030-Q3",
       "lesson": "030",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
-        "L003"
+        "L004"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-relocated-staged",
+      "auditNote": "Relocated existing Q3 from L006 to spread retrieval across different source lessons."
     },
     {
       "id": "J277-L030-Q4",
@@ -1524,13 +1560,14 @@
       "id": "J277-L031-Q3",
       "lesson": "031",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L025"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged",
+      "retrievalSpacingNote": "Q2 and Q3 share a teaching source; check combined retrieval diet before rollout, taking early-course constraints into account."
     },
     {
       "id": "J277-L031-Q4",
@@ -1572,13 +1609,14 @@
       "id": "J277-L032-Q3",
       "lesson": "032",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L026"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged",
+      "retrievalSpacingNote": "Q2 and Q3 share a teaching source; check combined retrieval diet before rollout, taking early-course constraints into account."
     },
     {
       "id": "J277-L032-Q4",
@@ -1621,13 +1659,14 @@
       "id": "J277-L033-Q3",
       "lesson": "033",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L027"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged",
+      "retrievalSpacingNote": "Q2 and Q3 share a teaching source; check combined retrieval diet before rollout, taking early-course constraints into account."
     },
     {
       "id": "J277-L033-Q4",
@@ -1669,13 +1708,14 @@
       "id": "J277-L034-Q3",
       "lesson": "034",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L028"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged",
+      "retrievalSpacingNote": "Q2 and Q3 share a teaching source; check combined retrieval diet before rollout, taking early-course constraints into account."
     },
     {
       "id": "J277-L034-Q4",
@@ -1717,13 +1757,14 @@
       "id": "J277-L035-Q3",
       "lesson": "035",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L028"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged",
+      "retrievalSpacingNote": "Q2 and Q3 share a teaching source; check combined retrieval diet before rollout, taking early-course constraints into account."
     },
     {
       "id": "J277-L035-Q4",
@@ -1769,13 +1810,14 @@
       "id": "J277-L036-Q3",
       "lesson": "036",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
-        "L004"
+        "L007"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-relocated-staged",
+      "auditNote": "Relocated existing Q3 from L010 to spread retrieval across different source lessons."
     },
     {
       "id": "J277-L036-Q4",
@@ -1819,13 +1861,13 @@
       "id": "J277-L037-Q3",
       "lesson": "037",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L004"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged"
     },
     {
       "id": "J277-L037-Q4",
@@ -1867,13 +1909,14 @@
       "id": "J277-L038-Q3",
       "lesson": "038",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L031"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged",
+      "retrievalSpacingNote": "Q2 and Q3 share a teaching source; check combined retrieval diet before rollout, taking early-course constraints into account."
     },
     {
       "id": "J277-L038-Q4",
@@ -1915,13 +1958,14 @@
       "id": "J277-L039-Q3",
       "lesson": "039",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L032"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged",
+      "retrievalSpacingNote": "Q2 and Q3 share a teaching source; check combined retrieval diet before rollout, taking early-course constraints into account."
     },
     {
       "id": "J277-L039-Q4",
@@ -1963,13 +2007,14 @@
       "id": "J277-L040-Q3",
       "lesson": "040",
       "slot": 3,
-      "source": "legacy",
+      "source": "published-or-reviewed",
       "sourceRefs": [
         "L033"
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "reviewed-retained-staged",
+      "retrievalSpacingNote": "Q2 and Q3 share a teaching source; check combined retrieval diet before rollout, taking early-course constraints into account."
     },
     {
       "id": "J277-L040-Q4",
@@ -6271,7 +6316,7 @@
       ],
       "formatCandidate": "manual-classification",
       "flags": [],
-      "contentAudit": "pending"
+      "contentAudit": "pilot-reviewed"
     },
     {
       "id": "J277-L129-Q4",
