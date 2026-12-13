@@ -1676,75 +1676,54 @@
             "presentation": "stepper",
             "steps": [
               {
-                "title": "Calculate X = A AND B",
+                "title": "Calculate column X",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "A B C",
-                      "X"
-                    ],
-                    "rows": [
-                      [
-                        "000",
-                        "0"
-                      ],
-                      [
-                        "011",
-                        "0"
-                      ],
-                      [
-                        "110",
-                        "1"
-                      ],
-                      [
-                        "111",
-                        "1"
-                      ]
+                    "type": "logic-truth-table",
+                    "mode": "selected-circuit",
+                    "reveal": 1,
+                    "first": "AND",
+                    "second": "OR",
+                    "combinations": [
+                      "000",
+                      "011",
+                      "110",
+                      "111"
                     ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "X = A AND B."
                   }
                 ]
               },
               {
-                "title": "Calculate Q = X OR C",
+                "title": "Calculate column Q",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "A B C",
-                      "X",
-                      "Q"
-                    ],
-                    "rows": [
-                      [
-                        "000",
-                        "0",
-                        "0"
-                      ],
-                      [
-                        "011",
-                        "0",
-                        "1"
-                      ],
-                      [
-                        "110",
-                        "1",
-                        "1"
-                      ],
-                      [
-                        "111",
-                        "1",
-                        "1"
-                      ]
+                    "type": "logic-truth-table",
+                    "mode": "selected-circuit",
+                    "reveal": 2,
+                    "first": "AND",
+                    "second": "OR",
+                    "combinations": [
+                      "000",
+                      "011",
+                      "110",
+                      "111"
                     ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "Q = X OR C."
                   }
                 ]
               }
             ],
             "final": {
               "label": "FINAL ANSWER",
-              "value": "(0,0), (0,1), (1,1), (1,1)",
-              "note": "X shows the intermediate result, making Q easier to check."
+              "value": "X is the intermediate result",
+              "note": "Calculating X separately makes Q easier to check."
             }
           }
         }
@@ -14286,67 +14265,47 @@
             "presentation": "stepper",
             "steps": [
               {
-                "title": "List the inputs",
+                "title": "Complete column A",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "A",
-                      "B"
-                    ],
-                    "rows": [
-                      [
-                        "0",
-                        "0"
-                      ],
-                      [
-                        "0",
-                        "1"
-                      ],
-                      [
-                        "1",
-                        "0"
-                      ],
-                      [
-                        "1",
-                        "1"
-                      ]
-                    ]
+                    "type": "logic-truth-table",
+                    "mode": "gate",
+                    "reveal": 1,
+                    "gate": "OR"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Two 0s, followed by two 1s."
                   }
                 ]
               },
               {
-                "title": "Apply OR",
+                "title": "Complete column B",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "A",
-                      "B",
-                      "Q"
-                    ],
-                    "rows": [
-                      [
-                        "0",
-                        "0",
-                        "0"
-                      ],
-                      [
-                        "0",
-                        "1",
-                        "1"
-                      ],
-                      [
-                        "1",
-                        "0",
-                        "1"
-                      ],
-                      [
-                        "1",
-                        "1",
-                        "1"
-                      ]
-                    ]
+                    "type": "logic-truth-table",
+                    "mode": "gate",
+                    "reveal": 2,
+                    "gate": "OR"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Alternate 0 and 1."
+                  }
+                ]
+              },
+              {
+                "title": "Calculate column Q",
+                "blocks": [
+                  {
+                    "type": "logic-truth-table",
+                    "mode": "gate",
+                    "reveal": 3,
+                    "gate": "OR"
+                  },
+                  {
+                    "type": "text",
+                    "text": "OR outputs 1 when at least one input is 1."
                   }
                 ]
               }
@@ -14354,7 +14313,7 @@
             "final": {
               "label": "FINAL ANSWER",
               "value": "0, 1, 1, 1",
-              "note": "OR gives 1 when at least one input is 1."
+              "note": "Q = A OR B."
             }
           }
         }
@@ -14603,114 +14562,55 @@
             "presentation": "stepper",
             "steps": [
               {
-                "title": "List the combinations starting with 0",
+                "title": "Complete column A",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "A",
-                      "B",
-                      "C"
-                    ],
-                    "rows": [
-                      [
-                        "0",
-                        "0",
-                        "0"
-                      ],
-                      [
-                        "0",
-                        "0",
-                        "1"
-                      ],
-                      [
-                        "0",
-                        "1",
-                        "0"
-                      ],
-                      [
-                        "0",
-                        "1",
-                        "1"
-                      ]
-                    ]
+                    "type": "logic-truth-table",
+                    "mode": "inputs",
+                    "reveal": 1,
+                    "inputs": 3
                   },
                   {
                     "type": "text",
-                    "text": "Keep A at 0 and vary B and C in binary order."
+                    "text": "Four 0s, followed by four 1s."
                   }
                 ]
               },
               {
-                "title": "List the combinations starting with 1",
+                "title": "Complete column B",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "A",
-                      "B",
-                      "C"
-                    ],
-                    "rows": [
-                      [
-                        "0",
-                        "0",
-                        "0"
-                      ],
-                      [
-                        "0",
-                        "0",
-                        "1"
-                      ],
-                      [
-                        "0",
-                        "1",
-                        "0"
-                      ],
-                      [
-                        "0",
-                        "1",
-                        "1"
-                      ]
-                    ]
+                    "type": "logic-truth-table",
+                    "mode": "inputs",
+                    "reveal": 2,
+                    "inputs": 3
                   },
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "A",
-                      "B",
-                      "C"
-                    ],
-                    "rows": [
-                      [
-                        "1",
-                        "0",
-                        "0"
-                      ],
-                      [
-                        "1",
-                        "0",
-                        "1"
-                      ],
-                      [
-                        "1",
-                        "1",
-                        "0"
-                      ],
-                      [
-                        "1",
-                        "1",
-                        "1"
-                      ]
-                    ]
+                    "type": "text",
+                    "text": "Two 0s, two 1s, then repeat."
+                  }
+                ]
+              },
+              {
+                "title": "Complete column C",
+                "blocks": [
+                  {
+                    "type": "logic-truth-table",
+                    "mode": "inputs",
+                    "reveal": 3,
+                    "inputs": 3
+                  },
+                  {
+                    "type": "text",
+                    "text": "Alternate 0 and 1."
                   }
                 ]
               }
             ],
             "final": {
               "label": "FINAL ANSWER",
-              "value": "000, 001, 010, 011, 100, 101, 110, 111",
-              "note": "2^3 = 8 combinations."
+              "value": "8 combinations",
+              "note": "2³ = 8. The completed table shows them in binary order."
             }
           }
         },
