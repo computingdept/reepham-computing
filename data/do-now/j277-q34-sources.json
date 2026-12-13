@@ -2048,60 +2048,62 @@
         "sourceRefs": [
           "L004"
         ],
-        "specPoints": "A school document is 3 MB. Calculate its size in KB and bytes. Use decimal units.",
+        "specPoints": [
+          "1.2.3"
+        ],
         "skillId": "S05",
         "auditNote": "Staged for teacher review; publication gate not yet extended. J277 v3.1, previously taught content; classroom validation pending.",
         "replacement": {
-          "question": [
-            {
-              "title": "Convert MB to KB",
-              "blocks": [
-                {
-                  "type": "numerical-calculation",
-                  "mode": "formula",
-                  "factors": [
-                    {
-                      "label": "MB",
-                      "value": 3
-                    },
-                    {
-                      "label": "KB per MB",
-                      "value": 1000
-                    }
-                  ],
-                  "unit": "KB",
-                  "showResult": true
-                }
-              ]
-            },
-            {
-              "title": "Convert KB to bytes",
-              "blocks": [
-                {
-                  "type": "numerical-calculation",
-                  "mode": "formula",
-                  "factors": [
-                    {
-                      "label": "Total KB",
-                      "value": 3000
-                    },
-                    {
-                      "label": "Bytes per KB",
-                      "value": 1000
-                    }
-                  ],
-                  "unit": "bytes",
-                  "showResult": true
-                }
-              ]
-            }
-          ],
+          "question": "A school document is 3 MB. Calculate its size in KB and bytes. Use decimal units.",
           "worked": {
             "presentation": "stepper",
-            "steps": "3,000 KB = 3,000,000 bytes",
+            "steps": [
+              {
+                "title": "Convert MB to KB",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "MB",
+                        "value": 3
+                      },
+                      {
+                        "label": "KB per MB",
+                        "value": 1000
+                      }
+                    ],
+                    "unit": "KB",
+                    "showResult": true
+                  }
+                ]
+              },
+              {
+                "title": "Convert KB to bytes",
+                "blocks": [
+                  {
+                    "type": "numerical-calculation",
+                    "mode": "formula",
+                    "factors": [
+                      {
+                        "label": "Total KB",
+                        "value": 3000
+                      },
+                      {
+                        "label": "Bytes per KB",
+                        "value": 1000
+                      }
+                    ],
+                    "unit": "bytes",
+                    "showResult": true
+                  }
+                ]
+              }
+            ],
             "final": {
               "label": "FINAL ANSWER",
-              "value": "2,500 KB = 2,500,000 bytes",
+              "value": "3,000 KB = 3,000,000 bytes",
               "note": "Use 1 MB = 1,000 KB and 1 KB = 1,000 bytes."
             }
           }
