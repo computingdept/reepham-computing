@@ -259,7 +259,7 @@ function applyPublishedH446Q2(course='h446'){
    If the bank is unavailable the authored Do Now remains functional. */
 function applyReviewedH446Q34Sources(course='h446'){
   const match=location.pathname.match(/\/lessons\/(h446|j277)\/lesson-(\d{3})(?:\/|\.html|$)/i);
-  if(!match||match[1]!==course||(course==='j277'&&match[2]!=='129'))return;
+  if(!match||match[1]!==course)return;
   const id=match[2],number=Number(id);
   const section=document.querySelector('#do-now');
   const cards=[...(section?.querySelectorAll('.donow-questions .donow-question')||[])];
@@ -276,28 +276,35 @@ function applyReviewedH446Q34Sources(course='h446'){
       const entry=bank.lessons?.[id];
       if(!entry)return;
       const {validReplacement,replaceDoNowText,replaceWorkedDoNow}=await import('./h446-do-now-q34.js?v=20261213-networksvg1');
-      for(const position of [2,3]){
+      for(const position of (course==='j277'&&id!=='129'?[2]:[2,3])){
         const source=entry['q'+(position+1)];
         if(!source)continue;
         const refs=source.sourceRefs;
         const prior=source.priorStage==='GCSE';
-        if(!prior&&(!Array.isArray(refs)||!refs.length||!refs.every(ref=>
+        const ks3=course==='j277'&&id==='001'&&position===2&&source.priorStage==='KS3'&&source.diagnostic===true&&refs?.length===1&&refs[0]==='KS3';
+        if(!prior&&!ks3&&(!Array.isArray(refs)||!refs.length||!refs.every(ref=>
           /^L\d{3}$/.test(ref)&&Number(ref.slice(1))<number)))continue;
         const headingText=position===2?'RETRIEVAL':'CHALLENGE';
-         const sourceLabel=prior?'GCSE':refs.join(' + ');
-        const headings=[cards[position].querySelector(':scope > strong'),
-          reviews[position].querySelector('.review-number')];
-        for(const [index,heading] of headings.entries()){
-          if(!heading)continue;
-          heading.classList.add(course+'-origin-heading');
-          heading.textContent=(index===0?String(position+1):'QUESTION '+(position+1)+' OF 4')
-            +' · '+headingText+' · '+sourceLabel;
-        }
+         const sourceLabel=prior?'GCSE':ks3?'KS3':refs.join(' + ');
+        const applyHeadings=()=>{
+          const headings=[cards[position].querySelector(':scope > strong'),
+            reviews[position].querySelector('.review-number')];
+          for(const [index,heading] of headings.entries()){
+            if(!heading)continue;
+            heading.classList.add(course+'-origin-heading');
+            heading.textContent=(index===0?String(position+1):'QUESTION '+(position+1)+' OF 4')
+              +' · '+headingText+' · '+sourceLabel;
+          }
+        };
+        const isJ277Q3=course==='j277'&&position===2;
+        if(!isJ277Q3)applyHeadings();
         const replacement=validReplacement(source);
+        if(isJ277Q3&&!source.replacement)applyHeadings();
         if(replacement){
           const applied=replacement.worked
             ?replaceWorkedDoNow(cards[position],reviews[position],answerCards[position],replacement,headingText)
             :replaceDoNowText(cards[position],reviews[position],answerCards[position],replacement,headingText);
+          if(applied&&isJ277Q3)applyHeadings();
           if(applied&&replacement.worked){
             section.dataset.workedAnswerStyle='v1';
             if(!document.querySelector('link[href*="do-now-worked-answers.css"]')){
