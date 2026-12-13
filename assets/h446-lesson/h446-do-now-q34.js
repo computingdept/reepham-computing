@@ -928,58 +928,59 @@ function buildSchedulingStepper(b,final){
   root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
 }
 
-/* Page-table translation: preserve the offset and do not invent a frame
-   for a page that is absent from RAM. */
-function pageMappingStates(b){
-  const valid=v=>Number.isSafeInteger(v)&&v>=0;
-  if(!b||b.type!=='page-mapping-stepper'||!valid(b.pageSize)||!b.pageSize||!Array.isArray(b.frames)||!b.frames.length||b.frames.length>5||!b.frames.every(v=>v===null||valid(v))||!Array.isArray(b.addresses)||!b.addresses.length||b.addresses.length>5||!b.addresses.every(valid))return null;
-  const states=[];
-  for(const address of b.addresses){
-    const page=Math.floor(address/b.pageSize),offset=address%b.pageSize;
-    if(page>=b.frames.length)return null;
-    const frame=b.frames[page],physical=frame===null?null:frame*b.pageSize+offset;
-    if(physical!==null&&!valid(physical))return null;
-    states.push({address,page,offset,frame,physical});
+/* OCR H446 memory-management concepts, without numerical address translation.
+   Explicit page locations and transfers are the only modelled information. */
+function memoryConceptStates(b){
+  if(!b||b.type!=='memory-concept-stepper'||!['allocate','lookup','swap'].includes(b.mode)||!Array.isArray(b.ram)||b.ram.length<2||b.ram.length>6||!b.ram.every(v=>v===null||v==='Other'||/^P[0-9]$/.test(v)))return null;
+  const ram=[...b.ram],secondary=Array.isArray(b.secondary)?[...b.secondary]:[];
+  if(!secondary.every(v=>/^P[0-9]$/.test(v)))return null;
+  const occupied=[...ram.filter(v=>v!==null&&v!=='Other'),...secondary];if(new Set(occupied).size!==occupied.length)return null;
+  const states=[],add=(title,explanation,highlight=-1,page=null)=>states.push({title,explanation,highlight,page,ram:[...ram],secondary:[...secondary]});
+  if(b.mode==='allocate'){
+    if(!Array.isArray(b.pages)||!b.pages.length||b.pages.length>4||new Set(b.pages).size!==b.pages.length||!b.pages.every(p=>/^P[0-9]$/.test(p)&&!occupied.includes(p))||ram.filter(v=>v===null).length<b.pages.length)return null;
+    add('Identify available space','The program is split into equal-sized pages. Each page fits into one free RAM block.');
+    for(const page of b.pages){const i=ram.indexOf(null);ram[i]=page;add('Allocate '+page,page+' fits in RAM location '+i+'. The page table records its location.',i,page);}
+    add('Explain the benefit','The pages do not have to be next to each other, so separate free blocks can be used.');
+  }else if(b.mode==='lookup'){
+    if(!Array.isArray(b.pages)||!b.pages.length||b.pages.length>4||!b.pages.every(p=>ram.includes(p)))return null;
+    add('Read the page table','The operating system records where each page is stored.');
+    for(const page of b.pages){const i=ram.indexOf(page);add('Locate '+page,'The page table points to RAM location '+i+'.',i,page);}
+  }else{
+    if(!secondary.includes(b.incoming)||!ram.includes(b.outgoing)||ram.includes(null))return null;
+    const i=ram.indexOf(b.outgoing);
+    add('Identify the required page',b.incoming+' is on secondary storage. RAM is full.',-1,b.incoming);
+    ram[i]=null;secondary.push(b.outgoing);add('Free space in RAM','Move '+b.outgoing+' to secondary storage to free RAM location '+i+'.',i,b.outgoing);
+    secondary.splice(secondary.indexOf(b.incoming),1);ram[i]=b.incoming;add('Load the required page','Load '+b.incoming+' into the free RAM location.',i,b.incoming);
+    add('Update the page table','Record the new locations. Access is slower because secondary storage is slower than RAM.',i,b.incoming);
   }
   return states;
 }
-function buildPageMappingStepper(b,final){
-  const states=pageMappingStates(b),h=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
+function buildMemoryConceptStepper(b,final){
+  const states=memoryConceptStates(b),h=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
   const svgEl=(tag,attrs,value)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(value!==undefined)n.textContent=String(value);return n;};
-  const root=h('div','pilot-step lesson-stepper'),top=h('div','pk-top'),status=h('span','pk-status');top.append(h('h3','','Page-table translation'),status);
-  const svg=svgEl('svg',{viewBox:'0 0 460 186',class:'pilot-visual',role:'img'}),detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');root.append(top,svg,detail);
-  const count=states.length*2+1;let stage=0;
+  const root=h('div','pilot-step lesson-stepper'),top=h('div','pk-top'),status=h('span','pk-status');top.append(h('h3','','Memory management'),status);
+  const svg=svgEl('svg',{viewBox:'0 0 460 188',class:'pilot-visual',role:'img'}),detail=h('div','pk-detail');detail.setAttribute('aria-live','polite');root.append(top,svg,detail);
+  let stage=0;
   const update=()=>{
-    const last=stage===count-1;status.textContent='Step '+(stage+1)+' of '+count;svg.style.display=last?'none':'';
-    if(last){
-      svg.replaceChildren();svg.setAttribute('aria-label','Completed address translation table.');
-      const rows=states.map(s=>[String(s.address),s.page+' / '+s.offset,s.frame===null?'Not in RAM':String(s.frame),s.physical===null?'Load page first':String(s.physical)]);
-      const content=[h('h3','','Completed address translations'),buildVisual({type:'comparison-table',columns:['Virtual','Page / offset','Frame','Physical address'],rows}),h('div','pk-final',final.value)];
-      if(final.note)content.push(h('p','',final.note));detail.replaceChildren(...content);return;
+    const s=states[stage],last=stage===states.length-1,parts=[],amber='#bd8129';status.textContent='Step '+(stage+1)+' of '+states.length;
+    const label=(x,y,v,size=15,extra={})=>parts.push(svgEl('text',{x,y,fill:'currentColor','font-size':size,'text-anchor':'middle',...extra},v));
+    const box=(x,y,w,ht,v,active=false)=>{parts.push(svgEl('rect',{x,y,width:w,height:ht,rx:4,class:active?'pv-one':'pv-cell'}));if(active)parts.push(svgEl('rect',{x,y,width:w,height:ht,rx:4,fill:'none',stroke:amber,'stroke-width':2}));label(x+w/2,y+ht/2+5,v,15,{'font-weight':active?700:400});};
+    label(115,17,'RAM locations',15,{'font-weight':700});
+    const rowH=Math.min(27,154/s.ram.length);s.ram.forEach((v,i)=>{const y=25+i*rowH;label(25,y+rowH/2+4,i,13);box(45,y,140,rowH-3,v===null?'Free':v,s.highlight===i);});
+    if(b.mode==='swap'){
+      label(344,17,'Secondary storage',15,{'font-weight':700});
+      if(!s.secondary.length)box(255,25,178,32,'Empty');else s.secondary.forEach((v,i)=>box(255,25+i*32,178,29,v,s.page===v));
+      if(stage===1||stage===2){const right=stage===1,x1=right?185:255,x2=right?255:185,y=112,dir=right?1:-1;parts.push(svgEl('line',{x1,y1:y,x2,y2:y,stroke:amber,'stroke-width':3}),svgEl('polygon',{points:x2+','+y+' '+(x2-dir*8)+','+(y-5)+' '+(x2-dir*8)+','+(y+5),fill:amber}));label(220,103,stage===1?'Out':'In',12);}
+      if(last){label(344,126,'Page table updated',13,{'font-weight':700});label(344,146,b.incoming+' → RAM '+s.ram.indexOf(b.incoming),13);label(344,166,b.outgoing+' → storage',13);}
+    }else{
+      label(344,17,'Page table',15,{'font-weight':700});
+      const pages=(b.pages||[]);pages.forEach((p,i)=>{const pos=s.ram.indexOf(p);box(250,25+i*rowH,196,rowH-3,p+' → '+(pos<0?'Not loaded':'RAM '+pos),s.page===p);});
+      if(s.highlight>=0){const y=25+s.highlight*rowH+(rowH-3)/2,py=25+pages.indexOf(s.page)*rowH+(rowH-3)/2;parts.push(svgEl('path',{d:'M250 '+py+' H218 V'+y+' H185',fill:'none',stroke:amber,'stroke-width':2.4}),svgEl('polygon',{points:'185,'+y+' 193,'+(y-4)+' 193,'+(y+4),fill:amber}));}
     }
-    const s=states[Math.floor(stage/2)],mapped=stage%2===1,parts=[],amber='#bd8129';
-    const label=(x,y,v,size=13,extra={})=>parts.push(svgEl('text',{x,y,fill:'currentColor','font-size':size,'text-anchor':'middle',...extra},v));
-    const rect=(x,y,w,ht,active=false)=>{parts.push(svgEl('rect',{x,y,width:w,height:ht,rx:4,class:active?'pv-one':'pv-cell'}));if(active)parts.push(svgEl('rect',{x,y,width:w,height:ht,rx:4,fill:'none',stroke:amber,'stroke-width':2}));};
-    const arrow=(x1,y,x2)=>{parts.push(svgEl('line',{x1,y1:y,x2,y2:y,stroke:amber,'stroke-width':2.3}),svgEl('polygon',{points:x2+','+y+' '+(x2-7)+','+(y-4)+' '+(x2-7)+','+(y+4),fill:amber}));};
-    label(80,17,'Virtual address',14,{'font-weight':700});rect(12,26,136,38,true);label(80,51,s.address,21,{'font-weight':700});
-    label(80,86,'Page',13);label(80,145,'Offset',13);rect(12,92,136,30,true);rect(12,151,136,30,true);label(80,113,s.page,18,{'font-weight':700});label(80,172,s.offset,18,{'font-weight':700});
-    label(240,17,'Page table',14,{'font-weight':700});
-    const rowH=Math.min(39,150/b.frames.length);
-    b.frames.forEach((frame,i)=>{const y=26+i*rowH;rect(174,y,132,rowH-3,mapped&&i===s.page);label(240,y+(rowH-3)/2+5,'P'+i+' → '+(frame===null?'Not in RAM':'F'+frame),13,{'font-weight':mapped&&i===s.page?700:400});});
-    if(mapped){
-      arrow(148,107,174);label(383,17,'Physical address',14,{'font-weight':700});rect(320,26,132,38,true);label(386,51,s.physical===null?'Not available':s.physical,s.physical===null?13:21,{'font-weight':700});
-      label(386,86,'Frame',13);rect(320,92,132,30,true);label(386,113,s.frame===null?'Not in RAM':s.frame,s.frame===null?13:18,{'font-weight':700});
-      label(386,145,'Same offset',13);rect(320,151,132,30,true);label(386,172,s.offset,18,{'font-weight':700});
-      arrow(306,26+s.page*rowH+(rowH-3)/2,320);
-    }
-    svg.replaceChildren(...parts);svg.setAttribute('aria-label','Virtual address '+s.address+', page '+s.page+', offset '+s.offset+(mapped?(s.frame===null?', page not in RAM':', frame '+s.frame+', physical address '+s.physical):''));
-    const content=[h('h3','',mapped?'Use the page table':'Find page and offset')];
-    if(!mapped)content.push(h('div','pk-equation',s.address+' = '+s.page+' × '+b.pageSize+' + '+s.offset),h('p','','Page = '+s.page+'; offset = '+s.offset+'.'));
-    else if(s.frame===null)content.push(h('p','','Page '+s.page+' is not in RAM. The OS must load the page into a frame and update the page table.'),h('p','','The physical address cannot be calculated until a frame is assigned.'));
-    else content.push(h('div','pk-equation',s.frame+' × '+b.pageSize+' + '+s.offset+' = '+s.physical),h('p','','Replace the page number with its frame number. The offset stays the same.'));
-    detail.replaceChildren(...content);
+    svg.replaceChildren(...parts);svg.setAttribute('aria-label',s.title+'. '+s.explanation);
+    const content=[h('h3','',s.title),h('p','',s.explanation)];if(last){content.push(h('div','pk-final',final.value));if(final.note)content.push(h('p','',final.note));}detail.replaceChildren(...content);
   };
-  root.lessonStepper={canStep(direction){return (direction===1||direction===-1)&&stage+direction>=0&&stage+direction<count;},step(direction){if(!this.canStep(direction))return false;stage+=direction;update();return true;}};
+  root.lessonStepper={canStep(direction){return (direction===1||direction===-1)&&stage+direction>=0&&stage+direction<states.length;},step(direction){if(!this.canStep(direction))return false;stage+=direction;update();return true;}};
   root.addEventListener('lesson-stepper-reset',()=>{stage=0;update();});update();return root;
 }
 
@@ -1537,12 +1538,12 @@ export function validWorked(replacement) {
   const nonBlank=value=>typeof value==='string'&&value.trim().length>0;
   const blockValid=block=>block&&(
     (['text','code'].includes(block.type)&&nonBlank(block.text))||
-    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||bubblePassStates(block)!==null||insertionStates(block)!==null||mergeStates(block)!==null||quicksortStates(block)!==null||adjacencyStates(block)!==null||bfsStates(block)!==null||dijkstraStates(block)!==null||adderChainStates(block)!==null||adderInputStates(block)!==null||flipflopStates(block)!==null||lmcStates(block)!==null||cpuFetchStates(block)!==null||cpuFocusStates(block)!==null||schedulingStates(block)!==null||pageMappingStates(block)!==null||
+    validVisual(block)||validKmapStepper(block)||validTreeStepper(block)||validTreeOperationStepper(block)||validLinkedListStepper(block)||hashInsertStates(block)!==null||hashLookupStates(block)!==null||hashBucketStates(block)!==null||bubblePassStates(block)!==null||insertionStates(block)!==null||mergeStates(block)!==null||quicksortStates(block)!==null||adjacencyStates(block)!==null||bfsStates(block)!==null||dijkstraStates(block)!==null||adderChainStates(block)!==null||adderInputStates(block)!==null||flipflopStates(block)!==null||lmcStates(block)!==null||cpuFetchStates(block)!==null||cpuFocusStates(block)!==null||schedulingStates(block)!==null||memoryConceptStates(block)!==null||
     (block.type==='normalise'&&['beforeMantissa','beforeExponent','afterMantissa','afterExponent'].every(k=>nonBlank(block[k]))&&
       ['mantissaAction','exponentAction'].every(k=>nonBlank(block[k])))
   );
   const w=replacement?.worked;
-  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper','bubble-pass-stepper','insertion-stepper','merge-stepper','quicksort-stepper','adjacency-stepper','bfs-stepper','dijkstra-stepper','adder-chain-stepper','adder-input-stepper','flipflop-stepper','lmc-stepper','cpu-fetch-stepper','cpu-focus-stepper','scheduling-stepper','page-mapping-stepper'].includes(b?.type)):[];
+  const steppers=Array.isArray(w?.steps)?w.steps.flatMap(s=>Array.isArray(s?.blocks)?s.blocks:[]).filter(b=>['kmap-stepper','bst-stepper','linked-list-stepper','tree-operation-stepper','hash-insert-stepper','hash-lookup-stepper','hash-bucket-stepper','bubble-pass-stepper','insertion-stepper','merge-stepper','quicksort-stepper','adjacency-stepper','bfs-stepper','dijkstra-stepper','adder-chain-stepper','adder-input-stepper','flipflop-stepper','lmc-stepper','cpu-fetch-stepper','cpu-focus-stepper','scheduling-stepper','memory-concept-stepper'].includes(b?.type)):[];
   if(steppers.length&&(steppers.length!==1||w.steps.length!==1||w.steps[0].blocks.length!==1||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   if(w?.presentation!==undefined&&(w.presentation!=='stepper'||steppers.length||!Array.isArray(w.steps)||w.steps.length<2||!nonBlank(w.final?.value)||w.final.tests!==undefined))return false;
   return Boolean(replacement&&nonBlank(replacement.question)&&w&&Array.isArray(w.steps)&&w.steps.length>=1&&w.steps.length<=5&&
@@ -1585,8 +1586,8 @@ function buildWorked(replacement) {
     answer.append(buildHashOtherStepper(firstBlock,replacement.worked.final));
     return answer;
   }
-  if(firstBlock.type==='page-mapping-stepper'){
-    answer.append(buildPageMappingStepper(firstBlock,replacement.worked.final));
+  if(firstBlock.type==='memory-concept-stepper'){
+    answer.append(buildMemoryConceptStepper(firstBlock,replacement.worked.final));
     return answer;
   }
   if(firstBlock.type==='scheduling-stepper'){
