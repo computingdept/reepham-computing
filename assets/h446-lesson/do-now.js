@@ -275,7 +275,7 @@ function applyReviewedH446Q34Sources(course='h446'){
       if(bank.course!==course||bank.status!=='reviewed')return;
       const entry=bank.lessons?.[id];
       if(!entry)return;
-      const {validReplacement,replaceDoNowText,replaceWorkedDoNow}=await import('./h446-do-now-q34.js?v='+(course==='j277'?'20261213-j277binarysvg1':'20261213-networksvg1'));
+      const {validReplacement,replaceDoNowText,replaceWorkedDoNow}=await import('./h446-do-now-q34.js?v='+(course==='j277'?'20261213-j277binarysvg2':'20261213-networksvg1'));
       // J277 reviewed numerical pilot: L002–010, plus the approved L129 ERL pilot.
       const j277Q4Pilot=id==='129'||(number>=2&&number<=10);
       for(const position of (course==='j277'&&!j277Q4Pilot?[2]:[2,3])){
