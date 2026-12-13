@@ -12727,7 +12727,7 @@
                   },
                   {
                     "type": "text",
-                    "text": "SumEven(3): 6 + ?; SumEven(2): 4 + ?; SumEven(1): 2 + ?. Base case: SumEven(0) returns 0."
+                    "text": "Call order: SumEven(3) → SumEven(2) → SumEven(1) → SumEven(0). Waiting calculations: 6 + ?, 4 + ?, 2 + ?. Base case returns 0."
                   }
                 ]
               },
@@ -15134,9 +15134,10 @@
             ],
             "final": {
               "label": "FINAL ANSWER",
-              "value": "4 output lines",
-              "note": "The inner loop runs twice for each outer-loop iteration."
-            }
+              "value": "0:0; 0:1; 1:0; 1:1",
+              "note": "Each value is printed on a separate line. The inner loop runs twice for each outer-loop iteration."
+            },
+            "presentation": "stepper"
           }
         }
       }
@@ -16776,7 +16777,7 @@
                   ]
                 ]
               },
-              "note": "The calling object’s score does not change."
+              "note": "For two distinct players, the calling object's score does not change."
             }
           }
         }
