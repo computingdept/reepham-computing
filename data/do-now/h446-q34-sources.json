@@ -570,8 +570,8 @@
                     "type": "comparison-table",
                     "columns": [
                       "Operation",
-                      "Front",
-                      "Rear"
+                      "Front item",
+                      "Rear item"
                     ],
                     "rows": [
                       [
@@ -13741,12 +13741,28 @@
         ],
         "replacement": {
           "question": "Convert 10100110₂ to denary. Show your place-value sum.",
-          "answer": "128 + 32 + 4 + 2 = 166.",
-          "steps": [
-            "Use the unsigned place values 128, 64, 32, 16, 8, 4, 2, 1.",
-            "Select the place values of the 1 bits: 128, 32, 4 and 2.",
-            "Add: 128 + 32 + 4 + 2 = 166."
-          ]
+          "worked": {
+            "steps": [
+              {
+                "title": "Select the unsigned place values",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "128 64 32 16  8  4  2  1\n  1  0  1  0  0  1  1  0",
+                    "emphasizeLast": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "Add the place values with a 1."
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "128 + 32 + 4 + 2 = 166."
+            }
+          }
         }
       },
       "q4": {
@@ -14151,11 +14167,25 @@
         ],
         "replacement": {
           "question": "Calculate 10100101 AND 00001111. Which bits does the mask preserve?",
-          "answer": "00000101. The four least significant bits are preserved; the four most significant bits are cleared.",
-          "steps": [
-            "Compare corresponding bits of 10100101 and 00001111. AND gives 1 only when both bits are 1.",
-            "Write the result: 00000101."
-          ]
+          "worked": {
+            "steps": [
+              {
+                "title": "Apply AND to corresponding bits",
+                "blocks": [
+                  {
+                    "type": "code",
+                    "text": "    10100101\nAND 00001111\n    ────────\n    00000101",
+                    "emphasizeLast": true
+                  }
+                ]
+              }
+            ],
+            "final": {
+              "label": "FINAL ANSWER",
+              "value": "00000101",
+              "note": "The four least significant bits are preserved; the four most significant bits are cleared."
+            }
+          }
         }
       },
       "q4": {
