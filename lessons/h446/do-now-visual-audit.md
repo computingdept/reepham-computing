@@ -546,3 +546,7 @@ L090/L092 teaching rechecked. Shared conceptual immediate-operand ADD trace: PC 
 ### CPU registers and buses rollout — 13 December 2026
 
 Teacher accepted L125. L153/L258 now reuse its FDE trace. L093 shows address/control/data transfers one at a time; L096 shows ALU arithmetic and ACC before/after. Checked all fourteen original register/bus/accumulator rows and final answers. Corrected shared FDE diagram boundary to include ALU inside CPU and labelled PC as starting address (not full PC increment). 307 structured answers and 504 stepper states checked forward/back/reset in mock DOM. No CSS/navigation, question or dependency changes. L093/L096 use new shared CPU focus component; browser fit remains unverified. All nine CPU/LMC Q4s implemented. Next: scheduling and memory mapping.
+
+### CPU scheduling — 13 December 2026
+
+L109/L110 teaching rechecked. L264 FCFS/SJF, L280 SRT (keep current process on ties), L313 RR (quantum 2, simultaneous arrivals) now use shared stepped Gantt charts with cumulative execution intervals, remaining burst and ready queue/set. All sixteen execution intervals, original completion times, and RR ready queue rows matched. SRT tie at time 3 explicitly explained. RR implementation restricted to simultaneous arrivals; no unspecified arrival/switch convention assumed. 307 structured answers and 520 stage states tested forward/back/reset in mock DOM. No CSS/navigation, LHS or dependency changes. Browser fit remains unverified. Next: three page-mapping Q4s.
