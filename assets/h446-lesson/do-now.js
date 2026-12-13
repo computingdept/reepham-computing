@@ -276,7 +276,9 @@ function applyReviewedH446Q34Sources(course='h446'){
       const entry=bank.lessons?.[id];
       if(!entry)return;
       const {validReplacement,replaceDoNowText,replaceWorkedDoNow}=await import('./h446-do-now-q34.js?v=20261213-networksvg1');
-      for(const position of (course==='j277'&&id!=='129'?[2]:[2,3])){
+      // J277 reviewed numerical pilot: L002–010, plus the approved L129 ERL pilot.
+      const j277Q4Pilot=id==='129'||(number>=2&&number<=10);
+      for(const position of (course==='j277'&&!j277Q4Pilot?[2]:[2,3])){
         const source=entry['q'+(position+1)];
         if(!source)continue;
         const refs=source.sourceRefs;
