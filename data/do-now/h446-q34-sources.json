@@ -8896,7 +8896,7 @@
           "L031"
         ],
         "replacement": {
-          "question": "A rising-edge D-type flip-flop starts at Q=0. D is 1 at the first rising edge, changes to 0 before a falling edge, then changes to 1 before the next rising edge. State Q after each event.",
+          "question": "A rising-edge D-type flip-flop starts at Q = 0. D is 1 at the first rising edge, changes to 0 before the falling edge, then changes to 1 before the next rising edge. State Q after the first rising edge, the first change in D, the falling edge, the second change in D and the next rising edge.",
           "worked": {
             "steps": [
               {
@@ -8958,7 +8958,7 @@
           "L101"
         ],
         "replacement": {
-          "question": "Six independent tasks each take 4 seconds. A final task takes 3 seconds and needs every earlier result. Calculate ideal total time with one, two and three identical cores.",
+          "question": "Six independent tasks each take 4 seconds. A final task takes 3 seconds and needs every earlier result. Calculate the ideal total time with one, two and three identical cores. Ignore scheduling and communication overhead.",
           "worked": {
             "steps": [
               {
@@ -9077,7 +9077,7 @@
           "L030"
         ],
         "replacement": {
-          "question": "Two full adders add unsigned 01 and 11 with initial carry-in 1. Show the sum and carry-out at each bit position and the complete result.",
+          "question": "Two full adders add the unsigned 2-bit values 01 and 11 with initial carry-in 1. Show the sum bit and carry-out at each bit position and the complete binary result.",
           "worked": {
             "steps": [
               {
@@ -9250,11 +9250,11 @@
     "258": {
       "q3": {
         "sourceRefs": [
-          "L101"
+          "L242"
         ],
         "replacement": {
-          "question": "Why cannot two processor cores execute wholly dependent steps simultaneously?",
-          "answer": "Each step must wait for the preceding step to produce its required result."
+          "question": "How can two tasks make progress during the same period on a single processor core?",
+          "answer": "The processor switches between the tasks, giving each time to execute. They do not execute simultaneously on that core."
         }
       },
       "q4": {
@@ -9263,7 +9263,7 @@
           "L092"
         ],
         "replacement": {
-          "question": "A simplified processor has PC=64, ACC=11 and memory[64]=ADD 6. Give the MAR, MDR and CIR values during fetch, and the final ACC. Identify which bus carries the instruction from memory.",
+          "question": "A simplified processor has PC = 64, ACC = 11 and memory[64] = ADD 6. In this model ADD 6 adds the literal value 6. Give the MAR, MDR and CIR values during fetch, and the final ACC. Identify which bus carries the instruction from memory.",
           "worked": {
             "steps": [
               {
@@ -9301,7 +9301,7 @@
           "L003"
         ],
         "replacement": {
-          "question": "An 8-bit status register contains 10101101. Clear its two most significant bits, then toggle bit 2. Give both masks and the final hexadecimal result.",
+          "question": "An 8-bit status register contains 10101101. Clear its two most significant bits, then toggle bit 2. Bit 0 is the rightmost bit. Give both masks and the final hexadecimal result.",
           "worked": {
             "steps": [
               {
@@ -9687,11 +9687,11 @@
     "267": {
       "q3": {
         "sourceRefs": [
-          "L109"
+          "L110"
         ],
         "replacement": {
-          "question": "Which non-preemptive scheduling algorithm selects the shortest ready CPU burst?",
-          "answer": "Shortest job first."
+          "question": "Why can very short time slices reduce processor efficiency in round-robin scheduling?",
+          "answer": "More frequent switching between processes creates additional overhead."
         }
       },
       "q4": {
@@ -9758,7 +9758,7 @@
           "L216"
         ],
         "replacement": {
-          "question": "Use the first item as pivot in the taught list-based quicksort. Show the first partition of [7,4,9,2,7,1] and the first partition of its smaller sublist.",
+          "question": "Use the first item as pivot in the taught list-based quicksort. Place smaller values in the left sublist and greater-or-equal values in the right sublist. Show the first partition of [7,4,9,2,7,1] and the first partition of its smaller sublist. Give the final sorted list.",
           "worked": {
             "steps": [
               {
@@ -9985,7 +9985,7 @@
           "L007"
         ],
         "replacement": {
-          "question": "Subtract 010000 0001 from 011100 0010 using 6-bit two’s-complement fractional mantissas and 4-bit exponents. Give the normalised result.",
+          "question": "Subtract 010000 0001 from 011100 0010 using 6-bit two’s-complement fractional mantissas and 4-bit two’s-complement exponents. Give the normalised result.",
           "worked": {
             "steps": [
               {
@@ -10097,16 +10097,17 @@
     "273": {
       "q3": {
         "sourceRefs": [
-          "L096"
+          "L125"
         ],
         "replacement": {
-          "question": "What is a mnemonic in assembly language?",
-          "answer": "A human-readable abbreviation representing a machine instruction’s operation."
+          "question": "What does the DAT instruction specify in an LMC program?",
+          "answer": "A memory mailbox reserved for data."
         }
       },
       "q4": {
         "sourceRefs": [
-          "L096"
+          "L096",
+          "L125"
         ],
         "replacement": {
           "question": "Trace the LMC program below for inputs 4 and 13. Give ACC and mailbox X after each instruction and the output.",
@@ -10146,11 +10147,11 @@
     "274": {
       "q3": {
         "sourceRefs": [
-          "L114"
+          "L249"
         ],
         "replacement": {
-          "question": "What does an interpreter do at runtime?",
-          "answer": "It translates or analyses source or intermediate instructions and executes them at runtime."
+          "question": "An algorithm creates a new array containing n integers. What is its extra space complexity?",
+          "answer": "O(n). The extra memory grows in proportion to n."
         }
       },
       "q4": {
@@ -10381,11 +10382,11 @@
     "277": {
       "q3": {
         "sourceRefs": [
-          "L136"
+          "L238"
         ],
         "replacement": {
-          "question": "What does First Normal Form (1NF) require?",
-          "answer": "Atomic field values and no repeating groups."
+          "question": "Explain why a transport map may omit geographical details.",
+          "answer": "It uses representational abstraction: it keeps relevant information such as stations and connections and omits unnecessary details."
         }
       },
       "q4": {
@@ -10756,7 +10757,8 @@
             ],
             "final": {
               "label": "FINAL ANSWER",
-              "value": "A,B,C,A; all finish at 10"
+              "value": "A 0–1; B 1–4; C 4–5; A 5–10",
+              "note": "B finishes at 4, C at 5 and A at 10. A running process is not interrupted on a tie."
             }
           }
         }
@@ -11244,8 +11246,8 @@
           "L133"
         ],
         "replacement": {
-          "question": "How do data confidentiality and integrity differ?",
-          "answer": "Confidentiality prevents unauthorised access to data; integrity protects against unauthorised alteration."
+          "question": "Explain how comparing a file’s calculated hash with a trusted hash value helps check its integrity.",
+          "answer": "Different hash values show the file contents differ. Matching values provide evidence that the contents have not changed."
         }
       },
       "q4": {
@@ -11253,7 +11255,7 @@
           "L031"
         ],
         "replacement": {
-          "question": "A rising-edge D-type flip-flop starts at Q=1. D is 0 at rise 1, changes to 1 between edges, is 1 at rise 2, then 0 at rise 3. Give Q after each rise and after the intermediate change.",
+          "question": "A rising-edge D-type flip-flop starts at Q = 1. D is 0 at the first rising edge, changes to 1 between edges, is 1 at the second rising edge, then is 0 at the third rising edge. State Q after the first rising edge, after D changes to 1, after the second rising edge and after the third rising edge.",
           "worked": {
             "steps": [
               {
@@ -11371,7 +11373,7 @@
           "L030"
         ],
         "replacement": {
-          "question": "Two full adders add unsigned 10 and 10, initial carry-in 0. Show the input triple and output pair for each bit position, then combine the result.",
+          "question": "Two full adders add the unsigned 2-bit values 10 and 10, with initial carry-in 0. Show the three inputs and the sum bit and carry-out for each bit position, then give the complete binary result.",
           "worked": {
             "steps": [
               {
@@ -12135,7 +12137,7 @@
           "L033"
         ],
         "replacement": {
-          "question": "A hash table has indexes 0–6. Use h(k)=k MOD 7 with linear probing to insert 6,13,20,1 and 8 in that order. Give final indexes and explain where wrap-around occurs.",
+          "question": "An empty hash table has indexes 0–6. Use h(k) = k MOD 7 to insert 6,13,20,1 and 8 in that order. Use linear probing: try the next index if a slot is occupied, returning to 0 after index 6. Give each final index and identify where wrap-around occurs.",
           "worked": {
             "steps": [
               {
@@ -12281,11 +12283,11 @@
     "303": {
       "q3": {
         "sourceRefs": [
-          "L232"
+          "L235"
         ],
         "replacement": {
-          "question": "What does a file’s ReadLine operation return?",
-          "answer": "The next line of text from the file, when a line is available."
+          "question": "A function accepts integer inputs from 1 to 10 inclusive. Give the two values immediately outside the valid range.",
+          "answer": "0 and 11."
         }
       },
       "q4": {
@@ -12455,11 +12457,11 @@
     "305": {
       "q3": {
         "sourceRefs": [
-          "L181"
+          "L249"
         ],
         "replacement": {
-          "question": "What is a base case in recursion?",
-          "answer": "A case that terminates recursion without making another recursive call."
+          "question": "What is the difference between time complexity and space complexity?",
+          "answer": "Time complexity describes how the work grows with input size. Space complexity describes how the memory required grows."
         }
       },
       "q4": {
@@ -12525,7 +12527,7 @@
           "L030"
         ],
         "replacement": {
-          "question": "Two connected full adders add unsigned 01 and 10 with an initial carry-in of 1. Give the sum and carry-out for each column, then the complete binary result.",
+          "question": "Two connected full adders add the unsigned 2-bit values 01 and 10 with an initial carry-in of 1. Give the sum bit and carry-out for each column, then the complete binary result.",
           "worked": {
             "steps": [
               {
@@ -12610,7 +12612,7 @@
           "L216"
         ],
         "replacement": {
-          "question": "Use the first item as pivot in the taught list-based quicksort. Partition [6,3,8,1,6,4]. Then partition the smaller sublist using the same rule. Give the final sorted list.",
+          "question": "Use the first item as pivot in the taught list-based quicksort. Place smaller values in the left sublist and greater-or-equal values in the right sublist. Partition [6,3,8,1,6,4], then partition the smaller sublist using the same rule. Give the final sorted list.",
           "worked": {
             "steps": [
               {
@@ -12693,11 +12695,11 @@
     "310": {
       "q3": {
         "sourceRefs": [
-          "L182"
+          "L216"
         ],
         "replacement": {
-          "question": "What must be stored separately for each active recursive call?",
-          "answer": "Its own parameter values and any unfinished operation needed when the call returns."
+          "question": "Why is a list containing zero or one item a stopping case in recursive quicksort?",
+          "answer": "It is already sorted, so it does not need to be partitioned."
         }
       },
       "q4": {
@@ -13083,11 +13085,11 @@
     "313": {
       "q3": {
         "sourceRefs": [
-          "L105"
+          "L107"
         ],
         "replacement": {
-          "question": "How does virtual storage differ from virtual memory?",
-          "answer": "Virtual storage presents remote files as storage; virtual memory uses secondary storage to extend apparent memory."
+          "question": "What is the difference between paging and segmentation?",
+          "answer": "Paging uses fixed-size pages; segmentation uses variable-size logical sections of a program."
         }
       },
       "q4": {
@@ -13212,7 +13214,7 @@
           "L007"
         ],
         "replacement": {
-          "question": "Subtract 011000 0001 from 010000 0011 using a 6-bit two’s-complement fractional mantissa and 4-bit exponent. Give the normalised result.",
+          "question": "Subtract 011000 0001 from 010000 0011 using a 6-bit two’s-complement fractional mantissa and 4-bit two’s-complement exponent. Give the normalised result.",
           "worked": {
             "steps": [
               {
