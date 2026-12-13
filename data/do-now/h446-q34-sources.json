@@ -3610,32 +3610,19 @@
           "worked": {
             "steps": [
               {
-                "title": "Apply the page table",
+                "title": "Translate virtual addresses",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Virtual",
-                      "Page / offset",
-                      "Frame",
-                      "RAM address"
+                    "type": "page-mapping-stepper",
+                    "pageSize": 100,
+                    "frames": [
+                      2,
+                      5,
+                      0
                     ],
-                    "rows": [
-                      [
-                        "135",
-                        "1 / 35",
-                        "5",
-                        "535"
-                      ],
-                      [
-                        "214",
-                        "2 / 14",
-                        "0",
-                        "14"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      1
+                    "addresses": [
+                      135,
+                      214
                     ]
                   }
                 ]
@@ -9006,38 +8993,20 @@
           "worked": {
             "steps": [
               {
-                "title": "Apply page mapping",
+                "title": "Translate virtual addresses",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Virtual",
-                      "Page / offset",
-                      "Frame",
-                      "Physical"
+                    "type": "page-mapping-stepper",
+                    "pageSize": 200,
+                    "frames": [
+                      3,
+                      0,
+                      4
                     ],
-                    "rows": [
-                      [
-                        "175",
-                        "0 / 175",
-                        "3",
-                        "775"
-                      ],
-                      [
-                        "260",
-                        "1 / 60",
-                        "0",
-                        "60"
-                      ],
-                      [
-                        "425",
-                        "2 / 25",
-                        "4",
-                        "825"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      2
+                    "addresses": [
+                      175,
+                      260,
+                      425
                     ]
                   }
                 ]
@@ -12295,38 +12264,20 @@
           "worked": {
             "steps": [
               {
-                "title": "Use the page table",
+                "title": "Translate virtual addresses",
                 "blocks": [
                   {
-                    "type": "comparison-table",
-                    "columns": [
-                      "Virtual",
-                      "Page / offset",
-                      "Frame",
-                      "Physical"
+                    "type": "page-mapping-stepper",
+                    "pageSize": 100,
+                    "frames": [
+                      4,
+                      2,
+                      null
                     ],
-                    "rows": [
-                      [
-                        "35",
-                        "0 / 35",
-                        "4",
-                        "435"
-                      ],
-                      [
-                        "168",
-                        "1 / 68",
-                        "2",
-                        "268"
-                      ],
-                      [
-                        "240",
-                        "2 / 40",
-                        "Not in RAM",
-                        "Load page first"
-                      ]
-                    ],
-                    "emphasizeRows": [
-                      2
+                    "addresses": [
+                      35,
+                      168,
+                      240
                     ]
                   }
                 ]
