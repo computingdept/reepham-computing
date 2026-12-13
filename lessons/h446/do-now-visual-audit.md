@@ -542,3 +542,7 @@ Teacher accepted the L097 presentation. L098/L141/L273 now use the same shared s
 ### CPU fetch–decode–execute pilot L125 — 12 December 2026
 
 L090/L092 teaching rechecked. Shared conceptual immediate-operand ADD trace: PC to MAR, memory read across address/control/data buses to MDR, MDR to CIR, CU decode, ALU result in ACC. Unrequested prior values unknown; PC shows original fetch address, not a complete PC increment trace. Original four register values and final answer matched. 64 input combinations and 307 structured answers, 488 stage states checked forward/back/reset in mock DOM. No CSS/navigation, LHS or dependency changes. Local layout and bus label placement await preview. Other CPU records unchanged.
+
+### CPU registers and buses rollout — 13 December 2026
+
+Teacher accepted L125. L153/L258 now reuse its FDE trace. L093 shows address/control/data transfers one at a time; L096 shows ALU arithmetic and ACC before/after. Checked all fourteen original register/bus/accumulator rows and final answers. Corrected shared FDE diagram boundary to include ALU inside CPU and labelled PC as starting address (not full PC increment). 307 structured answers and 504 stepper states checked forward/back/reset in mock DOM. No CSS/navigation, question or dependency changes. L093/L096 use new shared CPU focus component; browser fit remains unverified. All nine CPU/LMC Q4s implemented. Next: scheduling and memory mapping.
