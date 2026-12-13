@@ -1,0 +1,55 @@
+/* Published J277 Q2 uses the existing shared Do Now renderer. Its J277
+   publication flag needs the approved compact J277 MCQ presentation.
+   Scoped to published Q2; no change to question data or H446 styles. */
+#do-now[data-j277-q2-published="true"] .h446-q2-options{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  width:100%;
+  min-width:0;
+  margin:6px 0 0;
+  padding:0;
+  gap:6px 9px;
+  list-style:none;
+  font-size:clamp(17px,1.2vw,22px);
+  line-height:1.2;
+}
+#do-now[data-j277-q2-published="true"] .h446-q2-options > li{
+  display:block;
+  list-style:none;
+  min-width:0;
+  margin:0;
+  padding:6px 9px;
+  border:1px solid #d9e5de;
+  border-radius:9px;
+  background:#f8faf9;
+  overflow-wrap:anywhere;
+  font:inherit;
+  color:#193e32;
+  line-height:1.2;
+}
+#do-now[data-j277-q2-published="true"] .h446-q2-letter{
+  font-weight:800;
+}
+#do-now[data-j277-q2-published="true"] .h446-q2-letter::after{
+  content:".\00a0";
+}
+#do-now[data-j277-q2-published="true"] .h446-q2-options--review > li.h446-q2-correct{
+  background:#e4f4e7;
+  border-color:#368451;
+  box-shadow:inset 0 0 0 1px #368451;
+}
+#do-now[data-j277-q2-published="true"] .donow-review-question .h446-q2-options{
+  margin-top:15px;
+}
+@media(min-width:901px) and (min-height:500px){
+  body:not(.answer-page) #do-now[data-j277-q2-published="true"] .donow-questions .h446-q2-options{
+    margin:3px 0 0;
+    gap:3px 8px;
+    font-size:clamp(24.15px,1.9425vw,31.5px)!important;
+    line-height:1.18;
+  }
+  body:not(.answer-page) #do-now[data-j277-q2-published="true"] .donow-questions .h446-q2-options > li{
+    padding:2px 8px;
+    line-height:1.18;
+  }
+}
