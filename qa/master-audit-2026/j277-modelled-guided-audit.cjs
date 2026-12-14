@@ -37,6 +37,13 @@ async function audit(browser,lesson){
  try{
   await page.goto(origin+"/lessons/j277/lesson-"+id+"/index.html",{waitUntil:"domcontentloaded",timeout:25000});
   await page.waitForFunction(()=>!!document.querySelector("#i-do")&&!!document.querySelector("#we-do")&&!!document.querySelector("#advance"),null,{timeout:15000});
+  // document.write rebuilds the page; the phase DOM can exist before the skill script runs.
+  await page.waitForFunction(()=>document.readyState==="complete",null,{timeout:15000});
+  const expectedSupplementary=["019","051","052","055","063","064","065","066","067","069","070","072","074","075","080","117","119","122"];
+  if(expectedSupplementary.includes(id)){
+    try{await page.waitForFunction(()=>document.getElementById("we-do")?.dataset.skillPilot==="true",null,{timeout:5000});}
+    catch{flag("skill_installation","Expected supplementary skill did not install after page load");}
+  }
   const rendered=await page.evaluate(()=>{
    const text=(el)=>{if(!el)return "";const c=el.cloneNode(true);c.querySelectorAll("script,style,svg,.phase-tag,.ido-step-label,.wedo-step-label,.nl-stage-label,.nl-stage-count,.ido-example-count,.wedo-example-count,button").forEach(n=>n.remove());return c.textContent.replace(/\s+/g," ").trim();};
    const code=el=>Array.from(el?.querySelectorAll("pre code,pre:not(:has(code))")||[]).map(n=>n.textContent.trim()).filter(Boolean);
@@ -113,6 +120,8 @@ async function audit(browser,lesson){
   if(["063","064","072"].includes(id)) expect(guided.some(e=>e.skills),"Supplementary skill activity missing after preservation");
   const revisedYear11Guided={"128":["values[3] = 6","if values[i] > 5 then","print(count)"],"131":["for i = 1 to 5","print(i)"],"150":["for i = 1 to 5","mark = int(input","if mark >= 50 then","print(passCount)"],"160":["array marks = [40, 65, 50, 32, 80]","for i = 0 to 4","if marks[i] >= 50 then","print(passCount)"],"162":["if attempts >= 3 then","print(\"Locked\")"]};
   if(revisedYear11Guided[id]) expect(guided.some(e=>{const c=e.steps.at(-1)?.code.at(-1)||"";return revisedYear11Guided[id].every(t=>c.includes(t));}),"Year 11 practical guided code missing");
+  const additionalGuided={"117":["file.writeLine(\"Ada,72\")","file.writeLine(\"Mia,81\")","file.close()"],"119":["roll = random(1,6)","wins = wins + 1","print(wins)"],"122":["username == savedUser AND password == savedPassword","print(\"Rejected\")"],"067":["grid[0,1] = 6","grid[1,2] = grid[0,1] + 2","print(grid[1,2])"],"069":["function fare(distance)","return 3 + distance * 2","print(cost)"],"074":["random(2,5)","if number == 5 then"],"080":["total = total + 2","print(total)"]};
+  if(additionalGuided[id]) expect(guided.some(e=>{const c=e.steps.at(-1)?.code.at(-1)||"";return additionalGuided[id].every(t=>c.includes(t));}),"Additional practical guided example missing");
   // Actual entry-state checks: a code/answer leak must be assessed in context, not inferred from hidden DOM.
   for(const phase of ["i-do","we-do"]){
    await page.locator('.phase-nav [data-page="'+phase+'"]').evaluate(el=>el.click());

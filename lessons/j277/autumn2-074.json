@@ -352,6 +352,32 @@
         ],
         "foot": ""
       }
+    },
+    "codeModelling": {
+      "mode": "persistent-code",
+      "wedo": [
+        {
+          "question": "A quiz chooses a random integer from 2 to 5 inclusive. Display Bonus only if it chooses 5; otherwise display Try again. Write and test the program.",
+          "scaffold": "number = random(_, _)\nif _____ then\n    print(\"Bonus\")\nelse\n    print(\"Try again\")\nendif",
+          "steps": [
+            {
+              "title": "Generate a value",
+              "explanation": "The possible integers are 2, 3, 4 and 5.",
+              "code": "number = random(2,5)"
+            },
+            {
+              "title": "Use selection",
+              "explanation": "Only 5 satisfies the equality comparison.",
+              "code": "number = random(2,5)\nif number == 5 then\n    print(\"Bonus\")\nelse\n    print(\"Try again\")\nendif"
+            },
+            {
+              "title": "Predict possible outputs",
+              "explanation": "If number is 5, output Bonus; if it is 2, 3 or 4, output Try again. Test both branches using known values before restoring random().",
+              "code": "number = random(2,5)\nif number == 5 then\n    print(\"Bonus\")\nelse\n    print(\"Try again\")\nendif"
+            }
+          ]
+        }
+      ]
     }
   }
 }

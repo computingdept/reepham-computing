@@ -498,7 +498,35 @@
             "code": "Line | total | Output\n  1  |   0   |\n  2  |   1   |\n  3  |   3   |\n  4  |   6   |\n  5  |       |   6"
           }
         ]
-      }
+      },
+      "wedo": [
+        {
+          "question": "This program should display the total cost of three £2 items. Trace the total, identify why the output is wrong and correct it.",
+          "scaffold": "total = 0\nfor i = 1 to 3\n    total = total + 2\nnext i\nprint(i)",
+          "steps": [
+            {
+              "title": "Set the expected output",
+              "explanation": "Three items at £2 each should cost £6.",
+              "code": "total = 0\nfor i = 1 to 3\n    total = total + 2\nnext i\nprint(i)"
+            },
+            {
+              "title": "Trace the loop",
+              "explanation": "Record i and total for each iteration: (1,2), (2,4), (3,6). The accumulator is correct.",
+              "code": "total = 0\nfor i = 1 to 3\n    total = total + 2\nnext i\nprint(i)"
+            },
+            {
+              "title": "Locate the fault",
+              "explanation": "The final instruction prints the loop counter instead of the total.",
+              "code": "total = 0\nfor i = 1 to 3\n    total = total + 2\nnext i\nprint(i)"
+            },
+            {
+              "title": "Correct and retest",
+              "explanation": "Print total after the loop. The expected and actual outputs now match: 6.",
+              "code": "total = 0\nfor i = 1 to 3\n    total = total + 2\nnext i\nprint(total)"
+            }
+          ]
+        }
+      ]
     }
   }
 }

@@ -526,7 +526,35 @@
             "code": "array seats[2,3]\nseats[1,2] = \"Taken\"\nprint(seats[1,2])"
           }
         ]
-      }
+      },
+      "wedo": [
+        {
+          "question": "A two-row, three-column number grid stores 6 in row 0, column 1. Store that value plus 2 in row 1, column 2, then display the second cell.",
+          "scaffold": "array grid[2,3]\ngrid[_,_] = _____\ngrid[_,_] = _____\nprint(grid[_,_])",
+          "steps": [
+            {
+              "title": "Create the grid",
+              "explanation": "There are six positions. Rows are indexed 0–1 and columns 0–2.",
+              "code": "array grid[2,3]"
+            },
+            {
+              "title": "Store the first value",
+              "explanation": "Use row 0, column 1.",
+              "code": "array grid[2,3]\ngrid[0,1] = 6"
+            },
+            {
+              "title": "Read and update",
+              "explanation": "Read the first cell and add 2 before storing in the second cell.",
+              "code": "array grid[2,3]\ngrid[0,1] = 6\ngrid[1,2] = grid[0,1] + 2"
+            },
+            {
+              "title": "Check the output",
+              "explanation": "Reading grid[1,2] gives 8.",
+              "code": "array grid[2,3]\ngrid[0,1] = 6\ngrid[1,2] = grid[0,1] + 2\nprint(grid[1,2])"
+            }
+          ]
+        }
+      ]
     }
   }
 }
