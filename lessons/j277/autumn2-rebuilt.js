@@ -2635,7 +2635,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
  <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-base.css?v=20261025-exit-unified1">
  <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-classroom.css?v=20261128-ido-cumulative1">
  <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-print.css?v=20260929-1815">
- <link rel="stylesheet" href="../../../assets/j277/code-first.css?v=20261013-logo1"><link rel="stylesheet" href="../../../assets/j277/classroom-polish.css?v=20261213-j277q2-cachecheck1">${lessonStyles}<link rel="stylesheet" href="../../../assets/j277/new-learning.css?v=20261213-erl-compact1"><link rel="stylesheet" href="../../../assets/classroom-visual-zoom.css?v=20261213-dockedzoom1"></head>`;
+ <link rel="stylesheet" href="../../../assets/j277/code-first.css?v=20261013-logo1"><link rel="stylesheet" href="../../../assets/j277/classroom-polish.css?v=20261214-modelled-question11">${lessonStyles}<link rel="stylesheet" href="../../../assets/j277/new-learning.css?v=20261213-erl-compact1"><link rel="stylesheet" href="../../../assets/classroom-visual-zoom.css?v=20261213-dockedzoom1"></head>`;
  // J277 I Do / We Do presentation pilot only; preserve authored examples and reveal order.
  const guidedStylePilot=number=>["056","066","072","082","096","106","129"].includes(String(number))&&new URLSearchParams(location.search).get("guided-style")!=="off";
  function renderLesson(number,lesson,rhsExistingPriorExam=null){

@@ -372,3 +372,32 @@ body{
   }
 }
 
+
+/* J277 modelled/guided classroom question standard, approved 14 December.
+   Screen only. Keep specialist diagrams, data tables, code and reveal
+   geometry intact. The practical 056-based renderer owns its own typography.
+   Do not touch supplementary Skills Builder panels or printed resources. */
+@media screen {
+ body:not(.answer-page) #i-do:not(.j277-donow-model-phase) .ido-example:not(.skill-wedo-example) > .ido-reference > :is(h2,p:not(.j277-code-scaffold-label):not(.j277-code-scaffold-note)),
+ body:not(.answer-page) #we-do:not(.j277-donow-model-phase) .wedo-example:not(.skill-wedo-example) > .wedo-reference > :is(h2,p:not(.j277-code-scaffold-label):not(.j277-code-scaffold-note)){
+  color:#000!important;
+  font-family:Arial,sans-serif!important;
+  font-size:clamp(24px,1.9vw,28px)!important;
+  line-height:1.45!important;
+  font-weight:400!important;
+  letter-spacing:normal!important;
+  overflow-wrap:break-word;
+ }
+ /* Preserve the hierarchy where a separate title introduces a prompt. */
+ body:not(.answer-page) #i-do:not(.j277-donow-model-phase) .ido-example:not(.skill-wedo-example) > .ido-reference:has(> p:not(.j277-code-scaffold-label):not(.j277-code-scaffold-note)) > h2,
+ body:not(.answer-page) #we-do:not(.j277-donow-model-phase) .wedo-example:not(.skill-wedo-example) > .wedo-reference:has(> p:not(.j277-code-scaffold-label):not(.j277-code-scaffold-note)) > h2{
+  font-weight:700!important;
+  line-height:1.25!important;
+ }
+ @media(max-width:850px){
+  body:not(.answer-page) #i-do:not(.j277-donow-model-phase) .ido-example:not(.skill-wedo-example) > .ido-reference > :is(h2,p:not(.j277-code-scaffold-label):not(.j277-code-scaffold-note)),
+  body:not(.answer-page) #we-do:not(.j277-donow-model-phase) .wedo-example:not(.skill-wedo-example) > .wedo-reference > :is(h2,p:not(.j277-code-scaffold-label):not(.j277-code-scaffold-note)){
+   font-size:clamp(19px,3.5vw,24px)!important;
+  }
+ }
+}
