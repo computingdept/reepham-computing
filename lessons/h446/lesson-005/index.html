@@ -194,10 +194,8 @@
       <li>recognise normalisation and explain precision versus range.</li>
     </ul></div><div class="vocab-intro"><strong>Key vocabulary for today</strong><div class="vocab-intro-list" aria-label="Key vocabulary"><span class="vocab-tip" tabindex="0" data-definition="The signed binary fraction scaled by the exponent in the H446 floating-point format." aria-label="Mantissa: The signed binary fraction scaled by the exponent in the H446 floating-point format.">Mantissa</span><span class="vocab-tip" tabindex="0" data-definition="The signed integer specifying the power of two used to scale the mantissa." aria-label="Exponent: The signed integer specifying the power of two used to scale the mantissa.">Exponent</span><span class="vocab-tip" tabindex="0" data-definition="Adjusting the mantissa and exponent to make best use of the mantissa bits without changing the value." aria-label="Normalisation: Adjusting the mantissa and exponent to make best use of the mantissa bits without changing the value.">Normalisation</span><span class="vocab-tip" tabindex="0" data-definition="The level of detail with which a numerical value can be represented." aria-label="Precision: The level of detail with which a numerical value can be represented.">Precision</span><span class="vocab-tip" tabindex="0" data-definition="The values between the smallest and largest values representable in a given format." aria-label="Range: The values between the smallest and largest values representable in a given format.">Range</span></div></div></article><div class="objectives-vocab-right" aria-live="polite"><article class="objective-vocab-stage"><span class="objective-vocab-count">TERM 1 OF 5</span><h2>Mantissa</h2><div class="objective-vocab-definition" data-objective-vocab-definition hidden><span>DEFINITION</span><p>The signed binary fraction scaled by the exponent in the H446 floating-point format.</p></div></article><article class="objective-vocab-stage" hidden><span class="objective-vocab-count">TERM 2 OF 5</span><h2>Exponent</h2><div class="objective-vocab-definition" data-objective-vocab-definition hidden><span>DEFINITION</span><p>The signed integer specifying the power of two used to scale the mantissa.</p></div></article><article class="objective-vocab-stage" hidden><span class="objective-vocab-count">TERM 3 OF 5</span><h2>Normalisation</h2><div class="objective-vocab-definition" data-objective-vocab-definition hidden><span>DEFINITION</span><p>Adjusting the mantissa and exponent to make best use of the mantissa bits without changing the value.</p></div></article><article class="objective-vocab-stage" hidden><span class="objective-vocab-count">TERM 4 OF 5</span><h2>Precision</h2><div class="objective-vocab-definition" data-objective-vocab-definition hidden><span>DEFINITION</span><p>The level of detail with which a numerical value can be represented.</p></div></article><article class="objective-vocab-stage" hidden><span class="objective-vocab-count">TERM 5 OF 5</span><h2>Range</h2><div class="objective-vocab-definition" data-objective-vocab-definition hidden><span>DEFINITION</span><p>The values between the smallest and largest values representable in a given format.</p></div></article></div></div></section>
 
-<section id="new-learning" class="page phase-focus" data-phase-time="6 minutes">
-  <div class="nl-focus">
-    <article class="nl-reference">
-      <h2>Split → evaluate → scale</h2>
+<section id="new-learning" class="page phase-focus" data-phase-time="6 minutes"><div class="nl-focus"><article class="nl-reference">
+      <h2>Floating-point representation</h2>
       <pre class="arithmetic">8-bit mantissa: −1 | ½  ¼  ⅛  ¹⁄₁₆  ¹⁄₃₂  ¹⁄₆₄  ¹⁄₁₂₈
 4-bit exponent: −8   4   2   1
 
@@ -206,60 +204,7 @@ Value = mantissa × 2ᴱ</pre>
         <strong>Two signs, two jobs:</strong><br>
         the mantissa controls the <strong>sign of the value</strong>; the exponent controls its <strong>scale</strong>.
       </div>
-    </article>
-
-    <article class="nl-explanation">
-      <div class="nl-stage">
-        <span class="nl-stage-label">STEP 1 OF 5</span>
-        <h2>Split the fields</h2>
-        <p>Split the bits into the <strong>mantissa</strong> and the <strong>exponent</strong> using the given number of bits for each.</p>
-        <div class="nl-key">Treat the two fields separately before doing any calculation.</div>
-        <span class="nl-stage-count">1 of 5</span>
-      </div>
-
-      <div class="nl-stage" hidden>
-        <span class="nl-stage-label">STEP 2 OF 5</span>
-        <h2>Evaluate the mantissa</h2>
-        <p>Add the place values for the bits that are 1.</p>
-        <pre class="arithmetic">Mantissa places:
-−1 | ½  ¼  ⅛  ¹⁄₁₆  ¹⁄₃₂  ¹⁄₆₄  ¹⁄₁₂₈</pre>
-        <div class="nl-key">If the sign bit is 1, include the <strong>−1</strong> place value.</div>
-        <span class="nl-stage-count">2 of 5</span>
-      </div>
-
-      <div class="nl-stage" hidden>
-        <span class="nl-stage-label">STEP 3 OF 5</span>
-        <h2>Convert the exponent to denary</h2>
-        <p>Read the exponent as a signed <strong>two’s-complement integer</strong>.</p>
-        <pre class="arithmetic">4-bit exponent places:
-−8   4   2   1</pre>
-        <div class="nl-key">A negative exponent changes the <strong>scale</strong>. It does not make the value negative.</div>
-        <span class="nl-stage-count">3 of 5</span>
-      </div>
-
-      <div class="nl-stage" hidden>
-        <span class="nl-stage-label">STEP 4 OF 5</span>
-        <h2>Apply the scale</h2>
-        <pre class="arithmetic">Value = mantissa × 2ᴱ</pre>
-        <p>A positive exponent multiplies by a power of two. A negative exponent divides by a power of two. This is how the exponent sets the scale of the stored fraction.</p>
-        <div class="nl-key"><strong>Example:</strong> 2⁻² = ¼.</div>
-        <span class="nl-stage-count">4 of 5</span>
-      </div>
-
-      <div class="nl-stage" hidden>
-        <span class="nl-stage-label">STEP 5 OF 5</span>
-        <h2>Check the representation</h2>
-        <p>For a non-zero normalised mantissa:</p>
-        <ul>
-          <li><strong>01</strong> starts a positive normalised mantissa.</li>
-          <li><strong>10</strong> starts a negative normalised mantissa.</li>
-        </ul>
-        <div class="nl-key">More mantissa bits improve <strong>precision</strong>. More exponent bits increase <strong>range</strong>.</div>
-        <span class="nl-stage-count">5 of 5</span>
-      </div>
-    </article>
-  </div>
-</section>
+    </article><article class="nl-explanation"><div class="nl-stage"><span class="nl-stage-label">STEP 1 OF 3</span><h2>Two fields, two purposes</h2><p>The mantissa is a signed binary fraction; its sign bit has weight −1. The exponent is a signed two’s-complement integer that determines scale.</p><span class="nl-stage-count">1 of 3</span></div><div class="nl-stage" hidden><span class="nl-stage-label">STEP 2 OF 3</span><h2>How scale works</h2><p>The stored value is mantissa × 2ᴱ. A positive exponent increases magnitude; a negative exponent reduces magnitude, not the sign of the value.</p><span class="nl-stage-count">2 of 3</span></div><div class="nl-stage" hidden><span class="nl-stage-label">STEP 3 OF 3</span><h2>Precision, range and normalisation</h2><p>More mantissa bits improve precision; more exponent bits increase range. For a non-zero normalised mantissa, the first two bits are 01 for positive or 10 for negative.</p><span class="nl-stage-count">3 of 3</span></div></article></div></section>
 
 <section id="i-do" class="page phase-ido" data-phase-time="5 minutes">
   <div class="ido-focus-deck">
