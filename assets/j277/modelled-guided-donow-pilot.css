@@ -106,3 +106,25 @@ body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-donow-mode
 :is(#i-do,#we-do).j277-donow-model-phase .j277-paper-ink{position:absolute;left:.06em;bottom:.12em;line-height:1;color:#111;font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;font-size:1.04em;font-weight:600;font-style:normal;letter-spacing:-.035em;white-space:nowrap;background:transparent}
 :is(#i-do,#we-do).j277-donow-model-phase .j277-ink-char{display:inline-block;transform:translateY(var(--ink-lift)) rotate(var(--ink-turn))}
 @media(max-width:850px){:is(#i-do,#we-do).j277-donow-model-phase .j277-exam-opening{grid-template-columns:minmax(0,1fr)}}
+
+/* Lesson 056 practical modelling pilot: fixed task left, approved ERL editor and testing right.
+   Earlier paper/handwriting experiment remains in Git history and the authored gap metadata. */
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-donow-model-example.j277-practical-model:not([hidden]){
+ grid-template-columns:minmax(0, .85fr) minmax(0, 1.45fr)!important;
+ grid-template-rows:auto!important;gap:clamp(12px,1.5vw,24px);align-items:start;
+}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model > :is(.ido-reference,.wedo-reference){grid-column:1!important;grid-row:1!important}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model > :is(.ido-method,.wedo-practice){grid-column:2!important;grid-row:1!important;display:block!important}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .j277-practical-context{font:500 clamp(18px,1.45vw,25px)/1.35 Arial,sans-serif;color:#202820}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .j277-practical-context p{font:inherit!important;color:inherit;margin:0 0 14px!important}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-practical-data{width:100%;border-collapse:collapse;font:inherit;margin:0 0 14px}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-practical-data :is(th,td){border:1px solid #cdd6d1;padding:7px 9px;text-align:left}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-practical-data th{background:#f4f6f5;font-weight:700}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model :is(.j277-guided-build-grid,.j277-practical-opening){grid-template-columns:minmax(0,1fr);gap:5px}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .j277-practical-opening>.nl-erl-label{grid-column:1}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .j277-practical-opening>.nl-erl-code{grid-column:1}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model:has(:is(.ido-step,.wedo-step):not([hidden])) .j277-practical-opening{display:none!important}
+@media(max-width:850px){
+ body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-donow-model-example.j277-practical-model:not([hidden]){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important}
+ body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model > :is(.ido-method,.wedo-practice){grid-column:1!important;grid-row:2!important}
+}
