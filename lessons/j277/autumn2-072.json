@@ -372,7 +372,30 @@
             "code": "file = open(\"attendance.txt\")\nfirst = file.readLine()\nsecond = file.readLine()\nprint(first)\nprint(second)\nfile.close()"
           }
         ]
-      }
+      },
+      "wedo": [
+        {
+          "question": "An existing empty text file, results.txt, must store two lines: Blue 8 and Red 5. Open the file, write both lines and close it. State its final contents.",
+          "scaffold": "file = open(_____)\nfile.writeLine(_____)\nfile.writeLine(_____)\nfile._____()",
+          "steps": [
+            {
+              "title": "Open the file",
+              "explanation": "The file already exists. Store the handle returned by open().",
+              "code": "file = open(\"results.txt\")"
+            },
+            {
+              "title": "Write each line",
+              "explanation": "Each writeLine call writes a line of text.",
+              "code": "file = open(\"results.txt\")\nfile.writeLine(\"Blue 8\")\nfile.writeLine(\"Red 5\")"
+            },
+            {
+              "title": "Close and check",
+              "explanation": "Close the file. Its two lines are Blue 8 followed by Red 5.",
+              "code": "file = open(\"results.txt\")\nfile.writeLine(\"Blue 8\")\nfile.writeLine(\"Red 5\")\nfile.close()"
+            }
+          ]
+        }
+      ]
     }
   }
 }
