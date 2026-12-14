@@ -344,6 +344,53 @@
         ],
         "foot": ""
       }
+    },
+    "codeModelling": {
+      "mode": "persistent-code",
+      "ido": {
+        "question": "Trace the numbered program. Record the value of points after each change and the printed output. Which branch runs?",
+        "scaffold": "1  points = 4\n2  if points < 5 then\n3      points = points + 3\n4  else\n5      points = points - 1\n6  endif\n7  print(points)\n\nLine | points | Output\n  1  |   _    |\n  _  |   _    |\n  7  |        |   _",
+        "steps": [
+          {
+            "title": "Initial value",
+            "explanation": "Line 1 stores 4 in points.",
+            "code": "Line | points | Output\n  1  |   4    |"
+          },
+          {
+            "title": "Select the branch",
+            "explanation": "4 < 5 is true. Follow line 3; do not run line 5.",
+            "code": "Line | points | Output\n  1  |   4    |\n  3  |   7    |"
+          },
+          {
+            "title": "Record the output",
+            "explanation": "Line 7 displays 7. The variable does not change.",
+            "code": "Line | points | Output\n  1  |   4    |\n  3  |   7    |\n  7  |        |   7"
+          }
+        ]
+      },
+      "wedo": [
+        {
+          "question": "Trace the loop. Record changes to i and total and the printed output. Try the complete table before revealing.",
+          "scaffold": "1  total = 1\n2  for i = 1 to 2\n3      total = total + 3\n4  next i\n5  print(total)\n\nLine | i | total | Output\n  1  |   |   _   |\n  2  | _ |       |\n  3  |   |   _   |\n  _  | _ |   _   |\n  5  |   |       |   _",
+          "steps": [
+            {
+              "title": "Initialise and start",
+              "explanation": "total starts at 1 and the first iteration uses i = 1.",
+              "code": "Line | i | total | Output\n  1  |   |   1   |\n  2  | 1 |       |"
+            },
+            {
+              "title": "Trace both iterations",
+              "explanation": "Each iteration adds 3. NEXT i advances the counter for the second iteration.",
+              "code": "Line | i | total | Output\n  1  |   |   1   |\n  2  | 1 |       |\n  3  |   |   4   |\n  4  | 2 |       |\n  3  |   |   7   |"
+            },
+            {
+              "title": "Check the output",
+              "explanation": "After the loop, print 7. If the intended result were 6, the initial value would be the first line to investigate.",
+              "code": "Line | i | total | Output\n  1  |   |   1   |\n  2  | 1 |       |\n  3  |   |   4   |\n  4  | 2 |       |\n  3  |   |   7   |\n  5  |   |       |   7"
+            }
+          ]
+        }
+      ]
     }
   }
 }
