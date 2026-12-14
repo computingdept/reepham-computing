@@ -41,7 +41,7 @@ async function inventory(browser,lesson){
      const elements=Array.from(root.querySelectorAll("svg,img,video,canvas,table,iframe,"+widgetSelector));
      const assets=[];
      for(const el of elements){
-      if(el.closest(".skill-wedo-example,[data-skill-pilot],.we-do-skill-panel")||el.matches("iframe"))continue;
+      if(el.closest(".skill-wedo-example,.we-do-skill-panel"))continue;
       if(el.closest("svg")&&el.tagName.toLowerCase()!=="svg")continue;
       if(el.matches("svg")&&el.parentElement.closest("svg"))continue;
       const tag=el.tagName.toLowerCase(),example=el.closest(exampleSelector),stage=el.closest(stageSelector);
@@ -54,6 +54,10 @@ async function inventory(browser,lesson){
        kind=smil||cssAnimation?"animated_svg":stage?"staged_svg":"static_svg";
        mechanism=smil?"smil":cssAnimation?"css_animation":host?"interactive_parent":stage?"authored_stage_reveal":"not_observed";
        evidence=smil?"SMIL element":cssAnimation?"computed CSS animation":host?"SVG inside stepper; runtime changes not proven":stage?"stage-associated SVG; motion not proven":"SVG element";
+      }else if(tag==="iframe"){
+       linked=el.getAttribute("src")||"";
+       if(linked){try{const u=new URL(linked,document.baseURI);linked=u.origin===location.origin?u.pathname.replace(/^\//,"")+u.search:u.href;}catch{}}
+       kind="embedded_interactive";mechanism="embedded_runtime_unverified";evidence="Classroom iframe host; internal states not captured";
       }else if(tag==="img"||tag==="video"){
        linked=el.getAttribute("src")||el.currentSrc||"";
        if(linked){try{const u=new URL(linked,document.baseURI);linked=u.origin===location.origin?u.pathname.replace(/^\//,""):u.href;}catch{}}
@@ -73,7 +77,7 @@ async function inventory(browser,lesson){
        kind="interactive_stepper";mechanism="runtime_widget";evidence=el.getAttribute("data-stepper-type")||"recognised stepper host";
       }
       if(!kind)continue;
-      const label=clean(el.getAttribute("aria-label")||el.getAttribute("alt")||el.querySelector("title,caption")?.textContent||"");
+      const label=clean(el.getAttribute("aria-label")||el.getAttribute("alt")||el.getAttribute("title")||el.querySelector("title,caption")?.textContent||"");
       // Fingerprint actual rendered markup or linked path; no original SVG
       // or image binary is copied into the database.
       const fingerprintInput=linked||el.outerHTML;

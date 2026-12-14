@@ -21,7 +21,7 @@ async function inspect(browser,l){
    const text=el=>{if(!el)return "";const c=el.cloneNode(true);c.querySelectorAll("svg,script,style,button,.phase-tag,.ido-step-label,.wedo-step-label,.h446-code-line-number,.j277-model-measure").forEach(n=>n.remove());return clean(c.textContent);};
    const promptProse=el=>{if(!el)return "";const c=el.cloneNode(true);c.querySelectorAll("pre,[hidden],svg,iframe,details,.phase-tag,.ido-example-count,.wedo-example-count").forEach(n=>n.remove());return text(c);};
    const code=el=>[...el?.querySelectorAll("pre")||[]].map(n=>{const lines=[...n.querySelectorAll(".h446-code-line,.nl-erl-line")];return lines.length?lines.map(x=>x.textContent).join("\n"):n.textContent;}).filter(x=>x.trim());
-   const visuals=el=>[...el?.querySelectorAll("svg,img,canvas,table,iframe,.lesson-stepper,[data-stepper-type]")||[]].filter(n=>!n.parentElement.closest("svg")).map(n=>({type:n.tagName.toLowerCase(),label:n.getAttribute("aria-label")||n.getAttribute("alt")||"",text:n.matches("svg")?[...n.querySelectorAll("text")].map(x=>clean(x.textContent)).join(" | "):n.matches("table")?clean(n.textContent):"",src:n.getAttribute("src")||"",animation:!!n.querySelector("animate,animateTransform,animateMotion,set")}));
+   const visuals=el=>[...el?.querySelectorAll("svg,img,canvas,table,iframe,.lesson-stepper,[data-stepper-type]")||[]].filter(n=>!n.parentElement.closest("svg")).map(n=>({type:n.tagName.toLowerCase(),label:n.getAttribute("aria-label")||n.getAttribute("alt")||n.getAttribute("title")||"",text:n.matches("svg")?[...n.querySelectorAll("text")].map(x=>clean(x.textContent)).join(" | "):n.matches("table")?clean(n.textContent):"",src:n.getAttribute("src")||"",animation:!!n.querySelector("animate,animateTransform,animateMotion,set")}));
    const p=(id,exSel,stepSel,refSel,methodSel)=>{
     const root=document.getElementById(id);
     if(!root)return null;
@@ -30,7 +30,7 @@ async function inspect(browser,l){
      const ref=e.querySelector(refSel)||e.querySelector(".h13-grid > :first-child,.algorithm-grid > :first-child,.route-grid > :first-child,.h-grid > :first-child,.draft-grid > :first-child,.n13-grid > :first-child,.p23-grid > :first-child,.lesson-grid13 > :first-child,.syn22-grid > :first-child");
      const method=e.querySelector(methodSel)||ref?.nextElementSibling;
      const steps=[...e.querySelectorAll(stepSel)];
-     return {classes:e.className,referenceClass:ref?.className||"",methodClass:method?.className||"",prompt:text(ref),promptProse:promptProse(ref),heading:text(ref?.querySelector("h2,h3")),referenceCode:code(ref),referenceVisuals:visuals(ref),persistentCode:code(method).filter(c=>!steps.some(s=>code(s).includes(c))),steps:steps.map(s=>({text:text(s),code:code(s),visuals:visuals(s)})),interactiveBoard:!!method?.querySelector("iframe"),fallback:!ref||!method||(!steps.length&&!method?.querySelector("iframe"))};
+     return {classes:e.className,languageContext:e.dataset.codeLanguage||"",referenceClass:ref?.className||"",methodClass:method?.className||"",prompt:text(ref),promptProse:promptProse(ref),heading:text(ref?.querySelector("h2,h3")),referenceCode:code(ref),referenceVisuals:visuals(ref),persistentCode:code(method).filter(c=>!steps.some(s=>code(s).includes(c))),persistentVisuals:visuals(method).filter(v=>!steps.some(s=>visuals(s).some(x=>JSON.stringify(x)===JSON.stringify(v)))),steps:steps.map(s=>({text:text(s),code:code(s),visuals:visuals(s)})),interactiveBoard:!!method?.querySelector("iframe"),fallback:!ref||!method||(!steps.length&&!method?.querySelector("iframe"))};
     })};
    };
    const dn=document.querySelector("#do-now"),review=dn?.querySelector(".donow-review-question .review-question");
@@ -44,7 +44,7 @@ async function inspect(browser,l){
    for(const [n,e] of examples.entries()){
     if(e.fallback)r.issues.push({type:"specialist_or_legacy_structure",phase:id,example:n+1});
     const listing=[...e.referenceCode,...e.persistentCode,...e.steps.flatMap(s=>s.code)];
-    if(listing.some(c=>/^\s*(?:def\s+\w+\s*\(|elif\s+.+:|(?:endfunction|endprocedure|endif)\s*$)/m.test(c)))r.issues.push({type:"check_language_context",phase:id,example:n+1});
+    if(e.languageContext!=="ocr-pseudocode"&&listing.some(c=>/^\s*(?:def\s+\w+\s*\(|elif\s+.+:|(?:endfunction|endprocedure|endif)\s*$)/m.test(c)))r.issues.push({type:"check_language_context",phase:id,example:n+1});
     if(e.promptProse.length>450)r.issues.push({type:"dense_prompt",phase:id,example:n+1,length:e.promptProse.length});
    }
    const btn=page.locator('.phase-nav [data-page="'+id+'"]').first();
