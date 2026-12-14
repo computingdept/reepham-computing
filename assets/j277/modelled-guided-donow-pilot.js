@@ -3,6 +3,27 @@ for(const host of document.querySelectorAll('.j277-donow-model-phase .j277-guide
  try{const stepper=buildErlStepper(JSON.parse(host.dataset.worked),window.J277Autumn2?.renderErlPanel);if(stepper)host.replaceChildren(stepper);}catch(error){console.warn('J277 modelled trace pilot:',error);}
 }
 
+// Keep authored leading spaces as a measured monospace indentation cell.
+ // Apply after execution panels have been constructed, without replacing the
+ // live line elements, their highlighting, or any of the authored source.
+for(const line of document.querySelectorAll('.j277-donow-model-phase .nl-erl-code .nl-erl-line')){
+ const source=line.textContent;
+ const leading=source.match(/^[ \t]*/)[0];
+ const body=document.createElement('span');body.className='j277-erl-line-content';
+ body.append(...Array.from(line.childNodes));
+ if(leading.length){
+  const first=body.firstChild;
+  if(first?.nodeType===Node.TEXT_NODE&&first.textContent.startsWith(leading)){
+   first.textContent=first.textContent.slice(leading.length);
+   const indent=document.createElement('span');indent.className='j277-erl-indent';
+   indent.style.setProperty('--erl-indent',String(leading.replace(/\t/g,'    ').length)+'ch');
+   indent.textContent=leading;body.prepend(indent);
+  }
+ }
+ line.append(body);
+ if(line.textContent!==source)throw new Error('ERL indentation changed source text');
+}
+
 // Live RHS enlargement pilot. Preserve the existing DOM, stepper instance,
 // lesson controls and footer; never clone a running stepper into a dialog.
 const pilotModels=[...document.querySelectorAll('.j277-donow-model-phase .j277-practical-model')];

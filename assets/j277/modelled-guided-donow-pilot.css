@@ -188,3 +188,25 @@ body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-
 body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .j277-practical-context .j277-exam-word{
  background:#fff09a!important;color:#000!important;border-radius:0;
 }
+
+/* 056 only: explicit line-number gutter and preserved four-space ERL indentation.
+   Applies to construction, execution and expanded teaching panels. */
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .nl-erl-code code{
+ white-space:pre!important;tab-size:4;
+}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .nl-erl-code .nl-erl-line{
+ display:grid!important;grid-template-columns:3ch minmax(0,1fr);column-gap:1ch;
+ white-space:pre!important;tab-size:4;align-items:baseline;
+}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .nl-erl-code .nl-erl-line::before{
+ display:block!important;width:auto!important;padding:0!important;text-align:right;white-space:pre!important;
+}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .j277-erl-line-content{
+ display:block!important;white-space:pre!important;font:inherit!important;tab-size:4;min-width:0;
+}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .j277-erl-line-content span{
+ display:inline!important;white-space:pre!important;font-family:inherit!important;
+}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .j277-erl-line-content .j277-erl-indent{
+ display:inline-block!important;width:var(--erl-indent)!important;white-space:pre!important;font:inherit!important;
+}
