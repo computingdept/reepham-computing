@@ -1,0 +1,69 @@
+/* Opt-in programming reveals: the visual stays left; static ERL code stays right.
+   Match the existing I Do editor palette, without altering I Do selectors. */
+@media(min-width:901px){
+ .j277-visual-lesson #new-learning.nl-erl-learning .nl-focus{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+}
+:is(#i-do,#we-do).j277-donow-model-phase :where([data-stepper-type="j277-erl-stepper"]) .nl-erl-code{
+ margin:10px 0 0;padding:10px 12px;border-radius:9px;background:#242b3a;color:#f4f7fa;
+ font:500 clamp(15px,1.25vw,22px)/1.4 Consolas,Monaco,monospace;
+ overflow-x:auto;white-space:pre;tab-size:4;
+}
+:is(#i-do,#we-do).j277-donow-model-phase :where([data-stepper-type="j277-erl-stepper"]) .nl-erl-code code{display:block;font:inherit;color:inherit;white-space:normal}
+:is(#i-do,#we-do).j277-donow-model-phase :where([data-stepper-type="j277-erl-stepper"]) .nl-erl-code .nl-erl-line{display:block;white-space:pre}
+:is(#i-do,#we-do).j277-donow-model-phase :where([data-stepper-type="j277-erl-stepper"]) .nl-erl-code .nl-erl-line::before{content:attr(data-line);display:inline-block;width:2.2em;padding-right:.6em;text-align:right;color:#98a4b7;font-size:.78em;user-select:none}
+:is(#i-do,#we-do).j277-donow-model-phase :where([data-stepper-type="j277-erl-stepper"]) .nl-erl-code .nl-erl-active{background:#3b4558;border-radius:3px}
+:is(#i-do,#we-do).j277-donow-model-phase :where([data-stepper-type="j277-erl-stepper"]) .nl-erl-code .erl-keyword{color:#70d9ee;font-weight:650}
+:is(#i-do,#we-do).j277-donow-model-phase :where([data-stepper-type="j277-erl-stepper"]) .nl-erl-code .erl-builtin{color:#d5acff}
+:is(#i-do,#we-do).j277-donow-model-phase :where([data-stepper-type="j277-erl-stepper"]) .nl-erl-code .erl-string{color:#a8d875}
+:is(#i-do,#we-do).j277-donow-model-phase :where([data-stepper-type="j277-erl-stepper"]) .nl-erl-code .erl-literal{color:#ffc336}
+:is(#i-do,#we-do).j277-donow-model-phase :where([data-stepper-type="j277-erl-stepper"]) .nl-erl-code .erl-comment{color:#f18ac4}
+:is(#i-do,#we-do).j277-donow-model-phase :where([data-stepper-type="j277-erl-stepper"]) .nl-erl-label{font-size:12px;font-weight:700;color:#52675d;margin-top:8px}
+
+/* Opt-in execution explanation; the normal bottom arrows own navigation. */
+:is(#i-do,#we-do).j277-donow-model-phase :where([data-stepper-type="j277-erl-stepper"]) .nl-exec-status{margin-top:12px;min-height:3.4em;font:500 clamp(15px,1.12vw,20px)/1.35 Arial,sans-serif;color:#28473b}
+:is(#i-do,#we-do).j277-donow-model-phase :where([data-stepper-type="j277-erl-stepper"]) .nl-exec-count{display:block;font-size:12px;font-weight:750;letter-spacing:.04em;color:#52675d;margin-bottom:4px}
+
+/* Opt-in ERL review: preserve the original question across the top,
+   fixed code and trace/terminal below. All other review stages unchanged. */
+:is(#i-do,#we-do).j277-donow-model-phase .j277-erl-review{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:4px;align-content:start}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-erl-review > :is(.donow-review-question,.donow-review-answer){height:auto;overflow:visible;padding:6px 14px}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-erl-review > .donow-review-question{border-top-width:4px}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-erl-review .donow-review-question > h2{display:none}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-erl-review .donow-review-question .review-number{margin-bottom:2px}
+body :is(#i-do,#we-do).j277-donow-model-phase .j277-erl-review .donow-review-question .review-question,
+body :is(#i-do,#we-do).j277-donow-model-phase .j277-erl-review .donow-review-question .review-question p{font-size:clamp(18px,1.5vw,24px)!important;line-height:1.2!important;margin:0!important}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-erl-review .donow-review-answer > .review-label{display:none}
+:is(#i-do,#we-do).j277-donow-model-phase [data-stepper-type="j277-erl-stepper"]{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:6px 16px;align-items:start;min-width:0}
+:is(#i-do,#we-do).j277-donow-model-phase [data-stepper-type="j277-erl-stepper"] > .erl-stepper-code,
+:is(#i-do,#we-do).j277-donow-model-phase [data-stepper-type="j277-erl-stepper"] > .erl-stepper-side{min-width:0}
+:is(#i-do,#we-do).j277-donow-model-phase [data-stepper-type="j277-erl-stepper"] .nl-erl-label{margin-top:0}
+:is(#i-do,#we-do).j277-donow-model-phase [data-stepper-type="j277-erl-stepper"] .nl-erl-code{margin-top:4px;padding:6px 10px;font-size:clamp(16px,1.35vw,23px);line-height:1.16}
+:is(#i-do,#we-do).j277-donow-model-phase [data-stepper-type="j277-erl-stepper"] .nl-erl-line{min-height:1.16em}
+:is(#i-do,#we-do).j277-donow-model-phase [data-stepper-type="j277-erl-stepper"] > .nl-exec-status{grid-column:1/-1;margin:0;min-height:2.8em}
+:is(#i-do,#we-do).j277-donow-model-phase [data-stepper-type="j277-erl-stepper"] .erl-stepper-trace{width:100%;table-layout:fixed;border-collapse:collapse;font:500 clamp(15px,1.2vw,20px)/1.2 Arial,sans-serif;color:#193e32}
+:is(#i-do,#we-do).j277-donow-model-phase [data-stepper-type="j277-erl-stepper"] .erl-stepper-trace caption{text-align:left;font:750 12px/1.2 Arial,sans-serif;color:#52675d;margin-bottom:4px}
+:is(#i-do,#we-do).j277-donow-model-phase [data-stepper-type="j277-erl-stepper"] .erl-stepper-trace :is(th,td){border:1px solid #d9e5de;padding:4px 3px;text-align:center;overflow-wrap:anywhere;height:1.8em}
+:is(#i-do,#we-do).j277-donow-model-phase [data-stepper-type="j277-erl-stepper"] .erl-stepper-trace th{background:#e9f2ed;font-weight:750}
+:is(#i-do,#we-do).j277-donow-model-phase [data-stepper-type="j277-erl-stepper"] .erl-stepper-trace :is(th,td):first-child{width:14%}
+@media(max-width:700px){:is(#i-do,#we-do).j277-donow-model-phase [data-stepper-type="j277-erl-stepper"]{grid-template-columns:minmax(0,1fr)}}
+
+/* Optional terminal: output is an execution value, not a variable. Keep
+   three short output lines visible without moving the code between frames. */
+:is(#i-do,#we-do).j277-donow-model-phase :where([data-stepper-type="j277-erl-stepper"]) .erl-stepper-terminal{display:grid;gap:3px;margin-top:6px}
+:is(#i-do,#we-do).j277-donow-model-phase :where([data-stepper-type="j277-erl-stepper"]) .erl-stepper-terminal > span{font-size:12px;font-weight:750;color:#52675d}
+:is(#i-do,#we-do).j277-donow-model-phase :where([data-stepper-type="j277-erl-stepper"]) .erl-stepper-terminal > pre{margin:0;padding:6px 10px;border-radius:7px;background:#242b3a;color:#f4f7fa;font:500 clamp(14px,1.1vw,18px)/1.2 Consolas,Monaco,monospace;min-height:3.6em;box-sizing:content-box;white-space:pre-wrap}
+
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-donow-model-example:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto;gap:5px;align-content:start;height:auto;min-height:0}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase :is(.ido-reference,.wedo-reference,.ido-method,.wedo-practice){height:auto;min-height:0;max-height:none;overflow:visible;padding:8px 14px}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase :is(.ido-reference,.wedo-reference){border-top:4px solid #254a3a}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase :is(.ido-reference,.wedo-reference)>h2{font:500 clamp(20px,1.65vw,29px)/1.2 Arial,sans-serif!important;margin:0!important}
+:is(#i-do,#we-do).j277-donow-model-phase .phase-tag{display:block;background:none;padding:0;margin:0 0 4px}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-guided-opening:has(~ :is(.ido-step,.wedo-step):not([hidden])){display:none}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-guided-build-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start;gap:5px 16px}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-guided-build-grid>.nl-erl-label{grid-column:1;grid-row:1}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-guided-build-grid>.nl-erl-code{grid-column:1;grid-row:2}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-guided-build-grid>.j277-guided-starter{grid-column:2;grid-row:1/3}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-guided-starter-code{margin:4px 0;padding:8px 10px;border:1px solid #d9e5de;border-radius:7px;background:#eff5f1;color:#193e32;font:500 clamp(15px,1.2vw,20px)/1.16 Consolas,monospace;white-space:pre;overflow:auto}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-guided-build-grid>.nl-exec-status{grid-column:1/-1}
+:is(#i-do,#we-do).j277-donow-model-phase :is(.ido-step,.wedo-step)[hidden]{display:none!important}
+@media(max-width:700px){:is(#i-do,#we-do).j277-donow-model-phase .j277-guided-build-grid{grid-template-columns:minmax(0,1fr)}:is(#i-do,#we-do).j277-donow-model-phase .j277-guided-build-grid>.j277-guided-starter{grid-column:1;grid-row:auto}}

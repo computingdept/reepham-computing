@@ -454,6 +454,128 @@
             "explanation": "Print once after ENDIF.",
             "code": "if age < 6 then\n    fee = 0\nelseif age < 16 then\n    fee = 3\nelse\n    fee = 8\nendif\nprint(fee)"
           }
+        ],
+        "execution": [
+          {
+            "run": 1,
+            "line": 1,
+            "description": "Given age 5. 5 < 6 is true.",
+            "values": {
+              "age": 5,
+              "fee": "—",
+              "output": ""
+            }
+          },
+          {
+            "run": 1,
+            "line": 2,
+            "description": "Assign 0 to fee.",
+            "values": {
+              "age": 5,
+              "fee": "0",
+              "output": ""
+            }
+          },
+          {
+            "run": 1,
+            "line": 8,
+            "description": "Print fee: 0.",
+            "values": {
+              "age": 5,
+              "fee": "0",
+              "output": "0"
+            }
+          },
+          {
+            "run": 2,
+            "line": 1,
+            "description": "Given age 10. 10 < 6 is false.",
+            "values": {
+              "age": 10,
+              "fee": "—",
+              "output": ""
+            }
+          },
+          {
+            "run": 2,
+            "line": 3,
+            "description": "10 < 16 is true.",
+            "values": {
+              "age": 10,
+              "fee": "—",
+              "output": ""
+            }
+          },
+          {
+            "run": 2,
+            "line": 4,
+            "description": "Assign 3 to fee.",
+            "values": {
+              "age": 10,
+              "fee": "3",
+              "output": ""
+            }
+          },
+          {
+            "run": 2,
+            "line": 8,
+            "description": "Print fee: 3.",
+            "values": {
+              "age": 10,
+              "fee": "3",
+              "output": "3"
+            }
+          },
+          {
+            "run": 3,
+            "line": 1,
+            "description": "Given age 16. 16 < 6 is false.",
+            "values": {
+              "age": 16,
+              "fee": "—",
+              "output": ""
+            }
+          },
+          {
+            "run": 3,
+            "line": 3,
+            "description": "16 < 16 is false.",
+            "values": {
+              "age": 16,
+              "fee": "—",
+              "output": ""
+            }
+          },
+          {
+            "run": 3,
+            "line": 5,
+            "description": "Neither condition is true; take ELSE.",
+            "values": {
+              "age": 16,
+              "fee": "—",
+              "output": ""
+            }
+          },
+          {
+            "run": 3,
+            "line": 6,
+            "description": "Assign 8 to fee.",
+            "values": {
+              "age": 16,
+              "fee": "8",
+              "output": ""
+            }
+          },
+          {
+            "run": 3,
+            "line": 8,
+            "description": "Print fee: 8.",
+            "values": {
+              "age": 16,
+              "fee": "8",
+              "output": "8"
+            }
+          }
         ]
       },
       "wedo": [
@@ -476,6 +598,128 @@
               "explanation": "ELSE and ENDIF complete selection; output once.",
               "code": "if age < 5 then\n    price = 0\nelseif age < 18 then\n    price = 6\nelse\n    price = 10\nendif\nprint(price)"
             }
+          ],
+          "execution": [
+            {
+              "run": 1,
+              "line": 1,
+              "description": "Given age 4. 4 < 5 is true.",
+              "values": {
+                "age": 4,
+                "price": "—",
+                "output": ""
+              }
+            },
+            {
+              "run": 1,
+              "line": 2,
+              "description": "Assign 0 to price.",
+              "values": {
+                "age": 4,
+                "price": "0",
+                "output": ""
+              }
+            },
+            {
+              "run": 1,
+              "line": 8,
+              "description": "Print price: 0.",
+              "values": {
+                "age": 4,
+                "price": "0",
+                "output": "0"
+              }
+            },
+            {
+              "run": 2,
+              "line": 1,
+              "description": "Given age 10. 10 < 5 is false.",
+              "values": {
+                "age": 10,
+                "price": "—",
+                "output": ""
+              }
+            },
+            {
+              "run": 2,
+              "line": 3,
+              "description": "10 < 18 is true.",
+              "values": {
+                "age": 10,
+                "price": "—",
+                "output": ""
+              }
+            },
+            {
+              "run": 2,
+              "line": 4,
+              "description": "Assign 6 to price.",
+              "values": {
+                "age": 10,
+                "price": "6",
+                "output": ""
+              }
+            },
+            {
+              "run": 2,
+              "line": 8,
+              "description": "Print price: 6.",
+              "values": {
+                "age": 10,
+                "price": "6",
+                "output": "6"
+              }
+            },
+            {
+              "run": 3,
+              "line": 1,
+              "description": "Given age 18. 18 < 5 is false.",
+              "values": {
+                "age": 18,
+                "price": "—",
+                "output": ""
+              }
+            },
+            {
+              "run": 3,
+              "line": 3,
+              "description": "18 < 18 is false.",
+              "values": {
+                "age": 18,
+                "price": "—",
+                "output": ""
+              }
+            },
+            {
+              "run": 3,
+              "line": 5,
+              "description": "Neither condition is true; take ELSE.",
+              "values": {
+                "age": 18,
+                "price": "—",
+                "output": ""
+              }
+            },
+            {
+              "run": 3,
+              "line": 6,
+              "description": "Assign 10 to price.",
+              "values": {
+                "age": 18,
+                "price": "10",
+                "output": ""
+              }
+            },
+            {
+              "run": 3,
+              "line": 8,
+              "description": "Print price: 10.",
+              "values": {
+                "age": 18,
+                "price": "10",
+                "output": "10"
+              }
+            }
           ]
         },
         {
@@ -496,6 +740,108 @@
               "title": "Complete and test both decisions",
               "explanation": "Close the inner IF before the outer ELSE. Test age 11 with a card, age 12 with a card, and age 12 without one: Too young, Free, Pay £3.",
               "code": "if age >= 12 then\n    if member then\n        print(\"Free\")\n    else\n        print(\"Pay £3\")\n    endif\nelse\n    print(\"Too young\")\nendif"
+            }
+          ],
+          "execution": [
+            {
+              "run": 1,
+              "line": 1,
+              "description": "Given age 11, member true. Age >= 12 is false.",
+              "values": {
+                "age": 11,
+                "member": "true",
+                "output": ""
+              }
+            },
+            {
+              "run": 1,
+              "line": 7,
+              "description": "Take the outer ELSE; do not check membership.",
+              "values": {
+                "age": 11,
+                "member": "true",
+                "output": ""
+              }
+            },
+            {
+              "run": 1,
+              "line": 8,
+              "description": "Print Too young.",
+              "values": {
+                "age": 11,
+                "member": "true",
+                "output": "Too young"
+              }
+            },
+            {
+              "run": 2,
+              "line": 1,
+              "description": "Given age 12, member true. Age >= 12 is true.",
+              "values": {
+                "age": 12,
+                "member": "true",
+                "output": ""
+              }
+            },
+            {
+              "run": 2,
+              "line": 2,
+              "description": "Member is true.",
+              "values": {
+                "age": 12,
+                "member": "true",
+                "output": ""
+              }
+            },
+            {
+              "run": 2,
+              "line": 3,
+              "description": "Print Free.",
+              "values": {
+                "age": 12,
+                "member": "true",
+                "output": "Free"
+              }
+            },
+            {
+              "run": 3,
+              "line": 1,
+              "description": "Given age 12, member false. Age >= 12 is true.",
+              "values": {
+                "age": 12,
+                "member": "false",
+                "output": ""
+              }
+            },
+            {
+              "run": 3,
+              "line": 2,
+              "description": "Member is false.",
+              "values": {
+                "age": 12,
+                "member": "false",
+                "output": ""
+              }
+            },
+            {
+              "run": 3,
+              "line": 4,
+              "description": "Take the inner ELSE.",
+              "values": {
+                "age": 12,
+                "member": "false",
+                "output": ""
+              }
+            },
+            {
+              "run": 3,
+              "line": 5,
+              "description": "Print Pay £3.",
+              "values": {
+                "age": 12,
+                "member": "false",
+                "output": "Pay £3"
+              }
             }
           ]
         }

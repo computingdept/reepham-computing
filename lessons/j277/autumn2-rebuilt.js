@@ -1975,7 +1975,28 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
     });
     return {fixed,codeSize,steps,starterMarkup:prosePlan?planMarkup:'<pre class="j277-model-code j277-model-starter"><code>'+(fixed?numberedCode(m.scaffold,String(m.scaffold).split("\n").length):escape(m.scaffold))+'</code></pre>'};
  }
+
+ function doNowModelPhase(lesson,phase){
+   const items=phase==="ido"?[lesson.codeModelling.ido]:lesson.codeModelling.wedo;
+   const ref=phase==="ido"?"ido-reference":"wedo-reference",method=phase==="ido"?"ido-method":"wedo-practice";
+   const cases=items.map((item,i)=>{
+     const tag=phase==="ido"?"I DO · WORKED EXAMPLE":"WE DO "+(i+1)+" OF "+items.length+" · MINI-WHITEBOARDS";
+     const starter='<div class="j277-guided-starter"><span class="nl-erl-label">STARTER CODE · TRY FIRST</span><pre class="j277-guided-starter-code"><code>'+escape(item.scaffold)+'</code></pre></div>';
+     const finalCode=item.steps.at(-1).code,rows=finalCode.split("\n").length;
+     const builds=item.steps.map((step,j)=>{
+       const previous=j?item.steps[j-1].code.split("\n"):[],current=step.code.split("\n");
+       const activeLines=current.flatMap((line,k)=>line.trim()&&line!==previous[k]?[k]:[]);
+       const padded=current.concat(Array(Math.max(0,rows-current.length)).fill(" "));
+       return '<div class="'+phase+'-step j277-guided-build" hidden><div class="j277-guided-build-grid" data-stepper-type="j277-erl-stepper">'+newLearningErlPanel({code:padded,activeLines})+starter+'<div class="nl-exec-status"><span class="nl-exec-count">CONSTRUCT '+(j+1)+' OF '+item.steps.length+' · '+escape(step.title)+'</span>'+escape(step.explanation)+'</div></div></div>';
+     }).join("");
+     const worked={stepperType:"j277-erl-stepper",steps:[{blocks:[{type:"code",language:"erl",text:finalCode}]}],execution:item.execution};
+     const trace='<div class="'+phase+'-step j277-guided-trace-stage" hidden><div class="j277-guided-trace-host" data-worked="'+escape(JSON.stringify(worked))+'"><span class="nl-erl-label">TEST THE COMPLETED PROGRAM</span>'+newLearningErlPanel({code:finalCode.split("\n")})+'</div></div>';
+     return '<article class="'+phase+'-example j277-donow-model-example"'+(i?' hidden':'')+'><div class="'+ref+'"><span class="phase-tag">'+tag+'</span><h2>'+escape(item.question)+'</h2></div><div class="'+method+'"><div class="j277-guided-opening">'+starter+'<p>Try the program on your mini-whiteboard before revealing the solution.</p></div>'+builds+trace+'</div></article>';
+   }).join("");
+   return '<section id="'+(phase==="ido"?"i-do":"we-do")+'" class="page phase-'+phase+' j277-donow-model-phase" data-phase-time="'+(phase==="ido"?"Teacher models":"Guided coding")+'"'+(phase==="wedo"?' data-guided-steps="true"':"")+'><div class="'+phase+'-focus-deck">'+cases+'</div></section>';
+ }
  function iDo(lesson){
+  if(lesson.doNowModelPilot)return doNowModelPhase(lesson,"ido");
   // Explicit opt-in: keep the coding question/scaffold visible while model ERL builds one step at a time.
   if(lesson.codeModelling && lesson.codeModelling.ido){
     const m=lesson.codeModelling.ido;
@@ -1997,6 +2018,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
   return `<section id="i-do" class="page phase-ido" data-phase-time="Teacher models"${lesson.idoCumulative===true?' data-ido-reveal="cumulative" data-ido-current-highlight="true"':""}><div class="ido-focus-deck"><article class="ido-example"><div class="ido-reference"><span class="phase-tag">I DO · ONE COMPLETE MODEL</span>${reference}</div><div class="ido-method">${steps}</div></article></div></section>`;
  }
  function weDo(lesson){
+  if(lesson.doNowModelPilot)return doNowModelPhase(lesson,"wedo");
   // Opt-in: fixed, numbered ERL model shares the I Do renderer and presentation.
   if(lesson.codeModelling?.wedo?.length&&lesson.codeModelling.wedo.every(item=>item.fixedCode===true)){
     const cases=arr(lesson.codeModelling.wedo,(item,i)=>{
@@ -2607,6 +2629,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
  // J277 I Do / We Do presentation pilot only; preserve authored examples and reveal order.
  const guidedStylePilot=number=>["056","066","072","082","096","106","129"].includes(String(number))&&new URLSearchParams(location.search).get("guided-style")!=="off";
  function renderLesson(number,lesson,rhsExistingPriorExam=null){
+  if(String(number)==="056"&&guidedStylePilot(number))lesson={...lesson,doNowModelPilot:true};
   if(guidedStylePilot(number)&&lesson.codeModelling?.wedo?.length){
     // Construction steps reuse the approved fixed editor, not invented execution frames.
     // Specialist trace tables and deliberate partial-code displays remain untouched.
@@ -2636,7 +2659,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
   const idoPreviewHead=new URLSearchParams(location.search).get("ido-layout")!=="off"
     ?'<link rel="stylesheet" href="../../../assets/h446-lesson/ido-wide-preview.css?v=20261128-j277staged1"><script defer src="../../../assets/h446-lesson/ido-wide-preview.js?v=20261128-j277staged1"></script>':"";
   const guidedStyleHead=guidedStylePilot(number)?'<link rel="stylesheet" href="../../../assets/j277/modelled-guided-pilot.css?v=20261214-pilot1">':"";
-  const baseHead=sharedHead(number,lesson.t,lesson.year11).replace("</head>",idoPreviewHead+guidedStyleHead+"</head>");
+  const baseHead=sharedHead(number,lesson.t,lesson.year11).replace("</head>",idoPreviewHead+guidedStyleHead+(lesson.doNowModelPilot?'<link rel="stylesheet" href="../../../assets/j277/modelled-guided-donow-pilot.css?v=20261214-donow1">':"")+"</head>");
   const pageHead=String(number)==="057"
     ?baseHead.replace("</head>",'<link rel="stylesheet" href="../../../assets/j277/code-first-trace.css?v=20261025-loop-trace1"></head>')
     :baseHead;
@@ -2727,7 +2750,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
    <div class="nav-tools"><button id="advance" class="control-btn">Continue →</button><button id="previous" class="back-btn">← Previous</button><p id="page-count"></p></div></div>
    <div class="signal-wrap"><div class="signals" aria-label="Classroom routine"><span id="phase-logo" class="signal-tile signal-phase"></span><span id="behaviour-logo" class="signal-tile signal-routine"></span><span id="response-logo" class="signal-tile signal-response"></span></div><div class="signal-meta"><span id="phase-time" class="signal-phase-time"></span><span class="lesson-label">OCR J277 · Lesson ${number}<br>${escape(lesson.t)}</span></div></div>
    <main id="main">${parts.join("")}</main><div class="lesson-footer">Lesson ${number} · ${escape(lesson.t)} <span>Year ${lesson.year11?11:10} · OCR J277 · Original exam-style questions</span></div>
-   ${pilotSetup}${rhsSharedYouDoSetup}${weDoSkillSetup}<script src="../../../assets/h446-lesson/lesson.js?v=${lessonControllerVersion}"></script>${rhsYear11BankActiveSetup}${newLearningSync}${idoSync}${y11Sync}${defaultYouDo}<script type="module">import {installDoNowErlStepper} from "../../../assets/j277/erl-stepper.js?v=20261213-erl-test-runs1";installDoNowErlStepper(window.J277Autumn2?.renderErlPanel).catch(error=>console.warn("J277 ERL stepper:",error));</script><script src="../../../assets/classroom-visual-zoom.js?v=20261213-dockedzoom1"></script></body></html>`;
+   ${pilotSetup}${rhsSharedYouDoSetup}${weDoSkillSetup}<script src="../../../assets/h446-lesson/lesson.js?v=${lessonControllerVersion}"></script>${rhsYear11BankActiveSetup}${newLearningSync}${idoSync}${y11Sync}${defaultYouDo}<script type="module">import {installDoNowErlStepper} from "../../../assets/j277/erl-stepper.js?v=20261213-erl-test-runs1";installDoNowErlStepper(window.J277Autumn2?.renderErlPanel).catch(error=>console.warn("J277 ERL stepper:",error));</script>${lesson.doNowModelPilot?'<script type="module" src="../../../assets/j277/modelled-guided-donow-pilot.js?v=20261214-donow1"></script>':""}<script src="../../../assets/classroom-visual-zoom.js?v=20261213-dockedzoom1"></script></body></html>`;
   document.open();document.write(html);document.close();
  }
  function renderAnswers(number,lesson){
