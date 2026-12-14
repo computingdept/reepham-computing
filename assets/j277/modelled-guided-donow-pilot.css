@@ -210,3 +210,42 @@ body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-
 }
 
 :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model > :is(.ido-method,.wedo-practice):focus-visible{outline:2px solid #254a3a;outline-offset:2px}
+
+/* Lesson 056 I Do / We Do: classroom-first testing layout.
+   The same live stepper is retained. Code and explanation sit above the
+   trace/terminal, with a wide, short-screen alternative rather than shrinking
+   the teaching text indefinitely. Construction keeps its existing geometry. */
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .j277-guided-trace-host > .lesson-stepper[data-stepper-type="j277-erl-stepper"]{
+ grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto;gap:6px 14px;align-items:start;
+}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .j277-guided-trace-host .erl-stepper-code{grid-column:1;grid-row:1}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .j277-guided-trace-host .nl-exec-status{grid-column:1/-1;grid-row:2;min-height:2.5em}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .j277-guided-trace-host .erl-stepper-side{
+ grid-column:1;grid-row:3;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;gap:12px;
+}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .nl-erl-code{
+ font-size:clamp(20px,1.8vw,30px);line-height:1.2;
+}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .nl-erl-line{min-height:1.2em}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .erl-stepper-trace{
+ font-size:clamp(18px,1.5vw,24px);line-height:1.2;
+}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .erl-stepper-trace :is(th,td){height:1.45em;padding:4px 6px}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .erl-stepper-terminal{margin-top:0;min-width:0}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .erl-stepper-terminal > pre{
+ font-size:clamp(18px,1.5vw,24px);min-height:2.6em;
+}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model.j277-rhs-expanded .nl-erl-code{font-size:clamp(23px,2vw,34px)}
+@media(max-width:620px){
+ body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .j277-guided-trace-host .erl-stepper-side{grid-template-columns:minmax(0,1fr)}
+}
+/* Short, wide projector view: use the available width when expanded,
+   without cloning the stepper, changing the step or moving navigation. */
+@media(min-width:1100px) and (max-height:720px){
+ body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model.j277-rhs-expanded .j277-guided-trace-host > .lesson-stepper[data-stepper-type="j277-erl-stepper"]{
+  grid-template-columns:minmax(0,3fr) minmax(0,2fr)!important;grid-template-rows:auto auto;
+ }
+ body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model.j277-rhs-expanded .j277-guided-trace-host .erl-stepper-side{
+  grid-column:2;grid-row:1;grid-template-columns:minmax(0,1fr);
+ }
+}
