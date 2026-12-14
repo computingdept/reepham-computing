@@ -266,7 +266,30 @@
             ]
           }
         ]
-      }
+      },
+      "wedo": [
+        {
+          "question": "The program should lock an account after three failed attempts, but it only locks after four. Trace the condition, correct the error and test 2, 3 and 4 failed attempts.",
+          "scaffold": "attempts = int(input(\"Failed attempts?\"))\nif attempts > 3 then\n    print(\"Locked\")\nelse\n    print(\"Try again\")\nendif",
+          "steps": [
+            {
+              "title": "Identify the fault",
+              "explanation": "At attempts = 3, attempts > 3 is false. The program incorrectly prints Try again.",
+              "code": "attempts = int(input(\"Failed attempts?\"))\nif attempts > 3 then\n    print(\"Locked\")\nelse\n    print(\"Try again\")\nendif"
+            },
+            {
+              "title": "Correct the comparison",
+              "explanation": "Use >= so that three or more attempts cause a lock.",
+              "code": "attempts = int(input(\"Failed attempts?\"))\nif attempts >= 3 then\n    print(\"Locked\")\nelse\n    print(\"Try again\")\nendif"
+            },
+            {
+              "title": "Retest the boundary",
+              "explanation": "Expected output: 2 → Try again; 3 → Locked; 4 → Locked.",
+              "code": "attempts = int(input(\"Failed attempts?\"))\nif attempts >= 3 then\n    print(\"Locked\")\nelse\n    print(\"Try again\")\nendif"
+            }
+          ]
+        }
+      ]
     },
     "idoVisual": {
       "year11": "condition",

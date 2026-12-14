@@ -51,3 +51,7 @@ The consolidated rendered capture at 8bc5536e51bf97aa92db06b3ddb82627d1326543, s
 - 113 remains protected.
 
 No changes to New Learning or shared layout/stepper code; renderer edits are limited to three We Do pilot entries. The refreshed database remains evidence of the preceding render, not verification of these new edits.
+
+## Year 11 practical transfer review
+
+Confirmed five cases in which the existing I Do includes actual OCR ERL but the guided answer is only a prose plan or fault description. Preserve the I Do and the original guided scenario where appropriate, using the existing persistent-code We Do component to expose the complete ERL progressively. 128: array update/count and valid indices; 131: inclusive FOR boundary; 150: input and count passes; 160: stored array count (distinct from 150 input task); 162: threshold bug and boundary retest. Expected outputs checked by inspection, browser regressions added but not run. 130 retains deliberate same-dataset SQL/ERL comparison with changed filter; separate file/string coverage belongs to the wider objective review. No other phases changed.

@@ -216,7 +216,35 @@
             ]
           }
         ]
-      }
+      },
+      "wedo": [
+        {
+          "question": "Input five integer marks and display how many are at least 50. Write the program and test with 40, 50, 65, 49 and 80.",
+          "scaffold": "passCount = _____\nfor i = _____\n    mark = _____\n    if _____ then\n        _____\n    endif\nnext i\nprint(_____)",
+          "steps": [
+            {
+              "title": "Plan the variables and loop",
+              "explanation": "The input is a mark; the process counts passes; the output is the final count.",
+              "code": "passCount = 0\nfor i = 1 to 5"
+            },
+            {
+              "title": "Read each mark",
+              "explanation": "Convert the input to an integer.",
+              "code": "passCount = 0\nfor i = 1 to 5\n    mark = int(input(\"Mark?\"))"
+            },
+            {
+              "title": "Apply selection",
+              "explanation": "A mark of exactly 50 passes. Increment the count only when the condition is true.",
+              "code": "passCount = 0\nfor i = 1 to 5\n    mark = int(input(\"Mark?\"))\n    if mark >= 50 then\n        passCount = passCount + 1\n    endif\nnext i"
+            },
+            {
+              "title": "Output and test",
+              "explanation": "For 40, 50, 65, 49, 80 the counts are 0, 1, 2, 2, 3. Expected output: 3.",
+              "code": "passCount = 0\nfor i = 1 to 5\n    mark = int(input(\"Mark?\"))\n    if mark >= 50 then\n        passCount = passCount + 1\n    endif\nnext i\nprint(passCount)"
+            }
+          ]
+        }
+      ]
     },
     "idoVisual": {
       "year11": "counter",

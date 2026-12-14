@@ -218,7 +218,35 @@
             ]
           }
         ]
-      }
+      },
+      "wedo": [
+        {
+          "question": "A stored array contains five marks: 40, 65, 50, 32, 80. Write an OCR ERL program to count and display how many are at least 50. Try without a detailed scaffold.",
+          "scaffold": "// Store five marks\n// Initialise the count\n// Visit each array index\n// Count marks at least 50\n// Display the result",
+          "steps": [
+            {
+              "title": "Choose an array and count",
+              "explanation": "Use integer values and start the count at zero.",
+              "code": "array marks = [40, 65, 50, 32, 80]\npassCount = 0"
+            },
+            {
+              "title": "Traverse the array",
+              "explanation": "Visit indices 0 to 4, not 1 to 5.",
+              "code": "array marks = [40, 65, 50, 32, 80]\npassCount = 0\nfor i = 0 to 4"
+            },
+            {
+              "title": "Combine selection and iteration",
+              "explanation": "Increment the count for 65, 50 and 80.",
+              "code": "array marks = [40, 65, 50, 32, 80]\npassCount = 0\nfor i = 0 to 4\n    if marks[i] >= 50 then\n        passCount = passCount + 1\n    endif\nnext i"
+            },
+            {
+              "title": "Test the program",
+              "explanation": "Print after the loop. Expected output: 3; 50 is included.",
+              "code": "array marks = [40, 65, 50, 32, 80]\npassCount = 0\nfor i = 0 to 4\n    if marks[i] >= 50 then\n        passCount = passCount + 1\n    endif\nnext i\nprint(passCount)"
+            }
+          ]
+        }
+      ]
     },
     "idoVisual": {
       "year11": "counter",

@@ -437,7 +437,35 @@
             "code": "array values = [3, 5, 2, 4]\ntotal = 0\nfor i = 0 to 3\n    total = total + values[i]\nnext i\nprint(total)\n// Output: 14"
           }
         ]
-      }
+      },
+      "wedo": [
+        {
+          "question": "An array stores [2, 7, 9, 4]. Correct its final value to 6, then write a loop to count the values greater than 5. Predict the output.",
+          "scaffold": "array values = [2, 7, 9, 4]\nvalues[_] = _____\ncount = _____\nfor i = _____\n    if _____ then\n        _____\n    endif\nnext i\nprint(count)",
+          "steps": [
+            {
+              "title": "Correct the last element",
+              "explanation": "Four elements have indices 0 to 3; index 4 would be outside the array.",
+              "code": "array values = [2, 7, 9, 4]\nvalues[3] = 6"
+            },
+            {
+              "title": "Set up the loop",
+              "explanation": "Start the count at zero. Visit all four valid indices.",
+              "code": "array values = [2, 7, 9, 4]\nvalues[3] = 6\ncount = 0\nfor i = 0 to 3"
+            },
+            {
+              "title": "Count matching values",
+              "explanation": "Increment only when the value exceeds 5. Running counts: 0, 1, 2, 3.",
+              "code": "array values = [2, 7, 9, 4]\nvalues[3] = 6\ncount = 0\nfor i = 0 to 3\n    if values[i] > 5 then\n        count = count + 1\n    endif\nnext i"
+            },
+            {
+              "title": "Check the output",
+              "explanation": "Print after the loop. Expected output: 3.",
+              "code": "array values = [2, 7, 9, 4]\nvalues[3] = 6\ncount = 0\nfor i = 0 to 3\n    if values[i] > 5 then\n        count = count + 1\n    endif\nnext i\nprint(count)"
+            }
+          ]
+        }
+      ]
     }
   }
 }

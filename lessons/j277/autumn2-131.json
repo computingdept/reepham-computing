@@ -362,7 +362,30 @@
             "code": "quantity = 2\nunitPrice = 5\nprice = quantity * unitPrice\nprint(price)\n// Output: 10"
           }
         ]
-      }
+      },
+      "wedo": [
+        {
+          "question": "This OCR ERL program should display the integers 1 to 5 inclusive, but it stops at 4. Trace the faulty code, correct it and retest.",
+          "scaffold": "for i = 1 to 4\n    print(i)\nnext i",
+          "steps": [
+            {
+              "title": "Predict the intended output",
+              "explanation": "The expected output is 1, 2, 3, 4, 5 on separate lines.",
+              "code": "for i = 1 to 4\n    print(i)\nnext i"
+            },
+            {
+              "title": "Find the fault",
+              "explanation": "OCR ERL FOR includes its end value. The actual output stops at 4.",
+              "code": "for i = 1 to 4\n    print(i)\nnext i"
+            },
+            {
+              "title": "Correct and retest",
+              "explanation": "Set the loop end to 5. Check that the first output is 1 and the last is 5.",
+              "code": "for i = 1 to 5\n    print(i)\nnext i"
+            }
+          ]
+        }
+      ]
     }
   }
 }

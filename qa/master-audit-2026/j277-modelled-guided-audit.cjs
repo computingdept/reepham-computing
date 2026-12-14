@@ -111,6 +111,8 @@ async function audit(browser,lesson){
     expect(guided.some(e=>e.skills),"Supplementary skill activity missing");
   }
   if(["063","064","072"].includes(id)) expect(guided.some(e=>e.skills),"Supplementary skill activity missing after preservation");
+  const revisedYear11Guided={"128":["values[3] = 6","if values[i] > 5 then","print(count)"],"131":["for i = 1 to 5","print(i)"],"150":["for i = 1 to 5","mark = int(input","if mark >= 50 then","print(passCount)"],"160":["array marks = [40, 65, 50, 32, 80]","for i = 0 to 4","if marks[i] >= 50 then","print(passCount)"],"162":["if attempts >= 3 then","print(\"Locked\")"]};
+  if(revisedYear11Guided[id]) expect(guided.some(e=>{const c=e.steps.at(-1)?.code.at(-1)||"";return revisedYear11Guided[id].every(t=>c.includes(t));}),"Year 11 practical guided code missing");
   // Actual entry-state checks: a code/answer leak must be assessed in context, not inferred from hidden DOM.
   for(const phase of ["i-do","we-do"]){
    await page.locator('.phase-nav [data-page="'+phase+'"]').evaluate(el=>el.click());
