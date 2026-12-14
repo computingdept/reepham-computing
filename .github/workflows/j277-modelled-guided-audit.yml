@@ -40,3 +40,51 @@ jobs:
         with:
           name: j277-modelled-guided-${{ matrix.shard }}
           path: qa-output/j277-modelled-guided-${{ matrix.shard }}.json
+  review-ledger:
+    needs: audit
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: j277-modelled-guided-*
+          path: qa-output
+          merge-multiple: true
+      - name: Build compact semantic-review evidence ledger
+        run: |
+          python3 - <<'PY'
+          import csv, glob, json, os
+          paths = sorted(glob.glob("qa-output/j277-modelled-guided-*.json"))
+          assert len(paths) == 4, f"Expected four reports, got {len(paths)}"
+          reports = [json.load(open(p, encoding="utf-8")) for p in paths]
+          assert {p["shard"] for p in reports} == set(range(4))
+          records = sorted((r for p in reports for r in p["records"]), key=lambda r:r["id"])
+          assert [r["id"] for r in records] == [f"{i:03d}" for i in range(1,165)]
+          def example(e):
+              return {"prompt":e["question"],"reference_code":e["referenceCode"],"steps":[{"text":s["text"],"code":s["code"]} for s in e["steps"]],"skill":e["skills"]}
+          def encode(x):
+              return json.dumps(x, ensure_ascii=False, separators=(",",":"))
+          fields = ["lesson_id","title","specification_reference","route_status","objective_texts","new_learning_stages","i_do","we_do","automated_classification","automated_flags","semantic_status","audit_source_commit"]
+          out = "qa/master-audit-2026/j277-modelled-guided-review.csv"
+          with open(out,"w",encoding="utf-8",newline="") as f:
+              w = csv.DictWriter(f,fieldnames=fields,quoting=csv.QUOTE_ALL,lineterminator="\n")
+              w.writeheader()
+              for r in records:
+                  v=r.get("rendered",{})
+                  w.writerow(dict(lesson_id=r["id"],title=r["title"],specification_reference=r["spec"],route_status=r["route"],objective_texts=encode([x.get("objective_text","") for x in r["objectives"]]),new_learning_stages=encode(v.get("newLearning",{}).get("stages",[])),i_do=encode([example(e) for e in v.get("iDo",{}).get("examples",[])]),we_do=encode([example(e) for e in v.get("weDo",{}).get("examples",[])]),automated_classification=r["classification"],automated_flags=encode(r["issues"]),semantic_status="protected" if r["classification"]=="protected" else "review_pending",audit_source_commit=os.environ["GITHUB_SHA"]))
+          print("Review evidence ledger:",len(records),"slots; semantic review decisions are not inferred from automated flags.")
+          PY
+      - name: Commit evidence ledger only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add qa/master-audit-2026/j277-modelled-guided-review.csv
+          git diff --cached --check
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Record J277 rendered modelled and guided evidence for semantic review"
+          git pull --rebase origin main
+          git push origin HEAD:main
