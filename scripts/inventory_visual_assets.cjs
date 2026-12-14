@@ -15,6 +15,8 @@ async function inventory(browser,lesson){
  const phases=config.scope[lesson.course];
  const result={...base,phases:[]};
  const skipped=reason=>{result.phases=phases.map(phase=>({phase,status:"protected_or_nonstandard",reason,assets:[]}));};
+ const protectedReason=config.protected_lessons?.[lesson.course]?.[lesson.lesson_id];
+ if(protectedReason){skipped(protectedReason);return result;}
  if(lesson.route_status!=="mapped"||!lesson.source_path){skipped(lesson.route_status||"no source path");return result;}
  const context=await browser.newContext({viewport:{width:1920,height:1080}});
  const page=await context.newPage();
