@@ -414,23 +414,23 @@
           ]
         },
         {
-          "question": "A club allows access if a pupil is at least 14 AND registered, OR holds a helper badge. Use age, registered and helper. Write the full condition first.",
-          "scaffold": "if _____ then\n    # add both responses",
+          "question": "A sports hall allows a booking if the hall is open AND the session is NOT full. Use Boolean variables isOpen and isFull. Display Book or Wait.",
+          "scaffold": "if _____ then\n    print(\"Book\")\nelse\n    print(\"Wait\")\nendif",
           "steps": [
             {
-              "title": "Plan the expression",
-              "explanation": "Write your solution on the whiteboard before revealing.",
-              "code": "if (age >= 14 AND registered) OR helper then"
+              "title": "Build the condition",
+              "explanation": "NOT isFull is true when space is available. AND requires both conditions to be true.",
+              "code": "if isOpen AND NOT isFull then"
             },
             {
-              "title": "Add successful branch",
-              "explanation": "The AND subgroup and OR alternative must be correctly grouped.",
-              "code": "if (age >= 14 AND registered) OR helper then\n    print(\"Allowed\")"
+              "title": "Write the true branch",
+              "explanation": "Book is displayed only when the hall is open and has space.",
+              "code": "if isOpen AND NOT isFull then\n    print(\"Book\")"
             },
             {
-              "title": "Self-check the alternative",
-              "explanation": "Check the unsuccessful branch and the ENDIF.",
-              "code": "if (age >= 14 AND registered) OR helper then\n    print(\"Allowed\")\nelse\n    print(\"Not allowed\")\nendif"
+              "title": "Complete and test",
+              "explanation": "Open and not full gives Book. Open but full, or closed, gives Wait.",
+              "code": "if isOpen AND NOT isFull then\n    print(\"Book\")\nelse\n    print(\"Wait\")\nendif"
             }
           ]
         }
