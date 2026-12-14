@@ -31,3 +31,13 @@ The four restored activities require fresh browser verification and updated rend
 ## 066 follow-up: objective coverage
 
 Source inspection confirmed that the skill-only guided activity did not explicitly require pupils to update an array element and calculate the mean. The Code First activity does cover these actions, but cannot substitute for guided instruction. Added one guided ERL program correcting the second reading of [12, 15, 17, 16] to 19 and calculating the mean (64 / 4 = 16). The existing array skill is supplementary via preserve:true. I Do retains the existing progressive accumulation structure but uses distinct data [6, 3, 8, 5, 2], total 24, avoiding the example data in New Learning. Added regression assertions; not yet executed in a browser. No New Learning, objectives, vocabulary, You Do or H446 changes. The rendered evidence and central phase tables must be refreshed before sign-off.
+
+### Targeted browser regression gate
+
+Added explicit checks for the restored authored We Do examples in 019, 051, 052 and 055, supplementing the existing 065/075 checks and new 066 checks. The audit accepts a QA_LESSONS filter and writes targeted output separately, preserving the whole-course historical capture. With the current checkout served locally, run:
+
+```sh
+QA_ORIGIN=http://127.0.0.1:8000 QA_LESSONS=019,051,052,055,065,066,075 node qa/master-audit-2026/j277-modelled-guided-audit.cjs
+```
+
+Do not regenerate or certify rendered database records until actual browser evidence is available. Full semantic review remains separate.

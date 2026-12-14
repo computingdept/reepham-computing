@@ -12,7 +12,8 @@ const csvParse=s=>{
   const header=rows.shift();return rows.filter(r=>r.length===header.length).map(r=>Object.fromEntries(header.map((k,i)=>[k,r[i]])));
 };
 const read=n=>csvParse(fs.readFileSync("data/database/"+n+".csv","utf8")).filter(r=>r.course==="J277");
-const manifest=read("lessons"), objectives=read("objectives"), vocabulary=read("vocabulary"), teaching=read("new_learning");
+const requested=new Set((process.env.QA_LESSONS||"").split(",").map(s=>s.trim()).filter(Boolean));
+const manifest=read("lessons").filter(r=>!requested.size||requested.has(r.lesson_id)), objectives=read("objectives"), vocabulary=read("vocabulary"), teaching=read("new_learning");
 const group=(rows,id)=>rows.filter(r=>r.lesson_id===id);
 const clean=s=>String(s||"").replace(/\s+/g," ").trim();
 const norm=s=>clean(s).toLowerCase().replace(/\[\d+(?: marks?)?\]/g,"").replace(/[^a-z0-9]+/g," ").trim();
@@ -104,6 +105,11 @@ async function audit(browser,lesson){
     expect(c.includes("temperatures[1] = 19")&&c.includes("total = total + temperatures[i]")&&c.includes("print(total / 4)")&&content(q).includes("Expected output: 16"),"Guided array update/average missing or overridden");
     expect(guided.some(e=>e.skills),"Supplementary array skill lost");
   }
+  const restoredGuided={"019":[["sport = input(\"Favourite sport?\")","print(sport)"],["book = input(\"Book title?\")","print(book)"],["team = input(\"Team?\")","colour = input(\"House colour?\")","print(team)","print(colour)"]],"051":[["total = unitPrice * books","print(total)"],["cost = price * quantity","print(cost)"]],"052":[["sessions = sessions + 1","print(sessions)"],["rehearsals = rehearsals + 2","print(rehearsals)"]],"055":[["if age < 16 then","fee = 4","fee = 9","print(fee)"],["if age < 18 then","cost = 5","cost = 11","print(cost)"]]};
+  if(restoredGuided[id]){
+    for(const tokens of restoredGuided[id]) expect(guided.some(e=>{const c=e.steps.at(-1)?.code.at(-1)||"";return tokens.every(t=>c.includes(t));}),"Restored authored guided example missing: "+tokens[0]);
+    expect(guided.some(e=>e.skills),"Supplementary skill activity missing");
+  }
   // Actual entry-state checks: a code/answer leak must be assessed in context, not inferred from hidden DOM.
   for(const phase of ["i-do","we-do"]){
    await page.locator('.phase-nav [data-page="'+phase+'"]').evaluate(el=>el.click());
@@ -127,6 +133,6 @@ async function audit(browser,lesson){
  finally{await browser.close();}
  const counts={};for(const r of records)counts[r.classification]=(counts[r.classification]||0)+1;
  fs.mkdirSync("qa-output",{recursive:true});
- fs.writeFileSync("qa-output/j277-modelled-guided-"+shard+".json",JSON.stringify({shard,shards,counts,records},null,2));
+ fs.writeFileSync("qa-output/j277-modelled-guided-"+(requested.size?"targeted-":"")+shard+".json",JSON.stringify({shard,shards,counts,records},null,2));
  console.log("MODEL_GUIDED_SUMMARY "+JSON.stringify({shard,count:records.length,counts}));
 })().catch(e=>{console.error(e);process.exitCode=1;});
