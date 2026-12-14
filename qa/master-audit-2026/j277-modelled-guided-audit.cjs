@@ -93,6 +93,10 @@ async function audit(browser,lesson){
     const c=q?.steps.at(-1)?.code.at(-1)||"";
     expect(!!q&&c.includes(id==="063"?"print(club.length)":"loans[1] = 4"),"Practical guided model missing or overridden");
   }
+  const newGuided={"054":["isOpen AND NOT isFull","print(\"Book\")"],"064":["code.length != 6","print(\"Accepted\")"],"070":["procedure badge(name)","badge(\"Noor\")"],"072":["file.writeLine(\"Blue 8\")","file.close()"],"075":["username == savedUser AND password == savedPassword","print(\"Rejected\")"]};
+  if(newGuided[id]){
+    expect(guided.some(e=>{const c=e.steps.at(-1)?.code.at(-1)||"";return newGuided[id].every(t=>c.includes(t));}),"New practical guided model missing or overridden");
+  }
   // Actual entry-state checks: a code/answer leak must be assessed in context, not inferred from hidden DOM.
   for(const phase of ["i-do","we-do"]){
    await page.locator('.phase-nav [data-page="'+phase+'"]').evaluate(el=>el.click());
