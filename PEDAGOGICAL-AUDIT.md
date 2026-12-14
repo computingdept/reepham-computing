@@ -62,6 +62,19 @@ J277 is not complete until all 164 slots have a recorded retain/refine/replace/p
 - Lesson 001: confirmed exact New Learning/We Do duplicate conversion of 154. Changed only guided practice 3 to 169 (128 + 32 + 8 + 1 = 10101001); source arithmetic validated, browser recheck pending. [Commit 4d75256](https://github.com/computingdept/reepham-computing/commit/4d7525659af5dfe791a6d70d691f0d4bd180b21b). No New Learning, I Do, You Do, CSS, JS or diagram changes.
 - Pending: semantic review of remaining sources and active guided overrides; decision ledger and central phase tables not yet complete.
 
+### J277 second correction checkpoint — 14 December
+
+All four initial browser audit shards have now completed successfully: 164/164 slots, 160 with no automated flags, 3 candidates (001, 068, 115), 1 protected (113). [Evidence](https://github.com/computingdept/reepham-computing/actions/runs/49294454000). These are screening results, not proof of complete pedagogical/specification alignment.
+
+- 001: previous 154→169 guided correction retained; regression assertion added.
+- 068: retained; array dimensions are not a repeated worked example.
+- 115: changed I Do from pupils[0,1] (Ada, duplicated in New Learning) to pupils[1,2] (43, stored as text). Reused the existing staged table SVG geometry with updated row/column focus; retained the guided target pupils[2,1]. [5cb5c06](https://github.com/computingdept/reepham-computing/commit/5cb5c062cc1333b36096e4bc164fa2b0d60bde4c).
+- 056: retained I Do and first guided ELSEIF example; replaced second similar age-band question with nested age/membership selection, addressing the objective and preparing pupils for the independent nested-selection question. [c480574](https://github.com/computingdept/reepham-computing/commit/c480574cc88fc1335f5fcd3a9c66ea45f05c6e01).
+- 060: retained I Do and first guided counting example; replaced second similar counting example with two nested FOR loops (2 teams × 3 games) and selection. Six example scores yield count 4. [05a57e8](https://github.com/computingdept/reepham-computing/commit/05a57e85f09683d1571915fb2ae387a5abe7e1e9).
+- 053: existing active Skills Builder guided configuration explicitly models DIV and checks MOD. Retain the existing helmet model for now; verify remaining comparison/exponentiation application in the wider lesson before deciding whether a further correction is justified.
+
+Four lessons changed in total (001, 056, 060, 115); no other phase fields or shared renderer/CSS edits. All JSON changes structurally verified against original, targeted rendered regression assertions added [39df340](https://github.com/computingdept/reepham-computing/commit/39df3403bf63cf44017bf2fef4de73fbc96baba6); latest validation running. The audit workflow now also builds a compact 164-slot semantic-review evidence ledger from actual rendered lesson reports [bebf0c0](https://github.com/computingdept/reepham-computing/commit/bebf0c03fdd117907ff6eaca31fb328c232c43eb). The ledger records pending semantic decisions, not automatic approval. Database tables and final review remain outstanding.
+
 ---
 
 ## Historical locked scope and workflow (3 December; superseded)
