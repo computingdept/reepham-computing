@@ -67,3 +67,22 @@ body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase :is(.ido-referen
 :is(#i-do,#we-do).j277-donow-model-phase .j277-guided-build-grid>.nl-exec-status{grid-column:1/-1}
 :is(#i-do,#we-do).j277-donow-model-phase :is(.ido-step,.wedo-step)[hidden]{display:none!important}
 @media(max-width:700px){:is(#i-do,#we-do).j277-donow-model-phase .j277-guided-build-grid{grid-template-columns:minmax(0,1fr)}:is(#i-do,#we-do).j277-donow-model-phase .j277-guided-build-grid>.j277-guided-starter{grid-column:1;grid-row:auto}}
+
+/* Lesson 056 exam-question pilot: one paper-like question card, then the
+   approved Do Now solution. No reveal or navigation changes. */
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-donow-model-example:not([hidden]){
+ grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;display:grid!important;
+ width:100%!important;max-width:100%!important;align-content:start!important;
+}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-donow-model-example > :is(.ido-reference,.wedo-reference,.ido-method,.wedo-practice){
+ grid-column:1/-1!important;grid-row:auto!important;min-width:0!important;width:100%!important;box-sizing:border-box;
+}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-exam-prompt{font:500 clamp(19px,1.55vw,27px)/1.35 Arial,sans-serif;color:#193e32;margin:0;overflow-wrap:break-word}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-exam-word{background:#ffeb85;color:inherit;font-weight:700;padding:0 .08em;border-radius:2px}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-exam-opening{padding:10px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-exam-opening .j277-guided-starter-code{font:500 clamp(18px,1.48vw,26px)/1.42 Consolas,Monaco,monospace;color:#202820;background:#fff;border:0;border-radius:0;padding:4px 12px;margin:0;white-space:pre;overflow-x:auto}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-exam-marks{justify-self:end;font:700 clamp(18px,1.3vw,23px)/1.2 Arial,sans-serif;color:#193e32}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-donow-model-example:has(:is(.ido-step,.wedo-step):not([hidden])) .j277-exam-opening{display:none!important}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-donow-model-example:not(:has(:is(.ido-step,.wedo-step):not([hidden]))) > :is(.ido-method,.wedo-practice){display:none!important}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-guided-build-grid>.j277-guided-starter{background:#fff}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-guided-build-grid .j277-guided-starter-code{background:#fff;border:1px solid #d9e5de}

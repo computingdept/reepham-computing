@@ -1981,7 +1981,9 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
    const ref=phase==="ido"?"ido-reference":"wedo-reference",method=phase==="ido"?"ido-method":"wedo-practice";
    const cases=items.map((item,i)=>{
      const tag=phase==="ido"?"I DO · WORKED EXAMPLE":"WE DO "+(i+1)+" OF "+items.length+" · MINI-WHITEBOARDS";
-     const starter='<div class="j277-guided-starter"><span class="nl-erl-label">STARTER CODE · TRY FIRST</span><pre class="j277-guided-starter-code"><code>'+escape(item.scaffold)+'</code></pre></div>';
+     const starter='<div class="j277-guided-starter"><pre class="j277-guided-starter-code" aria-label="Incomplete algorithm"><code>'+escape(item.scaffold)+'</code></pre></div>';
+     const prompt=escape(item.question).replace(/\bComplete\b/,'<mark class="j277-exam-word">Complete</mark>');
+     const mark=item.practiceMarks?'<span class="j277-exam-marks">['+escape(item.practiceMarks)+']</span>':"";
      const finalCode=item.steps.at(-1).code,rows=finalCode.split("\n").length;
      const builds=item.steps.map((step,j)=>{
        const previous=j?item.steps[j-1].code.split("\n"):[],current=step.code.split("\n");
@@ -1991,7 +1993,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
      }).join("");
      const worked={stepperType:"j277-erl-stepper",steps:[{blocks:[{type:"code",language:"erl",text:finalCode}]}],execution:item.execution};
      const trace='<div class="'+phase+'-step j277-guided-trace-stage" hidden><div class="j277-guided-trace-host" data-worked="'+escape(JSON.stringify(worked))+'"><span class="nl-erl-label">TEST THE COMPLETED PROGRAM</span>'+newLearningErlPanel({code:finalCode.split("\n")})+'</div></div>';
-     return '<article class="'+phase+'-example j277-donow-model-example"'+(i?' hidden':'')+'><div class="'+ref+'"><span class="phase-tag">'+tag+'</span><h2>'+escape(item.question)+'</h2></div><div class="'+method+'"><div class="j277-guided-opening">'+starter+'<p>Try the program on your mini-whiteboard before revealing the solution.</p></div>'+builds+trace+'</div></article>';
+     return '<article class="'+phase+'-example j277-donow-model-example"'+(i?' hidden':'')+'><div class="'+ref+'"><span class="phase-tag">'+tag+'</span><div class="j277-exam-prompt">'+prompt+'</div><div class="j277-exam-opening">'+starter+mark+'</div></div><div class="'+method+'">'+builds+trace+'</div></article>';
    }).join("");
    return '<section id="'+(phase==="ido"?"i-do":"we-do")+'" class="page phase-'+phase+' j277-donow-model-phase" data-phase-time="'+(phase==="ido"?"Teacher models":"Guided coding")+'"'+(phase==="wedo"?' data-guided-steps="true"':"")+'><div class="'+phase+'-focus-deck">'+cases+'</div></section>';
  }
@@ -2659,7 +2661,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
   const idoPreviewHead=new URLSearchParams(location.search).get("ido-layout")!=="off"
     ?'<link rel="stylesheet" href="../../../assets/h446-lesson/ido-wide-preview.css?v=20261128-j277staged1"><script defer src="../../../assets/h446-lesson/ido-wide-preview.js?v=20261128-j277staged1"></script>':"";
   const guidedStyleHead=guidedStylePilot(number)?'<link rel="stylesheet" href="../../../assets/j277/modelled-guided-pilot.css?v=20261214-pilot1">':"";
-  const baseHead=sharedHead(number,lesson.t,lesson.year11).replace("</head>",idoPreviewHead+guidedStyleHead+(lesson.doNowModelPilot?'<link rel="stylesheet" href="../../../assets/j277/modelled-guided-donow-pilot.css?v=20261214-donow1">':"")+"</head>");
+  const baseHead=sharedHead(number,lesson.t,lesson.year11).replace("</head>",idoPreviewHead+guidedStyleHead+(lesson.doNowModelPilot?'<link rel="stylesheet" href="../../../assets/j277/modelled-guided-donow-pilot.css?v=20261214-exam2">':"")+"</head>");
   const pageHead=String(number)==="057"
     ?baseHead.replace("</head>",'<link rel="stylesheet" href="../../../assets/j277/code-first-trace.css?v=20261025-loop-trace1"></head>')
     :baseHead;

@@ -1,0 +1,3 @@
+# Lesson 056 exam-style question pilot
+
+Only I Do and We Do Lesson 056: teacher-authored OCR-style completion questions. Existing scenarios, code answers, steps and execution frames retained. Dotted gaps replace underscores; command word Complete highlighted; integer/Boolean assumptions made explicit. Practice mark allocations 6/6/5 count one mark per blank, not official OCR mark schemes. Initial screen shows question and incomplete code together on white, then reveals actual Do Now code and later trace/terminal. Browser classroom check required. Database regeneration outstanding until presentation accepted. No other lessons changed by this revision.
