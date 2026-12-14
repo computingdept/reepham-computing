@@ -77,14 +77,51 @@ jobs:
                   v=r.get("rendered",{})
                   w.writerow(dict(lesson_id=r["id"],title=r["title"],specification_reference=r["spec"],route_status=r["route"],objective_texts=encode([x.get("objective_text","") for x in r["objectives"]]),new_learning_stages=encode(v.get("newLearning",{}).get("stages",[])),i_do=encode([example(e) for e in v.get("iDo",{}).get("examples",[])]),we_do=encode([example(e) for e in v.get("weDo",{}).get("examples",[])]),automated_classification=r["classification"],automated_flags=encode(r["issues"]),semantic_status="protected" if r["classification"]=="protected" else "review_pending",audit_source_commit=os.environ["GITHUB_SHA"]))
           print("Review evidence ledger:",len(records),"slots; semantic review decisions are not inferred from automated flags.")
+          # Materialise the two distinct central phase tables from the same rendered evidence.
+          # Preserve any other qualification rows when H446 is added later.
+          fields = ["course","lesson_id","example_order","stage_order","prompt","reference_code","reference_visuals","stage_text","stage_code","stage_visuals","example_kind","status","source_path","authoring_source_paths","source_commit"]
+          for phase, filename in (("iDo","i_do.csv"),("weDo","we_do.csv")):
+              table = "data/database/" + filename
+              retained = []
+              if os.path.exists(table):
+                  with open(table,encoding="utf-8",newline="") as f:
+                      previous=csv.DictReader(f)
+                      assert previous.fieldnames==fields, "Unexpected existing phase schema"
+                      retained=[r for r in previous if r["course"]!="J277"]
+              rows=[]
+              for r in records:
+                  rendered=r.get("rendered",{}).get(phase,{})
+                  examples=rendered.get("examples",[])
+                  classification=r["classification"]
+                  status="protected" if classification=="protected" else "rendered_review_pending"
+                  if classification=="source_review_required":
+                      status="source_review_required"
+                  elif classification=="review_candidate":
+                      status="review_candidate"
+                  base=dict(course="J277",lesson_id=r["id"],status=status,source_path=f"lessons/j277/lesson-{r['id']}/index.html",authoring_source_paths=encode(sorted({x.get("source_path","") for x in r["objectives"] if x.get("source_path")})),source_commit=os.environ["GITHUB_SHA"])
+                  if not examples:
+                      rows.append(dict(base,example_order="0",stage_order="0",prompt="",reference_code="[]",reference_visuals="[]",stage_text="",stage_code="[]",stage_visuals="[]",example_kind="protected" if status=="protected" else "missing"))
+                      continue
+                  for i,e in enumerate(examples,1):
+                      ref=dict(base,example_order=str(i),prompt=e.get("question",""),reference_code=encode(e.get("referenceCode",[])),reference_visuals=encode(e.get("referenceSvg",[])),example_kind="skills_builder" if e.get("skills") else "model" if phase=="iDo" else "guided")
+                      stages=e.get("steps",[])
+                      for k,t in enumerate(stages or [{}],1 if stages else 0):
+                          rows.append(dict(ref,stage_order=str(k),stage_text=t.get("text",""),stage_code=encode(t.get("code",[])),stage_visuals=encode(t.get("svg",[]))))
+              assert {r["lesson_id"] for r in rows}=={f"{i:03d}" for i in range(1,165)}
+              assert len({(r["lesson_id"],r["example_order"],r["stage_order"]) for r in rows})==len(rows)
+              with open(table,"w",encoding="utf-8",newline="") as f:
+                  w=csv.DictWriter(f,fieldnames=fields,quoting=csv.QUOTE_ALL,lineterminator="\n")
+                  w.writeheader()
+                  w.writerows(sorted(retained+rows,key=lambda x:(x["course"],x["lesson_id"],int(x["example_order"]),int(x["stage_order"]))))
+              print(filename,":",len(rows),"J277 records covering 164 slots; semantic sign-off pending.")
           PY
-      - name: Commit evidence ledger only
+      - name: Commit evidence ledger and phase tables only
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add qa/master-audit-2026/j277-modelled-guided-review.csv
+          git add qa/master-audit-2026/j277-modelled-guided-review.csv data/database/i_do.csv data/database/we_do.csv
           git diff --cached --check
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Record J277 rendered modelled and guided evidence for semantic review"
+          git commit -m "Consolidate J277 rendered I Do and We Do database tables and review evidence"
           git pull --rebase origin main
           git push origin HEAD:main
