@@ -400,23 +400,23 @@
           ]
         },
         {
-          "question": "Input four quiz scores, count how many reach at least 50, and display the count. Start without a detailed scaffold.",
-          "scaffold": "passed = _____\n# Write FOR, IF, NEXT and output.",
+          "question": "Two teams each play three games. Input the six integer scores, count how many scores are at least 10, and display the total. Use a loop for teams and a nested loop for games.",
+          "scaffold": "count = _____\nfor team = _____\n    for game = _____\n        // read a score and update count if needed\n    next game\nnext team\nprint(_____)",
           "steps": [
             {
-              "title": "Plan counting",
-              "explanation": "Write the whole program before reveal.",
-              "code": "passed = 0"
+              "title": "Set up the two loops",
+              "explanation": "Start the count once. The outer loop repeats twice; the inner loop repeats three times for each team.",
+              "code": "count = 0\nfor team = 1 to 2\n    for game = 1 to 3"
             },
             {
-              "title": "Write the IF inside the loop",
-              "explanation": "Each score must be read on every pass; increment only when the condition is true.",
-              "code": "passed = 0\nfor i = 1 to 4\n    mark = int(input(\"Score?\"))\n    if mark >= 50 then\n        passed = passed + 1\n    endif"
+              "title": "Read and test each score",
+              "explanation": "The input and IF belong inside both loops, so all six scores are checked.",
+              "code": "count = 0\nfor team = 1 to 2\n    for game = 1 to 3\n        score = int(input(\"Score?\"))\n        if score >= 10 then\n            count = count + 1\n        endif"
             },
             {
-              "title": "Check the full structure",
-              "explanation": "Explain why ENDIF is before NEXT i and print is after it.",
-              "code": "passed = 0\nfor i = 1 to 4\n    mark = int(input(\"Score?\"))\n    if mark >= 50 then\n        passed = passed + 1\n    endif\nnext i\nprint(passed)"
+              "title": "Close the loops and test",
+              "explanation": "Close the inner loop first. Print once after both loops. Scores 9, 10, 15, 8, 12, 10 produce 4.",
+              "code": "count = 0\nfor team = 1 to 2\n    for game = 1 to 3\n        score = int(input(\"Score?\"))\n        if score >= 10 then\n            count = count + 1\n        endif\n    next game\nnext team\nprint(count)"
             }
           ]
         }
