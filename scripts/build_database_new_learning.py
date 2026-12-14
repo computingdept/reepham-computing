@@ -66,7 +66,7 @@ def h446_rows(lesson, audited):
     def add(node, title, note, use_text=None):
         nonlocal order
         order += 1
-        worked = "\n\n".join(x.get_text("\n",strip=False).strip() for x in node.select("pre"))
+        worked = "\n\n".join("\n".join(line.rstrip() for line in x.get_text("",strip=False).splitlines()).strip() for x in node.select("pre"))
         marks = "; ".join(dict.fromkeys(x.get_text(" ",strip=True) for x in node.select("mark.rhsc-keyword,mark.keyword,.rhsc-keyword")))
         rows.append(stage_row("H446",lid,order,title,clean(node,True) if use_text is None else use_text,worked,marks,"static_html",visual_kind(node),path,sha,note,status))
     for si, sec in enumerate(sections,1):
@@ -131,7 +131,7 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
     print("Records by course:",dict(Counter(r["course"] for r in rows)))
-    print("H446 lesson statuses:",dict(Counter({(r["lesson_id"],r["status"]) for r in h446})))
+    print("H446 lesson statuses:",dict(Counter(status for _, status in {(r["lesson_id"],r["status"]) for r in h446})))
     print("Unresolved source exceptions:",[(r["lesson_id"],r["status"]) for r in h446 if r["status"] in {"missing_source","no_new_learning_section"}])
 
 if __name__=="__main__":
