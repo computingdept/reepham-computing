@@ -1,0 +1,77 @@
+name: Register cross-course visual teaching assets
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/inventory_visual_assets.cjs'
+      - 'scripts/merge_visual_assets.py'
+      - 'data/database/visual_assets_scope.json'
+      - '.github/workflows/register-visual-assets.yml'
+      - 'lessons/j277/**'
+      - 'lessons/h446/**'
+      - 'assets/**'
+permissions:
+  contents: read
+concurrency:
+  group: visual-assets-register
+  cancel-in-progress: true
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Inventory lesson visuals
+        env:
+          QA_SHARD: '${{ matrix.shard }}'
+          QA_SHARDS: '8'
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/visual-assets-server.log 2>&1 &
+          trap 'kill "$!" || true' EXIT
+          node scripts/inventory_visual_assets.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-assets-${{ matrix.shard }}
+          path: qa-output/visual-assets-${{ matrix.shard }}.json
+          if-no-files-found: error
+  merge:
+    needs: capture
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: visual-assets-*
+          path: qa-output
+          merge-multiple: true
+      - name: Consolidate asset register
+        run: |
+          # Do not publish older evidence over changed lesson sources.
+          if ! git diff --quiet "$GITHUB_SHA" HEAD -- lessons/j277 lessons/h446 assets scripts/inventory_visual_assets.cjs scripts/merge_visual_assets.py data/database/visual_assets_scope.json data/database/lessons.csv; then
+            echo "Sources changed; a new inventory is required."
+            exit 1
+          fi
+          python3 scripts/merge_visual_assets.py
+          git add data/database/visual_assets.csv data/database/visual_assets_coverage.csv
+          git diff --cached --check
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh cross-course visual teaching asset register"
+          git push origin HEAD:main
