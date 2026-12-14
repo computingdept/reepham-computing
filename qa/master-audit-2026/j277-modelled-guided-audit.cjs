@@ -41,7 +41,7 @@ async function audit(browser,lesson){
   await page.waitForFunction(()=>document.readyState==="complete",null,{timeout:15000});
   const rendered=await page.evaluate(()=>{
    const text=(el)=>{if(!el)return "";const c=el.cloneNode(true);c.querySelectorAll("script,style,svg,.phase-tag,.ido-step-label,.wedo-step-label,.nl-stage-label,.nl-stage-count,.ido-example-count,.wedo-example-count,button").forEach(n=>n.remove());return c.textContent.replace(/\s+/g," ").trim();};
-   const code=el=>Array.from(el?.querySelectorAll("pre code,pre:not(:has(code))")||[]).map(n=>n.textContent.trim()).filter(Boolean);
+   const code=el=>Array.from(el?.querySelectorAll("[data-authored-trace-source],pre code,pre:not(:has(code))")||[]).filter(n=>n.hasAttribute("data-authored-trace-source")||!n.closest("[data-authored-trace-source]")).map(n=>(n.getAttribute("data-authored-trace-source")||n.textContent).trim()).filter(Boolean);
    const svg=el=>Array.from(el?.querySelectorAll("svg")||[]).map(n=>({label:n.getAttribute("aria-label")||"",text:Array.from(n.querySelectorAll("text")).map(x=>x.textContent.trim()).join(" | ")}));
    const phase=(id,example,ref,step)=>{const root=document.getElementById(id);const ex=Array.from(root.querySelectorAll(example));return {classes:root.className,skill:root.dataset.skillPilot||"",examples:(ex.length?ex:[root]).map(e=>{const q=e.querySelector(ref);const stages=Array.from(e.querySelectorAll(step));return {question:text(q||e),heading:q?.querySelector("h2,h3")?.textContent.trim()||"",referenceCode:code(q),referenceSvg:svg(q),steps:stages.map(s=>({text:text(s),code:code(s),svg:svg(s)})),skills:!!e.querySelector("iframe")||e.classList.contains("skill-wedo-example")};})};};
    const nl=document.getElementById("new-learning");

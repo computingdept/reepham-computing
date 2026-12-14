@@ -1918,9 +1918,22 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
    const trace=!faulty&&/\btrace\b/i.test(question)&&!hasBlanks;
    return {label:m.starterLabel||(faulty?"FAULTY CODE":trace?"TRACE THIS CODE":"STARTER CODE"),note:""};
  }
+ function j277AuthoredTraceTable(source,reserve=0){
+    const raw=String(source??"");
+    const lines=raw.split("\n");
+    const start=lines.findIndex(line=>/^\s*Line\s*\|/i.test(line));
+    if(start<0)return null;
+    const grid=lines.slice(start).filter(line=>line.trim()).map(line=>line.split("|").map(cell=>cell.trim()));
+    if(grid.length<2||grid.some(row=>row.length!==grid[0].length))return null;
+    const code=lines.slice(0,start).join("\n").trimEnd();
+    const rowMarkup=grid.slice(1).map(row=>'<tr>'+row.map(cell=>'<td>'+escape(cell)+'</td>').join("")+'</tr>').join("");
+    const blank='<tr aria-hidden="true">'+grid[0].map(()=>'<td></td>').join("")+'</tr>';
+    return '<div class="j277-authored-trace" data-authored-trace-source="'+escape(raw)+'">'+(code?'<pre class="j277-model-code j277-model-starter"><code>'+erlModelCode(code)+'</code></pre>':"")+'<table class="j277-authored-trace-table"><caption>Trace table</caption><thead><tr>'+grid[0].map(cell=>'<th scope="col">'+escape(cell)+'</th>').join("")+'</tr></thead><tbody>'+rowMarkup+blank.repeat(Math.max(0,reserve-grid.length+1))+'</tbody></table></div>';
+ }
  function renderJ277CodeModel(m,starter,phase){
     // Standard for code-led I Do models; trace tables keep their specialist layout.
     const traceModel=m.steps.some(item=>/^\s*Line\s*\|/im.test(String(item.code)));
+    const traceRows=traceModel?Math.max(...m.steps.map(item=>String(item.code).split("\n").filter(line=>line.includes("|")).length-1),0):0;
     const fixed=m.fixedCode===true||(m.fixedCode!==false&&!traceModel);
     // Respect authored highlights; otherwise identify added or changed source lines.
     const changedLines=(previous,current)=>{
@@ -1971,9 +1984,9 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
       const lines=String(shown).split("\n");
       const longest=Math.max(...lines.map(l=>l.replace(/\t/g,"    ").length),0);
       const compact=lines.length>10||longest>44;
-      return '<div class="'+phase+'-step" hidden><span class="'+phase+'-step-label">STEP '+(i+1)+' OF '+m.steps.length+'</span><h2>'+escape(item.title)+'</h2><p>'+escape(item.explanation)+'</p>'+(isFocus?'<div class="j277-model-focus-label">FOCUS · CODE SECTION</div>':'')+'<pre class="j277-model-code j277-model-result'+(compact?' j277-model-compact':'')+'"><code>'+erlModelCode(shown)+'</code></pre>'+outputVisual(item)+'</div>';
+      return '<div class="'+phase+'-step" hidden><span class="'+phase+'-step-label">STEP '+(i+1)+' OF '+m.steps.length+'</span><h2>'+escape(item.title)+'</h2><p>'+escape(item.explanation)+'</p>'+(isFocus?'<div class="j277-model-focus-label">FOCUS · CODE SECTION</div>':'')+(traceModel&&j277AuthoredTraceTable(shown,traceRows)||'<pre class="j277-model-code j277-model-result'+(compact?' j277-model-compact':'')+'"><code>'+erlModelCode(shown)+'</code></pre>')+outputVisual(item)+'</div>';
     });
-    return {fixed,codeSize,steps,starterMarkup:prosePlan?planMarkup:'<pre class="j277-model-code j277-model-starter"><code>'+(fixed?numberedCode(m.scaffold,String(m.scaffold).split("\n").length):escape(m.scaffold))+'</code></pre>'};
+    return {fixed,codeSize,steps,starterMarkup:prosePlan?planMarkup:(traceModel&&j277AuthoredTraceTable(m.scaffold)||'<pre class="j277-model-code j277-model-starter"><code>'+(fixed?numberedCode(m.scaffold,String(m.scaffold).split("\n").length):escape(m.scaffold))+'</code></pre>')};
  }
 
  function doNowModelPhase(lesson,phase){
@@ -2041,8 +2054,8 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
   // Explicit opt-in: guide short ERL programs through mini-whiteboard stages, fading the scaffold.
   if(lesson.codeModelling && Array.isArray(lesson.codeModelling.wedo)){
     const cases=arr(lesson.codeModelling.wedo,(item,i)=>{
-      const stages=arr(item.steps,(step,j)=>'<div class="wedo-step" hidden><span class="wedo-step-label">STEP '+(j+1)+' OF '+item.steps.length+'</span><h2>'+escape(step.title)+'</h2><p>'+escape(step.explanation)+'</p><pre class="j277-model-code j277-model-result"><code>'+escape(step.code)+'</code></pre></div>');
-      return '<article class="wedo-example"'+(i?' hidden':'')+'><div class="wedo-reference"><span class="phase-tag">WE DO '+(i+1)+' OF '+lesson.codeModelling.wedo.length+' · MINI-WHITEBOARDS</span><h2>'+escape(item.question)+'</h2><p class="j277-code-scaffold-label">STARTER · TRY BEFORE REVEAL</p><pre class="j277-model-code j277-model-starter"><code>'+escape(item.scaffold)+'</code></pre><p class="j277-code-scaffold-note">Complete the missing instructions on your mini-whiteboard first.</p></div><div class="wedo-practice"><span class="phase-tag">GUIDED CHECK · REVEAL EACH STAGE</span>'+stages+'</div></article>';
+      const stages=arr(item.steps,(step,j)=>'<div class="wedo-step" hidden><span class="wedo-step-label">STEP '+(j+1)+' OF '+item.steps.length+'</span><h2>'+escape(step.title)+'</h2><p>'+escape(step.explanation)+'</p>'+(j277AuthoredTraceTable(step.code,Math.max(...item.steps.map(s=>String(s.code).split("\n").filter(l=>l.includes("|")).length-1),0))||'<pre class="j277-model-code j277-model-result"><code>'+escape(step.code)+'</code></pre>')+'</div>');
+      return '<article class="wedo-example"'+(i?' hidden':'')+'><div class="wedo-reference"><span class="phase-tag">WE DO '+(i+1)+' OF '+lesson.codeModelling.wedo.length+' · MINI-WHITEBOARDS</span><h2>'+escape(item.question)+'</h2><p class="j277-code-scaffold-label">STARTER · TRY BEFORE REVEAL</p>'+(j277AuthoredTraceTable(item.scaffold)||'<pre class="j277-model-code j277-model-starter"><code>'+escape(item.scaffold)+'</code></pre>')+'<p class="j277-code-scaffold-note">Complete the missing instructions on your mini-whiteboard first.</p></div><div class="wedo-practice"><span class="phase-tag">GUIDED CHECK · REVEAL EACH STAGE</span>'+stages+'</div></article>';
     });
     return '<section id="we-do" class="page phase-wedo j277-code-model-phase" data-phase-time="Guided coding" data-guided-steps="true"><div class="wedo-focus-deck">'+cases+'</div></section>';
   }
@@ -2635,7 +2648,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
  <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-base.css?v=20261025-exit-unified1">
  <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-classroom.css?v=20261128-ido-cumulative1">
  <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-print.css?v=20260929-1815">
- <link rel="stylesheet" href="../../../assets/j277/code-first.css?v=20261013-logo1"><link rel="stylesheet" href="../../../assets/j277/classroom-polish.css?v=20261214-modelled-question11">${lessonStyles}<link rel="stylesheet" href="../../../assets/j277/new-learning.css?v=20261213-erl-compact1"><link rel="stylesheet" href="../../../assets/classroom-visual-zoom.css?v=20261213-dockedzoom1"></head>`;
+ <link rel="stylesheet" href="../../../assets/j277/code-first.css?v=20261013-logo1"><link rel="stylesheet" href="../../../assets/j277/classroom-polish.css?v=20261214-authoredtrace12">${lessonStyles}<link rel="stylesheet" href="../../../assets/j277/new-learning.css?v=20261213-erl-compact1"><link rel="stylesheet" href="../../../assets/classroom-visual-zoom.css?v=20261213-dockedzoom1"></head>`;
  // J277 I Do / We Do presentation pilot only; preserve authored examples and reveal order.
  const guidedStylePilot=number=>["056","066","072","082","096","106","129"].includes(String(number))&&new URLSearchParams(location.search).get("guided-style")!=="off";
  function renderLesson(number,lesson,rhsExistingPriorExam=null){

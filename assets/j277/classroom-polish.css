@@ -401,3 +401,21 @@ body{
   }
  }
 }
+
+/* Authored trace tables: preserve data and reveal order; show a real grid,
+   not a pipe-delimited code block. I Do / We Do only. */
+@media screen {
+ #i-do .j277-authored-trace,#we-do .j277-authored-trace{min-width:0;max-width:100%}
+ #i-do .j277-authored-trace-table,#we-do .j277-authored-trace-table{
+  width:100%;border-collapse:collapse;table-layout:auto;background:#fff;
+  color:#000;font:400 clamp(19px,1.55vw,25px)/1.2 Arial,sans-serif;
+ }
+ #i-do .j277-authored-trace-table caption,#we-do .j277-authored-trace-table caption{
+  text-align:left;font-weight:700;margin:0 0 6px;
+ }
+ #i-do .j277-authored-trace-table :is(th,td),#we-do .j277-authored-trace-table :is(th,td){
+  border:1px solid #888;text-align:center;height:1.5em;padding:.2em .35em;
+ }
+ #i-do .j277-authored-trace-table th,#we-do .j277-authored-trace-table th{background:#e4eee8;font-weight:700}
+ #i-do .j277-authored-trace .j277-model-starter,#we-do .j277-authored-trace .j277-model-starter{margin-bottom:10px;white-space:pre;tab-size:4}
+}
