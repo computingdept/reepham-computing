@@ -2634,7 +2634,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
  const guidedStylePilot=number=>["056","066","072","082","096","106","129"].includes(String(number))&&new URLSearchParams(location.search).get("guided-style")!=="off";
  function renderLesson(number,lesson,rhsExistingPriorExam=null){
   // Approved 056 layout: opt in only reviewed, compatible construction examples.
-  const practicalModelBatch=["051","052","053","054","055","057","058","060"];
+  const practicalModelBatch=["019","020","051","052","053","054","055","057","058","060","063","064","065","066","067","068","069","070","072","075"];
   const compatibleConstruction=item=>item&&typeof item.question==="string"&&typeof item.scaffold==="string"&&item.steps?.length&&item.fixedCode!==false&&!item.contextSvg&&!item.initialPrompt&&item.steps.every(step=>typeof step.code==="string"&&!/^\s*Line\s*\|/im.test(step.code)&&step.displayCode===undefined&&!step.outputSvg&&!step.highlightLines);
   const model=lesson.codeModelling;
   if(String(number)==="056"&&guidedStylePilot(number))lesson={...lesson,doNowModelPilot:true};
