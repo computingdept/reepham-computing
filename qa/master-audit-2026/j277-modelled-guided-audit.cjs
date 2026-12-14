@@ -64,6 +64,26 @@ async function audit(browser,lesson){
     const final=e.steps.at(-1)?.code.at(-1);if(final&&final.length>=35&&rendered.newLearning.code.some(c=>codeNorm(c)===codeNorm(final)))flag("new_learning_code_overlap",phase+" "+(i+1)+" repeats a New Learning code example; check instructional intent.");
     const a=arrays(e.question);if(a.some(x=>arrays(rendered.newLearning.text).includes(x)))flag("new_learning_shared_data",phase+" "+(i+1)+": "+a.filter(x=>arrays(rendered.newLearning.text).includes(x)).join("; "));
   }
+  // Regression assertions for confirmed, narrowly scoped December corrections.
+  const content=e=>[e.question,e.heading,...e.referenceCode,...e.referenceSvg.map(v=>v.text),...e.steps.flatMap(t=>[t.text,...t.code,...t.svg.map(v=>v.text)])].join("\n");
+  const expect=(ok,detail)=>{if(!ok)flag("correction_regression",detail);};
+  if(id==="001"){
+    const q=guided.find(e=>e.question.includes("169"));
+    expect(q&&content(q).includes("10101001"),"Guided 169 conversion missing or incorrect");
+    expect(!guided.some(e=>e.question.includes("Convert 154 to")),"Old duplicate 154 guided question still present");
+  }
+  if(id==="115"){
+    expect(models.length===1&&models[0].question.includes("pupils[1,2]"),"Revised indexed model prompt missing");
+    expect(models.some(e=>e.steps.some(t=>t.text.includes("pupils[1,2] is '43'"))),"Revised model answer missing");
+    expect(models.some(e=>e.referenceSvg.some(v=>v.text.includes('pupils[1,2] = "43"'))),"Revised final table artwork missing");
+    expect(guided.some(e=>e.question.includes("pupils[2,1]")),"Existing guided example lost");
+  }
+  if(id==="056"||id==="060"){
+    const q=guided.find(e=>e.question.includes(id==="056"?"nested IF":"nested loop"));
+    const c=q?.steps.at(-1)?.code.at(-1)||"";
+    expect(!!q,"New nested construct guided prompt missing");
+    expect(id==="056"?/if age >= 12 then\s+if member then/.test(c)&&/endif\s+else\s+print\("Too young"\)\s+endif/.test(c):/for team = 1 to 2\s+for game = 1 to 3/.test(c)&&/next game\s+next team\s+print\(count\)/.test(c),"Nested construct final code missing or structurally inconsistent");
+  }
   // Actual entry-state checks: a code/answer leak must be assessed in context, not inferred from hidden DOM.
   for(const phase of ["i-do","we-do"]){
    await page.locator('.phase-nav [data-page="'+phase+'"]').evaluate(el=>el.click());
