@@ -84,6 +84,15 @@ async function audit(browser,lesson){
     expect(!!q,"New nested construct guided prompt missing");
     expect(id==="056"?/if age >= 12 then\s+if member then/.test(c)&&/endif\s+else\s+print\("Too young"\)\s+endif/.test(c):/for team = 1 to 2\s+for game = 1 to 3/.test(c)&&/next game\s+next team\s+print\(count\)/.test(c),"Nested construct final code missing or structurally inconsistent");
   }
+  if(id==="059"){
+    expect(models.some(e=>e.steps.some(t=>t.code.some(c=>c.includes("Line | points | Output")))),"Practical selection trace missing");
+    expect(guided.some(e=>e.steps.some(t=>t.code.some(c=>c.includes("Line | i | total | Output")))),"Practical guided loop trace missing");
+  }
+  if(id==="063"||id==="065"){
+    const q=guided.find(e=>e.question.includes(id==="063"?"Robotics":"6, 2, 8, 5"));
+    const c=q?.steps.at(-1)?.code.at(-1)||"";
+    expect(!!q&&c.includes(id==="063"?"print(club.length)":"loans[1] = 4"),"Practical guided model missing or overridden");
+  }
   // Actual entry-state checks: a code/answer leak must be assessed in context, not inferred from hidden DOM.
   for(const phase of ["i-do","we-do"]){
    await page.locator('.phase-nav [data-page="'+phase+'"]').evaluate(el=>el.click());
