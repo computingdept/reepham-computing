@@ -2002,7 +2002,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
     const cases=arr(lesson.codeModelling.wedo,(item,i)=>{
       const {codeSize,steps,starterMarkup}=renderJ277CodeModel(item,{label:"STARTER CODE"},'wedo');
       const initial=item.initialPrompt?'<div class="j277-guided-intro"><div class="j277-model-heading"><h2>'+escape(item.initialPrompt.title)+'</h2></div><div class="j277-model-explanation"><p>'+escape(item.initialPrompt.explanation)+'</p></div><pre class="j277-model-code j277-model-result" aria-label="Empty code editor"><code>'+Array.from({length:Math.max(...item.steps.map(s=>String(s.code).split("\n").length))},(_,n)=>'<span class="j277-model-line" data-line="'+(n+1)+'">&#160;</span>').join("\n")+'</code></pre></div>':"";
-      return '<article class="wedo-example j277-wedo-fixed-example j277-ido-code-size-'+codeSize+'"'+(i?' hidden':'')+'><div class="wedo-reference"><span class="phase-tag">WE DO '+(i+1)+' OF '+lesson.codeModelling.wedo.length+' · MINI-WHITEBOARDS</span><h2>'+escape(item.question)+'</h2>'+(item.contextSvg?'<figure class="a1-scene">'+item.contextSvg+'</figure>':"")+(item.showStarter===false?"":'<p class="j277-code-scaffold-label">STARTER CODE · TRY BEFORE REVEAL</p>'+starterMarkup+'<p class="j277-code-scaffold-note">First, choose the parameter for the function. Try each part on your mini-whiteboard before revealing it.</p>')+'</div><div class="wedo-practice"><span class="phase-tag">GUIDED MODEL · ONE STEP AT A TIME</span>'+initial+steps+'</div></article>';
+      return '<article class="wedo-example j277-wedo-fixed-example j277-ido-code-size-'+codeSize+'"'+(i?' hidden':'')+'><div class="wedo-reference"><span class="phase-tag">WE DO '+(i+1)+' OF '+lesson.codeModelling.wedo.length+' · MINI-WHITEBOARDS</span><h2>'+escape(item.question)+'</h2>'+(item.contextSvg?'<figure class="a1-scene">'+item.contextSvg+'</figure>':"")+(item.showStarter===false?"":'<p class="j277-code-scaffold-label">STARTER CODE · TRY BEFORE REVEAL</p>'+starterMarkup+'<p class="j277-code-scaffold-note">'+(lesson.guidedStylePilot&&lesson.t!=="Programming: Subprograms and Parameters"?"Try each part on your mini-whiteboard before revealing it.":"First, choose the parameter for the function. Try each part on your mini-whiteboard before revealing it.")+'</p>')+'</div><div class="wedo-practice"><span class="phase-tag">GUIDED MODEL · ONE STEP AT A TIME</span>'+initial+steps+'</div></article>';
     });
     return '<section id="we-do" class="page phase-wedo j277-code-model-phase j277-wedo-fixed-code" data-phase-time="Guided coding" data-guided-steps="true"><div class="wedo-focus-deck">'+cases+'</div></section>';
   }
@@ -2604,7 +2604,17 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
  <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-classroom.css?v=20261128-ido-cumulative1">
  <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-print.css?v=20260929-1815">
  <link rel="stylesheet" href="../../../assets/j277/code-first.css?v=20261013-logo1"><link rel="stylesheet" href="../../../assets/j277/classroom-polish.css?v=20261213-j277q2-cachecheck1">${lessonStyles}<link rel="stylesheet" href="../../../assets/j277/new-learning.css?v=20261213-erl-compact1"><link rel="stylesheet" href="../../../assets/classroom-visual-zoom.css?v=20261213-dockedzoom1"></head>`;
+ // J277 I Do / We Do presentation pilot only; preserve authored examples and reveal order.
+ const guidedStylePilot=number=>["056","066","072","082","096","106","129"].includes(String(number))&&new URLSearchParams(location.search).get("guided-style")!=="off";
  function renderLesson(number,lesson,rhsExistingPriorExam=null){
+  if(guidedStylePilot(number)&&lesson.codeModelling?.wedo?.length){
+    // Construction steps reuse the approved fixed editor, not invented execution frames.
+    // Specialist trace tables and deliberate partial-code displays remain untouched.
+    const examples=lesson.codeModelling.wedo;
+    if(examples.every(item=>item.fixedCode!==false&&item.steps.every(step=>typeof step.code==="string"&&!/^\s*Line\s*\|/im.test(step.code)&&(step.displayCode===undefined||step.displayCode===step.code)))){
+      lesson={...lesson,guidedStylePilot:true,codeModelling:{...lesson.codeModelling,wedo:examples.map(item=>({...item,fixedCode:true}))}};
+    }
+  }
   // Canonicalise the Year 11 diagram schema before generating any phase.
   // A silent fallback would hide the dedicated SVGs and disable I Do / We Do reveals.
   if(lesson.year11){
@@ -2625,7 +2635,8 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
   // Use the existing shared I Do controller by default; retain its diagnostic opt-out.
   const idoPreviewHead=new URLSearchParams(location.search).get("ido-layout")!=="off"
     ?'<link rel="stylesheet" href="../../../assets/h446-lesson/ido-wide-preview.css?v=20261128-j277staged1"><script defer src="../../../assets/h446-lesson/ido-wide-preview.js?v=20261128-j277staged1"></script>':"";
-  const baseHead=sharedHead(number,lesson.t,lesson.year11).replace("</head>",idoPreviewHead+"</head>");
+  const guidedStyleHead=guidedStylePilot(number)?'<link rel="stylesheet" href="../../../assets/j277/modelled-guided-pilot.css?v=20261214-pilot1">':"";
+  const baseHead=sharedHead(number,lesson.t,lesson.year11).replace("</head>",idoPreviewHead+guidedStyleHead+"</head>");
   const pageHead=String(number)==="057"
     ?baseHead.replace("</head>",'<link rel="stylesheet" href="../../../assets/j277/code-first-trace.css?v=20261025-loop-trace1"></head>')
     :baseHead;
