@@ -94,8 +94,10 @@ def main():
     audited = {(r["course"],r["lesson_id"]) for r in audits}
     j277 = [dict(r) for r in previous if r["course"]=="J277"]
     # Preserve reviewed text, protected records and established provenance. Update
-    # the eight independent visual examples only, from their actual JSON sources.
-    refreshed = {"100","101","102","108","109","110","111","112"}
+    # the amended text and independent visual examples from their JSON sources.
+    visual_refresh = {"100","101","102","108","109","110","111","112"}
+    text_refresh = {"047","107","134","160","162"}
+    refreshed = visual_refresh | text_refresh
     groups = defaultdict(list)
     for row in j277:
         if row["lesson_id"] in refreshed:
@@ -110,7 +112,13 @@ def main():
             title, text = lesson["c"][idx]
             visual = lesson["visuals"][idx]
             row["stage_title"],row["teaching_text"],row["source_blob_sha"] = title,text,sha
-            if isinstance(visual,dict) and visual.get("y11") and not visual.get("approvedFlowchartSvg"):
+            if lid in text_refresh:
+                note = " Objective coverage clarified; browser QA pending."
+                if note not in row["source_note"]:
+                    row["source_note"] += note
+                if row["status"] != "visual_updated_browser_qa_pending":
+                    row["status"] = "text_corrected_visual_qa_pending"
+            if lid in visual_refresh and isinstance(visual,dict) and visual.get("y11") and not visual.get("approvedFlowchartSvg"):
                 row["visual_dependency"] = "Existing Year 11 diagram renderer; independent concept illustration"
                 note = " Visual example separated from I Do; browser QA pending."
                 if note not in row["source_note"]:
