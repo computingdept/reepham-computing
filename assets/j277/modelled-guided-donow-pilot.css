@@ -160,3 +160,31 @@ body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-rhs-expand
 @media(max-height:700px){
  :is(#i-do,#we-do).j277-donow-model-phase .j277-rhs-expanded [data-stepper-type="j277-erl-stepper"] .nl-erl-code{font-size:clamp(18px,1.65vw,26px);line-height:1.17}
 }
+
+/* Lesson 056: plain examination-paper typography on the task side only.
+   Keep the approved command-word highlight and live RHS styling unchanged. */
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model > :is(.ido-reference,.wedo-reference){
+ background:#fff!important;color:#000!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model > :is(.ido-reference,.wedo-reference) > .phase-tag{
+ display:none;
+}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .j277-practical-context{
+ color:#000!important;font:400 clamp(16px,1.25vw,21px)/1.35 Arial,sans-serif;
+}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .j277-practical-context p{
+ color:#000!important;font:inherit!important;
+}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .j277-practical-data{
+ color:#000!important;background:#fff!important;border:1px solid #000!important;border-collapse:collapse;box-shadow:none;border-radius:0;
+}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .j277-practical-data :is(thead,tbody,tr,th,td){
+ background:#fff!important;color:#000!important;
+}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .j277-practical-data :is(th,td){
+ border:1px solid #000!important;text-align:center;vertical-align:middle;padding:5px 7px;
+}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .j277-practical-data th{font-weight:700}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .j277-practical-context .j277-exam-word{
+ background:#fff09a!important;color:#000!important;border-radius:0;
+}
