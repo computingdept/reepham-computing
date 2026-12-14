@@ -379,7 +379,30 @@
             "code": "procedure greet(name)\n    message = \"Hello \" + name\n    print(message)\nendprocedure\ngreet(\"Mia\")"
           }
         ]
-      }
+      },
+      "wedo": [
+        {
+          "question": "A school club needs a procedure that accepts a member's name and prints a badge message. Use a local variable label. Call the procedure for Noor and explain why label is local.",
+          "scaffold": "procedure badge(name)\n    label = _____\n    print(_____)\nendprocedure\nbadge(_____)",
+          "steps": [
+            {
+              "title": "Define the parameter",
+              "explanation": "name receives the argument supplied by the caller.",
+              "code": "procedure badge(name)"
+            },
+            {
+              "title": "Create and use a local variable",
+              "explanation": "label is created inside badge and is available there. A global variable would instead have wider scope.",
+              "code": "procedure badge(name)\n    label = \"Member: \" + name\n    print(label)\nendprocedure"
+            },
+            {
+              "title": "Call and check",
+              "explanation": "The call supplies Noor as the argument. The output is Member: Noor. A procedure does not return a function value.",
+              "code": "procedure badge(name)\n    label = \"Member: \" + name\n    print(label)\nendprocedure\nbadge(\"Noor\")"
+            }
+          ]
+        }
+      ]
     }
   }
 }
