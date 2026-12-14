@@ -379,7 +379,30 @@
             "code": "age = int(input(\"Age?\"))\nwhile age < 11 OR age > 18\n    age = int(input(\"Try again:\"))\nendwhile\nprint(\"Accepted\")"
           }
         ]
-      }
+      },
+      "wedo": [
+        {
+          "question": "For this classroom example, assume savedUser and savedPassword contain the correct credentials. Input a username and password. Display Accepted only if both match; otherwise display Rejected. Test a correct username with a wrong password.",
+          "scaffold": "username = input(\"Username?\")\npassword = input(\"Password?\")\nif _____ then\n    print(\"Accepted\")\nelse\n    print(\"Rejected\")\nendif",
+          "steps": [
+            {
+              "title": "Read the supplied credentials",
+              "explanation": "Store both entered values before checking them.",
+              "code": "username = input(\"Username?\")\npassword = input(\"Password?\")"
+            },
+            {
+              "title": "Require both matches",
+              "explanation": "AND means the username and password must both match. This is a simplified authentication model, not production password storage.",
+              "code": "username = input(\"Username?\")\npassword = input(\"Password?\")\nif username == savedUser AND password == savedPassword then"
+            },
+            {
+              "title": "Complete and test",
+              "explanation": "Correct username and password give Accepted. A correct username with a wrong password gives Rejected.",
+              "code": "username = input(\"Username?\")\npassword = input(\"Password?\")\nif username == savedUser AND password == savedPassword then\n    print(\"Accepted\")\nelse\n    print(\"Rejected\")\nendif"
+            }
+          ]
+        }
+      ]
     }
   }
 }
