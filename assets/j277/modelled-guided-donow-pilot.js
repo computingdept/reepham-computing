@@ -29,16 +29,20 @@ for(const line of document.querySelectorAll('.j277-donow-model-phase .nl-erl-cod
 const pilotModels=[...document.querySelectorAll('.j277-donow-model-phase .j277-practical-model')];
 function setExpanded(model,expanded){
  model.classList.toggle('j277-rhs-expanded',expanded);
- const button=model.querySelector('.j277-expand-button');
- if(button){button.setAttribute('aria-expanded',String(expanded));button.textContent=expanded?'↙ Return to question':'↗ Expand demonstration';}
+ const panel=model.querySelector(':scope > :is(.ido-method,.wedo-practice)');
+ if(panel){panel.setAttribute('aria-expanded',String(expanded));panel.setAttribute('aria-label',expanded?'Expanded demonstration. Click or press Enter to return to question.':'Demonstration. Click or press Enter to enlarge.');}
 }
 for(const model of pilotModels){
  const panel=model.querySelector(':scope > :is(.ido-method,.wedo-practice)');
  if(!panel)continue;
- const toolbar=document.createElement('div');toolbar.className='j277-expand-toolbar';
- const button=document.createElement('button');button.type='button';button.className='j277-expand-button';toolbar.append(button);panel.prepend(toolbar);
+ panel.tabIndex=0;
+ panel.setAttribute('role','region');
  setExpanded(model,false);
- button.addEventListener('click',event=>{event.stopPropagation();setExpanded(model,!model.classList.contains('j277-rhs-expanded'));});
+ panel.addEventListener('keydown',event=>{
+  if(event.target!==panel||!['Enter',' '].includes(event.key))return;
+  event.preventDefault();event.stopPropagation();
+  setExpanded(model,!model.classList.contains('j277-rhs-expanded'));
+ });
  panel.addEventListener('click',event=>{
   if(event.target.closest('button,a,input,select,textarea,[contenteditable],[data-classroom-zoom]')||window.getSelection()?.toString())return;
   setExpanded(model,!model.classList.contains('j277-rhs-expanded'));
@@ -47,7 +51,7 @@ for(const model of pilotModels){
 document.addEventListener('keydown',event=>{
  if(event.key!=='Escape')return;
  const model=pilotModels.find(item=>item.classList.contains('j277-rhs-expanded')&&!item.hidden&&item.closest('.page.active'));
- if(model){event.preventDefault();setExpanded(model,false);model.querySelector('.j277-expand-button')?.focus({preventScroll:true});}
+ if(model){event.preventDefault();setExpanded(model,false);model.querySelector(':scope > :is(.ido-method,.wedo-practice)')?.focus({preventScroll:true});}
 });
 const visibilityObserver=new MutationObserver(()=>{
  for(const model of pilotModels)if(model.hidden||!model.closest('.page.active'))setExpanded(model,false);
