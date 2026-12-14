@@ -2206,3 +2206,23 @@ body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"]
     flex-shrink:0;
   }
 }
+
+/* H446 I Do / We Do only — match approved Do Now question typography.
+   Preserve current font sizes, specialist column widths and stage geometry.
+   The question is plain black; code, diagram labels and RHS remain authored. */
+@media screen {
+  body:not(.answer-page):has(.course-back[href*="h446-hub"]) #i-do .ido-example .ido-reference > :is(h2,p),
+  body:not(.answer-page):has(.course-back[href*="h446-hub"]) #we-do .wedo-example:not(.skill-wedo-example) .wedo-reference > :is(h2,p){
+    color:#111;
+    font-family:Arial,Helvetica,sans-serif;
+    letter-spacing:normal;
+  }
+  body:not(.answer-page):has(.course-back[href*="h446-hub"]) #i-do .ido-reference > p,
+  body:not(.answer-page):has(.course-back[href*="h446-hub"]) #we-do .wedo-example:not(.skill-wedo-example) .wedo-reference > p{
+    font-weight:400;
+    line-height:1.32;
+  }
+  #i-do .h446-ido-support-listing{margin:8px 0;min-width:0;max-width:100%}
+  #i-do .h446-ido-support-listing summary{cursor:pointer;font:600 clamp(18px,1.4vw,23px)/1.25 Arial,sans-serif;color:#174b39}
+  #i-do .h446-ido-support-listing pre{margin-top:8px}
+}
