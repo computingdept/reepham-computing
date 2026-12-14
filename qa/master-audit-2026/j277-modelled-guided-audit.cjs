@@ -1,0 +1,92 @@
+"use strict";
+// Read-only audit of the real rendered lesson phases, not legacy fallback fields.
+const fs=require("node:fs");
+const {chromium}=require("playwright");
+const crypto=require("node:crypto");
+const origin=process.env.QA_ORIGIN||"http://127.0.0.1:8765";
+const shard=Number(process.env.QA_SHARD||0), shards=Number(process.env.QA_SHARDS||1);
+const csvParse=s=>{
+  const rows=[];let row=[],field="",quoted=false;
+  for(let i=0;i<s.length;i++){const c=s[i];if(c==='"'){if(quoted&&s[i+1]==='"'){field+='"';i++;}else quoted=!quoted;}else if(!quoted&&(c===","||c==="\n")){row.push(field);field="";if(c==="\n"){rows.push(row);row=[];}}else if(c!=="\r"||quoted)field+=c;}
+  if(row.length||field)rows.push([...row,field]);if(quoted)throw Error("Unclosed CSV field");
+  const header=rows.shift();return rows.filter(r=>r.length===header.length).map(r=>Object.fromEntries(header.map((k,i)=>[k,r[i]])));
+};
+const read=n=>csvParse(fs.readFileSync("data/database/"+n+".csv","utf8")).filter(r=>r.course==="J277");
+const manifest=read("lessons"), objectives=read("objectives"), vocabulary=read("vocabulary"), teaching=read("new_learning");
+const group=(rows,id)=>rows.filter(r=>r.lesson_id===id);
+const clean=s=>String(s||"").replace(/\s+/g," ").trim();
+const norm=s=>clean(s).toLowerCase().replace(/\[\d+(?: marks?)?\]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const same=(a,b)=>norm(a).length>=25&&norm(a)===norm(b);
+const listPattern=/\[\s*-?\d+(?:\s*,\s*-?\d+)+\s*\]/g;
+const arrays=s=>[...String(s||"").matchAll(listPattern)].map(m=>m[0].replace(/\s/g,""));
+const exactLong=(a,b)=>{const x=norm(a),y=norm(b);return x.length>=55&&y.length>=55&&(x===y||x.includes(y)||y.includes(x));};
+const codeNorm=s=>String(s||"").replace(/\s+/g," ").trim();
+const dialect=s=>/\b(?:Console\.WriteLine|Console\.ReadLine|def\s+\w+\s*\(|elif\s+|System\.out\.println|public\s+static\s+void)\b/.test(s);
+const records=[];
+async function audit(browser,lesson){
+ const id=lesson.lesson_id,os=group(objectives,id),vs=group(vocabulary,id),ns=group(teaching,id);
+ const record={id,title:lesson.hub_title,spec:lesson.hub_spec_ref,route:lesson.route_status,objectives:os,vocabulary:vs,newLearningIndex:ns,issues:[],evidence:[]};
+ const flag=(kind,detail)=>record.issues.push({kind,detail});
+ if(ns.some(r=>r.status==="protected_guided")||lesson.route_status==="protected_guided"||lesson.route_status==="guided"){
+   record.classification="protected";records.push(record);return;
+ }
+ const ctx=await browser.newContext({viewport:{width:1920,height:1080}});
+ const page=await ctx.newPage(),errors=[];
+ page.on("pageerror",e=>errors.push(e.message));
+ try{
+  await page.goto(origin+"/lessons/j277/lesson-"+id+"/index.html",{waitUntil:"domcontentloaded",timeout:25000});
+  await page.waitForFunction(()=>!!document.querySelector("#i-do")&&!!document.querySelector("#we-do")&&!!document.querySelector("#advance"),null,{timeout:15000});
+  const rendered=await page.evaluate(()=>{
+   const text=(el)=>{if(!el)return "";const c=el.cloneNode(true);c.querySelectorAll("script,style,svg,.phase-tag,.ido-step-label,.wedo-step-label,.nl-stage-label,.nl-stage-count,.ido-example-count,.wedo-example-count,button").forEach(n=>n.remove());return c.textContent.replace(/\s+/g," ").trim();};
+   const code=el=>Array.from(el?.querySelectorAll("pre code,pre:not(:has(code))")||[]).map(n=>n.textContent.trim()).filter(Boolean);
+   const svg=el=>Array.from(el?.querySelectorAll("svg")||[]).map(n=>({label:n.getAttribute("aria-label")||"",text:Array.from(n.querySelectorAll("text")).map(x=>x.textContent.trim()).join(" | ")}));
+   const phase=(id,example,ref,step)=>{const root=document.getElementById(id);const ex=Array.from(root.querySelectorAll(example));return {classes:root.className,skill:root.dataset.skillPilot||"",examples:(ex.length?ex:[root]).map(e=>{const q=e.querySelector(ref);const stages=Array.from(e.querySelectorAll(step));return {question:text(q||e),heading:q?.querySelector("h2,h3")?.textContent.trim()||"",referenceCode:code(q),referenceSvg:svg(q),steps:stages.map(s=>({text:text(s),code:code(s),svg:svg(s)})),skills:!!e.querySelector("iframe")||e.classList.contains("skill-wedo-example")};})};};
+   const nl=document.getElementById("new-learning");
+   return {iDo:phase("i-do",".ido-example",".ido-reference",".ido-step"),weDo:phase("we-do",".wedo-example",".wedo-reference",".wedo-step"),newLearning:{text:text(nl),stages:Array.from(nl?.querySelectorAll(".nl-stage")||[]).map(text),code:code(nl),svg:svg(nl)}};
+  });
+  record.rendered=rendered;
+  const models=rendered.iDo.examples,guided=rendered.weDo.examples;
+  if(models.length!==1)flag("model_count","I Do contains "+models.length+" authored examples; inspect legitimate exceptions.");
+  if(!guided.length)flag("missing_guided","No We Do example extracted.");
+  for(const [phase,examples] of [["I Do",models],["We Do",guided]])for(const [i,e] of examples.entries()){
+    if(!e.question)flag("missing_prompt",phase+" example "+(i+1));
+    if(!e.steps.length&&!e.skills)flag("missing_steps",phase+" example "+(i+1)+"; inspect alternative presentation.");
+    for(const c of e.referenceCode.concat(e.steps.flatMap(s=>s.code)))if(dialect(c))flag("language_review",phase+" example "+(i+1)+": "+c.slice(0,170));
+  }
+  for(const m of models)for(const [i,w] of guided.entries()){
+    if(same(m.question,w.question)||same(m.heading,w.heading))flag("identical_prompt","I Do / We Do "+(i+1)+": "+w.heading);
+    const ma=arrays(m.question),wa=arrays(w.question);if(ma.some(a=>wa.includes(a)))flag("shared_question_data","I Do / We Do "+(i+1)+": "+ma.filter(a=>wa.includes(a)).join("; "));
+    const mc=m.steps.at(-1)?.code.at(-1),wc=w.steps.at(-1)?.code.at(-1);
+    if(mc&&wc&&mc.length>=35&&codeNorm(mc)===codeNorm(wc))flag("identical_final_code","I Do / We Do "+(i+1)+" have the same final code; assess whether intentional.");
+  }
+  for(const [phase,exs] of [["I Do",models],["We Do",guided]])for(const [i,e] of exs.entries()){
+    if(rendered.newLearning.stages.some(s=>exactLong(e.question,s)||exactLong(e.heading,s)))flag("new_learning_prompt_overlap",phase+" "+(i+1)+": "+e.heading);
+    const final=e.steps.at(-1)?.code.at(-1);if(final&&final.length>=35&&rendered.newLearning.code.some(c=>codeNorm(c)===codeNorm(final)))flag("new_learning_code_overlap",phase+" "+(i+1)+" repeats a New Learning code example; check instructional intent.");
+    const a=arrays(e.question);if(a.some(x=>arrays(rendered.newLearning.text).includes(x)))flag("new_learning_shared_data",phase+" "+(i+1)+": "+a.filter(x=>arrays(rendered.newLearning.text).includes(x)).join("; "));
+  }
+  // Actual entry-state checks: a code/answer leak must be assessed in context, not inferred from hidden DOM.
+  for(const phase of ["i-do","we-do"]){
+   await page.locator('.phase-nav [data-page="'+phase+'"]').evaluate(el=>el.click());
+   await page.waitForFunction(p=>document.querySelector("section.page.active")?.id===p,phase,{timeout:6000});
+   const state=await page.evaluate(p=>{const root=document.getElementById(p);const visible=e=>!!e&&!e.closest("[hidden]")&&getComputedStyle(e).display!=="none"&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0;
+    return {phase:p,visibleExamples:Array.from(root.querySelectorAll(p==="i-do"?".ido-example":".wedo-example")).filter(visible).length,visibleSteps:Array.from(root.querySelectorAll(p==="i-do"?".ido-step":".wedo-step")).filter(visible).map(e=>e.textContent.trim().slice(0,250)),width:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth,visualErrors:Array.from(root.querySelectorAll(".j277-visual-error")).filter(visible).map(e=>e.textContent.trim())};},phase);
+   record.evidence.push(state);if(state.visibleExamples>1)flag("multiple_visible_examples",phase);
+   if(state.width>state.viewport+3)flag("horizontal_overflow",phase);
+   if(state.visualErrors.length)flag("diagram_error",phase+": "+state.visualErrors.join("; "));
+  }
+  if(errors.length)flag("browser_error",errors.join("; "));
+  record.classification=record.issues.length?"review_candidate":"no_automated_flag";
+ }catch(e){flag("extraction_error",e.message);record.classification="source_review_required";}
+ finally{await ctx.close();}
+ records.push(record);
+ console.log("MODEL_GUIDED "+id+" "+record.classification+" "+JSON.stringify(record.issues));
+}
+(async()=>{
+ const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
+ try{for(const [i,l] of manifest.entries())if(i%shards===shard)await audit(browser,l);}
+ finally{await browser.close();}
+ const counts={};for(const r of records)counts[r.classification]=(counts[r.classification]||0)+1;
+ fs.mkdirSync("qa-output",{recursive:true});
+ fs.writeFileSync("qa-output/j277-modelled-guided-"+shard+".json",JSON.stringify({shard,shards,counts,records},null,2));
+ console.log("MODEL_GUIDED_SUMMARY "+JSON.stringify({shard,count:records.length,counts}));
+})().catch(e=>{console.error(e);process.exitCode=1;});
