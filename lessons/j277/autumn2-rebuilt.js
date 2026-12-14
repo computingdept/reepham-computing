@@ -1984,18 +1984,24 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
      const layout=item.examLayout;
      const instruction=item.question.slice(item.question.indexOf("Assume ")).replace(/\bComplete the algorithm\b/,"Write an algorithm");
      const context=layout?'<div class="j277-practical-context"><p>'+escape(layout.intro)+'</p><table class="j277-practical-data"><thead><tr>'+layout.headers.map(h=>'<th scope="col">'+escape(h)+'</th>').join("")+'</tr></thead><tbody>'+layout.rows.map(row=>'<tr>'+row.map(v=>'<td>'+escape(v)+'</td>').join("")+'</tr>').join("")+'</tbody></table><p>'+escape(instruction).replace(/\bWrite\b/,'<mark class="j277-exam-word">Write</mark>')+'</p></div>':'<div class="j277-practical-context"><p>'+escape(item.question.replace(/\bComplete the algorithm\b/,"Write an algorithm")).replace(/\b(Write|Construct|Input|Use|Count|Enter)\b/i,'<mark class="j277-exam-word">$1</mark>')+'</p></div>';
+     // Fixed authored reference material: a prose plan is not ERL, and file data must remain visible while tracing.
+     const scaffoldLines=String(item.scaffold||"").split("\n");
+     const plan=lesson.practicalConstructionBatch&&item.starterLabel==="PLAN"&&scaffoldLines.every(line=>/^\s*\/\/\s*\S/.test(line));
+     const fileContext=lesson.practicalConstructionBatch&&scaffoldLines[0]==="// pupils.csv"&&scaffoldLines.findIndex(line=>!line.trim())>0;
+     const fileEnd=fileContext?scaffoldLines.findIndex(line=>!line.trim()):0;
+     const extra=plan?'<div class="j277-practical-context"><p><strong>Plan</strong></p><ol>'+scaffoldLines.map(line=>'<li>'+escape(line.replace(/^\s*\/\/\s*/,""))+'</li>').join("")+'</ol></div>':fileContext?'<div class="j277-practical-context"><p><strong>'+escape(scaffoldLines[0].slice(3))+'</strong></p><table class="j277-practical-data"><tbody>'+scaffoldLines.slice(1,fileEnd).map((line,i)=>'<tr>'+line.slice(3).split(",").map(cell=>'<'+(i?"td":"th")+'>'+escape(cell)+'</'+(i?"td":"th")+'>').join("")+'</tr>').join("")+'</tbody></table></div>':"";
      const finalCode=item.steps.at(-1).code,rows=Math.max(finalCode.split("\n").length,...item.steps.map(step=>step.code.split("\n").length));
      const builds=item.steps.map((step,j)=>{
        const previous=j?item.steps[j-1].code.split("\n"):[],current=step.code.split("\n");
-       const activeLines=current.flatMap((line,k)=>line.trim()&&line!==previous[k]?[k]:[]);
+       const activeLines=Array.isArray(step.highlightLines)?step.highlightLines.map(n=>n-1):current.flatMap((line,k)=>line.trim()&&line!==previous[k]?[k]:[]);
        const padded=current.concat(Array(Math.max(0,rows-current.length)).fill(" "));
        return '<div class="'+phase+'-step j277-guided-build" hidden><div class="j277-guided-build-grid" data-stepper-type="j277-erl-stepper">'+newLearningErlPanel({code:padded,activeLines})+'<div class="nl-exec-status"><span class="nl-exec-count">CONSTRUCT '+(j+1)+' OF '+item.steps.length+' · '+escape(step.title)+'</span>'+escape(step.explanation)+'</div></div></div>';
      }).join("");
-     const starter=lesson.practicalConstructionBatch?item.scaffold.split("\n"):null;
+     const starter=lesson.practicalConstructionBatch&&!plan?(fileContext?scaffoldLines.slice(fileEnd+1):scaffoldLines):null;
      const opening='<div class="j277-practical-opening" data-stepper-type="j277-erl-stepper">'+newLearningErlPanel({code:starter?starter.concat(Array(Math.max(0,rows-starter.length)).fill(" ")):Array(rows).fill(" ")})+'<div class="nl-exec-status">'+(starter?(phase==="ido"?"Use the starter to model the construction.":"Try the starter on your mini-whiteboard before revealing."):(phase==="ido"?"Watch how the program is constructed.":"Suggest the first line of code."))+'</div></div>';
      const worked={stepperType:"j277-erl-stepper",steps:[{blocks:[{type:"code",language:"erl",text:finalCode}]}],execution:item.execution};
      const trace=Array.isArray(item.execution)&&item.execution.length?'<div class="'+phase+'-step j277-guided-trace-stage" hidden><div class="j277-guided-trace-host" data-worked="'+escape(JSON.stringify(worked))+'"><span class="nl-erl-label">TEST THE COMPLETED PROGRAM</span>'+newLearningErlPanel({code:finalCode.split("\n")})+'</div></div>':"";
-     return '<article class="'+phase+'-example j277-donow-model-example j277-practical-model"'+(i?' hidden':'')+'><div class="'+ref+'"><span class="phase-tag">'+tag+'</span>'+context+'</div><div class="'+method+'">'+opening+builds+trace+'</div></article>';
+     return '<article class="'+phase+'-example j277-donow-model-example j277-practical-model"'+(i?' hidden':'')+'><div class="'+ref+'"><span class="phase-tag">'+tag+'</span>'+context+extra+'</div><div class="'+method+'">'+opening+builds+trace+'</div></article>';
    }).join("");
    return '<section id="'+(phase==="ido"?"i-do":"we-do")+'" class="page phase-'+phase+' j277-donow-model-phase" data-phase-time="'+(phase==="ido"?"Teacher models":"Guided coding")+'"'+(phase==="wedo"?' data-guided-steps="true"':"")+'><div class="'+phase+'-focus-deck">'+cases+'</div></section>';
  }
@@ -2634,11 +2640,11 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
  const guidedStylePilot=number=>["056","066","072","082","096","106","129"].includes(String(number))&&new URLSearchParams(location.search).get("guided-style")!=="off";
  function renderLesson(number,lesson,rhsExistingPriorExam=null){
   // Approved 056 layout: opt in only reviewed, compatible construction examples.
-  const practicalModelBatch=["019","020","051","052","053","054","055","057","058","060","063","064","065","066","067","068","069","070","072","075"];
-  const compatibleConstruction=item=>item&&typeof item.question==="string"&&typeof item.scaffold==="string"&&item.steps?.length&&item.fixedCode!==false&&!item.contextSvg&&!item.initialPrompt&&item.steps.every(step=>typeof step.code==="string"&&!/^\s*Line\s*\|/im.test(step.code)&&step.displayCode===undefined&&!step.outputSvg&&!step.highlightLines);
+  const practicalModelBatch=["019","020","051","052","053","054","055","057","058","060","063","064","065","066","067","068","069","070","072","075","114","117","122","128","150","160"];
+  const compatibleConstruction=item=>item&&typeof item.question==="string"&&typeof item.scaffold==="string"&&item.steps?.length&&item.fixedCode!==false&&!item.contextSvg&&!item.initialPrompt&&item.steps.every(step=>typeof step.code==="string"&&!/^\s*Line\s*\|/im.test(step.code)&&step.displayCode===undefined&&!step.outputSvg&&(step.highlightLines===undefined||Array.isArray(step.highlightLines)&&step.highlightLines.every(n=>Number.isInteger(n)&&n>=1&&n<=step.code.split("\n").length)));
   const model=lesson.codeModelling;
   if(String(number)==="056"&&guidedStylePilot(number))lesson={...lesson,doNowModelPilot:true};
-  else if(practicalModelBatch.includes(String(number))&&!lesson.isAssessment&&new URLSearchParams(location.search).get("guided-style")!=="off"&&model?.mode==="persistent-code"&&compatibleConstruction(model.ido)&&model.wedo?.length&&model.wedo.every(compatibleConstruction))lesson={...lesson,doNowModelPilot:true,practicalConstructionBatch:true};
+  else if(practicalModelBatch.includes(String(number))&&!lesson.isAssessment&&new URLSearchParams(location.search).get("guided-style")!=="off"&&(model?.mode==="persistent-code"||String(number)==="114"&&model&&!model.mode)&&compatibleConstruction(model.ido)&&model.wedo?.length&&model.wedo.every(compatibleConstruction))lesson={...lesson,doNowModelPilot:true,practicalConstructionBatch:true};
   if(guidedStylePilot(number)&&lesson.codeModelling?.wedo?.length){
     // Construction steps reuse the approved fixed editor, not invented execution frames.
     // Specialist trace tables and deliberate partial-code displays remain untouched.
