@@ -37,6 +37,22 @@ New Learning database checkpoint: [6709a2c](https://github.com/computingdept/ree
 - Read-only audit script [28e1f92](https://github.com/computingdept/reepham-computing/commit/28e1f9210876c521474bebe787da54ef52e30790); workflow [74a016f](https://github.com/computingdept/reepham-computing/commit/74a016fd35af7c999ff3c71ca2d6fd8b4c403a50). [First whole-course run](https://github.com/computingdept/reepham-computing/actions/runs/49294454000) at this checkpoint: shards 1 and 3 completed (82 slots, 81 with no automated flag, one review candidate); shard 0 in progress; shard 2 failed during browser installation, not lesson validation. These are preliminary results only.
 - No I Do/We Do lesson content changes have been made in the new pass; no shared CSS/JS or You Do changes. Review candidates and validate remaining slots before drawing conclusions. I Do and We Do central tables not yet created.
 
+### J277 source-review checkpoint — 14 December (continued)
+
+Reviewed 22 individual lesson data sources: 051–061 (excluding no slots), 063–068 and 096–100; comparison against objectives, New Learning, active codeModelling where present, and guided prompts. Review is provisional where a Skills Builder integration can change the rendered guided task.
+
+| Lesson | Evidence and disposition |
+|---|---|
+| 068 | Retain. Automated shared-data flag is the 2×2 array declaration, not a duplicate question: Mia/9C, Ava/Blue and Leo/Gold are different scenarios. Common dimensions and indexing are deliberate reinforcement. |
+| 051, 055, 057, 058 | Retain existing authored code examples provisionally: distinct contexts, correct sequence/selection/iteration patterns and progressive support. Confirm any active guided override in browser evidence. |
+| 053 | Review objective coverage: current active helmet-hire model demonstrates casting and arithmetic but not MOD, DIV, exponentiation or comparison. Check actual guided Skills Builder content before choosing the smallest corrective action. |
+| 056 | Review nested-selection coverage: active I Do and both guided code examples use ELSEIF chains; objective also requires nested selection. Retain the existing chain model; consider a genuinely different nested guided example, subject to actual browser evidence. |
+| 060 | Review nested-loop coverage: the model and guided examples use one loop containing selection, while the objective includes nested loops. Preserve the working counting examples; verify independent requirements and consider a targeted guided example. |
+| 052, 054, 059, 061, 063–067 | Inspect objective coverage and actual guided task before altering stored models (constants, NOT, trace-table practice, nested debugging, strings/length, validation, arrays and traversal/update). Source fields alone do not establish a defect. |
+| 096–100 | Revisited historical proposals. Preserve the existing accurate worked scenarios; check whether staged guidance already addresses the old concerns. 099 has unit-conversion model and guided bits/bytes/file capacity; 100 has binary-to-denary model and guided reverse conversion/range. Distinct examples are not duplicates; do not automatically apply old preview proposals. |
+
+Automated run 49294454000: two shards completed (82 slots; 81 no automated flags, one now explained). Shard 0 still running at the time of check; shard 2 installation failed. Attempt to rerun just shard 2 was rejected (HTTP 403: parent run already running). Retry after run completes. No teaching files edited; do not claim complete semantic audit or database consolidation yet.
+
 ---
 
 ## Historical locked scope and workflow (3 December; superseded)
