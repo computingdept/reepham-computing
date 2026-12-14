@@ -116,6 +116,10 @@ async function audit(browser,lesson){
   if(additionalGuided[id]) expect(guided.some(e=>{const c=e.steps.at(-1)?.code.at(-1)||"";return additionalGuided[id].every(t=>c.includes(t));}),"Additional practical guided example missing");
   const retainedWritingTasks={"020":["merits = merits + 4","seats = seats - 2","total = price * quantity"],"053":["cost = hours * 7 + 5","bill = days * 3 + 4"],"057":["total = total + 3","total = total + 2"],"058":["while house < 1 OR house > 4","while level < 1 OR level > 3"],"068":["members[1,1] = \"Blue\"","pupils[1,1] = \"Gold\""]};
   if(retainedWritingTasks[id]) for(const token of retainedWritingTasks[id]) expect(guided.some(e=>e.steps.some(s=>s.code.some(c=>c.includes(token)))),"Authored guided writing task missing: "+token);
+  // Prevent non-string authored answer objects appearing as text in classroom reveals.
+  for(const [phase,exs] of [["I Do",models],["We Do",guided]])for(const e of exs) expect(!e.steps.some(s=>s.text.includes("[object Object]")),"Unrendered answer object in "+phase);
+  if(id==="106") expect(guided.some(e=>e.question.includes("105, then 60")&&e.steps.some(s=>s.text.includes("60 is within"))),"Independent guided flowchart trace missing");
+  if(id==="107") expect(guided.some(e=>e.question.includes("print(total)")&&e.question.includes("total=total+2")),"Guided trace print instruction missing");
   // Actual entry-state checks: a code/answer leak must be assessed in context, not inferred from hidden DOM.
   for(const phase of ["i-do","we-do"]){
    await page.locator('.phase-nav [data-page="'+phase+'"]').evaluate(el=>el.click());
