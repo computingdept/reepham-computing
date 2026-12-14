@@ -128,3 +128,35 @@ body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-
  body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-donow-model-example.j277-practical-model:not([hidden]){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important}
  body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model > :is(.ido-method,.wedo-practice){grid-column:1!important;grid-row:2!important}
 }
+
+/* 056 pilot: override the earlier 50:50 teaching-card rule explicitly.
+   Expand the live RHS in place; the existing lesson navigation remains in its normal dock. */
+@media(min-width:901px){
+ body:not(.answer-page) #i-do.j277-donow-model-phase .ido-focus-deck > .ido-example.j277-practical-model:has(> .ido-reference):has(> .ido-method):not([hidden]),
+ body:not(.answer-page) #we-do.j277-donow-model-phase .wedo-focus-deck > .wedo-example.j277-practical-model:has(> .wedo-reference):has(> .wedo-practice):not([hidden]){
+  grid-template-columns:minmax(0,1fr) minmax(0,2fr)!important;
+ }
+}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .j277-practical-context{
+ font:400 clamp(16px,1.25vw,21px)/1.35 Arial,sans-serif;color:#171717;
+}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model .j277-practical-context p{margin:0 0 10px!important}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-practical-data{margin:0 0 10px}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-practical-data :is(th,td){padding:5px 7px;border-color:#999}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-practical-data th{background:white}
+:is(#i-do,#we-do).j277-donow-model-phase .erl-stepper-trace th:first-child{width:3em;white-space:nowrap;overflow-wrap:normal}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-practical-model :is(.ido-method,.wedo-practice){cursor:zoom-in}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-expand-toolbar{display:flex;justify-content:flex-end;margin:0 0 4px}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-expand-button{font:600 12px/1.2 Arial,sans-serif;border:1px solid #b8c4bd;background:#fff;color:#193e32;border-radius:5px;padding:5px 9px;cursor:pointer}
+body:not(.answer-page) #i-do.j277-donow-model-phase .ido-focus-deck > .ido-example.j277-practical-model.j277-rhs-expanded:has(> .ido-reference):has(> .ido-method):not([hidden]),
+body:not(.answer-page) #we-do.j277-donow-model-phase .wedo-focus-deck > .wedo-example.j277-practical-model.j277-rhs-expanded:has(> .wedo-reference):has(> .wedo-practice):not([hidden]){
+ grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important;
+}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-rhs-expanded > :is(.ido-reference,.wedo-reference){display:none!important}
+body:not(.answer-page) :is(#i-do,#we-do).j277-donow-model-phase .j277-rhs-expanded > :is(.ido-method,.wedo-practice){grid-column:1/-1!important;grid-row:1!important;cursor:zoom-out}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-rhs-expanded [data-stepper-type="j277-erl-stepper"] .nl-erl-code{font-size:clamp(20px,2vw,34px);line-height:1.3}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-rhs-expanded .erl-stepper-trace{font-size:clamp(19px,1.55vw,27px)}
+:is(#i-do,#we-do).j277-donow-model-phase .j277-rhs-expanded .erl-stepper-terminal > pre{font-size:clamp(19px,1.55vw,27px)}
+@media(max-height:700px){
+ :is(#i-do,#we-do).j277-donow-model-phase .j277-rhs-expanded [data-stepper-type="j277-erl-stepper"] .nl-erl-code{font-size:clamp(18px,1.65vw,26px);line-height:1.17}
+}

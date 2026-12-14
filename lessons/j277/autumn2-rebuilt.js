@@ -1983,7 +1983,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
      const tag=phase==="ido"?"I DO · WORKED EXAMPLE":"WE DO "+(i+1)+" OF "+items.length+" · MINI-WHITEBOARDS";
      const layout=item.examLayout;
      const instruction=item.question.slice(item.question.indexOf("Assume ")).replace(/\bComplete the algorithm\b/,"Write an algorithm");
-     const context=layout?'<div class="j277-practical-context"><p>'+escape(layout.intro)+'</p><table class="j277-practical-data"><thead><tr>'+layout.headers.map(h=>'<th scope="col">'+escape(h)+'</th>').join("")+'</tr></thead><tbody>'+layout.rows.map(row=>'<tr>'+row.map(v=>'<td>'+escape(v)+'</td>').join("")+'</tr>').join("")+'</tbody></table><p>'+escape(instruction)+'</p></div>':'<div class="j277-practical-context"><p>'+escape(item.question.replace(/\bComplete the algorithm\b/,"Write an algorithm"))+'</p></div>';
+     const context=layout?'<div class="j277-practical-context"><p>'+escape(layout.intro)+'</p><table class="j277-practical-data"><thead><tr>'+layout.headers.map(h=>'<th scope="col">'+escape(h)+'</th>').join("")+'</tr></thead><tbody>'+layout.rows.map(row=>'<tr>'+row.map(v=>'<td>'+escape(v)+'</td>').join("")+'</tr>').join("")+'</tbody></table><p>'+escape(instruction).replace(/\bWrite\b/,'<mark class="j277-exam-word">Write</mark>')+'</p></div>':'<div class="j277-practical-context"><p>'+escape(item.question.replace(/\bComplete the algorithm\b/,"Write an algorithm"))+'</p></div>';
      const finalCode=item.steps.at(-1).code,rows=finalCode.split("\n").length;
      const builds=item.steps.map((step,j)=>{
        const previous=j?item.steps[j-1].code.split("\n"):[],current=step.code.split("\n");
@@ -2662,7 +2662,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
   const idoPreviewHead=new URLSearchParams(location.search).get("ido-layout")!=="off"
     ?'<link rel="stylesheet" href="../../../assets/h446-lesson/ido-wide-preview.css?v=20261128-j277staged1"><script defer src="../../../assets/h446-lesson/ido-wide-preview.js?v=20261128-j277staged1"></script>':"";
   const guidedStyleHead=guidedStylePilot(number)?'<link rel="stylesheet" href="../../../assets/j277/modelled-guided-pilot.css?v=20261214-pilot1">':"";
-  const baseHead=sharedHead(number,lesson.t,lesson.year11).replace("</head>",idoPreviewHead+guidedStyleHead+(lesson.doNowModelPilot?'<link rel="stylesheet" href="../../../assets/j277/modelled-guided-donow-pilot.css?v=20261214-practical4">':"")+"</head>");
+  const baseHead=sharedHead(number,lesson.t,lesson.year11).replace("</head>",idoPreviewHead+guidedStyleHead+(lesson.doNowModelPilot?'<link rel="stylesheet" href="../../../assets/j277/modelled-guided-donow-pilot.css?v=20261214-expand5">':"")+"</head>");
   const pageHead=String(number)==="057"
     ?baseHead.replace("</head>",'<link rel="stylesheet" href="../../../assets/j277/code-first-trace.css?v=20261025-loop-trace1"></head>')
     :baseHead;
@@ -2753,7 +2753,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
    <div class="nav-tools"><button id="advance" class="control-btn">Continue →</button><button id="previous" class="back-btn">← Previous</button><p id="page-count"></p></div></div>
    <div class="signal-wrap"><div class="signals" aria-label="Classroom routine"><span id="phase-logo" class="signal-tile signal-phase"></span><span id="behaviour-logo" class="signal-tile signal-routine"></span><span id="response-logo" class="signal-tile signal-response"></span></div><div class="signal-meta"><span id="phase-time" class="signal-phase-time"></span><span class="lesson-label">OCR J277 · Lesson ${number}<br>${escape(lesson.t)}</span></div></div>
    <main id="main">${parts.join("")}</main><div class="lesson-footer">Lesson ${number} · ${escape(lesson.t)} <span>Year ${lesson.year11?11:10} · OCR J277 · Original exam-style questions</span></div>
-   ${pilotSetup}${rhsSharedYouDoSetup}${weDoSkillSetup}<script src="../../../assets/h446-lesson/lesson.js?v=${lessonControllerVersion}"></script>${rhsYear11BankActiveSetup}${newLearningSync}${idoSync}${y11Sync}${defaultYouDo}<script type="module">import {installDoNowErlStepper} from "../../../assets/j277/erl-stepper.js?v=20261213-erl-test-runs1";installDoNowErlStepper(window.J277Autumn2?.renderErlPanel).catch(error=>console.warn("J277 ERL stepper:",error));</script>${lesson.doNowModelPilot?'<script type="module" src="../../../assets/j277/modelled-guided-donow-pilot.js?v=20261214-donow1"></script>':""}<script src="../../../assets/classroom-visual-zoom.js?v=20261213-dockedzoom1"></script></body></html>`;
+   ${pilotSetup}${rhsSharedYouDoSetup}${weDoSkillSetup}<script src="../../../assets/h446-lesson/lesson.js?v=${lessonControllerVersion}"></script>${rhsYear11BankActiveSetup}${newLearningSync}${idoSync}${y11Sync}${defaultYouDo}<script type="module">import {installDoNowErlStepper} from "../../../assets/j277/erl-stepper.js?v=20261213-erl-test-runs1";installDoNowErlStepper(window.J277Autumn2?.renderErlPanel).catch(error=>console.warn("J277 ERL stepper:",error));</script>${lesson.doNowModelPilot?'<script type="module" src="../../../assets/j277/modelled-guided-donow-pilot.js?v=20261214-expand5"></script>':""}<script src="../../../assets/classroom-visual-zoom.js?v=20261213-dockedzoom1"></script></body></html>`;
   document.open();document.write(html);document.close();
  }
  function renderAnswers(number,lesson){

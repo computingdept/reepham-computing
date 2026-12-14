@@ -1,0 +1,3 @@
+# Lesson 056 — practical model layout and enlargement pilot
+
+Pilot only: I Do and We Do. 33:67 split, compact OCR-style task typography, Write command highlight, trace table Line header width. Expand the entire live RHS in place, leaving the original navigation and stepper DOM unchanged. Click panel or labelled button; Escape returns to question. Exit expansion when changing example or phase. This follows the existing docked navigation principle without changing shared zoom code. Proposed master presentation rule: appropriate RHS demonstrations should enlarge with working original navigation, preserved current step, and a clear return control. No wider rollout or database regeneration before classroom approval. Browser layout and navigation remain unverified.
