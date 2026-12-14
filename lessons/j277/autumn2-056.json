@@ -397,23 +397,23 @@
           ]
         },
         {
-          "question": "A cinema charges £2 for under-4s, £7 for ages 4–14, and £12 otherwise. Use age; code it before viewing the completed model.",
-          "scaffold": "if _____ then\n    # Write the remaining branches yourself.",
+          "question": "A sports club only admits children aged 12 or over. Admitted children with a membership card enter free; other admitted children pay £3. Using age and member (Boolean), display Free, Pay £3, or Too young. Use nested IF statements.",
+          "scaffold": "if _____ then\n    if _____ then\n        _____\n    else\n        _____\n    endif\nelse\n    _____\nendif",
           "steps": [
             {
-              "title": "First boundary",
-              "explanation": "Use a strict less-than comparison.",
-              "code": "if age < 4 then\n    price = 2"
+              "title": "Check the outer condition",
+              "explanation": "Only children aged 12 or over reach the membership decision.",
+              "code": "if age >= 12 then"
             },
             {
-              "title": "Next boundary",
-              "explanation": "The next band must exclude the first and include age 14.",
-              "code": "if age < 4 then\n    price = 2\nelseif age < 15 then\n    price = 7"
+              "title": "Nest the membership decision",
+              "explanation": "The inner IF runs only inside the true branch of the outer IF. Its ELSE covers admitted non-members.",
+              "code": "if age >= 12 then\n    if member then\n        print(\"Free\")\n    else\n        print(\"Pay £3\")\n    endif"
             },
             {
-              "title": "Review full program",
-              "explanation": "Check prices at ages 3, 4, 14 and 15.",
-              "code": "if age < 4 then\n    price = 2\nelseif age < 15 then\n    price = 7\nelse\n    price = 12\nendif\nprint(price)"
+              "title": "Complete and test both decisions",
+              "explanation": "Close the inner IF before the outer ELSE. Test age 11 with a card, age 12 with a card, and age 12 without one: Too young, Free, Pay £3.",
+              "code": "if age >= 12 then\n    if member then\n        print(\"Free\")\n    else\n        print(\"Pay £3\")\n    endif\nelse\n    print(\"Too young\")\nendif"
             }
           ]
         }
