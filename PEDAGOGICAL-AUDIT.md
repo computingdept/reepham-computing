@@ -1,8 +1,45 @@
 # Pedagogical progression audit — J277 / H446
 
-Started 2026-12-03. Status: Batch 01 source audit complete; proposed corrections awaiting approval. No teaching, visual or technical files changed.
+Started 2026-12-03. Current status: whole-course J277 I Do / We Do audit underway (14 December update below). Earlier batch records are historical.
 
-## Locked scope and workflow
+## Current agreed plan — 14 December 2026
+
+**Active workstream:** J277 I Do and We Do, together, across all 164 lesson slots. H446 follows as a separate whole-course pass. This supersedes the 3 December small-batch and intermediate-approval workflow below; historical findings are retained as evidence, not automatic instructions to edit.
+
+### Phase status
+
+| Phase | Current position | Central database |
+|---|---|---|
+| Do Now | Standardised; approved visual/technical reference | `do_now.csv` |
+| Objectives | Standardised | `objectives.csv` |
+| New Learning | Conceptual pass and sampled browser QA complete; live deployment sign-off pending | `new_learning.csv` |
+| I Do | Existing content; whole-course audit started | `i_do.csv` planned |
+| We Do | Existing content; audit alongside I Do | `we_do.csv` planned |
+| You Do | Protected; separate later project | Planned |
+| Key Vocabulary | Standardised | `vocabulary.csv` |
+| Exit Ticket | Existing content; final alignment audit later | `exit_tickets.csv` |
+
+New Learning database checkpoint: [6709a2c](https://github.com/computingdept/reepham-computing/commit/6709a2c253aaacb3077bed03d7db51b2fc34d5c1), 2,042 records covering 484 slots (J277 664 records/164 slots; H446 1,378 records/320 slots, including protected sessions). [Focused New Learning browser run](https://github.com/computingdept/reepham-computing/actions/runs/49289853801): 86/86 checks across 43 sampled lessons at two classroom resolutions. Live deployment still unverified; teacher observed four stages in H446 013 whereas main contains three. Keep this distinct from source/browser QA.
+
+### Governing audit rules
+
+- Presumption of retention: retain accurate, appropriately scoped, aligned examples; refine or replace only for a specific evidenced defect. No target number of changes.
+- Do Now (especially Q4 worked answers) is the approved **visual and technical reference**, not You Do. Prefer its tested code steppers, line highlights, trace tables (including output), binary/hex grids, searching/sorting diagrams, logic gates/truth tables, flowcharts, enlargement and fixed navigation when a component actually needs improvement. Preserve already satisfactory components.
+- Objectives, Key Vocabulary and New Learning are the pedagogical reference. OCR J277/H446 specification and examination evidence set the scope. Use OCR ERL for J277 programming models and C# for H446.
+- New Learning explains the concept; I Do models a complete method; We Do applies it with progressively reduced support using a different example. Reinforce the same concepts without repeating a complete worked question/solution from New Learning or exposing the independent answer.
+- You Do stays unchanged and is reviewed separately later. Do not reopen Do Now, Objectives, Vocabulary or New Learning in this pass; record dependencies for review if necessary.
+- Audit the actual rendered model/guided examples, including codeModelling overrides, legacy HTML, early lesson adapters and Skills Builder integrations. Do not classify a lesson solely from fallback JSON or a lexical match. Record protected assessment/revision exceptions explicitly.
+- Whole-course evidence gathering first, then review genuine exceptions (retain/refine/replace), targeted corrections and separate I Do/We Do database extraction, followed by classroom regression. No intermediate teacher approvals required; representative classroom review at the end. Automated flags are candidates, not verified defects or proof of OCR coverage.
+
+### J277 audit checkpoint
+
+- Initial reference tables and source routing inspected: 164 lesson slots, 490 objective rows, 664 New Learning rows. 152 distinct source paths in the objectives index; actual rendered overrides must be respected.
+- Read-only audit script [28e1f92](https://github.com/computingdept/reepham-computing/commit/28e1f9210876c521474bebe787da54ef52e30790); workflow [74a016f](https://github.com/computingdept/reepham-computing/commit/74a016fd35af7c999ff3c71ca2d6fd8b4c403a50). [First whole-course run](https://github.com/computingdept/reepham-computing/actions/runs/49294454000) at this checkpoint: shards 1 and 3 completed (82 slots, 81 with no automated flag, one review candidate); shard 0 in progress; shard 2 failed during browser installation, not lesson validation. These are preliminary results only.
+- No I Do/We Do lesson content changes have been made in the new pass; no shared CSS/JS or You Do changes. Review candidates and validate remaining slots before drawing conclusions. I Do and We Do central tables not yet created.
+
+---
+
+## Historical locked scope and workflow (3 December; superseded)
 - Audit I Do, We Do and You Do together, against the lesson objectives. Read source text, worked steps, guided prompts and independent questions/answers; check shared content overrides.
 - I Do: teacher models the method and explains decisions. We Do: closely related but different example, active student responses before staged reveal. You Do: independent application, with retrieval/Code First retained.
 - One year group per batch; first five lessons, then at most ten. Audit → report → approve → implement → verify/commit. Leave green content alone; no lesson edits during audit.
