@@ -1,0 +1,3 @@
+# Lesson 056 handwritten exam-response pilot
+
+Only I Do and We Do. Opening: scenario and compact table left, printed dotted response right. Reveals: approved Do Now ERL editor left, matching progressive black handwritten-style entries right. Answers extracted from each existing authored construction stage and checked against final gap counts. No code, execution frame or teaching explanation changes. Handwriting uses a local font stack and slight deterministic character variation; appearance depends on available device fonts. Legibility, fit and browser step navigation still require classroom review. Database regeneration pending approval. No wider rollout.
