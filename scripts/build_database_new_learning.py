@@ -1,4 +1,8 @@
-"""Extract the existing New Learning phase into a cross-course table; never edit lessons."""
+"""Refresh the central New Learning stage index without editing lessons.
+
+Keep the established J277 schema and audit notes. Extract H446 from the
+course manifest, explicitly accounting for guided and protected sessions.
+"""
 import csv
 import json
 import subprocess
@@ -8,109 +12,127 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data/database"
-FIELDS = ["course","lesson_id","content_order","content_type","title","content_text",
-          "content_format","source_content","source_locator","status","source_path","source_blob_sha"]
+FIELDS = ["course","lesson_id","stage_order","stage_title","teaching_text",
+          "worked_text_example","existing_highlight_labels","source_kind",
+          "visual_dependency","source_path","source_blob_sha","source_note","status"]
+
 def read_csv(p):
     with p.open(encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f))
+        reader = csv.DictReader(f)
+        return list(reader), reader.fieldnames
+
 def blob(p):
     return subprocess.check_output(["git","hash-object",str(p)], cwd=ROOT, text=True).strip()
-def compact(v):
-    return json.dumps(v, ensure_ascii=False, separators=(",",":"))
-def text_of(node):
-    # Preserve code indentation and line breaks; remove only non-content UI labels from the text index.
+
+def clean(node, omit_code=False):
     copy = BeautifulSoup(str(node), "html.parser")
-    for n in copy.select("script,style,svg,.nl-stage-label,.nl-stage-count,.phase-tag"):
+    selectors = "script,style,svg,.nl-stage-label,.nl-stage-count,.phase-tag,h1,h2,h3"
+    if omit_code:
+        selectors += ",pre"
+    for n in copy.select(selectors):
         n.decompose()
-    return copy.get_text("\n", strip=False).strip()
+    return " ".join(copy.stripped_strings)
+
 def heading(node):
-    n = node.select_one("h2,h3,h1")
-    return n.get_text(" ",strip=True) if n else ""
-def html_items(raw):
+    h = node.select_one("h2,h3,h1")
+    return h.get_text(" ", strip=True) if h else ""
+
+def visual_kind(node):
+    return "authored SVG" if node.select_one("svg") else "HTML visual or media" if node.select_one("img,canvas,video,table") else ""
+
+def stage_row(course, lid, order, title, text, worked, marks, kind, visual, path, sha, note, status):
+    return dict(zip(FIELDS, [course,lid,str(order),title,text,worked,marks,kind,visual,path,sha,note,status]))
+
+def h446_rows(lesson, audited):
+    lid = lesson["lesson_id"]
+    path = lesson["source_path"]
+    p = ROOT / path
+    route = lesson["route_status"]
+    if route == "protected_nea":
+        return [stage_row("H446",lid,0,"Protected NEA","","","","protected_nea","","","","Protected project time; no standard lesson expected.","protected_nea")]
+    if not p.is_file():
+        return [stage_row("H446",lid,0,"","","","","missing_source","",path,"","Source missing; requires review.","missing_source")]
+    sha = blob(p)
+    if route == "guided":
+        return [stage_row("H446",lid,0,lesson["hub_title"],"","","","protected_guided","",path,sha,"Guided revision; standard phase not expected.","protected_guided")]
+    raw = p.read_text(encoding="utf-8")
     soup = BeautifulSoup(raw,"html.parser")
     sections = soup.select('section#new-learning,section[data-label="New Learning"]')
     if not sections:
-        return [], "no_new_learning_section"
-    items = []
-    for section_index, sec in enumerate(sections, 1):
-        locator = f"New Learning section {section_index}"
+        return [stage_row("H446",lid,0,"","","","","static_html","",path,sha,"No matching New Learning section; requires source review.","no_new_learning_section")]
+    rows = []
+    order = 0
+    status = "source_extracted_audit_pending" if audited else "nonstandard_session_review_pending"
+    def add(node, title, note, use_text=None):
+        nonlocal order
+        order += 1
+        worked = "\n\n".join(x.get_text("\n",strip=False).strip() for x in node.select("pre"))
+        marks = "; ".join(dict.fromkeys(x.get_text(" ",strip=True) for x in node.select("mark.rhsc-keyword,mark.keyword,.rhsc-keyword")))
+        rows.append(stage_row("H446",lid,order,title,clean(node,True) if use_text is None else use_text,worked,marks,"static_html",visual_kind(node),path,sha,note,status))
+    for si, sec in enumerate(sections,1):
         stages = sec.select(".nl-stage")
-        if stages:
-            # The remaining phase scaffold includes reference panels, SVGs, tables and code outside stages.
-            residual = BeautifulSoup(str(sec),"html.parser")
-            for stage in residual.select(".nl-stage"):
-                stage.decompose()
-            ref = residual.select_one(".nl-reference")
-            items.append(("reference",heading(ref or residual),text_of(residual),"html",str(residual),locator+" / outside .nl-stage"))
-            for i, stage in enumerate(stages,1):
-                items.append(("stage",heading(stage),text_of(stage),"html",str(stage),locator+f" / .nl-stage[{i}]"))
-        else:
-            # Older authored layouts are preserved intact rather than inventing a stage structure.
-            items.append(("section",heading(sec),text_of(sec),"html",str(sec),locator))
-    return items, "extracted"
-def json_items(raw,lid):
-    obj = json.loads(raw).get(lid,{})
-    stages = obj.get("c",[])
-    if not isinstance(stages,list) or not stages or not all(isinstance(p,list) and len(p)==2 and all(isinstance(v,str) for v in p) for p in stages):
-        return [],"unrecognised_json_new_learning"
-    # These are the phase-specific reference inputs used by the J277 renderers.
-    ref = {k:obj[k] for k in ("t","s","vis","visuals","teachingVisuals","memoryCue","visualAuditV3") if k in obj}
-    items = [("reference",obj.get("t",""),obj.get("memoryCue",""),"json",compact(ref),f"{lid} / reference inputs")]
-    for i,(title,body) in enumerate(stages):
-        items.append(("stage",title,body,"json",compact(stages[i]),f"{lid}.c[{i}]"))
-    return items,"extracted"
+        if not stages:
+            add(sec,heading(sec),f"New Learning section {si}; authored layout retained.")
+            continue
+        residual = BeautifulSoup(str(sec),"html.parser")
+        for stage in residual.select(".nl-stage"):
+            stage.decompose()
+        if clean(residual) or residual.select_one("svg,img,table,pre"):
+            add(residual,heading(residual),f"New Learning section {si}; shared reference outside stages.")
+        for idx, stage in enumerate(stages,1):
+            explanation = stage.select_one(".nl-explanation")
+            focus = explanation if explanation else stage
+            add(stage,heading(focus),f"New Learning section {si}, stage {idx}; browser rendering not verified.")
+    return rows
 
 def main():
-    lessons=read_csv(DB/"lessons.csv")
-    objs=defaultdict(list)
-    for row in read_csv(DB/"objectives.csv"):
-        objs[(row["course"],row["lesson_id"])].append(row)
-    rows=[]
-    counts=Counter()
+    previous, fields = read_csv(DB/"new_learning.csv")
+    if fields != FIELDS:
+        raise ValueError("Unexpected existing New Learning schema; refusing to overwrite.")
+    lessons, _ = read_csv(DB/"lessons.csv")
+    audits, _ = read_csv(DB/"objectives_audit.csv")
+    audited = {(r["course"],r["lesson_id"]) for r in audits}
+    j277 = [dict(r) for r in previous if r["course"]=="J277"]
+    # Preserve reviewed text, protected records and established provenance. Update
+    # the eight independent visual examples only, from their actual JSON sources.
+    refreshed = {"100","101","102","108","109","110","111","112"}
+    groups = defaultdict(list)
+    for row in j277:
+        if row["lesson_id"] in refreshed:
+            groups[row["lesson_id"]].append(row)
+    for lid, rows in groups.items():
+        path = ROOT / rows[0]["source_path"]
+        lesson = json.loads(path.read_text(encoding="utf-8"))[lid]
+        sha = blob(path)
+        assert len(rows) == len(lesson["c"]) == len(lesson["visuals"]), lid
+        for row in rows:
+            idx = int(row["stage_order"])-1
+            title, text = lesson["c"][idx]
+            visual = lesson["visuals"][idx]
+            row["stage_title"],row["teaching_text"],row["source_blob_sha"] = title,text,sha
+            if isinstance(visual,dict) and visual.get("y11") and not visual.get("approvedFlowchartSvg"):
+                row["visual_dependency"] = "Existing Year 11 diagram renderer; independent concept illustration"
+                note = " Visual example separated from I Do; browser QA pending."
+                if note not in row["source_note"]:
+                    row["source_note"] += note
+                row["status"] = "visual_updated_browser_qa_pending"
+    assert len({r["lesson_id"] for r in j277}) == len([r for r in lessons if r["course"]=="J277"])
+    h446 = []
     for lesson in lessons:
-        course,lid=lesson["course"],lesson["lesson_id"]
-        if lesson["route_status"]=="protected_nea":
-            counts["protected_nea_excluded"]+=1
-            continue
-        o=objs[(course,lid)]
-        path=o[0]["source_path"] if course=="J277" and o else lesson["source_path"]
-        p=ROOT/path
-        items=[]
-        sha=""
-        if any(x["status"]=="protected_guided" for x in o):
-            status="protected_guided"
-            path=o[0]["source_path"]
-            p=ROOT/path
-            if p.is_file(): sha=blob(p)
-        elif not p.is_file():
-            status="missing_source"
-        else:
-            sha=blob(p)
-            raw=p.read_text(encoding="utf-8")
-            if p.suffix==".json":
-                items,status=json_items(raw,lid)
-            else:
-                items,status=html_items(raw)
-        counts[status]+=1
-        base=dict(course=course,lesson_id=lid,status=status,source_path=path,source_blob_sha=sha)
-        if items:
-            for order,(kind,title,text,fmt,payload,locator) in enumerate(items,1):
-                rows.append(dict(base,content_order=order,content_type=kind,title=title,content_text=text,content_format=fmt,source_content=payload,source_locator=locator))
-        else:
-            rows.append(dict(base,content_order="",content_type="",title="",content_text="",content_format="",source_content="",source_locator=""))
-    keys=[(r["course"],r["lesson_id"],r["content_order"]) for r in rows]
-    assert len(keys)==len(set(keys))
-    assert len({k[:2] for k in keys})==sum(x["route_status"]!="protected_nea" for x in lessons)
-    assert all(r["source_content"] and r["source_blob_sha"] for r in rows if r["status"]=="extracted")
+        if lesson["course"]=="H446":
+            h446.extend(h446_rows(lesson, ("H446",lesson["lesson_id"]) in audited))
+    rows = j277 + h446
+    keys = [(r["course"],r["lesson_id"],r["stage_order"]) for r in rows]
+    assert len(keys) == len(set(keys))
+    assert {(r["course"],r["lesson_id"]) for r in rows} == {(r["course"],r["lesson_id"]) for r in lessons}
+    assert all(r["source_blob_sha"] for r in h446 if r["status"] not in {"protected_nea","missing_source"})
     with (DB/"new_learning.csv").open("w",encoding="utf-8",newline="") as f:
-        w=csv.DictWriter(f,fieldnames=FIELDS,quoting=csv.QUOTE_ALL,lineterminator="\n")
-        w.writeheader()
-        w.writerows(rows)
-    print("Lesson statuses:",dict(counts))
-    print("Content records:",dict(Counter((r["course"],r["content_type"]) for r in rows)))
-    for r in rows:
-        if r["status"] not in ("extracted","protected_guided"):
-            print("REVIEW:",r["course"],r["lesson_id"],r["status"],r["source_path"])
+        writer=csv.DictWriter(f,fieldnames=FIELDS,quoting=csv.QUOTE_ALL,lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    print("Records by course:",dict(Counter(r["course"] for r in rows)))
+    print("H446 lesson statuses:",dict(Counter({(r["lesson_id"],r["status"]) for r in h446})))
+    print("Unresolved source exceptions:",[(r["lesson_id"],r["status"]) for r in h446 if r["status"] in {"missing_source","no_new_learning_section"}])
 
 if __name__=="__main__":
     main()
