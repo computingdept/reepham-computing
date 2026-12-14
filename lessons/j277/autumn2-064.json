@@ -376,7 +376,30 @@
             "code": "username = input(\"Username?\")\nwhile username.length < 5\n    username = input(\"Try again:\")\nendwhile\nprint(\"Accepted\")"
           }
         ]
-      }
+      },
+      "wedo": [
+        {
+          "question": "A club issues a six-character membership code. Re-prompt until the entered code contains exactly six characters, then display Accepted. Test lengths 5, 6 and 7.",
+          "scaffold": "code = input(\"Membership code?\")\nwhile _____\n    code = _____\nendwhile\nprint(\"Accepted\")",
+          "steps": [
+            {
+              "title": "Read the string",
+              "explanation": "Store the user's code as text.",
+              "code": "code = input(\"Membership code?\")"
+            },
+            {
+              "title": "Check the exact length",
+              "explanation": "A length other than 6 is invalid. Use != to test inequality.",
+              "code": "code = input(\"Membership code?\")\nwhile code.length != 6"
+            },
+            {
+              "title": "Repeat and test",
+              "explanation": "Read another string inside the loop. Five and seven characters are rejected; six are accepted.",
+              "code": "code = input(\"Membership code?\")\nwhile code.length != 6\n    code = input(\"Try again:\")\nendwhile\nprint(\"Accepted\")"
+            }
+          ]
+        }
+      ]
     }
   }
 }
