@@ -1983,17 +1983,18 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
      const tag=phase==="ido"?"I DO · WORKED EXAMPLE":"WE DO "+(i+1)+" OF "+items.length+" · MINI-WHITEBOARDS";
      const layout=item.examLayout;
      const instruction=item.question.slice(item.question.indexOf("Assume ")).replace(/\bComplete the algorithm\b/,"Write an algorithm");
-     const context=layout?'<div class="j277-practical-context"><p>'+escape(layout.intro)+'</p><table class="j277-practical-data"><thead><tr>'+layout.headers.map(h=>'<th scope="col">'+escape(h)+'</th>').join("")+'</tr></thead><tbody>'+layout.rows.map(row=>'<tr>'+row.map(v=>'<td>'+escape(v)+'</td>').join("")+'</tr>').join("")+'</tbody></table><p>'+escape(instruction).replace(/\bWrite\b/,'<mark class="j277-exam-word">Write</mark>')+'</p></div>':'<div class="j277-practical-context"><p>'+escape(item.question.replace(/\bComplete the algorithm\b/,"Write an algorithm"))+'</p></div>';
-     const finalCode=item.steps.at(-1).code,rows=finalCode.split("\n").length;
+     const context=layout?'<div class="j277-practical-context"><p>'+escape(layout.intro)+'</p><table class="j277-practical-data"><thead><tr>'+layout.headers.map(h=>'<th scope="col">'+escape(h)+'</th>').join("")+'</tr></thead><tbody>'+layout.rows.map(row=>'<tr>'+row.map(v=>'<td>'+escape(v)+'</td>').join("")+'</tr>').join("")+'</tbody></table><p>'+escape(instruction).replace(/\bWrite\b/,'<mark class="j277-exam-word">Write</mark>')+'</p></div>':'<div class="j277-practical-context"><p>'+escape(item.question.replace(/\bComplete the algorithm\b/,"Write an algorithm")).replace(/\b(Write|Construct|Input|Use|Count|Enter)\b/i,'<mark class="j277-exam-word">$1</mark>')+'</p></div>';
+     const finalCode=item.steps.at(-1).code,rows=Math.max(finalCode.split("\n").length,...item.steps.map(step=>step.code.split("\n").length));
      const builds=item.steps.map((step,j)=>{
        const previous=j?item.steps[j-1].code.split("\n"):[],current=step.code.split("\n");
        const activeLines=current.flatMap((line,k)=>line.trim()&&line!==previous[k]?[k]:[]);
        const padded=current.concat(Array(Math.max(0,rows-current.length)).fill(" "));
        return '<div class="'+phase+'-step j277-guided-build" hidden><div class="j277-guided-build-grid" data-stepper-type="j277-erl-stepper">'+newLearningErlPanel({code:padded,activeLines})+'<div class="nl-exec-status"><span class="nl-exec-count">CONSTRUCT '+(j+1)+' OF '+item.steps.length+' · '+escape(step.title)+'</span>'+escape(step.explanation)+'</div></div></div>';
      }).join("");
-     const opening='<div class="j277-practical-opening" data-stepper-type="j277-erl-stepper">'+newLearningErlPanel({code:Array(rows).fill(" ")})+'<div class="nl-exec-status">'+(phase==="ido"?"Watch how the program is constructed.":"Suggest the first line of code.")+'</div></div>';
+     const starter=lesson.practicalConstructionBatch?item.scaffold.split("\n"):null;
+     const opening='<div class="j277-practical-opening" data-stepper-type="j277-erl-stepper">'+newLearningErlPanel({code:starter?starter.concat(Array(Math.max(0,rows-starter.length)).fill(" ")):Array(rows).fill(" ")})+'<div class="nl-exec-status">'+(starter?(phase==="ido"?"Use the starter to model the construction.":"Try the starter on your mini-whiteboard before revealing."):(phase==="ido"?"Watch how the program is constructed.":"Suggest the first line of code."))+'</div></div>';
      const worked={stepperType:"j277-erl-stepper",steps:[{blocks:[{type:"code",language:"erl",text:finalCode}]}],execution:item.execution};
-     const trace='<div class="'+phase+'-step j277-guided-trace-stage" hidden><div class="j277-guided-trace-host" data-worked="'+escape(JSON.stringify(worked))+'"><span class="nl-erl-label">TEST THE COMPLETED PROGRAM</span>'+newLearningErlPanel({code:finalCode.split("\n")})+'</div></div>';
+     const trace=Array.isArray(item.execution)&&item.execution.length?'<div class="'+phase+'-step j277-guided-trace-stage" hidden><div class="j277-guided-trace-host" data-worked="'+escape(JSON.stringify(worked))+'"><span class="nl-erl-label">TEST THE COMPLETED PROGRAM</span>'+newLearningErlPanel({code:finalCode.split("\n")})+'</div></div>':"";
      return '<article class="'+phase+'-example j277-donow-model-example j277-practical-model"'+(i?' hidden':'')+'><div class="'+ref+'"><span class="phase-tag">'+tag+'</span>'+context+'</div><div class="'+method+'">'+opening+builds+trace+'</div></article>';
    }).join("");
    return '<section id="'+(phase==="ido"?"i-do":"we-do")+'" class="page phase-'+phase+' j277-donow-model-phase" data-phase-time="'+(phase==="ido"?"Teacher models":"Guided coding")+'"'+(phase==="wedo"?' data-guided-steps="true"':"")+'><div class="'+phase+'-focus-deck">'+cases+'</div></section>';
@@ -2632,7 +2633,12 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
  // J277 I Do / We Do presentation pilot only; preserve authored examples and reveal order.
  const guidedStylePilot=number=>["056","066","072","082","096","106","129"].includes(String(number))&&new URLSearchParams(location.search).get("guided-style")!=="off";
  function renderLesson(number,lesson,rhsExistingPriorExam=null){
+  // Approved 056 layout: opt in only reviewed, compatible construction examples.
+  const practicalModelBatch=["051","052","053","054","055","057","058","060"];
+  const compatibleConstruction=item=>item&&typeof item.question==="string"&&typeof item.scaffold==="string"&&item.steps?.length&&item.fixedCode!==false&&!item.contextSvg&&!item.initialPrompt&&item.steps.every(step=>typeof step.code==="string"&&!/^\s*Line\s*\|/im.test(step.code)&&step.displayCode===undefined&&!step.outputSvg&&!step.highlightLines);
+  const model=lesson.codeModelling;
   if(String(number)==="056"&&guidedStylePilot(number))lesson={...lesson,doNowModelPilot:true};
+  else if(practicalModelBatch.includes(String(number))&&!lesson.isAssessment&&new URLSearchParams(location.search).get("guided-style")!=="off"&&model?.mode==="persistent-code"&&compatibleConstruction(model.ido)&&model.wedo?.length&&model.wedo.every(compatibleConstruction))lesson={...lesson,doNowModelPilot:true,practicalConstructionBatch:true};
   if(guidedStylePilot(number)&&lesson.codeModelling?.wedo?.length){
     // Construction steps reuse the approved fixed editor, not invented execution frames.
     // Specialist trace tables and deliberate partial-code displays remain untouched.
@@ -2661,7 +2667,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
   // Use the existing shared I Do controller by default; retain its diagnostic opt-out.
   const idoPreviewHead=new URLSearchParams(location.search).get("ido-layout")!=="off"
     ?'<link rel="stylesheet" href="../../../assets/h446-lesson/ido-wide-preview.css?v=20261128-j277staged1"><script defer src="../../../assets/h446-lesson/ido-wide-preview.js?v=20261128-j277staged1"></script>':"";
-  const guidedStyleHead=guidedStylePilot(number)?'<link rel="stylesheet" href="../../../assets/j277/modelled-guided-pilot.css?v=20261214-pilot1">':"";
+  const guidedStyleHead=(guidedStylePilot(number)||lesson.practicalConstructionBatch)?'<link rel="stylesheet" href="../../../assets/j277/modelled-guided-pilot.css?v=20261214-pilot1">':"";
   const baseHead=sharedHead(number,lesson.t,lesson.year11).replace("</head>",idoPreviewHead+guidedStyleHead+(lesson.doNowModelPilot?'<link rel="stylesheet" href="../../../assets/j277/modelled-guided-donow-pilot.css?v=20261214-trace9">':"")+"</head>");
   const pageHead=String(number)==="057"
     ?baseHead.replace("</head>",'<link rel="stylesheet" href="../../../assets/j277/code-first-trace.css?v=20261025-loop-trace1"></head>')
