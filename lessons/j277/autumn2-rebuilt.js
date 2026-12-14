@@ -2674,7 +2674,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
   const idoPreviewHead=new URLSearchParams(location.search).get("ido-layout")!=="off"
     ?'<link rel="stylesheet" href="../../../assets/h446-lesson/ido-wide-preview.css?v=20261128-j277staged1"><script defer src="../../../assets/h446-lesson/ido-wide-preview.js?v=20261128-j277staged1"></script>':"";
   const guidedStyleHead=(guidedStylePilot(number)||lesson.practicalConstructionBatch)?'<link rel="stylesheet" href="../../../assets/j277/modelled-guided-pilot.css?v=20261214-pilot1">':"";
-  const baseHead=sharedHead(number,lesson.t,lesson.year11).replace("</head>",idoPreviewHead+guidedStyleHead+(lesson.doNowModelPilot?'<link rel="stylesheet" href="../../../assets/j277/modelled-guided-donow-pilot.css?v=20261214-trace9">':"")+"</head>");
+  const baseHead=sharedHead(number,lesson.t,lesson.year11).replace("</head>",idoPreviewHead+guidedStyleHead+(lesson.doNowModelPilot?'<link rel="stylesheet" href="../../../assets/j277/modelled-guided-donow-pilot.css?v=20261214-readable10">':"")+"</head>");
   const pageHead=String(number)==="057"
     ?baseHead.replace("</head>",'<link rel="stylesheet" href="../../../assets/j277/code-first-trace.css?v=20261025-loop-trace1"></head>')
     :baseHead;
