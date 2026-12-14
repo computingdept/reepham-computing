@@ -53,6 +53,15 @@ Reviewed 22 individual lesson data sources: 051–061 (excluding no slots), 063�
 
 Automated run 49294454000: two shards completed (82 slots; 81 no automated flags, one now explained). Shard 0 still running at the time of check; shard 2 installation failed. Attempt to rerun just shard 2 was rejected (HTTP 403: parent run already running). Retry after run completes. No teaching files edited; do not claim complete semantic audit or database consolidation yet.
 
+### Completion gate and progress — 14 December
+
+J277 is not complete until all 164 slots have a recorded retain/refine/replace/protected decision with evidence for objective alignment, OCR scope/language, distinct worked and guided examples, appropriate scaffolding and visual presentation. Check actual rendered overrides; automated screening alone does not meet the semantic gate. Record any remaining exceptions explicitly. Validate affected lesson phases and representative classroom navigation/reveals, verify protected phases are unchanged, and commit separate `i_do.csv` and `we_do.csv` with source traceability. Live deployment/classroom sign-off is a separate gate. Report counts for reviewed, retained, refined, replaced, protected and unresolved, without double-counting.
+
+- Automated screening: 123/164 slots accounted for (120 no automated flag, two review candidates, one protected). Shard 2 retry accepted after original run completed: [run 49294454000](https://github.com/computingdept/reepham-computing/actions/runs/49294454000).
+- Lesson 068: retain, shared dimensions are intentional.
+- Lesson 001: confirmed exact New Learning/We Do duplicate conversion of 154. Changed only guided practice 3 to 169 (128 + 32 + 8 + 1 = 10101001); source arithmetic validated, browser recheck pending. [Commit 4d75256](https://github.com/computingdept/reepham-computing/commit/4d7525659af5dfe791a6d70d691f0d4bd180b21b). No New Learning, I Do, You Do, CSS, JS or diagram changes.
+- Pending: semantic review of remaining sources and active guided overrides; decision ledger and central phase tables not yet complete.
+
 ---
 
 ## Historical locked scope and workflow (3 December; superseded)
