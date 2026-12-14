@@ -12,3 +12,18 @@ Evidence: `j277-modelled-guided-review.csv` at checkpoint `254b81f9ce8ac4f307431
 Targeted renderer commit: `6b91ce8972138205d91e71b1716fdf3bdd10c753`. No changes to authored lesson objectives, New Learning, I Do, or You Do. Only two pilot configuration entries changed.
 
 The existing rendered review CSV and central I Do / We Do tables remain historical evidence until the corrected lessons are rendered and the affected rows regenerated. Do not mark them verified based on source inspection alone. Full objective-by-objective semantic review and classroom display checks remain outstanding; do not reopen otherwise satisfactory lessons merely to standardise wording.
+
+## Follow-up: authored coding versus trace-only guided practice
+
+A cross-course screen of the 164 captured rows found seven cases where I Do had a coding scaffold but We Do consisted entirely of skill examples. 065 and 075 were addressed above. Source inspection identified four more authored We Do sets hidden by the skill pilot; these have been restored through the existing preserve mechanism in commit `1407efb45ab7ea8d304e02d9821d9a9e4a7d9ba9`:
+
+| Lesson | Restored pupil activity |
+| --- | --- |
+| 019 | Write input/output programs, with progressively less scaffold. |
+| 051 | Write quantity/price programs rather than only tracing preassigned values. |
+| 052 | Input, update and output variables in different contexts. |
+| 055 | Construct and test IF/ELSE price selection. |
+
+066 has no authored coding We Do; its existing skill trace genuinely models array traversal and accumulation. Retain it for now; check whether guided array updates and average calculation are adequately covered elsewhere in the lesson. No claim of full objective coverage yet.
+
+The four restored activities require fresh browser verification and updated rendered evidence/database records. The original skill links remain appended to their authored examples. No other phase or lesson content changed in this batch.
