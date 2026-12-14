@@ -388,51 +388,79 @@
     "codeModelling": {
       "mode": "persistent-code",
       "ido": {
-        "question": "A competition stores five points values. Use a FOR loop to calculate and print the total.",
-        "scaffold": "array points = [4, 7, 9, 2, 6]\ntotal = _____\nfor i = _____\n    total = _____\nnext i\nprint(total)",
+        "question": "A competition stores five points values: 6, 3, 8, 5, 2. Use a FOR loop to calculate and print the total.",
+        "scaffold": "array points = [6, 3, 8, 5, 2]\ntotal = _____\nfor i = _____\n    total = _____\nnext i\nprint(total)",
         "steps": [
           {
             "title": "Set up the accumulator",
             "explanation": "Store five scores and initialise total to 0.",
-            "code": "array points = [4, 7, 9, 2, 6]\ntotal = 0"
+            "code": "array points = [6, 3, 8, 5, 2]\ntotal = 0"
           },
           {
             "title": "Build the loop",
-            "explanation": "Visit each index from 0 to 4, adding the current element.",
-            "code": "array points = [4, 7, 9, 2, 6]\ntotal = 0\nfor i = 0 to 4\n    total = total + points[i]\nnext i"
+            "explanation": "Visit indices 0 to 4, adding the current element.",
+            "code": "array points = [6, 3, 8, 5, 2]\ntotal = 0\nfor i = 0 to 4\n    total = total + points[i]\nnext i"
           },
           {
             "title": "Iteration 1 · i = 0",
-            "explanation": "points[0] is 4. 0 + 4 = 4.",
-            "code": "array points = [4, 7, 9, 2, 6]\ntotal = 0\nfor i = 0 to 4\n    total = total + points[i]\nnext i\n// Running totals: 4"
+            "explanation": "points[0] is 6. 0 + 6 = 6.",
+            "code": "array points = [6, 3, 8, 5, 2]\ntotal = 0\nfor i = 0 to 4\n    total = total + points[i]\nnext i\n// Running totals: 6"
           },
           {
             "title": "Iteration 2 · i = 1",
-            "explanation": "points[1] is 7. 4 + 7 = 11.",
-            "code": "array points = [4, 7, 9, 2, 6]\ntotal = 0\nfor i = 0 to 4\n    total = total + points[i]\nnext i\n// Running totals: 4, 11"
+            "explanation": "points[1] is 3. 6 + 3 = 9.",
+            "code": "array points = [6, 3, 8, 5, 2]\ntotal = 0\nfor i = 0 to 4\n    total = total + points[i]\nnext i\n// Running totals: 6, 9"
           },
           {
             "title": "Iteration 3 · i = 2",
-            "explanation": "points[2] is 9. 11 + 9 = 20.",
-            "code": "array points = [4, 7, 9, 2, 6]\ntotal = 0\nfor i = 0 to 4\n    total = total + points[i]\nnext i\n// Running totals: 4, 11, 20"
+            "explanation": "points[2] is 8. 9 + 8 = 17.",
+            "code": "array points = [6, 3, 8, 5, 2]\ntotal = 0\nfor i = 0 to 4\n    total = total + points[i]\nnext i\n// Running totals: 6, 9, 17"
           },
           {
             "title": "Iteration 4 · i = 3",
-            "explanation": "points[3] is 2. 20 + 2 = 22.",
-            "code": "array points = [4, 7, 9, 2, 6]\ntotal = 0\nfor i = 0 to 4\n    total = total + points[i]\nnext i\n// Running totals: 4, 11, 20, 22"
+            "explanation": "points[3] is 5. 17 + 5 = 22.",
+            "code": "array points = [6, 3, 8, 5, 2]\ntotal = 0\nfor i = 0 to 4\n    total = total + points[i]\nnext i\n// Running totals: 6, 9, 17, 22"
           },
           {
             "title": "Iteration 5 · i = 4",
-            "explanation": "points[4] is 6. 22 + 6 = 28.",
-            "code": "array points = [4, 7, 9, 2, 6]\ntotal = 0\nfor i = 0 to 4\n    total = total + points[i]\nnext i\n// Running totals: 4, 11, 20, 22, 28"
+            "explanation": "points[4] is 2. 22 + 2 = 24.",
+            "code": "array points = [6, 3, 8, 5, 2]\ntotal = 0\nfor i = 0 to 4\n    total = total + points[i]\nnext i\n// Running totals: 6, 9, 17, 22, 24"
           },
           {
             "title": "Output",
-            "explanation": "Print once after the loop. The final total is 28.",
-            "code": "array points = [4, 7, 9, 2, 6]\ntotal = 0\nfor i = 0 to 4\n    total = total + points[i]\nnext i\nprint(total)\n// Running totals: 4, 11, 20, 22, 28"
+            "explanation": "Print once after the loop. The total is 24.",
+            "code": "array points = [6, 3, 8, 5, 2]\ntotal = 0\nfor i = 0 to 4\n    total = total + points[i]\nnext i\nprint(total)\n// Running totals: 6, 9, 17, 22, 24"
           }
         ]
-      }
+      },
+      "wedo": [
+        {
+          "question": "Four daily temperatures are 12, 15, 17 and 16. Correct the second reading to 19. Use a FOR loop to calculate and display the mean of the corrected readings.",
+          "scaffold": "array temperatures = [12, 15, 17, 16]\ntemperatures[_] = _____\ntotal = _____\nfor i = _____\n    total = _____\nnext i\nprint(_____)",
+          "steps": [
+            {
+              "title": "Correct the reading",
+              "explanation": "The second reading is at index 1. The array becomes 12, 19, 17, 16.",
+              "code": "array temperatures = [12, 15, 17, 16]\ntemperatures[1] = 19"
+            },
+            {
+              "title": "Plan the accumulator",
+              "explanation": "Start total at zero and visit indices 0 to 3.",
+              "code": "array temperatures = [12, 15, 17, 16]\ntemperatures[1] = 19\ntotal = 0\nfor i = 0 to 3"
+            },
+            {
+              "title": "Calculate the total",
+              "explanation": "The running totals are 12, 31, 48, 64.",
+              "code": "array temperatures = [12, 15, 17, 16]\ntemperatures[1] = 19\ntotal = 0\nfor i = 0 to 3\n    total = total + temperatures[i]\nnext i"
+            },
+            {
+              "title": "Calculate and test the average",
+              "explanation": "Divide the total by four after the loop. Expected output: 16.",
+              "code": "array temperatures = [12, 15, 17, 16]\ntemperatures[1] = 19\ntotal = 0\nfor i = 0 to 3\n    total = total + temperatures[i]\nnext i\nprint(total / 4)"
+            }
+          ]
+        }
+      ]
     }
   }
 }

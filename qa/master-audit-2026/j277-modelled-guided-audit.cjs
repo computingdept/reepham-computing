@@ -97,6 +97,13 @@ async function audit(browser,lesson){
   if(newGuided[id]){
     expect(guided.some(e=>{const c=e.steps.at(-1)?.code.at(-1)||"";return newGuided[id].every(t=>c.includes(t));}),"New practical guided model missing or overridden");
   }
+  if(id==="066"){
+    expect(models.some(e=>e.question.includes("6, 3, 8, 5, 2")&&content(e).includes("final total")||e.question.includes("6, 3, 8, 5, 2")&&content(e).includes("total is 24")),"Distinct array traversal model or total missing");
+    const q=guided.find(e=>e.question.includes("Four daily temperatures"));
+    const c=q?.steps.at(-1)?.code.at(-1)||"";
+    expect(c.includes("temperatures[1] = 19")&&c.includes("total = total + temperatures[i]")&&c.includes("print(total / 4)")&&content(q).includes("Expected output: 16"),"Guided array update/average missing or overridden");
+    expect(guided.some(e=>e.skills),"Supplementary array skill lost");
+  }
   // Actual entry-state checks: a code/answer leak must be assessed in context, not inferred from hidden DOM.
   for(const phase of ["i-do","we-do"]){
    await page.locator('.phase-nav [data-page="'+phase+'"]').evaluate(el=>el.click());

@@ -27,3 +27,7 @@ A cross-course screen of the 164 captured rows found seven cases where I Do had 
 066 has no authored coding We Do; its existing skill trace genuinely models array traversal and accumulation. Retain it for now; check whether guided array updates and average calculation are adequately covered elsewhere in the lesson. No claim of full objective coverage yet.
 
 The four restored activities require fresh browser verification and updated rendered evidence/database records. The original skill links remain appended to their authored examples. No other phase or lesson content changed in this batch.
+
+## 066 follow-up: objective coverage
+
+Source inspection confirmed that the skill-only guided activity did not explicitly require pupils to update an array element and calculate the mean. The Code First activity does cover these actions, but cannot substitute for guided instruction. Added one guided ERL program correcting the second reading of [12, 15, 17, 16] to 19 and calculating the mean (64 / 4 = 16). The existing array skill is supplementary via preserve:true. I Do retains the existing progressive accumulation structure but uses distinct data [6, 3, 8, 5, 2], total 24, avoiding the example data in New Learning. Added regression assertions; not yet executed in a browser. No New Learning, objectives, vocabulary, You Do or H446 changes. The rendered evidence and central phase tables must be refreshed before sign-off.
