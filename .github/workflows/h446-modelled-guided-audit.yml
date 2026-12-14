@@ -1,0 +1,73 @@
+name: H446 whole-course modelled and guided baseline
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'qa/master-audit-2026/h446-modelled-guided-audit.cjs'
+      - 'qa/master-audit-2026/merge-h446-modelled-guided.py'
+      - '.github/workflows/h446-modelled-guided-audit.yml'
+permissions:
+  contents: read
+concurrency:
+  group: h446-modelled-guided-audit
+  cancel-in-progress: true
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Audit rendered H446 phases
+        env:
+          QA_SHARD: '${{ matrix.shard }}'
+          QA_SHARDS: '8'
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/h446-model-guided-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          node qa/master-audit-2026/h446-modelled-guided-audit.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h446-modelled-guided-${{ matrix.shard }}
+          path: qa-output/h446-modelled-guided-${{ matrix.shard }}.json
+          if-no-files-found: error
+  consolidate:
+    needs: capture
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: h446-modelled-guided-*
+          path: qa-output
+          merge-multiple: true
+      - name: Publish audit evidence only
+        run: |
+          if ! git diff --quiet "$GITHUB_SHA" HEAD -- lessons/h446 assets data/database/lessons.csv data/database/objectives.csv qa/master-audit-2026/h446-modelled-guided-audit.cjs qa/master-audit-2026/merge-h446-modelled-guided.py; then
+            echo "Sources changed; repeat audit at the new revision."
+            exit 1
+          fi
+          python3 qa/master-audit-2026/merge-h446-modelled-guided.py
+          git add qa/master-audit-2026/h446-modelled-guided-review.csv qa/master-audit-2026/h446-modelled-guided-summary.json
+          git diff --cached --check
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Record H446 whole-course modelled and guided baseline evidence"
+          git push origin HEAD:main
