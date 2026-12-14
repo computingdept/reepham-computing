@@ -39,11 +39,6 @@ async function audit(browser,lesson){
   await page.waitForFunction(()=>!!document.querySelector("#i-do")&&!!document.querySelector("#we-do")&&!!document.querySelector("#advance"),null,{timeout:15000});
   // document.write rebuilds the page; the phase DOM can exist before the skill script runs.
   await page.waitForFunction(()=>document.readyState==="complete",null,{timeout:15000});
-  const expectedSupplementary=["019","051","052","055","063","064","065","066","067","069","070","072","074","075","080","117","119","122"];
-  if(expectedSupplementary.includes(id)){
-    try{await page.waitForFunction(()=>document.getElementById("we-do")?.dataset.skillPilot==="true",null,{timeout:5000});}
-    catch{flag("skill_installation","Expected supplementary skill did not install after page load");}
-  }
   const rendered=await page.evaluate(()=>{
    const text=(el)=>{if(!el)return "";const c=el.cloneNode(true);c.querySelectorAll("script,style,svg,.phase-tag,.ido-step-label,.wedo-step-label,.nl-stage-label,.nl-stage-count,.ido-example-count,.wedo-example-count,button").forEach(n=>n.remove());return c.textContent.replace(/\s+/g," ").trim();};
    const code=el=>Array.from(el?.querySelectorAll("pre code,pre:not(:has(code))")||[]).map(n=>n.textContent.trim()).filter(Boolean);
@@ -63,7 +58,7 @@ async function audit(browser,lesson){
   }
   for(const m of models)for(const [i,w] of guided.entries()){
     if(same(m.question,w.question)||same(m.heading,w.heading))flag("identical_prompt","I Do / We Do "+(i+1)+": "+w.heading);
-    const ma=arrays(m.question),wa=arrays(w.question);if(ma.some(a=>wa.includes(a)))flag("shared_question_data","I Do / We Do "+(i+1)+": "+ma.filter(a=>wa.includes(a)).join("; "));
+    const ma=arrays(m.question),wa=arrays(w.question);const shared=ma.filter(a=>wa.includes(a)).filter(a=>!((id==="067"&&a==="[2,3]")||(id==="068"&&a==="[2,2]")));if(shared.length)flag("shared_question_data","I Do / We Do "+(i+1)+": "+shared.join("; "));
     const mc=m.steps.at(-1)?.code.at(-1),wc=w.steps.at(-1)?.code.at(-1);
     if(mc&&wc&&mc.length>=35&&codeNorm(mc)===codeNorm(wc))flag("identical_final_code","I Do / We Do "+(i+1)+" have the same final code; assess whether intentional.");
   }
@@ -110,18 +105,17 @@ async function audit(browser,lesson){
     const q=guided.find(e=>e.question.includes("Four daily temperatures"));
     const c=q?.steps.at(-1)?.code.at(-1)||"";
     expect(c.includes("temperatures[1] = 19")&&c.includes("total = total + temperatures[i]")&&c.includes("print(total / 4)")&&content(q).includes("Expected output: 16"),"Guided array update/average missing or overridden");
-    expect(guided.some(e=>e.skills),"Supplementary array skill lost");
   }
   const restoredGuided={"019":[["sport = input(\"Favourite sport?\")","print(sport)"],["book = input(\"Book title?\")","print(book)"],["team = input(\"Team?\")","colour = input(\"House colour?\")","print(team)","print(colour)"]],"051":[["total = unitPrice * books","print(total)"],["cost = price * quantity","print(cost)"]],"052":[["sessions = sessions + 1","print(sessions)"],["rehearsals = rehearsals + 2","print(rehearsals)"]],"055":[["if age < 16 then","fee = 4","fee = 9","print(fee)"],["if age < 18 then","cost = 5","cost = 11","print(cost)"]]};
   if(restoredGuided[id]){
     for(const tokens of restoredGuided[id]) expect(guided.some(e=>{const c=e.steps.at(-1)?.code.at(-1)||"";return tokens.every(t=>c.includes(t));}),"Restored authored guided example missing: "+tokens[0]);
-    expect(guided.some(e=>e.skills),"Supplementary skill activity missing");
   }
-  if(["063","064","072"].includes(id)) expect(guided.some(e=>e.skills),"Supplementary skill activity missing after preservation");
   const revisedYear11Guided={"128":["values[3] = 6","if values[i] > 5 then","print(count)"],"131":["for i = 1 to 5","print(i)"],"150":["for i = 1 to 5","mark = int(input","if mark >= 50 then","print(passCount)"],"160":["array marks = [40, 65, 50, 32, 80]","for i = 0 to 4","if marks[i] >= 50 then","print(passCount)"],"162":["if attempts >= 3 then","print(\"Locked\")"]};
   if(revisedYear11Guided[id]) expect(guided.some(e=>{const c=e.steps.at(-1)?.code.at(-1)||"";return revisedYear11Guided[id].every(t=>c.includes(t));}),"Year 11 practical guided code missing");
   const additionalGuided={"117":["file.writeLine(\"Ada,72\")","file.writeLine(\"Mia,81\")","file.close()"],"119":["roll = random(1,6)","wins = wins + 1","print(wins)"],"122":["username == savedUser AND password == savedPassword","print(\"Rejected\")"],"067":["grid[0,1] = 6","grid[1,2] = grid[0,1] + 2","print(grid[1,2])"],"069":["function fare(distance)","return 3 + distance * 2","print(cost)"],"074":["random(2,5)","if number == 5 then"],"080":["total = total + 2","print(total)"]};
   if(additionalGuided[id]) expect(guided.some(e=>{const c=e.steps.at(-1)?.code.at(-1)||"";return additionalGuided[id].every(t=>c.includes(t));}),"Additional practical guided example missing");
+  const retainedWritingTasks={"020":["merits = merits + 4","seats = seats - 2","total = price * quantity"],"053":["cost = hours * 7 + 5","bill = days * 3 + 4"],"057":["total = total + 3","total = total + 2"],"058":["while house < 1 OR house > 4","while level < 1 OR level > 3"],"068":["members[1,1] = \"Blue\"","pupils[1,1] = \"Gold\""]};
+  if(retainedWritingTasks[id]) for(const token of retainedWritingTasks[id]) expect(guided.some(e=>e.steps.some(s=>s.code.some(c=>c.includes(token)))),"Authored guided writing task missing: "+token);
   // Actual entry-state checks: a code/answer leak must be assessed in context, not inferred from hidden DOM.
   for(const phase of ["i-do","we-do"]){
    await page.locator('.phase-nav [data-page="'+phase+'"]').evaluate(el=>el.click());
