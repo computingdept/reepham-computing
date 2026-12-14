@@ -41,3 +41,13 @@ QA_ORIGIN=http://127.0.0.1:8000 QA_LESSONS=019,051,052,055,065,066,075 node qa/m
 ```
 
 Do not regenerate or certify rendered database records until actual browser evidence is available. Full semantic review remains separate.
+
+## Refreshed whole-course evidence and further dispositions
+
+The consolidated rendered capture at 8bc5536e51bf97aa92db06b3ddb82627d1326543, source fe14c7c5422ed30647084fdfa562c8f8df8cdfd0, covers 164 lesson slots: 157 without automated flags, six flagged, one protected. The core guided coding activities in 019, 051, 052, 055, 065, 066 and 075 were present. 066 includes the independent array update and mean, plus the supplementary skill. Supplementary skill slides were not captured for 052, 055 and 065; the source configurations have preserve, URL, check and answer, so do not rewrite the core models. Investigate rendering/installation separately before claiming all supplementary links are present.
+
+- 063 and 072: browser evidence confirms authored code-writing tasks were overridden by skills traces. Restore via existing preserve mechanism; keep skills supplementary. 064 already showed its authored activity but had a non-preserve configuration; explicitly preserve it to avoid replacement. All three now require fresh rendering.
+- 067 and 068: matching array dimensions are declarations, not duplicated task data. 067 uses theatre seats for the teacher model and a numeric grid for guided trace; 068 uses different pupil/member records. Dismiss these two flags semantically; do not alter the examples simply to evade matching dimensions.
+- 113 remains protected.
+
+No changes to New Learning or shared layout/stepper code; renderer edits are limited to three We Do pilot entries. The refreshed database remains evidence of the preceding render, not verification of these new edits.

@@ -110,6 +110,7 @@ async function audit(browser,lesson){
     for(const tokens of restoredGuided[id]) expect(guided.some(e=>{const c=e.steps.at(-1)?.code.at(-1)||"";return tokens.every(t=>c.includes(t));}),"Restored authored guided example missing: "+tokens[0]);
     expect(guided.some(e=>e.skills),"Supplementary skill activity missing");
   }
+  if(["063","064","072"].includes(id)) expect(guided.some(e=>e.skills),"Supplementary skill activity missing after preservation");
   // Actual entry-state checks: a code/answer leak must be assessed in context, not inferred from hidden DOM.
   for(const phase of ["i-do","we-do"]){
    await page.locator('.phase-nav [data-page="'+phase+'"]').evaluate(el=>el.click());
