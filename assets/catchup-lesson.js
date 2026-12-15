@@ -194,6 +194,20 @@
         const questions=bank.lessons[lessonNo];
         if(!questions||questions.length!==4)throw Error('Incomplete lesson-matched Do Now');
         cfg.stages[0].questions=questions;
+        // Authored lesson curriculum preview is opt-in; default routes never
+        // request the adapter or change their authored learning activities.
+        if(new URLSearchParams(location.search).get('curriculum')==='1'){
+          if(!window.J277CatchupBuilder?.previewAuthored){
+            await new Promise((resolve,reject)=>{
+              const script=document.createElement('script');
+              script.src='../../../assets/j277-catchup-builder.js?v=20261215-authored-preview1';
+              script.onload=resolve;
+              script.onerror=()=>reject(Error('Curriculum preview adapter unavailable'));
+              document.head.append(script);
+            });
+          }
+          cfg=await window.J277CatchupBuilder.previewAuthored(cfg);
+        }
       }
       ['Do Now','I Do','We Do','You Do','Review & Improve'].forEach((name,i)=>cfg.stages[i].label=name);
       const ids=cfg.stages.flatMap(s=>s.questions.map(q=>q.id));
