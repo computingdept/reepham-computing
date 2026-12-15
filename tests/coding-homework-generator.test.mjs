@@ -23,3 +23,35 @@ test("two 52-page drafts with 24 correctly facing pairs",async()=>{
  }
  }}finally{await rm(dir,{recursive:true,force:true});}
 });
+
+test("all seven rendered homework graphs preserve original blanks, symbols, labels and directed edges",async()=>{
+ const dir=await mkdtemp(join(tmpdir(),"coding-homework-flow-"));
+ try{
+  const flow=JSON.parse(await readFile(new URL("../data/database/coding_lab/homework/flowcharts.json",import.meta.url),"utf8"));
+  const book=(await generate(dir)).find(b=>b.year===10);
+  const html=await readFile(join(dir,book.file),"utf8");
+  const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  let blanks=0;
+  for(const e of flow.exercises){
+   const assignment=book.assignments.find(a=>a.assignment===e.assignment_id);
+   assert.ok(assignment);
+   const page=html.split('data-kind="design" data-page="'+assignment.design+'" data-assignment="'+assignment.assignment+'"')[1].split("</section>")[0];
+   const svg=page.match(/<svg class="flow"[\s\S]*?<\/svg>/)?.[0];
+   assert.ok(svg,e.id);
+   const graph=flow.templates[e.template_id];
+   const fields={...e.fixed,...Object.fromEntries(e.blanks.map(b=>[b.key,"............"]))};
+   assert.equal((svg.match(/\.{12}/g)||[]).length,e.blanks.length,e.id+" masked blanks");
+   blanks+=e.blanks.length;
+   assert.equal((svg.match(/<polyline /g)||[]).length,graph.edges.length,e.id+" edges");
+   assert.equal((svg.match(/marker-end=/g)||[]).length,graph.edges.length,e.id+" arrows");
+   assert.equal((svg.match(/<rect /g)||[]).length,graph.nodes.filter(n=>["terminator","process"].includes(n[1])).length,e.id+" rectangular/terminator shapes");
+   assert.equal((svg.match(/<polygon /g)||[]).length,graph.nodes.filter(n=>["decision","input/output"].includes(n[1])).length,e.id+" polygon shapes");
+   for(const [id,type,label] of graph.nodes){
+    const masked=label.replace(/\{\{(\w+)\}\}/g,(_,key)=>fields[key]);
+    assert.ok(svg.includes(">"+esc(masked)+"</text>"),e.id+" "+id);
+   }
+   for(const [, ,label] of graph.edges)if(label)assert.ok(svg.includes(">"+esc(label)+"</text>"),e.id+" branch label");
+  }
+  assert.equal(blanks,11);
+ }finally{await rm(dir,{recursive:true,force:true});}
+});
