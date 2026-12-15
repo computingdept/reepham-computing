@@ -1,0 +1,18 @@
+/* Opt-in Do Now exam-response presentation; no alteration to question/answer text or controls. */
+@media screen{
+  #do-now[data-exam-ink-pilot] .donow-exam-lines{display:grid;align-content:start;gap:0;width:100%;margin-top:clamp(8px,1vw,16px);}
+  #do-now[data-exam-ink-pilot] .donow-exam-lines span{height:clamp(24px,3.2vh,36px);border-bottom:2px dotted #747474;}
+  #do-now[data-exam-ink-pilot] .donow-review-question > p{font:400 var(--lesson-type-wedo-question,clamp(23px,2vw,32px))/1.32 var(--lesson-type-sans,Arial,Helvetica,sans-serif);color:#161616;}
+  #do-now[data-exam-ink-pilot] .donow-review-answer > .review-answer{
+    color:#151515!important;font-family:"Segoe Print","Bradley Hand","Comic Sans MS","Chalkboard SE",cursive!important;
+    font-size:clamp(23px,2.1vw,34px)!important;font-weight:400!important;line-height:1.65!important;
+    margin:12px 0 8px;padding:0 3px;
+  }
+  #do-now[data-exam-ink-pilot] .donow-review-answer:not(:has(+ *)) > .review-answer{
+    background:radial-gradient(circle,#858585 1px,transparent 1.2px) 0 1.48em / 6px 1.65em repeat;
+  }
+  /* MCQ review is a selected answer, not a lined written response. */
+  #do-now[data-exam-ink-pilot] .donow-review:has(.donow-review-question .j277-mcq) .review-answer{background:none;}
+  #do-now[data-exam-ink-pilot] .donow-review-answer > p:not(.review-answer){font-family:var(--lesson-type-sans,Arial,Helvetica,sans-serif);font-size:var(--lesson-type-wedo-question,clamp(23px,2vw,32px));line-height:1.35;color:#161616;}
+  @media(max-width:900px){#do-now[data-exam-ink-pilot] .donow-exam-lines span{height:30px}}
+}

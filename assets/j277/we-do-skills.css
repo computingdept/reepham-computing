@@ -17,3 +17,12 @@
 #we-do[data-skill-pilot=true] .skill-wedo-original{align-self:flex-start;font-size:14px;color:#557568}
 #we-do[data-skill-pilot=true] [hidden]{display:none!important}
 @media(max-width:900px){#we-do[data-skill-pilot=true] .skill-wedo-example{grid-template-columns:1fr;gap:10px}}
+
+/* Class check is a teaching question, not caption/body copy. */
+@media screen{
+  #we-do[data-skill-pilot=true] .skill-wedo-example .wedo-practice > p{
+    font-family:var(--lesson-type-sans,Arial,Helvetica,sans-serif);
+    font-size:var(--lesson-type-wedo-question,clamp(23px,2vw,32px))!important;
+    line-height:1.32;font-weight:400;color:var(--ink,#171717);margin:12px 0 16px;
+  }
+}
