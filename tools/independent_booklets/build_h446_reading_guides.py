@@ -38,6 +38,7 @@ def ordered(rows,key):
 def bank():
     by_lesson=defaultdict(list)
     total=0
+    catalogue=[]
     for section in SECTIONS:
         path=f"revision/h446/section-{section}/bank.js"
         text=(ROOT/path).read_text(encoding="utf-8-sig")
@@ -46,10 +47,11 @@ def bank():
         skills,_=json.JSONDecoder().raw_decode(text[match.start(1):])
         for skill in skills:
             questions=skill["questions"]
+            catalogue.append((path,skill))
             total+=len(questions)
             for lesson in skill.get("lessons",[]):
                 by_lesson[f"{int(lesson):03d}"].append((path,skill))
-    return by_lesson,total
+    return by_lesson,total,catalogue
 
 def choice_candidates(path,skill,lesson):
     for q in skill["questions"]:
@@ -92,9 +94,44 @@ def select_questions(links,lesson):
                 break
     return chosen
 
+def mapping_candidates(catalogue,links,meta,objectives,lesson):
+    # Review suggestions only: specification overlap and literal topic overlap
+    # are evidence for a reviewer, not proof of objective alignment.
+    stop=set('a an and as at be by can compare describe explain for from how identify in into is it of on or that the their this to use using what when where with why write apply evaluate'.split())
+    def tokens(value):
+        return set(re.findall(r'[a-z0-9]+',str(value).casefold()))-stop
+    def refs(value):
+        return set(re.findall(r'\d+\.\d+\.\d+',str(value)))
+    def identity(path,skill):
+        return (path,skill.get('id',skill.get('key')))
+    explicit={identity(path,skill) for path,skill in links}
+    title=tokens(meta['hub_title'])
+    objective_terms=[tokens(r['objective_text']) for r in objectives]
+    lesson_refs=refs(meta['hub_spec_ref'])
+    results=[]
+    for path,skill in catalogue:
+        skill_title=tokens(skill['title'])
+        shared=sorted(title & skill_title)
+        objective_hits=[{'order':r['objective_order'],'terms':sorted(terms & skill_title)}
+                        for r,terms in zip(objectives,objective_terms) if terms & skill_title]
+        same_spec=bool(lesson_refs & refs(skill.get('spec','')))
+        linked=identity(path,skill) in explicit
+        if not (linked or shared or (same_spec and objective_hits)):
+            continue
+        count=sum(1 for _ in choice_candidates(path,skill,lesson))
+        score=10*len(shared)+3*sum(len(x['terms']) for x in objective_hits)+4*same_spec
+        results.append({'bank_path':path,'skill_id':identity(path,skill)[1],'title':skill['title'],
+                        'spec':skill.get('spec',''),'explicit_link':linked,'same_spec_reference':same_spec,
+                        'shared_title_terms':shared,'objective_term_hits':objective_hits,
+                        'eligible_question_count':count,'score':score,'status':'candidate_unverified'})
+    results.sort(key=lambda x:(not x['explicit_link'],-x['score'],x['bank_path'],str(x['skill_id'])))
+    return {'existing_links':[x for x in results if x['explicit_link']],
+            'suggestions':[x for x in results if not x['explicit_link']][:8]}
+
+
 def resolve_all():
     tables={name:load_rows(name+".csv") for name in ("lessons","objectives","new_learning","vocabulary","visual_assets")}
-    banks,total=bank()
+    banks,total,catalogue=bank()
     for lesson in IDS:
         if lesson in PROTECTED:
             yield {"lesson_id":lesson,"status":"protected_existing_print_unchanged"}
@@ -129,6 +166,7 @@ def resolve_all():
                  for v in tables["visual_assets"][lesson] if v["phase"]=="new-learning"]
         links=banks[lesson]
         questions=select_questions(links,lesson)
+        mapping_review=mapping_candidates(catalogue,links,meta,objectives,lesson)
         blockers=[]
         incomplete_review=[]
         for row in knowledge:
@@ -161,7 +199,7 @@ def resolve_all():
                "blank_knowledge_orders":[r["stage_order"] for r in knowledge if r not in complete],
                "incomplete_source_review":incomplete_review,
                "visual_references":visuals,"linked_skills":[{"bank_path":p,"id":s.get("id",s.get("key")),"title":s["title"]} for p,s in links],
-               "questions":questions,"blockers":blockers,"mastery_target":8,"bank_question_total":total}
+               "questions":questions,"mapping_review":mapping_review,"blockers":blockers,"mastery_target":8,"bank_question_total":total}
 
 def render(payload,out):
     from reportlab.lib import colors
@@ -252,6 +290,10 @@ def main():
             continue
         counts["reading_sources"]+=1
         counts["explicit_bank_link"]+=bool(payload["linked_skills"])
+        review=payload["mapping_review"]
+        counts["unlinked_with_suggestions"]+=not review["existing_links"] and bool(review["suggestions"])
+        counts["unlinked_without_suggestions"]+=not review["existing_links"] and not review["suggestions"]
+        counts["linked_without_shared_spec"]+=bool(review["existing_links"]) and not any(x["same_spec_reference"] for x in review["existing_links"])
         counts["ten_text_mcq_candidates"]+=len(payload["questions"])==10
         counts["nonprose_source_lessons"]+=bool(payload["blank_knowledge_orders"])
         counts["incomplete_knowledge_rows"]+="incomplete_new_learning_rows" in payload["blockers"]
@@ -260,7 +302,8 @@ def main():
             counts[kind+"_rows"]+=sum(r["kind"]==kind for r in payload["incomplete_source_review"])
         record={"lesson_id":lesson,"title":payload["title"],"status":"review_only","questions":len(payload["questions"]),
                 "blockers":payload["blockers"],"linked_skills":payload["linked_skills"],
-                "incomplete_source_review":payload["incomplete_source_review"]}
+                "incomplete_source_review":payload["incomplete_source_review"],
+                "mapping_review":payload["mapping_review"]}
         (out/(lesson+".json")).write_text(json.dumps(payload,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
         if args.render and (args.pilot is None or lesson in args.pilot):
             try:
