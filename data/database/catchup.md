@@ -9,3 +9,7 @@ Legacy source is the existing generated J277 builder or authored JSON. Blank spe
 Review statuses: protected_existing; mapping_exception_existing; partial_preview_connection (some J277 source connections exist, not full parity); authored_reconciliation_pending; candidate_pending_review. No status in this initial register implies live integration or print parity.
 
 Retain existing 80% mastery, scoring, written practice and specialist visuals. Target 10–15 minutes for independent Catch Up; verify rather than assume timing. Learn and Print should eventually consume approved selections from the same authoritative register, but this commit does not change either renderer or publish a new student experience. Audit exact references, content parity, question scoring, protected routes, and browser/print rendering before enabling consumption.
+
+## Exact preview retrieval references
+
+`preview_question_refs` records semicolon-separated `do_now.csv` question IDs that the existing J277 curriculum preview selects, not additional questions or live approval. Q1/Q2 are included for the 155 eligible lessons; Q3 is included only when the source meets the preview builder's text-only constructed-response conditions. Empty fields preserve the existing configuration; Q4 and other unselected slots remain legacy fallbacks. These IDs were checked against the source bank, but the register is not yet consumed by either renderer. Protected routes and H446 remain unchanged.
