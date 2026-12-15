@@ -2341,3 +2341,35 @@ body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"]
   }
   #you-do .youdo-solution:has(.rhs-binary-worked){overflow-y:auto!important;}
 }
+
+/* Shared marked-script answer rows. One authored response and one green
+   teacher tick per row, independent of the number of marks awarded. */
+@media screen {
+  #you-do .rhs-marked-script {
+    box-sizing:border-box;display:flex;flex-direction:column;
+    justify-content:space-evenly;gap:clamp(12px,2vh,25px);
+    width:100%;min-width:0;flex:1 1 auto;
+    margin:0;padding:clamp(8px,1.2vw,18px) 0;
+  }
+  #you-do .rhs-marked-script .rhs-marked-response {
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:clamp(8px,1vw,16px);min-width:0;
+    border-bottom:1px dotted #777;padding:0 0 6px;
+    color:#151515!important;
+    font:400 clamp(22px,2.5vw,40px)/1.38 var(--rhs-exam-ink,"Segoe Print","Bradley Hand","Comic Sans MS",cursive)!important;
+  }
+  #you-do .rhs-marked-script .rhs-response-text {
+    flex:1;min-width:0;overflow-wrap:break-word;
+  }
+  #you-do .rhs-marked-script .rhs-teacher-tick {
+    flex-shrink:0;color:#176b37!important;
+    font:600 clamp(24px,2.7vw,40px)/1 Arial,Helvetica,sans-serif!important;
+  }
+  #you-do .youdo-solution:has(> .rhs-marked-script) {
+    background:#fff!important;overflow-y:auto!important;
+  }
+  #you-do .youdo-solution:has(> .rhs-marked-script) > strong {
+    background:none!important;color:#222!important;
+    padding:0!important;font-weight:600;
+  }
+}
