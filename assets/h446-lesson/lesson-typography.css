@@ -28,3 +28,19 @@
   --lesson-type-rhs-youdo-question:clamp(24px,2.05vw,35px);
   --lesson-type-rhs-youdo-answer:clamp(20px,1.58vw,28px);
 }
+
+/* Screen-only convergence preview. Match the existing Do Now review-panel
+   heading scale. Keep title/answer emphasis, exam and compact roles separate. */
+@media screen{
+  :root{
+    --lesson-type-panel-heading:clamp(27px,2.5vw,39px);
+    --lesson-type-teaching-copy:clamp(19px,1.45vw,24px);
+    --lesson-type-learning-heading:var(--lesson-type-panel-heading);
+    --lesson-type-ido-heading:var(--lesson-type-panel-heading);
+    --lesson-type-wedo-heading:var(--lesson-type-panel-heading);
+    --lesson-type-vocab-heading:var(--lesson-type-panel-heading);
+    --lesson-type-exit-heading:var(--lesson-type-panel-heading);
+    --lesson-type-learning-copy:var(--lesson-type-teaching-copy);
+    --lesson-type-ido-copy:var(--lesson-type-teaching-copy);
+  }
+}
