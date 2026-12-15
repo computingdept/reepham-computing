@@ -6,6 +6,7 @@ on:
       - 'data/database/coding_lab/**'
       - 'exercise/coding-lab/index.html'
       - 'tests/coding-lab-database.test.mjs'
+      - 'tests/coding-lab-homework.test.mjs'
       - '.github/workflows/coding-lab-database.yml'
   workflow_dispatch:
 permissions:
@@ -19,4 +20,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/coding-lab-database.test.mjs
+      - run: node --test tests/coding-lab-database.test.mjs tests/coding-lab-homework.test.mjs
