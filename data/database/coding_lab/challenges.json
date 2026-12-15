@@ -2292,12 +2292,12 @@
   {
     "id": "j277-459",
     "title": "Reformat stock count · Inventory",
-    "story": "Input five-character stock record: three-digit ID, two-digit count; then non-negative integer quantity to add. Result is 0–99. Output updated five-character record with a two-digit count. Use sequence only by prefixing the count text with 00 and extracting the final two characters."
+    "story": "Enter a five-character stock record containing a three-digit ID followed by a two-digit stock count. Enter a whole-number quantity to add (zero or more). The updated stock count will be from 0 to 99. Display the updated five-character record, keeping the ID and displaying the count as two digits, including a leading zero if needed. Use sequence only: place 00 before the updated count as text and extract the final two characters."
   },
   {
     "id": "j277-460",
     "title": "Reconcile meter readings · Facilities",
-    "story": "Input two nine-character records for the same meter: three-digit ID, four-digit cumulative reading, two-digit day. Second reading is at least first; second day is later. Output ID, units used, elapsed days and mean units per day."
+    "story": "Enter two nine-character records for the same meter. Each record contains a three-digit ID, a four-digit cumulative meter reading and a two-digit day number. The second reading is at least as large as the first, and the second day is later. Display the ID, number of units used, number of days between the readings and mean units used per day."
   },
   {
     "id": "j277-461",
@@ -2322,12 +2322,12 @@
   {
     "id": "j277-465",
     "title": "Reconcile deliveries · Stores",
-    "story": "Input three pairs: expected record then delivered record, each with three-digit item ID and two-digit quantity. Count pairs whose IDs differ separately from pairs whose IDs match but quantities differ. Output key mismatches then quantity mismatches."
+    "story": "Enter three pairs of stock records. In each pair, enter the expected record first and the delivered record second. Each record contains a three-digit item ID followed by a two-digit quantity. Count how many pairs have different IDs. Separately count how many pairs have matching IDs but different quantities. Display the ID mismatch count followed by the quantity mismatch count."
   },
   {
     "id": "j277-466",
     "title": "Count status transitions · Equipment log",
-    "story": "Input four successive four-character log records: three-digit item ID, status A or R. Count transitions from A to R for the same item in adjacent records only. Output count."
+    "story": "Enter four consecutive log records, each containing a three-digit item ID and a status of A or R. Count each occasion when two neighbouring records refer to the same item and its status changes from A to R. Display the number of these changes."
   },
   {
     "id": "j277-467",
@@ -2447,7 +2447,7 @@
   {
     "id": "j277-490",
     "title": "Validate a register of results · Competition",
-    "story": "Collect four strictly increasing whole-number scores from 0 to 100. Reject scores that leave too few higher values for the remaining entries. Assume numeric inputs."
+    "story": "Collect four whole-number scores from 0 to 100 in strictly increasing order. Each accepted score must be greater than the previous accepted score. Reject any score that would leave too few possible higher scores to complete the four entries. Assume all inputs are whole numbers."
   },
   {
     "id": "j277-491",

@@ -1,0 +1,588 @@
+{
+  "scope": "level_4_clarity_natural_language_batch_3",
+  "source_commit": "5a6bfac82f9646cee04f692807787556eb1392fa",
+  "reviewed": 30,
+  "clarified": 24,
+  "retained": 6,
+  "policy": "Only story and requirement wording changed; IDs, requirement counts, code, tests and other fields unchanged. Database and embedded fallback verified for affected records; browser and automated terminal tests pending.",
+  "audit": [
+    {
+      "id": "423",
+      "status": "clarified"
+    },
+    {
+      "id": "424",
+      "status": "clarified"
+    },
+    {
+      "id": "425",
+      "status": "clarified"
+    },
+    {
+      "id": "426",
+      "status": "clarified"
+    },
+    {
+      "id": "427",
+      "status": "retained"
+    },
+    {
+      "id": "428",
+      "status": "clarified"
+    },
+    {
+      "id": "429",
+      "status": "retained"
+    },
+    {
+      "id": "430",
+      "status": "retained"
+    },
+    {
+      "id": "431",
+      "status": "clarified"
+    },
+    {
+      "id": "459",
+      "status": "clarified"
+    },
+    {
+      "id": "460",
+      "status": "clarified"
+    },
+    {
+      "id": "461",
+      "status": "clarified"
+    },
+    {
+      "id": "462",
+      "status": "clarified"
+    },
+    {
+      "id": "463",
+      "status": "clarified"
+    },
+    {
+      "id": "464",
+      "status": "clarified"
+    },
+    {
+      "id": "465",
+      "status": "clarified"
+    },
+    {
+      "id": "466",
+      "status": "clarified"
+    },
+    {
+      "id": "467",
+      "status": "clarified"
+    },
+    {
+      "id": "486",
+      "status": "clarified"
+    },
+    {
+      "id": "487",
+      "status": "clarified"
+    },
+    {
+      "id": "488",
+      "status": "clarified"
+    },
+    {
+      "id": "489",
+      "status": "retained"
+    },
+    {
+      "id": "490",
+      "status": "clarified"
+    },
+    {
+      "id": "491",
+      "status": "retained"
+    },
+    {
+      "id": "510",
+      "status": "clarified"
+    },
+    {
+      "id": "511",
+      "status": "clarified"
+    },
+    {
+      "id": "512",
+      "status": "clarified"
+    },
+    {
+      "id": "513",
+      "status": "clarified"
+    },
+    {
+      "id": "514",
+      "status": "retained"
+    },
+    {
+      "id": "515",
+      "status": "clarified"
+    }
+  ],
+  "changes": [
+    {
+      "id": "423",
+      "before": {
+        "story": "Declare an array of five tasks named A, B, C, D and E in that order. Select three different tasks without using selection or iteration. Generate indices from 0–4, 1–4 and 2–4 in turn. After each draw use a temporary variable to swap the chosen element with the element at position 0, 1 or 2 respectively. Display the first three array elements on separate lines. No keyboard input.",
+        "req": [
+          "Declare and populate the five-element array.",
+          "Generate three random indices with the stated bounds; swap directly into position 0, 1 and 2 after each draw.",
+          "Display the three selected elements at indices 0, 1 and 2."
+        ]
+      },
+      "after": {
+        "story": "Declare an array of five tasks named A, B, C, D and E in that order. Select three different tasks without using selection or iteration. Generate indices from 0–4, 1–4 and 2–4 in turn. After each draw use a temporary variable to swap the chosen element with the element at position 0, 1 or 2 respectively. Display the first three array elements on separate lines. No keyboard input.",
+        "req": [
+          "Declare a five-element array containing A, B, C, D and E in that order.",
+          "Generate three random indices using the stated ranges. After each draw, use a temporary variable to swap the chosen element with the element at position 0, 1 or 2 respectively.",
+          "Display the three selected elements at indices 0, 1 and 2 on separate lines."
+        ]
+      }
+    },
+    {
+      "id": "424",
+      "before": {
+        "story": "Generate a random number of pounds from 0 to 5 and pence from 0 to 99, inclusive. Treat the total as an integer number of pence. Define procedure showChange(amount) to calculate and display, on separate lines, the number of 100p, 20p, 5p and 1p coins needed to represent the amount, taking as many of each denomination as possible in descending order. Main program displays the total pence first, then calls the procedure. No keyboard input.",
+        "req": [
+          "Generate pounds and pence, calculate total pence and display it.",
+          "Define showChange to calculate each denomination and reduce the remaining amount using MOD.",
+          "Call showChange and display coin counts in the specified order."
+        ]
+      },
+      "after": {
+        "story": "Generate a random number of pounds from 0 to 5 and pence from 0 to 99, inclusive. Treat the total as an integer number of pence. Define procedure showChange(amount) to calculate and display, on separate lines, the number of 100p, 20p, 5p and 1p coins needed to represent the amount, taking as many of each denomination as possible in descending order. Main program displays the total pence first, then calls the procedure. No keyboard input.",
+        "req": [
+          "Generate the random pounds and pence values. Convert the amount into total pence and display it.",
+          "Define showChange(amount) to calculate the number of coins of each denomination, using MOD to calculate the amount remaining after each denomination.",
+          "Call showChange with the total amount. Display the counts for 100p, 20p, 5p and 1p coins on separate lines in that order."
+        ]
+      }
+    },
+    {
+      "id": "425",
+      "before": {
+        "story": "A 4 by 5 grid uses zero-based row and column indices. Generate a random code from 0 to 19 inclusive. Define function rowOf(code) returning code DIV 5 and function columnOf(code) returning code MOD 5. Rotate the selected cell 180 degrees by calculating newRow = 3 - row and newColumn = 4 - column. Define function encode(row,column) returning row * 5 + column. Display original code, original row, original column and rotated code, one per line. No keyboard input.",
+        "req": [
+          "Define rowOf, columnOf and encode with suitable parameters.",
+          "Generate one code, decode it, and calculate rotated coordinates.",
+          "Call encode with rotated coordinates and output the four required values."
+        ]
+      },
+      "after": {
+        "story": "A 4 by 5 grid uses zero-based row and column indices. Generate a random code from 0 to 19 inclusive. Define function rowOf(code) returning code DIV 5 and function columnOf(code) returning code MOD 5. Rotate the selected cell 180 degrees by calculating newRow = 3 - row and newColumn = 4 - column. Define function encode(row,column) returning row * 5 + column. Display original code, original row, original column and rotated code, one per line. No keyboard input.",
+        "req": [
+          "Define rowOf, columnOf and encode with the parameters specified in the question.",
+          "Generate one random code. Call rowOf and columnOf to obtain its original coordinates, then calculate the rotated coordinates.",
+          "Call encode with the rotated coordinates. Display the original code, original row, original column and rotated code on separate lines."
+        ]
+      }
+    },
+    {
+      "id": "426",
+      "before": {
+        "story": "Generate a random workload from 1 to 12 and a separate random resource level from 0 to 3 inclusive. Define function taskType(workload,resources) returning Review if resources = 0; otherwise Independent if workload <= 4 OR resources = 3; otherwise Supported. In the main program display workload, resources and returned task type on separate lines. No keyboard input.",
+        "req": [
+          "Define taskType with two parameters and apply the resource-zero rule first.",
+          "Generate both values separately and call taskType.",
+          "Display both generated values and the returned category."
+        ]
+      },
+      "after": {
+        "story": "Generate a random workload from 1 to 12 and a separate random resource level from 0 to 3 inclusive. Define function taskType(workload,resources) returning Review if resources = 0; otherwise Independent if workload <= 4 OR resources = 3; otherwise Supported. In the main program display workload, resources and returned task type on separate lines. No keyboard input.",
+        "req": [
+          "Define taskType with two parameters. Check for zero resources first and apply the remaining rules in the stated order.",
+          "Generate the workload and resource level separately, then call taskType.",
+          "Display workload, resources and the returned task type on separate lines."
+        ]
+      }
+    },
+    {
+      "id": "428",
+      "before": {
+        "story": "Generate one random route draw from 1 to 12 inclusive and one separate random congestion value from 0 to 4 inclusive. Define function route(draw,congestion) returning Closed if congestion = 4, otherwise North if draw <= 6, East if draw <= 10, or West. Define function duration(routeName,congestion) returning 0 for Closed; otherwise 10 + congestion * 2 for North, 15 + congestion * 2 for East, or 20 + congestion * 2 for West. Display draw, congestion, route and duration on four lines. No keyboard input.",
+        "req": [
+          "Define route with the closure override and weighted intervals.",
+          "Define duration using routeName and congestion.",
+          "Generate both values, call both functions in order and display the four results."
+        ]
+      },
+      "after": {
+        "story": "Generate one random route draw from 1 to 12 inclusive and one separate random congestion value from 0 to 4 inclusive. Define function route(draw,congestion) returning Closed if congestion = 4, otherwise North if draw <= 6, East if draw <= 10, or West. Define function duration(routeName,congestion) returning 0 for Closed; otherwise 10 + congestion * 2 for North, 15 + congestion * 2 for East, or 20 + congestion * 2 for West. Display draw, congestion, route and duration on four lines. No keyboard input.",
+        "req": [
+          "Define route(draw,congestion). Check whether the route is Closed before using the draw to choose North, East or West.",
+          "Define duration(routeName,congestion) to return the journey time using the stated rules.",
+          "Generate the draw and congestion values separately. Call route, then pass its returned value and congestion to duration. Display draw, congestion, route and duration on separate lines."
+        ]
+      }
+    },
+    {
+      "id": "431",
+      "before": {
+        "story": "Declare a 2 by 3 integer array visits and initialise every element to 0 using nested for loops. Make six visits: for each visit generate a random row from 0 to 1 and column from 0 to 2, display the chosen row and column as one comma-separated line with no spaces, and increment the corresponding count. After all visits, use nested loops to find the highest count and how many cells have that count. Display highest then number of cells tied for highest, one per line. No keyboard input.",
+        "req": [
+          "Declare and initialise the 2D visits array with nested loops.",
+          "Generate six coordinate pairs, display each pair and update the selected cell.",
+          "Traverse the array; reset ties to 1 on a new maximum, increment ties for an equal maximum. Display highest and ties."
+        ]
+      },
+      "after": {
+        "story": "Declare a 2 by 3 integer array visits and initialise every element to 0 using nested for loops. Make six visits: for each visit generate a random row from 0 to 1 and column from 0 to 2, display the chosen row and column as one comma-separated line with no spaces, and increment the corresponding count. After all visits, use nested loops to find the highest count and how many cells have that count. Display highest then number of cells tied for highest, one per line. No keyboard input.",
+        "req": [
+          "Declare the 2 × 3 visits array and use nested loops to initialise every element to zero.",
+          "Generate six random coordinate pairs. Display each as row,column with no spaces and increase the count in the selected cell.",
+          "Use nested loops to examine the counts. When a new highest count is found, reset the number of tied cells to 1. When an equal highest count is found, increase the number of tied cells. Display the highest count followed by the number of tied cells."
+        ]
+      }
+    },
+    {
+      "id": "459",
+      "before": {
+        "story": "Input five-character stock record: three-digit ID, two-digit count; then non-negative integer quantity to add. Result is 0–99. Output updated five-character record with a two-digit count. Use sequence only by prefixing the count text with 00 and extracting the final two characters.",
+        "req": [
+          "Extract ID and count; add quantity.",
+          "Convert updated count to text and pad with zeros.",
+          "Extract final two characters and output updated record."
+        ]
+      },
+      "after": {
+        "story": "Enter a five-character stock record containing a three-digit ID followed by a two-digit stock count. Enter a whole-number quantity to add (zero or more). The updated stock count will be from 0 to 99. Display the updated five-character record, keeping the ID and displaying the count as two digits, including a leading zero if needed. Use sequence only: place 00 before the updated count as text and extract the final two characters.",
+        "req": [
+          "Extract the ID and stock count. Add the entered quantity to the numeric stock count.",
+          "Convert the updated count to text and place 00 before it.",
+          "Extract the final two characters, join them to the unchanged ID and display the updated record."
+        ]
+      }
+    },
+    {
+      "id": "460",
+      "before": {
+        "story": "Input two nine-character records for the same meter: three-digit ID, four-digit cumulative reading, two-digit day. Second reading is at least first; second day is later. Output ID, units used, elapsed days and mean units per day.",
+        "req": [
+          "Extract ID and numeric readings and days.",
+          "Calculate differences and mean usage.",
+          "Output ID and results."
+        ]
+      },
+      "after": {
+        "story": "Enter two nine-character records for the same meter. Each record contains a three-digit ID, a four-digit cumulative meter reading and a two-digit day number. The second reading is at least as large as the first, and the second day is later. Display the ID, number of units used, number of days between the readings and mean units used per day.",
+        "req": [
+          "Extract the ID, both meter readings and both day numbers. Treat the readings and day numbers as integers.",
+          "Calculate units used and elapsed days by subtraction, then calculate the mean units used per day.",
+          "Display the ID, units used, elapsed days and mean usage in that order."
+        ]
+      }
+    },
+    {
+      "id": "461",
+      "before": {
+        "story": "Input seven-character record: three-digit parcel ID, two-digit weight, two-digit zone. Calculate check digit as (weight * 3 + zone) MOD 10. Output compact record of zone text, parcel ID and check digit; then original weight as a number.",
+        "req": [
+          "Extract ID, weight and zone.",
+          "Calculate check digit.",
+          "Construct and output summary then weight."
+        ]
+      },
+      "after": {
+        "story": "Input seven-character record: three-digit parcel ID, two-digit weight, two-digit zone. Calculate check digit as (weight * 3 + zone) MOD 10. Output compact record of zone text, parcel ID and check digit; then original weight as a number.",
+        "req": [
+          "Extract the three-digit parcel ID, two-digit weight and two-digit zone from the record.",
+          "Calculate the check digit using (weight * 3 + zone) MOD 10.",
+          "Join the original zone text, parcel ID and check digit to form the compact record. Display it, followed by the original weight as a number."
+        ]
+      }
+    },
+    {
+      "id": "462",
+      "before": {
+        "story": "Input two seven-character booking records: three-digit room ID, two-digit start hour, two-digit end hour. Valid times with start before end. Output Clash only when room IDs match and time intervals overlap; touching endpoints do not overlap. Otherwise Clear.",
+        "req": [
+          "Extract both IDs and time intervals.",
+          "Test matching IDs and strict interval overlap.",
+          "Output result."
+        ]
+      },
+      "after": {
+        "story": "Input two seven-character booking records: three-digit room ID, two-digit start hour, two-digit end hour. Valid times with start before end. Output Clash only when room IDs match and time intervals overlap; touching endpoints do not overlap. Otherwise Clear.",
+        "req": [
+          "Extract the room IDs, starting hours and ending hours from both records.",
+          "Check whether the room IDs match and the bookings overlap. Treat bookings that only touch at an endpoint as not overlapping.",
+          "Display Clash if both conditions are met, or Clear otherwise."
+        ]
+      }
+    },
+    {
+      "id": "463",
+      "before": {
+        "story": "Input two seven-character records: three-digit team ID, two-digit points, two-digit penalties. Higher points win; if tied fewer penalties win; if still tied first wins. Output winning ID.",
+        "req": [
+          "Extract IDs, points and penalties.",
+          "Apply grouped comparison with tie-break.",
+          "Output selected ID."
+        ]
+      },
+      "after": {
+        "story": "Input two seven-character records: three-digit team ID, two-digit points, two-digit penalties. Higher points win; if tied fewer penalties win; if still tied first wins. Output winning ID.",
+        "req": [
+          "Extract the team IDs, points and penalties from both records.",
+          "Compare the points first, then penalties if the points are equal. Choose the first team if both comparisons are equal.",
+          "Display the winning team's ID."
+        ]
+      }
+    },
+    {
+      "id": "464",
+      "before": {
+        "story": "Input seven-character record: three-digit ID, two-digit weight, service E or S, destination L or R. Output Oversize if weight exceeds 20; otherwise Priority if service E or destination R with weight at most 10; otherwise Standard. Oversize overrides all other rules.",
+        "req": [
+          "Extract weight, service and destination.",
+          "Check oversize then grouped priority rule.",
+          "Output class."
+        ]
+      },
+      "after": {
+        "story": "Input seven-character record: three-digit ID, two-digit weight, service E or S, destination L or R. Output Oversize if weight exceeds 20; otherwise Priority if service E or destination R with weight at most 10; otherwise Standard. Oversize overrides all other rules.",
+        "req": [
+          "Extract the weight, service code and destination code from the record.",
+          "Check for weight greater than 20 first. If not oversize, check whether the service is E or whether the destination is R and the weight is at most 10.",
+          "Display Oversize, Priority or Standard using the stated rules."
+        ]
+      }
+    },
+    {
+      "id": "465",
+      "before": {
+        "story": "Input three pairs: expected record then delivered record, each with three-digit item ID and two-digit quantity. Count pairs whose IDs differ separately from pairs whose IDs match but quantities differ. Output key mismatches then quantity mismatches.",
+        "req": [
+          "Initialize both mismatch counts.",
+          "Read three pairs; compare IDs first and quantities only for matching IDs.",
+          "Output both counts."
+        ]
+      },
+      "after": {
+        "story": "Enter three pairs of stock records. In each pair, enter the expected record first and the delivered record second. Each record contains a three-digit item ID followed by a two-digit quantity. Count how many pairs have different IDs. Separately count how many pairs have matching IDs but different quantities. Display the ID mismatch count followed by the quantity mismatch count.",
+        "req": [
+          "Initialise separate counters for ID mismatches and quantity mismatches.",
+          "Read three pairs of records. For each pair, compare the IDs first. Compare the quantities only if the IDs match, and update the appropriate counter.",
+          "Display the ID mismatch count followed by the quantity mismatch count."
+        ]
+      }
+    },
+    {
+      "id": "466",
+      "before": {
+        "story": "Input four successive four-character log records: three-digit item ID, status A or R. Count transitions from A to R for the same item in adjacent records only. Output count.",
+        "req": [
+          "Read first record and store ID and status.",
+          "Read three more; test matching ID and A-to-R transition before updating previous fields.",
+          "Output count."
+        ]
+      },
+      "after": {
+        "story": "Enter four consecutive log records, each containing a three-digit item ID and a status of A or R. Count each occasion when two neighbouring records refer to the same item and its status changes from A to R. Display the number of these changes.",
+        "req": [
+          "Read the first record and store its ID and status.",
+          "Read the next three records in turn. Compare the current ID and status with those of the immediately previous record. Count a change only when the ID matches and the status changes from A to R. Update the previous ID and status after each comparison.",
+          "Display the count."
+        ]
+      }
+    },
+    {
+      "id": "467",
+      "before": {
+        "story": "Input four eight-character records: three-digit order ID, two-digit quantity, two-digit unit price in pence, one-digit urgency 0–9. Choose greatest total value; if tied choose higher urgency; if still tied retain earliest record. Output winner ID, value and urgency.",
+        "req": [
+          "Initialize best value and urgency to -1.",
+          "Read four records, calculate value and compare ranking fields.",
+          "Update winner fields together and output after loop."
+        ]
+      },
+      "after": {
+        "story": "Input four eight-character records: three-digit order ID, two-digit quantity, two-digit unit price in pence, one-digit urgency 0–9. Choose greatest total value; if tied choose higher urgency; if still tied retain earliest record. Output winner ID, value and urgency.",
+        "req": [
+          "Initialise best value and best urgency to -1.",
+          "Read four records in turn. Calculate each order's value by multiplying quantity by unit price. Compare the value first, then urgency if the values are equal. Keep the earlier record if both are equal.",
+          "Whenever a better record is found, update its ID, value and urgency together. After the loop, display the winning ID, value and urgency."
+        ]
+      }
+    },
+    {
+      "id": "486",
+      "before": {
+        "story": "A warehouse accepts requests only when the quantity is in range, the stock is sufficient and the requested quantity fits the selected crate size. All numeric inputs are whole numbers.",
+        "req": [
+          "Input crate type S or L, quantity and available stock.",
+          "S crates hold 6 items and L crates hold 12. Reject unknown crate types first, then quantities outside 1–120, then quantities greater than stock, then incomplete crates.",
+          "Output Type invalid, Range invalid, Stock insufficient, Incomplete crate or Valid followed on a new line by the number of crates."
+        ]
+      },
+      "after": {
+        "story": "A warehouse accepts requests only when the quantity is in range, the stock is sufficient and the requested quantity fits the selected crate size. All numeric inputs are whole numbers.",
+        "req": [
+          "Ask for crate type S or L, requested quantity and available stock.",
+          "S crates hold 6 items and L crates hold 12. Check in this order: unknown crate type, quantity outside 1 to 120, quantity greater than available stock, and quantity that cannot fill a whole number of crates.",
+          "Display the first applicable error: Type invalid, Range invalid, Stock insufficient or Incomplete crate. If all checks pass, display Valid followed by the number of crates on a new line."
+        ]
+      }
+    },
+    {
+      "id": "487",
+      "before": {
+        "story": "A label consists of a prefix A or B, a hyphen, two decimal digits and a check digit. For example A-347 is valid because (3 + 4) MOD 10 = 7. Reject malformed data before casting.",
+        "req": [
+          "Input the five-character label.",
+          "Check length first, then prefix and hyphen, then ensure each of the final three characters is a digit 0–9.",
+          "Only after these checks, cast the digits. Output Valid if the final digit equals (first digit + second digit) MOD 10, otherwise Invalid."
+        ]
+      },
+      "after": {
+        "story": "A label consists of a prefix A or B, a hyphen, two decimal digits and a check digit. For example A-347 is valid because (3 + 4) MOD 10 = 7. Reject malformed data before casting.",
+        "req": [
+          "Ask for the label as text.",
+          "Check that it has five characters before extracting any characters. Check that it begins with A or B followed by a hyphen, and that each of the last three characters is a digit from 0 to 9.",
+          "Only after these checks pass, cast the digits to integers. Display Valid if the check digit equals the sum of the first two digits MOD 10. Display Invalid if any check fails."
+        ]
+      }
+    },
+    {
+      "id": "488",
+      "before": {
+        "story": "A room may be booked between 9 and 17 using whole-hour times. The booking must be one to three hours long and must not overlap an existing booking from 12 to 14. The ending hour is not occupied.",
+        "req": [
+          "Input start hour and end hour as whole numbers.",
+          "Reject a start before 9, an end after 17 or an end not later than start. Then reject duration greater than three hours. Then reject overlap with 12–14.",
+          "Output Time invalid, Duration invalid, Clash or Valid followed by duration on the next line."
+        ]
+      },
+      "after": {
+        "story": "A room may be booked between 9 and 17 using whole-hour times. The booking must be one to three hours long and must not overlap an existing booking from 12 to 14. The ending hour is not occupied.",
+        "req": [
+          "Ask for the start hour and end hour as whole numbers.",
+          "First reject invalid times: start before 9, end after 17 or end no later than start. Then reject durations greater than three hours. Finally, check for overlap with the existing 12 to 14 booking.",
+          "Display Time invalid, Duration invalid or Clash for the first failed check. If all checks pass, display Valid followed by the duration on the next line."
+        ]
+      }
+    },
+    {
+      "id": "490",
+      "before": {
+        "story": "Collect four strictly increasing whole-number scores from 0 to 100. Reject scores that leave too few higher values for the remaining entries. Assume numeric inputs.",
+        "req": [
+          "Track accepted scores, previous score, total and rejection count.",
+          "Before each entry calculate the maximum score as 100 - (3 - accepted); reject scores below zero, above this maximum or not greater than the previous accepted score.",
+          "Output sum and rejection count on separate lines."
+        ]
+      },
+      "after": {
+        "story": "Collect four whole-number scores from 0 to 100 in strictly increasing order. Each accepted score must be greater than the previous accepted score. Reject any score that would leave too few possible higher scores to complete the four entries. Assume all inputs are whole numbers.",
+        "req": [
+          "Track the number of accepted scores, the previous accepted score, the running total and the rejection count.",
+          "Before each entry, calculate the maximum allowed score using 100 - (3 - accepted), where accepted is the number of scores already accepted. Reject scores below zero, above this maximum or not greater than the previous accepted score.",
+          "After accepting four scores, display their sum followed by the rejection count on separate lines."
+        ]
+      }
+    },
+    {
+      "id": "510",
+      "before": {
+        "story": "Two fictional accounts have different access rights. The clerk can read only; the manager can read or edit.",
+        "req": [
+          "Input username, password and action.",
+          "Authenticate clerk/Desk8 or manager/Lead4. Unknown or mismatched credentials output Access denied.",
+          "For authenticated accounts output Access granted for an allowed action, otherwise Permission denied."
+        ]
+      },
+      "after": {
+        "story": "Two fictional accounts have different access rights. The clerk can read only; the manager can read or edit.",
+        "req": [
+          "Ask for the username, password and requested action.",
+          "Check whether the username and password match either complete account pair: clerk/Desk8 or manager/Lead4. Display Access denied for any other combination.",
+          "For authenticated users, display Access granted if their role permits the requested action, or Permission denied otherwise."
+        ]
+      }
+    },
+    {
+      "id": "511",
+      "before": {
+        "story": "A fictional training account uses a password and a separate demonstration code with an expiry time. This models the decision only, not real code delivery.",
+        "req": [
+          "Input password, code and age in whole seconds (non-negative).",
+          "Both password Tool3 and code 0421 must match. If either is wrong output Access denied.",
+          "If credentials match but age is outside 0–60 inclusive output Code expired; otherwise Access granted."
+        ]
+      },
+      "after": {
+        "story": "A fictional training account uses a password and a separate demonstration code with an expiry time. This models the decision only, not real code delivery.",
+        "req": [
+          "Ask for the password, demonstration code and the code's age in whole seconds (zero or more).",
+          "Check that the password is Tool3 and the code is 0421. Display Access denied if either is incorrect.",
+          "If both credentials match, display Code expired if the code's age is outside 0 to 60 seconds, including both limits as valid. Otherwise display Access granted."
+        ]
+      }
+    },
+    {
+      "id": "512",
+      "before": {
+        "story": "A fictional account has a stored number of consecutive failures. A correct password resets it; three failures lock the account.",
+        "req": [
+          "Input previous failures (0–3 inclusive) and password.",
+          "If already locked, do not change the count. Otherwise correct password Edit6 resets count to zero; incorrect password increases count by one.",
+          "Output Locked, Access granted or Access denied as appropriate, then updated count."
+        ]
+      },
+      "after": {
+        "story": "A fictional account has a stored number of consecutive failures. A correct password resets it; three failures lock the account.",
+        "req": [
+          "Ask for the previous failure count (0 to 3) and password.",
+          "If the account is already locked, leave the count unchanged. Otherwise, reset the count to zero for the correct password Edit6, or increase it by one for an incorrect password.",
+          "Display Locked if the account is locked, Access granted for a successful login, or Access denied for an unsuccessful login that has not locked the account. Then display the updated failure count."
+        ]
+      }
+    },
+    {
+      "id": "513",
+      "before": {
+        "story": "Three fictional account pairs are stored in parallel arrays. Reader and guest can read; staff can also edit.",
+        "req": [
+          "Store reader/Book1, staff/Book2 and guest/Book3.",
+          "Input username, password and action; search for the matching username and password at the same index.",
+          "Output Access denied if no match, Access granted for read or staff edit, otherwise Permission denied."
+        ]
+      },
+      "after": {
+        "story": "Three fictional account pairs are stored in parallel arrays. Reader and guest can read; staff can also edit.",
+        "req": [
+          "Store the three account pairs reader/Book1, staff/Book2 and guest/Book3 in parallel arrays.",
+          "Ask for the username, password and action. Search for a username and password that match at the same array index.",
+          "Display Access denied if no account matches. If an account matches, display Access granted for read, or for edit by staff. Display Permission denied for other actions."
+        ]
+      }
+    },
+    {
+      "id": "515",
+      "before": {
+        "story": "Two fictional accounts have independent failure counters. Process exactly four username/password pairs. Unknown usernames are denied without changing counters.",
+        "req": [
+          "Store guide/Art1 and curator/Art2 with zero failures in parallel arrays.",
+          "For each attempt find the username. An account locks at two consecutive wrong passwords; a successful login before lockout resets that account's counter only.",
+          "Output each attempt result, then guide and curator failure counts on separate lines."
+        ]
+      },
+      "after": {
+        "story": "Two fictional accounts have independent failure counters. Process exactly four username/password pairs. Unknown usernames are denied without changing counters.",
+        "req": [
+          "Store guide/Art1 and curator/Art2 in parallel arrays, with a separate failure count of zero for each account.",
+          "For each of the four attempts, find the username. Lock an account when its own count reaches two consecutive wrong passwords. A successful login before lockout resets only that account's count. Deny unknown usernames without changing either count.",
+          "Display the result of each attempt, followed by the failure counts for guide and curator on separate lines."
+        ]
+      }
+    }
+  ]
+}

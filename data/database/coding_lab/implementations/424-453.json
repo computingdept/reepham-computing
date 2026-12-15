@@ -17,9 +17,9 @@
       ],
       "learningFocus": "Combine independently generated fields and successive DIV/MOD decomposition.",
       "req": [
-        "Generate pounds and pence, calculate total pence and display it.",
-        "Define showChange to calculate each denomination and reduce the remaining amount using MOD.",
-        "Call showChange and display coin counts in the specified order."
+        "Generate the random pounds and pence values. Convert the amount into total pence and display it.",
+        "Define showChange(amount) to calculate the number of coins of each denomination, using MOD to calculate the amount remaining after each denomination.",
+        "Call showChange with the total amount. Display the counts for 100p, 20p, 5p and 1p coins on separate lines in that order."
       ],
       "hints": [
         "Use amount DIV 100 and amount MOD 100.",
@@ -159,9 +159,9 @@
       ],
       "learningFocus": "Compose decoding, coordinate transformation and re-encoding.",
       "req": [
-        "Define rowOf, columnOf and encode with suitable parameters.",
-        "Generate one code, decode it, and calculate rotated coordinates.",
-        "Call encode with rotated coordinates and output the four required values."
+        "Define rowOf, columnOf and encode with the parameters specified in the question.",
+        "Generate one random code. Call rowOf and columnOf to obtain its original coordinates, then calculate the rotated coordinates.",
+        "Call encode with the rotated coordinates. Display the original code, original row, original column and rotated code on separate lines."
       ],
       "hints": [
         "A row index of 0 maps to 3; a column index of 0 maps to 4.",
@@ -299,9 +299,9 @@
       ],
       "learningFocus": "Apply an overriding condition before overlapping Boolean conditions in a function.",
       "req": [
-        "Define taskType with two parameters and apply the resource-zero rule first.",
-        "Generate both values separately and call taskType.",
-        "Display both generated values and the returned category."
+        "Define taskType with two parameters. Check for zero resources first and apply the remaining rules in the stated order.",
+        "Generate the workload and resource level separately, then call taskType.",
+        "Display workload, resources and the returned task type on separate lines."
       ],
       "hints": [
         "Check resources == 0 before other rules.",
@@ -556,9 +556,9 @@
       ],
       "learningFocus": "Combine weighted categories, an overriding rule and category-dependent calculation.",
       "req": [
-        "Define route with the closure override and weighted intervals.",
-        "Define duration using routeName and congestion.",
-        "Generate both values, call both functions in order and display the four results."
+        "Define route(draw,congestion). Check whether the route is Closed before using the draw to choose North, East or West.",
+        "Define duration(routeName,congestion) to return the journey time using the stated rules.",
+        "Generate the draw and congestion values separately. Call route, then pass its returned value and congestion to duration. Display draw, congestion, route and duration on separate lines."
       ],
       "hints": [
         "Check congestion == 4 before any draw ranges.",
@@ -1066,9 +1066,9 @@
       ],
       "learningFocus": "Combine nested iteration, two-dimensional random indexing and counting tied maxima.",
       "req": [
-        "Declare and initialise the 2D visits array with nested loops.",
-        "Generate six coordinate pairs, display each pair and update the selected cell.",
-        "Traverse the array; reset ties to 1 on a new maximum, increment ties for an equal maximum. Display highest and ties."
+        "Declare the 2 × 3 visits array and use nested loops to initialise every element to zero.",
+        "Generate six random coordinate pairs. Display each as row,column with no spaces and increase the count in the selected cell.",
+        "Use nested loops to examine the counts. When a new highest count is found, reset the number of tied cells to 1. When an equal highest count is found, increase the number of tied cells. Display the highest count followed by the number of tied cells."
       ],
       "hints": [
         "Use visits[row,column] = visits[row,column] + 1.",

@@ -17,9 +17,9 @@
       ],
       "learningFocus": "Check length first, then prefix and hyphen, then ensure each of the final three characters is a digit 0–9.",
       "req": [
-        "Input the five-character label.",
-        "Check length first, then prefix and hyphen, then ensure each of the final three characters is a digit 0–9.",
-        "Only after these checks, cast the digits. Output Valid if the final digit equals (first digit + second digit) MOD 10, otherwise Invalid."
+        "Ask for the label as text.",
+        "Check that it has five characters before extracting any characters. Check that it begins with A or B followed by a hyphen, and that each of the last three characters is a digit from 0 to 9.",
+        "Only after these checks pass, cast the digits to integers. Display Valid if the check digit equals the sum of the first two digits MOD 10. Display Invalid if any check fails."
       ],
       "hints": [
         "Guard substring calls with a length check.",
@@ -146,9 +146,9 @@
       ],
       "learningFocus": "Reject a start before 9, an end after 17 or an end not later than start. Then reject duration greater than three hours. Then reject overlap with 12–14.",
       "req": [
-        "Input start hour and end hour as whole numbers.",
-        "Reject a start before 9, an end after 17 or an end not later than start. Then reject duration greater than three hours. Then reject overlap with 12–14.",
-        "Output Time invalid, Duration invalid, Clash or Valid followed by duration on the next line."
+        "Ask for the start hour and end hour as whole numbers.",
+        "First reject invalid times: start before 9, end after 17 or end no later than start. Then reject durations greater than three hours. Finally, check for overlap with the existing 12 to 14 booking.",
+        "Display Time invalid, Duration invalid or Clash for the first failed check. If all checks pass, display Valid followed by the duration on the next line."
       ],
       "hints": [
         "Check the order and operating hours before calculating duration.",
@@ -467,9 +467,9 @@
       ],
       "learningFocus": "Before each entry calculate the maximum score as 100 - (3 - accepted); reject scores below zero, above this maximum or not greater than the previous accepted score.",
       "req": [
-        "Track accepted scores, previous score, total and rejection count.",
-        "Before each entry calculate the maximum score as 100 - (3 - accepted); reject scores below zero, above this maximum or not greater than the previous accepted score.",
-        "Output sum and rejection count on separate lines."
+        "Track the number of accepted scores, the previous accepted score, the running total and the rejection count.",
+        "Before each entry, calculate the maximum allowed score using 100 - (3 - accepted), where accepted is the number of scores already accepted. Reject scores below zero, above this maximum or not greater than the previous accepted score.",
+        "After accepting four scores, display their sum followed by the rejection count on separate lines."
       ],
       "hints": [
         "Start previousScore at -1.",
@@ -2417,9 +2417,9 @@
       ],
       "learningFocus": "Authenticate clerk/Desk8 or manager/Lead4. Unknown or mismatched credentials output Access denied.",
       "req": [
-        "Input username, password and action.",
-        "Authenticate clerk/Desk8 or manager/Lead4. Unknown or mismatched credentials output Access denied.",
-        "For authenticated accounts output Access granted for an allowed action, otherwise Permission denied."
+        "Ask for the username, password and requested action.",
+        "Check whether the username and password match either complete account pair: clerk/Desk8 or manager/Lead4. Display Access denied for any other combination.",
+        "For authenticated users, display Access granted if their role permits the requested action, or Permission denied otherwise."
       ],
       "hints": [
         "Set a role only after matching both credentials.",
@@ -2522,9 +2522,9 @@
       ],
       "learningFocus": "Both password Tool3 and code 0421 must match. If either is wrong output Access denied.",
       "req": [
-        "Input password, code and age in whole seconds (non-negative).",
-        "Both password Tool3 and code 0421 must match. If either is wrong output Access denied.",
-        "If credentials match but age is outside 0–60 inclusive output Code expired; otherwise Access granted."
+        "Ask for the password, demonstration code and the code's age in whole seconds (zero or more).",
+        "Check that the password is Tool3 and the code is 0421. Display Access denied if either is incorrect.",
+        "If both credentials match, display Code expired if the code's age is outside 0 to 60 seconds, including both limits as valid. Otherwise display Access granted."
       ],
       "hints": [
         "Keep the code as text to preserve zero.",
@@ -2623,9 +2623,9 @@
       ],
       "learningFocus": "If already locked, do not change the count. Otherwise correct password Edit6 resets count to zero; incorrect password increases count by one.",
       "req": [
-        "Input previous failures (0–3 inclusive) and password.",
-        "If already locked, do not change the count. Otherwise correct password Edit6 resets count to zero; incorrect password increases count by one.",
-        "Output Locked, Access granted or Access denied as appropriate, then updated count."
+        "Ask for the previous failure count (0 to 3) and password.",
+        "If the account is already locked, leave the count unchanged. Otherwise, reset the count to zero for the correct password Edit6, or increase it by one for an incorrect password.",
+        "Display Locked if the account is locked, Access granted for a successful login, or Access denied for an unsuccessful login that has not locked the account. Then display the updated failure count."
       ],
       "hints": [
         "Check existing lock before comparing password.",
@@ -2725,9 +2725,9 @@
       ],
       "learningFocus": "Input username, password and action; search for the matching username and password at the same index.",
       "req": [
-        "Store reader/Book1, staff/Book2 and guest/Book3.",
-        "Input username, password and action; search for the matching username and password at the same index.",
-        "Output Access denied if no match, Access granted for read or staff edit, otherwise Permission denied."
+        "Store the three account pairs reader/Book1, staff/Book2 and guest/Book3 in parallel arrays.",
+        "Ask for the username, password and action. Search for a username and password that match at the same array index.",
+        "Display Access denied if no account matches. If an account matches, display Access granted for read, or for edit by staff. Display Permission denied for other actions."
       ],
       "hints": [
         "Start matchedIndex at -1.",
@@ -2960,9 +2960,9 @@
       ],
       "learningFocus": "For each attempt find the username. An account locks at two consecutive wrong passwords; a successful login before lockout resets that account's counter only.",
       "req": [
-        "Store guide/Art1 and curator/Art2 with zero failures in parallel arrays.",
-        "For each attempt find the username. An account locks at two consecutive wrong passwords; a successful login before lockout resets that account's counter only.",
-        "Output each attempt result, then guide and curator failure counts on separate lines."
+        "Store guide/Art1 and curator/Art2 in parallel arrays, with a separate failure count of zero for each account.",
+        "For each of the four attempts, find the username. Lock an account when its own count reaches two consecutive wrong passwords. A successful login before lockout resets only that account's count. Deny unknown usernames without changing either count.",
+        "Display the result of each attempt, followed by the failure counts for guide and curator on separate lines."
       ],
       "hints": [
         "Use -1 for an unknown username.",

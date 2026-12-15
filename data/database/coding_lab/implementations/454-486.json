@@ -662,9 +662,9 @@
       ],
       "learningFocus": "Rebuild a fixed-width numeric field after arithmetic.",
       "req": [
-        "Extract ID and count; add quantity.",
-        "Convert updated count to text and pad with zeros.",
-        "Extract final two characters and output updated record."
+        "Extract the ID and stock count. Add the entered quantity to the numeric stock count.",
+        "Convert the updated count to text and place 00 before it.",
+        "Extract the final two characters, join them to the unchanged ID and display the updated record."
       ],
       "hints": [
         "Use int for count.",
@@ -786,9 +786,9 @@
       ],
       "learningFocus": "Compare corresponding numeric fields to calculate a rate.",
       "req": [
-        "Extract ID and numeric readings and days.",
-        "Calculate differences and mean usage.",
-        "Output ID and results."
+        "Extract the ID, both meter readings and both day numbers. Treat the readings and day numbers as integers.",
+        "Calculate units used and elapsed days by subtraction, then calculate the mean units used per day.",
+        "Display the ID, units used, elapsed days and mean usage in that order."
       ],
       "hints": [
         "Preserve ID as text.",
@@ -912,9 +912,9 @@
       ],
       "learningFocus": "Reorder fields and append a derived check digit.",
       "req": [
-        "Extract ID, weight and zone.",
-        "Calculate check digit.",
-        "Construct and output summary then weight."
+        "Extract the three-digit parcel ID, two-digit weight and two-digit zone from the record.",
+        "Calculate the check digit using (weight * 3 + zone) MOD 10.",
+        "Join the original zone text, parcel ID and check digit to form the compact record. Display it, followed by the original weight as a number."
       ],
       "hints": [
         "Keep zone text separately from number.",
@@ -1030,9 +1030,9 @@
       ],
       "learningFocus": "Combine a matching record key and interval comparisons.",
       "req": [
-        "Extract both IDs and time intervals.",
-        "Test matching IDs and strict interval overlap.",
-        "Output result."
+        "Extract the room IDs, starting hours and ending hours from both records.",
+        "Check whether the room IDs match and the bookings overlap. Treat bookings that only touch at an endpoint as not overlapping.",
+        "Display Clash if both conditions are met, or Clear otherwise."
       ],
       "hints": [
         "Keep ID as text.",
@@ -1146,9 +1146,9 @@
       ],
       "learningFocus": "Rank records by primary and secondary fields.",
       "req": [
-        "Extract IDs, points and penalties.",
-        "Apply grouped comparison with tie-break.",
-        "Output selected ID."
+        "Extract the team IDs, points and penalties from both records.",
+        "Compare the points first, then penalties if the points are equal. Choose the first team if both comparisons are equal.",
+        "Display the winning team's ID."
       ],
       "hints": [
         "Points have priority.",
@@ -1257,9 +1257,9 @@
       ],
       "learningFocus": "Ordered classification using several record fields.",
       "req": [
-        "Extract weight, service and destination.",
-        "Check oversize then grouped priority rule.",
-        "Output class."
+        "Extract the weight, service code and destination code from the record.",
+        "Check for weight greater than 20 first. If not oversize, check whether the service is E or whether the destination is R and the weight is at most 10.",
+        "Display Oversize, Priority or Standard using the stated rules."
       ],
       "hints": [
         "Cast weight.",
@@ -1370,9 +1370,9 @@
       ],
       "learningFocus": "Compare paired records and classify discrepancies once.",
       "req": [
-        "Initialize both mismatch counts.",
-        "Read three pairs; compare IDs first and quantities only for matching IDs.",
-        "Output both counts."
+        "Initialise separate counters for ID mismatches and quantity mismatches.",
+        "Read three pairs of records. For each pair, compare the IDs first. Compare the quantities only if the IDs match, and update the appropriate counter.",
+        "Display the ID mismatch count followed by the quantity mismatch count."
       ],
       "hints": [
         "Extract keys and quantities.",
@@ -1526,9 +1526,9 @@
       ],
       "learningFocus": "Retain previous fields while scanning a record stream.",
       "req": [
-        "Read first record and store ID and status.",
-        "Read three more; test matching ID and A-to-R transition before updating previous fields.",
-        "Output count."
+        "Read the first record and store its ID and status.",
+        "Read the next three records in turn. Compare the current ID and status with those of the immediately previous record. Count a change only when the ID matches and the status changes from A to R. Update the previous ID and status after each comparison.",
+        "Display the count."
       ],
       "hints": [
         "Initialize count to zero.",
@@ -1685,9 +1685,9 @@
       ],
       "learningFocus": "Retain record key with derived ranking fields and tie-break.",
       "req": [
-        "Initialize best value and urgency to -1.",
-        "Read four records, calculate value and compare ranking fields.",
-        "Update winner fields together and output after loop."
+        "Initialise best value and best urgency to -1.",
+        "Read four records in turn. Calculate each order's value by multiplying quantity by unit price. Compare the value first, then urgency if the values are equal. Keep the earlier record if both are equal.",
+        "Whenever a better record is found, update its ID, value and urgency together. After the loop, display the winning ID, value and urgency."
       ],
       "hints": [
         "Extract numeric fields at 3, 5 and 7.",
@@ -3810,9 +3810,9 @@
       ],
       "learningFocus": "S crates hold 6 items and L crates hold 12. Reject unknown crate types first, then quantities outside 1–120, then quantities greater than stock, then incomplete crates.",
       "req": [
-        "Input crate type S or L, quantity and available stock.",
-        "S crates hold 6 items and L crates hold 12. Reject unknown crate types first, then quantities outside 1–120, then quantities greater than stock, then incomplete crates.",
-        "Output Type invalid, Range invalid, Stock insufficient, Incomplete crate or Valid followed on a new line by the number of crates."
+        "Ask for crate type S or L, requested quantity and available stock.",
+        "S crates hold 6 items and L crates hold 12. Check in this order: unknown crate type, quantity outside 1 to 120, quantity greater than available stock, and quantity that cannot fill a whole number of crates.",
+        "Display the first applicable error: Type invalid, Range invalid, Stock insufficient or Incomplete crate. If all checks pass, display Valid followed by the number of crates on a new line."
       ],
       "hints": [
         "Use selection to set crateSize to 6, 12 or 0.",
