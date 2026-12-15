@@ -59,6 +59,7 @@
   }
   async function readCurriculum(id){
     const fields={
+      catchup:['course','lesson_id','stage_order','stage','protected','preview_question_refs','preview_objective_orders','preview_knowledge_orders','preview_vocabulary_pool_orders','preview_worked_example_legacy_ref','authored_exact_knowledge_map','authored_exact_vocabulary_map'],
       lessons:['course','lesson_id','hub_title','year_group','route_status'],
       objectives:['course','lesson_id','objective_order','objective_text'],
       vocabulary:['course','lesson_id','term_order','term','definition'],
@@ -76,13 +77,45 @@
       if(rows.some(r=>!Number.isInteger(Number(r[key]))||Number(r[key])<1||required.some(k=>!r[k]?.trim()))||new Set(rows.map(r=>Number(r[key]))).size!==rows.length)throw Error('Incomplete curriculum records '+id);
       return rows.slice().sort((a,b)=>Number(a[key])-Number(b[key]));
     };
-    const meta=data.lessons[0],objectives=ordered(data.objectives,'objective_order',['objective_text']).map(r=>r.objective_text);
-    const concepts=ordered(data.new_learning,'stage_order',['stage_title','teaching_text']).map(r=>[r.stage_title,r.teaching_text]);
-    const vocab=ordered(data.vocabulary,'term_order',['term','definition']).map(r=>[r.term,r.definition]);
+    const register=ordered(data.catchup,'stage_order',['stage','protected']);
+    if(register.length!==5||register.some((r,i)=>Number(r.stage_order)!==i+1||r.stage!==['do_now','i_do','we_do','you_do','review'][i]||r.protected!=='no'))throw Error('Invalid Catch Up register '+id);
+    const [retrievalRow,learningRow]=register,generated=Number(id)>=31;
+    const splitRefs=value=>value?value.split(';'):[];
+    const select=(rows,key,refs)=>{
+      const keys=splitRefs(refs);
+      if(!keys.length||new Set(keys).size!==keys.length)throw Error('Missing or duplicate Catch Up selections '+id+' '+key);
+      return keys.map(k=>{
+        const row=rows.find(r=>r[key]===k);
+        if(!row)throw Error('Unknown Catch Up reference '+id+' '+key+' '+k);
+        return row;
+      });
+    };
+    const objectiveRows=ordered(data.objectives,'objective_order',['objective_text']);
+    const conceptRows=ordered(data.new_learning,'stage_order',['stage_title','teaching_text']);
+    const vocabularyRows=ordered(data.vocabulary,'term_order',['term','definition']);
+    const meta=data.lessons[0],objectives=select(objectiveRows,'objective_order',learningRow.preview_objective_orders).map(r=>r.objective_text);
+    const concepts=(generated?select(conceptRows,'stage_order',learningRow.preview_knowledge_orders):conceptRows).map(r=>[r.stage_title,r.teaching_text]);
+    const vocab=(generated?select(vocabularyRows,'term_order',learningRow.preview_vocabulary_pool_orders):vocabularyRows).map(r=>[r.term,r.definition]);
+    if(generated&&learningRow.preview_worked_example_legacy_ref!=='lessons/j277/autumn2-'+id+'.json#'+id+'.m')throw Error('Unverified worked example source '+id);
     if(!objectives.length||unique(concepts.map(r=>r[1])).length<3||unique(vocab.map(r=>r[1])).length<3||!meta.hub_title.trim()||!['10','11'].includes(meta.year_group))throw Error('Insufficient shared curriculum material '+id);
     const retrieval=ordered(data.do_now,'question_number',['question_id','question','format']);
     if(retrieval.length!==4||retrieval.some((q,i)=>Number(q.question_number)!==i+1||q.question_id!=='J277-L'+id+'-Q'+(i+1)))throw Error('Incomplete retrieval records '+id);
-    return {meta,objectives,concepts,vocab,retrieval};
+    const questionRefs=splitRefs(retrievalRow.preview_question_refs);
+    if(questionRefs.length<2||questionRefs.length>3||questionRefs.some((ref,i)=>ref!==retrieval[i].question_id))throw Error('Invalid registered retrieval selection '+id);
+    const authoredMap=(value,pattern,rows,key)=>{
+      const result=new Map();
+      for(const ref of splitRefs(value)){
+        const m=pattern.exec(ref);
+        if(!m||result.has(m[1]))throw Error('Invalid authored Catch Up mapping '+id);
+        const target=rows.find(r=>r[key]===m[2]);
+        if(!target)throw Error('Unknown authored Catch Up reference '+id);
+        result.set(m[1],target);
+      }
+      return result;
+    };
+    const authoredKnowledge=authoredMap(learningRow.authored_exact_knowledge_map,/^(1\.\d+)=(\d+)$/,conceptRows,'stage_order');
+    const authoredVocabulary=authoredMap(learningRow.authored_exact_vocabulary_map,/^(1\.\d+\.\d+)=(\d+)$/,vocabularyRows,'term_order');
+    return {meta,objectives,concepts,vocab,retrieval,questionRefs,authoredKnowledge,authoredVocabulary};
   }
   // Published Q1/Q2 are native self-marking formats. Do not invent distractors,
   // flatten a worked challenge or silently drop visual dependencies.
@@ -91,10 +124,11 @@
     const questions=stage.questions.map((old,i)=>{
       if(i===3)return old;
       const row=curriculum.retrieval[i];
+      if(!curriculum.questionRefs.includes(row.question_id))return old;
       // Short, text-only Q3 can be recalled and self-checked without inventing
       // distractors. Keep media-dependent and authored fallback slots intact.
       if(i===2){
-        if(row.format!=='constructed_response'||row.source_status!=='reviewed_replacement_conditional'||row.question_resources_json||row.question_code||row.worked_answer_json||!row.answer.trim())return old;
+        if(row.format!=='constructed_response'||row.source_status!=='reviewed_replacement_conditional'||row.question_resources_json||row.question_code||row.worked_answer_json||!row.answer.trim())throw Error('Unsafe registered self-check '+row.question_id);
         return {id:old.id,kind:'selfcheck',prompt:row.question,answer:row.answer,
           feedback:[row.explanation,row.correction].filter(Boolean).join(' '),source_question_id:row.question_id};
       }
@@ -137,7 +171,7 @@
       return {...stage,minutes:minutes[i],blocks:distinctBlocks,questions:questions.length?questions:stage.questions};
     });
     return {...config,estimated_minutes:15,stages,curriculum_preview:{...config.curriculum_preview,
-      delivery:'essential_learning',timing_status:'target_not_timed',
+      delivery:'essential_learning',timing_status:'target_not_timed',reference_register:'data/database/catchup.csv',
       retrieval_selfcheck:stages[0].questions.filter(q=>q.kind==='selfcheck').map(q=>q.source_question_id),
       objective_question_count:stages.slice(1).reduce((n,stage)=>n+stage.questions.length,0)}};
   }
@@ -249,23 +283,34 @@
     const stages=config.stages.slice(),learn=stages[1];
     stages[0]=mergeRetrieval(stages[0],curriculum);
     const vocab=new Map(curriculum.vocab.map(([term,definition])=>[clean(term).toLowerCase(),{term,definition}]));
-    let exactVocabularyMatches=0,unreconciledVocabularyItems=0;
-    stages[1]={...learn,blocks:learn.blocks.map(block=>{
+    let exactVocabularyMatches=0,unreconciledVocabularyItems=0,exactKnowledgeMatches=0;
+    stages[1]={...learn,blocks:learn.blocks.map((block,b)=>{
+      const knowledge=curriculum.authoredKnowledge.get('1.'+b);
+      if(knowledge){
+        if(block.type!=='paragraph'||clean(block.title)!==clean(knowledge.stage_title)||clean(block.text)!==clean(knowledge.teaching_text))throw Error('Authored knowledge requires reconciliation '+config.id+' block '+b);
+        exactKnowledgeMatches++;
+        return {...block,title:knowledge.stage_title,text:knowledge.teaching_text};
+      }
       if(block.type!=='facts'||!Array.isArray(block.items))return block;
-      return {...block,items:block.items.map(item=>{
-        if(typeof item!=='string')return item;
-        const m=/^(.+?)\s+[—–]\s+(.+)$/.exec(item);
-        if(!m)return item;
-        const current=vocab.get(clean(m[1]).toLowerCase());
-        if(!current)return item;
-        if(clean(m[2])!==clean(current.definition)){unreconciledVocabularyItems++;return item;}
-        exactVocabularyMatches++;
-        return current.term+' — '+current.definition;
+      return {...block,items:block.items.map((item,j)=>{
+        const mapped=curriculum.authoredVocabulary.get('1.'+b+'.'+j);
+        const m=typeof item==='string'&&/^(.+?)\s+[—–]\s+(.+)$/.exec(item);
+        if(mapped){
+          if(!m||clean(m[1]).toLowerCase()!==clean(mapped.term).toLowerCase()||clean(m[2])!==clean(mapped.definition))throw Error('Authored vocabulary requires reconciliation '+config.id+' block '+b);
+          exactVocabularyMatches++;
+          return mapped.term+' — '+mapped.definition;
+        }
+        if(m){
+          const current=vocab.get(clean(m[1]).toLowerCase());
+          if(current&&clean(m[2])!==clean(current.definition))unreconciledVocabularyItems++;
+        }
+        return item;
       })};
     })};
+    if(exactKnowledgeMatches!==curriculum.authoredKnowledge.size||exactVocabularyMatches!==curriculum.authoredVocabulary.size)throw Error('Unused authored Catch Up mapping '+config.id);
     return compactPreview({...config,title:curriculum.meta.hub_title,year:Number(curriculum.meta.year_group),stages,
-      curriculum_preview:{shared:['lessons','objectives','do_now_q1_q2',...(exactVocabularyMatches?['vocabulary']:[])],legacy:['do_now_q3_fallbacks','do_now_q4','new_learning','i_do','we_do','you_do','review'],
-      objectives:curriculum.objectives,exactVocabularyMatches,unreconciledVocabularyItems,status:'teacher_review_pending',
+      curriculum_preview:{shared:['lessons','objectives','do_now_q1_q2',...(exactVocabularyMatches?['vocabulary']:[]),...(exactKnowledgeMatches?['new_learning_partial']:[])],legacy:['do_now_q3_fallbacks','do_now_q4','new_learning','i_do','we_do','you_do','review'],
+      objectives:curriculum.objectives,exactKnowledgeMatches,exactVocabularyMatches,unreconciledVocabularyItems,status:'teacher_review_pending',
       note:'Authored knowledge and practice retained without appending duplicate explanations. Unmatched glossary wording remains for reconciliation.'}});
   }
   window.J277CatchupBuilder={build,buildCurriculumPreview:id=>build(id,{curriculum:true}),previewAuthored};
