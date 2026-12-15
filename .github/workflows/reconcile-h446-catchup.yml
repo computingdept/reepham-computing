@@ -1,0 +1,27 @@
+name: Reconcile H446 Catch Up source references
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'qa/catchup/reconcile_h446.py'
+      - '.github/workflows/reconcile-h446-catchup.yml'
+      - 'data/database/catchup.csv'
+      - 'data/database/new_learning.csv'
+      - 'data/database/vocabulary.csv'
+      - 'data/catchup/h446-*.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconcile all eligible authored lessons
+        run: python3 qa/catchup/reconcile_h446.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h446-catchup-reconciliation
+          path: qa/catchup/h446-reconciliation-result.json
+          if-no-files-found: error
