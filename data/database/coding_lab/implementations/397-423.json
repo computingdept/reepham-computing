@@ -2066,9 +2066,9 @@
       ],
       "learningFocus": "Convert one random integer into two related coordinates using subprograms.",
       "req": [
-        "Define getRow and getColumn using integer division and remainder.",
-        "Generate one integer from 1 to 24 and call both functions with that same seat number.",
-        "Display the seat number, row and column in order."
+        "Define getRow and getColumn to return row and column numbers starting at 1, using DIV and MOD.",
+        "Generate one random integer from 1 to 24. Call both functions using that same seat number.",
+        "Display the seat number, row and column on separate lines in that order."
       ],
       "hints": [
         "Subtract 1 from seat before DIV or MOD.",
@@ -2193,9 +2193,9 @@
       ],
       "learningFocus": "Guarantee two different random choices through modular arithmetic.",
       "req": [
-        "Declare and populate a four-element array in the stated order.",
-        "Generate firstIndex and non-zero offset; calculate secondIndex using MOD.",
-        "Display both selected task names in order."
+        "Declare a four-element array containing READ, DRAW, SORT and WRITE in that order.",
+        "Generate firstIndex from 0 to 3 and offset from 1 to 3. Calculate secondIndex using the given MOD expression.",
+        "Display the two selected task names on separate lines, firstIndex first."
       ],
       "hints": [
         "Use random(0,3) and random(1,3).",
@@ -2447,9 +2447,9 @@
       ],
       "learningFocus": "Model unequal selection probabilities using ranges and a returning function.",
       "req": [
-        "Define activityName with one parameter and three selection outcomes.",
-        "Generate one random integer from 1 to 10 and pass it to the function.",
-        "Display the draw and returned activity name."
+        "Define activityName with one parameter. Use selection to return Craft for 1 to 5, Music for 6 to 8 or Sport for 9 to 10.",
+        "Generate one random integer from 1 to 10 and pass it to activityName.",
+        "Display the random number and returned activity name on separate lines."
       ],
       "hints": [
         "Test draw <= 5 before draw <= 8.",
@@ -2571,9 +2571,9 @@
       ],
       "learningFocus": "Order overlapping conditions correctly in a scoring function.",
       "req": [
-        "Define pairScore with two parameters and check the special pair of sixes before general equality.",
-        "Generate and store two random values and call the function.",
-        "Display the two values and returned score."
+        "Define pairScore with two parameters. Check whether both values are 6 before checking whether they are equal. Return the score using the stated rules.",
+        "Generate and store two random integers from 1 to 6. Call pairScore with both values.",
+        "Display the two generated values and their score on separate lines."
       ],
       "hints": [
         "First test first == 6 AND second == 6.",
@@ -2693,9 +2693,9 @@
       ],
       "learningFocus": "Combine arithmetic and Boolean selection with an override rule.",
       "req": [
-        "Generate damage and urgency separately and calculate priority.",
-        "Use selection in the stated order, including the OR override.",
-        "Display the three values followed by the correct category."
+        "Generate damage and urgency separately, each from 0 to 10. Calculate priority as damage multiplied by 2, plus urgency.",
+        "Use selection to check the Immediate condition first (damage is 10 OR priority is at least 24), then the Soon condition, otherwise choose Routine.",
+        "Display damage, urgency and priority on separate lines, followed by the chosen category."
       ],
       "hints": [
         "Compute damage * 2 + urgency before selection.",
@@ -2817,9 +2817,9 @@
       ],
       "learningFocus": "Use random values to update an indexed frequency table.",
       "req": [
-        "Declare and initialise a three-element frequency array.",
-        "Use a for loop to generate six draws, display each and increment the matching array element.",
-        "After the loop display the three frequencies in order."
+        "Declare a three-element frequency array and set each element to zero.",
+        "Use a for loop to generate six random numbers from 1 to 3. Display each number and increase the matching frequency array element.",
+        "After the loop, display the counts for 1, 2 and 3 on separate lines in that order."
       ],
       "hints": [
         "Array indices are 0 to 2 but draws are 1 to 3.",

@@ -1,0 +1,863 @@
+{
+  "scope": "level_3_clarity_natural_language_batch_3",
+  "source_commit": "e5dc435a227a6c0420d50a6e72ca798f032dca5b",
+  "reviewed": 48,
+  "clarified": 35,
+  "retained": 13,
+  "policy": "Only story and requirement wording changed; IDs, requirement counts, code, tests and other fields unchanged. Database and embedded fallback verified for affected records; browser and automated terminal tests pending.",
+  "audit": [
+    {
+      "id": "342",
+      "status": "retained"
+    },
+    {
+      "id": "343",
+      "status": "clarified"
+    },
+    {
+      "id": "344",
+      "status": "retained"
+    },
+    {
+      "id": "345",
+      "status": "clarified"
+    },
+    {
+      "id": "346",
+      "status": "retained"
+    },
+    {
+      "id": "347",
+      "status": "clarified"
+    },
+    {
+      "id": "348",
+      "status": "retained"
+    },
+    {
+      "id": "349",
+      "status": "clarified"
+    },
+    {
+      "id": "350",
+      "status": "clarified"
+    },
+    {
+      "id": "378",
+      "status": "clarified"
+    },
+    {
+      "id": "379",
+      "status": "clarified"
+    },
+    {
+      "id": "380",
+      "status": "clarified"
+    },
+    {
+      "id": "381",
+      "status": "clarified"
+    },
+    {
+      "id": "382",
+      "status": "retained"
+    },
+    {
+      "id": "383",
+      "status": "clarified"
+    },
+    {
+      "id": "384",
+      "status": "clarified"
+    },
+    {
+      "id": "385",
+      "status": "clarified"
+    },
+    {
+      "id": "386",
+      "status": "clarified"
+    },
+    {
+      "id": "414",
+      "status": "clarified"
+    },
+    {
+      "id": "415",
+      "status": "clarified"
+    },
+    {
+      "id": "416",
+      "status": "retained"
+    },
+    {
+      "id": "417",
+      "status": "clarified"
+    },
+    {
+      "id": "418",
+      "status": "clarified"
+    },
+    {
+      "id": "419",
+      "status": "clarified"
+    },
+    {
+      "id": "420",
+      "status": "clarified"
+    },
+    {
+      "id": "421",
+      "status": "retained"
+    },
+    {
+      "id": "422",
+      "status": "retained"
+    },
+    {
+      "id": "450",
+      "status": "clarified"
+    },
+    {
+      "id": "451",
+      "status": "clarified"
+    },
+    {
+      "id": "452",
+      "status": "clarified"
+    },
+    {
+      "id": "453",
+      "status": "clarified"
+    },
+    {
+      "id": "454",
+      "status": "clarified"
+    },
+    {
+      "id": "455",
+      "status": "clarified"
+    },
+    {
+      "id": "456",
+      "status": "clarified"
+    },
+    {
+      "id": "457",
+      "status": "clarified"
+    },
+    {
+      "id": "458",
+      "status": "clarified"
+    },
+    {
+      "id": "480",
+      "status": "retained"
+    },
+    {
+      "id": "481",
+      "status": "retained"
+    },
+    {
+      "id": "482",
+      "status": "clarified"
+    },
+    {
+      "id": "483",
+      "status": "clarified"
+    },
+    {
+      "id": "484",
+      "status": "retained"
+    },
+    {
+      "id": "485",
+      "status": "clarified"
+    },
+    {
+      "id": "504",
+      "status": "clarified"
+    },
+    {
+      "id": "505",
+      "status": "retained"
+    },
+    {
+      "id": "506",
+      "status": "clarified"
+    },
+    {
+      "id": "507",
+      "status": "clarified"
+    },
+    {
+      "id": "508",
+      "status": "clarified"
+    },
+    {
+      "id": "509",
+      "status": "retained"
+    }
+  ],
+  "changes": [
+    {
+      "id": "343",
+      "before": {
+        "story": "A fulfilment centre identifies a parcel with a three-character depot code and a three-digit parcel number. Define a function buildCode(depot,number) returning depot joined to the three-digit number with a hyphen. The number is entered as text so leading zeros are retained. Define a procedure showLabel(depot,number) which calls buildCode and prints the returned code prefixed with Parcel: followed by one space. Input a depot code and a three-digit number, then call showLabel.",
+        "req": [
+          "Define buildCode with two string parameters and return the hyphenated code.",
+          "Define showLabel with two parameters; call buildCode inside it and print the formatted label.",
+          "Input depot and parcel number as strings and call showLabel."
+        ]
+      },
+      "after": {
+        "story": "A fulfilment centre identifies a parcel with a three-character depot code and a three-digit parcel number. Define a function buildCode(depot,number) returning depot joined to the three-digit number with a hyphen. The number is entered as text so leading zeros are retained. Define a procedure showLabel(depot,number) which calls buildCode and prints the returned code prefixed with Parcel: followed by one space. Input a depot code and a three-digit number, then call showLabel.",
+        "req": [
+          "Define buildCode with two string parameters. Return the depot code, a hyphen and the parcel number joined together.",
+          "Define showLabel with two parameters. Call buildCode inside it and display Parcel: followed by one space and the returned code.",
+          "Ask for the depot code and parcel number as strings, then call showLabel."
+        ]
+      }
+    },
+    {
+      "id": "345",
+      "before": {
+        "story": "A bookshop offers a discount of 10% on purchases of £20 or more. Prices are stored in whole pence. Define a Boolean function qualifies(total) returning whether the total reaches 2000 pence. Define a function discount(total) which calls qualifies and returns the whole-pence discount (total DIV 10 if eligible, otherwise zero). Input a non-negative whole-pence total and display the amount payable after subtracting the discount.",
+        "req": [
+          "Define qualifies(total) to return the threshold comparison.",
+          "Define discount(total) with selection based on a call to qualifies; return the correct discount.",
+          "Input the original total, call discount and subtract the returned amount before displaying the payable amount."
+        ]
+      },
+      "after": {
+        "story": "A bookshop offers a discount of 10% on purchases of £20 or more. Prices are stored in whole pence. Define a Boolean function qualifies(total) returning whether the total reaches 2000 pence. Define a function discount(total) which calls qualifies and returns the whole-pence discount (total DIV 10 if eligible, otherwise zero). Input a non-negative whole-pence total and display the amount payable after subtracting the discount.",
+        "req": [
+          "Define qualifies(total) to return true if the total is at least 2000 pence, or false otherwise.",
+          "Define discount(total). Call qualifies and use selection to return total DIV 10 if eligible, or zero otherwise.",
+          "Ask for the original total in pence. Call discount, subtract the returned discount and display the amount payable."
+        ]
+      }
+    },
+    {
+      "id": "347",
+      "before": {
+        "story": "Define function difference(actual,target) that returns actual minus target. Define procedure reportReading(actual,target,tolerance) which calls difference and displays Alert if the result is outside the inclusive range from -tolerance to +tolerance; otherwise display OK. Input actual and target temperatures as integers and a non-negative whole-number tolerance. Call the procedure once.",
+        "req": [
+          "Define difference with two parameters and return the signed difference.",
+          "Define reportReading with three parameters; call difference inside it.",
+          "Use selection in reportReading to test the tolerance range. Input the three values and call the procedure."
+        ]
+      },
+      "after": {
+        "story": "Define function difference(actual,target) that returns actual minus target. Define procedure reportReading(actual,target,tolerance) which calls difference and displays Alert if the result is outside the inclusive range from -tolerance to +tolerance; otherwise display OK. Input actual and target temperatures as integers and a non-negative whole-number tolerance. Call the procedure once.",
+        "req": [
+          "Define difference with two parameters. Return actual minus target.",
+          "Define reportReading with three parameters. Call difference inside it.",
+          "Use selection in reportReading to display Alert if the difference is less than -tolerance or greater than tolerance, or OK otherwise. Ask for the three values and call the procedure."
+        ]
+      }
+    },
+    {
+      "id": "349",
+      "before": {
+        "story": "Define function repeatText(symbol,count) which creates and returns a string containing count copies of symbol. The symbol is a single character and count is an integer from 0 to 6. The main program inputs two different symbols and a count, calls repeatText once for the first symbol, then appends the second symbol to the returned string. Join the returned text and the second symbol and display the resulting banner. The function must use a while loop so zero repetitions return an empty string.",
+        "req": [
+          "Define repeatText, initialise result to an empty string and counter to zero.",
+          "Use a while loop to append the supplied symbol count times, then return result.",
+          "Input two symbols and a count; call repeatText once for the first symbol, append the second symbol and print the banner."
+        ]
+      },
+      "after": {
+        "story": "Define a function repeatText(symbol,count) that returns a string containing count copies of symbol. Each symbol is a single character and count is an integer from 0 to 6. In the main program, ask for two different symbols and a count. Call repeatText once using the first symbol and count, then add the second symbol to the end of the returned string. Display the resulting banner. Use a while loop in the function so that a count of zero returns an empty string.",
+        "req": [
+          "Define repeatText, initialise result to an empty string and counter to zero.",
+          "Use a while loop to append the supplied symbol count times, then return result.",
+          "Input two symbols and a count; call repeatText once for the first symbol, append the second symbol and print the banner."
+        ]
+      }
+    },
+    {
+      "id": "350",
+      "before": {
+        "story": "Define function nextDistance(distance,increase) which returns distance plus increase. Define procedure showPlan(startDistance,increase,days) which calls nextDistance in a loop. Day 1 uses startDistance; each following day increases by the supplied amount. The procedure prints each day's distance on its own line and finally prints the total distance. Input a non-negative integer starting distance, non-negative integer increase and number of days from 1 to 5. Call showPlan once.",
+        "req": [
+          "Define nextDistance with two parameters and return their sum.",
+          "Define showPlan; initialise distance to startDistance and total to zero, then loop for the specified number of days.",
+          "Inside each iteration print the current distance, add it to total, then update distance using nextDistance. Print total after the loop; call the procedure from the main program."
+        ]
+      },
+      "after": {
+        "story": "Define function nextDistance(distance,increase) which returns distance plus increase. Define procedure showPlan(startDistance,increase,days) which calls nextDistance in a loop. Day 1 uses startDistance; each following day increases by the supplied amount. The procedure prints each day's distance on its own line and finally prints the total distance. Input a non-negative integer starting distance, non-negative integer increase and number of days from 1 to 5. Call showPlan once.",
+        "req": [
+          "Define nextDistance with two parameters and return their sum.",
+          "Define showPlan. Set distance to startDistance and total to zero. Repeat for the specified number of days.",
+          "During each iteration, display the current distance, add it to total and call nextDistance to calculate the next distance. Display total after the loop. In the main program, ask for the three values and call showPlan."
+        ]
+      }
+    },
+    {
+      "id": "378",
+      "before": {
+        "story": "Prepare cash.txt with exactly three non-negative whole-pence integers on separate lines: opening balance, first payment and second payment. Payments never exceed the opening balance in total. Reset the source and ensure balance.txt is absent before every test; / separates lines. Calculate the remaining balance using all three values, save it as one line in balance.txt and display it. No keyboard input.",
+        "req": [
+          "Read and cast all three fields, then close cash.txt.",
+          "Subtract both payments from the opening balance.",
+          "Create balance.txt, write the result as text, close and display the balance."
+        ]
+      },
+      "after": {
+        "story": "Prepare cash.txt with exactly three non-negative whole-pence integers on separate lines: opening balance, first payment and second payment. Payments never exceed the opening balance in total. Reset the source and ensure balance.txt is absent before every test; / separates lines. Calculate the remaining balance using all three values, save it as one line in balance.txt and display it. No keyboard input.",
+        "req": [
+          "Open cash.txt and read the opening balance and both payments, casting each to an integer. Close the file.",
+          "Subtract both payments from the opening balance.",
+          "Create balance.txt, write the remaining balance as text on one line, close the file and display the balance."
+        ]
+      }
+    },
+    {
+      "id": "379",
+      "before": {
+        "story": "Prepare asset.txt with one six-character line: two uppercase letters followed by four digits. Reset it for each test and ensure label.txt is absent. Extract the two-letter department and the four-digit number, cast the number to an integer to remove leading zeros, and join the department, a hyphen and the number. Save and display the resulting label.",
+        "req": [
+          "Read the complete asset code and close the source.",
+          "Extract department and numeric identifier; construct the new label.",
+          "Create label.txt, write exactly one line, close and display it."
+        ]
+      },
+      "after": {
+        "story": "Prepare asset.txt with one six-character line: two uppercase letters followed by four digits. Reset it for each test and ensure label.txt is absent. Extract the two-letter department and the four-digit number, cast the number to an integer to remove leading zeros, and join the department, a hyphen and the number. Save and display the resulting label.",
+        "req": [
+          "Open asset.txt, read the complete code and close the file.",
+          "Extract the first two characters as the department and the final four digits as the number. Cast the number to an integer to remove leading zeros. Join the department, a hyphen and the number as text.",
+          "Create label.txt, write the new label on one line, close the file and display the label."
+        ]
+      }
+    },
+    {
+      "id": "380",
+      "before": {
+        "story": "Prepare quantities.txt containing two non-negative integer quantities, and prices.txt containing two non-negative integer unit prices in pence, in matching order. / separates lines and | separates files (quantities | prices). Ensure invoice.txt is absent before each test. Calculate each item cost and the subtotal. Write those three numbers on separate lines to invoice.txt, then display the subtotal plus a fixed 3-pence handling fee. Reset the source files for every test.",
+        "req": [
+          "Read two quantities and two prices, casting to integers, and close both sources.",
+          "Calculate both item costs, subtotal and payable amount.",
+          "Write both costs and subtotal to invoice.txt in order, close it, and display the payable amount."
+        ]
+      },
+      "after": {
+        "story": "Prepare quantities.txt containing two non-negative integer quantities, and prices.txt containing two non-negative integer unit prices in pence, in matching order. / separates lines and | separates files (quantities | prices). Ensure invoice.txt is absent before each test. Calculate each item cost and the subtotal. Write those three numbers on separate lines to invoice.txt, then display the subtotal plus a fixed 3-pence handling fee. Reset the source files for every test.",
+        "req": [
+          "Open the two source files. Read two quantities and two prices as integers, then close both files.",
+          "Multiply each quantity by its matching price. Add the two item costs to calculate the subtotal, then add the 3-pence handling fee to calculate the amount payable.",
+          "Write the first item cost, second item cost and subtotal on separate lines in invoice.txt. Close the file and display the amount payable."
+        ]
+      }
+    },
+    {
+      "id": "381",
+      "before": {
+        "story": "Prepare result.txt with exactly two lines: a whole-number score from 0 to 100 and a completion flag, 1 for completed or 0 otherwise. / separates lines. Display Accepted only when the score is at least 50 AND the flag is 1; otherwise display Review. Reset the file each test.",
+        "req": [
+          "Read and cast both values and close the file.",
+          "Use a compound condition to check both requirements.",
+          "Display exactly Accepted or Review."
+        ]
+      },
+      "after": {
+        "story": "Prepare result.txt with exactly two lines: a whole-number score from 0 to 100 and a completion flag, 1 for completed or 0 otherwise. / separates lines. Display Accepted only when the score is at least 50 AND the flag is 1; otherwise display Review. Reset the file each test.",
+        "req": [
+          "Open result.txt, read the score and completion flag as integers, then close the file.",
+          "Use a compound condition to check that the score is at least 50 and the completion flag is 1.",
+          "Display Accepted if both conditions are true, or Review otherwise."
+        ]
+      }
+    },
+    {
+      "id": "383",
+      "before": {
+        "story": "Prepare labels.txt with zero, one or two non-empty lines. Empty file means zero lines; / separates lines. If fewer than two lines exist, display Incomplete. If two lines exist, compare them exactly (case-sensitive) and display Match or Mismatch. Close the file in every case and do not read past EOF.",
+        "req": [
+          "Open labels.txt and initialise the result to Incomplete.",
+          "Guard each read using endOfFile(); compare the labels only if both exist.",
+          "Close the source and display the final result once."
+        ]
+      },
+      "after": {
+        "story": "Prepare labels.txt with zero, one or two non-empty lines. Empty file means zero lines; / separates lines. If fewer than two lines exist, display Incomplete. If two lines exist, compare them exactly (case-sensitive) and display Match or Mismatch. Close the file in every case and do not read past EOF.",
+        "req": [
+          "Open labels.txt and initialise the result to Incomplete.",
+          "Use endOfFile() before each read. If both lines exist, compare them exactly and set the result to Match or Mismatch.",
+          "Close the file and display the final result once."
+        ]
+      }
+    },
+    {
+      "id": "384",
+      "before": {
+        "story": "Prepare scores.txt with zero or more non-negative integer scores, one per line. Empty file means zero lines; / separates lines. Ensure passes.txt is absent each test. Read all scores until EOF, copy each score of at least 10 to passes.txt in original order and count copied scores. Close both files and display the count.",
+        "req": [
+          "Open the source, create and open passes.txt and initialise count.",
+          "Loop until EOF; read and cast each score and write/count it only when at least 10.",
+          "Close both files and display the count."
+        ]
+      },
+      "after": {
+        "story": "Prepare scores.txt with zero or more non-negative integer scores, one per line. Empty file means zero lines; / separates lines. Ensure passes.txt is absent each test. Read all scores until EOF, copy each score of at least 10 to passes.txt in original order and count copied scores. Close both files and display the count.",
+        "req": [
+          "Open scores.txt, create and open passes.txt, and initialise a counter.",
+          "Loop until the end of scores.txt. Read each score as an integer. If it is at least 10, write it to passes.txt and increase the counter.",
+          "Close both files and display the count of copied scores."
+        ]
+      }
+    },
+    {
+      "id": "385",
+      "before": {
+        "story": "Prepare readings.txt containing zero or more non-negative integer measurements, one per line. Empty file means zero lines; / separates lines. For a non-empty file find the highest and lowest measurements, displaying highest then lowest on separate lines. If empty display No readings. Do not use an arbitrary starting maximum or minimum. Reset the file each test.",
+        "req": [
+          "Open the file and check whether it is empty.",
+          "For a non-empty file use the first reading for both extrema, then loop over the remaining readings and update each as needed.",
+          "Display the correct result and close the file in all cases."
+        ]
+      },
+      "after": {
+        "story": "Prepare readings.txt containing zero or more non-negative integer measurements, one per line. Empty file means zero lines; / separates lines. For a non-empty file find the highest and lowest measurements, displaying highest then lowest on separate lines. If empty display No readings. Do not use an arbitrary starting maximum or minimum. Reset the file each test.",
+        "req": [
+          "Open readings.txt and check whether it is empty.",
+          "If the file is not empty, use its first reading as both the highest and lowest value. Loop through the remaining readings, updating the highest and lowest values when necessary.",
+          "Display No readings if the file is empty. Otherwise display the highest and lowest values on separate lines, highest first. Close the file in all cases."
+        ]
+      }
+    },
+    {
+      "id": "386",
+      "before": {
+        "story": "Prepare entries.txt with zero or more non-empty uppercase text lines. Empty file means zero lines; / separates lines. Ensure matches.txt is absent each test. Read the file sequentially, numbering every line starting at 1. Write the line number to matches.txt whenever the line equals A exactly. Close both files and display how many matches were found. No keyboard input.",
+        "req": [
+          "Open entries.txt and create matches.txt; initialise lineNumber and count to zero.",
+          "Read each line until EOF, increasing lineNumber for every record; write the number and increase count only for A.",
+          "Close both files and display count."
+        ]
+      },
+      "after": {
+        "story": "Prepare entries.txt with zero or more non-empty uppercase text lines. Empty file means zero lines; / separates lines. Ensure matches.txt is absent each test. Read the file sequentially, numbering every line starting at 1. Write the line number to matches.txt whenever the line equals A exactly. Close both files and display how many matches were found. No keyboard input.",
+        "req": [
+          "Open entries.txt, create matches.txt and initialise lineNumber and count to zero.",
+          "Read each line until the end of the file. Increase lineNumber for every line. If a line is exactly A, write its line number and increase count.",
+          "Close both files and display the number of matches."
+        ]
+      }
+    },
+    {
+      "id": "414",
+      "before": {
+        "story": "A theatre has 4 rows with 6 seats in each row. Seats are numbered 1 to 24 from left to right, starting at row 1. Generate one random seat number. Define function getRow(seat) and function getColumn(seat) that return the one-based row and column using DIV and MOD. Display seat number, row and column on separate lines in that order. No keyboard input.",
+        "req": [
+          "Define getRow and getColumn using integer division and remainder.",
+          "Generate one integer from 1 to 24 and call both functions with that same seat number.",
+          "Display the seat number, row and column in order."
+        ]
+      },
+      "after": {
+        "story": "A theatre has 4 rows with 6 seats in each row. Seats are numbered 1 to 24 from left to right, starting at row 1. Generate one random seat number. Define function getRow(seat) and function getColumn(seat) that return the one-based row and column using DIV and MOD. Display seat number, row and column on separate lines in that order. No keyboard input.",
+        "req": [
+          "Define getRow and getColumn to return row and column numbers starting at 1, using DIV and MOD.",
+          "Generate one random integer from 1 to 24. Call both functions using that same seat number.",
+          "Display the seat number, row and column on separate lines in that order."
+        ]
+      }
+    },
+    {
+      "id": "415",
+      "before": {
+        "story": "Declare a one-dimensional array with four task names: READ, DRAW, SORT, WRITE. Generate firstIndex from 0 to 3 inclusive. Generate offset from 1 to 3 inclusive and calculate secondIndex = (firstIndex + offset) MOD 4. Display the two chosen task names on separate lines in order. Use only sequence: no loop or selection. No keyboard input.",
+        "req": [
+          "Declare and populate a four-element array in the stated order.",
+          "Generate firstIndex and non-zero offset; calculate secondIndex using MOD.",
+          "Display both selected task names in order."
+        ]
+      },
+      "after": {
+        "story": "Declare a one-dimensional array with four task names: READ, DRAW, SORT, WRITE. Generate firstIndex from 0 to 3 inclusive. Generate offset from 1 to 3 inclusive and calculate secondIndex = (firstIndex + offset) MOD 4. Display the two chosen task names on separate lines in order. Use only sequence: no loop or selection. No keyboard input.",
+        "req": [
+          "Declare a four-element array containing READ, DRAW, SORT and WRITE in that order.",
+          "Generate firstIndex from 0 to 3 and offset from 1 to 3. Calculate secondIndex using the given MOD expression.",
+          "Display the two selected task names on separate lines, firstIndex first."
+        ]
+      }
+    },
+    {
+      "id": "417",
+      "before": {
+        "story": "Generate one random integer from 1 to 10 inclusive. Use 1–5 for Craft, 6–8 for Music and 9–10 for Sport. Display the number and activity name on separate lines. Define function activityName(draw) that returns the correct name. The main program generates the number once and calls the function. No keyboard input.",
+        "req": [
+          "Define activityName with one parameter and three selection outcomes.",
+          "Generate one random integer from 1 to 10 and pass it to the function.",
+          "Display the draw and returned activity name."
+        ]
+      },
+      "after": {
+        "story": "Generate one random integer from 1 to 10 inclusive. Use 1–5 for Craft, 6–8 for Music and 9–10 for Sport. Display the number and activity name on separate lines. Define function activityName(draw) that returns the correct name. The main program generates the number once and calls the function. No keyboard input.",
+        "req": [
+          "Define activityName with one parameter. Use selection to return Craft for 1 to 5, Music for 6 to 8 or Sport for 9 to 10.",
+          "Generate one random integer from 1 to 10 and pass it to activityName.",
+          "Display the random number and returned activity name on separate lines."
+        ]
+      }
+    },
+    {
+      "id": "418",
+      "before": {
+        "story": "Generate two random integers from 1 to 6 inclusive. Define function pairScore(first,second): return 12 if both are 6; otherwise return 5 if they match; otherwise return their sum. Display the two generated values followed by their score on separate lines. No keyboard input.",
+        "req": [
+          "Define pairScore with two parameters and check the special pair of sixes before general equality.",
+          "Generate and store two random values and call the function.",
+          "Display the two values and returned score."
+        ]
+      },
+      "after": {
+        "story": "Generate two random integers from 1 to 6 inclusive. Define function pairScore(first,second): return 12 if both are 6; otherwise return 5 if they match; otherwise return their sum. Display the two generated values followed by their score on separate lines. No keyboard input.",
+        "req": [
+          "Define pairScore with two parameters. Check whether both values are 6 before checking whether they are equal. Return the score using the stated rules.",
+          "Generate and store two random integers from 1 to 6. Call pairScore with both values.",
+          "Display the two generated values and their score on separate lines."
+        ]
+      }
+    },
+    {
+      "id": "419",
+      "before": {
+        "story": "Generate two independent integers: damage from 0 to 10 and urgency from 0 to 10 inclusive. Calculate priority = damage * 2 + urgency. Display damage, urgency and priority on separate lines, then display Immediate if damage is 10 OR priority is at least 24; otherwise Soon if priority is at least 12; otherwise Routine. No keyboard input.",
+        "req": [
+          "Generate damage and urgency separately and calculate priority.",
+          "Use selection in the stated order, including the OR override.",
+          "Display the three values followed by the correct category."
+        ]
+      },
+      "after": {
+        "story": "Generate two independent integers: damage from 0 to 10 and urgency from 0 to 10 inclusive. Calculate priority = damage * 2 + urgency. Display damage, urgency and priority on separate lines, then display Immediate if damage is 10 OR priority is at least 24; otherwise Soon if priority is at least 12; otherwise Routine. No keyboard input.",
+        "req": [
+          "Generate damage and urgency separately, each from 0 to 10. Calculate priority as damage multiplied by 2, plus urgency.",
+          "Use selection to check the Immediate condition first (damage is 10 OR priority is at least 24), then the Soon condition, otherwise choose Routine.",
+          "Display damage, urgency and priority on separate lines, followed by the chosen category."
+        ]
+      }
+    },
+    {
+      "id": "420",
+      "before": {
+        "story": "Simulate six draws from 1 to 3 inclusive. Declare a one-dimensional array frequency with three elements, each initialised to zero. For each draw, display its value on a separate line and increment frequency[draw - 1]. After six draws, display the three counts for values 1, 2 and 3 on separate lines in that order. No keyboard input.",
+        "req": [
+          "Declare and initialise a three-element frequency array.",
+          "Use a for loop to generate six draws, display each and increment the matching array element.",
+          "After the loop display the three frequencies in order."
+        ]
+      },
+      "after": {
+        "story": "Simulate six draws from 1 to 3 inclusive. Declare a one-dimensional array frequency with three elements, each initialised to zero. For each draw, display its value on a separate line and increment frequency[draw - 1]. After six draws, display the three counts for values 1, 2 and 3 on separate lines in that order. No keyboard input.",
+        "req": [
+          "Declare a three-element frequency array and set each element to zero.",
+          "Use a for loop to generate six random numbers from 1 to 3. Display each number and increase the matching frequency array element.",
+          "After the loop, display the counts for 1, 2 and 3 on separate lines in that order."
+        ]
+      }
+    },
+    {
+      "id": "450",
+      "before": {
+        "story": "Input a seven-character shipment record: three-digit ID, two-letter destination, two-digit quantity. Input a four-character dispatch record: two-letter courier, two-digit day. Construct and output ID, courier, destination, quantity and day in that order. Preserve all field characters.",
+        "req": [
+          "Read and extract fields from both records.",
+          "Join fields in the new order and output."
+        ]
+      },
+      "after": {
+        "story": "Enter a seven-character shipment record containing a three-digit ID, two-letter destination and two-digit quantity, in that order. Enter a four-character dispatch record containing a two-letter courier and two-digit day. Join the ID, courier, destination, quantity and day in that order, keeping every character unchanged.",
+        "req": [
+          "Read both records as text and extract each field.",
+          "Join the fields in the requested order without changing their characters. Display the resulting record."
+        ]
+      }
+    },
+    {
+      "id": "451",
+      "before": {
+        "story": "Input a nine-character record: three-digit train ID, valid departure time HHMM, two-digit delay in minutes. Assume no crossing midnight. Output ID, delayed hour and delayed minute on separate lines as numbers for the time fields.",
+        "req": [
+          "Extract ID, hour, minute and delay.",
+          "Add delay in minutes; split into hour and minute.",
+          "Output ID and times."
+        ]
+      },
+      "after": {
+        "story": "Enter a nine-character train record: a three-digit train ID, a valid four-digit departure time in HHMM format and a two-digit delay in minutes. Assume the delayed train departs before midnight. Display the ID, delayed departure hour and delayed departure minute on separate lines. Display the hour and minute as numbers.",
+        "req": [
+          "Extract the train ID, departure hour, departure minute and delay from the record.",
+          "Add the delay to the departure time in minutes. Calculate the new hour and minute.",
+          "Display the ID, new hour and new minute on separate lines."
+        ]
+      }
+    },
+    {
+      "id": "452",
+      "before": {
+        "story": "Input a nine-character invoice record: two-letter customer code, two-digit quantity, three-digit price per item in pence, two-digit discount in pence. Discount cannot exceed gross cost. Output customer code, gross cost and net cost.",
+        "req": [
+          "Extract code and numeric fields.",
+          "Calculate gross and net costs.",
+          "Output code and costs in order."
+        ]
+      },
+      "after": {
+        "story": "Enter a nine-character invoice record: a two-letter customer code, two-digit quantity, three-digit price per item in pence and two-digit discount in pence. The discount cannot be greater than the total cost before discount. Display the customer code, total cost before discount and total cost after discount.",
+        "req": [
+          "Extract the customer code, quantity, price per item and discount. Cast the numeric fields to integers.",
+          "Multiply quantity by price to calculate the gross cost. Subtract the discount to calculate the net cost.",
+          "Display the customer code, gross cost and net cost in that order."
+        ]
+      }
+    },
+    {
+      "id": "453",
+      "before": {
+        "story": "Input a seven-character record: three-digit ID, two-digit quantity, quality status P or F, payment status Y or N. Output Release only if quantity is positive, quality P and payment Y; otherwise Hold.",
+        "req": [
+          "Extract quantity and statuses.",
+          "Check all three conditions and output decision."
+        ]
+      },
+      "after": {
+        "story": "Input a seven-character record: three-digit ID, two-digit quantity, quality status P or F, payment status Y or N. Output Release only if quantity is positive, quality P and payment Y; otherwise Hold.",
+        "req": [
+          "Extract the quantity, quality status and payment status from the record.",
+          "Display Release only if the quantity is greater than zero, the quality status is P and the payment status is Y. Otherwise display Hold."
+        ]
+      }
+    },
+    {
+      "id": "454",
+      "before": {
+        "story": "Input two seven-character records: three-digit appointment ID and valid HHMM time. Convert times to minutes after midnight. Output ID of earlier appointment, or Same time if equal.",
+        "req": [
+          "Extract IDs and calculate minutes for both.",
+          "Use selection to output earlier ID or Same time."
+        ]
+      },
+      "after": {
+        "story": "Input two seven-character records: three-digit appointment ID and valid HHMM time. Convert times to minutes after midnight. Output ID of earlier appointment, or Same time if equal.",
+        "req": [
+          "Extract both appointment IDs and times. Convert each time to minutes since midnight.",
+          "Use selection to display the ID of the earlier appointment, or Same time if the times match."
+        ]
+      }
+    },
+    {
+      "id": "455",
+      "before": {
+        "story": "Input a seven-character loan record: three-digit ID, two-digit days borrowed, one-digit renewal count, reservation flag Y or N. Output Return now if days exceed 21; otherwise Renew if renewals below 2 and reservation N; otherwise Return on due date.",
+        "req": [
+          "Extract days, renewals and reservation.",
+          "Apply overdue rule before renewal rule.",
+          "Output correct message."
+        ]
+      },
+      "after": {
+        "story": "Input a seven-character loan record: three-digit ID, two-digit days borrowed, one-digit renewal count, reservation flag Y or N. Output Return now if days exceed 21; otherwise Renew if renewals below 2 and reservation N; otherwise Return on due date.",
+        "req": [
+          "Extract the number of days borrowed, renewal count and reservation flag from the record.",
+          "Check whether the loan is overdue before checking whether it can be renewed.",
+          "Display Return now, Renew or Return on due date using the stated rules."
+        ]
+      }
+    },
+    {
+      "id": "456",
+      "before": {
+        "story": "Input three five-character records: category A or B, two-digit quantity and two-digit unit price in pence. Sum quantity times price separately for each category. Output total A then total B.",
+        "req": [
+          "Initialize category totals.",
+          "Read three records; calculate value and add to matching total.",
+          "Output totals."
+        ]
+      },
+      "after": {
+        "story": "Input three five-character records: category A or B, two-digit quantity and two-digit unit price in pence. Sum quantity times price separately for each category. Output total A then total B.",
+        "req": [
+          "Initialise a separate total for category A and category B.",
+          "Read three records. For each, multiply quantity by unit price and add the result to the total for its category.",
+          "Display the total for category A followed by the total for category B."
+        ]
+      }
+    },
+    {
+      "id": "457",
+      "before": {
+        "story": "Input three eight-character records: three-digit slot ID, valid HHMM time and status F (free) or B (booked). Output ID of earliest free slot, keeping first on ties, or NONE if all booked.",
+        "req": [
+          "Initialize earliestMinutes to 1440 and selectedID to NONE.",
+          "Read three records; update winner when free and earlier.",
+          "Output selected ID."
+        ]
+      },
+      "after": {
+        "story": "Enter three eight-character appointment slot records. Each contains a three-digit slot ID, valid four-digit time in HHMM format and a status of F (free) or B (booked). Display the ID of the earliest free slot. If two free slots have the same earliest time, keep the first one entered. Display NONE if all slots are booked.",
+        "req": [
+          "Initialise earliestMinutes to 1440 and selectedID to NONE.",
+          "Read three records. For each free slot, update earliestMinutes and selectedID only if its time is earlier than the current earliest time.",
+          "Display selectedID."
+        ]
+      }
+    },
+    {
+      "id": "458",
+      "before": {
+        "story": "Input target three-digit ID, then three five-character records: three-digit ID, one-letter location and status A or R. Output each record in original order, replacing only matching records' status with R. Duplicates allowed.",
+        "req": [
+          "Input target ID.",
+          "Traverse three records; change status of matching records.",
+          "Output each resulting record."
+        ]
+      },
+      "after": {
+        "story": "Input target three-digit ID, then three five-character records: three-digit ID, one-letter location and status A or R. Output each record in original order, replacing only matching records' status with R. Duplicates allowed.",
+        "req": [
+          "Ask for the target three-digit ID as text.",
+          "Read each of the three records in turn. If its ID matches the target, replace its status with R, leaving all other characters unchanged.",
+          "Display each resulting record in its original input order."
+        ]
+      }
+    },
+    {
+      "id": "482",
+      "before": {
+        "story": "A laboratory uses two sensor modes: F for freezer and R for room. Valid freezer readings are -30 to -10; valid room readings are 10 to 35. All temperatures are whole numbers.",
+        "req": [
+          "Input sensor mode and temperature.",
+          "Determine the lower and upper permitted limits for the selected mode; reject an unknown mode.",
+          "Output Invalid mode, Out of range or Valid followed on a new line by the temperature's distance above the lower limit."
+        ]
+      },
+      "after": {
+        "story": "A laboratory uses two sensor modes: F for freezer and R for room. Valid freezer readings are -30 to -10; valid room readings are 10 to 35. All temperatures are whole numbers.",
+        "req": [
+          "Ask for the sensor mode and temperature.",
+          "Choose the correct lower and upper limits for the mode. If the mode is neither F nor R, reject it.",
+          "Display Invalid mode for an unknown mode, or Out of range for a temperature outside the permitted limits. Otherwise display Valid and, on a new line, the temperature minus the lower limit."
+        ]
+      }
+    },
+    {
+      "id": "483",
+      "before": {
+        "story": "Rows A and B contain 12 and 8 seats respectively. Validate the row, then accept a starting seat and group size only when the entire group fits in that row. Numeric inputs are whole numbers.",
+        "req": [
+          "Repeat row input until A or B is entered; determine the row capacity.",
+          "Repeat both starting seat and group size until start is at least 1, size is 1–4 and the final seat does not exceed capacity.",
+          "Output the first and final seat on separate lines."
+        ]
+      },
+      "after": {
+        "story": "Rows A and B contain 12 and 8 seats respectively. Validate the row, then accept a starting seat and group size only when the entire group fits in that row. Numeric inputs are whole numbers.",
+        "req": [
+          "Keep asking for the row until the user enters A or B. Set the capacity for that row.",
+          "Keep asking for both the starting seat and group size until the starting seat is at least 1, the group size is from 1 to 4 and the group's final seat fits within the row.",
+          "Display the first and final seat on separate lines."
+        ]
+      }
+    },
+    {
+      "id": "485",
+      "before": {
+        "story": "A depot accepts a stream of uppercase status codes. A means arrived, D means dispatched, and X ends input. Other codes are invalid. X is a sentinel, not a status record.",
+        "req": [
+          "Read codes until X is entered.",
+          "Count A and D separately; count all unrecognised codes as invalid.",
+          "Output arrived count, dispatched count and invalid count on separate lines."
+        ]
+      },
+      "after": {
+        "story": "A depot accepts a stream of uppercase status codes. A means arrived, D means dispatched, and X ends input. Other codes are invalid. X is a sentinel, not a status record.",
+        "req": [
+          "Ask for status codes until the user enters X.",
+          "Count A codes and D codes separately. Count any other code except X as invalid.",
+          "Display the arrived, dispatched and invalid counts on separate lines in that order."
+        ]
+      }
+    },
+    {
+      "id": "504",
+      "before": {
+        "story": "A training terminal temporarily blocks login after repeated failures. It receives the seconds remaining on the lock (a non-negative integer) and a fictional password. The account may authenticate only when the remaining time is zero.",
+        "req": [
+          "Input seconds remaining and password.",
+          "If seconds remaining is greater than zero, output Locked and the remaining seconds on separate lines, regardless of the password.",
+          "Otherwise check Train4 and output Access granted or Access denied."
+        ]
+      },
+      "after": {
+        "story": "A training terminal temporarily blocks login after repeated failures. Enter the number of seconds left before the lock ends (a whole number of zero or more), followed by a fictional password. The user can log in only when the remaining time is zero.",
+        "req": [
+          "Input seconds remaining and password.",
+          "If seconds remaining is greater than zero, output Locked and the remaining seconds on separate lines, regardless of the password.",
+          "Otherwise check Train4 and output Access granted or Access denied."
+        ]
+      }
+    },
+    {
+      "id": "506",
+      "before": {
+        "story": "A training help desk uses two fictional account pairs: help1 / Help2 and help2 / Desk9. Write a reusable function to determine whether a submitted pair is correct.",
+        "req": [
+          "Define a function authenticate(username,password) returning a Boolean.",
+          "Use the function to compare both complete account pairs, rejecting any mixed pair.",
+          "Read credentials, call the function and use its result to output Access granted or Access denied."
+        ]
+      },
+      "after": {
+        "story": "A training help desk uses two fictional account pairs: help1 / Help2 and help2 / Desk9. Write a reusable function to determine whether a submitted pair is correct.",
+        "req": [
+          "Define a function authenticate(username,password) that returns a Boolean.",
+          "Return true only if the username and password match one complete account pair. Return false for all other combinations, including mixed pairs.",
+          "Ask for the username and password, call authenticate and display Access granted if it returns true, or Access denied otherwise."
+        ]
+      }
+    },
+    {
+      "id": "507",
+      "before": {
+        "story": "A fictional kiosk accepts operator / Kiosk9. At most three complete login attempts are allowed. Stop immediately when the matching pair is submitted.",
+        "req": [
+          "Start attempts at zero and authenticated at false.",
+          "Read username and password while attempts remain and no pair has matched. Count every pair and update authenticated.",
+          "Output Access granted on success, otherwise Locked, then the number of attempts used."
+        ]
+      },
+      "after": {
+        "story": "A fictional kiosk accepts operator / Kiosk9. At most three complete login attempts are allowed. Stop immediately when the matching pair is submitted.",
+        "req": [
+          "Initialise attempts to zero and authenticated to false.",
+          "Keep asking for a username and password while fewer than three attempts have been made and no pair has matched. Count each attempt and update authenticated.",
+          "Display Access granted if the correct pair was entered, or Locked otherwise, followed by the number of attempts used."
+        ]
+      }
+    },
+    {
+      "id": "508",
+      "before": {
+        "story": "A practice locker simulator receives exactly four independent PIN submissions. The stored fictional PIN is 0084. Each submission is a separate login check; this exercise does not implement lockouts.",
+        "req": [
+          "Read four PIN strings using count-controlled iteration.",
+          "Count successful and unsuccessful checks; preserve leading zeros and compare text exactly.",
+          "Output successful count, then unsuccessful count on separate lines."
+        ]
+      },
+      "after": {
+        "story": "A practice locker simulator receives exactly four independent PIN submissions. The stored fictional PIN is 0084. Each submission is a separate login check; this exercise does not implement lockouts.",
+        "req": [
+          "Use count-controlled iteration to ask for four PINs as strings.",
+          "Compare each PIN exactly with 0084, keeping its leading zeros. Count successful and unsuccessful checks separately.",
+          "Display the successful count followed by the unsuccessful count on separate lines."
+        ]
+      }
+    }
+  ]
+}

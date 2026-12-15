@@ -1,1 +1,3102 @@
-[{"id":"j277-487-ocr-erl","challenge_id":"j277-487","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"487","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Input validation"],"learningFocus":"Check length first, then prefix and hyphen, then ensure each of the final three characters is a digit 0–9.","req":["Input the five-character label.","Check length first, then prefix and hyphen, then ensure each of the final three characters is a digit 0–9.","Only after these checks, cast the digits. Output Valid if the final digit equals (first digit + second digit) MOD 10, otherwise Invalid."],"hints":["Guard substring calls with a length check.","Compare each one-character string against the allowed digit characters using a helper function with selection; do not cast unknown text.","Use MOD 10 to calculate the check digit."],"inlineHints":["Guard substring calls with a length check.","Compare each one-character string against the allowed digit characters using a helper function with selection; do not cast unknown text.","Use MOD 10 to calculate the check digit."],"developmentChecks":["Check each input is stored and interpreted correctly.","Test each validation rule independently, including boundary values.","Run the complete test plan; check the order of output lines."],"tests":[["A-347","Valid","Normal"],["B-990","Invalid","Invalid"],["B-998","Valid","Boundary"],["A-000","Valid","Boundary"],["A-3X7","Invalid","Invalid"],["A347","Invalid","Invalid"],["C-347","Invalid","Invalid"],["A+347","Invalid","Invalid"]],"code":"function isDigit(character)\n    return character == \"0\" OR character == \"1\" OR character == \"2\" OR character == \"3\" OR character == \"4\" OR character == \"5\" OR character == \"6\" OR character == \"7\" OR character == \"8\" OR character == \"9\"\nendfunction\nlabel = input(\"Specimen label\")\nvalid = false\nif label.length == 5 then\n    prefix = label.substring(0,1)\n    separator = label.substring(1,1)\n    first = label.substring(2,1)\n    second = label.substring(3,1)\n    check = label.substring(4,1)\n    if (prefix == \"A\" OR prefix == \"B\") AND separator == \"-\" then\n        if isDigit(first) AND isDigit(second) AND isDigit(check) then\n            valid = (int(first) + int(second)) MOD 10 == int(check)\n        endif\n    endif\nendif\nif valid then\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif","extra":"Add a third valid prefix.","visual":{"kind":"example","lines":["Validate a specimen label","A-347"],"caption":"Example input"},"trace":{"input":"A-347","multipleInputs":false,"headers":["Line","label","valid","prefix","separator","first","second","check","character","Output"],"execution":[4,5,6,7,8,9,10,11,12,13,1,2,1,2,1,2,14,18,19],"algorithm":"Check label format → Call digit function → Verify check digit → Output validity."}}},{"id":"j277-488-ocr-erl","challenge_id":"j277-488","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"488","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Input validation"],"learningFocus":"Reject a start before 9, an end after 17 or an end not later than start. Then reject duration greater than three hours. Then reject overlap with 12–14.","req":["Input start hour and end hour as whole numbers.","Reject a start before 9, an end after 17 or an end not later than start. Then reject duration greater than three hours. Then reject overlap with 12–14.","Output Time invalid, Duration invalid, Clash or Valid followed by duration on the next line."],"hints":["Check the order and operating hours before calculating duration.","Bookings touch without overlapping if one finishes exactly when another begins.","A clash occurs when start < 14 AND end > 12."],"inlineHints":["Check the order and operating hours before calculating duration.","Bookings touch without overlapping if one finishes exactly when another begins.","A clash occurs when start < 14 AND end > 12."],"developmentChecks":["Check each input is stored and interpreted correctly.","Test each validation rule independently, including boundary values.","Run the complete test plan; check the order of output lines."],"tests":[["9, 12","Valid\n3","Boundary"],["14, 17","Valid\n3","Boundary"],["10, 11","Valid\n1","Normal"],["11, 13","Clash","Invalid"],["12, 14","Clash","Invalid"],["8, 10","Time invalid","Invalid"],["14, 14","Time invalid","Invalid"],["9, 13","Duration invalid","Invalid"],["16, 18","Time invalid","Invalid"]],"code":"startHour = int(input(\"Start hour\"))\nendHour = int(input(\"End hour\"))\nduration = endHour - startHour\nif startHour < 9 OR endHour > 17 OR endHour <= startHour then\n    print(\"Time invalid\")\nelseif duration > 3 then\n    print(\"Duration invalid\")\nelseif startHour < 14 AND endHour > 12 then\n    print(\"Clash\")\nelse\n    print(\"Valid\")\n    print(duration)\nendif","extra":"Validate against a second existing booking.","visual":{"kind":"example","lines":["Validate a room booking","9, 12"],"caption":"Example input"},"trace":{"input":"9, 12","multipleInputs":true,"headers":["Line","startHour","endHour","duration","Output"],"execution":[1,2,3,4,6,8,11,12],"algorithm":"Calculate duration → Check time, duration and clash → Output result."}}},{"id":"j277-489-ocr-erl","challenge_id":"j277-489","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"489","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Input validation"],"learningFocus":"Use nested loops to compare each character against str(0) to str(9). Only cast when all four characters are digits.","req":["Read a code and check its length is four.","Use nested loops to compare each character against str(0) to str(9). Only cast when all four characters are digits.","Check the numeric range, repeat on failure, then output the original code and number of rejected entries on separate lines."],"hints":["Reset digit count for every attempt.","Use a for loop over the character positions and a second loop over digits 0–9.","Keep the original text so the leading zero is retained.","Initialise orderCode, valid before the condition-controlled block so the values remain available afterwards."],"inlineHints":["Reset digit count for every attempt.","Use a for loop over the character positions and a second loop over digits 0–9.","Keep the original text so the leading zero is retained.","Initialise orderCode, valid before the condition-controlled block so the values remain available afterwards."],"developmentChecks":["Check each input is stored and interpreted correctly.","Test each validation rule independently, including boundary values.","Run the complete test plan; check the order of output lines."],"tests":[["0100","0100\n0","Boundary"],["0999","0999\n0","Boundary"],["0123","0123\n0","Normal"],["123, 0A12, 1000, 0101","0101\n3","Invalid"],["0099, 0100","0100\n1","Invalid"]],"code":"rejected = 0\norderCode = \"\"\nvalid = false\ndo\n    orderCode = input(\"Order code\")\n    valid = false\n    digitCount = 0\n    if orderCode.length == 4 then\n        for position = 0 to 3\n            character = orderCode.substring(position,1)\n            for digit = 0 to 9\n                if character == str(digit) then\n                    digitCount = digitCount + 1\n                endif\n            next digit\n        next position\n        if digitCount == 4 then\n            number = int(orderCode)\n            valid = number >= 100 AND number <= 999\n        endif\n    endif\n    if NOT valid then\n        rejected = rejected + 1\n    endif\nuntil valid\nprint(orderCode)\nprint(rejected)","extra":"Return a separate error message for length, digit and range failures.","visual":{"kind":"example","lines":["Validate a numeric order code","0100"],"caption":"Example input"},"trace":{"input":"0100","multipleInputs":false,"headers":["Line","rejected","orderCode","valid","digitCount","position","character","digit","number","Output"],"execution":[1,2,3,5,6,7,8,9,10,11,12,13,11,12,11,12,11,12,11,12,11,12,11,12,11,12,11,12,11,12,9,10,11,12,11,12,13,11,12,11,12,11,12,11,12,11,12,11,12,11,12,11,12,9,10,11,12,13,11,12,11,12,11,12,11,12,11,12,11,12,11,12,11,12,11,12,9,10,11,12,13,11,12,11,12,11,12,11,12,11,12,11,12,11,12,11,12,11,12,17,18,19,22,25,26,27],"algorithm":"Initialise orderCode, valid → Read code → Count digits → Validate numeric range → Repeat if invalid → Output accepted code and rejection count."}}},{"id":"j277-490-ocr-erl","challenge_id":"j277-490","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"490","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Input validation"],"learningFocus":"Before each entry calculate the maximum score as 100 - (3 - accepted); reject scores below zero, above this maximum or not greater than the previous accepted score.","req":["Track accepted scores, previous score, total and rejection count.","Before each entry calculate the maximum score as 100 - (3 - accepted); reject scores below zero, above this maximum or not greater than the previous accepted score.","Output sum and rejection count on separate lines."],"hints":["Start previousScore at -1.","Reserve one higher value for each remaining score.","Only change accepted and previousScore when the score passes."],"inlineHints":["Start previousScore at -1.","Reserve one higher value for each remaining score.","Only change accepted and previousScore when the score passes."],"developmentChecks":["Check the inputs and initial values.","Test each decision and boundary independently.","Run the supplied tests; compare every output line."],"tests":[["0, 1, 2, 100","103\n0","Boundary"],["10, 20, 30, 40","100\n0","Normal"],["-1, 10, 10, 5, 20, 101, 30, 40","100\n4","Invalid"],["97, 98, 99, 100","394\n0","Boundary"],["100, 98, 97, 100, 98, 100, 99, 100","394\n4","Invalid"]],"code":"accepted = 0\npreviousScore = -1\ntotal = 0\nrejected = 0\nwhile accepted < 4\n    maximum = 100 - (3 - accepted)\n    score = int(input(\"Score\"))\n    if score >= 0 AND score <= maximum AND score > previousScore then\n        previousScore = score\n        total = total + score\n        accepted = accepted + 1\n    else\n        rejected = rejected + 1\n    endif\nendwhile\nprint(total)\nprint(rejected)","extra":"Generalise the algorithm to five scores.","visual":{"kind":"example","lines":["Validate a register of results","0, 1, 2, 100"],"caption":"Example input"},"trace":{"input":"0, 1, 2, 100","multipleInputs":true,"headers":["Line","accepted","previousScore","total","rejected","maximum","score","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,5,6,7,8,9,10,11,5,6,7,8,9,10,11,5,6,7,8,9,10,11,5,16,17],"algorithm":"Read scores until four accepted → Check range and ascending order → Output total and rejected count."}}},{"id":"j277-491-ocr-erl","challenge_id":"j277-491","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"491","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Input validation"],"learningFocus":"For every input, check length before checking the prefix. Compare the candidate against previously stored IDs only.","req":["Declare an array of three IDs and track accepted and rejected entries.","For every input, check length before checking the prefix. Compare the candidate against previously stored IDs only.","Keep asking until three different valid IDs are stored. Output the three IDs in entry order, then the rejection count."],"hints":["Check length before substring.","When accepted is greater than zero, loop from 0 to accepted - 1 to detect duplicates.","Store at index accepted only when the candidate passes both checks."],"inlineHints":["Check length before substring.","When accepted is greater than zero, loop from 0 to accepted - 1 to detect duplicates.","Store at index accepted only when the candidate passes both checks."],"developmentChecks":["Check each input is stored and interpreted correctly.","Test each validation rule independently, including boundary values.","Run the complete test plan; check the order of output lines."],"tests":[["E01, E02, E03","E01\nE02\nE03\n0","Normal"],["E, X01, E01, E01, E02, E02, E03","E01\nE02\nE03\n4","Invalid"],["E00, E99, EAA","E00\nE99\nEAA\n0","Boundary"],["E01, E02, E01, E03","E01\nE02\nE03\n1","Invalid"]],"code":"array equipmentIDs[3]\naccepted = 0\nrejected = 0\nwhile accepted < 3\n    candidate = input(\"Equipment ID\")\n    valid = false\n    if candidate.length == 3 then\n        valid = candidate.substring(0,1) == \"E\"\n    endif\n    if valid AND accepted > 0 then\n        for index = 0 to accepted - 1\n            if equipmentIDs[index] == candidate then\n                valid = false\n            endif\n        next index\n    endif\n    if valid then\n        equipmentIDs[accepted] = candidate\n        accepted = accepted + 1\n    else\n        rejected = rejected + 1\n    endif\nendwhile\nfor index = 0 to 2\n    print(equipmentIDs[index])\nnext index\nprint(rejected)","extra":"Require the last two characters to be decimal digits.","visual":{"kind":"example","lines":["Validate unique equipment IDs","E01, E02, E03"],"caption":"Example input"},"trace":{"input":"E01, E02, E03","multipleInputs":true,"headers":["Line","equipmentIDs","accepted","rejected","candidate","valid","index","Output"],"execution":[1,2,3,4,5,6,7,8,10,17,18,19,4,5,6,7,8,10,11,12,17,18,19,4,5,6,7,8,10,11,12,11,12,17,18,19,4,24,25,24,25,24,25,27],"algorithm":"Validate each ID → Search accepted IDs for duplicates → Store unique IDs → Output IDs and rejected count."}}},{"id":"j277-492-ocr-erl","challenge_id":"j277-492","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"492","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Authentication"],"learningFocus":"Check whether it exactly matches 0427.","req":["Ask for a PIN as text.","Check whether it exactly matches 0427.","Print Access granted or Access denied."],"hints":["Do not use int() for a PIN.","Compare with the string \"0427\" using ==.","Use if and else."],"inlineHints":["Do not use int() for a PIN.","Compare with the string \"0427\" using ==.","Use if and else."],"developmentChecks":["Try 0427.","Try 427 without the leading zero.","Try a different PIN."],"tests":[["0427","Access granted","Normal"],["427","Access denied","Invalid"],["0428","Access denied","Invalid"],["0427x","Access denied","Invalid"],["","Access denied","Invalid"]],"code":"pin = input(\"PIN\")\nif pin == \"0427\" then\n    print(\"Access granted\")\nelse\n    print(\"Access denied\")\nendif","extra":"Explain why storing a PIN as an integer can cause a problem.","visual":{"kind":"example","lines":["Check a PIN","0427"],"caption":"Fictional training input"},"trace":{"input":"427","multipleInputs":false,"headers":["Line","pin","Output"],"execution":[1,2,5],"algorithm":"Input PIN → Compare with expected PIN → Output decision."}}},{"id":"j277-493-ocr-erl","challenge_id":"j277-493","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"493","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Authentication"],"learningFocus":"Check that it exactly matches Maple8, including the capital M.","req":["Ask for a password.","Check that it exactly matches Maple8, including the capital M.","Print Access granted or Access denied."],"hints":["Store the password as text.","Use == to compare the entire password.","Use the same denial message for every wrong password."],"inlineHints":["Store the password as text.","Use == to compare the entire password.","Use the same denial message for every wrong password."],"developmentChecks":["Try Maple8.","Try maple8.","Try a different password."],"tests":[["Maple8","Access granted","Normal"],["maple8","Access denied","Invalid"],["MAPLE8","Access denied","Invalid"],["Maple","Access denied","Invalid"],["","Access denied","Invalid"]],"code":"password = input(\"Password\")\nif password == \"Maple8\" then\n    print(\"Access granted\")\nelse\n    print(\"Access denied\")\nendif","extra":"Explain what case-sensitive means.","visual":{"kind":"example","lines":["Check a password","Maple8"],"caption":"Fictional training input"},"trace":{"input":"maple8","multipleInputs":false,"headers":["Line","password","Output"],"execution":[1,2,5],"algorithm":"Input password → Compare exact text → Output decision."}}},{"id":"j277-494-ocr-erl","challenge_id":"j277-494","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"494","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Authentication"],"learningFocus":"Check that it exactly matches blue sky.","req":["Ask for a passphrase.","Check that it exactly matches blue sky.","Print Access granted or Access denied."],"hints":["A string can include spaces.","Compare the whole string with \"blue sky\".","Use if and else."],"inlineHints":["A string can include spaces.","Compare the whole string with \"blue sky\".","Use if and else."],"developmentChecks":["Try blue sky.","Try bluesky without the space.","Try Blue sky with a capital B."],"tests":[["blue sky","Access granted","Normal"],["bluesky","Access denied","Invalid"],["Blue sky","Access denied","Invalid"],["blue  sky","Access denied","Invalid"],["","Access denied","Invalid"]],"code":"passphrase = input(\"Passphrase\")\nif passphrase == \"blue sky\" then\n    print(\"Access granted\")\nelse\n    print(\"Access denied\")\nendif","extra":"Explain why the space matters in an exact string comparison.","visual":{"kind":"example","lines":["Check a passphrase","blue sky"],"caption":"Fictional training input"},"trace":{"input":"blue sky","multipleInputs":false,"headers":["Line","passphrase","Output"],"execution":[1,2,3],"algorithm":"Input passphrase → Compare exact text → Output decision."}}},{"id":"j277-495-ocr-erl","challenge_id":"j277-495","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"495","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Authentication"],"learningFocus":"While the PIN is not 0082, ask again.","req":["Ask for a PIN as text.","While the PIN is not 0082, ask again.","Print Access granted when the correct PIN is entered."],"hints":["Keep the leading zeros by using text.","Use while and !=.","Replace the old PIN with the new input inside the loop."],"inlineHints":["Keep the leading zeros by using text.","Use while and !=.","Replace the old PIN with the new input inside the loop."],"developmentChecks":["Try 0082 first.","Try 82 followed by 0082.","Try two incorrect PINs followed by 0082."],"tests":[["0082","Access granted","Normal"],["82, 0082","Access granted","Invalid"],["0083, 082, 0082","Access granted","Invalid"]],"code":"pin = input(\"PIN\")\nwhile pin != \"0082\"\n    pin = input(\"Try again\")\nendwhile\nprint(\"Access granted\")","extra":"Explain why the loop must read a new PIN.","visual":{"kind":"example","lines":["Retry PIN","0082"],"caption":"Fictional training input"},"trace":{"input":"82, 0082","multipleInputs":true,"headers":["Line","pin","Output"],"execution":[1,2,3,2,5],"algorithm":"Read PIN → Retry until correct → Output decision."}}},{"id":"j277-496-ocr-erl","challenge_id":"j277-496","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"496","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Authentication"],"learningFocus":"Repeat until it matches Read5 exactly.","req":["Ask for the password.","Repeat until it matches Read5 exactly.","Print Access granted after the loop."],"hints":["Use do and until to ask at least once.","Use == because the loop stops when the password matches.","Place print after until."],"inlineHints":["Use do and until to ask at least once.","Use == because the loop stops when the password matches.","Place print after until."],"developmentChecks":["Try Read5 first.","Try read5 followed by Read5.","Try two wrong passwords before success."],"tests":[["Read5","Access granted","Normal"],["read5, Read5","Access granted","Invalid"],["wrong, READ5, Read5","Access granted","Invalid"]],"code":"do\n    password = input(\"Password\")\nuntil password == \"Read5\"\nprint(\"Access granted\")","extra":"Explain when a do-until loop checks its condition.","visual":{"kind":"example","lines":["Retry password","Read5"],"caption":"Fictional training input"},"trace":{"input":"read5, Read5","multipleInputs":true,"headers":["Line","password","Output"],"execution":[2,3,2,3,4],"algorithm":"Repeat password input until correct → Output decision."}}},{"id":"j277-497-ocr-erl","challenge_id":"j277-497","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"497","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Authentication"],"learningFocus":"While the phrase is not green door, print Try again and ask for another phrase.","req":["Ask for the phrase as text.","While the phrase is not green door, print Try again and ask for another phrase.","Print Access granted when the phrase matches."],"hints":["Use while with != to check for an incorrect phrase.","Print Try again inside the loop, before reading another phrase.","Print Access granted outside the loop."],"inlineHints":["Use while with != to check for an incorrect phrase.","Print Try again inside the loop, before reading another phrase.","Print Access granted outside the loop."],"developmentChecks":["Try green door first; there should be no Try again message.","Try greendoor followed by green door.","Try two wrong phrases followed by green door."],"tests":[["green door","Access granted","Normal"],["greendoor, green door","Try again\nAccess granted","Invalid"],["Green door, wrong, green door","Try again\nTry again\nAccess granted","Invalid"]],"code":"phrase = input(\"Phrase\")\nwhile phrase != \"green door\"\n    print(\"Try again\")\n    phrase = input(\"Phrase\")\nendwhile\nprint(\"Access granted\")","extra":"Change the retry message without changing the login condition.","visual":{"kind":"example","lines":["Retry phrase","green door"],"caption":"Fictional training input"},"trace":{"input":"greendoor, green door","multipleInputs":true,"headers":["Line","phrase","Output"],"execution":[1,2,3,4,2,6],"algorithm":"Read phrase → Retry until correct → Output decision."}}},{"id":"j277-498-ocr-erl","challenge_id":"j277-498","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"498","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Authentication"],"learningFocus":"Grant access only when both credentials match the same stored account.","req":["Input username and password separately.","Grant access only when both credentials match the same stored account.","Output Access granted or Access denied."],"hints":["Store each input in a separate variable.","Join two equality checks with AND.","Use the same denial message for either incorrect credential."],"inlineHints":["Store each input in a separate variable.","Join two equality checks with AND.","Use the same denial message for either incorrect credential."],"developmentChecks":["Try the correct pair.","Try the correct username with a wrong password.","Try the correct password with a wrong username."],"tests":[["alex, Desk4","Access granted","Normal"],["alex, wrong","Access denied","Invalid"],["unknown, Desk4","Access denied","Invalid"],["Alex, Desk4","Access denied","Invalid"],["alex, desk4","Access denied","Invalid"]],"code":"username = input(\"Username\")\npassword = input(\"Password\")\nif username == \"alex\" AND password == \"Desk4\" then\n    print(\"Access granted\")\nelse\n    print(\"Access denied\")\nendif","extra":"Explain why AND is needed rather than OR.","visual":{"kind":"example","lines":["Match both credentials","alex, Desk4"],"caption":"Fictional training input"},"trace":{"input":"alex, Desk4","multipleInputs":true,"headers":["Line","username","password","Output"],"execution":[1,2,3,4],"algorithm":"Input credentials → Check both → Output decision."}}},{"id":"j277-499-ocr-erl","challenge_id":"j277-499","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"499","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Authentication"],"learningFocus":"Use selection and Boolean operators to check both complete account pairs.","req":["Input username and password.","Use selection and Boolean operators to check both complete account pairs.","Output Access granted if either complete pair matches, otherwise Access denied."],"hints":["Each account requires two matching values.","Put parentheses around each AND expression.","Join the complete pairs using OR."],"inlineHints":["Each account requires two matching values.","Put parentheses around each AND expression.","Join the complete pairs using OR."],"developmentChecks":["Test both valid account pairs.","Try member7 with Track5.","Try an unknown username with Run9."],"tests":[["member7, Run9","Access granted","Normal"],["coach2, Track5","Access granted","Normal"],["member7, Track5","Access denied","Invalid"],["coach2, Run9","Access denied","Invalid"],["unknown, Run9","Access denied","Invalid"]],"code":"username = input(\"Username\")\npassword = input(\"Password\")\nif (username == \"member7\" AND password == \"Run9\") OR (username == \"coach2\" AND password == \"Track5\") then\n    print(\"Access granted\")\nelse\n    print(\"Access denied\")\nendif","extra":"Add a third fictional account.","visual":{"kind":"example","lines":["Match one of two account pairs","member7, Run9"],"caption":"Fictional training input"},"trace":{"input":"coach2, Track5","multipleInputs":true,"headers":["Line","username","password","Output"],"execution":[1,2,3,4],"algorithm":"Input credentials → Check either complete account pair → Output decision."}}},{"id":"j277-500-ocr-erl","challenge_id":"j277-500","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"500","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Authentication"],"learningFocus":"Require status E and both matching credentials; any other status must not grant access.","req":["Input account status, username and password.","Require status E and both matching credentials; any other status must not grant access.","Output Access granted or Access denied using one generic denial message."],"hints":["Use three comparisons with AND.","Treat status as a separate variable.","A disabled account must fail even with the correct credentials."],"inlineHints":["Use three comparisons with AND.","Treat status as a separate variable.","A disabled account must fail even with the correct credentials."],"developmentChecks":["Test an enabled account with correct credentials.","Test a disabled account with correct credentials.","Test enabled with one incorrect credential."],"tests":[["E, operator, Lift2","Access granted","Normal"],["D, operator, Lift2","Access denied","Invalid"],["E, operator, wrong","Access denied","Invalid"],["E, unknown, Lift2","Access denied","Invalid"],["X, operator, Lift2","Access denied","Invalid"]],"code":"status = input(\"Account status\")\nusername = input(\"Username\")\npassword = input(\"Password\")\nif status == \"E\" AND username == \"operator\" AND password == \"Lift2\" then\n    print(\"Access granted\")\nelse\n    print(\"Access denied\")\nendif","extra":"Explain why an enabled account is not automatically authenticated.","visual":{"kind":"example","lines":["Check access for an enabled account","E, operator, Lift2"],"caption":"Fictional training input"},"trace":{"input":"D, operator, Lift2","multipleInputs":true,"headers":["Line","status","username","password","Output"],"execution":[1,2,3,4,7],"algorithm":"Input account status and credentials → Check enabled account and credentials → Output decision."}}},{"id":"j277-501-ocr-erl","challenge_id":"j277-501","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"501","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Authentication"],"learningFocus":"Repeat both inputs until the exact pair matches, increasing attempts for every pair including the successful one.","req":["Start attempts at zero.","Repeat both inputs until the exact pair matches, increasing attempts for every pair including the successful one.","Output Access granted, then the attempt count on a new line."],"hints":["Use do and until so at least one pair is read.","Increase attempts inside the loop.","Join the two comparisons with AND."],"inlineHints":["Use do and until so at least one pair is read.","Increase attempts inside the loop.","Join the two comparisons with AND."],"developmentChecks":["Check first-attempt success gives 1.","Try a correct username with a wrong password before success.","Try two wrong pairs before success."],"tests":[["cashier, Till5","Access granted\n1","Normal"],["cashier, wrong, cashier, Till5","Access granted\n2","Invalid"],["unknown, Till5, cashier, wrong, cashier, Till5","Access granted\n3","Invalid"]],"code":"attempts = 0\ndo\n    username = input(\"Username\")\n    password = input(\"Password\")\n    attempts = attempts + 1\nuntil username == \"cashier\" AND password == \"Till5\"\nprint(\"Access granted\")\nprint(attempts)","extra":"Add an attempt limit.","visual":{"kind":"example","lines":["Count attempts to log in","cashier, Till5"],"caption":"Fictional training input"},"trace":{"input":"cashier, wrong, cashier, Till5","multipleInputs":true,"headers":["Line","attempts","username","password","Output"],"execution":[1,3,4,5,6,3,4,5,6,7,8],"algorithm":"Repeat credential input and count attempts until correct → Output result and count."}}},{"id":"j277-502-ocr-erl","challenge_id":"j277-502","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"502","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Authentication"],"learningFocus":"Repeat while the input is neither Club8 nor CANCEL.","req":["Input a password or CANCEL.","Repeat while the input is neither Club8 nor CANCEL.","Output the Boolean expression showing whether the password matched (true for success, false for cancellation)."],"hints":["Use != for the two stopping values.","Use AND because the loop continues only when neither stopping value is entered.","Print the result of password == \"Club8\"."],"inlineHints":["Use != for the two stopping values.","Use AND because the loop continues only when neither stopping value is entered.","Print the result of password == \"Club8\"."],"developmentChecks":["Try Club8 first.","Try CANCEL first.","Try a wrong password before each stopping value."],"tests":[["Club8","true","Normal"],["CANCEL","false","Boundary"],["wrong, Club8","true","Invalid"],["wrong, CANCEL","false","Invalid"],["cancel, CANCEL","false","Invalid"]],"code":"password = input(\"Password or CANCEL\")\nwhile password != \"Club8\" AND password != \"CANCEL\"\n    password = input(\"Password or CANCEL\")\nendwhile\nprint(password == \"Club8\")","extra":"Display a different message for successful login and cancellation.","visual":{"kind":"example","lines":["Allow a login to be cancelled","Club8"],"caption":"Fictional training input"},"trace":{"input":"wrong, CANCEL","multipleInputs":true,"headers":["Line","password","Output"],"execution":[1,2,3,2,5],"algorithm":"Read password or cancellation → Retry until correct or cancelled → Output Boolean."}}},{"id":"j277-503-ocr-erl","challenge_id":"j277-503","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"503","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Authentication"],"learningFocus":"Use a separate loop to repeat the confirmation password until it matches Stage3; count incorrect confirmation entries only.","req":["Use a loop to repeat the login password until it matches Stage3.","Use a separate loop to repeat the confirmation password until it matches Stage3; count incorrect confirmation entries only.","Output Action confirmed, then the number of incorrect confirmation entries."],"hints":["Keep login and confirmation variables separate.","Use a while loop for each stage.","Increment the confirmation error counter only inside its retry loop."],"inlineHints":["Keep login and confirmation variables separate.","Use a while loop for each stage.","Increment the confirmation error counter only inside its retry loop."],"developmentChecks":["Check first-time success at both stages gives zero.","Try a wrong login and correct confirmation.","Try two incorrect confirmation entries after login."],"tests":[["Stage3, Stage3","Action confirmed\n0","Normal"],["wrong, Stage3, Stage3","Action confirmed\n0","Invalid"],["Stage3, x, y, Stage3","Action confirmed\n2","Invalid"],["x, Stage3, y, Stage3","Action confirmed\n1","Invalid"]],"code":"password = input(\"Login password\")\nwhile password != \"Stage3\"\n    password = input(\"Login password\")\nendwhile\nconfirmationErrors = 0\nconfirmation = input(\"Confirm password\")\nwhile confirmation != \"Stage3\"\n    confirmationErrors = confirmationErrors + 1\n    confirmation = input(\"Confirm password\")\nendwhile\nprint(\"Action confirmed\")\nprint(confirmationErrors)","extra":"Use a maximum number of confirmation attempts.","visual":{"kind":"example","lines":["Confirm a sensitive action","Stage3, Stage3"],"caption":"Fictional training input"},"trace":{"input":"Stage3, x, y, Stage3","multipleInputs":true,"headers":["Line","password","confirmationErrors","confirmation","Output"],"execution":[1,2,5,6,7,8,9,7,8,9,7,11,12],"algorithm":"Validate login → Retry confirmation and count errors → Output confirmation and error count."}}},{"id":"j277-504-ocr-erl","challenge_id":"j277-504","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"504","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Authentication"],"learningFocus":"If seconds remaining is greater than zero, output Locked and the remaining seconds on separate lines, regardless of the password.","req":["Input seconds remaining and password.","If seconds remaining is greater than zero, output Locked and the remaining seconds on separate lines, regardless of the password.","Otherwise check Train4 and output Access granted or Access denied."],"hints":["Check the lock before the password.","Use elseif for the credential decision.","Zero is the boundary between locked and unlocked."],"inlineHints":["Check the lock before the password.","Use elseif for the credential decision.","Zero is the boundary between locked and unlocked."],"developmentChecks":["Try 1 second remaining and the correct password.","Try 0 seconds and the correct password.","Try 0 seconds and a wrong password."],"tests":[["1, Train4","Locked\n1","Boundary"],["0, Train4","Access granted","Boundary"],["30, wrong","Locked\n30","Normal"],["0, wrong","Access denied","Invalid"]],"code":"remaining = int(input(\"Lock seconds remaining\"))\npassword = input(\"Password\")\nif remaining > 0 then\n    print(\"Locked\")\n    print(remaining)\nelseif password == \"Train4\" then\n    print(\"Access granted\")\nelse\n    print(\"Access denied\")\nendif","extra":"Display the remaining time in minutes and seconds.","visual":{"kind":"example","lines":["Check a temporary login lock","1, Train4"],"caption":"Fictional training input"},"trace":{"input":"1, Train4","multipleInputs":true,"headers":["Line","remaining","password","Output"],"execution":[1,2,3,4,5],"algorithm":"Read lock time and password → Check lock before password → Output result."}}},{"id":"j277-505-ocr-erl","challenge_id":"j277-505","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"505","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Authentication"],"learningFocus":"Output Unavailable for any status other than A; otherwise output Locked if failures are at least four.","req":["Input status, previous failures and password.","Output Unavailable for any status other than A; otherwise output Locked if failures are at least four.","For an available unlocked account, output Access granted if the password matches, otherwise Access denied."],"hints":["Check availability first.","Check lockout second.","Compare the password only after the account passes both checks."],"inlineHints":["Check availability first.","Check lockout second.","Compare the password only after the account passes both checks."],"developmentChecks":["Try a suspended account with correct password.","Try active with four failures.","Try active with three failures and correct password."],"tests":[["S, 0, File6","Unavailable","Invalid"],["S, 4, File6","Unavailable","Invalid"],["A, 4, File6","Locked","Boundary"],["A, 3, File6","Access granted","Boundary"],["A, 0, wrong","Access denied","Invalid"],["X, 0, File6","Unavailable","Invalid"]],"code":"status = input(\"Account status\")\nfailures = int(input(\"Previous failures\"))\npassword = input(\"Password\")\nif status != \"A\" then\n    print(\"Unavailable\")\nelseif failures >= 4 then\n    print(\"Locked\")\nelseif password == \"File6\" then\n    print(\"Access granted\")\nelse\n    print(\"Access denied\")\nendif","extra":"Explain why checking availability before the password matters.","visual":{"kind":"example","lines":["Check account status and remaining attempts","S, 0, File6"],"caption":"Fictional training input"},"trace":{"input":"A, 4, File6","multipleInputs":true,"headers":["Line","status","failures","password","Output"],"execution":[1,2,3,4,6,7],"algorithm":"Check account status → Check previous failures → Check password if permitted → Output result."}}},{"id":"j277-506-ocr-erl","challenge_id":"j277-506","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"506","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Authentication"],"learningFocus":"Use the function to compare both complete account pairs, rejecting any mixed pair.","req":["Define a function authenticate(username,password) returning a Boolean.","Use the function to compare both complete account pairs, rejecting any mixed pair.","Read credentials, call the function and use its result to output Access granted or Access denied."],"hints":["Use two parameters and return a Boolean expression.","Group each matching account pair with parentheses.","Call authenticate with the entered values as arguments."],"inlineHints":["Use two parameters and return a Boolean expression.","Group each matching account pair with parentheses.","Call authenticate with the entered values as arguments."],"developmentChecks":["Test each valid account pair.","Test a mixed username and password.","Test unknown credentials."],"tests":[["help1, Help2","Access granted","Normal"],["help2, Desk9","Access granted","Normal"],["help1, Desk9","Access denied","Invalid"],["help2, Help2","Access denied","Invalid"],["unknown, wrong","Access denied","Invalid"]],"code":"function authenticate(username,password)\n    return (username == \"help1\" AND password == \"Help2\") OR (username == \"help2\" AND password == \"Desk9\")\nendfunction\nusername = input(\"Username\")\npassword = input(\"Password\")\nauthenticated = authenticate(username,password)\nif authenticated then\n    print(\"Access granted\")\nelse\n    print(\"Access denied\")\nendif","extra":"Describe how the function could be reused in another part of the program.","visual":{"kind":"example","lines":["Use an authentication function","help1, Help2"],"caption":"Fictional training input"},"trace":{"input":"help1, Help2","multipleInputs":true,"headers":["Line","username","password","authenticated","Output"],"execution":[4,5,6,1,2,7,8],"algorithm":"Read credentials → Call authentication function → Use returned Boolean → Output decision."}}},{"id":"j277-507-ocr-erl","challenge_id":"j277-507","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"507","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Authentication"],"learningFocus":"Read username and password while attempts remain and no pair has matched. Count every pair and update authenticated.","req":["Start attempts at zero and authenticated at false.","Read username and password while attempts remain and no pair has matched. Count every pair and update authenticated.","Output Access granted on success, otherwise Locked, then the number of attempts used."],"hints":["Use a while loop with two conditions.","Compare both credentials inside the loop.","A successful third attempt must grant access, not lock the user."],"inlineHints":["Use a while loop with two conditions.","Compare both credentials inside the loop.","A successful third attempt must grant access, not lock the user."],"developmentChecks":["Test success on the first attempt.","Test success on the third attempt.","Test three failed pairs."],"tests":[["operator, Kiosk9","Access granted\n1","Normal"],["operator, x, unknown, Kiosk9, operator, Kiosk9","Access granted\n3","Boundary"],["operator, x, operator, x, unknown, Kiosk9","Locked\n3","Boundary"],["unknown, Kiosk9, operator, Kiosk9","Access granted\n2","Invalid"]],"code":"attempts = 0\nauthenticated = false\nwhile attempts < 3 AND NOT authenticated\n    username = input(\"Username\")\n    password = input(\"Password\")\n    attempts = attempts + 1\n    authenticated = username == \"operator\" AND password == \"Kiosk9\"\nendwhile\nif authenticated then\n    print(\"Access granted\")\nelse\n    print(\"Locked\")\nendif\nprint(attempts)","extra":"Store the attempt limit in a constant.","visual":{"kind":"example","lines":["Limit complete login attempts","operator, Kiosk9"],"caption":"Fictional training input"},"trace":{"input":"unknown, Kiosk9, operator, Kiosk9","multipleInputs":true,"headers":["Line","attempts","authenticated","username","password","Output"],"execution":[1,2,3,4,5,6,7,3,4,5,6,7,3,9,10,14],"algorithm":"Repeat credentials until successful or three attempts → Output outcome and count."}}},{"id":"j277-508-ocr-erl","challenge_id":"j277-508","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"508","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Authentication"],"learningFocus":"Count successful and unsuccessful checks; preserve leading zeros and compare text exactly.","req":["Read four PIN strings using count-controlled iteration.","Count successful and unsuccessful checks; preserve leading zeros and compare text exactly.","Output successful count, then unsuccessful count on separate lines."],"hints":["Initialise both counters to zero.","Use a for loop with selection inside it.","Do not convert a PIN to an integer."],"inlineHints":["Initialise both counters to zero.","Use a for loop with selection inside it.","Do not convert a PIN to an integer."],"developmentChecks":["Try four correct PINs.","Try four incorrect PINs, including 84.","Try a mixture and check the two counts total four."],"tests":[["0084, 0084, 0084, 0084","4\n0","Boundary"],["84, 084, 0085, 0000","0\n4","Boundary"],["0084, 84, 0084, 9999","2\n2","Normal"],["0084, 0084, 0084, 84","3\n1","Invalid"]],"code":"successful = 0\nunsuccessful = 0\nfor submission = 1 to 4\n    pin = input(\"PIN\")\n    if pin == \"0084\" then\n        successful = successful + 1\n    else\n        unsuccessful = unsuccessful + 1\n    endif\nnext submission\nprint(successful)\nprint(unsuccessful)","extra":"Record the attempt number of the first successful check.","visual":{"kind":"example","lines":["Audit independent login checks","0084, 0084, 0084, 0084"],"caption":"Fictional training input"},"trace":{"input":"0084, 84, 0084, 9999","multipleInputs":true,"headers":["Line","successful","unsuccessful","submission","pin","Output"],"execution":[1,2,3,4,5,6,3,4,5,8,3,4,5,6,3,4,5,8,11,12],"algorithm":"Repeat four checks → Count successes and failures → Output counts."}}},{"id":"j277-509-ocr-erl","challenge_id":"j277-509","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"509","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Authentication"],"learningFocus":"If correct, allow at most two new-password and confirmation pairs. Accept a pair only if both strings match, the new password is at least six characters and it differs from Console7.","req":["Input the current password; if incorrect output Access denied and stop without requesting more inputs.","If correct, allow at most two new-password and confirmation pairs. Accept a pair only if both strings match, the new password is at least six characters and it differs from Console7.","Output Change accepted if any pair passes, otherwise Change cancelled. Do not print the new password."],"hints":["Place the retry loop inside the authenticated branch.","Use attempts and a Boolean accepted to control the loop.","Combine the three new-password conditions with AND."],"inlineHints":["Place the retry loop inside the authenticated branch.","Use attempts and a Boolean accepted to control the loop.","Combine the three new-password conditions with AND."],"developmentChecks":["Try an incorrect current password and verify there are no further prompts.","Try a mismatched pair followed by a valid pair.","Try two invalid pairs and verify the program stops."],"tests":[["wrong","Access denied","Invalid"],["Console7, Maple6, Maple6","Change accepted","Boundary"],["Console7, Maple6, Maple7, Planet8, Planet8","Change accepted","Invalid"],["Console7, Short, Short, Console7, Console7","Change cancelled","Invalid"],["Console7, Forest9, Forest9","Change accepted","Normal"]],"code":"currentPassword = input(\"Current password\")\nif currentPassword != \"Console7\" then\n    print(\"Access denied\")\nelse\n    attempts = 0\n    accepted = false\n    while attempts < 2 AND NOT accepted\n        newPassword = input(\"New password\")\n        confirmation = input(\"Confirm new password\")\n        attempts = attempts + 1\n        accepted = newPassword.length >= 6 AND newPassword != \"Console7\" AND newPassword == confirmation\n    endwhile\n    if accepted then\n        print(\"Change accepted\")\n    else\n        print(\"Change cancelled\")\n    endif\nendif","extra":"Explain why real applications must not store passwords as plain text.","visual":{"kind":"example","lines":["Confirm a password change","wrong"],"caption":"Fictional training input"},"trace":{"input":"Console7, Maple6, Maple7, Planet8, Planet8","multipleInputs":true,"headers":["Line","currentPassword","attempts","accepted","newPassword","confirmation","Output"],"execution":[1,2,5,6,7,8,9,10,11,7,8,9,10,11,7,13,14],"algorithm":"Check current password → Try up to twice to confirm a valid replacement → Output result."}}},{"id":"j277-510-ocr-erl","challenge_id":"j277-510","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"510","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Authentication"],"learningFocus":"Authenticate clerk/Desk8 or manager/Lead4. Unknown or mismatched credentials output Access denied.","req":["Input username, password and action.","Authenticate clerk/Desk8 or manager/Lead4. Unknown or mismatched credentials output Access denied.","For authenticated accounts output Access granted for an allowed action, otherwise Permission denied."],"hints":["Set a role only after matching both credentials.","Use role and action together in the permission decision.","Handle unknown actions as denied."],"inlineHints":["Set a role only after matching both credentials.","Use role and action together in the permission decision.","Handle unknown actions as denied."],"developmentChecks":["Check the inputs and initial values.","Test each decision and boundary independently.","Run the supplied tests; compare every output line."],"tests":[["clerk, Desk8, read","Access granted","Normal"],["manager, Lead4, edit","Access granted","Normal"],["manager, Lead4, read","Access granted","Normal"],["clerk, Desk8, edit","Permission denied","Invalid"],["manager, Desk8, edit","Access denied","Invalid"],["manager, Lead4, delete","Permission denied","Invalid"]],"code":"username = input(\"Username\")\npassword = input(\"Password\")\naction = input(\"Action\")\nrole = \"\"\nif username == \"clerk\" AND password == \"Desk8\" then\n    role = \"clerk\"\nelseif username == \"manager\" AND password == \"Lead4\" then\n    role = \"manager\"\nendif\nif role == \"\" then\n    print(\"Access denied\")\nelseif action == \"read\" OR (role == \"manager\" AND action == \"edit\") then\n    print(\"Access granted\")\nelse\n    print(\"Permission denied\")\nendif","extra":"Add an auditor role.","visual":{"kind":"example","lines":["Check role permissions","clerk, Desk8, read"],"caption":"Example input"},"trace":{"input":"clerk, Desk8, edit","multipleInputs":true,"headers":["Line","username","password","action","role","Output"],"execution":[1,2,3,4,5,6,10,12,15],"algorithm":"Identify role from credentials → Check requested action against permissions → Output decision."}}},{"id":"j277-511-ocr-erl","challenge_id":"j277-511","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"511","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Authentication"],"learningFocus":"Both password Tool3 and code 0421 must match. If either is wrong output Access denied.","req":["Input password, code and age in whole seconds (non-negative).","Both password Tool3 and code 0421 must match. If either is wrong output Access denied.","If credentials match but age is outside 0–60 inclusive output Code expired; otherwise Access granted."],"hints":["Keep the code as text to preserve zero.","Check both credentials before expiry.","Use inclusive boundary comparisons."],"inlineHints":["Keep the code as text to preserve zero.","Check both credentials before expiry.","Use inclusive boundary comparisons."],"developmentChecks":["Check the inputs and initial values.","Test each decision and boundary independently.","Run the supplied tests; compare every output line."],"tests":[["Tool3, 0421, 30","Access granted","Normal"],["Tool3, 0421, 60","Access granted","Boundary"],["Tool3, 0421, 0","Access granted","Boundary"],["Tool3, 0421, 61","Code expired","Invalid"],["Tool3, 421, 10","Access denied","Invalid"],["wrong, 0421, 61","Access denied","Invalid"]],"code":"password = input(\"Password\")\ncode = input(\"Demonstration code\")\nage = int(input(\"Age in seconds\"))\nif password != \"Tool3\" OR code != \"0421\" then\n    print(\"Access denied\")\nelseif age < 0 OR age > 60 then\n    print(\"Code expired\")\nelse\n    print(\"Access granted\")\nendif","extra":"Explain why a second independent factor differs from a second password.","visual":{"kind":"example","lines":["Check two authentication factors","Tool3, 0421, 30"],"caption":"Example input"},"trace":{"input":"Tool3, 0421, 61","multipleInputs":true,"headers":["Line","password","code","age","Output"],"execution":[1,2,3,4,6,7],"algorithm":"Check password and demonstration code → Check code age → Output decision."}}},{"id":"j277-512-ocr-erl","challenge_id":"j277-512","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"512","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Authentication"],"learningFocus":"If already locked, do not change the count. Otherwise correct password Edit6 resets count to zero; incorrect password increases count by one.","req":["Input previous failures (0–3 inclusive) and password.","If already locked, do not change the count. Otherwise correct password Edit6 resets count to zero; incorrect password increases count by one.","Output Locked, Access granted or Access denied as appropriate, then updated count."],"hints":["Check existing lock before comparing password.","Increase failures only for an unlocked account with wrong credentials.","Check the new count after incrementing.","Initialise result before the condition-controlled block so the values remain available afterwards."],"inlineHints":["Check existing lock before comparing password.","Increase failures only for an unlocked account with wrong credentials.","Check the new count after incrementing.","Initialise result before the condition-controlled block so the values remain available afterwards."],"developmentChecks":["Check the inputs and initial values.","Test each decision and boundary independently.","Run the supplied tests; compare every output line."],"tests":[["0, Edit6","Access granted\n0","Normal"],["2, Edit6","Access granted\n0","Boundary"],["1, wrong","Access denied\n2","Normal"],["2, wrong","Locked\n3","Boundary"],["3, Edit6","Locked\n3","Invalid"]],"code":"failures = int(input(\"Previous failures\"))\npassword = input(\"Password\")\nresult = \"\"\nif failures >= 3 then\n    result = \"Locked\"\nelseif password == \"Edit6\" then\n    failures = 0\n    result = \"Access granted\"\nelse\n    failures = failures + 1\n    if failures >= 3 then\n        result = \"Locked\"\n    else\n        result = \"Access denied\"\n    endif\nendif\nprint(result)\nprint(failures)","extra":"Describe how an authorised reset could restore access.","visual":{"kind":"example","lines":["Update account state","0, Edit6"],"caption":"Example input"},"trace":{"input":"2, wrong","multipleInputs":true,"headers":["Line","failures","password","result","Output"],"execution":[1,2,3,4,6,10,11,12,17,18],"algorithm":"Initialise result → Check existing lock → Check password → Update failure count and result → Output state."}}},{"id":"j277-513-ocr-erl","challenge_id":"j277-513","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"513","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Authentication"],"learningFocus":"Input username, password and action; search for the matching username and password at the same index.","req":["Store reader/Book1, staff/Book2 and guest/Book3.","Input username, password and action; search for the matching username and password at the same index.","Output Access denied if no match, Access granted for read or staff edit, otherwise Permission denied."],"hints":["Start matchedIndex at -1.","Retain the index of the matching account.","Use the index to identify staff only after a successful match."],"inlineHints":["Start matchedIndex at -1.","Retain the index of the matching account.","Use the index to identify staff only after a successful match."],"developmentChecks":["Check the inputs and initial values.","Test each decision and boundary independently.","Run the supplied tests; compare every output line."],"tests":[["reader, Book1, read","Access granted","Normal"],["staff, Book2, edit","Access granted","Normal"],["guest, Book3, edit","Permission denied","Invalid"],["reader, Book2, read","Access denied","Invalid"],["guest, Book3, read","Access granted","Normal"]],"code":"array usernames[3]\narray passwords[3]\nusernames[0] = \"reader\"\npasswords[0] = \"Book1\"\nusernames[1] = \"staff\"\npasswords[1] = \"Book2\"\nusernames[2] = \"guest\"\npasswords[2] = \"Book3\"\nusername = input(\"Username\")\npassword = input(\"Password\")\naction = input(\"Action\")\nmatchedIndex = -1\nfor index = 0 to 2\n    if usernames[index] == username AND passwords[index] == password then\n        matchedIndex = index\n    endif\nnext index\nif matchedIndex == -1 then\n    print(\"Access denied\")\nelseif action == \"read\" OR (matchedIndex == 1 AND action == \"edit\") then\n    print(\"Access granted\")\nelse\n    print(\"Permission denied\")\nendif","extra":"Store permissions in another parallel array.","visual":{"kind":"example","lines":["Find account and permission","reader, Book1, read"],"caption":"Example input"},"trace":{"input":"staff, Book2, edit","multipleInputs":true,"headers":["Line","usernames","passwords","username","password","action","matchedIndex","index","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,13,14,15,13,14,18,20,21],"algorithm":"Initialise accounts → Search for matching credentials → Check permission → Output decision."}}},{"id":"j277-514-ocr-erl","challenge_id":"j277-514","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"514","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Authentication"],"learningFocus":"Output Access granted, Access denied or Locked for each attempt. Reset the failure count after a success; once locked, never grant access during this run.","req":["Read five passwords; Run2 is correct.","Output Access granted, Access denied or Locked for each attempt. Reset the failure count after a success; once locked, never grant access during this run.","Output the final consecutive failure count after the five messages."],"hints":["Use a for loop for the five attempts.","Test locked state before checking credentials.","A success resets failures only if the account was not already locked."],"inlineHints":["Use a for loop for the five attempts.","Test locked state before checking credentials.","A success resets failures only if the account was not already locked."],"developmentChecks":["Check the inputs and initial values.","Test each decision and boundary independently.","Run the supplied tests; compare every output line."],"tests":[["Run2, Run2, Run2, Run2, Run2","Access granted\nAccess granted\nAccess granted\nAccess granted\nAccess granted\n0","Normal"],["x, x, x, Run2, Run2","Access denied\nAccess denied\nLocked\nLocked\nLocked\n3","Boundary"],["x, x, Run2, x, x","Access denied\nAccess denied\nAccess granted\nAccess denied\nAccess denied\n2","Boundary"],["Run2, x, Run2, x, Run2","Access granted\nAccess denied\nAccess granted\nAccess denied\nAccess granted\n0","Normal"]],"code":"failures = 0\nfor attempt = 1 to 5\n    password = input(\"Password\")\n    if failures >= 3 then\n        print(\"Locked\")\n    elseif password == \"Run2\" then\n        failures = 0\n        print(\"Access granted\")\n    else\n        failures = failures + 1\n        if failures == 3 then\n            print(\"Locked\")\n        else\n            print(\"Access denied\")\n        endif\n    endif\nnext attempt\nprint(failures)","extra":"Count successful logins separately.","visual":{"kind":"example","lines":["Track consecutive failures","Run2, Run2, Run2, Run2, Run2"],"caption":"Example input"},"trace":{"input":"Run2, x, Run2, x, Run2","multipleInputs":true,"headers":["Line","failures","attempt","password","Output"],"execution":[1,2,3,4,6,7,8,2,3,4,6,10,11,14,2,3,4,6,7,8,2,3,4,6,10,11,14,2,3,4,6,7,8,18],"algorithm":"Repeat login checks → Update consecutive failures or reset on success → Output decisions and final count."}}},{"id":"j277-515-ocr-erl","challenge_id":"j277-515","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"515","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Authentication"],"learningFocus":"For each attempt find the username. An account locks at two consecutive wrong passwords; a successful login before lockout resets that account's counter only.","req":["Store guide/Art1 and curator/Art2 with zero failures in parallel arrays.","For each attempt find the username. An account locks at two consecutive wrong passwords; a successful login before lockout resets that account's counter only.","Output each attempt result, then guide and curator failure counts on separate lines."],"hints":["Use -1 for an unknown username.","Check the selected account's counter before checking its password.","Update only the matching array element; never index at -1."],"inlineHints":["Use -1 for an unknown username.","Check the selected account's counter before checking its password.","Update only the matching array element; never index at -1."],"developmentChecks":["Check the inputs and initial values.","Test each decision and boundary independently.","Run the supplied tests; compare every output line."],"tests":[["guide, x, guide, x, curator, Art2, guide, Art1","Access denied\nLocked\nAccess granted\nLocked\n2\n0","Boundary"],["guide, x, curator, x, guide, Art1, curator, Art2","Access denied\nAccess denied\nAccess granted\nAccess granted\n0\n0","Normal"],["unknown, x, guide, Art2, curator, x, curator, x","Access denied\nAccess denied\nAccess denied\nLocked\n1\n2","Invalid"],["guide, Art1, curator, Art2, guide, Art1, curator, Art2","Access granted\nAccess granted\nAccess granted\nAccess granted\n0\n0","Normal"]],"code":"array usernames[2]\narray passwords[2]\narray failures[2]\nusernames[0] = \"guide\"\npasswords[0] = \"Art1\"\nfailures[0] = 0\nusernames[1] = \"curator\"\npasswords[1] = \"Art2\"\nfailures[1] = 0\nfor attempt = 1 to 4\n    username = input(\"Username\")\n    password = input(\"Password\")\n    matchedIndex = -1\n    for index = 0 to 1\n        if usernames[index] == username then\n            matchedIndex = index\n        endif\n    next index\n    if matchedIndex == -1 then\n        print(\"Access denied\")\n    elseif failures[matchedIndex] >= 2 then\n        print(\"Locked\")\n    elseif password == passwords[matchedIndex] then\n        failures[matchedIndex] = 0\n        print(\"Access granted\")\n    else\n        failures[matchedIndex] = failures[matchedIndex] + 1\n        if failures[matchedIndex] == 2 then\n            print(\"Locked\")\n        else\n            print(\"Access denied\")\n        endif\n    endif\nnext attempt\nprint(failures[0])\nprint(failures[1])","extra":"Add a third account with an independent counter.","visual":{"kind":"example","lines":["Maintain separate account lockouts","guide, x, guide, x, curator, Art2, guide, Art1"],"caption":"Example input"},"trace":{"input":"guide, x, guide, x, curator, Art2, guide, Art1","multipleInputs":true,"headers":["Line","usernames","passwords","failures","attempt","username","password","matchedIndex","index","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,14,15,19,21,23,27,28,31,10,11,12,13,14,15,16,14,15,19,21,23,27,28,29,10,11,12,13,14,15,14,15,16,19,21,23,24,25,10,11,12,13,14,15,16,14,15,19,21,22,35,36],"algorithm":"Initialise accounts → Find matching username on each attempt → Check account lock and password → Update account-specific failures → Output final counts."}}}]
+[
+  {
+    "id": "j277-487-ocr-erl",
+    "challenge_id": "j277-487",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "487",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Input validation"
+      ],
+      "learningFocus": "Check length first, then prefix and hyphen, then ensure each of the final three characters is a digit 0–9.",
+      "req": [
+        "Input the five-character label.",
+        "Check length first, then prefix and hyphen, then ensure each of the final three characters is a digit 0–9.",
+        "Only after these checks, cast the digits. Output Valid if the final digit equals (first digit + second digit) MOD 10, otherwise Invalid."
+      ],
+      "hints": [
+        "Guard substring calls with a length check.",
+        "Compare each one-character string against the allowed digit characters using a helper function with selection; do not cast unknown text.",
+        "Use MOD 10 to calculate the check digit."
+      ],
+      "inlineHints": [
+        "Guard substring calls with a length check.",
+        "Compare each one-character string against the allowed digit characters using a helper function with selection; do not cast unknown text.",
+        "Use MOD 10 to calculate the check digit."
+      ],
+      "developmentChecks": [
+        "Check each input is stored and interpreted correctly.",
+        "Test each validation rule independently, including boundary values.",
+        "Run the complete test plan; check the order of output lines."
+      ],
+      "tests": [
+        [
+          "A-347",
+          "Valid",
+          "Normal"
+        ],
+        [
+          "B-990",
+          "Invalid",
+          "Invalid"
+        ],
+        [
+          "B-998",
+          "Valid",
+          "Boundary"
+        ],
+        [
+          "A-000",
+          "Valid",
+          "Boundary"
+        ],
+        [
+          "A-3X7",
+          "Invalid",
+          "Invalid"
+        ],
+        [
+          "A347",
+          "Invalid",
+          "Invalid"
+        ],
+        [
+          "C-347",
+          "Invalid",
+          "Invalid"
+        ],
+        [
+          "A+347",
+          "Invalid",
+          "Invalid"
+        ]
+      ],
+      "code": "function isDigit(character)\n    return character == \"0\" OR character == \"1\" OR character == \"2\" OR character == \"3\" OR character == \"4\" OR character == \"5\" OR character == \"6\" OR character == \"7\" OR character == \"8\" OR character == \"9\"\nendfunction\nlabel = input(\"Specimen label\")\nvalid = false\nif label.length == 5 then\n    prefix = label.substring(0,1)\n    separator = label.substring(1,1)\n    first = label.substring(2,1)\n    second = label.substring(3,1)\n    check = label.substring(4,1)\n    if (prefix == \"A\" OR prefix == \"B\") AND separator == \"-\" then\n        if isDigit(first) AND isDigit(second) AND isDigit(check) then\n            valid = (int(first) + int(second)) MOD 10 == int(check)\n        endif\n    endif\nendif\nif valid then\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif",
+      "extra": "Add a third valid prefix.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Validate a specimen label",
+          "A-347"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "A-347",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "label",
+          "valid",
+          "prefix",
+          "separator",
+          "first",
+          "second",
+          "check",
+          "character",
+          "Output"
+        ],
+        "execution": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          14,
+          18,
+          19
+        ],
+        "algorithm": "Check label format → Call digit function → Verify check digit → Output validity."
+      }
+    }
+  },
+  {
+    "id": "j277-488-ocr-erl",
+    "challenge_id": "j277-488",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "488",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Input validation"
+      ],
+      "learningFocus": "Reject a start before 9, an end after 17 or an end not later than start. Then reject duration greater than three hours. Then reject overlap with 12–14.",
+      "req": [
+        "Input start hour and end hour as whole numbers.",
+        "Reject a start before 9, an end after 17 or an end not later than start. Then reject duration greater than three hours. Then reject overlap with 12–14.",
+        "Output Time invalid, Duration invalid, Clash or Valid followed by duration on the next line."
+      ],
+      "hints": [
+        "Check the order and operating hours before calculating duration.",
+        "Bookings touch without overlapping if one finishes exactly when another begins.",
+        "A clash occurs when start < 14 AND end > 12."
+      ],
+      "inlineHints": [
+        "Check the order and operating hours before calculating duration.",
+        "Bookings touch without overlapping if one finishes exactly when another begins.",
+        "A clash occurs when start < 14 AND end > 12."
+      ],
+      "developmentChecks": [
+        "Check each input is stored and interpreted correctly.",
+        "Test each validation rule independently, including boundary values.",
+        "Run the complete test plan; check the order of output lines."
+      ],
+      "tests": [
+        [
+          "9, 12",
+          "Valid\n3",
+          "Boundary"
+        ],
+        [
+          "14, 17",
+          "Valid\n3",
+          "Boundary"
+        ],
+        [
+          "10, 11",
+          "Valid\n1",
+          "Normal"
+        ],
+        [
+          "11, 13",
+          "Clash",
+          "Invalid"
+        ],
+        [
+          "12, 14",
+          "Clash",
+          "Invalid"
+        ],
+        [
+          "8, 10",
+          "Time invalid",
+          "Invalid"
+        ],
+        [
+          "14, 14",
+          "Time invalid",
+          "Invalid"
+        ],
+        [
+          "9, 13",
+          "Duration invalid",
+          "Invalid"
+        ],
+        [
+          "16, 18",
+          "Time invalid",
+          "Invalid"
+        ]
+      ],
+      "code": "startHour = int(input(\"Start hour\"))\nendHour = int(input(\"End hour\"))\nduration = endHour - startHour\nif startHour < 9 OR endHour > 17 OR endHour <= startHour then\n    print(\"Time invalid\")\nelseif duration > 3 then\n    print(\"Duration invalid\")\nelseif startHour < 14 AND endHour > 12 then\n    print(\"Clash\")\nelse\n    print(\"Valid\")\n    print(duration)\nendif",
+      "extra": "Validate against a second existing booking.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Validate a room booking",
+          "9, 12"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "9, 12",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "startHour",
+          "endHour",
+          "duration",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          11,
+          12
+        ],
+        "algorithm": "Calculate duration → Check time, duration and clash → Output result."
+      }
+    }
+  },
+  {
+    "id": "j277-489-ocr-erl",
+    "challenge_id": "j277-489",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "489",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Input validation"
+      ],
+      "learningFocus": "Use nested loops to compare each character against str(0) to str(9). Only cast when all four characters are digits.",
+      "req": [
+        "Read a code and check its length is four.",
+        "Use nested loops to compare each character against str(0) to str(9). Only cast when all four characters are digits.",
+        "Check the numeric range, repeat on failure, then output the original code and number of rejected entries on separate lines."
+      ],
+      "hints": [
+        "Reset digit count for every attempt.",
+        "Use a for loop over the character positions and a second loop over digits 0–9.",
+        "Keep the original text so the leading zero is retained.",
+        "Initialise orderCode, valid before the condition-controlled block so the values remain available afterwards."
+      ],
+      "inlineHints": [
+        "Reset digit count for every attempt.",
+        "Use a for loop over the character positions and a second loop over digits 0–9.",
+        "Keep the original text so the leading zero is retained.",
+        "Initialise orderCode, valid before the condition-controlled block so the values remain available afterwards."
+      ],
+      "developmentChecks": [
+        "Check each input is stored and interpreted correctly.",
+        "Test each validation rule independently, including boundary values.",
+        "Run the complete test plan; check the order of output lines."
+      ],
+      "tests": [
+        [
+          "0100",
+          "0100\n0",
+          "Boundary"
+        ],
+        [
+          "0999",
+          "0999\n0",
+          "Boundary"
+        ],
+        [
+          "0123",
+          "0123\n0",
+          "Normal"
+        ],
+        [
+          "123, 0A12, 1000, 0101",
+          "0101\n3",
+          "Invalid"
+        ],
+        [
+          "0099, 0100",
+          "0100\n1",
+          "Invalid"
+        ]
+      ],
+      "code": "rejected = 0\norderCode = \"\"\nvalid = false\ndo\n    orderCode = input(\"Order code\")\n    valid = false\n    digitCount = 0\n    if orderCode.length == 4 then\n        for position = 0 to 3\n            character = orderCode.substring(position,1)\n            for digit = 0 to 9\n                if character == str(digit) then\n                    digitCount = digitCount + 1\n                endif\n            next digit\n        next position\n        if digitCount == 4 then\n            number = int(orderCode)\n            valid = number >= 100 AND number <= 999\n        endif\n    endif\n    if NOT valid then\n        rejected = rejected + 1\n    endif\nuntil valid\nprint(orderCode)\nprint(rejected)",
+      "extra": "Return a separate error message for length, digit and range failures.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Validate a numeric order code",
+          "0100"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "0100",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "rejected",
+          "orderCode",
+          "valid",
+          "digitCount",
+          "position",
+          "character",
+          "digit",
+          "number",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          9,
+          10,
+          11,
+          12,
+          11,
+          12,
+          13,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          9,
+          10,
+          11,
+          12,
+          13,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          9,
+          10,
+          11,
+          12,
+          13,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          11,
+          12,
+          17,
+          18,
+          19,
+          22,
+          25,
+          26,
+          27
+        ],
+        "algorithm": "Initialise orderCode, valid → Read code → Count digits → Validate numeric range → Repeat if invalid → Output accepted code and rejection count."
+      }
+    }
+  },
+  {
+    "id": "j277-490-ocr-erl",
+    "challenge_id": "j277-490",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "490",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Input validation"
+      ],
+      "learningFocus": "Before each entry calculate the maximum score as 100 - (3 - accepted); reject scores below zero, above this maximum or not greater than the previous accepted score.",
+      "req": [
+        "Track accepted scores, previous score, total and rejection count.",
+        "Before each entry calculate the maximum score as 100 - (3 - accepted); reject scores below zero, above this maximum or not greater than the previous accepted score.",
+        "Output sum and rejection count on separate lines."
+      ],
+      "hints": [
+        "Start previousScore at -1.",
+        "Reserve one higher value for each remaining score.",
+        "Only change accepted and previousScore when the score passes."
+      ],
+      "inlineHints": [
+        "Start previousScore at -1.",
+        "Reserve one higher value for each remaining score.",
+        "Only change accepted and previousScore when the score passes."
+      ],
+      "developmentChecks": [
+        "Check the inputs and initial values.",
+        "Test each decision and boundary independently.",
+        "Run the supplied tests; compare every output line."
+      ],
+      "tests": [
+        [
+          "0, 1, 2, 100",
+          "103\n0",
+          "Boundary"
+        ],
+        [
+          "10, 20, 30, 40",
+          "100\n0",
+          "Normal"
+        ],
+        [
+          "-1, 10, 10, 5, 20, 101, 30, 40",
+          "100\n4",
+          "Invalid"
+        ],
+        [
+          "97, 98, 99, 100",
+          "394\n0",
+          "Boundary"
+        ],
+        [
+          "100, 98, 97, 100, 98, 100, 99, 100",
+          "394\n4",
+          "Invalid"
+        ]
+      ],
+      "code": "accepted = 0\npreviousScore = -1\ntotal = 0\nrejected = 0\nwhile accepted < 4\n    maximum = 100 - (3 - accepted)\n    score = int(input(\"Score\"))\n    if score >= 0 AND score <= maximum AND score > previousScore then\n        previousScore = score\n        total = total + score\n        accepted = accepted + 1\n    else\n        rejected = rejected + 1\n    endif\nendwhile\nprint(total)\nprint(rejected)",
+      "extra": "Generalise the algorithm to five scores.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Validate a register of results",
+          "0, 1, 2, 100"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "0, 1, 2, 100",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "accepted",
+          "previousScore",
+          "total",
+          "rejected",
+          "maximum",
+          "score",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          5,
+          16,
+          17
+        ],
+        "algorithm": "Read scores until four accepted → Check range and ascending order → Output total and rejected count."
+      }
+    }
+  },
+  {
+    "id": "j277-491-ocr-erl",
+    "challenge_id": "j277-491",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "491",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Input validation"
+      ],
+      "learningFocus": "For every input, check length before checking the prefix. Compare the candidate against previously stored IDs only.",
+      "req": [
+        "Declare an array of three IDs and track accepted and rejected entries.",
+        "For every input, check length before checking the prefix. Compare the candidate against previously stored IDs only.",
+        "Keep asking until three different valid IDs are stored. Output the three IDs in entry order, then the rejection count."
+      ],
+      "hints": [
+        "Check length before substring.",
+        "When accepted is greater than zero, loop from 0 to accepted - 1 to detect duplicates.",
+        "Store at index accepted only when the candidate passes both checks."
+      ],
+      "inlineHints": [
+        "Check length before substring.",
+        "When accepted is greater than zero, loop from 0 to accepted - 1 to detect duplicates.",
+        "Store at index accepted only when the candidate passes both checks."
+      ],
+      "developmentChecks": [
+        "Check each input is stored and interpreted correctly.",
+        "Test each validation rule independently, including boundary values.",
+        "Run the complete test plan; check the order of output lines."
+      ],
+      "tests": [
+        [
+          "E01, E02, E03",
+          "E01\nE02\nE03\n0",
+          "Normal"
+        ],
+        [
+          "E, X01, E01, E01, E02, E02, E03",
+          "E01\nE02\nE03\n4",
+          "Invalid"
+        ],
+        [
+          "E00, E99, EAA",
+          "E00\nE99\nEAA\n0",
+          "Boundary"
+        ],
+        [
+          "E01, E02, E01, E03",
+          "E01\nE02\nE03\n1",
+          "Invalid"
+        ]
+      ],
+      "code": "array equipmentIDs[3]\naccepted = 0\nrejected = 0\nwhile accepted < 3\n    candidate = input(\"Equipment ID\")\n    valid = false\n    if candidate.length == 3 then\n        valid = candidate.substring(0,1) == \"E\"\n    endif\n    if valid AND accepted > 0 then\n        for index = 0 to accepted - 1\n            if equipmentIDs[index] == candidate then\n                valid = false\n            endif\n        next index\n    endif\n    if valid then\n        equipmentIDs[accepted] = candidate\n        accepted = accepted + 1\n    else\n        rejected = rejected + 1\n    endif\nendwhile\nfor index = 0 to 2\n    print(equipmentIDs[index])\nnext index\nprint(rejected)",
+      "extra": "Require the last two characters to be decimal digits.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Validate unique equipment IDs",
+          "E01, E02, E03"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "E01, E02, E03",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "equipmentIDs",
+          "accepted",
+          "rejected",
+          "candidate",
+          "valid",
+          "index",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          17,
+          18,
+          19,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          11,
+          12,
+          17,
+          18,
+          19,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          11,
+          12,
+          11,
+          12,
+          17,
+          18,
+          19,
+          4,
+          24,
+          25,
+          24,
+          25,
+          24,
+          25,
+          27
+        ],
+        "algorithm": "Validate each ID → Search accepted IDs for duplicates → Store unique IDs → Output IDs and rejected count."
+      }
+    }
+  },
+  {
+    "id": "j277-492-ocr-erl",
+    "challenge_id": "j277-492",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "492",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Authentication"
+      ],
+      "learningFocus": "Check whether it exactly matches 0427.",
+      "req": [
+        "Ask for a PIN as text.",
+        "Check whether it exactly matches 0427.",
+        "Print Access granted or Access denied."
+      ],
+      "hints": [
+        "Do not use int() for a PIN.",
+        "Compare with the string \"0427\" using ==.",
+        "Use if and else."
+      ],
+      "inlineHints": [
+        "Do not use int() for a PIN.",
+        "Compare with the string \"0427\" using ==.",
+        "Use if and else."
+      ],
+      "developmentChecks": [
+        "Try 0427.",
+        "Try 427 without the leading zero.",
+        "Try a different PIN."
+      ],
+      "tests": [
+        [
+          "0427",
+          "Access granted",
+          "Normal"
+        ],
+        [
+          "427",
+          "Access denied",
+          "Invalid"
+        ],
+        [
+          "0428",
+          "Access denied",
+          "Invalid"
+        ],
+        [
+          "0427x",
+          "Access denied",
+          "Invalid"
+        ],
+        [
+          "",
+          "Access denied",
+          "Invalid"
+        ]
+      ],
+      "code": "pin = input(\"PIN\")\nif pin == \"0427\" then\n    print(\"Access granted\")\nelse\n    print(\"Access denied\")\nendif",
+      "extra": "Explain why storing a PIN as an integer can cause a problem.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Check a PIN",
+          "0427"
+        ],
+        "caption": "Fictional training input"
+      },
+      "trace": {
+        "input": "427",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "pin",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          5
+        ],
+        "algorithm": "Input PIN → Compare with expected PIN → Output decision."
+      }
+    }
+  },
+  {
+    "id": "j277-493-ocr-erl",
+    "challenge_id": "j277-493",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "493",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Authentication"
+      ],
+      "learningFocus": "Check that it exactly matches Maple8, including the capital M.",
+      "req": [
+        "Ask for a password.",
+        "Check that it exactly matches Maple8, including the capital M.",
+        "Print Access granted or Access denied."
+      ],
+      "hints": [
+        "Store the password as text.",
+        "Use == to compare the entire password.",
+        "Use the same denial message for every wrong password."
+      ],
+      "inlineHints": [
+        "Store the password as text.",
+        "Use == to compare the entire password.",
+        "Use the same denial message for every wrong password."
+      ],
+      "developmentChecks": [
+        "Try Maple8.",
+        "Try maple8.",
+        "Try a different password."
+      ],
+      "tests": [
+        [
+          "Maple8",
+          "Access granted",
+          "Normal"
+        ],
+        [
+          "maple8",
+          "Access denied",
+          "Invalid"
+        ],
+        [
+          "MAPLE8",
+          "Access denied",
+          "Invalid"
+        ],
+        [
+          "Maple",
+          "Access denied",
+          "Invalid"
+        ],
+        [
+          "",
+          "Access denied",
+          "Invalid"
+        ]
+      ],
+      "code": "password = input(\"Password\")\nif password == \"Maple8\" then\n    print(\"Access granted\")\nelse\n    print(\"Access denied\")\nendif",
+      "extra": "Explain what case-sensitive means.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Check a password",
+          "Maple8"
+        ],
+        "caption": "Fictional training input"
+      },
+      "trace": {
+        "input": "maple8",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "password",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          5
+        ],
+        "algorithm": "Input password → Compare exact text → Output decision."
+      }
+    }
+  },
+  {
+    "id": "j277-494-ocr-erl",
+    "challenge_id": "j277-494",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "494",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Authentication"
+      ],
+      "learningFocus": "Check that it exactly matches blue sky.",
+      "req": [
+        "Ask for a passphrase.",
+        "Check that it exactly matches blue sky.",
+        "Print Access granted or Access denied."
+      ],
+      "hints": [
+        "A string can include spaces.",
+        "Compare the whole string with \"blue sky\".",
+        "Use if and else."
+      ],
+      "inlineHints": [
+        "A string can include spaces.",
+        "Compare the whole string with \"blue sky\".",
+        "Use if and else."
+      ],
+      "developmentChecks": [
+        "Try blue sky.",
+        "Try bluesky without the space.",
+        "Try Blue sky with a capital B."
+      ],
+      "tests": [
+        [
+          "blue sky",
+          "Access granted",
+          "Normal"
+        ],
+        [
+          "bluesky",
+          "Access denied",
+          "Invalid"
+        ],
+        [
+          "Blue sky",
+          "Access denied",
+          "Invalid"
+        ],
+        [
+          "blue  sky",
+          "Access denied",
+          "Invalid"
+        ],
+        [
+          "",
+          "Access denied",
+          "Invalid"
+        ]
+      ],
+      "code": "passphrase = input(\"Passphrase\")\nif passphrase == \"blue sky\" then\n    print(\"Access granted\")\nelse\n    print(\"Access denied\")\nendif",
+      "extra": "Explain why the space matters in an exact string comparison.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Check a passphrase",
+          "blue sky"
+        ],
+        "caption": "Fictional training input"
+      },
+      "trace": {
+        "input": "blue sky",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "passphrase",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3
+        ],
+        "algorithm": "Input passphrase → Compare exact text → Output decision."
+      }
+    }
+  },
+  {
+    "id": "j277-495-ocr-erl",
+    "challenge_id": "j277-495",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "495",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Authentication"
+      ],
+      "learningFocus": "While the PIN is not 0082, ask again.",
+      "req": [
+        "Ask for a PIN as text.",
+        "While the PIN is not 0082, ask again.",
+        "Print Access granted when the correct PIN is entered."
+      ],
+      "hints": [
+        "Keep the leading zeros by using text.",
+        "Use while and !=.",
+        "Replace the old PIN with the new input inside the loop."
+      ],
+      "inlineHints": [
+        "Keep the leading zeros by using text.",
+        "Use while and !=.",
+        "Replace the old PIN with the new input inside the loop."
+      ],
+      "developmentChecks": [
+        "Try 0082 first.",
+        "Try 82 followed by 0082.",
+        "Try two incorrect PINs followed by 0082."
+      ],
+      "tests": [
+        [
+          "0082",
+          "Access granted",
+          "Normal"
+        ],
+        [
+          "82, 0082",
+          "Access granted",
+          "Invalid"
+        ],
+        [
+          "0083, 082, 0082",
+          "Access granted",
+          "Invalid"
+        ]
+      ],
+      "code": "pin = input(\"PIN\")\nwhile pin != \"0082\"\n    pin = input(\"Try again\")\nendwhile\nprint(\"Access granted\")",
+      "extra": "Explain why the loop must read a new PIN.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Retry PIN",
+          "0082"
+        ],
+        "caption": "Fictional training input"
+      },
+      "trace": {
+        "input": "82, 0082",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "pin",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          2,
+          5
+        ],
+        "algorithm": "Read PIN → Retry until correct → Output decision."
+      }
+    }
+  },
+  {
+    "id": "j277-496-ocr-erl",
+    "challenge_id": "j277-496",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "496",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Authentication"
+      ],
+      "learningFocus": "Repeat until it matches Read5 exactly.",
+      "req": [
+        "Ask for the password.",
+        "Repeat until it matches Read5 exactly.",
+        "Print Access granted after the loop."
+      ],
+      "hints": [
+        "Use do and until to ask at least once.",
+        "Use == because the loop stops when the password matches.",
+        "Place print after until."
+      ],
+      "inlineHints": [
+        "Use do and until to ask at least once.",
+        "Use == because the loop stops when the password matches.",
+        "Place print after until."
+      ],
+      "developmentChecks": [
+        "Try Read5 first.",
+        "Try read5 followed by Read5.",
+        "Try two wrong passwords before success."
+      ],
+      "tests": [
+        [
+          "Read5",
+          "Access granted",
+          "Normal"
+        ],
+        [
+          "read5, Read5",
+          "Access granted",
+          "Invalid"
+        ],
+        [
+          "wrong, READ5, Read5",
+          "Access granted",
+          "Invalid"
+        ]
+      ],
+      "code": "do\n    password = input(\"Password\")\nuntil password == \"Read5\"\nprint(\"Access granted\")",
+      "extra": "Explain when a do-until loop checks its condition.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Retry password",
+          "Read5"
+        ],
+        "caption": "Fictional training input"
+      },
+      "trace": {
+        "input": "read5, Read5",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "password",
+          "Output"
+        ],
+        "execution": [
+          2,
+          3,
+          2,
+          3,
+          4
+        ],
+        "algorithm": "Repeat password input until correct → Output decision."
+      }
+    }
+  },
+  {
+    "id": "j277-497-ocr-erl",
+    "challenge_id": "j277-497",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "497",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Authentication"
+      ],
+      "learningFocus": "While the phrase is not green door, print Try again and ask for another phrase.",
+      "req": [
+        "Ask for the phrase as text.",
+        "While the phrase is not green door, print Try again and ask for another phrase.",
+        "Print Access granted when the phrase matches."
+      ],
+      "hints": [
+        "Use while with != to check for an incorrect phrase.",
+        "Print Try again inside the loop, before reading another phrase.",
+        "Print Access granted outside the loop."
+      ],
+      "inlineHints": [
+        "Use while with != to check for an incorrect phrase.",
+        "Print Try again inside the loop, before reading another phrase.",
+        "Print Access granted outside the loop."
+      ],
+      "developmentChecks": [
+        "Try green door first; there should be no Try again message.",
+        "Try greendoor followed by green door.",
+        "Try two wrong phrases followed by green door."
+      ],
+      "tests": [
+        [
+          "green door",
+          "Access granted",
+          "Normal"
+        ],
+        [
+          "greendoor, green door",
+          "Try again\nAccess granted",
+          "Invalid"
+        ],
+        [
+          "Green door, wrong, green door",
+          "Try again\nTry again\nAccess granted",
+          "Invalid"
+        ]
+      ],
+      "code": "phrase = input(\"Phrase\")\nwhile phrase != \"green door\"\n    print(\"Try again\")\n    phrase = input(\"Phrase\")\nendwhile\nprint(\"Access granted\")",
+      "extra": "Change the retry message without changing the login condition.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Retry phrase",
+          "green door"
+        ],
+        "caption": "Fictional training input"
+      },
+      "trace": {
+        "input": "greendoor, green door",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "phrase",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          2,
+          6
+        ],
+        "algorithm": "Read phrase → Retry until correct → Output decision."
+      }
+    }
+  },
+  {
+    "id": "j277-498-ocr-erl",
+    "challenge_id": "j277-498",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "498",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Authentication"
+      ],
+      "learningFocus": "Grant access only when both credentials match the same stored account.",
+      "req": [
+        "Input username and password separately.",
+        "Grant access only when both credentials match the same stored account.",
+        "Output Access granted or Access denied."
+      ],
+      "hints": [
+        "Store each input in a separate variable.",
+        "Join two equality checks with AND.",
+        "Use the same denial message for either incorrect credential."
+      ],
+      "inlineHints": [
+        "Store each input in a separate variable.",
+        "Join two equality checks with AND.",
+        "Use the same denial message for either incorrect credential."
+      ],
+      "developmentChecks": [
+        "Try the correct pair.",
+        "Try the correct username with a wrong password.",
+        "Try the correct password with a wrong username."
+      ],
+      "tests": [
+        [
+          "alex, Desk4",
+          "Access granted",
+          "Normal"
+        ],
+        [
+          "alex, wrong",
+          "Access denied",
+          "Invalid"
+        ],
+        [
+          "unknown, Desk4",
+          "Access denied",
+          "Invalid"
+        ],
+        [
+          "Alex, Desk4",
+          "Access denied",
+          "Invalid"
+        ],
+        [
+          "alex, desk4",
+          "Access denied",
+          "Invalid"
+        ]
+      ],
+      "code": "username = input(\"Username\")\npassword = input(\"Password\")\nif username == \"alex\" AND password == \"Desk4\" then\n    print(\"Access granted\")\nelse\n    print(\"Access denied\")\nendif",
+      "extra": "Explain why AND is needed rather than OR.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Match both credentials",
+          "alex, Desk4"
+        ],
+        "caption": "Fictional training input"
+      },
+      "trace": {
+        "input": "alex, Desk4",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "username",
+          "password",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "algorithm": "Input credentials → Check both → Output decision."
+      }
+    }
+  },
+  {
+    "id": "j277-499-ocr-erl",
+    "challenge_id": "j277-499",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "499",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Authentication"
+      ],
+      "learningFocus": "Use selection and Boolean operators to check both complete account pairs.",
+      "req": [
+        "Input username and password.",
+        "Use selection and Boolean operators to check both complete account pairs.",
+        "Output Access granted if either complete pair matches, otherwise Access denied."
+      ],
+      "hints": [
+        "Each account requires two matching values.",
+        "Put parentheses around each AND expression.",
+        "Join the complete pairs using OR."
+      ],
+      "inlineHints": [
+        "Each account requires two matching values.",
+        "Put parentheses around each AND expression.",
+        "Join the complete pairs using OR."
+      ],
+      "developmentChecks": [
+        "Test both valid account pairs.",
+        "Try member7 with Track5.",
+        "Try an unknown username with Run9."
+      ],
+      "tests": [
+        [
+          "member7, Run9",
+          "Access granted",
+          "Normal"
+        ],
+        [
+          "coach2, Track5",
+          "Access granted",
+          "Normal"
+        ],
+        [
+          "member7, Track5",
+          "Access denied",
+          "Invalid"
+        ],
+        [
+          "coach2, Run9",
+          "Access denied",
+          "Invalid"
+        ],
+        [
+          "unknown, Run9",
+          "Access denied",
+          "Invalid"
+        ]
+      ],
+      "code": "username = input(\"Username\")\npassword = input(\"Password\")\nif (username == \"member7\" AND password == \"Run9\") OR (username == \"coach2\" AND password == \"Track5\") then\n    print(\"Access granted\")\nelse\n    print(\"Access denied\")\nendif",
+      "extra": "Add a third fictional account.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Match one of two account pairs",
+          "member7, Run9"
+        ],
+        "caption": "Fictional training input"
+      },
+      "trace": {
+        "input": "coach2, Track5",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "username",
+          "password",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "algorithm": "Input credentials → Check either complete account pair → Output decision."
+      }
+    }
+  },
+  {
+    "id": "j277-500-ocr-erl",
+    "challenge_id": "j277-500",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "500",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Authentication"
+      ],
+      "learningFocus": "Require status E and both matching credentials; any other status must not grant access.",
+      "req": [
+        "Input account status, username and password.",
+        "Require status E and both matching credentials; any other status must not grant access.",
+        "Output Access granted or Access denied using one generic denial message."
+      ],
+      "hints": [
+        "Use three comparisons with AND.",
+        "Treat status as a separate variable.",
+        "A disabled account must fail even with the correct credentials."
+      ],
+      "inlineHints": [
+        "Use three comparisons with AND.",
+        "Treat status as a separate variable.",
+        "A disabled account must fail even with the correct credentials."
+      ],
+      "developmentChecks": [
+        "Test an enabled account with correct credentials.",
+        "Test a disabled account with correct credentials.",
+        "Test enabled with one incorrect credential."
+      ],
+      "tests": [
+        [
+          "E, operator, Lift2",
+          "Access granted",
+          "Normal"
+        ],
+        [
+          "D, operator, Lift2",
+          "Access denied",
+          "Invalid"
+        ],
+        [
+          "E, operator, wrong",
+          "Access denied",
+          "Invalid"
+        ],
+        [
+          "E, unknown, Lift2",
+          "Access denied",
+          "Invalid"
+        ],
+        [
+          "X, operator, Lift2",
+          "Access denied",
+          "Invalid"
+        ]
+      ],
+      "code": "status = input(\"Account status\")\nusername = input(\"Username\")\npassword = input(\"Password\")\nif status == \"E\" AND username == \"operator\" AND password == \"Lift2\" then\n    print(\"Access granted\")\nelse\n    print(\"Access denied\")\nendif",
+      "extra": "Explain why an enabled account is not automatically authenticated.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Check access for an enabled account",
+          "E, operator, Lift2"
+        ],
+        "caption": "Fictional training input"
+      },
+      "trace": {
+        "input": "D, operator, Lift2",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "status",
+          "username",
+          "password",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          7
+        ],
+        "algorithm": "Input account status and credentials → Check enabled account and credentials → Output decision."
+      }
+    }
+  },
+  {
+    "id": "j277-501-ocr-erl",
+    "challenge_id": "j277-501",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "501",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Authentication"
+      ],
+      "learningFocus": "Repeat both inputs until the exact pair matches, increasing attempts for every pair including the successful one.",
+      "req": [
+        "Start attempts at zero.",
+        "Repeat both inputs until the exact pair matches, increasing attempts for every pair including the successful one.",
+        "Output Access granted, then the attempt count on a new line."
+      ],
+      "hints": [
+        "Use do and until so at least one pair is read.",
+        "Increase attempts inside the loop.",
+        "Join the two comparisons with AND."
+      ],
+      "inlineHints": [
+        "Use do and until so at least one pair is read.",
+        "Increase attempts inside the loop.",
+        "Join the two comparisons with AND."
+      ],
+      "developmentChecks": [
+        "Check first-attempt success gives 1.",
+        "Try a correct username with a wrong password before success.",
+        "Try two wrong pairs before success."
+      ],
+      "tests": [
+        [
+          "cashier, Till5",
+          "Access granted\n1",
+          "Normal"
+        ],
+        [
+          "cashier, wrong, cashier, Till5",
+          "Access granted\n2",
+          "Invalid"
+        ],
+        [
+          "unknown, Till5, cashier, wrong, cashier, Till5",
+          "Access granted\n3",
+          "Invalid"
+        ]
+      ],
+      "code": "attempts = 0\ndo\n    username = input(\"Username\")\n    password = input(\"Password\")\n    attempts = attempts + 1\nuntil username == \"cashier\" AND password == \"Till5\"\nprint(\"Access granted\")\nprint(attempts)",
+      "extra": "Add an attempt limit.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Count attempts to log in",
+          "cashier, Till5"
+        ],
+        "caption": "Fictional training input"
+      },
+      "trace": {
+        "input": "cashier, wrong, cashier, Till5",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "attempts",
+          "username",
+          "password",
+          "Output"
+        ],
+        "execution": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "algorithm": "Repeat credential input and count attempts until correct → Output result and count."
+      }
+    }
+  },
+  {
+    "id": "j277-502-ocr-erl",
+    "challenge_id": "j277-502",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "502",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Authentication"
+      ],
+      "learningFocus": "Repeat while the input is neither Club8 nor CANCEL.",
+      "req": [
+        "Input a password or CANCEL.",
+        "Repeat while the input is neither Club8 nor CANCEL.",
+        "Output the Boolean expression showing whether the password matched (true for success, false for cancellation)."
+      ],
+      "hints": [
+        "Use != for the two stopping values.",
+        "Use AND because the loop continues only when neither stopping value is entered.",
+        "Print the result of password == \"Club8\"."
+      ],
+      "inlineHints": [
+        "Use != for the two stopping values.",
+        "Use AND because the loop continues only when neither stopping value is entered.",
+        "Print the result of password == \"Club8\"."
+      ],
+      "developmentChecks": [
+        "Try Club8 first.",
+        "Try CANCEL first.",
+        "Try a wrong password before each stopping value."
+      ],
+      "tests": [
+        [
+          "Club8",
+          "true",
+          "Normal"
+        ],
+        [
+          "CANCEL",
+          "false",
+          "Boundary"
+        ],
+        [
+          "wrong, Club8",
+          "true",
+          "Invalid"
+        ],
+        [
+          "wrong, CANCEL",
+          "false",
+          "Invalid"
+        ],
+        [
+          "cancel, CANCEL",
+          "false",
+          "Invalid"
+        ]
+      ],
+      "code": "password = input(\"Password or CANCEL\")\nwhile password != \"Club8\" AND password != \"CANCEL\"\n    password = input(\"Password or CANCEL\")\nendwhile\nprint(password == \"Club8\")",
+      "extra": "Display a different message for successful login and cancellation.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Allow a login to be cancelled",
+          "Club8"
+        ],
+        "caption": "Fictional training input"
+      },
+      "trace": {
+        "input": "wrong, CANCEL",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "password",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          2,
+          5
+        ],
+        "algorithm": "Read password or cancellation → Retry until correct or cancelled → Output Boolean."
+      }
+    }
+  },
+  {
+    "id": "j277-503-ocr-erl",
+    "challenge_id": "j277-503",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "503",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Authentication"
+      ],
+      "learningFocus": "Use a separate loop to repeat the confirmation password until it matches Stage3; count incorrect confirmation entries only.",
+      "req": [
+        "Use a loop to repeat the login password until it matches Stage3.",
+        "Use a separate loop to repeat the confirmation password until it matches Stage3; count incorrect confirmation entries only.",
+        "Output Action confirmed, then the number of incorrect confirmation entries."
+      ],
+      "hints": [
+        "Keep login and confirmation variables separate.",
+        "Use a while loop for each stage.",
+        "Increment the confirmation error counter only inside its retry loop."
+      ],
+      "inlineHints": [
+        "Keep login and confirmation variables separate.",
+        "Use a while loop for each stage.",
+        "Increment the confirmation error counter only inside its retry loop."
+      ],
+      "developmentChecks": [
+        "Check first-time success at both stages gives zero.",
+        "Try a wrong login and correct confirmation.",
+        "Try two incorrect confirmation entries after login."
+      ],
+      "tests": [
+        [
+          "Stage3, Stage3",
+          "Action confirmed\n0",
+          "Normal"
+        ],
+        [
+          "wrong, Stage3, Stage3",
+          "Action confirmed\n0",
+          "Invalid"
+        ],
+        [
+          "Stage3, x, y, Stage3",
+          "Action confirmed\n2",
+          "Invalid"
+        ],
+        [
+          "x, Stage3, y, Stage3",
+          "Action confirmed\n1",
+          "Invalid"
+        ]
+      ],
+      "code": "password = input(\"Login password\")\nwhile password != \"Stage3\"\n    password = input(\"Login password\")\nendwhile\nconfirmationErrors = 0\nconfirmation = input(\"Confirm password\")\nwhile confirmation != \"Stage3\"\n    confirmationErrors = confirmationErrors + 1\n    confirmation = input(\"Confirm password\")\nendwhile\nprint(\"Action confirmed\")\nprint(confirmationErrors)",
+      "extra": "Use a maximum number of confirmation attempts.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Confirm a sensitive action",
+          "Stage3, Stage3"
+        ],
+        "caption": "Fictional training input"
+      },
+      "trace": {
+        "input": "Stage3, x, y, Stage3",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "password",
+          "confirmationErrors",
+          "confirmation",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          5,
+          6,
+          7,
+          8,
+          9,
+          7,
+          8,
+          9,
+          7,
+          11,
+          12
+        ],
+        "algorithm": "Validate login → Retry confirmation and count errors → Output confirmation and error count."
+      }
+    }
+  },
+  {
+    "id": "j277-504-ocr-erl",
+    "challenge_id": "j277-504",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "504",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Authentication"
+      ],
+      "learningFocus": "If seconds remaining is greater than zero, output Locked and the remaining seconds on separate lines, regardless of the password.",
+      "req": [
+        "Input seconds remaining and password.",
+        "If seconds remaining is greater than zero, output Locked and the remaining seconds on separate lines, regardless of the password.",
+        "Otherwise check Train4 and output Access granted or Access denied."
+      ],
+      "hints": [
+        "Check the lock before the password.",
+        "Use elseif for the credential decision.",
+        "Zero is the boundary between locked and unlocked."
+      ],
+      "inlineHints": [
+        "Check the lock before the password.",
+        "Use elseif for the credential decision.",
+        "Zero is the boundary between locked and unlocked."
+      ],
+      "developmentChecks": [
+        "Try 1 second remaining and the correct password.",
+        "Try 0 seconds and the correct password.",
+        "Try 0 seconds and a wrong password."
+      ],
+      "tests": [
+        [
+          "1, Train4",
+          "Locked\n1",
+          "Boundary"
+        ],
+        [
+          "0, Train4",
+          "Access granted",
+          "Boundary"
+        ],
+        [
+          "30, wrong",
+          "Locked\n30",
+          "Normal"
+        ],
+        [
+          "0, wrong",
+          "Access denied",
+          "Invalid"
+        ]
+      ],
+      "code": "remaining = int(input(\"Lock seconds remaining\"))\npassword = input(\"Password\")\nif remaining > 0 then\n    print(\"Locked\")\n    print(remaining)\nelseif password == \"Train4\" then\n    print(\"Access granted\")\nelse\n    print(\"Access denied\")\nendif",
+      "extra": "Display the remaining time in minutes and seconds.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Check a temporary login lock",
+          "1, Train4"
+        ],
+        "caption": "Fictional training input"
+      },
+      "trace": {
+        "input": "1, Train4",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "remaining",
+          "password",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "algorithm": "Read lock time and password → Check lock before password → Output result."
+      }
+    }
+  },
+  {
+    "id": "j277-505-ocr-erl",
+    "challenge_id": "j277-505",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "505",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Authentication"
+      ],
+      "learningFocus": "Output Unavailable for any status other than A; otherwise output Locked if failures are at least four.",
+      "req": [
+        "Input status, previous failures and password.",
+        "Output Unavailable for any status other than A; otherwise output Locked if failures are at least four.",
+        "For an available unlocked account, output Access granted if the password matches, otherwise Access denied."
+      ],
+      "hints": [
+        "Check availability first.",
+        "Check lockout second.",
+        "Compare the password only after the account passes both checks."
+      ],
+      "inlineHints": [
+        "Check availability first.",
+        "Check lockout second.",
+        "Compare the password only after the account passes both checks."
+      ],
+      "developmentChecks": [
+        "Try a suspended account with correct password.",
+        "Try active with four failures.",
+        "Try active with three failures and correct password."
+      ],
+      "tests": [
+        [
+          "S, 0, File6",
+          "Unavailable",
+          "Invalid"
+        ],
+        [
+          "S, 4, File6",
+          "Unavailable",
+          "Invalid"
+        ],
+        [
+          "A, 4, File6",
+          "Locked",
+          "Boundary"
+        ],
+        [
+          "A, 3, File6",
+          "Access granted",
+          "Boundary"
+        ],
+        [
+          "A, 0, wrong",
+          "Access denied",
+          "Invalid"
+        ],
+        [
+          "X, 0, File6",
+          "Unavailable",
+          "Invalid"
+        ]
+      ],
+      "code": "status = input(\"Account status\")\nfailures = int(input(\"Previous failures\"))\npassword = input(\"Password\")\nif status != \"A\" then\n    print(\"Unavailable\")\nelseif failures >= 4 then\n    print(\"Locked\")\nelseif password == \"File6\" then\n    print(\"Access granted\")\nelse\n    print(\"Access denied\")\nendif",
+      "extra": "Explain why checking availability before the password matters.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Check account status and remaining attempts",
+          "S, 0, File6"
+        ],
+        "caption": "Fictional training input"
+      },
+      "trace": {
+        "input": "A, 4, File6",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "status",
+          "failures",
+          "password",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "algorithm": "Check account status → Check previous failures → Check password if permitted → Output result."
+      }
+    }
+  },
+  {
+    "id": "j277-506-ocr-erl",
+    "challenge_id": "j277-506",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "506",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Authentication"
+      ],
+      "learningFocus": "Use the function to compare both complete account pairs, rejecting any mixed pair.",
+      "req": [
+        "Define a function authenticate(username,password) that returns a Boolean.",
+        "Return true only if the username and password match one complete account pair. Return false for all other combinations, including mixed pairs.",
+        "Ask for the username and password, call authenticate and display Access granted if it returns true, or Access denied otherwise."
+      ],
+      "hints": [
+        "Use two parameters and return a Boolean expression.",
+        "Group each matching account pair with parentheses.",
+        "Call authenticate with the entered values as arguments."
+      ],
+      "inlineHints": [
+        "Use two parameters and return a Boolean expression.",
+        "Group each matching account pair with parentheses.",
+        "Call authenticate with the entered values as arguments."
+      ],
+      "developmentChecks": [
+        "Test each valid account pair.",
+        "Test a mixed username and password.",
+        "Test unknown credentials."
+      ],
+      "tests": [
+        [
+          "help1, Help2",
+          "Access granted",
+          "Normal"
+        ],
+        [
+          "help2, Desk9",
+          "Access granted",
+          "Normal"
+        ],
+        [
+          "help1, Desk9",
+          "Access denied",
+          "Invalid"
+        ],
+        [
+          "help2, Help2",
+          "Access denied",
+          "Invalid"
+        ],
+        [
+          "unknown, wrong",
+          "Access denied",
+          "Invalid"
+        ]
+      ],
+      "code": "function authenticate(username,password)\n    return (username == \"help1\" AND password == \"Help2\") OR (username == \"help2\" AND password == \"Desk9\")\nendfunction\nusername = input(\"Username\")\npassword = input(\"Password\")\nauthenticated = authenticate(username,password)\nif authenticated then\n    print(\"Access granted\")\nelse\n    print(\"Access denied\")\nendif",
+      "extra": "Describe how the function could be reused in another part of the program.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Use an authentication function",
+          "help1, Help2"
+        ],
+        "caption": "Fictional training input"
+      },
+      "trace": {
+        "input": "help1, Help2",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "username",
+          "password",
+          "authenticated",
+          "Output"
+        ],
+        "execution": [
+          4,
+          5,
+          6,
+          1,
+          2,
+          7,
+          8
+        ],
+        "algorithm": "Read credentials → Call authentication function → Use returned Boolean → Output decision."
+      }
+    }
+  },
+  {
+    "id": "j277-507-ocr-erl",
+    "challenge_id": "j277-507",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "507",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Authentication"
+      ],
+      "learningFocus": "Read username and password while attempts remain and no pair has matched. Count every pair and update authenticated.",
+      "req": [
+        "Initialise attempts to zero and authenticated to false.",
+        "Keep asking for a username and password while fewer than three attempts have been made and no pair has matched. Count each attempt and update authenticated.",
+        "Display Access granted if the correct pair was entered, or Locked otherwise, followed by the number of attempts used."
+      ],
+      "hints": [
+        "Use a while loop with two conditions.",
+        "Compare both credentials inside the loop.",
+        "A successful third attempt must grant access, not lock the user."
+      ],
+      "inlineHints": [
+        "Use a while loop with two conditions.",
+        "Compare both credentials inside the loop.",
+        "A successful third attempt must grant access, not lock the user."
+      ],
+      "developmentChecks": [
+        "Test success on the first attempt.",
+        "Test success on the third attempt.",
+        "Test three failed pairs."
+      ],
+      "tests": [
+        [
+          "operator, Kiosk9",
+          "Access granted\n1",
+          "Normal"
+        ],
+        [
+          "operator, x, unknown, Kiosk9, operator, Kiosk9",
+          "Access granted\n3",
+          "Boundary"
+        ],
+        [
+          "operator, x, operator, x, unknown, Kiosk9",
+          "Locked\n3",
+          "Boundary"
+        ],
+        [
+          "unknown, Kiosk9, operator, Kiosk9",
+          "Access granted\n2",
+          "Invalid"
+        ]
+      ],
+      "code": "attempts = 0\nauthenticated = false\nwhile attempts < 3 AND NOT authenticated\n    username = input(\"Username\")\n    password = input(\"Password\")\n    attempts = attempts + 1\n    authenticated = username == \"operator\" AND password == \"Kiosk9\"\nendwhile\nif authenticated then\n    print(\"Access granted\")\nelse\n    print(\"Locked\")\nendif\nprint(attempts)",
+      "extra": "Store the attempt limit in a constant.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Limit complete login attempts",
+          "operator, Kiosk9"
+        ],
+        "caption": "Fictional training input"
+      },
+      "trace": {
+        "input": "unknown, Kiosk9, operator, Kiosk9",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "attempts",
+          "authenticated",
+          "username",
+          "password",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          3,
+          4,
+          5,
+          6,
+          7,
+          3,
+          9,
+          10,
+          14
+        ],
+        "algorithm": "Repeat credentials until successful or three attempts → Output outcome and count."
+      }
+    }
+  },
+  {
+    "id": "j277-508-ocr-erl",
+    "challenge_id": "j277-508",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "508",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Authentication"
+      ],
+      "learningFocus": "Count successful and unsuccessful checks; preserve leading zeros and compare text exactly.",
+      "req": [
+        "Use count-controlled iteration to ask for four PINs as strings.",
+        "Compare each PIN exactly with 0084, keeping its leading zeros. Count successful and unsuccessful checks separately.",
+        "Display the successful count followed by the unsuccessful count on separate lines."
+      ],
+      "hints": [
+        "Initialise both counters to zero.",
+        "Use a for loop with selection inside it.",
+        "Do not convert a PIN to an integer."
+      ],
+      "inlineHints": [
+        "Initialise both counters to zero.",
+        "Use a for loop with selection inside it.",
+        "Do not convert a PIN to an integer."
+      ],
+      "developmentChecks": [
+        "Try four correct PINs.",
+        "Try four incorrect PINs, including 84.",
+        "Try a mixture and check the two counts total four."
+      ],
+      "tests": [
+        [
+          "0084, 0084, 0084, 0084",
+          "4\n0",
+          "Boundary"
+        ],
+        [
+          "84, 084, 0085, 0000",
+          "0\n4",
+          "Boundary"
+        ],
+        [
+          "0084, 84, 0084, 9999",
+          "2\n2",
+          "Normal"
+        ],
+        [
+          "0084, 0084, 0084, 84",
+          "3\n1",
+          "Invalid"
+        ]
+      ],
+      "code": "successful = 0\nunsuccessful = 0\nfor submission = 1 to 4\n    pin = input(\"PIN\")\n    if pin == \"0084\" then\n        successful = successful + 1\n    else\n        unsuccessful = unsuccessful + 1\n    endif\nnext submission\nprint(successful)\nprint(unsuccessful)",
+      "extra": "Record the attempt number of the first successful check.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Audit independent login checks",
+          "0084, 0084, 0084, 0084"
+        ],
+        "caption": "Fictional training input"
+      },
+      "trace": {
+        "input": "0084, 84, 0084, 9999",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "successful",
+          "unsuccessful",
+          "submission",
+          "pin",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          3,
+          4,
+          5,
+          8,
+          3,
+          4,
+          5,
+          6,
+          3,
+          4,
+          5,
+          8,
+          11,
+          12
+        ],
+        "algorithm": "Repeat four checks → Count successes and failures → Output counts."
+      }
+    }
+  },
+  {
+    "id": "j277-509-ocr-erl",
+    "challenge_id": "j277-509",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "509",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Authentication"
+      ],
+      "learningFocus": "If correct, allow at most two new-password and confirmation pairs. Accept a pair only if both strings match, the new password is at least six characters and it differs from Console7.",
+      "req": [
+        "Input the current password; if incorrect output Access denied and stop without requesting more inputs.",
+        "If correct, allow at most two new-password and confirmation pairs. Accept a pair only if both strings match, the new password is at least six characters and it differs from Console7.",
+        "Output Change accepted if any pair passes, otherwise Change cancelled. Do not print the new password."
+      ],
+      "hints": [
+        "Place the retry loop inside the authenticated branch.",
+        "Use attempts and a Boolean accepted to control the loop.",
+        "Combine the three new-password conditions with AND."
+      ],
+      "inlineHints": [
+        "Place the retry loop inside the authenticated branch.",
+        "Use attempts and a Boolean accepted to control the loop.",
+        "Combine the three new-password conditions with AND."
+      ],
+      "developmentChecks": [
+        "Try an incorrect current password and verify there are no further prompts.",
+        "Try a mismatched pair followed by a valid pair.",
+        "Try two invalid pairs and verify the program stops."
+      ],
+      "tests": [
+        [
+          "wrong",
+          "Access denied",
+          "Invalid"
+        ],
+        [
+          "Console7, Maple6, Maple6",
+          "Change accepted",
+          "Boundary"
+        ],
+        [
+          "Console7, Maple6, Maple7, Planet8, Planet8",
+          "Change accepted",
+          "Invalid"
+        ],
+        [
+          "Console7, Short, Short, Console7, Console7",
+          "Change cancelled",
+          "Invalid"
+        ],
+        [
+          "Console7, Forest9, Forest9",
+          "Change accepted",
+          "Normal"
+        ]
+      ],
+      "code": "currentPassword = input(\"Current password\")\nif currentPassword != \"Console7\" then\n    print(\"Access denied\")\nelse\n    attempts = 0\n    accepted = false\n    while attempts < 2 AND NOT accepted\n        newPassword = input(\"New password\")\n        confirmation = input(\"Confirm new password\")\n        attempts = attempts + 1\n        accepted = newPassword.length >= 6 AND newPassword != \"Console7\" AND newPassword == confirmation\n    endwhile\n    if accepted then\n        print(\"Change accepted\")\n    else\n        print(\"Change cancelled\")\n    endif\nendif",
+      "extra": "Explain why real applications must not store passwords as plain text.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Confirm a password change",
+          "wrong"
+        ],
+        "caption": "Fictional training input"
+      },
+      "trace": {
+        "input": "Console7, Maple6, Maple7, Planet8, Planet8",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "currentPassword",
+          "attempts",
+          "accepted",
+          "newPassword",
+          "confirmation",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          7,
+          8,
+          9,
+          10,
+          11,
+          7,
+          13,
+          14
+        ],
+        "algorithm": "Check current password → Try up to twice to confirm a valid replacement → Output result."
+      }
+    }
+  },
+  {
+    "id": "j277-510-ocr-erl",
+    "challenge_id": "j277-510",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "510",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Authentication"
+      ],
+      "learningFocus": "Authenticate clerk/Desk8 or manager/Lead4. Unknown or mismatched credentials output Access denied.",
+      "req": [
+        "Input username, password and action.",
+        "Authenticate clerk/Desk8 or manager/Lead4. Unknown or mismatched credentials output Access denied.",
+        "For authenticated accounts output Access granted for an allowed action, otherwise Permission denied."
+      ],
+      "hints": [
+        "Set a role only after matching both credentials.",
+        "Use role and action together in the permission decision.",
+        "Handle unknown actions as denied."
+      ],
+      "inlineHints": [
+        "Set a role only after matching both credentials.",
+        "Use role and action together in the permission decision.",
+        "Handle unknown actions as denied."
+      ],
+      "developmentChecks": [
+        "Check the inputs and initial values.",
+        "Test each decision and boundary independently.",
+        "Run the supplied tests; compare every output line."
+      ],
+      "tests": [
+        [
+          "clerk, Desk8, read",
+          "Access granted",
+          "Normal"
+        ],
+        [
+          "manager, Lead4, edit",
+          "Access granted",
+          "Normal"
+        ],
+        [
+          "manager, Lead4, read",
+          "Access granted",
+          "Normal"
+        ],
+        [
+          "clerk, Desk8, edit",
+          "Permission denied",
+          "Invalid"
+        ],
+        [
+          "manager, Desk8, edit",
+          "Access denied",
+          "Invalid"
+        ],
+        [
+          "manager, Lead4, delete",
+          "Permission denied",
+          "Invalid"
+        ]
+      ],
+      "code": "username = input(\"Username\")\npassword = input(\"Password\")\naction = input(\"Action\")\nrole = \"\"\nif username == \"clerk\" AND password == \"Desk8\" then\n    role = \"clerk\"\nelseif username == \"manager\" AND password == \"Lead4\" then\n    role = \"manager\"\nendif\nif role == \"\" then\n    print(\"Access denied\")\nelseif action == \"read\" OR (role == \"manager\" AND action == \"edit\") then\n    print(\"Access granted\")\nelse\n    print(\"Permission denied\")\nendif",
+      "extra": "Add an auditor role.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Check role permissions",
+          "clerk, Desk8, read"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "clerk, Desk8, edit",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "username",
+          "password",
+          "action",
+          "role",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          10,
+          12,
+          15
+        ],
+        "algorithm": "Identify role from credentials → Check requested action against permissions → Output decision."
+      }
+    }
+  },
+  {
+    "id": "j277-511-ocr-erl",
+    "challenge_id": "j277-511",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "511",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Authentication"
+      ],
+      "learningFocus": "Both password Tool3 and code 0421 must match. If either is wrong output Access denied.",
+      "req": [
+        "Input password, code and age in whole seconds (non-negative).",
+        "Both password Tool3 and code 0421 must match. If either is wrong output Access denied.",
+        "If credentials match but age is outside 0–60 inclusive output Code expired; otherwise Access granted."
+      ],
+      "hints": [
+        "Keep the code as text to preserve zero.",
+        "Check both credentials before expiry.",
+        "Use inclusive boundary comparisons."
+      ],
+      "inlineHints": [
+        "Keep the code as text to preserve zero.",
+        "Check both credentials before expiry.",
+        "Use inclusive boundary comparisons."
+      ],
+      "developmentChecks": [
+        "Check the inputs and initial values.",
+        "Test each decision and boundary independently.",
+        "Run the supplied tests; compare every output line."
+      ],
+      "tests": [
+        [
+          "Tool3, 0421, 30",
+          "Access granted",
+          "Normal"
+        ],
+        [
+          "Tool3, 0421, 60",
+          "Access granted",
+          "Boundary"
+        ],
+        [
+          "Tool3, 0421, 0",
+          "Access granted",
+          "Boundary"
+        ],
+        [
+          "Tool3, 0421, 61",
+          "Code expired",
+          "Invalid"
+        ],
+        [
+          "Tool3, 421, 10",
+          "Access denied",
+          "Invalid"
+        ],
+        [
+          "wrong, 0421, 61",
+          "Access denied",
+          "Invalid"
+        ]
+      ],
+      "code": "password = input(\"Password\")\ncode = input(\"Demonstration code\")\nage = int(input(\"Age in seconds\"))\nif password != \"Tool3\" OR code != \"0421\" then\n    print(\"Access denied\")\nelseif age < 0 OR age > 60 then\n    print(\"Code expired\")\nelse\n    print(\"Access granted\")\nendif",
+      "extra": "Explain why a second independent factor differs from a second password.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Check two authentication factors",
+          "Tool3, 0421, 30"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "Tool3, 0421, 61",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "password",
+          "code",
+          "age",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "algorithm": "Check password and demonstration code → Check code age → Output decision."
+      }
+    }
+  },
+  {
+    "id": "j277-512-ocr-erl",
+    "challenge_id": "j277-512",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "512",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Authentication"
+      ],
+      "learningFocus": "If already locked, do not change the count. Otherwise correct password Edit6 resets count to zero; incorrect password increases count by one.",
+      "req": [
+        "Input previous failures (0–3 inclusive) and password.",
+        "If already locked, do not change the count. Otherwise correct password Edit6 resets count to zero; incorrect password increases count by one.",
+        "Output Locked, Access granted or Access denied as appropriate, then updated count."
+      ],
+      "hints": [
+        "Check existing lock before comparing password.",
+        "Increase failures only for an unlocked account with wrong credentials.",
+        "Check the new count after incrementing.",
+        "Initialise result before the condition-controlled block so the values remain available afterwards."
+      ],
+      "inlineHints": [
+        "Check existing lock before comparing password.",
+        "Increase failures only for an unlocked account with wrong credentials.",
+        "Check the new count after incrementing.",
+        "Initialise result before the condition-controlled block so the values remain available afterwards."
+      ],
+      "developmentChecks": [
+        "Check the inputs and initial values.",
+        "Test each decision and boundary independently.",
+        "Run the supplied tests; compare every output line."
+      ],
+      "tests": [
+        [
+          "0, Edit6",
+          "Access granted\n0",
+          "Normal"
+        ],
+        [
+          "2, Edit6",
+          "Access granted\n0",
+          "Boundary"
+        ],
+        [
+          "1, wrong",
+          "Access denied\n2",
+          "Normal"
+        ],
+        [
+          "2, wrong",
+          "Locked\n3",
+          "Boundary"
+        ],
+        [
+          "3, Edit6",
+          "Locked\n3",
+          "Invalid"
+        ]
+      ],
+      "code": "failures = int(input(\"Previous failures\"))\npassword = input(\"Password\")\nresult = \"\"\nif failures >= 3 then\n    result = \"Locked\"\nelseif password == \"Edit6\" then\n    failures = 0\n    result = \"Access granted\"\nelse\n    failures = failures + 1\n    if failures >= 3 then\n        result = \"Locked\"\n    else\n        result = \"Access denied\"\n    endif\nendif\nprint(result)\nprint(failures)",
+      "extra": "Describe how an authorised reset could restore access.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Update account state",
+          "0, Edit6"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "2, wrong",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "failures",
+          "password",
+          "result",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          10,
+          11,
+          12,
+          17,
+          18
+        ],
+        "algorithm": "Initialise result → Check existing lock → Check password → Update failure count and result → Output state."
+      }
+    }
+  },
+  {
+    "id": "j277-513-ocr-erl",
+    "challenge_id": "j277-513",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "513",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Authentication"
+      ],
+      "learningFocus": "Input username, password and action; search for the matching username and password at the same index.",
+      "req": [
+        "Store reader/Book1, staff/Book2 and guest/Book3.",
+        "Input username, password and action; search for the matching username and password at the same index.",
+        "Output Access denied if no match, Access granted for read or staff edit, otherwise Permission denied."
+      ],
+      "hints": [
+        "Start matchedIndex at -1.",
+        "Retain the index of the matching account.",
+        "Use the index to identify staff only after a successful match."
+      ],
+      "inlineHints": [
+        "Start matchedIndex at -1.",
+        "Retain the index of the matching account.",
+        "Use the index to identify staff only after a successful match."
+      ],
+      "developmentChecks": [
+        "Check the inputs and initial values.",
+        "Test each decision and boundary independently.",
+        "Run the supplied tests; compare every output line."
+      ],
+      "tests": [
+        [
+          "reader, Book1, read",
+          "Access granted",
+          "Normal"
+        ],
+        [
+          "staff, Book2, edit",
+          "Access granted",
+          "Normal"
+        ],
+        [
+          "guest, Book3, edit",
+          "Permission denied",
+          "Invalid"
+        ],
+        [
+          "reader, Book2, read",
+          "Access denied",
+          "Invalid"
+        ],
+        [
+          "guest, Book3, read",
+          "Access granted",
+          "Normal"
+        ]
+      ],
+      "code": "array usernames[3]\narray passwords[3]\nusernames[0] = \"reader\"\npasswords[0] = \"Book1\"\nusernames[1] = \"staff\"\npasswords[1] = \"Book2\"\nusernames[2] = \"guest\"\npasswords[2] = \"Book3\"\nusername = input(\"Username\")\npassword = input(\"Password\")\naction = input(\"Action\")\nmatchedIndex = -1\nfor index = 0 to 2\n    if usernames[index] == username AND passwords[index] == password then\n        matchedIndex = index\n    endif\nnext index\nif matchedIndex == -1 then\n    print(\"Access denied\")\nelseif action == \"read\" OR (matchedIndex == 1 AND action == \"edit\") then\n    print(\"Access granted\")\nelse\n    print(\"Permission denied\")\nendif",
+      "extra": "Store permissions in another parallel array.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Find account and permission",
+          "reader, Book1, read"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "staff, Book2, edit",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "usernames",
+          "passwords",
+          "username",
+          "password",
+          "action",
+          "matchedIndex",
+          "index",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          13,
+          14,
+          15,
+          13,
+          14,
+          18,
+          20,
+          21
+        ],
+        "algorithm": "Initialise accounts → Search for matching credentials → Check permission → Output decision."
+      }
+    }
+  },
+  {
+    "id": "j277-514-ocr-erl",
+    "challenge_id": "j277-514",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "514",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Authentication"
+      ],
+      "learningFocus": "Output Access granted, Access denied or Locked for each attempt. Reset the failure count after a success; once locked, never grant access during this run.",
+      "req": [
+        "Read five passwords; Run2 is correct.",
+        "Output Access granted, Access denied or Locked for each attempt. Reset the failure count after a success; once locked, never grant access during this run.",
+        "Output the final consecutive failure count after the five messages."
+      ],
+      "hints": [
+        "Use a for loop for the five attempts.",
+        "Test locked state before checking credentials.",
+        "A success resets failures only if the account was not already locked."
+      ],
+      "inlineHints": [
+        "Use a for loop for the five attempts.",
+        "Test locked state before checking credentials.",
+        "A success resets failures only if the account was not already locked."
+      ],
+      "developmentChecks": [
+        "Check the inputs and initial values.",
+        "Test each decision and boundary independently.",
+        "Run the supplied tests; compare every output line."
+      ],
+      "tests": [
+        [
+          "Run2, Run2, Run2, Run2, Run2",
+          "Access granted\nAccess granted\nAccess granted\nAccess granted\nAccess granted\n0",
+          "Normal"
+        ],
+        [
+          "x, x, x, Run2, Run2",
+          "Access denied\nAccess denied\nLocked\nLocked\nLocked\n3",
+          "Boundary"
+        ],
+        [
+          "x, x, Run2, x, x",
+          "Access denied\nAccess denied\nAccess granted\nAccess denied\nAccess denied\n2",
+          "Boundary"
+        ],
+        [
+          "Run2, x, Run2, x, Run2",
+          "Access granted\nAccess denied\nAccess granted\nAccess denied\nAccess granted\n0",
+          "Normal"
+        ]
+      ],
+      "code": "failures = 0\nfor attempt = 1 to 5\n    password = input(\"Password\")\n    if failures >= 3 then\n        print(\"Locked\")\n    elseif password == \"Run2\" then\n        failures = 0\n        print(\"Access granted\")\n    else\n        failures = failures + 1\n        if failures == 3 then\n            print(\"Locked\")\n        else\n            print(\"Access denied\")\n        endif\n    endif\nnext attempt\nprint(failures)",
+      "extra": "Count successful logins separately.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Track consecutive failures",
+          "Run2, Run2, Run2, Run2, Run2"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "Run2, x, Run2, x, Run2",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "failures",
+          "attempt",
+          "password",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          2,
+          3,
+          4,
+          6,
+          10,
+          11,
+          14,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          2,
+          3,
+          4,
+          6,
+          10,
+          11,
+          14,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          18
+        ],
+        "algorithm": "Repeat login checks → Update consecutive failures or reset on success → Output decisions and final count."
+      }
+    }
+  },
+  {
+    "id": "j277-515-ocr-erl",
+    "challenge_id": "j277-515",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "515",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Authentication"
+      ],
+      "learningFocus": "For each attempt find the username. An account locks at two consecutive wrong passwords; a successful login before lockout resets that account's counter only.",
+      "req": [
+        "Store guide/Art1 and curator/Art2 with zero failures in parallel arrays.",
+        "For each attempt find the username. An account locks at two consecutive wrong passwords; a successful login before lockout resets that account's counter only.",
+        "Output each attempt result, then guide and curator failure counts on separate lines."
+      ],
+      "hints": [
+        "Use -1 for an unknown username.",
+        "Check the selected account's counter before checking its password.",
+        "Update only the matching array element; never index at -1."
+      ],
+      "inlineHints": [
+        "Use -1 for an unknown username.",
+        "Check the selected account's counter before checking its password.",
+        "Update only the matching array element; never index at -1."
+      ],
+      "developmentChecks": [
+        "Check the inputs and initial values.",
+        "Test each decision and boundary independently.",
+        "Run the supplied tests; compare every output line."
+      ],
+      "tests": [
+        [
+          "guide, x, guide, x, curator, Art2, guide, Art1",
+          "Access denied\nLocked\nAccess granted\nLocked\n2\n0",
+          "Boundary"
+        ],
+        [
+          "guide, x, curator, x, guide, Art1, curator, Art2",
+          "Access denied\nAccess denied\nAccess granted\nAccess granted\n0\n0",
+          "Normal"
+        ],
+        [
+          "unknown, x, guide, Art2, curator, x, curator, x",
+          "Access denied\nAccess denied\nAccess denied\nLocked\n1\n2",
+          "Invalid"
+        ],
+        [
+          "guide, Art1, curator, Art2, guide, Art1, curator, Art2",
+          "Access granted\nAccess granted\nAccess granted\nAccess granted\n0\n0",
+          "Normal"
+        ]
+      ],
+      "code": "array usernames[2]\narray passwords[2]\narray failures[2]\nusernames[0] = \"guide\"\npasswords[0] = \"Art1\"\nfailures[0] = 0\nusernames[1] = \"curator\"\npasswords[1] = \"Art2\"\nfailures[1] = 0\nfor attempt = 1 to 4\n    username = input(\"Username\")\n    password = input(\"Password\")\n    matchedIndex = -1\n    for index = 0 to 1\n        if usernames[index] == username then\n            matchedIndex = index\n        endif\n    next index\n    if matchedIndex == -1 then\n        print(\"Access denied\")\n    elseif failures[matchedIndex] >= 2 then\n        print(\"Locked\")\n    elseif password == passwords[matchedIndex] then\n        failures[matchedIndex] = 0\n        print(\"Access granted\")\n    else\n        failures[matchedIndex] = failures[matchedIndex] + 1\n        if failures[matchedIndex] == 2 then\n            print(\"Locked\")\n        else\n            print(\"Access denied\")\n        endif\n    endif\nnext attempt\nprint(failures[0])\nprint(failures[1])",
+      "extra": "Add a third account with an independent counter.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Maintain separate account lockouts",
+          "guide, x, guide, x, curator, Art2, guide, Art1"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "guide, x, guide, x, curator, Art2, guide, Art1",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "usernames",
+          "passwords",
+          "failures",
+          "attempt",
+          "username",
+          "password",
+          "matchedIndex",
+          "index",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          14,
+          15,
+          19,
+          21,
+          23,
+          27,
+          28,
+          31,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          14,
+          15,
+          19,
+          21,
+          23,
+          27,
+          28,
+          29,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          14,
+          15,
+          16,
+          19,
+          21,
+          23,
+          24,
+          25,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          14,
+          15,
+          19,
+          21,
+          22,
+          35,
+          36
+        ],
+        "algorithm": "Initialise accounts → Find matching username on each attempt → Check account lock and password → Update account-specific failures → Output final counts."
+      }
+    }
+  }
+]

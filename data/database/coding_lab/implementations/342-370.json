@@ -160,9 +160,9 @@
       ],
       "learningFocus": "Separate string construction from output using a function called within a procedure.",
       "req": [
-        "Define buildCode with two string parameters and return the hyphenated code.",
-        "Define showLabel with two parameters; call buildCode inside it and print the formatted label.",
-        "Input depot and parcel number as strings and call showLabel."
+        "Define buildCode with two string parameters. Return the depot code, a hyphen and the parcel number joined together.",
+        "Define showLabel with two parameters. Call buildCode inside it and display Parcel: followed by one space and the returned code.",
+        "Ask for the depot code and parcel number as strings, then call showLabel."
       ],
       "hints": [
         "Use return depot + \"-\" + number.",
@@ -411,9 +411,9 @@
       ],
       "learningFocus": "Use a Boolean helper inside a function that returns a conditional calculation.",
       "req": [
-        "Define qualifies(total) to return the threshold comparison.",
-        "Define discount(total) with selection based on a call to qualifies; return the correct discount.",
-        "Input the original total, call discount and subtract the returned amount before displaying the payable amount."
+        "Define qualifies(total) to return true if the total is at least 2000 pence, or false otherwise.",
+        "Define discount(total). Call qualifies and use selection to return total DIV 10 if eligible, or zero otherwise.",
+        "Ask for the original total in pence. Call discount, subtract the returned discount and display the amount payable."
       ],
       "hints": [
         "Use return total >= 2000.",
@@ -658,9 +658,9 @@
       ],
       "learningFocus": "Reuse a calculation inside a reporting procedure and apply a two-sided limit.",
       "req": [
-        "Define difference with two parameters and return the signed difference.",
-        "Define reportReading with three parameters; call difference inside it.",
-        "Use selection in reportReading to test the tolerance range. Input the three values and call the procedure."
+        "Define difference with two parameters. Return actual minus target.",
+        "Define reportReading with three parameters. Call difference inside it.",
+        "Use selection in reportReading to display Alert if the difference is less than -tolerance or greater than tolerance, or OK otherwise. Ask for the three values and call the procedure."
       ],
       "hints": [
         "Use return actual - target.",
@@ -1088,8 +1088,8 @@
       "learningFocus": "Compose a returning function and a reporting procedure that manages state and a running total.",
       "req": [
         "Define nextDistance with two parameters and return their sum.",
-        "Define showPlan; initialise distance to startDistance and total to zero, then loop for the specified number of days.",
-        "Inside each iteration print the current distance, add it to total, then update distance using nextDistance. Print total after the loop; call the procedure from the main program."
+        "Define showPlan. Set distance to startDistance and total to zero. Repeat for the specified number of days.",
+        "During each iteration, display the current distance, add it to total and call nextDistance to calculate the next distance. Display total after the loop. In the main program, ask for the three values and call showPlan."
       ],
       "hints": [
         "Use function nextDistance(distance,increase).",

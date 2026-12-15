@@ -895,9 +895,9 @@
       ],
       "learningFocus": "Derive a persisted result from multiple numeric fields with a defined invariant.",
       "req": [
-        "Read and cast all three fields, then close cash.txt.",
+        "Open cash.txt and read the opening balance and both payments, casting each to an integer. Close the file.",
         "Subtract both payments from the opening balance.",
-        "Create balance.txt, write the result as text, close and display the balance."
+        "Create balance.txt, write the remaining balance as text on one line, close the file and display the balance."
       ],
       "hints": [
         "Use three readLine() calls and int().",
@@ -1022,9 +1022,9 @@
       ],
       "learningFocus": "Combine file reading, fixed-width extraction, casting and formatted export.",
       "req": [
-        "Read the complete asset code and close the source.",
-        "Extract department and numeric identifier; construct the new label.",
-        "Create label.txt, write exactly one line, close and display it."
+        "Open asset.txt, read the complete code and close the file.",
+        "Extract the first two characters as the department and the final four digits as the number. Cast the number to an integer to remove leading zeros. Join the department, a hyphen and the number as text.",
+        "Create label.txt, write the new label on one line, close the file and display the label."
       ],
       "hints": [
         "Use substring(0,2) for the department.",
@@ -1148,9 +1148,9 @@
       ],
       "learningFocus": "Combine corresponding fields from two files into a structured numeric export.",
       "req": [
-        "Read two quantities and two prices, casting to integers, and close both sources.",
-        "Calculate both item costs, subtotal and payable amount.",
-        "Write both costs and subtotal to invoice.txt in order, close it, and display the payable amount."
+        "Open the two source files. Read two quantities and two prices as integers, then close both files.",
+        "Multiply each quantity by its matching price. Add the two item costs to calculate the subtotal, then add the 3-pence handling fee to calculate the amount payable.",
+        "Write the first item cost, second item cost and subtotal on separate lines in invoice.txt. Close the file and display the amount payable."
       ],
       "hints": [
         "Use separate file variables.",
@@ -1291,9 +1291,9 @@
       ],
       "learningFocus": "Apply a compound decision to two stored numeric fields.",
       "req": [
-        "Read and cast both values and close the file.",
-        "Use a compound condition to check both requirements.",
-        "Display exactly Accepted or Review."
+        "Open result.txt, read the score and completion flag as integers, then close the file.",
+        "Use a compound condition to check that the score is at least 50 and the completion flag is 1.",
+        "Display Accepted if both conditions are true, or Review otherwise."
       ],
       "hints": [
         "Use int() on both lines.",
@@ -1523,8 +1523,8 @@
       "learningFocus": "Use nested EOF guards and compare two stored strings safely.",
       "req": [
         "Open labels.txt and initialise the result to Incomplete.",
-        "Guard each read using endOfFile(); compare the labels only if both exist.",
-        "Close the source and display the final result once."
+        "Use endOfFile() before each read. If both lines exist, compare them exactly and set the result to Match or Mismatch.",
+        "Close the file and display the final result once."
       ],
       "hints": [
         "Use if NOT source.endOfFile() then before each read.",
@@ -1638,9 +1638,9 @@
       ],
       "learningFocus": "Filter an unknown number of records while maintaining a count and writing selected records.",
       "req": [
-        "Open the source, create and open passes.txt and initialise count.",
-        "Loop until EOF; read and cast each score and write/count it only when at least 10.",
-        "Close both files and display the count."
+        "Open scores.txt, create and open passes.txt, and initialise a counter.",
+        "Loop until the end of scores.txt. Read each score as an integer. If it is at least 10, write it to passes.txt and increase the counter.",
+        "Close both files and display the count of copied scores."
       ],
       "hints": [
         "Use while NOT source.endOfFile().",
@@ -1786,9 +1786,9 @@
       ],
       "learningFocus": "Initialise extrema from the first real record and handle empty input safely.",
       "req": [
-        "Open the file and check whether it is empty.",
-        "For a non-empty file use the first reading for both extrema, then loop over the remaining readings and update each as needed.",
-        "Display the correct result and close the file in all cases."
+        "Open readings.txt and check whether it is empty.",
+        "If the file is not empty, use its first reading as both the highest and lowest value. Loop through the remaining readings, updating the highest and lowest values when necessary.",
+        "Display No readings if the file is empty. Otherwise display the highest and lowest values on separate lines, highest first. Close the file in all cases."
       ],
       "hints": [
         "Check EOF before reading the first measurement.",
@@ -1933,9 +1933,9 @@
       ],
       "learningFocus": "Track absolute record positions separately from the number of matching records.",
       "req": [
-        "Open entries.txt and create matches.txt; initialise lineNumber and count to zero.",
-        "Read each line until EOF, increasing lineNumber for every record; write the number and increase count only for A.",
-        "Close both files and display count."
+        "Open entries.txt, create matches.txt and initialise lineNumber and count to zero.",
+        "Read each line until the end of the file. Increase lineNumber for every line. If a line is exactly A, write its line number and increase count.",
+        "Close both files and display the number of matches."
       ],
       "hints": [
         "Increment lineNumber for every read.",

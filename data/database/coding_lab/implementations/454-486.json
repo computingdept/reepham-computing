@@ -1,1 +1,3903 @@
-[{"id":"j277-454-ocr-erl","challenge_id":"j277-454","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"454","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Records"],"learningFocus":"Compare derived fields and retain identifier.","req":["Extract IDs and calculate minutes for both.","Use selection to output earlier ID or Same time."],"hints":["Preserve ID strings.","Compare both directions."],"inlineHints":["Preserve ID strings.","Compare both directions."],"developmentChecks":["Check the fields using 0070905, 0120910.","Confirm output 007; run the remaining tests."],"tests":[["0070905, 0120910","007","Normal"],["0071000, 0120959","012","Normal"],["0000000, 9990000","Same time","Boundary"]],"code":"first = input(\"First appointment\")\nsecond = input(\"Second appointment\")\nfirstID = first.substring(0,3)\nsecondID = second.substring(0,3)\nfirstMinutes = int(first.substring(3,2)) * 60 + int(first.substring(5,2))\nsecondMinutes = int(second.substring(3,2)) * 60 + int(second.substring(5,2))\nif firstMinutes < secondMinutes then\n    print(firstID)\nelseif secondMinutes < firstMinutes then\n    print(secondID)\nelse\n    print(\"Same time\")\nendif","extra":"Output time difference.","visual":{"kind":"example","lines":["COMPARE APPOINTMENT TIMES","0070905, 0120910"],"caption":"Example record input"},"trace":{"input":"0070905, 0120910","multipleInputs":true,"headers":["Line","first","second","firstID","secondID","firstMinutes","secondMinutes","Output"],"execution":[1,2,3,4,5,6,7,8],"algorithm":"Input both appointments → Extract IDs and calculate minutes → First earlier? → Yes: Output first ID; No: Compare second time; output second ID or Same time."},"flow":{"kind":"selection","steps":[["io","Input both appointments"],["process","Extract IDs and calculate minutes"]],"decision":"First earlier?","yes":"Output first ID","no":"Compare second time; output second ID or Same time"}}},{"id":"j277-455-ocr-erl","challenge_id":"j277-455","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"455","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Records"],"learningFocus":"Ordered rules across record fields.","req":["Extract days, renewals and reservation.","Apply overdue rule before renewal rule.","Output correct message."],"hints":["Numeric fields start at 3 and 5.","Check days > 21 first.","Renew requires both conditions."],"inlineHints":["Numeric fields start at 3 and 5.","Check days > 21 first.","Renew requires both conditions."],"developmentChecks":["Check the fields using 007220N.","Check the intermediate stage: Check days > 21 first.","Confirm output Return now; run the remaining tests."],"tests":[["007220N","Return now","Normal"],["007211N","Renew","Boundary"],["007212N","Return on due date","Boundary"],["007050Y","Return on due date","Normal"]],"code":"record = input(\"Loan record\")\ndays = int(record.substring(3,2))\nrenewals = int(record.substring(5,1))\nreserved = record.substring(6,1)\nif days > 21 then\n    print(\"Return now\")\nelseif (renewals < 2) AND (reserved == \"N\") then\n    print(\"Renew\")\nelse\n    print(\"Return on due date\")\nendif","extra":"Output days until due for non-overdue loans.","visual":{"kind":"example","lines":["DECIDE A LOAN RENEWAL","007220N"],"caption":"Example record input"},"trace":{"input":"007220N","multipleInputs":false,"headers":["Line","record","days","renewals","reserved","Output"],"execution":[1,2,3,4,5,6],"algorithm":"Input loan record → Extract fields → Days > 21? → Yes: Output Return now; No: Check renewal rule; output Renew or Return on due date."},"flow":{"kind":"selection","steps":[["io","Input loan record"],["process","Extract fields"]],"decision":"Days > 21?","yes":"Output Return now","no":"Check renewal rule; output Renew or Return on due date"}}},{"id":"j277-456-ocr-erl","challenge_id":"j277-456","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"456","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Records"],"learningFocus":"Aggregate derived values by category.","req":["Initialize category totals.","Read three records; calculate value and add to matching total.","Output totals."],"hints":["Extract category at 0 and numeric fields at 1 and 3.","Use selection inside iteration.","Print after loop."],"inlineHints":["Extract category at 0 and numeric fields at 1 and 3.","Use selection inside iteration.","Print after loop."],"developmentChecks":["Check the fields using A0210, B0320, A0105.","Check the intermediate stage: Use selection inside iteration.","Confirm output 25; 60; run the remaining tests."],"tests":[["A0210, B0320, A0105","25\n60","Normal"],["B0000, B0101, B0203","0\n7","Boundary"],["A9999, A0000, A0101","9802\n0","Boundary"]],"code":"totalA = 0\ntotalB = 0\nfor batchNumber = 1 to 3\n    record = input(\"Batch record\")\n    category = record.substring(0,1)\n    quantity = int(record.substring(1,2))\n    price = int(record.substring(3,2))\n    value = quantity * price\n    if category == \"A\" then\n        totalA = totalA + value\n    else\n        totalB = totalB + value\n    endif\nnext batchNumber\nprint(totalA)\nprint(totalB)","extra":"Count batches per category.","visual":{"kind":"example","lines":["TOTAL BATCH VALUES","A0210, B0320, A0105"],"caption":"Example record input"},"trace":{"input":"A0210, B0320, A0105","multipleInputs":true,"headers":["Line","batchNumber","record","category","quantity","price","value","totalA","totalB","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,3,4,5,6,7,8,9,12,3,4,5,6,7,8,9,10,15,16],"algorithm":"Initialize both totals → Set counter = 1 → Counter ≤ 3? → Repeat: Input record; Extract fields and calculate value; Add to matching category; Increase counter → Output both totals."},"flow":{"kind":"iteration","steps":[["process","Initialize both totals"],["process","Set counter = 1"]],"decision":"Counter ≤ 3?","loop":[["io","Input record"],["process","Extract fields and calculate value"],["process","Add to matching category"],["process","Increase counter"]],"after":[["io","Output both totals"]]}}},{"id":"j277-457-ocr-erl","challenge_id":"j277-457","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"457","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Records"],"learningFocus":"Conditional minimum of a derived field.","req":["Initialize earliestMinutes to 1440 and selectedID to NONE.","Read three records; update winner when free and earlier.","Output selected ID."],"hints":["Convert HHMM to minutes.","Use AND and a strict smaller comparison.","NONE handles no matches."],"inlineHints":["Convert HHMM to minutes.","Use AND and a strict smaller comparison.","NONE handles no matches."],"developmentChecks":["Check the fields using 0010900B, 0021000F, 0030930F.","Check the intermediate stage: Use AND and a strict smaller comparison.","Confirm output 003; run the remaining tests."],"tests":[["0010900B, 0021000F, 0030930F","003","Normal"],["0010000B, 0020000B, 0032359B","NONE","Boundary"],["0070900F, 0080900F, 0091000F","007","Normal"]],"code":"earliestMinutes = 1440\nselectedID = \"NONE\"\nfor slotNumber = 1 to 3\n    record = input(\"Slot record\")\n    slotID = record.substring(0,3)\n    minutes = int(record.substring(3,2)) * 60 + int(record.substring(5,2))\n    status = record.substring(7,1)\n    if (status == \"F\") AND (minutes < earliestMinutes) then\n        earliestMinutes = minutes\n        selectedID = slotID\n    endif\nnext slotNumber\nprint(selectedID)","extra":"Output selected time too.","visual":{"kind":"example","lines":["EARLIEST FREE SLOT","0010900B, 0021000F, 0030930F"],"caption":"Example record input"},"trace":{"input":"0010900B, 0021000F, 0030930F","multipleInputs":true,"headers":["Line","slotNumber","record","slotID","minutes","status","earliestMinutes","selectedID","Output"],"execution":[1,2,3,4,5,6,7,8,3,4,5,6,7,8,9,10,3,4,5,6,7,8,9,10,13],"algorithm":"Initialize winner fields → Set counter = 1 → Counter ≤ 3? → Repeat: Input slot; Extract fields and convert time; Update winner if free and earlier; Increase counter → Output selected ID."},"flow":{"kind":"iteration","steps":[["process","Initialize winner fields"],["process","Set counter = 1"]],"decision":"Counter ≤ 3?","loop":[["io","Input slot"],["process","Extract fields and convert time"],["process","Update winner if free and earlier"],["process","Increase counter"]],"after":[["io","Output selected ID"]]}}},{"id":"j277-458-ocr-erl","challenge_id":"j277-458","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"458","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Records"],"learningFocus":"Selective field replacement across records.","req":["Input target ID.","Traverse three records; change status of matching records.","Output each resulting record."],"hints":["Compare only ID field.","Keep first four characters and append R.","Print after selection inside loop."],"inlineHints":["Compare only ID field.","Keep first four characters and append R.","Print after selection inside loop."],"developmentChecks":["Check the fields using 007, 007AA, 008BR, 007CA.","Check the intermediate stage: Keep first four characters and append R.","Confirm output 007AR; 008BR; 007CR; run the remaining tests."],"tests":[["007, 007AA, 008BR, 007CA","007AR\n008BR\n007CR","Normal"],["000, 001AA, 002BA, 003CA","001AA\n002BA\n003CA","Boundary"],["999, 999AR, 999BR, 999CA","999AR\n999BR\n999CR","Normal"]],"code":"targetID = input(\"Target ID\")\nfor recordNumber = 1 to 3\n    record = input(\"Equipment record\")\n    itemID = record.substring(0,3)\n    if itemID == targetID then\n        record = record.substring(0,4) + \"R\"\n    endif\n    print(record)\nnext recordNumber","extra":"Count matching records.","visual":{"kind":"example","lines":["APPLY STATUS UPDATE","007, 007AA, 008BR, 007CA"],"caption":"Example record input"},"trace":{"input":"007, 007AA, 008BR, 007CA","multipleInputs":true,"headers":["Line","targetID","recordNumber","record","itemID","Output"],"execution":[1,2,3,4,5,6,8,2,3,4,5,8,2,3,4,5,6,8],"algorithm":"Input target ID → Set counter = 1 → Counter ≤ 3? → Repeat: Input record; Extract and compare ID; Replace status if matching; Output record; Increase counter."},"flow":{"kind":"iteration","steps":[["io","Input target ID"],["process","Set counter = 1"]],"decision":"Counter ≤ 3?","loop":[["io","Input record"],["process","Extract and compare ID"],["process","Replace status if matching"],["io","Output record"],["process","Increase counter"]],"after":[]}}},{"id":"j277-459-ocr-erl","challenge_id":"j277-459","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"459","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Records"],"learningFocus":"Rebuild a fixed-width numeric field after arithmetic.","req":["Extract ID and count; add quantity.","Convert updated count to text and pad with zeros.","Extract final two characters and output updated record."],"hints":["Use int for count.","Use padded = \"00\" + str(newCount).","Start substring at padded.length - 2."],"inlineHints":["Use int for count.","Use padded = \"00\" + str(newCount).","Start substring at padded.length - 2."],"developmentChecks":["Check the fields using 00703, 4.","Check the intermediate stage: Use padded = \"00\" + str(newCount).","Confirm output 00707; run the remaining tests."],"tests":[["00703, 4","00707","Normal"],["00000, 0","00000","Boundary"],["99995, 4","99999","Boundary"],["12304, 8","12312","Normal"]],"code":"record = input(\"Stock record\")\nadded = int(input(\"Quantity added\"))\nitemID = record.substring(0,3)\noldCount = int(record.substring(3,2))\nnewCount = oldCount + added\npadded = \"00\" + str(newCount)\ncountText = padded.substring(padded.length - 2,2)\nupdated = itemID + countText\nprint(updated)","extra":"Extend to a three-digit count.","visual":{"kind":"example","lines":["REFORMAT STOCK COUNT","00703, 4"],"caption":"Example record input"},"trace":{"input":"00703, 4","multipleInputs":true,"headers":["Line","record","added","itemID","oldCount","newCount","padded","countText","updated","Output"],"execution":[1,2,3,4,5,6,7,8,9],"algorithm":"Input stock and adjustment → Extract fields → Calculate count → Pad and extract two digits → Output updated record."},"flow":{"kind":"sequence","steps":[["io","Input stock and adjustment"],["process","Extract fields"],["process","Calculate count"],["process","Pad and extract two digits"],["io","Output updated record"]]}}},{"id":"j277-460-ocr-erl","challenge_id":"j277-460","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"460","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Records"],"learningFocus":"Compare corresponding numeric fields to calculate a rate.","req":["Extract ID and numeric readings and days.","Calculate differences and mean usage.","Output ID and results."],"hints":["Preserve ID as text.","Subtract corresponding numeric fields.","Use / for mean."],"inlineHints":["Preserve ID as text.","Subtract corresponding numeric fields.","Use / for mean."],"developmentChecks":["Check the fields using 007010010, 007011511.","Check the intermediate stage: Subtract corresponding numeric fields.","Confirm output 007; 15; 1; 15; run the remaining tests."],"tests":[["007010010, 007011511","007\n15\n1\n15","Normal"],["123010001, 123010703","123\n7\n2\n3.5","Normal"],["000000001, 000000002","000\n0\n1\n0","Boundary"]],"code":"first = input(\"First meter record\")\nsecond = input(\"Second meter record\")\nmeterID = first.substring(0,3)\nfirstReading = int(first.substring(3,4))\nsecondReading = int(second.substring(3,4))\nfirstDay = int(first.substring(7,2))\nsecondDay = int(second.substring(7,2))\nusage = secondReading - firstReading\nelapsed = secondDay - firstDay\nmeanUsage = usage / elapsed\nprint(meterID)\nprint(usage)\nprint(elapsed)\nprint(meanUsage)","extra":"Compare mean against target.","visual":{"kind":"example","lines":["RECONCILE METER READINGS","007010010, 007011511"],"caption":"Example record input"},"trace":{"input":"007010010, 007011511","multipleInputs":true,"headers":["Line","first","second","meterID","firstReading","secondReading","firstDay","secondDay","usage","elapsed","meanUsage","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,14],"algorithm":"Input meter records → Extract corresponding fields → Calculate usage and elapsed days → Calculate mean → Output ID and results."},"flow":{"kind":"sequence","steps":[["io","Input meter records"],["process","Extract corresponding fields"],["process","Calculate usage and elapsed days"],["process","Calculate mean"],["io","Output ID and results"]]}}},{"id":"j277-461-ocr-erl","challenge_id":"j277-461","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"461","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Records"],"learningFocus":"Reorder fields and append a derived check digit.","req":["Extract ID, weight and zone.","Calculate check digit.","Construct and output summary then weight."],"hints":["Keep zone text separately from number.","Use MOD 10 after weighted sum.","Cast check digit to text."],"inlineHints":["Keep zone text separately from number.","Use MOD 10 after weighted sum.","Cast check digit to text."],"developmentChecks":["Check the fields using 0070503.","Check the intermediate stage: Use MOD 10 after weighted sum.","Confirm output 030078; 5; run the remaining tests."],"tests":[["0070503","030078\n5","Normal"],["0000000","000000\n0","Boundary"],["9999999","999996\n99","Boundary"]],"code":"record = input(\"Parcel record\")\nparcelID = record.substring(0,3)\nweight = int(record.substring(3,2))\nzoneText = record.substring(5,2)\nzone = int(zoneText)\ncheckDigit = (weight * 3 + zone) MOD 10\nsummary = zoneText + parcelID + str(checkDigit)\nprint(summary)\nprint(weight)","extra":"Add another check digit for ID.","visual":{"kind":"example","lines":["ENCODE DISPATCH SUMMARY","0070503"],"caption":"Example record input"},"trace":{"input":"0070503","multipleInputs":false,"headers":["Line","record","parcelID","weight","zoneText","zone","checkDigit","summary","Output"],"execution":[1,2,3,4,5,6,7,8,9],"algorithm":"Input parcel record → Extract fields → Calculate check digit → Construct summary → Output summary and weight."},"flow":{"kind":"sequence","steps":[["io","Input parcel record"],["process","Extract fields"],["process","Calculate check digit"],["process","Construct summary"],["io","Output summary and weight"]]}}},{"id":"j277-462-ocr-erl","challenge_id":"j277-462","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"462","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Records"],"learningFocus":"Combine a matching record key and interval comparisons.","req":["Extract both IDs and time intervals.","Test matching IDs and strict interval overlap.","Output result."],"hints":["Keep ID as text.","Use startA < endB AND startB < endA.","Combine with matching ID."],"inlineHints":["Keep ID as text.","Use startA < endB AND startB < endA.","Combine with matching ID."],"developmentChecks":["Check the fields using 0070912, 0071114.","Check the intermediate stage: Use startA < endB AND startB < endA.","Confirm output Clash; run the remaining tests."],"tests":[["0070912, 0071114","Clash","Normal"],["0070912, 0071214","Clear","Boundary"],["0070912, 0081011","Clear","Normal"],["0071011, 0070914","Clash","Normal"]],"code":"first = input(\"First booking\")\nsecond = input(\"Second booking\")\nroomA = first.substring(0,3)\nroomB = second.substring(0,3)\nstartA = int(first.substring(3,2))\nendA = int(first.substring(5,2))\nstartB = int(second.substring(3,2))\nendB = int(second.substring(5,2))\nif (roomA == roomB) AND (startA < endB) AND (startB < endA) then\n    print(\"Clash\")\nelse\n    print(\"Clear\")\nendif","extra":"Output overlapping hours when there is a clash.","visual":{"kind":"example","lines":["DETECT ROOM CLASHES","0070912, 0071114"],"caption":"Example record input"},"trace":{"input":"0070912, 0071114","multipleInputs":true,"headers":["Line","first","second","roomA","roomB","startA","endA","startB","endB","Output"],"execution":[1,2,3,4,5,6,7,8,9,10],"algorithm":"Input both bookings → Extract IDs and times → Same room and overlap? → Yes: Output Clash; No: Output Clear."},"flow":{"kind":"selection","steps":[["io","Input both bookings"],["process","Extract IDs and times"]],"decision":"Same room and overlap?","yes":"Output Clash","no":"Output Clear"}}},{"id":"j277-463-ocr-erl","challenge_id":"j277-463","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"463","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Records"],"learningFocus":"Rank records by primary and secondary fields.","req":["Extract IDs, points and penalties.","Apply grouped comparison with tie-break.","Output selected ID."],"hints":["Points have priority.","Use OR with a grouped equal-points condition.","Use <= for first penalties to preserve ties."],"inlineHints":["Points have priority.","Use OR with a grouped equal-points condition.","Use <= for first penalties to preserve ties."],"developmentChecks":["Check the fields using 0071205, 0081100.","Check the intermediate stage: Use OR with a grouped equal-points condition.","Confirm output 007; run the remaining tests."],"tests":[["0071205, 0081100","007","Normal"],["0071205, 0081202","008","Normal"],["0000000, 9990000","000","Boundary"]],"code":"first = input(\"First result\")\nsecond = input(\"Second result\")\nidA = first.substring(0,3)\nidB = second.substring(0,3)\npointsA = int(first.substring(3,2))\npointsB = int(second.substring(3,2))\npenaltiesA = int(first.substring(5,2))\npenaltiesB = int(second.substring(5,2))\nif (pointsA > pointsB) OR ((pointsA == pointsB) AND (penaltiesA <= penaltiesB)) then\n    print(idA)\nelse\n    print(idB)\nendif","extra":"Output reason for choice.","visual":{"kind":"example","lines":["RANK TWO RESULTS","0071205, 0081100"],"caption":"Example record input"},"trace":{"input":"0071205, 0081100","multipleInputs":true,"headers":["Line","first","second","idA","idB","pointsA","pointsB","penaltiesA","penaltiesB","Output"],"execution":[1,2,3,4,5,6,7,8,9,10],"algorithm":"Input two results → Extract scoring fields → First wins or ties? → Yes: Output first ID; No: Output second ID."},"flow":{"kind":"selection","steps":[["io","Input two results"],["process","Extract scoring fields"]],"decision":"First wins or ties?","yes":"Output first ID","no":"Output second ID"}}},{"id":"j277-464-ocr-erl","challenge_id":"j277-464","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"464","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Records"],"learningFocus":"Ordered classification using several record fields.","req":["Extract weight, service and destination.","Check oversize then grouped priority rule.","Output class."],"hints":["Cast weight.","Use elseif for priority.","Group destination R AND weight <= 10."],"inlineHints":["Cast weight.","Use elseif for priority.","Group destination R AND weight <= 10."],"developmentChecks":["Check the fields using 00721ER.","Check the intermediate stage: Use elseif for priority.","Confirm output Oversize; run the remaining tests."],"tests":[["00721ER","Oversize","Normal"],["00720EL","Priority","Boundary"],["00710SR","Priority","Boundary"],["00711SR","Standard","Boundary"],["00705SL","Standard","Normal"]],"code":"record = input(\"Dispatch record\")\nweight = int(record.substring(3,2))\nservice = record.substring(5,1)\ndestination = record.substring(6,1)\nif weight > 20 then\n    print(\"Oversize\")\nelseif (service == \"E\") OR ((destination == \"R\") AND (weight <= 10)) then\n    print(\"Priority\")\nelse\n    print(\"Standard\")\nendif","extra":"Output ID before class.","visual":{"kind":"example","lines":["SELECT ROUTING CLASS","00721ER"],"caption":"Example record input"},"trace":{"input":"00721ER","multipleInputs":false,"headers":["Line","record","weight","service","destination","Output"],"execution":[1,2,3,4,5,6],"algorithm":"Input dispatch record → Extract routing fields → Weight > 20? → Yes: Output Oversize; No: Check priority rule; output Priority or Standard."},"flow":{"kind":"selection","steps":[["io","Input dispatch record"],["process","Extract routing fields"]],"decision":"Weight > 20?","yes":"Output Oversize","no":"Check priority rule; output Priority or Standard"}}},{"id":"j277-465-ocr-erl","challenge_id":"j277-465","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"465","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Records"],"learningFocus":"Compare paired records and classify discrepancies once.","req":["Initialize both mismatch counts.","Read three pairs; compare IDs first and quantities only for matching IDs.","Output both counts."],"hints":["Extract keys and quantities.","Use if and elseif to avoid double-counting.","Print after loop."],"inlineHints":["Extract keys and quantities.","Use if and elseif to avoid double-counting.","Print after loop."],"developmentChecks":["Check the fields using 00705, 00806, 00903, 00904, 01001, 01001.","Check the intermediate stage: Use if and elseif to avoid double-counting.","Confirm output 1; 1; run the remaining tests."],"tests":[["00705, 00806, 00903, 00904, 01001, 01001","1\n1","Normal"],["00000, 00000, 00199, 00199, 00201, 00201","0\n0","Boundary"],["00101, 00202, 00303, 00404, 00505, 00606","3\n0","Normal"]],"code":"keyMismatches = 0\nquantityMismatches = 0\nfor pairNumber = 1 to 3\n    expected = input(\"Expected record\")\n    delivered = input(\"Delivered record\")\n    expectedID = expected.substring(0,3)\n    deliveredID = delivered.substring(0,3)\n    expectedQuantity = int(expected.substring(3,2))\n    deliveredQuantity = int(delivered.substring(3,2))\n    if expectedID != deliveredID then\n        keyMismatches = keyMismatches + 1\n    elseif expectedQuantity != deliveredQuantity then\n        quantityMismatches = quantityMismatches + 1\n    endif\nnext pairNumber\nprint(keyMismatches)\nprint(quantityMismatches)","extra":"Also total shortfall for matching IDs.","visual":{"kind":"example","lines":["RECONCILE DELIVERIES","See supplied test data"],"caption":"Example record input"},"trace":{"input":"00705, 00806, 00903, 00904, 01001, 01001","multipleInputs":true,"headers":["Line","pairNumber","expected","delivered","expectedID","deliveredID","expectedQuantity","deliveredQuantity","keyMismatches","quantityMismatches","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,3,4,5,6,7,8,9,10,12,13,3,4,5,6,7,8,9,10,12,16,17],"algorithm":"Initialize counts → Set counter = 1 → Counter ≤ 3? → Repeat: Input record pair; Extract both keys and quantities; Count key or quantity mismatch; Increase counter → Output both counts."},"flow":{"kind":"iteration","steps":[["process","Initialize counts"],["process","Set counter = 1"]],"decision":"Counter ≤ 3?","loop":[["io","Input record pair"],["process","Extract both keys and quantities"],["process","Count key or quantity mismatch"],["process","Increase counter"]],"after":[["io","Output both counts"]]}}},{"id":"j277-466-ocr-erl","challenge_id":"j277-466","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"466","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Records"],"learningFocus":"Retain previous fields while scanning a record stream.","req":["Read first record and store ID and status.","Read three more; test matching ID and A-to-R transition before updating previous fields.","Output count."],"hints":["Initialize count to zero.","Use three comparisons with AND.","Update both previous fields after testing."],"inlineHints":["Initialize count to zero.","Use three comparisons with AND.","Update both previous fields after testing."],"developmentChecks":["Check the fields using 007A, 007R, 008A, 008R.","Check the intermediate stage: Use three comparisons with AND.","Confirm output 2; run the remaining tests."],"tests":[["007A, 007R, 008A, 008R","2","Normal"],["007A, 008R, 008R, 008A","0","Normal"],["000A, 000R, 000A, 000R","2","Normal"]],"code":"previous = input(\"First log record\")\npreviousID = previous.substring(0,3)\npreviousStatus = previous.substring(3,1)\ntransitionCount = 0\nfor logNumber = 1 to 3\n    current = input(\"Next log record\")\n    currentID = current.substring(0,3)\n    currentStatus = current.substring(3,1)\n    if (currentID == previousID) AND (previousStatus == \"A\") AND (currentStatus == \"R\") then\n        transitionCount = transitionCount + 1\n    endif\n    previousID = currentID\n    previousStatus = currentStatus\nnext logNumber\nprint(transitionCount)","extra":"Count R-to-A separately.","visual":{"kind":"example","lines":["COUNT STATUS TRANSITIONS","007A, 007R, 008A, 008R"],"caption":"Example record input"},"trace":{"input":"007A, 007R, 008A, 008R","multipleInputs":true,"headers":["Line","previous","logNumber","previousID","previousStatus","current","currentID","currentStatus","transitionCount","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,12,13,5,6,7,8,9,12,13,5,6,7,8,9,10,12,13,15],"algorithm":"Input first record → Store previous fields and count → Set counter = 1 → Counter ≤ 3? → Repeat: Input next record; Extract current fields; Count matching A-to-R transition; Update previous fields; Increase counter → Output count."},"flow":{"kind":"iteration","steps":[["io","Input first record"],["process","Store previous fields and count"],["process","Set counter = 1"]],"decision":"Counter ≤ 3?","loop":[["io","Input next record"],["process","Extract current fields"],["process","Count matching A-to-R transition"],["process","Update previous fields"],["process","Increase counter"]],"after":[["io","Output count"]]}}},{"id":"j277-467-ocr-erl","challenge_id":"j277-467","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"467","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Records"],"learningFocus":"Retain record key with derived ranking fields and tie-break.","req":["Initialize best value and urgency to -1.","Read four records, calculate value and compare ranking fields.","Update winner fields together and output after loop."],"hints":["Extract numeric fields at 3, 5 and 7.","Use value greater OR value equal and urgency greater.","Use strict comparisons to retain complete ties."],"inlineHints":["Extract numeric fields at 3, 5 and 7.","Use value greater OR value equal and urgency greater.","Use strict comparisons to retain complete ties."],"developmentChecks":["Check the fields using 00702105, 00801209, 00902109, 01001019.","Check the intermediate stage: Use value greater OR value equal and urgency greater.","Confirm output 008; 20; 9; run the remaining tests."],"tests":[["00702105, 00801209, 00902109, 01001019","008\n20\n9","Normal"],["00000000, 00100000, 00200000, 00300000","000\n0\n0","Boundary"],["00101019, 00202021, 00303030, 00404040","004\n16\n0","Normal"]],"code":"bestValue = -1\nbestUrgency = -1\nbestID = \"\"\nfor orderNumber = 1 to 4\n    record = input(\"Order record\")\n    orderID = record.substring(0,3)\n    quantity = int(record.substring(3,2))\n    price = int(record.substring(5,2))\n    urgency = int(record.substring(7,1))\n    value = quantity * price\n    if (value > bestValue) OR ((value == bestValue) AND (urgency > bestUrgency)) then\n        bestValue = value\n        bestUrgency = urgency\n        bestID = orderID\n    endif\nnext orderNumber\nprint(bestID)\nprint(bestValue)\nprint(bestUrgency)","extra":"Output complete winning record.","visual":{"kind":"example","lines":["SELECT WINNING ORDER","See supplied test data"],"caption":"Example record input"},"trace":{"input":"00702105, 00801209, 00902109, 01001019","multipleInputs":true,"headers":["Line","orderNumber","record","orderID","quantity","price","urgency","value","bestValue","bestUrgency","bestID","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,4,5,6,7,8,9,10,11,12,13,14,4,5,6,7,8,9,10,11,4,5,6,7,8,9,10,11,17,18,19],"algorithm":"Initialize winner fields → Set counter = 1 → Counter ≤ 4? → Repeat: Input order; Extract fields and calculate value; Apply tie-break rule; Update winner if better; Increase counter → Output winning ID, value and urgency."},"flow":{"kind":"iteration","steps":[["process","Initialize winner fields"],["process","Set counter = 1"]],"decision":"Counter ≤ 4?","loop":[["io","Input order"],["process","Extract fields and calculate value"],["process","Apply tie-break rule"],["process","Update winner if better"],["process","Increase counter"]],"after":[["io","Output winning ID, value and urgency"]]}}},{"id":"j277-468-ocr-erl","challenge_id":"j277-468","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"468","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Input validation"],"learningFocus":"Check that the number is at least 1 and no more than 12 (range check).","req":["Ask for the number of laps and store it as an integer.","Check that the number is at least 1 and no more than 12 (range check).","Print Valid or Invalid."],"hints":["Use int(input(...)) to get a whole number.","Both limits must be met: use AND.","Use if, else and endif."],"inlineHints":["Use int(input(...)) to get a whole number.","Both limits must be met: use AND.","Use if, else and endif."],"developmentChecks":["Try 1 and 12; both should pass.","Try 0 and 13; both should fail.","Try a number between the limits."],"tests":[["1","Valid","Boundary"],["12","Valid","Boundary"],["0","Invalid","Invalid"],["13","Invalid","Invalid"],["7","Valid","Normal"]],"code":"laps = int(input(\"Number of laps\"))\nif laps >= 1 AND laps <= 12 then\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif","extra":"Change the maximum number of laps to 20.","visual":{"kind":"example","lines":["Check lap count","1"],"caption":"Example input"},"trace":{"input":"0","headers":["Line","laps","In range?","Output"],"execution":[1,2,5],"algorithm":"Input number of laps → Number from 1 to 12? → Yes: output Valid; No: output Invalid."},"flow":{"kind":"selection","steps":[["io","Input number of laps"]],"decision":"Number from 1 to 12?","yes":"Output Valid","no":"Output Invalid"}}},{"id":"j277-469-ocr-erl","challenge_id":"j277-469","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"469","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Input validation"],"learningFocus":"Check that the label contains exactly four characters (length check).","req":["Ask the user for a locker label.","Check that the label contains exactly four characters (length check).","Print Valid or Invalid."],"hints":["Store the label as text.","Use label.length to count the characters.","Compare the length with 4 using ==."],"inlineHints":["Store the label as text.","Use label.length to count the characters.","Compare the length with 4 using ==."],"developmentChecks":["Try A123.","Try a label one character too short.","Try a label one character too long."],"tests":[["A123","Valid","Boundary"],["0001","Valid","Boundary"],["ABC","Invalid","Invalid"],["ABCDE","Invalid","Invalid"],["","Invalid","Invalid"]],"code":"label = input(\"Locker label\")\nif label.length == 4 then\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif","extra":"Change the rule to exactly five characters.","visual":{"kind":"example","lines":["Check locker label","A123"],"caption":"Example input"},"trace":{"input":"A123","headers":["Line","label","Length = 4?","Output"],"execution":[1,2,3],"algorithm":"Input locker label → Length exactly 4? → Yes: output Valid; No: output Invalid."},"flow":{"kind":"selection","steps":[["io","Input locker label"]],"decision":"Length exactly 4?","yes":"Output Valid","no":"Output Invalid"}}},{"id":"j277-470-ocr-erl","challenge_id":"j277-470","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"470","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Input validation"],"learningFocus":"Check that at least one character has been entered (presence check).","req":["Ask for the visitor's name.","Check that at least one character has been entered (presence check).","Print Valid or Invalid."],"hints":["Store the name as text.","An empty string has length 0.","Use visitorName.length > 0."],"inlineHints":["Store the name as text.","An empty string has length 0.","Use visitorName.length > 0."],"developmentChecks":["Press Enter without typing a name.","Try a one-character name.","Try an ordinary name."],"tests":[["Sam","Valid","Normal"],["A","Valid","Boundary"],["","Invalid","Invalid"]],"code":"visitorName = input(\"Visitor name\")\nif visitorName.length > 0 then\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif","extra":"Require at least two characters instead.","visual":{"kind":"example","lines":["Check visitor name","Sam"],"caption":"Example input"},"trace":{"input":"Sam","headers":["Line","visitorName","Length > 0?","Output"],"execution":[1,2,3],"algorithm":"Input visitor name → At least one character? → Yes: output Valid; No: output Invalid."},"flow":{"kind":"selection","steps":[["io","Input visitor name"]],"decision":"At least one character?","yes":"Output Valid","no":"Output Invalid"}}},{"id":"j277-471-ocr-erl","challenge_id":"j277-471","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"471","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Input validation"],"learningFocus":"Repeat input until the room number is between 1 and 20 inclusive.","req":["Ask for a whole-number room number.","Repeat input until the room number is between 1 and 20 inclusive.","Print the accepted room number."],"hints":["Use do and until to ask at least once.","Use AND to join the two valid limits.","Print the room number after the loop.","Initialise room before the condition-controlled block so the values remain available afterwards."],"inlineHints":["Use do and until to ask at least once.","Use AND to join the two valid limits.","Print the room number after the loop.","Initialise room before the condition-controlled block so the values remain available afterwards."],"developmentChecks":["Try 1 and 20 in separate runs.","Try 0 followed by 1.","Try 21 followed by 20."],"tests":[["1","1","Boundary"],["20","20","Boundary"],["8","8","Normal"],["0, 1","1","Invalid"],["21, 20","20","Invalid"]],"code":"room = 0\ndo\n    room = int(input(\"Room number\"))\nuntil room >= 1 AND room <= 20\nprint(room)","extra":"Print a welcome message after the valid room number.","visual":{"kind":"example","lines":["Enter room number","1"],"caption":"Example input"},"trace":{"input":"0, 1","multipleInputs":true,"headers":["Line","room","In range?","Output"],"execution":[1,3,4,3,4,5],"algorithm":"Initialise room → Repeat: Input room number → Room from 1 to 20? → No: repeat input; Yes: output accepted room."},"flow":{"kind":"postcondition","steps":[["process","room = 0"]],"decision":"Room from 1 to 20?","loop":[["io","Input room number"]],"after":[["io","Output accepted room"]]}}},{"id":"j277-472-ocr-erl","challenge_id":"j277-472","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"472","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Input validation"],"learningFocus":"While the letter is neither R nor B, ask again.","req":["Ask the user for a team letter.","While the letter is neither R nor B, ask again.","Print the accepted team letter."],"hints":["Read the first letter before the while loop.","Use != for not equal and AND to check that neither letter matches.","Read a new letter inside the loop."],"inlineHints":["Read the first letter before the while loop.","Use != for not equal and AND to check that neither letter matches.","Read a new letter inside the loop."],"developmentChecks":["Try R on the first attempt.","Try lowercase r followed by R.","Try X followed by B."],"tests":[["R","R","Normal"],["B","B","Normal"],["X, B","B","Invalid"],["r, R","R","Invalid"],["RB, R","R","Invalid"]],"code":"team = input(\"Team R or B\")\nwhile team != \"R\" AND team != \"B\"\n    team = input(\"Team R or B\")\nendwhile\nprint(team)","extra":"Allow G for the green team too.","visual":{"kind":"example","lines":["Enter team letter","R"],"caption":"Example input"},"trace":{"input":"X, B","multipleInputs":true,"headers":["Line","team","Neither R nor B?","Output"],"execution":[1,2,3,2,5],"algorithm":"Input team letter → While Neither R nor B? input again → Output accepted team."},"flow":{"kind":"iteration","steps":[["io","Input team letter"]],"decision":"Neither R nor B?","loop":[["io","Input team letter"]],"after":[["io","Output accepted team"]]}}},{"id":"j277-473-ocr-erl","challenge_id":"j277-473","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"473","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Input validation"],"learningFocus":"Repeat until the text contains exactly three characters.","req":["Ask for badge text.","Repeat until the text contains exactly three characters.","Print the accepted badge text."],"hints":["Use do and until for repeated input.","Use badge.length == 3 for the stopping condition.","Print the text after the loop.","Initialise badge before the condition-controlled block so the values remain available afterwards."],"inlineHints":["Use do and until for repeated input.","Use badge.length == 3 for the stopping condition.","Print the text after the loop.","Initialise badge before the condition-controlled block so the values remain available afterwards."],"developmentChecks":["Try a three-character badge first.","Try two characters followed by three.","Try four characters followed by three."],"tests":[["CAT","CAT","Boundary"],["AB, ABC","ABC","Invalid"],["ABCD, XYZ","XYZ","Invalid"],["1, 007","007","Invalid"]],"code":"badge = \"\"\ndo\n    badge = input(\"Badge text\")\nuntil badge.length == 3\nprint(badge)","extra":"Change the badge length to four characters.","visual":{"kind":"example","lines":["Enter badge text","CAT"],"caption":"Example input"},"trace":{"input":"1, 007","multipleInputs":true,"headers":["Line","badge","Length = 3?","Output"],"execution":[1,3,4,3,4,5],"algorithm":"Initialise badge → Repeat: Input badge text → Length exactly 3? → No: repeat input; Yes: output accepted badge."},"flow":{"kind":"postcondition","steps":[["process","badge = \"\""]],"decision":"Length exactly 3?","loop":[["io","Input badge text"]],"after":[["io","Output accepted badge"]]}}},{"id":"j277-474-ocr-erl","challenge_id":"j277-474","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"474","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Input validation"],"learningFocus":"Output Too light for a mass below 2 or Too heavy for a mass above 25.","req":["Input the parcel mass.","Output Too light for a mass below 2 or Too heavy for a mass above 25.","For an accepted mass, output the cost in pounds as a number."],"hints":["Cast the input to an integer.","Check the lower and upper limits separately using if and elseif.","Calculate the cost only in the valid branch."],"inlineHints":["Cast the input to an integer.","Check the lower and upper limits separately using if and elseif.","Calculate the cost only in the valid branch."],"developmentChecks":["Check mass 1 and 2 give different results.","Check mass 25 and 26 give different results.","Check that mass 10 gives a cost of 20."],"tests":[["1","Too light","Invalid"],["2","4","Boundary"],["25","50","Boundary"],["26","Too heavy","Invalid"],["10","20","Normal"]],"code":"mass = int(input(\"Mass in kg\"))\nif mass < 2 then\n    print(\"Too light\")\nelseif mass > 25 then\n    print(\"Too heavy\")\nelse\n    print(mass * 2)\nendif","extra":"Use a constant for the price per kilogram.","visual":{"kind":"example","lines":["Validate parcel mass","1"],"caption":"Example input"},"trace":{"input":"1","multipleInputs":false,"headers":["Line","mass","Output"],"execution":[1,2,3],"algorithm":"Input mass → Check lower and upper limits → Output message or charge."}}},{"id":"j277-475-ocr-erl","challenge_id":"j277-475","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"475","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Input validation"],"learningFocus":"Use selection to accept only S, M or L and assign its price.","req":["Input a menu code as text.","Use selection to accept only S, M or L and assign its price.","Output the price in pence if valid, otherwise Invalid option."],"hints":["Use a separate price variable.","Use if, elseif and else to match the three codes.","Do not give an unknown code a valid price."],"inlineHints":["Use a separate price variable.","Use if, elseif and else to match the three codes.","Do not give an unknown code a valid price."],"developmentChecks":["Check S returns 150.","Try M and L.","Try lowercase s and an unknown code."],"tests":[["S","150","Normal"],["M","200","Normal"],["L","250","Normal"],["s","Invalid option","Invalid"],["XL","Invalid option","Invalid"]],"code":"option = input(\"Menu code\")\nprice = 0\nif option == \"S\" then\n    price = 150\nelseif option == \"M\" then\n    price = 200\nelseif option == \"L\" then\n    price = 250\nendif\nif price == 0 then\n    print(\"Invalid option\")\nelse\n    print(price)\nendif","extra":"Add a fourth menu code and its price.","visual":{"kind":"example","lines":["Validate a menu choice","S"],"caption":"Example input"},"trace":{"input":"M","multipleInputs":false,"headers":["Line","option","price","Output"],"execution":[1,2,3,5,6,10,13],"algorithm":"Input menu option → Select price → Output price or invalid message."}}},{"id":"j277-476-ocr-erl","challenge_id":"j277-476","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"476","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Input validation"],"learningFocus":"Check its length before examining its first character.","req":["Input the display name as text.","Check its length before examining its first character.","Output Valid only if both length and first-character checks pass; otherwise Invalid."],"hints":["Set valid to false initially.","Use a nested if or a guarded substring call.","Use substring(0,1) to read the first character."],"inlineHints":["Set valid to false initially.","Use a nested if or a guarded substring call.","Use substring(0,1) to read the first character."],"developmentChecks":["Try a two-character name.","Try @ followed by two characters.","Try a correctly sized name without @."],"tests":[["@AB","Valid","Boundary"],["@123456789","Valid","Boundary"],["@A","Invalid","Invalid"],["@1234567890","Invalid","Invalid"],["Alice","Invalid","Invalid"],["","Invalid","Invalid"],["@Player","Valid","Normal"]],"code":"displayName = input(\"Display name\")\nvalid = false\nif displayName.length >= 3 AND displayName.length <= 10 then\n    if displayName.substring(0,1) == \"@\" then\n        valid = true\n    endif\nendif\nif valid then\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif","extra":"Require the last character to be a digit.","visual":{"kind":"example","lines":["Validate a club display name","@AB"],"caption":"Example input"},"trace":{"input":"@AB","multipleInputs":false,"headers":["Line","displayName","valid","Output"],"execution":[1,2,3,4,5,8,9],"algorithm":"Input display name → Check length and prefix → Output validity."}}},{"id":"j277-477-ocr-erl","challenge_id":"j277-477","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"477","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Input validation"],"learningFocus":"For each mark, perform a range check and update total and validCount only if valid.","req":["Input four marks using a count-controlled loop.","For each mark, perform a range check and update total and validCount only if valid.","Output the total of valid marks, then the number of invalid marks."],"hints":["Start total and validCount at zero.","Use a for loop and selection inside it.","The number of invalid marks is four minus validCount."],"inlineHints":["Start total and validCount at zero.","Use a for loop and selection inside it.","The number of invalid marks is four minus validCount."],"developmentChecks":["Check zero and 100 are accepted.","Check an invalid mark does not affect the total.","Try four invalid marks."],"tests":[["0, 100, 50, 20","170\n0","Boundary"],["30, 40, 50, 60","180\n0","Normal"],["-1, 101, 25, 75","100\n2","Invalid"],["-1, 101, -2, 102","0\n4","Invalid"]],"code":"total = 0\nvalidCount = 0\nfor entry = 1 to 4\n    mark = int(input(\"Mark\"))\n    if mark >= 0 AND mark <= 100 then\n        total = total + mark\n        validCount = validCount + 1\n    endif\nnext entry\nprint(total)\nprint(4 - validCount)","extra":"Calculate the mean only if at least one mark is valid.","visual":{"kind":"example","lines":["Summarise valid marks","0, 100, 50, 20"],"caption":"Example input"},"trace":{"input":"0, 100, 50, 20","multipleInputs":true,"headers":["Line","total","validCount","entry","mark","Output"],"execution":[1,2,3,4,5,6,7,3,4,5,6,7,3,4,5,6,7,3,4,5,6,7,10,11],"algorithm":"Repeat for four marks → Accumulate valid marks and count → Output total and invalid count."}}},{"id":"j277-478-ocr-erl","challenge_id":"j277-478","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"478","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Input validation"],"learningFocus":"For each vote, repeat input until it is Y or N, then count Y votes.","req":["Use a loop to collect three valid votes.","For each vote, repeat input until it is Y or N, then count Y votes.","Output the number of Y votes and the number of N votes on separate lines."],"hints":["Use a for loop for three accepted votes.","Use do and until inside the for loop for validation.","Count Y votes only after input passes validation.","Initialise vote before the condition-controlled block so the values remain available afterwards."],"inlineHints":["Use a for loop for three accepted votes.","Use do and until inside the for loop for validation.","Count Y votes only after input passes validation.","Initialise vote before the condition-controlled block so the values remain available afterwards."],"developmentChecks":["Try a lowercase y followed by Y.","Check an invalid input does not consume a vote.","Check three N votes give 0 and 3."],"tests":[["Y, N, Y","2\n1","Normal"],["N, N, N","0\n3","Boundary"],["Y, Y, Y","3\n0","Boundary"],["y, Y, X, N, Y","2\n1","Invalid"]],"code":"yesCount = 0\nvote = \"\"\nfor voteNumber = 1 to 3\n    do\n        vote = input(\"Vote Y or N\")\n    until vote == \"Y\" OR vote == \"N\"\n    if vote == \"Y\" then\n        yesCount = yesCount + 1\n    endif\nnext voteNumber\nprint(yesCount)\nprint(3 - yesCount)","extra":"Count the number of rejected votes without changing the three-vote limit.","visual":{"kind":"example","lines":["Collect valid votes","Y, N, Y"],"caption":"Example input"},"trace":{"input":"y, Y, X, N, Y","multipleInputs":true,"headers":["Line","yesCount","voteNumber","vote","Output"],"execution":[1,2,3,5,6,5,6,7,8,3,5,6,5,6,7,3,5,6,7,8,11,12],"algorithm":"Initialise vote → Repeat for three accepted votes → Retry invalid votes → Count yes votes → Output counts."}}},{"id":"j277-479-ocr-erl","challenge_id":"j277-479","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"479","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Input validation"],"learningFocus":"Repeat input until a five-character label is entered or two attempts have been used.","req":["Set attempts to zero, valid to false and label to an empty string.","Repeat input until a five-character label is entered or two attempts have been used.","Output the accepted label if valid, otherwise No valid label."],"hints":["Use a while loop with two stopping conditions.","Increase attempts for each input, even when valid.","Set valid using the length check.","Initialise label before the loop so it can also be used after the loop."],"inlineHints":["Use a while loop with two stopping conditions.","Increase attempts for each input, even when valid.","Set valid using the length check.","Initialise label before the loop so it can also be used after the loop."],"developmentChecks":["Try a valid label on the first attempt.","Try a short label followed by a valid label.","Try two invalid labels and confirm the program stops."],"tests":[["ABCDE","ABCDE","Boundary"],["AB, 12345","12345","Invalid"],["ABCD, ABCDEF","No valid label","Invalid"],["X, Y","No valid label","Invalid"]],"code":"attempts = 0\nvalid = false\nlabel = \"\"\nwhile attempts < 2 AND NOT valid\n    label = input(\"Label\")\n    attempts = attempts + 1\n    valid = label.length == 5\nendwhile\nif valid then\n    print(label)\nelse\n    print(\"No valid label\")\nendif","extra":"Output attempts remaining after an unsuccessful run.","visual":{"kind":"example","lines":["Allow two label attempts","ABCDE"],"caption":"Example input"},"trace":{"input":"AB, 12345","multipleInputs":true,"headers":["Line","attempts","valid","label","Output"],"execution":[1,2,3,4,5,6,7,4,5,6,7,4,9,10],"algorithm":"Initialise attempts, valid and label → Repeat until a valid label or attempt limit → Output outcome."}}},{"id":"j277-480-ocr-erl","challenge_id":"j277-480","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"480","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Input validation"],"learningFocus":"Reject months outside 1–12. For a valid month, determine its maximum day.","req":["Input month and day.","Reject months outside 1–12. For a valid month, determine its maximum day.","Output Invalid month, Invalid day or Valid, as appropriate."],"hints":["Validate month before choosing its day limit.","Set the maximum to 31, then change it for February or a 30-day month.","Use the selected maximum in the day range check."],"inlineHints":["Validate month before choosing its day limit.","Set the maximum to 31, then change it for February or a 30-day month.","Use the selected maximum in the day range check."],"developmentChecks":["Check 28 and 29 February.","Check 30 and 31 April.","Check an invalid month and day zero."],"tests":[["2, 28","Valid","Boundary"],["2, 29","Invalid day","Invalid"],["4, 30","Valid","Boundary"],["4, 31","Invalid day","Invalid"],["12, 31","Valid","Boundary"],["0, 1","Invalid month","Invalid"],["13, 1","Invalid month","Invalid"],["1, 0","Invalid day","Invalid"],["7, 15","Valid","Normal"]],"code":"month = int(input(\"Month\"))\nday = int(input(\"Day\"))\nif month < 1 OR month > 12 then\n    print(\"Invalid month\")\nelse\n    maximumDay = 31\n    if month == 2 then\n        maximumDay = 28\n    elseif month == 4 OR month == 6 OR month == 9 OR month == 11 then\n        maximumDay = 30\n    endif\n    if day >= 1 AND day <= maximumDay then\n        print(\"Valid\")\n    else\n        print(\"Invalid day\")\n    endif\nendif","extra":"Add a Boolean input indicating whether the year is a leap year.","visual":{"kind":"example","lines":["Validate a calendar date","2, 28"],"caption":"Example input"},"trace":{"input":"2, 28","multipleInputs":true,"headers":["Line","month","day","maximumDay","Output"],"execution":[1,2,3,6,7,8,12,13],"algorithm":"Check month → Determine maximum day → Check day → Output validity."}}},{"id":"j277-481-ocr-erl","challenge_id":"j277-481","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"481","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Input validation"],"learningFocus":"Check length before extracting characters. Check the prefix, separator and that both final characters are decimal digits.","req":["Input a reference.","Check length before extracting characters. Check the prefix, separator and that both final characters are decimal digits.","Output Valid if every check passes; otherwise Invalid."],"hints":["Use substring with zero-based positions.","Write a function isDigit that returns true for one of the strings 0 to 9.","Call the function for each digit only after the length check."],"inlineHints":["Use substring with zero-based positions.","Write a function isDigit that returns true for one of the strings 0 to 9.","Call the function for each digit only after the length check."],"developmentChecks":["Check T-08 and B-99.","Try a missing hyphen or unknown prefix.","Try a letter where a digit is required."],"tests":[["T-08","Valid","Normal"],["B-00","Valid","Boundary"],["B-99","Valid","Boundary"],["T-0A","Invalid","Invalid"],["X-12","Invalid","Invalid"],["T+12","Invalid","Invalid"],["T-1","Invalid","Invalid"],["T-123","Invalid","Invalid"]],"code":"function isDigit(character)\n    return character == \"0\" OR character == \"1\" OR character == \"2\" OR character == \"3\" OR character == \"4\" OR character == \"5\" OR character == \"6\" OR character == \"7\" OR character == \"8\" OR character == \"9\"\nendfunction\nreference = input(\"Reference\")\nvalid = false\nif reference.length == 4 then\n    prefix = reference.substring(0,1)\n    separator = reference.substring(1,1)\n    firstDigit = reference.substring(2,1)\n    secondDigit = reference.substring(3,1)\n    valid = (prefix == \"T\" OR prefix == \"B\") AND separator == \"-\" AND isDigit(firstDigit) AND isDigit(secondDigit)\nendif\nif valid then\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif","extra":"After validation, display the numeric part as an integer.","visual":{"kind":"example","lines":["Validate a reservation reference","T-08"],"caption":"Example input"},"trace":{"input":"T-08","multipleInputs":false,"headers":["Line","reference","valid","prefix","separator","firstDigit","secondDigit","character","Output"],"execution":[4,5,6,7,8,9,10,11,1,2,1,2,13,14],"algorithm":"Check reference length, prefix and separator → Call digit function → Output validity."}}},{"id":"j277-482-ocr-erl","challenge_id":"j277-482","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"482","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Input validation"],"learningFocus":"Determine the lower and upper permitted limits for the selected mode; reject an unknown mode.","req":["Input sensor mode and temperature.","Determine the lower and upper permitted limits for the selected mode; reject an unknown mode.","Output Invalid mode, Out of range or Valid followed on a new line by the temperature's distance above the lower limit."],"hints":["Use two variables for minimum and maximum.","Do not use the range until the mode is recognised.","Subtract the lower limit from a valid temperature.","Initialise minimum, maximum before the condition-controlled block so the values remain available afterwards."],"inlineHints":["Use two variables for minimum and maximum.","Do not use the range until the mode is recognised.","Subtract the lower limit from a valid temperature.","Initialise minimum, maximum before the condition-controlled block so the values remain available afterwards."],"developmentChecks":["Try both endpoints for freezer mode.","Try a value valid only in room mode.","Try an unknown mode."],"tests":[["F, -30","Valid\n0","Boundary"],["F, -10","Valid\n20","Boundary"],["F, -9","Out of range","Invalid"],["R, 10","Valid\n0","Boundary"],["R, 35","Valid\n25","Boundary"],["R, 20","Valid\n10","Normal"],["R, -20","Out of range","Invalid"],["X, 20","Invalid mode","Invalid"]],"code":"mode = input(\"Mode\")\ntemperature = int(input(\"Temperature\"))\nminimum = 0\nmaximum = 0\nif mode == \"F\" OR mode == \"R\" then\n    if mode == \"F\" then\n        minimum = -30\n        maximum = -10\n    else\n        minimum = 10\n        maximum = 35\n    endif\n    if temperature < minimum OR temperature > maximum then\n        print(\"Out of range\")\n    else\n        print(\"Valid\")\n        print(temperature - minimum)\n    endif\nelse\n    print(\"Invalid mode\")\nendif","extra":"Introduce a third sensor mode.","visual":{"kind":"example","lines":["Validate a sensor reading","F, -30"],"caption":"Example input"},"trace":{"input":"F, -30","multipleInputs":true,"headers":["Line","mode","temperature","minimum","maximum","Output"],"execution":[1,2,3,4,5,6,7,8,13,16,17],"algorithm":"Initialise minimum, maximum → Select range for mode → Check temperature → Output result."}}},{"id":"j277-483-ocr-erl","challenge_id":"j277-483","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"483","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Input validation"],"learningFocus":"Repeat both starting seat and group size until start is at least 1, size is 1–4 and the final seat does not exceed capacity.","req":["Repeat row input until A or B is entered; determine the row capacity.","Repeat both starting seat and group size until start is at least 1, size is 1–4 and the final seat does not exceed capacity.","Output the first and final seat on separate lines."],"hints":["Use a separate do-until loop for the row.","Calculate finalSeat as startSeat + groupSize - 1.","Validate the group using all three conditions.","Initialise row, capacity, startSeat, groupSize, finalSeat before the condition-controlled block so the values remain available afterwards."],"inlineHints":["Use a separate do-until loop for the row.","Calculate finalSeat as startSeat + groupSize - 1.","Validate the group using all three conditions.","Initialise row, capacity, startSeat, groupSize, finalSeat before the condition-controlled block so the values remain available afterwards."],"developmentChecks":["Try an invalid row before a valid row.","Check a group ending exactly at the last seat.","Check an oversized group and a group running beyond capacity."],"tests":[["A, 9, 4","9\n12","Boundary"],["B, 8, 1","8\n8","Boundary"],["A, 3, 2","3\n4","Normal"],["X, B, 7, 3, 5, 4","5\n8","Invalid"],["A, 0, 2, 1, 5, 1, 0, 1, 4","1\n4","Invalid"]],"code":"row = \"\"\ncapacity = 0\nstartSeat = 0\ngroupSize = 0\nfinalSeat = 0\ndo\n    row = input(\"Row\")\nuntil row == \"A\" OR row == \"B\"\nif row == \"A\" then\n    capacity = 12\nelse\n    capacity = 8\nendif\ndo\n    startSeat = int(input(\"Starting seat\"))\n    groupSize = int(input(\"Group size\"))\n    finalSeat = startSeat + groupSize - 1\nuntil startSeat >= 1 AND groupSize >= 1 AND groupSize <= 4 AND finalSeat <= capacity\nprint(startSeat)\nprint(finalSeat)","extra":"Output the number of rejected group requests.","visual":{"kind":"example","lines":["Validate a group seat request","A, 9, 4"],"caption":"Example input"},"trace":{"input":"A, 9, 4","multipleInputs":true,"headers":["Line","row","capacity","startSeat","groupSize","finalSeat","Output"],"execution":[1,2,3,4,5,7,8,9,10,15,16,17,18,19,20],"algorithm":"Initialise row, capacity, startSeat, groupSize, finalSeat → Validate row → Set capacity → Repeat seat request until valid → Output seat range."}}},{"id":"j277-484-ocr-erl","challenge_id":"j277-484","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"484","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Input validation"],"learningFocus":"Otherwise loop through each character, counting any symbol other than F, L or R.","req":["Input a route. Output Invalid length if outside 1–6 characters.","Otherwise loop through each character, counting any symbol other than F, L or R.","Output Valid if none are invalid; otherwise output Invalid symbols followed by the count on a new line."],"hints":["Guard the loop with the length check.","Use substring(position,1) and a counter.","A character is invalid only when it differs from all three permitted commands."],"inlineHints":["Guard the loop with the length check.","Use substring(position,1) and a counter.","A character is invalid only when it differs from all three permitted commands."],"developmentChecks":["Test a one-character route.","Test a route with more than one invalid symbol.","Test an empty route and a seven-character route."],"tests":[["F","Valid","Boundary"],["FLRFLR","Valid","Boundary"],["FLR","Valid","Normal"],["F?lR","Invalid symbols\n2","Invalid"],["123","Invalid symbols\n3","Invalid"],["","Invalid length","Invalid"],["FFFFFFF","Invalid length","Invalid"]],"code":"route = input(\"Route\")\nif route.length < 1 OR route.length > 6 then\n    print(\"Invalid length\")\nelse\n    invalidCount = 0\n    for position = 0 to route.length - 1\n        command = route.substring(position,1)\n        if command != \"F\" AND command != \"L\" AND command != \"R\" then\n            invalidCount = invalidCount + 1\n        endif\n    next position\n    if invalidCount == 0 then\n        print(\"Valid\")\n    else\n        print(\"Invalid symbols\")\n        print(invalidCount)\n    endif\nendif","extra":"Output the position of the first invalid symbol.","visual":{"kind":"example","lines":["Check route symbols","F"],"caption":"Example input"},"trace":{"input":"FLR","multipleInputs":false,"headers":["Line","route","invalidCount","position","command","Output"],"execution":[1,2,5,6,7,8,6,7,8,6,7,8,12,13],"algorithm":"Check route length → Inspect each symbol → Count invalid symbols → Output result."}}},{"id":"j277-485-ocr-erl","challenge_id":"j277-485","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"485","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Input validation"],"learningFocus":"Count A and D separately; count all unrecognised codes as invalid.","req":["Read codes until X is entered.","Count A and D separately; count all unrecognised codes as invalid.","Output arrived count, dispatched count and invalid count on separate lines."],"hints":["Use a priming read before the while loop.","Use selection to classify each code.","Read the next code at the end of the loop; never count X."],"inlineHints":["Use a priming read before the while loop.","Use selection to classify each code.","Read the next code at the end of the loop; never count X."],"developmentChecks":["Try X as the first input.","Try a mixture of A and D.","Try invalid lowercase and unknown codes."],"tests":[["X","0\n0\n0","Boundary"],["A, D, A, X","2\n1\n0","Normal"],["A, a, Q, D, X","1\n1\n2","Invalid"],["Z, X","0\n0\n1","Invalid"]],"code":"arrived = 0\ndispatched = 0\ninvalidCount = 0\nstatus = input(\"Status\")\nwhile status != \"X\"\n    if status == \"A\" then\n        arrived = arrived + 1\n    elseif status == \"D\" then\n        dispatched = dispatched + 1\n    else\n        invalidCount = invalidCount + 1\n    endif\n    status = input(\"Status\")\nendwhile\nprint(arrived)\nprint(dispatched)\nprint(invalidCount)","extra":"Output the percentage of non-sentinel inputs that were valid, guarding against division by zero.","visual":{"kind":"example","lines":["Validate a stream of status codes","X"],"caption":"Example input"},"trace":{"input":"A, D, A, X","multipleInputs":true,"headers":["Line","arrived","dispatched","invalidCount","status","Output"],"execution":[1,2,3,4,5,6,7,13,5,6,8,9,13,5,6,7,13,5,15,16,17],"algorithm":"Read status codes until X → Count each category → Output totals."}}},{"id":"j277-486-ocr-erl","challenge_id":"j277-486","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"486","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Input validation"],"learningFocus":"S crates hold 6 items and L crates hold 12. Reject unknown crate types first, then quantities outside 1–120, then quantities greater than stock, then incomplete crates.","req":["Input crate type S or L, quantity and available stock.","S crates hold 6 items and L crates hold 12. Reject unknown crate types first, then quantities outside 1–120, then quantities greater than stock, then incomplete crates.","Output Type invalid, Range invalid, Stock insufficient, Incomplete crate or Valid followed on a new line by the number of crates."],"hints":["Use selection to set crateSize to 6, 12 or 0.","Check the error conditions in the specified order before using MOD or DIV.","Only calculate the crate count when all checks pass."],"inlineHints":["Use selection to set crateSize to 6, 12 or 0.","Check the error conditions in the specified order before using MOD or DIV.","Only calculate the crate count when all checks pass."],"developmentChecks":["Check each input is stored and interpreted correctly.","Test each validation rule independently, including boundary values.","Run the complete test plan; check the order of output lines."],"tests":[["S, 24, 30","Valid\n4","Normal"],["L, 120, 120","Valid\n10","Boundary"],["X, 0, 0","Type invalid","Invalid"],["S, 0, 100","Range invalid","Invalid"],["L, 24, 23","Stock insufficient","Invalid"],["S, 13, 20","Incomplete crate","Invalid"]],"code":"crateType = input(\"Crate type\")\nquantity = int(input(\"Quantity\"))\nstock = int(input(\"Available stock\"))\ncrateSize = 0\nif crateType == \"S\" then\n    crateSize = 6\nelseif crateType == \"L\" then\n    crateSize = 12\nendif\nif crateSize == 0 then\n    print(\"Type invalid\")\nelseif quantity < 1 OR quantity > 120 then\n    print(\"Range invalid\")\nelseif quantity > stock then\n    print(\"Stock insufficient\")\nelseif quantity MOD crateSize != 0 then\n    print(\"Incomplete crate\")\nelse\n    print(\"Valid\")\n    print(quantity DIV crateSize)\nendif","extra":"Add a maximum number of crates per dispatch.","visual":{"kind":"example","lines":["Validate a dispatch request","S, 24, 30"],"caption":"Example input"},"trace":{"input":"S, 24, 30","multipleInputs":true,"headers":["Line","crateType","quantity","stock","crateSize","Output"],"execution":[1,2,3,4,5,6,10,12,14,16,19,20],"algorithm":"Select crate size → Check quantity, stock and divisibility → Output result."}}}]
+[
+  {
+    "id": "j277-454-ocr-erl",
+    "challenge_id": "j277-454",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "454",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Compare derived fields and retain identifier.",
+      "req": [
+        "Extract both appointment IDs and times. Convert each time to minutes since midnight.",
+        "Use selection to display the ID of the earlier appointment, or Same time if the times match."
+      ],
+      "hints": [
+        "Preserve ID strings.",
+        "Compare both directions."
+      ],
+      "inlineHints": [
+        "Preserve ID strings.",
+        "Compare both directions."
+      ],
+      "developmentChecks": [
+        "Check the fields using 0070905, 0120910.",
+        "Confirm output 007; run the remaining tests."
+      ],
+      "tests": [
+        [
+          "0070905, 0120910",
+          "007",
+          "Normal"
+        ],
+        [
+          "0071000, 0120959",
+          "012",
+          "Normal"
+        ],
+        [
+          "0000000, 9990000",
+          "Same time",
+          "Boundary"
+        ]
+      ],
+      "code": "first = input(\"First appointment\")\nsecond = input(\"Second appointment\")\nfirstID = first.substring(0,3)\nsecondID = second.substring(0,3)\nfirstMinutes = int(first.substring(3,2)) * 60 + int(first.substring(5,2))\nsecondMinutes = int(second.substring(3,2)) * 60 + int(second.substring(5,2))\nif firstMinutes < secondMinutes then\n    print(firstID)\nelseif secondMinutes < firstMinutes then\n    print(secondID)\nelse\n    print(\"Same time\")\nendif",
+      "extra": "Output time difference.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "COMPARE APPOINTMENT TIMES",
+          "0070905, 0120910"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "0070905, 0120910",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "first",
+          "second",
+          "firstID",
+          "secondID",
+          "firstMinutes",
+          "secondMinutes",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "algorithm": "Input both appointments → Extract IDs and calculate minutes → First earlier? → Yes: Output first ID; No: Compare second time; output second ID or Same time."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input both appointments"
+          ],
+          [
+            "process",
+            "Extract IDs and calculate minutes"
+          ]
+        ],
+        "decision": "First earlier?",
+        "yes": "Output first ID",
+        "no": "Compare second time; output second ID or Same time"
+      }
+    }
+  },
+  {
+    "id": "j277-455-ocr-erl",
+    "challenge_id": "j277-455",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "455",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Ordered rules across record fields.",
+      "req": [
+        "Extract the number of days borrowed, renewal count and reservation flag from the record.",
+        "Check whether the loan is overdue before checking whether it can be renewed.",
+        "Display Return now, Renew or Return on due date using the stated rules."
+      ],
+      "hints": [
+        "Numeric fields start at 3 and 5.",
+        "Check days > 21 first.",
+        "Renew requires both conditions."
+      ],
+      "inlineHints": [
+        "Numeric fields start at 3 and 5.",
+        "Check days > 21 first.",
+        "Renew requires both conditions."
+      ],
+      "developmentChecks": [
+        "Check the fields using 007220N.",
+        "Check the intermediate stage: Check days > 21 first.",
+        "Confirm output Return now; run the remaining tests."
+      ],
+      "tests": [
+        [
+          "007220N",
+          "Return now",
+          "Normal"
+        ],
+        [
+          "007211N",
+          "Renew",
+          "Boundary"
+        ],
+        [
+          "007212N",
+          "Return on due date",
+          "Boundary"
+        ],
+        [
+          "007050Y",
+          "Return on due date",
+          "Normal"
+        ]
+      ],
+      "code": "record = input(\"Loan record\")\ndays = int(record.substring(3,2))\nrenewals = int(record.substring(5,1))\nreserved = record.substring(6,1)\nif days > 21 then\n    print(\"Return now\")\nelseif (renewals < 2) AND (reserved == \"N\") then\n    print(\"Renew\")\nelse\n    print(\"Return on due date\")\nendif",
+      "extra": "Output days until due for non-overdue loans.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "DECIDE A LOAN RENEWAL",
+          "007220N"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "007220N",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "record",
+          "days",
+          "renewals",
+          "reserved",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "algorithm": "Input loan record → Extract fields → Days > 21? → Yes: Output Return now; No: Check renewal rule; output Renew or Return on due date."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input loan record"
+          ],
+          [
+            "process",
+            "Extract fields"
+          ]
+        ],
+        "decision": "Days > 21?",
+        "yes": "Output Return now",
+        "no": "Check renewal rule; output Renew or Return on due date"
+      }
+    }
+  },
+  {
+    "id": "j277-456-ocr-erl",
+    "challenge_id": "j277-456",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "456",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Aggregate derived values by category.",
+      "req": [
+        "Initialise a separate total for category A and category B.",
+        "Read three records. For each, multiply quantity by unit price and add the result to the total for its category.",
+        "Display the total for category A followed by the total for category B."
+      ],
+      "hints": [
+        "Extract category at 0 and numeric fields at 1 and 3.",
+        "Use selection inside iteration.",
+        "Print after loop."
+      ],
+      "inlineHints": [
+        "Extract category at 0 and numeric fields at 1 and 3.",
+        "Use selection inside iteration.",
+        "Print after loop."
+      ],
+      "developmentChecks": [
+        "Check the fields using A0210, B0320, A0105.",
+        "Check the intermediate stage: Use selection inside iteration.",
+        "Confirm output 25; 60; run the remaining tests."
+      ],
+      "tests": [
+        [
+          "A0210, B0320, A0105",
+          "25\n60",
+          "Normal"
+        ],
+        [
+          "B0000, B0101, B0203",
+          "0\n7",
+          "Boundary"
+        ],
+        [
+          "A9999, A0000, A0101",
+          "9802\n0",
+          "Boundary"
+        ]
+      ],
+      "code": "totalA = 0\ntotalB = 0\nfor batchNumber = 1 to 3\n    record = input(\"Batch record\")\n    category = record.substring(0,1)\n    quantity = int(record.substring(1,2))\n    price = int(record.substring(3,2))\n    value = quantity * price\n    if category == \"A\" then\n        totalA = totalA + value\n    else\n        totalB = totalB + value\n    endif\nnext batchNumber\nprint(totalA)\nprint(totalB)",
+      "extra": "Count batches per category.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "TOTAL BATCH VALUES",
+          "A0210, B0320, A0105"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "A0210, B0320, A0105",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "batchNumber",
+          "record",
+          "category",
+          "quantity",
+          "price",
+          "value",
+          "totalA",
+          "totalB",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          15,
+          16
+        ],
+        "algorithm": "Initialize both totals → Set counter = 1 → Counter ≤ 3? → Repeat: Input record; Extract fields and calculate value; Add to matching category; Increase counter → Output both totals."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Initialize both totals"
+          ],
+          [
+            "process",
+            "Set counter = 1"
+          ]
+        ],
+        "decision": "Counter ≤ 3?",
+        "loop": [
+          [
+            "io",
+            "Input record"
+          ],
+          [
+            "process",
+            "Extract fields and calculate value"
+          ],
+          [
+            "process",
+            "Add to matching category"
+          ],
+          [
+            "process",
+            "Increase counter"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output both totals"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-457-ocr-erl",
+    "challenge_id": "j277-457",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "457",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Conditional minimum of a derived field.",
+      "req": [
+        "Initialise earliestMinutes to 1440 and selectedID to NONE.",
+        "Read three records. For each free slot, update earliestMinutes and selectedID only if its time is earlier than the current earliest time.",
+        "Display selectedID."
+      ],
+      "hints": [
+        "Convert HHMM to minutes.",
+        "Use AND and a strict smaller comparison.",
+        "NONE handles no matches."
+      ],
+      "inlineHints": [
+        "Convert HHMM to minutes.",
+        "Use AND and a strict smaller comparison.",
+        "NONE handles no matches."
+      ],
+      "developmentChecks": [
+        "Check the fields using 0010900B, 0021000F, 0030930F.",
+        "Check the intermediate stage: Use AND and a strict smaller comparison.",
+        "Confirm output 003; run the remaining tests."
+      ],
+      "tests": [
+        [
+          "0010900B, 0021000F, 0030930F",
+          "003",
+          "Normal"
+        ],
+        [
+          "0010000B, 0020000B, 0032359B",
+          "NONE",
+          "Boundary"
+        ],
+        [
+          "0070900F, 0080900F, 0091000F",
+          "007",
+          "Normal"
+        ]
+      ],
+      "code": "earliestMinutes = 1440\nselectedID = \"NONE\"\nfor slotNumber = 1 to 3\n    record = input(\"Slot record\")\n    slotID = record.substring(0,3)\n    minutes = int(record.substring(3,2)) * 60 + int(record.substring(5,2))\n    status = record.substring(7,1)\n    if (status == \"F\") AND (minutes < earliestMinutes) then\n        earliestMinutes = minutes\n        selectedID = slotID\n    endif\nnext slotNumber\nprint(selectedID)",
+      "extra": "Output selected time too.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "EARLIEST FREE SLOT",
+          "0010900B, 0021000F, 0030930F"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "0010900B, 0021000F, 0030930F",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "slotNumber",
+          "record",
+          "slotID",
+          "minutes",
+          "status",
+          "earliestMinutes",
+          "selectedID",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          13
+        ],
+        "algorithm": "Initialize winner fields → Set counter = 1 → Counter ≤ 3? → Repeat: Input slot; Extract fields and convert time; Update winner if free and earlier; Increase counter → Output selected ID."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Initialize winner fields"
+          ],
+          [
+            "process",
+            "Set counter = 1"
+          ]
+        ],
+        "decision": "Counter ≤ 3?",
+        "loop": [
+          [
+            "io",
+            "Input slot"
+          ],
+          [
+            "process",
+            "Extract fields and convert time"
+          ],
+          [
+            "process",
+            "Update winner if free and earlier"
+          ],
+          [
+            "process",
+            "Increase counter"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output selected ID"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-458-ocr-erl",
+    "challenge_id": "j277-458",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "458",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Selective field replacement across records.",
+      "req": [
+        "Ask for the target three-digit ID as text.",
+        "Read each of the three records in turn. If its ID matches the target, replace its status with R, leaving all other characters unchanged.",
+        "Display each resulting record in its original input order."
+      ],
+      "hints": [
+        "Compare only ID field.",
+        "Keep first four characters and append R.",
+        "Print after selection inside loop."
+      ],
+      "inlineHints": [
+        "Compare only ID field.",
+        "Keep first four characters and append R.",
+        "Print after selection inside loop."
+      ],
+      "developmentChecks": [
+        "Check the fields using 007, 007AA, 008BR, 007CA.",
+        "Check the intermediate stage: Keep first four characters and append R.",
+        "Confirm output 007AR; 008BR; 007CR; run the remaining tests."
+      ],
+      "tests": [
+        [
+          "007, 007AA, 008BR, 007CA",
+          "007AR\n008BR\n007CR",
+          "Normal"
+        ],
+        [
+          "000, 001AA, 002BA, 003CA",
+          "001AA\n002BA\n003CA",
+          "Boundary"
+        ],
+        [
+          "999, 999AR, 999BR, 999CA",
+          "999AR\n999BR\n999CR",
+          "Normal"
+        ]
+      ],
+      "code": "targetID = input(\"Target ID\")\nfor recordNumber = 1 to 3\n    record = input(\"Equipment record\")\n    itemID = record.substring(0,3)\n    if itemID == targetID then\n        record = record.substring(0,4) + \"R\"\n    endif\n    print(record)\nnext recordNumber",
+      "extra": "Count matching records.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "APPLY STATUS UPDATE",
+          "007, 007AA, 008BR, 007CA"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "007, 007AA, 008BR, 007CA",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "targetID",
+          "recordNumber",
+          "record",
+          "itemID",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          2,
+          3,
+          4,
+          5,
+          8,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "algorithm": "Input target ID → Set counter = 1 → Counter ≤ 3? → Repeat: Input record; Extract and compare ID; Replace status if matching; Output record; Increase counter."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input target ID"
+          ],
+          [
+            "process",
+            "Set counter = 1"
+          ]
+        ],
+        "decision": "Counter ≤ 3?",
+        "loop": [
+          [
+            "io",
+            "Input record"
+          ],
+          [
+            "process",
+            "Extract and compare ID"
+          ],
+          [
+            "process",
+            "Replace status if matching"
+          ],
+          [
+            "io",
+            "Output record"
+          ],
+          [
+            "process",
+            "Increase counter"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-459-ocr-erl",
+    "challenge_id": "j277-459",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "459",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Rebuild a fixed-width numeric field after arithmetic.",
+      "req": [
+        "Extract ID and count; add quantity.",
+        "Convert updated count to text and pad with zeros.",
+        "Extract final two characters and output updated record."
+      ],
+      "hints": [
+        "Use int for count.",
+        "Use padded = \"00\" + str(newCount).",
+        "Start substring at padded.length - 2."
+      ],
+      "inlineHints": [
+        "Use int for count.",
+        "Use padded = \"00\" + str(newCount).",
+        "Start substring at padded.length - 2."
+      ],
+      "developmentChecks": [
+        "Check the fields using 00703, 4.",
+        "Check the intermediate stage: Use padded = \"00\" + str(newCount).",
+        "Confirm output 00707; run the remaining tests."
+      ],
+      "tests": [
+        [
+          "00703, 4",
+          "00707",
+          "Normal"
+        ],
+        [
+          "00000, 0",
+          "00000",
+          "Boundary"
+        ],
+        [
+          "99995, 4",
+          "99999",
+          "Boundary"
+        ],
+        [
+          "12304, 8",
+          "12312",
+          "Normal"
+        ]
+      ],
+      "code": "record = input(\"Stock record\")\nadded = int(input(\"Quantity added\"))\nitemID = record.substring(0,3)\noldCount = int(record.substring(3,2))\nnewCount = oldCount + added\npadded = \"00\" + str(newCount)\ncountText = padded.substring(padded.length - 2,2)\nupdated = itemID + countText\nprint(updated)",
+      "extra": "Extend to a three-digit count.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "REFORMAT STOCK COUNT",
+          "00703, 4"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "00703, 4",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "record",
+          "added",
+          "itemID",
+          "oldCount",
+          "newCount",
+          "padded",
+          "countText",
+          "updated",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "algorithm": "Input stock and adjustment → Extract fields → Calculate count → Pad and extract two digits → Output updated record."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input stock and adjustment"
+          ],
+          [
+            "process",
+            "Extract fields"
+          ],
+          [
+            "process",
+            "Calculate count"
+          ],
+          [
+            "process",
+            "Pad and extract two digits"
+          ],
+          [
+            "io",
+            "Output updated record"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-460-ocr-erl",
+    "challenge_id": "j277-460",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "460",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Compare corresponding numeric fields to calculate a rate.",
+      "req": [
+        "Extract ID and numeric readings and days.",
+        "Calculate differences and mean usage.",
+        "Output ID and results."
+      ],
+      "hints": [
+        "Preserve ID as text.",
+        "Subtract corresponding numeric fields.",
+        "Use / for mean."
+      ],
+      "inlineHints": [
+        "Preserve ID as text.",
+        "Subtract corresponding numeric fields.",
+        "Use / for mean."
+      ],
+      "developmentChecks": [
+        "Check the fields using 007010010, 007011511.",
+        "Check the intermediate stage: Subtract corresponding numeric fields.",
+        "Confirm output 007; 15; 1; 15; run the remaining tests."
+      ],
+      "tests": [
+        [
+          "007010010, 007011511",
+          "007\n15\n1\n15",
+          "Normal"
+        ],
+        [
+          "123010001, 123010703",
+          "123\n7\n2\n3.5",
+          "Normal"
+        ],
+        [
+          "000000001, 000000002",
+          "000\n0\n1\n0",
+          "Boundary"
+        ]
+      ],
+      "code": "first = input(\"First meter record\")\nsecond = input(\"Second meter record\")\nmeterID = first.substring(0,3)\nfirstReading = int(first.substring(3,4))\nsecondReading = int(second.substring(3,4))\nfirstDay = int(first.substring(7,2))\nsecondDay = int(second.substring(7,2))\nusage = secondReading - firstReading\nelapsed = secondDay - firstDay\nmeanUsage = usage / elapsed\nprint(meterID)\nprint(usage)\nprint(elapsed)\nprint(meanUsage)",
+      "extra": "Compare mean against target.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "RECONCILE METER READINGS",
+          "007010010, 007011511"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "007010010, 007011511",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "first",
+          "second",
+          "meterID",
+          "firstReading",
+          "secondReading",
+          "firstDay",
+          "secondDay",
+          "usage",
+          "elapsed",
+          "meanUsage",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "algorithm": "Input meter records → Extract corresponding fields → Calculate usage and elapsed days → Calculate mean → Output ID and results."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input meter records"
+          ],
+          [
+            "process",
+            "Extract corresponding fields"
+          ],
+          [
+            "process",
+            "Calculate usage and elapsed days"
+          ],
+          [
+            "process",
+            "Calculate mean"
+          ],
+          [
+            "io",
+            "Output ID and results"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-461-ocr-erl",
+    "challenge_id": "j277-461",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "461",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Reorder fields and append a derived check digit.",
+      "req": [
+        "Extract ID, weight and zone.",
+        "Calculate check digit.",
+        "Construct and output summary then weight."
+      ],
+      "hints": [
+        "Keep zone text separately from number.",
+        "Use MOD 10 after weighted sum.",
+        "Cast check digit to text."
+      ],
+      "inlineHints": [
+        "Keep zone text separately from number.",
+        "Use MOD 10 after weighted sum.",
+        "Cast check digit to text."
+      ],
+      "developmentChecks": [
+        "Check the fields using 0070503.",
+        "Check the intermediate stage: Use MOD 10 after weighted sum.",
+        "Confirm output 030078; 5; run the remaining tests."
+      ],
+      "tests": [
+        [
+          "0070503",
+          "030078\n5",
+          "Normal"
+        ],
+        [
+          "0000000",
+          "000000\n0",
+          "Boundary"
+        ],
+        [
+          "9999999",
+          "999996\n99",
+          "Boundary"
+        ]
+      ],
+      "code": "record = input(\"Parcel record\")\nparcelID = record.substring(0,3)\nweight = int(record.substring(3,2))\nzoneText = record.substring(5,2)\nzone = int(zoneText)\ncheckDigit = (weight * 3 + zone) MOD 10\nsummary = zoneText + parcelID + str(checkDigit)\nprint(summary)\nprint(weight)",
+      "extra": "Add another check digit for ID.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "ENCODE DISPATCH SUMMARY",
+          "0070503"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "0070503",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "record",
+          "parcelID",
+          "weight",
+          "zoneText",
+          "zone",
+          "checkDigit",
+          "summary",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "algorithm": "Input parcel record → Extract fields → Calculate check digit → Construct summary → Output summary and weight."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input parcel record"
+          ],
+          [
+            "process",
+            "Extract fields"
+          ],
+          [
+            "process",
+            "Calculate check digit"
+          ],
+          [
+            "process",
+            "Construct summary"
+          ],
+          [
+            "io",
+            "Output summary and weight"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-462-ocr-erl",
+    "challenge_id": "j277-462",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "462",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Combine a matching record key and interval comparisons.",
+      "req": [
+        "Extract both IDs and time intervals.",
+        "Test matching IDs and strict interval overlap.",
+        "Output result."
+      ],
+      "hints": [
+        "Keep ID as text.",
+        "Use startA < endB AND startB < endA.",
+        "Combine with matching ID."
+      ],
+      "inlineHints": [
+        "Keep ID as text.",
+        "Use startA < endB AND startB < endA.",
+        "Combine with matching ID."
+      ],
+      "developmentChecks": [
+        "Check the fields using 0070912, 0071114.",
+        "Check the intermediate stage: Use startA < endB AND startB < endA.",
+        "Confirm output Clash; run the remaining tests."
+      ],
+      "tests": [
+        [
+          "0070912, 0071114",
+          "Clash",
+          "Normal"
+        ],
+        [
+          "0070912, 0071214",
+          "Clear",
+          "Boundary"
+        ],
+        [
+          "0070912, 0081011",
+          "Clear",
+          "Normal"
+        ],
+        [
+          "0071011, 0070914",
+          "Clash",
+          "Normal"
+        ]
+      ],
+      "code": "first = input(\"First booking\")\nsecond = input(\"Second booking\")\nroomA = first.substring(0,3)\nroomB = second.substring(0,3)\nstartA = int(first.substring(3,2))\nendA = int(first.substring(5,2))\nstartB = int(second.substring(3,2))\nendB = int(second.substring(5,2))\nif (roomA == roomB) AND (startA < endB) AND (startB < endA) then\n    print(\"Clash\")\nelse\n    print(\"Clear\")\nendif",
+      "extra": "Output overlapping hours when there is a clash.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "DETECT ROOM CLASHES",
+          "0070912, 0071114"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "0070912, 0071114",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "first",
+          "second",
+          "roomA",
+          "roomB",
+          "startA",
+          "endA",
+          "startB",
+          "endB",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "algorithm": "Input both bookings → Extract IDs and times → Same room and overlap? → Yes: Output Clash; No: Output Clear."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input both bookings"
+          ],
+          [
+            "process",
+            "Extract IDs and times"
+          ]
+        ],
+        "decision": "Same room and overlap?",
+        "yes": "Output Clash",
+        "no": "Output Clear"
+      }
+    }
+  },
+  {
+    "id": "j277-463-ocr-erl",
+    "challenge_id": "j277-463",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "463",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Rank records by primary and secondary fields.",
+      "req": [
+        "Extract IDs, points and penalties.",
+        "Apply grouped comparison with tie-break.",
+        "Output selected ID."
+      ],
+      "hints": [
+        "Points have priority.",
+        "Use OR with a grouped equal-points condition.",
+        "Use <= for first penalties to preserve ties."
+      ],
+      "inlineHints": [
+        "Points have priority.",
+        "Use OR with a grouped equal-points condition.",
+        "Use <= for first penalties to preserve ties."
+      ],
+      "developmentChecks": [
+        "Check the fields using 0071205, 0081100.",
+        "Check the intermediate stage: Use OR with a grouped equal-points condition.",
+        "Confirm output 007; run the remaining tests."
+      ],
+      "tests": [
+        [
+          "0071205, 0081100",
+          "007",
+          "Normal"
+        ],
+        [
+          "0071205, 0081202",
+          "008",
+          "Normal"
+        ],
+        [
+          "0000000, 9990000",
+          "000",
+          "Boundary"
+        ]
+      ],
+      "code": "first = input(\"First result\")\nsecond = input(\"Second result\")\nidA = first.substring(0,3)\nidB = second.substring(0,3)\npointsA = int(first.substring(3,2))\npointsB = int(second.substring(3,2))\npenaltiesA = int(first.substring(5,2))\npenaltiesB = int(second.substring(5,2))\nif (pointsA > pointsB) OR ((pointsA == pointsB) AND (penaltiesA <= penaltiesB)) then\n    print(idA)\nelse\n    print(idB)\nendif",
+      "extra": "Output reason for choice.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "RANK TWO RESULTS",
+          "0071205, 0081100"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "0071205, 0081100",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "first",
+          "second",
+          "idA",
+          "idB",
+          "pointsA",
+          "pointsB",
+          "penaltiesA",
+          "penaltiesB",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "algorithm": "Input two results → Extract scoring fields → First wins or ties? → Yes: Output first ID; No: Output second ID."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input two results"
+          ],
+          [
+            "process",
+            "Extract scoring fields"
+          ]
+        ],
+        "decision": "First wins or ties?",
+        "yes": "Output first ID",
+        "no": "Output second ID"
+      }
+    }
+  },
+  {
+    "id": "j277-464-ocr-erl",
+    "challenge_id": "j277-464",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "464",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Ordered classification using several record fields.",
+      "req": [
+        "Extract weight, service and destination.",
+        "Check oversize then grouped priority rule.",
+        "Output class."
+      ],
+      "hints": [
+        "Cast weight.",
+        "Use elseif for priority.",
+        "Group destination R AND weight <= 10."
+      ],
+      "inlineHints": [
+        "Cast weight.",
+        "Use elseif for priority.",
+        "Group destination R AND weight <= 10."
+      ],
+      "developmentChecks": [
+        "Check the fields using 00721ER.",
+        "Check the intermediate stage: Use elseif for priority.",
+        "Confirm output Oversize; run the remaining tests."
+      ],
+      "tests": [
+        [
+          "00721ER",
+          "Oversize",
+          "Normal"
+        ],
+        [
+          "00720EL",
+          "Priority",
+          "Boundary"
+        ],
+        [
+          "00710SR",
+          "Priority",
+          "Boundary"
+        ],
+        [
+          "00711SR",
+          "Standard",
+          "Boundary"
+        ],
+        [
+          "00705SL",
+          "Standard",
+          "Normal"
+        ]
+      ],
+      "code": "record = input(\"Dispatch record\")\nweight = int(record.substring(3,2))\nservice = record.substring(5,1)\ndestination = record.substring(6,1)\nif weight > 20 then\n    print(\"Oversize\")\nelseif (service == \"E\") OR ((destination == \"R\") AND (weight <= 10)) then\n    print(\"Priority\")\nelse\n    print(\"Standard\")\nendif",
+      "extra": "Output ID before class.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "SELECT ROUTING CLASS",
+          "00721ER"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "00721ER",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "record",
+          "weight",
+          "service",
+          "destination",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "algorithm": "Input dispatch record → Extract routing fields → Weight > 20? → Yes: Output Oversize; No: Check priority rule; output Priority or Standard."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input dispatch record"
+          ],
+          [
+            "process",
+            "Extract routing fields"
+          ]
+        ],
+        "decision": "Weight > 20?",
+        "yes": "Output Oversize",
+        "no": "Check priority rule; output Priority or Standard"
+      }
+    }
+  },
+  {
+    "id": "j277-465-ocr-erl",
+    "challenge_id": "j277-465",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "465",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Compare paired records and classify discrepancies once.",
+      "req": [
+        "Initialize both mismatch counts.",
+        "Read three pairs; compare IDs first and quantities only for matching IDs.",
+        "Output both counts."
+      ],
+      "hints": [
+        "Extract keys and quantities.",
+        "Use if and elseif to avoid double-counting.",
+        "Print after loop."
+      ],
+      "inlineHints": [
+        "Extract keys and quantities.",
+        "Use if and elseif to avoid double-counting.",
+        "Print after loop."
+      ],
+      "developmentChecks": [
+        "Check the fields using 00705, 00806, 00903, 00904, 01001, 01001.",
+        "Check the intermediate stage: Use if and elseif to avoid double-counting.",
+        "Confirm output 1; 1; run the remaining tests."
+      ],
+      "tests": [
+        [
+          "00705, 00806, 00903, 00904, 01001, 01001",
+          "1\n1",
+          "Normal"
+        ],
+        [
+          "00000, 00000, 00199, 00199, 00201, 00201",
+          "0\n0",
+          "Boundary"
+        ],
+        [
+          "00101, 00202, 00303, 00404, 00505, 00606",
+          "3\n0",
+          "Normal"
+        ]
+      ],
+      "code": "keyMismatches = 0\nquantityMismatches = 0\nfor pairNumber = 1 to 3\n    expected = input(\"Expected record\")\n    delivered = input(\"Delivered record\")\n    expectedID = expected.substring(0,3)\n    deliveredID = delivered.substring(0,3)\n    expectedQuantity = int(expected.substring(3,2))\n    deliveredQuantity = int(delivered.substring(3,2))\n    if expectedID != deliveredID then\n        keyMismatches = keyMismatches + 1\n    elseif expectedQuantity != deliveredQuantity then\n        quantityMismatches = quantityMismatches + 1\n    endif\nnext pairNumber\nprint(keyMismatches)\nprint(quantityMismatches)",
+      "extra": "Also total shortfall for matching IDs.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "RECONCILE DELIVERIES",
+          "See supplied test data"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "00705, 00806, 00903, 00904, 01001, 01001",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "pairNumber",
+          "expected",
+          "delivered",
+          "expectedID",
+          "deliveredID",
+          "expectedQuantity",
+          "deliveredQuantity",
+          "keyMismatches",
+          "quantityMismatches",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          16,
+          17
+        ],
+        "algorithm": "Initialize counts → Set counter = 1 → Counter ≤ 3? → Repeat: Input record pair; Extract both keys and quantities; Count key or quantity mismatch; Increase counter → Output both counts."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Initialize counts"
+          ],
+          [
+            "process",
+            "Set counter = 1"
+          ]
+        ],
+        "decision": "Counter ≤ 3?",
+        "loop": [
+          [
+            "io",
+            "Input record pair"
+          ],
+          [
+            "process",
+            "Extract both keys and quantities"
+          ],
+          [
+            "process",
+            "Count key or quantity mismatch"
+          ],
+          [
+            "process",
+            "Increase counter"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output both counts"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-466-ocr-erl",
+    "challenge_id": "j277-466",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "466",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Retain previous fields while scanning a record stream.",
+      "req": [
+        "Read first record and store ID and status.",
+        "Read three more; test matching ID and A-to-R transition before updating previous fields.",
+        "Output count."
+      ],
+      "hints": [
+        "Initialize count to zero.",
+        "Use three comparisons with AND.",
+        "Update both previous fields after testing."
+      ],
+      "inlineHints": [
+        "Initialize count to zero.",
+        "Use three comparisons with AND.",
+        "Update both previous fields after testing."
+      ],
+      "developmentChecks": [
+        "Check the fields using 007A, 007R, 008A, 008R.",
+        "Check the intermediate stage: Use three comparisons with AND.",
+        "Confirm output 2; run the remaining tests."
+      ],
+      "tests": [
+        [
+          "007A, 007R, 008A, 008R",
+          "2",
+          "Normal"
+        ],
+        [
+          "007A, 008R, 008R, 008A",
+          "0",
+          "Normal"
+        ],
+        [
+          "000A, 000R, 000A, 000R",
+          "2",
+          "Normal"
+        ]
+      ],
+      "code": "previous = input(\"First log record\")\npreviousID = previous.substring(0,3)\npreviousStatus = previous.substring(3,1)\ntransitionCount = 0\nfor logNumber = 1 to 3\n    current = input(\"Next log record\")\n    currentID = current.substring(0,3)\n    currentStatus = current.substring(3,1)\n    if (currentID == previousID) AND (previousStatus == \"A\") AND (currentStatus == \"R\") then\n        transitionCount = transitionCount + 1\n    endif\n    previousID = currentID\n    previousStatus = currentStatus\nnext logNumber\nprint(transitionCount)",
+      "extra": "Count R-to-A separately.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "COUNT STATUS TRANSITIONS",
+          "007A, 007R, 008A, 008R"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "007A, 007R, 008A, 008R",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "previous",
+          "logNumber",
+          "previousID",
+          "previousStatus",
+          "current",
+          "currentID",
+          "currentStatus",
+          "transitionCount",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12,
+          13,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          15
+        ],
+        "algorithm": "Input first record → Store previous fields and count → Set counter = 1 → Counter ≤ 3? → Repeat: Input next record; Extract current fields; Count matching A-to-R transition; Update previous fields; Increase counter → Output count."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input first record"
+          ],
+          [
+            "process",
+            "Store previous fields and count"
+          ],
+          [
+            "process",
+            "Set counter = 1"
+          ]
+        ],
+        "decision": "Counter ≤ 3?",
+        "loop": [
+          [
+            "io",
+            "Input next record"
+          ],
+          [
+            "process",
+            "Extract current fields"
+          ],
+          [
+            "process",
+            "Count matching A-to-R transition"
+          ],
+          [
+            "process",
+            "Update previous fields"
+          ],
+          [
+            "process",
+            "Increase counter"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output count"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-467-ocr-erl",
+    "challenge_id": "j277-467",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "467",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Retain record key with derived ranking fields and tie-break.",
+      "req": [
+        "Initialize best value and urgency to -1.",
+        "Read four records, calculate value and compare ranking fields.",
+        "Update winner fields together and output after loop."
+      ],
+      "hints": [
+        "Extract numeric fields at 3, 5 and 7.",
+        "Use value greater OR value equal and urgency greater.",
+        "Use strict comparisons to retain complete ties."
+      ],
+      "inlineHints": [
+        "Extract numeric fields at 3, 5 and 7.",
+        "Use value greater OR value equal and urgency greater.",
+        "Use strict comparisons to retain complete ties."
+      ],
+      "developmentChecks": [
+        "Check the fields using 00702105, 00801209, 00902109, 01001019.",
+        "Check the intermediate stage: Use value greater OR value equal and urgency greater.",
+        "Confirm output 008; 20; 9; run the remaining tests."
+      ],
+      "tests": [
+        [
+          "00702105, 00801209, 00902109, 01001019",
+          "008\n20\n9",
+          "Normal"
+        ],
+        [
+          "00000000, 00100000, 00200000, 00300000",
+          "000\n0\n0",
+          "Boundary"
+        ],
+        [
+          "00101019, 00202021, 00303030, 00404040",
+          "004\n16\n0",
+          "Normal"
+        ]
+      ],
+      "code": "bestValue = -1\nbestUrgency = -1\nbestID = \"\"\nfor orderNumber = 1 to 4\n    record = input(\"Order record\")\n    orderID = record.substring(0,3)\n    quantity = int(record.substring(3,2))\n    price = int(record.substring(5,2))\n    urgency = int(record.substring(7,1))\n    value = quantity * price\n    if (value > bestValue) OR ((value == bestValue) AND (urgency > bestUrgency)) then\n        bestValue = value\n        bestUrgency = urgency\n        bestID = orderID\n    endif\nnext orderNumber\nprint(bestID)\nprint(bestValue)\nprint(bestUrgency)",
+      "extra": "Output complete winning record.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "SELECT WINNING ORDER",
+          "See supplied test data"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "00702105, 00801209, 00902109, 01001019",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "orderNumber",
+          "record",
+          "orderID",
+          "quantity",
+          "price",
+          "urgency",
+          "value",
+          "bestValue",
+          "bestUrgency",
+          "bestID",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          17,
+          18,
+          19
+        ],
+        "algorithm": "Initialize winner fields → Set counter = 1 → Counter ≤ 4? → Repeat: Input order; Extract fields and calculate value; Apply tie-break rule; Update winner if better; Increase counter → Output winning ID, value and urgency."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Initialize winner fields"
+          ],
+          [
+            "process",
+            "Set counter = 1"
+          ]
+        ],
+        "decision": "Counter ≤ 4?",
+        "loop": [
+          [
+            "io",
+            "Input order"
+          ],
+          [
+            "process",
+            "Extract fields and calculate value"
+          ],
+          [
+            "process",
+            "Apply tie-break rule"
+          ],
+          [
+            "process",
+            "Update winner if better"
+          ],
+          [
+            "process",
+            "Increase counter"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output winning ID, value and urgency"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-468-ocr-erl",
+    "challenge_id": "j277-468",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "468",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Input validation"
+      ],
+      "learningFocus": "Check that the number is at least 1 and no more than 12 (range check).",
+      "req": [
+        "Ask for the number of laps and store it as an integer.",
+        "Check that the number is at least 1 and no more than 12 (range check).",
+        "Print Valid or Invalid."
+      ],
+      "hints": [
+        "Use int(input(...)) to get a whole number.",
+        "Both limits must be met: use AND.",
+        "Use if, else and endif."
+      ],
+      "inlineHints": [
+        "Use int(input(...)) to get a whole number.",
+        "Both limits must be met: use AND.",
+        "Use if, else and endif."
+      ],
+      "developmentChecks": [
+        "Try 1 and 12; both should pass.",
+        "Try 0 and 13; both should fail.",
+        "Try a number between the limits."
+      ],
+      "tests": [
+        [
+          "1",
+          "Valid",
+          "Boundary"
+        ],
+        [
+          "12",
+          "Valid",
+          "Boundary"
+        ],
+        [
+          "0",
+          "Invalid",
+          "Invalid"
+        ],
+        [
+          "13",
+          "Invalid",
+          "Invalid"
+        ],
+        [
+          "7",
+          "Valid",
+          "Normal"
+        ]
+      ],
+      "code": "laps = int(input(\"Number of laps\"))\nif laps >= 1 AND laps <= 12 then\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif",
+      "extra": "Change the maximum number of laps to 20.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Check lap count",
+          "1"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "0",
+        "headers": [
+          "Line",
+          "laps",
+          "In range?",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          5
+        ],
+        "algorithm": "Input number of laps → Number from 1 to 12? → Yes: output Valid; No: output Invalid."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input number of laps"
+          ]
+        ],
+        "decision": "Number from 1 to 12?",
+        "yes": "Output Valid",
+        "no": "Output Invalid"
+      }
+    }
+  },
+  {
+    "id": "j277-469-ocr-erl",
+    "challenge_id": "j277-469",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "469",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Input validation"
+      ],
+      "learningFocus": "Check that the label contains exactly four characters (length check).",
+      "req": [
+        "Ask the user for a locker label.",
+        "Check that the label contains exactly four characters (length check).",
+        "Print Valid or Invalid."
+      ],
+      "hints": [
+        "Store the label as text.",
+        "Use label.length to count the characters.",
+        "Compare the length with 4 using ==."
+      ],
+      "inlineHints": [
+        "Store the label as text.",
+        "Use label.length to count the characters.",
+        "Compare the length with 4 using ==."
+      ],
+      "developmentChecks": [
+        "Try A123.",
+        "Try a label one character too short.",
+        "Try a label one character too long."
+      ],
+      "tests": [
+        [
+          "A123",
+          "Valid",
+          "Boundary"
+        ],
+        [
+          "0001",
+          "Valid",
+          "Boundary"
+        ],
+        [
+          "ABC",
+          "Invalid",
+          "Invalid"
+        ],
+        [
+          "ABCDE",
+          "Invalid",
+          "Invalid"
+        ],
+        [
+          "",
+          "Invalid",
+          "Invalid"
+        ]
+      ],
+      "code": "label = input(\"Locker label\")\nif label.length == 4 then\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif",
+      "extra": "Change the rule to exactly five characters.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Check locker label",
+          "A123"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "A123",
+        "headers": [
+          "Line",
+          "label",
+          "Length = 4?",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3
+        ],
+        "algorithm": "Input locker label → Length exactly 4? → Yes: output Valid; No: output Invalid."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input locker label"
+          ]
+        ],
+        "decision": "Length exactly 4?",
+        "yes": "Output Valid",
+        "no": "Output Invalid"
+      }
+    }
+  },
+  {
+    "id": "j277-470-ocr-erl",
+    "challenge_id": "j277-470",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "470",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Input validation"
+      ],
+      "learningFocus": "Check that at least one character has been entered (presence check).",
+      "req": [
+        "Ask for the visitor's name.",
+        "Check that at least one character has been entered (presence check).",
+        "Print Valid or Invalid."
+      ],
+      "hints": [
+        "Store the name as text.",
+        "An empty string has length 0.",
+        "Use visitorName.length > 0."
+      ],
+      "inlineHints": [
+        "Store the name as text.",
+        "An empty string has length 0.",
+        "Use visitorName.length > 0."
+      ],
+      "developmentChecks": [
+        "Press Enter without typing a name.",
+        "Try a one-character name.",
+        "Try an ordinary name."
+      ],
+      "tests": [
+        [
+          "Sam",
+          "Valid",
+          "Normal"
+        ],
+        [
+          "A",
+          "Valid",
+          "Boundary"
+        ],
+        [
+          "",
+          "Invalid",
+          "Invalid"
+        ]
+      ],
+      "code": "visitorName = input(\"Visitor name\")\nif visitorName.length > 0 then\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif",
+      "extra": "Require at least two characters instead.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Check visitor name",
+          "Sam"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "Sam",
+        "headers": [
+          "Line",
+          "visitorName",
+          "Length > 0?",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3
+        ],
+        "algorithm": "Input visitor name → At least one character? → Yes: output Valid; No: output Invalid."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input visitor name"
+          ]
+        ],
+        "decision": "At least one character?",
+        "yes": "Output Valid",
+        "no": "Output Invalid"
+      }
+    }
+  },
+  {
+    "id": "j277-471-ocr-erl",
+    "challenge_id": "j277-471",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "471",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Input validation"
+      ],
+      "learningFocus": "Repeat input until the room number is between 1 and 20 inclusive.",
+      "req": [
+        "Ask for a whole-number room number.",
+        "Repeat input until the room number is between 1 and 20 inclusive.",
+        "Print the accepted room number."
+      ],
+      "hints": [
+        "Use do and until to ask at least once.",
+        "Use AND to join the two valid limits.",
+        "Print the room number after the loop.",
+        "Initialise room before the condition-controlled block so the values remain available afterwards."
+      ],
+      "inlineHints": [
+        "Use do and until to ask at least once.",
+        "Use AND to join the two valid limits.",
+        "Print the room number after the loop.",
+        "Initialise room before the condition-controlled block so the values remain available afterwards."
+      ],
+      "developmentChecks": [
+        "Try 1 and 20 in separate runs.",
+        "Try 0 followed by 1.",
+        "Try 21 followed by 20."
+      ],
+      "tests": [
+        [
+          "1",
+          "1",
+          "Boundary"
+        ],
+        [
+          "20",
+          "20",
+          "Boundary"
+        ],
+        [
+          "8",
+          "8",
+          "Normal"
+        ],
+        [
+          "0, 1",
+          "1",
+          "Invalid"
+        ],
+        [
+          "21, 20",
+          "20",
+          "Invalid"
+        ]
+      ],
+      "code": "room = 0\ndo\n    room = int(input(\"Room number\"))\nuntil room >= 1 AND room <= 20\nprint(room)",
+      "extra": "Print a welcome message after the valid room number.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Enter room number",
+          "1"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "0, 1",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "room",
+          "In range?",
+          "Output"
+        ],
+        "execution": [
+          1,
+          3,
+          4,
+          3,
+          4,
+          5
+        ],
+        "algorithm": "Initialise room → Repeat: Input room number → Room from 1 to 20? → No: repeat input; Yes: output accepted room."
+      },
+      "flow": {
+        "kind": "postcondition",
+        "steps": [
+          [
+            "process",
+            "room = 0"
+          ]
+        ],
+        "decision": "Room from 1 to 20?",
+        "loop": [
+          [
+            "io",
+            "Input room number"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output accepted room"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-472-ocr-erl",
+    "challenge_id": "j277-472",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "472",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Input validation"
+      ],
+      "learningFocus": "While the letter is neither R nor B, ask again.",
+      "req": [
+        "Ask the user for a team letter.",
+        "While the letter is neither R nor B, ask again.",
+        "Print the accepted team letter."
+      ],
+      "hints": [
+        "Read the first letter before the while loop.",
+        "Use != for not equal and AND to check that neither letter matches.",
+        "Read a new letter inside the loop."
+      ],
+      "inlineHints": [
+        "Read the first letter before the while loop.",
+        "Use != for not equal and AND to check that neither letter matches.",
+        "Read a new letter inside the loop."
+      ],
+      "developmentChecks": [
+        "Try R on the first attempt.",
+        "Try lowercase r followed by R.",
+        "Try X followed by B."
+      ],
+      "tests": [
+        [
+          "R",
+          "R",
+          "Normal"
+        ],
+        [
+          "B",
+          "B",
+          "Normal"
+        ],
+        [
+          "X, B",
+          "B",
+          "Invalid"
+        ],
+        [
+          "r, R",
+          "R",
+          "Invalid"
+        ],
+        [
+          "RB, R",
+          "R",
+          "Invalid"
+        ]
+      ],
+      "code": "team = input(\"Team R or B\")\nwhile team != \"R\" AND team != \"B\"\n    team = input(\"Team R or B\")\nendwhile\nprint(team)",
+      "extra": "Allow G for the green team too.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Enter team letter",
+          "R"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "X, B",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "team",
+          "Neither R nor B?",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          2,
+          5
+        ],
+        "algorithm": "Input team letter → While Neither R nor B? input again → Output accepted team."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input team letter"
+          ]
+        ],
+        "decision": "Neither R nor B?",
+        "loop": [
+          [
+            "io",
+            "Input team letter"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output accepted team"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-473-ocr-erl",
+    "challenge_id": "j277-473",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "473",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Input validation"
+      ],
+      "learningFocus": "Repeat until the text contains exactly three characters.",
+      "req": [
+        "Ask for badge text.",
+        "Repeat until the text contains exactly three characters.",
+        "Print the accepted badge text."
+      ],
+      "hints": [
+        "Use do and until for repeated input.",
+        "Use badge.length == 3 for the stopping condition.",
+        "Print the text after the loop.",
+        "Initialise badge before the condition-controlled block so the values remain available afterwards."
+      ],
+      "inlineHints": [
+        "Use do and until for repeated input.",
+        "Use badge.length == 3 for the stopping condition.",
+        "Print the text after the loop.",
+        "Initialise badge before the condition-controlled block so the values remain available afterwards."
+      ],
+      "developmentChecks": [
+        "Try a three-character badge first.",
+        "Try two characters followed by three.",
+        "Try four characters followed by three."
+      ],
+      "tests": [
+        [
+          "CAT",
+          "CAT",
+          "Boundary"
+        ],
+        [
+          "AB, ABC",
+          "ABC",
+          "Invalid"
+        ],
+        [
+          "ABCD, XYZ",
+          "XYZ",
+          "Invalid"
+        ],
+        [
+          "1, 007",
+          "007",
+          "Invalid"
+        ]
+      ],
+      "code": "badge = \"\"\ndo\n    badge = input(\"Badge text\")\nuntil badge.length == 3\nprint(badge)",
+      "extra": "Change the badge length to four characters.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Enter badge text",
+          "CAT"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "1, 007",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "badge",
+          "Length = 3?",
+          "Output"
+        ],
+        "execution": [
+          1,
+          3,
+          4,
+          3,
+          4,
+          5
+        ],
+        "algorithm": "Initialise badge → Repeat: Input badge text → Length exactly 3? → No: repeat input; Yes: output accepted badge."
+      },
+      "flow": {
+        "kind": "postcondition",
+        "steps": [
+          [
+            "process",
+            "badge = \"\""
+          ]
+        ],
+        "decision": "Length exactly 3?",
+        "loop": [
+          [
+            "io",
+            "Input badge text"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output accepted badge"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-474-ocr-erl",
+    "challenge_id": "j277-474",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "474",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Input validation"
+      ],
+      "learningFocus": "Output Too light for a mass below 2 or Too heavy for a mass above 25.",
+      "req": [
+        "Input the parcel mass.",
+        "Output Too light for a mass below 2 or Too heavy for a mass above 25.",
+        "For an accepted mass, output the cost in pounds as a number."
+      ],
+      "hints": [
+        "Cast the input to an integer.",
+        "Check the lower and upper limits separately using if and elseif.",
+        "Calculate the cost only in the valid branch."
+      ],
+      "inlineHints": [
+        "Cast the input to an integer.",
+        "Check the lower and upper limits separately using if and elseif.",
+        "Calculate the cost only in the valid branch."
+      ],
+      "developmentChecks": [
+        "Check mass 1 and 2 give different results.",
+        "Check mass 25 and 26 give different results.",
+        "Check that mass 10 gives a cost of 20."
+      ],
+      "tests": [
+        [
+          "1",
+          "Too light",
+          "Invalid"
+        ],
+        [
+          "2",
+          "4",
+          "Boundary"
+        ],
+        [
+          "25",
+          "50",
+          "Boundary"
+        ],
+        [
+          "26",
+          "Too heavy",
+          "Invalid"
+        ],
+        [
+          "10",
+          "20",
+          "Normal"
+        ]
+      ],
+      "code": "mass = int(input(\"Mass in kg\"))\nif mass < 2 then\n    print(\"Too light\")\nelseif mass > 25 then\n    print(\"Too heavy\")\nelse\n    print(mass * 2)\nendif",
+      "extra": "Use a constant for the price per kilogram.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Validate parcel mass",
+          "1"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "1",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "mass",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3
+        ],
+        "algorithm": "Input mass → Check lower and upper limits → Output message or charge."
+      }
+    }
+  },
+  {
+    "id": "j277-475-ocr-erl",
+    "challenge_id": "j277-475",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "475",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Input validation"
+      ],
+      "learningFocus": "Use selection to accept only S, M or L and assign its price.",
+      "req": [
+        "Input a menu code as text.",
+        "Use selection to accept only S, M or L and assign its price.",
+        "Output the price in pence if valid, otherwise Invalid option."
+      ],
+      "hints": [
+        "Use a separate price variable.",
+        "Use if, elseif and else to match the three codes.",
+        "Do not give an unknown code a valid price."
+      ],
+      "inlineHints": [
+        "Use a separate price variable.",
+        "Use if, elseif and else to match the three codes.",
+        "Do not give an unknown code a valid price."
+      ],
+      "developmentChecks": [
+        "Check S returns 150.",
+        "Try M and L.",
+        "Try lowercase s and an unknown code."
+      ],
+      "tests": [
+        [
+          "S",
+          "150",
+          "Normal"
+        ],
+        [
+          "M",
+          "200",
+          "Normal"
+        ],
+        [
+          "L",
+          "250",
+          "Normal"
+        ],
+        [
+          "s",
+          "Invalid option",
+          "Invalid"
+        ],
+        [
+          "XL",
+          "Invalid option",
+          "Invalid"
+        ]
+      ],
+      "code": "option = input(\"Menu code\")\nprice = 0\nif option == \"S\" then\n    price = 150\nelseif option == \"M\" then\n    price = 200\nelseif option == \"L\" then\n    price = 250\nendif\nif price == 0 then\n    print(\"Invalid option\")\nelse\n    print(price)\nendif",
+      "extra": "Add a fourth menu code and its price.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Validate a menu choice",
+          "S"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "M",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "option",
+          "price",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          10,
+          13
+        ],
+        "algorithm": "Input menu option → Select price → Output price or invalid message."
+      }
+    }
+  },
+  {
+    "id": "j277-476-ocr-erl",
+    "challenge_id": "j277-476",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "476",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Input validation"
+      ],
+      "learningFocus": "Check its length before examining its first character.",
+      "req": [
+        "Input the display name as text.",
+        "Check its length before examining its first character.",
+        "Output Valid only if both length and first-character checks pass; otherwise Invalid."
+      ],
+      "hints": [
+        "Set valid to false initially.",
+        "Use a nested if or a guarded substring call.",
+        "Use substring(0,1) to read the first character."
+      ],
+      "inlineHints": [
+        "Set valid to false initially.",
+        "Use a nested if or a guarded substring call.",
+        "Use substring(0,1) to read the first character."
+      ],
+      "developmentChecks": [
+        "Try a two-character name.",
+        "Try @ followed by two characters.",
+        "Try a correctly sized name without @."
+      ],
+      "tests": [
+        [
+          "@AB",
+          "Valid",
+          "Boundary"
+        ],
+        [
+          "@123456789",
+          "Valid",
+          "Boundary"
+        ],
+        [
+          "@A",
+          "Invalid",
+          "Invalid"
+        ],
+        [
+          "@1234567890",
+          "Invalid",
+          "Invalid"
+        ],
+        [
+          "Alice",
+          "Invalid",
+          "Invalid"
+        ],
+        [
+          "",
+          "Invalid",
+          "Invalid"
+        ],
+        [
+          "@Player",
+          "Valid",
+          "Normal"
+        ]
+      ],
+      "code": "displayName = input(\"Display name\")\nvalid = false\nif displayName.length >= 3 AND displayName.length <= 10 then\n    if displayName.substring(0,1) == \"@\" then\n        valid = true\n    endif\nendif\nif valid then\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif",
+      "extra": "Require the last character to be a digit.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Validate a club display name",
+          "@AB"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "@AB",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "displayName",
+          "valid",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9
+        ],
+        "algorithm": "Input display name → Check length and prefix → Output validity."
+      }
+    }
+  },
+  {
+    "id": "j277-477-ocr-erl",
+    "challenge_id": "j277-477",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "477",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Input validation"
+      ],
+      "learningFocus": "For each mark, perform a range check and update total and validCount only if valid.",
+      "req": [
+        "Input four marks using a count-controlled loop.",
+        "For each mark, perform a range check and update total and validCount only if valid.",
+        "Output the total of valid marks, then the number of invalid marks."
+      ],
+      "hints": [
+        "Start total and validCount at zero.",
+        "Use a for loop and selection inside it.",
+        "The number of invalid marks is four minus validCount."
+      ],
+      "inlineHints": [
+        "Start total and validCount at zero.",
+        "Use a for loop and selection inside it.",
+        "The number of invalid marks is four minus validCount."
+      ],
+      "developmentChecks": [
+        "Check zero and 100 are accepted.",
+        "Check an invalid mark does not affect the total.",
+        "Try four invalid marks."
+      ],
+      "tests": [
+        [
+          "0, 100, 50, 20",
+          "170\n0",
+          "Boundary"
+        ],
+        [
+          "30, 40, 50, 60",
+          "180\n0",
+          "Normal"
+        ],
+        [
+          "-1, 101, 25, 75",
+          "100\n2",
+          "Invalid"
+        ],
+        [
+          "-1, 101, -2, 102",
+          "0\n4",
+          "Invalid"
+        ]
+      ],
+      "code": "total = 0\nvalidCount = 0\nfor entry = 1 to 4\n    mark = int(input(\"Mark\"))\n    if mark >= 0 AND mark <= 100 then\n        total = total + mark\n        validCount = validCount + 1\n    endif\nnext entry\nprint(total)\nprint(4 - validCount)",
+      "extra": "Calculate the mean only if at least one mark is valid.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Summarise valid marks",
+          "0, 100, 50, 20"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "0, 100, 50, 20",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "total",
+          "validCount",
+          "entry",
+          "mark",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          3,
+          4,
+          5,
+          6,
+          7,
+          3,
+          4,
+          5,
+          6,
+          7,
+          3,
+          4,
+          5,
+          6,
+          7,
+          10,
+          11
+        ],
+        "algorithm": "Repeat for four marks → Accumulate valid marks and count → Output total and invalid count."
+      }
+    }
+  },
+  {
+    "id": "j277-478-ocr-erl",
+    "challenge_id": "j277-478",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "478",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Input validation"
+      ],
+      "learningFocus": "For each vote, repeat input until it is Y or N, then count Y votes.",
+      "req": [
+        "Use a loop to collect three valid votes.",
+        "For each vote, repeat input until it is Y or N, then count Y votes.",
+        "Output the number of Y votes and the number of N votes on separate lines."
+      ],
+      "hints": [
+        "Use a for loop for three accepted votes.",
+        "Use do and until inside the for loop for validation.",
+        "Count Y votes only after input passes validation.",
+        "Initialise vote before the condition-controlled block so the values remain available afterwards."
+      ],
+      "inlineHints": [
+        "Use a for loop for three accepted votes.",
+        "Use do and until inside the for loop for validation.",
+        "Count Y votes only after input passes validation.",
+        "Initialise vote before the condition-controlled block so the values remain available afterwards."
+      ],
+      "developmentChecks": [
+        "Try a lowercase y followed by Y.",
+        "Check an invalid input does not consume a vote.",
+        "Check three N votes give 0 and 3."
+      ],
+      "tests": [
+        [
+          "Y, N, Y",
+          "2\n1",
+          "Normal"
+        ],
+        [
+          "N, N, N",
+          "0\n3",
+          "Boundary"
+        ],
+        [
+          "Y, Y, Y",
+          "3\n0",
+          "Boundary"
+        ],
+        [
+          "y, Y, X, N, Y",
+          "2\n1",
+          "Invalid"
+        ]
+      ],
+      "code": "yesCount = 0\nvote = \"\"\nfor voteNumber = 1 to 3\n    do\n        vote = input(\"Vote Y or N\")\n    until vote == \"Y\" OR vote == \"N\"\n    if vote == \"Y\" then\n        yesCount = yesCount + 1\n    endif\nnext voteNumber\nprint(yesCount)\nprint(3 - yesCount)",
+      "extra": "Count the number of rejected votes without changing the three-vote limit.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Collect valid votes",
+          "Y, N, Y"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "y, Y, X, N, Y",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "yesCount",
+          "voteNumber",
+          "vote",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          5,
+          6,
+          7,
+          8,
+          3,
+          5,
+          6,
+          5,
+          6,
+          7,
+          3,
+          5,
+          6,
+          7,
+          8,
+          11,
+          12
+        ],
+        "algorithm": "Initialise vote → Repeat for three accepted votes → Retry invalid votes → Count yes votes → Output counts."
+      }
+    }
+  },
+  {
+    "id": "j277-479-ocr-erl",
+    "challenge_id": "j277-479",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "479",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Input validation"
+      ],
+      "learningFocus": "Repeat input until a five-character label is entered or two attempts have been used.",
+      "req": [
+        "Set attempts to zero, valid to false and label to an empty string.",
+        "Repeat input until a five-character label is entered or two attempts have been used.",
+        "Output the accepted label if valid, otherwise No valid label."
+      ],
+      "hints": [
+        "Use a while loop with two stopping conditions.",
+        "Increase attempts for each input, even when valid.",
+        "Set valid using the length check.",
+        "Initialise label before the loop so it can also be used after the loop."
+      ],
+      "inlineHints": [
+        "Use a while loop with two stopping conditions.",
+        "Increase attempts for each input, even when valid.",
+        "Set valid using the length check.",
+        "Initialise label before the loop so it can also be used after the loop."
+      ],
+      "developmentChecks": [
+        "Try a valid label on the first attempt.",
+        "Try a short label followed by a valid label.",
+        "Try two invalid labels and confirm the program stops."
+      ],
+      "tests": [
+        [
+          "ABCDE",
+          "ABCDE",
+          "Boundary"
+        ],
+        [
+          "AB, 12345",
+          "12345",
+          "Invalid"
+        ],
+        [
+          "ABCD, ABCDEF",
+          "No valid label",
+          "Invalid"
+        ],
+        [
+          "X, Y",
+          "No valid label",
+          "Invalid"
+        ]
+      ],
+      "code": "attempts = 0\nvalid = false\nlabel = \"\"\nwhile attempts < 2 AND NOT valid\n    label = input(\"Label\")\n    attempts = attempts + 1\n    valid = label.length == 5\nendwhile\nif valid then\n    print(label)\nelse\n    print(\"No valid label\")\nendif",
+      "extra": "Output attempts remaining after an unsuccessful run.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Allow two label attempts",
+          "ABCDE"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "AB, 12345",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "attempts",
+          "valid",
+          "label",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          4,
+          5,
+          6,
+          7,
+          4,
+          9,
+          10
+        ],
+        "algorithm": "Initialise attempts, valid and label → Repeat until a valid label or attempt limit → Output outcome."
+      }
+    }
+  },
+  {
+    "id": "j277-480-ocr-erl",
+    "challenge_id": "j277-480",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "480",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Input validation"
+      ],
+      "learningFocus": "Reject months outside 1–12. For a valid month, determine its maximum day.",
+      "req": [
+        "Input month and day.",
+        "Reject months outside 1–12. For a valid month, determine its maximum day.",
+        "Output Invalid month, Invalid day or Valid, as appropriate."
+      ],
+      "hints": [
+        "Validate month before choosing its day limit.",
+        "Set the maximum to 31, then change it for February or a 30-day month.",
+        "Use the selected maximum in the day range check."
+      ],
+      "inlineHints": [
+        "Validate month before choosing its day limit.",
+        "Set the maximum to 31, then change it for February or a 30-day month.",
+        "Use the selected maximum in the day range check."
+      ],
+      "developmentChecks": [
+        "Check 28 and 29 February.",
+        "Check 30 and 31 April.",
+        "Check an invalid month and day zero."
+      ],
+      "tests": [
+        [
+          "2, 28",
+          "Valid",
+          "Boundary"
+        ],
+        [
+          "2, 29",
+          "Invalid day",
+          "Invalid"
+        ],
+        [
+          "4, 30",
+          "Valid",
+          "Boundary"
+        ],
+        [
+          "4, 31",
+          "Invalid day",
+          "Invalid"
+        ],
+        [
+          "12, 31",
+          "Valid",
+          "Boundary"
+        ],
+        [
+          "0, 1",
+          "Invalid month",
+          "Invalid"
+        ],
+        [
+          "13, 1",
+          "Invalid month",
+          "Invalid"
+        ],
+        [
+          "1, 0",
+          "Invalid day",
+          "Invalid"
+        ],
+        [
+          "7, 15",
+          "Valid",
+          "Normal"
+        ]
+      ],
+      "code": "month = int(input(\"Month\"))\nday = int(input(\"Day\"))\nif month < 1 OR month > 12 then\n    print(\"Invalid month\")\nelse\n    maximumDay = 31\n    if month == 2 then\n        maximumDay = 28\n    elseif month == 4 OR month == 6 OR month == 9 OR month == 11 then\n        maximumDay = 30\n    endif\n    if day >= 1 AND day <= maximumDay then\n        print(\"Valid\")\n    else\n        print(\"Invalid day\")\n    endif\nendif",
+      "extra": "Add a Boolean input indicating whether the year is a leap year.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Validate a calendar date",
+          "2, 28"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "2, 28",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "month",
+          "day",
+          "maximumDay",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          12,
+          13
+        ],
+        "algorithm": "Check month → Determine maximum day → Check day → Output validity."
+      }
+    }
+  },
+  {
+    "id": "j277-481-ocr-erl",
+    "challenge_id": "j277-481",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "481",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Input validation"
+      ],
+      "learningFocus": "Check length before extracting characters. Check the prefix, separator and that both final characters are decimal digits.",
+      "req": [
+        "Input a reference.",
+        "Check length before extracting characters. Check the prefix, separator and that both final characters are decimal digits.",
+        "Output Valid if every check passes; otherwise Invalid."
+      ],
+      "hints": [
+        "Use substring with zero-based positions.",
+        "Write a function isDigit that returns true for one of the strings 0 to 9.",
+        "Call the function for each digit only after the length check."
+      ],
+      "inlineHints": [
+        "Use substring with zero-based positions.",
+        "Write a function isDigit that returns true for one of the strings 0 to 9.",
+        "Call the function for each digit only after the length check."
+      ],
+      "developmentChecks": [
+        "Check T-08 and B-99.",
+        "Try a missing hyphen or unknown prefix.",
+        "Try a letter where a digit is required."
+      ],
+      "tests": [
+        [
+          "T-08",
+          "Valid",
+          "Normal"
+        ],
+        [
+          "B-00",
+          "Valid",
+          "Boundary"
+        ],
+        [
+          "B-99",
+          "Valid",
+          "Boundary"
+        ],
+        [
+          "T-0A",
+          "Invalid",
+          "Invalid"
+        ],
+        [
+          "X-12",
+          "Invalid",
+          "Invalid"
+        ],
+        [
+          "T+12",
+          "Invalid",
+          "Invalid"
+        ],
+        [
+          "T-1",
+          "Invalid",
+          "Invalid"
+        ],
+        [
+          "T-123",
+          "Invalid",
+          "Invalid"
+        ]
+      ],
+      "code": "function isDigit(character)\n    return character == \"0\" OR character == \"1\" OR character == \"2\" OR character == \"3\" OR character == \"4\" OR character == \"5\" OR character == \"6\" OR character == \"7\" OR character == \"8\" OR character == \"9\"\nendfunction\nreference = input(\"Reference\")\nvalid = false\nif reference.length == 4 then\n    prefix = reference.substring(0,1)\n    separator = reference.substring(1,1)\n    firstDigit = reference.substring(2,1)\n    secondDigit = reference.substring(3,1)\n    valid = (prefix == \"T\" OR prefix == \"B\") AND separator == \"-\" AND isDigit(firstDigit) AND isDigit(secondDigit)\nendif\nif valid then\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif",
+      "extra": "After validation, display the numeric part as an integer.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Validate a reservation reference",
+          "T-08"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "T-08",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "reference",
+          "valid",
+          "prefix",
+          "separator",
+          "firstDigit",
+          "secondDigit",
+          "character",
+          "Output"
+        ],
+        "execution": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          1,
+          2,
+          1,
+          2,
+          13,
+          14
+        ],
+        "algorithm": "Check reference length, prefix and separator → Call digit function → Output validity."
+      }
+    }
+  },
+  {
+    "id": "j277-482-ocr-erl",
+    "challenge_id": "j277-482",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "482",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Input validation"
+      ],
+      "learningFocus": "Determine the lower and upper permitted limits for the selected mode; reject an unknown mode.",
+      "req": [
+        "Ask for the sensor mode and temperature.",
+        "Choose the correct lower and upper limits for the mode. If the mode is neither F nor R, reject it.",
+        "Display Invalid mode for an unknown mode, or Out of range for a temperature outside the permitted limits. Otherwise display Valid and, on a new line, the temperature minus the lower limit."
+      ],
+      "hints": [
+        "Use two variables for minimum and maximum.",
+        "Do not use the range until the mode is recognised.",
+        "Subtract the lower limit from a valid temperature.",
+        "Initialise minimum, maximum before the condition-controlled block so the values remain available afterwards."
+      ],
+      "inlineHints": [
+        "Use two variables for minimum and maximum.",
+        "Do not use the range until the mode is recognised.",
+        "Subtract the lower limit from a valid temperature.",
+        "Initialise minimum, maximum before the condition-controlled block so the values remain available afterwards."
+      ],
+      "developmentChecks": [
+        "Try both endpoints for freezer mode.",
+        "Try a value valid only in room mode.",
+        "Try an unknown mode."
+      ],
+      "tests": [
+        [
+          "F, -30",
+          "Valid\n0",
+          "Boundary"
+        ],
+        [
+          "F, -10",
+          "Valid\n20",
+          "Boundary"
+        ],
+        [
+          "F, -9",
+          "Out of range",
+          "Invalid"
+        ],
+        [
+          "R, 10",
+          "Valid\n0",
+          "Boundary"
+        ],
+        [
+          "R, 35",
+          "Valid\n25",
+          "Boundary"
+        ],
+        [
+          "R, 20",
+          "Valid\n10",
+          "Normal"
+        ],
+        [
+          "R, -20",
+          "Out of range",
+          "Invalid"
+        ],
+        [
+          "X, 20",
+          "Invalid mode",
+          "Invalid"
+        ]
+      ],
+      "code": "mode = input(\"Mode\")\ntemperature = int(input(\"Temperature\"))\nminimum = 0\nmaximum = 0\nif mode == \"F\" OR mode == \"R\" then\n    if mode == \"F\" then\n        minimum = -30\n        maximum = -10\n    else\n        minimum = 10\n        maximum = 35\n    endif\n    if temperature < minimum OR temperature > maximum then\n        print(\"Out of range\")\n    else\n        print(\"Valid\")\n        print(temperature - minimum)\n    endif\nelse\n    print(\"Invalid mode\")\nendif",
+      "extra": "Introduce a third sensor mode.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Validate a sensor reading",
+          "F, -30"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "F, -30",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "mode",
+          "temperature",
+          "minimum",
+          "maximum",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          13,
+          16,
+          17
+        ],
+        "algorithm": "Initialise minimum, maximum → Select range for mode → Check temperature → Output result."
+      }
+    }
+  },
+  {
+    "id": "j277-483-ocr-erl",
+    "challenge_id": "j277-483",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "483",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Input validation"
+      ],
+      "learningFocus": "Repeat both starting seat and group size until start is at least 1, size is 1–4 and the final seat does not exceed capacity.",
+      "req": [
+        "Keep asking for the row until the user enters A or B. Set the capacity for that row.",
+        "Keep asking for both the starting seat and group size until the starting seat is at least 1, the group size is from 1 to 4 and the group's final seat fits within the row.",
+        "Display the first and final seat on separate lines."
+      ],
+      "hints": [
+        "Use a separate do-until loop for the row.",
+        "Calculate finalSeat as startSeat + groupSize - 1.",
+        "Validate the group using all three conditions.",
+        "Initialise row, capacity, startSeat, groupSize, finalSeat before the condition-controlled block so the values remain available afterwards."
+      ],
+      "inlineHints": [
+        "Use a separate do-until loop for the row.",
+        "Calculate finalSeat as startSeat + groupSize - 1.",
+        "Validate the group using all three conditions.",
+        "Initialise row, capacity, startSeat, groupSize, finalSeat before the condition-controlled block so the values remain available afterwards."
+      ],
+      "developmentChecks": [
+        "Try an invalid row before a valid row.",
+        "Check a group ending exactly at the last seat.",
+        "Check an oversized group and a group running beyond capacity."
+      ],
+      "tests": [
+        [
+          "A, 9, 4",
+          "9\n12",
+          "Boundary"
+        ],
+        [
+          "B, 8, 1",
+          "8\n8",
+          "Boundary"
+        ],
+        [
+          "A, 3, 2",
+          "3\n4",
+          "Normal"
+        ],
+        [
+          "X, B, 7, 3, 5, 4",
+          "5\n8",
+          "Invalid"
+        ],
+        [
+          "A, 0, 2, 1, 5, 1, 0, 1, 4",
+          "1\n4",
+          "Invalid"
+        ]
+      ],
+      "code": "row = \"\"\ncapacity = 0\nstartSeat = 0\ngroupSize = 0\nfinalSeat = 0\ndo\n    row = input(\"Row\")\nuntil row == \"A\" OR row == \"B\"\nif row == \"A\" then\n    capacity = 12\nelse\n    capacity = 8\nendif\ndo\n    startSeat = int(input(\"Starting seat\"))\n    groupSize = int(input(\"Group size\"))\n    finalSeat = startSeat + groupSize - 1\nuntil startSeat >= 1 AND groupSize >= 1 AND groupSize <= 4 AND finalSeat <= capacity\nprint(startSeat)\nprint(finalSeat)",
+      "extra": "Output the number of rejected group requests.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Validate a group seat request",
+          "A, 9, 4"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "A, 9, 4",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "row",
+          "capacity",
+          "startSeat",
+          "groupSize",
+          "finalSeat",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "algorithm": "Initialise row, capacity, startSeat, groupSize, finalSeat → Validate row → Set capacity → Repeat seat request until valid → Output seat range."
+      }
+    }
+  },
+  {
+    "id": "j277-484-ocr-erl",
+    "challenge_id": "j277-484",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "484",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Input validation"
+      ],
+      "learningFocus": "Otherwise loop through each character, counting any symbol other than F, L or R.",
+      "req": [
+        "Input a route. Output Invalid length if outside 1–6 characters.",
+        "Otherwise loop through each character, counting any symbol other than F, L or R.",
+        "Output Valid if none are invalid; otherwise output Invalid symbols followed by the count on a new line."
+      ],
+      "hints": [
+        "Guard the loop with the length check.",
+        "Use substring(position,1) and a counter.",
+        "A character is invalid only when it differs from all three permitted commands."
+      ],
+      "inlineHints": [
+        "Guard the loop with the length check.",
+        "Use substring(position,1) and a counter.",
+        "A character is invalid only when it differs from all three permitted commands."
+      ],
+      "developmentChecks": [
+        "Test a one-character route.",
+        "Test a route with more than one invalid symbol.",
+        "Test an empty route and a seven-character route."
+      ],
+      "tests": [
+        [
+          "F",
+          "Valid",
+          "Boundary"
+        ],
+        [
+          "FLRFLR",
+          "Valid",
+          "Boundary"
+        ],
+        [
+          "FLR",
+          "Valid",
+          "Normal"
+        ],
+        [
+          "F?lR",
+          "Invalid symbols\n2",
+          "Invalid"
+        ],
+        [
+          "123",
+          "Invalid symbols\n3",
+          "Invalid"
+        ],
+        [
+          "",
+          "Invalid length",
+          "Invalid"
+        ],
+        [
+          "FFFFFFF",
+          "Invalid length",
+          "Invalid"
+        ]
+      ],
+      "code": "route = input(\"Route\")\nif route.length < 1 OR route.length > 6 then\n    print(\"Invalid length\")\nelse\n    invalidCount = 0\n    for position = 0 to route.length - 1\n        command = route.substring(position,1)\n        if command != \"F\" AND command != \"L\" AND command != \"R\" then\n            invalidCount = invalidCount + 1\n        endif\n    next position\n    if invalidCount == 0 then\n        print(\"Valid\")\n    else\n        print(\"Invalid symbols\")\n        print(invalidCount)\n    endif\nendif",
+      "extra": "Output the position of the first invalid symbol.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Check route symbols",
+          "F"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "FLR",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "route",
+          "invalidCount",
+          "position",
+          "command",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          5,
+          6,
+          7,
+          8,
+          6,
+          7,
+          8,
+          6,
+          7,
+          8,
+          12,
+          13
+        ],
+        "algorithm": "Check route length → Inspect each symbol → Count invalid symbols → Output result."
+      }
+    }
+  },
+  {
+    "id": "j277-485-ocr-erl",
+    "challenge_id": "j277-485",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "485",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Input validation"
+      ],
+      "learningFocus": "Count A and D separately; count all unrecognised codes as invalid.",
+      "req": [
+        "Ask for status codes until the user enters X.",
+        "Count A codes and D codes separately. Count any other code except X as invalid.",
+        "Display the arrived, dispatched and invalid counts on separate lines in that order."
+      ],
+      "hints": [
+        "Use a priming read before the while loop.",
+        "Use selection to classify each code.",
+        "Read the next code at the end of the loop; never count X."
+      ],
+      "inlineHints": [
+        "Use a priming read before the while loop.",
+        "Use selection to classify each code.",
+        "Read the next code at the end of the loop; never count X."
+      ],
+      "developmentChecks": [
+        "Try X as the first input.",
+        "Try a mixture of A and D.",
+        "Try invalid lowercase and unknown codes."
+      ],
+      "tests": [
+        [
+          "X",
+          "0\n0\n0",
+          "Boundary"
+        ],
+        [
+          "A, D, A, X",
+          "2\n1\n0",
+          "Normal"
+        ],
+        [
+          "A, a, Q, D, X",
+          "1\n1\n2",
+          "Invalid"
+        ],
+        [
+          "Z, X",
+          "0\n0\n1",
+          "Invalid"
+        ]
+      ],
+      "code": "arrived = 0\ndispatched = 0\ninvalidCount = 0\nstatus = input(\"Status\")\nwhile status != \"X\"\n    if status == \"A\" then\n        arrived = arrived + 1\n    elseif status == \"D\" then\n        dispatched = dispatched + 1\n    else\n        invalidCount = invalidCount + 1\n    endif\n    status = input(\"Status\")\nendwhile\nprint(arrived)\nprint(dispatched)\nprint(invalidCount)",
+      "extra": "Output the percentage of non-sentinel inputs that were valid, guarding against division by zero.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Validate a stream of status codes",
+          "X"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "A, D, A, X",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "arrived",
+          "dispatched",
+          "invalidCount",
+          "status",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          13,
+          5,
+          6,
+          8,
+          9,
+          13,
+          5,
+          6,
+          7,
+          13,
+          5,
+          15,
+          16,
+          17
+        ],
+        "algorithm": "Read status codes until X → Count each category → Output totals."
+      }
+    }
+  },
+  {
+    "id": "j277-486-ocr-erl",
+    "challenge_id": "j277-486",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "486",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Input validation"
+      ],
+      "learningFocus": "S crates hold 6 items and L crates hold 12. Reject unknown crate types first, then quantities outside 1–120, then quantities greater than stock, then incomplete crates.",
+      "req": [
+        "Input crate type S or L, quantity and available stock.",
+        "S crates hold 6 items and L crates hold 12. Reject unknown crate types first, then quantities outside 1–120, then quantities greater than stock, then incomplete crates.",
+        "Output Type invalid, Range invalid, Stock insufficient, Incomplete crate or Valid followed on a new line by the number of crates."
+      ],
+      "hints": [
+        "Use selection to set crateSize to 6, 12 or 0.",
+        "Check the error conditions in the specified order before using MOD or DIV.",
+        "Only calculate the crate count when all checks pass."
+      ],
+      "inlineHints": [
+        "Use selection to set crateSize to 6, 12 or 0.",
+        "Check the error conditions in the specified order before using MOD or DIV.",
+        "Only calculate the crate count when all checks pass."
+      ],
+      "developmentChecks": [
+        "Check each input is stored and interpreted correctly.",
+        "Test each validation rule independently, including boundary values.",
+        "Run the complete test plan; check the order of output lines."
+      ],
+      "tests": [
+        [
+          "S, 24, 30",
+          "Valid\n4",
+          "Normal"
+        ],
+        [
+          "L, 120, 120",
+          "Valid\n10",
+          "Boundary"
+        ],
+        [
+          "X, 0, 0",
+          "Type invalid",
+          "Invalid"
+        ],
+        [
+          "S, 0, 100",
+          "Range invalid",
+          "Invalid"
+        ],
+        [
+          "L, 24, 23",
+          "Stock insufficient",
+          "Invalid"
+        ],
+        [
+          "S, 13, 20",
+          "Incomplete crate",
+          "Invalid"
+        ]
+      ],
+      "code": "crateType = input(\"Crate type\")\nquantity = int(input(\"Quantity\"))\nstock = int(input(\"Available stock\"))\ncrateSize = 0\nif crateType == \"S\" then\n    crateSize = 6\nelseif crateType == \"L\" then\n    crateSize = 12\nendif\nif crateSize == 0 then\n    print(\"Type invalid\")\nelseif quantity < 1 OR quantity > 120 then\n    print(\"Range invalid\")\nelseif quantity > stock then\n    print(\"Stock insufficient\")\nelseif quantity MOD crateSize != 0 then\n    print(\"Incomplete crate\")\nelse\n    print(\"Valid\")\n    print(quantity DIV crateSize)\nendif",
+      "extra": "Add a maximum number of crates per dispatch.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "Validate a dispatch request",
+          "S, 24, 30"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "S, 24, 30",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "crateType",
+          "quantity",
+          "stock",
+          "crateSize",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          10,
+          12,
+          14,
+          16,
+          19,
+          20
+        ],
+        "algorithm": "Select crate size → Check quantity, stock and divisibility → Output result."
+      }
+    }
+  }
+]

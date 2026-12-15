@@ -1,1 +1,3877 @@
-[{"id":"j277-424-ocr-erl","challenge_id":"j277-424","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"424","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Random number generation"],"learningFocus":"Combine independently generated fields and successive DIV/MOD decomposition.","req":["Generate pounds and pence, calculate total pence and display it.","Define showChange to calculate each denomination and reduce the remaining amount using MOD.","Call showChange and display coin counts in the specified order."],"hints":["Use amount DIV 100 and amount MOD 100.","Repeat with 20 and 5 using the remainder, not the original amount.","The final remainder is the number of 1p coins."],"inlineHints":["Use amount DIV 100 and amount MOD 100.","Repeat with 20 and 5 using the remainder, not the original amount.","The final remainder is the number of 1p coins."],"developmentChecks":["Force 2 and 87; check 287,2,4,1,2.","Test 0,0 and 5,99.","Restore random and reconstruct total pence from the four coin counts."],"tests":[["Repeated normal runs (no input)","Total 0–599 followed by non-negative counts of 100p, 20p, 5p and 1p coins that reconstruct the total.","Normal"],["Temporary test: substitute random results 2, 87 in order; restore random calls afterwards.","287\n2\n4\n1\n2","Normal"],["Temporary test: substitute random results 0, 0 in order; restore random calls afterwards.","0\n0\n0\n0\n0","Boundary"],["Temporary test: substitute random results 5, 99 in order; restore random calls afterwards.","599\n5\n4\n3\n4","Boundary"],["Temporary test: substitute random results 0, 20 in order; restore random calls afterwards.","20\n0\n1\n0\n0","Normal"],["Temporary test: substitute random results 1, 4 in order; restore random calls afterwards.","104\n1\n0\n0\n4","Normal"]],"code":"procedure showChange(amount)\n    pounds = amount DIV 100\n    remaining = amount MOD 100\n    twenties = remaining DIV 20\n    remaining = remaining MOD 20\n    fives = remaining DIV 5\n    ones = remaining MOD 5\n    print(pounds)\n    print(twenties)\n    print(fives)\n    print(ones)\nendprocedure\nwhole = random(0,5)\npence = random(0,99)\ntotal = whole * 100 + pence\nprint(total)\nshowChange(total)","extra":"Include 50p and 10p denominations in the decomposition.","visual":{"kind":"example","lines":["CREATE AN EXACT CHANGE EXERCISE","2, 87"],"caption":"Fixed example random values for tracing"},"trace":{"input":"2, 87","promptBefore":"Complete the trace table assuming the random values returned in order are ","headers":["Line","whole","pence","total","amount","remaining","pounds","twenties","fives","ones","Output"],"execution":[13,14,15,16,17,1,2,3,4,5,6,7,8,9,10,11],"algorithm":"Generate pounds and pence → Calculate and display total → Call procedure → Decompose using DIV/MOD → Display counts."},"flow":{"kind":"sequence","steps":[["process","Generate pounds and pence"],["process","Calculate and display total"],["process","Call showChange"],["process","Decompose amount into coin counts"],["io","Output counts in order"]]}}},{"id":"j277-425-ocr-erl","challenge_id":"j277-425","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"425","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Random number generation"],"learningFocus":"Compose decoding, coordinate transformation and re-encoding.","req":["Define rowOf, columnOf and encode with suitable parameters.","Generate one code, decode it, and calculate rotated coordinates.","Call encode with rotated coordinates and output the four required values."],"hints":["A row index of 0 maps to 3; a column index of 0 maps to 4.","Use DIV and MOD with the number of columns, 5.","Do not generate another random code for rotation."],"inlineHints":["A row index of 0 maps to 3; a column index of 0 maps to 4.","Use DIV and MOD with the number of columns, 5.","Do not generate another random code for rotation."],"developmentChecks":["Force 6; check row 1, column 1, rotated code 13.","Check codes 0 and 19 exchange positions.","Restore random and verify all rotated codes remain in 0–19."],"tests":[["Repeated normal runs (no input)","Code 0–19, row 0–3, column 0–4 and rotated code 0–19; original plus rotated code equals 19.","Normal"],["Temporary test: substitute random results 6 in order; restore random calls afterwards.","6\n1\n1\n13","Normal"],["Temporary test: substitute random results 0 in order; restore random calls afterwards.","0\n0\n0\n19","Boundary"],["Temporary test: substitute random results 19 in order; restore random calls afterwards.","19\n3\n4\n0","Boundary"],["Temporary test: substitute random results 4 in order; restore random calls afterwards.","4\n0\n4\n15","Boundary"],["Temporary test: substitute random results 10 in order; restore random calls afterwards.","10\n2\n0\n9","Normal"]],"code":"function rowOf(code)\n    return code DIV 5\nendfunction\nfunction columnOf(code)\n    return code MOD 5\nendfunction\nfunction encode(row,column)\n    return row * 5 + column\nendfunction\noriginal = random(0,19)\nrow = rowOf(original)\ncolumn = columnOf(original)\nnewRow = 3 - row\nnewColumn = 4 - column\nrotated = encode(newRow,newColumn)\nprint(original)\nprint(row)\nprint(column)\nprint(rotated)","extra":"Add a function that reflects the cell horizontally instead of rotating it.","visual":{"kind":"example","lines":["CREATE A REVERSIBLE GRID CODE","6"],"caption":"Fixed example random values for tracing"},"trace":{"input":"6","promptBefore":"Complete the trace table assuming the random values returned in order are ","headers":["Line","original","row","code","column","newRow","newColumn","rotated","Output"],"execution":[10,11,1,2,12,4,5,13,14,15,7,8,16,17,18,19],"algorithm":"Generate code → Decode coordinates → Rotate both indices → Encode new coordinates → Output results."},"flow":{"kind":"sequence","steps":[["process","Generate code 0–19"],["process","Call rowOf and columnOf"],["process","Calculate rotated coordinates"],["process","Call encode"],["io","Output original and transformed values"]]}}},{"id":"j277-426-ocr-erl","challenge_id":"j277-426","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"426","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Random number generation"],"learningFocus":"Apply an overriding condition before overlapping Boolean conditions in a function.","req":["Define taskType with two parameters and apply the resource-zero rule first.","Generate both values separately and call taskType.","Display both generated values and the returned category."],"hints":["Check resources == 0 before other rules.","Use OR for workload <= 4 or resources == 3.","The last branch returns Supported."],"inlineHints":["Check resources == 0 before other rules.","Use OR for workload <= 4 or resources == 3.","The last branch returns Supported."],"developmentChecks":["Force workload 1 and resources 0; check Review despite low workload.","Check workload 4 and 5 with resources 1.","Check workload 12 with resources 3; restore random."],"tests":[["Repeated normal runs (no input)","Workload 1–12, resources 0–3, followed by the category determined by the override and OR rule.","Normal"],["Temporary test: substitute random results 1, 0 in order; restore random calls afterwards.","1\n0\nReview","Boundary"],["Temporary test: substitute random results 4, 1 in order; restore random calls afterwards.","4\n1\nIndependent","Boundary"],["Temporary test: substitute random results 5, 1 in order; restore random calls afterwards.","5\n1\nSupported","Boundary"],["Temporary test: substitute random results 12, 3 in order; restore random calls afterwards.","12\n3\nIndependent","Boundary"],["Temporary test: substitute random results 12, 0 in order; restore random calls afterwards.","12\n0\nReview","Boundary"],["Temporary test: substitute random results 8, 2 in order; restore random calls afterwards.","8\n2\nSupported","Normal"]],"code":"function taskType(workload,resources)\n    if resources == 0 then\n        return \"Review\"\n    elseif workload <= 4 OR resources == 3 then\n        return \"Independent\"\n    else\n        return \"Supported\"\n    endif\nendfunction\nworkload = random(1,12)\nresources = random(0,3)\ncategory = taskType(workload,resources)\nprint(workload)\nprint(resources)\nprint(category)","extra":"Give a separate category when workload is above 10 and resources are 1.","visual":{"kind":"example","lines":["CHOOSE A TASK WITH AN OVERRIDE","1, 0"],"caption":"Fixed example random values for tracing"},"trace":{"input":"1, 0","promptBefore":"Complete the trace table assuming the random values returned in order are ","headers":["Line","workload","resources","category","Output"],"execution":[10,11,12,1,2,3,13,14,15],"algorithm":"Generate workload and resources → Call taskType → Apply override then OR condition → Output values and category."},"flow":{"kind":"selection","steps":[["process","Generate workload and resources"],["process","Call taskType"]],"decision":"Resources = 0?","yes":"Return Review; display","no":"If workload ≤ 4 OR resources = 3 return Independent; otherwise Supported"}}},{"id":"j277-427-ocr-erl","challenge_id":"j277-427","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"427","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Random number generation"],"learningFocus":"Chain two returning functions with selection and consistent state.","req":["Define resultCode with three outcomes based on score comparison.","Define points with the specified mapping.","Generate scores, call resultCode, pass its return value to points, and display four results."],"hints":["Compare home > away first, then home < away.","Use code == \"H\" and code == \"D\" in points.","Store the returned result code so both output and points use the same value."],"inlineHints":["Compare home > away first, then home < away.","Use code == \"H\" and code == \"D\" in points.","Store the returned result code so both output and points use the same value."],"developmentChecks":["Force 3,1; check H and 3.","Force 0,0; check D and 1.","Force 0,5; check A and 0, then restore random."],"tests":[["Repeated normal runs (no input)","Two scores 0–5, the corresponding H/A/D result, and home points 3/0/1 respectively.","Normal"],["Temporary test: substitute random results 3, 1 in order; restore random calls afterwards.","3\n1\nH\n3","Normal"],["Temporary test: substitute random results 0, 0 in order; restore random calls afterwards.","0\n0\nD\n1","Boundary"],["Temporary test: substitute random results 0, 5 in order; restore random calls afterwards.","0\n5\nA\n0","Boundary"],["Temporary test: substitute random results 5, 5 in order; restore random calls afterwards.","5\n5\nD\n1","Boundary"],["Temporary test: substitute random results 5, 0 in order; restore random calls afterwards.","5\n0\nH\n3","Boundary"],["Temporary test: substitute random results 2, 3 in order; restore random calls afterwards.","2\n3\nA\n0","Normal"]],"code":"function resultCode(home,away)\n    if home > away then\n        return \"H\"\n    elseif home < away then\n        return \"A\"\n    else\n        return \"D\"\n    endif\nendfunction\nfunction points(code)\n    if code == \"H\" then\n        return 3\n    elseif code == \"D\" then\n        return 1\n    else\n        return 0\n    endif\nendfunction\nhome = random(0,5)\naway = random(0,5)\nresult = resultCode(home,away)\nhomePoints = points(result)\nprint(home)\nprint(away)\nprint(result)\nprint(homePoints)","extra":"Calculate away points using a separate function.","visual":{"kind":"example","lines":["SIMULATE A MATCH RESULT","3, 1"],"caption":"Fixed example random values for tracing"},"trace":{"input":"3, 1","promptBefore":"Complete the trace table assuming the random values returned in order are ","headers":["Line","home","away","result","code","homePoints","Output"],"execution":[19,20,21,1,2,3,22,10,11,12,23,24,25,26],"algorithm":"Generate scores → Call resultCode → Call points with result → Display scores, result and points."},"flow":{"kind":"selection","steps":[["process","Generate home and away scores"],["process","Call resultCode"]],"decision":"Home wins?","yes":"Return H; call points; output 3 points","no":"If away wins return A and 0 points; otherwise D and 1 point"}}},{"id":"j277-428-ocr-erl","challenge_id":"j277-428","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"428","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Random number generation"],"learningFocus":"Combine weighted categories, an overriding rule and category-dependent calculation.","req":["Define route with the closure override and weighted intervals.","Define duration using routeName and congestion.","Generate both values, call both functions in order and display the four results."],"hints":["Check congestion == 4 before any draw ranges.","North covers six draws, East four and West two.","Pass the returned route name to duration; Closed must return 0."],"inlineHints":["Check congestion == 4 before any draw ranges.","North covers six draws, East four and West two.","Pass the returned route name to duration; Closed must return 0."],"developmentChecks":["Force 6,2; check North and 14.","Force 7,2 and 11,2; check East and West.","Force 1,4; check Closed and 0; restore random."],"tests":[["Repeated normal runs (no input)","Draw 1–12, congestion 0–4, correct route and duration; Closed always has duration 0.","Normal"],["Temporary test: substitute random results 6, 2 in order; restore random calls afterwards.","6\n2\nNorth\n14","Boundary"],["Temporary test: substitute random results 7, 2 in order; restore random calls afterwards.","7\n2\nEast\n19","Boundary"],["Temporary test: substitute random results 10, 0 in order; restore random calls afterwards.","10\n0\nEast\n15","Boundary"],["Temporary test: substitute random results 11, 2 in order; restore random calls afterwards.","11\n2\nWest\n24","Boundary"],["Temporary test: substitute random results 1, 4 in order; restore random calls afterwards.","1\n4\nClosed\n0","Boundary"],["Temporary test: substitute random results 12, 3 in order; restore random calls afterwards.","12\n3\nWest\n26","Boundary"]],"code":"function route(draw,congestion)\n    if congestion == 4 then\n        return \"Closed\"\n    elseif draw <= 6 then\n        return \"North\"\n    elseif draw <= 10 then\n        return \"East\"\n    else\n        return \"West\"\n    endif\nendfunction\nfunction duration(routeName,congestion)\n    if routeName == \"Closed\" then\n        return 0\n    elseif routeName == \"North\" then\n        return 10 + congestion * 2\n    elseif routeName == \"East\" then\n        return 15 + congestion * 2\n    else\n        return 20 + congestion * 2\n    endif\nendfunction\ndraw = random(1,12)\ncongestion = random(0,4)\nselected = route(draw,congestion)\nminutes = duration(selected,congestion)\nprint(draw)\nprint(congestion)\nprint(selected)\nprint(minutes)","extra":"Store the route base durations in an array and use an integer route code.","visual":{"kind":"example","lines":["SELECT A WEIGHTED ROUTE","6, 2"],"caption":"Fixed example random values for tracing"},"trace":{"input":"6, 2","promptBefore":"Complete the trace table assuming the random values returned in order are ","headers":["Line","draw","congestion","selected","routeName","minutes","Output"],"execution":[23,24,25,1,2,4,5,26,12,13,15,16,27,28,29,30],"algorithm":"Generate draw and congestion → Call route → Call duration with chosen route → Display."},"flow":{"kind":"selection","steps":[["process","Generate draw and congestion"],["process","Call route"]],"decision":"Congestion = 4?","yes":"Return Closed; duration 0","no":"Select weighted route; call duration; add congestion delay"}}},{"id":"j277-429-ocr-erl","challenge_id":"j277-429","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"429","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Random number generation"],"learningFocus":"Combine random draws, indexed Boolean flags, duplicate rejection and bounded termination.","req":["Populate labels and initialise all used flags to false.","Use a while loop with both acceptance and draw limits. Increment draws for every random call; accept and mark only unused indices.","Display each accepted label immediately, then accepted count and draw count."],"hints":["Use used[index] == false.","Increment draws even if the index is rejected.","Use while accepted < 3 AND draws < 6."],"inlineHints":["Use used[index] == false.","Increment draws even if the index is rejected.","Use while accepted < 3 AND draws < 6."],"developmentChecks":["Force 2,2,4,0; check C,E,A then 3,4.","Force six zeros; check A then 1,6.","Restore random and confirm no duplicate accepted labels and at most six draws."],"tests":[["Repeated normal runs (no input)","One to three distinct labels from A–E followed by accepted count and draw count (at most six).","Normal"],["Temporary test: substitute random results 2, 2, 4, 0 in order; restore random calls afterwards (use successive values in the loop).","C\nE\nA\n3\n4","Normal"],["Temporary test: substitute random results 0, 0, 0, 0, 0, 0 in order; restore random calls afterwards (use successive values in the loop).","A\n1\n6","Boundary"],["Temporary test: substitute random results 0, 1, 2 in order; restore random calls afterwards (use successive values in the loop).","A\nB\nC\n3\n3","Boundary"],["Temporary test: substitute random results 4, 4, 4, 4, 3, 4 in order; restore random calls afterwards (use successive values in the loop).","E\nD\n2\n6","Boundary"],["Temporary test: substitute random results 1, 1, 2, 2, 1, 3 in order; restore random calls afterwards (use successive values in the loop).","B\nC\nD\n3\n6","Boundary"]],"code":"array labels[5]\nlabels[0] = \"A\"\nlabels[1] = \"B\"\nlabels[2] = \"C\"\nlabels[3] = \"D\"\nlabels[4] = \"E\"\narray used[5]\nfor i = 0 to 4\n    used[i] = false\nnext i\naccepted = 0\ndraws = 0\nwhile accepted < 3 AND draws < 6\n    index = random(0,4)\n    draws = draws + 1\n    if used[index] == false then\n        used[index] = true\n        accepted = accepted + 1\n        print(labels[index])\n    endif\nendwhile\nprint(accepted)\nprint(draws)","extra":"Display the number of rejected duplicate draws.","visual":{"kind":"example","lines":["DRAW A UNIQUE SAMPLE","2, 2, 4, 0"],"caption":"Fixed example random values for tracing"},"trace":{"input":"2, 2, 4, 0","promptBefore":"Complete the trace table assuming the random values returned in order are ","headers":["Line","i","index","used[index]","accepted","draws","Output"],"execution":[1,2,3,4,5,6,7,8,9,8,9,8,9,8,9,8,9,11,12,13,14,15,16,17,18,19,13,14,15,16,13,14,15,16,17,18,19,13,14,15,16,17,18,19,13,22,23],"algorithm":"Initialise arrays and counters → Draw while both limits permit → Reject used index or accept and mark → Report counts."},"flow":{"kind":"iteration","steps":[["process","Populate labels and initialise used flags"],["process","Set accepted and draws to zero"]],"decision":"Accepted < 3 AND draws < 6?","loop":[["process","Generate index; increment draws"],["process","If unused, mark used and increment accepted"],["io","Output accepted label only"]],"after":[["io","Output accepted count and draw count"]]}}},{"id":"j277-430-ocr-erl","challenge_id":"j277-430","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"430","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Random number generation"],"learningFocus":"Maintain current and previous values and update a running maximum.","req":["Initialise currentRun and longest to 0, and previous to -1 (not a valid bit).","Generate and display eight bits; if bit matches previous increase currentRun, otherwise reset to 1. Update longest and previous.","Display longest once after the loop."],"hints":["Use -1 as the initial previous value so the first bit starts a new run.","Update longest after both branches of the run comparison.","Assign previous = bit at the end of every iteration."],"inlineHints":["Use -1 as the initial previous value so the first bit starts a new run.","Update longest after both branches of the run comparison.","Assign previous = bit at the end of every iteration."],"developmentChecks":["Force 0,0,1,1,1,0,1,1; check longest 3.","Test eight equal bits and alternating bits.","Test a longest run at the end, then restore random."],"tests":[["Repeated normal runs (no input)","Eight bits followed by the longest consecutive identical run length (1–8).","Normal"],["Temporary test: substitute random results 0, 0, 1, 1, 1, 0, 1, 1 in order; restore random calls afterwards (use successive values in the loop).","0\n0\n1\n1\n1\n0\n1\n1\n3","Normal"],["Temporary test: substitute random results 0, 0, 0, 0, 0, 0, 0, 0 in order; restore random calls afterwards (use successive values in the loop).","0\n0\n0\n0\n0\n0\n0\n0\n8","Boundary"],["Temporary test: substitute random results 0, 1, 0, 1, 0, 1, 0, 1 in order; restore random calls afterwards (use successive values in the loop).","0\n1\n0\n1\n0\n1\n0\n1\n1","Boundary"],["Temporary test: substitute random results 1, 0, 1, 0, 0, 0, 0, 0 in order; restore random calls afterwards (use successive values in the loop).","1\n0\n1\n0\n0\n0\n0\n0\n5","Normal"],["Temporary test: substitute random results 1, 1, 1, 0, 1, 0, 1, 0 in order; restore random calls afterwards (use successive values in the loop).","1\n1\n1\n0\n1\n0\n1\n0\n3","Normal"]],"code":"previous = -1\ncurrentRun = 0\nlongest = 0\nfor i = 1 to 8\n    bit = random(0,1)\n    print(bit)\n    if bit == previous then\n        currentRun = currentRun + 1\n    else\n        currentRun = 1\n    endif\n    if currentRun > longest then\n        longest = currentRun\n    endif\n    previous = bit\nnext i\nprint(longest)","extra":"Also record the bit value belonging to the first longest run.","visual":{"kind":"example","lines":["FIND THE LONGEST RUN","0, 0, 1, 1, 1, 0, 1, 1"],"caption":"Fixed example random values for tracing"},"trace":{"input":"0, 0, 1, 1, 1, 0, 1, 1","promptBefore":"Complete the trace table assuming the random values returned in order are ","headers":["Line","i","bit","previous","currentRun","longest","Output"],"execution":[1,2,3,4,5,6,7,10,12,13,15,4,5,6,7,8,12,13,15,4,5,6,7,10,12,15,4,5,6,7,8,12,15,4,5,6,7,8,12,13,15,4,5,6,7,10,12,15,4,5,6,7,10,12,15,4,5,6,7,8,12,15,17],"algorithm":"Initialise run state → Generate and display each bit → Extend or reset run → Update maximum and previous → Output longest."},"flow":{"kind":"iteration","steps":[["process","Set previous = -1; currentRun = 0; longest = 0"],["process","Set i = 1"]],"decision":"i ≤ 8?","loop":[["process","Generate bit and output"],["process","If same as previous extend run; otherwise reset"],["process","Update longest if needed; set previous to bit"],["process","Increase i by 1"]],"after":[["io","Output longest"]]}}},{"id":"j277-431-ocr-erl","challenge_id":"j277-431","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"431","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Random number generation"],"learningFocus":"Combine nested iteration, two-dimensional random indexing and counting tied maxima.","req":["Declare and initialise the 2D visits array with nested loops.","Generate six coordinate pairs, display each pair and update the selected cell.","Traverse the array; reset ties to 1 on a new maximum, increment ties for an equal maximum. Display highest and ties."],"hints":["Use visits[row,column] = visits[row,column] + 1.","When a new maximum is found, earlier ties are no longer relevant.","Use elseif visits[row,column] == highest then to count ties."],"inlineHints":["Use visits[row,column] = visits[row,column] + 1.","When a new maximum is found, earlier ties are no longer relevant.","Use elseif visits[row,column] == highest then to count ties."],"developmentChecks":["Force pairs 0,0; 0,0; 0,1; 1,2; 1,2; 1,1. Check highest 2 and ties 2.","Test six visits to one cell and one visit to every cell.","Restore random and check the six cell counts sum to six."],"tests":[["Repeated normal runs (no input)","Six lines of valid row,column coordinates; then the maximum cell count and number of cells tied at that maximum.","Normal"],["Temporary test: substitute random results 0, 0, 0, 0, 0, 1, 1, 2, 1, 2, 1, 1 in order; restore random calls afterwards (use successive values in the loop).","0,0\n0,0\n0,1\n1,2\n1,2\n1,1\n2\n2","Normal"],["Temporary test: substitute random results 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 in order; restore random calls afterwards (use successive values in the loop).","0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n6\n1","Boundary"],["Temporary test: substitute random results 0, 0, 0, 1, 0, 2, 1, 0, 1, 1, 1, 2 in order; restore random calls afterwards (use successive values in the loop).","0,0\n0,1\n0,2\n1,0\n1,1\n1,2\n1\n6","Boundary"],["Temporary test: substitute random results 1, 2, 1, 2, 1, 2, 0, 0, 0, 0, 0, 0 in order; restore random calls afterwards (use successive values in the loop).","1,2\n1,2\n1,2\n0,0\n0,0\n0,0\n3\n2","Normal"],["Temporary test: substitute random results 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2 in order; restore random calls afterwards (use successive values in the loop).","1,2\n1,2\n1,2\n1,2\n1,2\n1,2\n6\n1","Boundary"]],"code":"array visits[2,3]\nfor row = 0 to 1\n    for column = 0 to 2\n        visits[row,column] = 0\n    next column\nnext row\nfor i = 1 to 6\n    row = random(0,1)\n    column = random(0,2)\n    print(str(row) + \",\" + str(column))\n    visits[row,column] = visits[row,column] + 1\nnext i\nhighest = 0\nties = 0\nfor row = 0 to 1\n    for column = 0 to 2\n        if visits[row,column] > highest then\n            highest = visits[row,column]\n            ties = 1\n        elseif visits[row,column] == highest then\n            ties = ties + 1\n        endif\n    next column\nnext row\nprint(highest)\nprint(ties)","extra":"Display the coordinates of every cell tied for highest using another nested loop.","visual":{"kind":"example","lines":["COUNT VISITS TO A GRID","0, 0, 0, 0, 0, 1, 1, 2, 1, 2, 1, 1"],"caption":"Fixed example random values for tracing"},"trace":{"input":"0, 0, 0, 0, 0, 1, 1, 2, 1, 2, 1, 1","promptBefore":"Complete the trace table assuming the random values returned in order are ","headers":["Line","row","column","i","visits[row,column]","highest","ties","Output"],"execution":[1,2,3,4,3,4,3,4,2,3,4,3,4,3,4,7,8,9,10,11,7,8,9,10,11,7,8,9,10,11,7,8,9,10,11,7,8,9,10,11,7,8,9,10,11,13,14,15,16,17,18,19,16,17,20,16,17,20,15,16,17,20,16,17,20,16,17,20,21,25,26],"algorithm":"Initialise grid → Generate six pairs and count visits → Traverse grid, tracking maximum and ties → Output both."},"flow":{"kind":"iteration","steps":[["process","Initialise 2D array using nested loops"],["process","Set i = 1"]],"decision":"i ≤ 6?","loop":[["process","Generate row and column"],["io","Output coordinates and increment visits at selected cell"],["process","Increase i by 1"]],"after":[["process","Traverse grid with nested loops; update highest and ties"],["io","Output highest and ties"]]}}},{"id":"j277-432-ocr-erl","challenge_id":"j277-432","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"432","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Records"],"learningFocus":"Identify and extract two named fields of a fixed-format record.","req":["Input a five-character record.","Extract the two-character section and three-character shelf ID into separate variables.","Display section then shelf ID."],"hints":["Use substring(0,2) for the section.","The shelf ID starts at index 2; use substring(2,3).","Keep shelfID as text to preserve zeros."],"inlineHints":["Use substring(0,2) for the section.","The shelf ID starts at index 2; use substring(2,3).","Keep shelfID as text to preserve zeros."],"developmentChecks":["Enter AB007; check AB and 007.","Check the section is exactly two characters.","Try ZZ000 and make sure all three zeros remain."],"tests":[["AB007","AB\n007","Normal"],["AA000","AA\n000","Boundary"],["ZZ999","ZZ\n999","Boundary"],["CS120","CS\n120","Normal"]],"code":"record = input(\"Shelf record\")\nsection = record.substring(0,2)\nshelfID = record.substring(2,3)\nprint(section)\nprint(shelfID)","extra":"Add a one-character floor code to the end and extract it.","visual":{"kind":"example","lines":["READ A SHELF LABEL","AB007"],"caption":"Example record input"},"trace":{"input":"AB007","multipleInputs":false,"headers":["Line","record","section","shelfID","Output"],"execution":[1,2,3,4,5],"algorithm":"Input record → Extract named fields → Display fields."},"flow":{"kind":"sequence","steps":[["io","Input shelf record"],["process","Extract section and shelf ID"],["io","Output both fields"]]}}},{"id":"j277-433-ocr-erl","challenge_id":"j277-433","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"433","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Records"],"learningFocus":"Construct a record from separate fields rather than extracting one.","req":["Input equipment ID and condition as text.","Join the fields in ID-first order.","Display the completed record once."],"hints":["Use input() without int() for the ID.","Use equipmentID + condition.","Do not add spaces or punctuation."],"inlineHints":["Use input() without int() for the ID.","Use equipmentID + condition.","Do not add spaces or punctuation."],"developmentChecks":["Enter 025 and G; check 025G.","Try 000 and R; verify leading zeros survive.","Check only one completed record is displayed."],"tests":[["025, G","025G","Normal"],["000, R","000R","Boundary"],["999, G","999G","Boundary"],["314, R","314R","Normal"]],"code":"equipmentID = input(\"Equipment ID\")\ncondition = input(\"Condition\")\nrecord = equipmentID + condition\nprint(record)","extra":"Add a two-character department code before the ID.","visual":{"kind":"example","lines":["MAKE A KIT RECORD","025, G"],"caption":"Example record input"},"trace":{"input":"025, G","multipleInputs":true,"headers":["Line","equipmentID","condition","record","Output"],"execution":[1,2,3,4],"algorithm":"Input two fields → Join into one record → Display."},"flow":{"kind":"sequence","steps":[["io","Input ID and condition"],["process","Join fields in order"],["io","Output record"]]}}},{"id":"j277-434-ocr-erl","challenge_id":"j277-434","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"434","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Records"],"learningFocus":"Distinguish text identifiers from numeric record fields.","req":["Input the record and extract the two-character product code.","Extract the last three characters and cast to an integer.","Display product code and quantity in order."],"hints":["Use substring(0,2) and substring(2,3).","Use int() only on the quantity.","For 005, the integer output is 5."],"inlineHints":["Use substring(0,2) and substring(2,3).","Use int() only on the quantity.","For 005, the integer output is 5."],"developmentChecks":["Enter AP005; check AP then 5.","Enter AP000; check 0.","Ensure the product code stays as text."],"tests":[["AP005","AP\n5","Normal"],["BN000","BN\n0","Boundary"],["CR999","CR\n999","Boundary"],["JU120","JU\n120","Normal"]],"code":"record = input(\"Stock record\")\nproduct = record.substring(0,2)\nquantity = int(record.substring(2,3))\nprint(product)\nprint(quantity)","extra":"Calculate and display the quantity after adding ten items.","visual":{"kind":"example","lines":["READ A SNACK RECORD","AP005"],"caption":"Example record input"},"trace":{"input":"AP005","multipleInputs":false,"headers":["Line","record","product","quantity","Output"],"execution":[1,2,3,4,5],"algorithm":"Input stock record → Extract product → Extract and cast quantity → Display."},"flow":{"kind":"sequence","steps":[["io","Input stock record"],["process","Extract product and cast quantity"],["io","Output product and quantity"]]}}},{"id":"j277-435-ocr-erl","challenge_id":"j277-435","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"435","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Records"],"learningFocus":"Make a decision based on a named field within a record.","req":["Input the four-character record.","Extract its final status character.","Use selection to display the appropriate message."],"hints":["Use substring(3,1).","Compare status == \"C\".","Use else for Waiting."],"inlineHints":["Use substring(3,1).","Compare status == \"C\".","Use else for Waiting."],"developmentChecks":["Enter 123C; check Collected.","Enter 123W; check Waiting.","Try ID 000 with both statuses."],"tests":[["123C","Collected","Normal"],["123W","Waiting","Normal"],["000C","Collected","Boundary"],["999W","Waiting","Boundary"]],"code":"record = input(\"Parcel record\")\nstatus = record.substring(3,1)\nif status == \"C\" then\n    print(\"Collected\")\nelse\n    print(\"Waiting\")\nendif","extra":"Display the parcel ID before the status message.","visual":{"kind":"example","lines":["CHECK A PARCEL RECORD","123C"],"caption":"Example record input"},"trace":{"input":"123C","multipleInputs":false,"headers":["Line","record","status","Output"],"execution":[1,2,3,4],"algorithm":"Input record → Extract status → Select message."},"flow":{"kind":"selection","steps":[["io","Input parcel record"],["process","Extract status"]],"decision":"Status = C?","yes":"Output Collected","no":"Output Waiting"}}},{"id":"j277-436-ocr-erl","challenge_id":"j277-436","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"436","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Records"],"learningFocus":"Use a numeric field from a record in a threshold comparison.","req":["Input the record and extract its quantity field.","Cast the quantity to an integer.","Use selection to display Available or Out of stock."],"hints":["The quantity starts at index 2.","Use int(record.substring(2,2)).","Compare quantity >= 1."],"inlineHints":["The quantity starts at index 2.","Use int(record.substring(2,2)).","Compare quantity >= 1."],"developmentChecks":["Enter TB05; check Available.","Test TB00 and TB01.","Check the comparison uses quantity, not the entire record."],"tests":[["TB05","Available","Normal"],["TB00","Out of stock","Boundary"],["TB01","Available","Boundary"],["BK99","Available","Boundary"]],"code":"record = input(\"Loan record\")\nquantity = int(record.substring(2,2))\nif quantity >= 1 then\n    print(\"Available\")\nelse\n    print(\"Out of stock\")\nendif","extra":"Display Low stock for quantities 1 to 3.","visual":{"kind":"example","lines":["CHECK A LOAN QUANTITY","TB05"],"caption":"Example record input"},"trace":{"input":"TB05","multipleInputs":false,"headers":["Line","record","quantity","Output"],"execution":[1,2,3,4],"algorithm":"Input record → Extract and cast quantity → Compare threshold → Output status."},"flow":{"kind":"selection","steps":[["io","Input loan record"],["process","Extract numeric quantity"]],"decision":"Quantity ≥ 1?","yes":"Output Available","no":"Output Out of stock"}}},{"id":"j277-437-ocr-erl","challenge_id":"j277-437","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"437","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Records"],"learningFocus":"Compare corresponding fields of two records.","req":["Input two records separately.","Extract each three-character ID.","Compare the IDs and display the correct message."],"hints":["Use substring(0,3) for both records.","Compare firstID == secondID.","Ignore the final team letter."],"inlineHints":["Use substring(0,3) for both records.","Compare firstID == secondID.","Ignore the final team letter."],"developmentChecks":["Enter 007A and 007B; check Same player.","Enter 007A and 008A; check Different players.","Test two identical records."],"tests":[["007A, 007B","Same player","Normal"],["007A, 008A","Different players","Normal"],["000A, 000A","Same player","Boundary"],["999B, 000B","Different players","Boundary"]],"code":"firstRecord = input(\"First record\")\nsecondRecord = input(\"Second record\")\nfirstID = firstRecord.substring(0,3)\nsecondID = secondRecord.substring(0,3)\nif firstID == secondID then\n    print(\"Same player\")\nelse\n    print(\"Different players\")\nendif","extra":"Also compare the team codes when the IDs match.","visual":{"kind":"example","lines":["CHECK MATCHING IDS","007A, 007B"],"caption":"Example record input"},"trace":{"input":"007A, 007B","multipleInputs":true,"headers":["Line","firstRecord","secondRecord","firstID","secondID","Output"],"execution":[1,2,3,4,5,6],"algorithm":"Input records → Extract IDs → Compare IDs → Display decision."},"flow":{"kind":"selection","steps":[["io","Input both records"],["process","Extract both ID fields"]],"decision":"IDs match?","yes":"Output Same player","no":"Output Different players"}}},{"id":"j277-438-ocr-erl","challenge_id":"j277-438","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"438","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Records"],"learningFocus":"Repeat extraction of one field across multiple records.","req":["Use a for loop that repeats three times.","Input a record and extract its final two characters inside the loop.","Display each room number as text."],"hints":["Use for i = 1 to 3.","Use substring(2,2) inside the loop.","Do not cast the room number to an integer."],"inlineHints":["Use for i = 1 to 3.","Use substring(2,2) inside the loop.","Do not cast the room number to an integer."],"developmentChecks":["Enter AB03, CD12, EF09; check 03, 12, 09.","Check three output lines.","Check 00 and 99 remain two-character values."],"tests":[["AB03, CD12, EF09","03\n12\n09","Normal"],["AA00, BB01, CC02","00\n01\n02","Boundary"],["ZZ99, ZZ99, ZZ99","99\n99\n99","Boundary"]],"code":"for i = 1 to 3\n    record = input(\"Room record\")\n    roomNumber = record.substring(2,2)\n    print(roomNumber)\nnext i","extra":"Display the building code before each room number.","visual":{"kind":"example","lines":["PRINT ROOM NUMBERS","AB03, CD12, EF09"],"caption":"Example record input"},"trace":{"input":"AB03, CD12, EF09","multipleInputs":true,"headers":["Line","i","record","roomNumber","Output"],"execution":[1,2,3,4,1,2,3,4,1,2,3,4],"algorithm":"Repeat three times → Input record → Extract room number → Display."},"flow":{"kind":"iteration","steps":[["process","Set i = 1"]],"decision":"i ≤ 3?","loop":[["io","Input room record"],["process","Extract room number"],["io","Output room number"],["process","Increase i by 1"]],"after":[]}}},{"id":"j277-439-ocr-erl","challenge_id":"j277-439","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"439","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Records"],"learningFocus":"Accumulate numeric fields from a sequence of records.","req":["Initialise total to zero.","Repeat three times: input record, extract its quantity as an integer and add it to total.","Display total after the loop."],"hints":["Use int(record.substring(2,2)).","Keep total = total + quantity inside the loop.","Print total only after next i."],"inlineHints":["Use int(record.substring(2,2)).","Keep total = total + quantity inside the loop.","Print total only after next i."],"developmentChecks":["Enter PA04, BR07, IN02; check total 13.","Test three quantities of 00 and three of 99.","Check there is only one output line."],"tests":[["PA04, BR07, IN02","13","Normal"],["PA00, BR00, IN00","0","Boundary"],["PA99, BR99, IN99","297","Boundary"],["PA01, BR00, IN05","6","Normal"]],"code":"total = 0\nfor i = 1 to 3\n    record = input(\"Stock record\")\n    quantity = int(record.substring(2,2))\n    total = total + quantity\nnext i\nprint(total)","extra":"Calculate and display the average quantity.","visual":{"kind":"example","lines":["TOTAL THE STOCK RECORDS","PA04, BR07, IN02"],"caption":"Example record input"},"trace":{"input":"PA04, BR07, IN02","multipleInputs":true,"headers":["Line","i","record","quantity","total","Output"],"execution":[1,2,3,4,5,2,3,4,5,2,3,4,5,7],"algorithm":"Initialise total → Repeat record input and quantity extraction → Accumulate → Display total."},"flow":{"kind":"iteration","steps":[["process","Set total = 0; i = 1"]],"decision":"i ≤ 3?","loop":[["io","Input stock record"],["process","Extract and cast quantity"],["process","Add quantity to total"],["process","Increase i by 1"]],"after":[["io","Output total"]]}}},{"id":"j277-440-ocr-erl","challenge_id":"j277-440","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"440","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Records"],"learningFocus":"Count records satisfying a condition on one field.","req":["Initialise returned to zero and repeat four times.","Input a record and extract its status; increase returned only when the status is R.","Display returned after the loop."],"hints":["Use substring(3,1) to extract the status.","Put if status == \"R\" then inside the loop.","Do not increase returned for O."],"inlineHints":["Use substring(3,1) to extract the status.","Put if status == \"R\" then inside the loop.","Do not increase returned for O."],"developmentChecks":["Enter 001R, 002O, 003R, 004O; check 2.","Test all outstanding and all returned.","Check the output is one count from 0 to 4."],"tests":[["001R, 002O, 003R, 004O","2","Normal"],["001O, 002O, 003O, 004O","0","Boundary"],["001R, 002R, 003R, 004R","4","Boundary"],["001O, 002R, 003O, 004O","1","Normal"]],"code":"returned = 0\nfor i = 1 to 4\n    record = input(\"Loan record\")\n    status = record.substring(3,1)\n    if status == \"R\" then\n        returned = returned + 1\n    endif\nnext i\nprint(returned)","extra":"Also display the number of outstanding books.","visual":{"kind":"example","lines":["COUNT RETURNED BOOKS","001R, 002O, 003R, 004O"],"caption":"Example record input"},"trace":{"input":"001R, 002O, 003R, 004O","multipleInputs":true,"headers":["Line","i","record","status","returned","Output"],"execution":[1,2,3,4,5,6,2,3,4,5,2,3,4,5,6,2,3,4,5,9],"algorithm":"Initialise count → Input and extract status four times → Count returned records → Display count."},"flow":{"kind":"iteration","steps":[["process","Set returned = 0; i = 1"]],"decision":"i ≤ 4?","loop":[["io","Input loan record"],["process","Extract status"],["process","If status is R increment returned"],["process","Increase i by 1"]],"after":[["io","Output returned"]]}}},{"id":"j277-441-ocr-erl","challenge_id":"j277-441","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"441","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Records"],"learningFocus":"Reconstruct a fixed-format record while changing one field.","req":["Input the existing record and replacement destination.","Extract the ID and status fields.","Join the ID, new destination and original status in order and display the updated record."],"hints":["Use substring(0,3) for ID.","Use substring(5,1) for status.","Join the three fields without spaces."],"inlineHints":["Use substring(0,3) for ID.","Use substring(5,1) for status.","Join the three fields without spaces."],"developmentChecks":["Enter 007ABW and CD; check 007CDW.","Check the leading zero and status survive.","Try a destination that is unchanged."],"tests":[["007ABW, CD","007CDW","Normal"],["000AAC, ZZ","000ZZC","Boundary"],["999ZZW, AA","999AAW","Boundary"],["123ABC, AB","123ABC","Normal"]],"code":"record = input(\"Delivery record\")\ndestination = input(\"New destination\")\ndeliveryID = record.substring(0,3)\nstatus = record.substring(5,1)\nupdated = deliveryID + destination + status\nprint(updated)","extra":"Input a replacement status as well.","visual":{"kind":"example","lines":["UPDATE A DELIVERY RECORD","007ABW, CD"],"caption":"Example record input"},"trace":{"input":"007ABW, CD","multipleInputs":true,"headers":["Line","record","destination","deliveryID","status","updated","Output"],"execution":[1,2,3,4,5,6],"algorithm":"Input record and destination → Extract retained fields → Reconstruct record → Output."},"flow":{"kind":"sequence","steps":[["io","Input record and new destination"],["process","Extract delivery ID and status"],["process","Construct updated record"],["io","Output updated record"]]}}},{"id":"j277-442-ocr-erl","challenge_id":"j277-442","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"442","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Records"],"learningFocus":"Extract mixed-type fields and calculate a derived value.","req":["Input the record and extract ticket type, quantity and unit price.","Cast only the quantity and price fields to integers.","Multiply quantity by unit price and display type followed by total."],"hints":["Use substring(0,2), substring(2,2) and substring(4,3).","Use int() for both numeric fields.","The price is already in pence."],"inlineHints":["Use substring(0,2), substring(2,2) and substring(4,3).","Use int() for both numeric fields.","The price is already in pence."],"developmentChecks":["Enter AD03075; check 3 times 75 is 225.","Test quantity zero and maximum fields.","Check type stays as text."],"tests":[["AD03075","AD\n225","Normal"],["CH00099","CH\n0","Boundary"],["AD99999","AD\n98901","Boundary"],["ST01005","ST\n5","Normal"]],"code":"record = input(\"Ticket record\")\nticketType = record.substring(0,2)\nquantity = int(record.substring(2,2))\nprice = int(record.substring(4,3))\ntotal = quantity * price\nprint(ticketType)\nprint(total)","extra":"Display quantity and unit price as separate additional lines.","visual":{"kind":"example","lines":["CALCULATE A TICKET SALE","AD03075"],"caption":"Example record input"},"trace":{"input":"AD03075","multipleInputs":false,"headers":["Line","record","ticketType","quantity","price","total","Output"],"execution":[1,2,3,4,5,6,7],"algorithm":"Input record → Extract and cast fields → Calculate total → Display type and cost."},"flow":{"kind":"sequence","steps":[["io","Input ticket record"],["process","Extract three fields and cast numeric fields"],["process","Calculate total cost"],["io","Output type and total"]]}}},{"id":"j277-443-ocr-erl","challenge_id":"j277-443","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"443","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Records"],"learningFocus":"Construct a mixed-field record using casting and retain a separate derived result.","req":["Input ID as text and cast both scores to integers.","Calculate total and construct ID + score digits + A using str().","Display the record and total on separate lines."],"hints":["Use str(first) and str(second) when concatenating.","Do not convert the ID to an integer.","The record stores individual scores, not their sum."],"inlineHints":["Use str(first) and str(second) when concatenating.","Do not convert the ID to an integer.","The record stores individual scores, not their sum."],"developmentChecks":["Enter 007, 3, 8; check 00738A and 11.","Try zero scores and two nines.","Check the record always has six characters."],"tests":[["007, 3, 8","00738A\n11","Normal"],["000, 0, 0","00000A\n0","Boundary"],["999, 9, 9","99999A\n18","Boundary"],["123, 0, 9","12309A\n9","Normal"]],"code":"participantID = input(\"Participant ID\")\nfirst = int(input(\"First score\"))\nsecond = int(input(\"Second score\"))\ntotal = first + second\nrecord = participantID + str(first) + str(second) + \"A\"\nprint(record)\nprint(total)","extra":"Input an attendance code instead of always using A.","visual":{"kind":"example","lines":["BUILD A SCORE RECORD","007, 3, 8"],"caption":"Example record input"},"trace":{"input":"007, 3, 8","multipleInputs":true,"headers":["Line","participantID","first","second","total","record","Output"],"execution":[1,2,3,4,5,6,7],"algorithm":"Input ID and scores → Calculate total → Construct record → Display both."},"flow":{"kind":"sequence","steps":[["io","Input ID and two scores"],["process","Calculate total"],["process","Build record with text casting"],["io","Output record and total"]]}}},{"id":"j277-444-ocr-erl","challenge_id":"j277-444","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"444","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Records"],"learningFocus":"Use a compound decision involving two different record fields.","req":["Input record and extract age and status.","Convert age to an integer.","Use AND to check both conditions and display the decision."],"hints":["Age starts at index 3 and has length 2.","Status is at index 5.","Use age >= 16 AND status == \"A\"."],"inlineHints":["Age starts at index 3 and has length 2.","Status is at index 5.","Use age >= 16 AND status == \"A\"."],"developmentChecks":["Test 00716A; check Admit.","Test 00715A and 00716E; both Refuse.","Check both conditions are required."],"tests":[["00716A","Admit","Boundary"],["00715A","Refuse","Boundary"],["00716E","Refuse","Boundary"],["99999A","Admit","Boundary"],["00000E","Refuse","Boundary"]],"code":"record = input(\"Membership record\")\nage = int(record.substring(3,2))\nstatus = record.substring(5,1)\nif age >= 16 AND status == \"A\" then\n    print(\"Admit\")\nelse\n    print(\"Refuse\")\nendif","extra":"Display the member ID before the decision.","visual":{"kind":"example","lines":["CHECK ENTRY PERMISSION","00716A"],"caption":"Example record input"},"trace":{"input":"00716A","multipleInputs":false,"headers":["Line","record","age","status","Output"],"execution":[1,2,3,4,5],"algorithm":"Input record → Extract age and status → Test both conditions → Output decision."},"flow":{"kind":"selection","steps":[["io","Input membership record"],["process","Extract age and status"]],"decision":"Age ≥ 16 AND status = A?","yes":"Output Admit","no":"Output Refuse"}}},{"id":"j277-445-ocr-erl","challenge_id":"j277-445","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"445","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Records"],"learningFocus":"Classify a numeric record field using ordered thresholds.","req":["Input the record and extract ID and numeric score.","Display the ID preserving leading zeros.","Use ordered selection to display the correct category."],"hints":["Use substring(0,3) for ID and int(record.substring(3,2)) for score.","Check score < 30 first.","Then check score < 70; use else for Urgent."],"inlineHints":["Use substring(0,3) for ID and int(record.substring(3,2)) for score.","Check score < 30 first.","Then check score < 70; use else for Urgent."],"developmentChecks":["Test 00729 and 00730.","Test 00769 and 00770.","Check the ID is displayed unchanged."],"tests":[["00730","007\nStandard","Boundary"],["00729","007\nMinor","Boundary"],["00769","007\nStandard","Boundary"],["00770","007\nUrgent","Boundary"],["00000","000\nMinor","Boundary"],["99999","999\nUrgent","Boundary"]],"code":"record = input(\"Job record\")\njobID = record.substring(0,3)\nscore = int(record.substring(3,2))\nprint(jobID)\nif score < 30 then\n    print(\"Minor\")\nelseif score < 70 then\n    print(\"Standard\")\nelse\n    print(\"Urgent\")\nendif","extra":"Add a separate category for a score of exactly 99.","visual":{"kind":"example","lines":["CLASSIFY A REPAIR JOB","00730"],"caption":"Example record input"},"trace":{"input":"00730","multipleInputs":false,"headers":["Line","record","jobID","score","Output"],"execution":[1,2,3,4,5,7,8],"algorithm":"Input record → Extract ID and score → Output ID → Classify by ordered thresholds."},"flow":{"kind":"selection","steps":[["io","Input job record"],["process","Extract fields and display ID"]],"decision":"Score < 30?","yes":"Output Minor","no":"If score < 70 output Standard; otherwise Urgent"}}},{"id":"j277-446-ocr-erl","challenge_id":"j277-446","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"446","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Records"],"learningFocus":"Check a matching key before comparing another field.","req":["Input both records and extract their item codes and numeric quantities.","Check whether the codes match before comparing quantities.","Display Different items, First, Second or Equal according to the stated rules."],"hints":["Use substring(0,2) for the code and int(substring field) for the quantity.","Test firstCode != secondCode first.","Then compare firstQuantity and secondQuantity."],"inlineHints":["Use substring(0,2) for the code and int(substring field) for the quantity.","Test firstCode != secondCode first.","Then compare firstQuantity and secondQuantity."],"developmentChecks":["Enter AB05 and CD01; check Different items.","Test AB05 and AB04; check First.","Test equal quantities and a larger second quantity."],"tests":[["AB05, CD01","Different items","Normal"],["AB05, AB04","First","Normal"],["AB00, AB01","Second","Boundary"],["AB99, AB99","Equal","Boundary"],["CD00, CD00","Equal","Boundary"]],"code":"first = input(\"First record\")\nsecond = input(\"Second record\")\nfirstCode = first.substring(0,2)\nsecondCode = second.substring(0,2)\nfirstQuantity = int(first.substring(2,2))\nsecondQuantity = int(second.substring(2,2))\nif firstCode != secondCode then\n    print(\"Different items\")\nelseif firstQuantity > secondQuantity then\n    print(\"First\")\nelseif secondQuantity > firstQuantity then\n    print(\"Second\")\nelse\n    print(\"Equal\")\nendif","extra":"Display the quantity difference when codes match.","visual":{"kind":"example","lines":["CHOOSE A STOCK TRANSFER","AB05, CD01"],"caption":"Example record input"},"trace":{"input":"AB05, CD01","multipleInputs":true,"headers":["Line","first","second","firstCode","secondCode","firstQuantity","secondQuantity","Output"],"execution":[1,2,3,4,5,6,7,8],"algorithm":"Input both records → Extract corresponding fields → Compare codes first → Compare quantities if matching → Output."},"flow":{"kind":"selection","steps":[["io","Input both records"],["process","Extract item codes and quantities"]],"decision":"Codes differ?","yes":"Output Different items","no":"Compare quantities; output First, Second or Equal"}}},{"id":"j277-447-ocr-erl","challenge_id":"j277-447","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"447","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Records"],"learningFocus":"Store multiple records and search using one field as a key.","req":["Declare a three-element array and input each record using a for loop.","Input the target ID as text.","Use a second loop to extract and compare each ID; display each matching full record."],"hints":["Use array records[3] and indices 0 to 2.","Use record = records[i] before extracting the ID.","Compare the ID field, not the entire record."],"inlineHints":["Use array records[3] and indices 0 to 2.","Use record = records[i] before extracting the ID.","Compare the ID field, not the entire record."],"developmentChecks":["Enter 007A, 123B, 007C and target 007; check both matching records.","Check a match in the last array position.","Check leading zeros are preserved."],"tests":[["007A, 123B, 007C, 007","007A\n007C","Normal"],["000A, 001B, 002C, 000","000A","Boundary"],["001A, 002B, 999C, 999","999C","Boundary"],["111A, 111B, 111C, 111","111A\n111B\n111C","Boundary"]],"code":"array records[3]\nfor i = 0 to 2\n    records[i] = input(\"Membership record\")\nnext i\ntarget = input(\"Target ID\")\nfor i = 0 to 2\n    record = records[i]\n    memberID = record.substring(0,3)\n    if memberID == target then\n        print(record)\n    endif\nnext i","extra":"Display Not found if no matching record exists.","visual":{"kind":"example","lines":["FIND A MATCHING RECORD","007A, 123B, 007C, 007"],"caption":"Example record input"},"trace":{"input":"007A, 123B, 007C, 007","multipleInputs":true,"headers":["Line","records","i","target","record","memberID","Output"],"execution":[1,2,3,2,3,2,3,5,6,7,8,9,10,6,7,8,9,6,7,8,9,10],"algorithm":"Input three records into array → Input target → Traverse and compare ID fields → Output matches."},"flow":{"kind":"iteration","steps":[["process","Declare array and populate it using a for loop"],["process","Input target; set i = 0"]],"decision":"i ≤ 2?","loop":[["process","Read record at index i"],["process","Extract ID and compare to target"],["io","Output full record if matching"],["process","Increase i by 1"]],"after":[]}}},{"id":"j277-448-ocr-erl","challenge_id":"j277-448","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"448","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Records"],"learningFocus":"Track a record's key alongside the maximum numeric field.","req":["Initialise highest to -1 so the first valid quantity always replaces it.","Loop four times; extract code and quantity, updating highest and bestSupplier only if quantity is greater.","Display bestSupplier and highest after the loop."],"hints":["Quantities range from 0 to 99, so -1 is a safe starting value.","Use quantity > highest, not >=.","Update both stored values in the same branch."],"inlineHints":["Quantities range from 0 to 99, so -1 is a safe starting value.","Use quantity > highest, not >=.","Update both stored values in the same branch."],"developmentChecks":["Enter AB05, CD12, EF12, GH03; check CD and 12.","Test all zero quantities; the first supplier must win.","Test maximum quantity in the last record."],"tests":[["AB05, CD12, EF12, GH03","CD\n12","Normal"],["AA00, BB00, CC00, DD00","AA\n0","Boundary"],["AA01, BB02, CC03, DD99","DD\n99","Boundary"],["AA99, BB99, CC01, DD00","AA\n99","Boundary"]],"code":"highest = -1\nbestSupplier = \"\"\nfor i = 1 to 4\n    record = input(\"Delivery record\")\n    supplier = record.substring(0,2)\n    quantity = int(record.substring(2,2))\n    if quantity > highest then\n        highest = quantity\n        bestSupplier = supplier\n    endif\nnext i\nprint(bestSupplier)\nprint(highest)","extra":"Also display the full winning record.","visual":{"kind":"example","lines":["FIND THE LARGEST DELIVERY","AB05, CD12, EF12, GH03"],"caption":"Example record input"},"trace":{"input":"AB05, CD12, EF12, GH03","multipleInputs":true,"headers":["Line","i","record","supplier","quantity","highest","bestSupplier","Output"],"execution":[1,2,3,4,5,6,7,8,9,3,4,5,6,7,8,9,3,4,5,6,7,3,4,5,6,7,12,13],"algorithm":"Initialise maximum → Extract fields from four records → Update supplier and maximum together → Display winner."},"flow":{"kind":"iteration","steps":[["process","Set highest = -1; bestSupplier empty; i = 1"]],"decision":"i ≤ 4?","loop":[["io","Input delivery record"],["process","Extract supplier and numeric quantity"],["process","If quantity exceeds highest, update highest and supplier"],["process","Increase i by 1"]],"after":[["io","Output supplier and highest"]]}}},{"id":"j277-449-ocr-erl","challenge_id":"j277-449","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"449","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Records"],"learningFocus":"Maintain two different accumulators based on a record's status.","req":["Initialise paidTotal and unpaidCount to zero.","Loop four times; extract numeric quantity and status.","For P add quantity to paidTotal; otherwise increment unpaidCount by one. Display both results after the loop."],"hints":["Quantity starts at index 2; status is at index 4.","Use paidTotal = paidTotal + quantity for paid records.","Use unpaidCount = unpaidCount + 1 for unpaid records."],"inlineHints":["Quantity starts at index 2; status is at index 4.","Use paidTotal = paidTotal + quantity for paid records.","Use unpaidCount = unpaidCount + 1 for unpaid records."],"developmentChecks":["Enter 0105P, 0209U, 0302P, 0401U; check 7 and 2.","Test all paid, all unpaid and paid quantities of zero.","Check unpaidCount counts records rather than quantities."],"tests":[["0105P, 0209U, 0302P, 0401U","7\n2","Normal"],["0100P, 0200P, 0300P, 0400P","0\n0","Boundary"],["0199P, 0299P, 0399P, 0499P","396\n0","Boundary"],["0100U, 0299U, 0302U, 0403U","0\n4","Boundary"],["0100P, 0201U, 0300P, 0499P","99\n1","Normal"]],"code":"paidTotal = 0\nunpaidCount = 0\nfor i = 1 to 4\n    record = input(\"Order record\")\n    quantity = int(record.substring(2,2))\n    status = record.substring(4,1)\n    if status == \"P\" then\n        paidTotal = paidTotal + quantity\n    else\n        unpaidCount = unpaidCount + 1\n    endif\nnext i\nprint(paidTotal)\nprint(unpaidCount)","extra":"Also calculate the total quantity for unpaid orders.","visual":{"kind":"example","lines":["COUNT ORDERS BY STATUS","0105P, 0209U, 0302P, 0401U"],"caption":"Example record input"},"trace":{"input":"0105P, 0209U, 0302P, 0401U","multipleInputs":true,"headers":["Line","i","record","quantity","status","paidTotal","unpaidCount","Output"],"execution":[1,2,3,4,5,6,7,8,3,4,5,6,7,10,3,4,5,6,7,8,3,4,5,6,7,10,13,14],"algorithm":"Initialise totals → Input and extract four records → Update paid quantity or unpaid count → Output both."},"flow":{"kind":"iteration","steps":[["process","Set paidTotal = 0; unpaidCount = 0; i = 1"]],"decision":"i ≤ 4?","loop":[["io","Input order record"],["process","Extract quantity and status"],["process","If paid add quantity; otherwise count unpaid record"],["process","Increase i by 1"]],"after":[["io","Output paid total and unpaid count"]]}}},{"id":"j277-450-ocr-erl","challenge_id":"j277-450","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"450","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Records"],"learningFocus":"Combine fields from two record layouts.","req":["Read and extract fields from both records.","Join fields in the new order and output."],"hints":["Use substring with start and length.","Keep original text, including leading zeros."],"inlineHints":["Use substring with start and length.","Keep original text, including leading zeros."],"developmentChecks":["Check the fields using 007AB05, XY03.","Confirm output 007XYAB0503; run the remaining tests."],"tests":[["007AB05, XY03","007XYAB0503","Normal"],["000AA00, ZZ01","000ZZAA0001","Boundary"],["999ZZ99, AA31","999AAZZ9931","Boundary"]],"code":"shipment = input(\"Shipment\")\ndispatch = input(\"Dispatch\")\nshipmentID = shipment.substring(0,3)\ndestination = shipment.substring(3,2)\nquantityText = shipment.substring(5,2)\ncourier = dispatch.substring(0,2)\ndayText = dispatch.substring(2,2)\ncombined = shipmentID + courier + destination + quantityText + dayText\nprint(combined)","extra":"Output destination separately.","visual":{"kind":"example","lines":["MERGE DISPATCH FIELDS","007AB05, XY03"],"caption":"Example record input"},"trace":{"input":"007AB05, XY03","multipleInputs":true,"headers":["Line","shipment","dispatch","shipmentID","destination","quantityText","courier","dayText","combined","Output"],"execution":[1,2,3,4,5,6,7,8,9],"algorithm":"Input both records → Extract five fields → Reorder and join fields → Output combined record."},"flow":{"kind":"sequence","steps":[["io","Input both records"],["process","Extract five fields"],["process","Reorder and join fields"],["io","Output combined record"]]}}},{"id":"j277-451-ocr-erl","challenge_id":"j277-451","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"451","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Records"],"learningFocus":"Derive time fields while retaining the record key.","req":["Extract ID, hour, minute and delay.","Add delay in minutes; split into hour and minute.","Output ID and times."],"hints":["Hour starts at 3, minute at 5, delay at 7.","Use DIV 60 and MOD 60.","Keep the ID as text."],"inlineHints":["Hour starts at 3, minute at 5, delay at 7.","Use DIV 60 and MOD 60.","Keep the ID as text."],"developmentChecks":["Check the fields using 007095807.","Check the intermediate stage: Use DIV 60 and MOD 60.","Confirm output 007; 10; 5; run the remaining tests."],"tests":[["007095807","007\n10\n5","Normal"],["000000000","000\n0\n0","Boundary"],["123125945","123\n13\n44","Normal"]],"code":"record = input(\"Train record\")\ntrainID = record.substring(0,3)\nhour = int(record.substring(3,2))\nminute = int(record.substring(5,2))\ndelay = int(record.substring(7,2))\ntotalMinutes = hour * 60 + minute + delay\nnewHour = totalMinutes DIV 60\nnewMinute = totalMinutes MOD 60\nprint(trainID)\nprint(newHour)\nprint(newMinute)","extra":"Allow crossing midnight.","visual":{"kind":"example","lines":["DELAYED DEPARTURE","007095807"],"caption":"Example record input"},"trace":{"input":"007095807","multipleInputs":false,"headers":["Line","record","trainID","hour","minute","delay","totalMinutes","newHour","newMinute","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11],"algorithm":"Input train record → Extract time fields → Add delay in minutes → Split into hour and minute → Output ID and time."},"flow":{"kind":"sequence","steps":[["io","Input train record"],["process","Extract time fields"],["process","Add delay in minutes"],["process","Split into hour and minute"],["io","Output ID and time"]]}}},{"id":"j277-452-ocr-erl","challenge_id":"j277-452","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"452","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Records"],"learningFocus":"Calculate linked derived fields.","req":["Extract code and numeric fields.","Calculate gross and net costs.","Output code and costs in order."],"hints":["Numeric fields start at 2, 4 and 7.","Multiply quantity by price; subtract discount once.","Keep customer code as text."],"inlineHints":["Numeric fields start at 2, 4 and 7.","Multiply quantity by price; subtract discount once.","Keep customer code as text."],"developmentChecks":["Check the fields using AB0307525.","Check the intermediate stage: Multiply quantity by price; subtract discount once.","Confirm output AB; 225; 200; run the remaining tests."],"tests":[["AB0307525","AB\n225\n200","Normal"],["ZZ0000000","ZZ\n0\n0","Boundary"],["AA0100505","AA\n5\n0","Boundary"]],"code":"record = input(\"Invoice\")\ncustomer = record.substring(0,2)\nquantity = int(record.substring(2,2))\nprice = int(record.substring(4,3))\ndiscount = int(record.substring(7,2))\ngross = quantity * price\nnet = gross - discount\nprint(customer)\nprint(gross)\nprint(net)","extra":"Display discount separately.","visual":{"kind":"example","lines":["INVOICE BALANCE","AB0307525"],"caption":"Example record input"},"trace":{"input":"AB0307525","multipleInputs":false,"headers":["Line","record","customer","quantity","price","discount","gross","net","Output"],"execution":[1,2,3,4,5,6,7,8,9,10],"algorithm":"Input invoice → Extract fields → Calculate gross and net → Output code and costs."},"flow":{"kind":"sequence","steps":[["io","Input invoice"],["process","Extract fields"],["process","Calculate gross and net"],["io","Output code and costs"]]}}},{"id":"j277-453-ocr-erl","challenge_id":"j277-453","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"453","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Records"],"learningFocus":"Compound decision across three fields.","req":["Extract quantity and statuses.","Check all three conditions and output decision."],"hints":["Cast only quantity.","Join comparisons with AND."],"inlineHints":["Cast only quantity.","Join comparisons with AND."],"developmentChecks":["Check the fields using 00705PY.","Confirm output Release; run the remaining tests."],"tests":[["00705PY","Release","Normal"],["00700PY","Hold","Boundary"],["00705FY","Hold","Normal"],["00705PN","Hold","Normal"]],"code":"record = input(\"Consignment\")\nquantity = int(record.substring(3,2))\nquality = record.substring(5,1)\npayment = record.substring(6,1)\nif (quantity > 0) AND (quality == \"P\") AND (payment == \"Y\") then\n    print(\"Release\")\nelse\n    print(\"Hold\")\nendif","extra":"Display ID first.","visual":{"kind":"example","lines":["RELEASE A CONSIGNMENT","00705PY"],"caption":"Example record input"},"trace":{"input":"00705PY","multipleInputs":false,"headers":["Line","record","quantity","quality","payment","Output"],"execution":[1,2,3,4,5,6],"algorithm":"Input consignment → Extract quantity and statuses → All conditions met? → Yes: Output Release; No: Output Hold."},"flow":{"kind":"selection","steps":[["io","Input consignment"],["process","Extract quantity and statuses"]],"decision":"All conditions met?","yes":"Output Release","no":"Output Hold"}}}]
+[
+  {
+    "id": "j277-424-ocr-erl",
+    "challenge_id": "j277-424",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "424",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Random number generation"
+      ],
+      "learningFocus": "Combine independently generated fields and successive DIV/MOD decomposition.",
+      "req": [
+        "Generate pounds and pence, calculate total pence and display it.",
+        "Define showChange to calculate each denomination and reduce the remaining amount using MOD.",
+        "Call showChange and display coin counts in the specified order."
+      ],
+      "hints": [
+        "Use amount DIV 100 and amount MOD 100.",
+        "Repeat with 20 and 5 using the remainder, not the original amount.",
+        "The final remainder is the number of 1p coins."
+      ],
+      "inlineHints": [
+        "Use amount DIV 100 and amount MOD 100.",
+        "Repeat with 20 and 5 using the remainder, not the original amount.",
+        "The final remainder is the number of 1p coins."
+      ],
+      "developmentChecks": [
+        "Force 2 and 87; check 287,2,4,1,2.",
+        "Test 0,0 and 5,99.",
+        "Restore random and reconstruct total pence from the four coin counts."
+      ],
+      "tests": [
+        [
+          "Repeated normal runs (no input)",
+          "Total 0–599 followed by non-negative counts of 100p, 20p, 5p and 1p coins that reconstruct the total.",
+          "Normal"
+        ],
+        [
+          "Temporary test: substitute random results 2, 87 in order; restore random calls afterwards.",
+          "287\n2\n4\n1\n2",
+          "Normal"
+        ],
+        [
+          "Temporary test: substitute random results 0, 0 in order; restore random calls afterwards.",
+          "0\n0\n0\n0\n0",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 5, 99 in order; restore random calls afterwards.",
+          "599\n5\n4\n3\n4",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 0, 20 in order; restore random calls afterwards.",
+          "20\n0\n1\n0\n0",
+          "Normal"
+        ],
+        [
+          "Temporary test: substitute random results 1, 4 in order; restore random calls afterwards.",
+          "104\n1\n0\n0\n4",
+          "Normal"
+        ]
+      ],
+      "code": "procedure showChange(amount)\n    pounds = amount DIV 100\n    remaining = amount MOD 100\n    twenties = remaining DIV 20\n    remaining = remaining MOD 20\n    fives = remaining DIV 5\n    ones = remaining MOD 5\n    print(pounds)\n    print(twenties)\n    print(fives)\n    print(ones)\nendprocedure\nwhole = random(0,5)\npence = random(0,99)\ntotal = whole * 100 + pence\nprint(total)\nshowChange(total)",
+      "extra": "Include 50p and 10p denominations in the decomposition.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CREATE AN EXACT CHANGE EXERCISE",
+          "2, 87"
+        ],
+        "caption": "Fixed example random values for tracing"
+      },
+      "trace": {
+        "input": "2, 87",
+        "promptBefore": "Complete the trace table assuming the random values returned in order are ",
+        "headers": [
+          "Line",
+          "whole",
+          "pence",
+          "total",
+          "amount",
+          "remaining",
+          "pounds",
+          "twenties",
+          "fives",
+          "ones",
+          "Output"
+        ],
+        "execution": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "algorithm": "Generate pounds and pence → Calculate and display total → Call procedure → Decompose using DIV/MOD → Display counts."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Generate pounds and pence"
+          ],
+          [
+            "process",
+            "Calculate and display total"
+          ],
+          [
+            "process",
+            "Call showChange"
+          ],
+          [
+            "process",
+            "Decompose amount into coin counts"
+          ],
+          [
+            "io",
+            "Output counts in order"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-425-ocr-erl",
+    "challenge_id": "j277-425",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "425",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Random number generation"
+      ],
+      "learningFocus": "Compose decoding, coordinate transformation and re-encoding.",
+      "req": [
+        "Define rowOf, columnOf and encode with suitable parameters.",
+        "Generate one code, decode it, and calculate rotated coordinates.",
+        "Call encode with rotated coordinates and output the four required values."
+      ],
+      "hints": [
+        "A row index of 0 maps to 3; a column index of 0 maps to 4.",
+        "Use DIV and MOD with the number of columns, 5.",
+        "Do not generate another random code for rotation."
+      ],
+      "inlineHints": [
+        "A row index of 0 maps to 3; a column index of 0 maps to 4.",
+        "Use DIV and MOD with the number of columns, 5.",
+        "Do not generate another random code for rotation."
+      ],
+      "developmentChecks": [
+        "Force 6; check row 1, column 1, rotated code 13.",
+        "Check codes 0 and 19 exchange positions.",
+        "Restore random and verify all rotated codes remain in 0–19."
+      ],
+      "tests": [
+        [
+          "Repeated normal runs (no input)",
+          "Code 0–19, row 0–3, column 0–4 and rotated code 0–19; original plus rotated code equals 19.",
+          "Normal"
+        ],
+        [
+          "Temporary test: substitute random results 6 in order; restore random calls afterwards.",
+          "6\n1\n1\n13",
+          "Normal"
+        ],
+        [
+          "Temporary test: substitute random results 0 in order; restore random calls afterwards.",
+          "0\n0\n0\n19",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 19 in order; restore random calls afterwards.",
+          "19\n3\n4\n0",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 4 in order; restore random calls afterwards.",
+          "4\n0\n4\n15",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 10 in order; restore random calls afterwards.",
+          "10\n2\n0\n9",
+          "Normal"
+        ]
+      ],
+      "code": "function rowOf(code)\n    return code DIV 5\nendfunction\nfunction columnOf(code)\n    return code MOD 5\nendfunction\nfunction encode(row,column)\n    return row * 5 + column\nendfunction\noriginal = random(0,19)\nrow = rowOf(original)\ncolumn = columnOf(original)\nnewRow = 3 - row\nnewColumn = 4 - column\nrotated = encode(newRow,newColumn)\nprint(original)\nprint(row)\nprint(column)\nprint(rotated)",
+      "extra": "Add a function that reflects the cell horizontally instead of rotating it.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CREATE A REVERSIBLE GRID CODE",
+          "6"
+        ],
+        "caption": "Fixed example random values for tracing"
+      },
+      "trace": {
+        "input": "6",
+        "promptBefore": "Complete the trace table assuming the random values returned in order are ",
+        "headers": [
+          "Line",
+          "original",
+          "row",
+          "code",
+          "column",
+          "newRow",
+          "newColumn",
+          "rotated",
+          "Output"
+        ],
+        "execution": [
+          10,
+          11,
+          1,
+          2,
+          12,
+          4,
+          5,
+          13,
+          14,
+          15,
+          7,
+          8,
+          16,
+          17,
+          18,
+          19
+        ],
+        "algorithm": "Generate code → Decode coordinates → Rotate both indices → Encode new coordinates → Output results."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Generate code 0–19"
+          ],
+          [
+            "process",
+            "Call rowOf and columnOf"
+          ],
+          [
+            "process",
+            "Calculate rotated coordinates"
+          ],
+          [
+            "process",
+            "Call encode"
+          ],
+          [
+            "io",
+            "Output original and transformed values"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-426-ocr-erl",
+    "challenge_id": "j277-426",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "426",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Random number generation"
+      ],
+      "learningFocus": "Apply an overriding condition before overlapping Boolean conditions in a function.",
+      "req": [
+        "Define taskType with two parameters and apply the resource-zero rule first.",
+        "Generate both values separately and call taskType.",
+        "Display both generated values and the returned category."
+      ],
+      "hints": [
+        "Check resources == 0 before other rules.",
+        "Use OR for workload <= 4 or resources == 3.",
+        "The last branch returns Supported."
+      ],
+      "inlineHints": [
+        "Check resources == 0 before other rules.",
+        "Use OR for workload <= 4 or resources == 3.",
+        "The last branch returns Supported."
+      ],
+      "developmentChecks": [
+        "Force workload 1 and resources 0; check Review despite low workload.",
+        "Check workload 4 and 5 with resources 1.",
+        "Check workload 12 with resources 3; restore random."
+      ],
+      "tests": [
+        [
+          "Repeated normal runs (no input)",
+          "Workload 1–12, resources 0–3, followed by the category determined by the override and OR rule.",
+          "Normal"
+        ],
+        [
+          "Temporary test: substitute random results 1, 0 in order; restore random calls afterwards.",
+          "1\n0\nReview",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 4, 1 in order; restore random calls afterwards.",
+          "4\n1\nIndependent",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 5, 1 in order; restore random calls afterwards.",
+          "5\n1\nSupported",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 12, 3 in order; restore random calls afterwards.",
+          "12\n3\nIndependent",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 12, 0 in order; restore random calls afterwards.",
+          "12\n0\nReview",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 8, 2 in order; restore random calls afterwards.",
+          "8\n2\nSupported",
+          "Normal"
+        ]
+      ],
+      "code": "function taskType(workload,resources)\n    if resources == 0 then\n        return \"Review\"\n    elseif workload <= 4 OR resources == 3 then\n        return \"Independent\"\n    else\n        return \"Supported\"\n    endif\nendfunction\nworkload = random(1,12)\nresources = random(0,3)\ncategory = taskType(workload,resources)\nprint(workload)\nprint(resources)\nprint(category)",
+      "extra": "Give a separate category when workload is above 10 and resources are 1.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CHOOSE A TASK WITH AN OVERRIDE",
+          "1, 0"
+        ],
+        "caption": "Fixed example random values for tracing"
+      },
+      "trace": {
+        "input": "1, 0",
+        "promptBefore": "Complete the trace table assuming the random values returned in order are ",
+        "headers": [
+          "Line",
+          "workload",
+          "resources",
+          "category",
+          "Output"
+        ],
+        "execution": [
+          10,
+          11,
+          12,
+          1,
+          2,
+          3,
+          13,
+          14,
+          15
+        ],
+        "algorithm": "Generate workload and resources → Call taskType → Apply override then OR condition → Output values and category."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Generate workload and resources"
+          ],
+          [
+            "process",
+            "Call taskType"
+          ]
+        ],
+        "decision": "Resources = 0?",
+        "yes": "Return Review; display",
+        "no": "If workload ≤ 4 OR resources = 3 return Independent; otherwise Supported"
+      }
+    }
+  },
+  {
+    "id": "j277-427-ocr-erl",
+    "challenge_id": "j277-427",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "427",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Random number generation"
+      ],
+      "learningFocus": "Chain two returning functions with selection and consistent state.",
+      "req": [
+        "Define resultCode with three outcomes based on score comparison.",
+        "Define points with the specified mapping.",
+        "Generate scores, call resultCode, pass its return value to points, and display four results."
+      ],
+      "hints": [
+        "Compare home > away first, then home < away.",
+        "Use code == \"H\" and code == \"D\" in points.",
+        "Store the returned result code so both output and points use the same value."
+      ],
+      "inlineHints": [
+        "Compare home > away first, then home < away.",
+        "Use code == \"H\" and code == \"D\" in points.",
+        "Store the returned result code so both output and points use the same value."
+      ],
+      "developmentChecks": [
+        "Force 3,1; check H and 3.",
+        "Force 0,0; check D and 1.",
+        "Force 0,5; check A and 0, then restore random."
+      ],
+      "tests": [
+        [
+          "Repeated normal runs (no input)",
+          "Two scores 0–5, the corresponding H/A/D result, and home points 3/0/1 respectively.",
+          "Normal"
+        ],
+        [
+          "Temporary test: substitute random results 3, 1 in order; restore random calls afterwards.",
+          "3\n1\nH\n3",
+          "Normal"
+        ],
+        [
+          "Temporary test: substitute random results 0, 0 in order; restore random calls afterwards.",
+          "0\n0\nD\n1",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 0, 5 in order; restore random calls afterwards.",
+          "0\n5\nA\n0",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 5, 5 in order; restore random calls afterwards.",
+          "5\n5\nD\n1",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 5, 0 in order; restore random calls afterwards.",
+          "5\n0\nH\n3",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 2, 3 in order; restore random calls afterwards.",
+          "2\n3\nA\n0",
+          "Normal"
+        ]
+      ],
+      "code": "function resultCode(home,away)\n    if home > away then\n        return \"H\"\n    elseif home < away then\n        return \"A\"\n    else\n        return \"D\"\n    endif\nendfunction\nfunction points(code)\n    if code == \"H\" then\n        return 3\n    elseif code == \"D\" then\n        return 1\n    else\n        return 0\n    endif\nendfunction\nhome = random(0,5)\naway = random(0,5)\nresult = resultCode(home,away)\nhomePoints = points(result)\nprint(home)\nprint(away)\nprint(result)\nprint(homePoints)",
+      "extra": "Calculate away points using a separate function.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "SIMULATE A MATCH RESULT",
+          "3, 1"
+        ],
+        "caption": "Fixed example random values for tracing"
+      },
+      "trace": {
+        "input": "3, 1",
+        "promptBefore": "Complete the trace table assuming the random values returned in order are ",
+        "headers": [
+          "Line",
+          "home",
+          "away",
+          "result",
+          "code",
+          "homePoints",
+          "Output"
+        ],
+        "execution": [
+          19,
+          20,
+          21,
+          1,
+          2,
+          3,
+          22,
+          10,
+          11,
+          12,
+          23,
+          24,
+          25,
+          26
+        ],
+        "algorithm": "Generate scores → Call resultCode → Call points with result → Display scores, result and points."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Generate home and away scores"
+          ],
+          [
+            "process",
+            "Call resultCode"
+          ]
+        ],
+        "decision": "Home wins?",
+        "yes": "Return H; call points; output 3 points",
+        "no": "If away wins return A and 0 points; otherwise D and 1 point"
+      }
+    }
+  },
+  {
+    "id": "j277-428-ocr-erl",
+    "challenge_id": "j277-428",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "428",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Random number generation"
+      ],
+      "learningFocus": "Combine weighted categories, an overriding rule and category-dependent calculation.",
+      "req": [
+        "Define route with the closure override and weighted intervals.",
+        "Define duration using routeName and congestion.",
+        "Generate both values, call both functions in order and display the four results."
+      ],
+      "hints": [
+        "Check congestion == 4 before any draw ranges.",
+        "North covers six draws, East four and West two.",
+        "Pass the returned route name to duration; Closed must return 0."
+      ],
+      "inlineHints": [
+        "Check congestion == 4 before any draw ranges.",
+        "North covers six draws, East four and West two.",
+        "Pass the returned route name to duration; Closed must return 0."
+      ],
+      "developmentChecks": [
+        "Force 6,2; check North and 14.",
+        "Force 7,2 and 11,2; check East and West.",
+        "Force 1,4; check Closed and 0; restore random."
+      ],
+      "tests": [
+        [
+          "Repeated normal runs (no input)",
+          "Draw 1–12, congestion 0–4, correct route and duration; Closed always has duration 0.",
+          "Normal"
+        ],
+        [
+          "Temporary test: substitute random results 6, 2 in order; restore random calls afterwards.",
+          "6\n2\nNorth\n14",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 7, 2 in order; restore random calls afterwards.",
+          "7\n2\nEast\n19",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 10, 0 in order; restore random calls afterwards.",
+          "10\n0\nEast\n15",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 11, 2 in order; restore random calls afterwards.",
+          "11\n2\nWest\n24",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 1, 4 in order; restore random calls afterwards.",
+          "1\n4\nClosed\n0",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 12, 3 in order; restore random calls afterwards.",
+          "12\n3\nWest\n26",
+          "Boundary"
+        ]
+      ],
+      "code": "function route(draw,congestion)\n    if congestion == 4 then\n        return \"Closed\"\n    elseif draw <= 6 then\n        return \"North\"\n    elseif draw <= 10 then\n        return \"East\"\n    else\n        return \"West\"\n    endif\nendfunction\nfunction duration(routeName,congestion)\n    if routeName == \"Closed\" then\n        return 0\n    elseif routeName == \"North\" then\n        return 10 + congestion * 2\n    elseif routeName == \"East\" then\n        return 15 + congestion * 2\n    else\n        return 20 + congestion * 2\n    endif\nendfunction\ndraw = random(1,12)\ncongestion = random(0,4)\nselected = route(draw,congestion)\nminutes = duration(selected,congestion)\nprint(draw)\nprint(congestion)\nprint(selected)\nprint(minutes)",
+      "extra": "Store the route base durations in an array and use an integer route code.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "SELECT A WEIGHTED ROUTE",
+          "6, 2"
+        ],
+        "caption": "Fixed example random values for tracing"
+      },
+      "trace": {
+        "input": "6, 2",
+        "promptBefore": "Complete the trace table assuming the random values returned in order are ",
+        "headers": [
+          "Line",
+          "draw",
+          "congestion",
+          "selected",
+          "routeName",
+          "minutes",
+          "Output"
+        ],
+        "execution": [
+          23,
+          24,
+          25,
+          1,
+          2,
+          4,
+          5,
+          26,
+          12,
+          13,
+          15,
+          16,
+          27,
+          28,
+          29,
+          30
+        ],
+        "algorithm": "Generate draw and congestion → Call route → Call duration with chosen route → Display."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Generate draw and congestion"
+          ],
+          [
+            "process",
+            "Call route"
+          ]
+        ],
+        "decision": "Congestion = 4?",
+        "yes": "Return Closed; duration 0",
+        "no": "Select weighted route; call duration; add congestion delay"
+      }
+    }
+  },
+  {
+    "id": "j277-429-ocr-erl",
+    "challenge_id": "j277-429",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "429",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Random number generation"
+      ],
+      "learningFocus": "Combine random draws, indexed Boolean flags, duplicate rejection and bounded termination.",
+      "req": [
+        "Populate labels and initialise all used flags to false.",
+        "Use a while loop with both acceptance and draw limits. Increment draws for every random call; accept and mark only unused indices.",
+        "Display each accepted label immediately, then accepted count and draw count."
+      ],
+      "hints": [
+        "Use used[index] == false.",
+        "Increment draws even if the index is rejected.",
+        "Use while accepted < 3 AND draws < 6."
+      ],
+      "inlineHints": [
+        "Use used[index] == false.",
+        "Increment draws even if the index is rejected.",
+        "Use while accepted < 3 AND draws < 6."
+      ],
+      "developmentChecks": [
+        "Force 2,2,4,0; check C,E,A then 3,4.",
+        "Force six zeros; check A then 1,6.",
+        "Restore random and confirm no duplicate accepted labels and at most six draws."
+      ],
+      "tests": [
+        [
+          "Repeated normal runs (no input)",
+          "One to three distinct labels from A–E followed by accepted count and draw count (at most six).",
+          "Normal"
+        ],
+        [
+          "Temporary test: substitute random results 2, 2, 4, 0 in order; restore random calls afterwards (use successive values in the loop).",
+          "C\nE\nA\n3\n4",
+          "Normal"
+        ],
+        [
+          "Temporary test: substitute random results 0, 0, 0, 0, 0, 0 in order; restore random calls afterwards (use successive values in the loop).",
+          "A\n1\n6",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 0, 1, 2 in order; restore random calls afterwards (use successive values in the loop).",
+          "A\nB\nC\n3\n3",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 4, 4, 4, 4, 3, 4 in order; restore random calls afterwards (use successive values in the loop).",
+          "E\nD\n2\n6",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 1, 1, 2, 2, 1, 3 in order; restore random calls afterwards (use successive values in the loop).",
+          "B\nC\nD\n3\n6",
+          "Boundary"
+        ]
+      ],
+      "code": "array labels[5]\nlabels[0] = \"A\"\nlabels[1] = \"B\"\nlabels[2] = \"C\"\nlabels[3] = \"D\"\nlabels[4] = \"E\"\narray used[5]\nfor i = 0 to 4\n    used[i] = false\nnext i\naccepted = 0\ndraws = 0\nwhile accepted < 3 AND draws < 6\n    index = random(0,4)\n    draws = draws + 1\n    if used[index] == false then\n        used[index] = true\n        accepted = accepted + 1\n        print(labels[index])\n    endif\nendwhile\nprint(accepted)\nprint(draws)",
+      "extra": "Display the number of rejected duplicate draws.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "DRAW A UNIQUE SAMPLE",
+          "2, 2, 4, 0"
+        ],
+        "caption": "Fixed example random values for tracing"
+      },
+      "trace": {
+        "input": "2, 2, 4, 0",
+        "promptBefore": "Complete the trace table assuming the random values returned in order are ",
+        "headers": [
+          "Line",
+          "i",
+          "index",
+          "used[index]",
+          "accepted",
+          "draws",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          8,
+          9,
+          8,
+          9,
+          8,
+          9,
+          8,
+          9,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          13,
+          14,
+          15,
+          16,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          13,
+          22,
+          23
+        ],
+        "algorithm": "Initialise arrays and counters → Draw while both limits permit → Reject used index or accept and mark → Report counts."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Populate labels and initialise used flags"
+          ],
+          [
+            "process",
+            "Set accepted and draws to zero"
+          ]
+        ],
+        "decision": "Accepted < 3 AND draws < 6?",
+        "loop": [
+          [
+            "process",
+            "Generate index; increment draws"
+          ],
+          [
+            "process",
+            "If unused, mark used and increment accepted"
+          ],
+          [
+            "io",
+            "Output accepted label only"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output accepted count and draw count"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-430-ocr-erl",
+    "challenge_id": "j277-430",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "430",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Random number generation"
+      ],
+      "learningFocus": "Maintain current and previous values and update a running maximum.",
+      "req": [
+        "Initialise currentRun and longest to 0, and previous to -1 (not a valid bit).",
+        "Generate and display eight bits; if bit matches previous increase currentRun, otherwise reset to 1. Update longest and previous.",
+        "Display longest once after the loop."
+      ],
+      "hints": [
+        "Use -1 as the initial previous value so the first bit starts a new run.",
+        "Update longest after both branches of the run comparison.",
+        "Assign previous = bit at the end of every iteration."
+      ],
+      "inlineHints": [
+        "Use -1 as the initial previous value so the first bit starts a new run.",
+        "Update longest after both branches of the run comparison.",
+        "Assign previous = bit at the end of every iteration."
+      ],
+      "developmentChecks": [
+        "Force 0,0,1,1,1,0,1,1; check longest 3.",
+        "Test eight equal bits and alternating bits.",
+        "Test a longest run at the end, then restore random."
+      ],
+      "tests": [
+        [
+          "Repeated normal runs (no input)",
+          "Eight bits followed by the longest consecutive identical run length (1–8).",
+          "Normal"
+        ],
+        [
+          "Temporary test: substitute random results 0, 0, 1, 1, 1, 0, 1, 1 in order; restore random calls afterwards (use successive values in the loop).",
+          "0\n0\n1\n1\n1\n0\n1\n1\n3",
+          "Normal"
+        ],
+        [
+          "Temporary test: substitute random results 0, 0, 0, 0, 0, 0, 0, 0 in order; restore random calls afterwards (use successive values in the loop).",
+          "0\n0\n0\n0\n0\n0\n0\n0\n8",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 0, 1, 0, 1, 0, 1, 0, 1 in order; restore random calls afterwards (use successive values in the loop).",
+          "0\n1\n0\n1\n0\n1\n0\n1\n1",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 1, 0, 1, 0, 0, 0, 0, 0 in order; restore random calls afterwards (use successive values in the loop).",
+          "1\n0\n1\n0\n0\n0\n0\n0\n5",
+          "Normal"
+        ],
+        [
+          "Temporary test: substitute random results 1, 1, 1, 0, 1, 0, 1, 0 in order; restore random calls afterwards (use successive values in the loop).",
+          "1\n1\n1\n0\n1\n0\n1\n0\n3",
+          "Normal"
+        ]
+      ],
+      "code": "previous = -1\ncurrentRun = 0\nlongest = 0\nfor i = 1 to 8\n    bit = random(0,1)\n    print(bit)\n    if bit == previous then\n        currentRun = currentRun + 1\n    else\n        currentRun = 1\n    endif\n    if currentRun > longest then\n        longest = currentRun\n    endif\n    previous = bit\nnext i\nprint(longest)",
+      "extra": "Also record the bit value belonging to the first longest run.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "FIND THE LONGEST RUN",
+          "0, 0, 1, 1, 1, 0, 1, 1"
+        ],
+        "caption": "Fixed example random values for tracing"
+      },
+      "trace": {
+        "input": "0, 0, 1, 1, 1, 0, 1, 1",
+        "promptBefore": "Complete the trace table assuming the random values returned in order are ",
+        "headers": [
+          "Line",
+          "i",
+          "bit",
+          "previous",
+          "currentRun",
+          "longest",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          10,
+          12,
+          13,
+          15,
+          4,
+          5,
+          6,
+          7,
+          8,
+          12,
+          13,
+          15,
+          4,
+          5,
+          6,
+          7,
+          10,
+          12,
+          15,
+          4,
+          5,
+          6,
+          7,
+          8,
+          12,
+          15,
+          4,
+          5,
+          6,
+          7,
+          8,
+          12,
+          13,
+          15,
+          4,
+          5,
+          6,
+          7,
+          10,
+          12,
+          15,
+          4,
+          5,
+          6,
+          7,
+          10,
+          12,
+          15,
+          4,
+          5,
+          6,
+          7,
+          8,
+          12,
+          15,
+          17
+        ],
+        "algorithm": "Initialise run state → Generate and display each bit → Extend or reset run → Update maximum and previous → Output longest."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Set previous = -1; currentRun = 0; longest = 0"
+          ],
+          [
+            "process",
+            "Set i = 1"
+          ]
+        ],
+        "decision": "i ≤ 8?",
+        "loop": [
+          [
+            "process",
+            "Generate bit and output"
+          ],
+          [
+            "process",
+            "If same as previous extend run; otherwise reset"
+          ],
+          [
+            "process",
+            "Update longest if needed; set previous to bit"
+          ],
+          [
+            "process",
+            "Increase i by 1"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output longest"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-431-ocr-erl",
+    "challenge_id": "j277-431",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "431",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Random number generation"
+      ],
+      "learningFocus": "Combine nested iteration, two-dimensional random indexing and counting tied maxima.",
+      "req": [
+        "Declare and initialise the 2D visits array with nested loops.",
+        "Generate six coordinate pairs, display each pair and update the selected cell.",
+        "Traverse the array; reset ties to 1 on a new maximum, increment ties for an equal maximum. Display highest and ties."
+      ],
+      "hints": [
+        "Use visits[row,column] = visits[row,column] + 1.",
+        "When a new maximum is found, earlier ties are no longer relevant.",
+        "Use elseif visits[row,column] == highest then to count ties."
+      ],
+      "inlineHints": [
+        "Use visits[row,column] = visits[row,column] + 1.",
+        "When a new maximum is found, earlier ties are no longer relevant.",
+        "Use elseif visits[row,column] == highest then to count ties."
+      ],
+      "developmentChecks": [
+        "Force pairs 0,0; 0,0; 0,1; 1,2; 1,2; 1,1. Check highest 2 and ties 2.",
+        "Test six visits to one cell and one visit to every cell.",
+        "Restore random and check the six cell counts sum to six."
+      ],
+      "tests": [
+        [
+          "Repeated normal runs (no input)",
+          "Six lines of valid row,column coordinates; then the maximum cell count and number of cells tied at that maximum.",
+          "Normal"
+        ],
+        [
+          "Temporary test: substitute random results 0, 0, 0, 0, 0, 1, 1, 2, 1, 2, 1, 1 in order; restore random calls afterwards (use successive values in the loop).",
+          "0,0\n0,0\n0,1\n1,2\n1,2\n1,1\n2\n2",
+          "Normal"
+        ],
+        [
+          "Temporary test: substitute random results 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 in order; restore random calls afterwards (use successive values in the loop).",
+          "0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n6\n1",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 0, 0, 0, 1, 0, 2, 1, 0, 1, 1, 1, 2 in order; restore random calls afterwards (use successive values in the loop).",
+          "0,0\n0,1\n0,2\n1,0\n1,1\n1,2\n1\n6",
+          "Boundary"
+        ],
+        [
+          "Temporary test: substitute random results 1, 2, 1, 2, 1, 2, 0, 0, 0, 0, 0, 0 in order; restore random calls afterwards (use successive values in the loop).",
+          "1,2\n1,2\n1,2\n0,0\n0,0\n0,0\n3\n2",
+          "Normal"
+        ],
+        [
+          "Temporary test: substitute random results 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2 in order; restore random calls afterwards (use successive values in the loop).",
+          "1,2\n1,2\n1,2\n1,2\n1,2\n1,2\n6\n1",
+          "Boundary"
+        ]
+      ],
+      "code": "array visits[2,3]\nfor row = 0 to 1\n    for column = 0 to 2\n        visits[row,column] = 0\n    next column\nnext row\nfor i = 1 to 6\n    row = random(0,1)\n    column = random(0,2)\n    print(str(row) + \",\" + str(column))\n    visits[row,column] = visits[row,column] + 1\nnext i\nhighest = 0\nties = 0\nfor row = 0 to 1\n    for column = 0 to 2\n        if visits[row,column] > highest then\n            highest = visits[row,column]\n            ties = 1\n        elseif visits[row,column] == highest then\n            ties = ties + 1\n        endif\n    next column\nnext row\nprint(highest)\nprint(ties)",
+      "extra": "Display the coordinates of every cell tied for highest using another nested loop.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "COUNT VISITS TO A GRID",
+          "0, 0, 0, 0, 0, 1, 1, 2, 1, 2, 1, 1"
+        ],
+        "caption": "Fixed example random values for tracing"
+      },
+      "trace": {
+        "input": "0, 0, 0, 0, 0, 1, 1, 2, 1, 2, 1, 1",
+        "promptBefore": "Complete the trace table assuming the random values returned in order are ",
+        "headers": [
+          "Line",
+          "row",
+          "column",
+          "i",
+          "visits[row,column]",
+          "highest",
+          "ties",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          3,
+          4,
+          3,
+          4,
+          2,
+          3,
+          4,
+          3,
+          4,
+          3,
+          4,
+          7,
+          8,
+          9,
+          10,
+          11,
+          7,
+          8,
+          9,
+          10,
+          11,
+          7,
+          8,
+          9,
+          10,
+          11,
+          7,
+          8,
+          9,
+          10,
+          11,
+          7,
+          8,
+          9,
+          10,
+          11,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          16,
+          17,
+          20,
+          16,
+          17,
+          20,
+          15,
+          16,
+          17,
+          20,
+          16,
+          17,
+          20,
+          16,
+          17,
+          20,
+          21,
+          25,
+          26
+        ],
+        "algorithm": "Initialise grid → Generate six pairs and count visits → Traverse grid, tracking maximum and ties → Output both."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Initialise 2D array using nested loops"
+          ],
+          [
+            "process",
+            "Set i = 1"
+          ]
+        ],
+        "decision": "i ≤ 6?",
+        "loop": [
+          [
+            "process",
+            "Generate row and column"
+          ],
+          [
+            "io",
+            "Output coordinates and increment visits at selected cell"
+          ],
+          [
+            "process",
+            "Increase i by 1"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "Traverse grid with nested loops; update highest and ties"
+          ],
+          [
+            "io",
+            "Output highest and ties"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-432-ocr-erl",
+    "challenge_id": "j277-432",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "432",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Identify and extract two named fields of a fixed-format record.",
+      "req": [
+        "Input a five-character record.",
+        "Extract the two-character section and three-character shelf ID into separate variables.",
+        "Display section then shelf ID."
+      ],
+      "hints": [
+        "Use substring(0,2) for the section.",
+        "The shelf ID starts at index 2; use substring(2,3).",
+        "Keep shelfID as text to preserve zeros."
+      ],
+      "inlineHints": [
+        "Use substring(0,2) for the section.",
+        "The shelf ID starts at index 2; use substring(2,3).",
+        "Keep shelfID as text to preserve zeros."
+      ],
+      "developmentChecks": [
+        "Enter AB007; check AB and 007.",
+        "Check the section is exactly two characters.",
+        "Try ZZ000 and make sure all three zeros remain."
+      ],
+      "tests": [
+        [
+          "AB007",
+          "AB\n007",
+          "Normal"
+        ],
+        [
+          "AA000",
+          "AA\n000",
+          "Boundary"
+        ],
+        [
+          "ZZ999",
+          "ZZ\n999",
+          "Boundary"
+        ],
+        [
+          "CS120",
+          "CS\n120",
+          "Normal"
+        ]
+      ],
+      "code": "record = input(\"Shelf record\")\nsection = record.substring(0,2)\nshelfID = record.substring(2,3)\nprint(section)\nprint(shelfID)",
+      "extra": "Add a one-character floor code to the end and extract it.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "READ A SHELF LABEL",
+          "AB007"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "AB007",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "record",
+          "section",
+          "shelfID",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "algorithm": "Input record → Extract named fields → Display fields."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input shelf record"
+          ],
+          [
+            "process",
+            "Extract section and shelf ID"
+          ],
+          [
+            "io",
+            "Output both fields"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-433-ocr-erl",
+    "challenge_id": "j277-433",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "433",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Construct a record from separate fields rather than extracting one.",
+      "req": [
+        "Input equipment ID and condition as text.",
+        "Join the fields in ID-first order.",
+        "Display the completed record once."
+      ],
+      "hints": [
+        "Use input() without int() for the ID.",
+        "Use equipmentID + condition.",
+        "Do not add spaces or punctuation."
+      ],
+      "inlineHints": [
+        "Use input() without int() for the ID.",
+        "Use equipmentID + condition.",
+        "Do not add spaces or punctuation."
+      ],
+      "developmentChecks": [
+        "Enter 025 and G; check 025G.",
+        "Try 000 and R; verify leading zeros survive.",
+        "Check only one completed record is displayed."
+      ],
+      "tests": [
+        [
+          "025, G",
+          "025G",
+          "Normal"
+        ],
+        [
+          "000, R",
+          "000R",
+          "Boundary"
+        ],
+        [
+          "999, G",
+          "999G",
+          "Boundary"
+        ],
+        [
+          "314, R",
+          "314R",
+          "Normal"
+        ]
+      ],
+      "code": "equipmentID = input(\"Equipment ID\")\ncondition = input(\"Condition\")\nrecord = equipmentID + condition\nprint(record)",
+      "extra": "Add a two-character department code before the ID.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "MAKE A KIT RECORD",
+          "025, G"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "025, G",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "equipmentID",
+          "condition",
+          "record",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "algorithm": "Input two fields → Join into one record → Display."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input ID and condition"
+          ],
+          [
+            "process",
+            "Join fields in order"
+          ],
+          [
+            "io",
+            "Output record"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-434-ocr-erl",
+    "challenge_id": "j277-434",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "434",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Distinguish text identifiers from numeric record fields.",
+      "req": [
+        "Input the record and extract the two-character product code.",
+        "Extract the last three characters and cast to an integer.",
+        "Display product code and quantity in order."
+      ],
+      "hints": [
+        "Use substring(0,2) and substring(2,3).",
+        "Use int() only on the quantity.",
+        "For 005, the integer output is 5."
+      ],
+      "inlineHints": [
+        "Use substring(0,2) and substring(2,3).",
+        "Use int() only on the quantity.",
+        "For 005, the integer output is 5."
+      ],
+      "developmentChecks": [
+        "Enter AP005; check AP then 5.",
+        "Enter AP000; check 0.",
+        "Ensure the product code stays as text."
+      ],
+      "tests": [
+        [
+          "AP005",
+          "AP\n5",
+          "Normal"
+        ],
+        [
+          "BN000",
+          "BN\n0",
+          "Boundary"
+        ],
+        [
+          "CR999",
+          "CR\n999",
+          "Boundary"
+        ],
+        [
+          "JU120",
+          "JU\n120",
+          "Normal"
+        ]
+      ],
+      "code": "record = input(\"Stock record\")\nproduct = record.substring(0,2)\nquantity = int(record.substring(2,3))\nprint(product)\nprint(quantity)",
+      "extra": "Calculate and display the quantity after adding ten items.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "READ A SNACK RECORD",
+          "AP005"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "AP005",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "record",
+          "product",
+          "quantity",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "algorithm": "Input stock record → Extract product → Extract and cast quantity → Display."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input stock record"
+          ],
+          [
+            "process",
+            "Extract product and cast quantity"
+          ],
+          [
+            "io",
+            "Output product and quantity"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-435-ocr-erl",
+    "challenge_id": "j277-435",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "435",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Make a decision based on a named field within a record.",
+      "req": [
+        "Input the four-character record.",
+        "Extract its final status character.",
+        "Use selection to display the appropriate message."
+      ],
+      "hints": [
+        "Use substring(3,1).",
+        "Compare status == \"C\".",
+        "Use else for Waiting."
+      ],
+      "inlineHints": [
+        "Use substring(3,1).",
+        "Compare status == \"C\".",
+        "Use else for Waiting."
+      ],
+      "developmentChecks": [
+        "Enter 123C; check Collected.",
+        "Enter 123W; check Waiting.",
+        "Try ID 000 with both statuses."
+      ],
+      "tests": [
+        [
+          "123C",
+          "Collected",
+          "Normal"
+        ],
+        [
+          "123W",
+          "Waiting",
+          "Normal"
+        ],
+        [
+          "000C",
+          "Collected",
+          "Boundary"
+        ],
+        [
+          "999W",
+          "Waiting",
+          "Boundary"
+        ]
+      ],
+      "code": "record = input(\"Parcel record\")\nstatus = record.substring(3,1)\nif status == \"C\" then\n    print(\"Collected\")\nelse\n    print(\"Waiting\")\nendif",
+      "extra": "Display the parcel ID before the status message.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CHECK A PARCEL RECORD",
+          "123C"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "123C",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "record",
+          "status",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "algorithm": "Input record → Extract status → Select message."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input parcel record"
+          ],
+          [
+            "process",
+            "Extract status"
+          ]
+        ],
+        "decision": "Status = C?",
+        "yes": "Output Collected",
+        "no": "Output Waiting"
+      }
+    }
+  },
+  {
+    "id": "j277-436-ocr-erl",
+    "challenge_id": "j277-436",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "436",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Use a numeric field from a record in a threshold comparison.",
+      "req": [
+        "Input the record and extract its quantity field.",
+        "Cast the quantity to an integer.",
+        "Use selection to display Available or Out of stock."
+      ],
+      "hints": [
+        "The quantity starts at index 2.",
+        "Use int(record.substring(2,2)).",
+        "Compare quantity >= 1."
+      ],
+      "inlineHints": [
+        "The quantity starts at index 2.",
+        "Use int(record.substring(2,2)).",
+        "Compare quantity >= 1."
+      ],
+      "developmentChecks": [
+        "Enter TB05; check Available.",
+        "Test TB00 and TB01.",
+        "Check the comparison uses quantity, not the entire record."
+      ],
+      "tests": [
+        [
+          "TB05",
+          "Available",
+          "Normal"
+        ],
+        [
+          "TB00",
+          "Out of stock",
+          "Boundary"
+        ],
+        [
+          "TB01",
+          "Available",
+          "Boundary"
+        ],
+        [
+          "BK99",
+          "Available",
+          "Boundary"
+        ]
+      ],
+      "code": "record = input(\"Loan record\")\nquantity = int(record.substring(2,2))\nif quantity >= 1 then\n    print(\"Available\")\nelse\n    print(\"Out of stock\")\nendif",
+      "extra": "Display Low stock for quantities 1 to 3.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CHECK A LOAN QUANTITY",
+          "TB05"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "TB05",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "record",
+          "quantity",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "algorithm": "Input record → Extract and cast quantity → Compare threshold → Output status."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input loan record"
+          ],
+          [
+            "process",
+            "Extract numeric quantity"
+          ]
+        ],
+        "decision": "Quantity ≥ 1?",
+        "yes": "Output Available",
+        "no": "Output Out of stock"
+      }
+    }
+  },
+  {
+    "id": "j277-437-ocr-erl",
+    "challenge_id": "j277-437",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "437",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Compare corresponding fields of two records.",
+      "req": [
+        "Input two records separately.",
+        "Extract each three-character ID.",
+        "Compare the IDs and display the correct message."
+      ],
+      "hints": [
+        "Use substring(0,3) for both records.",
+        "Compare firstID == secondID.",
+        "Ignore the final team letter."
+      ],
+      "inlineHints": [
+        "Use substring(0,3) for both records.",
+        "Compare firstID == secondID.",
+        "Ignore the final team letter."
+      ],
+      "developmentChecks": [
+        "Enter 007A and 007B; check Same player.",
+        "Enter 007A and 008A; check Different players.",
+        "Test two identical records."
+      ],
+      "tests": [
+        [
+          "007A, 007B",
+          "Same player",
+          "Normal"
+        ],
+        [
+          "007A, 008A",
+          "Different players",
+          "Normal"
+        ],
+        [
+          "000A, 000A",
+          "Same player",
+          "Boundary"
+        ],
+        [
+          "999B, 000B",
+          "Different players",
+          "Boundary"
+        ]
+      ],
+      "code": "firstRecord = input(\"First record\")\nsecondRecord = input(\"Second record\")\nfirstID = firstRecord.substring(0,3)\nsecondID = secondRecord.substring(0,3)\nif firstID == secondID then\n    print(\"Same player\")\nelse\n    print(\"Different players\")\nendif",
+      "extra": "Also compare the team codes when the IDs match.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CHECK MATCHING IDS",
+          "007A, 007B"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "007A, 007B",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "firstRecord",
+          "secondRecord",
+          "firstID",
+          "secondID",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "algorithm": "Input records → Extract IDs → Compare IDs → Display decision."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input both records"
+          ],
+          [
+            "process",
+            "Extract both ID fields"
+          ]
+        ],
+        "decision": "IDs match?",
+        "yes": "Output Same player",
+        "no": "Output Different players"
+      }
+    }
+  },
+  {
+    "id": "j277-438-ocr-erl",
+    "challenge_id": "j277-438",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "438",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Repeat extraction of one field across multiple records.",
+      "req": [
+        "Use a for loop that repeats three times.",
+        "Input a record and extract its final two characters inside the loop.",
+        "Display each room number as text."
+      ],
+      "hints": [
+        "Use for i = 1 to 3.",
+        "Use substring(2,2) inside the loop.",
+        "Do not cast the room number to an integer."
+      ],
+      "inlineHints": [
+        "Use for i = 1 to 3.",
+        "Use substring(2,2) inside the loop.",
+        "Do not cast the room number to an integer."
+      ],
+      "developmentChecks": [
+        "Enter AB03, CD12, EF09; check 03, 12, 09.",
+        "Check three output lines.",
+        "Check 00 and 99 remain two-character values."
+      ],
+      "tests": [
+        [
+          "AB03, CD12, EF09",
+          "03\n12\n09",
+          "Normal"
+        ],
+        [
+          "AA00, BB01, CC02",
+          "00\n01\n02",
+          "Boundary"
+        ],
+        [
+          "ZZ99, ZZ99, ZZ99",
+          "99\n99\n99",
+          "Boundary"
+        ]
+      ],
+      "code": "for i = 1 to 3\n    record = input(\"Room record\")\n    roomNumber = record.substring(2,2)\n    print(roomNumber)\nnext i",
+      "extra": "Display the building code before each room number.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "PRINT ROOM NUMBERS",
+          "AB03, CD12, EF09"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "AB03, CD12, EF09",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "i",
+          "record",
+          "roomNumber",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4
+        ],
+        "algorithm": "Repeat three times → Input record → Extract room number → Display."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Set i = 1"
+          ]
+        ],
+        "decision": "i ≤ 3?",
+        "loop": [
+          [
+            "io",
+            "Input room record"
+          ],
+          [
+            "process",
+            "Extract room number"
+          ],
+          [
+            "io",
+            "Output room number"
+          ],
+          [
+            "process",
+            "Increase i by 1"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-439-ocr-erl",
+    "challenge_id": "j277-439",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "439",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Accumulate numeric fields from a sequence of records.",
+      "req": [
+        "Initialise total to zero.",
+        "Repeat three times: input record, extract its quantity as an integer and add it to total.",
+        "Display total after the loop."
+      ],
+      "hints": [
+        "Use int(record.substring(2,2)).",
+        "Keep total = total + quantity inside the loop.",
+        "Print total only after next i."
+      ],
+      "inlineHints": [
+        "Use int(record.substring(2,2)).",
+        "Keep total = total + quantity inside the loop.",
+        "Print total only after next i."
+      ],
+      "developmentChecks": [
+        "Enter PA04, BR07, IN02; check total 13.",
+        "Test three quantities of 00 and three of 99.",
+        "Check there is only one output line."
+      ],
+      "tests": [
+        [
+          "PA04, BR07, IN02",
+          "13",
+          "Normal"
+        ],
+        [
+          "PA00, BR00, IN00",
+          "0",
+          "Boundary"
+        ],
+        [
+          "PA99, BR99, IN99",
+          "297",
+          "Boundary"
+        ],
+        [
+          "PA01, BR00, IN05",
+          "6",
+          "Normal"
+        ]
+      ],
+      "code": "total = 0\nfor i = 1 to 3\n    record = input(\"Stock record\")\n    quantity = int(record.substring(2,2))\n    total = total + quantity\nnext i\nprint(total)",
+      "extra": "Calculate and display the average quantity.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "TOTAL THE STOCK RECORDS",
+          "PA04, BR07, IN02"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "PA04, BR07, IN02",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "i",
+          "record",
+          "quantity",
+          "total",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          2,
+          3,
+          4,
+          5,
+          2,
+          3,
+          4,
+          5,
+          7
+        ],
+        "algorithm": "Initialise total → Repeat record input and quantity extraction → Accumulate → Display total."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Set total = 0; i = 1"
+          ]
+        ],
+        "decision": "i ≤ 3?",
+        "loop": [
+          [
+            "io",
+            "Input stock record"
+          ],
+          [
+            "process",
+            "Extract and cast quantity"
+          ],
+          [
+            "process",
+            "Add quantity to total"
+          ],
+          [
+            "process",
+            "Increase i by 1"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output total"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-440-ocr-erl",
+    "challenge_id": "j277-440",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "440",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Count records satisfying a condition on one field.",
+      "req": [
+        "Initialise returned to zero and repeat four times.",
+        "Input a record and extract its status; increase returned only when the status is R.",
+        "Display returned after the loop."
+      ],
+      "hints": [
+        "Use substring(3,1) to extract the status.",
+        "Put if status == \"R\" then inside the loop.",
+        "Do not increase returned for O."
+      ],
+      "inlineHints": [
+        "Use substring(3,1) to extract the status.",
+        "Put if status == \"R\" then inside the loop.",
+        "Do not increase returned for O."
+      ],
+      "developmentChecks": [
+        "Enter 001R, 002O, 003R, 004O; check 2.",
+        "Test all outstanding and all returned.",
+        "Check the output is one count from 0 to 4."
+      ],
+      "tests": [
+        [
+          "001R, 002O, 003R, 004O",
+          "2",
+          "Normal"
+        ],
+        [
+          "001O, 002O, 003O, 004O",
+          "0",
+          "Boundary"
+        ],
+        [
+          "001R, 002R, 003R, 004R",
+          "4",
+          "Boundary"
+        ],
+        [
+          "001O, 002R, 003O, 004O",
+          "1",
+          "Normal"
+        ]
+      ],
+      "code": "returned = 0\nfor i = 1 to 4\n    record = input(\"Loan record\")\n    status = record.substring(3,1)\n    if status == \"R\" then\n        returned = returned + 1\n    endif\nnext i\nprint(returned)",
+      "extra": "Also display the number of outstanding books.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "COUNT RETURNED BOOKS",
+          "001R, 002O, 003R, 004O"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "001R, 002O, 003R, 004O",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "i",
+          "record",
+          "status",
+          "returned",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          2,
+          3,
+          4,
+          5,
+          2,
+          3,
+          4,
+          5,
+          6,
+          2,
+          3,
+          4,
+          5,
+          9
+        ],
+        "algorithm": "Initialise count → Input and extract status four times → Count returned records → Display count."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Set returned = 0; i = 1"
+          ]
+        ],
+        "decision": "i ≤ 4?",
+        "loop": [
+          [
+            "io",
+            "Input loan record"
+          ],
+          [
+            "process",
+            "Extract status"
+          ],
+          [
+            "process",
+            "If status is R increment returned"
+          ],
+          [
+            "process",
+            "Increase i by 1"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output returned"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-441-ocr-erl",
+    "challenge_id": "j277-441",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "441",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Reconstruct a fixed-format record while changing one field.",
+      "req": [
+        "Input the existing record and replacement destination.",
+        "Extract the ID and status fields.",
+        "Join the ID, new destination and original status in order and display the updated record."
+      ],
+      "hints": [
+        "Use substring(0,3) for ID.",
+        "Use substring(5,1) for status.",
+        "Join the three fields without spaces."
+      ],
+      "inlineHints": [
+        "Use substring(0,3) for ID.",
+        "Use substring(5,1) for status.",
+        "Join the three fields without spaces."
+      ],
+      "developmentChecks": [
+        "Enter 007ABW and CD; check 007CDW.",
+        "Check the leading zero and status survive.",
+        "Try a destination that is unchanged."
+      ],
+      "tests": [
+        [
+          "007ABW, CD",
+          "007CDW",
+          "Normal"
+        ],
+        [
+          "000AAC, ZZ",
+          "000ZZC",
+          "Boundary"
+        ],
+        [
+          "999ZZW, AA",
+          "999AAW",
+          "Boundary"
+        ],
+        [
+          "123ABC, AB",
+          "123ABC",
+          "Normal"
+        ]
+      ],
+      "code": "record = input(\"Delivery record\")\ndestination = input(\"New destination\")\ndeliveryID = record.substring(0,3)\nstatus = record.substring(5,1)\nupdated = deliveryID + destination + status\nprint(updated)",
+      "extra": "Input a replacement status as well.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "UPDATE A DELIVERY RECORD",
+          "007ABW, CD"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "007ABW, CD",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "record",
+          "destination",
+          "deliveryID",
+          "status",
+          "updated",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "algorithm": "Input record and destination → Extract retained fields → Reconstruct record → Output."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input record and new destination"
+          ],
+          [
+            "process",
+            "Extract delivery ID and status"
+          ],
+          [
+            "process",
+            "Construct updated record"
+          ],
+          [
+            "io",
+            "Output updated record"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-442-ocr-erl",
+    "challenge_id": "j277-442",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "442",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Extract mixed-type fields and calculate a derived value.",
+      "req": [
+        "Input the record and extract ticket type, quantity and unit price.",
+        "Cast only the quantity and price fields to integers.",
+        "Multiply quantity by unit price and display type followed by total."
+      ],
+      "hints": [
+        "Use substring(0,2), substring(2,2) and substring(4,3).",
+        "Use int() for both numeric fields.",
+        "The price is already in pence."
+      ],
+      "inlineHints": [
+        "Use substring(0,2), substring(2,2) and substring(4,3).",
+        "Use int() for both numeric fields.",
+        "The price is already in pence."
+      ],
+      "developmentChecks": [
+        "Enter AD03075; check 3 times 75 is 225.",
+        "Test quantity zero and maximum fields.",
+        "Check type stays as text."
+      ],
+      "tests": [
+        [
+          "AD03075",
+          "AD\n225",
+          "Normal"
+        ],
+        [
+          "CH00099",
+          "CH\n0",
+          "Boundary"
+        ],
+        [
+          "AD99999",
+          "AD\n98901",
+          "Boundary"
+        ],
+        [
+          "ST01005",
+          "ST\n5",
+          "Normal"
+        ]
+      ],
+      "code": "record = input(\"Ticket record\")\nticketType = record.substring(0,2)\nquantity = int(record.substring(2,2))\nprice = int(record.substring(4,3))\ntotal = quantity * price\nprint(ticketType)\nprint(total)",
+      "extra": "Display quantity and unit price as separate additional lines.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CALCULATE A TICKET SALE",
+          "AD03075"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "AD03075",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "record",
+          "ticketType",
+          "quantity",
+          "price",
+          "total",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "algorithm": "Input record → Extract and cast fields → Calculate total → Display type and cost."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input ticket record"
+          ],
+          [
+            "process",
+            "Extract three fields and cast numeric fields"
+          ],
+          [
+            "process",
+            "Calculate total cost"
+          ],
+          [
+            "io",
+            "Output type and total"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-443-ocr-erl",
+    "challenge_id": "j277-443",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "443",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Construct a mixed-field record using casting and retain a separate derived result.",
+      "req": [
+        "Input ID as text and cast both scores to integers.",
+        "Calculate total and construct ID + score digits + A using str().",
+        "Display the record and total on separate lines."
+      ],
+      "hints": [
+        "Use str(first) and str(second) when concatenating.",
+        "Do not convert the ID to an integer.",
+        "The record stores individual scores, not their sum."
+      ],
+      "inlineHints": [
+        "Use str(first) and str(second) when concatenating.",
+        "Do not convert the ID to an integer.",
+        "The record stores individual scores, not their sum."
+      ],
+      "developmentChecks": [
+        "Enter 007, 3, 8; check 00738A and 11.",
+        "Try zero scores and two nines.",
+        "Check the record always has six characters."
+      ],
+      "tests": [
+        [
+          "007, 3, 8",
+          "00738A\n11",
+          "Normal"
+        ],
+        [
+          "000, 0, 0",
+          "00000A\n0",
+          "Boundary"
+        ],
+        [
+          "999, 9, 9",
+          "99999A\n18",
+          "Boundary"
+        ],
+        [
+          "123, 0, 9",
+          "12309A\n9",
+          "Normal"
+        ]
+      ],
+      "code": "participantID = input(\"Participant ID\")\nfirst = int(input(\"First score\"))\nsecond = int(input(\"Second score\"))\ntotal = first + second\nrecord = participantID + str(first) + str(second) + \"A\"\nprint(record)\nprint(total)",
+      "extra": "Input an attendance code instead of always using A.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "BUILD A SCORE RECORD",
+          "007, 3, 8"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "007, 3, 8",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "participantID",
+          "first",
+          "second",
+          "total",
+          "record",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "algorithm": "Input ID and scores → Calculate total → Construct record → Display both."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input ID and two scores"
+          ],
+          [
+            "process",
+            "Calculate total"
+          ],
+          [
+            "process",
+            "Build record with text casting"
+          ],
+          [
+            "io",
+            "Output record and total"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-444-ocr-erl",
+    "challenge_id": "j277-444",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "444",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Use a compound decision involving two different record fields.",
+      "req": [
+        "Input record and extract age and status.",
+        "Convert age to an integer.",
+        "Use AND to check both conditions and display the decision."
+      ],
+      "hints": [
+        "Age starts at index 3 and has length 2.",
+        "Status is at index 5.",
+        "Use age >= 16 AND status == \"A\"."
+      ],
+      "inlineHints": [
+        "Age starts at index 3 and has length 2.",
+        "Status is at index 5.",
+        "Use age >= 16 AND status == \"A\"."
+      ],
+      "developmentChecks": [
+        "Test 00716A; check Admit.",
+        "Test 00715A and 00716E; both Refuse.",
+        "Check both conditions are required."
+      ],
+      "tests": [
+        [
+          "00716A",
+          "Admit",
+          "Boundary"
+        ],
+        [
+          "00715A",
+          "Refuse",
+          "Boundary"
+        ],
+        [
+          "00716E",
+          "Refuse",
+          "Boundary"
+        ],
+        [
+          "99999A",
+          "Admit",
+          "Boundary"
+        ],
+        [
+          "00000E",
+          "Refuse",
+          "Boundary"
+        ]
+      ],
+      "code": "record = input(\"Membership record\")\nage = int(record.substring(3,2))\nstatus = record.substring(5,1)\nif age >= 16 AND status == \"A\" then\n    print(\"Admit\")\nelse\n    print(\"Refuse\")\nendif",
+      "extra": "Display the member ID before the decision.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CHECK ENTRY PERMISSION",
+          "00716A"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "00716A",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "record",
+          "age",
+          "status",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "algorithm": "Input record → Extract age and status → Test both conditions → Output decision."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input membership record"
+          ],
+          [
+            "process",
+            "Extract age and status"
+          ]
+        ],
+        "decision": "Age ≥ 16 AND status = A?",
+        "yes": "Output Admit",
+        "no": "Output Refuse"
+      }
+    }
+  },
+  {
+    "id": "j277-445-ocr-erl",
+    "challenge_id": "j277-445",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "445",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Classify a numeric record field using ordered thresholds.",
+      "req": [
+        "Input the record and extract ID and numeric score.",
+        "Display the ID preserving leading zeros.",
+        "Use ordered selection to display the correct category."
+      ],
+      "hints": [
+        "Use substring(0,3) for ID and int(record.substring(3,2)) for score.",
+        "Check score < 30 first.",
+        "Then check score < 70; use else for Urgent."
+      ],
+      "inlineHints": [
+        "Use substring(0,3) for ID and int(record.substring(3,2)) for score.",
+        "Check score < 30 first.",
+        "Then check score < 70; use else for Urgent."
+      ],
+      "developmentChecks": [
+        "Test 00729 and 00730.",
+        "Test 00769 and 00770.",
+        "Check the ID is displayed unchanged."
+      ],
+      "tests": [
+        [
+          "00730",
+          "007\nStandard",
+          "Boundary"
+        ],
+        [
+          "00729",
+          "007\nMinor",
+          "Boundary"
+        ],
+        [
+          "00769",
+          "007\nStandard",
+          "Boundary"
+        ],
+        [
+          "00770",
+          "007\nUrgent",
+          "Boundary"
+        ],
+        [
+          "00000",
+          "000\nMinor",
+          "Boundary"
+        ],
+        [
+          "99999",
+          "999\nUrgent",
+          "Boundary"
+        ]
+      ],
+      "code": "record = input(\"Job record\")\njobID = record.substring(0,3)\nscore = int(record.substring(3,2))\nprint(jobID)\nif score < 30 then\n    print(\"Minor\")\nelseif score < 70 then\n    print(\"Standard\")\nelse\n    print(\"Urgent\")\nendif",
+      "extra": "Add a separate category for a score of exactly 99.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CLASSIFY A REPAIR JOB",
+          "00730"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "00730",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "record",
+          "jobID",
+          "score",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8
+        ],
+        "algorithm": "Input record → Extract ID and score → Output ID → Classify by ordered thresholds."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input job record"
+          ],
+          [
+            "process",
+            "Extract fields and display ID"
+          ]
+        ],
+        "decision": "Score < 30?",
+        "yes": "Output Minor",
+        "no": "If score < 70 output Standard; otherwise Urgent"
+      }
+    }
+  },
+  {
+    "id": "j277-446-ocr-erl",
+    "challenge_id": "j277-446",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "446",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Check a matching key before comparing another field.",
+      "req": [
+        "Input both records and extract their item codes and numeric quantities.",
+        "Check whether the codes match before comparing quantities.",
+        "Display Different items, First, Second or Equal according to the stated rules."
+      ],
+      "hints": [
+        "Use substring(0,2) for the code and int(substring field) for the quantity.",
+        "Test firstCode != secondCode first.",
+        "Then compare firstQuantity and secondQuantity."
+      ],
+      "inlineHints": [
+        "Use substring(0,2) for the code and int(substring field) for the quantity.",
+        "Test firstCode != secondCode first.",
+        "Then compare firstQuantity and secondQuantity."
+      ],
+      "developmentChecks": [
+        "Enter AB05 and CD01; check Different items.",
+        "Test AB05 and AB04; check First.",
+        "Test equal quantities and a larger second quantity."
+      ],
+      "tests": [
+        [
+          "AB05, CD01",
+          "Different items",
+          "Normal"
+        ],
+        [
+          "AB05, AB04",
+          "First",
+          "Normal"
+        ],
+        [
+          "AB00, AB01",
+          "Second",
+          "Boundary"
+        ],
+        [
+          "AB99, AB99",
+          "Equal",
+          "Boundary"
+        ],
+        [
+          "CD00, CD00",
+          "Equal",
+          "Boundary"
+        ]
+      ],
+      "code": "first = input(\"First record\")\nsecond = input(\"Second record\")\nfirstCode = first.substring(0,2)\nsecondCode = second.substring(0,2)\nfirstQuantity = int(first.substring(2,2))\nsecondQuantity = int(second.substring(2,2))\nif firstCode != secondCode then\n    print(\"Different items\")\nelseif firstQuantity > secondQuantity then\n    print(\"First\")\nelseif secondQuantity > firstQuantity then\n    print(\"Second\")\nelse\n    print(\"Equal\")\nendif",
+      "extra": "Display the quantity difference when codes match.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CHOOSE A STOCK TRANSFER",
+          "AB05, CD01"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "AB05, CD01",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "first",
+          "second",
+          "firstCode",
+          "secondCode",
+          "firstQuantity",
+          "secondQuantity",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "algorithm": "Input both records → Extract corresponding fields → Compare codes first → Compare quantities if matching → Output."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input both records"
+          ],
+          [
+            "process",
+            "Extract item codes and quantities"
+          ]
+        ],
+        "decision": "Codes differ?",
+        "yes": "Output Different items",
+        "no": "Compare quantities; output First, Second or Equal"
+      }
+    }
+  },
+  {
+    "id": "j277-447-ocr-erl",
+    "challenge_id": "j277-447",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "447",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Store multiple records and search using one field as a key.",
+      "req": [
+        "Declare a three-element array and input each record using a for loop.",
+        "Input the target ID as text.",
+        "Use a second loop to extract and compare each ID; display each matching full record."
+      ],
+      "hints": [
+        "Use array records[3] and indices 0 to 2.",
+        "Use record = records[i] before extracting the ID.",
+        "Compare the ID field, not the entire record."
+      ],
+      "inlineHints": [
+        "Use array records[3] and indices 0 to 2.",
+        "Use record = records[i] before extracting the ID.",
+        "Compare the ID field, not the entire record."
+      ],
+      "developmentChecks": [
+        "Enter 007A, 123B, 007C and target 007; check both matching records.",
+        "Check a match in the last array position.",
+        "Check leading zeros are preserved."
+      ],
+      "tests": [
+        [
+          "007A, 123B, 007C, 007",
+          "007A\n007C",
+          "Normal"
+        ],
+        [
+          "000A, 001B, 002C, 000",
+          "000A",
+          "Boundary"
+        ],
+        [
+          "001A, 002B, 999C, 999",
+          "999C",
+          "Boundary"
+        ],
+        [
+          "111A, 111B, 111C, 111",
+          "111A\n111B\n111C",
+          "Boundary"
+        ]
+      ],
+      "code": "array records[3]\nfor i = 0 to 2\n    records[i] = input(\"Membership record\")\nnext i\ntarget = input(\"Target ID\")\nfor i = 0 to 2\n    record = records[i]\n    memberID = record.substring(0,3)\n    if memberID == target then\n        print(record)\n    endif\nnext i",
+      "extra": "Display Not found if no matching record exists.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "FIND A MATCHING RECORD",
+          "007A, 123B, 007C, 007"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "007A, 123B, 007C, 007",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "records",
+          "i",
+          "target",
+          "record",
+          "memberID",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          2,
+          3,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          6,
+          7,
+          8,
+          9,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "algorithm": "Input three records into array → Input target → Traverse and compare ID fields → Output matches."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Declare array and populate it using a for loop"
+          ],
+          [
+            "process",
+            "Input target; set i = 0"
+          ]
+        ],
+        "decision": "i ≤ 2?",
+        "loop": [
+          [
+            "process",
+            "Read record at index i"
+          ],
+          [
+            "process",
+            "Extract ID and compare to target"
+          ],
+          [
+            "io",
+            "Output full record if matching"
+          ],
+          [
+            "process",
+            "Increase i by 1"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-448-ocr-erl",
+    "challenge_id": "j277-448",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "448",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Track a record's key alongside the maximum numeric field.",
+      "req": [
+        "Initialise highest to -1 so the first valid quantity always replaces it.",
+        "Loop four times; extract code and quantity, updating highest and bestSupplier only if quantity is greater.",
+        "Display bestSupplier and highest after the loop."
+      ],
+      "hints": [
+        "Quantities range from 0 to 99, so -1 is a safe starting value.",
+        "Use quantity > highest, not >=.",
+        "Update both stored values in the same branch."
+      ],
+      "inlineHints": [
+        "Quantities range from 0 to 99, so -1 is a safe starting value.",
+        "Use quantity > highest, not >=.",
+        "Update both stored values in the same branch."
+      ],
+      "developmentChecks": [
+        "Enter AB05, CD12, EF12, GH03; check CD and 12.",
+        "Test all zero quantities; the first supplier must win.",
+        "Test maximum quantity in the last record."
+      ],
+      "tests": [
+        [
+          "AB05, CD12, EF12, GH03",
+          "CD\n12",
+          "Normal"
+        ],
+        [
+          "AA00, BB00, CC00, DD00",
+          "AA\n0",
+          "Boundary"
+        ],
+        [
+          "AA01, BB02, CC03, DD99",
+          "DD\n99",
+          "Boundary"
+        ],
+        [
+          "AA99, BB99, CC01, DD00",
+          "AA\n99",
+          "Boundary"
+        ]
+      ],
+      "code": "highest = -1\nbestSupplier = \"\"\nfor i = 1 to 4\n    record = input(\"Delivery record\")\n    supplier = record.substring(0,2)\n    quantity = int(record.substring(2,2))\n    if quantity > highest then\n        highest = quantity\n        bestSupplier = supplier\n    endif\nnext i\nprint(bestSupplier)\nprint(highest)",
+      "extra": "Also display the full winning record.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "FIND THE LARGEST DELIVERY",
+          "AB05, CD12, EF12, GH03"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "AB05, CD12, EF12, GH03",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "i",
+          "record",
+          "supplier",
+          "quantity",
+          "highest",
+          "bestSupplier",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          3,
+          4,
+          5,
+          6,
+          7,
+          3,
+          4,
+          5,
+          6,
+          7,
+          12,
+          13
+        ],
+        "algorithm": "Initialise maximum → Extract fields from four records → Update supplier and maximum together → Display winner."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Set highest = -1; bestSupplier empty; i = 1"
+          ]
+        ],
+        "decision": "i ≤ 4?",
+        "loop": [
+          [
+            "io",
+            "Input delivery record"
+          ],
+          [
+            "process",
+            "Extract supplier and numeric quantity"
+          ],
+          [
+            "process",
+            "If quantity exceeds highest, update highest and supplier"
+          ],
+          [
+            "process",
+            "Increase i by 1"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output supplier and highest"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-449-ocr-erl",
+    "challenge_id": "j277-449",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "449",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Maintain two different accumulators based on a record's status.",
+      "req": [
+        "Initialise paidTotal and unpaidCount to zero.",
+        "Loop four times; extract numeric quantity and status.",
+        "For P add quantity to paidTotal; otherwise increment unpaidCount by one. Display both results after the loop."
+      ],
+      "hints": [
+        "Quantity starts at index 2; status is at index 4.",
+        "Use paidTotal = paidTotal + quantity for paid records.",
+        "Use unpaidCount = unpaidCount + 1 for unpaid records."
+      ],
+      "inlineHints": [
+        "Quantity starts at index 2; status is at index 4.",
+        "Use paidTotal = paidTotal + quantity for paid records.",
+        "Use unpaidCount = unpaidCount + 1 for unpaid records."
+      ],
+      "developmentChecks": [
+        "Enter 0105P, 0209U, 0302P, 0401U; check 7 and 2.",
+        "Test all paid, all unpaid and paid quantities of zero.",
+        "Check unpaidCount counts records rather than quantities."
+      ],
+      "tests": [
+        [
+          "0105P, 0209U, 0302P, 0401U",
+          "7\n2",
+          "Normal"
+        ],
+        [
+          "0100P, 0200P, 0300P, 0400P",
+          "0\n0",
+          "Boundary"
+        ],
+        [
+          "0199P, 0299P, 0399P, 0499P",
+          "396\n0",
+          "Boundary"
+        ],
+        [
+          "0100U, 0299U, 0302U, 0403U",
+          "0\n4",
+          "Boundary"
+        ],
+        [
+          "0100P, 0201U, 0300P, 0499P",
+          "99\n1",
+          "Normal"
+        ]
+      ],
+      "code": "paidTotal = 0\nunpaidCount = 0\nfor i = 1 to 4\n    record = input(\"Order record\")\n    quantity = int(record.substring(2,2))\n    status = record.substring(4,1)\n    if status == \"P\" then\n        paidTotal = paidTotal + quantity\n    else\n        unpaidCount = unpaidCount + 1\n    endif\nnext i\nprint(paidTotal)\nprint(unpaidCount)",
+      "extra": "Also calculate the total quantity for unpaid orders.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "COUNT ORDERS BY STATUS",
+          "0105P, 0209U, 0302P, 0401U"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "0105P, 0209U, 0302P, 0401U",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "i",
+          "record",
+          "quantity",
+          "status",
+          "paidTotal",
+          "unpaidCount",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          3,
+          4,
+          5,
+          6,
+          7,
+          10,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          3,
+          4,
+          5,
+          6,
+          7,
+          10,
+          13,
+          14
+        ],
+        "algorithm": "Initialise totals → Input and extract four records → Update paid quantity or unpaid count → Output both."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Set paidTotal = 0; unpaidCount = 0; i = 1"
+          ]
+        ],
+        "decision": "i ≤ 4?",
+        "loop": [
+          [
+            "io",
+            "Input order record"
+          ],
+          [
+            "process",
+            "Extract quantity and status"
+          ],
+          [
+            "process",
+            "If paid add quantity; otherwise count unpaid record"
+          ],
+          [
+            "process",
+            "Increase i by 1"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output paid total and unpaid count"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-450-ocr-erl",
+    "challenge_id": "j277-450",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "450",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Combine fields from two record layouts.",
+      "req": [
+        "Read both records as text and extract each field.",
+        "Join the fields in the requested order without changing their characters. Display the resulting record."
+      ],
+      "hints": [
+        "Use substring with start and length.",
+        "Keep original text, including leading zeros."
+      ],
+      "inlineHints": [
+        "Use substring with start and length.",
+        "Keep original text, including leading zeros."
+      ],
+      "developmentChecks": [
+        "Check the fields using 007AB05, XY03.",
+        "Confirm output 007XYAB0503; run the remaining tests."
+      ],
+      "tests": [
+        [
+          "007AB05, XY03",
+          "007XYAB0503",
+          "Normal"
+        ],
+        [
+          "000AA00, ZZ01",
+          "000ZZAA0001",
+          "Boundary"
+        ],
+        [
+          "999ZZ99, AA31",
+          "999AAZZ9931",
+          "Boundary"
+        ]
+      ],
+      "code": "shipment = input(\"Shipment\")\ndispatch = input(\"Dispatch\")\nshipmentID = shipment.substring(0,3)\ndestination = shipment.substring(3,2)\nquantityText = shipment.substring(5,2)\ncourier = dispatch.substring(0,2)\ndayText = dispatch.substring(2,2)\ncombined = shipmentID + courier + destination + quantityText + dayText\nprint(combined)",
+      "extra": "Output destination separately.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "MERGE DISPATCH FIELDS",
+          "007AB05, XY03"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "007AB05, XY03",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "shipment",
+          "dispatch",
+          "shipmentID",
+          "destination",
+          "quantityText",
+          "courier",
+          "dayText",
+          "combined",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "algorithm": "Input both records → Extract five fields → Reorder and join fields → Output combined record."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input both records"
+          ],
+          [
+            "process",
+            "Extract five fields"
+          ],
+          [
+            "process",
+            "Reorder and join fields"
+          ],
+          [
+            "io",
+            "Output combined record"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-451-ocr-erl",
+    "challenge_id": "j277-451",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "451",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Derive time fields while retaining the record key.",
+      "req": [
+        "Extract the train ID, departure hour, departure minute and delay from the record.",
+        "Add the delay to the departure time in minutes. Calculate the new hour and minute.",
+        "Display the ID, new hour and new minute on separate lines."
+      ],
+      "hints": [
+        "Hour starts at 3, minute at 5, delay at 7.",
+        "Use DIV 60 and MOD 60.",
+        "Keep the ID as text."
+      ],
+      "inlineHints": [
+        "Hour starts at 3, minute at 5, delay at 7.",
+        "Use DIV 60 and MOD 60.",
+        "Keep the ID as text."
+      ],
+      "developmentChecks": [
+        "Check the fields using 007095807.",
+        "Check the intermediate stage: Use DIV 60 and MOD 60.",
+        "Confirm output 007; 10; 5; run the remaining tests."
+      ],
+      "tests": [
+        [
+          "007095807",
+          "007\n10\n5",
+          "Normal"
+        ],
+        [
+          "000000000",
+          "000\n0\n0",
+          "Boundary"
+        ],
+        [
+          "123125945",
+          "123\n13\n44",
+          "Normal"
+        ]
+      ],
+      "code": "record = input(\"Train record\")\ntrainID = record.substring(0,3)\nhour = int(record.substring(3,2))\nminute = int(record.substring(5,2))\ndelay = int(record.substring(7,2))\ntotalMinutes = hour * 60 + minute + delay\nnewHour = totalMinutes DIV 60\nnewMinute = totalMinutes MOD 60\nprint(trainID)\nprint(newHour)\nprint(newMinute)",
+      "extra": "Allow crossing midnight.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "DELAYED DEPARTURE",
+          "007095807"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "007095807",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "record",
+          "trainID",
+          "hour",
+          "minute",
+          "delay",
+          "totalMinutes",
+          "newHour",
+          "newMinute",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "algorithm": "Input train record → Extract time fields → Add delay in minutes → Split into hour and minute → Output ID and time."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input train record"
+          ],
+          [
+            "process",
+            "Extract time fields"
+          ],
+          [
+            "process",
+            "Add delay in minutes"
+          ],
+          [
+            "process",
+            "Split into hour and minute"
+          ],
+          [
+            "io",
+            "Output ID and time"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-452-ocr-erl",
+    "challenge_id": "j277-452",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "452",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Calculate linked derived fields.",
+      "req": [
+        "Extract the customer code, quantity, price per item and discount. Cast the numeric fields to integers.",
+        "Multiply quantity by price to calculate the gross cost. Subtract the discount to calculate the net cost.",
+        "Display the customer code, gross cost and net cost in that order."
+      ],
+      "hints": [
+        "Numeric fields start at 2, 4 and 7.",
+        "Multiply quantity by price; subtract discount once.",
+        "Keep customer code as text."
+      ],
+      "inlineHints": [
+        "Numeric fields start at 2, 4 and 7.",
+        "Multiply quantity by price; subtract discount once.",
+        "Keep customer code as text."
+      ],
+      "developmentChecks": [
+        "Check the fields using AB0307525.",
+        "Check the intermediate stage: Multiply quantity by price; subtract discount once.",
+        "Confirm output AB; 225; 200; run the remaining tests."
+      ],
+      "tests": [
+        [
+          "AB0307525",
+          "AB\n225\n200",
+          "Normal"
+        ],
+        [
+          "ZZ0000000",
+          "ZZ\n0\n0",
+          "Boundary"
+        ],
+        [
+          "AA0100505",
+          "AA\n5\n0",
+          "Boundary"
+        ]
+      ],
+      "code": "record = input(\"Invoice\")\ncustomer = record.substring(0,2)\nquantity = int(record.substring(2,2))\nprice = int(record.substring(4,3))\ndiscount = int(record.substring(7,2))\ngross = quantity * price\nnet = gross - discount\nprint(customer)\nprint(gross)\nprint(net)",
+      "extra": "Display discount separately.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "INVOICE BALANCE",
+          "AB0307525"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "AB0307525",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "record",
+          "customer",
+          "quantity",
+          "price",
+          "discount",
+          "gross",
+          "net",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "algorithm": "Input invoice → Extract fields → Calculate gross and net → Output code and costs."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input invoice"
+          ],
+          [
+            "process",
+            "Extract fields"
+          ],
+          [
+            "process",
+            "Calculate gross and net"
+          ],
+          [
+            "io",
+            "Output code and costs"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-453-ocr-erl",
+    "challenge_id": "j277-453",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "453",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Records"
+      ],
+      "learningFocus": "Compound decision across three fields.",
+      "req": [
+        "Extract the quantity, quality status and payment status from the record.",
+        "Display Release only if the quantity is greater than zero, the quality status is P and the payment status is Y. Otherwise display Hold."
+      ],
+      "hints": [
+        "Cast only quantity.",
+        "Join comparisons with AND."
+      ],
+      "inlineHints": [
+        "Cast only quantity.",
+        "Join comparisons with AND."
+      ],
+      "developmentChecks": [
+        "Check the fields using 00705PY.",
+        "Confirm output Release; run the remaining tests."
+      ],
+      "tests": [
+        [
+          "00705PY",
+          "Release",
+          "Normal"
+        ],
+        [
+          "00700PY",
+          "Hold",
+          "Boundary"
+        ],
+        [
+          "00705FY",
+          "Hold",
+          "Normal"
+        ],
+        [
+          "00705PN",
+          "Hold",
+          "Normal"
+        ]
+      ],
+      "code": "record = input(\"Consignment\")\nquantity = int(record.substring(3,2))\nquality = record.substring(5,1)\npayment = record.substring(6,1)\nif (quantity > 0) AND (quality == \"P\") AND (payment == \"Y\") then\n    print(\"Release\")\nelse\n    print(\"Hold\")\nendif",
+      "extra": "Display ID first.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "RELEASE A CONSIGNMENT",
+          "00705PY"
+        ],
+        "caption": "Example record input"
+      },
+      "trace": {
+        "input": "00705PY",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "record",
+          "quantity",
+          "quality",
+          "payment",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "algorithm": "Input consignment → Extract quantity and statuses → All conditions met? → Yes: Output Release; No: Output Hold."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input consignment"
+          ],
+          [
+            "process",
+            "Extract quantity and statuses"
+          ]
+        ],
+        "decision": "All conditions met?",
+        "yes": "Output Release",
+        "no": "Output Hold"
+      }
+    }
+  }
+]
