@@ -377,64 +377,6 @@ function applyPublishedJ277Q1(){
       reviewAnswer.replaceChildren(...(label?[label]:[]),...parts);
     }).catch(error=>console.warn('J277 Q1 unchanged:',error));
 }
-/* Presentation only. Re-evaluate after asynchronous published-bank updates,
-   so the final displayed question, rather than its slot number, controls
-   whether a compact written response line is appropriate. */
-function doNowNeedsResponseLine(prompt,heading=''){
-  const text=String(prompt).replace(/\s+/g,' ').trim();
-  const label=String(heading);
-  if(!text||/\b(?:loading|true\s*(?:or|\/|-)\s*false|multiple[- ]choice|MCQ)\b/i.test(text)
-    ||/\b(?:MCQ|multiple[- ]choice|true\s*(?:or|\/|-)\s*false)\b/i.test(label))return false;
-  if(/\b(?:explain|justify|describe|discuss|evaluate|compare)\b/i.test(text)
-    ||/\bwhy\b/i.test(text)
-    ||/\b(?:show|give)\b[^.?!]*\b(?:working|calculations?|place values?|steps|method|decomposition|reasoning|reasons?)\b/i.test(text)
-    ||/\bshow\s+how\b/i.test(text)
-    // Multi-part calculations and longer scenario-based calculations need
-    // working space, unlike short single-value retrieval calculations.
-    ||/\b(?:calculate|determine|convert)\b[^.?!]*\band\b[^.?!]+/i.test(text)
-    ||/\b(?:calculate|determine|convert)\b/i.test(text)&&text.split(/\s+/).length>=20
-    ||(text.match(/\b(?:calculate|determine|convert)\b/gi)||[]).length>=2
-    ||/\b(?:[2-9]|[1-9]\d+)\s+marks\b/i.test(text))return true;
-  return false;
-}
-
-function prepareDoNowResponseLines(){
-  const phase=document.querySelector('#do-now');
-  if(!phase||phase.dataset.rhsResponseLinesReady==='true')return;
-  phase.dataset.rhsResponseLinesReady='true';
-  const styleId='rhs-donow-response-lines';
-  if(!document.getElementById(styleId)){
-    const style=document.createElement('style');
-    style.id=styleId;
-    style.textContent='@media screen { #do-now .donow-questions .donow-question[data-exam-response-lines="true"]::after { content:""; display:block; box-sizing:border-box; width:100%; height:clamp(12px,1.8vh,19px); margin-top:4px; flex-shrink:0; border-bottom:1px dotted #777; pointer-events:none; } }';
-    document.head.append(style);
-  }
-  function refresh(){
-    for(const card of phase.querySelectorAll('.donow-questions .donow-question')){
-      const heading=card.querySelector(':scope > strong')?.textContent||'';
-      const copy=card.cloneNode(true);
-      copy.querySelectorAll(':scope > strong,pre,svg,script,style,.donow-question-resources').forEach(el=>el.remove());
-      // Choice lists, interactive tasks, and pre-existing structured answer
-      // resources already provide their own response format.
-      const excluded=!!card.querySelector('.j277-mcq,.h446-q2-options,.mcq,.mcq-options,.multiple-choice,ol[type="A"],ol[type="a"],[aria-label*="multiple-choice" i],input,textarea,select,button,canvas,table,.donow-question-resources,[data-response-grid],[data-exam-answer-lines]');
-      const override=card.dataset.writtenResponse;
-      const eligible=!excluded&&override!=='false'&&(override==='true'
-        ?!/\b(?:MCQ|multiple[- ]choice|true\s*(?:or|\/|-)\s*false)\b/i.test(heading+' '+copy.textContent)
-        :doNowNeedsResponseLine(copy.textContent,heading));
-      if(eligible)card.dataset.examResponseLines='true';
-      else delete card.dataset.examResponseLines;
-    }
-  }
-  refresh();
-  let pending=false;
-  const observer=new MutationObserver(()=>{
-    if(pending)return;
-    pending=true;
-    queueMicrotask(()=>{pending=false;refresh();});
-  });
-  observer.observe(phase,{subtree:true,childList:true,characterData:true});
-}
-
 export function prepareDoNow(){
   /* Do Now source badges are informational, not navigation links.
      Remove only legacy Year 12 source-link wrappers in the Do Now phase,
@@ -454,7 +396,6 @@ export function prepareDoNow(){
   applyReviewedH446Q34Sources();
   applyPublishedH446Q2('j277');
   applyReviewedH446Q34Sources('j277');
-  prepareDoNowResponseLines();
 }
 
 // The phase owns its stage contract; the platform owns generic button/keyboard/swipe mechanics.
