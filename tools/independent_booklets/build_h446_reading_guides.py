@@ -435,7 +435,7 @@ GAP_TOPIC_SHORTLIST={
         "222-f-visualisation"
     ]
 }
-REVIEW_SPECIAL_CASES.update({
+REVIEW_SPECIAL_CASES.update({"088":"Independent 45-mark timed assessment; preserve assessment conditions rather than testing timing with factual MCQs.",
     "212": "Timed Paper 2 algorithms practice; avoid replacing independent practice.",
     "213": "Timed Paper 1 data and logic practice; avoid replacing independent practice.",
     "214": "Synoptic assessment; preserve independent assessment.",
@@ -568,9 +568,33 @@ def draft_question_set(catalogue,review,objectives,meta,lesson,supplements):
         q["topic_link_status"]="same_lesson_catchup"
         q["candidate_score"]=3*max(map(len,matches.values()))+sum(map(len,matches.values()))+2*len(title_hits)
         pool.append(q)
+    def prepare_supplement(raw):
+        q=dict(raw)
+        order=q["objective_order"]
+        assert order in objective_terms,(lesson,q["id"],order)
+        assert len(q["options"])==3 and len(set(q["options"]))==3 and q["answer"] in q["options"]
+        assert norm(q["prompt"]) and norm(q["explanation"])
+        q["options"]=list(q["options"])
+        seed=int(hashlib.sha256((lesson+":"+q["id"]).encode()).hexdigest()[:16],16)
+        random.Random(seed).shuffle(q["options"])
+        q.update({"bank_path":SUPPLEMENT_PATH,"skill_id":"supplement-"+lesson,"skill_title":"Supplemental knowledge review",
+                  "objective_word_evidence":{order:sorted(relevant_words(q["prompt"]+" "+q["answer"]) & objective_terms[order])},
+                  "explicit_objective_order":order,"topic_link_status":"authored_supplement_review",
+                  "lesson_title_word_evidence":[],"candidate_score":0})
+        return q
     remaining=set(objective_terms)
     selected=[]
     seen=set()
+    # Reserve a place for each authored question targeting a known alignment gap.
+    for raw in supplements.get(lesson,[]):
+        if not raw.get("priority_for_alignment"):
+            continue
+        q=prepare_supplement(raw)
+        key=norm(q["prompt"]).casefold()
+        assert key not in seen and len(selected)<10,(lesson,q["id"])
+        selected.append(q)
+        seen.add(key)
+        remaining-=set(q["objective_word_evidence"])
     while pool and len(selected)<10:
         pool.sort(key=lambda q:(-len(remaining & set(q["objective_word_evidence"])),
                                 q["topic_link_status"]=="same_lesson_catchup",
@@ -582,27 +606,18 @@ def draft_question_set(catalogue,review,objectives,meta,lesson,supplements):
         selected.append(q)
         seen.add(key)
         remaining-=set(q["objective_word_evidence"])
-    # Add authored, objective-linked review items only to genuine vacant slots.
+    # Use remaining authored questions only for vacant slots.
     for raw in supplements.get(lesson,[]):
         if len(selected)==10:
             break
-        q=dict(raw)
-        order=q["objective_order"]
-        assert order in objective_terms,(lesson,q["id"],order)
-        assert len(q["options"])==3 and len(set(q["options"]))==3 and q["answer"] in q["options"]
-        assert norm(q["prompt"]) and norm(q["explanation"])
+        if raw.get("priority_for_alignment"):
+            continue
+        q=prepare_supplement(raw)
         key=norm(q["prompt"]).casefold()
         assert key not in seen,(lesson,q["id"],"duplicate prompt")
-        q["options"]=list(q["options"])
-        seed=int(hashlib.sha256((lesson+":"+q["id"]).encode()).hexdigest()[:16],16)
-        random.Random(seed).shuffle(q["options"])
-        q.update({"bank_path":SUPPLEMENT_PATH,"skill_id":"supplement-"+lesson,"skill_title":"Supplemental knowledge review",
-                  "objective_word_evidence":{order:sorted(relevant_words(q["prompt"]+" "+q["answer"]) & objective_terms[order])},
-                  "explicit_objective_order":order,"topic_link_status":"authored_supplement_review",
-                  "lesson_title_word_evidence":[],"candidate_score":0})
         selected.append(q)
         seen.add(key)
-        remaining.discard(order)
+        remaining-=set(q["objective_word_evidence"])
     coverage=[{"order":r["objective_order"],"text":r["objective_text"],
                "candidate_questions":[q["id"] for q in selected if r["objective_order"] in q["objective_word_evidence"]]}
               for r in objectives]
@@ -787,6 +802,7 @@ def main():
         counts["draft_sets_using_catchup"]+=any(q.get("topic_link_status")=="same_lesson_catchup" for q in draft["questions"])
         counts["draft_catchup_questions"]+=sum(q.get("topic_link_status")=="same_lesson_catchup" for q in draft["questions"])
         counts["draft_supplemental_questions"]+=sum(q.get("topic_link_status")=="authored_supplement_review" for q in draft["questions"])
+        counts["draft_priority_alignment_questions"]+=sum(bool(q.get("priority_for_alignment")) for q in draft["questions"])
         counts["draft_sets_using_supplements"]+=any(q.get("topic_link_status")=="authored_supplement_review" for q in draft["questions"])
         counts["draft_ten_with_all_objective_evidence"]+=len(draft["questions"])==10 and not draft.get("unmatched_objective_orders",[])
         counts["draft_special_case_review"]+=draft["status"]=="special_case_review"
