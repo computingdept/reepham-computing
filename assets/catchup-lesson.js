@@ -489,7 +489,8 @@
         const finish=$('button','catchup-btn primary catchup-finish','Finish → Lessons');
         finish.type='button';
         finish.addEventListener('click',()=>{
-          saveCompletedSummary(cfg.id,{...aggregate(),total:all.length},state.reviewed);
+          // Preview attempts must not replace the student's published mastery record.
+          if(!cfg.curriculum_preview)saveCompletedSummary(cfg.id,{...aggregate(),total:all.length},state.reviewed);
           window.location.assign('../../../'+(cfg.course==='ks3'?'ks3-computing.html':(cfg.course==='h446'?'h446-hub.html':'j277-hub.html'))+'?year='+cfg.year+'#lessons');
         });
         panel.append(finish);
