@@ -1,0 +1,22 @@
+name: Coding Lab database regression
+on:
+  push:
+    branches: [main, coding-lab-data-pilot]
+    paths:
+      - 'data/database/coding_lab/**'
+      - 'exercise/coding-lab/index.html'
+      - 'tests/coding-lab-database.test.mjs'
+      - '.github/workflows/coding-lab-database.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/coding-lab-database.test.mjs
