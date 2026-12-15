@@ -1,0 +1,27 @@
+name: Coding homework booklet review drafts
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/database/coding_lab/**'
+      - 'tools/coding_homework/**'
+      - 'tests/coding-homework-generator.test.mjs'
+      - '.github/workflows/coding-homework-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/coding-lab-homework.test.mjs tests/coding-homework-generator.test.mjs
+      - run: node tools/coding_homework/generate.mjs review-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coding-homework-review-drafts
+          path: review-output/
