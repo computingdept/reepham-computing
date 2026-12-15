@@ -18,3 +18,24 @@ test("homework source references resolve and preserve original sequence",async()
  assert.equal(a.filter(r=>r.design_mode==="complete_flowchart").length,7);
  assert.equal(a.filter(r=>r.flowchart_toolkit).length,14);
 });
+
+test("all seven original completion graphs resolve and match model code",async()=>{
+ const db=await loadCodingLab(read),a=await read("homework/assignments.json"),f=await read("homework/flowcharts.json");
+ assert.equal(f.exercises.length,7);
+ assert.equal(f.exercises.reduce((n,e)=>n+e.blanks.length,0),11);
+ for(const e of f.exercises){
+  const assignment=a.find(r=>r.id===e.assignment_id);
+  assert.equal(assignment.flowchart_id,e.id);assert.equal(assignment.source_design_page,e.source_page);
+  assert.equal(assignment.implementation_id,e.implementation_id);
+  const graph=f.templates[e.template_id],ids=new Set(graph.nodes.map(n=>n[0]));
+  assert.equal(ids.size,graph.nodes.length);
+  for(const edge of graph.edges){assert.ok(ids.has(edge[0])&&ids.has(edge[1]));}
+  const keys=new Set(graph.nodes.flatMap(n=>[...n[2].matchAll(/\{\{(\w+)\}\}/g)].map(m=>m[1])));
+  assert.deepEqual(keys,new Set([...Object.keys(e.fixed),...e.blanks.map(b=>b.key)]));
+  const ans=Object.fromEntries(e.blanks.map(b=>[b.key,b.answer]));
+  const code=db.implementations.get(e.implementation_id).source_fields.code;
+  if(e.template_id==="sequence")assert.ok(code.includes("total = quantity * "+ans.price));
+  if(e.template_id==="selection"){assert.ok(code.includes("if value >= "+ans.threshold+" then"));assert.ok(code.includes('print("'+ans.negative+'")'));assert.ok(code.includes('print("'+e.fixed.positive+'")'));}
+  if(e.template_id==="iteration"){assert.ok(code.includes("for i = 1 to "+ans.limit));assert.ok(code.includes("total = total + "+ans.addend));assert.ok(graph.edges.some(edge=>edge[0]==="increment"&&edge[1]==="decision"));}
+ }
+});

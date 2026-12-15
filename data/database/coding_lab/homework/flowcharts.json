@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "templates": {
+    "sequence": {
+      "nodes": [
+        [
+          "start",
+          "terminator",
+          "Start"
+        ],
+        [
+          "input",
+          "input/output",
+          "quantity = INPUT(\"Quantity\")"
+        ],
+        [
+          "calculate",
+          "process",
+          "total = quantity * {{price}}"
+        ],
+        [
+          "output",
+          "input/output",
+          "OUTPUT total"
+        ],
+        [
+          "end",
+          "terminator",
+          "End"
+        ]
+      ],
+      "edges": [
+        [
+          "start",
+          "input"
+        ],
+        [
+          "input",
+          "calculate"
+        ],
+        [
+          "calculate",
+          "output"
+        ],
+        [
+          "output",
+          "end"
+        ]
+      ]
+    },
+    "selection": {
+      "nodes": [
+        [
+          "start",
+          "terminator",
+          "Start"
+        ],
+        [
+          "input",
+          "input/output",
+          "value = INPUT(\"{{input_label}}\")"
+        ],
+        [
+          "decision",
+          "decision",
+          "value >= {{threshold}} ?"
+        ],
+        [
+          "yes",
+          "input/output",
+          "OUTPUT \"{{positive}}\""
+        ],
+        [
+          "no",
+          "input/output",
+          "OUTPUT \"{{negative}}\""
+        ],
+        [
+          "end",
+          "terminator",
+          "End"
+        ]
+      ],
+      "edges": [
+        [
+          "start",
+          "input"
+        ],
+        [
+          "input",
+          "decision"
+        ],
+        [
+          "decision",
+          "yes",
+          "Yes"
+        ],
+        [
+          "decision",
+          "no",
+          "No"
+        ],
+        [
+          "yes",
+          "end"
+        ],
+        [
+          "no",
+          "end"
+        ]
+      ]
+    },
+    "iteration": {
+      "nodes": [
+        [
+          "start",
+          "terminator",
+          "Start"
+        ],
+        [
+          "initialise",
+          "process",
+          "total = 0; i = 1"
+        ],
+        [
+          "decision",
+          "decision",
+          "i <= {{limit}} ?"
+        ],
+        [
+          "input",
+          "input/output",
+          "value = INPUT(\"Value\")"
+        ],
+        [
+          "accumulate",
+          "process",
+          "total = total + {{addend}}"
+        ],
+        [
+          "increment",
+          "process",
+          "i = i + 1"
+        ],
+        [
+          "output",
+          "input/output",
+          "OUTPUT total"
+        ],
+        [
+          "end",
+          "terminator",
+          "End"
+        ]
+      ],
+      "edges": [
+        [
+          "start",
+          "initialise"
+        ],
+        [
+          "initialise",
+          "decision"
+        ],
+        [
+          "decision",
+          "input",
+          "Yes"
+        ],
+        [
+          "input",
+          "accumulate"
+        ],
+        [
+          "accumulate",
+          "increment"
+        ],
+        [
+          "increment",
+          "decision"
+        ],
+        [
+          "decision",
+          "output",
+          "No"
+        ],
+        [
+          "output",
+          "end"
+        ]
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "j277-homework-flow-28",
+      "assignment_id": "j277-y10-six-week-coding-w1-t1",
+      "challenge_id": "j277-28",
+      "implementation_id": "j277-28-ocr-erl",
+      "source_document": "J277_Year_10_Six_Week_Coding_Homework.pdf",
+      "source_page": 3,
+      "template_id": "sequence",
+      "fixed": {},
+      "blanks": [
+        {
+          "key": "price",
+          "answer": "2"
+        }
+      ],
+      "source_notation": "original_booklet",
+      "status": "transcribed_model_checked"
+    },
+    {
+      "id": "j277-homework-flow-31",
+      "assignment_id": "j277-y10-six-week-coding-w1-t2",
+      "challenge_id": "j277-31",
+      "implementation_id": "j277-31-ocr-erl",
+      "source_document": "J277_Year_10_Six_Week_Coding_Homework.pdf",
+      "source_page": 5,
+      "template_id": "selection",
+      "fixed": {
+        "input_label": "height",
+        "positive": "Allowed"
+      },
+      "blanks": [
+        {
+          "key": "threshold",
+          "answer": "120"
+        },
+        {
+          "key": "negative",
+          "answer": "Too short"
+        }
+      ],
+      "source_notation": "original_booklet",
+      "status": "transcribed_model_checked"
+    },
+    {
+      "id": "j277-homework-flow-34",
+      "assignment_id": "j277-y10-six-week-coding-w1-t3",
+      "challenge_id": "j277-34",
+      "implementation_id": "j277-34-ocr-erl",
+      "source_document": "J277_Year_10_Six_Week_Coding_Homework.pdf",
+      "source_page": 7,
+      "template_id": "iteration",
+      "fixed": {},
+      "blanks": [
+        {
+          "key": "limit",
+          "answer": "5"
+        },
+        {
+          "key": "addend",
+          "answer": "value"
+        }
+      ],
+      "source_notation": "original_booklet",
+      "status": "transcribed_model_checked"
+    },
+    {
+      "id": "j277-homework-flow-29",
+      "assignment_id": "j277-y10-six-week-coding-w2-t1",
+      "challenge_id": "j277-29",
+      "implementation_id": "j277-29-ocr-erl",
+      "source_document": "J277_Year_10_Six_Week_Coding_Homework.pdf",
+      "source_page": 11,
+      "template_id": "sequence",
+      "fixed": {},
+      "blanks": [
+        {
+          "key": "price",
+          "answer": "7"
+        }
+      ],
+      "source_notation": "original_booklet",
+      "status": "transcribed_model_checked"
+    },
+    {
+      "id": "j277-homework-flow-32",
+      "assignment_id": "j277-y10-six-week-coding-w2-t2",
+      "challenge_id": "j277-32",
+      "implementation_id": "j277-32-ocr-erl",
+      "source_document": "J277_Year_10_Six_Week_Coding_Homework.pdf",
+      "source_page": 13,
+      "template_id": "selection",
+      "fixed": {
+        "input_label": "score",
+        "positive": "Pass"
+      },
+      "blanks": [
+        {
+          "key": "threshold",
+          "answer": "5"
+        },
+        {
+          "key": "negative",
+          "answer": "Try again"
+        }
+      ],
+      "source_notation": "original_booklet",
+      "status": "transcribed_model_checked"
+    },
+    {
+      "id": "j277-homework-flow-35",
+      "assignment_id": "j277-y10-six-week-coding-w2-t3",
+      "challenge_id": "j277-35",
+      "implementation_id": "j277-35-ocr-erl",
+      "source_document": "J277_Year_10_Six_Week_Coding_Homework.pdf",
+      "source_page": 15,
+      "template_id": "iteration",
+      "fixed": {},
+      "blanks": [
+        {
+          "key": "limit",
+          "answer": "4"
+        },
+        {
+          "key": "addend",
+          "answer": "value"
+        }
+      ],
+      "source_notation": "original_booklet",
+      "status": "transcribed_model_checked"
+    },
+    {
+      "id": "j277-homework-flow-30",
+      "assignment_id": "j277-y10-six-week-coding-w3-t1",
+      "challenge_id": "j277-30",
+      "implementation_id": "j277-30-ocr-erl",
+      "source_document": "J277_Year_10_Six_Week_Coding_Homework.pdf",
+      "source_page": 19,
+      "template_id": "sequence",
+      "fixed": {},
+      "blanks": [
+        {
+          "key": "price",
+          "answer": "4"
+        }
+      ],
+      "source_notation": "original_booklet",
+      "status": "transcribed_model_checked"
+    }
+  ]
+}
