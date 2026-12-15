@@ -2,13 +2,15 @@ name: J277 and H446 shared brush highlighting audit
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, presentation/dictionary-brush-integration]
     paths:
       - 'qa/master-audit-2026/keyword-highlighter-regression.cjs'
       - 'assets/h446-lesson/keyword-highlighter.js'
       - 'assets/h446-lesson/keyword-highlighter.css'
       - 'assets/h446-lesson/lesson.js'
       - '.github/workflows/keyword-highlighter-audit.yml'
+      - 'data/database/command_words.csv'
+      - 'data/database/vocabulary.csv'
 permissions:
   contents: read
 jobs:
@@ -31,6 +33,7 @@ jobs:
       - name: Check shared brush highlighting on TV and phone across both courses
         env:
           QA_MARKER_SHARDS: '4'
+          QA_DICTIONARY_REQUIRED: 'true'
           QA_MARKER_SHARD: '${{ matrix.shard }}'
           QA_REPORT: 'qa-output/marker-shard-${{ matrix.shard }}.json'
         run: |

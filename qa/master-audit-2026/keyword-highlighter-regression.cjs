@@ -6,13 +6,16 @@ const fs=require("node:fs"),path=require("node:path");
 const SHARDS=Number(process.env.QA_MARKER_SHARDS||4);
 const SHARD=Number(process.env.QA_MARKER_SHARD||0);
 const ORIGIN=process.env.QA_ORIGIN||"http://127.0.0.1:8765";
-const lessons=[];
+const lessons=[],excludedLessons=[];
+const dictionaryRequired=process.env.QA_DICTIONARY_REQUIRED==='true';
 for(const course of ["j277","h446"]){
   const base=path.join("lessons",course);
   for(const dir of fs.readdirSync(base,{withFileTypes:true})){
     if(!dir.isDirectory()||!/^lesson-\d{3}$/.test(dir.name))continue;
     const id=dir.name.slice(-3);
-    if(course==="j277"&&id==="113")continue; // separate standalone interface
+    if((course==="j277"&&id==="113")||(course==="h446"&&["036","037"].includes(id))){
+      excludedLessons.push({course,id,reason:course==="h446"?"Standalone guided A3 mind-map presentation":"Separate standalone interface"});continue;
+    }
     if(!fs.existsSync(path.join(base,dir.name,"index.html")))continue;
     lessons.push({course,id});
   }
@@ -37,6 +40,7 @@ function fail(course,id,view,check,detail){const item={course,id,view,check,deta
      await page.waitForFunction(()=>document.documentElement.hasAttribute("data-rhsc-marker-ready")
        && !!document.querySelector('link[href*="keyword-highlighter.css"]'),null,{timeout:18000});
      await page.waitForFunction(()=>[...document.styleSheets].some(x=>x.href?.includes("keyword-highlighter.css")),null,{timeout:10000});
+     if(dictionaryRequired)await page.waitForFunction(()=>document.documentElement.dataset.rhscCommandDictionary==="ready"&&document.documentElement.dataset.rhscSubjectDictionary==="ready",null,{timeout:12000});
      const a=await page.evaluate(()=>{
       const inspect=nodes=>[...nodes].map(el=>({
        text:el.textContent.trim().slice(0,60),
@@ -79,7 +83,8 @@ function fail(course,id,view,check,detail){const item={course,id,view,check,deta
          const active=document.querySelector("section.page.active");
          const selectors="mark.rhsc-keyword,mark.rhsc-shared-keyword,mark.rhsc-shared-command,mark.j277-sm-command,mark.h446-youdo-command,mark.rhs-j277-command";
          const command="mark.rhsc-shared-command,mark.j277-sm-command,mark.h446-youdo-command,mark.rhs-j277-command";
-         const seen=new Set(),duplicates=[],wrong=[];
+         const seen=new Set(),duplicates=[],wrong=[],missingDefinitions=[],visibleCommands=[];
+         const dictionaryReady=document.documentElement.dataset.rhscCommandDictionary==="ready";
          const marks=[...(active?.querySelectorAll(selectors)||[])].filter(m=>m.getClientRects().length&&!m.closest('[hidden],[aria-hidden="true"],svg,pre,code'));
          let blue=0,yellow=0;
          for(const m of marks){
@@ -87,11 +92,14 @@ function fail(course,id,view,check,detail){const item={course,id,view,check,deta
            if(image==="none"||m.classList.contains("rhsc-page-repeat"))continue;
            const isCommand=m.matches(command),key=(isCommand?"C:":"K:")+m.textContent.trim().toLowerCase().replace(/\s+/g," ");
            if(seen.has(key))duplicates.push(key);seen.add(key);
-           if(isCommand){blue++;if(!/99CEF5/i.test(image))wrong.push({text:m.textContent,expected:"blue",image:image.slice(0,150)});}
+           if(isCommand){blue++;visibleCommands.push(m.textContent.trim().toLowerCase());if(dictionaryReady&&!m.title)missingDefinitions.push(m.textContent);if(!/99CEF5/i.test(image))wrong.push({text:m.textContent,expected:"blue",image:image.slice(0,150)});}
            else{yellow++;if(!/FFF44F|FFF557|FFF14B/i.test(image))wrong.push({text:m.textContent,expected:"yellow",image:image.slice(0,150)});}
          }
-         return {phase:active?.id,duplicates,wrong,blue,yellow};
+         return {phase:active?.id,duplicates,wrong,blue,yellow,missingDefinitions,visibleCommands};
        });
+       if(dictionaryRequired&&result.missingDefinitions.length)fail(course,id,view.name,label+" command definition missing",result.missingDefinitions.slice(0,5));
+       if(dictionaryRequired&&result.visibleCommands.some(w=>["test","sort"].includes(w)))fail(course,id,view.name,label+" disabled command highlighted",result.visibleCommands);
+       if(result.phase!==label)fail(course,id,view.name,label+" phase navigation",result.phase);
        if(result.duplicates.length)fail(course,id,view.name,label+" repeated visible brush",result.duplicates.slice(0,5));
        if(result.wrong.length)fail(course,id,view.name,label+" brush colour",result.wrong.slice(0,5));
        if(course==="j277"&&id==="001"&&label==="do-now"&&(!result.blue||!result.yellow))fail(course,id,view.name,"Lesson 001 Do Now both colours visible",result);
@@ -105,6 +113,22 @@ function fail(course,id,view,check,detail){const item={course,id,view,check,deta
        }
      }
 
+     if(dictionaryRequired&&course==="j277"&&id==="001"){
+       await page.evaluate(()=>{
+         const host=document.querySelector("#you-do"),nav=document.querySelector('button[data-page="you-do"]');
+         nav.click();
+         const fixture=document.createElement("article");fixture.id="qa-illustrated-question";
+         fixture.innerHTML='<p class="rhs-flow-task">Show the binary value. Show your working.</p><p class="rhs-trace-task">Calculate the binary value.</p><svg xmlns="http://www.w3.org/2000/svg" width="100" height="30"><text x="0" y="20">Show binary</text></svg><pre><code>Show binary</code></pre><p class="rhs-graphic-answer">Explain binary.</p>';
+         host.appendChild(fixture);
+       });
+       await page.waitForFunction(()=>document.querySelector("#qa-illustrated-question .rhs-flow-task mark.rhsc-shared-command"),null,{timeout:8000});
+       const fixture=await page.evaluate(()=>{
+         const f=document.querySelector("#qa-illustrated-question");
+         return {flow:[...f.querySelectorAll(".rhs-flow-task mark.rhsc-shared-command")].map(m=>m.textContent),trace:[...f.querySelectorAll(".rhs-trace-task mark.rhsc-shared-command")].map(m=>m.textContent),excluded:f.querySelectorAll("svg mark,pre mark,.rhs-graphic-answer mark").length};
+       });
+       if(fixture.flow.filter(w=>w.toLowerCase()==="show").length!==1||!fixture.trace.some(w=>w.toLowerCase()==="calculate")||fixture.excluded)fail(course,id,view.name,"illustrated question prompt fixture",fixture);
+       await page.evaluate(()=>document.querySelector("#qa-illustrated-question")?.remove());
+     }
      if(errors.length)fail(course,id,view.name,"no browser JavaScript errors",errors.slice(0,3));
     }catch(e){fail(course,id,view.name,"audit completed",String(e).slice(0,350));}
     finally{page.off("pageerror",onError);}
@@ -112,7 +136,7 @@ function fail(course,id,view,check,detail){const item={course,id,view,check,deta
    await ctx.close();
   }
  }finally{await browser.close();}
- const summary={lessons:assigned.length,views:views.map(x=>x.name),...totals,
+ const summary={lessons:assigned.length,excludedLessons,dictionaryRequired,views:views.map(x=>x.name),...totals,
   failures:failures.length,warnings:watches.length,failed:failures,review:watches};
  console.log("MARKER_AUDIT_SUMMARY "+JSON.stringify({...summary,failed:failures.slice(0,15),review:watches.slice(0,10)}));
  if(process.env.QA_REPORT){fs.mkdirSync("qa-output",{recursive:true});

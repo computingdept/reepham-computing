@@ -34,3 +34,7 @@ External HTML `<img src="...svg">` does not reliably inherit parent page custom 
 ## Rollout
 
 J277's first four desktop/mobile SVGs are master artwork in `assets/exam-questions/j277/`; older versions are retained in `archive/` and design-review drafts in `reviews/`. Use the same standard for H446. Do not automatically interpret a `diagram_format` field as an OCR-verified graphic: original source pages must still be reviewed individually.
+
+## Examination brush consistency
+
+Keep technical artwork, values, code, wiring and answer ink monochrome. The printed exam demand and lesson-specific subject terms should receive the existing shared blue and yellow brush in selectable HTML wherever the complete question already accompanies the figure. Do not add an independent static brush to duplicate SVG text: it cannot participate in the first-occurrence-per-displayed-page rule. Where a unique examination instruction exists only inside a graphic, record it for individual review and move that exact instruction to the shared question renderer only after checking layout and wording. No automatic recolouring of technical labels or official OCR figures.
