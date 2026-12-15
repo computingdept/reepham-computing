@@ -2436,3 +2436,36 @@ body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"]
     font-size:clamp(14px,3.3cqi,24px)!important;
   }
 }
+
+/* J277 You Do: use the established classroom typography scale for student
+   responses and one consistent red teacher annotation across renderers.
+   Keep teacher guidance, questions, H446 and other phases unchanged. */
+@media screen {
+  #you-do:is([data-rhs-j277-adaptive="true"],[data-rhs-bank-preview="true"]),
+  body:has(a[href*="j277-hub"]) #you-do {
+    --rhs-exam-ink:"Segoe Print","Bradley Hand","Comic Sans MS","Chalkboard SE",cursive;
+    --rhs-j277-student-size:var(--lesson-type-rhs-youdo-answer,clamp(21px,1.6vw,27px));
+    --rhs-j277-tick-size:clamp(24px,2.5vw,36px);
+    --rhs-j277-tick-color:#b91c1c;
+  }
+  :is(#you-do[data-rhs-j277-adaptive="true"],#you-do[data-rhs-bank-preview="true"],body:has(a[href*="j277-hub"]) #you-do)
+    :is(.rhs-y-mark-stage .rhs-y-answer-text,
+        .rhs-y-mark-stage .rhs-y-mark > p,
+        .rhs-y-mark-stage .rhs-credited-text,
+        .rhs-bank-review-stage .rhs-bank-answer-point,
+        .rhs-bank-review-stage .rhs-graphic-answer,
+        .rhs-marked-script .rhs-response-text):not(:has(pre,code,svg,img,table)) {
+    font-family:var(--rhs-exam-ink)!important;
+    font-size:var(--rhs-j277-student-size)!important;
+    font-weight:400!important;
+    line-height:1.38!important;
+    color:#151515!important;
+  }
+  :is(#you-do[data-rhs-j277-adaptive="true"],#you-do[data-rhs-bank-preview="true"],body:has(a[href*="j277-hub"]) #you-do)
+    :is(.rhs-y-mark-stage .rhs-y-complete-response > .rhs-teacher-tick,
+        .rhs-binary-worked .rhs-teacher-tick,
+        .rhs-marked-script .rhs-teacher-tick) {
+    color:var(--rhs-j277-tick-color)!important;
+    font:600 var(--rhs-j277-tick-size)/1 Arial,Helvetica,sans-serif!important;
+  }
+}
