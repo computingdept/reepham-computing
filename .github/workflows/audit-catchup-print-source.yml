@@ -1,0 +1,61 @@
+name: Validate shared Catch Up Print source
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/independent_booklets/export_catchup_source.cjs'
+      - '.github/workflows/audit-catchup-print-source.yml'
+      - 'assets/j277-catchup-builder.js'
+      - 'data/database/catchup.csv'
+      - 'data/database/lessons.csv'
+      - 'data/database/objectives.csv'
+      - 'data/database/new_learning.csv'
+      - 'data/database/vocabulary.csv'
+      - 'data/database/do_now.csv'
+      - 'data/catchup/**'
+      - 'lessons/j277/autumn2-*.json'
+      - 'lessons/j277/donow-bank-20261020.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Export shared source for every eligible lesson
+        run: node tools/independent_booklets/export_catchup_source.cjs --out build/catchup-print-source
+      - name: Verify separation and completeness
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('build/catchup-print-source')
+          m=json.loads((root/'manifest.json').read_text())
+          assert m['counts']=={'checked':464,'exported':453,'protected':11}
+          assert len(list(root.glob('*.json')))==454
+          for r in m['records']:
+              if r['status']=='protected_existing_print_unchanged':
+                  assert not (root/(r['id']+'.json')).exists()
+                  continue
+              d=json.loads((root/r['file']).read_text())
+              assert d['id']==r['id'] and len(d['stages'])==5 and d['objectives']
+              assert len(d['stages'][0]['questions'])==4
+              assert d['mastery']['percent']==80
+              assert d['mastery']['required']==(d['mastery']['total']*80+99)//100
+              assert d['mastery']['total']==sum(len(s['questions']) for s in d['stages'][1:])
+              assert d['provenance']['reference_register']=='data/database/catchup.csv'
+              for s in d['stages']:
+                  assert [q['id'] for q in s['questions']]==[a['id'] for a in s['answers']]
+                  assert all(not ({'answer','feedback','pairs'} & q.keys()) for q in s['questions'])
+          print('PASS: 453 review-only source exports and 11 protected routes; question/answer records separated.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catchup-print-source-review-only
+          path: build/catchup-print-source/
+          if-no-files-found: error
