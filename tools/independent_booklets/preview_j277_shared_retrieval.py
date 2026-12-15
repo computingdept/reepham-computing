@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Review-only first J277 Print connection to the shared Catch Up export.
 
-Reuse the existing Gold Standard renderer for its supported generated routes.
+Reuse the existing Gold Standard renderer for its supported 021–164 routes.
 Only registered retrieval slots are replaced. Original classroom Q4, Code
 First, worked examples, exam questions, visuals and marking guidance remain.
 Earlier authored editions need their own renderer adapters. Never publish.
@@ -146,7 +146,7 @@ def main():
         if record["status"] != "exported_review_only":
             rows.append({"id":key,"status":"protected_existing_print_unchanged"})
             continue
-        if n < 31:
+        if n < 21:
             rows.append({"id":key,"status":"earlier_authored_renderer_pending"})
             continue
         issues = []
@@ -155,7 +155,7 @@ def main():
             source = read(args.source / record["file"])
             d = gold.source(n)
             refs = connect(d, source, n)
-            learning = reconcile_learning(d, source, n, shared) if shared else None
+            learning = reconcile_learning(d, source, n, shared) if shared and n >= 31 else None
             with fitz.open(gold.MASTER) as pdf:
                 assert len(pdf) == 4
                 for i,page in enumerate(pdf):
@@ -177,14 +177,14 @@ def main():
     for row in rows:
         counts[row["status"]]=counts.get(row["status"],0)+1
     assert counts.get("protected_existing_print_unchanged")==9
-    assert counts.get("earlier_authored_renderer_pending")==29
+    assert counts.get("earlier_authored_renderer_pending")==19
     (out/"manifest.json").write_text(json.dumps({"status":"review_only","counts":counts,"records":rows},indent=2)+"\n",encoding="utf-8")
     print("J277_PRINT_RETRIEVAL_SUMMARY "+json.dumps(counts,sort_keys=True))
     for row in rows:
         if row["status"] in ("review_required", "generation_failed"):
             print("J277_PRINT_EXCEPTION "+json.dumps({"id":row["id"],"status":row["status"],"issues":row.get("issues",[]),"error":row.get("error")},ensure_ascii=False))
-    assert counts.get("generation_failed",0)==0, "One or more eligible generated booklets failed"
-    assert counts.get("automated_checks_passed_review_only",0)+counts.get("review_required",0)==126, "Incomplete generated review coverage"
+    assert counts.get("generation_failed",0)==0, "One or more eligible booklets failed"
+    assert counts.get("automated_checks_passed_review_only",0)+counts.get("review_required",0)==136, "Incomplete Gold Standard renderer review coverage"
     if shared:
         reports=[r["learning_reconciliation"] for r in rows if r.get("learning_reconciliation")]
         totals={k:sum(r[k] for r in reports) for k in reports[0] if isinstance(reports[0][k],int)} if reports else {}
