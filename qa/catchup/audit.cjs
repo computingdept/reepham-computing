@@ -27,7 +27,7 @@ const failures=[];
 const meta=[];
 const previewMeta=[];
 const protectedPreview=new Set(['018','035','050','094','113','120','143','156','157']);
-const expected=new Map();
+const expected=new Map(),expectedPreviews=new Map();
 function fail(course,n,reason){failures.push({lesson:course+'-'+pad(n),reason:String(reason)});}
 function assert(ok,why){if(!ok)throw Error(why);}
 function validate(cfg,course,n){
@@ -116,6 +116,10 @@ async function main(){
           assert(JSON.stringify(preview.stages[3].writing)===JSON.stringify(cfg.stages[3].writing),'written practice changed');
           assert(preview.stages.slice(1).every(stage=>stage.questions.length>0),'empty mastery phase');
         }
+        expectedPreviews.set(p,{title:n===1?'Binary & Denary':preview.title,
+          minutes:preview.estimated_minutes,threshold:Math.ceil(preview.stages.slice(1).flatMap(s=>s.questions).length*preview.pass_percent/100),
+          total:preview.stages.slice(1).flatMap(s=>s.questions).length,
+          stages:preview.stages.map(s=>s.questions.map(q=>({prompt:q.prompt,kind:q.kind,answer:q.answer})))});
         previewMeta.push({lesson:p,protected:guarded,questions:preview.stages.flatMap(s=>s.questions).length});
       }
       expected.set(course+'-'+p,course==='j277'&&n===1?'Binary & Denary':cfg.title);
@@ -132,7 +136,7 @@ async function main(){
   if(failures.length)console.log('Static failures: '+JSON.stringify(failures.slice(0,30)));
   const browser=await chromium.launch({headless:true});
   const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1});
-  let i=0,pass=0;
+  let i=0,pass=0,previewBrowserPass=0;
   async function worker(){
     const page=await context.newPage();
     while(true){
@@ -160,6 +164,34 @@ async function main(){
         assert(await page.locator('.catchup-question').count()>=2,'You Do did not render');
         pass++;
       }catch(err){fail(course,n,'BROWSER: '+err.message.split('\n')[0]);}
+      if(course==='j277'){
+        try{
+          const preview=expectedPreviews.get(pad(n));
+          assert(preview,'missing expected preview');
+          await page.goto('http://127.0.0.1:8765/lessons/j277/lesson-'+pad(n)+'/learn.html?curriculum=1',
+            {waitUntil:'domcontentloaded',timeout:30000});
+          await page.locator('#catchup-stage-title').waitFor({state:'visible',timeout:20000});
+          assert(norm(await page.locator('.catchup-title-lockup h1').textContent())===norm(preview.title),'preview title mismatch');
+          assert((await page.locator('.catchup-duration').textContent()).includes('About '+preview.minutes+' minutes'),'preview duration mismatch');
+          assert((await page.locator('.catchup-threshold').textContent()).includes('80% mastery · '+preview.threshold+' of '+preview.total+' correct'),'preview mastery threshold mismatch');
+          const progress=page.locator('.catchup-progress button');
+          assert(await progress.count()===5,'preview progress count wrong');
+          for(let stage=0;stage<5;stage++){
+            if(stage)await progress.nth(stage).click();
+            const questions=page.locator('.catchup-question');
+            assert(await questions.count()===preview.stages[stage].length,'preview question count mismatch at stage '+stage);
+            for(let q=0;q<preview.stages[stage].length;q++){
+              const expectedQ=preview.stages[stage][q],card=questions.nth(q);
+              assert(norm(await card.locator('h3').textContent())===norm((q+1)+'. '+expectedQ.prompt),'preview prompt mismatch at stage '+stage+' question '+q);
+              if(expectedQ.kind==='selfcheck'){
+                assert(await card.locator('details.catchup-model').count()===1,'self-check reveal missing');
+                assert(norm(await card.locator('details.catchup-model p').first().textContent())===norm(expectedQ.answer),'self-check model mismatch');
+              }
+            }
+          }
+          previewBrowserPass++;
+        }catch(err){fail(course,n,'PREVIEW BROWSER: '+err.message.split('\n')[0]);}
+      }
       if((k+1)%50===0)console.log('Browser audited '+(k+1)+'/'+ids.length);
     }
     await page.close();
@@ -168,11 +200,12 @@ async function main(){
   await context.close();
   await browser.close();
   const report={checked:ids.length,static_passed:meta.length,browser_passed:pass,
-    title_mismatch:titleMismatch,curriculum_preview:{checked:previewMeta.length,eligible:previewMeta.filter(r=>!r.protected).length,protected:previewMeta.filter(r=>r.protected).length,details:previewMeta,scope:'configuration execution only; browser checks below test published routes'},failures};
+    title_mismatch:titleMismatch,curriculum_preview:{checked:previewMeta.length,eligible:previewMeta.filter(r=>!r.protected).length,protected:previewMeta.filter(r=>r.protected).length,details:previewMeta,browser_passed:previewBrowserPass,scope:'configuration execution and opt-in preview browser rendering; published routes checked separately'},failures};
   const reportPath=rel('qa/catchup/audit-result.json');
   fs.writeFileSync(reportPath,JSON.stringify(report,null,2)+'\n');
   console.log('FULL COURSE: '+pass+'/'+ids.length+' passed interactive browser checks; '+failures.length+' failures');
   for(const e of failures.slice(0,60))console.log('FAIL '+e.lesson+': '+e.reason);
-  if(failures.length||pass!==ids.length)process.exitCode=1;
+  console.log('J277 OPT-IN PREVIEWS: '+previewBrowserPass+'/164 passed browser checks');
+  if(failures.length||pass!==ids.length||previewBrowserPass!==164||previewMeta.length!==164)process.exitCode=1;
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});
