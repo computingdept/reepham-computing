@@ -132,9 +132,16 @@
   function markFromText(text,total){
     var s=String(text||"");
     var shared=global.RHSYouDoLayout?.creditedMarkup(s,total);
-    if(shared)return shared;
-    // Existing [1], [2] or [4] tokens are part of the authored mark scheme.
-    // Divide only for presentation; never change the text or its credit.
+    // Preserve authored credit and wording. One tick belongs to the
+    // completed response, not to each individual mark. Do not add ticks
+    // where a scheme lists alternatives or where the credit is uncertain.
+    var credits=global.RHSYouDoLayout?.creditedPoints(s,total);
+    var complete=Array.isArray(credits)&&credits.length>0&&
+      !/\b(?:any|accept|alternatively|either|or)\b/i.test(s)&&
+      !/\b(?:function|procedure|endif|endfunction|print\s*\()\b/i.test(s);
+    if(shared)return complete?'<div class="rhs-y-complete-response">'+shared+
+      '<span class="rhs-teacher-tick" aria-label="Correct complete response">✓</span></div>':shared;
+    // Keep the original fallback for unverified or specialist schemes.
     var matches=s.match(/(?:[\s\S]*?\[\d+\])(?:\s+|$)|[\s\S]+$/g)||[s];
     var points=matches.filter(function(v){return v.trim();});
     if(points.length<=1)return '<div class="rhs-y-answer-text">'+escapeHtml(s)+'</div>';
