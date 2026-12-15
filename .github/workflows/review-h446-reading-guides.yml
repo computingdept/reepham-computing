@@ -1,0 +1,37 @@
+name: Review H446 lesson reading guides
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/independent_booklets/build_h446_reading_guides.py'
+      - '.github/workflows/review-h446-reading-guides.yml'
+      - 'data/database/lessons.csv'
+      - 'data/database/objectives.csv'
+      - 'data/database/new_learning.csv'
+      - 'data/database/vocabulary.csv'
+      - 'data/database/visual_assets.csv'
+      - 'revision/h446/section-*/bank.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install PDF dependencies
+        run: |
+          python -m pip install reportlab==4.4.4 pymupdf==1.26.4
+          sudo apt-get install -y fonts-dejavu-core
+      - name: Audit all sources and render review-only reading guides
+        run: python tools/independent_booklets/build_h446_reading_guides.py --out build/h446-reading-guides --render
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h446-reading-guides-review-only
+          path: build/h446-reading-guides/
+          if-no-files-found: warn
