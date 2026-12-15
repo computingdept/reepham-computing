@@ -1,0 +1,531 @@
+{
+  "scope": "level_3_clarity_natural_language_batch_1",
+  "source_commit": "e22bbbae8cd82b7f6f3b2c478cc8139e74e5c7ee",
+  "reviewed": 30,
+  "clarified": 21,
+  "retained": 9,
+  "policy": "Only story and requirement wording changed; IDs, requirement counts, code, tests and other fields unchanged. Database and embedded fallback verified for affected records; browser and automated terminal tests pending.",
+  "audit": [
+    {
+      "id": "10",
+      "status": "retained"
+    },
+    {
+      "id": "11",
+      "status": "retained"
+    },
+    {
+      "id": "12",
+      "status": "retained"
+    },
+    {
+      "id": "13",
+      "status": "retained"
+    },
+    {
+      "id": "14",
+      "status": "retained"
+    },
+    {
+      "id": "15",
+      "status": "retained"
+    },
+    {
+      "id": "16",
+      "status": "clarified"
+    },
+    {
+      "id": "17",
+      "status": "clarified"
+    },
+    {
+      "id": "18",
+      "status": "clarified"
+    },
+    {
+      "id": "43",
+      "status": "retained"
+    },
+    {
+      "id": "44",
+      "status": "retained"
+    },
+    {
+      "id": "45",
+      "status": "retained"
+    },
+    {
+      "id": "90",
+      "status": "clarified"
+    },
+    {
+      "id": "91",
+      "status": "clarified"
+    },
+    {
+      "id": "92",
+      "status": "clarified"
+    },
+    {
+      "id": "93",
+      "status": "clarified"
+    },
+    {
+      "id": "94",
+      "status": "clarified"
+    },
+    {
+      "id": "95",
+      "status": "clarified"
+    },
+    {
+      "id": "96",
+      "status": "clarified"
+    },
+    {
+      "id": "97",
+      "status": "clarified"
+    },
+    {
+      "id": "98",
+      "status": "clarified"
+    },
+    {
+      "id": "126",
+      "status": "clarified"
+    },
+    {
+      "id": "127",
+      "status": "clarified"
+    },
+    {
+      "id": "128",
+      "status": "clarified"
+    },
+    {
+      "id": "129",
+      "status": "clarified"
+    },
+    {
+      "id": "130",
+      "status": "clarified"
+    },
+    {
+      "id": "131",
+      "status": "clarified"
+    },
+    {
+      "id": "132",
+      "status": "clarified"
+    },
+    {
+      "id": "133",
+      "status": "clarified"
+    },
+    {
+      "id": "134",
+      "status": "clarified"
+    }
+  ],
+  "changes": [
+    {
+      "id": "16",
+      "before": {
+        "story": "Library stores one reference per line in loans.txt. The input file exists and may be empty. Assume valid.txt does not exist before each test.",
+        "req": [
+          "Read every line of loans.txt. Use a condition-controlled loop that stops at the end of the file.",
+          "Use a length check (four characters) and a format check (L followed by three digits).",
+          "Create valid.txt. Write only valid references to it. Show the valid and invalid counts. Close both files."
+        ]
+      },
+      "after": {
+        "story": "A library stores one reference per line in loans.txt. The file already exists but may be empty. Assume valid.txt does not exist at the start of each test.",
+        "req": [
+          "Read every line of loans.txt. Use a condition-controlled loop that stops at the end of the file.",
+          "Use a length check (four characters) and a format check (L followed by three digits).",
+          "Create valid.txt. Write only valid references to it. Show the valid and invalid counts. Close both files."
+        ]
+      }
+    },
+    {
+      "id": "17",
+      "before": {
+        "story": "Sports club stores one reference per line in entries.txt. The input file exists and may be empty. Assume valid.txt does not exist before each test.",
+        "req": [
+          "Read every line of entries.txt. Use a condition-controlled loop that stops at the end of the file.",
+          "Use a length check (four characters) and a format check (S followed by three digits).",
+          "Create valid.txt. Write only valid references to it. Show the valid and invalid counts. Close both files."
+        ]
+      },
+      "after": {
+        "story": "A sports club stores one reference per line in entries.txt. The file already exists but may be empty. Assume valid.txt does not exist at the start of each test.",
+        "req": [
+          "Read every line of entries.txt. Use a condition-controlled loop that stops at the end of the file.",
+          "Use a length check (four characters) and a format check (S followed by three digits).",
+          "Create valid.txt. Write only valid references to it. Show the valid and invalid counts. Close both files."
+        ]
+      }
+    },
+    {
+      "id": "18",
+      "before": {
+        "story": "Workshop stores one reference per line in orders.txt. The input file exists and may be empty. Assume valid.txt does not exist before each test.",
+        "req": [
+          "Read every line of orders.txt. Use a condition-controlled loop that stops at the end of the file.",
+          "Use a length check (four characters) and a format check (W followed by three digits).",
+          "Create valid.txt. Write only valid references to it. Show the valid and invalid counts. Close both files."
+        ]
+      },
+      "after": {
+        "story": "A workshop stores one reference per line in orders.txt. The file already exists but may be empty. Assume valid.txt does not exist at the start of each test.",
+        "req": [
+          "Read every line of orders.txt. Use a condition-controlled loop that stops at the end of the file.",
+          "Use a length check (four characters) and a format check (W followed by three digits).",
+          "Create valid.txt. Write only valid references to it. Show the valid and invalid counts. Close both files."
+        ]
+      }
+    },
+    {
+      "id": "90",
+      "before": {
+        "story": "A warehouse packs items into boxes of 12, then bundles full boxes into crates of 5. Given a non-negative whole-number item count, report full crates, remaining full boxes and loose items, in that order.",
+        "req": [
+          "Define meaningful constants for both packing sizes and input the item count.",
+          "Calculate full boxes and loose items, then full crates and remaining boxes.",
+          "Output the three required counts on separate lines."
+        ]
+      },
+      "after": {
+        "story": "A warehouse packs 12 items into each box and 5 full boxes into each crate. Enter the number of items to pack (a whole number, which may be zero). Display the number of full crates, full boxes left over and loose items, in that order.",
+        "req": [
+          "Define meaningful constants for the number of items per box and boxes per crate. Ask for the number of items.",
+          "Calculate how many full boxes can be packed and how many items are left. Then calculate how many crates can be filled and how many full boxes remain.",
+          "Display the number of full crates, remaining full boxes and loose items on separate lines."
+        ]
+      }
+    },
+    {
+      "id": "91",
+      "before": {
+        "story": "A minibus starts a trip with an odometer reading in miles and ends with a larger or equal reading. Fuel costs 20 pence per mile and parking costs £3. Calculate miles travelled and the total cost in pounds and remaining pence, on three separate lines.",
+        "req": [
+          "Define constants for fuel cost, parking cost in pence and pence per pound.",
+          "Input the start and end odometer readings, calculate distance and the combined cost in pence.",
+          "Output distance, whole pounds and remaining pence."
+        ]
+      },
+      "after": {
+        "story": "A minibus driver records the mileage shown on the dashboard before and after a trip. The second reading is at least as large as the first. Fuel costs 20 pence per mile and parking costs £3. Display the distance travelled, then the total cost as whole pounds and remaining pence, on separate lines.",
+        "req": [
+          "Define constants for fuel cost per mile, parking cost in pence and the number of pence in a pound.",
+          "Ask for the starting and ending mileage readings. Calculate the distance travelled and the total cost in pence.",
+          "Display the distance, whole pounds and remaining pence, in that order."
+        ]
+      }
+    },
+    {
+      "id": "92",
+      "before": {
+        "story": "A competition has three tasks scored out of 20. The first counts twice, the second three times and the third five times. Report the weighted points out of 200 and the whole-number percentage (discard any fraction). Assume valid scores.",
+        "req": [
+          "Declare named constants for the three weights and maximum weighted points.",
+          "Input the three scores and calculate the weighted total.",
+          "Calculate the whole-number percentage and output total followed by percentage."
+        ]
+      },
+      "after": {
+        "story": "A competition has three tasks, each scored out of 20. Multiply the first score by 2, the second by 3 and the third by 5. Display the weighted total out of 200, followed by the percentage as a whole number, ignoring any decimal part. Assume valid scores.",
+        "req": [
+          "Declare named constants for the three weights and the maximum weighted total.",
+          "Ask for the three task scores and calculate the weighted total.",
+          "Calculate the percentage as a whole number. Display the weighted total followed by the percentage."
+        ]
+      }
+    },
+    {
+      "id": "93",
+      "before": {
+        "story": "A commuter can buy individual journeys at £3 each or a £20 pass. Input the number of journeys (a positive integer). Display the cheaper cost, followed by Ticket or Pass. On equal costs choose Ticket.",
+        "req": [
+          "Define constants for both prices and input the journey count.",
+          "Calculate the cost of individual tickets.",
+          "Use selection to display the cheaper cost and its label; on equality choose Ticket."
+        ]
+      },
+      "after": {
+        "story": "A commuter can buy individual tickets for £3 per journey or a £20 pass. Ask how many journeys they need (a whole number greater than zero). Display the cheaper cost, followed by Ticket or Pass. If both cost the same, choose Ticket.",
+        "req": [
+          "Define constants for both prices and input the journey count.",
+          "Calculate the cost of individual tickets.",
+          "Use selection to display the cheaper cost and its label; on equality choose Ticket."
+        ]
+      }
+    },
+    {
+      "id": "94",
+      "before": {
+        "story": "A club must keep at least £15 in its account. Input current balance, purchase price and delivery cost in whole pounds (all non-negative). Display the proposed remaining balance first, then Approved if it meets the reserve, otherwise Declined.",
+        "req": [
+          "Define a constant for the minimum reserve and input the three amounts.",
+          "Calculate and display the proposed remaining balance.",
+          "Use selection to display Approved only if the reserve is met."
+        ]
+      },
+      "after": {
+        "story": "A club must leave at least £15 in its account. Enter its current balance, the price of a purchase and the delivery cost, all in whole pounds and at least zero. Display the balance that would remain after the purchase. Then display Approved if at least £15 would remain, or Declined otherwise.",
+        "req": [
+          "Define a constant for the minimum balance. Ask for the current balance, purchase price and delivery cost.",
+          "Calculate and display the balance that would remain after paying for the purchase and delivery.",
+          "Use selection to display Approved if the remaining balance is at least the minimum, or Declined otherwise."
+        ]
+      }
+    },
+    {
+      "id": "95",
+      "before": {
+        "story": "A delivery can use a small van if its combined load is no more than 100 kg AND the longest parcel is no more than 150 cm. Input two load weights and the longest parcel length as non-negative integers. Display total weight, then Small van or Large van.",
+        "req": [
+          "Define constants for the small van's two limits and input the three measurements.",
+          "Calculate and output the combined weight.",
+          "Use selection to recommend the small van only when both limits are met."
+        ]
+      },
+      "after": {
+        "story": "A delivery can use a small van only if the total load weighs no more than 100 kg and the longest parcel is no more than 150 cm long. Enter two load weights and the length of the longest parcel, using whole numbers of zero or more. Display the total weight, then Small van or Large van.",
+        "req": [
+          "Define constants for both small van limits. Ask for the two load weights and the longest parcel length.",
+          "Calculate and display the total weight.",
+          "Use selection to display Small van if both limits are met, or Large van otherwise."
+        ]
+      }
+    },
+    {
+      "id": "96",
+      "before": {
+        "story": "A musician records practice minutes for three weeks. Week 1 counts once, week 2 twice and week 3 three times towards a reward. Display actual total minutes followed by weighted points. Assume non-negative whole numbers.",
+        "req": [
+          "Initialize two meaningfully named totals.",
+          "Use count-controlled iteration to input three weekly practice amounts and update both totals using the week number as the weight.",
+          "Display actual minutes followed by weighted points."
+        ]
+      },
+      "after": {
+        "story": "A musician records how many minutes they practise each week for three weeks. For reward points, count the minutes in week 1 once, week 2 twice and week 3 three times. Display the actual total minutes followed by the reward points. Minutes are whole numbers and may be zero.",
+        "req": [
+          "Initialise two meaningfully named totals.",
+          "Use count-controlled iteration to ask for the practice minutes for each of the three weeks. Update both totals, using the week number as the weight for the reward points.",
+          "Display the total practice minutes followed by the reward points."
+        ]
+      }
+    },
+    {
+      "id": "97",
+      "before": {
+        "story": "A plant tray starts with a positive whole-number number of seedlings. In a simplified simulation the count doubles every cycle until it reaches at least 40. Display the number of cycles and final count. Assume an initial count from 1 to 40.",
+        "req": [
+          "Define a constant for the target and input the initial count.",
+          "Initialize a counter and repeat the doubling until the target is reached.",
+          "Output the cycle count and final seedling count."
+        ]
+      },
+      "after": {
+        "story": "A plant tray starts with between 1 and 40 seedlings. In a simple simulation, the number of seedlings doubles each cycle until there are at least 40. Display the number of cycles and the final number of seedlings.",
+        "req": [
+          "Define a constant for the target of 40 seedlings and ask for the starting number.",
+          "Initialise a cycle counter and repeatedly double the number of seedlings until the target is reached.",
+          "Display the number of cycles followed by the final number of seedlings."
+        ]
+      }
+    },
+    {
+      "id": "98",
+      "before": {
+        "story": "An arcade machine dispenses prizes costing 4 tokens each, with a maximum of 3 prizes per visit. Input the starting number of tokens (a non-negative integer). Dispense as many prizes as possible within both limits. Output number of prizes and tokens remaining.",
+        "req": [
+          "Define constants for prize cost and prize limit and input the starting tokens.",
+          "Initialize a prize counter. Use condition-controlled iteration to dispense prizes while both limits permit it.",
+          "Display the number dispensed and tokens remaining."
+        ]
+      },
+      "after": {
+        "story": "An arcade machine charges 4 tokens per prize and allows at most 3 prizes per visit. Enter the number of tokens the player has (a whole number, which may be zero). Dispense as many prizes as possible without exceeding either limit. Display the number of prizes and tokens left.",
+        "req": [
+          "Define constants for the cost per prize and maximum number of prizes. Ask how many tokens the player has.",
+          "Initialise a prize counter. Use condition-controlled iteration to dispense prizes while the player has enough tokens and has not reached the prize limit.",
+          "Display the number of prizes dispensed followed by the number of tokens left."
+        ]
+      }
+    },
+    {
+      "id": "126",
+      "before": {
+        "story": "A meter sends six characters: a three-digit meter identifier followed by a three-digit reading in whole units. For example, 007025 means meter 007 has a reading of 25. Assume the input is always in this format. Add a correction of 4 units and display the unchanged identifier and corrected reading on separate lines.",
+        "req": [
+          "Read the six-character code and extract its two fields.",
+          "Keep the meter identifier as text but cast the reading to an integer. Add 4.",
+          "Output the identifier followed by the corrected reading."
+        ]
+      },
+      "after": {
+        "story": "A meter sends six characters: a three-digit meter identifier followed by a three-digit reading in whole units. For example, 007025 means meter 007 has a reading of 25. Assume the input is always in this format. Add a correction of 4 units and display the unchanged identifier and corrected reading on separate lines.",
+        "req": [
+          "Ask for the six-character code. Extract the first three characters as the meter identifier and the last three as the reading.",
+          "Keep the meter identifier as text. Cast the reading to an integer and add 4.",
+          "Display the unchanged identifier followed by the corrected reading on a separate line."
+        ]
+      }
+    },
+    {
+      "id": "127",
+      "before": {
+        "story": "A cutting machine accepts lengths as integer counts of quarter-metres. Enter a valid non-negative length in metres that is an exact multiple of 0.25. Convert it to a whole-number count of quarter-metres, then output the command CUT followed by a space and that count, for example CUT 7 for 1.75 metres.",
+        "req": [
+          "Read the length as a real number.",
+          "Multiply by four and cast the exact result to an integer.",
+          "Construct and output the command string."
+        ]
+      },
+      "after": {
+        "story": "A cutting machine accepts lengths as integer counts of quarter-metres. Enter a valid non-negative length in metres that is an exact multiple of 0.25. Convert it to a whole-number count of quarter-metres, then output the command CUT followed by a space and that count, for example CUT 7 for 1.75 metres.",
+        "req": [
+          "Ask for the length in metres as a real number.",
+          "Multiply the length by four and cast the exact result to an integer.",
+          "Construct and display the text CUT, one space and the resulting number."
+        ]
+      }
+    },
+    {
+      "id": "128",
+      "before": {
+        "story": "A maths club enters two positive whole numbers representing the numerator and denominator of a fraction. Output the fraction as text in the form numerator/denominator, then its real value. Assume the denominator is 2, 4 or 8 and the numerator is odd.",
+        "req": [
+          "Read numerator and denominator as integers.",
+          "Construct the fraction string by casting both integers to strings.",
+          "Divide to calculate the real value and output the two representations."
+        ]
+      },
+      "after": {
+        "story": "A maths club enters two positive whole numbers representing the numerator and denominator of a fraction. Output the fraction as text in the form numerator/denominator, then its real value. Assume the denominator is 2, 4 or 8 and the numerator is odd.",
+        "req": [
+          "Ask for the numerator and denominator as integers.",
+          "Cast both integers to strings and join them with a slash between them.",
+          "Divide the numerator by the denominator to calculate its real value. Display the fraction string followed by the real value."
+        ]
+      }
+    },
+    {
+      "id": "129",
+      "before": {
+        "story": "A parts store uses a four-character shelf identifier and a whole-number quantity. Enter the shelf identifier and requested quantity. Shelf 0042 has 12 items. Output Available only when the identifier exactly matches 0042 and the requested quantity is from 1 to 12 inclusive; otherwise output Unavailable.",
+        "req": [
+          "Input the shelf identifier and quantity with suitable data types.",
+          "Create Boolean values for an exact shelf match and an acceptable quantity.",
+          "Combine the Booleans to select the output."
+        ]
+      },
+      "after": {
+        "story": "A parts store uses a four-character shelf identifier and a whole-number quantity. Enter the shelf identifier and requested quantity. Shelf 0042 has 12 items. Output Available only when the identifier exactly matches 0042 and the requested quantity is from 1 to 12 inclusive; otherwise output Unavailable.",
+        "req": [
+          "Ask for the shelf identifier as text and the requested quantity as an integer.",
+          "Create Boolean values for whether the identifier exactly matches 0042 and whether the quantity is from 1 to 12, including both limits.",
+          "Combine the Boolean values to display Available if both are true, or Unavailable otherwise."
+        ]
+      }
+    },
+    {
+      "id": "130",
+      "before": {
+        "story": "A workshop stores metal strips in quarter-metre units. Enter a length in metres that is an exact multiple of 0.25 and an available whole-number count of quarter-metre units. Calculate the required unit count and display it, then display Fits if enough units are available, otherwise Short.",
+        "req": [
+          "Input the real length and integer available quantity.",
+          "Convert the length to an integer number of quarter-metre units and output it.",
+          "Use selection to decide whether the available units are sufficient."
+        ]
+      },
+      "after": {
+        "story": "A workshop stores metal strips in quarter-metre units. Enter a length in metres that is an exact multiple of 0.25 and an available whole-number count of quarter-metre units. Calculate the required unit count and display it, then display Fits if enough units are available, otherwise Short.",
+        "req": [
+          "Ask for the length in metres as a real number and the number of available quarter-metre units as an integer.",
+          "Convert the length into a whole-number count of quarter-metre units and display it.",
+          "Use selection to display Fits if there are enough units, or Short otherwise."
+        ]
+      }
+    },
+    {
+      "id": "131",
+      "before": {
+        "story": "A quiz review system receives a whole-number correct answer count and a positive whole-number question count. Assume the correct count is between zero and the question count. Calculate the proportion correct as a real value and display Secure if it is at least 0.75, otherwise Practise. Test data uses counts giving exact binary fractions.",
+        "req": [
+          "Read the two counts as integers.",
+          "Calculate the proportion correct using real division and store the comparison with 0.75 as a Boolean.",
+          "Select the appropriate message using the Boolean."
+        ]
+      },
+      "after": {
+        "story": "A quiz review system asks for the number of correct answers and the total number of questions. Assume there is at least one question and the correct answer count is between zero and the total. Calculate the proportion of correct answers as a real number. Display Secure if it is at least 0.75, or Practise otherwise. The test cases use fractions that can be represented exactly in binary.",
+        "req": [
+          "Ask for the number of correct answers and the total number of questions as integers.",
+          "Use real division to calculate the proportion correct. Store whether it is at least 0.75 as a Boolean.",
+          "Use the Boolean to display Secure or Practise."
+        ]
+      }
+    },
+    {
+      "id": "132",
+      "before": {
+        "story": "A stockroom receives three five-character codes. Each contains a two-character product identifier followed by a three-digit quantity. Assume all codes follow this format. Output each identifier unchanged on its own line, followed by the combined quantity after all three codes.",
+        "req": [
+          "Initialize an integer total and repeat three times.",
+          "Read each code, extract its identifier and quantity, and cast the quantity before adding it to the total. Output the identifier.",
+          "Output the total after the loop."
+        ]
+      },
+      "after": {
+        "story": "A stockroom receives three five-character codes. Each contains a two-character product identifier followed by a three-digit quantity. Assume all codes follow this format. Output each identifier unchanged on its own line, followed by the combined quantity after all three codes.",
+        "req": [
+          "Initialise an integer total and repeat three times.",
+          "Ask for a five-character code. Extract the first two characters as the identifier and the last three as the quantity. Cast the quantity to an integer, add it to the total and display the identifier unchanged.",
+          "Display the combined quantity after the loop."
+        ]
+      }
+    },
+    {
+      "id": "133",
+      "before": {
+        "story": "A scientist enters real measurements until entering the text STOP. All earlier entries are valid non-negative real numbers and at least one measurement is entered. Display the number of readings, the total and the mean on separate lines. The supplied test cases use exactly representable fractions.",
+        "req": [
+          "Initialize the count and total and read the first entry as text.",
+          "Process entries until STOP, casting each measurement to real and updating both totals.",
+          "Calculate the real mean and output count, total and mean."
+        ]
+      },
+      "after": {
+        "story": "A scientist enters measurements as real numbers, typing STOP when finished. Assume all measurements are zero or greater and at least one is entered. Display the number of readings, their total and their mean on separate lines. The test cases use fractions that can be represented exactly.",
+        "req": [
+          "Initialise the reading count and total. Ask for the first entry as text.",
+          "Until the user enters STOP, cast each measurement to a real number, add it to the total and increase the count.",
+          "Calculate the mean using real division. Display the count, total and mean on separate lines."
+        ]
+      }
+    },
+    {
+      "id": "134",
+      "before": {
+        "story": "A model railway uses command labels made from a one-character track code and an integer distance in quarter-metre units. Enter a track code and a starting distance in metres, an exact non-negative multiple of 0.25. Generate three labels, increasing the distance by 0.25 metres after each. For example T7, T8, T9 for T and 1.75.",
+        "req": [
+          "Read the track code as text and the starting distance as real.",
+          "Repeat three times: convert the current distance into an integer quarter-unit count, construct the command label and output it.",
+          "Increase the real distance by 0.25 after each label."
+        ]
+      },
+      "after": {
+        "story": "A model railway uses command labels made from a one-character track code and an integer distance in quarter-metre units. Enter a track code and a starting distance in metres, an exact non-negative multiple of 0.25. Generate three labels, increasing the distance by 0.25 metres after each. For example T7, T8, T9 for T and 1.75.",
+        "req": [
+          "Ask for the track code as text and the starting distance in metres as a real number.",
+          "Repeat three times: convert the current distance into a whole-number count of quarter-metre units, join the track code and the count to form the label, and display it.",
+          "Increase the distance by 0.25 metres after each label."
+        ]
+      }
+    }
+  ]
+}

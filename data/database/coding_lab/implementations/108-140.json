@@ -1994,9 +1994,9 @@
       ],
       "learningFocus": "Extract fields and cast only the field used for arithmetic.",
       "req": [
-        "Read the six-character code and extract its two fields.",
-        "Keep the meter identifier as text but cast the reading to an integer. Add 4.",
-        "Output the identifier followed by the corrected reading."
+        "Ask for the six-character code. Extract the first three characters as the meter identifier and the last three as the reading.",
+        "Keep the meter identifier as text. Cast the reading to an integer and add 4.",
+        "Display the unchanged identifier followed by the corrected reading on a separate line."
       ],
       "hints": [
         "Use substring(0,3) and substring(3,3).",
@@ -2107,9 +2107,9 @@
       ],
       "learningFocus": "Convert string to real, scale to an exact integer, then cast to string for a command.",
       "req": [
-        "Read the length as a real number.",
-        "Multiply by four and cast the exact result to an integer.",
-        "Construct and output the command string."
+        "Ask for the length in metres as a real number.",
+        "Multiply the length by four and cast the exact result to an integer.",
+        "Construct and display the text CUT, one space and the resulting number."
       ],
       "hints": [
         "Use float() for the input.",
@@ -2211,9 +2211,9 @@
       ],
       "learningFocus": "Use the same integers to produce both a formatted string and a real-valued result.",
       "req": [
-        "Read numerator and denominator as integers.",
-        "Construct the fraction string by casting both integers to strings.",
-        "Divide to calculate the real value and output the two representations."
+        "Ask for the numerator and denominator as integers.",
+        "Cast both integers to strings and join them with a slash between them.",
+        "Divide the numerator by the denominator to calculate its real value. Display the fraction string followed by the real value."
       ],
       "hints": [
         "Use meaningful names for both parts.",
@@ -2319,9 +2319,9 @@
       ],
       "learningFocus": "Keep the identifier as text and use a numeric quantity and Boolean conditions independently.",
       "req": [
-        "Input the shelf identifier and quantity with suitable data types.",
-        "Create Boolean values for an exact shelf match and an acceptable quantity.",
-        "Combine the Booleans to select the output."
+        "Ask for the shelf identifier as text and the requested quantity as an integer.",
+        "Create Boolean values for whether the identifier exactly matches 0042 and whether the quantity is from 1 to 12, including both limits.",
+        "Combine the Boolean values to display Available if both are true, or Unavailable otherwise."
       ],
       "hints": [
         "The shelf identifier is not an integer.",
@@ -2433,9 +2433,9 @@
       ],
       "learningFocus": "Cast an exact scaled real value to an integer before comparing quantities in the same units.",
       "req": [
-        "Input the real length and integer available quantity.",
-        "Convert the length to an integer number of quarter-metre units and output it.",
-        "Use selection to decide whether the available units are sufficient."
+        "Ask for the length in metres as a real number and the number of available quarter-metre units as an integer.",
+        "Convert the length into a whole-number count of quarter-metre units and display it.",
+        "Use selection to display Fits if there are enough units, or Short otherwise."
       ],
       "hints": [
         "Use float() for length and int() for stock.",
@@ -2539,9 +2539,9 @@
       ],
       "learningFocus": "Use a real quotient from integer inputs as the basis of a Boolean decision.",
       "req": [
-        "Read the two counts as integers.",
-        "Calculate the proportion correct using real division and store the comparison with 0.75 as a Boolean.",
-        "Select the appropriate message using the Boolean."
+        "Ask for the number of correct answers and the total number of questions as integers.",
+        "Use real division to calculate the proportion correct. Store whether it is at least 0.75 as a Boolean.",
+        "Use the Boolean to display Secure or Practise."
       ],
       "hints": [
         "Use int() for the counts.",
@@ -2651,9 +2651,9 @@
       ],
       "learningFocus": "Repeatedly extract and cast numeric fields while preserving string identifiers.",
       "req": [
-        "Initialize an integer total and repeat three times.",
-        "Read each code, extract its identifier and quantity, and cast the quantity before adding it to the total. Output the identifier.",
-        "Output the total after the loop."
+        "Initialise an integer total and repeat three times.",
+        "Ask for a five-character code. Extract the first two characters as the identifier and the last three as the quantity. Cast the quantity to an integer, add it to the total and display the identifier unchanged.",
+        "Display the combined quantity after the loop."
       ],
       "hints": [
         "The first two characters are text.",
@@ -2795,9 +2795,9 @@
       ],
       "learningFocus": "Maintain integer count and real total while testing a string sentinel before casting.",
       "req": [
-        "Initialize the count and total and read the first entry as text.",
-        "Process entries until STOP, casting each measurement to real and updating both totals.",
-        "Calculate the real mean and output count, total and mean."
+        "Initialise the reading count and total. Ask for the first entry as text.",
+        "Until the user enters STOP, cast each measurement to a real number, add it to the total and increase the count.",
+        "Calculate the mean using real division. Display the count, total and mean on separate lines."
       ],
       "hints": [
         "Keep the sentinel as a string.",
@@ -2933,9 +2933,9 @@
       ],
       "learningFocus": "Use a real measurement for updates and cast through integer to string for each output.",
       "req": [
-        "Read the track code as text and the starting distance as real.",
-        "Repeat three times: convert the current distance into an integer quarter-unit count, construct the command label and output it.",
-        "Increase the real distance by 0.25 after each label."
+        "Ask for the track code as text and the starting distance in metres as a real number.",
+        "Repeat three times: convert the current distance into a whole-number count of quarter-metre units, join the track code and the count to form the label, and display it.",
+        "Increase the distance by 0.25 metres after each label."
       ],
       "hints": [
         "Use float() for the starting measurement.",
