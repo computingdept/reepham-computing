@@ -120,7 +120,6 @@ REVIEW_TOPIC_LINKS={
            "23-complexity":"Justify complexity with evidence."},
 }
 REVIEW_SPECIAL_CASES={
-    "237":"Testing types and regression testing require a topic-specific question search; development-model questions alone are insufficient.",
     "280":"Timed assessment; select questions only if a separate catch-up check is appropriate.",
     "306":"Timed Paper 1 assessment; preserve independent assessment.",
     "308":"Timed Paper 2 assessment; preserve independent assessment.",
@@ -168,6 +167,38 @@ def mapping_candidates(catalogue,links,meta,objectives,lesson):
             'special_case_review':REVIEW_SPECIAL_CASES.get(lesson,'')}
 
 
+def catchup_choice_candidates(lesson):
+    """Reuse existing same-lesson choices, not retrieval or mark-scheme choices."""
+    path=f"data/catchup/h446-{lesson}.json"
+    source=json.loads((ROOT/path).read_text(encoding="utf-8-sig"))
+    assert source["id"]=="h446-"+lesson
+    for stage in source["stages"]:
+        if stage["label"] not in ("I Do","We Do","You Do"):
+            continue
+        for q in stage["questions"]:
+            if q["kind"]!="choice":
+                continue
+            prompt=q["prompt"]
+            options=q.get("options",[])
+            answer=q.get("answer")
+            if len(options) not in (3,4) or len(set(map(norm,options)))!=len(options) or answer not in options:
+                continue
+            if not norm(q.get("feedback","")) or prompt.startswith("Choose the response that best addresses"):
+                continue
+            if any(q.get(k) for k in ("code","table","figure","image","diagram","svg","resource","resources")):
+                continue
+            if re.search(r"\b(?:diagram|figure|table|code|graph|image)\s+(?:above|below|shown|provided)\b|\b(?:above|below|following)\s+(?:diagram|figure|table|code|graph|image)\b",prompt,re.I):
+                continue
+            if any(re.search(r"there is not enough information|this result cannot be obtained",o,re.I) for o in options):
+                continue
+            shuffled=list(options)
+            seed=int(hashlib.sha256((lesson+":"+path+":"+q["id"]).encode()).hexdigest()[:16],16)
+            random.Random(seed).shuffle(shuffled)
+            yield {"id":q["id"],"bank_path":path,"skill_id":"catchup-"+lesson,
+                   "skill_title":stage["label"],"prompt":prompt,"options":shuffled,
+                   "answer":answer,"explanation":q["feedback"],"source_stage":stage["label"]}
+
+
 def draft_question_set(catalogue,review,objectives,meta,lesson):
     """Select question-level candidates, never automatically approve a quiz."""
     if review["special_case_review"]:
@@ -200,11 +231,24 @@ def draft_question_set(catalogue,review,objectives,meta,lesson):
             q["topic_link_status"]="existing" if entry["explicit_link"] else "review_suggestion"
             q["candidate_score"]=3*max(map(len,matches.values()))+sum(map(len,matches.values()))+2*len(title_hits)+2*entry["explicit_link"]
             pool.append(q)
+    # Existing catch-up questions can fill gaps but never prove semantic alignment.
+    for q in catchup_choice_candidates(lesson):
+        actual=relevant_words(q["prompt"]+" "+q["answer"])
+        matches={order:sorted(actual & words) for order,words in objective_terms.items() if actual & words}
+        title_hits=sorted(actual & title_terms)
+        if not matches:
+            continue
+        q["objective_word_evidence"]=matches
+        q["lesson_title_word_evidence"]=title_hits
+        q["topic_link_status"]="same_lesson_catchup"
+        q["candidate_score"]=3*max(map(len,matches.values()))+sum(map(len,matches.values()))+2*len(title_hits)
+        pool.append(q)
     remaining=set(objective_terms)
     selected=[]
     seen=set()
     while pool and len(selected)<10:
         pool.sort(key=lambda q:(-len(remaining & set(q["objective_word_evidence"])),
+                                q["topic_link_status"]=="same_lesson_catchup",
                                 -q["candidate_score"],q["bank_path"],q["id"]))
         q=pool.pop(0)
         key=norm(q["prompt"]).casefold()
@@ -389,6 +433,8 @@ def main():
         counts["ten_text_mcq_candidates"]+=len(payload["questions"])==10
         draft=payload["draft_mcq"]
         counts["draft_ten_question_sets"]+=len(draft["questions"])==10
+        counts["draft_sets_using_catchup"]+=any(q.get("topic_link_status")=="same_lesson_catchup" for q in draft["questions"])
+        counts["draft_catchup_questions"]+=sum(q.get("topic_link_status")=="same_lesson_catchup" for q in draft["questions"])
         counts["draft_ten_with_all_objective_word_matches"]+=len(draft["questions"])==10 and not draft.get("unmatched_objective_orders",[])
         counts["draft_special_case_review"]+=draft["status"]=="special_case_review"
         counts["draft_less_than_ten"]+=draft["status"]!="special_case_review" and len(draft["questions"])<10
