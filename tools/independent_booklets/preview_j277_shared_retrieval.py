@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 import fitz
+from j277_authored_print_learning import reconcile as reconcile_authored_learning
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/revision"))
@@ -156,6 +157,7 @@ def main():
             d = gold.source(n)
             refs = connect(d, source, n)
             learning = reconcile_learning(d, source, n, shared) if shared and n >= 31 else None
+            authored_learning = reconcile_authored_learning(d, source, n) if shared and n < 31 else None
             with fitz.open(gold.MASTER) as pdf:
                 assert len(pdf) == 4
                 for i,page in enumerate(pdf):
@@ -168,7 +170,7 @@ def main():
             # Existing renderer may truncate content and flag issues. Such
             # drafts are not certified as complete and must not be published.
             status = "review_required" if issues else "automated_checks_passed_review_only"
-            rows.append({"id":key,"status":status,"pdf":dest.name,"references":refs,"learning_reconciliation":learning,"issues":issues})
+            rows.append({"id":key,"status":status,"pdf":dest.name,"references":refs,"learning_reconciliation":learning,"authored_learning_reconciliation":authored_learning,"issues":issues})
         except Exception as exc:
             dest.unlink(missing_ok=True)
             rows.append({"id":key,"status":"generation_failed","error":str(exc)})
