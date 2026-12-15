@@ -63,15 +63,18 @@ def shared_learning_sources():
     def rows(name):
         with (ROOT / "data/database" / name).open(encoding="utf-8-sig", newline="") as f:
             return [r for r in csv.DictReader(f) if r["course"] == "J277"]
+    register = {r["lesson_id"]: r for r in rows("catchup.csv") if r["stage"] == "i_do" and r["protected"] == "no" and int(r["lesson_id"]) >= 31}
+    assert len(register) == 126
     tables = {}
     for name, key in (("objectives.csv", "objective_order"), ("new_learning.csv", "stage_order"), ("vocabulary.csv", "term_order")):
         index = {}
         for row in rows(name):
+            if row["lesson_id"] not in register:
+                continue
             identity = (row["lesson_id"], row[key])
             assert identity not in index, (name, identity)
             index[identity] = row
         tables[name] = index
-    register = {r["lesson_id"]: r for r in rows("catchup.csv") if r["stage"] == "i_do" and r["protected"] == "no"}
     return register, tables
 
 
