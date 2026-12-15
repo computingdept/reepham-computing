@@ -1,0 +1,117 @@
+/* Review-only Print source export. Reuse the same resolver as Learn.
+ * Do not publish PDFs, change live links, or invent missing answers here. */
+'use strict';
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const crypto=require('node:crypto');
+const ROOT=path.resolve(__dirname,'../..');
+const read=p=>fs.readFileSync(path.join(ROOT,p),'utf8');
+const json=p=>JSON.parse(read(p));
+const pad=n=>String(n).padStart(3,'0');
+const protectedIds={j277:new Set(['018','035','050','094','113','120','143','156','157']),h446:new Set(['036','037'])};
+const scope={window:{}};
+const sourceHashes=new Map();
+scope.fetch=async url=>{
+  const resolved=new URL(url,'http://localhost/lessons/j277/lesson-031/learn.html');
+  const p=decodeURIComponent(resolved.pathname).replace(/^\/+/,'');
+  const filename=path.resolve(ROOT,p);
+  if(!filename.startsWith(ROOT+path.sep))throw Error('Unsafe source path');
+  const body=read(p);
+  sourceHashes.set(p,crypto.createHash('sha256').update(body).digest('hex'));
+  return {ok:true,json:async()=>JSON.parse(body),text:async()=>body};
+};
+vm.runInNewContext(read('assets/j277-catchup-builder.js'),scope,{filename:'assets/j277-catchup-builder.js'});
+const builder=scope.window.J277CatchupBuilder;
+const copy=x=>JSON.parse(JSON.stringify(x));
+function assert(ok,message){if(!ok)throw Error(message);}
+function sourceRecord(p){
+  const body=read(p);
+  sourceHashes.set(p,crypto.createHash('sha256').update(body).digest('hex'));
+  return JSON.parse(body);
+}
+async function resolve(course,n){
+  const id=pad(n);
+  if(course==='j277'&&n>=31)return builder.buildCurriculumPreview(id);
+  const config=sourceRecord('data/catchup/'+course+'-'+id+'.json');
+  if(course==='j277')config.stages[0].questions=sourceRecord('data/catchup/j277-donow-mcq-20261030.json').lessons[id];
+  return builder.previewAuthored(config);
+}
+function splitQuestion(q){
+  assert(typeof q.id==='string'&&q.id&&typeof q.prompt==='string'&&q.prompt.trim(),'Missing question identity or prompt');
+  const publicQuestion={id:q.id,kind:q.kind,prompt:q.prompt};
+  if(q.source_question_id)publicQuestion.source_question_id=q.source_question_id;
+  if(q.kind==='choice'){
+    assert(Array.isArray(q.options)&&q.options.includes(q.answer),'Invalid choice');
+    publicQuestion.options=copy(q.options);
+  }else if(q.kind==='truefalse'){
+    publicQuestion.options=['True','False'];
+  }else if(q.kind==='match'){
+    assert(Array.isArray(q.pairs)&&q.pairs.length,'Missing match pairs');
+    publicQuestion.left=q.pairs.map(p=>p[0]);
+    publicQuestion.right=q.pairs.map(p=>p[1]).sort((a,b)=>String(a).localeCompare(String(b),'en'));
+  }else if(q.kind==='order'){
+    assert(Array.isArray(q.items)&&Array.isArray(q.answer),'Invalid ordering');
+    publicQuestion.items=copy(q.items);
+  }else assert(['number','selfcheck'].includes(q.kind),'Unknown question kind '+q.kind);
+  if(q.kind!=='match')assert(q.answer!==undefined&&q.answer!==null,'Missing model answer');
+  // Carry all original grading metadata separately, never spread it into the pupil question.
+  const answer={id:q.id,kind:q.kind};
+  for(const key of Object.keys(q)){
+    if(!['id','kind','prompt','options','items','source_question_id'].includes(key))answer[key]=copy(q[key]);
+  }
+  return [publicQuestion,answer];
+}
+async function main(){
+  const args=process.argv.slice(2);
+  assert(args.length===2&&args[0]==='--out','Usage: node tools/independent_booklets/export_catchup_source.cjs --out build/catchup-print-source');
+  const out=path.resolve(ROOT,args[1]);
+  assert(out.startsWith(path.join(ROOT,'build')+path.sep),'Review export must be under build/');
+  fs.mkdirSync(out,{recursive:true});
+  const ids=[...Array.from({length:164},(_,i)=>['j277',i+1]),...Array.from({length:160},(_,i)=>['h446',i+1]),...Array.from({length:140},(_,i)=>['h446',i+181])];
+  const manifest={status:'review_only',reference_register:'data/database/catchup.csv',records:[],counts:{checked:0,exported:0,protected:0}};
+  for(const [course,n] of ids){
+    const id=pad(n),key=course+'-'+id;
+    sourceHashes.clear();
+    const guarded=protectedIds[course].has(id);
+    const cfg=await resolve(course,n);
+    assert(cfg.id===key&&cfg.stages.length===5&&cfg.stages[0].questions.length===4&&Number(cfg.pass_percent)===80,'Invalid Learn config '+key);
+    assert(Boolean(cfg.curriculum_preview)===!guarded,'Incorrect protection '+key);
+    manifest.counts.checked++;
+    if(guarded){
+      manifest.records.push({id:key,status:'protected_existing_print_unchanged'});
+      manifest.counts.protected++;
+      continue;
+    }
+    assert(cfg.curriculum_preview.reference_register===manifest.reference_register,'Missing shared provenance '+key);
+    assert(Array.isArray(cfg.curriculum_preview.objectives)&&cfg.curriculum_preview.objectives.length,'Missing shared objectives '+key);
+    const labels=['Do Now','I Do','We Do','You Do','Review & Improve'];
+    const questionIds=new Set();
+    const stages=cfg.stages.map((stage,i)=>{
+      const questions=[],answers=[];
+      for(const q of stage.questions){
+        assert(!questionIds.has(q.id),'Duplicate question '+key+' '+q.id);
+        questionIds.add(q.id);
+        const [question,answer]=splitQuestion(q);
+        questions.push(question);answers.push(answer);
+      }
+      // Original teaching blocks and writing activities are retained verbatim.
+      // They require renderer-level placement checks before pupil publication.
+      return {label:labels[i],lead:stage.lead||'',blocks:copy(stage.blocks||[]),questions,answers,...(stage.writing!==undefined?{writing:copy(stage.writing)}:{})};
+    });
+    const total=stages.slice(1).reduce((sum,s)=>sum+s.questions.length,0);
+    const payload={id:key,course,lesson_id:id,title:cfg.title,year:cfg.year,status:'review_only',
+      objectives:copy(cfg.curriculum_preview.objectives),estimated_minutes:cfg.estimated_minutes,
+      mastery:{percent:80,total,required:Math.ceil(total*.8),retrieval_separate:true,all_questions_attempted_and_checked:true},
+      provenance:copy(cfg.curriculum_preview),sources:Object.fromEntries(sourceHashes),stages};
+    assert(total>0&&total===cfg.curriculum_preview.objective_question_count,'Mastery count mismatch '+key);
+    const filename=key+'.json';
+    fs.writeFileSync(path.join(out,filename),JSON.stringify(payload,null,2)+'\n');
+    manifest.records.push({id:key,status:'exported_review_only',file:filename,questions:questionIds.size,mastery_questions:total});
+    manifest.counts.exported++;
+  }
+  assert(manifest.counts.checked===464&&manifest.counts.exported===453&&manifest.counts.protected===11,'Unexpected full-course coverage');
+  fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
+  console.log('PRINT_SOURCE_SUMMARY '+JSON.stringify(manifest.counts));
+}
+main().catch(e=>{console.error(e);process.exitCode=1;});
