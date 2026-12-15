@@ -129,7 +129,7 @@
     return '<div class="rhs-y-question"><p>'+examTaskText(parts[0]).replace(/\n/g,"<br />")+
       '</p>'+(parts[1]?'<small>'+escapeHtml("Source: "+parts.slice(1).join(" Source: "))+'</small>':"")+'</div>';
   }
-  function markFromText(text,total){
+  function markFromText(text,total,modelComplete){
     var s=String(text||"");
     var shared=global.RHSYouDoLayout?.creditedMarkup(s,total);
     // Preserve authored credit and wording. One tick belongs to the
@@ -139,12 +139,17 @@
     var complete=Array.isArray(credits)&&credits.length>0&&
       !/\b(?:any|accept|alternatively|either|or)\b/i.test(s)&&
       !/\b(?:function|procedure|endif|endfunction|print\s*\()\b/i.test(s);
-    if(shared)return complete?'<div class="rhs-y-complete-response">'+shared+
-      '<span class="rhs-teacher-tick" aria-label="Correct complete response">✓</span></div>':shared;
+    function completed(markup){return '<div class="rhs-y-complete-response">'+markup+
+      '<span class="rhs-teacher-tick" aria-label="Correct complete response">✓</span></div>';}
+    if(shared)return complete?completed(shared):shared;
     // Keep the original fallback for unverified or specialist schemes.
     var matches=s.match(/(?:[\s\S]*?\[\d+\])(?:\s+|$)|[\s\S]+$/g)||[s];
     var points=matches.filter(function(v){return v.trim();});
-    if(points.length<=1)return '<div class="rhs-y-answer-text">'+escapeHtml(s)+'</div>';
+    if(points.length<=1){
+      var prose='<div class="rhs-y-answer-text">'+escapeHtml(s)+'</div>';
+      // A reviewed complete model may be ticked without inventing marks.
+      return modelComplete===true&&total===null?completed(prose):prose;
+    }
     return '<div class="rhs-y-answer-points">'+points.map(function(v,i){
       return '<div class="rhs-y-mark"><span>'+String(i+1).padStart(2,"0")+'</span><p>'+
         escapeHtml(v.trim())+'</p></div>';
@@ -246,7 +251,7 @@
        !Array.isArray(data.questions)||data.questions.length<3||
        data.questions.length>4||(!data.priorExam&&data.questions.length!==4))return false;
     var questions=(data.questions.length===4?[]:[{
-      question:data.priorExam.q,answer:data.priorExam.a,label:"Previous learning",
+      question:data.priorExam.q,answer:data.priorExam.a,modelComplete:data.priorExam.modelComplete===true,label:"Previous learning",
       visual:""
     }]).concat(data.questions.map(function(item,i){
       return {question:item[0],answer:item[1],visual:(data.visuals||[])[i]||"",
@@ -307,8 +312,8 @@
       stages.push(makeStage(header(data.preview?"PREVIEW · SELF-MARK":"SELF-MARK",i+1,questions.length,label)+
         '<div class="rhs-j277-answer-layout">'+questionText(q.question)+'<div class="rhs-y-review-body'+(q.visual?' rhs-y-with-visual':'')+'">'+
         (q.visual?'<div class="rhs-y-visual">'+q.visual+'</div>':"")+
-        '<div class="rhs-y-model">'+shortLabel("MODEL ANSWER · MARKING POINTS")+
-        (q.workedMarkup||markFromText(q.answer,marks))+'</div></div></div>',
+        '<div class="rhs-y-model">'+shortLabel(marks===null?"MODEL ANSWER":"MODEL ANSWER · MARKING POINTS")+
+        (q.workedMarkup||markFromText(q.answer,marks,q.modelComplete))+'</div></div></div>',
         "rhs-y-mark-stage"));
     });
     var installed=prepareHost(host,container,stages,3);

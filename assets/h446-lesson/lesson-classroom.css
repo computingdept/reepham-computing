@@ -2423,6 +2423,17 @@ body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"]
     border-bottom:2px dotted var(--rhs-exam-line,#777)!important;
     padding-bottom:6px!important;
   }
+  /* Plain written responses: a paper baseline for every rendered line.
+     Explicitly credited rows retain the existing approved layout. */
+  #you-do[data-rhs-j277-adaptive="true"] :is(.rhs-y-mark-stage .rhs-y-answer-text,.rhs-bank-review-stage .rhs-bank-answer-point):not(:has(pre,code,svg,img,table)) {
+    background-image:radial-gradient(circle at 1px calc(100% - 2px),var(--rhs-exam-line,#777) 1px,transparent 1.2px);
+    background-size:6px 1.38em;
+    background-repeat:repeat;
+    background-origin:content-box;
+    background-clip:content-box;
+    border-bottom:0!important;
+    padding-bottom:0!important;
+  }
   /* Written response space on the printed question side of the review.
      Only a complete prose/calculation response, never a diagram/code task. */
   :is(#you-do[data-rhs-j277-adaptive="true"],body:has(a[href*="j277-hub"]) #you-do) .rhs-y-mark-stage:has(.rhs-y-complete-response):not(:has(.rhs-y-visual,.rhs-binary-worked,pre,code)) .rhs-y-question > p::after,

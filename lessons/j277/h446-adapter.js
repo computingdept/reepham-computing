@@ -9,7 +9,7 @@
   // renderer for the real 004–018 sequence. 001–003 keep their existing pages.
   if (Number(n) >= 4 && Number(n) <= 18) {
     const loader = document.createElement("script");
-    loader.src = "../autumn1-rebuilt.js?v=20261215-exam-script2";
+    loader.src = "../autumn1-rebuilt.js?v=20261215-exam-script3";
     loader.onload = () => window.J277Autumn1.render(n,mode);
     loader.onerror = () => { document.body.textContent = "Year 10 lesson resources could not be loaded."; };
     document.head.appendChild(loader);
@@ -249,7 +249,7 @@
       document.write(`<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lesson ${n} · You Do Answers</title>
 <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-base.css?v=20261025-exit-unified1">
-<link rel="stylesheet" href="../../../assets/h446-lesson/lesson-classroom.css?v=20261215-exam-script2">
+<link rel="stylesheet" href="../../../assets/h446-lesson/lesson-classroom.css?v=20261215-exam-script3">
 <style>
 body.answer-page{height:100vh;overflow:hidden;background:var(--paper)}
 .answer-toolbar{height:56px;position:fixed;left:0;right:0;top:0;z-index:30;padding:0 3vw;display:flex;align-items:center;gap:18px;background:#fff;border-bottom:1px solid var(--line)}
@@ -349,7 +349,7 @@ next.addEventListener('click',goNext);previous.addEventListener('click',goPrevio
     document.write(`<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lesson ${n} · ${esc(title)}</title><meta name="description" content="OCR J277 Lesson ${n}: ${esc(subtitle)}">
 <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-base.css?v=20261025-exit-unified1">
-<link rel="stylesheet" href="../../../assets/h446-lesson/lesson-classroom.css?v=20261215-exam-script2">
+<link rel="stylesheet" href="../../../assets/h446-lesson/lesson-classroom.css?v=20261215-exam-script3">
 <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-print.css?v=20260929-1815">
 <link rel="stylesheet" href="../../../assets/j277/code-first.css?v=20261013-logo1"><link rel="stylesheet" href="../../../assets/j277/classroom-polish.css?v=20261214-modelled-question11"><link rel="stylesheet" href="../../../assets/j277/independent-nav.css?v=20261027-unified-nav1"><link rel="stylesheet" href="../../../assets/classroom-visual-zoom.css?v=20261213-dockedzoom1">${weDo003Head}</head><body>
 <a class="skip" href="#main">Skip to lesson</a>
