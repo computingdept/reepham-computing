@@ -2087,9 +2087,9 @@
       ],
       "learningFocus": "Combine reusable integer calculations, multiple fields and a structured export.",
       "req": [
-        "Define boxesNeeded using DIV and return the rounded-up box count.",
-        "Read four values, calculate both box counts and both unused-space values.",
-        "Create packing.txt, write four results in order, close it and display total boxes."
+        "Define boxesNeeded using DIV to return the number of boxes required, rounding up to a whole box.",
+        "Read the two product counts and their two box capacities. Calculate the number of boxes needed and unused spaces for each product.",
+        "Create packing.txt. Write the first box count, first unused spaces, second box count and second unused spaces on separate lines. Close it and display the combined box count."
       ],
       "hints": [
         "Use (items + capacity - 1) DIV capacity.",
@@ -2236,9 +2236,9 @@
       ],
       "learningFocus": "Separate stored text representation from numeric presentation using a helper function.",
       "req": [
-        "Read both source fields and close both files.",
-        "Define replaceVenue and preserve the original six digits in the revised record.",
-        "Save the revised record, close the destination, and display the decoded row and ticket number."
+        "Read the ticket record and replacement venue from their respective files, then close both files.",
+        "Define replaceVenue to join the replacement venue to the original six digits, keeping all leading zeros.",
+        "Write the revised record to revised.txt and close the file. Display the row and ticket number as integers separated by a colon, with no spaces."
       ],
       "hints": [
         "Use record.substring(3,6) for the unchanged suffix.",
@@ -2375,9 +2375,9 @@
       ],
       "learningFocus": "Transform numeric fields into a structured report using reusable formatting and signed arithmetic.",
       "req": [
-        "Define coordinateText with two parameters; read and cast four fields.",
-        "Calculate destination coordinates and squared distance.",
-        "Create card.txt, write the three required lines, close and display the destination."
+        "Define coordinateText with two parameters, returning the coordinates joined by a comma with no spaces. Read the four values from route.txt as integers.",
+        "Calculate the destination coordinates and the square of the straight-line distance travelled.",
+        "Create card.txt and write the start coordinate text, destination coordinate text and squared distance on separate lines. Close the file and display the destination coordinate text."
       ],
       "hints": [
         "Add horizontal movement to start x, and vertical movement to start y.",
@@ -2524,9 +2524,9 @@
       ],
       "learningFocus": "Select a signed discrepancy category and format its magnitude consistently.",
       "req": [
-        "Read and cast both counts, close sources and calculate the signed difference.",
-        "Use selection to distinguish shortage, surplus and balanced stock.",
-        "Write the formatted result to a newly created file and display it."
+        "Read the expected and counted stock levels as integers and close both files. Calculate counted minus expected.",
+        "Use selection to create Balanced if the difference is zero, Surplus followed by a space and the difference if positive, or Shortage followed by a space and the positive amount missing if negative.",
+        "Create discrepancy.txt, write the formatted result on one line, close the file and display that same result."
       ],
       "hints": [
         "Compute counted - expected.",
@@ -2790,9 +2790,9 @@
       ],
       "learningFocus": "Combine nested EOF guards, exact record length and safe conditional export.",
       "req": [
-        "Read at most two lines with EOF guards; initialise valid to false.",
-        "Check identifier length, status and that no third line exists.",
-        "Create verified.txt, conditionally write identifier, close files and display the result."
+        "Read at most two lines, using an end-of-file check before each read. Initialise valid to false.",
+        "Check that exactly two lines exist, that the identifier is four characters long and that the second line is READY.",
+        "Create verified.txt. Write the identifier only if valid; otherwise leave the file empty. Close all files and display Valid or Invalid."
       ],
       "hints": [
         "Nest checks so no readLine() occurs at EOF.",
@@ -2924,9 +2924,9 @@
       ],
       "learningFocus": "Process two unequal-length streams safely and track record positions across multiple loops.",
       "req": [
-        "Open both sources, create the destination and initialise position and count.",
-        "Loop while both files have lines, comparing paired names and recording unequal positions.",
-        "Use separate loops for any extra lines, writing their positions. Close files and display mismatch count."
+        "Open planned.txt and actual.txt, create mismatches.txt and initialise the line position and mismatch count.",
+        "While both source files have another line, compare the names at the same position. Write the one-based line number and count a mismatch whenever the names differ.",
+        "Use separate loops to record the line numbers of any extra lines in either file and count these as mismatches. Close all files and display the total mismatch count."
       ],
       "hints": [
         "Use NOT planned.endOfFile() AND NOT actual.endOfFile() for paired reads.",
@@ -3093,9 +3093,9 @@
       ],
       "learningFocus": "Maintain current-run state and flush the final run after the EOF loop.",
       "req": [
-        "Open source and create destination; guard the initial read against EOF.",
-        "Track current value and run length; write and count a run whenever a different value arrives.",
-        "After the loop write the last pending run, close both files and display the run count."
+        "Open readings.txt and create runs.txt. Check for the end of the source file before reading the first value.",
+        "Track the current value and how many times it repeats consecutively. Whenever a different value is read, write the previous value and its count in the stated format and increase the run count.",
+        "After the loop, write and count the last run if one exists. Close both files and display the run count."
       ],
       "hints": [
         "Start a non-empty file with runLength = 1.",
@@ -3259,9 +3259,9 @@
       ],
       "learningFocus": "Process variable-length multi-line records with a guarded partial-record branch and filtered export.",
       "req": [
-        "Open source, create destination and initialise completeCount and status.",
-        "Loop through names; check EOF before reading each score, update complete count and export only qualifying records.",
-        "Set Incomplete for a missing final score; close files and display count and status."
+        "Open results.txt, create finalists.txt and initialise completeCount and status.",
+        "Read each name in turn. Check for the end of the file before reading its score. Count each complete name/score pair and write only records scoring at least 80 in the stated format.",
+        "Set the status to Incomplete if the final name has no score. Close both files and display the complete record count followed by Complete or Incomplete on separate lines."
       ],
       "hints": [
         "Read the name first, then check source.endOfFile().",

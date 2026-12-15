@@ -17,9 +17,9 @@
       ],
       "learningFocus": "Use sentinel-terminated parallel scanning to find a longest common prefix without relying on short-circuit evaluation.",
       "req": [
-        "Input both route codes and append different sentinel characters to their ends.",
-        "Initialise the index to zero and advance while the characters at that index match.",
-        "Output the index where the scan stops, which equals the common-prefix length."
+        "Ask for both route codes. Append # to the first and ! to the second as sentinel characters.",
+        "Set the index to zero. Increase it while the characters at that index in both strings match.",
+        "Display the final index, which is the number of matching characters at the start of both codes."
       ],
       "hints": [
         "Use firstRoute + \"#\" and secondRoute + \"!\". Neither sentinel may appear in the input.",
@@ -153,9 +153,9 @@
       ],
       "learningFocus": "Use a string as a lookup table and convert fixed-width numeric groups to zero-based positions.",
       "req": [
-        "Input the encoded message and initialise an empty decoded string and alphabet lookup string.",
-        "Calculate the number of digit pairs. Loop through them, extracting two digits, casting to an integer and subtracting one for the alphabet index.",
-        "Extract the corresponding letter, append it to the decoded string and output the result after the loop."
+        "Ask for the encoded message. Initialise an empty decoded string and a lookup string containing the alphabet.",
+        "Calculate the number of two-digit groups. Loop through the groups, extracting each pair, casting it to an integer and subtracting 1 to obtain its alphabet index.",
+        "Extract the letter at that index and append it to the decoded string. Display the decoded message once, after the loop."
       ],
       "hints": [
         "Use \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\" as the lookup string; number of pairs is encoded.length DIV 2.",
@@ -3668,9 +3668,9 @@
       ],
       "learningFocus": "Build an inverse mapping with data-dependent destination indices.",
       "req": [
-        "Input the four distinct IDs into an order array and declare a positions array.",
-        "Assign each position to the element indexed by the corresponding performer ID, using individual statements.",
-        "Input a performer ID and display their stored position."
+        "Ask for the four distinct performer IDs in performance order and store them in an order array. Declare a positions array.",
+        "Use individual statements to store each performer's performance position at the index matching their ID in the positions array.",
+        "Ask for a performer ID and display their stored position, counting from zero."
       ],
       "hints": [
         "Use two arrays of four elements.",
@@ -3789,9 +3789,9 @@
       ],
       "learningFocus": "Maintain a rolling sum by removing the outgoing value and adding the incoming value.",
       "req": [
-        "Input the five temperatures and declare an output array of three elements.",
-        "Calculate the first three-value sum; store its integer mean. Update the sum twice by removing the outgoing temperature and adding the incoming temperature, storing each mean.",
-        "Display the three stored means."
+        "Ask for five temperatures and store them in an array. Declare an output array of three elements.",
+        "Add the first three temperatures and store their mean using DIV. For each of the next two groups, update the previous sum by subtracting the temperature leaving the group and adding the temperature entering it. Store each mean using DIV.",
+        "Display the three stored means on separate lines in order."
       ],
       "hints": [
         "The first sum is readings[0] + readings[1] + readings[2].",

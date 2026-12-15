@@ -17,9 +17,9 @@
       ],
       "learningFocus": "Derive an array index and a within-band offset using DIV and MOD.",
       "req": [
-        "Store the three rates in an array and calculate the three base charges in a second array.",
-        "Input the duration; calculate the hour-band index and remaining minutes.",
-        "Retrieve the matching base and rate, calculate and output the total charge."
+        "Store the three hourly-band rates in an array. In a second array, calculate the total charge already accumulated at the start of each hour.",
+        "Ask for the hire duration in minutes. Calculate the index of its hour band and the number of minutes into that band.",
+        "Retrieve the base charge and rate for that band. Calculate and display the total charge in pence."
       ],
       "hints": [
         "The bases are zero, 60 times the first rate, and that base plus 60 times the second rate.",
@@ -291,9 +291,9 @@
       ],
       "learningFocus": "Compare aligned arrays with a tolerance and combine a majority of three Boolean results.",
       "req": [
-        "Store expected and actual readings in two arrays.",
-        "Calculate a Boolean pass result for each sensor by comparing its reading against both tolerance limits.",
-        "Use one decision to test whether any pair of sensors passes, then output Continue or Recalibrate."
+        "Store the three expected readings in an array. Ask for the three actual readings and store them in a second array.",
+        "Calculate a Boolean for each sensor, testing whether its actual reading is within two units of its expected reading, including both limits.",
+        "Use one decision to display Continue if any pair of sensors passes, or Recalibrate otherwise."
       ],
       "hints": [
         "Declare two three-element arrays.",
@@ -420,9 +420,9 @@
       ],
       "learningFocus": "Use complementary array aggregates and a two-sided tolerance decision.",
       "req": [
-        "Input four weights into an array and read the proposed front indices.",
-        "Calculate the overall total, then the front total from the indexed weights and the rear total by subtraction.",
-        "Compare front minus rear with the inclusive limits -3 and 3; output the classification."
+        "Ask for the four package weights and store them in an array. Ask for the two distinct indices of the front packages.",
+        "Calculate the overall weight and the front weight using the two indices. Subtract the front weight from the overall weight to obtain the rear weight.",
+        "Display Balanced if front weight minus rear weight is between -3 and 3, including both limits, or Unbalanced otherwise."
       ],
       "hints": [
         "Add all four array elements for overallTotal.",
@@ -547,9 +547,9 @@
       ],
       "learningFocus": "Populate an input array and a frequency table in one pass using calculated indices.",
       "req": [
-        "Declare the response and frequency arrays; initialise all four frequencies to zero.",
-        "Repeat five times: input a rating into the response array, calculate its frequency index and increment that frequency.",
-        "Print the four frequencies in order, then their sum."
+        "Declare an array of five responses and an array of four frequencies. Initialise all four frequencies to zero.",
+        "Repeat five times: ask for a rating, store it in the response array, calculate its frequency index and increase that frequency by one.",
+        "Display the frequencies for ratings 1, 2, 3 and 4 in order, followed by their sum."
       ],
       "hints": [
         "Use array responses[5] and array frequency[4].",

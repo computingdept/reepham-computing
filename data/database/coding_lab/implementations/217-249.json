@@ -3054,9 +3054,9 @@
       ],
       "learningFocus": "Extract four variable-length parts using two independent string lengths and recombine them across inputs.",
       "req": [
-        "Input two clip strings and the cut position separately.",
-        "Extract the two prefixes and two tails using the cut position and each original length.",
-        "Build and display both cross-spliced strings, one per line."
+        "Ask for both clip strings and the cut position separately.",
+        "Use the cut position and each string's length to extract the text before and after the cut.",
+        "Join the starting text of each clip to the ending text of the other clip. Display the two results on separate lines, first clip first."
       ],
       "hints": [
         "Cast the cut position with int().",
@@ -3294,9 +3294,9 @@
       ],
       "learningFocus": "Decode length-prefixed fields whose positions depend on earlier extracted data.",
       "req": [
-        "Input the packed text and extract the first length and first name.",
-        "Calculate where the second length digit is stored, then extract it and the second name.",
-        "Format surname, first name using the required case and output the total letters."
+        "Ask for the packed text. Extract the first length digit and the first name.",
+        "Calculate the index of the second length digit. Extract that digit and the surname.",
+        "Display the surname in uppercase, a comma and space, and the first name in lowercase. On the next line, display the total number of letters in both names."
       ],
       "hints": [
         "Cast substring(0,1) to get firstLength; the first name starts at index 1.",
@@ -3415,9 +3415,9 @@
       ],
       "learningFocus": "Extract individual digits, calculate a weighted check digit, and retain the original textual payload.",
       "req": [
-        "Input the reference as a string and extract the four payload digits and supplied check digit as integers.",
-        "Calculate the weighted total and its remainder modulo 10.",
-        "If the check digit matches, display the original four-character payload; otherwise display Invalid."
+        "Ask for the five-digit reference as text. Extract and cast each of the five digits to an integer.",
+        "Calculate the weighted total using the stated rule, then use MOD 10 to obtain the expected check digit.",
+        "Display the first four characters of the original reference unchanged if the check digit matches, or Invalid otherwise."
       ],
       "hints": [
         "Use int(reference.substring(index,1)) for each digit.",
@@ -3795,8 +3795,8 @@
       ],
       "learningFocus": "Use opposing indices and accumulate pair equality without extra selection.",
       "req": [
-        "Input the word, convert to uppercase and initialise a Boolean match flag to true.",
-        "Loop across the first half, comparing each character with its mirrored counterpart and combining the result with the flag using AND.",
+        "Ask for the word, convert it to uppercase and initialise a Boolean match flag to true.",
+        "Loop through the first half of the word. Compare each character with the character the same distance from the opposite end, combining each comparison with the flag using AND.",
         "Display the final Boolean flag."
       ],
       "hints": [

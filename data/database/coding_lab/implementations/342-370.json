@@ -1255,9 +1255,9 @@
       ],
       "learningFocus": "Decompose a problem into two independent calculations called by a procedure, using a calculated argument.",
       "req": [
-        "Define the two functions with items and capacity parameters.",
-        "Define showPacking to call both functions and display their results in the required order.",
-        "Input both delivery quantities and the positive capacity. Pass their sum as the first argument to showPacking."
+        "Define wholeBoxes and spareItems, each with items and capacity parameters. Return the number of full boxes and leftover items respectively.",
+        "Define showPacking to call both functions and display the number of full boxes followed by the leftover items on separate lines.",
+        "Ask for both delivery quantities and the positive box capacity. Add the two quantities and pass their sum and the capacity to showPacking."
       ],
       "hints": [
         "Use DIV to count complete boxes and MOD for leftovers.",
@@ -1387,9 +1387,9 @@
       ],
       "learningFocus": "Distinguish local parameter reassignment from the caller's original value; avoid unintended cumulative updates.",
       "req": [
-        "Define adjustedScore with score and change parameters, updating the local score and returning it.",
-        "Input originalScore and both adjustments; store the two independent function results.",
-        "Print the first result, second result and unchanged originalScore."
+        "Define adjustedScore with score and change parameters. Add change to the local score parameter and return score.",
+        "Ask for originalScore and both adjustments. Call adjustedScore twice with the same original score, storing each returned value separately.",
+        "Display the first adjusted score, second adjusted score and unchanged originalScore on separate lines."
       ],
       "hints": [
         "Inside the function use score = score + change and return score.",
@@ -1762,9 +1762,9 @@
       ],
       "learningFocus": "Separate a reusable quotation calculation from a comparison-and-output procedure.",
       "req": [
-        "Define quote with three parameters and return the full charge.",
-        "Input the five values and call quote for each printer using the same sheet count.",
-        "Define showChoice to compare both returned costs and print the selected printer and cost; call it with the two results."
+        "Define quote with three parameters and return the setup fee plus the unit price multiplied by the number of sheets.",
+        "Ask for the sheet count, printer A's setup fee and unit price, then printer B's setup fee and unit price. Call quote for each printer using the same sheet count.",
+        "Define showChoice to compare the two costs and display the cheaper printer and cost as A:value or B:value, with no spaces. Choose A on a tie. Call it with the two calculated costs."
       ],
       "hints": [
         "Use return setup + unitPrice * sheets.",
@@ -1900,9 +1900,9 @@
       ],
       "learningFocus": "Use a reusable extraction helper in both a calculation function and its caller.",
       "req": [
-        "Define digitAt with the code and index parameters.",
-        "Define expectedDigit using two digitAt calls and the check-digit rule.",
-        "Input the code as text, compare the expected and supplied digits using function calls and display the result."
+        "Define digitAt with code and index parameters. Use substring to extract one digit and cast it to an integer.",
+        "Define expectedDigit. Call digitAt for the first two digits and calculate the expected check digit using the stated rule.",
+        "Ask for the code as text. Compare the expected digit with the third digit using the functions. Display Accepted if they match, or Rejected otherwise."
       ],
       "hints": [
         "Use int(code.substring(index,1)).",
@@ -2356,9 +2356,9 @@
       ],
       "learningFocus": "Decompose a complete-array check into a reusable Boolean helper and a function that combines its results.",
       "req": [
-        "Define withinTolerance with three parameters and return the two-sided comparison.",
-        "Define batchOK with an array parameter; set allOK to true and loop through all four indices, updating it with the returned Boolean.",
-        "Input target, tolerance and four measurements into the main program, call batchOK and print its returned flag."
+        "Define withinTolerance with three parameters. Return true when actual is between target minus tolerance and target plus tolerance, including both limits, or false otherwise.",
+        "Define batchOK with an array parameter and the target and tolerance parameters. Set allOK to true. Loop through all four readings, using AND to combine allOK with the returned result of withinTolerance.",
+        "Ask for the target and tolerance, then store the four actual readings individually in an array. Call batchOK and display the returned Boolean. Do not use if statements."
       ],
       "hints": [
         "Use actual >= target - tolerance AND actual <= target + tolerance.",

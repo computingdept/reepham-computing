@@ -1,0 +1,800 @@
+{
+  "scope": "level_4_clarity_natural_language_batch_2",
+  "source_commit": "2489ce58f49a456ed221f9f43a2dd556536ca4aa",
+  "reviewed": 45,
+  "clarified": 32,
+  "retained": 13,
+  "policy": "Only story and requirement wording changed; IDs, requirement counts, code, tests and other fields unchanged. Database and embedded fallback verified for affected records; browser and automated terminal tests pending.",
+  "audit": [
+    {
+      "id": "243",
+      "status": "clarified"
+    },
+    {
+      "id": "244",
+      "status": "retained"
+    },
+    {
+      "id": "245",
+      "status": "clarified"
+    },
+    {
+      "id": "246",
+      "status": "clarified"
+    },
+    {
+      "id": "247",
+      "status": "clarified"
+    },
+    {
+      "id": "248",
+      "status": "retained"
+    },
+    {
+      "id": "249",
+      "status": "clarified"
+    },
+    {
+      "id": "250",
+      "status": "clarified"
+    },
+    {
+      "id": "251",
+      "status": "clarified"
+    },
+    {
+      "id": "279",
+      "status": "clarified"
+    },
+    {
+      "id": "280",
+      "status": "clarified"
+    },
+    {
+      "id": "281",
+      "status": "clarified"
+    },
+    {
+      "id": "282",
+      "status": "retained"
+    },
+    {
+      "id": "283",
+      "status": "clarified"
+    },
+    {
+      "id": "284",
+      "status": "clarified"
+    },
+    {
+      "id": "285",
+      "status": "clarified"
+    },
+    {
+      "id": "286",
+      "status": "retained"
+    },
+    {
+      "id": "287",
+      "status": "retained"
+    },
+    {
+      "id": "315",
+      "status": "clarified"
+    },
+    {
+      "id": "316",
+      "status": "clarified"
+    },
+    {
+      "id": "317",
+      "status": "retained"
+    },
+    {
+      "id": "318",
+      "status": "clarified"
+    },
+    {
+      "id": "319",
+      "status": "retained"
+    },
+    {
+      "id": "320",
+      "status": "clarified"
+    },
+    {
+      "id": "321",
+      "status": "clarified"
+    },
+    {
+      "id": "322",
+      "status": "retained"
+    },
+    {
+      "id": "323",
+      "status": "clarified"
+    },
+    {
+      "id": "351",
+      "status": "clarified"
+    },
+    {
+      "id": "352",
+      "status": "clarified"
+    },
+    {
+      "id": "353",
+      "status": "retained"
+    },
+    {
+      "id": "354",
+      "status": "retained"
+    },
+    {
+      "id": "355",
+      "status": "clarified"
+    },
+    {
+      "id": "356",
+      "status": "clarified"
+    },
+    {
+      "id": "357",
+      "status": "retained"
+    },
+    {
+      "id": "358",
+      "status": "retained"
+    },
+    {
+      "id": "359",
+      "status": "clarified"
+    },
+    {
+      "id": "387",
+      "status": "clarified"
+    },
+    {
+      "id": "388",
+      "status": "clarified"
+    },
+    {
+      "id": "389",
+      "status": "clarified"
+    },
+    {
+      "id": "390",
+      "status": "clarified"
+    },
+    {
+      "id": "391",
+      "status": "retained"
+    },
+    {
+      "id": "392",
+      "status": "clarified"
+    },
+    {
+      "id": "393",
+      "status": "clarified"
+    },
+    {
+      "id": "394",
+      "status": "clarified"
+    },
+    {
+      "id": "395",
+      "status": "clarified"
+    }
+  ],
+  "changes": [
+    {
+      "id": "243",
+      "before": {
+        "story": "An audio archive uses two text strings to represent clip sequences. An editor enters both strings and a cut position, expressed as the number of characters to retain at the start of each. The cut is at least 1 and smaller than both string lengths. Swap the tails without changing either prefix. Print both resulting strings, first clip first.",
+        "req": [
+          "Input two clip strings and the cut position separately.",
+          "Extract the two prefixes and two tails using the cut position and each original length.",
+          "Build and display both cross-spliced strings, one per line."
+        ]
+      },
+      "after": {
+        "story": "An audio archive represents two sequences of clips as text strings. Enter both strings and a cut position: the number of characters to keep at the start of each string. The cut position is at least 1 and less than the length of either string. Exchange the text after the cut between the two strings, keeping the starting text of each unchanged. Display both new strings, first clip first.",
+        "req": [
+          "Ask for both clip strings and the cut position separately.",
+          "Use the cut position and each string's length to extract the text before and after the cut.",
+          "Join the starting text of each clip to the ending text of the other clip. Display the two results on separate lines, first clip first."
+        ]
+      }
+    },
+    {
+      "id": "245",
+      "before": {
+        "story": "An event desk packs two names into one string: one digit giving the first name length, the first name, one digit giving the second name length, then the second name. Both lengths are 1–9 and match the actual names, which contain ASCII letters only. For example 3Ada4Lane. Output the surname in uppercase, a comma and space, and the first name in lowercase; then output the total number of name letters on a new line.",
+        "req": [
+          "Input the packed text and extract the first length and first name.",
+          "Calculate where the second length digit is stored, then extract it and the second name.",
+          "Format surname, first name using the required case and output the total letters."
+        ]
+      },
+      "after": {
+        "story": "An event desk packs two names into one string: one digit giving the first name length, the first name, one digit giving the second name length, then the second name. Both lengths are 1–9 and match the actual names, which contain ASCII letters only. For example 3Ada4Lane. Output the surname in uppercase, a comma and space, and the first name in lowercase; then output the total number of name letters on a new line.",
+        "req": [
+          "Ask for the packed text. Extract the first length digit and the first name.",
+          "Calculate the index of the second length digit. Extract that digit and the surname.",
+          "Display the surname in uppercase, a comma and space, and the first name in lowercase. On the next line, display the total number of letters in both names."
+        ]
+      }
+    },
+    {
+      "id": "246",
+      "before": {
+        "story": "An archive reference contains exactly five digits. The final digit is a check digit: multiply the first and third digits by 3, add the second and fourth digits, then take MOD 10. If the entered check digit matches, display the first four digits exactly as entered; otherwise display Invalid. Assume all five input characters are digits.",
+        "req": [
+          "Input the reference as a string and extract the four payload digits and supplied check digit as integers.",
+          "Calculate the weighted total and its remainder modulo 10.",
+          "If the check digit matches, display the original four-character payload; otherwise display Invalid."
+        ]
+      },
+      "after": {
+        "story": "An archive reference contains exactly five digits. The final digit is a check digit: multiply the first and third digits by 3, add the second and fourth digits, then take MOD 10. If the entered check digit matches, display the first four digits exactly as entered; otherwise display Invalid. Assume all five input characters are digits.",
+        "req": [
+          "Ask for the five-digit reference as text. Extract and cast each of the five digits to an integer.",
+          "Calculate the weighted total using the stated rule, then use MOD 10 to obtain the expected check digit.",
+          "Display the first four characters of the original reference unchanged if the check digit matches, or Invalid otherwise."
+        ]
+      }
+    },
+    {
+      "id": "247",
+      "before": {
+        "story": "Two four-character uppercase tile patterns are equivalent if the second is a cyclic left rotation of the first by zero, one, two or three positions. For example ABCD and CDAB are equivalent; ABCD and ACBD are not. Use selection without iteration.",
+        "req": [
+          "Input both four-character patterns separately.",
+          "Build a doubled copy of the first pattern and extract all four length-four windows beginning at indices 0, 1, 2 and 3.",
+          "If the second pattern equals any candidate, display Equivalent; otherwise display Different."
+        ]
+      },
+      "after": {
+        "story": "Two four-character uppercase tile patterns are equivalent if moving characters from the start of the first pattern to its end produces the second pattern. You may move zero, one, two or three characters, keeping their order. For example, ABCD and CDAB are equivalent, but ABCD and ACBD are not. Use selection without iteration.",
+        "req": [
+          "Input both four-character patterns separately.",
+          "Build a doubled copy of the first pattern and extract all four length-four windows beginning at indices 0, 1, 2 and 3.",
+          "If the second pattern equals any candidate, display Equivalent; otherwise display Different."
+        ]
+      }
+    },
+    {
+      "id": "249",
+      "before": {
+        "story": "A puzzle magazine checks whether a word of at least two ASCII letters reads the same forwards and backwards, ignoring case. Compare corresponding characters from the two ends, inspecting only half the word. Output the Boolean result true or false.",
+        "req": [
+          "Input the word, convert to uppercase and initialise a Boolean match flag to true.",
+          "Loop across the first half, comparing each character with its mirrored counterpart and combining the result with the flag using AND.",
+          "Display the final Boolean flag."
+        ]
+      },
+      "after": {
+        "story": "A puzzle magazine checks whether a word of at least two ASCII letters reads the same forwards and backwards, ignoring case. Compare corresponding characters from the two ends, inspecting only half the word. Output the Boolean result true or false.",
+        "req": [
+          "Ask for the word, convert it to uppercase and initialise a Boolean match flag to true.",
+          "Loop through the first half of the word. Compare each character with the character the same distance from the opposite end, combining each comparison with the flag using AND.",
+          "Display the final Boolean flag."
+        ]
+      }
+    },
+    {
+      "id": "250",
+      "before": {
+        "story": "Two non-empty route codes use ASCII letters and digits only. Find how many leading characters match exactly before the first difference or the end of either code. Append distinct sentinel characters # and ! internally so a comparison always stops safely, even for identical codes. Display only the number of matching leading characters.",
+        "req": [
+          "Input both route codes and append different sentinel characters to their ends.",
+          "Initialise the index to zero and advance while the characters at that index match.",
+          "Output the index where the scan stops, which equals the common-prefix length."
+        ]
+      },
+      "after": {
+        "story": "Two non-empty route codes use ASCII letters and digits only. Find how many leading characters match exactly before the first difference or the end of either code. Append distinct sentinel characters # and ! internally so a comparison always stops safely, even for identical codes. Display only the number of matching leading characters.",
+        "req": [
+          "Ask for both route codes. Append # to the first and ! to the second as sentinel characters.",
+          "Set the index to zero. Increase it while the characters at that index in both strings match.",
+          "Display the final index, which is the number of matching characters at the start of both codes."
+        ]
+      }
+    },
+    {
+      "id": "251",
+      "before": {
+        "story": "A puzzle encodes uppercase letters as two decimal digits: 01 represents A, 02 B, up to 26 Z. Input a non-empty string containing an even number of digits, with each two-digit group between 01 and 26 inclusive. Decode all groups and display the completed message once.",
+        "req": [
+          "Input the encoded message and initialise an empty decoded string and alphabet lookup string.",
+          "Calculate the number of digit pairs. Loop through them, extracting two digits, casting to an integer and subtracting one for the alphabet index.",
+          "Extract the corresponding letter, append it to the decoded string and output the result after the loop."
+        ]
+      },
+      "after": {
+        "story": "A puzzle encodes uppercase letters as two decimal digits: 01 represents A, 02 B, up to 26 Z. Input a non-empty string containing an even number of digits, with each two-digit group between 01 and 26 inclusive. Decode all groups and display the completed message once.",
+        "req": [
+          "Ask for the encoded message. Initialise an empty decoded string and a lookup string containing the alphabet.",
+          "Calculate the number of two-digit groups. Loop through the groups, extracting each pair, casting it to an integer and subtracting 1 to obtain its alphabet index.",
+          "Extract the letter at that index and append it to the decoded string. Display the decoded message once, after the loop."
+        ]
+      }
+    },
+    {
+      "id": "279",
+      "before": {
+        "story": "Four performers have IDs 0–3. Enter their IDs in performance order, each appearing exactly once. Store that order in an array and build a second array whose index is a performer ID and whose value is that performer's zero-based performance position. Enter a performer ID 0–3 and display their position. Use sequence only.",
+        "req": [
+          "Input the four distinct IDs into an order array and declare a positions array.",
+          "Assign each position to the element indexed by the corresponding performer ID, using individual statements.",
+          "Input a performer ID and display their stored position."
+        ]
+      },
+      "after": {
+        "story": "Four performers have IDs 0–3. Enter their IDs in performance order, each appearing exactly once. Store that order in an array and build a second array whose index is a performer ID and whose value is that performer's zero-based performance position. Enter a performer ID 0–3 and display their position. Use sequence only.",
+        "req": [
+          "Ask for the four distinct performer IDs in performance order and store them in an order array. Declare a positions array.",
+          "Use individual statements to store each performer's performance position at the index matching their ID in the positions array.",
+          "Ask for a performer ID and display their stored position, counting from zero."
+        ]
+      }
+    },
+    {
+      "id": "280",
+      "before": {
+        "story": "A climate display stores five whole-number temperatures in an array. Enter them in order. Build a second array of three smoothed readings; each is the mean of a consecutive group of three temperatures, rounded down using DIV. Temperatures are non-negative. Display the three smoothed readings in order, one per line. Use sequence only and reuse the previous window's sum when moving to the next window.",
+        "req": [
+          "Input the five temperatures and declare an output array of three elements.",
+          "Calculate the first three-value sum; store its integer mean. Update the sum twice by removing the outgoing temperature and adding the incoming temperature, storing each mean.",
+          "Display the three stored means."
+        ]
+      },
+      "after": {
+        "story": "A climate display stores five whole-number temperatures in an array. Enter them in order. Build a second array of three smoothed readings; each is the mean of a consecutive group of three temperatures, rounded down using DIV. Temperatures are non-negative. Display the three smoothed readings in order, one per line. Use sequence only and reuse the previous window's sum when moving to the next window.",
+        "req": [
+          "Ask for five temperatures and store them in an array. Declare an output array of three elements.",
+          "Add the first three temperatures and store their mean using DIV. For each of the next two groups, update the previous sum by subtracting the temperature leaving the group and adding the temperature entering it. Store each mean using DIV.",
+          "Display the three stored means on separate lines in order."
+        ]
+      }
+    },
+    {
+      "id": "281",
+      "before": {
+        "story": "A cycle hire company charges 4 pence per minute for the first 60 minutes, 3 for the next 60 and 2 for the next 60. Enter a hire duration in whole minutes from 0 to 179. Use a rate array containing 4, 3, 2 and a base-charge array containing the cost accumulated at the start of each hour. Calculate and display the total charge in pence using sequence only.",
+        "req": [
+          "Store the three rates in an array and calculate the three base charges in a second array.",
+          "Input the duration; calculate the hour-band index and remaining minutes.",
+          "Retrieve the matching base and rate, calculate and output the total charge."
+        ]
+      },
+      "after": {
+        "story": "A cycle hire company charges 4 pence per minute for the first 60 minutes, 3 for the next 60 and 2 for the next 60. Enter a hire duration in whole minutes from 0 to 179. Use a rate array containing 4, 3, 2 and a base-charge array containing the cost accumulated at the start of each hour. Calculate and display the total charge in pence using sequence only.",
+        "req": [
+          "Store the three hourly-band rates in an array. In a second array, calculate the total charge already accumulated at the start of each hour.",
+          "Ask for the hire duration in minutes. Calculate the index of its hour band and the number of minutes into that band.",
+          "Retrieve the base charge and rate for that band. Calculate and display the total charge in pence."
+        ]
+      }
+    },
+    {
+      "id": "283",
+      "before": {
+        "story": "Three sensors should read 20, 40 and 60 respectively. Enter three whole-number actual readings in that order into a separate array. A sensor passes when its actual reading is within two units of its own expected reading, inclusive. Output Continue if at least two sensors pass; otherwise output Recalibrate. Use one selection and no loop.",
+        "req": [
+          "Store expected and actual readings in two arrays.",
+          "Calculate a Boolean pass result for each sensor by comparing its reading against both tolerance limits.",
+          "Use one decision to test whether any pair of sensors passes, then output Continue or Recalibrate."
+        ]
+      },
+      "after": {
+        "story": "Three sensors should read 20, 40 and 60 respectively. Enter three whole-number actual readings in that order into a separate array. A sensor passes when its actual reading is within two units of its own expected reading, inclusive. Output Continue if at least two sensors pass; otherwise output Recalibrate. Use one selection and no loop.",
+        "req": [
+          "Store the three expected readings in an array. Ask for the three actual readings and store them in a second array.",
+          "Calculate a Boolean for each sensor, testing whether its actual reading is within two units of its expected reading, including both limits.",
+          "Use one decision to display Continue if any pair of sensors passes, or Recalibrate otherwise."
+        ]
+      }
+    },
+    {
+      "id": "284",
+      "before": {
+        "story": "Four packages have positive whole-number weights, entered into an array. A proposed loading plan places two packages at the front, identified by two distinct indices from 0 to 3; the other two are at the rear. The van is balanced when the front and rear totals differ by no more than 3 kg. Display Balanced or Unbalanced. Calculate the rear total from the overall weight without identifying the two remaining indices.",
+        "req": [
+          "Input four weights into an array and read the proposed front indices.",
+          "Calculate the overall total, then the front total from the indexed weights and the rear total by subtraction.",
+          "Compare front minus rear with the inclusive limits -3 and 3; output the classification."
+        ]
+      },
+      "after": {
+        "story": "Four packages have positive whole-number weights, entered into an array. A proposed loading plan places two packages at the front, identified by two distinct indices from 0 to 3; the other two are at the rear. The van is balanced when the front and rear totals differ by no more than 3 kg. Display Balanced or Unbalanced. Calculate the rear total from the overall weight without identifying the two remaining indices.",
+        "req": [
+          "Ask for the four package weights and store them in an array. Ask for the two distinct indices of the front packages.",
+          "Calculate the overall weight and the front weight using the two indices. Subtract the front weight from the overall weight to obtain the rear weight.",
+          "Display Balanced if front weight minus rear weight is between -3 and 3, including both limits, or Unbalanced otherwise."
+        ]
+      }
+    },
+    {
+      "id": "285",
+      "before": {
+        "story": "A youth centre collects five ratings from 1 to 4, entered separately. Use one loop to store each response in a five-element array and update a four-element frequency array. Then output the frequency of each rating from 1 to 4, followed by the sum of all frequencies as a check. Do not use selection; assume all ratings are valid.",
+        "req": [
+          "Declare the response and frequency arrays; initialise all four frequencies to zero.",
+          "Repeat five times: input a rating into the response array, calculate its frequency index and increment that frequency.",
+          "Print the four frequencies in order, then their sum."
+        ]
+      },
+      "after": {
+        "story": "A youth centre collects five ratings from 1 to 4, entered separately. Use one loop to store each response in a five-element array and update a four-element frequency array. Then output the frequency of each rating from 1 to 4, followed by the sum of all frequencies as a check. Do not use selection; assume all ratings are valid.",
+        "req": [
+          "Declare an array of five responses and an array of four frequencies. Initialise all four frequencies to zero.",
+          "Repeat five times: ask for a rating, store it in the response array, calculate its frequency index and increase that frequency by one.",
+          "Display the frequencies for ratings 1, 2, 3 and 4 in order, followed by their sum."
+        ]
+      }
+    },
+    {
+      "id": "315",
+      "before": {
+        "story": "Enter four single-letter codes into a 2×2 badge grid in row order (top left, top right, bottom left, bottom right). Rotate the badge 90 degrees clockwise in place, without a second array or a loop. Use one temporary variable and display the four updated cells in row order on separate lines.",
+        "req": [
+          "Declare and input the four cells of a 2×2 grid.",
+          "Save one corner and move the other three values into their clockwise destinations in a safe order.",
+          "Restore the saved corner into its new position and print all four cells in row order."
+        ]
+      },
+      "after": {
+        "story": "Enter four single-letter codes into a 2×2 badge grid in row order (top left, top right, bottom left, bottom right). Rotate the badge 90 degrees clockwise in place, without a second array or a loop. Use one temporary variable and display the four updated cells in row order on separate lines.",
+        "req": [
+          "Declare a 2 × 2 grid and ask for the four single-letter codes in row order.",
+          "Save one corner in a temporary variable. Move the other three values to their clockwise destinations in an order that avoids losing any value.",
+          "Place the saved corner in its new position and display the four cells in row order on separate lines."
+        ]
+      }
+    },
+    {
+      "id": "316",
+      "before": {
+        "story": "A shuttle service has three stops numbered 0–2. A 3×3 grid stores travel minutes from the row stop to the column stop: row 0: 0, 4, 9; row 1: 5, 0, 3; row 2: 8, 6, 0. Enter a start, intermediate and final stop (each 0–2; repeats allowed). Output the total minutes for the two-leg route, the direct journey time, and how many extra minutes the two-leg route takes (negative means faster), on separate lines.",
+        "req": [
+          "Populate the directed travel-time grid and input three stops.",
+          "Retrieve the time from start to intermediate and intermediate to final; add them.",
+          "Retrieve the direct time, subtract it from the two-leg total and output all three results."
+        ]
+      },
+      "after": {
+        "story": "A shuttle service has three stops numbered 0–2. A 3×3 grid stores travel minutes from the row stop to the column stop: row 0: 0, 4, 9; row 1: 5, 0, 3; row 2: 8, 6, 0. Enter a start, intermediate and final stop (each 0–2; repeats allowed). Output the total minutes for the two-leg route, the direct journey time, and how many extra minutes the two-leg route takes (negative means faster), on separate lines.",
+        "req": [
+          "Store the travel times in a 3 × 3 array, where each row represents the starting stop and each column the destination. Ask for the start, intermediate and final stops.",
+          "Retrieve the travel times from start to intermediate and intermediate to final. Add them to calculate the two-leg journey time.",
+          "Retrieve the direct journey time. Subtract it from the two-leg journey time. Display the two-leg time, direct time and difference on separate lines."
+        ]
+      }
+    },
+    {
+      "id": "318",
+      "before": {
+        "story": "An exhibition has a 3×3 floor grid containing 0 for free and 1 for occupied. Rows are 0,0,1; 0,0,0; 1,0,0. Enter the top-left row and column of a proposed 2×2 stand (both 0–1). Display Fits only if all four required cells are free; otherwise display Occupied. Do not change the grid.",
+        "req": [
+          "Store the occupancy grid and input the anchor coordinates.",
+          "Retrieve the four cells covered by the proposed stand.",
+          "Combine four equality checks with AND and output the result."
+        ]
+      },
+      "after": {
+        "story": "An exhibition has a 3×3 floor grid containing 0 for free and 1 for occupied. Rows are 0,0,1; 0,0,0; 1,0,0. Enter the top-left row and column of a proposed 2×2 stand (both 0–1). Display Fits only if all four required cells are free; otherwise display Occupied. Do not change the grid.",
+        "req": [
+          "Store the occupancy grid. Ask for the row and column of the top-left corner of the proposed stand.",
+          "Retrieve the four cells covered by the 2 × 2 stand.",
+          "Use AND to check that all four cells contain zero. Display Fits if all are free, or Occupied otherwise."
+        ]
+      }
+    },
+    {
+      "id": "320",
+      "before": {
+        "story": "A 3×3 training map records hazard costs: row 0 is 2, 5, 1; row 1 is 3, 9, 2; row 2 is 4, 2, 6. Enter the top-left coordinate (row and column both 0–1) of a 2×2 region. The robot can reach the opposite corner via right then down or down then right. Include the cost of both visited cells after leaving the start. Output Right first if that route costs less or the same; otherwise output Down first.",
+        "req": [
+          "Store the cost grid and input the starting coordinate.",
+          "Calculate both two-cell path costs, including the same destination cell in both totals.",
+          "Choose the cheaper route using selection; favour Right first for a tie."
+        ]
+      },
+      "after": {
+        "story": "A 3×3 training map records hazard costs: row 0 is 2, 5, 1; row 1 is 3, 9, 2; row 2 is 4, 2, 6. Enter the top-left coordinate (row and column both 0–1) of a 2×2 region. The robot can reach the opposite corner via right then down or down then right. Include the cost of both visited cells after leaving the start. Output Right first if that route costs less or the same; otherwise output Down first.",
+        "req": [
+          "Store the cost grid and ask for the starting row and column.",
+          "Calculate the cost of moving right then down, and the cost of moving down then right. Include the destination cell in both totals, but not the starting cell.",
+          "Use selection to display Right first if that route costs less or the same, or Down first otherwise."
+        ]
+      }
+    },
+    {
+      "id": "321",
+      "before": {
+        "story": "A sensor wall has four rows and two columns. Enter eight integer readings in row order. Build a 2×2 summary grid containing the sum of each vertical pair of readings: summary row 0 combines source rows 0 and 1, summary row 1 combines rows 2 and 3. Columns stay unchanged. Use one loop over summary positions 0–3, calculating row and column from each position. Print the summary cells as they are stored, one per line.",
+        "req": [
+          "Declare source and summary grids and input eight readings with individual assignments.",
+          "Use a loop over the four destination positions; calculate destination row, column and corresponding first source row.",
+          "Sum the two source cells, store in the destination grid and print the stored value."
+        ]
+      },
+      "after": {
+        "story": "A sensor wall has four rows and two columns. Enter eight integer readings in row order. Build a 2×2 summary grid containing the sum of each vertical pair of readings: summary row 0 combines source rows 0 and 1, summary row 1 combines rows 2 and 3. Columns stay unchanged. Use one loop over summary positions 0–3, calculating row and column from each position. Print the summary cells as they are stored, one per line.",
+        "req": [
+          "Declare the source and summary grids. Ask for the eight readings using individual assignments.",
+          "Use one loop over the four summary positions. Calculate the summary row and column and the first of the two corresponding source rows.",
+          "Add the two source readings in the same column. Store their sum in the summary grid and display the stored value."
+        ]
+      }
+    },
+    {
+      "id": "323",
+      "before": {
+        "story": "A depot has a 2×3 grid of shelf capacities: row 0 is 5, 8, 3 and row 1 is 6, 2, 9. Enter six non-negative whole-number proposed loads in row order. Use one loop over all six positions to store each input in a load grid, calculate its remaining capacity in another grid, accumulate the total remaining capacity, and update a Boolean flag that stays true only if every shelf is within capacity. Negative remaining capacity is allowed in the calculation. Output the total remaining capacity and the flag on separate lines.",
+        "req": [
+          "Declare and initialise the capacity grid, load grid and remaining grid; initialise total to zero and fits to true.",
+          "Loop over positions 0–5. Calculate row and column, input the load into its cell and calculate that cell's remaining capacity.",
+          "Accumulate the total remaining capacity and combine the fit flag with a non-negative remaining-capacity test. Output total and flag after the loop."
+        ]
+      },
+      "after": {
+        "story": "A depot has a 2×3 grid of shelf capacities: row 0 is 5, 8, 3 and row 1 is 6, 2, 9. Enter six non-negative whole-number proposed loads in row order. Use one loop over all six positions to store each input in a load grid, calculate its remaining capacity in another grid, accumulate the total remaining capacity, and update a Boolean flag that stays true only if every shelf is within capacity. Negative remaining capacity is allowed in the calculation. Output the total remaining capacity and the flag on separate lines.",
+        "req": [
+          "Declare and initialise the capacity, load and remaining-capacity grids. Set total to zero and fits to true.",
+          "Loop over positions 0 to 5. Calculate the row and column, ask for the load and store it in the load grid. Calculate and store the remaining capacity for that shelf.",
+          "Add the remaining capacity to total. Combine fits with a check that the shelf's remaining capacity is zero or greater. After the loop, display total and fits on separate lines."
+        ]
+      }
+    },
+    {
+      "id": "351",
+      "before": {
+        "story": "An equipment store has two deliveries containing non-negative whole numbers of items. Boxes each hold a positive whole-number capacity. Define wholeBoxes(items,capacity) to return the number of completely filled boxes and spareItems(items,capacity) to return the leftover items. Define a procedure showPacking(items,capacity) that calls both functions and prints the two returned values, full boxes first, one per line. Input both delivery quantities and box capacity; call the procedure with their combined quantity.",
+        "req": [
+          "Define the two functions with items and capacity parameters.",
+          "Define showPacking to call both functions and display their results in the required order.",
+          "Input both delivery quantities and the positive capacity. Pass their sum as the first argument to showPacking."
+        ]
+      },
+      "after": {
+        "story": "An equipment store has two deliveries containing non-negative whole numbers of items. Boxes each hold a positive whole-number capacity. Define wholeBoxes(items,capacity) to return the number of completely filled boxes and spareItems(items,capacity) to return the leftover items. Define a procedure showPacking(items,capacity) that calls both functions and prints the two returned values, full boxes first, one per line. Input both delivery quantities and box capacity; call the procedure with their combined quantity.",
+        "req": [
+          "Define wholeBoxes and spareItems, each with items and capacity parameters. Return the number of full boxes and leftover items respectively.",
+          "Define showPacking to call both functions and display the number of full boxes followed by the leftover items on separate lines.",
+          "Ask for both delivery quantities and the positive box capacity. Add the two quantities and pass their sum and the capacity to showPacking."
+        ]
+      }
+    },
+    {
+      "id": "352",
+      "before": {
+        "story": "A score editor allows two possible adjustments to the same original integer score. Define a function adjustedScore(score,change) that changes its local parameter score by adding change, then returns score. Input the original score and two signed integer adjustments separately. Call adjustedScore twice, both times using the unchanged original score, and display the two alternative results followed by the original score, one per line.",
+        "req": [
+          "Define adjustedScore with score and change parameters, updating the local score and returning it.",
+          "Input originalScore and both adjustments; store the two independent function results.",
+          "Print the first result, second result and unchanged originalScore."
+        ]
+      },
+      "after": {
+        "story": "A score editor allows two possible adjustments to the same original integer score. Define a function adjustedScore(score,change) that changes its local parameter score by adding change, then returns score. Input the original score and two signed integer adjustments separately. Call adjustedScore twice, both times using the unchanged original score, and display the two alternative results followed by the original score, one per line.",
+        "req": [
+          "Define adjustedScore with score and change parameters. Add change to the local score parameter and return score.",
+          "Ask for originalScore and both adjustments. Call adjustedScore twice with the same original score, storing each returned value separately.",
+          "Display the first adjusted score, second adjusted score and unchanged originalScore on separate lines."
+        ]
+      }
+    },
+    {
+      "id": "355",
+      "before": {
+        "story": "Two printers quote a setup fee and a cost per sheet, in whole pence. Define function quote(setup,unitPrice,sheets) which returns setup plus unitPrice multiplied by sheets. Input the positive sheet count followed by printer A's setup fee and unit price, then printer B's setup fee and unit price. All fees and unit prices are non-negative integers. Define procedure showChoice(costA,costB) which displays the cheaper printer and its cost as A:value or B:value (no spaces); choose A when prices tie. Call quote twice, then showChoice once.",
+        "req": [
+          "Define quote with three parameters and return the full charge.",
+          "Input the five values and call quote for each printer using the same sheet count.",
+          "Define showChoice to compare both returned costs and print the selected printer and cost; call it with the two results."
+        ]
+      },
+      "after": {
+        "story": "Two printers quote a setup fee and a cost per sheet, in whole pence. Define function quote(setup,unitPrice,sheets) which returns setup plus unitPrice multiplied by sheets. Input the positive sheet count followed by printer A's setup fee and unit price, then printer B's setup fee and unit price. All fees and unit prices are non-negative integers. Define procedure showChoice(costA,costB) which displays the cheaper printer and its cost as A:value or B:value (no spaces); choose A when prices tie. Call quote twice, then showChoice once.",
+        "req": [
+          "Define quote with three parameters and return the setup fee plus the unit price multiplied by the number of sheets.",
+          "Ask for the sheet count, printer A's setup fee and unit price, then printer B's setup fee and unit price. Call quote for each printer using the same sheet count.",
+          "Define showChoice to compare the two costs and display the cheaper printer and cost as A:value or B:value, with no spaces. Choose A on a tie. Call it with the two calculated costs."
+        ]
+      }
+    },
+    {
+      "id": "356",
+      "before": {
+        "story": "A dispatch code is three decimal digits entered as text. The third digit must equal the remainder when the sum of twice the first digit and the second digit is divided by 10. Define digitAt(code,index) to extract and cast one digit using substring. Define expectedDigit(code) to call digitAt twice and return the calculated check digit. The main program inputs a valid three-digit string (leading zeros allowed), calls expectedDigit and digitAt for the supplied third digit, then displays Accepted if the digits match, otherwise Rejected.",
+        "req": [
+          "Define digitAt with the code and index parameters.",
+          "Define expectedDigit using two digitAt calls and the check-digit rule.",
+          "Input the code as text, compare the expected and supplied digits using function calls and display the result."
+        ]
+      },
+      "after": {
+        "story": "A dispatch code is three decimal digits entered as text. The third digit must equal the remainder when the sum of twice the first digit and the second digit is divided by 10. Define digitAt(code,index) to extract and cast one digit using substring. Define expectedDigit(code) to call digitAt twice and return the calculated check digit. The main program inputs a valid three-digit string (leading zeros allowed), calls expectedDigit and digitAt for the supplied third digit, then displays Accepted if the digits match, otherwise Rejected.",
+        "req": [
+          "Define digitAt with code and index parameters. Use substring to extract one digit and cast it to an integer.",
+          "Define expectedDigit. Call digitAt for the first two digits and calculate the expected check digit using the stated rule.",
+          "Ask for the code as text. Compare the expected digit with the third digit using the functions. Display Accepted if they match, or Rejected otherwise."
+        ]
+      }
+    },
+    {
+      "id": "359",
+      "before": {
+        "story": "A technician enters a target integer measurement, a non-negative integer tolerance and four actual integer measurements. Define Boolean function withinTolerance(actual,target,tolerance) returning true if actual lies within the inclusive tolerance limits around target. Define function batchOK(readings,target,tolerance) accepting a four-element array of readings. Inside it, loop through every element and call withinTolerance, combining the returned flag with a cumulative Boolean using AND. Return the final flag. In the main program store the four measurements individually in an array and display the returned Boolean true or false. Do not use if statements.",
+        "req": [
+          "Define withinTolerance with three parameters and return the two-sided comparison.",
+          "Define batchOK with an array parameter; set allOK to true and loop through all four indices, updating it with the returned Boolean.",
+          "Input target, tolerance and four measurements into the main program, call batchOK and print its returned flag."
+        ]
+      },
+      "after": {
+        "story": "A technician enters a target integer measurement, a non-negative integer tolerance and four actual integer measurements. Define Boolean function withinTolerance(actual,target,tolerance) returning true if actual lies within the inclusive tolerance limits around target. Define function batchOK(readings,target,tolerance) accepting a four-element array of readings. Inside it, loop through every element and call withinTolerance, combining the returned flag with a cumulative Boolean using AND. Return the final flag. In the main program store the four measurements individually in an array and display the returned Boolean true or false. Do not use if statements.",
+        "req": [
+          "Define withinTolerance with three parameters. Return true when actual is between target minus tolerance and target plus tolerance, including both limits, or false otherwise.",
+          "Define batchOK with an array parameter and the target and tolerance parameters. Set allOK to true. Loop through all four readings, using AND to combine allOK with the returned result of withinTolerance.",
+          "Ask for the target and tolerance, then store the four actual readings individually in an array. Call batchOK and display the returned Boolean. Do not use if statements."
+        ]
+      }
+    },
+    {
+      "id": "387",
+      "before": {
+        "story": "Prepare order.txt with four integer lines: non-negative counts for two products, followed by their positive box capacities in the same order. / separates lines. Reset the source and ensure packing.txt does not exist before each test. Define function boxesNeeded(items,capacity) returning the number of boxes required, using integer arithmetic without selection or iteration. Calculate the box count and unused spaces for each product separately. Write four integer lines to packing.txt in this order: first box count, first unused spaces, second box count, second unused spaces. Close files and display the combined box count.",
+        "req": [
+          "Define boxesNeeded using DIV and return the rounded-up box count.",
+          "Read four values, calculate both box counts and both unused-space values.",
+          "Create packing.txt, write four results in order, close it and display total boxes."
+        ]
+      },
+      "after": {
+        "story": "Prepare order.txt with four integer lines: non-negative counts for two products, followed by their positive box capacities in the same order. / separates lines. Reset the source and ensure packing.txt does not exist before each test. Define function boxesNeeded(items,capacity) returning the number of boxes required, using integer arithmetic without selection or iteration. Calculate the box count and unused spaces for each product separately. Write four integer lines to packing.txt in this order: first box count, first unused spaces, second box count, second unused spaces. Close files and display the combined box count.",
+        "req": [
+          "Define boxesNeeded using DIV to return the number of boxes required, rounding up to a whole box.",
+          "Read the two product counts and their two box capacities. Calculate the number of boxes needed and unused spaces for each product.",
+          "Create packing.txt. Write the first box count, first unused spaces, second box count and second unused spaces on separate lines. Close it and display the combined box count."
+        ]
+      }
+    },
+    {
+      "id": "388",
+      "before": {
+        "story": "Prepare ticket.txt with one nine-character line: three uppercase letters for the venue, two digits for the row, and four digits for a ticket number. Prepare update.txt with one three-letter uppercase replacement venue. | separates files (ticket | update). Reset both files and ensure revised.txt is absent. Define function replaceVenue(record,newVenue) that returns the new venue joined to the original six digits without changing their leading zeros. Save the revised record to revised.txt and display a human-readable row and ticket number as integers separated by one colon and no spaces. No keyboard input.",
+        "req": [
+          "Read both source fields and close both files.",
+          "Define replaceVenue and preserve the original six digits in the revised record.",
+          "Save the revised record, close the destination, and display the decoded row and ticket number."
+        ]
+      },
+      "after": {
+        "story": "Prepare ticket.txt with one nine-character line: three uppercase letters for the venue, two digits for the row, and four digits for a ticket number. Prepare update.txt with one three-letter uppercase replacement venue. | separates files (ticket | update). Reset both files and ensure revised.txt is absent. Define function replaceVenue(record,newVenue) that returns the new venue joined to the original six digits without changing their leading zeros. Save the revised record to revised.txt and display a human-readable row and ticket number as integers separated by one colon and no spaces. No keyboard input.",
+        "req": [
+          "Read the ticket record and replacement venue from their respective files, then close both files.",
+          "Define replaceVenue to join the replacement venue to the original six digits, keeping all leading zeros.",
+          "Write the revised record to revised.txt and close the file. Display the row and ticket number as integers separated by a colon, with no spaces."
+        ]
+      }
+    },
+    {
+      "id": "389",
+      "before": {
+        "story": "Prepare route.txt with exactly four signed integer lines: start x, start y, horizontal movement and vertical movement. / separates lines. Ensure card.txt does not exist before each test. Define function coordinateText(x,y) returning the two coordinates joined by a comma with no spaces. Calculate the destination coordinates and square of the straight-line distance (horizontal movement squared plus vertical movement squared). Write the start coordinate text, destination coordinate text and squared distance as three lines to card.txt. Close files and display the destination coordinate text.",
+        "req": [
+          "Define coordinateText with two parameters; read and cast four fields.",
+          "Calculate destination coordinates and squared distance.",
+          "Create card.txt, write the three required lines, close and display the destination."
+        ]
+      },
+      "after": {
+        "story": "Prepare route.txt with exactly four signed integer lines: start x, start y, horizontal movement and vertical movement. / separates lines. Ensure card.txt does not exist before each test. Define function coordinateText(x,y) returning the two coordinates joined by a comma with no spaces. Calculate the destination coordinates and square of the straight-line distance (horizontal movement squared plus vertical movement squared). Write the start coordinate text, destination coordinate text and squared distance as three lines to card.txt. Close files and display the destination coordinate text.",
+        "req": [
+          "Define coordinateText with two parameters, returning the coordinates joined by a comma with no spaces. Read the four values from route.txt as integers.",
+          "Calculate the destination coordinates and the square of the straight-line distance travelled.",
+          "Create card.txt and write the start coordinate text, destination coordinate text and squared distance on separate lines. Close the file and display the destination coordinate text."
+        ]
+      }
+    },
+    {
+      "id": "390",
+      "before": {
+        "story": "Prepare expected.txt and counted.txt, each with one non-negative integer stock count. | separates files (expected | counted). Reset sources and ensure discrepancy.txt is absent. Calculate counted minus expected. If zero, save the line Balanced; if positive, save Surplus followed by a space and the difference; if negative, save Shortage followed by a space and the positive amount missing. Always write exactly one line to discrepancy.txt, close it and display the same line.",
+        "req": [
+          "Read and cast both counts, close sources and calculate the signed difference.",
+          "Use selection to distinguish shortage, surplus and balanced stock.",
+          "Write the formatted result to a newly created file and display it."
+        ]
+      },
+      "after": {
+        "story": "Prepare expected.txt and counted.txt, each with one non-negative integer stock count. | separates files (expected | counted). Reset sources and ensure discrepancy.txt is absent. Calculate counted minus expected. If zero, save the line Balanced; if positive, save Surplus followed by a space and the difference; if negative, save Shortage followed by a space and the positive amount missing. Always write exactly one line to discrepancy.txt, close it and display the same line.",
+        "req": [
+          "Read the expected and counted stock levels as integers and close both files. Calculate counted minus expected.",
+          "Use selection to create Balanced if the difference is zero, Surplus followed by a space and the difference if positive, or Shortage followed by a space and the positive amount missing if negative.",
+          "Create discrepancy.txt, write the formatted result on one line, close the file and display that same result."
+        ]
+      }
+    },
+    {
+      "id": "392",
+      "before": {
+        "story": "Prepare submission.txt with zero to three non-empty lines, where / separates lines and Empty file means zero lines. A valid submission has exactly two lines: an identifier of exactly four characters, and the literal READY. Reject any extra line. Ensure verified.txt is absent. Do not read beyond EOF or require all fields to exist before checking them. Create verified.txt in every case: write the identifier only when valid, otherwise leave it empty. Display Valid or Invalid and close all files.",
+        "req": [
+          "Read at most two lines with EOF guards; initialise valid to false.",
+          "Check identifier length, status and that no third line exists.",
+          "Create verified.txt, conditionally write identifier, close files and display the result."
+        ]
+      },
+      "after": {
+        "story": "Prepare submission.txt with zero to three non-empty lines, where / separates lines and Empty file means zero lines. A valid submission has exactly two lines: an identifier of exactly four characters, and the literal READY. Reject any extra line. Ensure verified.txt is absent. Do not read beyond EOF or require all fields to exist before checking them. Create verified.txt in every case: write the identifier only when valid, otherwise leave it empty. Display Valid or Invalid and close all files.",
+        "req": [
+          "Read at most two lines, using an end-of-file check before each read. Initialise valid to false.",
+          "Check that exactly two lines exist, that the identifier is four characters long and that the second line is READY.",
+          "Create verified.txt. Write the identifier only if valid; otherwise leave the file empty. Close all files and display Valid or Invalid."
+        ]
+      }
+    },
+    {
+      "id": "393",
+      "before": {
+        "story": "Prepare planned.txt and actual.txt with zero or more non-empty names, one per line. / separates lines, | separates files (planned | actual), and Empty file means zero lines. Names are compared exactly, in order. Reset files and ensure mismatches.txt is absent. Read matching line positions while both files have another line. For each unequal pair write the one-based line number to mismatches.txt. If either file has extra lines, write every remaining line number as a mismatch, without reading past EOF. Display the total number of mismatches and close all files.",
+        "req": [
+          "Open both sources, create the destination and initialise position and count.",
+          "Loop while both files have lines, comparing paired names and recording unequal positions.",
+          "Use separate loops for any extra lines, writing their positions. Close files and display mismatch count."
+        ]
+      },
+      "after": {
+        "story": "Prepare planned.txt and actual.txt with zero or more non-empty names, one per line. / separates lines, | separates files (planned | actual), and Empty file means zero lines. Names are compared exactly, in order. Reset files and ensure mismatches.txt is absent. Read matching line positions while both files have another line. For each unequal pair write the one-based line number to mismatches.txt. If either file has extra lines, write every remaining line number as a mismatch, without reading past EOF. Display the total number of mismatches and close all files.",
+        "req": [
+          "Open planned.txt and actual.txt, create mismatches.txt and initialise the line position and mismatch count.",
+          "While both source files have another line, compare the names at the same position. Write the one-based line number and count a mismatch whenever the names differ.",
+          "Use separate loops to record the line numbers of any extra lines in either file and count these as mismatches. Close all files and display the total mismatch count."
+        ]
+      }
+    },
+    {
+      "id": "394",
+      "before": {
+        "story": "Prepare readings.txt with zero or more non-empty text values, one per line. / separates lines and Empty file means zero lines. Reset source and ensure runs.txt is absent. Compress consecutive identical values into one line per run, using value followed by a colon and its repeat count, with no spaces. Values contain no colons. Preserve order; non-consecutive repeats form separate runs. Display the number of runs written. Close all files and produce an empty destination for an empty source.",
+        "req": [
+          "Open source and create destination; guard the initial read against EOF.",
+          "Track current value and run length; write and count a run whenever a different value arrives.",
+          "After the loop write the last pending run, close both files and display the run count."
+        ]
+      },
+      "after": {
+        "story": "Prepare readings.txt with zero or more non-empty text values, one per line. / separates lines and Empty file means zero lines. Reset source and ensure runs.txt is absent. Compress consecutive identical values into one line per run, using value followed by a colon and its repeat count, with no spaces. Values contain no colons. Preserve order; non-consecutive repeats form separate runs. Display the number of runs written. Close all files and produce an empty destination for an empty source.",
+        "req": [
+          "Open readings.txt and create runs.txt. Check for the end of the source file before reading the first value.",
+          "Track the current value and how many times it repeats consecutively. Whenever a different value is read, write the previous value and its count in the stated format and increase the run count.",
+          "After the loop, write and count the last run if one exists. Close both files and display the run count."
+        ]
+      }
+    },
+    {
+      "id": "395",
+      "before": {
+        "story": "Prepare results.txt containing alternating non-empty competitor names and integer score lines (0–100). There may be a final name with no score; Empty file means zero lines. / separates lines. Reset the source and ensure finalists.txt is absent. Read complete name/score pairs; do not read past EOF. Write name followed by a colon and score for every complete record scoring at least 80. Display two lines: number of complete records and either Complete or Incomplete depending on whether a final name lacked a score. Close all files.",
+        "req": [
+          "Open source, create destination and initialise completeCount and status.",
+          "Loop through names; check EOF before reading each score, update complete count and export only qualifying records.",
+          "Set Incomplete for a missing final score; close files and display count and status."
+        ]
+      },
+      "after": {
+        "story": "Prepare results.txt containing alternating non-empty competitor names and integer score lines (0–100). There may be a final name with no score; Empty file means zero lines. / separates lines. Reset the source and ensure finalists.txt is absent. Read complete name/score pairs; do not read past EOF. Write name followed by a colon and score for every complete record scoring at least 80. Display two lines: number of complete records and either Complete or Incomplete depending on whether a final name lacked a score. Close all files.",
+        "req": [
+          "Open results.txt, create finalists.txt and initialise completeCount and status.",
+          "Read each name in turn. Check for the end of the file before reading its score. Count each complete name/score pair and write only records scoring at least 80 in the stated format.",
+          "Set the status to Incomplete if the final name has no score. Close both files and display the complete record count followed by Complete or Incomplete on separate lines."
+        ]
+      }
+    }
+  ]
+}

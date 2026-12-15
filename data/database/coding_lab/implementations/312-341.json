@@ -495,9 +495,9 @@
       ],
       "learningFocus": "Perform a four-cell cyclic permutation without overwriting a value before it is copied.",
       "req": [
-        "Declare and input the four cells of a 2×2 grid.",
-        "Save one corner and move the other three values into their clockwise destinations in a safe order.",
-        "Restore the saved corner into its new position and print all four cells in row order."
+        "Declare a 2 × 2 grid and ask for the four single-letter codes in row order.",
+        "Save one corner in a temporary variable. Move the other three values to their clockwise destinations in an order that avoids losing any value.",
+        "Place the saved corner in its new position and display the four cells in row order on separate lines."
       ],
       "hints": [
         "Use four separate input assignments.",
@@ -621,9 +621,9 @@
       ],
       "learningFocus": "Chain two directed grid lookups and compare against a direct lookup using arithmetic.",
       "req": [
-        "Populate the directed travel-time grid and input three stops.",
-        "Retrieve the time from start to intermediate and intermediate to final; add them.",
-        "Retrieve the direct time, subtract it from the two-leg total and output all three results."
+        "Store the travel times in a 3 × 3 array, where each row represents the starting stop and each column the destination. Ask for the start, intermediate and final stops.",
+        "Retrieve the travel times from start to intermediate and intermediate to final. Add them to calculate the two-leg journey time.",
+        "Retrieve the direct journey time. Subtract it from the two-leg journey time. Display the two-leg time, direct time and difference on separate lines."
       ],
       "hints": [
         "The row is departure and column is destination; reversing these changes the meaning.",
@@ -888,9 +888,9 @@
       ],
       "learningFocus": "Test a whole rectangular region using four related indexed values.",
       "req": [
-        "Store the occupancy grid and input the anchor coordinates.",
-        "Retrieve the four cells covered by the proposed stand.",
-        "Combine four equality checks with AND and output the result."
+        "Store the occupancy grid. Ask for the row and column of the top-left corner of the proposed stand.",
+        "Retrieve the four cells covered by the 2 × 2 stand.",
+        "Use AND to check that all four cells contain zero. Display Fits if all are free, or Occupied otherwise."
       ],
       "hints": [
         "Use array floor[3,3].",
@@ -1140,9 +1140,9 @@
       ],
       "learningFocus": "Compare two coordinate-dependent paths and handle ties.",
       "req": [
-        "Store the cost grid and input the starting coordinate.",
-        "Calculate both two-cell path costs, including the same destination cell in both totals.",
-        "Choose the cheaper route using selection; favour Right first for a tie."
+        "Store the cost grid and ask for the starting row and column.",
+        "Calculate the cost of moving right then down, and the cost of moving down then right. Include the destination cell in both totals, but not the starting cell.",
+        "Use selection to display Right first if that route costs less or the same, or Down first otherwise."
       ],
       "hints": [
         "Right first visits [row,column + 1] then [row + 1,column + 1].",
@@ -1264,9 +1264,9 @@
       ],
       "learningFocus": "Map destination coordinates to two source coordinates and aggregate across a dimension.",
       "req": [
-        "Declare source and summary grids and input eight readings with individual assignments.",
-        "Use a loop over the four destination positions; calculate destination row, column and corresponding first source row.",
-        "Sum the two source cells, store in the destination grid and print the stored value."
+        "Declare the source and summary grids. Ask for the eight readings using individual assignments.",
+        "Use one loop over the four summary positions. Calculate the summary row and column and the first of the two corresponding source rows.",
+        "Add the two source readings in the same column. Store their sum in the summary grid and display the stored value."
       ],
       "hints": [
         "Use array readings[4,2] and array summary[2,2].",
@@ -1596,9 +1596,9 @@
       ],
       "learningFocus": "Combine input, indexed arithmetic and Boolean accumulation across an entire grid.",
       "req": [
-        "Declare and initialise the capacity grid, load grid and remaining grid; initialise total to zero and fits to true.",
-        "Loop over positions 0–5. Calculate row and column, input the load into its cell and calculate that cell's remaining capacity.",
-        "Accumulate the total remaining capacity and combine the fit flag with a non-negative remaining-capacity test. Output total and flag after the loop."
+        "Declare and initialise the capacity, load and remaining-capacity grids. Set total to zero and fits to true.",
+        "Loop over positions 0 to 5. Calculate the row and column, ask for the load and store it in the load grid. Calculate and store the remaining capacity for that shelf.",
+        "Add the remaining capacity to total. Combine fits with a check that the shelf's remaining capacity is zero or greater. After the loop, display total and fits on separate lines."
       ],
       "hints": [
         "Use three arrays of dimensions [2,3].",
