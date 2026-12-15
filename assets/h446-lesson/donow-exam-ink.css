@@ -1,4 +1,4 @@
-/* Lesson 001 typography pilot. Handwriting belongs only to You Do examination responses. */
+/* Lesson 001 Do Now readability pilot. You Do typography now uses lesson-classroom.css. */
 @media screen{
   #do-now[data-classroom-type-pilot] .donow-review-question > p{font:400 var(--lesson-type-wedo-question,clamp(23px,2vw,32px))/1.32 var(--lesson-type-sans,Arial,Helvetica,sans-serif);color:#161616;}
   #do-now[data-classroom-type-pilot] .donow-review-answer > .review-answer{
@@ -7,44 +7,4 @@
     margin:12px 0 8px;padding:0 3px;
   }
   #do-now[data-classroom-type-pilot] .donow-review-answer > p:not(.review-answer){font-family:var(--lesson-type-sans,Arial,Helvetica,sans-serif);font-size:var(--lesson-type-wedo-question,clamp(23px,2vw,32px));line-height:1.35;color:#161616;}
-  /* The repeated question, headings, Code First and marking labels retain standard type. */
-  #you-do[data-exam-ink-pilot][data-j277-exam-answer-pages="true"] .j277-u-answer-page .j277-u-answer-content :is(p,li,pre){
-    color:#151515!important;font-family:"Segoe Print","Bradley Hand","Comic Sans MS","Chalkboard SE",cursive!important;
-    font-weight:400!important;
-  }
-  #you-do[data-exam-ink-pilot][data-j277-exam-answer-pages="true"] .j277-u-answer-page .j277-u-answer-content :is(p,li,pre) strong{font-weight:400;color:inherit}
-  #you-do[data-exam-ink-pilot][data-j277-exam-answer-pages="true"] .j277-u-answer-page .j277-u-answer-content pre{background:transparent!important;}
-}
-
-/* Exam paper response space, opt-in and restricted to the written exam stages.
-   Lesson 001 has four written-response questions; no Code First/MCQ lines. */
-@media screen{
-  #you-do[data-exam-ink-pilot][data-j277-exam-answer-pages="true"] .j277-u-batch-questions .j277-u-batch-card::after{
-    content:"";display:block;width:100%;box-sizing:border-box;
-    height:clamp(14px,2.5vh,26px);margin-top:4px;border-bottom:1px dotted #666;
-  }
-  /* Allow the question diagram to use the remaining card height, instead of
-     adding response space on top of the former fixed diagram height. */
-  @media(min-width:821px){
-    #you-do[data-exam-ink-pilot][data-j277-exam-answer-pages="true"] .j277-u-batch-questions .j277-u-batch-card{
-      display:flex;flex-direction:column;
-    }
-    #you-do[data-exam-ink-pilot][data-j277-exam-answer-pages="true"] .j277-u-batch-questions .j277-u-batch-card-header,
-    #you-do[data-exam-ink-pilot][data-j277-exam-answer-pages="true"] .j277-u-batch-questions .j277-u-batch-prompt,
-    #you-do[data-exam-ink-pilot][data-j277-exam-answer-pages="true"] .j277-u-batch-questions .j277-u-batch-card::after{flex-shrink:0;}
-    #you-do[data-exam-ink-pilot][data-j277-exam-answer-pages="true"] .j277-u-batch-questions .j277-u-batch-visual{
-      flex:1 1 0;min-height:0;
-    }
-    #you-do[data-exam-ink-pilot][data-j277-exam-answer-pages="true"] .j277-u-batch-questions .j277-u-batch-visual :is(svg,img){
-      height:100%!important;max-height:185px!important;min-height:0;
-    }
-  }
-  /* Write the model response over the exam-paper ruling. Headings, labels,
-     diagrams, prompts and Code First retain their existing presentation. */
-  #you-do[data-exam-ink-pilot][data-j277-exam-answer-pages="true"] .j277-u-answer-page .j277-u-answer-content pre.solution-code{
-    padding:0 0 .15em!important;
-    border-radius:0;
-    line-height:1.5!important;
-    background:radial-gradient(circle,#777 .7px,transparent 1px) 0 1.34em / 5px 1.5em repeat!important;
-  }
 }
