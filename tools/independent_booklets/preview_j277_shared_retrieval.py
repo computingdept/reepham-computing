@@ -8,6 +8,7 @@ Earlier authored editions need their own renderer adapters. Never publish.
 """
 import argparse
 import copy
+import csv
 import json
 import sys
 from pathlib import Path
@@ -58,11 +59,77 @@ def connect(data, source, lesson):
     return refs
 
 
+def shared_learning_sources():
+    def rows(name):
+        with (ROOT / "data/database" / name).open(encoding="utf-8-sig", newline="") as f:
+            return [r for r in csv.DictReader(f) if r["course"] == "J277"]
+    tables = {}
+    for name, key in (("objectives.csv", "objective_order"), ("new_learning.csv", "stage_order"), ("vocabulary.csv", "term_order")):
+        index = {}
+        for row in rows(name):
+            identity = (row["lesson_id"], row[key])
+            assert identity not in index, (name, identity)
+            index[identity] = row
+        tables[name] = index
+    register = {r["lesson_id"]: r for r in rows("catchup.csv") if r["stage"] == "i_do" and r["protected"] == "no"}
+    return register, tables
+
+
+def reconcile_learning(data, source, n, shared):
+    """Exact replacements only; retain nonmatching classroom teaching."""
+    register, tables = shared
+    lesson = f"{n:03d}"
+    row = register[lesson]
+    def selected(table, field):
+        refs = row[field].split(";")
+        assert all(refs) and len(refs) == len(set(refs)), (lesson, field)
+        return [tables[table][(lesson, ref)] for ref in refs]
+    objectives = [r["objective_text"] for r in selected("objectives.csv", "preview_objective_orders")]
+    assert objectives == source["objectives"], (lesson, "objective source parity")
+    knowledge = [(r["stage_title"], r["teaching_text"]) for r in selected("new_learning.csv", "preview_knowledge_orders")]
+    vocabulary = [(r["term"], r["definition"]) for r in selected("vocabulary.csv", "preview_vocabulary_pool_orders")]
+    def norm(s):
+        return " ".join(str(s).split())
+    facts = [b["items"] for b in source["stages"][1]["blocks"] if b.get("type") == "facts" and b.get("title") == "Essential knowledge"]
+    assert len(facts) == 1 and facts[0] == [norm(t)+" — "+norm(v) for t,v in knowledge], (lesson,"knowledge source parity")
+    report = {"objective_refs":len(objectives),"knowledge_refs":len(knowledge),"vocabulary_refs":len(vocabulary),
+              "objectives_matched":0,"knowledge_matched":0,"vocabulary_matched":0,
+              "retained_nonmatching_objectives":0,"retained_nonmatching_knowledge":0,"retained_nonmatching_vocabulary":0}
+    def exact_replace(original, canonical, category, key):
+        index = {}
+        for v in canonical:
+            k = key(v)
+            assert k not in index, (lesson,category,"ambiguous exact match")
+            index[k] = v
+        values = []
+        for v in original:
+            k = key(v)
+            if k in index:
+                values.append(copy.deepcopy(index[k]))
+                report[category+"_matched"] += 1
+            else:
+                values.append(v)
+                report["retained_nonmatching_"+category] += 1
+        return values
+    pairkey = lambda x: (norm(x[0]),norm(x[1]))
+    data["o"] = exact_replace(data.get("o", []),objectives,"objectives",norm)
+    data["c"] = exact_replace(data["c"],knowledge,"knowledge",pairkey)
+    data["v"] = exact_replace(data["v"],vocabulary,"vocabulary",pairkey)
+    # Existing page capacity and classroom-only material must not be silently changed.
+    report["objectives_not_in_current_print_source"] = sum(norm(v) not in {norm(x) for x in data["o"]} for v in objectives)
+    report["knowledge_not_in_current_print_source"] = sum(pairkey(v) not in {pairkey(x) for x in data["c"]} for v in knowledge)
+    report["vocabulary_not_in_current_print_source"] = sum(pairkey(v) not in {pairkey(x) for x in data["v"]} for v in vocabulary)
+    report["existing_print_slot_limits"] = {"objectives":2,"knowledge":5,"vocabulary":4}
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--shared-learning", action="store_true", help="Reconcile exact objective, knowledge and vocabulary text matches")
     args = parser.parse_args()
+    shared = shared_learning_sources() if args.shared_learning else None
     out = args.out.resolve()
     assert out.is_relative_to(ROOT / "build"), "Only review output under build/ is permitted"
     out.mkdir(parents=True, exist_ok=True)
@@ -85,6 +152,7 @@ def main():
             source = read(args.source / record["file"])
             d = gold.source(n)
             refs = connect(d, source, n)
+            learning = reconcile_learning(d, source, n, shared) if shared else None
             with fitz.open(gold.MASTER) as pdf:
                 assert len(pdf) == 4
                 for i,page in enumerate(pdf):
@@ -97,7 +165,7 @@ def main():
             # Existing renderer may truncate content and flag issues. Such
             # drafts are not certified as complete and must not be published.
             status = "review_required" if issues else "automated_checks_passed_review_only"
-            rows.append({"id":key,"status":status,"pdf":dest.name,"references":refs,"issues":issues})
+            rows.append({"id":key,"status":status,"pdf":dest.name,"references":refs,"learning_reconciliation":learning,"issues":issues})
         except Exception as exc:
             dest.unlink(missing_ok=True)
             rows.append({"id":key,"status":"generation_failed","error":str(exc)})
@@ -109,6 +177,10 @@ def main():
     assert counts.get("earlier_authored_renderer_pending")==29
     (out/"manifest.json").write_text(json.dumps({"status":"review_only","counts":counts,"records":rows},indent=2)+"\n",encoding="utf-8")
     print("J277_PRINT_RETRIEVAL_SUMMARY "+json.dumps(counts,sort_keys=True))
+    if shared:
+        reports=[r["learning_reconciliation"] for r in rows if r.get("learning_reconciliation")]
+        totals={k:sum(r[k] for r in reports) for k in reports[0] if isinstance(reports[0][k],int)} if reports else {}
+        print("J277_PRINT_LEARNING_SUMMARY "+json.dumps({"lessons":len(reports),**totals},sort_keys=True))
     assert counts.get("automated_checks_passed_review_only",0)+counts.get("review_required",0)>0
 
 
