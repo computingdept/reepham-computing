@@ -2251,7 +2251,9 @@ body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"]
     --rhs-exam-line:#777;
     --rhs-exam-tick-color:#176b37;
     --rhs-exam-tick-size:clamp(24px,2.5vw,36px);
-    --rhs-exam-student-size:var(--lesson-type-rhs-youdo-answer,clamp(21px,1.6vw,27px));
+    --rhs-exam-student-size:clamp(25px,1.92vw,32px);
+    --rhs-exam-line-pitch:clamp(34px,2.65vw,44px);
+    --rhs-exam-paper:radial-gradient(circle at 1px calc(100% - 2px),var(--rhs-exam-line,#777) 1px,transparent 1.2px) 0 0 / 6px var(--rhs-exam-line-pitch) repeat;
   }
   /* Standard, grouped and rich review renderers, plus J277 individual
      answer pages. Exclude repeated question panes inside imported solutions. */
@@ -2426,20 +2428,18 @@ body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"]
   /* Plain written responses: a paper baseline for every rendered line.
      Explicitly credited rows retain the existing approved layout. */
   #you-do[data-rhs-j277-adaptive="true"] :is(.rhs-y-mark-stage .rhs-y-answer-text,.rhs-bank-review-stage .rhs-bank-answer-point):not(:has(pre,code,svg,img,table)) {
-    background-image:radial-gradient(circle at 1px calc(100% - 2px),var(--rhs-exam-line,#777) 1px,transparent 1.2px);
-    background-size:6px 1.38em;
-    background-repeat:repeat;
-    background-origin:content-box;
-    background-clip:content-box;
+    line-height:var(--rhs-exam-line-pitch)!important;
+    background:var(--rhs-exam-paper);
     border-bottom:0!important;
-    padding-bottom:0!important;
+    padding:0!important;
+    margin:0!important;
   }
   /* Written response space on the printed question side of the review.
      Only a complete prose/calculation response, never a diagram/code task. */
   :is(#you-do[data-rhs-j277-adaptive="true"],body:has(a[href*="j277-hub"]) #you-do) .rhs-y-mark-stage:has(.rhs-y-complete-response):not(:has(.rhs-y-visual,.rhs-binary-worked,pre,code)) .rhs-y-question > p::after,
   :is(#you-do[data-rhs-j277-adaptive="true"],body:has(a[href*="j277-hub"]) #you-do) .rhs-bank-review-stage:has(.rhs-marked-script):not(:has(.rhs-bank-answer-figure,.rhs-bank-question-figure,pre,code)) .rhs-bank-review-question > p::after {
-    content:"";display:block;height:2.8em;margin-top:.6em;
-    background:radial-gradient(circle,var(--rhs-exam-line,#777) .8px,transparent 1.1px) 0 1.3em / 6px 1.4em repeat;
+    content:"";display:block;height:calc(2 * var(--rhs-exam-line-pitch));margin-top:8px;
+    background:var(--rhs-exam-paper);
   }
   #you-do .rhs-y-mark-stage .rhs-y-complete-response {
     position:relative;
