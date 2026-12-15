@@ -89,8 +89,15 @@
   function mergeRetrieval(stage,curriculum){
     if(!stage||!Array.isArray(stage.questions)||stage.questions.length!==4)throw Error('Expected four Catch Up retrieval questions');
     const questions=stage.questions.map((old,i)=>{
-      if(i>=2)return old;
+      if(i===3)return old;
       const row=curriculum.retrieval[i];
+      // Short, text-only Q3 can be recalled and self-checked without inventing
+      // distractors. Keep media-dependent and authored fallback slots intact.
+      if(i===2){
+        if(row.format!=='constructed_response'||row.source_status!=='reviewed_replacement_conditional'||row.question_resources_json||row.question_code||row.worked_answer_json||!row.answer.trim())return old;
+        return {id:old.id,kind:'selfcheck',prompt:row.question,answer:row.answer,
+          feedback:[row.explanation,row.correction].filter(Boolean).join(' '),source_question_id:row.question_id};
+      }
       if(row.source_status!=='published_bank'||row.question_resources_json||row.question_code||row.worked_answer_json)throw Error('Unsupported published retrieval '+row.question_id);
       const common={id:old.id,prompt:row.question,answer:row.answer,feedback:[row.explanation,row.correction].filter(Boolean).join(' ')||row.answer,source_question_id:row.question_id};
       if(i===0&&row.format==='true_false'&&/^(true|false)$/i.test(row.answer))
@@ -102,7 +109,7 @@
       }
       throw Error('Invalid published retrieval '+row.question_id);
     });
-    return {...stage,lead:'Recall previous learning. Answer all four questions, then check your answers.',questions};
+    return {...stage,lead:'Recall previous learning. Check each answer; written recall is self-assessed.',questions};
 
   }
   // Compact independent-learning presentation: retain all distinct scored
@@ -131,6 +138,7 @@
     });
     return {...config,estimated_minutes:15,stages,curriculum_preview:{...config.curriculum_preview,
       delivery:'essential_learning',timing_status:'target_not_timed',
+      retrieval_selfcheck:stages[0].questions.filter(q=>q.kind==='selfcheck').map(q=>q.source_question_id),
       objective_question_count:stages.slice(1).reduce((n,stage)=>n+stage.questions.length,0)}};
   }
   async function build(id,options={}){
@@ -217,7 +225,7 @@
     const config={
       schema_version:1,id:'j277-'+n,title:clean(curriculum?curriculum.meta.hub_title:lesson.t||entry.questions[0].lesson_title),
       year:curriculum?Number(curriculum.meta.year_group):lesson.year11?11:10,estimated_minutes:18,pass_percent:80,
-      ...(curriculum?{curriculum_preview:{shared:['lessons','objectives','new_learning','vocabulary','do_now_q1_q2'],legacy:['do_now_q3_q4','i_do','we_do','you_do','review'],status:'teacher_review_pending',objectives:curriculum.objectives}}:{}),
+      ...(curriculum?{curriculum_preview:{shared:['lessons','objectives','new_learning','vocabulary','do_now_q1_q2'],legacy:['do_now_q3_fallbacks','do_now_q4','i_do','we_do','you_do','review'],status:'teacher_review_pending',objectives:curriculum.objectives}}:{}),
       intro:'Independent Catch Up based on the classroom lesson. Check your understanding and improve your answers.',
       draft:true,
       stages:[curriculum?mergeRetrieval(stageDoNow,curriculum):stageDoNow,stageI,stageWe,stageYou,{
@@ -256,7 +264,7 @@
       })};
     })};
     return compactPreview({...config,title:curriculum.meta.hub_title,year:Number(curriculum.meta.year_group),stages,
-      curriculum_preview:{shared:['lessons','objectives','do_now_q1_q2',...(exactVocabularyMatches?['vocabulary']:[])],legacy:['do_now_q3_q4','new_learning','i_do','we_do','you_do','review'],
+      curriculum_preview:{shared:['lessons','objectives','do_now_q1_q2',...(exactVocabularyMatches?['vocabulary']:[])],legacy:['do_now_q3_fallbacks','do_now_q4','new_learning','i_do','we_do','you_do','review'],
       objectives:curriculum.objectives,exactVocabularyMatches,unreconciledVocabularyItems,status:'teacher_review_pending',
       note:'Authored knowledge and practice retained without appending duplicate explanations. Unmatched glossary wording remains for reconciliation.'}});
   }
