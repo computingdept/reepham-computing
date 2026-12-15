@@ -2226,3 +2226,51 @@ body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"]
   #i-do .h446-ido-support-listing summary{cursor:pointer;font:600 clamp(18px,1.4vw,23px)/1.25 Arial,sans-serif;color:#174b39}
   #i-do .h446-ido-support-listing pre{margin-top:8px}
 }
+
+/* Shared J277/H446 You Do examination presentation (2026-12-15).
+   Only the answer body is handwritten; not the question, mark labels,
+   Code First, notes, or other lesson phases. Existing reveal logic is unchanged.
+   CSS only: no authored content, marks, database or SVG changes. */
+@media screen {
+  #you-do {
+    --rhs-exam-ink: "Segoe Print","Bradley Hand","Comic Sans MS","Chalkboard SE",cursive;
+    --rhs-exam-line: #777;
+  }
+  /* Standard, grouped and rich review renderers, plus J277 individual
+     answer pages. Exclude repeated question panes inside imported solutions. */
+  #you-do:is([data-answer-mode="true"],[data-j277-separate-review="true"]):not([data-you-do-mode="coding"])
+    :is(.youdo-solution,.j277-u-answer-content,.j277-u-mark-scheme,.welcome-review-exam .welcome-review-answer,.h446-rich-stage[data-kind="answer"] .h446-rich-content)
+    :is(p,li,pre,.answer-result-value,.h446-mark-criterion):not(:is(.question-pane *, .youdo-question-prompt *, .question-text *, .j277-code-first *, .j277-u-code-check *, .welcome-review-code *, .h446-youdo-notes *, .rhs-notes-template *, .source-note, .phase-tag, .answer-panel-label, .answer-result-label, .h446-mark-credit, pre:has(code), pre:has(.token), p:has(a), .h446-marking-question)) {
+      font-family:var(--rhs-exam-ink)!important;
+      color:#151515!important;
+      font-weight:400!important;
+  }
+  /* J277 unified pages can use their own review state instead of answer-mode. */
+  #you-do .j277-u-answer-page .j277-u-answer-content :is(p,li,pre):not(:is(.question-pane *, .question-text *, pre:has(code), pre:has(.token), .source-note, p:has(a))),
+  #you-do .j277-u-review .j277-u-mark-scheme :is(p,li,pre):not(:is(.question-pane *, .question-text *, pre:has(code), pre:has(.token), .source-note, p:has(a))) {
+    font-family:var(--rhs-exam-ink)!important;color:#151515!important;font-weight:400!important;
+  }
+  /* Discrete lines are a visual cue, not editable inputs. Keep them compact
+     so they do not compete with the existing projector question layouts. */
+  #you-do:not([data-you-do-mode="coding"]):not([data-answer-mode="true"])
+    .youdo-question:not(:is(.j277-code-first,.j277-u-stage,.j277-u-code-check)):not(:has(:is(.j277-mcq,.mcq,.mcq-options,.multiple-choice,[type="radio"],[type="checkbox"],input,textarea)))
+    > .youdo-question-prompt::after,
+  #you-do:not([data-you-do-mode="coding"]):not([data-answer-mode="true"])
+    .youdo-question:not(:is(.j277-code-first,.j277-u-stage,.j277-u-code-check)):not(:has(:is(.youdo-question-prompt,.j277-mcq,.mcq,.mcq-options,.multiple-choice,[type="radio"],[type="checkbox"],input,textarea)))
+    > .question-text::after,
+  #you-do .j277-u-batch-questions .j277-u-batch-card:not(:has(:is(.j277-mcq,.mcq,.mcq-options,.multiple-choice,[type="radio"],[type="checkbox"],input,textarea)))::after,
+  #you-do .j277-u-question .j277-u-question-content:not(:has(:is(.j277-mcq,.mcq,.mcq-options,.multiple-choice,[type="radio"],[type="checkbox"],input,textarea)))::after {
+    content:"";display:block;width:100%;box-sizing:border-box;
+    height:clamp(10px,1.7vh,20px);margin-top:3px;border-bottom:1px dotted var(--rhs-exam-line);
+  }
+  /* Model calculations/written responses on a ruled exam-paper background.
+     Preserve actual syntax-highlighted code and structured figures. */
+  #you-do[data-answer-mode="true"]:not([data-you-do-mode="coding"])
+    :is(.youdo-solution,.h446-rich-stage[data-kind="answer"] .h446-rich-content)
+    pre.solution-code:not(:is(.question-pane *, .question-text *, .j277-code-first *, .j277-u-code-check *, .welcome-review-code *, :has(code), :has(.token))),
+  #you-do .j277-u-answer-page .j277-u-answer-content pre.solution-code:not(:is(.question-pane *, :has(code), :has(.token))),
+  #you-do .j277-u-review .j277-u-mark-scheme pre.solution-code:not(:is(.question-pane *, :has(code), :has(.token))) {
+    background:radial-gradient(circle,var(--rhs-exam-line) .7px,transparent 1px) 0 1.24em / 5px 1.4em repeat!important;
+    line-height:1.4!important;padding:0!important;border-radius:0;
+  }
+}
