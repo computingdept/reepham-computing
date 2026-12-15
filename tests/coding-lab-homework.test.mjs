@@ -53,3 +53,27 @@ test("code and test scaffold coverage and references",async()=>{
   else assert.equal(row.printed_code.length,0);
  }
 });
+
+test("homework model references, printed code masks and prefilled outputs remain valid",async()=>{
+ const db=await loadCodingLab(read),sc=await read("homework/code_test_scaffolds.json"),audit=await read("homework/reconciliation.json");
+ const normalPrompt=s=>s.replace(/input\("[^"]*"\)/gi,'input("<prompt>")');
+ const escapeRE=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+ assert.equal(audit.records.length,48);
+ for(const a of audit.records){
+  const s=sc.find(r=>r.id===a.scaffold_id),model=db.implementations.get(a.implementation_id).source_fields;
+  assert.equal(a.assignment_id,s.assignment_id);assert.equal(a.implementation_id,s.implementation_id);
+  assert.equal(a.code_lines.length,s.printed_code.length);
+  for(const p of s.printed_code){
+   const pattern="^"+normalPrompt(p.text).split("............").map(escapeRE).join(".*?")+"$";
+   assert.match(normalPrompt(model.code.split("\n")[p.line-1]),new RegExp(pattern));
+  }
+  assert.equal(a.tests.length,3);
+  for(const t of a.tests){
+   const row=s.test_rows[t.slot-1];
+   if(t.kind==="student_defined"){assert.equal(row.input,null);continue;}
+   for(const ref of t.model_test_refs)assert.equal(model.tests[ref.index][0],ref.input);
+   if(t.kind==="exact")assert.equal(row.input,t.model_test_refs[0].input);
+   if(row.shown_expected!==null){const expected=model.tests[t.model_test_refs[0].index][1];assert.ok(row.shown_expected===expected||row.shown_expected===expected.replace(/\n/g,"/"));}
+  }
+ }
+});
