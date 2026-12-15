@@ -9,7 +9,7 @@ var link=document.createElement('link');
 link.rel='stylesheet';
 link.href='../../../assets/h446-lesson/keyword-highlighter.css?v='+(
   /^\/lessons\/(?:j277|h446)\//i.test(location.pathname)
-    ? '20261215-page-brush1' : '20261114-objectives2'
+    ? '20261215-page-brush2' : '20261114-objectives2'
 );
 document.head.appendChild(link);
 
@@ -117,10 +117,10 @@ function installNumberedMarkers(){
   var phaseSelector=ids.map(function(id){return '#'+id}).join(',');
   var markers='mark.rhsc-keyword,mark.rhsc-shared-keyword,mark.rhsc-shared-command,mark.j277-sm-command,mark.h446-youdo-command,mark.rhs-j277-command,.rhsc-preview-term,.vocab-answer-value';
   var commands='mark.rhsc-shared-command,mark.j277-sm-command,mark.h446-youdo-command,mark.rhs-j277-command';
-  var blocked='script,style,pre,code,kbd,samp,svg,math,button,a,input,textarea,select,.phase-tag,.source-note,.stage-count,.vocab-stage-count,.focus-code,.j277-model-code,.j277-code-first,.j277-code-first-preview,.rhs-y-editor,.j277-u-editor,.handwriting,.student-ink,.exam-ink,[data-student-ink],.youdo-solution,.wedo-answer,.model-answer,.solution-card,.answer-panel,.j277-sm-review,.rhs-bank-answer-area,.rhs-y-review-body,.j277-u-answer-content';
-  var questions='#do-now .donow-question p,#do-now .review-question,#i-do .ido-reference :is(h2,h3,p),#i-do .prompt-panel :is(h2,h3,p),#we-do .wedo-reference :is(h2,h3,p),#we-do .wedo-question .question-text,#new-learning .question-text,#you-do :is(.question-text,.j277-sm-question,.rhs-bank-prompt,.rhs-bank-task,.rhs-bank-review-question>p,.rhs-y-question>p,.rhs-y-task,.rhs-y-challenge-card>p,.j277-u-prompt,.j277-u-batch-prompt,.youdo-question-prompt h2,.youdo-question-prompt h3,.rhs-y13-task,.y13-rhs-task)';
+  var blocked='script,style,pre,code,kbd,samp,svg,math,button,a,input,textarea,select,.phase-tag,.source-note,.donow-review-answer,.stage-count,.vocab-stage-count,.focus-code,.j277-model-code,.rhs-y-editor,.j277-u-editor,.handwriting,.student-ink,.exam-ink,[data-student-ink],.youdo-solution,.wedo-answer,.model-answer,.solution-card,.answer-panel,.j277-sm-review,.rhs-bank-answer-area,.rhs-y-review-body,.j277-u-answer-content';
+  var questions='#do-now .donow-question p,#do-now .review-question,#do-now .donow-review-question p,#i-do .ido-reference :is(h2,h3,p),#i-do .prompt-panel :is(h2,h3,p),#we-do .wedo-reference :is(h2,h3,p),#we-do .wedo-question .question-text,#new-learning .question-text,#you-do :is(.question-text,.j277-sm-question,.rhs-bank-prompt,.rhs-bank-task,.rhs-bank-review-question>p,.rhs-y-question>p,.rhs-y-task,.rhs-y-challenge-card>p,.j277-u-prompt,.j277-u-batch-prompt,.youdo-question-prompt h2,.youdo-question-prompt h3,.rhs-y13-task,.y13-rhs-task)';
   var prose='h1,h2,h3,h4,p,li,dt,dd,.question-text,.review-question,.rhs-bank-prompt,.rhs-bank-task,.rhs-y-task,.j277-u-prompt,.j277-u-batch-prompt,.rhs-y13-task,.y13-rhs-task,.vocab-question,.vocab-answer-value';
-  var words='Add|Analyse|Annotate|Calculate|Compare|Complete|Convert|Define|Describe|Design|Discuss|Draw|Evaluate|Explain|Give|Identify|Justify|Label|List|Order|Outline|Refine|Show|Solve|State|Tick|Write';
+  var words='Add|Analyse|Annotate|Calculate|Compare|Complete|Convert|Define|Describe|Design|Discuss|Draw|Evaluate|Explain|Give|Identify|Justify|Label|List|Order|Outline|Refine|Show|Solve|Sort|State|Tick|Write';
   var norm=function(s){return s.replace(/\s+/g,' ').trim().toLowerCase()};
   function visible(el){
     if(!el||el.closest('[hidden],[aria-hidden="true"]')||!el.getClientRects().length)return false;
@@ -136,7 +136,8 @@ function installNumberedMarkers(){
   function refresh(){
     observer.disconnect();
     try{
-      var page=ids.map(function(id){return document.getElementById(id)}).find(visible);
+      var page=document.querySelector('section.page.active');
+      if(!page||!ids.includes(page.id))page=ids.map(function(id){return document.getElementById(id)}).find(visible);
       if(!page)return;
       page.querySelectorAll('[data-rhsc-page-generated]').forEach(function(mark){
         var parent=mark.parentNode;mark.replaceWith(document.createTextNode(mark.textContent));parent.normalize();
@@ -165,7 +166,7 @@ function installNumberedMarkers(){
         }
         if(!el.closest(prose)||el.closest('mark,.vocab-answer,[data-vocab-answer]'))return;
         var value=node.nodeValue,chosen=[],question=el.closest(questions);
-        if(question){
+        if(question&&!el.closest('.j277-code-first,.j277-code-first-preview,.j277-u-code-first')){
           // Limit inferred commands to the beginning of an actual question or sentence.
           var range=document.createRange();range.selectNodeContents(question);range.setEnd(node,0);
           var prefix=range.toString(),full=prefix+value;

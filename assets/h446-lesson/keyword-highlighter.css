@@ -198,3 +198,17 @@ body:has(.course-back[href*="h446-hub"]) #vocabulary .vocab-answer-value{
     background-image:none!important;text-decoration:underline;text-decoration-color:#245a91;
   }
 }
+
+/* Shared brush fallback for older authored lesson HTML, not SVG question artwork. */
+@media screen{
+  html[data-rhsc-page-markers] body mark:is(.rhsc-keyword,.rhsc-shared-keyword):not(.rhsc-page-repeat){
+    background-color:transparent!important;background-image:var(--rhsc-central-ink-a)!important;
+    background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+    border:0;border-radius:0;box-shadow:none;box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  }
+  html[data-rhsc-page-markers] body mark.rhsc-keyword.rhsc-stroke-b:not(.rhsc-page-repeat){background-image:var(--rhsc-central-ink-b)!important}
+  html[data-rhsc-page-markers] body mark.rhsc-keyword.rhsc-stroke-c:not(.rhsc-page-repeat){background-image:var(--rhsc-central-ink-c)!important}
+}
+@media screen and (prefers-contrast:more){
+  html[data-rhsc-page-markers] body mark:is(.rhsc-keyword,.rhsc-shared-keyword):not(.rhsc-page-repeat){background-image:none!important;text-decoration:underline;text-decoration-color:#937800}
+}
