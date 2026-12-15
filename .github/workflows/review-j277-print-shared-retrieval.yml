@@ -25,7 +25,7 @@ jobs:
       - name: Resolve shared Learn content
         run: node tools/independent_booklets/export_catchup_source.cjs --out build/catchup-print-source
       - name: Render review-only J277 four-page editions
-        run: python tools/independent_booklets/preview_j277_shared_retrieval.py --source build/catchup-print-source --out build/j277-print-shared-retrieval
+        run: python tools/independent_booklets/preview_j277_shared_retrieval.py --source build/catchup-print-source --out build/j277-print-shared-retrieval --shared-learning
       - uses: actions/upload-artifact@v4
         if: always()
         with:
