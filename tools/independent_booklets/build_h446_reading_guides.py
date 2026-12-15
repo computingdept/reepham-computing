@@ -113,11 +113,13 @@ def resolve_all():
         # examples only, because stages can share the same code listing.
         examples_seen=set()
         reading=[]
-        for row in complete:
+        for row in knowledge:
             example=row.get("worked_text_example","")
             key=norm(example)
             show=bool(key and key not in examples_seen)
             if show:examples_seen.add(key)
+            if not norm(row["teaching_text"]) and not show:
+                continue
             reading.append({"order":row["stage_order"],"title":row["stage_title"],"text":row["teaching_text"],
                             "example":example if show else "",
                             "visual_dependency":row.get("visual_dependency",""),
@@ -143,6 +145,10 @@ def resolve_all():
                "objectives":[{"order":r["objective_order"],"text":r["objective_text"]} for r in objectives],
                "knowledge":reading,"vocabulary":[{"order":r["term_order"],"term":r["term"],"definition":r["definition"]} for r in vocab],
                "blank_knowledge_orders":[r["stage_order"] for r in knowledge if r not in complete],
+               "incomplete_source_review":[{"order":r["stage_order"],"title":r["stage_title"],
+                   "kind":"example_only" if norm(r.get("worked_text_example","")) else
+                          "visual_only_candidate" if norm(r.get("visual_dependency","")) else "source_check_required",
+                   "source_path":r["source_path"]} for r in knowledge if r not in complete],
                "visual_references":visuals,"linked_skills":[{"bank_path":p,"id":s.get("id",s.get("key")),"title":s["title"]} for p,s in links],
                "questions":questions,"blockers":blockers,"mastery_target":8,"bank_question_total":total}
 
@@ -197,7 +203,10 @@ def render(payload,out):
     story.extend(p("• "+r["text"]) for r in payload["objectives"])
     story.append(p("Essential knowledge","section"))
     for item in payload["knowledge"]:
-        story.append(bold_pair(item["title"],item["text"]))
+        if norm(item["text"]):
+            story.append(bold_pair(item["title"],item["text"]) if norm(item["title"]) else p(item["text"]))
+        elif norm(item["title"]):
+            story.append(p(item["title"],"section"))
         if item["example"]:
             story.append(p(item["example"],"example"))
     story.append(p("Key vocabulary","section"))
@@ -206,20 +215,9 @@ def render(payload,out):
         story.append(p("Review draft: consult the original lesson's New Learning diagrams; printable visual selection is not yet verified.","small"))
     if payload["blank_knowledge_orders"]:
         story.append(p("Review draft: some shared New Learning records require source checking.","small"))
-    questions=payload["questions"]
-    if len(questions)==10:
-        story.extend([PageBreak(),p("Knowledge check","title"),p("Choose one answer per question. Aim for 8 out of 10. Check the separate answer sheet afterwards.")])
-        answers=[p("Knowledge check — answers","title")]
-        for i,q in enumerate(questions,1):
-            story.append(KeepTogether([p(f"{i}. {q['prompt']}","question")]+
-                         [p(f"{chr(65+j)}. {opt}","option") for j,opt in enumerate(q["options"])]))
-            letter=chr(65+q["options"].index(q["answer"]))
-            answers.append(bold_pair(f"{i}. {letter} — {q['answer']}",q["explanation"]))
-        answer_file=out/(payload["lesson_id"]+"-answers.pdf")
-        answer_pages=build(answer_file,answers)
-    else:
-        story.append(p("Knowledge check pending: ten suitable, explicitly linked questions have not yet been established.","small"))
-        answer_pages=0
+    # Reading-only PDF: keep knowledge-check candidates and answer metadata
+    # in the review JSON for later online integration, never in the pupil print.
+    answer_pages=0
     path=out/(payload["lesson_id"]+"-guide.pdf")
     pages=build(path,story)
     return {"guide_pages":pages,"answer_pages":answer_pages}
@@ -246,8 +244,11 @@ def main():
         counts["ten_text_mcq_candidates"]+=len(payload["questions"])==10
         counts["incomplete_knowledge_rows"]+=bool(payload["blank_knowledge_orders"])
         counts["visual_review"]+="visual_selection_and_render_review" in payload["blockers"]
+        for kind in ("example_only","visual_only_candidate","source_check_required"):
+            counts[kind+"_rows"]+=sum(r["kind"]==kind for r in payload["incomplete_source_review"])
         record={"lesson_id":lesson,"title":payload["title"],"status":"review_only","questions":len(payload["questions"]),
-                "blockers":payload["blockers"],"linked_skills":payload["linked_skills"]}
+                "blockers":payload["blockers"],"linked_skills":payload["linked_skills"],
+                "incomplete_source_review":payload["incomplete_source_review"]}
         (out/(lesson+".json")).write_text(json.dumps(payload,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
         if args.render and (args.pilot is None or lesson in args.pilot):
             try:
