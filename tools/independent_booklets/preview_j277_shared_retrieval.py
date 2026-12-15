@@ -180,10 +180,24 @@ def main():
     assert counts.get("earlier_authored_renderer_pending")==29
     (out/"manifest.json").write_text(json.dumps({"status":"review_only","counts":counts,"records":rows},indent=2)+"\n",encoding="utf-8")
     print("J277_PRINT_RETRIEVAL_SUMMARY "+json.dumps(counts,sort_keys=True))
+    for row in rows:
+        if row["status"] in ("review_required", "generation_failed"):
+            print("J277_PRINT_EXCEPTION "+json.dumps({"id":row["id"],"status":row["status"],"issues":row.get("issues",[]),"error":row.get("error")},ensure_ascii=False))
+    assert counts.get("generation_failed",0)==0, "One or more eligible generated booklets failed"
+    assert counts.get("automated_checks_passed_review_only",0)+counts.get("review_required",0)==126, "Incomplete generated review coverage"
     if shared:
         reports=[r["learning_reconciliation"] for r in rows if r.get("learning_reconciliation")]
         totals={k:sum(r[k] for r in reports) for k in reports[0] if isinstance(reports[0][k],int)} if reports else {}
         print("J277_PRINT_LEARNING_SUMMARY "+json.dumps({"lessons":len(reports),**totals},sort_keys=True))
+        for row in rows:
+            report=row.get("learning_reconciliation")
+            if not report:
+                continue
+            missing={k:v for k,v in report.items() if k.endswith("_not_in_current_print_source") and v}
+            if missing:
+                print("J277_PRINT_STALE_REFERENCE "+json.dumps({"id":row["id"],"missing":missing},sort_keys=True))
+        assert len(reports)==126
+        assert not any(v for k,v in totals.items() if k.endswith("_not_in_current_print_source")), "Selected learning reference changed; review required before Print publication"
     assert counts.get("automated_checks_passed_review_only",0)+counts.get("review_required",0)>0
 
 
