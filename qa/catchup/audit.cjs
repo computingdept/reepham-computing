@@ -46,7 +46,7 @@ function validate(cfg,course,n){
     assert(typeof q.prompt==='string'&&q.prompt.trim(),'question text missing');
     // Match questions store correct answers in their pairs rather than q.answer.
     if(q.kind!=='match')assert(q.answer!==undefined&&q.answer!==null,'question answer missing');
-    assert(['number','choice','truefalse','match','order'].includes(q.kind),'unknown question type '+q.kind);
+    assert(['number','choice','truefalse','match','order','selfcheck'].includes(q.kind),'unknown question type '+q.kind);
     if(q.kind==='choice'){
       assert(Array.isArray(q.options)&&q.options.length>=2,'empty choice options');
       assert(q.options.includes(q.answer),'correct answer not among choices');
@@ -106,7 +106,12 @@ async function main(){
           assert(preview.stages[0].questions[1].kind==='choice','Q2 not native choice');
           assert(preview.stages[0].questions[0].source_question_id==='J277-L'+p+'-Q1','incorrect Q1 provenance');
           assert(preview.stages[0].questions[1].source_question_id==='J277-L'+p+'-Q2','incorrect Q2 provenance');
-          assert(JSON.stringify(preview.stages[0].questions.slice(2))===JSON.stringify(cfg.stages[0].questions.slice(2)),'unreviewed Q3/Q4 changed');
+          const q3=preview.stages[0].questions[2];
+          if(q3.kind==='selfcheck'){
+            assert(q3.source_question_id==='J277-L'+p+'-Q3'&&typeof q3.answer==='string'&&q3.answer.trim(),'invalid Q3 self-check');
+          }else assert(JSON.stringify(q3)===JSON.stringify(cfg.stages[0].questions[2]),'unreviewed Q3 changed');
+          assert(JSON.stringify(preview.stages[0].questions[3])===JSON.stringify(cfg.stages[0].questions[3]),'unreviewed Q4 changed');
+          assert(preview.stages.slice(1).every(stage=>stage.questions.every(q=>q.kind!=='selfcheck')),'self-check leaked into mastery');
           assert(JSON.stringify(preview.stages[3].writing)===JSON.stringify(cfg.stages[3].writing),'written practice changed');
           assert(preview.stages.slice(1).every(stage=>stage.questions.length>0),'empty mastery phase');
         }
