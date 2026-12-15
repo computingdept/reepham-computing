@@ -19,6 +19,7 @@ ROOT=Path(__file__).resolve().parents[2]
 SECTIONS=("1-1","1-2","1-3","1-4","1-5","2-1","2-2-1","2-2-2","2-3")
 IDS=[f"{n:03d}" for n in (*range(1,161),*range(181,321))]
 PROTECTED={"036","037"}
+SUPPLEMENT_PATH="tools/independent_booklets/h446_supplemental_mcq_review.json"
 
 def norm(s):
     return " ".join(str(s).split())
@@ -523,7 +524,7 @@ def catchup_choice_candidates(lesson):
                    "answer":answer,"explanation":q["feedback"],"source_stage":stage["label"]}
 
 
-def draft_question_set(catalogue,review,objectives,meta,lesson):
+def draft_question_set(catalogue,review,objectives,meta,lesson,supplements):
     """Select question-level candidates, never automatically approve a quiz."""
     if review["special_case_review"]:
         return {"status":"special_case_review","questions":[],"objective_evidence":[],
@@ -581,6 +582,27 @@ def draft_question_set(catalogue,review,objectives,meta,lesson):
         selected.append(q)
         seen.add(key)
         remaining-=set(q["objective_word_evidence"])
+    # Add authored, objective-linked review items only to genuine vacant slots.
+    for raw in supplements.get(lesson,[]):
+        if len(selected)==10:
+            break
+        q=dict(raw)
+        order=q["objective_order"]
+        assert order in objective_terms,(lesson,q["id"],order)
+        assert len(q["options"])==3 and len(set(q["options"]))==3 and q["answer"] in q["options"]
+        assert norm(q["prompt"]) and norm(q["explanation"])
+        key=norm(q["prompt"]).casefold()
+        assert key not in seen,(lesson,q["id"],"duplicate prompt")
+        q["options"]=list(q["options"])
+        seed=int(hashlib.sha256((lesson+":"+q["id"]).encode()).hexdigest()[:16],16)
+        random.Random(seed).shuffle(q["options"])
+        q.update({"bank_path":SUPPLEMENT_PATH,"skill_id":"supplement-"+lesson,"skill_title":"Supplemental knowledge review",
+                  "objective_word_evidence":{order:sorted(relevant_words(q["prompt"]+" "+q["answer"]) & objective_terms[order])},
+                  "explicit_objective_order":order,"topic_link_status":"authored_supplement_review",
+                  "lesson_title_word_evidence":[],"candidate_score":0})
+        selected.append(q)
+        seen.add(key)
+        remaining.discard(order)
     coverage=[{"order":r["objective_order"],"text":r["objective_text"],
                "candidate_questions":[q["id"] for q in selected if r["objective_order"] in q["objective_word_evidence"]]}
               for r in objectives]
@@ -591,6 +613,11 @@ def draft_question_set(catalogue,review,objectives,meta,lesson):
 def resolve_all():
     tables={name:load_rows(name+".csv") for name in ("lessons","objectives","new_learning","vocabulary","visual_assets")}
     banks,total,catalogue=bank()
+    supplement_source=json.loads((ROOT/SUPPLEMENT_PATH).read_text(encoding="utf-8"))
+    assert supplement_source["status"]=="review_only"
+    supplements=supplement_source["lessons"]
+    assert set(supplements)<=set(IDS)-PROTECTED
+    assert len({q["id"] for qs in supplements.values() for q in qs})==sum(len(qs) for qs in supplements.values())
     for lesson in IDS:
         if lesson in PROTECTED:
             yield {"lesson_id":lesson,"status":"protected_existing_print_unchanged"}
@@ -626,7 +653,7 @@ def resolve_all():
         links=banks[lesson]
         questions=select_questions(links,lesson)
         mapping_review=mapping_candidates(catalogue,links,meta,objectives,lesson)
-        draft_mcq=draft_question_set(catalogue,mapping_review,objectives,meta,lesson)
+        draft_mcq=draft_question_set(catalogue,mapping_review,objectives,meta,lesson,supplements)
         blockers=[]
         incomplete_review=[]
         for row in knowledge:
@@ -759,7 +786,9 @@ def main():
         counts["draft_ten_question_sets"]+=len(draft["questions"])==10
         counts["draft_sets_using_catchup"]+=any(q.get("topic_link_status")=="same_lesson_catchup" for q in draft["questions"])
         counts["draft_catchup_questions"]+=sum(q.get("topic_link_status")=="same_lesson_catchup" for q in draft["questions"])
-        counts["draft_ten_with_all_objective_word_matches"]+=len(draft["questions"])==10 and not draft.get("unmatched_objective_orders",[])
+        counts["draft_supplemental_questions"]+=sum(q.get("topic_link_status")=="authored_supplement_review" for q in draft["questions"])
+        counts["draft_sets_using_supplements"]+=any(q.get("topic_link_status")=="authored_supplement_review" for q in draft["questions"])
+        counts["draft_ten_with_all_objective_evidence"]+=len(draft["questions"])==10 and not draft.get("unmatched_objective_orders",[])
         counts["draft_special_case_review"]+=draft["status"]=="special_case_review"
         counts["draft_less_than_ten"]+=draft["status"]!="special_case_review" and len(draft["questions"])<10
         counts["nonprose_source_lessons"]+=bool(payload["blank_knowledge_orders"])
