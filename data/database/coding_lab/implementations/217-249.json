@@ -1964,9 +1964,9 @@
       ],
       "learningFocus": "Translate a one-based position and reconstruct a string around a replacement.",
       "req": [
-        "Input the caption, position and replacement separately.",
-        "Convert the position to a zero-based index. Extract the text before and after that index.",
-        "Join the prefix, replacement and suffix; display the corrected caption."
+        "Ask for the caption, position and replacement character separately.",
+        "Convert the position to an index starting at zero. Extract the text before and after the character to be replaced.",
+        "Join the text before the character, the replacement character and the text after it. Display the corrected caption."
       ],
       "hints": [
         "Use int(input(...)) for the position only.",
@@ -2086,9 +2086,9 @@
       ],
       "learningFocus": "Calculate a middle index using integer division and map between indexing conventions.",
       "req": [
-        "Input the odd-length pattern.",
-        "Calculate its zero-based middle index using DIV, then calculate the starting index of the three-character group.",
-        "Extract the group, display it in uppercase and output its one-based starting position on the next line."
+        "Ask for the pattern, which has an odd number of characters.",
+        "Use DIV to calculate the middle index, counting from zero. Calculate the index where the three-character group begins.",
+        "Extract the group and display it in uppercase. On the next line, display its starting position counting from 1."
       ],
       "hints": [
         "Use pattern.length DIV 2.",
@@ -2203,9 +2203,9 @@
       ],
       "learningFocus": "Extract three variable-length pieces using two independent numeric inputs and reorder them.",
       "req": [
-        "Input text, starting index and section length separately.",
-        "Calculate the index immediately after the selected section. Extract the preceding text, selected section and following text.",
-        "Display the preceding and following text joined together, followed by the selected section."
+        "Ask for the text, starting index and number of characters to move separately.",
+        "Calculate the index immediately after the selected section. Extract the text before the section, the section itself and the text after it.",
+        "Join the text before and after the section, then append the selected section. Display the resulting text."
       ],
       "hints": [
         "Cast the two numeric inputs with int().",

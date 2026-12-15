@@ -1,0 +1,699 @@
+{
+  "scope": "level_3_clarity_natural_language_batch_2",
+  "source_commit": "f17d7d1c9138abe015d86cad0eca40c0bc5e731e",
+  "reviewed": 45,
+  "clarified": 27,
+  "retained": 18,
+  "policy": "Only story and requirement wording changed; IDs, requirement counts, code, tests and other fields unchanged. Database and embedded fallback verified for affected records; browser and automated terminal tests pending.",
+  "audit": [
+    {
+      "id": "162",
+      "status": "clarified"
+    },
+    {
+      "id": "163",
+      "status": "clarified"
+    },
+    {
+      "id": "164",
+      "status": "clarified"
+    },
+    {
+      "id": "165",
+      "status": "clarified"
+    },
+    {
+      "id": "166",
+      "status": "clarified"
+    },
+    {
+      "id": "167",
+      "status": "clarified"
+    },
+    {
+      "id": "168",
+      "status": "clarified"
+    },
+    {
+      "id": "169",
+      "status": "clarified"
+    },
+    {
+      "id": "170",
+      "status": "clarified"
+    },
+    {
+      "id": "198",
+      "status": "clarified"
+    },
+    {
+      "id": "199",
+      "status": "clarified"
+    },
+    {
+      "id": "200",
+      "status": "retained"
+    },
+    {
+      "id": "201",
+      "status": "clarified"
+    },
+    {
+      "id": "202",
+      "status": "clarified"
+    },
+    {
+      "id": "203",
+      "status": "clarified"
+    },
+    {
+      "id": "204",
+      "status": "clarified"
+    },
+    {
+      "id": "205",
+      "status": "retained"
+    },
+    {
+      "id": "206",
+      "status": "clarified"
+    },
+    {
+      "id": "234",
+      "status": "clarified"
+    },
+    {
+      "id": "235",
+      "status": "clarified"
+    },
+    {
+      "id": "236",
+      "status": "clarified"
+    },
+    {
+      "id": "237",
+      "status": "retained"
+    },
+    {
+      "id": "238",
+      "status": "retained"
+    },
+    {
+      "id": "239",
+      "status": "retained"
+    },
+    {
+      "id": "240",
+      "status": "retained"
+    },
+    {
+      "id": "241",
+      "status": "retained"
+    },
+    {
+      "id": "242",
+      "status": "retained"
+    },
+    {
+      "id": "270",
+      "status": "clarified"
+    },
+    {
+      "id": "271",
+      "status": "retained"
+    },
+    {
+      "id": "272",
+      "status": "retained"
+    },
+    {
+      "id": "273",
+      "status": "clarified"
+    },
+    {
+      "id": "274",
+      "status": "retained"
+    },
+    {
+      "id": "275",
+      "status": "retained"
+    },
+    {
+      "id": "276",
+      "status": "retained"
+    },
+    {
+      "id": "277",
+      "status": "retained"
+    },
+    {
+      "id": "278",
+      "status": "retained"
+    },
+    {
+      "id": "306",
+      "status": "clarified"
+    },
+    {
+      "id": "307",
+      "status": "clarified"
+    },
+    {
+      "id": "308",
+      "status": "clarified"
+    },
+    {
+      "id": "309",
+      "status": "retained"
+    },
+    {
+      "id": "310",
+      "status": "retained"
+    },
+    {
+      "id": "311",
+      "status": "retained"
+    },
+    {
+      "id": "312",
+      "status": "clarified"
+    },
+    {
+      "id": "313",
+      "status": "clarified"
+    },
+    {
+      "id": "314",
+      "status": "clarified"
+    }
+  ],
+  "changes": [
+    {
+      "id": "162",
+      "before": {
+        "story": "Enter a non-negative integer file size in bytes. Storage allocates whole 16-byte blocks. Output blocks required rounded up, allocated bytes and unused bytes.",
+        "req": [
+          "Input file size.",
+          "Calculate rounded-up blocks and allocated bytes.",
+          "Calculate unused bytes and output three values."
+        ]
+      },
+      "after": {
+        "story": "A storage device allocates space in blocks of 16 bytes. Enter a file size in bytes as a whole number, which may be zero. Display the number of blocks needed, rounding up if necessary, the number of bytes allocated and the number of unused bytes.",
+        "req": [
+          "Ask for the file size in bytes.",
+          "Calculate how many 16-byte blocks are needed and how many bytes they allocate.",
+          "Calculate the unused bytes. Display the block count, allocated bytes and unused bytes in that order."
+        ]
+      }
+    },
+    {
+      "id": "163",
+      "before": {
+        "story": "An eight-column six-row display is indexed from zero in row-major order. Enter flat pixel index 0–47. Output row, column and flat index of the horizontally mirrored pixel in the same row.",
+        "req": [
+          "Input pixel index.",
+          "Calculate row and column.",
+          "Calculate mirrored index and output all three."
+        ]
+      },
+      "after": {
+        "story": "A display has 6 rows of 8 pixels. Pixels are numbered from 0 to 47, starting at the top left and moving across each row. Enter a pixel number. Display its row, column and the pixel number of its mirror image across the centre of the same row. Rows and columns start at zero.",
+        "req": [
+          "Ask for the pixel number (0 to 47).",
+          "Calculate its row and column.",
+          "Calculate the number of the mirrored pixel. Display the row, column and mirrored pixel number."
+        ]
+      }
+    },
+    {
+      "id": "164",
+      "before": {
+        "story": "Input positive integer voltage and resistance, and non-negative real operating hours. Power in watts is voltage squared divided by resistance. Energy in Wh is power times hours. Output power and energy.",
+        "req": [
+          "Input voltage, resistance and hours.",
+          "Calculate power.",
+          "Calculate and output power and energy."
+        ]
+      },
+      "after": {
+        "story": "Enter voltage and resistance as whole numbers greater than zero, and operating time in hours as a real number of zero or more. Power in watts is voltage squared divided by resistance. Energy in watt-hours (Wh) is power multiplied by operating time. Display power followed by energy.",
+        "req": [
+          "Ask for voltage, resistance and operating time in hours.",
+          "Calculate the power in watts.",
+          "Calculate the energy in watt-hours. Display power followed by energy."
+        ]
+      }
+    },
+    {
+      "id": "165",
+      "before": {
+        "story": "Enter positive integer length and width in cm and required piece count. Cut 3 cm squares in a regular grid without joining offcuts. Output Enough if the board yields at least the required count, otherwise Short.",
+        "req": [
+          "Input dimensions and required count.",
+          "Calculate complete pieces along each dimension and total yield.",
+          "Compare yield with requirement."
+        ]
+      },
+      "after": {
+        "story": "A workshop cuts 3 cm by 3 cm squares from a rectangular board. Enter its length and width in centimetres and the number of squares needed, all whole numbers greater than zero. Cut the squares in a regular grid without joining leftover pieces. Display Enough if the board provides enough squares, or Short otherwise.",
+        "req": [
+          "Ask for the length, width and number of squares needed.",
+          "Calculate how many complete squares fit along the length and width. Multiply these counts to find the total number of squares.",
+          "Compare the total with the number needed and display Enough or Short."
+        ]
+      }
+    },
+    {
+      "id": "166",
+      "before": {
+        "story": "A filing system repeats four archive positions numbered 0–3. Enter non-negative integer document number and reserved position 0–3. Position is document number MOD 4. Display Reserved if it matches, otherwise Standard.",
+        "req": [
+          "Input document number and reserved position.",
+          "Calculate archive position.",
+          "Select message."
+        ]
+      },
+      "after": {
+        "story": "A filing system uses four archive positions numbered 0 to 3. Enter a document number (a whole number of zero or more) and the reserved position (0 to 3). Find the document's position using its number MOD 4. Display Reserved if this matches the reserved position, or Standard otherwise.",
+        "req": [
+          "Ask for the document number and reserved position.",
+          "Calculate the document's archive position using MOD 4.",
+          "Display Reserved if the positions match, or Standard otherwise."
+        ]
+      }
+    },
+    {
+      "id": "167",
+      "before": {
+        "story": "A square cooling panel has a positive integer side length. Capacity is twice its area. Enter side and non-negative integer heat load. Output capacity then Safe if capacity is at least load, otherwise Overload.",
+        "req": [
+          "Input side length and load.",
+          "Calculate and display capacity.",
+          "Select the message."
+        ]
+      },
+      "after": {
+        "story": "A square cooling panel has a side length that is a whole number greater than zero. Its cooling capacity is twice its area. Enter the side length and the heat load (a whole number of zero or more). Display the capacity, then Safe if it is at least as large as the heat load, or Overload otherwise.",
+        "req": [
+          "Ask for the side length and heat load.",
+          "Calculate and display the cooling capacity.",
+          "Display Safe if the capacity is at least the heat load, or Overload otherwise."
+        ]
+      }
+    },
+    {
+      "id": "168",
+      "before": {
+        "story": "Enter positive integer stock. Repeatedly halve using whole-number division until zero. Output remaining stock after each halving, then number of halvings.",
+        "req": [
+          "Input stock and initialize counter.",
+          "Halve, display and count while stock is positive.",
+          "Output counter."
+        ]
+      },
+      "after": {
+        "story": "Enter the starting amount of stock as a whole number greater than zero. Repeatedly halve the stock using integer division until none remains. Display the remaining stock after each halving, followed by the total number of times it was halved.",
+        "req": [
+          "Ask for the starting amount of stock and initialise a counter.",
+          "While stock is greater than zero, halve it using integer division, display the new amount and increase the counter.",
+          "Display the number of halvings."
+        ]
+      }
+    },
+    {
+      "id": "169",
+      "before": {
+        "story": "Enter four integers 0–9. Add each digit multiplied by its position 1–4. Output weighted total and its remainder when divided by 10.",
+        "req": [
+          "Initialize total.",
+          "Loop through four digits and add weighted digit.",
+          "Output total and check value."
+        ]
+      },
+      "after": {
+        "story": "Enter four digits (each from 0 to 9). Multiply each digit by its position: the first by 1, the second by 2, the third by 3 and the fourth by 4. Add the results. Display the total followed by its remainder when divided by 10.",
+        "req": [
+          "Initialise a total.",
+          "Use a loop to ask for each of the four digits. Multiply each digit by its position and add the result to the total.",
+          "Display the total followed by the remainder when divided by 10."
+        ]
+      }
+    },
+    {
+      "id": "170",
+      "before": {
+        "story": "Enter positive integer initial target distance in metres. Over four sessions the target increases by 50 metres each time. Output combined distance and mean.",
+        "req": [
+          "Input first distance and initialize total.",
+          "Repeat four times, adding distance before increasing it by 50.",
+          "Calculate and output total and mean."
+        ]
+      },
+      "after": {
+        "story": "A runner sets a target distance for each of four training sessions. Enter the first target in whole metres, greater than zero. Each session's target is 50 metres longer than the previous one. Display the total distance across all four sessions followed by the mean distance.",
+        "req": [
+          "Ask for the first target distance and initialise a total.",
+          "Repeat four times, adding the current distance to the total before increasing the distance by 50 metres.",
+          "Calculate and display the total and mean distance."
+        ]
+      }
+    },
+    {
+      "id": "198",
+      "before": {
+        "story": "Two sensors each send 0 for normal or 1 for alarm. Output true only if exactly one sensor reports an alarm. Use AND, OR and NOT rather than a selection statement.",
+        "req": [
+          "Read both integer flags and convert each to a Boolean comparison.",
+          "Construct an exactly-one Boolean and output it."
+        ]
+      },
+      "after": {
+        "story": "Two sensors each send 0 for normal or 1 for alarm. Output true only if exactly one sensor reports an alarm. Use AND, OR and NOT rather than a selection statement.",
+        "req": [
+          "Ask for the two sensor codes as integers. For each code, create a Boolean value that is true when the sensor reports an alarm.",
+          "Use AND, OR and NOT to calculate and display true when exactly one sensor reports an alarm, or false otherwise."
+        ]
+      }
+    },
+    {
+      "id": "199",
+      "before": {
+        "story": "Enter a parcel's integer zone, a driver's integer zone and a permit code Y or N. Output true if the zones match OR a permit is present. Also output the opposite Boolean on the next line.",
+        "req": [
+          "Read the two zone values and permit.",
+          "Calculate whether delivery is allowed, then its negation.",
+          "Output both Boolean values."
+        ]
+      },
+      "after": {
+        "story": "Enter a parcel's integer zone, a driver's integer zone and a permit code Y or N. Output true if the zones match OR a permit is present. Also output the opposite Boolean on the next line.",
+        "req": [
+          "Ask for the parcel's zone and driver's zone as integers, and the permit code as text.",
+          "Calculate a Boolean that is true if the zones match or the permit code is Y. Calculate its opposite using NOT.",
+          "Display the delivery Boolean followed by its opposite on a separate line."
+        ]
+      }
+    },
+    {
+      "id": "201",
+      "before": {
+        "story": "Input age, ticket code Y/N and member code Y/N. Allow entry when age is at least 12 and either a ticket or membership is present. Display Admit or Refuse.",
+        "req": [
+          "Read all three inputs.",
+          "Select the outcome from the grouped expression."
+        ]
+      },
+      "after": {
+        "story": "Input age, ticket code Y/N and member code Y/N. Allow entry when age is at least 12 and either a ticket or membership is present. Display Admit or Refuse.",
+        "req": [
+          "Ask for the age, ticket code and member code.",
+          "Use selection and a grouped Boolean expression to display Admit if the age is at least 12 and either code is Y. Otherwise display Refuse."
+        ]
+      }
+    },
+    {
+      "id": "202",
+      "before": {
+        "story": "Input an integer hour 0–23 and day code W for weekday or S for weekend. The library is open on weekdays from 9 inclusive to 17 exclusive. Display Closed if it is NOT open, otherwise Open.",
+        "req": [
+          "Input hour and day code.",
+          "Calculate the open Boolean and use NOT to select the status."
+        ]
+      },
+      "after": {
+        "story": "Enter the hour as a whole number from 0 to 23 and the day code W for weekday or S for weekend. The library is open on weekdays from 09:00 up to, but not including, 17:00. Display Closed if it is not open, or Open otherwise.",
+        "req": [
+          "Ask for the hour and day code.",
+          "Calculate a Boolean for whether the library is open. Use NOT to select Closed when it is not open, or Open otherwise."
+        ]
+      }
+    },
+    {
+      "id": "203",
+      "before": {
+        "story": "Input two integer marks from 0–20. Display Review when the first is more than 2 above the second OR the second is more than 2 above the first; otherwise Agree.",
+        "req": [
+          "Read both marks.",
+          "Calculate whether either directional difference exceeds two.",
+          "Select the output."
+        ]
+      },
+      "after": {
+        "story": "Enter two whole-number marks from 0 to 20. Display Review if either mark is more than 2 marks higher than the other, or Agree otherwise.",
+        "req": [
+          "Ask for both marks.",
+          "Check whether the first mark minus the second is greater than 2 or the second minus the first is greater than 2.",
+          "Display Review if either condition is true, or Agree otherwise."
+        ]
+      }
+    },
+    {
+      "id": "204",
+      "before": {
+        "story": "Read four integer fault codes (0 normal, 1 fault). Output true if at least one fault occurred. Keep a Boolean flag updated using OR.",
+        "req": [
+          "Initialize anyFault to false.",
+          "Read four codes and update the Boolean flag.",
+          "Output the final flag."
+        ]
+      },
+      "after": {
+        "story": "Read four integer fault codes (0 normal, 1 fault). Output true if at least one fault occurred. Keep a Boolean flag updated using OR.",
+        "req": [
+          "Initialise anyFault to false.",
+          "Ask for four fault codes, one at a time. Update the Boolean flag using OR so it stays true once a fault has been detected.",
+          "Display the final value of anyFault."
+        ]
+      }
+    },
+    {
+      "id": "206",
+      "before": {
+        "story": "Enter four integer readings. Output true if every reading equals the first; otherwise false. Read the first before the loop.",
+        "req": [
+          "Input first reading and initialize a Boolean.",
+          "Read the remaining three and update the flag.",
+          "Output whether all readings match."
+        ]
+      },
+      "after": {
+        "story": "Enter four integer readings. Output true if every reading equals the first; otherwise false. Read the first before the loop.",
+        "req": [
+          "Ask for the first reading and initialise a Boolean flag.",
+          "Ask for the remaining three readings and update the flag to record whether all readings so far equal the first.",
+          "Display true if all four readings match, or false otherwise."
+        ]
+      }
+    },
+    {
+      "id": "234",
+      "before": {
+        "story": "An editor needs to replace one character in a caption without changing its length. Enter a caption of at least three characters, then a whole-number position counting from 1, then a single replacement character. The position must be between 2 and the caption length minus 1, so both surrounding parts exist.",
+        "req": [
+          "Input the caption, position and replacement separately.",
+          "Convert the position to a zero-based index. Extract the text before and after that index.",
+          "Join the prefix, replacement and suffix; display the corrected caption."
+        ]
+      },
+      "after": {
+        "story": "An editor needs to replace one character in a caption without changing its length. Enter a caption of at least three characters, then a whole-number position counting from 1, then a single replacement character. The position must be between 2 and the caption length minus 1, so both surrounding parts exist.",
+        "req": [
+          "Ask for the caption, position and replacement character separately.",
+          "Convert the position to an index starting at zero. Extract the text before and after the character to be replaced.",
+          "Join the text before the character, the replacement character and the text after it. Display the corrected caption."
+        ]
+      }
+    },
+    {
+      "id": "235",
+      "before": {
+        "story": "A fabric designer records a pattern using an odd number of characters (at least five). Extract the three characters centred on the middle character. Display the central group in uppercase, followed on a new line by its one-based starting position in the original pattern.",
+        "req": [
+          "Input the odd-length pattern.",
+          "Calculate its zero-based middle index using DIV, then calculate the starting index of the three-character group.",
+          "Extract the group, display it in uppercase and output its one-based starting position on the next line."
+        ]
+      },
+      "after": {
+        "story": "A fabric designer records a pattern using an odd number of characters (at least five). Extract the three characters centred on the middle character. Display the central group in uppercase, followed on a new line by its one-based starting position in the original pattern.",
+        "req": [
+          "Ask for the pattern, which has an odd number of characters.",
+          "Use DIV to calculate the middle index, counting from zero. Calculate the index where the three-character group begins.",
+          "Extract the group and display it in uppercase. On the next line, display its starting position counting from 1."
+        ]
+      }
+    },
+    {
+      "id": "236",
+      "before": {
+        "story": "A publisher moves a selected internal section of a text to its end. Enter a text of at least four characters, a zero-based starting index greater than zero, and a positive number of characters to move. The section must end before the final character, leaving non-empty text on both sides.",
+        "req": [
+          "Input text, starting index and section length separately.",
+          "Calculate the index immediately after the selected section. Extract the preceding text, selected section and following text.",
+          "Display the preceding and following text joined together, followed by the selected section."
+        ]
+      },
+      "after": {
+        "story": "A publisher moves a selected internal section of a text to its end. Enter a text of at least four characters, a zero-based starting index greater than zero, and a positive number of characters to move. The section must end before the final character, leaving non-empty text on both sides.",
+        "req": [
+          "Ask for the text, starting index and number of characters to move separately.",
+          "Calculate the index immediately after the selected section. Extract the text before the section, the section itself and the text after it.",
+          "Join the text before and after the section, then append the selected section. Display the resulting text."
+        ]
+      }
+    },
+    {
+      "id": "270",
+      "before": {
+        "story": "A library records visits on four days as 6, 3, 8 and 5. Build a second array of five cumulative totals: position 0 is zero, and each following position is the total up to and including the corresponding day. Enter first and last day numbers between 1 and 4, with first day no later than last day. Use two cumulative values to calculate and display the visits in that inclusive range. Use sequence only.",
+        "req": [
+          "Store the four daily counts and declare a cumulative array with five elements.",
+          "Calculate the cumulative entries individually starting with zero.",
+          "Input the two day numbers and subtract the appropriate cumulative values to output the inclusive total."
+        ]
+      },
+      "after": {
+        "story": "A library records visits on four days: 6, 3, 8 and 5. Create a second array of five running totals. Position 0 contains zero; each following position contains the total visits up to and including that day. Enter a first and last day from 1 to 4, with the first no later than the last. Use two running totals to calculate and display the visits from the first day to the last, including both days. Use sequence only.",
+        "req": [
+          "Store the four daily counts and declare an array of five running totals.",
+          "Set the first running total to zero. Calculate the remaining four entries individually.",
+          "Ask for the first and last day numbers. Subtract the appropriate running totals and display the number of visits across the chosen days."
+        ]
+      }
+    },
+    {
+      "id": "273",
+      "before": {
+        "story": "Three judges enter whole-number scores from 0 to 10 into an array. A fourth input proposes the index 0, 1 or 2 of the median score. Display Correct if the score at that index is between the other two scores inclusive, otherwise display Incorrect. Equal scores may mean more than one index is correct.",
+        "req": [
+          "Input three scores into an array and read the proposed index.",
+          "Calculate the other two indices using MOD 3 and retrieve the three values.",
+          "Use a single decision to check whether the proposed value lies between the other two in either order."
+        ]
+      },
+      "after": {
+        "story": "Three judges enter whole-number scores from 0 to 10 into an array. Enter an index (0, 1 or 2) where you think the median score is stored. Display Correct if the score at that index is between the other two scores, including equal values. Otherwise display Incorrect. If scores are equal, more than one index may be correct.",
+        "req": [
+          "Input three scores into an array and read the proposed index.",
+          "Calculate the other two indices using MOD 3 and retrieve the three values.",
+          "Use a single decision to check whether the proposed value lies between the other two in either order."
+        ]
+      }
+    },
+    {
+      "id": "306",
+      "before": {
+        "story": "A market has two rows of three stalls with sales counts row 0: 2, 4, 6; row 1: 3, 5, 8. Enter a valid row (0–1) and column (0–2). Add the sales of every stall in the selected row or column, counting the intersecting stall only once. Display the total.",
+        "req": [
+          "Store the sales grid and input row and column.",
+          "Calculate the selected row total and column total separately.",
+          "Add the totals, subtract the intersection and display the result."
+        ]
+      },
+      "after": {
+        "story": "A market has two rows of three stalls with sales counts row 0: 2, 4, 6; row 1: 3, 5, 8. Enter a valid row (0–1) and column (0–2). Add the sales of every stall in the selected row or column, counting the intersecting stall only once. Display the total.",
+        "req": [
+          "Store the sales figures in a 2D array. Ask for the row and column.",
+          "Calculate the total sales in the selected row and the total sales in the selected column.",
+          "Add both totals, subtract the sales of the stall where the row and column meet, and display the result."
+        ]
+      }
+    },
+    {
+      "id": "307",
+      "before": {
+        "story": "An allotment map records harvest counts in a 3×3 grid. Row 0: 2, 3, 1; row 1: 4, 6, 5; row 2: 7, 2, 8. Enter the top-left row and column of a 2×2 window (both 0–1). Calculate and display the total of the four cells in that window using sequence only.",
+        "req": [
+          "Store the nine harvest counts and input the top-left coordinates.",
+          "Retrieve the four window cells using row, row + 1, column and column + 1.",
+          "Add the four values and display the total."
+        ]
+      },
+      "after": {
+        "story": "An allotment map records harvest counts in a 3×3 grid. Row 0: 2, 3, 1; row 1: 4, 6, 5; row 2: 7, 2, 8. Enter the top-left row and column of a 2×2 window (both 0–1). Calculate and display the total of the four cells in that window using sequence only.",
+        "req": [
+          "Store the nine harvest counts in a 2D array. Ask for the row and column of the top-left cell of the 2 × 2 window.",
+          "Retrieve the four cells using row, row + 1, column and column + 1.",
+          "Add the four values and display the total."
+        ]
+      }
+    },
+    {
+      "id": "308",
+      "before": {
+        "story": "A leisure centre has a 2×3 array of hourly rates in pence. Row 0 (weekday): 40, 60, 80. Row 1 (weekend): 50, 70, 90. Car parks are numbered 1–3. Enter day type 1 (weekday) or 2 (weekend), car park number 1–3, and duration 0–180 whole minutes. Charge for each started hour. Use the tariff cell and integer arithmetic to display the charge in pence. Zero minutes costs zero.",
+        "req": [
+          "Populate the tariff grid and input day type, car park and minutes.",
+          "Convert both choices to zero-based indices and calculate the number of started hours.",
+          "Retrieve the hourly rate, multiply and display the charge."
+        ]
+      },
+      "after": {
+        "story": "A leisure centre has a 2×3 array of hourly rates in pence. Row 0 (weekday): 40, 60, 80. Row 1 (weekend): 50, 70, 90. Car parks are numbered 1–3. Enter day type 1 (weekday) or 2 (weekend), car park number 1–3, and duration 0–180 whole minutes. Charge for each started hour. Use the tariff cell and integer arithmetic to display the charge in pence. Zero minutes costs zero.",
+        "req": [
+          "Store the hourly rates in a 2D array. Ask for the day type, car park number and number of minutes.",
+          "Convert the day type and car park number to indices starting at zero. Calculate how many hours have been started.",
+          "Retrieve the hourly rate, multiply it by the number of hours charged and display the cost in pence."
+        ]
+      }
+    },
+    {
+      "id": "312",
+      "before": {
+        "story": "Enter six whole-number values into a 2×3 array in row order. Create a 3×2 output array with rows and columns exchanged: original [r,c] becomes output [c,r]. Use one loop over positions 0–5, mapping each position to the output row and column with DIV and MOD. Display the six output cells in row order, one value per line, as each is stored.",
+        "req": [
+          "Declare the source and destination grids and input the six source values individually.",
+          "Loop through the six destination positions; calculate destination row and column.",
+          "Copy the corresponding source cell with exchanged indices and print the destination value."
+        ]
+      },
+      "after": {
+        "story": "Enter six whole-number values into a 2×3 array in row order. Create a 3×2 output array with rows and columns exchanged: original [r,c] becomes output [c,r]. Use one loop over positions 0–5, mapping each position to the output row and column with DIV and MOD. Display the six output cells in row order, one value per line, as each is stored.",
+        "req": [
+          "Declare both 2D arrays and ask for the six original values individually.",
+          "Use one loop over the six output positions, calculating the output row and column using DIV and MOD.",
+          "Copy the value from the original array, exchanging row and column indices, and display the newly stored value."
+        ]
+      }
+    },
+    {
+      "id": "313",
+      "before": {
+        "story": "Three stalls record quantities sold in two time slots. Enter six non-negative whole numbers in row order (one row per stall). Each item sells for £2 in slot 0 and £3 in slot 1. Use a loop over stalls to calculate and store each stall's income in a second 3×2 grid: column 0 holds the stall's total quantity and column 1 its total income. Print each stall's total quantity and income on separate lines, quantity first.",
+        "req": [
+          "Declare the sales and summary arrays; input six quantities individually.",
+          "Loop over the three rows and calculate the total quantity and income from that row's two cells.",
+          "Store these values in the summary grid and print both stored cells for each stall."
+        ]
+      },
+      "after": {
+        "story": "Three stalls record quantities sold in two time slots. Enter six non-negative whole numbers in row order (one row per stall). Each item sells for £2 in slot 0 and £3 in slot 1. Use a loop over stalls to calculate and store each stall's income in a second 3×2 grid: column 0 holds the stall's total quantity and column 1 its total income. Print each stall's total quantity and income on separate lines, quantity first.",
+        "req": [
+          "Declare the sales and summary arrays. Ask for the six quantities individually.",
+          "Loop through the three stalls, calculating the total number of items sold and the total income from both time slots.",
+          "Store both results in the summary array and display each stall's total quantity followed by its income."
+        ]
+      }
+    },
+    {
+      "id": "314",
+      "before": {
+        "story": "A gallery stores a reference 2×3 pixel grid, with rows 2, 4, 6 and 1, 3, 5. Enter six whole-number pixel values for a candidate image in row order. Use a loop over positions 0–5 to compare the corresponding cells. Accumulate a Boolean result with AND, and display true only if every pixel matches; otherwise display false. Use no if statement.",
+        "req": [
+          "Store the reference grid and input the candidate grid using individual assignments.",
+          "Initialise matches to true; loop over all six positions and calculate each row and column.",
+          "Combine the current flag with cell equality using AND; display the flag after the loop."
+        ]
+      },
+      "after": {
+        "story": "A gallery stores a reference 2×3 pixel grid, with rows 2, 4, 6 and 1, 3, 5. Enter six whole-number pixel values for a candidate image in row order. Use a loop over positions 0–5 to compare the corresponding cells. Accumulate a Boolean result with AND, and display true only if every pixel matches; otherwise display false. Use no if statement.",
+        "req": [
+          "Store the reference grid and ask for the six candidate pixel values using individual assignments.",
+          "Initialise matches to true. Loop through all six positions, calculating each row and column.",
+          "Use AND to combine the flag with the result of comparing the two cells. Display the final flag after the loop."
+        ]
+      }
+    }
+  ]
+}

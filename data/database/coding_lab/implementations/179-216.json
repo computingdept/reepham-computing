@@ -2036,8 +2036,8 @@
       ],
       "learningFocus": "Construct an exclusive-or expression from the OCR Boolean operators.",
       "req": [
-        "Read both integer flags and convert each to a Boolean comparison.",
-        "Construct an exactly-one Boolean and output it."
+        "Ask for the two sensor codes as integers. For each code, create a Boolean value that is true when the sensor reports an alarm.",
+        "Use AND, OR and NOT to calculate and display true when exactly one sensor reports an alarm, or false otherwise."
       ],
       "hints": [
         "Compare each flag with 1.",
@@ -2154,9 +2154,9 @@
       ],
       "learningFocus": "Calculate a compound Boolean and its complement.",
       "req": [
-        "Read the two zone values and permit.",
-        "Calculate whether delivery is allowed, then its negation.",
-        "Output both Boolean values."
+        "Ask for the parcel's zone and driver's zone as integers, and the permit code as text.",
+        "Calculate a Boolean that is true if the zones match or the permit code is Y. Calculate its opposite using NOT.",
+        "Display the delivery Boolean followed by its opposite on a separate line."
       ],
       "hints": [
         "Use integer zones and a text permit.",
@@ -2404,8 +2404,8 @@
       ],
       "learningFocus": "Apply parentheses to combine mandatory and alternative conditions.",
       "req": [
-        "Read all three inputs.",
-        "Select the outcome from the grouped expression."
+        "Ask for the age, ticket code and member code.",
+        "Use selection and a grouped Boolean expression to display Admit if the age is at least 12 and either code is Y. Otherwise display Refuse."
       ],
       "hints": [
         "Use integer age and text codes.",
@@ -2510,8 +2510,8 @@
       ],
       "learningFocus": "Negate a grouped compound expression.",
       "req": [
-        "Input hour and day code.",
-        "Calculate the open Boolean and use NOT to select the status."
+        "Ask for the hour and day code.",
+        "Calculate a Boolean for whether the library is open. Use NOT to select Closed when it is not open, or Open otherwise."
       ],
       "hints": [
         "Use integer hour and text day.",
@@ -2616,9 +2616,9 @@
       ],
       "learningFocus": "Compare both directions of a tolerance without absolute-value syntax.",
       "req": [
-        "Read both marks.",
-        "Calculate whether either directional difference exceeds two.",
-        "Select the output."
+        "Ask for both marks.",
+        "Check whether the first mark minus the second is greater than 2 or the second minus the first is greater than 2.",
+        "Display Review if either condition is true, or Agree otherwise."
       ],
       "hints": [
         "Keep both original marks.",
@@ -2726,9 +2726,9 @@
       ],
       "learningFocus": "Maintain a cumulative OR flag.",
       "req": [
-        "Initialize anyFault to false.",
-        "Read four codes and update the Boolean flag.",
-        "Output the final flag."
+        "Initialise anyFault to false.",
+        "Ask for four fault codes, one at a time. Update the Boolean flag using OR so it stays true once a fault has been detected.",
+        "Display the final value of anyFault."
       ],
       "hints": [
         "Begin with false.",
@@ -2993,9 +2993,9 @@
       ],
       "learningFocus": "Preserve a reference value and accumulate equality comparisons.",
       "req": [
-        "Input first reading and initialize a Boolean.",
-        "Read the remaining three and update the flag.",
-        "Output whether all readings match."
+        "Ask for the first reading and initialise a Boolean flag.",
+        "Ask for the remaining three readings and update the flag to record whether all readings so far equal the first.",
+        "Display true if all four readings match, or false otherwise."
       ],
       "hints": [
         "Initialize consistent to true.",

@@ -807,47 +807,47 @@
   {
     "id": "j277-162",
     "title": "Storage blocks · File server",
-    "story": "Enter a non-negative integer file size in bytes. Storage allocates whole 16-byte blocks. Output blocks required rounded up, allocated bytes and unused bytes."
+    "story": "A storage device allocates space in blocks of 16 bytes. Enter a file size in bytes as a whole number, which may be zero. Display the number of blocks needed, rounding up if necessary, the number of bytes allocated and the number of unused bytes."
   },
   {
     "id": "j277-163",
     "title": "Grid address · Display panel",
-    "story": "An eight-column six-row display is indexed from zero in row-major order. Enter flat pixel index 0–47. Output row, column and flat index of the horizontally mirrored pixel in the same row."
+    "story": "A display has 6 rows of 8 pixels. Pixels are numbered from 0 to 47, starting at the top left and moving across each row. Enter a pixel number. Display its row, column and the pixel number of its mirror image across the centre of the same row. Rows and columns start at zero."
   },
   {
     "id": "j277-164",
     "title": "Power budget · Electronics",
-    "story": "Input positive integer voltage and resistance, and non-negative real operating hours. Power in watts is voltage squared divided by resistance. Energy in Wh is power times hours. Output power and energy."
+    "story": "Enter voltage and resistance as whole numbers greater than zero, and operating time in hours as a real number of zero or more. Power in watts is voltage squared divided by resistance. Energy in watt-hours (Wh) is power multiplied by operating time. Display power followed by energy."
   },
   {
     "id": "j277-165",
     "title": "Board cutting · Design technology",
-    "story": "Enter positive integer length and width in cm and required piece count. Cut 3 cm squares in a regular grid without joining offcuts. Output Enough if the board yields at least the required count, otherwise Short."
+    "story": "A workshop cuts 3 cm by 3 cm squares from a rectangular board. Enter its length and width in centimetres and the number of squares needed, all whole numbers greater than zero. Cut the squares in a regular grid without joining leftover pieces. Display Enough if the board provides enough squares, or Short otherwise."
   },
   {
     "id": "j277-166",
     "title": "Filing cycle · Office",
-    "story": "A filing system repeats four archive positions numbered 0–3. Enter non-negative integer document number and reserved position 0–3. Position is document number MOD 4. Display Reserved if it matches, otherwise Standard."
+    "story": "A filing system uses four archive positions numbered 0 to 3. Enter a document number (a whole number of zero or more) and the reserved position (0 to 3). Find the document's position using its number MOD 4. Display Reserved if this matches the reserved position, or Standard otherwise."
   },
   {
     "id": "j277-167",
     "title": "Cooling panel · Engineering club",
-    "story": "A square cooling panel has a positive integer side length. Capacity is twice its area. Enter side and non-negative integer heat load. Output capacity then Safe if capacity is at least load, otherwise Overload."
+    "story": "A square cooling panel has a side length that is a whole number greater than zero. Its cooling capacity is twice its area. Enter the side length and the heat load (a whole number of zero or more). Display the capacity, then Safe if it is at least as large as the heat load, or Overload otherwise."
   },
   {
     "id": "j277-168",
     "title": "Halving stock · Simulation",
-    "story": "Enter positive integer stock. Repeatedly halve using whole-number division until zero. Output remaining stock after each halving, then number of halvings."
+    "story": "Enter the starting amount of stock as a whole number greater than zero. Repeatedly halve the stock using integer division until none remains. Display the remaining stock after each halving, followed by the total number of times it was halved."
   },
   {
     "id": "j277-169",
     "title": "Checksum totals · Ticket printer",
-    "story": "Enter four integers 0–9. Add each digit multiplied by its position 1–4. Output weighted total and its remainder when divided by 10."
+    "story": "Enter four digits (each from 0 to 9). Multiply each digit by its position: the first by 1, the second by 2, the third by 3 and the fourth by 4. Add the results. Display the total followed by its remainder when divided by 10."
   },
   {
     "id": "j277-170",
     "title": "Distance series · Training club",
-    "story": "Enter positive integer initial target distance in metres. Over four sessions the target increases by 50 metres each time. Output combined distance and mean."
+    "story": "A runner sets a target distance for each of four training sessions. Enter the first target in whole metres, greater than zero. Each session's target is 50 metres longer than the previous one. Display the total distance across all four sessions followed by the mean distance."
   },
   {
     "id": "j277-171",
@@ -1007,12 +1007,12 @@
   {
     "id": "j277-202",
     "title": "Outside service window · Library",
-    "story": "Input an integer hour 0–23 and day code W for weekday or S for weekend. The library is open on weekdays from 9 inclusive to 17 exclusive. Display Closed if it is NOT open, otherwise Open."
+    "story": "Enter the hour as a whole number from 0 to 23 and the day code W for weekday or S for weekend. The library is open on weekdays from 09:00 up to, but not including, 17:00. Display Closed if it is not open, or Open otherwise."
   },
   {
     "id": "j277-203",
     "title": "Scores agree · Moderation",
-    "story": "Input two integer marks from 0–20. Display Review when the first is more than 2 above the second OR the second is more than 2 above the first; otherwise Agree."
+    "story": "Enter two whole-number marks from 0 to 20. Display Review if either mark is more than 2 marks higher than the other, or Agree otherwise."
   },
   {
     "id": "j277-204",
@@ -1347,7 +1347,7 @@
   {
     "id": "j277-270",
     "title": "Range total · Library visits",
-    "story": "A library records visits on four days as 6, 3, 8 and 5. Build a second array of five cumulative totals: position 0 is zero, and each following position is the total up to and including the corresponding day. Enter first and last day numbers between 1 and 4, with first day no later than last day. Use two cumulative values to calculate and display the visits in that inclusive range. Use sequence only."
+    "story": "A library records visits on four days: 6, 3, 8 and 5. Create a second array of five running totals. Position 0 contains zero; each following position contains the total visits up to and including that day. Enter a first and last day from 1 to 4, with the first no later than the last. Use two running totals to calculate and display the visits from the first day to the last, including both days. Use sequence only."
   },
   {
     "id": "j277-271",
@@ -1362,7 +1362,7 @@
   {
     "id": "j277-273",
     "title": "Middle score · Judging panel",
-    "story": "Three judges enter whole-number scores from 0 to 10 into an array. A fourth input proposes the index 0, 1 or 2 of the median score. Display Correct if the score at that index is between the other two scores inclusive, otherwise display Incorrect. Equal scores may mean more than one index is correct."
+    "story": "Three judges enter whole-number scores from 0 to 10 into an array. Enter an index (0, 1 or 2) where you think the median score is stored. Display Correct if the score at that index is between the other two scores, including equal values. Otherwise display Incorrect. If scores are equal, more than one index may be correct."
   },
   {
     "id": "j277-274",
