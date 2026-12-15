@@ -101,6 +101,7 @@ async function main(){
           assert(JSON.stringify(preview)===JSON.stringify(cfg),'protected preview changed source');
         }else{
           validate(preview,course,n);
+          assert(preview.curriculum_preview.reference_register==='data/database/catchup.csv','preview register missing');
           assert(preview.estimated_minutes===15,'incorrect compact preview time target');
           assert(preview.stages[0].questions[0].kind==='truefalse','Q1 not native true/false');
           assert(preview.stages[0].questions[1].kind==='choice','Q2 not native choice');
