@@ -40,6 +40,7 @@
   }
   function correct(q,value){
     if(!attempted(q,value))return false;
+    if(q.kind==='selfcheck')return value==='correct';
     if(q.kind==='number')return Number.isFinite(number(value))&&number(value)===number(q.answer);
     if(q.kind==='match')return q.pairs.every((pair,i)=>normal(value[i])===normal(pair[1]));
     if(q.kind==='order')return q.answer.every((item,i)=>item===value[i]);
@@ -302,6 +303,11 @@
       const did=attempted(q,current);
       const yes=correct(q,current);
       const panel=$('div','catchup-feedback '+(yes?'correct':'review'));
+      if(q.kind==='selfcheck'){
+        panel.setAttribute('role','status');panel.tabIndex=-1;
+        panel.append($('strong','',yes?'Self-checked: correct':'Self-checked: review needed'));
+        return panel;
+      }
       if(focusPilot){
         panel.setAttribute('role','status');
         panel.setAttribute('aria-live','polite');
@@ -326,7 +332,27 @@
       box.append($('h3','',(index+1)+'. '+q.prompt));
       const value=read(q,state);
       const answerMount=$('div','catchup-input');
-      if(q.kind==='number'){
+      if(q.kind==='selfcheck'){
+        answerMount.append($('p','catchup-hint','Recall the answer first. Say it aloud or write it down, then compare with the model.'));
+        const details=$('details','catchup-model');
+        details.open=!!state.checked[q.id];
+        details.append($('summary','','Reveal model answer'),$('p','',q.answer));
+        if(q.feedback)details.append($('p','',q.feedback));
+        const judgments=$('div','catchup-actions');
+        for(const [label,judgment] of [['I got it right','correct'],['I need to review','review']]){
+          const button=$('button','catchup-btn',label);
+          button.type='button';
+          button.setAttribute('aria-pressed',String(value===judgment));
+          button.addEventListener('click',()=>{
+            setResponse(q.id,judgment);
+            state.checked[q.id]=true;save(cfg.id,state);
+            judgments.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+            resetFeedback();
+          });
+          judgments.append(button);
+        }
+        details.append(judgments);answerMount.append(details);
+      }else if(q.kind==='number'){
         const input=$('input','catchup-text');
         input.type='text';input.inputMode='numeric';input.autocomplete='off';
         input.setAttribute('aria-label','Answer for question '+(index+1));
@@ -415,7 +441,7 @@
         answerMount.append(list);
       }
       box.append(answerMount);
-      if(focusPilot){
+      if(focusPilot&&q.kind!=='selfcheck'){
         const checkOne=$('button','catchup-btn primary catchup-check-one','Check answer');
         checkOne.type='button';
         checkOne.disabled=!attempted(q,read(q,state));
@@ -470,7 +496,7 @@
       panel.append($('strong','',result.scored+' / '+all.length+' · '+result.pct+'%'));
       const retrieval=cfg.stages[0].questions;
       const retrievalCorrect=retrieval.filter(q=>state.checked[q.id]&&correct(q,read(q,state))).length;
-      panel.append($('p','', 'Do Now retrieval: '+retrievalCorrect+' / 4 (separate from the mastery score).'));
+      panel.append($('p','', 'Do Now retrieval: '+retrievalCorrect+' / 4 (separate from the mastery score'+(retrieval.some(q=>q.kind==='selfcheck')?'; includes self-assessed recall':'')+').'));
       let message;
       if(result.mastered)message='Mastery achieved: you reached at least '+cfg.pass_percent+'% and attempted and checked every question.';
       else if(result.checked<all.length)message='Attempt and check all '+all.length+' questions to finish. You can revisit any step.';
@@ -662,7 +688,7 @@
         const good=info.questions.filter(q=>state.checked[q.id]&&correct(q,read(q,state))).length;
         if(step===0)check.disabled=info.questions.some(q=>!attempted(q,read(q,state)));
         status.textContent=marked
-          ?good+' / '+info.questions.length+' correct on '+(step===0?'Do Now':'this step')+' · '+marked+' attempted and checked.'+(step===0?' Retrieval is separate from the 80% mastery score.':'')
+          ?good+' / '+info.questions.length+' correct on '+(step===0?'Do Now':'this step')+' · '+marked+' attempted and checked.'+(step===0?' Retrieval is separate from the 80% mastery score.'+(info.questions.some(q=>q.kind==='selfcheck')?' Includes self-assessed recall.':''):'')
           :step===0?'Answer all four Do Now questions, then select Check these answers.'
           :'Answer the questions, then select Check these answers.';
       }
