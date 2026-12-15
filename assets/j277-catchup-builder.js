@@ -42,7 +42,7 @@
   }
   // Opt-in preview only: do not switch published Learn routes until source
   // parity and independent-learning checks are complete.
-  const protectedPreview=new Set(['035','050','094','113','120','143','156','157']);
+  const protectedPreview=new Set(['018','035','050','094','113','120','143','156','157']);
   function parseCurriculumCsv(source,required){
     const text=source.replace(/^\uFEFF/,'');let rows=[],row=[],field='',quoted=false;
     for(let i=0;i<text.length;i++){
@@ -176,5 +176,22 @@
       }]
     };
   }
-  window.J277CatchupBuilder={build,buildCurriculumPreview:id=>build(id,{curriculum:true})};
+  // Authored independent-learning activities remain authoritative for their own
+  // questions, hints and worked models. Add current curriculum references only.
+  async function previewAuthored(config){
+    const match=/^j277-(\d{3})$/.exec(config?.id||'');
+    if(!match||Number(match[1])<1||Number(match[1])>30)throw Error('Not an authored J277 Catch Up lesson');
+    if(protectedPreview.has(match[1]))return config;
+    if(!Array.isArray(config.stages)||config.stages.length!==5||!Array.isArray(config.stages[1].blocks))throw Error('Invalid authored Catch Up configuration');
+    const curriculum=await readCurriculum(match[1]);
+    const stages=config.stages.slice(),learn=stages[1];
+    stages[1]={...learn,blocks:[
+      {type:'facts',title:'Learning objectives',items:curriculum.objectives},
+      ...learn.blocks,
+      {type:'facts',title:'Current curriculum vocabulary',items:curriculum.vocab.map(([term,definition])=>term+' — '+definition)}
+    ]};
+    return {...config,title:curriculum.meta.hub_title,year:Number(curriculum.meta.year_group),stages,
+      curriculum_preview:{shared:['lessons','objectives','vocabulary'],legacy:['do_now','new_learning','i_do','we_do','you_do','review'],status:'teacher_review_pending',note:'Independent explanation and question text preserved; reconcile overlaps before activation.'}};
+  }
+  window.J277CatchupBuilder={build,buildCurriculumPreview:id=>build(id,{curriculum:true}),previewAuthored};
 })();
