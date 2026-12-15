@@ -62,7 +62,8 @@
       lessons:['course','lesson_id','hub_title','year_group','route_status'],
       objectives:['course','lesson_id','objective_order','objective_text'],
       vocabulary:['course','lesson_id','term_order','term','definition'],
-      new_learning:['course','lesson_id','stage_order','stage_title','teaching_text']
+      new_learning:['course','lesson_id','stage_order','stage_title','teaching_text'],
+      do_now:['course','lesson_id','question_id','question_number','format','question','answer','options_json','correct_option','source_status','question_resources_json','question_code','worked_answer_json','explanation','correction']
     };
     const entries=await Promise.all(Object.entries(fields).map(async ([name,required])=>{
       const response=await fetch('../../../data/database/'+name+'.csv',{cache:'no-store'});
@@ -79,7 +80,30 @@
     const concepts=ordered(data.new_learning,'stage_order',['stage_title','teaching_text']).map(r=>[r.stage_title,r.teaching_text]);
     const vocab=ordered(data.vocabulary,'term_order',['term','definition']).map(r=>[r.term,r.definition]);
     if(!objectives.length||unique(concepts.map(r=>r[1])).length<3||unique(vocab.map(r=>r[1])).length<3||!meta.hub_title.trim()||!['10','11'].includes(meta.year_group))throw Error('Insufficient shared curriculum material '+id);
-    return {meta,objectives,concepts,vocab};
+    const retrieval=ordered(data.do_now,'question_number',['question_id','question','format']);
+    if(retrieval.length!==4||retrieval.some((q,i)=>Number(q.question_number)!==i+1||q.question_id!=='J277-L'+id+'-Q'+(i+1)))throw Error('Incomplete retrieval records '+id);
+    return {meta,objectives,concepts,vocab,retrieval};
+  }
+  // Published Q1/Q2 are native self-marking formats. Do not invent distractors,
+  // flatten a worked challenge or silently drop visual dependencies.
+  function mergeRetrieval(stage,curriculum){
+    if(!stage||!Array.isArray(stage.questions)||stage.questions.length!==4)throw Error('Expected four Catch Up retrieval questions');
+    const questions=stage.questions.map((old,i)=>{
+      if(i>=2)return old;
+      const row=curriculum.retrieval[i];
+      if(row.source_status!=='published_bank'||row.question_resources_json||row.question_code||row.worked_answer_json)throw Error('Unsupported published retrieval '+row.question_id);
+      const common={id:old.id,prompt:row.question,answer:row.answer,feedback:[row.explanation,row.correction].filter(Boolean).join(' ')||row.answer,source_question_id:row.question_id};
+      if(i===0&&row.format==='true_false'&&/^(true|false)$/i.test(row.answer))
+        return {...common,kind:'truefalse'};
+      if(i===1&&row.format==='mcq'){
+        const options=JSON.parse(row.options_json);
+        if(Array.isArray(options)&&options.length===4&&options.every(x=>typeof x==='string'&&x.trim())&&new Set(options).size===4&&options['ABCD'.indexOf(row.correct_option)]===row.answer)
+          return {...common,kind:'choice',options};
+      }
+      throw Error('Invalid published retrieval '+row.question_id);
+    });
+    return {...stage,lead:'Recall previous learning. Answer all four questions, then check your answers.',questions};
+
   }
   // Compact independent-learning presentation: retain all distinct scored
   // activities, code, diagrams, hints and marking guidance. Only identical
@@ -193,10 +217,10 @@
     const config={
       schema_version:1,id:'j277-'+n,title:clean(curriculum?curriculum.meta.hub_title:lesson.t||entry.questions[0].lesson_title),
       year:curriculum?Number(curriculum.meta.year_group):lesson.year11?11:10,estimated_minutes:18,pass_percent:80,
-      ...(curriculum?{curriculum_preview:{shared:['lessons','objectives','new_learning','vocabulary'],legacy:['do_now','i_do','we_do','you_do','review'],status:'teacher_review_pending',objectives:curriculum.objectives}}:{}),
+      ...(curriculum?{curriculum_preview:{shared:['lessons','objectives','new_learning','vocabulary','do_now_q1_q2'],legacy:['do_now_q3_q4','i_do','we_do','you_do','review'],status:'teacher_review_pending',objectives:curriculum.objectives}}:{}),
       intro:'Independent Catch Up based on the classroom lesson. Check your understanding and improve your answers.',
       draft:true,
-      stages:[stageDoNow,stageI,stageWe,stageYou,{
+      stages:[curriculum?mergeRetrieval(stageDoNow,curriculum):stageDoNow,stageI,stageWe,stageYou,{
         label:'Review & Improve',minutes:2,lead:'Review your answers, correct misconceptions and check the learning score.',
         sign:'Questionning_CodingIcon.png',blocks:[{
           type:'paragraph',title:'Remember',text:clean(lesson.memoryCue||vocab[0][1])
@@ -215,6 +239,7 @@
     if(!Array.isArray(config.stages)||config.stages.length!==5||!Array.isArray(config.stages[1].blocks))throw Error('Invalid authored Catch Up configuration');
     const curriculum=await readCurriculum(match[1]);
     const stages=config.stages.slice(),learn=stages[1];
+    stages[0]=mergeRetrieval(stages[0],curriculum);
     const vocab=new Map(curriculum.vocab.map(([term,definition])=>[clean(term).toLowerCase(),{term,definition}]));
     let exactVocabularyMatches=0,unreconciledVocabularyItems=0;
     stages[1]={...learn,blocks:learn.blocks.map(block=>{
@@ -231,7 +256,7 @@
       })};
     })};
     return compactPreview({...config,title:curriculum.meta.hub_title,year:Number(curriculum.meta.year_group),stages,
-      curriculum_preview:{shared:['lessons','objectives',...(exactVocabularyMatches?['vocabulary']:[])],legacy:['do_now','new_learning','i_do','we_do','you_do','review'],
+      curriculum_preview:{shared:['lessons','objectives','do_now_q1_q2',...(exactVocabularyMatches?['vocabulary']:[])],legacy:['do_now_q3_q4','new_learning','i_do','we_do','you_do','review'],
       objectives:curriculum.objectives,exactVocabularyMatches,unreconciledVocabularyItems,status:'teacher_review_pending',
       note:'Authored knowledge and practice retained without appending duplicate explanations. Unmatched glossary wording remains for reconciliation.'}});
   }
