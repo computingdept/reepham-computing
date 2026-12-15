@@ -776,6 +776,40 @@ function showH446RichReview(page,visible,stepIndex=0){
   return true;
 }
 
+// J277 generated answer resources contain a script shell rather than static
+// answer-stage markup. Resolve the same-origin rendered document only on
+// the four verified legacy assessment/practice routes. Fail closed on count
+// mismatch; never invent answers or change the existing reveal sequence.
+function renderedJ277AnswerStages(expected){
+  return new Promise((resolve,reject)=>{
+    const frame=document.createElement('iframe');
+    frame.hidden=true;
+    frame.setAttribute('aria-hidden','true');
+    frame.title='Load authored worked answers';
+    let timer, poll, done=false;
+    function finish(error,stages){
+      if(done)return;
+      done=true;clearTimeout(timer);clearInterval(poll);frame.remove();
+      if(error)reject(error);else resolve(stages);
+    }
+    function inspect(){
+      try{
+        const doc=frame.contentDocument;
+        if(!doc||!doc.location.pathname.endsWith('/answers.html'))return;
+        const nodes=[...doc.querySelectorAll('.answer-stage')];
+        if(nodes.length!==expected)return;
+        if(nodes.some(n=>!n.querySelector('.answer-solution,.solution-card,.answer-card')))return;
+        // Clone before removing the iframe, retaining all authored markup.
+        finish(null,nodes.map(n=>n.cloneNode(true)));
+      }catch(error){finish(error);}
+    }
+    frame.src='answers.html';
+    frame.addEventListener('load',inspect);
+    timer=setTimeout(()=>finish(Error('Generated model answers unavailable')),12000);
+    poll=setInterval(inspect,100);
+    document.body.appendChild(frame);
+  });
+}
 function prepareYouDoAnswers(page){
   const questions=[...page.querySelectorAll('.youdo-question')];
   if(!questions.length)return;
@@ -796,9 +830,12 @@ function prepareYouDoAnswers(page){
   fetch('answers.html',{cache:'no-cache'}).then(response=>{
     if(!response.ok)throw Error('Model answers unavailable');
     return response.text();
-  }).then(html=>{
+  }).then(async html=>{
     const doc=new DOMParser().parseFromString(html,'text/html');
-    const stages=[...doc.querySelectorAll('.answer-stage')];
+    let stages=[...doc.querySelectorAll('.answer-stage')];
+    if(!stages.length&&/\/lessons\/j277\/lesson-(?:018|078|156|157)\/(?:index\.html)?$/.test(location.pathname)){
+      stages=await renderedJ277AnswerStages(questions.length);
+    }
     if(stages.length!==questions.length)throw Error('Answer count differs from question count');
     missing.forEach(({q,i})=>{
       const source=stages[i].querySelector('.answer-solution,.solution-card,.answer-card');

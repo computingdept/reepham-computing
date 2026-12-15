@@ -24,6 +24,7 @@ async function audit(browser,l){
   const btn=page.locator('.phase-nav [data-page="you-do"]').first();
   if(await btn.count())await btn.evaluate(e=>e.click());
   await page.waitForTimeout(250);
+  if(["018","078","156","157"].includes(l.lesson_id))await page.waitForFunction(()=>document.querySelector("#you-do")?.dataset.modelAnswersLoading!=="true",null,{timeout:15000});
   r.rendered=await page.evaluate(()=>{
    const host=document.getElementById("you-do"),deck=host.querySelector(".youdo-rolling")||host;
    const clean=s=>String(s||"").replace(/\s+/g," ").trim();
@@ -33,11 +34,11 @@ async function audit(browser,l){
    const visible=n=>!!n&&!n.closest("[hidden]")&&getComputedStyle(n).visibility!=="hidden"&&getComputedStyle(n).display!=="none"&&n.getBoundingClientRect().width>0&&n.getBoundingClientRect().height>0;
    const isCode=n=>n.matches(".j277-code-first,.rhs-y-code-first");
    const isCheck=n=>n.matches(".rhs-y-code-check,.j277-u-code-check");
-   const isReview=n=>n.matches(".rhs-bank-review-stage,.rhs-y-review,.rhs-y-answer,.j277-sm-review,.j277-u-answer-page");
+   const isReview=n=>n.matches(".rhs-bank-review-stage,.rhs-y-review,.rhs-y-answer,.rhs-y-mark-stage,.j277-sm-review,.j277-u-answer-page");
    const stages=[...deck.querySelectorAll(":scope > .youdo-question")];
    if(!stages.length)stages.push(...host.querySelectorAll(".youdo-question"));
    return {active:host.classList.contains("active"),data:{...host.dataset},specialAssessment:host.dataset.assessmentMode==="true",stages:stages.map((s,i)=>{
-    const grouped=[...s.querySelectorAll(".rhs-bank-question-stage .rhs-bank-card,.rhs-bank-grid > .rhs-bank-card,.j277-sm-questions > .j277-sm-card,.j277-u-batch-grid > .j277-u-batch-card,.rhs-y-question-grid > article")];
+    const grouped=[...s.querySelectorAll(".rhs-bank-question-stage .rhs-bank-card,.rhs-bank-grid > .rhs-bank-card,.j277-sm-questions > .j277-sm-card,.j277-u-batch-grid > .j277-u-batch-card,.rhs-y-question-grid > article,.rhs-y-challenge-card")];
     const answer=s.querySelector(".youdo-solution");
     const kind=isCode(s)?"code_first":isCheck(s)?"code_check":isReview(s)?"review":s.matches(".rhs-bank-question-stage")?"question_group":grouped.length?"question_group":"other_stage";
     return {order:i+1,kind,classes:s.className,visible:visible(s),text:prose(s),code:code(s),visuals:visual(s),questions:grouped.map(n=>({text:prose(n),marks:clean(n.querySelector(".rhs-bank-card-head,.j277-sm-marks,.j277-u-batch-card-header")?.textContent),reference:clean(n.querySelector(".rhs-bank-source")?.textContent),visuals:visual(n)})),embeddedAnswer:answer?{text:prose(answer),code:code(answer),visuals:visual(answer),visible:visible(answer)}:null,scrollWidth:s.scrollWidth,clientWidth:s.clientWidth};
@@ -48,6 +49,7 @@ async function audit(browser,l){
   if(!v.stages.length&&!special.has(l.lesson_id))r.flags.push({type:"nonstandard_structure"});
   if(!special.has(l.lesson_id)&&!v.stages.some(s=>s.kind==="code_first"))r.flags.push({type:"code_first_missing_or_unrecognised"});
   if(v.stages.some(s=>s.visible&&(s.kind==="review"||s.kind==="code_check"||s.embeddedAnswer?.visible)))r.flags.push({type:"premature_answer_review"});
+  if(v.stages.some(s=>s.embeddedAnswer?.text.includes("The worked answer could not be loaded on this screen.")))r.flags.push({type:"authored_answer_load_failed"});
   if(v.documentWidth>v.viewportWidth+5)r.flags.push({type:"horizontal_overflow"});
   if(errors.length)r.flags.push({type:"browser_error",detail:errors.slice(0,6)});
   // Source answer resource is independent evidence; do not assume its ordinal
@@ -59,7 +61,7 @@ async function audit(browser,l){
    if(res?.ok()){await ap.waitForTimeout(500);r.answerResource=await ap.evaluate(()=>({path:location.pathname,stages:[...document.querySelectorAll(".answer-stage")].map(n=>({text:n.textContent.trim(),code:[...n.querySelectorAll("pre")].map(p=>p.textContent),visuals:[...n.querySelectorAll("svg,img")].map(v=>({label:v.getAttribute("aria-label")||v.getAttribute("alt")||"",src:v.getAttribute("src")||""}))}))}));}
    await ap.close();
   }catch(e){r.answerResource={path:resource,error:String(e.message).slice(0,180)};}
-  r.status=special.has(l.lesson_id)?"special_format_review":r.flags.length?"review_candidate":"no_automated_flag";
+  r.status=r.flags.length?"review_candidate":special.has(l.lesson_id)?"special_format_review":"no_automated_flag";
  }catch(e){r.status="capture_failed";r.flags.push({type:"capture_failed",detail:String(e.message).slice(0,350)});}
  finally{await context.close();}
  return r;

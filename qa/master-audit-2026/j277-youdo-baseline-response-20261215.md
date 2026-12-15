@@ -1,0 +1,5 @@
+# J277 You Do baseline response
+
+Initial rendered capture 38d9b3fb0d53f39e06a121e87be65ff55f5d6492: 149 standard routes with no initial flags, 14 special formats, 1 protected. Manual evidence inspection identified four actual inline answer failures (018, 078, 156, 157): answers.html is a generated script shell; the existing shared controller parses static HTML only. The rendered answer resources contain the expected authored stages. Add a J277 route-scoped same-origin rendered-document fallback, exact count and source-element validation, and timeout cleanup. No question or answer wording changed. Existing H446 and all other routes retain their original behavior.
+
+Also correct the audit classification for RHS shared challenge and marking cards, and explicitly flag inline answer loading failures even for special formats. The revised capture must verify those four routes. Special assessment format, semantic marking and all-stage classroom fit are still pending. The central question-level table requires accurate question-answer linkage; do not infer it from the older answer resource ordinal when a live mapped bank has replaced the original questions.
