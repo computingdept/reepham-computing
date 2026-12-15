@@ -306,9 +306,24 @@
       return makeStage(challenge,"rhs-y-challenge-stage");
     }
     stages.push(challengeStage(questions,0));
+    // Opt-in pilot only. Specialist answers and uncertain schemes keep the original renderer.
+    var paperPilot=["004","006"].includes(String(data.lesson))&&new URLSearchParams(location.search).get("paper-reference")==="1";
+    function paperReview(q,marks){
+      if(q.visual||q.workedMarkup)return null;
+      var raw=String(q.answer||"");
+      var credits=global.RHSYouDoLayout?.creditedPoints(raw,marks);
+      var complete=Array.isArray(credits)&&credits.length>0&&!/\b(?:any|accept|alternatively|either|or|function|procedure|endif|endfunction|print)\b/i.test(raw);
+      if(!complete&&!(marks===null&&q.modelComplete===true))return null;
+      var prompt=String(q.question||"").split(/\n\s*\nSource:\s*/i);
+      var count=complete?Math.max(2,credits.length):3;
+      var body=complete?credits.map(function(p){return '<div class="rhs-paper-credit"><div class="rhs-paper-ruled rhs-paper-student">'+escapeHtml(p.text)+'</div><span class="rhs-paper-mark">['+p.marks+']</span></div>';}).join(""):'<div class="rhs-paper-ruled rhs-paper-student">'+escapeHtml(raw)+'</div>';
+      return '<div class="rhs-paper"><div class="rhs-paper-pair"><div class="rhs-paper-panel"><div class="rhs-paper-question">'+examTaskText(prompt[0]).replace(/\n/g,"<br />")+'</div><div class="rhs-paper-ruled rhs-paper-blank" style="--rows:'+count+'" aria-hidden="true"></div>'+(prompt[1]?'<small>'+escapeHtml("Source: "+prompt.slice(1).join(" Source: "))+'</small>':"")+'</div><div class="rhs-paper-panel"><span class="rhs-paper-label">MODEL ANSWER</span>'+body+'<span class="rhs-paper-tick" aria-label="Correct complete response">✓</span></div></div></div>';
+    }
     questions.forEach(function(q,i){
       var marks=questionMarks(q.question);
       var label=marks===null?"":marks+" MARKS";
+      var paper=paperPilot?paperReview(q,marks):null;
+      if(paper){stages.push(makeStage(header("SELF-MARK",i+1,questions.length,label)+paper,"rhs-y-mark-stage rhs-paper-pilot-stage"));return;}
       stages.push(makeStage(header(data.preview?"PREVIEW · SELF-MARK":"SELF-MARK",i+1,questions.length,label)+
         '<div class="rhs-j277-answer-layout">'+questionText(q.question)+'<div class="rhs-y-review-body'+(q.visual?' rhs-y-with-visual':'')+'">'+
         (q.visual?'<div class="rhs-y-visual">'+q.visual+'</div>':"")+
