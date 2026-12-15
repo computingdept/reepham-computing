@@ -69,6 +69,42 @@ function fail(course,id,view,check,detail){const item={course,id,view,check,deta
        fail(course,id,view.name,"overview vocabulary chips have marker",a.preview.filter(m=>m.image==="none").slice(0,3));
      if(a.width>a.viewport+5)
        watches.push({course,id,view:view.name,check:"document overflow (possibly unrelated)",excess:a.width-a.viewport});
+
+     // The shared page marker is now visible-screen scoped. Check actual
+     // computed colours and duplicate suppression, not just presence of marks.
+     const checkScreen=async(label)=>{
+       await page.waitForFunction(()=>document.documentElement.hasAttribute("data-rhsc-page-markers"),null,{timeout:10000});
+       await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+       const result=await page.evaluate(()=>{
+         const active=document.querySelector("section.page.active");
+         const selectors="mark.rhsc-keyword,mark.rhsc-shared-keyword,mark.rhsc-shared-command,mark.j277-sm-command,mark.h446-youdo-command,mark.rhs-j277-command";
+         const command="mark.rhsc-shared-command,mark.j277-sm-command,mark.h446-youdo-command,mark.rhs-j277-command";
+         const seen=new Set(),duplicates=[],wrong=[];
+         const marks=[...(active?.querySelectorAll(selectors)||[])].filter(m=>m.getClientRects().length&&!m.closest('[hidden],[aria-hidden="true"],svg,pre,code'));
+         let blue=0,yellow=0;
+         for(const m of marks){
+           const style=getComputedStyle(m),image=style.backgroundImage;
+           if(image==="none"||m.classList.contains("rhsc-page-repeat"))continue;
+           const isCommand=m.matches(command),key=(isCommand?"C:":"K:")+m.textContent.trim().toLowerCase().replace(/\s+/g," ");
+           if(seen.has(key))duplicates.push(key);seen.add(key);
+           if(isCommand){blue++;if(!/99CEF5/i.test(image))wrong.push({text:m.textContent,expected:"blue",image:image.slice(0,150)});}
+           else{yellow++;if(!/FFF44F|FFF557|FFF14B/i.test(image))wrong.push({text:m.textContent,expected:"yellow",image:image.slice(0,150)});}
+         }
+         return {phase:active?.id,duplicates,wrong,blue,yellow};
+       });
+       if(result.duplicates.length)fail(course,id,view.name,label+" repeated visible brush",result.duplicates.slice(0,5));
+       if(result.wrong.length)fail(course,id,view.name,label+" brush colour",result.wrong.slice(0,5));
+       if(course==="j277"&&id==="001"&&label==="do-now"&&(!result.blue||!result.yellow))fail(course,id,view.name,"Lesson 001 Do Now both colours visible",result);
+       return result;
+     };
+     await checkScreen("do-now");
+     if((course==="j277"&&["001","002","040","056"].includes(id))||(course==="h446"&&["001","045","243"].includes(id))){
+       for(const phase of ["overview","new-learning","i-do","we-do","you-do","vocabulary","exit"]){
+         const navigated=await page.evaluate(id=>{const b=document.querySelector('button[data-page="'+id+'"]');if(!b)return false;b.click();return true},phase);
+         if(navigated)await checkScreen(phase);
+       }
+     }
+
      if(errors.length)fail(course,id,view.name,"no browser JavaScript errors",errors.slice(0,3));
     }catch(e){fail(course,id,view.name,"audit completed",String(e).slice(0,350));}
     finally{page.off("pageerror",onError);}

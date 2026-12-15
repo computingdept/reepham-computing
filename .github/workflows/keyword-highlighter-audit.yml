@@ -1,4 +1,4 @@
-name: J277 and H446 shared yellow highlighting audit
+name: J277 and H446 shared brush highlighting audit
 on:
   workflow_dispatch:
   push:
@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   marker-parity:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
       fail-fast: false
@@ -28,7 +28,7 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Check yellow highlighting on TV and phone across both courses
+      - name: Check shared brush highlighting on TV and phone across both courses
         env:
           QA_MARKER_SHARDS: '4'
           QA_MARKER_SHARD: '${{ matrix.shard }}'
