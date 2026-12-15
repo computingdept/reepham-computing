@@ -5,6 +5,7 @@ import copy
 import json
 import re
 import sys
+import traceback
 from pathlib import Path
 import fitz
 from j277_authored_print_learning import reconcile as reconcile_authored_learning
@@ -124,7 +125,7 @@ def main():
             row={"id":key,"status":"review_required" if issues else "retrieval_text_checks_passed_review_only","references":refs,"learning_reconciliation":learning,"issues":issues,"pdf":dest.name}
         except Exception as exc:
             dest.unlink(missing_ok=True)
-            row={"id":key,"status":"generation_failed","error":str(exc)}
+            row={"id":key,"status":"generation_failed","error":str(exc),"traceback":traceback.format_exc()}
         rows.append(row)
         print("EARLY_J277_PRINT "+json.dumps(row,ensure_ascii=False))
     counts={}
