@@ -13,7 +13,7 @@ permissions:
 jobs:
   review:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,7 +21,19 @@ jobs:
           node-version: '22'
       - run: node --test tests/coding-lab-homework.test.mjs tests/coding-homework-generator.test.mjs
       - run: node tools/coding_homework/generate.mjs review-output
+      - name: Install print rendering tools
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y poppler-utils
+      - name: Render all pages and audit overflow
+        id: render
+        run: node tools/coding_homework/render-review.mjs review-output
+      - name: Check PDF page counts, A4 size and page numbers
+        if: always() && steps.render.outcome != 'skipped'
+        run: python3 tools/coding_homework/check-pdf.py review-output
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: coding-homework-review-drafts
           path: review-output/

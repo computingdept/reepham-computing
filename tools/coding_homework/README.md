@@ -1,3 +1,6 @@
 # Review-only coding homework generator
 
 Run `node tools/coding_homework/generate.mjs OUTPUT_DIRECTORY`. It reads the central bank and homework records, generates two 52-page A4 HTML drafts and a page map. Cover, schedule, routine, 24 facing pairs (even Design / odd Code & Test), back cover. Print with booklet imposition on A3 duplex after approval; not pre-imposed. The workflow runs the existing homework tests and structural generator tests and uploads artifacts only, never publishes. The original PDFs and live site are unchanged. Source test values are retained pending classification review. The flowchart layout and toolkit are initial drafts, not pixel-identical. Browser overflow, PDF page counts, blank positions, toolkit formatting and physical print checks remain outstanding.
+
+## Automated print checks
+The review workflow renders both drafts using Chromium print media, checks the DOM for overflow and footer collisions, creates PDFs and checks physical page count, A4 dimensions and sequential printed footers with Poppler. Audit JSON and draft PDFs are uploaded even on validation failure. These checks do not replace visual inspection or physical duplex booklet testing. No publishing is enabled.
