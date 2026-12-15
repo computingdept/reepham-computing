@@ -113,6 +113,22 @@ function fail(course,id,view,check,detail){const item={course,id,view,check,deta
        }
      }
 
+     if(dictionaryRequired&&course==="j277"&&id==="001"){
+       await page.evaluate(()=>{
+         const host=document.querySelector("#you-do"),nav=document.querySelector('button[data-page="you-do"]');
+         nav.click();
+         const fixture=document.createElement("article");fixture.id="qa-illustrated-question";
+         fixture.innerHTML='<p class="rhs-flow-task">Show the binary value. Show your working.</p><p class="rhs-trace-task">Calculate the binary value.</p><svg xmlns="http://www.w3.org/2000/svg" width="100" height="30"><text x="0" y="20">Show binary</text></svg><pre><code>Show binary</code></pre><p class="rhs-graphic-answer">Explain binary.</p>';
+         host.appendChild(fixture);
+       });
+       await page.waitForFunction(()=>document.querySelector("#qa-illustrated-question .rhs-flow-task mark.rhsc-shared-command"),null,{timeout:8000});
+       const fixture=await page.evaluate(()=>{
+         const f=document.querySelector("#qa-illustrated-question");
+         return {flow:[...f.querySelectorAll(".rhs-flow-task mark.rhsc-shared-command")].map(m=>m.textContent),trace:[...f.querySelectorAll(".rhs-trace-task mark.rhsc-shared-command")].map(m=>m.textContent),excluded:f.querySelectorAll("svg mark,pre mark,.rhs-graphic-answer mark").length};
+       });
+       if(fixture.flow.filter(w=>w.toLowerCase()==="show").length!==1||!fixture.trace.some(w=>w.toLowerCase()==="calculate")||fixture.excluded)fail(course,id,view.name,"illustrated question prompt fixture",fixture);
+       await page.evaluate(()=>document.querySelector("#qa-illustrated-question")?.remove());
+     }
      if(errors.length)fail(course,id,view.name,"no browser JavaScript errors",errors.slice(0,3));
     }catch(e){fail(course,id,view.name,"audit completed",String(e).slice(0,350));}
     finally{page.off("pageerror",onError);}

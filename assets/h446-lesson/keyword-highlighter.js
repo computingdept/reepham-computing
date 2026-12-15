@@ -9,7 +9,7 @@ var link=document.createElement('link');
 link.rel='stylesheet';
 link.href='../../../assets/h446-lesson/keyword-highlighter.css?v='+(
   /^\/lessons\/(?:j277|h446)\//i.test(location.pathname)
-    ? '20261215-dictionary1' : '20261114-objectives2'
+    ? '20261215-dictionary2' : '20261114-objectives2'
 );
 document.head.appendChild(link);
 
@@ -131,9 +131,9 @@ function installNumberedMarkers(){
   var phaseSelector=ids.map(function(id){return '#'+id}).join(',');
   var markers='mark.rhsc-keyword,mark.rhsc-shared-keyword,mark.rhsc-shared-command,mark.j277-sm-command,mark.h446-youdo-command,mark.rhs-j277-command,.rhsc-preview-term,.vocab-answer-value';
   var commands='mark.rhsc-shared-command,mark.j277-sm-command,mark.h446-youdo-command,mark.rhs-j277-command';
-  var blocked='script,style,pre,code,kbd,samp,svg,math,button,a,input,textarea,select,.phase-tag,.source-note,.donow-review-answer,.stage-count,.vocab-stage-count,.focus-code,.j277-model-code,.rhs-y-editor,.j277-u-editor,.handwriting,.student-ink,.exam-ink,[data-student-ink],.youdo-solution,.wedo-answer,.model-answer,.solution-card,.answer-panel,.j277-sm-review,.rhs-bank-answer-area,.rhs-y-review-body,.j277-u-answer-content';
-  var questions='#do-now .donow-question p,#do-now .review-question,#do-now .donow-review-question p,#i-do .ido-reference :is(h2,h3,p),#i-do .prompt-panel :is(h2,h3,p),#we-do .wedo-reference :is(h2,h3,p),#we-do .wedo-question .question-text,#new-learning .question-text,#you-do :is(.question-text,.j277-sm-question,.rhs-bank-prompt,.rhs-bank-task,.rhs-bank-review-question>p,.rhs-y-question>p,.rhs-y-task,.rhs-y-challenge-card>p,.j277-u-prompt,.j277-u-batch-prompt,.youdo-question-prompt h2,.youdo-question-prompt h3,.rhs-y13-task,.y13-rhs-task)';
-  var prose='h1,h2,h3,h4,p,li,dt,dd,.question-text,.review-question,.rhs-bank-prompt,.rhs-bank-task,.rhs-y-task,.j277-u-prompt,.j277-u-batch-prompt,.rhs-y13-task,.y13-rhs-task,.vocab-question,.vocab-answer-value';
+  var blocked='script,style,pre,code,kbd,samp,svg,math,button,a,input,textarea,select,.phase-tag,.source-note,.donow-review-answer,.stage-count,.vocab-stage-count,.focus-code,.j277-model-code,.rhs-y-editor,.j277-u-editor,.handwriting,.student-ink,.exam-ink,[data-student-ink],.youdo-solution,.wedo-answer,.model-answer,.solution-card,.answer-panel,.j277-sm-review,.rhs-bank-answer-area,.rhs-graphic-answer,.rhs-flow-marking,.rhs-trace-marking,.rhs-flow-fallback,.rhs-trace-fallback,.rhs-y-review-body,.j277-u-answer-content';
+  var questions='#do-now .donow-question p,#do-now .review-question,#do-now .donow-review-question p,#i-do .ido-reference :is(h2,h3,p),#i-do .prompt-panel :is(h2,h3,p),#we-do .wedo-reference :is(h2,h3,p),#we-do .wedo-question .question-text,#we-do .j277-rhs-question-text,#new-learning .question-text,#you-do :is(.question-text,.j277-sm-question,.rhs-bank-prompt,.rhs-bank-task,.rhs-flow-task,.rhs-trace-task,.j277-rhs-question-text,.rhs-bank-review-question>p,.rhs-y-question>p,.rhs-y-task,.rhs-y-challenge-card>p,.j277-u-prompt,.j277-u-batch-prompt,.youdo-question-prompt h2,.youdo-question-prompt h3,.rhs-y13-task,.y13-rhs-task)';
+  var prose='h1,h2,h3,h4,p,li,dt,dd,.question-text,.review-question,.rhs-bank-prompt,.rhs-bank-task,.rhs-flow-task,.rhs-trace-task,.j277-rhs-question-text,.rhs-y-task,.j277-u-prompt,.j277-u-batch-prompt,.rhs-y13-task,.y13-rhs-task,.vocab-question,.vocab-answer-value';
   var course=location.pathname.split('/')[2].toUpperCase();
   var lesson=location.pathname.match(/lesson-(\d{3})/i)[1];
   var words='';
