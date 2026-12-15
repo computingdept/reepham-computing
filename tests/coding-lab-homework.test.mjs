@@ -39,3 +39,17 @@ test("all seven original completion graphs resolve and match model code",async()
   if(e.template_id==="iteration"){assert.ok(code.includes("for i = 1 to "+ans.limit));assert.ok(code.includes("total = total + "+ans.addend));assert.ok(graph.edges.some(edge=>edge[0]==="increment"&&edge[1]==="decision"));}
  }
 });
+
+test("code and test scaffold coverage and references",async()=>{
+ const a=await read("homework/assignments.json"),s=await read("homework/code_test_scaffolds.json");
+ assert.equal(s.length,48);assert.equal(new Set(s.map(r=>r.id)).size,48);
+ for(const row of s){
+  const assignment=a.find(r=>r.id===row.assignment_id);
+  assert.equal(assignment.code_test_id,row.id);assert.equal(assignment.implementation_id,row.implementation_id);assert.equal(assignment.source_code_test_page,row.source_page);
+  assert.equal(row.test_rows.length,3);
+  assert.ok([8,9,10,16,24,32].includes(row.writing_lines));
+  assert.ok(row.printed_code.every(r=>r.line>=1&&r.line<=row.writing_lines));
+  if(row.code_mode==="complete_code")assert.ok(row.printed_code.some(r=>r.text.includes("............")));
+  else assert.equal(row.printed_code.length,0);
+ }
+});

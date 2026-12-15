@@ -7,3 +7,7 @@ The seven Year 10 completion exercises are transcribed in flowcharts.json, with 
 Homework is a separate consumer of the content database; student progress and the existing online flowchart Skills Hub are untouched. This mapping deliberately does not modify the Coding Lab runtime or manifest.
 
 The graph transcription retains original flowchart notation (INPUT/OUTPUT) and equivalent loop logic, rather than rewriting the existing ERL solutions. It is structured data, not a pixel-identical reproduction of the original drawings. No student-facing render has changed.
+
+## Code and test source transcription
+
+`code_test_scaffolds.json` records all 48 original code-and-test pages: writing-line counts, printed partial code, toolkit wording, the original testing instructions, three test slots with their visible values and the optional extension. Missing test rows in parsed text are represented as blank slots, provisionally at the end; exact blank placement, toolkit formatting, indentation and source/model test equivalence require visual and semantic review before printing. Printed test inputs, classifications and prefilled outputs are preserved as source evidence, not treated as corrected model answers; some differ from the central bank. The original model code is not copied into independent homework records. No generated booklets or runtime changes are included.
