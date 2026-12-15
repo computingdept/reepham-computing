@@ -2,6 +2,21 @@
   "status": "review_only",
   "notes": "Original supplemental draft MCQs, linked to current H446 lesson objective orders. Not OCR exam questions. Not published.",
   "lessons": {
+    "112": [
+      {
+        "id": "align-112-1",
+        "objective_order": "1",
+        "prompt": "A school selects software for 1,200 students, including screen-reader users on different operating systems. What should be checked first?",
+        "options": [
+          "Accessibility, supported platforms, concurrent user capacity and licensing constraints.",
+          "Only the colour of the interface.",
+          "Only the supplier's advertised maximum file size."
+        ],
+        "answer": "Accessibility, supported platforms, concurrent user capacity and licensing constraints.",
+        "explanation": "The choice should be driven by actual users and operational constraints.",
+        "priority_for_alignment": true
+      }
+    ],
     "119": [
       {
         "id": "supp-119-01",
@@ -14,6 +29,21 @@
         ],
         "answer": "Unresolved risks and stakeholder evaluation",
         "explanation": "Spiral iterations are planned in response to remaining risks and feedback."
+      }
+    ],
+    "120": [
+      {
+        "id": "align-120-1",
+        "objective_order": "1",
+        "prompt": "In C# foreach (int mark in marks) { if (mark >= 40) count++; } which expression is the selection condition?",
+        "options": [
+          "mark >= 40",
+          "int mark",
+          "count++"
+        ],
+        "answer": "mark >= 40",
+        "explanation": "The Boolean expression controls whether the counter is incremented.",
+        "priority_for_alignment": true
       }
     ],
     "129": [
@@ -68,6 +98,36 @@
         "explanation": "Either both updates succeed or neither is retained."
       }
     ],
+    "156": [
+      {
+        "id": "align-156-3",
+        "objective_order": "3",
+        "prompt": "An online shop validates prices in the browser. Why must it also validate them on the server?",
+        "options": [
+          "Client-side code and submitted values can be altered by users.",
+          "Client-side validation makes server validation impossible.",
+          "Server validation automatically eliminates network latency."
+        ],
+        "answer": "Client-side code and submitted values can be altered by users.",
+        "explanation": "The server must enforce trusted rules; browser checks can improve responsiveness but are not a security boundary.",
+        "priority_for_alignment": true
+      }
+    ],
+    "160": [
+      {
+        "id": "align-160-4",
+        "objective_order": "4",
+        "prompt": "A school proposes automated filtering of harmful online content. Which is a balanced evaluation?",
+        "options": [
+          "Filtering may reduce exposure but can block legitimate material; review and appeals can reduce this risk.",
+          "Filtering guarantees all harmful content is blocked without errors.",
+          "Any filtering is necessarily illegal."
+        ],
+        "answer": "Filtering may reduce exposure but can block legitimate material; review and appeals can reduce this risk.",
+        "explanation": "Evaluate benefits and possible overblocking in context rather than treating filtering as infallible.",
+        "priority_for_alignment": true
+      }
+    ],
     "181": [
       {
         "id": "supp-181-01",
@@ -80,6 +140,66 @@
         ],
         "answer": "6",
         "explanation": "The returns multiply 3 × 2 × 1 × 1."
+      }
+    ],
+    "187": [
+      {
+        "id": "align-187-1",
+        "objective_order": "1",
+        "prompt": "A linear search checks [9, 2, 6, 4] from index 0 for 6 and stops when found. What is the sequence of inspected values?",
+        "options": [
+          "9, 2, 6",
+          "6 only",
+          "9, 6, 2"
+        ],
+        "answer": "9, 2, 6",
+        "explanation": "Linear search examines elements in sequence until a match or the end.",
+        "priority_for_alignment": true
+      }
+    ],
+    "189": [
+      {
+        "id": "align-189-3",
+        "objective_order": "3",
+        "prompt": "A large array is already sorted and supports direct indexing. Which search is normally preferable and why?",
+        "options": [
+          "Binary search, because each comparison can halve the remaining search interval.",
+          "Linear search, because it always checks exactly one item.",
+          "Bubble sort, because it finds an arbitrary target directly."
+        ],
+        "answer": "Binary search, because each comparison can halve the remaining search interval.",
+        "explanation": "Binary search exploits sorted data to reduce the number of comparisons.",
+        "priority_for_alignment": true
+      }
+    ],
+    "199": [
+      {
+        "id": "align-199-2",
+        "objective_order": "2",
+        "prompt": "A BST has root 15; its left child is 8 and 8's right child is 12. Which nodes are inspected when searching for 12?",
+        "options": [
+          "15, 8, 12",
+          "15, 12, 8",
+          "8, 15, 12"
+        ],
+        "answer": "15, 8, 12",
+        "explanation": "Compare with 15, move left, then compare with 8 and move right.",
+        "priority_for_alignment": true
+      }
+    ],
+    "205": [
+      {
+        "id": "align-205-3",
+        "objective_order": "3",
+        "prompt": "A trace of a loop over a five-element C# array reaches index 5 and crashes. Which correction is appropriate if i starts at 0?",
+        "options": [
+          "Use i < array.Length rather than i <= array.Length.",
+          "Start at index -1 instead.",
+          "Increase the final index to 6."
+        ],
+        "answer": "Use i < array.Length rather than i <= array.Length.",
+        "explanation": "The valid indices are 0 to 4; the loop must stop before Length.",
+        "priority_for_alignment": true
       }
     ],
     "206": [
@@ -120,6 +240,21 @@
         ],
         "answer": "40",
         "explanation": "The threshold itself distinguishes >= from >."
+      }
+    ],
+    "209": [
+      {
+        "id": "align-209-3",
+        "objective_order": "3",
+        "prompt": "What is the greatest positive integer representable in eight-bit two's complement?",
+        "options": [
+          "127",
+          "255",
+          "128"
+        ],
+        "answer": "127",
+        "explanation": "The signed range is −128 to +127.",
+        "priority_for_alignment": true
       }
     ],
     "211": [
@@ -218,6 +353,21 @@
         ],
         "answer": "It has not completed the current level first.",
         "explanation": "Breadth-first traversal visits nodes level by level."
+      }
+    ],
+    "220": [
+      {
+        "id": "align-220-1",
+        "objective_order": "1",
+        "prompt": "In A*, a vertex has g(n)=7 and h(n)=4. What is f(n)?",
+        "options": [
+          "11",
+          "3",
+          "28"
+        ],
+        "answer": "11",
+        "explanation": "A* adds the known path cost and estimated remaining cost: 7 + 4.",
+        "priority_for_alignment": true
       }
     ],
     "235": [
@@ -534,6 +684,36 @@
         ],
         "answer": "Whether measurements are reliable and memory is the actual bottleneck.",
         "explanation": "Validate the evidence and the suspected bottleneck before deciding."
+      }
+    ],
+    "274": [
+      {
+        "id": "align-274-2",
+        "objective_order": "2",
+        "prompt": "Which pairing correctly distinguishes the linker from the loader?",
+        "options": [
+          "Linker combines object modules and resolves references; loader places the executable into memory.",
+          "Linker places the program in memory; loader tokenises source code.",
+          "Linker checks syntax; loader optimises source code."
+        ],
+        "answer": "Linker combines object modules and resolves references; loader places the executable into memory.",
+        "explanation": "Linking resolves references between compiled modules; loading prepares a program for execution.",
+        "priority_for_alignment": true
+      }
+    ],
+    "285": [
+      {
+        "id": "align-285-3",
+        "objective_order": "3",
+        "prompt": "A school blocks unsolicited incoming connections with a firewall. Why is phishing training still useful?",
+        "options": [
+          "A permitted connection or message can still deliver a convincing phishing attempt.",
+          "A firewall prevents every deceptive email.",
+          "Training automatically closes unused network ports."
+        ],
+        "answer": "A permitted connection or message can still deliver a convincing phishing attempt.",
+        "explanation": "Firewalls enforce network rules but cannot prevent all social engineering.",
+        "priority_for_alignment": true
       }
     ],
     "296": [
@@ -858,6 +1038,21 @@
         "explanation": "close releases the opened file."
       }
     ],
+    "312": [
+      {
+        "id": "align-312-3",
+        "objective_order": "3",
+        "prompt": "Which Boolean law simplifies A AND (A OR B) to A?",
+        "options": [
+          "Absorption law",
+          "De Morgan's law",
+          "Commutative law"
+        ],
+        "answer": "Absorption law",
+        "explanation": "A ∧ (A ∨ B) = A is the absorption identity.",
+        "priority_for_alignment": true
+      }
+    ],
     "006": [
       {
         "id": "supp-006-01",
@@ -1024,6 +1219,171 @@
         ],
         "answer": "Check whether the source data and context explain the drop.",
         "explanation": "An anomaly needs investigation before causal conclusions."
+      }
+    ],
+    "005": [
+      {
+        "id": "align-005-3",
+        "objective_order": "3",
+        "prompt": "Which change improves floating-point precision while keeping the exponent width unchanged?",
+        "options": [
+          "Increase the number of mantissa bits.",
+          "Decrease the number of mantissa bits.",
+          "Increase the exponent bias."
+        ],
+        "answer": "Increase the number of mantissa bits.",
+        "explanation": "Additional mantissa bits allow finer detail in the represented value.",
+        "priority_for_alignment": true
+      }
+    ],
+    "013": [
+      {
+        "id": "align-013-1",
+        "objective_order": "1",
+        "prompt": "Which sequence of C# statements displays three rows of an empty noughts-and-crosses board, with each row on a separate line?",
+        "options": [
+          "Console.WriteLine(\". . .\"); Console.WriteLine(\". . .\"); Console.WriteLine(\". . .\");",
+          "Console.Write(\". . .\"); Console.Write(\". . .\"); Console.Write(\". . .\");",
+          "Console.ReadLine(); Console.ReadLine(); Console.ReadLine();"
+        ],
+        "answer": "Console.WriteLine(\". . .\"); Console.WriteLine(\". . .\"); Console.WriteLine(\". . .\");",
+        "explanation": "WriteLine outputs a row and advances to a new line each time.",
+        "priority_for_alignment": true
+      }
+    ],
+    "034": [
+      {
+        "id": "align-034-2",
+        "objective_order": "2",
+        "prompt": "Which pair of tests specifically checks successful and unsuccessful login attempts for an existing account?",
+        "options": [
+          "Correct password, then incorrect password for that account.",
+          "Two correct passwords for that account.",
+          "Two account names that hash to the same index, without attempting login."
+        ],
+        "answer": "Correct password, then incorrect password for that account.",
+        "explanation": "The first should authenticate; the second should be rejected.",
+        "priority_for_alignment": true
+      }
+    ],
+    "040": [
+      {
+        "id": "align-040-3",
+        "objective_order": "3",
+        "prompt": "A C# class Ticket has an int field price. Which parameterised constructor correctly initialises it?",
+        "options": [
+          "public Ticket(int p) { price = p; }",
+          "public void Ticket(int p) { price = p; }",
+          "public Ticket(int p) { p = price; }"
+        ],
+        "answer": "public Ticket(int p) { price = p; }",
+        "explanation": "A constructor has the class name and no return type; the field receives the parameter.",
+        "priority_for_alignment": true
+      }
+    ],
+    "043": [
+      {
+        "id": "align-043-3",
+        "objective_order": "3",
+        "prompt": "A base C# class declares public virtual int Cost(). Which derived-class declaration can override it?",
+        "options": [
+          "public override int Cost()",
+          "public override void Cost()",
+          "public override int Cost(int x)"
+        ],
+        "answer": "public override int Cost()",
+        "explanation": "An override must match the inherited method signature and compatible return type.",
+        "priority_for_alignment": true
+      }
+    ],
+    "047": [
+      {
+        "id": "align-047-1",
+        "objective_order": "1",
+        "prompt": "In C#, int[,] marks = new int[3,4]; Which statement updates the third row and fourth column to 9?",
+        "options": [
+          "marks[2,3] = 9;",
+          "marks[3,4] = 9;",
+          "marks[2][3] = 9;"
+        ],
+        "answer": "marks[2,3] = 9;",
+        "explanation": "Rectangular C# arrays use comma-separated zero-based indices.",
+        "priority_for_alignment": true
+      }
+    ],
+    "052": [
+      {
+        "id": "align-052-2",
+        "objective_order": "2",
+        "prompt": "A BST contains root 20 and left child 10, with no other nodes. Where is 15 inserted?",
+        "options": [
+          "As the right child of 10",
+          "As the left child of 10",
+          "As the right child of 20"
+        ],
+        "answer": "As the right child of 10",
+        "explanation": "15 is smaller than 20 but greater than 10.",
+        "priority_for_alignment": true
+      }
+    ],
+    "056": [
+      {
+        "id": "align-056-3",
+        "objective_order": "3",
+        "prompt": "Which tree traversal is appropriate when deleting every node and children must be processed before their parent?",
+        "options": [
+          "Post-order",
+          "Pre-order",
+          "Breadth-first"
+        ],
+        "answer": "Post-order",
+        "explanation": "Post-order processes descendants before the parent.",
+        "priority_for_alignment": true
+      }
+    ],
+    "062": [
+      {
+        "id": "align-062-3",
+        "objective_order": "3",
+        "prompt": "A program must read a file of marks, calculate the mean and display it. Which decomposition separates the responsibilities?",
+        "options": [
+          "ReadMarks(), CalculateMean(), DisplayMean()",
+          "ReadMarks(), ReadMarksAgain(), ReadMarksOnceMore()",
+          "DisplayMean(), DisplayMeanAgain(), DisplayMeanOnceMore()"
+        ],
+        "answer": "ReadMarks(), CalculateMean(), DisplayMean()",
+        "explanation": "Each proposed subprocedure handles a distinct required task.",
+        "priority_for_alignment": true
+      }
+    ],
+    "070": [
+      {
+        "id": "align-070-3",
+        "objective_order": "3",
+        "prompt": "A performance model predicts 5 seconds but a real run takes 8 seconds. What should be done next?",
+        "options": [
+          "Investigate assumptions and overhead, then refine and retest the model.",
+          "Replace the measured result with the prediction.",
+          "Conclude all future runs will take exactly 8 seconds."
+        ],
+        "answer": "Investigate assumptions and overhead, then refine and retest the model.",
+        "explanation": "Measurements test assumptions and help explain differences from predictions.",
+        "priority_for_alignment": true
+      }
+    ],
+    "072": [
+      {
+        "id": "align-072-3",
+        "objective_order": "3",
+        "prompt": "An algorithm counts marks >= 40. Which test list and independently calculated expected count best check the threshold?",
+        "options": [
+          "[39, 40, 41] gives 2",
+          "[39, 40, 41] gives 1",
+          "[39, 40, 41] gives 3"
+        ],
+        "answer": "[39, 40, 41] gives 2",
+        "explanation": "Only 40 and 41 satisfy the condition.",
+        "priority_for_alignment": true
       }
     ]
   }
