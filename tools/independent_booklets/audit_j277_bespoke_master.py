@@ -53,11 +53,14 @@ def review_master(path,out,n,source):
             for coords,value in zip(rects,values):
                 rect=fitz.Rect(coords)
                 size=8.0 if page_idx==0 else 7.3
-                if n==2 and page_idx==0 and coords==rects[0]:
-                    # Existing single-line slot is only 12pt high. A baseline
-                    # fits the measured glyph bounds without textbox padding.
-                    assert fitz.get_text_length(value,fontname="helv",fontsize=size)<=rect.width
-                    page.insert_text(fitz.Point(rect.x0+1,rect.y0+8.8),value,fontsize=size,fontname="helv",color=(.10,.24,.27))
+                if n==2 and (page_idx==3 or coords==rects[0]):
+                    # Measured master slots are single lines (11–12pt tall).
+                    # Place using the original line baseline rather than a
+                    # textbox whose padding needs more vertical room.
+                    assert fitz.get_text_length(value,fontname="helv",fontsize=size)<=rect.width-1
+                    baseline=rect.y0+size*1.1
+                    assert baseline+size*.30<=rect.y1
+                    page.insert_text(fitz.Point(rect.x0+1,baseline),value,fontsize=size,fontname="helv",color=(.10,.24,.27))
                 else:
                     result=page.insert_textbox(rect,value,fontsize=size,fontname="helv",color=(.10,.24,.27))
                     assert result>=0,(n,page_idx,"text fit",value)
