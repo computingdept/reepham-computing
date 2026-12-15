@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/independent_booklets/preview_j277_shared_retrieval.py'
       - 'tools/independent_booklets/preview_j277_early_shared_retrieval.py'
+      - 'tools/independent_booklets/audit_j277_bespoke_master.py'
       - 'tools/independent_booklets/export_catchup_source.cjs'
       - 'assets/j277-catchup-builder.js'
       - 'data/database/catchup.csv'
@@ -41,6 +42,9 @@ jobs:
         run: python tools/independent_booklets/preview_j277_shared_retrieval.py --source build/catchup-print-source --out build/j277-print-shared-retrieval --shared-learning
       - name: Render earlier J277 authored editions
         run: python tools/independent_booklets/preview_j277_early_shared_retrieval.py --source build/catchup-print-source --out build/j277-print-early-review
+      - name: Audit bespoke approved master editions without editing
+        if: always()
+        run: python tools/independent_booklets/audit_j277_bespoke_master.py --source build/catchup-print-source --out build/j277-print-bespoke-audit
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -48,4 +52,5 @@ jobs:
           path: |
             build/j277-print-shared-retrieval/
             build/j277-print-early-review/
+            build/j277-print-bespoke-audit/
           if-no-files-found: warn
