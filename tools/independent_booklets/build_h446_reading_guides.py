@@ -168,6 +168,58 @@ def mapping_candidates(catalogue,links,meta,objectives,lesson):
             'special_case_review':REVIEW_SPECIAL_CASES.get(lesson,'')}
 
 
+def draft_question_set(catalogue,review,objectives,meta,lesson):
+    """Select question-level candidates, never automatically approve a quiz."""
+    if review["special_case_review"]:
+        return {"status":"special_case_review","questions":[],"objective_evidence":[],
+                "reason":review["special_case_review"]}
+    stop=set("a an and as at be by can compare describe explain for from how identify in into is it of on or that the their this to use using what when where with why write apply evaluate which following given correct best answer question most should would could must not each one two first second example show state".split())
+    def terms(value):
+        return {t for t in re.findall(r"[a-z0-9]+",str(value).casefold()) if len(t)>2 and t not in stop}
+    def relevant_words(value):
+        return terms(value)
+    topic_map={(x["bank_path"],x["skill_id"]):x for x in review["existing_links"]+review["suggestions"]
+               if x["explicit_link"] or x["review_reason"] or x["same_spec_reference"]}
+    objective_terms={r["objective_order"]:relevant_words(r["objective_text"]) for r in objectives}
+    title_terms=relevant_words(meta["hub_title"])
+    pool=[]
+    for path,skill in catalogue:
+        entry=topic_map.get((path,skill.get("id",skill.get("key"))))
+        if not entry:
+            continue
+        for q in choice_candidates(path,skill,lesson):
+            # Distractors must not establish relevance; look at the question and correct answer.
+            actual=relevant_words(q["prompt"]+" "+q["answer"])
+            matches={order:sorted(actual & words) for order,words in objective_terms.items()
+                     if actual & words}
+            title_hits=sorted(actual & title_terms)
+            if not matches:
+                continue
+            q["objective_word_evidence"]=matches
+            q["lesson_title_word_evidence"]=title_hits
+            q["topic_link_status"]="existing" if entry["explicit_link"] else "review_suggestion"
+            q["candidate_score"]=3*max(map(len,matches.values()))+sum(map(len,matches.values()))+2*len(title_hits)+2*entry["explicit_link"]
+            pool.append(q)
+    remaining=set(objective_terms)
+    selected=[]
+    seen=set()
+    while pool and len(selected)<10:
+        pool.sort(key=lambda q:(-len(remaining & set(q["objective_word_evidence"])),
+                                -q["candidate_score"],q["bank_path"],q["id"]))
+        q=pool.pop(0)
+        key=norm(q["prompt"]).casefold()
+        if key in seen:
+            continue
+        selected.append(q)
+        seen.add(key)
+        remaining-=set(q["objective_word_evidence"])
+    coverage=[{"order":r["objective_order"],"text":r["objective_text"],
+               "candidate_questions":[q["id"] for q in selected if r["objective_order"] in q["objective_word_evidence"]]}
+              for r in objectives]
+    return {"status":"draft_requires_semantic_review","questions":selected,"objective_evidence":coverage,
+            "unmatched_objective_orders":sorted(remaining),"pool_size":len({norm(q["prompt"]).casefold() for q in selected+pool})}
+
+
 def resolve_all():
     tables={name:load_rows(name+".csv") for name in ("lessons","objectives","new_learning","vocabulary","visual_assets")}
     banks,total,catalogue=bank()
@@ -206,6 +258,7 @@ def resolve_all():
         links=banks[lesson]
         questions=select_questions(links,lesson)
         mapping_review=mapping_candidates(catalogue,links,meta,objectives,lesson)
+        draft_mcq=draft_question_set(catalogue,mapping_review,objectives,meta,lesson)
         blockers=[]
         incomplete_review=[]
         for row in knowledge:
@@ -238,7 +291,7 @@ def resolve_all():
                "blank_knowledge_orders":[r["stage_order"] for r in knowledge if r not in complete],
                "incomplete_source_review":incomplete_review,
                "visual_references":visuals,"linked_skills":[{"bank_path":p,"id":s.get("id",s.get("key")),"title":s["title"]} for p,s in links],
-               "questions":questions,"mapping_review":mapping_review,"blockers":blockers,"mastery_target":8,"bank_question_total":total}
+               "questions":questions,"draft_mcq":draft_mcq,"mapping_review":mapping_review,"blockers":blockers,"mastery_target":8,"bank_question_total":total}
 
 def render(payload,out):
     from reportlab.lib import colors
@@ -334,6 +387,11 @@ def main():
         counts["unlinked_without_suggestions"]+=not review["existing_links"] and not review["suggestions"]
         counts["linked_without_shared_spec"]+=bool(review["existing_links"]) and not any(x["same_spec_reference"] for x in review["existing_links"])
         counts["ten_text_mcq_candidates"]+=len(payload["questions"])==10
+        draft=payload["draft_mcq"]
+        counts["draft_ten_question_sets"]+=len(draft["questions"])==10
+        counts["draft_ten_with_all_objective_word_matches"]+=len(draft["questions"])==10 and not draft.get("unmatched_objective_orders",[])
+        counts["draft_special_case_review"]+=draft["status"]=="special_case_review"
+        counts["draft_less_than_ten"]+=draft["status"]!="special_case_review" and len(draft["questions"])<10
         counts["nonprose_source_lessons"]+=bool(payload["blank_knowledge_orders"])
         counts["incomplete_knowledge_rows"]+="incomplete_new_learning_rows" in payload["blockers"]
         counts["visual_review"]+="visual_selection_and_render_review" in payload["blockers"]
@@ -342,7 +400,10 @@ def main():
         record={"lesson_id":lesson,"title":payload["title"],"status":"review_only","questions":len(payload["questions"]),
                 "blockers":payload["blockers"],"linked_skills":payload["linked_skills"],
                 "incomplete_source_review":payload["incomplete_source_review"],
-                "mapping_review":payload["mapping_review"]}
+                "mapping_review":payload["mapping_review"],
+                "draft_mcq_summary":{"status":draft["status"],"question_count":len(draft["questions"]),
+                                     "objective_evidence":draft["objective_evidence"],
+                                     "unmatched_objective_orders":draft.get("unmatched_objective_orders",[])}}
         (out/(lesson+".json")).write_text(json.dumps(payload,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
         if args.render and (args.pilot is None or lesson in args.pilot):
             try:
