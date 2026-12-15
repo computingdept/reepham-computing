@@ -1,6 +1,6 @@
 {
   "source_commit": "f94c79df8c49c55534b26659d6cec01c37e3fcec",
-  "scope": "static source capture only; live rendered question/answer routes, semantic accuracy, visual checks pending",
+  "scope": "Static source mapping complete. Includes teacher-guided tasks and external Teams review guidance, not verification of underlying external question papers. Semantic marking accuracy, executable C# validation and browser/classroom checks remain pending.",
   "total_slots": 320,
   "protected_slots": 22,
   "expected_teaching_lessons": 298,
@@ -9,9 +9,29 @@
   "duplicates": 0,
   "unexpected": [],
   "questions": 1050,
-  "paired": 1003,
-  "unresolved": 47,
-  "exceptions": [
+  "paired": 1050,
+  "unresolved": 0,
+  "exceptions": [],
+  "source_evidence_files": [
+    "qa/master-audit-2026/h446-youdo-source-001-010-181-188.jsonl",
+    "qa/master-audit-2026/h446-youdo-source-011-019-189-197.jsonl",
+    "qa/master-audit-2026/h446-youdo-source-020-028-198-206.jsonl",
+    "qa/master-audit-2026/h446-youdo-source-029-039-207-215.jsonl",
+    "qa/master-audit-2026/h446-youdo-source-040-048-216-224.jsonl",
+    "qa/master-audit-2026/h446-youdo-source-049-057-225-233.jsonl",
+    "qa/master-audit-2026/h446-youdo-source-058-066-234-242.jsonl",
+    "qa/master-audit-2026/h446-youdo-source-067-075-243-251.jsonl",
+    "qa/master-audit-2026/h446-youdo-source-076-084-252-260.jsonl",
+    "qa/master-audit-2026/h446-youdo-source-085-093-261-269.jsonl",
+    "qa/master-audit-2026/h446-youdo-source-094-102-270-278.jsonl",
+    "qa/master-audit-2026/h446-youdo-source-103-111-279-287.jsonl",
+    "qa/master-audit-2026/h446-youdo-source-112-120-288-296.jsonl",
+    "qa/master-audit-2026/h446-youdo-source-121-129-297-305.jsonl",
+    "qa/master-audit-2026/h446-youdo-source-130-138-306-314.jsonl",
+    "qa/master-audit-2026/h446-youdo-source-139-150-315-320.jsonl",
+    "qa/master-audit-2026/h446-youdo-source-151-160.jsonl"
+  ],
+  "initial_mapping_exceptions": [
     {
       "lesson_id": "011",
       "order": 4,
@@ -342,23 +362,27 @@
       "evidence_path": "qa/master-audit-2026/h446-youdo-source-029-039-207-215.jsonl"
     }
   ],
-  "source_evidence_files": [
-    "qa/master-audit-2026/h446-youdo-source-001-010-181-188.jsonl",
-    "qa/master-audit-2026/h446-youdo-source-011-019-189-197.jsonl",
-    "qa/master-audit-2026/h446-youdo-source-020-028-198-206.jsonl",
-    "qa/master-audit-2026/h446-youdo-source-029-039-207-215.jsonl",
-    "qa/master-audit-2026/h446-youdo-source-040-048-216-224.jsonl",
-    "qa/master-audit-2026/h446-youdo-source-049-057-225-233.jsonl",
-    "qa/master-audit-2026/h446-youdo-source-058-066-234-242.jsonl",
-    "qa/master-audit-2026/h446-youdo-source-067-075-243-251.jsonl",
-    "qa/master-audit-2026/h446-youdo-source-076-084-252-260.jsonl",
-    "qa/master-audit-2026/h446-youdo-source-085-093-261-269.jsonl",
-    "qa/master-audit-2026/h446-youdo-source-094-102-270-278.jsonl",
-    "qa/master-audit-2026/h446-youdo-source-103-111-279-287.jsonl",
-    "qa/master-audit-2026/h446-youdo-source-112-120-288-296.jsonl",
-    "qa/master-audit-2026/h446-youdo-source-121-129-297-305.jsonl",
-    "qa/master-audit-2026/h446-youdo-source-130-138-306-314.jsonl",
-    "qa/master-audit-2026/h446-youdo-source-139-150-315-320.jsonl",
-    "qa/master-audit-2026/h446-youdo-source-151-160.jsonl"
-  ]
+  "initial_unresolved": 47,
+  "database_verification": {
+    "database_commit": "a57f0c2b74beab5e3190cd6800a8c4958170744d",
+    "columns": 25,
+    "rows": 1847,
+    "malformed": 0,
+    "duplicate_ids": 0,
+    "by_course": {
+      "J277": {
+        "records": 775,
+        "lessons": 164
+      },
+      "H446": {
+        "records": 1072,
+        "lessons": 320
+      }
+    }
+  },
+  "correction_commits": [
+    "d1a17eea7bea554798993c9d625506497d434031",
+    "65d400888eb8384b7fcf32bce7f209c31cfe3b26"
+  ],
+  "teacher_guide_evidence_commit": "16e1498824babdab54cb8c3ee1d884911c25ae7e"
 }
