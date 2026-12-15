@@ -9,7 +9,7 @@ var link=document.createElement('link');
 link.rel='stylesheet';
 link.href='../../../assets/h446-lesson/keyword-highlighter.css?v='+(
   /^\/lessons\/(?:j277|h446)\//i.test(location.pathname)
-    ? '20261215-dictionary2' : '20261114-objectives2'
+    ? '20261215-phasepolicy1' : '20261114-objectives2'
 );
 document.head.appendChild(link);
 
@@ -164,10 +164,11 @@ function installNumberedMarkers(){
     var style=getComputedStyle(el);
     return style.visibility!=='hidden'&&style.visibility!=='collapse'&&style.display!=='none';
   }
-  function wrapPage(node,start,length,cls){
+  function wrapPage(node,start,length,cls,scopeId){
     var part=node.splitText(start);part.splitText(length);
     var mark=document.createElement('mark');mark.className=cls;
     mark.setAttribute('data-rhsc-page-generated','true');
+    if(scopeId)mark.dataset.rhscCommandScope=scopeId;
     mark.textContent=part.nodeValue;
     var definition=(cls==='rhsc-shared-command'?commandDefinitions:subjectDefinitions).get(norm(mark.textContent));
     if(definition)mark.title=definition;
@@ -183,7 +184,22 @@ function installNumberedMarkers(){
         var parent=mark.parentNode;mark.replaceWith(document.createTextNode(mark.textContent));parent.normalize();
       });
       page.querySelectorAll('.rhsc-page-repeat').forEach(function(el){el.classList.remove('rhsc-page-repeat')});
-      var usedKeywords=new Set(),usedCommands=new Set(),handled=new Set();
+      page.querySelectorAll('.rhsc-policy-command').forEach(function(el){el.classList.remove('rhsc-policy-command')});
+      var yellow=['overview','new-learning','i-do','we-do','vocabulary'].includes(page.id);
+      var blue=['i-do','we-do','you-do'].includes(page.id);
+      if(!yellow&&!blue){page.querySelectorAll(markers).forEach(function(el){el.classList.add('rhsc-page-repeat')});return;}
+      var usedKeywords=new Set(),handled=new Set(),scopes=new Map();
+      var questionCards='.j277-u-batch-card,.j277-u-question,.rhs-bank-card,.rhs-y-challenge-card,.j277-rhs-question-card,.j277-sm-card,.h446-youdo-question,.rhs-y-question,.youdo-question-prompt,.ido-reference,.wedo-reference,.prompt-panel,.wedo-question';
+      function scopeFor(el){
+        var root=el.closest(questionCards)||el.closest(questions)||el;
+        if(!scopes.has(root))scopes.set(root,{id:String(scopes.size+1),used:new Set()});
+        return scopes.get(root);
+      }
+      function startsDemand(el,question,key){
+        if(!question||!commandReady||!commandDefinitions.has(key))return false;
+        var range=document.createRange();range.selectNodeContents(question);range.setEndBefore(el);
+        return /(?:^|[.!?;:]\s+)\s*$/.test(range.toString());
+      }
       var terms=Array.from(new Set(databaseTerms.concat(vocabulary)));
       document.querySelectorAll('#overview .vocab-intro-list > span,#overview .rhsc-preview-term').forEach(function(el){
         el.textContent.split(/\s+\/\s+/).forEach(function(term){
@@ -197,29 +213,35 @@ function installNumberedMarkers(){
       nodes.forEach(function(node){
         var el=node.parentElement;
         if(!el||!node.nodeValue.trim()||!visible(el)||el.closest(blocked))return;
-        var existing=el.closest(markers);
+        var question=el.closest(questions),existing=el.closest(markers);
         if(existing){
           if(handled.has(existing))return;handled.add(existing);
-          var key=norm(existing.textContent),isCommand=existing.matches(commands),used=isCommand?usedCommands:usedKeywords;
+          var key=norm(existing.textContent),isCommand=existing.matches(commands);
+          if(!isCommand&&blue&&existing.matches('mark')&&startsDemand(existing,question,key)){
+            existing.classList.add('rhsc-policy-command');isCommand=true;
+          }
+          if((isCommand&&!blue)||(!isCommand&&!yellow)||(isCommand&&commandReady&&!commandDefinitions.has(key))){existing.classList.add('rhsc-page-repeat');return;}
+          var scope=isCommand?scopeFor(existing):null,used=scope?scope.used:usedKeywords;
+          if(scope)existing.dataset.rhscCommandScope=scope.id;
           var definition=(isCommand?commandDefinitions:subjectDefinitions).get(key);
-          if(isCommand&&commandReady&&!commandDefinitions.has(key)){existing.classList.add('rhsc-page-repeat');return;}
-          if(used.has(key))existing.classList.add('rhsc-page-repeat');else {used.add(key);if(definition&&!existing.hasAttribute('title'))existing.title=definition;}
+          if(used.has(key))existing.classList.add('rhsc-page-repeat');else {used.add(key);if(definition)existing.title=definition;}
           return;
         }
         if(!el.closest(prose)||el.closest('mark,.vocab-answer,[data-vocab-answer]'))return;
-        var value=node.nodeValue,chosen=[],question=el.closest(questions);
-        if(commandReady&&words&&question&&!el.closest('.j277-code-first,.j277-code-first-preview,.j277-u-code-first')){
+        var value=node.nodeValue,chosen=[];
+        if(blue&&commandReady&&words&&question&&!el.closest('.j277-code-first,.j277-code-first-preview,.j277-u-code-first')){
           // Limit inferred commands to the beginning of an actual question or sentence.
+          var scope=scopeFor(el),usedCommands=scope.used;
           var range=document.createRange();range.selectNodeContents(question);range.setEnd(node,0);
           var prefix=range.toString(),full=prefix+value;
           var re=new RegExp('(?:^|[.!?;:]\\s+)\\s*('+words+')\\b','gi'),m;
           while((m=re.exec(full))){
             var start=m.index+m[0].lastIndexOf(m[1])-prefix.length,k=norm(m[1]);
             if(start<0||usedCommands.has(k))continue;
-            usedCommands.add(k);chosen.push({start:start,length:m[1].length,cls:'rhsc-shared-command'});
+            usedCommands.add(k);chosen.push({start:start,length:m[1].length,cls:'rhsc-shared-command',scopeId:scope.id});
           }
         }
-        for(var offset=0;offset<value.length;){
+        for(var offset=0;yellow&&offset<value.length;){
           var best=null;
           terms.forEach(function(term){
             var key=norm(term);if(usedKeywords.has(key))return;
@@ -236,7 +258,7 @@ function installNumberedMarkers(){
           if(!best)break;
           usedKeywords.add(best.key);chosen.push(best);offset=best.start+best.length;
         }
-        chosen.sort(function(a,b){return b.start-a.start}).forEach(function(m){wrapPage(node,m.start,m.length,m.cls)});
+        chosen.sort(function(a,b){return b.start-a.start}).forEach(function(m){wrapPage(node,m.start,m.length,m.cls,m.scopeId)});
       });
     }finally{
       observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','aria-hidden','class','style','data-answer-mode']});

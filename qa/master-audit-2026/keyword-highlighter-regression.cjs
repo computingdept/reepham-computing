@@ -51,8 +51,8 @@ function fail(course,id,view,check,detail){const item={course,id,view,check,deta
       const overview=document.querySelector("#overview");
       const manual=!!overview?.querySelector("mark.rhsc-keyword");
       const preview=inspect(overview?.querySelectorAll(".rhsc-preview-term")||[]);
-      const keywords=inspect(document.querySelectorAll("mark.rhsc-shared-keyword"));
-      const commands=inspect(document.querySelectorAll("mark.rhsc-shared-command"));
+      const keywords=inspect(document.querySelectorAll("mark.rhsc-shared-keyword:not(.rhsc-page-repeat)"));
+      const commands=inspect(document.querySelectorAll("mark.rhsc-shared-command:not(.rhsc-page-repeat)"));
       const authored=inspect(document.querySelectorAll("mark.rhsc-keyword"));
       return {ready:document.documentElement.getAttribute("data-rhsc-marker-ready"),
        preview,keywords,commands,authored,manual,
@@ -81,8 +81,8 @@ function fail(course,id,view,check,detail){const item={course,id,view,check,deta
        await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
        const result=await page.evaluate(()=>{
          const active=document.querySelector("section.page.active");
-         const selectors="mark.rhsc-keyword,mark.rhsc-shared-keyword,mark.rhsc-shared-command,mark.j277-sm-command,mark.h446-youdo-command,mark.rhs-j277-command";
-         const command="mark.rhsc-shared-command,mark.j277-sm-command,mark.h446-youdo-command,mark.rhs-j277-command";
+         const selectors="mark.rhsc-keyword,mark.rhsc-shared-keyword,mark.rhsc-shared-command,mark.j277-sm-command,mark.h446-youdo-command,mark.rhs-j277-command,mark.rhsc-policy-command";
+         const command="mark.rhsc-shared-command,mark.j277-sm-command,mark.h446-youdo-command,mark.rhs-j277-command,mark.rhsc-policy-command";
          const seen=new Set(),duplicates=[],wrong=[],missingDefinitions=[],visibleCommands=[];
          const dictionaryReady=document.documentElement.dataset.rhscCommandDictionary==="ready";
          const marks=[...(active?.querySelectorAll(selectors)||[])].filter(m=>m.getClientRects().length&&!m.closest('[hidden],[aria-hidden="true"],svg,pre,code'));
@@ -90,7 +90,7 @@ function fail(course,id,view,check,detail){const item={course,id,view,check,deta
          for(const m of marks){
            const style=getComputedStyle(m),image=style.backgroundImage;
            if(image==="none"||m.classList.contains("rhsc-page-repeat"))continue;
-           const isCommand=m.matches(command),key=(isCommand?"C:":"K:")+m.textContent.trim().toLowerCase().replace(/\s+/g," ");
+           const isCommand=m.matches(command),key=(isCommand?"C:"+(m.dataset.rhscCommandScope||"unscoped")+":":"K:")+m.textContent.trim().toLowerCase().replace(/\s+/g," ");
            if(seen.has(key))duplicates.push(key);seen.add(key);
            if(isCommand){blue++;visibleCommands.push(m.textContent.trim().toLowerCase());if(dictionaryReady&&!m.title)missingDefinitions.push(m.textContent);if(!/99CEF5/i.test(image))wrong.push({text:m.textContent,expected:"blue",image:image.slice(0,150)});}
            else{yellow++;if(!/FFF44F|FFF557|FFF14B/i.test(image))wrong.push({text:m.textContent,expected:"yellow",image:image.slice(0,150)});}
@@ -102,7 +102,9 @@ function fail(course,id,view,check,detail){const item={course,id,view,check,deta
        if(result.phase!==label)fail(course,id,view.name,label+" phase navigation",result.phase);
        if(result.duplicates.length)fail(course,id,view.name,label+" repeated visible brush",result.duplicates.slice(0,5));
        if(result.wrong.length)fail(course,id,view.name,label+" brush colour",result.wrong.slice(0,5));
-       if(course==="j277"&&id==="001"&&label==="do-now"&&(!result.blue||!result.yellow))fail(course,id,view.name,"Lesson 001 Do Now both colours visible",result);
+       if(["do-now","exit"].includes(label)&&(result.blue||result.yellow))fail(course,id,view.name,label+" must be plain",result);
+       if(label==="you-do"&&result.yellow)fail(course,id,view.name,"You Do vocabulary must be plain",result);
+       if(["overview","new-learning","vocabulary"].includes(label)&&result.blue)fail(course,id,view.name,label+" must not show commands",result);
        return result;
      };
      await checkScreen("do-now");
@@ -118,15 +120,15 @@ function fail(course,id,view,check,detail){const item={course,id,view,check,deta
          const host=document.querySelector("#you-do"),nav=document.querySelector('button[data-page="you-do"]');
          nav.click();
          const fixture=document.createElement("article");fixture.id="qa-illustrated-question";
-         fixture.innerHTML='<p class="rhs-flow-task">Show the binary value. Show your working.</p><p class="rhs-trace-task">Calculate the binary value.</p><svg xmlns="http://www.w3.org/2000/svg" width="100" height="30"><text x="0" y="20">Show binary</text></svg><pre><code>Show binary</code></pre><p class="rhs-graphic-answer">Explain binary.</p>';
+         fixture.innerHTML='<p class="rhs-flow-task">Show the binary value. Show your working.</p><p class="rhs-trace-task">Show the binary value. Calculate the binary value.</p><svg xmlns="http://www.w3.org/2000/svg" width="100" height="30"><text x="0" y="20">Show binary</text></svg><pre><code>Show binary</code></pre><p class="rhs-graphic-answer">Explain binary.</p>';
          host.appendChild(fixture);
        });
        await page.waitForFunction(()=>document.querySelector("#qa-illustrated-question .rhs-flow-task mark.rhsc-shared-command"),null,{timeout:8000});
        const fixture=await page.evaluate(()=>{
          const f=document.querySelector("#qa-illustrated-question");
-         return {flow:[...f.querySelectorAll(".rhs-flow-task mark.rhsc-shared-command")].map(m=>m.textContent),trace:[...f.querySelectorAll(".rhs-trace-task mark.rhsc-shared-command")].map(m=>m.textContent),excluded:f.querySelectorAll("svg mark,pre mark,.rhs-graphic-answer mark").length};
+         return {flow:[...f.querySelectorAll(".rhs-flow-task mark.rhsc-shared-command")].map(m=>m.textContent),trace:[...f.querySelectorAll(".rhs-trace-task mark.rhsc-shared-command")].map(m=>m.textContent),excluded:f.querySelectorAll("svg mark,pre mark,.rhs-graphic-answer mark,mark.rhsc-shared-keyword").length};
        });
-       if(fixture.flow.filter(w=>w.toLowerCase()==="show").length!==1||!fixture.trace.some(w=>w.toLowerCase()==="calculate")||fixture.excluded)fail(course,id,view.name,"illustrated question prompt fixture",fixture);
+       if(fixture.flow.filter(w=>w.toLowerCase()==="show").length!==1||!fixture.trace.some(w=>w.toLowerCase()==="calculate")||!fixture.trace.some(w=>w.toLowerCase()==="show")||fixture.excluded)fail(course,id,view.name,"illustrated question prompt fixture",fixture);
        await page.evaluate(()=>document.querySelector("#qa-illustrated-question")?.remove());
      }
      if(errors.length)fail(course,id,view.name,"no browser JavaScript errors",errors.slice(0,3));

@@ -212,3 +212,12 @@ body:has(.course-back[href*="h446-hub"]) #vocabulary .vocab-answer-value{
 @media screen and (prefers-contrast:more){
   html[data-rhsc-page-markers] body mark:is(.rhsc-keyword,.rhsc-shared-keyword):not(.rhsc-page-repeat){background-image:none!important;text-decoration:underline;text-decoration-color:#937800}
 }
+
+/* Numbered-course phase policy: plain retrieval/exit; blue only in independent exam practice. */
+@media screen{
+  html[data-rhsc-page-markers] body :is(#do-now,#exit) mark,
+  html[data-rhsc-page-markers] body #you-do mark:is(.rhsc-keyword,.rhsc-shared-keyword):not(.rhsc-policy-command),
+  html[data-rhsc-page-markers] body :is(#overview,#new-learning,#vocabulary) mark:is(.rhsc-shared-command,.j277-sm-command,.h446-youdo-command,.rhs-j277-command){background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;font-weight:inherit!important;color:inherit!important;text-decoration:none!important;}
+  html[data-rhsc-page-markers] body :is(#i-do,#we-do,#you-do) mark.rhsc-policy-command:not(.rhsc-page-repeat){background-color:transparent!important;background-image:var(--rhsc-command-ink)!important;background-repeat:no-repeat;background-position:center;background-size:100% 100%;box-shadow:none;border:0;border-radius:0;}
+}
+@media screen and (prefers-contrast:more){html[data-rhsc-page-markers] body :is(#i-do,#we-do,#you-do) mark.rhsc-policy-command:not(.rhsc-page-repeat){background-image:none!important;text-decoration:underline;text-decoration-color:#245a91}}
