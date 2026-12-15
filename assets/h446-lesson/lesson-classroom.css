@@ -2147,7 +2147,7 @@ body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"]
   .j277-sm-model,
   .j277-sm-answer-list li,
   .j277-sm-point,
-  .j277-sm-note):not(:where(.j277-code-first *,.rhs-y-code-check *,.j277-u-code-first *,.j277-assessment-panel *,svg *,pre *,code *)){
+  .j277-sm-note):not(:where(.j277-code-first *,.rhs-y-code-check *,.j277-u-code-first *,.j277-assessment-panel *,svg *,pre *,code *,:is(#you-do[data-rhs-j277-adaptive="true"],body:has(a[href*="j277-hub"]) #you-do) :is(.rhs-y-mark-stage .rhs-y-answer-text,.rhs-y-mark-stage .rhs-y-mark > p,.rhs-y-mark-stage .rhs-credited-text,.rhs-bank-review-stage .rhs-bank-answer-point,.rhs-bank-review-stage .rhs-graphic-answer,.rhs-marked-script .rhs-response-text))){
   font-family:var(--rhs-youdo-prose-font)!important;
   font-weight:400!important;
 }
@@ -2227,6 +2227,16 @@ body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"]
   #i-do .h446-ido-support-listing pre{margin-top:8px}
 }
 
+/* The J277 student handwriting is a locally hosted SIL OFL font; no external
+   request or platform-specific installed font is required. */
+@font-face {
+  font-family:"RHS Student Handwriting";
+  src:url("./fonts/Kalam-Regular.ttf") format("truetype");
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+}
+
 /* Shared J277/H446 You Do examination presentation (2026-12-15).
    Only the answer body is handwritten; not the question, mark labels,
    Code First, notes, or other lesson phases. Existing reveal logic is unchanged.
@@ -2235,6 +2245,13 @@ body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"]
   body:not(.answer-page):has(a[href*="j277-hub"],a[href*="h446-hub"]) #you-do {
     --rhs-exam-ink: "Segoe Print","Bradley Hand","Comic Sans MS","Chalkboard SE",cursive;
     --rhs-exam-line: #777;
+  }
+  :is(#you-do[data-rhs-j277-adaptive="true"],body:has(a[href*="j277-hub"]) #you-do) {
+    --rhs-exam-ink:"RHS Student Handwriting","Segoe Print","Bradley Hand","Comic Sans MS",cursive;
+    --rhs-exam-line:#777;
+    --rhs-exam-tick-color:#176b37;
+    --rhs-exam-tick-size:clamp(24px,2.5vw,36px);
+    --rhs-exam-student-size:var(--lesson-type-rhs-youdo-answer,clamp(21px,1.6vw,27px));
   }
   /* Standard, grouped and rich review renderers, plus J277 individual
      answer pages. Exclude repeated question panes inside imported solutions. */
@@ -2314,12 +2331,12 @@ body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"]
   }
   :is(#you-do,body.answer-page) .rhs-binary-worked .rhs-binary-line{
     display:flex;align-items:baseline;justify-content:space-between;gap:8px;
-    border-bottom:1px dotted #666;
+    border-bottom:2px dotted var(--rhs-exam-line,#666);
     font:400 clamp(23px,3vw,46px)/1.25 var(--rhs-exam-ink,"Segoe Print","Bradley Hand","Comic Sans MS",cursive)!important;
     color:#151515!important;
   }
   :is(#you-do,body.answer-page) .rhs-binary-worked .rhs-teacher-tick{
-    color:#176b37!important;font:600 clamp(21px,2.5vw,36px)/1 Arial,Helvetica,sans-serif!important;
+    color:var(--rhs-exam-tick-color,#176b37)!important;font:600 var(--rhs-exam-tick-size,clamp(21px,2.5vw,36px))/1 Arial,Helvetica,sans-serif!important;
     flex-shrink:0;
   }
   :is(#you-do,body.answer-page) .rhs-binary-worked .rhs-binary-mark-note{
@@ -2354,7 +2371,7 @@ body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"]
   #you-do .rhs-marked-script .rhs-marked-response {
     display:flex;align-items:baseline;justify-content:space-between;
     gap:clamp(8px,1vw,16px);min-width:0;
-    border-bottom:1px dotted #777;padding:0 0 6px;
+    border-bottom:2px dotted var(--rhs-exam-line,#777);padding:0 0 6px;
     color:#151515!important;
     font:400 clamp(18px,4.2cqi,38px)/1.38 var(--rhs-exam-ink,"Segoe Print","Bradley Hand","Comic Sans MS",cursive)!important;
   }
@@ -2362,8 +2379,8 @@ body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"]
     flex:1;min-width:0;overflow-wrap:break-word;
   }
   #you-do .rhs-marked-script .rhs-teacher-tick {
-    flex-shrink:0;color:#176b37!important;
-    font:600 clamp(24px,2.7vw,40px)/1 Arial,Helvetica,sans-serif!important;
+    flex-shrink:0;color:var(--rhs-exam-tick-color,#176b37)!important;
+    font:600 var(--rhs-exam-tick-size,clamp(24px,2.7vw,40px))/1 Arial,Helvetica,sans-serif!important;
   }
   #you-do .youdo-solution:has(> .rhs-marked-script) {
     background:#fff!important;overflow-y:auto!important;
@@ -2388,11 +2405,12 @@ body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"]
                .rhs-y-mark-stage .rhs-y-mark > p,
                .rhs-y-mark-stage .rhs-credited-points .rhs-credited-text,
                .rhs-bank-review-stage .rhs-bank-answer-point,
-               .rhs-bank-review-stage .rhs-graphic-answer):not(:has(pre,code,svg,img,table)) {
+               .rhs-bank-review-stage .rhs-graphic-answer,
+               .rhs-marked-script .rhs-response-text):not(:has(pre,code,svg,img,table)) {
     font-family:var(--rhs-exam-ink,"Segoe Print","Bradley Hand","Comic Sans MS",cursive)!important;
     font-weight:400!important;
     color:#151515!important;
-    font-size:clamp(20px,4.2cqi,36px)!important;
+    font-size:var(--rhs-exam-student-size,clamp(20px,4.2cqi,36px))!important;
     line-height:1.38!important;
     white-space:pre-wrap;
     overflow-wrap:anywhere;
@@ -2402,8 +2420,15 @@ body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"]
                .rhs-y-mark-stage .rhs-credited-points > li,
                .rhs-bank-review-stage .rhs-bank-answer-point,
                .rhs-bank-review-stage .rhs-graphic-answer):not(:has(pre,code,svg,img,table)) {
-    border-bottom:1px dotted #777!important;
+    border-bottom:2px dotted var(--rhs-exam-line,#777)!important;
     padding-bottom:6px!important;
+  }
+  /* Written response space on the printed question side of the review.
+     Only a complete prose/calculation response, never a diagram/code task. */
+  :is(#you-do[data-rhs-j277-adaptive="true"],body:has(a[href*="j277-hub"]) #you-do) .rhs-y-mark-stage:has(.rhs-y-complete-response):not(:has(.rhs-y-visual,.rhs-binary-worked,pre,code)) .rhs-y-question > p::after,
+  :is(#you-do[data-rhs-j277-adaptive="true"],body:has(a[href*="j277-hub"]) #you-do) .rhs-bank-review-stage:has(.rhs-marked-script):not(:has(.rhs-bank-answer-figure,.rhs-bank-question-figure,pre,code)) .rhs-bank-review-question > p::after {
+    content:"";display:block;height:2.8em;margin-top:.6em;
+    background:radial-gradient(circle,var(--rhs-exam-line,#777) .8px,transparent 1.1px) 0 1.3em / 6px 1.4em repeat;
   }
   #you-do .rhs-y-mark-stage .rhs-y-complete-response {
     position:relative;
@@ -2411,8 +2436,8 @@ body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"]
   }
   #you-do .rhs-y-mark-stage .rhs-y-complete-response > .rhs-teacher-tick {
     position:absolute;right:4px;bottom:4px;
-    color:#176b37!important;
-    font:600 clamp(24px,4.2cqi,36px)/1 Arial,Helvetica,sans-serif!important;
+    color:var(--rhs-exam-tick-color,#176b37)!important;
+    font:600 var(--rhs-exam-tick-size,clamp(24px,4.2cqi,36px))/1 Arial,Helvetica,sans-serif!important;
   }
   #you-do .rhs-y-mark-stage .rhs-credited-mark,
   #you-do .rhs-bank-review-stage .rhs-bank-scoring,
@@ -2434,38 +2459,5 @@ body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"]
   }
   #you-do .rhs-y-mark-stage .rhs-y-model .rhs-binary-worked th {
     font-size:clamp(14px,3.3cqi,24px)!important;
-  }
-}
-
-/* J277 You Do: use the established classroom typography scale for student
-   responses and one consistent red teacher annotation across renderers.
-   Keep teacher guidance, questions, H446 and other phases unchanged. */
-@media screen {
-  #you-do:is([data-rhs-j277-adaptive="true"],[data-rhs-bank-preview="true"]),
-  body:has(a[href*="j277-hub"]) #you-do {
-    --rhs-exam-ink:"Segoe Print","Bradley Hand","Comic Sans MS","Chalkboard SE",cursive;
-    --rhs-j277-student-size:var(--lesson-type-rhs-youdo-answer,clamp(21px,1.6vw,27px));
-    --rhs-j277-tick-size:clamp(24px,2.5vw,36px);
-    --rhs-j277-tick-color:#b91c1c;
-  }
-  :is(#you-do[data-rhs-j277-adaptive="true"],#you-do[data-rhs-bank-preview="true"],body:has(a[href*="j277-hub"]) #you-do)
-    :is(.rhs-y-mark-stage .rhs-y-answer-text,
-        .rhs-y-mark-stage .rhs-y-mark > p,
-        .rhs-y-mark-stage .rhs-credited-text,
-        .rhs-bank-review-stage .rhs-bank-answer-point,
-        .rhs-bank-review-stage .rhs-graphic-answer,
-        .rhs-marked-script .rhs-response-text):not(:has(pre,code,svg,img,table)) {
-    font-family:var(--rhs-exam-ink)!important;
-    font-size:var(--rhs-j277-student-size)!important;
-    font-weight:400!important;
-    line-height:1.38!important;
-    color:#151515!important;
-  }
-  :is(#you-do[data-rhs-j277-adaptive="true"],#you-do[data-rhs-bank-preview="true"],body:has(a[href*="j277-hub"]) #you-do)
-    :is(.rhs-y-mark-stage .rhs-y-complete-response > .rhs-teacher-tick,
-        .rhs-binary-worked .rhs-teacher-tick,
-        .rhs-marked-script .rhs-teacher-tick) {
-    color:var(--rhs-j277-tick-color)!important;
-    font:600 var(--rhs-j277-tick-size)/1 Arial,Helvetica,sans-serif!important;
   }
 }
