@@ -44,3 +44,25 @@
     --lesson-type-ido-copy:var(--lesson-type-teaching-copy);
   }
 }
+
+/* You Do screen preview: same font and type hierarchy as Do Now.
+   Compact exam sheets retain a separate role; code and specialist fit rules stay independent. */
+@media screen{
+  #you-do{
+    --lesson-type-youdo-family:var(--lesson-type-sans);
+    --lesson-type-youdo-compact:var(--lesson-type-donow-question);
+    --lesson-type-youdo-single:clamp(24.3px,1.998vw,30.6px);
+    --lesson-type-youdo-review:clamp(23px,1.8vw,29px);
+    --lesson-type-youdo-answer:clamp(21px,1.6vw,27px);
+    --lesson-type-youdo-leading:1.3;
+    --lesson-type-youdo-panel-padding:clamp(14px,1.25vw,20px);
+    --lesson-type-youdo-review-gap:clamp(12px,1.4vw,20px);
+    --lesson-type-youdo-review-spacing:10px;
+    --lesson-type-h446-youdo-heading:var(--lesson-type-youdo-review);
+    --lesson-type-h446-youdo-answer:var(--lesson-type-youdo-answer);
+    --lesson-type-j277-youdo-prompt:var(--lesson-type-youdo-single);
+    --lesson-type-rhs-youdo-question:var(--lesson-type-youdo-single);
+    --lesson-type-rhs-youdo-answer:var(--lesson-type-youdo-answer);
+    font-family:var(--lesson-type-youdo-family);
+  }
+}
