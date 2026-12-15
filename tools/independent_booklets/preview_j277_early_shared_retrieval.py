@@ -17,6 +17,8 @@ import build_j277_gold_batch_006_008 as b
 import build_j277_gold_batch_009_010 as c
 import build_j277_gold_batch_011_015 as d
 import build_j277_gold_batch_016_020 as e
+import build_j277_remaining_gold as gold
+from preview_j277_shared_retrieval import connect as connect_gold
 
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -43,34 +45,24 @@ def connect(original,source,n,inline):
     assert len(references) in (2,3)
     return tasks,references
 
-def topic_for_review(n):
-    if n not in (19,20):
-        return e.topic(n)
-    # The legacy renderer checks the retired local prompt array before
-    # consulting the authoritative Code First bank. These two lessons
-    # intentionally have no local prompts; require the complete bank entry.
-    lesson=f"{n:03d}"
-    data=read(ROOT/"lessons/j277"/f"autumn2-{lesson}.json")[lesson]
-    assert len(data["r"])==4 and len(data["e"])==3 and len(data["w"])>=1 and len(data["v"])>=4
-    paper,skill,note=e.GUIDE[n]
-    index=read(e.INDEX)
-    if skill:
-        item=index["skills"][skill]
-        assert item["paper"]==paper and item["spec"] in data["s"] and n in item["lessons"]
-    qs=read(ROOT/"lessons/j277/donow-bank-20261020.json")["lessons"][lesson]["questions"]
-    assert len(qs)==4 and len(qs[1]["options"])==4
-    data["r"]=[(q["question"],q["answer"]) for q in qs]
-    data["print_retrieval"]=qs
-    cm=read(ROOT/"lessons/j277/code-first-master-20261021.json")["lessons"][lesson]
-    assert all(isinstance(cm[k],str) and cm[k].strip() for k in ("task","starter","model","expected","language"))
-    data["print_code_master"]=cm
-    data["k"]={**data["k"],"q":cm["task"],"code":cm["starter"],
-               "a":"MODEL "+cm["language"]+"\n"+cm["model"]+"\nEXPECTED RESULT: "+cm["expected"]}
-    return data,note
-
 def render(n,source,dest):
     issues=[]
-    if n<=10:
+    if n in (19,20):
+        # The old 016–020 script hard-codes CPU performance and embedded
+        # systems, but 019/020 now teach programming. Use current classroom
+        # JSON and the existing general Gold Standard renderer instead.
+        data=gold.source(n)
+        refs=connect_gold(data,source,n)
+        learning=reconcile_authored_learning(data,source,n)
+        tasks=[(q["question"],q["answer"]) for q in data["printDoNow"]]
+        with fitz.open(gold.MASTER) as pdf:
+            for i,p in enumerate(pdf):
+                gold.header(p,n,data)
+                (gold.first,gold.second,gold.third,gold.fourth)[i](p,n,data,issues)
+            pdf.set_metadata({"subject":"Review only; current lesson content with shared retrieval"})
+            pdf.save(dest,garbage=4,deflate=True)
+        gold.validate(dest,n,data,issues)
+    elif n<=10:
         module=a if n<=5 else b if n<=8 else c
         data=copy.deepcopy((module.DATA if n>=9 else module.D)[n])
         data["retrieval"],refs=connect(data["retrieval"],source,n,True)
@@ -98,7 +90,7 @@ def render(n,source,dest):
             pdf.set_metadata({"subject":"Review only; shared retrieval integration"})
             pdf.save(dest,garbage=4,deflate=True)
     else:
-        data,note=topic_for_review(n)
+        data,note=e.topic(n)
         data["r"],refs=connect(data["r"],source,n,n==16)
         tasks=data["r"]
         learning=reconcile_authored_learning(data,source,n)
