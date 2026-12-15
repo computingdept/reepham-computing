@@ -13,3 +13,7 @@ Validation: reconstruct each J277 object from its original ID, problem title and
 ## Loader and regression checks
 
 `loader.mjs` is a reusable ES module. Inject a JSON reader (local files or browser fetch via `createCodingLabReader`) into `loadCodingLab`. It validates manifest version, table paths, unique IDs, cross-table references and counts before returning the indexed database. `toJ277LegacyBank` reconstructs the existing J277 shape in manifest order. The student interface still uses its embedded bank. Run `node --test tests/coding-lab-database.test.mjs` from a checked-out pilot branch. The test deliberately compares the complete original embedded bank, including optional values and array order. No live cutover has occurred.
+
+## Runtime integration (15 December 2026)
+
+The existing page now attempts to load and validate the database before its normal initial render. On failed loading, timeout or local file use, it retains the original embedded bank. `?bank=embedded` explicitly selects that baseline for comparisons. `document.documentElement.dataset.codingLabSource` records `database`, `embedded`, or `fallback` for diagnostics. No existing student UI, challenge ID or content was rewritten. The embedded baseline is intentionally retained until browser checks pass; the Node regression still compares all 515 records to it. Browser workflow exercises fixed challenge IDs, selector changes and failed network requests. Browser and external ERL/OneNote end-to-end testing are distinct checks.

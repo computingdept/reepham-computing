@@ -1182,8 +1182,37 @@ $("copy").addEventListener("click",async()=>{const c=current,text=[c.title,c.sto
 const resources=[...document.querySelectorAll(".resource-button")];let activeResource=null;
 function setResource(id){if(workspace&&current&&id==="solutionWrap")state().solutionViewed=true;activeResource=id;resources.forEach(b=>{const on=b.dataset.panel===id;b.setAttribute("aria-expanded",String(on));$(b.dataset.panel).hidden=!on})}
 resources.forEach(b=>b.addEventListener("click",()=>setResource(activeResource===b.dataset.panel?null:b.dataset.panel)));
-$("print").addEventListener("click",()=>window.print());refreshConstructs();
-const requested=bank.find(c=>c.id===params.get("id"));
+$("print").addEventListener("click",()=>window.print());
+async function initialiseCodingLab(){
+ document.body.inert=true;
+ document.documentElement.dataset.codingLabSource="loading";
+ let timer;
+ const controller=new AbortController();
+ try{
+  if(params.get("bank")==="embedded"||location.protocol==="file:"){
+   document.documentElement.dataset.codingLabSource="embedded";
+  }else{
+   const base=new URL("../../data/database/coding_lab/",document.baseURI);
+   const request=async()=>{
+    const {loadCodingLab,toJ277LegacyBank,createCodingLabReader}=await import(new URL("loader.mjs",base).href);
+    const database=await loadCodingLab(createCodingLabReader(base.href,url=>fetch(url,{signal:controller.signal,cache:"no-cache"})));
+    const records=toJ277LegacyBank(database);
+    if(!records.length)throw new Error("Empty J277 bank");
+    return records;
+   };
+   const records=await Promise.race([request(),new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(new Error("Database loading timed out"));},5000);})]);
+   bank.splice(0,bank.length,...records);
+   document.documentElement.dataset.codingLabSource="database";
+  }
+ }catch(error){
+  console.warn("Coding Lab: using embedded fallback",error);
+  document.documentElement.dataset.codingLabSource="fallback";
+ }finally{
+  clearTimeout(timer);
+ }
+ try{
+ refreshConstructs();
+ const requested=bank.find(c=>c.id===params.get("id"));
 if(workspace&&requested){
  document.body.classList.add("workspace");document.title=requested.title+" · Coding Lab";
  $("level").value=String(requested.level);refreshConstructs();const chosenConstruct=params.get("construct");$("construct").value=constructFocus(requested).includes(chosenConstruct)?chosenConstruct:constructFocus(requested)[0];topics();if(availableTopics(requested.level,$("construct").value).includes(canonicalTopic(params.get("focus"))))$("topic").value=canonicalTopic(params.get("focus"));
@@ -1199,4 +1228,7 @@ if(workspace&&requested){
  split.addEventListener("pointerup",stop);split.addEventListener("pointercancel",stop);split.addEventListener("lostpointercapture",stop);
  split.addEventListener("keydown",e=>{let p=Number(split.getAttribute("aria-valuenow"));if(e.key==="ArrowLeft")p-=3;else if(e.key==="ArrowRight")p+=3;else if(e.key==="Home")p=30;else if(e.key==="End")p=70;else return;e.preventDefault();resize(p)});
 }else generate();
+ }finally{document.body.inert=false;}
+}
+initialiseCodingLab();
 </script></body></html>
