@@ -20,11 +20,13 @@ scope.fetch=async url=>{
   const resolved=new URL(url,'http://127.0.0.1:8765/lessons/j277/lesson-031/learn.html');
   const location=decodeURIComponent(resolved.pathname).replace(/^\/+/,'');
   const filename=rel(location);
-  return {ok:fs.existsSync(filename),json:async()=>json(location)};
+  return {ok:fs.existsSync(filename),json:async()=>json(location),text:async()=>load(location)};
 };
 vm.runInNewContext(src,scope,{filename:'assets/j277-catchup-builder.js'});
 const failures=[];
 const meta=[];
+const previewMeta=[];
+const protectedPreview=new Set(['018','035','050','094','113','120','143','156','157']);
 const expected=new Map();
 function fail(course,n,reason){failures.push({lesson:course+'-'+pad(n),reason:String(reason)});}
 function assert(ok,why){if(!ok)throw Error(why);}
@@ -91,6 +93,25 @@ async function main(){
         }
       }
       const q=validate(cfg,course,n);
+      if(course==='j277'){
+        const preview=n>=31?await scope.window.J277CatchupBuilder.buildCurriculumPreview(p):await scope.window.J277CatchupBuilder.previewAuthored(cfg);
+        const guarded=protectedPreview.has(p);
+        assert(Boolean(preview.curriculum_preview)===!guarded,'incorrect curriculum preview eligibility');
+        if(guarded){
+          assert(JSON.stringify(preview)===JSON.stringify(cfg),'protected preview changed source');
+        }else{
+          validate(preview,course,n);
+          assert(preview.estimated_minutes===15,'incorrect compact preview time target');
+          assert(preview.stages[0].questions[0].kind==='truefalse','Q1 not native true/false');
+          assert(preview.stages[0].questions[1].kind==='choice','Q2 not native choice');
+          assert(preview.stages[0].questions[0].source_question_id==='J277-L'+p+'-Q1','incorrect Q1 provenance');
+          assert(preview.stages[0].questions[1].source_question_id==='J277-L'+p+'-Q2','incorrect Q2 provenance');
+          assert(JSON.stringify(preview.stages[0].questions.slice(2))===JSON.stringify(cfg.stages[0].questions.slice(2)),'unreviewed Q3/Q4 changed');
+          assert(JSON.stringify(preview.stages[3].writing)===JSON.stringify(cfg.stages[3].writing),'written practice changed');
+          assert(preview.stages.slice(1).every(stage=>stage.questions.length>0),'empty mastery phase');
+        }
+        previewMeta.push({lesson:p,protected:guarded,questions:preview.stages.flatMap(s=>s.questions).length});
+      }
       expected.set(course+'-'+p,course==='j277'&&n===1?'Binary & Denary':cfg.title);
       const original=classroomTitle(course,n);
       meta.push({course,n,title:cfg.title,questions:q,classroomTitle:original,
@@ -98,6 +119,7 @@ async function main(){
     }catch(err){fail(course,n,'STATIC: '+err.message);}
   }
   console.log('Static audit: '+meta.length+'/'+ids.length+' lesson routes and configs passed');
+  console.log('J277 curriculum preview checks: '+previewMeta.length+'/164; '+previewMeta.filter(r=>r.protected).length+' protected routes');
   const titleMismatch=meta.filter(m=>!m.titleMatch);
   console.log('Classroom title mismatches: '+titleMismatch.length);
   for(const m of titleMismatch.slice(0,30))console.log('TITLE: '+m.course+'-'+pad(m.n)+' expected '+m.classroomTitle+' got '+m.title);
@@ -140,7 +162,7 @@ async function main(){
   await context.close();
   await browser.close();
   const report={checked:ids.length,static_passed:meta.length,browser_passed:pass,
-    title_mismatch:titleMismatch,failures};
+    title_mismatch:titleMismatch,curriculum_preview:{checked:previewMeta.length,eligible:previewMeta.filter(r=>!r.protected).length,protected:previewMeta.filter(r=>r.protected).length,details:previewMeta,scope:'configuration execution only; browser checks below test published routes'},failures};
   const reportPath=rel('qa/catchup/audit-result.json');
   fs.writeFileSync(reportPath,JSON.stringify(report,null,2)+'\n');
   console.log('FULL COURSE: '+pass+'/'+ids.length+' passed interactive browser checks; '+failures.length+' failures');
