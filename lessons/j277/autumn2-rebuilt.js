@@ -2646,7 +2646,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
 </style>`;
  const sharedHead=(number,title,year11=false)=>`<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson ${number} · ${escape(title)}</title><meta name="description" content="OCR J277 Year ${year11?11:10} lesson ${number}: ${escape(title)}.">
  <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-base.css?v=20261025-exit-unified1">
- <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-classroom.css?v=20261128-ido-cumulative1">
+ <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-classroom.css?v=20261215-exam-working1">
  <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-print.css?v=20260929-1815">
  <link rel="stylesheet" href="../../../assets/j277/code-first.css?v=20261013-logo1"><link rel="stylesheet" href="../../../assets/j277/classroom-polish.css?v=20261214-authoredtrace12">${lessonStyles}<link rel="stylesheet" href="../../../assets/j277/new-learning.css?v=20261213-erl-compact1"><link rel="stylesheet" href="../../../assets/classroom-visual-zoom.css?v=20261213-dockedzoom1"></head>`;
  // J277 I Do / We Do presentation pilot only; preserve authored examples and reveal order.
@@ -2721,13 +2721,14 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
   const rhsSharedYouDoData=rhsSharedYouDoEnabled?{
     lesson:String(number),code:lesson.k,priorExam:rhsPriorExam,
     questions:rhsSourceQuestions,preview:rhsPreviewRequested,
+    workedMarkup:rhsSourceQuestions.map(q=>renderExamWorking(lesson,q[0],q[1])),
     visuals:(lesson.examVisuals||[]).map((v,i)=>
       v && !(String(number)==="021" && i===2 && v.title==="Two different network extents")?diagram(v):"")
   }:null;
   const rhsSharedYouDoHead=rhsSharedYouDoEnabled?
     '<link rel="stylesheet" href="../../../assets/rhs-youdo/youdo-presentation-20261122-compact.css?v='+(lesson.k?.pairedTasks?'20261202-code-pair1':'3760e602b5bb')+'">':"";
   const rhsSharedYouDoSetup=rhsSharedYouDoEnabled?
-    '<script src="../../../assets/h446-y13/h446-you-do.js?v=3760e602b5bb"></script><script src="../../../assets/rhs-youdo/youdo-presentation-20261122-compact.js?v='+(lesson.k?.pairedTasks?'20261202-code-pair1':'3760e602b5bb')+'"></script><script>window.RHSYouDoTrial.installJ277('+JSON.stringify(rhsSharedYouDoData).replace(/</g,"\\u003c")+');</script>':"";
+    '<script src="../../../assets/h446-y13/h446-you-do.js?v=3760e602b5bb"></script><script src="../../../assets/rhs-youdo/youdo-presentation-20261122-compact.js?v='+(lesson.examWorked?'20261215-exam-working1':lesson.k?.pairedTasks?'20261202-code-pair1':'3760e602b5bb')+'"></script><script>window.RHSYouDoTrial.installJ277('+JSON.stringify(rhsSharedYouDoData).replace(/</g,"\\u003c")+');</script>':"";
   // J277-only default presentation: one independent question per screen,
   // with every authored marking scheme revealed only after all questions.
   // Assessment, timed-practice and existing opt-in pilots keep their own flow.
@@ -2781,12 +2782,28 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
    ${pilotSetup}${rhsSharedYouDoSetup}${weDoSkillSetup}<script src="../../../assets/h446-lesson/lesson.js?v=${lessonControllerVersion}"></script>${rhsYear11BankActiveSetup}${newLearningSync}${idoSync}${y11Sync}${defaultYouDo}<script type="module">import {installDoNowErlStepper} from "../../../assets/j277/erl-stepper.js?v=20261213-erl-test-runs1";installDoNowErlStepper(window.J277Autumn2?.renderErlPanel).catch(error=>console.warn("J277 ERL stepper:",error));</script>${lesson.doNowModelPilot?'<script type="module" src="../../../assets/j277/modelled-guided-donow-pilot.js?v=20261214-click8"></script>':""}<script src="../../../assets/classroom-visual-zoom.js?v=20261213-dockedzoom1"></script></body></html>`;
   document.open();document.write(html);document.close();
  }
+
+ // Structured examination working is opt-in, matched to the exact source
+ // question and answer. Never infer a mark award or change Code First.
+ function renderExamWorking(lesson,question,answer){
+  const w=lesson.examWorked?.find(item=>item.question===question&&item.answer===answer);
+  if(!w||!Array.isArray(w.headers)||!w.headers.length||!Array.isArray(w.rows)||
+     !w.rows.every(row=>Array.isArray(row)&&row.length===w.headers.length)||
+     !Array.isArray(w.lines)||!w.lines.length)return "";
+  return '<div class="rhs-binary-worked" data-example-count="1"><div class="rhs-binary-example">'+
+    '<div class="rhs-binary-title">'+escape(w.title)+'</div><table aria-label="'+escape(w.title)+' working grid"><thead><tr>'+
+    w.headers.map(x=>'<th scope="col">'+escape(x)+'</th>').join("")+'</tr></thead><tbody>'+
+    w.rows.map(row=>'<tr>'+row.map(x=>'<td>'+escape(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table>'+
+    w.lines.map((line,i)=>'<div class="rhs-binary-line"><span>'+escape(line)+'</span>'+
+      (i===w.lines.length-1?'<span class="rhs-teacher-tick" aria-label="Correct complete response">✓</span>':'')+'</div>').join("")+
+    '</div></div>';
+ }
  function renderAnswers(number,lesson){
   const questions=[lesson.k.q+(lesson.year11?"\n\n"+lesson.k.p.map((p,i)=>(i+1)+". "+p).join("\n"):""),...(lesson.priorExam?[lesson.priorExam.q]:[]),...lesson.e.map(a=>a[0]),...(lesson.year11&&lesson.challenge?[lesson.challenge.stretch.task,lesson.challenge.mastery.task]:[])];
   const answers=[lesson.k.a,...(lesson.priorExam?[lesson.priorExam.a]:[]),...lesson.e.map(a=>a[1]),...(lesson.year11&&lesson.challenge?[lesson.challenge.stretch.answer,lesson.challenge.mastery.answer]:[])];
-  const sections=arr(questions,(q,i)=>`<section class="answer-stage"${i?' hidden':''}><article class="solution-card"><div class="answer-card-pair"><div class="question-pane"><span class="phase-tag">${i===0?"CODE FIRST · OCR ERL":i===1&&lesson.priorExam?"PREVIOUS LEARNING · LESSON "+escape(lesson.priorExam.from):lesson.challenge&&i>lesson.e.length+(lesson.priorExam?1:0)?(i===lesson.e.length+(lesson.priorExam?1:0)+1?"STRETCH · WORKED ANSWER":"MASTERY · WORKED ANSWER"):"EXAM QUESTION "+(i-(lesson.priorExam?1:0))+" OF "+lesson.e.length}</span><h2>${i===0?"Coding task · "+escape(lesson.t):"Question"}</h2><p>${escape(q)}</p>${i===0?`<pre class="solution-code">${escape(lesson.k.code)}</pre>`:""}</div><div class="answer-pane"><span class="phase-tag">MODEL ANSWER · MARKING POINTS</span><h2>Worked answer ${i+1} of ${questions.length}</h2><pre class="solution-code">${escape(answers[i])}</pre></div></div></article></section>`);
+  const sections=arr(questions,(q,i)=>`<section class="answer-stage"${i?' hidden':''}><article class="solution-card"><div class="answer-card-pair"><div class="question-pane"><span class="phase-tag">${i===0?"CODE FIRST · OCR ERL":i===1&&lesson.priorExam?"PREVIOUS LEARNING · LESSON "+escape(lesson.priorExam.from):lesson.challenge&&i>lesson.e.length+(lesson.priorExam?1:0)?(i===lesson.e.length+(lesson.priorExam?1:0)+1?"STRETCH · WORKED ANSWER":"MASTERY · WORKED ANSWER"):"EXAM QUESTION "+(i-(lesson.priorExam?1:0))+" OF "+lesson.e.length}</span><h2>${i===0?"Coding task · "+escape(lesson.t):"Question"}</h2><p>${escape(q)}</p>${i===0?`<pre class="solution-code">${escape(lesson.k.code)}</pre>`:""}</div><div class="answer-pane"><span class="phase-tag">MODEL ANSWER · MARKING POINTS</span><h2>Worked answer ${i+1} of ${questions.length}</h2>${(i>0&&renderExamWorking(lesson,q,answers[i]))||`<pre class="solution-code">${escape(answers[i])}</pre>`}</div></div></article></section>`);
   const html=`<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson ${number} · Worked answers</title>
-   <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-base.css?v=20261025-exit-unified1"><link rel="stylesheet" href="../../../assets/h446-lesson/lesson-classroom.css?v=20261127-flowchart-code1">
+   <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-base.css?v=20261025-exit-unified1"><link rel="stylesheet" href="../../../assets/h446-lesson/lesson-classroom.css?v=20261215-exam-working1">
    <style>body.answer-page{height:100vh;overflow:hidden;background:var(--paper)}.answer-toolbar{height:56px;position:fixed;left:0;right:0;top:0;z-index:30;padding:0 3vw;display:flex;align-items:center;gap:18px;background:#fff;border-bottom:1px solid var(--line)}.answer-toolbar a{font-weight:850;text-decoration:none}.answer-counter{margin-left:auto;font-size:15px}.answer-stage[hidden]{display:none!important}main.answer-stage-wrap{height:100vh;margin:0;max-width:none;padding:72px 3vw 76px}.answer-stage{height:100%;display:flex;gap:14px}.solution-card{min-width:0;max-width:100%;overflow:auto;flex:1;border:1px solid var(--line);background:white;border-radius:12px;padding:20px}.solution-code{white-space:pre-wrap;line-height:1.5}.answer-card-pair{display:grid;grid-template-columns:minmax(280px,1fr) minmax(300px,1.25fr);gap:18px}.question-pane,.answer-pane{padding:16px;border-radius:12px}.question-pane{background:#f0f8f4;border:1px solid #c8dace}.answer-pane{background:#fff;border:1px solid #c8dace}.question-pane p{white-space:pre-wrap;line-height:1.55}.answer-controls{position:fixed;left:0;right:0;bottom:0;height:62px;padding:8px 3vw;display:flex;align-items:center;gap:12px;background:white;border-top:1px solid var(--line)}.answer-controls button,.answer-controls a{font:inherit;font-weight:800;border:1px solid var(--line);border-radius:9px;padding:9px 14px;background:white;cursor:pointer;text-decoration:none}.answer-controls #next-answer{margin-left:auto;background:var(--green);color:white}@media(max-width:900px){.answer-card-pair{grid-template-columns:1fr}body.answer-page{height:auto;overflow:auto}.answer-toolbar{position:sticky;height:auto;min-height:56px;padding:10px 14px;flex-wrap:wrap}main.answer-stage-wrap{height:auto;padding:16px 12px 80px}.answer-stage{height:auto}.solution-card{overflow:visible}.answer-controls{position:sticky;bottom:0}}</style></head>
    <body class="answer-page"><header class="answer-toolbar"><a href="index.html#you-do">← Back to You Do</a><strong>LESSON ${number} · WORKED ANSWERS</strong><span class="answer-counter" id="answer-counter">Answer 1 of ${questions.length}</span></header>
    <main class="answer-stage-wrap">${sections}</main><div class="answer-controls"><button type="button" id="previous-answer" disabled>← Previous</button><a href="index.html#you-do">Return to lesson</a><button type="button" id="next-answer">Next answer →</button></div>
