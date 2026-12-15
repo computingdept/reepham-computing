@@ -130,7 +130,21 @@ def resolve_all():
         links=banks[lesson]
         questions=select_questions(links,lesson)
         blockers=[]
-        if len(complete)!=len(knowledge):
+        incomplete_review=[]
+        for row in knowledge:
+            if row in complete:
+                continue
+            reference="shared reference outside stages" in row.get("source_note","")
+            if norm(row.get("worked_text_example","")):
+                kind="example_only"
+            elif reference and norm(row.get("visual_dependency","")):
+                kind="visual_reference_panel"
+            else:
+                kind="source_check_required"
+            incomplete_review.append({"order":row["stage_order"],"title":row["stage_title"],
+                                      "kind":kind,"reference_panel":reference,
+                                      "source_path":row["source_path"],"source_note":row.get("source_note","")})
+        if any(r["kind"]=="source_check_required" for r in incomplete_review):
             blockers.append("incomplete_new_learning_rows")
         if visuals or any(r["visual_dependency"] for r in reading):
             blockers.append("visual_selection_and_render_review")
@@ -145,10 +159,7 @@ def resolve_all():
                "objectives":[{"order":r["objective_order"],"text":r["objective_text"]} for r in objectives],
                "knowledge":reading,"vocabulary":[{"order":r["term_order"],"term":r["term"],"definition":r["definition"]} for r in vocab],
                "blank_knowledge_orders":[r["stage_order"] for r in knowledge if r not in complete],
-               "incomplete_source_review":[{"order":r["stage_order"],"title":r["stage_title"],
-                   "kind":"example_only" if norm(r.get("worked_text_example","")) else
-                          "visual_only_candidate" if norm(r.get("visual_dependency","")) else "source_check_required",
-                   "source_path":r["source_path"]} for r in knowledge if r not in complete],
+               "incomplete_source_review":incomplete_review,
                "visual_references":visuals,"linked_skills":[{"bank_path":p,"id":s.get("id",s.get("key")),"title":s["title"]} for p,s in links],
                "questions":questions,"blockers":blockers,"mastery_target":8,"bank_question_total":total}
 
@@ -213,7 +224,7 @@ def render(payload,out):
     story.extend(bold_pair(r["term"],r["definition"]) for r in payload["vocabulary"])
     if "visual_selection_and_render_review" in payload["blockers"]:
         story.append(p("Review draft: consult the original lesson's New Learning diagrams; printable visual selection is not yet verified.","small"))
-    if payload["blank_knowledge_orders"]:
+    if "incomplete_new_learning_rows" in payload["blockers"]:
         story.append(p("Review draft: some shared New Learning records require source checking.","small"))
     # Reading-only PDF: keep knowledge-check candidates and answer metadata
     # in the review JSON for later online integration, never in the pupil print.
@@ -242,9 +253,10 @@ def main():
         counts["reading_sources"]+=1
         counts["explicit_bank_link"]+=bool(payload["linked_skills"])
         counts["ten_text_mcq_candidates"]+=len(payload["questions"])==10
-        counts["incomplete_knowledge_rows"]+=bool(payload["blank_knowledge_orders"])
+        counts["nonprose_source_lessons"]+=bool(payload["blank_knowledge_orders"])
+        counts["incomplete_knowledge_rows"]+="incomplete_new_learning_rows" in payload["blockers"]
         counts["visual_review"]+="visual_selection_and_render_review" in payload["blockers"]
-        for kind in ("example_only","visual_only_candidate","source_check_required"):
+        for kind in ("example_only","visual_reference_panel","source_check_required"):
             counts[kind+"_rows"]+=sum(r["kind"]==kind for r in payload["incomplete_source_review"])
         record={"lesson_id":lesson,"title":payload["title"],"status":"review_only","questions":len(payload["questions"]),
                 "blockers":payload["blockers"],"linked_skills":payload["linked_skills"],
