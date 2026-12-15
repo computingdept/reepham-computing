@@ -94,6 +94,42 @@ def select_questions(links,lesson):
                 break
     return chosen
 
+# Additional topic references reviewed against the current lesson objectives.
+# Partial-coverage candidates, not approved ten-question quizzes.
+REVIEW_TOPIC_LINKS={
+    "015":{"142-arrays":"Map a move to row/column; two-dimensional arrays.",
+           "221-a":"Branching and valid/invalid move decisions."},
+    "032":{"221-a":"Input validation uses branching and iteration.",
+           "142-arrays":"Explicit synoptic objective: arrays.",
+           "142-records":"Explicit synoptic objective: records.",
+           "142-lists":"Explicit synoptic objective: lists.",
+           "142-tuples":"Explicit synoptic objective: tuples."},
+    "034":{"142-hash":"Hash tables, collisions and duplicate accounts."},
+    "210":{"221-loops":"Loop bounds and termination.",
+           "142-arrays":"Array index validity.",
+           "23-binary":"Binary-search boundary updates."},
+    "290":{"12-paging":"Paging misconception.",
+           "13-sql-join":"Join and unmatched-row misconceptions."},
+    "313":{"11-performance":"Clock speed and cache.",
+           "12-interrupts":"Interrupts and OS services.",
+           "12-short-scheduling":"CPU job scheduling."},
+    "317":{"23-binary":"Sorted input, boundary cases and binary-search trace.",
+           "23-complexity":"Algorithm efficiency and comparison."},
+    "319":{"23-binary":"Correct binary-search bound updates.",
+           "221-b":"Recursive termination.",
+           "23-complexity":"Justify complexity with evidence."},
+}
+REVIEW_SPECIAL_CASES={
+    "237":"Testing types and regression testing require a topic-specific question search; development-model questions alone are insufficient.",
+    "280":"Timed assessment; select questions only if a separate catch-up check is appropriate.",
+    "306":"Timed Paper 1 assessment; preserve independent assessment.",
+    "308":"Timed Paper 2 assessment; preserve independent assessment.",
+    "316":"Extended-response technique; generic factual questions do not assess the stated objectives.",
+    "318":"Targeted reteaching depends on identified misconceptions.",
+    "320":"Final synoptic readiness; question selection depends on revision priorities.",
+}
+
+
 def mapping_candidates(catalogue,links,meta,objectives,lesson):
     # Review suggestions only: specification overlap and literal topic overlap
     # are evidence for a reviewer, not proof of objective alignment.
@@ -116,17 +152,20 @@ def mapping_candidates(catalogue,links,meta,objectives,lesson):
                         for r,terms in zip(objectives,objective_terms) if terms & skill_title]
         same_spec=bool(lesson_refs & refs(skill.get('spec','')))
         linked=identity(path,skill) in explicit
-        if not (linked or shared or (same_spec and objective_hits)):
+        review_reason=REVIEW_TOPIC_LINKS.get(lesson,{}).get(identity(path,skill)[1],"")
+        if not (linked or review_reason or shared or (same_spec and objective_hits)):
             continue
         count=sum(1 for _ in choice_candidates(path,skill,lesson))
         score=10*len(shared)+3*sum(len(x['terms']) for x in objective_hits)+4*same_spec
         results.append({'bank_path':path,'skill_id':identity(path,skill)[1],'title':skill['title'],
                         'spec':skill.get('spec',''),'explicit_link':linked,'same_spec_reference':same_spec,
                         'shared_title_terms':shared,'objective_term_hits':objective_hits,
-                        'eligible_question_count':count,'score':score,'status':'candidate_unverified'})
-    results.sort(key=lambda x:(not x['explicit_link'],-x['score'],x['bank_path'],str(x['skill_id'])))
+                        'eligible_question_count':count,'score':score,'review_reason':review_reason,
+                        'status':'candidate_unverified'})
+    results.sort(key=lambda x:(not x['explicit_link'],not bool(x['review_reason']),-x['score'],x['bank_path'],str(x['skill_id'])))
     return {'existing_links':[x for x in results if x['explicit_link']],
-            'suggestions':[x for x in results if not x['explicit_link']][:8]}
+            'suggestions':[x for x in results if not x['explicit_link']][:8],
+            'special_case_review':REVIEW_SPECIAL_CASES.get(lesson,'')}
 
 
 def resolve_all():
