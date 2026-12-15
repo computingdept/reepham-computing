@@ -53,8 +53,14 @@ def review_master(path,out,n,source):
             for coords,value in zip(rects,values):
                 rect=fitz.Rect(coords)
                 size=8.0 if page_idx==0 else 7.3
-                result=page.insert_textbox(rect,value,fontsize=size,fontname="helv",color=(.10,.24,.27))
-                assert result>=0,(n,page_idx,"text fit",value)
+                if n==2 and page_idx==0 and coords==rects[0]:
+                    # Existing single-line slot is only 12pt high. A baseline
+                    # fits the measured glyph bounds without textbox padding.
+                    assert fitz.get_text_length(value,fontname="helv",fontsize=size)<=rect.width
+                    page.insert_text(fitz.Point(rect.x0+1,rect.y0+8.8),value,fontsize=size,fontname="helv",color=(.10,.24,.27))
+                else:
+                    result=page.insert_textbox(rect,value,fontsize=size,fontname="helv",color=(.10,.24,.27))
+                    assert result>=0,(n,page_idx,"text fit",value)
                 assert norm(value) in norm(page.get_textbox(rect)),(n,page_idx,"replacement text",value)
         pdf.set_metadata({"subject":"REVIEW ONLY: shared retrieval; visual approval required"})
         pdf.save(dest,garbage=4,deflate=True)
