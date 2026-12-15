@@ -2840,9 +2840,9 @@
       ],
       "learningFocus": "Reuse one procedure for different combinations of three arguments.",
       "req": [
-        "Define showLine with three parameters and calculate the line cost inside it.",
-        "Input the two quantities in the main program.",
-        "Call the same procedure twice, supplying the correct names, quantities and unit prices."
+        "Define showLine with parameters itemName, quantity and unitPrice. Calculate the line cost and display the name, a colon and the cost with no spaces.",
+        "Ask how many badges and how many cards are being bought.",
+        "Call showLine twice, first using Badge and £2, then Card and £3, with the appropriate quantities."
       ],
       "hints": [
         "Use procedure showLine(itemName,quantity,unitPrice).",
@@ -2964,8 +2964,8 @@
       "learningFocus": "Pass the returned value of one function into a second function.",
       "req": [
         "Define area(width,height) to return the rectangular area.",
-        "Define paintNeeded(panelArea) to return the required paint.",
-        "Input both dimensions, call the functions in order and display the final result."
+        "Define paintNeeded(panelArea) to return three times the area.",
+        "Ask for the width and height in whole centimetres, both greater than zero. Call area, pass its result to paintNeeded and display the final result."
       ],
       "hints": [
         "Use return width * height.",
@@ -3086,9 +3086,9 @@
       ],
       "learningFocus": "Use local intermediate variables and return a formatted string.",
       "req": [
-        "Define formatTime(totalSeconds) and calculate minutes and seconds within it.",
-        "Convert both calculated values to strings and return them joined with a colon.",
-        "Input the elapsed seconds and call the function from the main program."
+        "Define formatTime(totalSeconds). Use DIV and MOD to calculate whole minutes and remaining seconds.",
+        "Convert both results to strings and return them joined by a colon.",
+        "Ask for the elapsed seconds (0 to 3599), call the function and display the result."
       ],
       "hints": [
         "Use minutes = totalSeconds DIV 60 and seconds = totalSeconds MOD 60.",
@@ -3211,8 +3211,8 @@
       "learningFocus": "Return a different value from each branch within a function.",
       "req": [
         "Define ticketPrice with an age parameter.",
-        "Inside the function, use selection to return the appropriate price.",
-        "Input the age in the main program, store the function result and display it."
+        "Inside the function, use if/else with a return statement in each branch to return the appropriate price.",
+        "Ask for the visitor's age in whole years, call the function, store its result and display it."
       ],
       "hints": [
         "Use if age < 16 then.",
@@ -3317,9 +3317,9 @@
       ],
       "learningFocus": "Reuse a two-parameter Boolean function and combine its returned flags.",
       "req": [
-        "Define canDispatch(weight,limit) to return a comparison.",
-        "Input the weight and two limits; call the function twice and store both flags.",
-        "Use AND in selection to output Both or Not both."
+        "Define canDispatch(weight,limit) to return true if weight is no greater than limit, or false otherwise.",
+        "Ask for the parcel weight, van limit and bicycle limit in that order, using whole numbers. Call the function twice and store both results.",
+        "Use AND in selection to display Both if both results are true; otherwise display Not both."
       ],
       "hints": [
         "Use return weight <= limit.",
@@ -3438,9 +3438,9 @@
       ],
       "learningFocus": "Use two parameters in a local calculation and selection within a procedure.",
       "req": [
-        "Define showImprovement with oldTime and newTime parameters.",
-        "Calculate the difference inside the procedure, then select the output using that difference.",
-        "Input both times in the main program and call the procedure with the correct argument order."
+        "Define a procedure showImprovement with oldTime and newTime parameters.",
+        "Inside the procedure, subtract the new time from the old time. If the difference is greater than zero, display Saved followed by a colon and the difference; otherwise display No improvement.",
+        "Ask for the old and new times in whole seconds, both greater than zero. Call the procedure once in the correct order."
       ],
       "hints": [
         "Use saved = oldTime - newTime.",
@@ -3678,9 +3678,9 @@
       ],
       "learningFocus": "Calculate a result using a condition-controlled loop inside a function.",
       "req": [
-        "Define countdownTotal and initialise a local running total and counter.",
-        "Inside the function, use a while loop to add the counter and reduce it by one until it is no longer positive.",
-        "Return the total after the loop; call the function from the main program and display the result."
+        "Define countdownTotal(startNumber) and initialise a local running total and counter.",
+        "Inside the function, use a while loop to add the counter and reduce it by one until it reaches zero.",
+        "Return the total after the loop. Ask for a starting number from 0 to 6, call the function and display the result."
       ],
       "hints": [
         "Set total = 0 and counter = startNumber.",
@@ -3825,9 +3825,9 @@
       ],
       "learningFocus": "Feed a returned result back into the next call to maintain state.",
       "req": [
-        "Define nextBalance with two parameters and return their sum.",
-        "Input the initial balance, then use a for loop to input exactly three deposits.",
-        "Call nextBalance on every iteration, replace the current balance with its return value, and output the final balance."
+        "Define nextBalance(balance,deposit) to return their sum.",
+        "Ask for the initial balance in whole pounds. Use a for loop to input three whole-pound deposits.",
+        "On each iteration, call nextBalance and replace the balance with its returned value. Display the final balance after the loop."
       ],
       "hints": [
         "Use return balance + deposit.",

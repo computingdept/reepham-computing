@@ -1,1 +1,3976 @@
-[{"id":"j277-281-ocr-erl","challenge_id":"j277-281","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"281","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["1D arrays"],"learningFocus":"Derive an array index and a within-band offset using DIV and MOD.","req":["Store the three rates in an array and calculate the three base charges in a second array.","Input the duration; calculate the hour-band index and remaining minutes.","Retrieve the matching base and rate, calculate and output the total charge."],"hints":["The bases are zero, 60 times the first rate, and that base plus 60 times the second rate.","Use minutes DIV 60 for the index and minutes MOD 60 for the remainder.","Add base[band] to rates[band] times remaining."],"inlineHints":["The bases are zero, 60 times the first rate, and that base plus 60 times the second rate.","Use minutes DIV 60 for the index and minutes MOD 60 for the remainder.","Add base[band] to rates[band] times remaining."],"developmentChecks":["Check the base array is 0, 240, 420.","Enter 75 and check band = 1, remaining = 15.","Check 285 pence is printed; test exact hour changes."],"tests":[["75","285","Normal"],["0","0","Boundary"],["59","236","Boundary"],["60","240","Boundary"],["119","417","Boundary"],["120","420","Boundary"],["179","538","Boundary"]],"code":"array rates[3]\narray base[3]\nrates[0] = 4\nrates[1] = 3\nrates[2] = 2\nbase[0] = 0\nbase[1] = base[0] + 60 * rates[0]\nbase[2] = base[1] + 60 * rates[1]\nminutes = int(input(\"Hire minutes\"))\nband = minutes DIV 60\nremaining = minutes MOD 60\ncharge = base[band] + remaining * rates[band]\nprint(charge)","extra":"Extend the tariff to include durations up to 239 minutes.","visual":{"kind":"example","lines":["CHARGING TARIFF","75"],"caption":"Example input"},"trace":{"input":"75","multipleInputs":false,"headers":["Line","base[1]","base[2]","minutes","band","remaining","charge","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13],"algorithm":"Store rates → Build base charges → Input duration → Find band and remainder → Calculate and output charge."},"flow":{"kind":"sequence","steps":[["process","Store rates and base charges"],["io","Input hire duration"],["process","Calculate band and remainder"],["process","Calculate indexed charge"],["io","Output charge in pence"]]}}},{"id":"j277-282-ocr-erl","challenge_id":"j277-282","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"282","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["1D arrays"],"learningFocus":"Use indexed values in distance calculations and resolve a tie explicitly.","req":["Store the four positions and input target and candidate indices.","Calculate the squared difference between each candidate position and the target.","Use one decision to choose the smaller squared distance, or the lower index if tied; output that index."],"hints":["Use positions[firstIndex] and positions[secondIndex].","Multiply each difference by itself to obtain a non-negative value.","Use firstSquare < secondSquare OR (firstSquare == secondSquare AND firstIndex < secondIndex)."],"inlineHints":["Use positions[firstIndex] and positions[secondIndex].","Multiply each difference by itself to obtain a non-negative value.","Use firstSquare < secondSquare OR (firstSquare == secondSquare AND firstIndex < secondIndex)."],"developmentChecks":["Enter 50, 2, 1 and check differences are 20 and -20.","Check both squared distances are 400.","Check index 1 is displayed; test a non-tie too."],"tests":[["50, 2, 1","1","Boundary"],["50, 1, 2","1","Boundary"],["0, 3, 0","0","Boundary"],["100, 0, 3","3","Boundary"],["68, 1, 2","2","Normal"],["15, 0, 1","0","Normal"]],"code":"array positions[4]\npositions[0] = 10\npositions[1] = 30\npositions[2] = 70\npositions[3] = 90\ntarget = int(input(\"Target position\"))\nfirstIndex = int(input(\"First candidate\"))\nsecondIndex = int(input(\"Second candidate\"))\nfirstDifference = positions[firstIndex] - target\nsecondDifference = positions[secondIndex] - target\nfirstSquare = firstDifference * firstDifference\nsecondSquare = secondDifference * secondDifference\nif firstSquare < secondSquare OR (firstSquare == secondSquare AND firstIndex < secondIndex) then\n    print(firstIndex)\nelse\n    print(secondIndex)\nendif","extra":"Change the tie rule to choose the higher index.","visual":{"kind":"example","lines":["NEAREST STATION","50, 2, 1"],"caption":"Example input"},"trace":{"input":"50, 2, 1","multipleInputs":true,"headers":["Line","target","firstIndex","secondIndex","firstDifference","secondDifference","firstSquare","secondSquare","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,16],"algorithm":"Store station positions → Input target and candidates → Calculate squared distances → Compare with tie rule → Output index."},"flow":{"kind":"selection","steps":[["process","Store station positions"],["io","Input target and indices"],["process","Calculate squared distances"]],"decision":"First closer or lower tie?","yes":"Output first index","no":"Output second index"}}},{"id":"j277-283-ocr-erl","challenge_id":"j277-283","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"283","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["1D arrays"],"learningFocus":"Compare aligned arrays with a tolerance and combine a majority of three Boolean results.","req":["Store expected and actual readings in two arrays.","Calculate a Boolean pass result for each sensor by comparing its reading against both tolerance limits.","Use one decision to test whether any pair of sensors passes, then output Continue or Recalibrate."],"hints":["Declare two three-element arrays.","For sensor 0 use actual[0] >= expected[0] - 2 AND actual[0] <= expected[0] + 2; repeat for the other two.","At least two pass when (passA AND passB) OR (passA AND passC) OR (passB AND passC)."],"inlineHints":["Declare two three-element arrays.","For sensor 0 use actual[0] >= expected[0] - 2 AND actual[0] <= expected[0] + 2; repeat for the other two.","At least two pass when (passA AND passB) OR (passA AND passC) OR (passB AND passC)."],"developmentChecks":["Enter 22, 38, 70 and check the two arrays.","Check passA and passB are true and passC is false.","Check Continue is displayed; move reading 22 to 23 and check Recalibrate."],"tests":[["22, 38, 70","Continue","Boundary"],["23, 38, 70","Recalibrate","Boundary"],["20, 40, 60","Continue","Normal"],["0, 0, 0","Recalibrate","Normal"],["90, 42, 58","Continue","Boundary"],["18, 99, 62","Continue","Boundary"]],"code":"array expected[3]\narray actual[3]\nexpected[0] = 20\nexpected[1] = 40\nexpected[2] = 60\nactual[0] = int(input(\"Sensor 1\"))\nactual[1] = int(input(\"Sensor 2\"))\nactual[2] = int(input(\"Sensor 3\"))\npassA = actual[0] >= expected[0] - 2 AND actual[0] <= expected[0] + 2\npassB = actual[1] >= expected[1] - 2 AND actual[1] <= expected[1] + 2\npassC = actual[2] >= expected[2] - 2 AND actual[2] <= expected[2] + 2\nif (passA AND passB) OR (passA AND passC) OR (passB AND passC) then\n    print(\"Continue\")\nelse\n    print(\"Recalibrate\")\nendif","extra":"Require all three sensors to pass instead.","visual":{"kind":"example","lines":["CALIBRATION VOTE","22, 38, 70"],"caption":"Example input"},"trace":{"input":"22, 38, 70","multipleInputs":true,"headers":["Line","actual","passA","passB","passC","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13],"algorithm":"Store expected and actual readings → Calculate three pass flags → Test majority → Output action."},"flow":{"kind":"selection","steps":[["process","Store expected readings"],["io","Input three actual readings"],["process","Calculate three pass flags"]],"decision":"At least two pass?","yes":"Output Continue","no":"Output Recalibrate"}}},{"id":"j277-284-ocr-erl","challenge_id":"j277-284","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"284","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["1D arrays"],"learningFocus":"Use complementary array aggregates and a two-sided tolerance decision.","req":["Input four weights into an array and read the proposed front indices.","Calculate the overall total, then the front total from the indexed weights and the rear total by subtraction.","Compare front minus rear with the inclusive limits -3 and 3; output the classification."],"hints":["Add all four array elements for overallTotal.","Use weights[firstIndex] + weights[secondIndex] for frontTotal and overallTotal - frontTotal for rearTotal.","Use difference >= -3 AND difference <= 3."],"inlineHints":["Add all four array elements for overallTotal.","Use weights[firstIndex] + weights[secondIndex] for frontTotal and overallTotal - frontTotal for rearTotal.","Use difference >= -3 AND difference <= 3."],"developmentChecks":["Enter 4, 5, 6, 6, 0, 1 and check overallTotal is 21.","Check frontTotal is 9, rearTotal is 12 and difference is -3.","Check Balanced; try a difference of 4 to test the limit."],"tests":[["4, 5, 6, 6, 0, 1","Balanced","Boundary"],["4, 5, 6, 6, 2, 3","Balanced","Boundary"],["4, 4, 6, 6, 0, 1","Unbalanced","Boundary"],["4, 4, 6, 6, 2, 3","Unbalanced","Boundary"],["5, 5, 5, 5, 1, 3","Balanced","Normal"]],"code":"array weights[4]\nweights[0] = int(input(\"Package 1\"))\nweights[1] = int(input(\"Package 2\"))\nweights[2] = int(input(\"Package 3\"))\nweights[3] = int(input(\"Package 4\"))\nfirstIndex = int(input(\"First front index\"))\nsecondIndex = int(input(\"Second front index\"))\noverallTotal = weights[0] + weights[1] + weights[2] + weights[3]\nfrontTotal = weights[firstIndex] + weights[secondIndex]\nrearTotal = overallTotal - frontTotal\ndifference = frontTotal - rearTotal\nif difference >= -3 AND difference <= 3 then\n    print(\"Balanced\")\nelse\n    print(\"Unbalanced\")\nendif","extra":"Let the driver input the maximum allowed difference.","visual":{"kind":"example","lines":["BALANCED CARGO","4, 5, 6, 6, 0, 1"],"caption":"Example input"},"trace":{"input":"4, 5, 6, 6, 0, 1","multipleInputs":true,"headers":["Line","weights","firstIndex","secondIndex","overallTotal","frontTotal","rearTotal","difference","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13],"algorithm":"Input weights and front indices → Calculate overall and front totals → Derive rear total and difference → Test tolerance → Output result."},"flow":{"kind":"selection","steps":[["io","Input weights and indices"],["process","Calculate overall and front"],["process","Derive rear and difference"]],"decision":"Difference within ±3?","yes":"Output Balanced","no":"Output Unbalanced"}}},{"id":"j277-285-ocr-erl","challenge_id":"j277-285","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"285","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["1D arrays"],"learningFocus":"Populate an input array and a frequency table in one pass using calculated indices.","req":["Declare the response and frequency arrays; initialise all four frequencies to zero.","Repeat five times: input a rating into the response array, calculate its frequency index and increment that frequency.","Print the four frequencies in order, then their sum."],"hints":["Use array responses[5] and array frequency[4].","ratingIndex = responses[index] - 1; use frequency[ratingIndex] = frequency[ratingIndex] + 1.","Use four individual print statements and one print of the sum after the loop."],"inlineHints":["Use array responses[5] and array frequency[4].","ratingIndex = responses[index] - 1; use frequency[ratingIndex] = frequency[ratingIndex] + 1.","Use four individual print statements and one print of the sum after the loop."],"developmentChecks":["Check all frequencies start at zero.","Enter 1, 4, 2, 4, 1; check the two repeated ratings increment their existing counts.","Check outputs 2, 1, 0, 2, 5."],"tests":[["1, 4, 2, 4, 1","2\n1\n0\n2\n5","Normal"],["1, 1, 1, 1, 1","5\n0\n0\n0\n5","Boundary"],["4, 4, 4, 4, 4","0\n0\n0\n5\n5","Boundary"],["1, 2, 3, 4, 3","1\n1\n2\n1\n5","Normal"]],"code":"array responses[5]\narray frequency[4]\nfrequency[0] = 0\nfrequency[1] = 0\nfrequency[2] = 0\nfrequency[3] = 0\nfor index = 0 to 4\n    responses[index] = int(input(\"Rating\"))\n    ratingIndex = responses[index] - 1\n    frequency[ratingIndex] = frequency[ratingIndex] + 1\nnext index\nprint(frequency[0])\nprint(frequency[1])\nprint(frequency[2])\nprint(frequency[3])\nprint(frequency[0] + frequency[1] + frequency[2] + frequency[3])","extra":"Explain how an invalid rating could cause an out-of-bounds access.","visual":{"kind":"example","lines":["SURVEY HISTOGRAM","1, 4, 2, 4, 1"],"caption":"Example input"},"trace":{"input":"1, 4, 2, 4, 1","multipleInputs":true,"headers":["Line","responses","index","ratingIndex","frequency[0]","frequency[1]","frequency[2]","frequency[3]","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,7,8,9,10,7,8,9,10,7,8,9,10,7,8,9,10,12,13,14,15,16],"algorithm":"Initialise frequency array → Input each rating and store it → Increment its indexed frequency → Output frequencies and check total."},"flow":{"kind":"iteration","steps":[["process","Declare arrays; zero counts"],["process","Set index = 0"]],"decision":"Index ≤ 4?","loop":[["io","Input rating into responses"],["process","Find rating index"],["process","Increment frequency"],["process","Increase index by 1"]],"after":[["io","Output four counts and total"]]}}},{"id":"j277-286-ocr-erl","challenge_id":"j277-286","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"286","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["1D arrays"],"learningFocus":"Use a modular source index to rotate into a separate array without overwriting data.","req":["Input five names into the original array using individual assignments; declare a second array and input the shift.","Loop through destination indices 0–4 and calculate the source index with MOD 5.","Copy the selected name to the new array and display the copied element inside the loop."],"hints":["Use array original[5] and array rotated[5].","sourceIndex = (index + shift) MOD 5.","Use rotated[index] = original[sourceIndex] before printing rotated[index]."],"inlineHints":["Use array original[5] and array rotated[5].","sourceIndex = (index + shift) MOD 5.","Use rotated[index] = original[sourceIndex] before printing rotated[index]."],"developmentChecks":["Enter A, B, C, D, E, 2.","Check the source indices are 2, 3, 4, 0, 1.","Check C, D, E, A, B appear and a shift of zero preserves order."],"tests":[["A, B, C, D, E, 2","C\nD\nE\nA\nB","Normal"],["A, B, C, D, E, 0","A\nB\nC\nD\nE","Boundary"],["A, B, C, D, E, 4","E\nA\nB\nC\nD","Boundary"],["Jo, Jo, Ali, Cy, Mo, 1","Jo\nAli\nCy\nMo\nJo","Normal"]],"code":"array original[5]\narray rotated[5]\noriginal[0] = input(\"Volunteer 1\")\noriginal[1] = input(\"Volunteer 2\")\noriginal[2] = input(\"Volunteer 3\")\noriginal[3] = input(\"Volunteer 4\")\noriginal[4] = input(\"Volunteer 5\")\nshift = int(input(\"Shift\"))\nfor index = 0 to 4\n    sourceIndex = (index + shift) MOD 5\n    rotated[index] = original[sourceIndex]\n    print(rotated[index])\nnext index","extra":"Rotate to the right instead of the left.","visual":{"kind":"example","lines":["ROTATE THE ROTA","A, B, C, D, E, 2"],"caption":"Example input"},"trace":{"input":"A, B, C, D, E, 2","multipleInputs":true,"headers":["Line","original","shift","index","sourceIndex","rotated[index]","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,9,10,11,12,9,10,11,12,9,10,11,12,9,10,11,12],"algorithm":"Input names and shift → For each new index calculate circular source → Copy and output the new element."},"flow":{"kind":"iteration","steps":[["io","Input five names and shift"],["process","Set index = 0"]],"decision":"Index ≤ 4?","loop":[["process","Calculate circular source"],["process","Copy source to destination"],["io","Output copied name"],["process","Increase index by 1"]],"after":[]}}},{"id":"j277-287-ocr-erl","challenge_id":"j277-287","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"287","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["1D arrays"],"learningFocus":"Insert into a sorted array by shifting a variable number of elements, using a safe sentinel.","req":["Declare and initialise the five-element array including sentinel and spare space; input the new score and set index to 3.","While scores[index] is greater than the new score, copy that element one position right and decrement index.","After the loop store the new score at index + 1 and print the four real scores in order."],"hints":["Set scores[0] = -1; set scores[4] = 0 as spare space.","Use while scores[index] > newScore and scores[index + 1] = scores[index] before decrementing index.","The final insertion index is index + 1; never print the sentinel."],"inlineHints":["Set scores[0] = -1; set scores[4] = 0 as spare space.","Use while scores[index] > newScore and scores[index + 1] = scores[index] before decrementing index.","The final insertion index is index + 1; never print the sentinel."],"developmentChecks":["Enter 6 and check the starting list.","Trace shifts of 15 and 9; stop when index is 1.","Check 4, 6, 9, 15; test inserting before all and after all."],"tests":[["6","4\n6\n9\n15","Normal"],["0","0\n4\n9\n15","Boundary"],["4","4\n4\n9\n15","Boundary"],["9","4\n9\n9\n15","Normal"],["15","4\n9\n15\n15","Boundary"],["20","4\n9\n15\n20","Normal"]],"code":"array scores[5]\nscores[0] = -1\nscores[1] = 4\nscores[2] = 9\nscores[3] = 15\nscores[4] = 0\nnewScore = int(input(\"New score\"))\nindex = 3\nwhile scores[index] > newScore\n    scores[index + 1] = scores[index]\n    index = index - 1\nendwhile\nscores[index + 1] = newScore\nprint(scores[1])\nprint(scores[2])\nprint(scores[3])\nprint(scores[4])","extra":"Explain what would happen if -2 were entered and why the input assumption matters.","visual":{"kind":"example","lines":["INSERT A SCORE","6"],"caption":"Example input"},"trace":{"input":"6","multipleInputs":false,"headers":["Line","newScore","index","scores[1]","scores[2]","scores[3]","scores[4]","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,9,10,11,9,13,14,15,16,17],"algorithm":"Initialise sentinel and sorted scores → Input score → Shift larger values right → Insert score → Output four real scores."},"flow":{"kind":"iteration","steps":[["process","Store sentinel and scores"],["io","Input new score"],["process","Set index = 3"]],"decision":"Indexed score > new score?","loop":[["process","Copy score one place right"],["process","Decrease index by 1"]],"after":[["process","Insert at index + 1"],["io","Output sorted scores"]]}}},{"id":"j277-288-ocr-erl","challenge_id":"j277-288","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"288","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["2D arrays"],"learningFocus":"Assign to a cell using two input indices.","req":["Declare and populate the 2D array.","Input row, column and brightness as integers.","Replace the selected cell and print its new value."],"hints":["Use array pixels[2,3] and six cell assignments.","Use int(input(...)) for each input.","Use pixels[row,column] = brightness."],"inlineHints":["Use array pixels[2,3] and six cell assignments.","Use int(input(...)) for each input.","Use pixels[row,column] = brightness."],"developmentChecks":["Check pixels[1,2] is 5 before the update.","Enter 1, 2, 9.","Check pixels[1,2] is now 9 and 9 is printed."],"tests":[["1, 2, 9","9","Boundary"],["0, 0, 0","0","Boundary"],["0, 1, 7","7","Normal"],["1, 0, 1","1","Normal"]],"code":"array pixels[2,3]\npixels[0,0] = 2\npixels[0,1] = 4\npixels[0,2] = 6\npixels[1,0] = 1\npixels[1,1] = 3\npixels[1,2] = 5\nrow = int(input(\"Row\"))\ncolumn = int(input(\"Column\"))\nbrightness = int(input(\"Brightness\"))\npixels[row,column] = brightness\nprint(pixels[row,column])","extra":"Print the old value before replacing it.","visual":{"kind":"example","lines":["UPDATE A SQUARE","1, 2, 9"],"caption":"Example input"},"trace":{"input":"1, 2, 9","multipleInputs":true,"headers":["Line","row","column","brightness","pixels[row,column]","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12],"algorithm":"Store image → Input coordinates and brightness → Replace selected cell → Output cell."},"flow":{"kind":"sequence","steps":[["process","Store six brightness values"],["io","Input row, column, value"],["process","Replace selected cell"],["io","Output updated cell"]]}}},{"id":"j277-289-ocr-erl","challenge_id":"j277-289","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"289","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["2D arrays"],"learningFocus":"Swap cells across rows while keeping the column fixed.","req":["Store the four labels in a 2D array.","Input a valid column and use a temporary variable to swap the two cells.","Print the two updated labels, top first."],"hints":["Use array labels[2,2].","Save labels[0,column] before overwriting it.","Print labels[0,column] then labels[1,column]."],"inlineHints":["Use array labels[2,2].","Save labels[0,column] before overwriting it.","Print labels[0,column] then labels[1,column]."],"developmentChecks":["Check the first column contains A and C.","Enter 0; check the saved value is A.","Check C then A are printed."],"tests":[["0","C\nA","Boundary"],["1","D\nB","Boundary"]],"code":"array labels[2,2]\nlabels[0,0] = \"A\"\nlabels[0,1] = \"B\"\nlabels[1,0] = \"C\"\nlabels[1,1] = \"D\"\ncolumn = int(input(\"Column\"))\nsaved = labels[0,column]\nlabels[0,column] = labels[1,column]\nlabels[1,column] = saved\nprint(labels[0,column])\nprint(labels[1,column])","extra":"Swap the labels across columns in a selected row instead.","visual":{"kind":"example","lines":["SWAP LABELS","0"],"caption":"Example input"},"trace":{"input":"0","multipleInputs":false,"headers":["Line","column","saved","labels[0,column]","labels[1,column]","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11],"algorithm":"Store labels → Input column → Save upper label → Swap cells → Output updated column."},"flow":{"kind":"sequence","steps":[["process","Store four labels"],["io","Input column"],["process","Save upper label"],["process","Swap the two cells"],["io","Output updated labels"]]}}},{"id":"j277-290-ocr-erl","challenge_id":"j277-290","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"290","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["2D arrays"],"learningFocus":"Convert a group number to a row index and aggregate a fixed row.","req":["Declare and populate the attendance grid.","Input the group number and convert it to a zero-based row index.","Add the three cells in that row and display the total."],"hints":["Use array attendance[2,3].","row = groupNumber - 1.","Add attendance[row,0], attendance[row,1] and attendance[row,2]."],"inlineHints":["Use array attendance[2,3].","row = groupNumber - 1.","Add attendance[row,0], attendance[row,1] and attendance[row,2]."],"developmentChecks":["Check row 0 is 5, 7, 4.","Enter 1 and check row becomes 0.","Check 16 is displayed, then try group 2."],"tests":[["1","16","Boundary"],["2","17","Boundary"]],"code":"array attendance[2,3]\nattendance[0,0] = 5\nattendance[0,1] = 7\nattendance[0,2] = 4\nattendance[1,0] = 8\nattendance[1,1] = 2\nattendance[1,2] = 7\ngroupNumber = int(input(\"Group number\"))\nrow = groupNumber - 1\ntotal = attendance[row,0] + attendance[row,1] + attendance[row,2]\nprint(total)","extra":"Display the total for a chosen session across both groups.","visual":{"kind":"example","lines":["LESSON TOTALS","1"],"caption":"Example input"},"trace":{"input":"1","multipleInputs":false,"headers":["Line","groupNumber","row","total","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11],"algorithm":"Store attendance → Input group number → Convert to row index → Sum row → Output total."},"flow":{"kind":"sequence","steps":[["process","Store attendance grid"],["io","Input group number"],["process","Convert to row index"],["process","Add three cells in row"],["io","Output total"]]}}},{"id":"j277-291-ocr-erl","challenge_id":"j277-291","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"291","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["2D arrays"],"learningFocus":"Check both row and column bounds before accessing a cell.","req":["Store the six locker labels.","Input row and column as integers.","Use selection to check both coordinates before displaying the label or Invalid."],"hints":["Declare array lockers[2,3].","Rows are 0–1 and columns are 0–2.","Combine four comparisons with AND; access lockers[row,column] only in the true branch."],"inlineHints":["Declare array lockers[2,3].","Rows are 0–1 and columns are 0–2.","Combine four comparisons with AND; access lockers[row,column] only in the true branch."],"developmentChecks":["Check lockers[1,2] is F.","Enter 1, 2 and then 2, 1 in separate runs.","Check F and Invalid respectively."],"tests":[["1, 2","F","Boundary"],["0, 0","A","Boundary"],["0, 1","B","Normal"],["2, 1","Invalid","Invalid"],["1, 3","Invalid","Invalid"],["-1, 0","Invalid","Invalid"],["0, -1","Invalid","Invalid"]],"code":"array lockers[2,3]\nlockers[0,0] = \"A\"\nlockers[0,1] = \"B\"\nlockers[0,2] = \"C\"\nlockers[1,0] = \"D\"\nlockers[1,1] = \"E\"\nlockers[1,2] = \"F\"\nrow = int(input(\"Row\"))\ncolumn = int(input(\"Column\"))\nif row >= 0 AND row <= 1 AND column >= 0 AND column <= 2 then\n    print(lockers[row,column])\nelse\n    print(\"Invalid\")\nendif","extra":"Change the grid to three rows and two columns.","visual":{"kind":"example","lines":["FIND A LOCKER","1, 2"],"caption":"Example input"},"trace":{"input":"1, 2","multipleInputs":true,"headers":["Line","row","column","coordinates valid","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11],"algorithm":"Store lockers → Input coordinates → Check both bounds → Output selected label or Invalid."},"flow":{"kind":"selection","steps":[["process","Store six locker labels"],["io","Input row and column"]],"decision":"Both coordinates valid?","yes":"Output locker label","no":"Output Invalid"}}},{"id":"j277-292-ocr-erl","challenge_id":"j277-292","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"292","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["2D arrays"],"learningFocus":"Compare cells with a shared column index.","req":["Populate the plant height grid.","Input a column index.","Compare the two heights and output Top or Bottom using the stated tie rule."],"hints":["Use array heights[2,3].","Access heights[0,column] and heights[1,column].","Use >, not >=, because a tie goes to Bottom."],"inlineHints":["Use array heights[2,3].","Access heights[0,column] and heights[1,column].","Use >, not >=, because a tie goes to Bottom."],"developmentChecks":["Check column 0 contains 8 and 6.","Enter 0 and check Top.","Enter 1 and check Bottom for the tie."],"tests":[["0","Top","Boundary"],["1","Bottom","Boundary"],["2","Bottom","Boundary"]],"code":"array heights[2,3]\nheights[0,0] = 8\nheights[0,1] = 5\nheights[0,2] = 9\nheights[1,0] = 6\nheights[1,1] = 5\nheights[1,2] = 12\ncolumn = int(input(\"Column\"))\nif heights[0,column] > heights[1,column] then\n    print(\"Top\")\nelse\n    print(\"Bottom\")\nendif","extra":"Change the tie rule to favour Top.","visual":{"kind":"example","lines":["COMPARE CROPS","0"],"caption":"Example input"},"trace":{"input":"0","multipleInputs":false,"headers":["Line","column","heights[0,column]","heights[1,column]","Output"],"execution":[1,2,3,4,5,6,7,8,9,10],"algorithm":"Store heights → Input column → Compare upper and lower cells → Output winning row."},"flow":{"kind":"selection","steps":[["process","Store plant heights"],["io","Input column"]],"decision":"Top height greater?","yes":"Output Top","no":"Output Bottom"}}},{"id":"j277-293-ocr-erl","challenge_id":"j277-293","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"293","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["2D arrays"],"learningFocus":"Use two indexed equality checks in one selection.","req":["Declare a 2×2 grid and input the four values in row order.","Compare top left with bottom right and top right with bottom left.","Output Match only if both pairs match."],"hints":["Use array tiles[2,2] and four input assignments.","The first pair is tiles[0,0] and tiles[1,1]. The other pair is tiles[0,1] and tiles[1,0].","Use AND to combine equality comparisons."],"inlineHints":["Use array tiles[2,2] and four input assignments.","The first pair is tiles[0,0] and tiles[1,1]. The other pair is tiles[0,1] and tiles[1,0].","Use AND to combine equality comparisons."],"developmentChecks":["Enter R, B, B, R and check the grid.","Check both diagonal comparisons are true.","Check Match, then try R, B, R, R for No match."],"tests":[["R, B, B, R","Match","Normal"],["R, R, R, R","Match","Normal"],["R, B, R, R","No match","Normal"],["R, B, B, G","No match","Normal"],["A, B, C, D","No match","Normal"]],"code":"array tiles[2,2]\ntiles[0,0] = input(\"Top left\")\ntiles[0,1] = input(\"Top right\")\ntiles[1,0] = input(\"Bottom left\")\ntiles[1,1] = input(\"Bottom right\")\nif tiles[0,0] == tiles[1,1] AND tiles[0,1] == tiles[1,0] then\n    print(\"Match\")\nelse\n    print(\"No match\")\nendif","extra":"Require the two diagonals to have different colours as well.","visual":{"kind":"example","lines":["DIAGONAL MATCH","R, B, B, R"],"caption":"Example input"},"trace":{"input":"R, B, B, R","multipleInputs":true,"headers":["Line","tiles[0,0]","tiles[0,1]","tiles[1,0]","tiles[1,1]","Output"],"execution":[1,2,3,4,5,6,7],"algorithm":"Input four tiles → Check both opposite pairs → Output match result."},"flow":{"kind":"selection","steps":[["io","Input four grid cells"]],"decision":"Both diagonals match?","yes":"Output Match","no":"Output No match"}}},{"id":"j277-294-ocr-erl","challenge_id":"j277-294","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"294","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["2D arrays"],"learningFocus":"Traverse rows with a fixed column and accumulate values.","req":["Declare and populate the 3×2 grid.","Input a valid column and initialise total to zero.","Loop over all three rows and add the indexed value; display total afterwards."],"hints":["Use array deliveries[3,2].","Use column = int(input(...)) and total = 0.","Loop from row 0 to 2, adding deliveries[row,column]."],"inlineHints":["Use array deliveries[3,2].","Use column = int(input(...)) and total = 0.","Loop from row 0 to 2, adding deliveries[row,column]."],"developmentChecks":["Check row 2 contains 2 and 4.","Enter 1; check total begins at 0.","Check running totals 8, 9, 13 and final output 13."],"tests":[["1","13","Boundary"],["0","10","Boundary"]],"code":"array deliveries[3,2]\ndeliveries[0,0] = 3\ndeliveries[0,1] = 8\ndeliveries[1,0] = 5\ndeliveries[1,1] = 1\ndeliveries[2,0] = 2\ndeliveries[2,1] = 4\ncolumn = int(input(\"Day index\"))\ntotal = 0\nfor row = 0 to 2\n    total = total + deliveries[row,column]\nnext row\nprint(total)","extra":"Display the total for a selected row instead.","visual":{"kind":"example","lines":["COLUMN TOTAL","1"],"caption":"Example input"},"trace":{"input":"1","multipleInputs":false,"headers":["Line","column","row","total","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,10,11,10,11,13],"algorithm":"Store deliveries → Input day and initialise total → Add each row in selected column → Output total."},"flow":{"kind":"iteration","steps":[["process","Store delivery grid"],["io","Input day index"],["process","Set total = 0; row = 0"]],"decision":"Row ≤ 2?","loop":[["process","Add cell to total"],["process","Increase row by 1"]],"after":[["io","Output total"]]}}},{"id":"j277-295-ocr-erl","challenge_id":"j277-295","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"295","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["2D arrays"],"learningFocus":"Update a row by varying the column index.","req":["Store the initial scores in a 2D array.","Input a valid row and a new score.","Loop over the three columns, update each cell and print its new value."],"hints":["Use array scores[2,3].","Keep row fixed throughout the loop.","Use scores[row,column] = newScore and print the same indexed cell."],"inlineHints":["Use array scores[2,3].","Keep row fixed throughout the loop.","Use scores[row,column] = newScore and print the same indexed cell."],"developmentChecks":["Check row 0 contains 1, 2, 3.","Enter 0, 7; check the loop visits columns 0, 1 and 2.","Check three lines containing 7 and row 1 is unchanged."],"tests":[["0, 7","7\n7\n7","Boundary"],["1, 0","0\n0\n0","Boundary"],["1, 3","3\n3\n3","Normal"]],"code":"array scores[2,3]\nscores[0,0] = 1\nscores[0,1] = 2\nscores[0,2] = 3\nscores[1,0] = 4\nscores[1,1] = 5\nscores[1,2] = 6\nrow = int(input(\"Row\"))\nnewScore = int(input(\"New score\"))\nfor column = 0 to 2\n    scores[row,column] = newScore\n    print(scores[row,column])\nnext column","extra":"Update every cell in a chosen column instead.","visual":{"kind":"example","lines":["FILL A ROW","0, 7"],"caption":"Example input"},"trace":{"input":"0, 7","multipleInputs":true,"headers":["Line","row","newScore","column","scores[row,column]","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,10,11,12,10,11,12],"algorithm":"Store scoreboard → Input row and score → Visit columns, update and output cells."},"flow":{"kind":"iteration","steps":[["process","Store initial scores"],["io","Input row and new score"],["process","Set column = 0"]],"decision":"Column ≤ 2?","loop":[["process","Update selected cell"],["io","Output updated cell"],["process","Increase column by 1"]],"after":[]}}},{"id":"j277-296-ocr-erl","challenge_id":"j277-296","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"296","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["2D arrays"],"learningFocus":"Use the same loop index for both dimensions.","req":["Declare and populate the 3×3 grid.","Input the starting diagonal index.","Loop from the starting index to 2, displaying grid[index,index] on each iteration."],"hints":["Use array letters[3,3] and nine assignments.","The main diagonal is [0,0], [1,1], [2,2].","Use for index = startIndex to 2."],"inlineHints":["Use array letters[3,3] and nine assignments.","The main diagonal is [0,0], [1,1], [2,2].","Use for index = startIndex to 2."],"developmentChecks":["Check the main diagonal is A, E, I.","Enter 1; check the loop visits indices 1 and 2.","Check E and I appear on separate lines."],"tests":[["1","E\nI","Normal"],["0","A\nE\nI","Boundary"],["2","I","Boundary"]],"code":"array letters[3,3]\nletters[0,0] = \"A\"\nletters[0,1] = \"B\"\nletters[0,2] = \"C\"\nletters[1,0] = \"D\"\nletters[1,1] = \"E\"\nletters[1,2] = \"F\"\nletters[2,0] = \"G\"\nletters[2,1] = \"H\"\nletters[2,2] = \"I\"\nstartIndex = int(input(\"Start index\"))\nfor index = startIndex to 2\n    print(letters[index,index])\nnext index","extra":"Display the opposite diagonal using column 2 - index.","visual":{"kind":"example","lines":["DIAGONAL TRAIL","1"],"caption":"Example input"},"trace":{"input":"1","multipleInputs":false,"headers":["Line","startIndex","index","letters[index,index]","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,12,13],"algorithm":"Store grid → Input starting diagonal position → Visit equal row and column indices → Output each letter."},"flow":{"kind":"iteration","steps":[["process","Store nine letters"],["io","Input start index"],["process","Set index to start index"]],"decision":"Index ≤ 2?","loop":[["io","Output diagonal cell"],["process","Increase index by 1"]],"after":[]}}},{"id":"j277-297-ocr-erl","challenge_id":"j277-297","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"297","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["2D arrays"],"learningFocus":"Convert a one-dimensional location number into two array indices.","req":["Store the product codes in the 2D grid.","Input a ticket number and subtract one to obtain its zero-based position.","Calculate row and column using the width of the grid, then display the indexed product code."],"hints":["Use array products[2,3].","Set position = ticket - 1.","Use row = position DIV 3 and column = position MOD 3."],"inlineHints":["Use array products[2,3].","Set position = ticket - 1.","Use row = position DIV 3 and column = position MOD 3."],"developmentChecks":["Check the first and last stored product codes.","Enter ticket 5; check position = 4, row = 1 and column = 1.","Check output 24; test tickets 1, 3, 4 and 6."],"tests":[["5","24","Normal"],["1","12","Boundary"],["3","18","Normal"],["4","21","Normal"],["6","27","Boundary"]],"code":"array products[2,3]\nproducts[0,0] = 12\nproducts[0,1] = 15\nproducts[0,2] = 18\nproducts[1,0] = 21\nproducts[1,1] = 24\nproducts[1,2] = 27\nticket = int(input(\"Ticket number\"))\nposition = ticket - 1\nrow = position DIV 3\ncolumn = position MOD 3\nprint(products[row,column])","extra":"Also display the calculated row and column.","visual":{"kind":"example","lines":["SHELF TICKET","5"],"caption":"Example input"},"trace":{"input":"5","multipleInputs":false,"headers":["Line","ticket","position","row","column","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12],"algorithm":"Store products → Input ticket → Convert to zero-based position → Calculate row and column → Output product."},"flow":{"kind":"sequence","steps":[["process","Store product grid"],["io","Input ticket number"],["process","Calculate zero-based position"],["process","Calculate row and column"],["io","Output selected product"]]}}},{"id":"j277-298-ocr-erl","challenge_id":"j277-298","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"298","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["2D arrays"],"learningFocus":"Calculate a reflected column index while retaining the row.","req":["Populate the 2D label grid.","Input row and column; calculate the mirror column.","Display the original and mirrored labels, in that order."],"hints":["Declare array labels[2,3].","For three columns, mirrorColumn = 2 - column.","Both lookups use the same row, but different column indices."],"inlineHints":["Declare array labels[2,3].","For three columns, mirrorColumn = 2 - column.","Both lookups use the same row, but different column indices."],"developmentChecks":["Check row 1 contains D, E, F.","Enter 1, 0 and check mirrorColumn = 2.","Check D then F are printed; test the central column."],"tests":[["1, 0","D\nF","Normal"],["0, 2","C\nA","Boundary"],["0, 1","B\nB","Normal"],["1, 2","F\nD","Boundary"]],"code":"array labels[2,3]\nlabels[0,0] = \"A\"\nlabels[0,1] = \"B\"\nlabels[0,2] = \"C\"\nlabels[1,0] = \"D\"\nlabels[1,1] = \"E\"\nlabels[1,2] = \"F\"\nrow = int(input(\"Row\"))\ncolumn = int(input(\"Column\"))\nmirrorColumn = 2 - column\nprint(labels[row,column])\nprint(labels[row,mirrorColumn])","extra":"Find the vertically mirrored label instead.","visual":{"kind":"example","lines":["MIRROR LABEL","1, 0"],"caption":"Example input"},"trace":{"input":"1, 0","multipleInputs":true,"headers":["Line","row","column","mirrorColumn","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12],"algorithm":"Store labels → Input coordinates → Calculate reflected column → Output original and mirrored labels."},"flow":{"kind":"sequence","steps":[["process","Store label grid"],["io","Input row and column"],["process","Calculate mirrored column"],["io","Output both labels"]]}}},{"id":"j277-299-ocr-erl","challenge_id":"j277-299","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"299","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["2D arrays"],"learningFocus":"Update two related cells using a calculated complementary column.","req":["Populate the bookings grid and input the source coordinates and quantity.","Calculate the other column and subtract the quantity from the source cell.","Add the quantity to the destination cell and display both updated values."],"hints":["Use array bookings[2,2].","The other session has index 1 - column.","Keep the row the same for both updates."],"inlineHints":["Use array bookings[2,2].","The other session has index 1 - column.","Keep the row the same for both updates."],"developmentChecks":["Check row 0 contains 3 and 8.","Enter 0, 1, 4; check the source becomes 4 and destination becomes 7.","Check 4 then 7 are displayed; the room total remains 11."],"tests":[["0, 1, 4","4\n7","Normal"],["0, 0, 0","3\n8","Boundary"],["1, 1, 6","0\n11","Boundary"],["1, 0, 2","3\n8","Normal"]],"code":"array bookings[2,2]\nbookings[0,0] = 3\nbookings[0,1] = 8\nbookings[1,0] = 5\nbookings[1,1] = 6\nrow = int(input(\"Room row\"))\ncolumn = int(input(\"Source session\"))\nquantity = int(input(\"Quantity\"))\notherColumn = 1 - column\nbookings[row,column] = bookings[row,column] - quantity\nbookings[row,otherColumn] = bookings[row,otherColumn] + quantity\nprint(bookings[row,column])\nprint(bookings[row,otherColumn])","extra":"Also display the total bookings for the selected room.","visual":{"kind":"example","lines":["EXCHANGE BOOKINGS","0, 1, 4"],"caption":"Example input"},"trace":{"input":"0, 1, 4","multipleInputs":true,"headers":["Line","row","column","quantity","otherColumn","bookings[row,column]","bookings[row,otherColumn]","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13],"algorithm":"Store bookings → Input source and quantity → Find destination → Transfer quantity → Output updated cells."},"flow":{"kind":"sequence","steps":[["process","Store bookings grid"],["io","Input source and quantity"],["process","Calculate destination column"],["process","Subtract from source cell"],["process","Add to destination cell"],["io","Output updated cells"]]}}},{"id":"j277-300-ocr-erl","challenge_id":"j277-300","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"300","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["2D arrays"],"learningFocus":"Compare partial row aggregates selected by column indices.","req":["Store both teams' scores in a grid.","Input the two distinct round indices and calculate each team's total for those rounds.","Compare totals and display the winning team using the tie rule."],"hints":["Use array scores[2,3].","For team A add scores[0,firstRound] and scores[0,secondRound]; use row 1 for B.","Use > because a tie goes to Team B."],"inlineHints":["Use array scores[2,3].","For team A add scores[0,firstRound] and scores[0,secondRound]; use row 1 for B.","Use > because a tie goes to Team B."],"developmentChecks":["Check the scores are in their correct rows.","Enter 0, 1 and check totals are 11 and 8.","Check Team A; try 1, 2 for a tied total."],"tests":[["0, 1","Team A","Normal"],["1, 2","Team B","Boundary"],["0, 2","Team B","Normal"],["2, 0","Team B","Normal"]],"code":"array scores[2,3]\nscores[0,0] = 4\nscores[0,1] = 7\nscores[0,2] = 3\nscores[1,0] = 6\nscores[1,1] = 2\nscores[1,2] = 8\nfirstRound = int(input(\"First round\"))\nsecondRound = int(input(\"Second round\"))\ntotalA = scores[0,firstRound] + scores[0,secondRound]\ntotalB = scores[1,firstRound] + scores[1,secondRound]\nif totalA > totalB then\n    print(\"Team A\")\nelse\n    print(\"Team B\")\nendif","extra":"Display both totals before the decision.","visual":{"kind":"example","lines":["COMPARE TEAM TOTALS","0, 1"],"caption":"Example input"},"trace":{"input":"0, 1","multipleInputs":true,"headers":["Line","firstRound","secondRound","totalA","totalB","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13],"algorithm":"Store scores → Input selected rounds → Calculate both totals → Compare → Output winning team."},"flow":{"kind":"selection","steps":[["process","Store team scores"],["io","Input two round indices"],["process","Calculate both partial totals"]],"decision":"Team A total greater?","yes":"Output Team A","no":"Output Team B"}}},{"id":"j277-301-ocr-erl","challenge_id":"j277-301","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"301","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["2D arrays"],"learningFocus":"Compare cells using two calculated neighbouring indices.","req":["Store the map in a 3×3 array.","Input valid starting coordinates from 0 to 1.","Check both the starting cell and its down-right neighbour; output Clear or Blocked."],"hints":["Use array rooms[3,3].","The neighbour is rooms[row + 1,column + 1].","Check both cells equal 1 and join conditions with AND."],"inlineHints":["Use array rooms[3,3].","The neighbour is rooms[row + 1,column + 1].","Check both cells equal 1 and join conditions with AND."],"developmentChecks":["Check the centre cell is open.","Enter 0, 0 and check both cells equal 1.","Check Clear, then try 1, 0 for Blocked."],"tests":[["0, 0","Clear","Boundary"],["0, 1","Clear","Boundary"],["1, 0","Blocked","Boundary"],["1, 1","Clear","Boundary"]],"code":"array rooms[3,3]\nrooms[0,0] = 1\nrooms[0,1] = 1\nrooms[0,2] = 0\nrooms[1,0] = 0\nrooms[1,1] = 1\nrooms[1,2] = 1\nrooms[2,0] = 1\nrooms[2,1] = 0\nrooms[2,2] = 1\nrow = int(input(\"Row\"))\ncolumn = int(input(\"Column\"))\nif rooms[row,column] == 1 AND rooms[row + 1,column + 1] == 1 then\n    print(\"Clear\")\nelse\n    print(\"Blocked\")\nendif","extra":"Check the cell immediately to the right instead.","visual":{"kind":"example","lines":["PATH ACCESS","0, 0"],"caption":"Example input"},"trace":{"input":"0, 0","multipleInputs":true,"headers":["Line","row","column","rooms[row,column]","rooms[row + 1,column + 1]","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,14],"algorithm":"Store map → Input start → Check both indexed cells → Output path result."},"flow":{"kind":"selection","steps":[["process","Store museum map"],["io","Input starting coordinates"]],"decision":"Both cells open?","yes":"Output Clear","no":"Output Blocked"}}},{"id":"j277-302-ocr-erl","challenge_id":"j277-302","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"302","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["2D arrays"],"learningFocus":"Combine row and column aggregate conditions.","req":["Input four values into a 2×2 array.","Calculate both row totals and both column totals.","Compare both pairs of totals and output the classification."],"hints":["Use individual inputs for the four cells.","Add two indexed cells for each total, keeping row or column fixed as appropriate.","Use topTotal == bottomTotal AND leftTotal == rightTotal."],"inlineHints":["Use individual inputs for the four cells.","Add two indexed cells for each total, keeping row or column fixed as appropriate.","Use topTotal == bottomTotal AND leftTotal == rightTotal."],"developmentChecks":["Enter 2, 5, 5, 2.","Check row totals are both 7 and column totals are both 7.","Check Balanced; test a grid with only its row totals equal."],"tests":[["2, 5, 5, 2","Balanced","Normal"],["0, 0, 0, 0","Balanced","Normal"],["1, 2, 1, 2","Not balanced","Normal"],["1, 1, 2, 2","Not balanced","Normal"],["1, 2, 3, 4","Not balanced","Normal"]],"code":"array values[2,2]\nvalues[0,0] = int(input(\"Top left\"))\nvalues[0,1] = int(input(\"Top right\"))\nvalues[1,0] = int(input(\"Bottom left\"))\nvalues[1,1] = int(input(\"Bottom right\"))\ntopTotal = values[0,0] + values[0,1]\nbottomTotal = values[1,0] + values[1,1]\nleftTotal = values[0,0] + values[1,0]\nrightTotal = values[0,1] + values[1,1]\nif topTotal == bottomTotal AND leftTotal == rightTotal then\n    print(\"Balanced\")\nelse\n    print(\"Not balanced\")\nendif","extra":"Also require both diagonal sums to match.","visual":{"kind":"example","lines":["CORNER PATTERN","2, 5, 5, 2"],"caption":"Example input"},"trace":{"input":"2, 5, 5, 2","multipleInputs":true,"headers":["Line","values","topTotal","bottomTotal","leftTotal","rightTotal","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11],"algorithm":"Input four cells → Calculate row and column totals → Check both equalities → Output result."},"flow":{"kind":"selection","steps":[["io","Input grid values"],["process","Calculate four totals"]],"decision":"Both pairs of totals equal?","yes":"Output Balanced","no":"Output Not balanced"}}},{"id":"j277-303-ocr-erl","challenge_id":"j277-303","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"303","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["2D arrays"],"learningFocus":"Copy cells between rows while varying the column.","req":["Populate the original schedule.","Input the source row and calculate the other row.","Loop over the three columns, copying each source cell into the destination and printing the stored result."],"hints":["Use array schedule[2,3].","destination = 1 - source.","Use schedule[destination,column] = schedule[source,column]."],"inlineHints":["Use array schedule[2,3].","destination = 1 - source.","Use schedule[destination,column] = schedule[source,column]."],"developmentChecks":["Check the two original rows differ.","Enter source 1; check destination = 0.","Check Art, Drama, Dance are printed and row 0 now matches row 1."],"tests":[["1","Art\nDrama\nDance","Boundary"],["0","Piano\nChoir\nBand","Boundary"]],"code":"array schedule[2,3]\nschedule[0,0] = \"Piano\"\nschedule[0,1] = \"Choir\"\nschedule[0,2] = \"Band\"\nschedule[1,0] = \"Art\"\nschedule[1,1] = \"Drama\"\nschedule[1,2] = \"Dance\"\nsource = int(input(\"Source row\"))\ndestination = 1 - source\nfor column = 0 to 2\n    schedule[destination,column] = schedule[source,column]\n    print(schedule[destination,column])\nnext column","extra":"Copy a column to another column instead.","visual":{"kind":"example","lines":["COPY A SCHEDULE","1"],"caption":"Example input"},"trace":{"input":"1","multipleInputs":false,"headers":["Line","source","destination","column","schedule[destination,column]","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,10,11,12,10,11,12],"algorithm":"Store schedule → Input source and calculate destination → Copy each corresponding cell → Output each copied label."},"flow":{"kind":"iteration","steps":[["process","Store original schedule"],["io","Input source row"],["process","Find destination; column = 0"]],"decision":"Column ≤ 2?","loop":[["process","Copy source cell"],["io","Output destination cell"],["process","Increase column by 1"]],"after":[]}}},{"id":"j277-304-ocr-erl","challenge_id":"j277-304","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"304","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["2D arrays"],"learningFocus":"Calculate a decreasing column index from an increasing row index.","req":["Store the nine brightness values and input the adjustment.","Loop through rows 0–2 and calculate the opposite-diagonal column for each row.","Update the selected cell and output its new value inside the loop."],"hints":["Use array lights[3,3].","For each row, column = 2 - row.","Use lights[row,column] = lights[row,column] + adjustment."],"inlineHints":["Use array lights[3,3].","For each row, column = 2 - row.","Use lights[row,column] = lights[row,column] + adjustment."],"developmentChecks":["Check the original opposite diagonal contains 3, 5, 7.","Enter adjustment 2 and trace coordinates (0,2), (1,1), (2,0).","Check 5, 7, 9 are printed and other cells are unchanged."],"tests":[["2","5\n7\n9","Normal"],["0","3\n5\n7","Boundary"],["-3","0\n2\n4","Normal"],["5","8\n10\n12","Normal"]],"code":"array lights[3,3]\nlights[0,0] = 1\nlights[0,1] = 2\nlights[0,2] = 3\nlights[1,0] = 4\nlights[1,1] = 5\nlights[1,2] = 6\nlights[2,0] = 7\nlights[2,1] = 8\nlights[2,2] = 9\nadjustment = int(input(\"Adjustment\"))\nfor row = 0 to 2\n    column = 2 - row\n    lights[row,column] = lights[row,column] + adjustment\n    print(lights[row,column])\nnext row","extra":"Update the main diagonal instead.","visual":{"kind":"example","lines":["OPPOSITE DIAGONAL","2"],"caption":"Example input"},"trace":{"input":"2","multipleInputs":false,"headers":["Line","adjustment","row","column","lights[row,column]","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,12,13,14,15,12,13,14,15],"algorithm":"Store lights → Input adjustment → Visit opposite diagonal → Update and output each cell."},"flow":{"kind":"iteration","steps":[["process","Store light panel"],["io","Input adjustment"],["process","Set row = 0"]],"decision":"Row ≤ 2?","loop":[["process","Calculate column = 2 - row"],["process","Update selected brightness"],["io","Output updated cell"],["process","Increase row by 1"]],"after":[]}}},{"id":"j277-305-ocr-erl","challenge_id":"j277-305","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"305","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["2D arrays"],"learningFocus":"Traverse a rectangular grid with a single position counter converted using DIV and MOD.","req":["Store the six stock values and input a valid starting position.","Loop from that position to 5, calculating row and column from each position.","Display the selected cell inside the loop."],"hints":["Use array stock[2,3].","Use row = position DIV 3 and column = position MOD 3.","Print stock[row,column] each time."],"inlineHints":["Use array stock[2,3].","Use row = position DIV 3 and column = position MOD 3.","Print stock[row,column] each time."],"developmentChecks":["Check row 0 has 4, 8, 2 and row 1 has 5, 1, 7.","Enter 2 and check the coordinates cross from (0,2) to (1,0).","Check the output is 2, 5, 1, 7; test both end positions."],"tests":[["2","2\n5\n1\n7","Normal"],["0","4\n8\n2\n5\n1\n7","Boundary"],["5","7","Boundary"],["3","5\n1\n7","Normal"]],"code":"array stock[2,3]\nstock[0,0] = 4\nstock[0,1] = 8\nstock[0,2] = 2\nstock[1,0] = 5\nstock[1,1] = 1\nstock[1,2] = 7\nstartPosition = int(input(\"Start position\"))\nfor position = startPosition to 5\n    row = position DIV 3\n    column = position MOD 3\n    print(stock[row,column])\nnext position","extra":"Calculate the total of the displayed stock values.","visual":{"kind":"example","lines":["READ ACROSS THE GRID","2"],"caption":"Example input"},"trace":{"input":"2","multipleInputs":false,"headers":["Line","startPosition","position","row","column","stock[row,column]","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,9,10,11,12,9,10,11,12,9,10,11,12],"algorithm":"Store stock → Input start → Visit consecutive positions → Convert to coordinates → Output indexed value."},"flow":{"kind":"iteration","steps":[["process","Store stock grid"],["io","Input start position"],["process","Set position to start"]],"decision":"Position ≤ 5?","loop":[["process","Calculate row and column"],["io","Output stock cell"],["process","Increase position by 1"]],"after":[]}}},{"id":"j277-306-ocr-erl","challenge_id":"j277-306","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"306","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["2D arrays"],"learningFocus":"Combine row and column aggregates without counting their intersection twice.","req":["Store the sales grid and input row and column.","Calculate the selected row total and column total separately.","Add the totals, subtract the intersection and display the result."],"hints":["Use array sales[2,3].","Keep row fixed when adding three cells; keep column fixed when adding two cells.","Subtract sales[row,column] once."],"inlineHints":["Use array sales[2,3].","Keep row fixed when adding three cells; keep column fixed when adding two cells.","Subtract sales[row,column] once."],"developmentChecks":["Check sales[1,2] is 8.","Enter 0, 1: row total 12 and column total 9.","Check output 17 because the intersection is 4."],"tests":[["0, 1","17","Normal"],["0, 0","15","Boundary"],["1, 2","22","Boundary"],["1, 0","18","Normal"],["0, 2","20","Normal"]],"code":"array sales[2,3]\nsales[0,0] = 2\nsales[0,1] = 4\nsales[0,2] = 6\nsales[1,0] = 3\nsales[1,1] = 5\nsales[1,2] = 8\nrow = int(input(\"Row\"))\ncolumn = int(input(\"Column\"))\nrowTotal = sales[row,0] + sales[row,1] + sales[row,2]\ncolumnTotal = sales[0,column] + sales[1,column]\ntotal = rowTotal + columnTotal - sales[row,column]\nprint(total)","extra":"Also display the number of distinct stalls included.","visual":{"kind":"example","lines":["CROSS TOTAL","0, 1"],"caption":"Example input"},"trace":{"input":"0, 1","multipleInputs":true,"headers":["Line","row","column","rowTotal","columnTotal","total","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13],"algorithm":"Store sales → Input coordinates → Calculate row and column sums → Remove double-counted cell → Output total."},"flow":{"kind":"sequence","steps":[["process","Store six sales values"],["io","Input row and column"],["process","Calculate row total"],["process","Calculate column total"],["process","Subtract shared cell once"],["io","Output distinct sales total"]]}}},{"id":"j277-307-ocr-erl","challenge_id":"j277-307","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"307","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["2D arrays"],"learningFocus":"Calculate four related cell indices from an anchor coordinate.","req":["Store the nine harvest counts and input the top-left coordinates.","Retrieve the four window cells using row, row + 1, column and column + 1.","Add the four values and display the total."],"hints":["Use array harvest[3,3].","The lower-right cell is harvest[row + 1,column + 1].","Add all four corners once each."],"inlineHints":["Use array harvest[3,3].","The lower-right cell is harvest[row + 1,column + 1].","Add all four corners once each."],"developmentChecks":["Check the centre cell is 6.","Enter 0, 1: the window contains 3, 1, 6, 5.","Check output 15, then test all four anchors."],"tests":[["0, 1","15","Normal"],["0, 0","15","Boundary"],["1, 0","19","Normal"],["1, 1","21","Boundary"]],"code":"array harvest[3,3]\nharvest[0,0] = 2\nharvest[0,1] = 3\nharvest[0,2] = 1\nharvest[1,0] = 4\nharvest[1,1] = 6\nharvest[1,2] = 5\nharvest[2,0] = 7\nharvest[2,1] = 2\nharvest[2,2] = 8\nrow = int(input(\"Top row\"))\ncolumn = int(input(\"Left column\"))\ntopLeft = harvest[row,column]\ntopRight = harvest[row,column + 1]\nbottomLeft = harvest[row + 1,column]\nbottomRight = harvest[row + 1,column + 1]\nprint(topLeft + topRight + bottomLeft + bottomRight)","extra":"Display the whole-number mean using DIV 4.","visual":{"kind":"example","lines":["HARVEST WINDOW","0, 1"],"caption":"Example input"},"trace":{"input":"0, 1","multipleInputs":true,"headers":["Line","row","column","topLeft","topRight","bottomLeft","bottomRight","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],"algorithm":"Store harvest → Input anchor → Retrieve four cells → Output window sum."},"flow":{"kind":"sequence","steps":[["process","Store harvest grid"],["io","Input top-left coordinates"],["process","Read top two cells"],["process","Read bottom two cells"],["io","Output four-cell sum"]]}}},{"id":"j277-308-ocr-erl","challenge_id":"j277-308","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"308","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["2D arrays"],"learningFocus":"Convert two one-based choices and calculate a rounded-up quantity using integer division.","req":["Populate the tariff grid and input day type, car park and minutes.","Convert both choices to zero-based indices and calculate the number of started hours.","Retrieve the hourly rate, multiply and display the charge."],"hints":["Use array rates[2,3].","Subtract 1 from both choices. Started hours = (minutes + 59) DIV 60.","Multiply rates[row,column] by startedHours."],"inlineHints":["Use array rates[2,3].","Subtract 1 from both choices. Started hours = (minutes + 59) DIV 60.","Multiply rates[row,column] by startedHours."],"developmentChecks":["Check the weekend rate for car park 3 is 90.","Enter 2, 3, 61; check the row is 1, column 2, started hours 2.","Check 180 is displayed; test 0, 60 and 61 minutes."],"tests":[["2, 3, 61","180","Normal"],["1, 1, 0","0","Boundary"],["1, 2, 60","60","Boundary"],["1, 2, 61","120","Boundary"],["2, 1, 180","150","Boundary"]],"code":"array rates[2,3]\nrates[0,0] = 40\nrates[0,1] = 60\nrates[0,2] = 80\nrates[1,0] = 50\nrates[1,1] = 70\nrates[1,2] = 90\ndayType = int(input(\"Day type\"))\nparkNumber = int(input(\"Car park number\"))\nminutes = int(input(\"Minutes\"))\nrow = dayType - 1\ncolumn = parkNumber - 1\nstartedHours = (minutes + 59) DIV 60\ncharge = rates[row,column] * startedHours\nprint(charge)","extra":"Output the rate and started hours before the charge.","visual":{"kind":"example","lines":["PARKING TARIFF","2, 3, 61"],"caption":"Example input"},"trace":{"input":"2, 3, 61","multipleInputs":true,"headers":["Line","dayType","parkNumber","row","column","minutes","startedHours","charge","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"algorithm":"Store rates → Input choices and duration → Convert indices → Calculate started hours → Output charge."},"flow":{"kind":"sequence","steps":[["process","Store parking rates"],["io","Input day, park, minutes"],["process","Convert both choices"],["process","Calculate started hours"],["process","Multiply rate by hours"],["io","Output charge"]]}}},{"id":"j277-309-ocr-erl","challenge_id":"j277-309","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"309","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["2D arrays"],"learningFocus":"Combine two cell lookups with a coordinate adjacency test.","req":["Store the grid and input two sets of valid coordinates.","Calculate the squared difference in rows plus the squared difference in columns.","Output Allowed only if the squared distance equals 1 and both cells are active."],"hints":["Use array stations[3,3].","Set rowChange = secondRow - firstRow and columnChange = secondColumn - firstColumn; square each by multiplying it by itself.","Combine distance == 1 with both cell equality checks using AND."],"inlineHints":["Use array stations[3,3].","Set rowChange = secondRow - firstRow and columnChange = secondColumn - firstColumn; square each by multiplying it by itself.","Combine distance == 1 with both cell equality checks using AND."],"developmentChecks":["Check stations[0,0] and stations[0,1] are active.","Enter 0, 0, 0, 1; check distance = 1.","Check Allowed; test diagonal, same-cell and inactive cases."],"tests":[["0, 0, 0, 1","Allowed","Normal"],["0, 0, 1, 0","Allowed","Normal"],["1, 2, 2, 1","Blocked","Normal"],["0, 0, 0, 0","Blocked","Normal"],["0, 1, 0, 2","Blocked","Normal"],["2, 2, 2, 1","Allowed","Boundary"]],"code":"array stations[3,3]\nstations[0,0] = 1\nstations[0,1] = 1\nstations[0,2] = 0\nstations[1,0] = 1\nstations[1,1] = 0\nstations[1,2] = 1\nstations[2,0] = 0\nstations[2,1] = 1\nstations[2,2] = 1\nfirstRow = int(input(\"First row\"))\nfirstColumn = int(input(\"First column\"))\nsecondRow = int(input(\"Second row\"))\nsecondColumn = int(input(\"Second column\"))\nrowChange = secondRow - firstRow\ncolumnChange = secondColumn - firstColumn\ndistance = rowChange * rowChange + columnChange * columnChange\nif distance == 1 AND stations[firstRow,firstColumn] == 1 AND stations[secondRow,secondColumn] == 1 then\n    print(\"Allowed\")\nelse\n    print(\"Blocked\")\nendif","extra":"Allow diagonal neighbours too, but still reject the same cell.","visual":{"kind":"example","lines":["ADJACENT HANDOVER","0, 0, 0, 1"],"caption":"Example input"},"trace":{"input":"0, 0, 0, 1","multipleInputs":true,"headers":["Line","firstRow","firstColumn","secondRow","secondColumn","rowChange","columnChange","distance","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],"algorithm":"Store grid → Input two coordinates → Calculate squared distance → Check adjacency and both cells → Output result."},"flow":{"kind":"selection","steps":[["process","Store active station grid"],["io","Input both coordinates"],["process","Calculate squared distance"]],"decision":"Adjacent and both active?","yes":"Output Allowed","no":"Output Blocked"}}},{"id":"j277-310-ocr-erl","challenge_id":"j277-310","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"310","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["2D arrays"],"learningFocus":"Test all horizontal and vertical neighbours in a small grid.","req":["Declare a 2×2 grid and input the four binary values.","Check the two horizontal and two vertical neighbouring pairs are different.","Output Valid only when all four comparisons pass."],"hints":["Use array tiles[2,2].","Compare [0,0] with [0,1] and [1,0]; compare [1,1] with [1,0] and [0,1].","Combine all four != comparisons using AND."],"inlineHints":["Use array tiles[2,2].","Compare [0,0] with [0,1] and [1,0]; compare [1,1] with [1,0] and [0,1].","Combine all four != comparisons using AND."],"developmentChecks":["Enter 0, 1, 1, 0.","Check all four comparisons are true.","Check Valid; test a stripe pattern and a uniform grid."],"tests":[["0, 1, 1, 0","Valid","Normal"],["1, 0, 0, 1","Valid","Normal"],["0, 1, 0, 1","Invalid","Normal"],["0, 0, 1, 1","Invalid","Normal"],["1, 1, 1, 1","Invalid","Normal"],["0, 1, 1, 1","Invalid","Normal"]],"code":"array tiles[2,2]\ntiles[0,0] = int(input(\"Top left\"))\ntiles[0,1] = int(input(\"Top right\"))\ntiles[1,0] = int(input(\"Bottom left\"))\ntiles[1,1] = int(input(\"Bottom right\"))\nif tiles[0,0] != tiles[0,1] AND tiles[0,0] != tiles[1,0] AND tiles[1,1] != tiles[1,0] AND tiles[1,1] != tiles[0,1] then\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif","extra":"Adapt the checks for a 2×3 grid.","visual":{"kind":"example","lines":["ALTERNATING TILES","0, 1, 1, 0"],"caption":"Example input"},"trace":{"input":"0, 1, 1, 0","multipleInputs":true,"headers":["Line","tiles[0,0]","tiles[0,1]","tiles[1,0]","tiles[1,1]","Output"],"execution":[1,2,3,4,5,6,7],"algorithm":"Input tile grid → Check each shared edge → Output validity."},"flow":{"kind":"selection","steps":[["io","Input four binary tiles"]],"decision":"Every edge alternates?","yes":"Output Valid","no":"Output Invalid"}}},{"id":"j277-311-ocr-erl","challenge_id":"j277-311","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"311","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["2D arrays"],"learningFocus":"Compare cells under simultaneous row and column reversal.","req":["Input all six codes into a 2×3 array.","Compare each top-row cell with its opposite bottom-row cell.","Output Symmetric only if all three opposite pairs match."],"hints":["Use array design[2,3].","The opposite of [0,0] is [1,2], and of [0,1] is [1,1].","Combine the three equality conditions with AND."],"inlineHints":["Use array design[2,3].","The opposite of [0,0] is [1,2], and of [0,1] is [1,1].","Combine the three equality conditions with AND."],"developmentChecks":["Enter A, B, C, C, B, A.","Check the three pairs A/A, B/B and C/C.","Check Symmetric; change one bottom-row value and test Asymmetric."],"tests":[["A, B, C, C, B, A","Symmetric","Normal"],["A, A, A, A, A, A","Symmetric","Normal"],["A, B, C, A, B, C","Asymmetric","Normal"],["A, B, C, C, X, A","Asymmetric","Normal"],["A, B, C, C, B, X","Asymmetric","Normal"]],"code":"array design[2,3]\ndesign[0,0] = input(\"Top left\")\ndesign[0,1] = input(\"Top middle\")\ndesign[0,2] = input(\"Top right\")\ndesign[1,0] = input(\"Bottom left\")\ndesign[1,1] = input(\"Bottom middle\")\ndesign[1,2] = input(\"Bottom right\")\nif design[0,0] == design[1,2] AND design[0,1] == design[1,1] AND design[0,2] == design[1,0] then\n    print(\"Symmetric\")\nelse\n    print(\"Asymmetric\")\nendif","extra":"Check reflection in a horizontal line instead.","visual":{"kind":"example","lines":["TURN THE PATTERN","A, B, C, C, B, A"],"caption":"Example input"},"trace":{"input":"A, B, C, C, B, A","multipleInputs":true,"headers":["Line","design[0,0]","design[0,1]","design[0,2]","design[1,0]","design[1,1]","design[1,2]","Output"],"execution":[1,2,3,4,5,6,7,8,9],"algorithm":"Input design → Compare three pairs under rotation → Output symmetry result."},"flow":{"kind":"selection","steps":[["io","Input six design cells"]],"decision":"Opposite pairs all match?","yes":"Output Symmetric","no":"Output Asymmetric"}}}]
+[
+  {
+    "id": "j277-281-ocr-erl",
+    "challenge_id": "j277-281",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "281",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Derive an array index and a within-band offset using DIV and MOD.",
+      "req": [
+        "Store the three rates in an array and calculate the three base charges in a second array.",
+        "Input the duration; calculate the hour-band index and remaining minutes.",
+        "Retrieve the matching base and rate, calculate and output the total charge."
+      ],
+      "hints": [
+        "The bases are zero, 60 times the first rate, and that base plus 60 times the second rate.",
+        "Use minutes DIV 60 for the index and minutes MOD 60 for the remainder.",
+        "Add base[band] to rates[band] times remaining."
+      ],
+      "inlineHints": [
+        "The bases are zero, 60 times the first rate, and that base plus 60 times the second rate.",
+        "Use minutes DIV 60 for the index and minutes MOD 60 for the remainder.",
+        "Add base[band] to rates[band] times remaining."
+      ],
+      "developmentChecks": [
+        "Check the base array is 0, 240, 420.",
+        "Enter 75 and check band = 1, remaining = 15.",
+        "Check 285 pence is printed; test exact hour changes."
+      ],
+      "tests": [
+        [
+          "75",
+          "285",
+          "Normal"
+        ],
+        [
+          "0",
+          "0",
+          "Boundary"
+        ],
+        [
+          "59",
+          "236",
+          "Boundary"
+        ],
+        [
+          "60",
+          "240",
+          "Boundary"
+        ],
+        [
+          "119",
+          "417",
+          "Boundary"
+        ],
+        [
+          "120",
+          "420",
+          "Boundary"
+        ],
+        [
+          "179",
+          "538",
+          "Boundary"
+        ]
+      ],
+      "code": "array rates[3]\narray base[3]\nrates[0] = 4\nrates[1] = 3\nrates[2] = 2\nbase[0] = 0\nbase[1] = base[0] + 60 * rates[0]\nbase[2] = base[1] + 60 * rates[1]\nminutes = int(input(\"Hire minutes\"))\nband = minutes DIV 60\nremaining = minutes MOD 60\ncharge = base[band] + remaining * rates[band]\nprint(charge)",
+      "extra": "Extend the tariff to include durations up to 239 minutes.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CHARGING TARIFF",
+          "75"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "75",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "base[1]",
+          "base[2]",
+          "minutes",
+          "band",
+          "remaining",
+          "charge",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "algorithm": "Store rates → Build base charges → Input duration → Find band and remainder → Calculate and output charge."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Store rates and base charges"
+          ],
+          [
+            "io",
+            "Input hire duration"
+          ],
+          [
+            "process",
+            "Calculate band and remainder"
+          ],
+          [
+            "process",
+            "Calculate indexed charge"
+          ],
+          [
+            "io",
+            "Output charge in pence"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-282-ocr-erl",
+    "challenge_id": "j277-282",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "282",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Use indexed values in distance calculations and resolve a tie explicitly.",
+      "req": [
+        "Store the four positions and input target and candidate indices.",
+        "Calculate the squared difference between each candidate position and the target.",
+        "Use one decision to choose the smaller squared distance, or the lower index if tied; output that index."
+      ],
+      "hints": [
+        "Use positions[firstIndex] and positions[secondIndex].",
+        "Multiply each difference by itself to obtain a non-negative value.",
+        "Use firstSquare < secondSquare OR (firstSquare == secondSquare AND firstIndex < secondIndex)."
+      ],
+      "inlineHints": [
+        "Use positions[firstIndex] and positions[secondIndex].",
+        "Multiply each difference by itself to obtain a non-negative value.",
+        "Use firstSquare < secondSquare OR (firstSquare == secondSquare AND firstIndex < secondIndex)."
+      ],
+      "developmentChecks": [
+        "Enter 50, 2, 1 and check differences are 20 and -20.",
+        "Check both squared distances are 400.",
+        "Check index 1 is displayed; test a non-tie too."
+      ],
+      "tests": [
+        [
+          "50, 2, 1",
+          "1",
+          "Boundary"
+        ],
+        [
+          "50, 1, 2",
+          "1",
+          "Boundary"
+        ],
+        [
+          "0, 3, 0",
+          "0",
+          "Boundary"
+        ],
+        [
+          "100, 0, 3",
+          "3",
+          "Boundary"
+        ],
+        [
+          "68, 1, 2",
+          "2",
+          "Normal"
+        ],
+        [
+          "15, 0, 1",
+          "0",
+          "Normal"
+        ]
+      ],
+      "code": "array positions[4]\npositions[0] = 10\npositions[1] = 30\npositions[2] = 70\npositions[3] = 90\ntarget = int(input(\"Target position\"))\nfirstIndex = int(input(\"First candidate\"))\nsecondIndex = int(input(\"Second candidate\"))\nfirstDifference = positions[firstIndex] - target\nsecondDifference = positions[secondIndex] - target\nfirstSquare = firstDifference * firstDifference\nsecondSquare = secondDifference * secondDifference\nif firstSquare < secondSquare OR (firstSquare == secondSquare AND firstIndex < secondIndex) then\n    print(firstIndex)\nelse\n    print(secondIndex)\nendif",
+      "extra": "Change the tie rule to choose the higher index.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "NEAREST STATION",
+          "50, 2, 1"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "50, 2, 1",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "target",
+          "firstIndex",
+          "secondIndex",
+          "firstDifference",
+          "secondDifference",
+          "firstSquare",
+          "secondSquare",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          16
+        ],
+        "algorithm": "Store station positions → Input target and candidates → Calculate squared distances → Compare with tie rule → Output index."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Store station positions"
+          ],
+          [
+            "io",
+            "Input target and indices"
+          ],
+          [
+            "process",
+            "Calculate squared distances"
+          ]
+        ],
+        "decision": "First closer or lower tie?",
+        "yes": "Output first index",
+        "no": "Output second index"
+      }
+    }
+  },
+  {
+    "id": "j277-283-ocr-erl",
+    "challenge_id": "j277-283",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "283",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Compare aligned arrays with a tolerance and combine a majority of three Boolean results.",
+      "req": [
+        "Store expected and actual readings in two arrays.",
+        "Calculate a Boolean pass result for each sensor by comparing its reading against both tolerance limits.",
+        "Use one decision to test whether any pair of sensors passes, then output Continue or Recalibrate."
+      ],
+      "hints": [
+        "Declare two three-element arrays.",
+        "For sensor 0 use actual[0] >= expected[0] - 2 AND actual[0] <= expected[0] + 2; repeat for the other two.",
+        "At least two pass when (passA AND passB) OR (passA AND passC) OR (passB AND passC)."
+      ],
+      "inlineHints": [
+        "Declare two three-element arrays.",
+        "For sensor 0 use actual[0] >= expected[0] - 2 AND actual[0] <= expected[0] + 2; repeat for the other two.",
+        "At least two pass when (passA AND passB) OR (passA AND passC) OR (passB AND passC)."
+      ],
+      "developmentChecks": [
+        "Enter 22, 38, 70 and check the two arrays.",
+        "Check passA and passB are true and passC is false.",
+        "Check Continue is displayed; move reading 22 to 23 and check Recalibrate."
+      ],
+      "tests": [
+        [
+          "22, 38, 70",
+          "Continue",
+          "Boundary"
+        ],
+        [
+          "23, 38, 70",
+          "Recalibrate",
+          "Boundary"
+        ],
+        [
+          "20, 40, 60",
+          "Continue",
+          "Normal"
+        ],
+        [
+          "0, 0, 0",
+          "Recalibrate",
+          "Normal"
+        ],
+        [
+          "90, 42, 58",
+          "Continue",
+          "Boundary"
+        ],
+        [
+          "18, 99, 62",
+          "Continue",
+          "Boundary"
+        ]
+      ],
+      "code": "array expected[3]\narray actual[3]\nexpected[0] = 20\nexpected[1] = 40\nexpected[2] = 60\nactual[0] = int(input(\"Sensor 1\"))\nactual[1] = int(input(\"Sensor 2\"))\nactual[2] = int(input(\"Sensor 3\"))\npassA = actual[0] >= expected[0] - 2 AND actual[0] <= expected[0] + 2\npassB = actual[1] >= expected[1] - 2 AND actual[1] <= expected[1] + 2\npassC = actual[2] >= expected[2] - 2 AND actual[2] <= expected[2] + 2\nif (passA AND passB) OR (passA AND passC) OR (passB AND passC) then\n    print(\"Continue\")\nelse\n    print(\"Recalibrate\")\nendif",
+      "extra": "Require all three sensors to pass instead.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CALIBRATION VOTE",
+          "22, 38, 70"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "22, 38, 70",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "actual",
+          "passA",
+          "passB",
+          "passC",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "algorithm": "Store expected and actual readings → Calculate three pass flags → Test majority → Output action."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Store expected readings"
+          ],
+          [
+            "io",
+            "Input three actual readings"
+          ],
+          [
+            "process",
+            "Calculate three pass flags"
+          ]
+        ],
+        "decision": "At least two pass?",
+        "yes": "Output Continue",
+        "no": "Output Recalibrate"
+      }
+    }
+  },
+  {
+    "id": "j277-284-ocr-erl",
+    "challenge_id": "j277-284",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "284",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Use complementary array aggregates and a two-sided tolerance decision.",
+      "req": [
+        "Input four weights into an array and read the proposed front indices.",
+        "Calculate the overall total, then the front total from the indexed weights and the rear total by subtraction.",
+        "Compare front minus rear with the inclusive limits -3 and 3; output the classification."
+      ],
+      "hints": [
+        "Add all four array elements for overallTotal.",
+        "Use weights[firstIndex] + weights[secondIndex] for frontTotal and overallTotal - frontTotal for rearTotal.",
+        "Use difference >= -3 AND difference <= 3."
+      ],
+      "inlineHints": [
+        "Add all four array elements for overallTotal.",
+        "Use weights[firstIndex] + weights[secondIndex] for frontTotal and overallTotal - frontTotal for rearTotal.",
+        "Use difference >= -3 AND difference <= 3."
+      ],
+      "developmentChecks": [
+        "Enter 4, 5, 6, 6, 0, 1 and check overallTotal is 21.",
+        "Check frontTotal is 9, rearTotal is 12 and difference is -3.",
+        "Check Balanced; try a difference of 4 to test the limit."
+      ],
+      "tests": [
+        [
+          "4, 5, 6, 6, 0, 1",
+          "Balanced",
+          "Boundary"
+        ],
+        [
+          "4, 5, 6, 6, 2, 3",
+          "Balanced",
+          "Boundary"
+        ],
+        [
+          "4, 4, 6, 6, 0, 1",
+          "Unbalanced",
+          "Boundary"
+        ],
+        [
+          "4, 4, 6, 6, 2, 3",
+          "Unbalanced",
+          "Boundary"
+        ],
+        [
+          "5, 5, 5, 5, 1, 3",
+          "Balanced",
+          "Normal"
+        ]
+      ],
+      "code": "array weights[4]\nweights[0] = int(input(\"Package 1\"))\nweights[1] = int(input(\"Package 2\"))\nweights[2] = int(input(\"Package 3\"))\nweights[3] = int(input(\"Package 4\"))\nfirstIndex = int(input(\"First front index\"))\nsecondIndex = int(input(\"Second front index\"))\noverallTotal = weights[0] + weights[1] + weights[2] + weights[3]\nfrontTotal = weights[firstIndex] + weights[secondIndex]\nrearTotal = overallTotal - frontTotal\ndifference = frontTotal - rearTotal\nif difference >= -3 AND difference <= 3 then\n    print(\"Balanced\")\nelse\n    print(\"Unbalanced\")\nendif",
+      "extra": "Let the driver input the maximum allowed difference.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "BALANCED CARGO",
+          "4, 5, 6, 6, 0, 1"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "4, 5, 6, 6, 0, 1",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "weights",
+          "firstIndex",
+          "secondIndex",
+          "overallTotal",
+          "frontTotal",
+          "rearTotal",
+          "difference",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "algorithm": "Input weights and front indices → Calculate overall and front totals → Derive rear total and difference → Test tolerance → Output result."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input weights and indices"
+          ],
+          [
+            "process",
+            "Calculate overall and front"
+          ],
+          [
+            "process",
+            "Derive rear and difference"
+          ]
+        ],
+        "decision": "Difference within ±3?",
+        "yes": "Output Balanced",
+        "no": "Output Unbalanced"
+      }
+    }
+  },
+  {
+    "id": "j277-285-ocr-erl",
+    "challenge_id": "j277-285",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "285",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Populate an input array and a frequency table in one pass using calculated indices.",
+      "req": [
+        "Declare the response and frequency arrays; initialise all four frequencies to zero.",
+        "Repeat five times: input a rating into the response array, calculate its frequency index and increment that frequency.",
+        "Print the four frequencies in order, then their sum."
+      ],
+      "hints": [
+        "Use array responses[5] and array frequency[4].",
+        "ratingIndex = responses[index] - 1; use frequency[ratingIndex] = frequency[ratingIndex] + 1.",
+        "Use four individual print statements and one print of the sum after the loop."
+      ],
+      "inlineHints": [
+        "Use array responses[5] and array frequency[4].",
+        "ratingIndex = responses[index] - 1; use frequency[ratingIndex] = frequency[ratingIndex] + 1.",
+        "Use four individual print statements and one print of the sum after the loop."
+      ],
+      "developmentChecks": [
+        "Check all frequencies start at zero.",
+        "Enter 1, 4, 2, 4, 1; check the two repeated ratings increment their existing counts.",
+        "Check outputs 2, 1, 0, 2, 5."
+      ],
+      "tests": [
+        [
+          "1, 4, 2, 4, 1",
+          "2\n1\n0\n2\n5",
+          "Normal"
+        ],
+        [
+          "1, 1, 1, 1, 1",
+          "5\n0\n0\n0\n5",
+          "Boundary"
+        ],
+        [
+          "4, 4, 4, 4, 4",
+          "0\n0\n0\n5\n5",
+          "Boundary"
+        ],
+        [
+          "1, 2, 3, 4, 3",
+          "1\n1\n2\n1\n5",
+          "Normal"
+        ]
+      ],
+      "code": "array responses[5]\narray frequency[4]\nfrequency[0] = 0\nfrequency[1] = 0\nfrequency[2] = 0\nfrequency[3] = 0\nfor index = 0 to 4\n    responses[index] = int(input(\"Rating\"))\n    ratingIndex = responses[index] - 1\n    frequency[ratingIndex] = frequency[ratingIndex] + 1\nnext index\nprint(frequency[0])\nprint(frequency[1])\nprint(frequency[2])\nprint(frequency[3])\nprint(frequency[0] + frequency[1] + frequency[2] + frequency[3])",
+      "extra": "Explain how an invalid rating could cause an out-of-bounds access.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "SURVEY HISTOGRAM",
+          "1, 4, 2, 4, 1"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "1, 4, 2, 4, 1",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "responses",
+          "index",
+          "ratingIndex",
+          "frequency[0]",
+          "frequency[1]",
+          "frequency[2]",
+          "frequency[3]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          7,
+          8,
+          9,
+          10,
+          7,
+          8,
+          9,
+          10,
+          7,
+          8,
+          9,
+          10,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "algorithm": "Initialise frequency array → Input each rating and store it → Increment its indexed frequency → Output frequencies and check total."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Declare arrays; zero counts"
+          ],
+          [
+            "process",
+            "Set index = 0"
+          ]
+        ],
+        "decision": "Index ≤ 4?",
+        "loop": [
+          [
+            "io",
+            "Input rating into responses"
+          ],
+          [
+            "process",
+            "Find rating index"
+          ],
+          [
+            "process",
+            "Increment frequency"
+          ],
+          [
+            "process",
+            "Increase index by 1"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output four counts and total"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-286-ocr-erl",
+    "challenge_id": "j277-286",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "286",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Use a modular source index to rotate into a separate array without overwriting data.",
+      "req": [
+        "Input five names into the original array using individual assignments; declare a second array and input the shift.",
+        "Loop through destination indices 0–4 and calculate the source index with MOD 5.",
+        "Copy the selected name to the new array and display the copied element inside the loop."
+      ],
+      "hints": [
+        "Use array original[5] and array rotated[5].",
+        "sourceIndex = (index + shift) MOD 5.",
+        "Use rotated[index] = original[sourceIndex] before printing rotated[index]."
+      ],
+      "inlineHints": [
+        "Use array original[5] and array rotated[5].",
+        "sourceIndex = (index + shift) MOD 5.",
+        "Use rotated[index] = original[sourceIndex] before printing rotated[index]."
+      ],
+      "developmentChecks": [
+        "Enter A, B, C, D, E, 2.",
+        "Check the source indices are 2, 3, 4, 0, 1.",
+        "Check C, D, E, A, B appear and a shift of zero preserves order."
+      ],
+      "tests": [
+        [
+          "A, B, C, D, E, 2",
+          "C\nD\nE\nA\nB",
+          "Normal"
+        ],
+        [
+          "A, B, C, D, E, 0",
+          "A\nB\nC\nD\nE",
+          "Boundary"
+        ],
+        [
+          "A, B, C, D, E, 4",
+          "E\nA\nB\nC\nD",
+          "Boundary"
+        ],
+        [
+          "Jo, Jo, Ali, Cy, Mo, 1",
+          "Jo\nAli\nCy\nMo\nJo",
+          "Normal"
+        ]
+      ],
+      "code": "array original[5]\narray rotated[5]\noriginal[0] = input(\"Volunteer 1\")\noriginal[1] = input(\"Volunteer 2\")\noriginal[2] = input(\"Volunteer 3\")\noriginal[3] = input(\"Volunteer 4\")\noriginal[4] = input(\"Volunteer 5\")\nshift = int(input(\"Shift\"))\nfor index = 0 to 4\n    sourceIndex = (index + shift) MOD 5\n    rotated[index] = original[sourceIndex]\n    print(rotated[index])\nnext index",
+      "extra": "Rotate to the right instead of the left.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "ROTATE THE ROTA",
+          "A, B, C, D, E, 2"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "A, B, C, D, E, 2",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "original",
+          "shift",
+          "index",
+          "sourceIndex",
+          "rotated[index]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          9,
+          10,
+          11,
+          12,
+          9,
+          10,
+          11,
+          12,
+          9,
+          10,
+          11,
+          12,
+          9,
+          10,
+          11,
+          12
+        ],
+        "algorithm": "Input names and shift → For each new index calculate circular source → Copy and output the new element."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input five names and shift"
+          ],
+          [
+            "process",
+            "Set index = 0"
+          ]
+        ],
+        "decision": "Index ≤ 4?",
+        "loop": [
+          [
+            "process",
+            "Calculate circular source"
+          ],
+          [
+            "process",
+            "Copy source to destination"
+          ],
+          [
+            "io",
+            "Output copied name"
+          ],
+          [
+            "process",
+            "Increase index by 1"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-287-ocr-erl",
+    "challenge_id": "j277-287",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "287",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Insert into a sorted array by shifting a variable number of elements, using a safe sentinel.",
+      "req": [
+        "Declare and initialise the five-element array including sentinel and spare space; input the new score and set index to 3.",
+        "While scores[index] is greater than the new score, copy that element one position right and decrement index.",
+        "After the loop store the new score at index + 1 and print the four real scores in order."
+      ],
+      "hints": [
+        "Set scores[0] = -1; set scores[4] = 0 as spare space.",
+        "Use while scores[index] > newScore and scores[index + 1] = scores[index] before decrementing index.",
+        "The final insertion index is index + 1; never print the sentinel."
+      ],
+      "inlineHints": [
+        "Set scores[0] = -1; set scores[4] = 0 as spare space.",
+        "Use while scores[index] > newScore and scores[index + 1] = scores[index] before decrementing index.",
+        "The final insertion index is index + 1; never print the sentinel."
+      ],
+      "developmentChecks": [
+        "Enter 6 and check the starting list.",
+        "Trace shifts of 15 and 9; stop when index is 1.",
+        "Check 4, 6, 9, 15; test inserting before all and after all."
+      ],
+      "tests": [
+        [
+          "6",
+          "4\n6\n9\n15",
+          "Normal"
+        ],
+        [
+          "0",
+          "0\n4\n9\n15",
+          "Boundary"
+        ],
+        [
+          "4",
+          "4\n4\n9\n15",
+          "Boundary"
+        ],
+        [
+          "9",
+          "4\n9\n9\n15",
+          "Normal"
+        ],
+        [
+          "15",
+          "4\n9\n15\n15",
+          "Boundary"
+        ],
+        [
+          "20",
+          "4\n9\n15\n20",
+          "Normal"
+        ]
+      ],
+      "code": "array scores[5]\nscores[0] = -1\nscores[1] = 4\nscores[2] = 9\nscores[3] = 15\nscores[4] = 0\nnewScore = int(input(\"New score\"))\nindex = 3\nwhile scores[index] > newScore\n    scores[index + 1] = scores[index]\n    index = index - 1\nendwhile\nscores[index + 1] = newScore\nprint(scores[1])\nprint(scores[2])\nprint(scores[3])\nprint(scores[4])",
+      "extra": "Explain what would happen if -2 were entered and why the input assumption matters.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "INSERT A SCORE",
+          "6"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "6",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "newScore",
+          "index",
+          "scores[1]",
+          "scores[2]",
+          "scores[3]",
+          "scores[4]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          9,
+          10,
+          11,
+          9,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "algorithm": "Initialise sentinel and sorted scores → Input score → Shift larger values right → Insert score → Output four real scores."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Store sentinel and scores"
+          ],
+          [
+            "io",
+            "Input new score"
+          ],
+          [
+            "process",
+            "Set index = 3"
+          ]
+        ],
+        "decision": "Indexed score > new score?",
+        "loop": [
+          [
+            "process",
+            "Copy score one place right"
+          ],
+          [
+            "process",
+            "Decrease index by 1"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "Insert at index + 1"
+          ],
+          [
+            "io",
+            "Output sorted scores"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-288-ocr-erl",
+    "challenge_id": "j277-288",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "288",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Assign to a cell using two input indices.",
+      "req": [
+        "Declare and populate the 2D array.",
+        "Input row, column and brightness as integers.",
+        "Replace the selected cell and print its new value."
+      ],
+      "hints": [
+        "Use array pixels[2,3] and six cell assignments.",
+        "Use int(input(...)) for each input.",
+        "Use pixels[row,column] = brightness."
+      ],
+      "inlineHints": [
+        "Use array pixels[2,3] and six cell assignments.",
+        "Use int(input(...)) for each input.",
+        "Use pixels[row,column] = brightness."
+      ],
+      "developmentChecks": [
+        "Check pixels[1,2] is 5 before the update.",
+        "Enter 1, 2, 9.",
+        "Check pixels[1,2] is now 9 and 9 is printed."
+      ],
+      "tests": [
+        [
+          "1, 2, 9",
+          "9",
+          "Boundary"
+        ],
+        [
+          "0, 0, 0",
+          "0",
+          "Boundary"
+        ],
+        [
+          "0, 1, 7",
+          "7",
+          "Normal"
+        ],
+        [
+          "1, 0, 1",
+          "1",
+          "Normal"
+        ]
+      ],
+      "code": "array pixels[2,3]\npixels[0,0] = 2\npixels[0,1] = 4\npixels[0,2] = 6\npixels[1,0] = 1\npixels[1,1] = 3\npixels[1,2] = 5\nrow = int(input(\"Row\"))\ncolumn = int(input(\"Column\"))\nbrightness = int(input(\"Brightness\"))\npixels[row,column] = brightness\nprint(pixels[row,column])",
+      "extra": "Print the old value before replacing it.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "UPDATE A SQUARE",
+          "1, 2, 9"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "1, 2, 9",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "row",
+          "column",
+          "brightness",
+          "pixels[row,column]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "algorithm": "Store image → Input coordinates and brightness → Replace selected cell → Output cell."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Store six brightness values"
+          ],
+          [
+            "io",
+            "Input row, column, value"
+          ],
+          [
+            "process",
+            "Replace selected cell"
+          ],
+          [
+            "io",
+            "Output updated cell"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-289-ocr-erl",
+    "challenge_id": "j277-289",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "289",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Swap cells across rows while keeping the column fixed.",
+      "req": [
+        "Store the four labels in a 2D array.",
+        "Input a valid column and use a temporary variable to swap the two cells.",
+        "Print the two updated labels, top first."
+      ],
+      "hints": [
+        "Use array labels[2,2].",
+        "Save labels[0,column] before overwriting it.",
+        "Print labels[0,column] then labels[1,column]."
+      ],
+      "inlineHints": [
+        "Use array labels[2,2].",
+        "Save labels[0,column] before overwriting it.",
+        "Print labels[0,column] then labels[1,column]."
+      ],
+      "developmentChecks": [
+        "Check the first column contains A and C.",
+        "Enter 0; check the saved value is A.",
+        "Check C then A are printed."
+      ],
+      "tests": [
+        [
+          "0",
+          "C\nA",
+          "Boundary"
+        ],
+        [
+          "1",
+          "D\nB",
+          "Boundary"
+        ]
+      ],
+      "code": "array labels[2,2]\nlabels[0,0] = \"A\"\nlabels[0,1] = \"B\"\nlabels[1,0] = \"C\"\nlabels[1,1] = \"D\"\ncolumn = int(input(\"Column\"))\nsaved = labels[0,column]\nlabels[0,column] = labels[1,column]\nlabels[1,column] = saved\nprint(labels[0,column])\nprint(labels[1,column])",
+      "extra": "Swap the labels across columns in a selected row instead.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "SWAP LABELS",
+          "0"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "0",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "column",
+          "saved",
+          "labels[0,column]",
+          "labels[1,column]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "algorithm": "Store labels → Input column → Save upper label → Swap cells → Output updated column."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Store four labels"
+          ],
+          [
+            "io",
+            "Input column"
+          ],
+          [
+            "process",
+            "Save upper label"
+          ],
+          [
+            "process",
+            "Swap the two cells"
+          ],
+          [
+            "io",
+            "Output updated labels"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-290-ocr-erl",
+    "challenge_id": "j277-290",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "290",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Convert a group number to a row index and aggregate a fixed row.",
+      "req": [
+        "Declare and populate the attendance grid.",
+        "Input the group number and convert it to a zero-based row index.",
+        "Add the three cells in that row and display the total."
+      ],
+      "hints": [
+        "Use array attendance[2,3].",
+        "row = groupNumber - 1.",
+        "Add attendance[row,0], attendance[row,1] and attendance[row,2]."
+      ],
+      "inlineHints": [
+        "Use array attendance[2,3].",
+        "row = groupNumber - 1.",
+        "Add attendance[row,0], attendance[row,1] and attendance[row,2]."
+      ],
+      "developmentChecks": [
+        "Check row 0 is 5, 7, 4.",
+        "Enter 1 and check row becomes 0.",
+        "Check 16 is displayed, then try group 2."
+      ],
+      "tests": [
+        [
+          "1",
+          "16",
+          "Boundary"
+        ],
+        [
+          "2",
+          "17",
+          "Boundary"
+        ]
+      ],
+      "code": "array attendance[2,3]\nattendance[0,0] = 5\nattendance[0,1] = 7\nattendance[0,2] = 4\nattendance[1,0] = 8\nattendance[1,1] = 2\nattendance[1,2] = 7\ngroupNumber = int(input(\"Group number\"))\nrow = groupNumber - 1\ntotal = attendance[row,0] + attendance[row,1] + attendance[row,2]\nprint(total)",
+      "extra": "Display the total for a chosen session across both groups.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "LESSON TOTALS",
+          "1"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "1",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "groupNumber",
+          "row",
+          "total",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "algorithm": "Store attendance → Input group number → Convert to row index → Sum row → Output total."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Store attendance grid"
+          ],
+          [
+            "io",
+            "Input group number"
+          ],
+          [
+            "process",
+            "Convert to row index"
+          ],
+          [
+            "process",
+            "Add three cells in row"
+          ],
+          [
+            "io",
+            "Output total"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-291-ocr-erl",
+    "challenge_id": "j277-291",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "291",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Check both row and column bounds before accessing a cell.",
+      "req": [
+        "Store the six locker labels.",
+        "Input row and column as integers.",
+        "Use selection to check both coordinates before displaying the label or Invalid."
+      ],
+      "hints": [
+        "Declare array lockers[2,3].",
+        "Rows are 0–1 and columns are 0–2.",
+        "Combine four comparisons with AND; access lockers[row,column] only in the true branch."
+      ],
+      "inlineHints": [
+        "Declare array lockers[2,3].",
+        "Rows are 0–1 and columns are 0–2.",
+        "Combine four comparisons with AND; access lockers[row,column] only in the true branch."
+      ],
+      "developmentChecks": [
+        "Check lockers[1,2] is F.",
+        "Enter 1, 2 and then 2, 1 in separate runs.",
+        "Check F and Invalid respectively."
+      ],
+      "tests": [
+        [
+          "1, 2",
+          "F",
+          "Boundary"
+        ],
+        [
+          "0, 0",
+          "A",
+          "Boundary"
+        ],
+        [
+          "0, 1",
+          "B",
+          "Normal"
+        ],
+        [
+          "2, 1",
+          "Invalid",
+          "Invalid"
+        ],
+        [
+          "1, 3",
+          "Invalid",
+          "Invalid"
+        ],
+        [
+          "-1, 0",
+          "Invalid",
+          "Invalid"
+        ],
+        [
+          "0, -1",
+          "Invalid",
+          "Invalid"
+        ]
+      ],
+      "code": "array lockers[2,3]\nlockers[0,0] = \"A\"\nlockers[0,1] = \"B\"\nlockers[0,2] = \"C\"\nlockers[1,0] = \"D\"\nlockers[1,1] = \"E\"\nlockers[1,2] = \"F\"\nrow = int(input(\"Row\"))\ncolumn = int(input(\"Column\"))\nif row >= 0 AND row <= 1 AND column >= 0 AND column <= 2 then\n    print(lockers[row,column])\nelse\n    print(\"Invalid\")\nendif",
+      "extra": "Change the grid to three rows and two columns.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "FIND A LOCKER",
+          "1, 2"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "1, 2",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "row",
+          "column",
+          "coordinates valid",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "algorithm": "Store lockers → Input coordinates → Check both bounds → Output selected label or Invalid."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Store six locker labels"
+          ],
+          [
+            "io",
+            "Input row and column"
+          ]
+        ],
+        "decision": "Both coordinates valid?",
+        "yes": "Output locker label",
+        "no": "Output Invalid"
+      }
+    }
+  },
+  {
+    "id": "j277-292-ocr-erl",
+    "challenge_id": "j277-292",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "292",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Compare cells with a shared column index.",
+      "req": [
+        "Populate the plant height grid.",
+        "Input a column index.",
+        "Compare the two heights and output Top or Bottom using the stated tie rule."
+      ],
+      "hints": [
+        "Use array heights[2,3].",
+        "Access heights[0,column] and heights[1,column].",
+        "Use >, not >=, because a tie goes to Bottom."
+      ],
+      "inlineHints": [
+        "Use array heights[2,3].",
+        "Access heights[0,column] and heights[1,column].",
+        "Use >, not >=, because a tie goes to Bottom."
+      ],
+      "developmentChecks": [
+        "Check column 0 contains 8 and 6.",
+        "Enter 0 and check Top.",
+        "Enter 1 and check Bottom for the tie."
+      ],
+      "tests": [
+        [
+          "0",
+          "Top",
+          "Boundary"
+        ],
+        [
+          "1",
+          "Bottom",
+          "Boundary"
+        ],
+        [
+          "2",
+          "Bottom",
+          "Boundary"
+        ]
+      ],
+      "code": "array heights[2,3]\nheights[0,0] = 8\nheights[0,1] = 5\nheights[0,2] = 9\nheights[1,0] = 6\nheights[1,1] = 5\nheights[1,2] = 12\ncolumn = int(input(\"Column\"))\nif heights[0,column] > heights[1,column] then\n    print(\"Top\")\nelse\n    print(\"Bottom\")\nendif",
+      "extra": "Change the tie rule to favour Top.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "COMPARE CROPS",
+          "0"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "0",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "column",
+          "heights[0,column]",
+          "heights[1,column]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "algorithm": "Store heights → Input column → Compare upper and lower cells → Output winning row."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Store plant heights"
+          ],
+          [
+            "io",
+            "Input column"
+          ]
+        ],
+        "decision": "Top height greater?",
+        "yes": "Output Top",
+        "no": "Output Bottom"
+      }
+    }
+  },
+  {
+    "id": "j277-293-ocr-erl",
+    "challenge_id": "j277-293",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "293",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Use two indexed equality checks in one selection.",
+      "req": [
+        "Declare a 2×2 grid and input the four values in row order.",
+        "Compare top left with bottom right and top right with bottom left.",
+        "Output Match only if both pairs match."
+      ],
+      "hints": [
+        "Use array tiles[2,2] and four input assignments.",
+        "The first pair is tiles[0,0] and tiles[1,1]. The other pair is tiles[0,1] and tiles[1,0].",
+        "Use AND to combine equality comparisons."
+      ],
+      "inlineHints": [
+        "Use array tiles[2,2] and four input assignments.",
+        "The first pair is tiles[0,0] and tiles[1,1]. The other pair is tiles[0,1] and tiles[1,0].",
+        "Use AND to combine equality comparisons."
+      ],
+      "developmentChecks": [
+        "Enter R, B, B, R and check the grid.",
+        "Check both diagonal comparisons are true.",
+        "Check Match, then try R, B, R, R for No match."
+      ],
+      "tests": [
+        [
+          "R, B, B, R",
+          "Match",
+          "Normal"
+        ],
+        [
+          "R, R, R, R",
+          "Match",
+          "Normal"
+        ],
+        [
+          "R, B, R, R",
+          "No match",
+          "Normal"
+        ],
+        [
+          "R, B, B, G",
+          "No match",
+          "Normal"
+        ],
+        [
+          "A, B, C, D",
+          "No match",
+          "Normal"
+        ]
+      ],
+      "code": "array tiles[2,2]\ntiles[0,0] = input(\"Top left\")\ntiles[0,1] = input(\"Top right\")\ntiles[1,0] = input(\"Bottom left\")\ntiles[1,1] = input(\"Bottom right\")\nif tiles[0,0] == tiles[1,1] AND tiles[0,1] == tiles[1,0] then\n    print(\"Match\")\nelse\n    print(\"No match\")\nendif",
+      "extra": "Require the two diagonals to have different colours as well.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "DIAGONAL MATCH",
+          "R, B, B, R"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "R, B, B, R",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "tiles[0,0]",
+          "tiles[0,1]",
+          "tiles[1,0]",
+          "tiles[1,1]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "algorithm": "Input four tiles → Check both opposite pairs → Output match result."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input four grid cells"
+          ]
+        ],
+        "decision": "Both diagonals match?",
+        "yes": "Output Match",
+        "no": "Output No match"
+      }
+    }
+  },
+  {
+    "id": "j277-294-ocr-erl",
+    "challenge_id": "j277-294",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "294",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Traverse rows with a fixed column and accumulate values.",
+      "req": [
+        "Declare and populate the 3×2 grid.",
+        "Input a valid column and initialise total to zero.",
+        "Loop over all three rows and add the indexed value; display total afterwards."
+      ],
+      "hints": [
+        "Use array deliveries[3,2].",
+        "Use column = int(input(...)) and total = 0.",
+        "Loop from row 0 to 2, adding deliveries[row,column]."
+      ],
+      "inlineHints": [
+        "Use array deliveries[3,2].",
+        "Use column = int(input(...)) and total = 0.",
+        "Loop from row 0 to 2, adding deliveries[row,column]."
+      ],
+      "developmentChecks": [
+        "Check row 2 contains 2 and 4.",
+        "Enter 1; check total begins at 0.",
+        "Check running totals 8, 9, 13 and final output 13."
+      ],
+      "tests": [
+        [
+          "1",
+          "13",
+          "Boundary"
+        ],
+        [
+          "0",
+          "10",
+          "Boundary"
+        ]
+      ],
+      "code": "array deliveries[3,2]\ndeliveries[0,0] = 3\ndeliveries[0,1] = 8\ndeliveries[1,0] = 5\ndeliveries[1,1] = 1\ndeliveries[2,0] = 2\ndeliveries[2,1] = 4\ncolumn = int(input(\"Day index\"))\ntotal = 0\nfor row = 0 to 2\n    total = total + deliveries[row,column]\nnext row\nprint(total)",
+      "extra": "Display the total for a selected row instead.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "COLUMN TOTAL",
+          "1"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "1",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "column",
+          "row",
+          "total",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          10,
+          11,
+          10,
+          11,
+          13
+        ],
+        "algorithm": "Store deliveries → Input day and initialise total → Add each row in selected column → Output total."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Store delivery grid"
+          ],
+          [
+            "io",
+            "Input day index"
+          ],
+          [
+            "process",
+            "Set total = 0; row = 0"
+          ]
+        ],
+        "decision": "Row ≤ 2?",
+        "loop": [
+          [
+            "process",
+            "Add cell to total"
+          ],
+          [
+            "process",
+            "Increase row by 1"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output total"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-295-ocr-erl",
+    "challenge_id": "j277-295",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "295",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Update a row by varying the column index.",
+      "req": [
+        "Store the initial scores in a 2D array.",
+        "Input a valid row and a new score.",
+        "Loop over the three columns, update each cell and print its new value."
+      ],
+      "hints": [
+        "Use array scores[2,3].",
+        "Keep row fixed throughout the loop.",
+        "Use scores[row,column] = newScore and print the same indexed cell."
+      ],
+      "inlineHints": [
+        "Use array scores[2,3].",
+        "Keep row fixed throughout the loop.",
+        "Use scores[row,column] = newScore and print the same indexed cell."
+      ],
+      "developmentChecks": [
+        "Check row 0 contains 1, 2, 3.",
+        "Enter 0, 7; check the loop visits columns 0, 1 and 2.",
+        "Check three lines containing 7 and row 1 is unchanged."
+      ],
+      "tests": [
+        [
+          "0, 7",
+          "7\n7\n7",
+          "Boundary"
+        ],
+        [
+          "1, 0",
+          "0\n0\n0",
+          "Boundary"
+        ],
+        [
+          "1, 3",
+          "3\n3\n3",
+          "Normal"
+        ]
+      ],
+      "code": "array scores[2,3]\nscores[0,0] = 1\nscores[0,1] = 2\nscores[0,2] = 3\nscores[1,0] = 4\nscores[1,1] = 5\nscores[1,2] = 6\nrow = int(input(\"Row\"))\nnewScore = int(input(\"New score\"))\nfor column = 0 to 2\n    scores[row,column] = newScore\n    print(scores[row,column])\nnext column",
+      "extra": "Update every cell in a chosen column instead.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "FILL A ROW",
+          "0, 7"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "0, 7",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "row",
+          "newScore",
+          "column",
+          "scores[row,column]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          10,
+          11,
+          12,
+          10,
+          11,
+          12
+        ],
+        "algorithm": "Store scoreboard → Input row and score → Visit columns, update and output cells."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Store initial scores"
+          ],
+          [
+            "io",
+            "Input row and new score"
+          ],
+          [
+            "process",
+            "Set column = 0"
+          ]
+        ],
+        "decision": "Column ≤ 2?",
+        "loop": [
+          [
+            "process",
+            "Update selected cell"
+          ],
+          [
+            "io",
+            "Output updated cell"
+          ],
+          [
+            "process",
+            "Increase column by 1"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-296-ocr-erl",
+    "challenge_id": "j277-296",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "296",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Use the same loop index for both dimensions.",
+      "req": [
+        "Declare and populate the 3×3 grid.",
+        "Input the starting diagonal index.",
+        "Loop from the starting index to 2, displaying grid[index,index] on each iteration."
+      ],
+      "hints": [
+        "Use array letters[3,3] and nine assignments.",
+        "The main diagonal is [0,0], [1,1], [2,2].",
+        "Use for index = startIndex to 2."
+      ],
+      "inlineHints": [
+        "Use array letters[3,3] and nine assignments.",
+        "The main diagonal is [0,0], [1,1], [2,2].",
+        "Use for index = startIndex to 2."
+      ],
+      "developmentChecks": [
+        "Check the main diagonal is A, E, I.",
+        "Enter 1; check the loop visits indices 1 and 2.",
+        "Check E and I appear on separate lines."
+      ],
+      "tests": [
+        [
+          "1",
+          "E\nI",
+          "Normal"
+        ],
+        [
+          "0",
+          "A\nE\nI",
+          "Boundary"
+        ],
+        [
+          "2",
+          "I",
+          "Boundary"
+        ]
+      ],
+      "code": "array letters[3,3]\nletters[0,0] = \"A\"\nletters[0,1] = \"B\"\nletters[0,2] = \"C\"\nletters[1,0] = \"D\"\nletters[1,1] = \"E\"\nletters[1,2] = \"F\"\nletters[2,0] = \"G\"\nletters[2,1] = \"H\"\nletters[2,2] = \"I\"\nstartIndex = int(input(\"Start index\"))\nfor index = startIndex to 2\n    print(letters[index,index])\nnext index",
+      "extra": "Display the opposite diagonal using column 2 - index.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "DIAGONAL TRAIL",
+          "1"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "1",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "startIndex",
+          "index",
+          "letters[index,index]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          12,
+          13
+        ],
+        "algorithm": "Store grid → Input starting diagonal position → Visit equal row and column indices → Output each letter."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Store nine letters"
+          ],
+          [
+            "io",
+            "Input start index"
+          ],
+          [
+            "process",
+            "Set index to start index"
+          ]
+        ],
+        "decision": "Index ≤ 2?",
+        "loop": [
+          [
+            "io",
+            "Output diagonal cell"
+          ],
+          [
+            "process",
+            "Increase index by 1"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-297-ocr-erl",
+    "challenge_id": "j277-297",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "297",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Convert a one-dimensional location number into two array indices.",
+      "req": [
+        "Store the product codes in a 2D array.",
+        "Input a ticket number (1 to 6) and subtract one to find its zero-based position.",
+        "Use DIV and MOD with the grid width to calculate the row and column. Display the selected product code."
+      ],
+      "hints": [
+        "Use array products[2,3].",
+        "Set position = ticket - 1.",
+        "Use row = position DIV 3 and column = position MOD 3."
+      ],
+      "inlineHints": [
+        "Use array products[2,3].",
+        "Set position = ticket - 1.",
+        "Use row = position DIV 3 and column = position MOD 3."
+      ],
+      "developmentChecks": [
+        "Check the first and last stored product codes.",
+        "Enter ticket 5; check position = 4, row = 1 and column = 1.",
+        "Check output 24; test tickets 1, 3, 4 and 6."
+      ],
+      "tests": [
+        [
+          "5",
+          "24",
+          "Normal"
+        ],
+        [
+          "1",
+          "12",
+          "Boundary"
+        ],
+        [
+          "3",
+          "18",
+          "Normal"
+        ],
+        [
+          "4",
+          "21",
+          "Normal"
+        ],
+        [
+          "6",
+          "27",
+          "Boundary"
+        ]
+      ],
+      "code": "array products[2,3]\nproducts[0,0] = 12\nproducts[0,1] = 15\nproducts[0,2] = 18\nproducts[1,0] = 21\nproducts[1,1] = 24\nproducts[1,2] = 27\nticket = int(input(\"Ticket number\"))\nposition = ticket - 1\nrow = position DIV 3\ncolumn = position MOD 3\nprint(products[row,column])",
+      "extra": "Also display the calculated row and column.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "SHELF TICKET",
+          "5"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "5",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "ticket",
+          "position",
+          "row",
+          "column",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "algorithm": "Store products → Input ticket → Convert to zero-based position → Calculate row and column → Output product."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Store product grid"
+          ],
+          [
+            "io",
+            "Input ticket number"
+          ],
+          [
+            "process",
+            "Calculate zero-based position"
+          ],
+          [
+            "process",
+            "Calculate row and column"
+          ],
+          [
+            "io",
+            "Output selected product"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-298-ocr-erl",
+    "challenge_id": "j277-298",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "298",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Calculate a reflected column index while retaining the row.",
+      "req": [
+        "Create a 2D array containing the labels.",
+        "Ask for a row (0 or 1) and column (0 to 2). Calculate the mirror column.",
+        "Display the selected label, then its mirror label, on separate lines."
+      ],
+      "hints": [
+        "Declare array labels[2,3].",
+        "For three columns, mirrorColumn = 2 - column.",
+        "Both lookups use the same row, but different column indices."
+      ],
+      "inlineHints": [
+        "Declare array labels[2,3].",
+        "For three columns, mirrorColumn = 2 - column.",
+        "Both lookups use the same row, but different column indices."
+      ],
+      "developmentChecks": [
+        "Check row 1 contains D, E, F.",
+        "Enter 1, 0 and check mirrorColumn = 2.",
+        "Check D then F are printed; test the central column."
+      ],
+      "tests": [
+        [
+          "1, 0",
+          "D\nF",
+          "Normal"
+        ],
+        [
+          "0, 2",
+          "C\nA",
+          "Boundary"
+        ],
+        [
+          "0, 1",
+          "B\nB",
+          "Normal"
+        ],
+        [
+          "1, 2",
+          "F\nD",
+          "Boundary"
+        ]
+      ],
+      "code": "array labels[2,3]\nlabels[0,0] = \"A\"\nlabels[0,1] = \"B\"\nlabels[0,2] = \"C\"\nlabels[1,0] = \"D\"\nlabels[1,1] = \"E\"\nlabels[1,2] = \"F\"\nrow = int(input(\"Row\"))\ncolumn = int(input(\"Column\"))\nmirrorColumn = 2 - column\nprint(labels[row,column])\nprint(labels[row,mirrorColumn])",
+      "extra": "Find the vertically mirrored label instead.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "MIRROR LABEL",
+          "1, 0"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "1, 0",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "row",
+          "column",
+          "mirrorColumn",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "algorithm": "Store labels → Input coordinates → Calculate reflected column → Output original and mirrored labels."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Store label grid"
+          ],
+          [
+            "io",
+            "Input row and column"
+          ],
+          [
+            "process",
+            "Calculate mirrored column"
+          ],
+          [
+            "io",
+            "Output both labels"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-299-ocr-erl",
+    "challenge_id": "j277-299",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "299",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Update two related cells using a calculated complementary column.",
+      "req": [
+        "Populate the bookings grid and input the source coordinates and quantity.",
+        "Calculate the other column and subtract the quantity from the source cell.",
+        "Add the quantity to the destination cell and display both updated values."
+      ],
+      "hints": [
+        "Use array bookings[2,2].",
+        "The other session has index 1 - column.",
+        "Keep the row the same for both updates."
+      ],
+      "inlineHints": [
+        "Use array bookings[2,2].",
+        "The other session has index 1 - column.",
+        "Keep the row the same for both updates."
+      ],
+      "developmentChecks": [
+        "Check row 0 contains 3 and 8.",
+        "Enter 0, 1, 4; check the source becomes 4 and destination becomes 7.",
+        "Check 4 then 7 are displayed; the room total remains 11."
+      ],
+      "tests": [
+        [
+          "0, 1, 4",
+          "4\n7",
+          "Normal"
+        ],
+        [
+          "0, 0, 0",
+          "3\n8",
+          "Boundary"
+        ],
+        [
+          "1, 1, 6",
+          "0\n11",
+          "Boundary"
+        ],
+        [
+          "1, 0, 2",
+          "3\n8",
+          "Normal"
+        ]
+      ],
+      "code": "array bookings[2,2]\nbookings[0,0] = 3\nbookings[0,1] = 8\nbookings[1,0] = 5\nbookings[1,1] = 6\nrow = int(input(\"Room row\"))\ncolumn = int(input(\"Source session\"))\nquantity = int(input(\"Quantity\"))\notherColumn = 1 - column\nbookings[row,column] = bookings[row,column] - quantity\nbookings[row,otherColumn] = bookings[row,otherColumn] + quantity\nprint(bookings[row,column])\nprint(bookings[row,otherColumn])",
+      "extra": "Also display the total bookings for the selected room.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "EXCHANGE BOOKINGS",
+          "0, 1, 4"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "0, 1, 4",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "row",
+          "column",
+          "quantity",
+          "otherColumn",
+          "bookings[row,column]",
+          "bookings[row,otherColumn]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "algorithm": "Store bookings → Input source and quantity → Find destination → Transfer quantity → Output updated cells."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Store bookings grid"
+          ],
+          [
+            "io",
+            "Input source and quantity"
+          ],
+          [
+            "process",
+            "Calculate destination column"
+          ],
+          [
+            "process",
+            "Subtract from source cell"
+          ],
+          [
+            "process",
+            "Add to destination cell"
+          ],
+          [
+            "io",
+            "Output updated cells"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-300-ocr-erl",
+    "challenge_id": "j277-300",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "300",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Compare partial row aggregates selected by column indices.",
+      "req": [
+        "Store both teams' scores in a grid.",
+        "Input the two distinct round indices and calculate each team's total for those rounds.",
+        "Compare totals and display the winning team using the tie rule."
+      ],
+      "hints": [
+        "Use array scores[2,3].",
+        "For team A add scores[0,firstRound] and scores[0,secondRound]; use row 1 for B.",
+        "Use > because a tie goes to Team B."
+      ],
+      "inlineHints": [
+        "Use array scores[2,3].",
+        "For team A add scores[0,firstRound] and scores[0,secondRound]; use row 1 for B.",
+        "Use > because a tie goes to Team B."
+      ],
+      "developmentChecks": [
+        "Check the scores are in their correct rows.",
+        "Enter 0, 1 and check totals are 11 and 8.",
+        "Check Team A; try 1, 2 for a tied total."
+      ],
+      "tests": [
+        [
+          "0, 1",
+          "Team A",
+          "Normal"
+        ],
+        [
+          "1, 2",
+          "Team B",
+          "Boundary"
+        ],
+        [
+          "0, 2",
+          "Team B",
+          "Normal"
+        ],
+        [
+          "2, 0",
+          "Team B",
+          "Normal"
+        ]
+      ],
+      "code": "array scores[2,3]\nscores[0,0] = 4\nscores[0,1] = 7\nscores[0,2] = 3\nscores[1,0] = 6\nscores[1,1] = 2\nscores[1,2] = 8\nfirstRound = int(input(\"First round\"))\nsecondRound = int(input(\"Second round\"))\ntotalA = scores[0,firstRound] + scores[0,secondRound]\ntotalB = scores[1,firstRound] + scores[1,secondRound]\nif totalA > totalB then\n    print(\"Team A\")\nelse\n    print(\"Team B\")\nendif",
+      "extra": "Display both totals before the decision.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "COMPARE TEAM TOTALS",
+          "0, 1"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "0, 1",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "firstRound",
+          "secondRound",
+          "totalA",
+          "totalB",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "algorithm": "Store scores → Input selected rounds → Calculate both totals → Compare → Output winning team."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Store team scores"
+          ],
+          [
+            "io",
+            "Input two round indices"
+          ],
+          [
+            "process",
+            "Calculate both partial totals"
+          ]
+        ],
+        "decision": "Team A total greater?",
+        "yes": "Output Team A",
+        "no": "Output Team B"
+      }
+    }
+  },
+  {
+    "id": "j277-301-ocr-erl",
+    "challenge_id": "j277-301",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "301",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Compare cells using two calculated neighbouring indices.",
+      "req": [
+        "Store the map in a 3×3 array.",
+        "Input valid starting coordinates from 0 to 1.",
+        "Check both the starting cell and its down-right neighbour; output Clear or Blocked."
+      ],
+      "hints": [
+        "Use array rooms[3,3].",
+        "The neighbour is rooms[row + 1,column + 1].",
+        "Check both cells equal 1 and join conditions with AND."
+      ],
+      "inlineHints": [
+        "Use array rooms[3,3].",
+        "The neighbour is rooms[row + 1,column + 1].",
+        "Check both cells equal 1 and join conditions with AND."
+      ],
+      "developmentChecks": [
+        "Check the centre cell is open.",
+        "Enter 0, 0 and check both cells equal 1.",
+        "Check Clear, then try 1, 0 for Blocked."
+      ],
+      "tests": [
+        [
+          "0, 0",
+          "Clear",
+          "Boundary"
+        ],
+        [
+          "0, 1",
+          "Clear",
+          "Boundary"
+        ],
+        [
+          "1, 0",
+          "Blocked",
+          "Boundary"
+        ],
+        [
+          "1, 1",
+          "Clear",
+          "Boundary"
+        ]
+      ],
+      "code": "array rooms[3,3]\nrooms[0,0] = 1\nrooms[0,1] = 1\nrooms[0,2] = 0\nrooms[1,0] = 0\nrooms[1,1] = 1\nrooms[1,2] = 1\nrooms[2,0] = 1\nrooms[2,1] = 0\nrooms[2,2] = 1\nrow = int(input(\"Row\"))\ncolumn = int(input(\"Column\"))\nif rooms[row,column] == 1 AND rooms[row + 1,column + 1] == 1 then\n    print(\"Clear\")\nelse\n    print(\"Blocked\")\nendif",
+      "extra": "Check the cell immediately to the right instead.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "PATH ACCESS",
+          "0, 0"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "0, 0",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "row",
+          "column",
+          "rooms[row,column]",
+          "rooms[row + 1,column + 1]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "algorithm": "Store map → Input start → Check both indexed cells → Output path result."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Store museum map"
+          ],
+          [
+            "io",
+            "Input starting coordinates"
+          ]
+        ],
+        "decision": "Both cells open?",
+        "yes": "Output Clear",
+        "no": "Output Blocked"
+      }
+    }
+  },
+  {
+    "id": "j277-302-ocr-erl",
+    "challenge_id": "j277-302",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "302",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Combine row and column aggregate conditions.",
+      "req": [
+        "Input four whole numbers into a 2×2 array, left to right across the top row then the bottom row.",
+        "Calculate both row totals and both column totals.",
+        "Display Balanced if both comparisons match; otherwise display Not balanced."
+      ],
+      "hints": [
+        "Use individual inputs for the four cells.",
+        "Add two indexed cells for each total, keeping row or column fixed as appropriate.",
+        "Use topTotal == bottomTotal AND leftTotal == rightTotal."
+      ],
+      "inlineHints": [
+        "Use individual inputs for the four cells.",
+        "Add two indexed cells for each total, keeping row or column fixed as appropriate.",
+        "Use topTotal == bottomTotal AND leftTotal == rightTotal."
+      ],
+      "developmentChecks": [
+        "Enter 2, 5, 5, 2.",
+        "Check row totals are both 7 and column totals are both 7.",
+        "Check Balanced; test a grid with only its row totals equal."
+      ],
+      "tests": [
+        [
+          "2, 5, 5, 2",
+          "Balanced",
+          "Normal"
+        ],
+        [
+          "0, 0, 0, 0",
+          "Balanced",
+          "Normal"
+        ],
+        [
+          "1, 2, 1, 2",
+          "Not balanced",
+          "Normal"
+        ],
+        [
+          "1, 1, 2, 2",
+          "Not balanced",
+          "Normal"
+        ],
+        [
+          "1, 2, 3, 4",
+          "Not balanced",
+          "Normal"
+        ]
+      ],
+      "code": "array values[2,2]\nvalues[0,0] = int(input(\"Top left\"))\nvalues[0,1] = int(input(\"Top right\"))\nvalues[1,0] = int(input(\"Bottom left\"))\nvalues[1,1] = int(input(\"Bottom right\"))\ntopTotal = values[0,0] + values[0,1]\nbottomTotal = values[1,0] + values[1,1]\nleftTotal = values[0,0] + values[1,0]\nrightTotal = values[0,1] + values[1,1]\nif topTotal == bottomTotal AND leftTotal == rightTotal then\n    print(\"Balanced\")\nelse\n    print(\"Not balanced\")\nendif",
+      "extra": "Also require both diagonal sums to match.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CORNER PATTERN",
+          "2, 5, 5, 2"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "2, 5, 5, 2",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "values",
+          "topTotal",
+          "bottomTotal",
+          "leftTotal",
+          "rightTotal",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "algorithm": "Input four cells → Calculate row and column totals → Check both equalities → Output result."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input grid values"
+          ],
+          [
+            "process",
+            "Calculate four totals"
+          ]
+        ],
+        "decision": "Both pairs of totals equal?",
+        "yes": "Output Balanced",
+        "no": "Output Not balanced"
+      }
+    }
+  },
+  {
+    "id": "j277-303-ocr-erl",
+    "challenge_id": "j277-303",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "303",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Copy cells between rows while varying the column.",
+      "req": [
+        "Populate the original schedule.",
+        "Input the source row and calculate the other row.",
+        "Loop over the three columns, copying each source cell into the destination and printing the stored result."
+      ],
+      "hints": [
+        "Use array schedule[2,3].",
+        "destination = 1 - source.",
+        "Use schedule[destination,column] = schedule[source,column]."
+      ],
+      "inlineHints": [
+        "Use array schedule[2,3].",
+        "destination = 1 - source.",
+        "Use schedule[destination,column] = schedule[source,column]."
+      ],
+      "developmentChecks": [
+        "Check the two original rows differ.",
+        "Enter source 1; check destination = 0.",
+        "Check Art, Drama, Dance are printed and row 0 now matches row 1."
+      ],
+      "tests": [
+        [
+          "1",
+          "Art\nDrama\nDance",
+          "Boundary"
+        ],
+        [
+          "0",
+          "Piano\nChoir\nBand",
+          "Boundary"
+        ]
+      ],
+      "code": "array schedule[2,3]\nschedule[0,0] = \"Piano\"\nschedule[0,1] = \"Choir\"\nschedule[0,2] = \"Band\"\nschedule[1,0] = \"Art\"\nschedule[1,1] = \"Drama\"\nschedule[1,2] = \"Dance\"\nsource = int(input(\"Source row\"))\ndestination = 1 - source\nfor column = 0 to 2\n    schedule[destination,column] = schedule[source,column]\n    print(schedule[destination,column])\nnext column",
+      "extra": "Copy a column to another column instead.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "COPY A SCHEDULE",
+          "1"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "1",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "source",
+          "destination",
+          "column",
+          "schedule[destination,column]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          10,
+          11,
+          12,
+          10,
+          11,
+          12
+        ],
+        "algorithm": "Store schedule → Input source and calculate destination → Copy each corresponding cell → Output each copied label."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Store original schedule"
+          ],
+          [
+            "io",
+            "Input source row"
+          ],
+          [
+            "process",
+            "Find destination; column = 0"
+          ]
+        ],
+        "decision": "Column ≤ 2?",
+        "loop": [
+          [
+            "process",
+            "Copy source cell"
+          ],
+          [
+            "io",
+            "Output destination cell"
+          ],
+          [
+            "process",
+            "Increase column by 1"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-304-ocr-erl",
+    "challenge_id": "j277-304",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "304",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Calculate a decreasing column index from an increasing row index.",
+      "req": [
+        "Store the nine brightness values and input the adjustment.",
+        "Loop through rows 0–2 and calculate the opposite-diagonal column for each row.",
+        "Update the selected cell and output its new value inside the loop."
+      ],
+      "hints": [
+        "Use array lights[3,3].",
+        "For each row, column = 2 - row.",
+        "Use lights[row,column] = lights[row,column] + adjustment."
+      ],
+      "inlineHints": [
+        "Use array lights[3,3].",
+        "For each row, column = 2 - row.",
+        "Use lights[row,column] = lights[row,column] + adjustment."
+      ],
+      "developmentChecks": [
+        "Check the original opposite diagonal contains 3, 5, 7.",
+        "Enter adjustment 2 and trace coordinates (0,2), (1,1), (2,0).",
+        "Check 5, 7, 9 are printed and other cells are unchanged."
+      ],
+      "tests": [
+        [
+          "2",
+          "5\n7\n9",
+          "Normal"
+        ],
+        [
+          "0",
+          "3\n5\n7",
+          "Boundary"
+        ],
+        [
+          "-3",
+          "0\n2\n4",
+          "Normal"
+        ],
+        [
+          "5",
+          "8\n10\n12",
+          "Normal"
+        ]
+      ],
+      "code": "array lights[3,3]\nlights[0,0] = 1\nlights[0,1] = 2\nlights[0,2] = 3\nlights[1,0] = 4\nlights[1,1] = 5\nlights[1,2] = 6\nlights[2,0] = 7\nlights[2,1] = 8\nlights[2,2] = 9\nadjustment = int(input(\"Adjustment\"))\nfor row = 0 to 2\n    column = 2 - row\n    lights[row,column] = lights[row,column] + adjustment\n    print(lights[row,column])\nnext row",
+      "extra": "Update the main diagonal instead.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "OPPOSITE DIAGONAL",
+          "2"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "2",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "adjustment",
+          "row",
+          "column",
+          "lights[row,column]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          12,
+          13,
+          14,
+          15,
+          12,
+          13,
+          14,
+          15
+        ],
+        "algorithm": "Store lights → Input adjustment → Visit opposite diagonal → Update and output each cell."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Store light panel"
+          ],
+          [
+            "io",
+            "Input adjustment"
+          ],
+          [
+            "process",
+            "Set row = 0"
+          ]
+        ],
+        "decision": "Row ≤ 2?",
+        "loop": [
+          [
+            "process",
+            "Calculate column = 2 - row"
+          ],
+          [
+            "process",
+            "Update selected brightness"
+          ],
+          [
+            "io",
+            "Output updated cell"
+          ],
+          [
+            "process",
+            "Increase row by 1"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-305-ocr-erl",
+    "challenge_id": "j277-305",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "305",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Traverse a rectangular grid with a single position counter converted using DIV and MOD.",
+      "req": [
+        "Store the six stock values and input a valid starting position.",
+        "Loop from that position to 5, calculating row and column from each position.",
+        "Display the selected cell inside the loop."
+      ],
+      "hints": [
+        "Use array stock[2,3].",
+        "Use row = position DIV 3 and column = position MOD 3.",
+        "Print stock[row,column] each time."
+      ],
+      "inlineHints": [
+        "Use array stock[2,3].",
+        "Use row = position DIV 3 and column = position MOD 3.",
+        "Print stock[row,column] each time."
+      ],
+      "developmentChecks": [
+        "Check row 0 has 4, 8, 2 and row 1 has 5, 1, 7.",
+        "Enter 2 and check the coordinates cross from (0,2) to (1,0).",
+        "Check the output is 2, 5, 1, 7; test both end positions."
+      ],
+      "tests": [
+        [
+          "2",
+          "2\n5\n1\n7",
+          "Normal"
+        ],
+        [
+          "0",
+          "4\n8\n2\n5\n1\n7",
+          "Boundary"
+        ],
+        [
+          "5",
+          "7",
+          "Boundary"
+        ],
+        [
+          "3",
+          "5\n1\n7",
+          "Normal"
+        ]
+      ],
+      "code": "array stock[2,3]\nstock[0,0] = 4\nstock[0,1] = 8\nstock[0,2] = 2\nstock[1,0] = 5\nstock[1,1] = 1\nstock[1,2] = 7\nstartPosition = int(input(\"Start position\"))\nfor position = startPosition to 5\n    row = position DIV 3\n    column = position MOD 3\n    print(stock[row,column])\nnext position",
+      "extra": "Calculate the total of the displayed stock values.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "READ ACROSS THE GRID",
+          "2"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "2",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "startPosition",
+          "position",
+          "row",
+          "column",
+          "stock[row,column]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          9,
+          10,
+          11,
+          12,
+          9,
+          10,
+          11,
+          12,
+          9,
+          10,
+          11,
+          12
+        ],
+        "algorithm": "Store stock → Input start → Visit consecutive positions → Convert to coordinates → Output indexed value."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Store stock grid"
+          ],
+          [
+            "io",
+            "Input start position"
+          ],
+          [
+            "process",
+            "Set position to start"
+          ]
+        ],
+        "decision": "Position ≤ 5?",
+        "loop": [
+          [
+            "process",
+            "Calculate row and column"
+          ],
+          [
+            "io",
+            "Output stock cell"
+          ],
+          [
+            "process",
+            "Increase position by 1"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-306-ocr-erl",
+    "challenge_id": "j277-306",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "306",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Combine row and column aggregates without counting their intersection twice.",
+      "req": [
+        "Store the sales grid and input row and column.",
+        "Calculate the selected row total and column total separately.",
+        "Add the totals, subtract the intersection and display the result."
+      ],
+      "hints": [
+        "Use array sales[2,3].",
+        "Keep row fixed when adding three cells; keep column fixed when adding two cells.",
+        "Subtract sales[row,column] once."
+      ],
+      "inlineHints": [
+        "Use array sales[2,3].",
+        "Keep row fixed when adding three cells; keep column fixed when adding two cells.",
+        "Subtract sales[row,column] once."
+      ],
+      "developmentChecks": [
+        "Check sales[1,2] is 8.",
+        "Enter 0, 1: row total 12 and column total 9.",
+        "Check output 17 because the intersection is 4."
+      ],
+      "tests": [
+        [
+          "0, 1",
+          "17",
+          "Normal"
+        ],
+        [
+          "0, 0",
+          "15",
+          "Boundary"
+        ],
+        [
+          "1, 2",
+          "22",
+          "Boundary"
+        ],
+        [
+          "1, 0",
+          "18",
+          "Normal"
+        ],
+        [
+          "0, 2",
+          "20",
+          "Normal"
+        ]
+      ],
+      "code": "array sales[2,3]\nsales[0,0] = 2\nsales[0,1] = 4\nsales[0,2] = 6\nsales[1,0] = 3\nsales[1,1] = 5\nsales[1,2] = 8\nrow = int(input(\"Row\"))\ncolumn = int(input(\"Column\"))\nrowTotal = sales[row,0] + sales[row,1] + sales[row,2]\ncolumnTotal = sales[0,column] + sales[1,column]\ntotal = rowTotal + columnTotal - sales[row,column]\nprint(total)",
+      "extra": "Also display the number of distinct stalls included.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CROSS TOTAL",
+          "0, 1"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "0, 1",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "row",
+          "column",
+          "rowTotal",
+          "columnTotal",
+          "total",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "algorithm": "Store sales → Input coordinates → Calculate row and column sums → Remove double-counted cell → Output total."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Store six sales values"
+          ],
+          [
+            "io",
+            "Input row and column"
+          ],
+          [
+            "process",
+            "Calculate row total"
+          ],
+          [
+            "process",
+            "Calculate column total"
+          ],
+          [
+            "process",
+            "Subtract shared cell once"
+          ],
+          [
+            "io",
+            "Output distinct sales total"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-307-ocr-erl",
+    "challenge_id": "j277-307",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "307",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Calculate four related cell indices from an anchor coordinate.",
+      "req": [
+        "Store the nine harvest counts and input the top-left coordinates.",
+        "Retrieve the four window cells using row, row + 1, column and column + 1.",
+        "Add the four values and display the total."
+      ],
+      "hints": [
+        "Use array harvest[3,3].",
+        "The lower-right cell is harvest[row + 1,column + 1].",
+        "Add all four corners once each."
+      ],
+      "inlineHints": [
+        "Use array harvest[3,3].",
+        "The lower-right cell is harvest[row + 1,column + 1].",
+        "Add all four corners once each."
+      ],
+      "developmentChecks": [
+        "Check the centre cell is 6.",
+        "Enter 0, 1: the window contains 3, 1, 6, 5.",
+        "Check output 15, then test all four anchors."
+      ],
+      "tests": [
+        [
+          "0, 1",
+          "15",
+          "Normal"
+        ],
+        [
+          "0, 0",
+          "15",
+          "Boundary"
+        ],
+        [
+          "1, 0",
+          "19",
+          "Normal"
+        ],
+        [
+          "1, 1",
+          "21",
+          "Boundary"
+        ]
+      ],
+      "code": "array harvest[3,3]\nharvest[0,0] = 2\nharvest[0,1] = 3\nharvest[0,2] = 1\nharvest[1,0] = 4\nharvest[1,1] = 6\nharvest[1,2] = 5\nharvest[2,0] = 7\nharvest[2,1] = 2\nharvest[2,2] = 8\nrow = int(input(\"Top row\"))\ncolumn = int(input(\"Left column\"))\ntopLeft = harvest[row,column]\ntopRight = harvest[row,column + 1]\nbottomLeft = harvest[row + 1,column]\nbottomRight = harvest[row + 1,column + 1]\nprint(topLeft + topRight + bottomLeft + bottomRight)",
+      "extra": "Display the whole-number mean using DIV 4.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "HARVEST WINDOW",
+          "0, 1"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "0, 1",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "row",
+          "column",
+          "topLeft",
+          "topRight",
+          "bottomLeft",
+          "bottomRight",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "algorithm": "Store harvest → Input anchor → Retrieve four cells → Output window sum."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Store harvest grid"
+          ],
+          [
+            "io",
+            "Input top-left coordinates"
+          ],
+          [
+            "process",
+            "Read top two cells"
+          ],
+          [
+            "process",
+            "Read bottom two cells"
+          ],
+          [
+            "io",
+            "Output four-cell sum"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-308-ocr-erl",
+    "challenge_id": "j277-308",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "308",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Convert two one-based choices and calculate a rounded-up quantity using integer division.",
+      "req": [
+        "Populate the tariff grid and input day type, car park and minutes.",
+        "Convert both choices to zero-based indices and calculate the number of started hours.",
+        "Retrieve the hourly rate, multiply and display the charge."
+      ],
+      "hints": [
+        "Use array rates[2,3].",
+        "Subtract 1 from both choices. Started hours = (minutes + 59) DIV 60.",
+        "Multiply rates[row,column] by startedHours."
+      ],
+      "inlineHints": [
+        "Use array rates[2,3].",
+        "Subtract 1 from both choices. Started hours = (minutes + 59) DIV 60.",
+        "Multiply rates[row,column] by startedHours."
+      ],
+      "developmentChecks": [
+        "Check the weekend rate for car park 3 is 90.",
+        "Enter 2, 3, 61; check the row is 1, column 2, started hours 2.",
+        "Check 180 is displayed; test 0, 60 and 61 minutes."
+      ],
+      "tests": [
+        [
+          "2, 3, 61",
+          "180",
+          "Normal"
+        ],
+        [
+          "1, 1, 0",
+          "0",
+          "Boundary"
+        ],
+        [
+          "1, 2, 60",
+          "60",
+          "Boundary"
+        ],
+        [
+          "1, 2, 61",
+          "120",
+          "Boundary"
+        ],
+        [
+          "2, 1, 180",
+          "150",
+          "Boundary"
+        ]
+      ],
+      "code": "array rates[2,3]\nrates[0,0] = 40\nrates[0,1] = 60\nrates[0,2] = 80\nrates[1,0] = 50\nrates[1,1] = 70\nrates[1,2] = 90\ndayType = int(input(\"Day type\"))\nparkNumber = int(input(\"Car park number\"))\nminutes = int(input(\"Minutes\"))\nrow = dayType - 1\ncolumn = parkNumber - 1\nstartedHours = (minutes + 59) DIV 60\ncharge = rates[row,column] * startedHours\nprint(charge)",
+      "extra": "Output the rate and started hours before the charge.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "PARKING TARIFF",
+          "2, 3, 61"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "2, 3, 61",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "dayType",
+          "parkNumber",
+          "row",
+          "column",
+          "minutes",
+          "startedHours",
+          "charge",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "algorithm": "Store rates → Input choices and duration → Convert indices → Calculate started hours → Output charge."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Store parking rates"
+          ],
+          [
+            "io",
+            "Input day, park, minutes"
+          ],
+          [
+            "process",
+            "Convert both choices"
+          ],
+          [
+            "process",
+            "Calculate started hours"
+          ],
+          [
+            "process",
+            "Multiply rate by hours"
+          ],
+          [
+            "io",
+            "Output charge"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-309-ocr-erl",
+    "challenge_id": "j277-309",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "309",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Combine two cell lookups with a coordinate adjacency test.",
+      "req": [
+        "Store the grid and input two sets of valid coordinates.",
+        "Calculate the squared difference in rows plus the squared difference in columns.",
+        "Output Allowed only if the squared distance equals 1 and both cells are active."
+      ],
+      "hints": [
+        "Use array stations[3,3].",
+        "Set rowChange = secondRow - firstRow and columnChange = secondColumn - firstColumn; square each by multiplying it by itself.",
+        "Combine distance == 1 with both cell equality checks using AND."
+      ],
+      "inlineHints": [
+        "Use array stations[3,3].",
+        "Set rowChange = secondRow - firstRow and columnChange = secondColumn - firstColumn; square each by multiplying it by itself.",
+        "Combine distance == 1 with both cell equality checks using AND."
+      ],
+      "developmentChecks": [
+        "Check stations[0,0] and stations[0,1] are active.",
+        "Enter 0, 0, 0, 1; check distance = 1.",
+        "Check Allowed; test diagonal, same-cell and inactive cases."
+      ],
+      "tests": [
+        [
+          "0, 0, 0, 1",
+          "Allowed",
+          "Normal"
+        ],
+        [
+          "0, 0, 1, 0",
+          "Allowed",
+          "Normal"
+        ],
+        [
+          "1, 2, 2, 1",
+          "Blocked",
+          "Normal"
+        ],
+        [
+          "0, 0, 0, 0",
+          "Blocked",
+          "Normal"
+        ],
+        [
+          "0, 1, 0, 2",
+          "Blocked",
+          "Normal"
+        ],
+        [
+          "2, 2, 2, 1",
+          "Allowed",
+          "Boundary"
+        ]
+      ],
+      "code": "array stations[3,3]\nstations[0,0] = 1\nstations[0,1] = 1\nstations[0,2] = 0\nstations[1,0] = 1\nstations[1,1] = 0\nstations[1,2] = 1\nstations[2,0] = 0\nstations[2,1] = 1\nstations[2,2] = 1\nfirstRow = int(input(\"First row\"))\nfirstColumn = int(input(\"First column\"))\nsecondRow = int(input(\"Second row\"))\nsecondColumn = int(input(\"Second column\"))\nrowChange = secondRow - firstRow\ncolumnChange = secondColumn - firstColumn\ndistance = rowChange * rowChange + columnChange * columnChange\nif distance == 1 AND stations[firstRow,firstColumn] == 1 AND stations[secondRow,secondColumn] == 1 then\n    print(\"Allowed\")\nelse\n    print(\"Blocked\")\nendif",
+      "extra": "Allow diagonal neighbours too, but still reject the same cell.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "ADJACENT HANDOVER",
+          "0, 0, 0, 1"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "0, 0, 0, 1",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "firstRow",
+          "firstColumn",
+          "secondRow",
+          "secondColumn",
+          "rowChange",
+          "columnChange",
+          "distance",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "algorithm": "Store grid → Input two coordinates → Calculate squared distance → Check adjacency and both cells → Output result."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Store active station grid"
+          ],
+          [
+            "io",
+            "Input both coordinates"
+          ],
+          [
+            "process",
+            "Calculate squared distance"
+          ]
+        ],
+        "decision": "Adjacent and both active?",
+        "yes": "Output Allowed",
+        "no": "Output Blocked"
+      }
+    }
+  },
+  {
+    "id": "j277-310-ocr-erl",
+    "challenge_id": "j277-310",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "310",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Test all horizontal and vertical neighbours in a small grid.",
+      "req": [
+        "Declare a 2×2 grid and input the four binary values.",
+        "Check the two horizontal and two vertical neighbouring pairs are different.",
+        "Output Valid only when all four comparisons pass."
+      ],
+      "hints": [
+        "Use array tiles[2,2].",
+        "Compare [0,0] with [0,1] and [1,0]; compare [1,1] with [1,0] and [0,1].",
+        "Combine all four != comparisons using AND."
+      ],
+      "inlineHints": [
+        "Use array tiles[2,2].",
+        "Compare [0,0] with [0,1] and [1,0]; compare [1,1] with [1,0] and [0,1].",
+        "Combine all four != comparisons using AND."
+      ],
+      "developmentChecks": [
+        "Enter 0, 1, 1, 0.",
+        "Check all four comparisons are true.",
+        "Check Valid; test a stripe pattern and a uniform grid."
+      ],
+      "tests": [
+        [
+          "0, 1, 1, 0",
+          "Valid",
+          "Normal"
+        ],
+        [
+          "1, 0, 0, 1",
+          "Valid",
+          "Normal"
+        ],
+        [
+          "0, 1, 0, 1",
+          "Invalid",
+          "Normal"
+        ],
+        [
+          "0, 0, 1, 1",
+          "Invalid",
+          "Normal"
+        ],
+        [
+          "1, 1, 1, 1",
+          "Invalid",
+          "Normal"
+        ],
+        [
+          "0, 1, 1, 1",
+          "Invalid",
+          "Normal"
+        ]
+      ],
+      "code": "array tiles[2,2]\ntiles[0,0] = int(input(\"Top left\"))\ntiles[0,1] = int(input(\"Top right\"))\ntiles[1,0] = int(input(\"Bottom left\"))\ntiles[1,1] = int(input(\"Bottom right\"))\nif tiles[0,0] != tiles[0,1] AND tiles[0,0] != tiles[1,0] AND tiles[1,1] != tiles[1,0] AND tiles[1,1] != tiles[0,1] then\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif",
+      "extra": "Adapt the checks for a 2×3 grid.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "ALTERNATING TILES",
+          "0, 1, 1, 0"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "0, 1, 1, 0",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "tiles[0,0]",
+          "tiles[0,1]",
+          "tiles[1,0]",
+          "tiles[1,1]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "algorithm": "Input tile grid → Check each shared edge → Output validity."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input four binary tiles"
+          ]
+        ],
+        "decision": "Every edge alternates?",
+        "yes": "Output Valid",
+        "no": "Output Invalid"
+      }
+    }
+  },
+  {
+    "id": "j277-311-ocr-erl",
+    "challenge_id": "j277-311",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "311",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Compare cells under simultaneous row and column reversal.",
+      "req": [
+        "Input all six codes into a 2×3 array.",
+        "Compare each top-row cell with its opposite bottom-row cell.",
+        "Output Symmetric only if all three opposite pairs match."
+      ],
+      "hints": [
+        "Use array design[2,3].",
+        "The opposite of [0,0] is [1,2], and of [0,1] is [1,1].",
+        "Combine the three equality conditions with AND."
+      ],
+      "inlineHints": [
+        "Use array design[2,3].",
+        "The opposite of [0,0] is [1,2], and of [0,1] is [1,1].",
+        "Combine the three equality conditions with AND."
+      ],
+      "developmentChecks": [
+        "Enter A, B, C, C, B, A.",
+        "Check the three pairs A/A, B/B and C/C.",
+        "Check Symmetric; change one bottom-row value and test Asymmetric."
+      ],
+      "tests": [
+        [
+          "A, B, C, C, B, A",
+          "Symmetric",
+          "Normal"
+        ],
+        [
+          "A, A, A, A, A, A",
+          "Symmetric",
+          "Normal"
+        ],
+        [
+          "A, B, C, A, B, C",
+          "Asymmetric",
+          "Normal"
+        ],
+        [
+          "A, B, C, C, X, A",
+          "Asymmetric",
+          "Normal"
+        ],
+        [
+          "A, B, C, C, B, X",
+          "Asymmetric",
+          "Normal"
+        ]
+      ],
+      "code": "array design[2,3]\ndesign[0,0] = input(\"Top left\")\ndesign[0,1] = input(\"Top middle\")\ndesign[0,2] = input(\"Top right\")\ndesign[1,0] = input(\"Bottom left\")\ndesign[1,1] = input(\"Bottom middle\")\ndesign[1,2] = input(\"Bottom right\")\nif design[0,0] == design[1,2] AND design[0,1] == design[1,1] AND design[0,2] == design[1,0] then\n    print(\"Symmetric\")\nelse\n    print(\"Asymmetric\")\nendif",
+      "extra": "Check reflection in a horizontal line instead.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "TURN THE PATTERN",
+          "A, B, C, C, B, A"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "A, B, C, C, B, A",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "design[0,0]",
+          "design[0,1]",
+          "design[0,2]",
+          "design[1,0]",
+          "design[1,1]",
+          "design[1,2]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "algorithm": "Input design → Compare three pairs under rotation → Output symmetry result."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input six design cells"
+          ]
+        ],
+        "decision": "Opposite pairs all match?",
+        "yes": "Output Symmetric",
+        "no": "Output Asymmetric"
+      }
+    }
+  }
+]

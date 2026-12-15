@@ -1,1 +1,3672 @@
-[{"id":"j277-77-ocr-erl","challenge_id":"j277-77","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"77","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Variables, constants, input and output"],"req":["Ask for the morning temperature and afternoon temperature. Choose meaningful identifiers.","Compare the two readings using selection.","Display the larger value, or either value if they match."],"hints":["Store the readings separately using int(input(...)).","Compare the morning reading with the afternoon reading using >=.","Print the appropriate variable, not its name in quotation marks."],"inlineHints":["Store the readings separately using int(input(...)).","Compare the morning reading with the afternoon reading using >=.","Print the appropriate variable, not its name in quotation marks."],"developmentChecks":["Enter 8 and 12. Check both inputs are stored.","Try 15 and 10. Check that the comparison selects the morning reading.","Try 8,12 and 7,7. Check 12 and 7."],"tests":[["8, 12","12","Normal"],["15, 10","15","Normal"],["7, 7","7","Normal"]],"code":"morningTemperature = int(input(\"Morning\"))\nafternoonTemperature = int(input(\"Afternoon\"))\nif morningTemperature >= afternoonTemperature then\n    print(morningTemperature)\nelse\n    print(afternoonTemperature)\nendif","extra":"Also display whether the two readings match.","visual":{"kind":"example","lines":["WEATHER READINGS","Morning 8 / Afternoon 12"],"caption":"Compare two variable values"},"trace":{"input":"8, 12","multipleInputs":true,"headers":["Line","morningTemperature","afternoonTemperature","Output"],"execution":[1,2,3,6],"algorithm":"Input both readings → Compare them → Output larger reading."},"flow":{"kind":"selection","steps":[["io","Input both temperatures"]],"decision":"Morning ≥ afternoon?","yes":"Output morning","no":"Output afternoon"},"learningFocus":"Compare two changing variables and output one of them instead of a fixed message."}},{"id":"j277-78-ocr-erl","challenge_id":"j277-78","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"78","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Variables, constants, input and output"],"req":["Use a count-controlled loop to repeat three times.","Within the loop ask for a member's name and display it. Choose a meaningful variable name."],"hints":["Use for labelNumber = 1 to 3 and next labelNumber.","Put input() and print() inside the loop."],"inlineHints":["Use for labelNumber = 1 to 3 and next labelNumber.","Put input() and print() inside the loop."],"developmentChecks":["Temporarily print the loop counter and check 1, 2, 3.","Remove the temporary print. Enter Ada, Ben and Jo. Check each name is displayed in turn."],"tests":[["Ada, Ben, Jo","Ada\nBen\nJo","Normal"],["Sam, Lee, Alex","Sam\nLee\nAlex","Normal"],["A, B, C","A\nB\nC","Normal"]],"code":"for labelNumber = 1 to 3\n    memberName = input(\"Member name\")\n    print(memberName)\nnext labelNumber","extra":"Ask how many labels are needed before starting the loop.","visual":{"kind":"example","lines":["NAME LABELS","Ada / Ben / Jo"],"caption":"One variable is reassigned each time"},"trace":{"input":"Ada, Ben, Jo","multipleInputs":true,"headers":["Line","labelNumber","memberName","Output"],"execution":[1,2,3,1,2,3,1,2,3],"algorithm":"Repeat three times: input a name and output it."},"flow":{"kind":"iteration","steps":[["process","Set label number = 1"]],"decision":"Label number ≤ 3?","loop":[["io","Input member name"],["io","Output member name"],["process","Increase label number"]],"after":[]},"learningFocus":"Reassign a string variable inside count-controlled iteration."}},{"id":"j277-79-ocr-erl","challenge_id":"j277-79","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"79","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Variables, constants, input and output"],"req":["Ask for a starting countdown value. Choose a meaningful identifier.","Use a while loop to display the current number while it is above zero, reducing it by one each time.","Display Go after the loop ends."],"hints":["Use int(input(...)) for the starting value.","Use while secondsLeft > 0 and update the variable inside the loop.","Place print(\"Go\") after endwhile."],"inlineHints":["Use int(input(...)) for the starting value.","Use while secondsLeft > 0 and update the variable inside the loop.","Place print(\"Go\") after endwhile."],"developmentChecks":["Enter 3 and check the starting number.","Check that 3, 2 and 1 appear in that order and the loop ends.","Check Go appears once after the numbers."],"tests":[["1","1\nGo","Boundary"],["3","3\n2\n1\nGo","Normal"],["5","5\n4\n3\n2\n1\nGo","Boundary"]],"code":"secondsLeft = int(input(\"Starting seconds\"))\nwhile secondsLeft > 0\n    print(secondsLeft)\n    secondsLeft = secondsLeft - 1\nendwhile\nprint(\"Go\")","extra":"Display Ready before the countdown starts.","visual":{"kind":"example","lines":["COUNTDOWN","3  2  1  Go"],"caption":"A decreasing variable controls repetition"},"trace":{"input":"3","headers":["Line","secondsLeft","Output"],"execution":[1,2,3,4,2,3,4,2,3,4,2,6],"algorithm":"Input starting number → While above zero: output and subtract one → Output Go."},"flow":{"kind":"iteration","steps":[["io","Input starting seconds"]],"decision":"Seconds left > 0?","loop":[["io","Output seconds left"],["process","Subtract 1"]],"after":[["io","Output Go"]]},"learningFocus":"Update a variable inside a condition-controlled loop until the stopping value is reached."}},{"id":"j277-80-ocr-erl","challenge_id":"j277-80","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"80","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Variables, constants, input and output"],"req":["Declare a meaningful constant for the weekly saving of £2.","Ask for the initial savings in whole pounds.","Use a for loop for three weeks. Add the weekly saving to the total and display the updated total each time."],"hints":["Use const for the amount saved each week.","Read the initial total with int(input(...)).","Add the constant to the total inside the loop before printing."],"inlineHints":["Use const for the amount saved each week.","Read the initial total with int(input(...)).","Add the constant to the total inside the loop before printing."],"developmentChecks":["Temporarily print the constant. Check 2.","Enter 5. Check the initial amount is stored.","Remove temporary prints. Check the three updated totals are 7, 9, 11."],"tests":[["0","2\n4\n6","Boundary"],["5","7\n9\n11","Normal"],["10","12\n14\n16","Normal"]],"code":"const weeklySaving = 2\ntotalSavings = int(input(\"Initial savings\"))\nfor weekNumber = 1 to 3\n    totalSavings = totalSavings + weeklySaving\n    print(totalSavings)\nnext weekNumber","extra":"Ask for the number of weeks instead of using three.","visual":{"kind":"example","lines":["SAVINGS","£2 each week"],"caption":"A fixed increment updates a changing total"},"trace":{"input":"5","headers":["Line","weeklySaving","totalSavings","weekNumber","Output"],"execution":[1,2,3,4,5,3,4,5,3,4,5],"algorithm":"Set weekly saving → Input initial amount → Repeat three times: add saving and output new total."},"flow":{"kind":"iteration","steps":[["process","Set weekly saving = £2"],["io","Input initial savings"],["process","Set week number = 1"]],"decision":"Week number ≤ 3?","loop":[["process","Add weekly saving"],["io","Output total savings"],["process","Increase week number"]],"after":[]},"learningFocus":"Use a constant and a cumulative variable; distinguish intermediate outputs from a final total."}},{"id":"j277-81-ocr-erl","challenge_id":"j277-81","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"81","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Variables, constants, input and output"],"req":["Declare a constant for the ticket price. Ask for the ticket quantity and cash paid.","Calculate the ticket cost, then the change. Choose meaningful names for both results.","Display the ticket cost followed by the change on separate lines."],"hints":["Use const for the fixed price and two integer inputs.","The change is the cash paid minus the calculated cost.","Print the two calculated values in the stated order."],"inlineHints":["Use const for the fixed price and two integer inputs.","The change is the cash paid minus the calculated cost.","Print the two calculated values in the stated order."],"developmentChecks":["Enter 2 and 10. Check the two inputs.","Temporarily display both calculated values. Check 8 and 2.","Run all supplied tests and record the results."],"tests":[["1, 4","4\n0","Boundary"],["2, 10","8\n2","Normal"],["3, 20","12\n8","Normal"]],"code":"const ticketPrice = 4\nticketQuantity = int(input(\"Tickets\"))\ncashPaid = int(input(\"Cash paid\"))\nticketCost = ticketQuantity * ticketPrice\nchangeDue = cashPaid - ticketCost\nprint(ticketCost)\nprint(changeDue)","extra":"Display a receipt heading.","visual":{"kind":"example","lines":["STATION KIOSK","£4 per ticket"],"caption":"Calculate cost before change"},"trace":{"input":"2, 10","multipleInputs":true,"headers":["Line","ticketPrice","ticketQuantity","cashPaid","ticketCost","changeDue","Output"],"execution":[1,2,3,4,5,6,7],"algorithm":"Set ticket price → Input quantity and cash → Calculate cost → Calculate change → Output both."},"flow":{"kind":"sequence","steps":[["process","Set ticket price"],["io","Input quantity and cash"],["process","Calculate ticket cost"],["process","Calculate change"],["io","Output cost and change"]]},"learningFocus":"Use a named constant and an intermediate result to calculate change."}},{"id":"j277-82-ocr-erl","challenge_id":"j277-82","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"82","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Variables, constants, input and output"],"req":["Ask for the participant's name and player number. Use appropriate data types.","Construct one badge string in the form shown, using the two values.","Display the completed badge."],"hints":["Store the name as a string and cast the number to an integer.","Use str() to convert the number before concatenating with +.","Print the badge variable rather than repeating the expression."],"inlineHints":["Store the name as a string and cast the number to an integer.","Use str() to convert the number before concatenating with +.","Print the badge variable rather than repeating the expression."],"developmentChecks":["Enter Alex and 7. Check the stored values.","Temporarily display the badge and check the spaces and hyphen.","Run with a different name and number."],"tests":[["Alex, 7","Alex - Player 7","Normal"],["Jo Lee, 12","Jo Lee - Player 12","Normal"],["Sam, 1","Sam - Player 1","Boundary"]],"code":"participantName = input(\"Participant name\")\nplayerNumber = int(input(\"Player number\"))\nbadgeText = participantName + \" - Player \" + str(playerNumber)\nprint(badgeText)","extra":"Add a team name to the badge.","visual":{"kind":"example","lines":["TOURNAMENT BADGE","Alex - Player 7"],"caption":"Construct an output from named inputs"},"trace":{"input":"Alex, 7","multipleInputs":true,"headers":["Line","participantName","playerNumber","badgeText","Output"],"execution":[1,2,3,4],"algorithm":"Input name and number → Convert number and construct badge → Output badge."},"flow":{"kind":"sequence","steps":[["io","Input name and player number"],["process","Construct badge text"],["io","Output badge"]]},"learningFocus":"Combine a string and a converted integer; distinguish input variables from a formatted output."}},{"id":"j277-83-ocr-erl","challenge_id":"j277-83","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"83","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Variables, constants, input and output"],"req":["Input the two stock counts and the transfer quantity using meaningful identifiers.","Update both stock counts to reflect the transfer.","Display the new stock in A, then the new stock in B, on separate lines."],"hints":["Use three integer inputs.","Subtract the transfer from A and add it to B. Reassign the existing variables.","Output the updated stock variables, not the original counts."],"inlineHints":["Use three integer inputs.","Subtract the transfer from A and add it to B. Reassign the existing variables.","Output the updated stock variables, not the original counts."],"developmentChecks":["Enter 12, 5 and 3. Check all inputs.","Check that the new counts are 9 and 8.","Test a transfer of zero and a transfer of all stock."],"tests":[["12, 5, 3","9\n8","Normal"],["4, 8, 0","4\n8","Boundary"],["6, 2, 6","0\n8","Boundary"]],"code":"stockA = int(input(\"Stock A\"))\nstockB = int(input(\"Stock B\"))\ntransferQuantity = int(input(\"Transfer\"))\nstockA = stockA - transferQuantity\nstockB = stockB + transferQuantity\nprint(stockA)\nprint(stockB)","extra":"Calculate and display the combined stock before and after the transfer.","visual":{"kind":"example","lines":["EQUIPMENT TRANSFER","A → B"],"caption":"Reassign two existing variables"},"trace":{"input":"12, 5, 3","multipleInputs":true,"headers":["Line","stockA","stockB","transferQuantity","Output"],"execution":[1,2,3,4,5,6,7],"algorithm":"Input both counts and transfer → Subtract from A → Add to B → Output updated counts."},"flow":{"kind":"sequence","steps":[["io","Input counts and transfer"],["process","Reduce stock A"],["process","Increase stock B"],["io","Output both stock counts"]]},"learningFocus":"Update two existing variables using one transfer quantity; avoid confusing original and updated values."}},{"id":"j277-84-ocr-erl","challenge_id":"j277-84","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"84","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Variables, constants, input and output"],"req":["Input the available and requested quantities.","Use selection to check whether the request can be met.","If it can, calculate and display the remaining quantity; otherwise display Unavailable."],"hints":["Choose identifiers that distinguish the available and requested quantities.","Use >= to include an exact match.","Subtract the request from the available stock only on the successful path."],"inlineHints":["Choose identifiers that distinguish the available and requested quantities.","Use >= to include an exact match.","Subtract the request from the available stock only on the successful path."],"developmentChecks":["Enter 8 and 3. Check both inputs.","Test an exact match, such as 4 and 4.","Check 8 and 3 gives 5, while 2 and 3 gives Unavailable."],"tests":[["8, 3","5","Normal"],["4, 4","0","Boundary"],["2, 3","Unavailable","Normal"]],"code":"availableCount = int(input(\"Available\"))\nrequestedCount = int(input(\"Requested\"))\nif availableCount >= requestedCount then\n    print(availableCount - requestedCount)\nelse\n    print(\"Unavailable\")\nendif","extra":"Display the shortage when the request cannot be met.","visual":{"kind":"example","lines":["EQUIPMENT LOAN","Available 8 / Request 3"],"caption":"Compare two inputs and conditionally calculate an output"},"trace":{"input":"8, 3","multipleInputs":true,"headers":["Line","availableCount","requestedCount","Output"],"execution":[1,2,3,4],"algorithm":"Input available and requested counts → Check availability → Output remaining count or Unavailable."},"flow":{"kind":"selection","steps":[["io","Input both quantities"]],"decision":"Enough equipment?","yes":"Output remaining","no":"Output Unavailable"},"learningFocus":"Compare two inputs and calculate an output only on the appropriate path."}},{"id":"j277-85-ocr-erl","challenge_id":"j277-85","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"85","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Variables, constants, input and output"],"req":["Declare constants for the free-delivery threshold and standard charge.","Input the order cost.","Use selection to output the order cost if delivery is free, or the order cost plus the charge otherwise."],"hints":["Use const for the two fixed values.","Read the order cost as an integer.","Compare the order cost with the threshold, then output the appropriate calculation."],"inlineHints":["Use const for the two fixed values.","Read the order cost as an integer.","Compare the order cost with the threshold, then output the appropriate calculation."],"developmentChecks":["Check the constants are 20 and 3.","Enter 19 and check it is stored.","Test the values immediately below, at and above the threshold."],"tests":[["19","22","Normal"],["20","20","Boundary"],["21","21","Normal"]],"code":"const freeDeliveryThreshold = 20\nconst deliveryCharge = 3\norderCost = int(input(\"Order cost\"))\nif orderCost >= freeDeliveryThreshold then\n    print(orderCost)\nelse\n    print(orderCost + deliveryCharge)\nendif","extra":"Display the delivery charge separately.","visual":{"kind":"example","lines":["DELIVERY","Free from £20"],"caption":"Choose between two price calculations"},"trace":{"input":"19","headers":["Line","freeDeliveryThreshold","deliveryCharge","orderCost","Output"],"execution":[1,2,3,4,7],"algorithm":"Set fixed delivery values → Input order cost → Test threshold → Output final cost."},"flow":{"kind":"selection","steps":[["process","Set threshold and charge"],["io","Input order cost"]],"decision":"Free delivery?","yes":"Output order cost","no":"Output cost + charge"},"learningFocus":"Use meaningful constants and calculate the appropriate final cost."}},{"id":"j277-86-ocr-erl","challenge_id":"j277-86","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"86","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Variables, constants, input and output"],"req":["Declare a constant for the minimum total score.","Input both match scores and the attendance response, then calculate the total score.","Use selection to display Award only when both conditions are met; otherwise display No award."],"hints":["Store the fixed minimum score using const.","Use integer inputs for the scores and a string input for attendance.","Join the two conditions with AND."],"inlineHints":["Store the fixed minimum score using const.","Use integer inputs for the scores and a string input for attendance.","Join the two conditions with AND."],"developmentChecks":["Check the minimum is 10.","Enter 6, 4 and Y. Check the total is 10.","Test each condition failing separately."],"tests":[["6, 4, Y","Award","Boundary"],["8, 3, N","No award","Normal"],["3, 4, Y","No award","Normal"]],"code":"const minimumTotal = 10\nfirstScore = int(input(\"First score\"))\nsecondScore = int(input(\"Second score\"))\nattendedFinal = input(\"Attended final? Y/N\")\ntotalScore = firstScore + secondScore\nif (totalScore >= minimumTotal) AND (attendedFinal == \"Y\") then\n    print(\"Award\")\nelse\n    print(\"No award\")\nendif","extra":"Display the total score as well.","visual":{"kind":"example","lines":["TEAM AWARD","10 points + attendance"],"caption":"Combine calculated and entered values in a decision"},"trace":{"input":"6, 4, Y","multipleInputs":true,"headers":["Line","minimumTotal","firstScore","secondScore","attendedFinal","totalScore","Output"],"execution":[1,2,3,4,5,6,7],"algorithm":"Set threshold → Input scores and attendance → Calculate total → Check both conditions → Output decision."},"flow":{"kind":"selection","steps":[["process","Set minimum total"],["io","Input scores and attendance"],["process","Calculate total score"]],"decision":"Both conditions met?","yes":"Award","no":"No award"},"learningFocus":"Use an intermediate total and a named threshold together with a string input in a compound condition."}},{"id":"j277-87-ocr-erl","challenge_id":"j277-87","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"87","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Variables, constants, input and output"],"req":["Ask how many days will be recorded.","Initialize a variable to store the total.","Use count-controlled iteration to input and add each day's takings. Display the final total after the loop."],"hints":["The entered day count sets the upper limit of the for loop.","Start the accumulator at zero before the loop.","Input the daily amount and update the accumulator inside the loop; print after it."],"inlineHints":["The entered day count sets the upper limit of the for loop.","Start the accumulator at zero before the loop.","Input the daily amount and update the accumulator inside the loop; print after it."],"developmentChecks":["Enter 2 and check the day count.","Check the initial total is zero.","Enter 2, 5, 7 and check the final total is 12."],"tests":[["1, 8","8","Boundary"],["2, 5, 7","12","Normal"],["3, 0, 4, 6","10","Boundary"]],"code":"dayCount = int(input(\"Days\"))\ntotalTakings = 0\nfor dayNumber = 1 to dayCount\n    dailyTakings = int(input(\"Takings\"))\n    totalTakings = totalTakings + dailyTakings\nnext dayNumber\nprint(totalTakings)","extra":"Calculate the mean daily takings.","visual":{"kind":"example","lines":["DAILY TAKINGS","Choose 1–3 days"],"caption":"An entered value controls the loop count"},"trace":{"input":"2, 5, 7","multipleInputs":true,"headers":["Line","dayCount","dayNumber","dailyTakings","totalTakings","Output"],"execution":[1,2,3,4,5,3,4,5,7],"algorithm":"Input day count → Initialize total → Repeat for each day: input and add takings → Output total."},"flow":{"kind":"iteration","steps":[["io","Input day count"],["process","Set total to 0"],["process","Set day number = 1"]],"decision":"Day number ≤ count?","loop":[["io","Input daily takings"],["process","Add to total"],["process","Increase day number"]],"after":[["io","Output total takings"]]},"learningFocus":"Use an input-controlled loop count and an accumulator initialized outside the loop."}},{"id":"j277-88-ocr-erl","challenge_id":"j277-88","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"88","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Variables, constants, input and output"],"req":["Declare a constant for the stopping value of -1. Initialize the total and donation counter.","Read the first donation and use a condition-controlled loop to process donations until the stopping value is entered.","Display the total donated followed by the number of donations."],"hints":["Use const for the sentinel and initialize both totals to zero.","Check the entered donation before adding it. Read the next donation inside the loop.","Print the total and count after the loop."],"inlineHints":["Use const for the sentinel and initialize both totals to zero.","Check the entered donation before adding it. Read the next donation inside the loop.","Print the total and count after the loop."],"developmentChecks":["Check both variables start at zero.","Enter 4, 6, -1. Check the stopping value is not counted or added.","Test entering -1 immediately; both outputs should be zero."],"tests":[["-1","0\n0","Boundary"],["4, 6, -1","10\n2","Normal"],["0, 5, 2, -1","7\n3","Normal"]],"code":"const stopValue = -1\ntotalDonated = 0\ndonationCount = 0\ndonation = int(input(\"Donation\"))\nwhile donation != stopValue\n    totalDonated = totalDonated + donation\n    donationCount = donationCount + 1\n    donation = int(input(\"Donation\"))\nendwhile\nprint(totalDonated)\nprint(donationCount)","extra":"Display the largest donation as well.","visual":{"kind":"example","lines":["CHARITY COLLECTION","Enter -1 to finish"],"caption":"Sentinel excluded from two accumulated values"},"trace":{"input":"4, 6, -1","multipleInputs":true,"headers":["Line","stopValue","donation","totalDonated","donationCount","Output"],"execution":[1,2,3,4,5,6,7,8,5,6,7,8,5,10,11],"algorithm":"Initialize total and count → Input donation → While not sentinel: add donation, increment count, input next → Output both."},"flow":{"kind":"iteration","steps":[["process","Set sentinel and totals"],["io","Input donation"]],"decision":"Donation ≠ sentinel?","loop":[["process","Add donation"],["process","Increase donation count"],["io","Input next donation"]],"after":[["io","Output total and count"]]},"learningFocus":"Use a sentinel constant, a running total and a separate counter."}},{"id":"j277-89-ocr-erl","challenge_id":"j277-89","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"89","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Variables, constants, input and output"],"req":["Declare constants for the target volume and refill amount.","Input the initial volume and initialize a refill counter.","Use a condition-controlled loop to add water and count refills until the target is reached. Display the number of refills, then the final volume."],"hints":["The target is 10 and each refill adds 3.","The starting volume is entered; the counter starts at zero.","Repeat while the volume is below the target. Update both variables inside the loop."],"inlineHints":["The target is 10 and each refill adds 3.","The starting volume is entered; the counter starts at zero.","Repeat while the volume is below the target. Update both variables inside the loop."],"developmentChecks":["Check the two constants are 10 and 3.","Enter 5 and check the volume and counter.","Check that 5 gives two refills and 11 litres. Try starting at 10."],"tests":[["10","0\n10","Boundary"],["5","2\n11","Normal"],["0","4\n12","Boundary"]],"code":"const targetVolume = 10\nconst refillAmount = 3\ncurrentVolume = int(input(\"Starting volume\"))\nrefillCount = 0\nwhile currentVolume < targetVolume\n    currentVolume = currentVolume + refillAmount\n    refillCount = refillCount + 1\nendwhile\nprint(refillCount)\nprint(currentVolume)","extra":"Calculate how much water was added in total.","visual":{"kind":"example","lines":["WATER TANK","Target 10 L / Refill 3 L"],"caption":"Two variables change until a target is reached"},"trace":{"input":"5","headers":["Line","targetVolume","refillAmount","currentVolume","refillCount","Output"],"execution":[1,2,3,4,5,6,7,5,6,7,5,9,10],"algorithm":"Set constants → Input volume and initialize count → While below target: add refill and increment count → Output both."},"flow":{"kind":"iteration","steps":[["process","Set target and refill amount"],["io","Input starting volume"],["process","Set refill count = 0"]],"decision":"Volume < target?","loop":[["process","Add refill amount"],["process","Increase refill count"]],"after":[["io","Output count and volume"]]},"learningFocus":"Use a fixed target and increment; count repetitions until a changing variable reaches or exceeds the target."}},{"id":"j277-90-ocr-erl","challenge_id":"j277-90","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"90","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Variables, constants, input and output"],"learningFocus":"Use related constants and intermediate quotient/remainder variables.","req":["Define meaningful constants for both packing sizes and input the item count.","Calculate full boxes and loose items, then full crates and remaining boxes.","Output the three required counts on separate lines."],"hints":["Use constants for 12 items per box and 5 boxes per crate.","DIV gives the quotient; MOD gives the remainder. Reuse the full-box count.","Output crates, remaining boxes, then loose items."],"inlineHints":["Use constants for 12 items per box and 5 boxes per crate.","DIV gives the quotient; MOD gives the remainder. Reuse the full-box count.","Output crates, remaining boxes, then loose items."],"developmentChecks":["Check the packing sizes and entered count.","For 73 items, check that there are 6 full boxes and 1 loose item.","Check the final output is 1, 1, 1."],"tests":[["0","0\n0\n0","Boundary"],["60","1\n0\n0","Boundary"],["73","1\n1\n1","Normal"],["119","1\n4\n11","Normal"]],"code":"const itemsPerBox = 12\nconst boxesPerCrate = 5\nitemCount = int(input(\"Items\"))\nfullBoxes = itemCount DIV itemsPerBox\nlooseItems = itemCount MOD itemsPerBox\nfullCrates = fullBoxes DIV boxesPerCrate\nremainingBoxes = fullBoxes MOD boxesPerCrate\nprint(fullCrates)\nprint(remainingBoxes)\nprint(looseItems)","extra":"Display how many items are in the full crates.","visual":{"kind":"example","lines":["PACKING ORDERS","12 items / 5 boxes"],"caption":"Use related constants and intermediate quotient/remainder variables."},"trace":{"input":"73","headers":["Line","itemCount","fullBoxes","looseItems","fullCrates","remainingBoxes","Output"],"execution":[1,2,3,4,5,6,7,8,9,10],"algorithm":"Set packing sizes → Input count → Calculate boxes and loose items → Calculate crates and remaining boxes → Output counts."},"flow":{"kind":"sequence","steps":[["process","Set both packing constants"],["io","Input item count"],["process","Calculate boxes and loose items"],["process","Calculate crates and spare boxes"],["io","Output three counts"]]}}},{"id":"j277-91-ocr-erl","challenge_id":"j277-91","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"91","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Variables, constants, input and output"],"learningFocus":"Keep units explicit in identifiers and convert a calculated monetary amount.","req":["Define constants for fuel cost, parking cost in pence and pence per pound.","Input the start and end odometer readings, calculate distance and the combined cost in pence.","Output distance, whole pounds and remaining pence."],"hints":["Keep all money calculations in pence.","Subtract the start reading from the end reading; multiply distance by the fuel rate and add parking.","Use DIV and MOD to split the total into pounds and pence."],"inlineHints":["Keep all money calculations in pence.","Subtract the start reading from the end reading; multiply distance by the fuel rate and add parking.","Use DIV and MOD to split the total into pounds and pence."],"developmentChecks":["Check the constants are 20, 300 and 100.","For readings 100 and 117, check the cost is 640 pence.","Check the output is 17, 6, 40."],"tests":[["100, 100","0\n3\n0","Boundary"],["100, 117","17\n6\n40","Normal"],["200, 235","35\n10\n0","Normal"]],"code":"const fuelPencePerMile = 20\nconst parkingPence = 300\nconst pencePerPound = 100\nstartMileage = int(input(\"Start mileage\"))\nendMileage = int(input(\"End mileage\"))\ndistanceMiles = endMileage - startMileage\ntotalPence = distanceMiles * fuelPencePerMile + parkingPence\nwholePounds = totalPence DIV pencePerPound\nremainingPence = totalPence MOD pencePerPound\nprint(distanceMiles)\nprint(wholePounds)\nprint(remainingPence)","extra":"Construct a labelled receipt.","visual":{"kind":"example","lines":["MINIBUS TRIP","20p/mile + £3"],"caption":"Keep units explicit in identifiers and convert a calculated monetary amount."},"trace":{"input":"100, 117","multipleInputs":true,"headers":["Line","startMileage","endMileage","distanceMiles","totalPence","wholePounds","remainingPence","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12],"algorithm":"Set rates → Input readings → Calculate distance and cost in pence → Split cost into pounds and pence → Output."},"flow":{"kind":"sequence","steps":[["process","Set cost and unit constants"],["io","Input odometer readings"],["process","Calculate distance and cost"],["process","Split pounds and pence"],["io","Output distance and cost"]]}}},{"id":"j277-92-ocr-erl","challenge_id":"j277-92","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"92","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Variables, constants, input and output"],"learningFocus":"Use several inputs and a calculated intermediate value in a weighted result.","req":["Declare named constants for the three weights and maximum weighted points.","Input the three scores and calculate the weighted total.","Calculate the whole-number percentage and output total followed by percentage."],"hints":["Weights are 2, 3 and 5; maximum points are 200.","Multiply each score by its own weight before adding.","Multiply weighted points by 100 before using DIV with the maximum."],"inlineHints":["Weights are 2, 3 and 5; maximum points are 200.","Multiply each score by its own weight before adding.","Multiply weighted points by 100 before using DIV with the maximum."],"developmentChecks":["Check the fixed weights and maximum.","For 10, 15, 20 the weighted total is 165.","Check the percentage is 82, not 83."],"tests":[["0, 0, 0","0\n0","Boundary"],["10, 15, 20","165\n82","Normal"],["20, 20, 20","200\n100","Boundary"]],"code":"const firstWeight = 2\nconst secondWeight = 3\nconst thirdWeight = 5\nconst maximumPoints = 200\nfirstScore = int(input(\"First score\"))\nsecondScore = int(input(\"Second score\"))\nthirdScore = int(input(\"Third score\"))\nweightedPoints = firstScore * firstWeight + secondScore * secondWeight + thirdScore * thirdWeight\npercentage = (weightedPoints * 100) DIV maximumPoints\nprint(weightedPoints)\nprint(percentage)","extra":"Output the unweighted total for comparison.","visual":{"kind":"example","lines":["SKILLS COMPETITION","Weights 2 / 3 / 5"],"caption":"Use several inputs and a calculated intermediate value in a weighted result."},"trace":{"input":"10, 15, 20","multipleInputs":true,"headers":["Line","firstScore","secondScore","thirdScore","weightedPoints","percentage","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11],"algorithm":"Set weights and maximum → Input scores → Calculate weighted points → Calculate percentage → Output."},"flow":{"kind":"sequence","steps":[["process","Set weights and maximum"],["io","Input three scores"],["process","Calculate weighted points"],["process","Calculate whole percentage"],["io","Output points and percentage"]]}}},{"id":"j277-93-ocr-erl","challenge_id":"j277-93","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"93","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Variables, constants, input and output"],"learningFocus":"Compare calculated alternatives and output the winning value and label.","req":["Define constants for both prices and input the journey count.","Calculate the cost of individual tickets.","Use selection to display the cheaper cost and its label; on equality choose Ticket."],"hints":["Use a meaningful name for the calculated ticket total.","Multiply the journey count by the price per journey.","Compare the ticket total with the pass price using <=."],"inlineHints":["Use a meaningful name for the calculated ticket total.","Multiply the journey count by the price per journey.","Compare the ticket total with the pass price using <=."],"developmentChecks":["Check the constants and input.","For 6 journeys the ticket total is 18.","Test 6 and 7 journeys to check both paths."],"tests":[["1","3\nTicket","Normal"],["6","18\nTicket","Normal"],["7","20\nPass","Normal"],["20","20\nPass","Normal"]],"code":"const journeyPrice = 3\nconst passPrice = 20\njourneyCount = int(input(\"Journeys\"))\nticketTotal = journeyCount * journeyPrice\nif ticketTotal <= passPrice then\n    print(ticketTotal)\n    print(\"Ticket\")\nelse\n    print(passPrice)\n    print(\"Pass\")\nendif","extra":"Display how much the cheaper option saves.","visual":{"kind":"example","lines":["COMMUTER","£3 each / £20 pass"],"caption":"Compare calculated alternatives and output the winning value and label."},"trace":{"input":"7","headers":["Line","journeyCount","ticketTotal","Output"],"execution":[1,2,3,4,5,9,10],"algorithm":"Set prices → Input journeys → Calculate ticket total → Compare with pass → Output cheaper price and label."},"flow":{"kind":"selection","steps":[["process","Set both prices"],["io","Input journey count"],["process","Calculate ticket total"]],"decision":"Ticket total ≤ pass?","yes":"Output cost and Ticket","no":"Output cost and Pass"}}},{"id":"j277-94-ocr-erl","challenge_id":"j277-94","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"94","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Variables, constants, input and output"],"learningFocus":"Calculate a proposed state, preserve the original inputs and decide using the result.","req":["Define a constant for the minimum reserve and input the three amounts.","Calculate and display the proposed remaining balance.","Use selection to display Approved only if the reserve is met."],"hints":["Keep balance, price and delivery in separate variables.","Subtract both costs from the original balance and store the result.","Compare the proposed balance with the reserve using >=."],"inlineHints":["Keep balance, price and delivery in separate variables.","Subtract both costs from the original balance and store the result.","Compare the proposed balance with the reserve using >=."],"developmentChecks":["Check that the reserve is 15.","For 40, 20, 5 the proposed balance is 15.","Test one pound below the reserve."],"tests":[["40, 20, 5","15\nApproved","Boundary"],["39, 20, 5","14\nDeclined","Normal"],["30, 50, 2","-22\nDeclined","Normal"]],"code":"const minimumReserve = 15\ncurrentBalance = int(input(\"Balance\"))\npurchasePrice = int(input(\"Purchase\"))\ndeliveryCost = int(input(\"Delivery\"))\nproposedBalance = currentBalance - purchasePrice - deliveryCost\nprint(proposedBalance)\nif proposedBalance >= minimumReserve then\n    print(\"Approved\")\nelse\n    print(\"Declined\")\nendif","extra":"Display the amount by which the proposed balance falls below the reserve.","visual":{"kind":"example","lines":["CLUB ACCOUNT","Keep £15 in reserve"],"caption":"Calculate a proposed state, preserve the original inputs and decide using the result."},"trace":{"input":"39, 20, 5","multipleInputs":true,"headers":["Line","currentBalance","purchasePrice","deliveryCost","proposedBalance","Output"],"execution":[1,2,3,4,5,6,7,10],"algorithm":"Set reserve → Input amounts → Calculate and output proposed balance → Check reserve → Output decision."},"flow":{"kind":"selection","steps":[["process","Set minimum reserve"],["io","Input three amounts"],["process","Calculate proposed balance"],["io","Output proposed balance"]],"decision":"Reserve met?","yes":"Approved","no":"Declined"}}},{"id":"j277-95-ocr-erl","challenge_id":"j277-95","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"95","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Variables, constants, input and output"],"learningFocus":"Combine a derived quantity and an independent measurement; keep units in identifiers.","req":["Define constants for the small van's two limits and input the three measurements.","Calculate and output the combined weight.","Use selection to recommend the small van only when both limits are met."],"hints":["Name the limits to distinguish kilograms from centimetres.","Add the two load weights.","Use AND to combine two inclusive comparisons."],"inlineHints":["Name the limits to distinguish kilograms from centimetres.","Add the two load weights.","Use AND to combine two inclusive comparisons."],"developmentChecks":["Check the limits are 100 and 150.","For weights 45 and 55, the total is 100.","Test each limit being exceeded separately."],"tests":[["45, 55, 150","100\nSmall van","Boundary"],["60, 41, 100","101\nLarge van","Normal"],["20, 30, 151","50\nLarge van","Normal"]],"code":"const weightLimitKg = 100\nconst lengthLimitCm = 150\nfirstLoadKg = int(input(\"First load\"))\nsecondLoadKg = int(input(\"Second load\"))\nlongestParcelCm = int(input(\"Longest parcel\"))\ntotalWeightKg = firstLoadKg + secondLoadKg\nprint(totalWeightKg)\nif (totalWeightKg <= weightLimitKg) AND (longestParcelCm <= lengthLimitCm) then\n    print(\"Small van\")\nelse\n    print(\"Large van\")\nendif","extra":"Display the unused capacity if the small van is suitable.","visual":{"kind":"example","lines":["FOOD BANK DELIVERY","100 kg / 150 cm"],"caption":"Combine a derived quantity and an independent measurement; keep units in identifiers."},"trace":{"input":"20, 30, 151","multipleInputs":true,"headers":["Line","firstLoadKg","secondLoadKg","longestParcelCm","totalWeightKg","Output"],"execution":[1,2,3,4,5,6,7,8,11],"algorithm":"Set limits → Input measurements → Calculate and output total weight → Test both limits → Output van choice."},"flow":{"kind":"selection","steps":[["process","Set weight and length limits"],["io","Input three measurements"],["process","Calculate total weight"],["io","Output total weight"]],"decision":"Both limits met?","yes":"Small van","no":"Large van"}}},{"id":"j277-96-ocr-erl","challenge_id":"j277-96","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"96","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Variables, constants, input and output"],"learningFocus":"Accumulate two different totals in one loop, using the loop counter as a weight.","req":["Initialize two meaningfully named totals.","Use count-controlled iteration to input three weekly practice amounts and update both totals using the week number as the weight.","Display actual minutes followed by weighted points."],"hints":["Both totals start at zero.","Use the week counter as the multiplier for weighted points.","Print both totals after the loop."],"inlineHints":["Both totals start at zero.","Use the week counter as the multiplier for weighted points.","Print both totals after the loop."],"developmentChecks":["Check both totals start at zero.","For 10, 20, 30 check actual minutes 60 and weighted points 140.","Test all zero inputs."],"tests":[["0, 0, 0","0\n0","Boundary"],["10, 20, 30","60\n140","Normal"],["5, 5, 5","15\n30","Normal"]],"code":"totalMinutes = 0\nweightedPoints = 0\nfor weekNumber = 1 to 3\n    practiceMinutes = int(input(\"Minutes\"))\n    totalMinutes = totalMinutes + practiceMinutes\n    weightedPoints = weightedPoints + practiceMinutes * weekNumber\nnext weekNumber\nprint(totalMinutes)\nprint(weightedPoints)","extra":"Output the whole-number mean weekly practice time.","visual":{"kind":"example","lines":["PRACTICE POINTS","Week weights 1 / 2 / 3"],"caption":"Accumulate two different totals in one loop, using the loop counter as a weight."},"trace":{"input":"10, 20, 30","multipleInputs":true,"headers":["Line","weekNumber","practiceMinutes","totalMinutes","weightedPoints","Output"],"execution":[1,2,3,4,5,6,3,4,5,6,3,4,5,6,8,9],"algorithm":"Initialize totals → Repeat for three weeks: input minutes, update actual and weighted totals → Output both."},"flow":{"kind":"iteration","steps":[["process","Initialize both totals"],["process","Set week number = 1"]],"decision":"Week number ≤ 3?","loop":[["io","Input practice minutes"],["process","Update both totals"],["process","Increase week number"]],"after":[["io","Output both totals"]]}}},{"id":"j277-97-ocr-erl","challenge_id":"j277-97","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"97","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Variables, constants, input and output"],"learningFocus":"Maintain a changing quantity and an independent counter with multiplicative rather than additive growth.","req":["Define a constant for the target and input the initial count.","Initialize a counter and repeat the doubling until the target is reached.","Output the cycle count and final seedling count."],"hints":["Use a target of 40 and initialize the counter to zero.","Use a while loop with the current count below the target; multiply by two.","Display the count and quantity after the loop."],"inlineHints":["Use a target of 40 and initialize the counter to zero.","Use a while loop with the current count below the target; multiply by two.","Display the count and quantity after the loop."],"developmentChecks":["Check the target and initial values.","Starting at 12 should require two cycles, reaching 48.","Starting at 40 should require zero cycles."],"tests":[["40","0\n40","Boundary"],["12","2\n48","Normal"],["5","3\n40","Normal"]],"code":"const targetCount = 40\nseedlingCount = int(input(\"Starting count\"))\ncycleCount = 0\nwhile seedlingCount < targetCount\n    seedlingCount = seedlingCount * 2\n    cycleCount = cycleCount + 1\nendwhile\nprint(cycleCount)\nprint(seedlingCount)","extra":"Output the number of seedlings gained compared with the initial count.","visual":{"kind":"example","lines":["GROWTH SIMULATION","Double to at least 40"],"caption":"Maintain a changing quantity and an independent counter with multiplicative rather than additive growth."},"trace":{"input":"12","headers":["Line","targetCount","seedlingCount","cycleCount","Output"],"execution":[1,2,3,4,5,6,4,5,6,4,8,9],"algorithm":"Set target → Input count → Initialize cycles → While below target: double count and increment cycles → Output."},"flow":{"kind":"iteration","steps":[["process","Set target count"],["io","Input starting count"],["process","Initialize cycle count"]],"decision":"Count < target?","loop":[["process","Double seedling count"],["process","Increase cycle count"]],"after":[["io","Output cycles and count"]]}}},{"id":"j277-98-ocr-erl","challenge_id":"j277-98","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"98","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Variables, constants, input and output"],"learningFocus":"Use two independent loop conditions and update two pieces of state without overspending.","req":["Define constants for prize cost and prize limit and input the starting tokens.","Initialize a prize counter. Use condition-controlled iteration to dispense prizes while both limits permit it.","Display the number dispensed and tokens remaining."],"hints":["Use 4 and 3 as named constants.","Use AND to check enough tokens and that the count is below the maximum.","Subtract the cost and increase the prize count inside the loop."],"inlineHints":["Use 4 and 3 as named constants.","Use AND to check enough tokens and that the count is below the maximum.","Subtract the cost and increase the prize count inside the loop."],"developmentChecks":["Check the constants and starting tokens.","For 9 tokens check two prizes and one token left.","Test 20 tokens to check the prize limit."],"tests":[["3","0\n3","Boundary"],["9","2\n1","Normal"],["12","3\n0","Boundary"],["20","3\n8","Normal"]],"code":"const tokensPerPrize = 4\nconst prizeLimit = 3\ntokensRemaining = int(input(\"Tokens\"))\nprizesDispensed = 0\nwhile (tokensRemaining >= tokensPerPrize) AND (prizesDispensed < prizeLimit)\n    tokensRemaining = tokensRemaining - tokensPerPrize\n    prizesDispensed = prizesDispensed + 1\nendwhile\nprint(prizesDispensed)\nprint(tokensRemaining)","extra":"Calculate the total tokens spent.","visual":{"kind":"example","lines":["TOKEN DISPENSER","4 tokens / Max 3"],"caption":"Use two independent loop conditions and update two pieces of state without overspending."},"trace":{"input":"9","headers":["Line","tokensRemaining","prizesDispensed","Output"],"execution":[1,2,3,4,5,6,7,5,6,7,5,9,10],"algorithm":"Set limits → Input tokens and initialize count → While both conditions met: spend tokens and count prize → Output."},"flow":{"kind":"iteration","steps":[["process","Set cost and prize limit"],["io","Input tokens"],["process","Initialize prize count"]],"decision":"Both limits allow prize?","loop":[["process","Subtract tokens"],["process","Increase prize count"]],"after":[["io","Output prizes and tokens"]]}}},{"id":"j277-99-ocr-erl","challenge_id":"j277-99","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"99","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Variables, constants, input and output"],"learningFocus":"Preserve an invariant: allocated amounts must add up to the original grant.","req":["Input the grant and define named constants for the two percentages and the percentage divisor.","Calculate both rounded-down allocations, then allocate the entire remainder to the third project.","Output the three allocations in project order, followed by their combined total."],"hints":["Use whole-number division after multiplying by each percentage.","Subtract both allocations from the original grant, not from a rounded percentage.","Check that the sum equals the original grant."],"inlineHints":["Use whole-number division after multiplying by each percentage.","Subtract both allocations from the original grant, not from a rounded percentage.","Check that the sum equals the original grant."],"developmentChecks":["Check your fixed values and input.","Try 17: the first allocations should be 8 and 5.","Check the third allocation is 4 and the total is 17."],"tests":[["0","0\n0\n0\n0","Boundary"],["17","8\n5\n4\n17","Normal"],["101","50\n30\n21\n101","Normal"]],"code":"const firstPercent = 50\nconst secondPercent = 30\nconst percentDivisor = 100\ngrant = int(input(\"Grant\"))\nfirstAllocation = (grant * firstPercent) DIV percentDivisor\nsecondAllocation = (grant * secondPercent) DIV percentDivisor\nthirdAllocation = grant - firstAllocation - secondAllocation\nallocatedTotal = firstAllocation + secondAllocation + thirdAllocation\nprint(firstAllocation)\nprint(secondAllocation)\nprint(thirdAllocation)\nprint(allocatedTotal)","extra":"Display the unallocated balance, which should always be zero.","visual":{"kind":"example","lines":["GRANT ALLOCATION","50% / 30% / remainder"],"caption":"Preserve an invariant: allocated amounts must add up to the original grant."},"trace":{"input":"17","headers":["Line","grant","firstAllocation","secondAllocation","thirdAllocation","allocatedTotal","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12],"algorithm":"Set percentages → Input grant → Calculate first two shares → Allocate remaining grant → Calculate total → Output."},"flow":{"kind":"sequence","steps":[["process","Set percentage constants"],["io","Input grant"],["process","Calculate first two shares"],["process","Allocate remainder"],["process","Calculate combined total"],["io","Output allocations and total"]]}}},{"id":"j277-100-ocr-erl","challenge_id":"j277-100","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"100","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Variables, constants, input and output"],"learningFocus":"Keep units explicit and normalize a calculated time across multiple days.","req":["Define constants for minutes per hour and minutes per day.","Read the three inputs and convert the start time plus duration into total minutes.","Derive and output the day offset, finishing hour and finishing minute."],"hints":["A day contains 24 × 60 minutes.","Calculate one total measured from the start of day zero.","Use DIV and MOD to isolate days, minutes within the day, hours and minutes."],"inlineHints":["A day contains 24 × 60 minutes.","Calculate one total measured from the start of day zero.","Use DIV and MOD to isolate days, minutes within the day, hours and minutes."],"developmentChecks":["Check that your constants represent 60 and 1440.","For 23, 50, 25 the total is 1465 minutes.","Check the output is 1, 0, 15. Test a duration exceeding a day."],"tests":[["0, 0, 0","0\n0\n0","Boundary"],["23, 50, 25","1\n0\n15","Normal"],["10, 15, 3000","2\n12\n15","Normal"]],"code":"const minutesPerHour = 60\nconst minutesPerDay = 1440\nstartHour = int(input(\"Start hour\"))\nstartMinute = int(input(\"Start minute\"))\ndurationMinutes = int(input(\"Duration\"))\ntotalMinutes = startHour * minutesPerHour + startMinute + durationMinutes\ndayOffset = totalMinutes DIV minutesPerDay\nminuteOfDay = totalMinutes MOD minutesPerDay\nfinishHour = minuteOfDay DIV minutesPerHour\nfinishMinute = minuteOfDay MOD minutesPerHour\nprint(dayOffset)\nprint(finishHour)\nprint(finishMinute)","extra":"Output a labelled finishing time.","visual":{"kind":"example","lines":["RADIO SCHEDULE","23:50 + 25 min"],"caption":"Keep units explicit and normalize a calculated time across multiple days."},"trace":{"input":"23, 50, 25","multipleInputs":true,"headers":["Line","startHour","startMinute","durationMinutes","totalMinutes","dayOffset","minuteOfDay","finishHour","finishMinute","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13],"algorithm":"Set time constants → Input start and duration → Calculate total minutes → Extract days and time within day → Output."},"flow":{"kind":"sequence","steps":[["process","Set time constants"],["io","Input start and duration"],["process","Calculate total minutes"],["process","Extract day and clock time"],["io","Output day, hour and minute"]]}}},{"id":"j277-101-ocr-erl","challenge_id":"j277-101","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"101","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Variables, constants, input and output"],"learningFocus":"Use temporary variables to swap related data without overwriting values.","req":["Read and store both route names and parcel counts in appropriately named variables.","Exchange the names and counts using temporary variables; preserve each name/count pairing.","Output the four updated values in the stated order."],"hints":["Route names are strings; counts are integers.","Save both original A values before overwriting them.","After assigning B to A, restore the saved A values to B."],"inlineHints":["Route names are strings; counts are integers.","Save both original A values before overwriting them.","After assigning B to A, restore the saved A values to B."],"developmentChecks":["Enter North, 12, South, 5 and verify the four inputs.","Check the saved temporary values before replacing A.","Check the final order is South, 5, North, 12."],"tests":[["North, 12, South, 5","South\n5\nNorth\n12","Normal"],["East, 0, West, 8","West\n8\nEast\n0","Normal"],["A, 4, B, 4","B\n4\nA\n4","Normal"]],"code":"routeA = input(\"Route A\")\nparcelsA = int(input(\"Parcels A\"))\nrouteB = input(\"Route B\")\nparcelsB = int(input(\"Parcels B\"))\nsavedRoute = routeA\nsavedCount = parcelsA\nrouteA = routeB\nparcelsA = parcelsB\nrouteB = savedRoute\nparcelsB = savedCount\nprint(routeA)\nprint(parcelsA)\nprint(routeB)\nprint(parcelsB)","extra":"Explain what goes wrong if the original A values are not saved.","visual":{"kind":"example","lines":["ROUTE HANDOVER","North 12 / South 5"],"caption":"Use temporary variables to swap related data without overwriting values."},"trace":{"input":"North, 12, South, 5","multipleInputs":true,"headers":["Line","routeA","parcelsA","routeB","parcelsB","savedRoute","savedCount","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,14],"algorithm":"Input both pairs → Save original A → Copy B to A → Restore saved A to B → Output both pairs."},"flow":{"kind":"sequence","steps":[["io","Input both route/count pairs"],["process","Save original A pair"],["process","Copy B pair into A"],["process","Restore saved pair into B"],["io","Output updated pairs"]]}}},{"id":"j277-102-ocr-erl","challenge_id":"j277-102","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"102","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Variables, constants, input and output"],"learningFocus":"Derive interval endpoints and compare them using a compound condition.","req":["Input the two start times and durations with meaningful identifiers.","Calculate both end times and display them in booking order.","Use selection to detect overlap, treating touching bookings as clear."],"hints":["End time is start plus duration.","Keep each booking's start and end available.","A clash requires first start < second end AND second start < first end."],"inlineHints":["End time is start plus duration.","Keep each booking's start and end available.","A clash requires first start < second end AND second start < first end."],"developmentChecks":["Check your four input variables.","For 60, 30, 90, 20 the end times are 90 and 110.","Test touching and overlapping bookings."],"tests":[["60, 30, 90, 20","90\n110\nClear","Boundary"],["60, 40, 90, 20","100\n110\nClash","Normal"],["100, 20, 50, 10","120\n60\nClear","Normal"]],"code":"firstStart = int(input(\"First start\"))\nfirstDuration = int(input(\"First duration\"))\nsecondStart = int(input(\"Second start\"))\nsecondDuration = int(input(\"Second duration\"))\nfirstEnd = firstStart + firstDuration\nsecondEnd = secondStart + secondDuration\nprint(firstEnd)\nprint(secondEnd)\nif (firstStart < secondEnd) AND (secondStart < firstEnd) then\n    print(\"Clash\")\nelse\n    print(\"Clear\")\nendif","extra":"Add a test with one booking entirely inside the other.","visual":{"kind":"example","lines":["STUDIO BOOKINGS","Touching is allowed"],"caption":"Derive interval endpoints and compare them using a compound condition."},"trace":{"input":"60, 30, 90, 20","multipleInputs":true,"headers":["Line","firstStart","firstDuration","secondStart","secondDuration","firstEnd","secondEnd","Output"],"execution":[1,2,3,4,5,6,7,8,9,12],"algorithm":"Input start times and durations → Calculate and output end times → Check overlap → Output decision."},"flow":{"kind":"selection","steps":[["io","Input starts and durations"],["process","Calculate both end times"],["io","Output both end times"]],"decision":"Bookings overlap?","yes":"Clash","no":"Clear"}}},{"id":"j277-103-ocr-erl","challenge_id":"j277-103","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"103","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Variables, constants, input and output"],"learningFocus":"Preserve expected and actual values; use a signed difference and two boundaries.","req":["Define a constant for the allowed discrepancy and input the four counts.","Calculate expected closing stock and signed discrepancy; output both.","Use selection to identify discrepancies outside the allowed range."],"hints":["Expected stock is starting plus received minus used.","Subtract expected from actual, keeping the sign.","Use OR for below the negative limit or above the positive limit."],"inlineHints":["Expected stock is starting plus received minus used.","Subtract expected from actual, keeping the sign.","Use OR for below the negative limit or above the positive limit."],"developmentChecks":["Check the tolerance is 2.","For 20, 5, 8, 15, expected stock is 17 and discrepancy -2.","Test both positive and negative discrepancies outside tolerance."],"tests":[["20, 5, 8, 15","17\n-2\nOK","Boundary"],["20, 5, 8, 14","17\n-3\nCheck","Normal"],["10, 5, 4, 14","11\n3\nCheck","Normal"]],"code":"const tolerance = 2\nstartingStock = int(input(\"Starting stock\"))\nreceivedCount = int(input(\"Received\"))\nusedCount = int(input(\"Used\"))\nactualStock = int(input(\"Actual stock\"))\nexpectedStock = startingStock + receivedCount - usedCount\ndiscrepancy = actualStock - expectedStock\nprint(expectedStock)\nprint(discrepancy)\nif (discrepancy < 0 - tolerance) OR (discrepancy > tolerance) then\n    print(\"Check\")\nelse\n    print(\"OK\")\nendif","extra":"Output an explanatory message for a shortage or surplus.","visual":{"kind":"example","lines":["WORKSHOP STOCK","Tolerance ±2 items"],"caption":"Preserve expected and actual values; use a signed difference and two boundaries."},"trace":{"input":"20, 5, 8, 15","multipleInputs":true,"headers":["Line","startingStock","receivedCount","usedCount","actualStock","expectedStock","discrepancy","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,13],"algorithm":"Set tolerance → Input counts → Calculate expected stock and discrepancy → Output both → Check tolerance → Output decision."},"flow":{"kind":"selection","steps":[["process","Set tolerance"],["io","Input stock counts"],["process","Calculate expected stock"],["process","Calculate signed discrepancy"],["io","Output both values"]],"decision":"Outside tolerance?","yes":"Check","no":"OK"}}},{"id":"j277-104-ocr-erl","challenge_id":"j277-104","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"104","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Variables, constants, input and output"],"learningFocus":"Compare two derived signed values rather than comparing the raw inputs.","req":["Read the four race times, keeping runner and measurement names distinct.","Calculate each runner's signed improvement and display both in runner order.","Select the runner with the larger improvement, resolving ties as A."],"hints":["Store earlier and later times separately for each runner.","Subtract later time from earlier time.","Use >= for the comparison so ties go to A."],"inlineHints":["Store earlier and later times separately for each runner.","Subtract later time from earlier time.","Use >= for the comparison so ties go to A."],"developmentChecks":["Check all four inputs.","For 70, 65, 80, 72, improvements are 5 and 8.","Check B wins; then test a tie and two negative improvements."],"tests":[["70, 65, 80, 72","5\n8\nB","Normal"],["70, 65, 80, 75","5\n5\nA","Boundary"],["70, 75, 80, 82","-5\n-2\nB","Normal"]],"code":"earlierA = int(input(\"A earlier\"))\nlaterA = int(input(\"A later\"))\nearlierB = int(input(\"B earlier\"))\nlaterB = int(input(\"B later\"))\nimprovementA = earlierA - laterA\nimprovementB = earlierB - laterB\nprint(improvementA)\nprint(improvementB)\nif improvementA >= improvementB then\n    print(\"A\")\nelse\n    print(\"B\")\nendif","extra":"Calculate the difference between the improvements.","visual":{"kind":"example","lines":["RUNNING CLUB","Earlier time − later time"],"caption":"Compare two derived signed values rather than comparing the raw inputs."},"trace":{"input":"70, 75, 80, 82","multipleInputs":true,"headers":["Line","earlierA","laterA","earlierB","laterB","improvementA","improvementB","Output"],"execution":[1,2,3,4,5,6,7,8,9,12],"algorithm":"Input race times → Calculate both improvements → Output improvements → Compare → Output runner."},"flow":{"kind":"selection","steps":[["io","Input four race times"],["process","Calculate both improvements"],["io","Output both improvements"]],"decision":"Improvement A ≥ B?","yes":"Output A","no":"Output B"}}},{"id":"j277-105-ocr-erl","challenge_id":"j277-105","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"105","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Variables, constants, input and output"],"learningFocus":"Repeatedly reduce a working variable using DIV and accumulate separate statistics.","req":["Read the number and define a named constant for the decimal base.","Initialize the digit sum and count, then repeatedly extract and remove the final digit until no digits remain.","Output the sum and count."],"hints":["The decimal base is 10.","MOD 10 extracts the final digit and DIV 10 removes it.","Update the sum and count once per extracted digit."],"inlineHints":["The decimal base is 10.","MOD 10 extracts the final digit and DIV 10 removes it.","Update the sum and count once per extracted digit."],"developmentChecks":["Check the initial totals are zero.","For 204, trace the extracted digits 4, 0, 2.","Check the sum is 6 and the count is 3."],"tests":[["1","1\n1","Boundary"],["204","6\n3","Normal"],["999","27\n3","Normal"]],"code":"const decimalBase = 10\nremainingNumber = int(input(\"Positive number\"))\ndigitSum = 0\ndigitCount = 0\nwhile remainingNumber > 0\n    digit = remainingNumber MOD decimalBase\n    digitSum = digitSum + digit\n    digitCount = digitCount + 1\n    remainingNumber = remainingNumber DIV decimalBase\nendwhile\nprint(digitSum)\nprint(digitCount)","extra":"Also display the digits in reverse order.","visual":{"kind":"example","lines":["DIGIT ANALYSER","204 → 4, 0, 2"],"caption":"Repeatedly reduce a working variable using DIV and accumulate separate statistics."},"trace":{"input":"204","headers":["Line","remainingNumber","digit","digitSum","digitCount","Output"],"execution":[1,2,3,4,5,6,7,8,9,5,6,7,8,9,5,6,7,8,9,5,11,12],"algorithm":"Set base → Input number and initialize totals → While digits remain: extract digit, update totals, remove digit → Output."},"flow":{"kind":"iteration","steps":[["process","Set decimal base"],["io","Input number"],["process","Initialize sum and count"]],"decision":"Number > 0?","loop":[["process","Extract final digit"],["process","Add digit and count it"],["process","Remove final digit"]],"after":[["io","Output sum and count"]]}}},{"id":"j277-106-ocr-erl","challenge_id":"j277-106","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"106","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Variables, constants, input and output"],"learningFocus":"Retain the previous input across loop iterations and replace it only after using it.","req":["Read the first day's reading before the loop.","Use a count-controlled loop to read the next three readings. Calculate and output each pair total using the previous and current values.","Update the previous reading after every pair calculation."],"hints":["Only one previous reading needs to be remembered.","Repeat for days 2 to 4; sum previous and current readings.","Assign the current reading to the previous variable after printing."],"inlineHints":["Only one previous reading needs to be remembered.","Repeat for days 2 to 4; sum previous and current readings.","Assign the current reading to the previous variable after printing."],"developmentChecks":["Check the first input is stored.","For 2, 5, 3, 4 check the first total is 7.","Check the remaining outputs are 8 and 7."],"tests":[["2, 5, 3, 4","7\n8\n7","Normal"],["0, 0, 0, 0","0\n0\n0","Normal"],["1, 2, 4, 8","3\n6\n12","Normal"]],"code":"previousReading = int(input(\"Day 1\"))\nfor dayNumber = 2 to 4\n    currentReading = int(input(\"Reading\"))\n    pairTotal = previousReading + currentReading\n    print(pairTotal)\n    previousReading = currentReading\nnext dayNumber","extra":"Also calculate the total for all four days.","visual":{"kind":"example","lines":["ENERGY READINGS","Overlapping two-day totals"],"caption":"Retain the previous input across loop iterations and replace it only after using it."},"trace":{"input":"2, 5, 3, 4","multipleInputs":true,"headers":["Line","dayNumber","previousReading","currentReading","pairTotal","Output"],"execution":[1,2,3,4,5,6,2,3,4,5,6,2,3,4,5,6],"algorithm":"Input first reading → Repeat three times: input next, calculate and output pair, retain current as previous → End."},"flow":{"kind":"iteration","steps":[["io","Input first reading"],["process","Set day number = 2"]],"decision":"Day number ≤ 4?","loop":[["io","Input current reading"],["process","Calculate pair total"],["io","Output pair total"],["process","Retain current as previous"],["process","Increase day number"]],"after":[]}}},{"id":"j277-107-ocr-erl","challenge_id":"j277-107","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"107","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Variables, constants, input and output"],"learningFocus":"Update an increment as well as a running total and repetition counter.","req":["Input the target, declare a constant for the batch increase and initialize production variables.","Use condition-controlled iteration to add each batch to the total, count the batch and increase the next batch size.","Output the number of batches, accumulated production and excess."],"hints":["Start the next batch at 2, production and batch count at 0.","Add the current batch before increasing the size for the next batch.","Excess is final production minus target."],"inlineHints":["Start the next batch at 2, production and batch count at 0.","Add the current batch before increasing the size for the next batch.","Excess is final production minus target."],"developmentChecks":["Check initial values.","For target 7, batches of 2, 4 and 6 produce 12.","Check the output is 3, 12, 5."],"tests":[["2","1\n2\n0","Boundary"],["7","3\n12\n5","Normal"],["20","4\n20\n0","Normal"]],"code":"const batchIncrease = 2\ntarget = int(input(\"Target\"))\nnextBatchSize = batchIncrease\ntotalProduced = 0\nbatchCount = 0\nwhile totalProduced < target\n    totalProduced = totalProduced + nextBatchSize\n    batchCount = batchCount + 1\n    nextBatchSize = nextBatchSize + batchIncrease\nendwhile\nexcess = totalProduced - target\nprint(batchCount)\nprint(totalProduced)\nprint(excess)","extra":"Output the size of the next batch if production were to continue.","visual":{"kind":"example","lines":["FACTORY BATCHES","2, 4, 6, 8 ..."],"caption":"Update an increment as well as a running total and repetition counter."},"trace":{"input":"7","headers":["Line","target","nextBatchSize","totalProduced","batchCount","excess","Output"],"execution":[1,2,3,4,5,6,7,8,9,6,7,8,9,6,7,8,9,6,11,12,13,14],"algorithm":"Set increase and input target → Initialize values → While below target: add batch, count it, increase next size → Calculate excess → Output."},"flow":{"kind":"iteration","steps":[["process","Set batch increase"],["io","Input production target"],["process","Initialize production values"]],"decision":"Total < target?","loop":[["process","Add current batch"],["process","Increase batch count"],["process","Increase next batch size"]],"after":[["process","Calculate excess"],["io","Output count, total, excess"]]}}}]
+[
+  {
+    "id": "j277-77-ocr-erl",
+    "challenge_id": "j277-77",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "77",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "req": [
+        "Ask for the morning temperature and afternoon temperature. Choose meaningful identifiers.",
+        "Compare the two readings using selection.",
+        "Display the larger value, or either value if they match."
+      ],
+      "hints": [
+        "Store the readings separately using int(input(...)).",
+        "Compare the morning reading with the afternoon reading using >=.",
+        "Print the appropriate variable, not its name in quotation marks."
+      ],
+      "inlineHints": [
+        "Store the readings separately using int(input(...)).",
+        "Compare the morning reading with the afternoon reading using >=.",
+        "Print the appropriate variable, not its name in quotation marks."
+      ],
+      "developmentChecks": [
+        "Enter 8 and 12. Check both inputs are stored.",
+        "Try 15 and 10. Check that the comparison selects the morning reading.",
+        "Try 8,12 and 7,7. Check 12 and 7."
+      ],
+      "tests": [
+        [
+          "8, 12",
+          "12",
+          "Normal"
+        ],
+        [
+          "15, 10",
+          "15",
+          "Normal"
+        ],
+        [
+          "7, 7",
+          "7",
+          "Normal"
+        ]
+      ],
+      "code": "morningTemperature = int(input(\"Morning\"))\nafternoonTemperature = int(input(\"Afternoon\"))\nif morningTemperature >= afternoonTemperature then\n    print(morningTemperature)\nelse\n    print(afternoonTemperature)\nendif",
+      "extra": "Also display whether the two readings match.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "WEATHER READINGS",
+          "Morning 8 / Afternoon 12"
+        ],
+        "caption": "Compare two variable values"
+      },
+      "trace": {
+        "input": "8, 12",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "morningTemperature",
+          "afternoonTemperature",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "algorithm": "Input both readings → Compare them → Output larger reading."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input both temperatures"
+          ]
+        ],
+        "decision": "Morning ≥ afternoon?",
+        "yes": "Output morning",
+        "no": "Output afternoon"
+      },
+      "learningFocus": "Compare two changing variables and output one of them instead of a fixed message."
+    }
+  },
+  {
+    "id": "j277-78-ocr-erl",
+    "challenge_id": "j277-78",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "78",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "req": [
+        "Use a count-controlled loop to repeat three times.",
+        "Within the loop ask for a member's name and display it. Choose a meaningful variable name."
+      ],
+      "hints": [
+        "Use for labelNumber = 1 to 3 and next labelNumber.",
+        "Put input() and print() inside the loop."
+      ],
+      "inlineHints": [
+        "Use for labelNumber = 1 to 3 and next labelNumber.",
+        "Put input() and print() inside the loop."
+      ],
+      "developmentChecks": [
+        "Temporarily print the loop counter and check 1, 2, 3.",
+        "Remove the temporary print. Enter Ada, Ben and Jo. Check each name is displayed in turn."
+      ],
+      "tests": [
+        [
+          "Ada, Ben, Jo",
+          "Ada\nBen\nJo",
+          "Normal"
+        ],
+        [
+          "Sam, Lee, Alex",
+          "Sam\nLee\nAlex",
+          "Normal"
+        ],
+        [
+          "A, B, C",
+          "A\nB\nC",
+          "Normal"
+        ]
+      ],
+      "code": "for labelNumber = 1 to 3\n    memberName = input(\"Member name\")\n    print(memberName)\nnext labelNumber",
+      "extra": "Ask how many labels are needed before starting the loop.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "NAME LABELS",
+          "Ada / Ben / Jo"
+        ],
+        "caption": "One variable is reassigned each time"
+      },
+      "trace": {
+        "input": "Ada, Ben, Jo",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "labelNumber",
+          "memberName",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          1,
+          2,
+          3,
+          1,
+          2,
+          3
+        ],
+        "algorithm": "Repeat three times: input a name and output it."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Set label number = 1"
+          ]
+        ],
+        "decision": "Label number ≤ 3?",
+        "loop": [
+          [
+            "io",
+            "Input member name"
+          ],
+          [
+            "io",
+            "Output member name"
+          ],
+          [
+            "process",
+            "Increase label number"
+          ]
+        ],
+        "after": []
+      },
+      "learningFocus": "Reassign a string variable inside count-controlled iteration."
+    }
+  },
+  {
+    "id": "j277-79-ocr-erl",
+    "challenge_id": "j277-79",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "79",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "req": [
+        "Ask for a starting countdown value. Choose a meaningful identifier.",
+        "Use a while loop to display the current number while it is above zero, reducing it by one each time.",
+        "Display Go after the loop ends."
+      ],
+      "hints": [
+        "Use int(input(...)) for the starting value.",
+        "Use while secondsLeft > 0 and update the variable inside the loop.",
+        "Place print(\"Go\") after endwhile."
+      ],
+      "inlineHints": [
+        "Use int(input(...)) for the starting value.",
+        "Use while secondsLeft > 0 and update the variable inside the loop.",
+        "Place print(\"Go\") after endwhile."
+      ],
+      "developmentChecks": [
+        "Enter 3 and check the starting number.",
+        "Check that 3, 2 and 1 appear in that order and the loop ends.",
+        "Check Go appears once after the numbers."
+      ],
+      "tests": [
+        [
+          "1",
+          "1\nGo",
+          "Boundary"
+        ],
+        [
+          "3",
+          "3\n2\n1\nGo",
+          "Normal"
+        ],
+        [
+          "5",
+          "5\n4\n3\n2\n1\nGo",
+          "Boundary"
+        ]
+      ],
+      "code": "secondsLeft = int(input(\"Starting seconds\"))\nwhile secondsLeft > 0\n    print(secondsLeft)\n    secondsLeft = secondsLeft - 1\nendwhile\nprint(\"Go\")",
+      "extra": "Display Ready before the countdown starts.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "COUNTDOWN",
+          "3  2  1  Go"
+        ],
+        "caption": "A decreasing variable controls repetition"
+      },
+      "trace": {
+        "input": "3",
+        "headers": [
+          "Line",
+          "secondsLeft",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          2,
+          3,
+          4,
+          2,
+          3,
+          4,
+          2,
+          6
+        ],
+        "algorithm": "Input starting number → While above zero: output and subtract one → Output Go."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input starting seconds"
+          ]
+        ],
+        "decision": "Seconds left > 0?",
+        "loop": [
+          [
+            "io",
+            "Output seconds left"
+          ],
+          [
+            "process",
+            "Subtract 1"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output Go"
+          ]
+        ]
+      },
+      "learningFocus": "Update a variable inside a condition-controlled loop until the stopping value is reached."
+    }
+  },
+  {
+    "id": "j277-80-ocr-erl",
+    "challenge_id": "j277-80",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "80",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "req": [
+        "Declare a meaningful constant for the weekly saving of £2.",
+        "Ask for the initial savings in whole pounds.",
+        "Use a for loop for three weeks. Add the weekly saving to the total and display the updated total each time."
+      ],
+      "hints": [
+        "Use const for the amount saved each week.",
+        "Read the initial total with int(input(...)).",
+        "Add the constant to the total inside the loop before printing."
+      ],
+      "inlineHints": [
+        "Use const for the amount saved each week.",
+        "Read the initial total with int(input(...)).",
+        "Add the constant to the total inside the loop before printing."
+      ],
+      "developmentChecks": [
+        "Temporarily print the constant. Check 2.",
+        "Enter 5. Check the initial amount is stored.",
+        "Remove temporary prints. Check the three updated totals are 7, 9, 11."
+      ],
+      "tests": [
+        [
+          "0",
+          "2\n4\n6",
+          "Boundary"
+        ],
+        [
+          "5",
+          "7\n9\n11",
+          "Normal"
+        ],
+        [
+          "10",
+          "12\n14\n16",
+          "Normal"
+        ]
+      ],
+      "code": "const weeklySaving = 2\ntotalSavings = int(input(\"Initial savings\"))\nfor weekNumber = 1 to 3\n    totalSavings = totalSavings + weeklySaving\n    print(totalSavings)\nnext weekNumber",
+      "extra": "Ask for the number of weeks instead of using three.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "SAVINGS",
+          "£2 each week"
+        ],
+        "caption": "A fixed increment updates a changing total"
+      },
+      "trace": {
+        "input": "5",
+        "headers": [
+          "Line",
+          "weeklySaving",
+          "totalSavings",
+          "weekNumber",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          3,
+          4,
+          5,
+          3,
+          4,
+          5
+        ],
+        "algorithm": "Set weekly saving → Input initial amount → Repeat three times: add saving and output new total."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Set weekly saving = £2"
+          ],
+          [
+            "io",
+            "Input initial savings"
+          ],
+          [
+            "process",
+            "Set week number = 1"
+          ]
+        ],
+        "decision": "Week number ≤ 3?",
+        "loop": [
+          [
+            "process",
+            "Add weekly saving"
+          ],
+          [
+            "io",
+            "Output total savings"
+          ],
+          [
+            "process",
+            "Increase week number"
+          ]
+        ],
+        "after": []
+      },
+      "learningFocus": "Use a constant and a cumulative variable; distinguish intermediate outputs from a final total."
+    }
+  },
+  {
+    "id": "j277-81-ocr-erl",
+    "challenge_id": "j277-81",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "81",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "req": [
+        "Declare a constant for the ticket price. Ask for the ticket quantity and cash paid.",
+        "Calculate the ticket cost, then the change. Choose meaningful names for both results.",
+        "Display the ticket cost followed by the change on separate lines."
+      ],
+      "hints": [
+        "Use const for the fixed price and two integer inputs.",
+        "The change is the cash paid minus the calculated cost.",
+        "Print the two calculated values in the stated order."
+      ],
+      "inlineHints": [
+        "Use const for the fixed price and two integer inputs.",
+        "The change is the cash paid minus the calculated cost.",
+        "Print the two calculated values in the stated order."
+      ],
+      "developmentChecks": [
+        "Enter 2 and 10. Check the two inputs.",
+        "Temporarily display both calculated values. Check 8 and 2.",
+        "Run all supplied tests and record the results."
+      ],
+      "tests": [
+        [
+          "1, 4",
+          "4\n0",
+          "Boundary"
+        ],
+        [
+          "2, 10",
+          "8\n2",
+          "Normal"
+        ],
+        [
+          "3, 20",
+          "12\n8",
+          "Normal"
+        ]
+      ],
+      "code": "const ticketPrice = 4\nticketQuantity = int(input(\"Tickets\"))\ncashPaid = int(input(\"Cash paid\"))\nticketCost = ticketQuantity * ticketPrice\nchangeDue = cashPaid - ticketCost\nprint(ticketCost)\nprint(changeDue)",
+      "extra": "Display a receipt heading.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "STATION KIOSK",
+          "£4 per ticket"
+        ],
+        "caption": "Calculate cost before change"
+      },
+      "trace": {
+        "input": "2, 10",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "ticketPrice",
+          "ticketQuantity",
+          "cashPaid",
+          "ticketCost",
+          "changeDue",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "algorithm": "Set ticket price → Input quantity and cash → Calculate cost → Calculate change → Output both."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Set ticket price"
+          ],
+          [
+            "io",
+            "Input quantity and cash"
+          ],
+          [
+            "process",
+            "Calculate ticket cost"
+          ],
+          [
+            "process",
+            "Calculate change"
+          ],
+          [
+            "io",
+            "Output cost and change"
+          ]
+        ]
+      },
+      "learningFocus": "Use a named constant and an intermediate result to calculate change."
+    }
+  },
+  {
+    "id": "j277-82-ocr-erl",
+    "challenge_id": "j277-82",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "82",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "req": [
+        "Ask for the participant's name and player number. Use appropriate data types.",
+        "Construct one badge string in the form shown, using the two values.",
+        "Display the completed badge."
+      ],
+      "hints": [
+        "Store the name as a string and cast the number to an integer.",
+        "Use str() to convert the number before concatenating with +.",
+        "Print the badge variable rather than repeating the expression."
+      ],
+      "inlineHints": [
+        "Store the name as a string and cast the number to an integer.",
+        "Use str() to convert the number before concatenating with +.",
+        "Print the badge variable rather than repeating the expression."
+      ],
+      "developmentChecks": [
+        "Enter Alex and 7. Check the stored values.",
+        "Temporarily display the badge and check the spaces and hyphen.",
+        "Run with a different name and number."
+      ],
+      "tests": [
+        [
+          "Alex, 7",
+          "Alex - Player 7",
+          "Normal"
+        ],
+        [
+          "Jo Lee, 12",
+          "Jo Lee - Player 12",
+          "Normal"
+        ],
+        [
+          "Sam, 1",
+          "Sam - Player 1",
+          "Boundary"
+        ]
+      ],
+      "code": "participantName = input(\"Participant name\")\nplayerNumber = int(input(\"Player number\"))\nbadgeText = participantName + \" - Player \" + str(playerNumber)\nprint(badgeText)",
+      "extra": "Add a team name to the badge.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "TOURNAMENT BADGE",
+          "Alex - Player 7"
+        ],
+        "caption": "Construct an output from named inputs"
+      },
+      "trace": {
+        "input": "Alex, 7",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "participantName",
+          "playerNumber",
+          "badgeText",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "algorithm": "Input name and number → Convert number and construct badge → Output badge."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input name and player number"
+          ],
+          [
+            "process",
+            "Construct badge text"
+          ],
+          [
+            "io",
+            "Output badge"
+          ]
+        ]
+      },
+      "learningFocus": "Combine a string and a converted integer; distinguish input variables from a formatted output."
+    }
+  },
+  {
+    "id": "j277-83-ocr-erl",
+    "challenge_id": "j277-83",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "83",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "req": [
+        "Input the two stock counts and the transfer quantity using meaningful identifiers.",
+        "Update both stock counts to reflect the transfer.",
+        "Display the new stock in A, then the new stock in B, on separate lines."
+      ],
+      "hints": [
+        "Use three integer inputs.",
+        "Subtract the transfer from A and add it to B. Reassign the existing variables.",
+        "Output the updated stock variables, not the original counts."
+      ],
+      "inlineHints": [
+        "Use three integer inputs.",
+        "Subtract the transfer from A and add it to B. Reassign the existing variables.",
+        "Output the updated stock variables, not the original counts."
+      ],
+      "developmentChecks": [
+        "Enter 12, 5 and 3. Check all inputs.",
+        "Check that the new counts are 9 and 8.",
+        "Test a transfer of zero and a transfer of all stock."
+      ],
+      "tests": [
+        [
+          "12, 5, 3",
+          "9\n8",
+          "Normal"
+        ],
+        [
+          "4, 8, 0",
+          "4\n8",
+          "Boundary"
+        ],
+        [
+          "6, 2, 6",
+          "0\n8",
+          "Boundary"
+        ]
+      ],
+      "code": "stockA = int(input(\"Stock A\"))\nstockB = int(input(\"Stock B\"))\ntransferQuantity = int(input(\"Transfer\"))\nstockA = stockA - transferQuantity\nstockB = stockB + transferQuantity\nprint(stockA)\nprint(stockB)",
+      "extra": "Calculate and display the combined stock before and after the transfer.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "EQUIPMENT TRANSFER",
+          "A → B"
+        ],
+        "caption": "Reassign two existing variables"
+      },
+      "trace": {
+        "input": "12, 5, 3",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "stockA",
+          "stockB",
+          "transferQuantity",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "algorithm": "Input both counts and transfer → Subtract from A → Add to B → Output updated counts."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input counts and transfer"
+          ],
+          [
+            "process",
+            "Reduce stock A"
+          ],
+          [
+            "process",
+            "Increase stock B"
+          ],
+          [
+            "io",
+            "Output both stock counts"
+          ]
+        ]
+      },
+      "learningFocus": "Update two existing variables using one transfer quantity; avoid confusing original and updated values."
+    }
+  },
+  {
+    "id": "j277-84-ocr-erl",
+    "challenge_id": "j277-84",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "84",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "req": [
+        "Ask how many items are available and how many are requested.",
+        "Use selection to check whether the request can be met.",
+        "If it can, calculate and display the remaining quantity; otherwise display Unavailable."
+      ],
+      "hints": [
+        "Choose identifiers that distinguish the available and requested quantities.",
+        "Use >= to include an exact match.",
+        "Subtract the request from the available stock only on the successful path."
+      ],
+      "inlineHints": [
+        "Choose identifiers that distinguish the available and requested quantities.",
+        "Use >= to include an exact match.",
+        "Subtract the request from the available stock only on the successful path."
+      ],
+      "developmentChecks": [
+        "Enter 8 and 3. Check both inputs.",
+        "Test an exact match, such as 4 and 4.",
+        "Check 8 and 3 gives 5, while 2 and 3 gives Unavailable."
+      ],
+      "tests": [
+        [
+          "8, 3",
+          "5",
+          "Normal"
+        ],
+        [
+          "4, 4",
+          "0",
+          "Boundary"
+        ],
+        [
+          "2, 3",
+          "Unavailable",
+          "Normal"
+        ]
+      ],
+      "code": "availableCount = int(input(\"Available\"))\nrequestedCount = int(input(\"Requested\"))\nif availableCount >= requestedCount then\n    print(availableCount - requestedCount)\nelse\n    print(\"Unavailable\")\nendif",
+      "extra": "Display the shortage when the request cannot be met.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "EQUIPMENT LOAN",
+          "Available 8 / Request 3"
+        ],
+        "caption": "Compare two inputs and conditionally calculate an output"
+      },
+      "trace": {
+        "input": "8, 3",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "availableCount",
+          "requestedCount",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "algorithm": "Input available and requested counts → Check availability → Output remaining count or Unavailable."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input both quantities"
+          ]
+        ],
+        "decision": "Enough equipment?",
+        "yes": "Output remaining",
+        "no": "Output Unavailable"
+      },
+      "learningFocus": "Compare two inputs and calculate an output only on the appropriate path."
+    }
+  },
+  {
+    "id": "j277-85-ocr-erl",
+    "challenge_id": "j277-85",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "85",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "req": [
+        "Declare constants for the free-delivery threshold and standard charge.",
+        "Input the order cost.",
+        "Use selection to output the order cost if delivery is free, or the order cost plus the charge otherwise."
+      ],
+      "hints": [
+        "Use const for the two fixed values.",
+        "Read the order cost as an integer.",
+        "Compare the order cost with the threshold, then output the appropriate calculation."
+      ],
+      "inlineHints": [
+        "Use const for the two fixed values.",
+        "Read the order cost as an integer.",
+        "Compare the order cost with the threshold, then output the appropriate calculation."
+      ],
+      "developmentChecks": [
+        "Check the constants are 20 and 3.",
+        "Enter 19 and check it is stored.",
+        "Test the values immediately below, at and above the threshold."
+      ],
+      "tests": [
+        [
+          "19",
+          "22",
+          "Normal"
+        ],
+        [
+          "20",
+          "20",
+          "Boundary"
+        ],
+        [
+          "21",
+          "21",
+          "Normal"
+        ]
+      ],
+      "code": "const freeDeliveryThreshold = 20\nconst deliveryCharge = 3\norderCost = int(input(\"Order cost\"))\nif orderCost >= freeDeliveryThreshold then\n    print(orderCost)\nelse\n    print(orderCost + deliveryCharge)\nendif",
+      "extra": "Display the delivery charge separately.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "DELIVERY",
+          "Free from £20"
+        ],
+        "caption": "Choose between two price calculations"
+      },
+      "trace": {
+        "input": "19",
+        "headers": [
+          "Line",
+          "freeDeliveryThreshold",
+          "deliveryCharge",
+          "orderCost",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          7
+        ],
+        "algorithm": "Set fixed delivery values → Input order cost → Test threshold → Output final cost."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Set threshold and charge"
+          ],
+          [
+            "io",
+            "Input order cost"
+          ]
+        ],
+        "decision": "Free delivery?",
+        "yes": "Output order cost",
+        "no": "Output cost + charge"
+      },
+      "learningFocus": "Use meaningful constants and calculate the appropriate final cost."
+    }
+  },
+  {
+    "id": "j277-86-ocr-erl",
+    "challenge_id": "j277-86",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "86",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "req": [
+        "Declare a constant for the minimum total score.",
+        "Input both match scores and the attendance response, then calculate the total score.",
+        "Use selection to display Award only when both conditions are met; otherwise display No award."
+      ],
+      "hints": [
+        "Store the fixed minimum score using const.",
+        "Use integer inputs for the scores and a string input for attendance.",
+        "Join the two conditions with AND."
+      ],
+      "inlineHints": [
+        "Store the fixed minimum score using const.",
+        "Use integer inputs for the scores and a string input for attendance.",
+        "Join the two conditions with AND."
+      ],
+      "developmentChecks": [
+        "Check the minimum is 10.",
+        "Enter 6, 4 and Y. Check the total is 10.",
+        "Test each condition failing separately."
+      ],
+      "tests": [
+        [
+          "6, 4, Y",
+          "Award",
+          "Boundary"
+        ],
+        [
+          "8, 3, N",
+          "No award",
+          "Normal"
+        ],
+        [
+          "3, 4, Y",
+          "No award",
+          "Normal"
+        ]
+      ],
+      "code": "const minimumTotal = 10\nfirstScore = int(input(\"First score\"))\nsecondScore = int(input(\"Second score\"))\nattendedFinal = input(\"Attended final? Y/N\")\ntotalScore = firstScore + secondScore\nif (totalScore >= minimumTotal) AND (attendedFinal == \"Y\") then\n    print(\"Award\")\nelse\n    print(\"No award\")\nendif",
+      "extra": "Display the total score as well.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "TEAM AWARD",
+          "10 points + attendance"
+        ],
+        "caption": "Combine calculated and entered values in a decision"
+      },
+      "trace": {
+        "input": "6, 4, Y",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "minimumTotal",
+          "firstScore",
+          "secondScore",
+          "attendedFinal",
+          "totalScore",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "algorithm": "Set threshold → Input scores and attendance → Calculate total → Check both conditions → Output decision."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Set minimum total"
+          ],
+          [
+            "io",
+            "Input scores and attendance"
+          ],
+          [
+            "process",
+            "Calculate total score"
+          ]
+        ],
+        "decision": "Both conditions met?",
+        "yes": "Award",
+        "no": "No award"
+      },
+      "learningFocus": "Use an intermediate total and a named threshold together with a string input in a compound condition."
+    }
+  },
+  {
+    "id": "j277-87-ocr-erl",
+    "challenge_id": "j277-87",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "87",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "req": [
+        "Ask how many days will be recorded.",
+        "Initialise a variable to store the total.",
+        "Use count-controlled iteration to input and add each day's takings. Display the final total after the loop."
+      ],
+      "hints": [
+        "The entered day count sets the upper limit of the for loop.",
+        "Start the accumulator at zero before the loop.",
+        "Input the daily amount and update the accumulator inside the loop; print after it."
+      ],
+      "inlineHints": [
+        "The entered day count sets the upper limit of the for loop.",
+        "Start the accumulator at zero before the loop.",
+        "Input the daily amount and update the accumulator inside the loop; print after it."
+      ],
+      "developmentChecks": [
+        "Enter 2 and check the day count.",
+        "Check the initial total is zero.",
+        "Enter 2, 5, 7 and check the final total is 12."
+      ],
+      "tests": [
+        [
+          "1, 8",
+          "8",
+          "Boundary"
+        ],
+        [
+          "2, 5, 7",
+          "12",
+          "Normal"
+        ],
+        [
+          "3, 0, 4, 6",
+          "10",
+          "Boundary"
+        ]
+      ],
+      "code": "dayCount = int(input(\"Days\"))\ntotalTakings = 0\nfor dayNumber = 1 to dayCount\n    dailyTakings = int(input(\"Takings\"))\n    totalTakings = totalTakings + dailyTakings\nnext dayNumber\nprint(totalTakings)",
+      "extra": "Calculate the mean daily takings.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "DAILY TAKINGS",
+          "Choose 1–3 days"
+        ],
+        "caption": "An entered value controls the loop count"
+      },
+      "trace": {
+        "input": "2, 5, 7",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "dayCount",
+          "dayNumber",
+          "dailyTakings",
+          "totalTakings",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          3,
+          4,
+          5,
+          7
+        ],
+        "algorithm": "Input day count → Initialize total → Repeat for each day: input and add takings → Output total."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input day count"
+          ],
+          [
+            "process",
+            "Set total to 0"
+          ],
+          [
+            "process",
+            "Set day number = 1"
+          ]
+        ],
+        "decision": "Day number ≤ count?",
+        "loop": [
+          [
+            "io",
+            "Input daily takings"
+          ],
+          [
+            "process",
+            "Add to total"
+          ],
+          [
+            "process",
+            "Increase day number"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output total takings"
+          ]
+        ]
+      },
+      "learningFocus": "Use an input-controlled loop count and an accumulator initialized outside the loop."
+    }
+  },
+  {
+    "id": "j277-88-ocr-erl",
+    "challenge_id": "j277-88",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "88",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "req": [
+        "Declare a constant for the stopping value of -1. Initialise the total and donation counter.",
+        "Read the first donation and use a condition-controlled loop to process donations until -1 is entered.",
+        "Display the total donated, then the number of donations, on separate lines."
+      ],
+      "hints": [
+        "Use const for the sentinel and initialize both totals to zero.",
+        "Check the entered donation before adding it. Read the next donation inside the loop.",
+        "Print the total and count after the loop."
+      ],
+      "inlineHints": [
+        "Use const for the sentinel and initialize both totals to zero.",
+        "Check the entered donation before adding it. Read the next donation inside the loop.",
+        "Print the total and count after the loop."
+      ],
+      "developmentChecks": [
+        "Check both variables start at zero.",
+        "Enter 4, 6, -1. Check the stopping value is not counted or added.",
+        "Test entering -1 immediately; both outputs should be zero."
+      ],
+      "tests": [
+        [
+          "-1",
+          "0\n0",
+          "Boundary"
+        ],
+        [
+          "4, 6, -1",
+          "10\n2",
+          "Normal"
+        ],
+        [
+          "0, 5, 2, -1",
+          "7\n3",
+          "Normal"
+        ]
+      ],
+      "code": "const stopValue = -1\ntotalDonated = 0\ndonationCount = 0\ndonation = int(input(\"Donation\"))\nwhile donation != stopValue\n    totalDonated = totalDonated + donation\n    donationCount = donationCount + 1\n    donation = int(input(\"Donation\"))\nendwhile\nprint(totalDonated)\nprint(donationCount)",
+      "extra": "Display the largest donation as well.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CHARITY COLLECTION",
+          "Enter -1 to finish"
+        ],
+        "caption": "Sentinel excluded from two accumulated values"
+      },
+      "trace": {
+        "input": "4, 6, -1",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "stopValue",
+          "donation",
+          "totalDonated",
+          "donationCount",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          5,
+          6,
+          7,
+          8,
+          5,
+          10,
+          11
+        ],
+        "algorithm": "Initialize total and count → Input donation → While not sentinel: add donation, increment count, input next → Output both."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Set sentinel and totals"
+          ],
+          [
+            "io",
+            "Input donation"
+          ]
+        ],
+        "decision": "Donation ≠ sentinel?",
+        "loop": [
+          [
+            "process",
+            "Add donation"
+          ],
+          [
+            "process",
+            "Increase donation count"
+          ],
+          [
+            "io",
+            "Input next donation"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output total and count"
+          ]
+        ]
+      },
+      "learningFocus": "Use a sentinel constant, a running total and a separate counter."
+    }
+  },
+  {
+    "id": "j277-89-ocr-erl",
+    "challenge_id": "j277-89",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "89",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "req": [
+        "Declare constants for the target volume and refill amount.",
+        "Input the initial volume and initialize a refill counter.",
+        "Use a condition-controlled loop to add water and count refills until the target is reached. Display the number of refills, then the final volume."
+      ],
+      "hints": [
+        "The target is 10 and each refill adds 3.",
+        "The starting volume is entered; the counter starts at zero.",
+        "Repeat while the volume is below the target. Update both variables inside the loop."
+      ],
+      "inlineHints": [
+        "The target is 10 and each refill adds 3.",
+        "The starting volume is entered; the counter starts at zero.",
+        "Repeat while the volume is below the target. Update both variables inside the loop."
+      ],
+      "developmentChecks": [
+        "Check the two constants are 10 and 3.",
+        "Enter 5 and check the volume and counter.",
+        "Check that 5 gives two refills and 11 litres. Try starting at 10."
+      ],
+      "tests": [
+        [
+          "10",
+          "0\n10",
+          "Boundary"
+        ],
+        [
+          "5",
+          "2\n11",
+          "Normal"
+        ],
+        [
+          "0",
+          "4\n12",
+          "Boundary"
+        ]
+      ],
+      "code": "const targetVolume = 10\nconst refillAmount = 3\ncurrentVolume = int(input(\"Starting volume\"))\nrefillCount = 0\nwhile currentVolume < targetVolume\n    currentVolume = currentVolume + refillAmount\n    refillCount = refillCount + 1\nendwhile\nprint(refillCount)\nprint(currentVolume)",
+      "extra": "Calculate how much water was added in total.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "WATER TANK",
+          "Target 10 L / Refill 3 L"
+        ],
+        "caption": "Two variables change until a target is reached"
+      },
+      "trace": {
+        "input": "5",
+        "headers": [
+          "Line",
+          "targetVolume",
+          "refillAmount",
+          "currentVolume",
+          "refillCount",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          5,
+          6,
+          7,
+          5,
+          9,
+          10
+        ],
+        "algorithm": "Set constants → Input volume and initialize count → While below target: add refill and increment count → Output both."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Set target and refill amount"
+          ],
+          [
+            "io",
+            "Input starting volume"
+          ],
+          [
+            "process",
+            "Set refill count = 0"
+          ]
+        ],
+        "decision": "Volume < target?",
+        "loop": [
+          [
+            "process",
+            "Add refill amount"
+          ],
+          [
+            "process",
+            "Increase refill count"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output count and volume"
+          ]
+        ]
+      },
+      "learningFocus": "Use a fixed target and increment; count repetitions until a changing variable reaches or exceeds the target."
+    }
+  },
+  {
+    "id": "j277-90-ocr-erl",
+    "challenge_id": "j277-90",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "90",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "learningFocus": "Use related constants and intermediate quotient/remainder variables.",
+      "req": [
+        "Define meaningful constants for both packing sizes and input the item count.",
+        "Calculate full boxes and loose items, then full crates and remaining boxes.",
+        "Output the three required counts on separate lines."
+      ],
+      "hints": [
+        "Use constants for 12 items per box and 5 boxes per crate.",
+        "DIV gives the quotient; MOD gives the remainder. Reuse the full-box count.",
+        "Output crates, remaining boxes, then loose items."
+      ],
+      "inlineHints": [
+        "Use constants for 12 items per box and 5 boxes per crate.",
+        "DIV gives the quotient; MOD gives the remainder. Reuse the full-box count.",
+        "Output crates, remaining boxes, then loose items."
+      ],
+      "developmentChecks": [
+        "Check the packing sizes and entered count.",
+        "For 73 items, check that there are 6 full boxes and 1 loose item.",
+        "Check the final output is 1, 1, 1."
+      ],
+      "tests": [
+        [
+          "0",
+          "0\n0\n0",
+          "Boundary"
+        ],
+        [
+          "60",
+          "1\n0\n0",
+          "Boundary"
+        ],
+        [
+          "73",
+          "1\n1\n1",
+          "Normal"
+        ],
+        [
+          "119",
+          "1\n4\n11",
+          "Normal"
+        ]
+      ],
+      "code": "const itemsPerBox = 12\nconst boxesPerCrate = 5\nitemCount = int(input(\"Items\"))\nfullBoxes = itemCount DIV itemsPerBox\nlooseItems = itemCount MOD itemsPerBox\nfullCrates = fullBoxes DIV boxesPerCrate\nremainingBoxes = fullBoxes MOD boxesPerCrate\nprint(fullCrates)\nprint(remainingBoxes)\nprint(looseItems)",
+      "extra": "Display how many items are in the full crates.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "PACKING ORDERS",
+          "12 items / 5 boxes"
+        ],
+        "caption": "Use related constants and intermediate quotient/remainder variables."
+      },
+      "trace": {
+        "input": "73",
+        "headers": [
+          "Line",
+          "itemCount",
+          "fullBoxes",
+          "looseItems",
+          "fullCrates",
+          "remainingBoxes",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "algorithm": "Set packing sizes → Input count → Calculate boxes and loose items → Calculate crates and remaining boxes → Output counts."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Set both packing constants"
+          ],
+          [
+            "io",
+            "Input item count"
+          ],
+          [
+            "process",
+            "Calculate boxes and loose items"
+          ],
+          [
+            "process",
+            "Calculate crates and spare boxes"
+          ],
+          [
+            "io",
+            "Output three counts"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-91-ocr-erl",
+    "challenge_id": "j277-91",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "91",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "learningFocus": "Keep units explicit in identifiers and convert a calculated monetary amount.",
+      "req": [
+        "Define constants for fuel cost, parking cost in pence and pence per pound.",
+        "Input the start and end odometer readings, calculate distance and the combined cost in pence.",
+        "Output distance, whole pounds and remaining pence."
+      ],
+      "hints": [
+        "Keep all money calculations in pence.",
+        "Subtract the start reading from the end reading; multiply distance by the fuel rate and add parking.",
+        "Use DIV and MOD to split the total into pounds and pence."
+      ],
+      "inlineHints": [
+        "Keep all money calculations in pence.",
+        "Subtract the start reading from the end reading; multiply distance by the fuel rate and add parking.",
+        "Use DIV and MOD to split the total into pounds and pence."
+      ],
+      "developmentChecks": [
+        "Check the constants are 20, 300 and 100.",
+        "For readings 100 and 117, check the cost is 640 pence.",
+        "Check the output is 17, 6, 40."
+      ],
+      "tests": [
+        [
+          "100, 100",
+          "0\n3\n0",
+          "Boundary"
+        ],
+        [
+          "100, 117",
+          "17\n6\n40",
+          "Normal"
+        ],
+        [
+          "200, 235",
+          "35\n10\n0",
+          "Normal"
+        ]
+      ],
+      "code": "const fuelPencePerMile = 20\nconst parkingPence = 300\nconst pencePerPound = 100\nstartMileage = int(input(\"Start mileage\"))\nendMileage = int(input(\"End mileage\"))\ndistanceMiles = endMileage - startMileage\ntotalPence = distanceMiles * fuelPencePerMile + parkingPence\nwholePounds = totalPence DIV pencePerPound\nremainingPence = totalPence MOD pencePerPound\nprint(distanceMiles)\nprint(wholePounds)\nprint(remainingPence)",
+      "extra": "Construct a labelled receipt.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "MINIBUS TRIP",
+          "20p/mile + £3"
+        ],
+        "caption": "Keep units explicit in identifiers and convert a calculated monetary amount."
+      },
+      "trace": {
+        "input": "100, 117",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "startMileage",
+          "endMileage",
+          "distanceMiles",
+          "totalPence",
+          "wholePounds",
+          "remainingPence",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "algorithm": "Set rates → Input readings → Calculate distance and cost in pence → Split cost into pounds and pence → Output."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Set cost and unit constants"
+          ],
+          [
+            "io",
+            "Input odometer readings"
+          ],
+          [
+            "process",
+            "Calculate distance and cost"
+          ],
+          [
+            "process",
+            "Split pounds and pence"
+          ],
+          [
+            "io",
+            "Output distance and cost"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-92-ocr-erl",
+    "challenge_id": "j277-92",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "92",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "learningFocus": "Use several inputs and a calculated intermediate value in a weighted result.",
+      "req": [
+        "Declare named constants for the three weights and maximum weighted points.",
+        "Input the three scores and calculate the weighted total.",
+        "Calculate the whole-number percentage and output total followed by percentage."
+      ],
+      "hints": [
+        "Weights are 2, 3 and 5; maximum points are 200.",
+        "Multiply each score by its own weight before adding.",
+        "Multiply weighted points by 100 before using DIV with the maximum."
+      ],
+      "inlineHints": [
+        "Weights are 2, 3 and 5; maximum points are 200.",
+        "Multiply each score by its own weight before adding.",
+        "Multiply weighted points by 100 before using DIV with the maximum."
+      ],
+      "developmentChecks": [
+        "Check the fixed weights and maximum.",
+        "For 10, 15, 20 the weighted total is 165.",
+        "Check the percentage is 82, not 83."
+      ],
+      "tests": [
+        [
+          "0, 0, 0",
+          "0\n0",
+          "Boundary"
+        ],
+        [
+          "10, 15, 20",
+          "165\n82",
+          "Normal"
+        ],
+        [
+          "20, 20, 20",
+          "200\n100",
+          "Boundary"
+        ]
+      ],
+      "code": "const firstWeight = 2\nconst secondWeight = 3\nconst thirdWeight = 5\nconst maximumPoints = 200\nfirstScore = int(input(\"First score\"))\nsecondScore = int(input(\"Second score\"))\nthirdScore = int(input(\"Third score\"))\nweightedPoints = firstScore * firstWeight + secondScore * secondWeight + thirdScore * thirdWeight\npercentage = (weightedPoints * 100) DIV maximumPoints\nprint(weightedPoints)\nprint(percentage)",
+      "extra": "Output the unweighted total for comparison.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "SKILLS COMPETITION",
+          "Weights 2 / 3 / 5"
+        ],
+        "caption": "Use several inputs and a calculated intermediate value in a weighted result."
+      },
+      "trace": {
+        "input": "10, 15, 20",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "firstScore",
+          "secondScore",
+          "thirdScore",
+          "weightedPoints",
+          "percentage",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "algorithm": "Set weights and maximum → Input scores → Calculate weighted points → Calculate percentage → Output."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Set weights and maximum"
+          ],
+          [
+            "io",
+            "Input three scores"
+          ],
+          [
+            "process",
+            "Calculate weighted points"
+          ],
+          [
+            "process",
+            "Calculate whole percentage"
+          ],
+          [
+            "io",
+            "Output points and percentage"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-93-ocr-erl",
+    "challenge_id": "j277-93",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "93",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "learningFocus": "Compare calculated alternatives and output the winning value and label.",
+      "req": [
+        "Define constants for both prices and input the journey count.",
+        "Calculate the cost of individual tickets.",
+        "Use selection to display the cheaper cost and its label; on equality choose Ticket."
+      ],
+      "hints": [
+        "Use a meaningful name for the calculated ticket total.",
+        "Multiply the journey count by the price per journey.",
+        "Compare the ticket total with the pass price using <=."
+      ],
+      "inlineHints": [
+        "Use a meaningful name for the calculated ticket total.",
+        "Multiply the journey count by the price per journey.",
+        "Compare the ticket total with the pass price using <=."
+      ],
+      "developmentChecks": [
+        "Check the constants and input.",
+        "For 6 journeys the ticket total is 18.",
+        "Test 6 and 7 journeys to check both paths."
+      ],
+      "tests": [
+        [
+          "1",
+          "3\nTicket",
+          "Normal"
+        ],
+        [
+          "6",
+          "18\nTicket",
+          "Normal"
+        ],
+        [
+          "7",
+          "20\nPass",
+          "Normal"
+        ],
+        [
+          "20",
+          "20\nPass",
+          "Normal"
+        ]
+      ],
+      "code": "const journeyPrice = 3\nconst passPrice = 20\njourneyCount = int(input(\"Journeys\"))\nticketTotal = journeyCount * journeyPrice\nif ticketTotal <= passPrice then\n    print(ticketTotal)\n    print(\"Ticket\")\nelse\n    print(passPrice)\n    print(\"Pass\")\nendif",
+      "extra": "Display how much the cheaper option saves.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "COMMUTER",
+          "£3 each / £20 pass"
+        ],
+        "caption": "Compare calculated alternatives and output the winning value and label."
+      },
+      "trace": {
+        "input": "7",
+        "headers": [
+          "Line",
+          "journeyCount",
+          "ticketTotal",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          9,
+          10
+        ],
+        "algorithm": "Set prices → Input journeys → Calculate ticket total → Compare with pass → Output cheaper price and label."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Set both prices"
+          ],
+          [
+            "io",
+            "Input journey count"
+          ],
+          [
+            "process",
+            "Calculate ticket total"
+          ]
+        ],
+        "decision": "Ticket total ≤ pass?",
+        "yes": "Output cost and Ticket",
+        "no": "Output cost and Pass"
+      }
+    }
+  },
+  {
+    "id": "j277-94-ocr-erl",
+    "challenge_id": "j277-94",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "94",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "learningFocus": "Calculate a proposed state, preserve the original inputs and decide using the result.",
+      "req": [
+        "Define a constant for the minimum reserve and input the three amounts.",
+        "Calculate and display the proposed remaining balance.",
+        "Use selection to display Approved only if the reserve is met."
+      ],
+      "hints": [
+        "Keep balance, price and delivery in separate variables.",
+        "Subtract both costs from the original balance and store the result.",
+        "Compare the proposed balance with the reserve using >=."
+      ],
+      "inlineHints": [
+        "Keep balance, price and delivery in separate variables.",
+        "Subtract both costs from the original balance and store the result.",
+        "Compare the proposed balance with the reserve using >=."
+      ],
+      "developmentChecks": [
+        "Check that the reserve is 15.",
+        "For 40, 20, 5 the proposed balance is 15.",
+        "Test one pound below the reserve."
+      ],
+      "tests": [
+        [
+          "40, 20, 5",
+          "15\nApproved",
+          "Boundary"
+        ],
+        [
+          "39, 20, 5",
+          "14\nDeclined",
+          "Normal"
+        ],
+        [
+          "30, 50, 2",
+          "-22\nDeclined",
+          "Normal"
+        ]
+      ],
+      "code": "const minimumReserve = 15\ncurrentBalance = int(input(\"Balance\"))\npurchasePrice = int(input(\"Purchase\"))\ndeliveryCost = int(input(\"Delivery\"))\nproposedBalance = currentBalance - purchasePrice - deliveryCost\nprint(proposedBalance)\nif proposedBalance >= minimumReserve then\n    print(\"Approved\")\nelse\n    print(\"Declined\")\nendif",
+      "extra": "Display the amount by which the proposed balance falls below the reserve.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CLUB ACCOUNT",
+          "Keep £15 in reserve"
+        ],
+        "caption": "Calculate a proposed state, preserve the original inputs and decide using the result."
+      },
+      "trace": {
+        "input": "39, 20, 5",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "currentBalance",
+          "purchasePrice",
+          "deliveryCost",
+          "proposedBalance",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          10
+        ],
+        "algorithm": "Set reserve → Input amounts → Calculate and output proposed balance → Check reserve → Output decision."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Set minimum reserve"
+          ],
+          [
+            "io",
+            "Input three amounts"
+          ],
+          [
+            "process",
+            "Calculate proposed balance"
+          ],
+          [
+            "io",
+            "Output proposed balance"
+          ]
+        ],
+        "decision": "Reserve met?",
+        "yes": "Approved",
+        "no": "Declined"
+      }
+    }
+  },
+  {
+    "id": "j277-95-ocr-erl",
+    "challenge_id": "j277-95",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "95",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "learningFocus": "Combine a derived quantity and an independent measurement; keep units in identifiers.",
+      "req": [
+        "Define constants for the small van's two limits and input the three measurements.",
+        "Calculate and output the combined weight.",
+        "Use selection to recommend the small van only when both limits are met."
+      ],
+      "hints": [
+        "Name the limits to distinguish kilograms from centimetres.",
+        "Add the two load weights.",
+        "Use AND to combine two inclusive comparisons."
+      ],
+      "inlineHints": [
+        "Name the limits to distinguish kilograms from centimetres.",
+        "Add the two load weights.",
+        "Use AND to combine two inclusive comparisons."
+      ],
+      "developmentChecks": [
+        "Check the limits are 100 and 150.",
+        "For weights 45 and 55, the total is 100.",
+        "Test each limit being exceeded separately."
+      ],
+      "tests": [
+        [
+          "45, 55, 150",
+          "100\nSmall van",
+          "Boundary"
+        ],
+        [
+          "60, 41, 100",
+          "101\nLarge van",
+          "Normal"
+        ],
+        [
+          "20, 30, 151",
+          "50\nLarge van",
+          "Normal"
+        ]
+      ],
+      "code": "const weightLimitKg = 100\nconst lengthLimitCm = 150\nfirstLoadKg = int(input(\"First load\"))\nsecondLoadKg = int(input(\"Second load\"))\nlongestParcelCm = int(input(\"Longest parcel\"))\ntotalWeightKg = firstLoadKg + secondLoadKg\nprint(totalWeightKg)\nif (totalWeightKg <= weightLimitKg) AND (longestParcelCm <= lengthLimitCm) then\n    print(\"Small van\")\nelse\n    print(\"Large van\")\nendif",
+      "extra": "Display the unused capacity if the small van is suitable.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "FOOD BANK DELIVERY",
+          "100 kg / 150 cm"
+        ],
+        "caption": "Combine a derived quantity and an independent measurement; keep units in identifiers."
+      },
+      "trace": {
+        "input": "20, 30, 151",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "firstLoadKg",
+          "secondLoadKg",
+          "longestParcelCm",
+          "totalWeightKg",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          11
+        ],
+        "algorithm": "Set limits → Input measurements → Calculate and output total weight → Test both limits → Output van choice."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Set weight and length limits"
+          ],
+          [
+            "io",
+            "Input three measurements"
+          ],
+          [
+            "process",
+            "Calculate total weight"
+          ],
+          [
+            "io",
+            "Output total weight"
+          ]
+        ],
+        "decision": "Both limits met?",
+        "yes": "Small van",
+        "no": "Large van"
+      }
+    }
+  },
+  {
+    "id": "j277-96-ocr-erl",
+    "challenge_id": "j277-96",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "96",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "learningFocus": "Accumulate two different totals in one loop, using the loop counter as a weight.",
+      "req": [
+        "Initialize two meaningfully named totals.",
+        "Use count-controlled iteration to input three weekly practice amounts and update both totals using the week number as the weight.",
+        "Display actual minutes followed by weighted points."
+      ],
+      "hints": [
+        "Both totals start at zero.",
+        "Use the week counter as the multiplier for weighted points.",
+        "Print both totals after the loop."
+      ],
+      "inlineHints": [
+        "Both totals start at zero.",
+        "Use the week counter as the multiplier for weighted points.",
+        "Print both totals after the loop."
+      ],
+      "developmentChecks": [
+        "Check both totals start at zero.",
+        "For 10, 20, 30 check actual minutes 60 and weighted points 140.",
+        "Test all zero inputs."
+      ],
+      "tests": [
+        [
+          "0, 0, 0",
+          "0\n0",
+          "Boundary"
+        ],
+        [
+          "10, 20, 30",
+          "60\n140",
+          "Normal"
+        ],
+        [
+          "5, 5, 5",
+          "15\n30",
+          "Normal"
+        ]
+      ],
+      "code": "totalMinutes = 0\nweightedPoints = 0\nfor weekNumber = 1 to 3\n    practiceMinutes = int(input(\"Minutes\"))\n    totalMinutes = totalMinutes + practiceMinutes\n    weightedPoints = weightedPoints + practiceMinutes * weekNumber\nnext weekNumber\nprint(totalMinutes)\nprint(weightedPoints)",
+      "extra": "Output the whole-number mean weekly practice time.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "PRACTICE POINTS",
+          "Week weights 1 / 2 / 3"
+        ],
+        "caption": "Accumulate two different totals in one loop, using the loop counter as a weight."
+      },
+      "trace": {
+        "input": "10, 20, 30",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "weekNumber",
+          "practiceMinutes",
+          "totalMinutes",
+          "weightedPoints",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          3,
+          4,
+          5,
+          6,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9
+        ],
+        "algorithm": "Initialize totals → Repeat for three weeks: input minutes, update actual and weighted totals → Output both."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Initialize both totals"
+          ],
+          [
+            "process",
+            "Set week number = 1"
+          ]
+        ],
+        "decision": "Week number ≤ 3?",
+        "loop": [
+          [
+            "io",
+            "Input practice minutes"
+          ],
+          [
+            "process",
+            "Update both totals"
+          ],
+          [
+            "process",
+            "Increase week number"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output both totals"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-97-ocr-erl",
+    "challenge_id": "j277-97",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "97",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "learningFocus": "Maintain a changing quantity and an independent counter with multiplicative rather than additive growth.",
+      "req": [
+        "Define a constant for the target and input the initial count.",
+        "Initialize a counter and repeat the doubling until the target is reached.",
+        "Output the cycle count and final seedling count."
+      ],
+      "hints": [
+        "Use a target of 40 and initialize the counter to zero.",
+        "Use a while loop with the current count below the target; multiply by two.",
+        "Display the count and quantity after the loop."
+      ],
+      "inlineHints": [
+        "Use a target of 40 and initialize the counter to zero.",
+        "Use a while loop with the current count below the target; multiply by two.",
+        "Display the count and quantity after the loop."
+      ],
+      "developmentChecks": [
+        "Check the target and initial values.",
+        "Starting at 12 should require two cycles, reaching 48.",
+        "Starting at 40 should require zero cycles."
+      ],
+      "tests": [
+        [
+          "40",
+          "0\n40",
+          "Boundary"
+        ],
+        [
+          "12",
+          "2\n48",
+          "Normal"
+        ],
+        [
+          "5",
+          "3\n40",
+          "Normal"
+        ]
+      ],
+      "code": "const targetCount = 40\nseedlingCount = int(input(\"Starting count\"))\ncycleCount = 0\nwhile seedlingCount < targetCount\n    seedlingCount = seedlingCount * 2\n    cycleCount = cycleCount + 1\nendwhile\nprint(cycleCount)\nprint(seedlingCount)",
+      "extra": "Output the number of seedlings gained compared with the initial count.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "GROWTH SIMULATION",
+          "Double to at least 40"
+        ],
+        "caption": "Maintain a changing quantity and an independent counter with multiplicative rather than additive growth."
+      },
+      "trace": {
+        "input": "12",
+        "headers": [
+          "Line",
+          "targetCount",
+          "seedlingCount",
+          "cycleCount",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          4,
+          5,
+          6,
+          4,
+          8,
+          9
+        ],
+        "algorithm": "Set target → Input count → Initialize cycles → While below target: double count and increment cycles → Output."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Set target count"
+          ],
+          [
+            "io",
+            "Input starting count"
+          ],
+          [
+            "process",
+            "Initialize cycle count"
+          ]
+        ],
+        "decision": "Count < target?",
+        "loop": [
+          [
+            "process",
+            "Double seedling count"
+          ],
+          [
+            "process",
+            "Increase cycle count"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output cycles and count"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-98-ocr-erl",
+    "challenge_id": "j277-98",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "98",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "learningFocus": "Use two independent loop conditions and update two pieces of state without overspending.",
+      "req": [
+        "Define constants for prize cost and prize limit and input the starting tokens.",
+        "Initialize a prize counter. Use condition-controlled iteration to dispense prizes while both limits permit it.",
+        "Display the number dispensed and tokens remaining."
+      ],
+      "hints": [
+        "Use 4 and 3 as named constants.",
+        "Use AND to check enough tokens and that the count is below the maximum.",
+        "Subtract the cost and increase the prize count inside the loop."
+      ],
+      "inlineHints": [
+        "Use 4 and 3 as named constants.",
+        "Use AND to check enough tokens and that the count is below the maximum.",
+        "Subtract the cost and increase the prize count inside the loop."
+      ],
+      "developmentChecks": [
+        "Check the constants and starting tokens.",
+        "For 9 tokens check two prizes and one token left.",
+        "Test 20 tokens to check the prize limit."
+      ],
+      "tests": [
+        [
+          "3",
+          "0\n3",
+          "Boundary"
+        ],
+        [
+          "9",
+          "2\n1",
+          "Normal"
+        ],
+        [
+          "12",
+          "3\n0",
+          "Boundary"
+        ],
+        [
+          "20",
+          "3\n8",
+          "Normal"
+        ]
+      ],
+      "code": "const tokensPerPrize = 4\nconst prizeLimit = 3\ntokensRemaining = int(input(\"Tokens\"))\nprizesDispensed = 0\nwhile (tokensRemaining >= tokensPerPrize) AND (prizesDispensed < prizeLimit)\n    tokensRemaining = tokensRemaining - tokensPerPrize\n    prizesDispensed = prizesDispensed + 1\nendwhile\nprint(prizesDispensed)\nprint(tokensRemaining)",
+      "extra": "Calculate the total tokens spent.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "TOKEN DISPENSER",
+          "4 tokens / Max 3"
+        ],
+        "caption": "Use two independent loop conditions and update two pieces of state without overspending."
+      },
+      "trace": {
+        "input": "9",
+        "headers": [
+          "Line",
+          "tokensRemaining",
+          "prizesDispensed",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          5,
+          6,
+          7,
+          5,
+          9,
+          10
+        ],
+        "algorithm": "Set limits → Input tokens and initialize count → While both conditions met: spend tokens and count prize → Output."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Set cost and prize limit"
+          ],
+          [
+            "io",
+            "Input tokens"
+          ],
+          [
+            "process",
+            "Initialize prize count"
+          ]
+        ],
+        "decision": "Both limits allow prize?",
+        "loop": [
+          [
+            "process",
+            "Subtract tokens"
+          ],
+          [
+            "process",
+            "Increase prize count"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output prizes and tokens"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-99-ocr-erl",
+    "challenge_id": "j277-99",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "99",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "learningFocus": "Preserve an invariant: allocated amounts must add up to the original grant.",
+      "req": [
+        "Input the grant and define named constants for the two percentages and the percentage divisor.",
+        "Calculate both rounded-down allocations, then allocate the entire remainder to the third project.",
+        "Output the three allocations in project order, followed by their combined total."
+      ],
+      "hints": [
+        "Use whole-number division after multiplying by each percentage.",
+        "Subtract both allocations from the original grant, not from a rounded percentage.",
+        "Check that the sum equals the original grant."
+      ],
+      "inlineHints": [
+        "Use whole-number division after multiplying by each percentage.",
+        "Subtract both allocations from the original grant, not from a rounded percentage.",
+        "Check that the sum equals the original grant."
+      ],
+      "developmentChecks": [
+        "Check your fixed values and input.",
+        "Try 17: the first allocations should be 8 and 5.",
+        "Check the third allocation is 4 and the total is 17."
+      ],
+      "tests": [
+        [
+          "0",
+          "0\n0\n0\n0",
+          "Boundary"
+        ],
+        [
+          "17",
+          "8\n5\n4\n17",
+          "Normal"
+        ],
+        [
+          "101",
+          "50\n30\n21\n101",
+          "Normal"
+        ]
+      ],
+      "code": "const firstPercent = 50\nconst secondPercent = 30\nconst percentDivisor = 100\ngrant = int(input(\"Grant\"))\nfirstAllocation = (grant * firstPercent) DIV percentDivisor\nsecondAllocation = (grant * secondPercent) DIV percentDivisor\nthirdAllocation = grant - firstAllocation - secondAllocation\nallocatedTotal = firstAllocation + secondAllocation + thirdAllocation\nprint(firstAllocation)\nprint(secondAllocation)\nprint(thirdAllocation)\nprint(allocatedTotal)",
+      "extra": "Display the unallocated balance, which should always be zero.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "GRANT ALLOCATION",
+          "50% / 30% / remainder"
+        ],
+        "caption": "Preserve an invariant: allocated amounts must add up to the original grant."
+      },
+      "trace": {
+        "input": "17",
+        "headers": [
+          "Line",
+          "grant",
+          "firstAllocation",
+          "secondAllocation",
+          "thirdAllocation",
+          "allocatedTotal",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "algorithm": "Set percentages → Input grant → Calculate first two shares → Allocate remaining grant → Calculate total → Output."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Set percentage constants"
+          ],
+          [
+            "io",
+            "Input grant"
+          ],
+          [
+            "process",
+            "Calculate first two shares"
+          ],
+          [
+            "process",
+            "Allocate remainder"
+          ],
+          [
+            "process",
+            "Calculate combined total"
+          ],
+          [
+            "io",
+            "Output allocations and total"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-100-ocr-erl",
+    "challenge_id": "j277-100",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "100",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "learningFocus": "Keep units explicit and normalize a calculated time across multiple days.",
+      "req": [
+        "Define constants for minutes per hour and minutes per day.",
+        "Read the three inputs and convert the start time plus duration into total minutes.",
+        "Derive and output the day offset, finishing hour and finishing minute."
+      ],
+      "hints": [
+        "A day contains 24 × 60 minutes.",
+        "Calculate one total measured from the start of day zero.",
+        "Use DIV and MOD to isolate days, minutes within the day, hours and minutes."
+      ],
+      "inlineHints": [
+        "A day contains 24 × 60 minutes.",
+        "Calculate one total measured from the start of day zero.",
+        "Use DIV and MOD to isolate days, minutes within the day, hours and minutes."
+      ],
+      "developmentChecks": [
+        "Check that your constants represent 60 and 1440.",
+        "For 23, 50, 25 the total is 1465 minutes.",
+        "Check the output is 1, 0, 15. Test a duration exceeding a day."
+      ],
+      "tests": [
+        [
+          "0, 0, 0",
+          "0\n0\n0",
+          "Boundary"
+        ],
+        [
+          "23, 50, 25",
+          "1\n0\n15",
+          "Normal"
+        ],
+        [
+          "10, 15, 3000",
+          "2\n12\n15",
+          "Normal"
+        ]
+      ],
+      "code": "const minutesPerHour = 60\nconst minutesPerDay = 1440\nstartHour = int(input(\"Start hour\"))\nstartMinute = int(input(\"Start minute\"))\ndurationMinutes = int(input(\"Duration\"))\ntotalMinutes = startHour * minutesPerHour + startMinute + durationMinutes\ndayOffset = totalMinutes DIV minutesPerDay\nminuteOfDay = totalMinutes MOD minutesPerDay\nfinishHour = minuteOfDay DIV minutesPerHour\nfinishMinute = minuteOfDay MOD minutesPerHour\nprint(dayOffset)\nprint(finishHour)\nprint(finishMinute)",
+      "extra": "Output a labelled finishing time.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "RADIO SCHEDULE",
+          "23:50 + 25 min"
+        ],
+        "caption": "Keep units explicit and normalize a calculated time across multiple days."
+      },
+      "trace": {
+        "input": "23, 50, 25",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "startHour",
+          "startMinute",
+          "durationMinutes",
+          "totalMinutes",
+          "dayOffset",
+          "minuteOfDay",
+          "finishHour",
+          "finishMinute",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "algorithm": "Set time constants → Input start and duration → Calculate total minutes → Extract days and time within day → Output."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Set time constants"
+          ],
+          [
+            "io",
+            "Input start and duration"
+          ],
+          [
+            "process",
+            "Calculate total minutes"
+          ],
+          [
+            "process",
+            "Extract day and clock time"
+          ],
+          [
+            "io",
+            "Output day, hour and minute"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-101-ocr-erl",
+    "challenge_id": "j277-101",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "101",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "learningFocus": "Use temporary variables to swap related data without overwriting values.",
+      "req": [
+        "Read and store both route names and parcel counts in appropriately named variables.",
+        "Exchange the names and counts using temporary variables; preserve each name/count pairing.",
+        "Output the four updated values in the stated order."
+      ],
+      "hints": [
+        "Route names are strings; counts are integers.",
+        "Save both original A values before overwriting them.",
+        "After assigning B to A, restore the saved A values to B."
+      ],
+      "inlineHints": [
+        "Route names are strings; counts are integers.",
+        "Save both original A values before overwriting them.",
+        "After assigning B to A, restore the saved A values to B."
+      ],
+      "developmentChecks": [
+        "Enter North, 12, South, 5 and verify the four inputs.",
+        "Check the saved temporary values before replacing A.",
+        "Check the final order is South, 5, North, 12."
+      ],
+      "tests": [
+        [
+          "North, 12, South, 5",
+          "South\n5\nNorth\n12",
+          "Normal"
+        ],
+        [
+          "East, 0, West, 8",
+          "West\n8\nEast\n0",
+          "Normal"
+        ],
+        [
+          "A, 4, B, 4",
+          "B\n4\nA\n4",
+          "Normal"
+        ]
+      ],
+      "code": "routeA = input(\"Route A\")\nparcelsA = int(input(\"Parcels A\"))\nrouteB = input(\"Route B\")\nparcelsB = int(input(\"Parcels B\"))\nsavedRoute = routeA\nsavedCount = parcelsA\nrouteA = routeB\nparcelsA = parcelsB\nrouteB = savedRoute\nparcelsB = savedCount\nprint(routeA)\nprint(parcelsA)\nprint(routeB)\nprint(parcelsB)",
+      "extra": "Explain what goes wrong if the original A values are not saved.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "ROUTE HANDOVER",
+          "North 12 / South 5"
+        ],
+        "caption": "Use temporary variables to swap related data without overwriting values."
+      },
+      "trace": {
+        "input": "North, 12, South, 5",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "routeA",
+          "parcelsA",
+          "routeB",
+          "parcelsB",
+          "savedRoute",
+          "savedCount",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "algorithm": "Input both pairs → Save original A → Copy B to A → Restore saved A to B → Output both pairs."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input both route/count pairs"
+          ],
+          [
+            "process",
+            "Save original A pair"
+          ],
+          [
+            "process",
+            "Copy B pair into A"
+          ],
+          [
+            "process",
+            "Restore saved pair into B"
+          ],
+          [
+            "io",
+            "Output updated pairs"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-102-ocr-erl",
+    "challenge_id": "j277-102",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "102",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "learningFocus": "Derive interval endpoints and compare them using a compound condition.",
+      "req": [
+        "Input the two start times and durations with meaningful identifiers.",
+        "Calculate both end times and display them in booking order.",
+        "Use selection to detect overlap, treating touching bookings as clear."
+      ],
+      "hints": [
+        "End time is start plus duration.",
+        "Keep each booking's start and end available.",
+        "A clash requires first start < second end AND second start < first end."
+      ],
+      "inlineHints": [
+        "End time is start plus duration.",
+        "Keep each booking's start and end available.",
+        "A clash requires first start < second end AND second start < first end."
+      ],
+      "developmentChecks": [
+        "Check your four input variables.",
+        "For 60, 30, 90, 20 the end times are 90 and 110.",
+        "Test touching and overlapping bookings."
+      ],
+      "tests": [
+        [
+          "60, 30, 90, 20",
+          "90\n110\nClear",
+          "Boundary"
+        ],
+        [
+          "60, 40, 90, 20",
+          "100\n110\nClash",
+          "Normal"
+        ],
+        [
+          "100, 20, 50, 10",
+          "120\n60\nClear",
+          "Normal"
+        ]
+      ],
+      "code": "firstStart = int(input(\"First start\"))\nfirstDuration = int(input(\"First duration\"))\nsecondStart = int(input(\"Second start\"))\nsecondDuration = int(input(\"Second duration\"))\nfirstEnd = firstStart + firstDuration\nsecondEnd = secondStart + secondDuration\nprint(firstEnd)\nprint(secondEnd)\nif (firstStart < secondEnd) AND (secondStart < firstEnd) then\n    print(\"Clash\")\nelse\n    print(\"Clear\")\nendif",
+      "extra": "Add a test with one booking entirely inside the other.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "STUDIO BOOKINGS",
+          "Touching is allowed"
+        ],
+        "caption": "Derive interval endpoints and compare them using a compound condition."
+      },
+      "trace": {
+        "input": "60, 30, 90, 20",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "firstStart",
+          "firstDuration",
+          "secondStart",
+          "secondDuration",
+          "firstEnd",
+          "secondEnd",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12
+        ],
+        "algorithm": "Input start times and durations → Calculate and output end times → Check overlap → Output decision."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input starts and durations"
+          ],
+          [
+            "process",
+            "Calculate both end times"
+          ],
+          [
+            "io",
+            "Output both end times"
+          ]
+        ],
+        "decision": "Bookings overlap?",
+        "yes": "Clash",
+        "no": "Clear"
+      }
+    }
+  },
+  {
+    "id": "j277-103-ocr-erl",
+    "challenge_id": "j277-103",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "103",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "learningFocus": "Preserve expected and actual values; use a signed difference and two boundaries.",
+      "req": [
+        "Define a constant for the allowed discrepancy and input the four counts.",
+        "Calculate expected closing stock and signed discrepancy; output both.",
+        "Use selection to identify discrepancies outside the allowed range."
+      ],
+      "hints": [
+        "Expected stock is starting plus received minus used.",
+        "Subtract expected from actual, keeping the sign.",
+        "Use OR for below the negative limit or above the positive limit."
+      ],
+      "inlineHints": [
+        "Expected stock is starting plus received minus used.",
+        "Subtract expected from actual, keeping the sign.",
+        "Use OR for below the negative limit or above the positive limit."
+      ],
+      "developmentChecks": [
+        "Check the tolerance is 2.",
+        "For 20, 5, 8, 15, expected stock is 17 and discrepancy -2.",
+        "Test both positive and negative discrepancies outside tolerance."
+      ],
+      "tests": [
+        [
+          "20, 5, 8, 15",
+          "17\n-2\nOK",
+          "Boundary"
+        ],
+        [
+          "20, 5, 8, 14",
+          "17\n-3\nCheck",
+          "Normal"
+        ],
+        [
+          "10, 5, 4, 14",
+          "11\n3\nCheck",
+          "Normal"
+        ]
+      ],
+      "code": "const tolerance = 2\nstartingStock = int(input(\"Starting stock\"))\nreceivedCount = int(input(\"Received\"))\nusedCount = int(input(\"Used\"))\nactualStock = int(input(\"Actual stock\"))\nexpectedStock = startingStock + receivedCount - usedCount\ndiscrepancy = actualStock - expectedStock\nprint(expectedStock)\nprint(discrepancy)\nif (discrepancy < 0 - tolerance) OR (discrepancy > tolerance) then\n    print(\"Check\")\nelse\n    print(\"OK\")\nendif",
+      "extra": "Output an explanatory message for a shortage or surplus.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "WORKSHOP STOCK",
+          "Tolerance ±2 items"
+        ],
+        "caption": "Preserve expected and actual values; use a signed difference and two boundaries."
+      },
+      "trace": {
+        "input": "20, 5, 8, 15",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "startingStock",
+          "receivedCount",
+          "usedCount",
+          "actualStock",
+          "expectedStock",
+          "discrepancy",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          13
+        ],
+        "algorithm": "Set tolerance → Input counts → Calculate expected stock and discrepancy → Output both → Check tolerance → Output decision."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Set tolerance"
+          ],
+          [
+            "io",
+            "Input stock counts"
+          ],
+          [
+            "process",
+            "Calculate expected stock"
+          ],
+          [
+            "process",
+            "Calculate signed discrepancy"
+          ],
+          [
+            "io",
+            "Output both values"
+          ]
+        ],
+        "decision": "Outside tolerance?",
+        "yes": "Check",
+        "no": "OK"
+      }
+    }
+  },
+  {
+    "id": "j277-104-ocr-erl",
+    "challenge_id": "j277-104",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "104",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "learningFocus": "Compare two derived signed values rather than comparing the raw inputs.",
+      "req": [
+        "Read the four race times, keeping runner and measurement names distinct.",
+        "Calculate each runner's signed improvement and display both in runner order.",
+        "Select the runner with the larger improvement, resolving ties as A."
+      ],
+      "hints": [
+        "Store earlier and later times separately for each runner.",
+        "Subtract later time from earlier time.",
+        "Use >= for the comparison so ties go to A."
+      ],
+      "inlineHints": [
+        "Store earlier and later times separately for each runner.",
+        "Subtract later time from earlier time.",
+        "Use >= for the comparison so ties go to A."
+      ],
+      "developmentChecks": [
+        "Check all four inputs.",
+        "For 70, 65, 80, 72, improvements are 5 and 8.",
+        "Check B wins; then test a tie and two negative improvements."
+      ],
+      "tests": [
+        [
+          "70, 65, 80, 72",
+          "5\n8\nB",
+          "Normal"
+        ],
+        [
+          "70, 65, 80, 75",
+          "5\n5\nA",
+          "Boundary"
+        ],
+        [
+          "70, 75, 80, 82",
+          "-5\n-2\nB",
+          "Normal"
+        ]
+      ],
+      "code": "earlierA = int(input(\"A earlier\"))\nlaterA = int(input(\"A later\"))\nearlierB = int(input(\"B earlier\"))\nlaterB = int(input(\"B later\"))\nimprovementA = earlierA - laterA\nimprovementB = earlierB - laterB\nprint(improvementA)\nprint(improvementB)\nif improvementA >= improvementB then\n    print(\"A\")\nelse\n    print(\"B\")\nendif",
+      "extra": "Calculate the difference between the improvements.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "RUNNING CLUB",
+          "Earlier time − later time"
+        ],
+        "caption": "Compare two derived signed values rather than comparing the raw inputs."
+      },
+      "trace": {
+        "input": "70, 75, 80, 82",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "earlierA",
+          "laterA",
+          "earlierB",
+          "laterB",
+          "improvementA",
+          "improvementB",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12
+        ],
+        "algorithm": "Input race times → Calculate both improvements → Output improvements → Compare → Output runner."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input four race times"
+          ],
+          [
+            "process",
+            "Calculate both improvements"
+          ],
+          [
+            "io",
+            "Output both improvements"
+          ]
+        ],
+        "decision": "Improvement A ≥ B?",
+        "yes": "Output A",
+        "no": "Output B"
+      }
+    }
+  },
+  {
+    "id": "j277-105-ocr-erl",
+    "challenge_id": "j277-105",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "105",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "learningFocus": "Repeatedly reduce a working variable using DIV and accumulate separate statistics.",
+      "req": [
+        "Read the number and define a named constant for the decimal base.",
+        "Initialize the digit sum and count, then repeatedly extract and remove the final digit until no digits remain.",
+        "Output the sum and count."
+      ],
+      "hints": [
+        "The decimal base is 10.",
+        "MOD 10 extracts the final digit and DIV 10 removes it.",
+        "Update the sum and count once per extracted digit."
+      ],
+      "inlineHints": [
+        "The decimal base is 10.",
+        "MOD 10 extracts the final digit and DIV 10 removes it.",
+        "Update the sum and count once per extracted digit."
+      ],
+      "developmentChecks": [
+        "Check the initial totals are zero.",
+        "For 204, trace the extracted digits 4, 0, 2.",
+        "Check the sum is 6 and the count is 3."
+      ],
+      "tests": [
+        [
+          "1",
+          "1\n1",
+          "Boundary"
+        ],
+        [
+          "204",
+          "6\n3",
+          "Normal"
+        ],
+        [
+          "999",
+          "27\n3",
+          "Normal"
+        ]
+      ],
+      "code": "const decimalBase = 10\nremainingNumber = int(input(\"Positive number\"))\ndigitSum = 0\ndigitCount = 0\nwhile remainingNumber > 0\n    digit = remainingNumber MOD decimalBase\n    digitSum = digitSum + digit\n    digitCount = digitCount + 1\n    remainingNumber = remainingNumber DIV decimalBase\nendwhile\nprint(digitSum)\nprint(digitCount)",
+      "extra": "Also display the digits in reverse order.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "DIGIT ANALYSER",
+          "204 → 4, 0, 2"
+        ],
+        "caption": "Repeatedly reduce a working variable using DIV and accumulate separate statistics."
+      },
+      "trace": {
+        "input": "204",
+        "headers": [
+          "Line",
+          "remainingNumber",
+          "digit",
+          "digitSum",
+          "digitCount",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          5,
+          6,
+          7,
+          8,
+          9,
+          5,
+          6,
+          7,
+          8,
+          9,
+          5,
+          11,
+          12
+        ],
+        "algorithm": "Set base → Input number and initialize totals → While digits remain: extract digit, update totals, remove digit → Output."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Set decimal base"
+          ],
+          [
+            "io",
+            "Input number"
+          ],
+          [
+            "process",
+            "Initialize sum and count"
+          ]
+        ],
+        "decision": "Number > 0?",
+        "loop": [
+          [
+            "process",
+            "Extract final digit"
+          ],
+          [
+            "process",
+            "Add digit and count it"
+          ],
+          [
+            "process",
+            "Remove final digit"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output sum and count"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-106-ocr-erl",
+    "challenge_id": "j277-106",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "106",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "learningFocus": "Retain the previous input across loop iterations and replace it only after using it.",
+      "req": [
+        "Read the first day's reading before the loop.",
+        "Use a count-controlled loop to read the next three readings. Calculate and output each pair total using the previous and current values.",
+        "Update the previous reading after every pair calculation."
+      ],
+      "hints": [
+        "Only one previous reading needs to be remembered.",
+        "Repeat for days 2 to 4; sum previous and current readings.",
+        "Assign the current reading to the previous variable after printing."
+      ],
+      "inlineHints": [
+        "Only one previous reading needs to be remembered.",
+        "Repeat for days 2 to 4; sum previous and current readings.",
+        "Assign the current reading to the previous variable after printing."
+      ],
+      "developmentChecks": [
+        "Check the first input is stored.",
+        "For 2, 5, 3, 4 check the first total is 7.",
+        "Check the remaining outputs are 8 and 7."
+      ],
+      "tests": [
+        [
+          "2, 5, 3, 4",
+          "7\n8\n7",
+          "Normal"
+        ],
+        [
+          "0, 0, 0, 0",
+          "0\n0\n0",
+          "Normal"
+        ],
+        [
+          "1, 2, 4, 8",
+          "3\n6\n12",
+          "Normal"
+        ]
+      ],
+      "code": "previousReading = int(input(\"Day 1\"))\nfor dayNumber = 2 to 4\n    currentReading = int(input(\"Reading\"))\n    pairTotal = previousReading + currentReading\n    print(pairTotal)\n    previousReading = currentReading\nnext dayNumber",
+      "extra": "Also calculate the total for all four days.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "ENERGY READINGS",
+          "Overlapping two-day totals"
+        ],
+        "caption": "Retain the previous input across loop iterations and replace it only after using it."
+      },
+      "trace": {
+        "input": "2, 5, 3, 4",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "dayNumber",
+          "previousReading",
+          "currentReading",
+          "pairTotal",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          2,
+          3,
+          4,
+          5,
+          6,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "algorithm": "Input first reading → Repeat three times: input next, calculate and output pair, retain current as previous → End."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input first reading"
+          ],
+          [
+            "process",
+            "Set day number = 2"
+          ]
+        ],
+        "decision": "Day number ≤ 4?",
+        "loop": [
+          [
+            "io",
+            "Input current reading"
+          ],
+          [
+            "process",
+            "Calculate pair total"
+          ],
+          [
+            "io",
+            "Output pair total"
+          ],
+          [
+            "process",
+            "Retain current as previous"
+          ],
+          [
+            "process",
+            "Increase day number"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-107-ocr-erl",
+    "challenge_id": "j277-107",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "107",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "learningFocus": "Update an increment as well as a running total and repetition counter.",
+      "req": [
+        "Input the target, declare a constant for the batch increase and initialize production variables.",
+        "Use condition-controlled iteration to add each batch to the total, count the batch and increase the next batch size.",
+        "Output the number of batches, accumulated production and excess."
+      ],
+      "hints": [
+        "Start the next batch at 2, production and batch count at 0.",
+        "Add the current batch before increasing the size for the next batch.",
+        "Excess is final production minus target."
+      ],
+      "inlineHints": [
+        "Start the next batch at 2, production and batch count at 0.",
+        "Add the current batch before increasing the size for the next batch.",
+        "Excess is final production minus target."
+      ],
+      "developmentChecks": [
+        "Check initial values.",
+        "For target 7, batches of 2, 4 and 6 produce 12.",
+        "Check the output is 3, 12, 5."
+      ],
+      "tests": [
+        [
+          "2",
+          "1\n2\n0",
+          "Boundary"
+        ],
+        [
+          "7",
+          "3\n12\n5",
+          "Normal"
+        ],
+        [
+          "20",
+          "4\n20\n0",
+          "Normal"
+        ]
+      ],
+      "code": "const batchIncrease = 2\ntarget = int(input(\"Target\"))\nnextBatchSize = batchIncrease\ntotalProduced = 0\nbatchCount = 0\nwhile totalProduced < target\n    totalProduced = totalProduced + nextBatchSize\n    batchCount = batchCount + 1\n    nextBatchSize = nextBatchSize + batchIncrease\nendwhile\nexcess = totalProduced - target\nprint(batchCount)\nprint(totalProduced)\nprint(excess)",
+      "extra": "Output the size of the next batch if production were to continue.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "FACTORY BATCHES",
+          "2, 4, 6, 8 ..."
+        ],
+        "caption": "Update an increment as well as a running total and repetition counter."
+      },
+      "trace": {
+        "input": "7",
+        "headers": [
+          "Line",
+          "target",
+          "nextBatchSize",
+          "totalProduced",
+          "batchCount",
+          "excess",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          6,
+          7,
+          8,
+          9,
+          6,
+          7,
+          8,
+          9,
+          6,
+          11,
+          12,
+          13,
+          14
+        ],
+        "algorithm": "Set increase and input target → Initialize values → While below target: add batch, count it, increase next size → Calculate excess → Output."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Set batch increase"
+          ],
+          [
+            "io",
+            "Input production target"
+          ],
+          [
+            "process",
+            "Initialize production values"
+          ]
+        ],
+        "decision": "Total < target?",
+        "loop": [
+          [
+            "process",
+            "Add current batch"
+          ],
+          [
+            "process",
+            "Increase batch count"
+          ],
+          [
+            "process",
+            "Increase next batch size"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "Calculate excess"
+          ],
+          [
+            "io",
+            "Output count, total, excess"
+          ]
+        ]
+      }
+    }
+  }
+]

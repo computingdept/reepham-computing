@@ -1,1 +1,3902 @@
-[{"id":"j277-250-ocr-erl","challenge_id":"j277-250","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"250","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["String manipulation"],"learningFocus":"Use sentinel-terminated parallel scanning to find a longest common prefix without relying on short-circuit evaluation.","req":["Input both route codes and append different sentinel characters to their ends.","Initialise the index to zero and advance while the characters at that index match.","Output the index where the scan stops, which equals the common-prefix length."],"hints":["Use firstRoute + \"#\" and secondRoute + \"!\". Neither sentinel may appear in the input.","Compare substring(index,1) on both extended strings in a while loop.","Increase index only when the characters match; print index after the loop."],"inlineHints":["Use firstRoute + \"#\" and secondRoute + \"!\". Neither sentinel may appear in the input.","Compare substring(index,1) on both extended strings in a while loop.","Increase index only when the characters match; print index after the loop."],"developmentChecks":["Enter AB12 and AB9. Check the extended values are AB12# and AB9!.","Trace index 0, 1, 2; the comparison stops at index 2.","Test identical codes, a shorter prefix and codes differing at index 0."],"tests":[["AB12, AB9","2","Normal"],["A, B","0","Boundary"],["ABC, ABC","3","Boundary"],["AB, ABC","2","Boundary"],["ABC, AB","2","Boundary"],["X1Z, X1Y","2","Normal"]],"code":"firstRoute = input(\"First route\")\nsecondRoute = input(\"Second route\")\nfirstRoute = firstRoute + \"#\"\nsecondRoute = secondRoute + \"!\"\nindex = 0\nwhile firstRoute.substring(index,1) == secondRoute.substring(index,1)\n    index = index + 1\nendwhile\nprint(index)","extra":"Also display the first route's common prefix when its length is greater than zero, using selection.","visual":{"kind":"example","lines":["COMMON PREFIX","AB12, AB9"],"caption":"Example input"},"trace":{"input":"AB12, AB9","multipleInputs":true,"headers":["Line","firstRoute","secondRoute","index","Output"],"execution":[1,2,3,4,5,6,7,6,7,6,9],"algorithm":"Input codes → Append different sentinels → Scan matching characters → Output match count."},"flow":{"kind":"iteration","steps":[["io","Input both route codes"],["process","Append different sentinels"],["process","Set index = 0"]],"decision":"Current characters match?","loop":[["process","Increase index by 1"]],"after":[["io","Output index"]]}}},{"id":"j277-251-ocr-erl","challenge_id":"j277-251","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"251","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["String manipulation"],"learningFocus":"Use a string as a lookup table and convert fixed-width numeric groups to zero-based positions.","req":["Input the encoded message and initialise an empty decoded string and alphabet lookup string.","Calculate the number of digit pairs. Loop through them, extracting two digits, casting to an integer and subtracting one for the alphabet index.","Extract the corresponding letter, append it to the decoded string and output the result after the loop."],"hints":["Use \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\" as the lookup string; number of pairs is encoded.length DIV 2.","For pairNumber starting at zero, extract encoded.substring(pairNumber * 2,2) and cast with int().","Use alphabet.substring(letterNumber - 1,1) and append to decoded."],"inlineHints":["Use \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\" as the lookup string; number of pairs is encoded.length DIV 2.","For pairNumber starting at zero, extract encoded.substring(pairNumber * 2,2) and cast with int().","Use alphabet.substring(letterNumber - 1,1) and append to decoded."],"developmentChecks":["Enter 030120 and check there are three pairs.","Check 03, 01 and 20 become indices 2, 0 and 19, giving C, A and T.","Check CAT is the only final output."],"tests":[["030120","CAT","Normal"],["01","A","Boundary"],["26","Z","Boundary"],["260126","ZAZ","Normal"],["0805121215","HELLO","Normal"]],"code":"encoded = input(\"Encoded message\")\nalphabet = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\ndecoded = \"\"\npairCount = encoded.length DIV 2\nfor pairNumber = 0 to pairCount - 1\n    digitPair = encoded.substring(pairNumber * 2,2)\n    letterNumber = int(digitPair)\n    letter = alphabet.substring(letterNumber - 1,1)\n    decoded = decoded + letter\nnext pairNumber\nprint(decoded)","extra":"Design an encoder for the reverse transformation.","visual":{"kind":"example","lines":["NUMBER-PAIR DECODER","030120"],"caption":"Example input"},"trace":{"input":"030120","multipleInputs":false,"headers":["Line","encoded","pairCount","pairNumber","digitPair","letterNumber","letter","decoded","Output"],"execution":[1,2,3,4,5,6,7,8,9,5,6,7,8,9,5,6,7,8,9,11],"algorithm":"Input digits → Initialise alphabet and result → Read pairs, convert to index and extract letters → Output decoded text."},"flow":{"kind":"iteration","steps":[["io","Input encoded message"],["process","Set alphabet and empty result"],["process","Find pair count; pair = 0"]],"decision":"Pair number < pair count?","loop":[["process","Extract two digits"],["process","Cast and find alphabet index"],["process","Append decoded letter"],["process","Increase pair number"]],"after":[["io","Output decoded message"]]}}},{"id":"j277-252-ocr-erl","challenge_id":"j277-252","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"252","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["1D arrays"],"learningFocus":"Update an existing array element using its current value.","req":["Create a three-element array containing 5, 8 and 3.","Input the shelf index and number to add.","Add the quantity to the selected element and display its new value."],"hints":["Declare array stock[3] and assign each element individually.","Use int(input(...)) for both inputs.","Use stock[shelf] = stock[shelf] + added."],"inlineHints":["Declare array stock[3] and assign each element individually.","Use int(input(...)) for both inputs.","Use stock[shelf] = stock[shelf] + added."],"developmentChecks":["Temporarily print stock[1]; check it is 8.","Enter 1 and 4.","Check the updated quantity is 12."],"tests":[["1, 4","12","Normal"],["0, 0","5","Boundary"],["2, 1","4","Boundary"],["0, 10","15","Normal"]],"code":"array stock[3]\nstock[0] = 5\nstock[1] = 8\nstock[2] = 3\nshelf = int(input(\"Shelf index\"))\nadded = int(input(\"Quantity to add\"))\nstock[shelf] = stock[shelf] + added\nprint(stock[shelf])","extra":"Display the original quantity before updating it.","visual":{"kind":"example","lines":["RESTOCK A SHELF","1, 4"],"caption":"Example input"},"trace":{"input":"1, 4","multipleInputs":true,"headers":["Line","shelf","added","stock[0]","stock[1]","stock[2]","Output"],"execution":[1,2,3,4,5,6,7,8],"algorithm":"Create stock array → Input shelf and quantity → Update selected element → Output new quantity."},"flow":{"kind":"sequence","steps":[["process","Store three quantities"],["io","Input shelf and quantity"],["process","Add to selected element"],["io","Output updated quantity"]]}}},{"id":"j277-253-ocr-erl","challenge_id":"j277-253","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"253","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["1D arrays"],"learningFocus":"Swap two stored elements without losing either value.","req":["Declare a two-element array and input the two names into its elements.","Use a temporary variable to swap the elements.","Display both names in their new order."],"hints":["Declare array performers[2]; use indices 0 and 1.","Save performers[0] before overwriting it.","Print performers[0] and performers[1] separately."],"inlineHints":["Declare array performers[2]; use indices 0 and 1.","Save performers[0] before overwriting it.","Print performers[0] and performers[1] separately."],"developmentChecks":["Enter Ada then Ben. Check the original order.","Temporarily display the saved name; it should be Ada.","Check Ben then Ada appear on separate lines."],"tests":[["Ada, Ben","Ben\nAda","Normal"],["A, Z","Z\nA","Boundary"],["Sam, Sam","Sam\nSam","Normal"],["Jo, Lee","Lee\nJo","Normal"]],"code":"array performers[2]\nperformers[0] = input(\"First name\")\nperformers[1] = input(\"Second name\")\nsavedName = performers[0]\nperformers[0] = performers[1]\nperformers[1] = savedName\nprint(performers[0])\nprint(performers[1])","extra":"Use three performers and swap the first and last.","visual":{"kind":"example","lines":["SWAP PLACES","Ada, Ben"],"caption":"Example input"},"trace":{"input":"Ada, Ben","multipleInputs":true,"headers":["Line","performers[0]","performers[1]","savedName","Output"],"execution":[1,2,3,4,5,6,7,8],"algorithm":"Input two array elements → Save first element → Swap values → Output new order."},"flow":{"kind":"sequence","steps":[["io","Input two array elements"],["process","Save first element"],["process","Copy second to first"],["process","Copy saved name to second"],["io","Output both names"]]}}},{"id":"j277-254-ocr-erl","challenge_id":"j277-254","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"254","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["1D arrays"],"learningFocus":"Translate one-based choices into zero-based array indices and combine two lookups.","req":["Store the three prices in an array.","Input two activity numbers from 1 to 3.","Look up both prices using the correct indices, add and display them."],"hints":["Declare array prices[3] and store each price.","Use int(input(...)) for both choices.","Subtract 1 from each activity number before accessing prices."],"inlineHints":["Declare array prices[3] and store each price.","Use int(input(...)) for both choices.","Subtract 1 from each activity number before accessing prices."],"developmentChecks":["Check prices[0] is 4.","Enter activity numbers 1 and 3.","Check the combined price is 13."],"tests":[["1, 3","13","Boundary"],["2, 2","14","Normal"],["1, 1","8","Boundary"],["3, 3","18","Boundary"]],"code":"array prices[3]\nprices[0] = 4\nprices[1] = 7\nprices[2] = 9\nfirstChoice = int(input(\"First activity\"))\nsecondChoice = int(input(\"Second activity\"))\ntotal = prices[firstChoice - 1] + prices[secondChoice - 1]\nprint(total)","extra":"Display the two individual prices before the total.","visual":{"kind":"example","lines":["TWO ACTIVITIES","1, 3"],"caption":"Example input"},"trace":{"input":"1, 3","multipleInputs":true,"headers":["Line","firstChoice","secondChoice","total","Output"],"execution":[1,2,3,4,5,6,7,8],"algorithm":"Store prices → Input two activity numbers → Convert to indices and add prices → Output total."},"flow":{"kind":"sequence","steps":[["process","Store three prices"],["io","Input activity numbers"],["process","Look up and add prices"],["io","Output total"]]}}},{"id":"j277-255-ocr-erl","challenge_id":"j277-255","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"255","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["1D arrays"],"learningFocus":"Guard an array lookup using both index bounds.","req":["Store the three route names in an array.","Input a whole-number index.","If the index is between 0 and 2 inclusive, display the corresponding name; otherwise display Invalid index."],"hints":["Declare array routes[3] and assign the strings.","Use int(input(...)).","Use index >= 0 AND index <= 2 before accessing routes[index]."],"inlineHints":["Declare array routes[3] and assign the strings.","Use int(input(...)).","Use index >= 0 AND index <= 2 before accessing routes[index]."],"developmentChecks":["Check routes[0] is Coast.","Enter 2 and then -1 in separate runs.","Check 2 gives Village and -1 or 3 gives Invalid index."],"tests":[["1","City","Normal"],["0","Coast","Boundary"],["2","Village","Boundary"],["-1","Invalid index","Invalid"],["3","Invalid index","Invalid"]],"code":"array routes[3]\nroutes[0] = \"Coast\"\nroutes[1] = \"City\"\nroutes[2] = \"Village\"\nindex = int(input(\"Route index\"))\nif index >= 0 AND index <= 2 then\n    print(routes[index])\nelse\n    print(\"Invalid index\")\nendif","extra":"Extend the array by adding a fourth route.","visual":{"kind":"example","lines":["BUS ROUTE LOOKUP","1"],"caption":"Example input"},"trace":{"input":"1","multipleInputs":false,"headers":["Line","index","index valid","Output"],"execution":[1,2,3,4,5,6,7],"algorithm":"Store route names → Input index → Check bounds → Output selected route or error."},"flow":{"kind":"selection","steps":[["process","Store route names"],["io","Input route index"]],"decision":"Index 0 to 2?","yes":"Output route name","no":"Output Invalid index"}}},{"id":"j277-256-ocr-erl","challenge_id":"j277-256","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"256","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["1D arrays"],"learningFocus":"Compare two stored array elements to select the minimum.","req":["Declare a two-element array and input the two times.","Compare the values at indices 0 and 1.","Display the smaller value, or the first value when equal."],"hints":["Use array times[2] and int(input(...)) for each element.","Use times[0] <= times[1].","Use if, else and endif to display one element."],"inlineHints":["Use array times[2] and int(input(...)) for each element.","Use times[0] <= times[1].","Use if, else and endif to display one element."],"developmentChecks":["Enter 30 and 28. Check both values are stored.","Check the comparison is false.","Check 28 appears; try equal times too."],"tests":[["30, 28","28","Normal"],["15, 20","15","Normal"],["25, 25","25","Boundary"],["1, 2","1","Boundary"]],"code":"array times[2]\ntimes[0] = int(input(\"First time\"))\ntimes[1] = int(input(\"Second time\"))\nif times[0] <= times[1] then\n    print(times[0])\nelse\n    print(times[1])\nendif","extra":"Display the winning swimmer's number instead, with swimmer 1 winning ties.","visual":{"kind":"example","lines":["COMPARE TIMES","30, 28"],"caption":"Example input"},"trace":{"input":"30, 28","multipleInputs":true,"headers":["Line","times[0]","times[1]","comparison","Output"],"execution":[1,2,3,4,7],"algorithm":"Input two times into array → Compare elements → Output lower time."},"flow":{"kind":"selection","steps":[["io","Input both array elements"]],"decision":"First time ≤ second?","yes":"Output first time","no":"Output second time"}}},{"id":"j277-257-ocr-erl","challenge_id":"j277-257","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"257","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["1D arrays"],"learningFocus":"Use a calculated neighbouring index to compare array elements.","req":["Store the four colours in an array.","Input a valid index from 0 to 2.","Compare the colour at that index with the colour at index + 1; display Same or Different."],"hints":["Use array colours[4] and assign each string.","Use int(input(...)) for the index.","Compare colours[index] == colours[index + 1]."],"inlineHints":["Use array colours[4] and assign each string.","Use int(input(...)) for the index.","Compare colours[index] == colours[index + 1]."],"developmentChecks":["Check colours[1] and colours[2] both contain Blue.","Enter index 1.","Check 1 gives Same and 0 or 2 gives Different."],"tests":[["1","Same","Normal"],["0","Different","Boundary"],["2","Different","Boundary"]],"code":"array colours[4]\ncolours[0] = \"Red\"\ncolours[1] = \"Blue\"\ncolours[2] = \"Blue\"\ncolours[3] = \"Green\"\nindex = int(input(\"First panel index\"))\nif colours[index] == colours[index + 1] then\n    print(\"Same\")\nelse\n    print(\"Different\")\nendif","extra":"Display the two colours before the decision.","visual":{"kind":"example","lines":["NEIGHBOURING COLOURS","1"],"caption":"Example input"},"trace":{"input":"1","multipleInputs":false,"headers":["Line","index","colours[index]","colours[index + 1]","Output"],"execution":[1,2,3,4,5,6,7,8],"algorithm":"Store panel colours → Input index → Compare neighbouring elements → Output result."},"flow":{"kind":"selection","steps":[["process","Store four colours"],["io","Input first panel index"]],"decision":"Neighbouring colours equal?","yes":"Output Same","no":"Output Different"}}},{"id":"j277-258-ocr-erl","challenge_id":"j277-258","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"258","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["1D arrays"],"learningFocus":"Populate an array using a loop, then retrieve two known elements.","req":["Declare an array with three elements.","Use a for loop to input a name into each element in order.","After the loop display the first and last names."],"hints":["Use array players[3].","Loop from index 0 to 2; assign input() to players[index].","Print players[0] and players[2] outside the loop."],"inlineHints":["Use array players[3].","Loop from index 0 to 2; assign input() to players[index].","Print players[0] and players[2] outside the loop."],"developmentChecks":["Check the array has three positions.","Enter Ada, Ben and Cy; check the indices are 0, 1, 2.","Check Ada and Cy are displayed."],"tests":[["Ada, Ben, Cy","Ada\nCy","Normal"],["A, B, C","A\nC","Boundary"],["Jo, Jo, Jo","Jo\nJo","Normal"],["Ali, Eve, Max","Ali\nMax","Normal"]],"code":"array players[3]\nfor index = 0 to 2\n    players[index] = input(\"Player name\")\nnext index\nprint(players[0])\nprint(players[2])","extra":"Also display the middle name.","visual":{"kind":"example","lines":["REGISTER ENTRIES","Ada, Ben, Cy"],"caption":"Example input"},"trace":{"input":"Ada, Ben, Cy","multipleInputs":true,"headers":["Line","index","players[0]","players[1]","players[2]","Output"],"execution":[1,2,3,2,3,2,3,5,6],"algorithm":"Declare players → Repeat three times: input into indexed element → Output first and last."},"flow":{"kind":"iteration","steps":[["process","Declare three-element array"],["process","Set index = 0"]],"decision":"Index ≤ 2?","loop":[["io","Input name into element"],["process","Increase index by 1"]],"after":[["io","Output first and last names"]]}}},{"id":"j277-259-ocr-erl","challenge_id":"j277-259","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"259","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["1D arrays"],"learningFocus":"Traverse an array backwards for a user-specified number of elements.","req":["Store the four group names in an array.","Input how many groups to call (1–4) and set the index to 3.","Repeat that many times: display the indexed group and decrease the index by one."],"hints":["Declare array groups[4] and assign each name.","Use int(input(...)) and index = 3.","Use a for loop from 1 to count; print groups[index] and subtract one from index."],"inlineHints":["Declare array groups[4] and assign each name.","Use int(input(...)) and index = 3.","Use a for loop from 1 to count; print groups[index] and subtract one from index."],"developmentChecks":["Check groups[3] is Green.","Enter 2; the indices used should be 3 and 2.","Check Green then Blue appear; entering 4 should display all four."],"tests":[["2","Green\nBlue","Normal"],["1","Green","Boundary"],["4","Green\nBlue\nGold\nRed","Boundary"],["3","Green\nBlue\nGold","Normal"]],"code":"array groups[4]\ngroups[0] = \"Red\"\ngroups[1] = \"Gold\"\ngroups[2] = \"Blue\"\ngroups[3] = \"Green\"\ncount = int(input(\"Number to call\"))\nindex = 3\nfor callNumber = 1 to count\n    print(groups[index])\n    index = index - 1\nnext callNumber","extra":"Start from the first group and display the requested number in forward order.","visual":{"kind":"example","lines":["REVERSE QUEUE","2"],"caption":"Example input"},"trace":{"input":"2","multipleInputs":false,"headers":["Line","count","callNumber","index","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,8,9,10],"algorithm":"Store group names → Input count → Set last index → Output and decrement index for each call."},"flow":{"kind":"iteration","steps":[["process","Store four group names"],["io","Input number to call"],["process","Set index = 3; call = 1"]],"decision":"Call number ≤ count?","loop":[["io","Output indexed group"],["process","Decrease index by 1"],["process","Increase call number"]],"after":[]}}},{"id":"j277-260-ocr-erl","challenge_id":"j277-260","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"260","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["1D arrays"],"learningFocus":"Accumulate a user-selected prefix of a stored array.","req":["Create an array with counts 6, 0, 4 and 9.","Input the number of boxes to include and initialise total to zero.","Loop over the required array elements, add each to total and display the result after the loop."],"hints":["Use array donations[4] and assign the counts.","Use int(input(...)) for boxCount and total = 0.","Loop from index 0 to boxCount - 1 and add donations[index]."],"inlineHints":["Use array donations[4] and assign the counts.","Use int(input(...)) for boxCount and total = 0.","Loop from index 0 to boxCount - 1 and add donations[index]."],"developmentChecks":["Check the four values are stored.","Enter 3 and check total starts at 0.","Check the running totals 6, 6, 10 and final output 10."],"tests":[["3","10","Normal"],["1","6","Boundary"],["4","19","Boundary"],["2","6","Normal"]],"code":"array donations[4]\ndonations[0] = 6\ndonations[1] = 0\ndonations[2] = 4\ndonations[3] = 9\nboxCount = int(input(\"Number of boxes\"))\ntotal = 0\nfor index = 0 to boxCount - 1\n    total = total + donations[index]\nnext index\nprint(total)","extra":"Display the mean donation count for the selected boxes.","visual":{"kind":"example","lines":["WEEKLY DONATIONS","3"],"caption":"Example input"},"trace":{"input":"3","multipleInputs":false,"headers":["Line","boxCount","index","total","Output"],"execution":[1,2,3,4,5,6,7,8,9,8,9,8,9,11],"algorithm":"Store donations → Input count and initialise total → Add selected elements in order → Output total."},"flow":{"kind":"iteration","steps":[["process","Store four counts"],["io","Input number of boxes"],["process","Set total = 0; index = 0"]],"decision":"Index < box count?","loop":[["process","Add indexed donation count"],["process","Increase index by 1"]],"after":[["io","Output total"]]}}},{"id":"j277-261-ocr-erl","challenge_id":"j277-261","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"261","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["1D arrays"],"learningFocus":"Shift array elements in a safe assignment order.","req":["Declare an array containing the initial readings and input the new temperature.","Shift the old readings one position towards index 0, then store the new reading at index 2.","Display the three updated elements in order."],"hints":["Use array readings[3] and int(input(...)).","Copy readings[1] into readings[0] before changing readings[1].","Use three print statements; no loop is needed."],"inlineHints":["Use array readings[3] and int(input(...)).","Copy readings[1] into readings[0] before changing readings[1].","Use three print statements; no loop is needed."],"developmentChecks":["Enter 15 and check the initial array is 8, 12, 10.","Check the first two positions become 12 and 10, not two copies of 10.","Check the output is 12, 10, 15 on separate lines."],"tests":[["15","12\n10\n15","Normal"],["0","12\n10\n0","Normal"],["-4","12\n10\n-4","Normal"],["10","12\n10\n10","Normal"]],"code":"array readings[3]\nreadings[0] = 8\nreadings[1] = 12\nreadings[2] = 10\nnewReading = int(input(\"New temperature\"))\nreadings[0] = readings[1]\nreadings[1] = readings[2]\nreadings[2] = newReading\nprint(readings[0])\nprint(readings[1])\nprint(readings[2])","extra":"Extend the rolling history to four readings.","visual":{"kind":"example","lines":["ROLLING READINGS","15"],"caption":"Example input"},"trace":{"input":"15","multipleInputs":false,"headers":["Line","newReading","readings[0]","readings[1]","readings[2]","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11],"algorithm":"Store initial readings → Input next reading → Shift left in order → Store new reading → Output array."},"flow":{"kind":"sequence","steps":[["process","Store initial readings"],["io","Input new temperature"],["process","Shift readings left"],["process","Store newest reading"],["io","Output all three readings"]]}}},{"id":"j277-262-ocr-erl","challenge_id":"j277-262","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"262","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["1D arrays"],"learningFocus":"Use input-derived indices as frequency counters.","req":["Declare a three-element counts array and initialise every element to zero.","Input and count each of the three votes using its candidate number minus one as the index.","Display the three counts in candidate order."],"hints":["Use counts[0] = 0 and equivalent assignments for the other two.","For each vote, use counts[vote - 1] = counts[vote - 1] + 1. Repeat the input and assignment statements three times.","Print the three elements individually."],"inlineHints":["Use counts[0] = 0 and equivalent assignments for the other two.","For each vote, use counts[vote - 1] = counts[vote - 1] + 1. Repeat the input and assignment statements three times.","Print the three elements individually."],"developmentChecks":["Check the initial totals are all zero.","Enter 2, 2, 1 and check the second count increases twice.","Check the final counts are 1, 2, 0."],"tests":[["2, 2, 1","1\n2\n0","Normal"],["1, 1, 1","3\n0\n0","Boundary"],["3, 3, 3","0\n0\n3","Boundary"],["1, 2, 3","1\n1\n1","Normal"]],"code":"array counts[3]\ncounts[0] = 0\ncounts[1] = 0\ncounts[2] = 0\nvote = int(input(\"First vote\"))\ncounts[vote - 1] = counts[vote - 1] + 1\nvote = int(input(\"Second vote\"))\ncounts[vote - 1] = counts[vote - 1] + 1\nvote = int(input(\"Third vote\"))\ncounts[vote - 1] = counts[vote - 1] + 1\nprint(counts[0])\nprint(counts[1])\nprint(counts[2])","extra":"Add a fourth vote.","visual":{"kind":"example","lines":["THREE VOTES","2, 2, 1"],"caption":"Example input"},"trace":{"input":"2, 2, 1","multipleInputs":true,"headers":["Line","vote","counts[0]","counts[1]","counts[2]","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13],"algorithm":"Initialise counts → Input and count three votes individually → Output candidate totals."},"flow":{"kind":"sequence","steps":[["process","Initialise three counts"],["io","Input first vote"],["process","Increment selected count"],["io","Input second vote"],["process","Increment selected count"],["io","Input third vote"],["process","Increment selected count"],["io","Output all counts"]]}}},{"id":"j277-263-ocr-erl","challenge_id":"j277-263","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"263","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["1D arrays"],"learningFocus":"Use a shared index across parallel arrays to retrieve related data.","req":["Declare and populate separate arrays for names and prices in the stated order.","Input the item index and quantity, and calculate the total price using the indexed price.","Display the indexed name, a colon and the total without spaces."],"hints":["Declare array names[3] and array prices[3].","Both arrays use the same item index; multiply prices[index] by quantity.","Use str(total) to concatenate the integer with the name."],"inlineHints":["Declare array names[3] and array prices[3].","Both arrays use the same item index; multiply prices[index] by quantity.","Use str(total) to concatenate the integer with the name."],"developmentChecks":["Check names[1] is Pad and prices[1] is 5.","Enter index 1 and quantity 3; check total is 15.","Check Pad:15 appears, then try index 2 and zero quantity."],"tests":[["1, 3","Pad:15","Normal"],["0, 1","Pen:2","Boundary"],["2, 0","Folder:0","Boundary"],["2, 4","Folder:28","Normal"]],"code":"array names[3]\narray prices[3]\nnames[0] = \"Pen\"\nnames[1] = \"Pad\"\nnames[2] = \"Folder\"\nprices[0] = 2\nprices[1] = 5\nprices[2] = 7\nindex = int(input(\"Item index\"))\nquantity = int(input(\"Quantity\"))\ntotal = prices[index] * quantity\nprint(names[index] + \":\" + str(total))","extra":"Also display the unit price.","visual":{"kind":"example","lines":["PICK AND PACK","1, 3"],"caption":"Example input"},"trace":{"input":"1, 3","multipleInputs":true,"headers":["Line","index","quantity","total","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12],"algorithm":"Store parallel arrays → Input index and quantity → Calculate cost from matching price → Output name and total."},"flow":{"kind":"sequence","steps":[["process","Store names and prices"],["io","Input index and quantity"],["process","Calculate selected item cost"],["io","Output name and total"]]}}},{"id":"j277-264-ocr-erl","challenge_id":"j277-264","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"264","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["1D arrays"],"learningFocus":"Compare aggregates of separate fixed array sections.","req":["Declare a four-element array and input all four times.","Add the first pair to get team A's total and the last pair for team B.","Use selection to display A if its total is lower; otherwise display B."],"hints":["Input into times[0] through times[3].","Use times[0] + times[1] and times[2] + times[3].","Use < rather than <= because team B wins ties."],"inlineHints":["Input into times[0] through times[3].","Use times[0] + times[1] and times[2] + times[3].","Use < rather than <= because team B wins ties."],"developmentChecks":["Enter 12, 13, 14, 15; check the array.","Check totals 25 and 29.","Check A is displayed and a tied case displays B."],"tests":[["12, 13, 14, 15","A","Normal"],["15, 16, 12, 13","B","Normal"],["10, 20, 15, 15","B","Boundary"],["1, 1, 1, 2","A","Boundary"]],"code":"array times[4]\ntimes[0] = int(input(\"A runner 1\"))\ntimes[1] = int(input(\"A runner 2\"))\ntimes[2] = int(input(\"B runner 1\"))\ntimes[3] = int(input(\"B runner 2\"))\ntotalA = times[0] + times[1]\ntotalB = times[2] + times[3]\nif totalA < totalB then\n    print(\"A\")\nelse\n    print(\"B\")\nendif","extra":"Change the rule so team A wins ties.","visual":{"kind":"example","lines":["RELAY TEAMS","12, 13, 14, 15"],"caption":"Example input"},"trace":{"input":"12, 13, 14, 15","multipleInputs":true,"headers":["Line","times","totalA","totalB","totalA < totalB","Output"],"execution":[1,2,3,4,5,6,7,8,9],"algorithm":"Input four times → Sum each pair → Compare totals → Output winning team."},"flow":{"kind":"selection","steps":[["io","Input four times"],["process","Calculate both team totals"]],"decision":"Team A total lower?","yes":"Output A","no":"Output B"}}},{"id":"j277-265-ocr-erl","challenge_id":"j277-265","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"265","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["1D arrays"],"learningFocus":"Use modulo to calculate a wraparound neighbour and combine two indexed conditions.","req":["Store the four occupancy values in an array.","Input a valid starting index and calculate the next index, wrapping from 3 to 0.","Display Available only if both indexed values are zero; otherwise display Unavailable."],"hints":["Declare array seats[4] and assign the stated values.","Use nextIndex = (startIndex + 1) MOD 4.","Join both equality comparisons with AND."],"inlineHints":["Declare array seats[4] and assign the stated values.","Use nextIndex = (startIndex + 1) MOD 4.","Join both equality comparisons with AND."],"developmentChecks":["Check seats[2] is 1.","Enter 3 and check nextIndex becomes 0.","Check 3 is Available and 2 is Unavailable."],"tests":[["3","Available","Boundary"],["0","Available","Boundary"],["1","Unavailable","Normal"],["2","Unavailable","Normal"]],"code":"array seats[4]\nseats[0] = 0\nseats[1] = 0\nseats[2] = 1\nseats[3] = 0\nstartIndex = int(input(\"Starting seat\"))\nnextIndex = (startIndex + 1) MOD 4\nif seats[startIndex] == 0 AND seats[nextIndex] == 0 then\n    print(\"Available\")\nelse\n    print(\"Unavailable\")\nendif","extra":"Change the stored occupancy pattern and predict new results.","visual":{"kind":"example","lines":["TWO EMPTY SEATS","3"],"caption":"Example input"},"trace":{"input":"3","multipleInputs":false,"headers":["Line","startIndex","nextIndex","seats[startIndex]","seats[nextIndex]","Output"],"execution":[1,2,3,4,5,6,7,8,9],"algorithm":"Store occupancy → Input start → Calculate circular neighbour → Check both seats → Output availability."},"flow":{"kind":"selection","steps":[["process","Store seat occupancy"],["io","Input starting seat"],["process","Calculate next circular index"]],"decision":"Both seats free?","yes":"Output Available","no":"Output Unavailable"}}},{"id":"j277-266-ocr-erl","challenge_id":"j277-266","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"266","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["1D arrays"],"learningFocus":"Combine adjacent element comparisons to classify order.","req":["Declare an array and store the three readings in input order.","Compare the first with the second and the second with the third.","Display Ordered only if both comparisons show non-decreasing order."],"hints":["Use array readings[3] and int(input(...)).","Use readings[0] <= readings[1] and readings[1] <= readings[2].","Join conditions with AND; use selection to display a message."],"inlineHints":["Use array readings[3] and int(input(...)).","Use readings[0] <= readings[1] and readings[1] <= readings[2].","Join conditions with AND; use selection to display a message."],"developmentChecks":["Enter 2, 4, 4 and check all three elements.","Check both comparisons are true, including the equal pair.","Check Ordered is displayed and 2, 5, 3 gives Not ordered."],"tests":[["2, 4, 4","Ordered","Normal"],["5, 5, 5","Ordered","Boundary"],["1, 2, 3","Ordered","Normal"],["3, 2, 4","Not ordered","Normal"],["2, 5, 3","Not ordered","Normal"]],"code":"array readings[3]\nreadings[0] = int(input(\"First reading\"))\nreadings[1] = int(input(\"Second reading\"))\nreadings[2] = int(input(\"Third reading\"))\nif readings[0] <= readings[1] AND readings[1] <= readings[2] then\n    print(\"Ordered\")\nelse\n    print(\"Not ordered\")\nendif","extra":"Change the comparisons to require strictly increasing readings.","visual":{"kind":"example","lines":["READING ORDER","2, 4, 4"],"caption":"Example input"},"trace":{"input":"2, 4, 4","multipleInputs":true,"headers":["Line","readings[0]","readings[1]","readings[2]","Output"],"execution":[1,2,3,4,5,6],"algorithm":"Input readings → Check adjacent pairs → Output order classification."},"flow":{"kind":"selection","steps":[["io","Input three readings"]],"decision":"Both pairs non-decreasing?","yes":"Output Ordered","no":"Output Not ordered"}}},{"id":"j277-267-ocr-erl","challenge_id":"j277-267","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"267","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["1D arrays"],"learningFocus":"Use an extra sentinel element to guarantee a safe linear search.","req":["Declare an array with five positions, store the four codes and input the target into the extra position.","Start index at 0 and repeat while the indexed element differs from the target, increasing index by one.","Display the final index: 0–3 for the first match, 4 if absent."],"hints":["The fifth element is deliberately set to the target, not a fixed code.","Use while codes[index] != target; the sentinel makes the loop stop safely.","Do not add one to the result; output 4 for absent codes."],"inlineHints":["The fifth element is deliberately set to the target, not a fixed code.","Use while codes[index] != target; the sentinel makes the loop stop safely.","Do not add one to the result; output 4 for absent codes."],"developmentChecks":["Enter 27 and check codes[4] becomes 27.","Trace index 0 then 1, where the loop stops.","Check 14 returns 0, and 99 returns 4 without an invalid access."],"tests":[["27","1","Normal"],["14","0","Boundary"],["36","3","Boundary"],["99","4","Boundary"],["-1","4","Normal"]],"code":"array codes[5]\ncodes[0] = 14\ncodes[1] = 27\ncodes[2] = 14\ncodes[3] = 36\ntarget = int(input(\"Target\"))\ncodes[4] = target\nindex = 0\nwhile codes[index] != target\n    index = index + 1\nendwhile\nprint(index)","extra":"Explain why the duplicate code 14 returns index 0 rather than 2.","visual":{"kind":"example","lines":["FIND A CODE","27"],"caption":"Example input"},"trace":{"input":"27","multipleInputs":false,"headers":["Line","target","codes[4]","index","codes[index]","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,9,12],"algorithm":"Store codes → Append target sentinel → Scan until match → Output first matching index."},"flow":{"kind":"iteration","steps":[["process","Store four codes"],["io","Input target"],["process","Store sentinel; set index = 0"]],"decision":"Indexed code differs?","loop":[["process","Increase index by 1"]],"after":[["io","Output index"]]}}},{"id":"j277-268-ocr-erl","challenge_id":"j277-268","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"268","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["1D arrays"],"learningFocus":"Traverse adjacent pairs using the previous index.","req":["Declare an array and input four readings into its elements using individual assignments.","Use a loop from index 1 to 3 to calculate readings[index] minus readings[index - 1].","Display each difference inside the loop."],"hints":["Use array readings[4] and four input assignments.","Start at 1 so index - 1 is always valid.","Store the difference and print it before next index."],"inlineHints":["Use array readings[4] and four input assignments.","Start at 1 so index - 1 is always valid.","Store the difference and print it before next index."],"developmentChecks":["Enter 10, 13, 13, 9 and check the array.","Check the differences are 3, 0 and -4.","Check exactly three output lines appear."],"tests":[["10, 13, 13, 9","3\n0\n-4","Normal"],["0, 0, 0, 0","0\n0\n0","Boundary"],["1, 2, 3, 4","1\n1\n1","Normal"],["9, 6, 3, 0","-3\n-3\n-3","Normal"]],"code":"array readings[4]\nreadings[0] = int(input(\"Reading 1\"))\nreadings[1] = int(input(\"Reading 2\"))\nreadings[2] = int(input(\"Reading 3\"))\nreadings[3] = int(input(\"Reading 4\"))\nfor index = 1 to 3\n    difference = readings[index] - readings[index - 1]\n    print(difference)\nnext index","extra":"Calculate the total change from the first to last reading.","visual":{"kind":"example","lines":["CHANGE BETWEEN READINGS","10, 13, 13, 9"],"caption":"Example input"},"trace":{"input":"10, 13, 13, 9","multipleInputs":true,"headers":["Line","readings","index","difference","Output"],"execution":[1,2,3,4,5,6,7,8,6,7,8,6,7,8],"algorithm":"Input readings into array → Visit indices 1–3 → Subtract previous reading → Output each difference."},"flow":{"kind":"iteration","steps":[["io","Input four readings"],["process","Set index = 1"]],"decision":"Index ≤ 3?","loop":[["process","Calculate adjacent difference"],["io","Output difference"],["process","Increase index by 1"]],"after":[]}}},{"id":"j277-269-ocr-erl","challenge_id":"j277-269","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"269","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["1D arrays"],"learningFocus":"Mutate every array element and accumulate the updated values in one pass.","req":["Declare and populate the four-element stock array; input the addition and initialise total to zero.","Loop through all four indices, update each stored quantity and add the updated quantity to total.","After the loop, output total and stock[2] on separate lines."],"hints":["Use array stock[4] and assign each initial quantity.","Use stock[index] = stock[index] + added before total = total + stock[index].","Keep both print statements after the loop."],"inlineHints":["Use array stock[4] and assign each initial quantity.","Use stock[index] = stock[index] + added before total = total + stock[index].","Keep both print statements after the loop."],"developmentChecks":["Enter 2 and check the initial quantities.","Check updated values 5, 9, 2 and 7, and running totals 5, 14, 16, 23.","Check 23 and 2 are printed."],"tests":[["2","23\n2","Normal"],["0","15\n0","Boundary"],["1","19\n1","Normal"],["10","55\n10","Normal"]],"code":"array stock[4]\nstock[0] = 3\nstock[1] = 7\nstock[2] = 0\nstock[3] = 5\nadded = int(input(\"Addition per item\"))\ntotal = 0\nfor index = 0 to 3\n    stock[index] = stock[index] + added\n    total = total + stock[index]\nnext index\nprint(total)\nprint(stock[2])","extra":"Display the updated first and last quantities as well.","visual":{"kind":"example","lines":["BULK STOCK ADJUSTMENT","2"],"caption":"Example input"},"trace":{"input":"2","multipleInputs":false,"headers":["Line","added","index","stock[index]","total","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,8,9,10,8,9,10,8,9,10,12,13],"algorithm":"Store stock → Input addition and initialise total → Update and sum every element → Output total and third element."},"flow":{"kind":"iteration","steps":[["process","Store initial stock"],["io","Input addition"],["process","Set total = 0; index = 0"]],"decision":"Index ≤ 3?","loop":[["process","Update indexed stock"],["process","Add updated stock to total"],["process","Increase index by 1"]],"after":[["io","Output total and stock[2]"]]}}},{"id":"j277-270-ocr-erl","challenge_id":"j277-270","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"270","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["1D arrays"],"learningFocus":"Build cumulative totals and answer a range query with two array lookups.","req":["Store the four daily counts and declare a cumulative array with five elements.","Calculate the cumulative entries individually starting with zero.","Input the two day numbers and subtract the appropriate cumulative values to output the inclusive total."],"hints":["Use separate arrays visits[4] and cumulative[5].","cumulative[1] = cumulative[0] + visits[0]; continue the pattern.","Use cumulative[lastDay] - cumulative[firstDay - 1]."],"inlineHints":["Use separate arrays visits[4] and cumulative[5].","cumulative[1] = cumulative[0] + visits[0]; continue the pattern.","Use cumulative[lastDay] - cumulative[firstDay - 1]."],"developmentChecks":["Check the visits array is 6, 3, 8, 5.","Check cumulative is 0, 6, 9, 17, 22.","Enter 2, 3 and check 11 is displayed."],"tests":[["2, 3","11","Normal"],["1, 4","22","Boundary"],["4, 4","5","Boundary"],["1, 1","6","Boundary"],["3, 4","13","Normal"]],"code":"array visits[4]\narray cumulative[5]\nvisits[0] = 6\nvisits[1] = 3\nvisits[2] = 8\nvisits[3] = 5\ncumulative[0] = 0\ncumulative[1] = cumulative[0] + visits[0]\ncumulative[2] = cumulative[1] + visits[1]\ncumulative[3] = cumulative[2] + visits[2]\ncumulative[4] = cumulative[3] + visits[3]\nfirstDay = int(input(\"First day\"))\nlastDay = int(input(\"Last day\"))\ntotal = cumulative[lastDay] - cumulative[firstDay - 1]\nprint(total)","extra":"Display the number of included days too.","visual":{"kind":"example","lines":["RANGE TOTAL","2, 3"],"caption":"Example input"},"trace":{"input":"2, 3","multipleInputs":true,"headers":["Line","cumulative[1]","cumulative[2]","cumulative[3]","cumulative[4]","firstDay","lastDay","total","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"algorithm":"Store daily visits → Build cumulative totals → Input day range → Subtract totals → Output range sum."},"flow":{"kind":"sequence","steps":[["process","Store four visit counts"],["process","Build cumulative totals"],["io","Input first and last day"],["process","Subtract cumulative totals"],["io","Output range total"]]}}},{"id":"j277-271-ocr-erl","challenge_id":"j277-271","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"271","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["1D arrays"],"learningFocus":"Use an array value as the index for the next lookup.","req":["Store the four next-gallery indices in an array.","Input the starting index and calculate three successive destinations using each result as the next index.","Display the three destinations in order."],"hints":["Declare array nextGallery[4] and assign the given values.","firstStop = nextGallery[start]; secondStop = nextGallery[firstStop]; follow the same pattern.","Print firstStop, secondStop and thirdStop individually."],"inlineHints":["Declare array nextGallery[4] and assign the given values.","firstStop = nextGallery[start]; secondStop = nextGallery[firstStop]; follow the same pattern.","Print firstStop, secondStop and thirdStop individually."],"developmentChecks":["Check nextGallery[0] contains 2.","Enter 0 and trace the route 0 → 2 → 1 → 3.","Check the outputs are 2, 1 and 3."],"tests":[["0","2\n1\n3","Boundary"],["1","3\n0\n2","Normal"],["2","1\n3\n0","Normal"],["3","0\n2\n1","Boundary"]],"code":"array nextGallery[4]\nnextGallery[0] = 2\nnextGallery[1] = 3\nnextGallery[2] = 1\nnextGallery[3] = 0\nstart = int(input(\"Starting gallery\"))\nfirstStop = nextGallery[start]\nsecondStop = nextGallery[firstStop]\nthirdStop = nextGallery[secondStop]\nprint(firstStop)\nprint(secondStop)\nprint(thirdStop)","extra":"Find the fourth destination and compare it with the starting gallery.","visual":{"kind":"example","lines":["ROUTE CONNECTIONS","0"],"caption":"Example input"},"trace":{"input":"0","multipleInputs":false,"headers":["Line","start","firstStop","secondStop","thirdStop","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12],"algorithm":"Store gallery links → Input start → Follow three indexed links → Output destinations."},"flow":{"kind":"sequence","steps":[["process","Store gallery links"],["io","Input starting gallery"],["process","Find first destination"],["process","Find second destination"],["process","Find third destination"],["io","Output all destinations"]]}}},{"id":"j277-272-ocr-erl","challenge_id":"j277-272","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"272","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["1D arrays"],"learningFocus":"Perform two related indexed updates while preserving a total.","req":["Store the four balances and input both account indices and the amount.","Subtract the amount from the incorrect account and add it to the correct account.","Output the two corrected balances and the sum of all four elements."],"hints":["Use array balances[4] and cast each input to an integer.","Update balances[wrongIndex] and balances[rightIndex] separately.","Add all four balances after the updates to check the total."],"inlineHints":["Use array balances[4] and cast each input to an integer.","Update balances[wrongIndex] and balances[rightIndex] separately.","Add all four balances after the updates to check the total."],"developmentChecks":["Check the initial total is 55.","Enter 1, 2, 7 and check the balances become 13 and 15.","Check output 13, 15, 55; the total is unchanged."],"tests":[["1, 2, 7","13\n15\n55","Normal"],["0, 3, 0","12\n15\n55","Boundary"],["2, 0, 8","0\n20\n55","Boundary"],["3, 1, 15","0\n35\n55","Boundary"]],"code":"array balances[4]\nbalances[0] = 12\nbalances[1] = 20\nbalances[2] = 8\nbalances[3] = 15\nwrongIndex = int(input(\"Incorrect account\"))\nrightIndex = int(input(\"Correct account\"))\namount = int(input(\"Amount\"))\nbalances[wrongIndex] = balances[wrongIndex] - amount\nbalances[rightIndex] = balances[rightIndex] + amount\ntotal = balances[0] + balances[1] + balances[2] + balances[3]\nprint(balances[wrongIndex])\nprint(balances[rightIndex])\nprint(total)","extra":"Display all four corrected balances.","visual":{"kind":"example","lines":["CORRECT A PAYMENT","1, 2, 7"],"caption":"Example input"},"trace":{"input":"1, 2, 7","multipleInputs":true,"headers":["Line","wrongIndex","rightIndex","amount","balances[wrongIndex]","balances[rightIndex]","total","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,14],"algorithm":"Store balances → Input correction → Debit incorrect account and credit correct account → Calculate sum → Output corrected values."},"flow":{"kind":"sequence","steps":[["process","Store account balances"],["io","Input accounts and amount"],["process","Subtract from wrong account"],["process","Add to correct account"],["process","Calculate total balance"],["io","Output balances and total"]]}}},{"id":"j277-273-ocr-erl","challenge_id":"j277-273","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"273","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["1D arrays"],"learningFocus":"Calculate the other indices cyclically and test both possible orders around a proposed median.","req":["Input three scores into an array and read the proposed index.","Calculate the other two indices using MOD 3 and retrieve the three values.","Use a single decision to check whether the proposed value lies between the other two in either order."],"hints":["Declare array scores[3].","The other indices are (chosen + 1) MOD 3 and (chosen + 2) MOD 3.","Use (otherA <= candidate AND candidate <= otherB) OR (otherB <= candidate AND candidate <= otherA)."],"inlineHints":["Declare array scores[3].","The other indices are (chosen + 1) MOD 3 and (chosen + 2) MOD 3.","Use (otherA <= candidate AND candidate <= otherB) OR (otherB <= candidate AND candidate <= otherA)."],"developmentChecks":["Enter 4, 9, 6, 2 and check candidate = 6.","Check otherA and otherB are 4 and 9.","Check Correct is displayed; choosing index 1 should give Incorrect."],"tests":[["4, 9, 6, 2","Correct","Normal"],["4, 9, 6, 1","Incorrect","Normal"],["0, 0, 10, 0","Correct","Boundary"],["10, 0, 10, 1","Incorrect","Boundary"],["5, 5, 5, 2","Correct","Boundary"],["8, 5, 2, 1","Correct","Normal"]],"code":"array scores[3]\nscores[0] = int(input(\"Score 1\"))\nscores[1] = int(input(\"Score 2\"))\nscores[2] = int(input(\"Score 3\"))\nchosen = int(input(\"Proposed index\"))\ncandidate = scores[chosen]\notherA = scores[(chosen + 1) MOD 3]\notherB = scores[(chosen + 2) MOD 3]\nif (otherA <= candidate AND candidate <= otherB) OR (otherB <= candidate AND candidate <= otherA) then\n    print(\"Correct\")\nelse\n    print(\"Incorrect\")\nendif","extra":"Try a rule that requires the middle score to be strictly between the other two.","visual":{"kind":"example","lines":["MIDDLE SCORE","4, 9, 6, 2"],"caption":"Example input"},"trace":{"input":"4, 9, 6, 2","multipleInputs":true,"headers":["Line","scores","chosen","candidate","otherA","otherB","Output"],"execution":[1,2,3,4,5,6,7,8,9,10],"algorithm":"Input scores and index → Retrieve candidate and cyclic neighbours → Test both possible orders → Output result."},"flow":{"kind":"selection","steps":[["io","Input scores and index"],["process","Find candidate and others"]],"decision":"Candidate between others?","yes":"Output Correct","no":"Output Incorrect"}}},{"id":"j277-274-ocr-erl","challenge_id":"j277-274","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"274","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["1D arrays"],"learningFocus":"Check two independent quantities against two indexed stock limits.","req":["Store stock in an array and input the two distinct item indices and their quantities separately in the order index, quantity, index, quantity.","Retrieve the available quantity for each request.","Use selection to accept only when both requested quantities are no greater than their corresponding stock."],"hints":["Use array stock[4].","Use stock[firstIndex] and stock[secondIndex] to obtain the available quantities.","Combine both <= comparisons with AND."],"inlineHints":["Use array stock[4].","Use stock[firstIndex] and stock[secondIndex] to obtain the available quantities.","Combine both <= comparisons with AND."],"developmentChecks":["Enter 0, 5, 2, 7.","Check the available quantities are 5 and 7.","Check Accepted; increase either request by one and check Rejected."],"tests":[["0, 5, 2, 7","Accepted","Boundary"],["0, 6, 2, 7","Rejected","Normal"],["1, 2, 3, 5","Rejected","Normal"],["1, 1, 3, 1","Accepted","Normal"],["3, 4, 1, 2","Accepted","Boundary"]],"code":"array stock[4]\nstock[0] = 5\nstock[1] = 2\nstock[2] = 7\nstock[3] = 4\nfirstIndex = int(input(\"First item\"))\nfirstQuantity = int(input(\"First quantity\"))\nsecondIndex = int(input(\"Second item\"))\nsecondQuantity = int(input(\"Second quantity\"))\nfirstAvailable = stock[firstIndex]\nsecondAvailable = stock[secondIndex]\nif firstQuantity <= firstAvailable AND secondQuantity <= secondAvailable then\n    print(\"Accepted\")\nelse\n    print(\"Rejected\")\nendif","extra":"Explain why allowing both requests for the same item would require a different check.","visual":{"kind":"example","lines":["BUNDLE RESERVATION","0, 5, 2, 7"],"caption":"Example input"},"trace":{"input":"0, 5, 2, 7","multipleInputs":true,"headers":["Line","firstIndex","firstQuantity","secondIndex","secondQuantity","firstAvailable","secondAvailable","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13],"algorithm":"Store stock → Input both requests → Retrieve available quantities → Check both limits → Output result."},"flow":{"kind":"selection","steps":[["process","Store stock quantities"],["io","Input both requests"],["process","Retrieve available stock"]],"decision":"Both requests fit stock?","yes":"Output Accepted","no":"Output Rejected"}}},{"id":"j277-275-ocr-erl","challenge_id":"j277-275","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"275","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["1D arrays"],"learningFocus":"Recognise a permutation of three known values by testing all distinct pairs.","req":["Input the three values into an array.","Compare all three pairs of array elements for inequality.","Display Complete only when all three comparisons are true."],"hints":["Declare array tiles[3] and use individual input assignments.","Check indices 0 and 1, 0 and 2, and 1 and 2.","Use != joined with AND in one decision."],"inlineHints":["Declare array tiles[3] and use individual input assignments.","Check indices 0 and 1, 0 and 2, and 1 and 2.","Use != joined with AND in one decision."],"developmentChecks":["Enter 2, 3, 1 and check each stored value.","Check all three pairs differ.","Check Complete for 2, 3, 1 and Duplicate for 2, 3, 2."],"tests":[["2, 3, 1","Complete","Normal"],["1, 2, 3","Complete","Boundary"],["3, 2, 1","Complete","Boundary"],["1, 1, 2","Duplicate","Normal"],["2, 3, 2","Duplicate","Normal"],["3, 3, 3","Duplicate","Normal"]],"code":"array tiles[3]\ntiles[0] = int(input(\"Tile 1\"))\ntiles[1] = int(input(\"Tile 2\"))\ntiles[2] = int(input(\"Tile 3\"))\nif tiles[0] != tiles[1] AND tiles[0] != tiles[2] AND tiles[1] != tiles[2] then\n    print(\"Complete\")\nelse\n    print(\"Duplicate\")\nendif","extra":"Extend the check to four values from 1 to 4.","visual":{"kind":"example","lines":["ONE OF EACH","2, 3, 1"],"caption":"Example input"},"trace":{"input":"2, 3, 1","multipleInputs":true,"headers":["Line","tiles[0]","tiles[1]","tiles[2]","Output"],"execution":[1,2,3,4,5,6],"algorithm":"Input three tiles → Compare every pair → Output whether all values differ."},"flow":{"kind":"selection","steps":[["io","Input three tile values"]],"decision":"Every pair different?","yes":"Output Complete","no":"Output Duplicate"}}},{"id":"j277-276-ocr-erl","challenge_id":"j277-276","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"276","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["1D arrays"],"learningFocus":"Reverse an array in place by pairing indices from opposite ends.","req":["Declare and populate the array with four names using individual input statements.","Use a loop from index 0 to 1 to calculate the opposite index and swap the pair with a temporary variable.","After the loop display the four array elements with separate print statements."],"hints":["Use array tracks[4].","The opposite index is 3 - index. Save tracks[index] before overwriting it.","Print all four stored values only after both swaps."],"inlineHints":["Use array tracks[4].","The opposite index is 3 - index. Save tracks[index] before overwriting it.","Print all four stored values only after both swaps."],"developmentChecks":["Enter A, B, C, D and check the original order.","Trace first swap to D, B, C, A; second to D, C, B, A.","Check four lines appear in reversed order."],"tests":[["A, B, C, D","D\nC\nB\nA","Normal"],["One, Two, Three, Four","Four\nThree\nTwo\nOne","Normal"],["X, X, Y, Y","Y\nY\nX\nX","Normal"],["Z, Z, Z, Z","Z\nZ\nZ\nZ","Normal"]],"code":"array tracks[4]\ntracks[0] = input(\"Track 1\")\ntracks[1] = input(\"Track 2\")\ntracks[2] = input(\"Track 3\")\ntracks[3] = input(\"Track 4\")\nfor index = 0 to 1\n    opposite = 3 - index\n    saved = tracks[index]\n    tracks[index] = tracks[opposite]\n    tracks[opposite] = saved\nnext index\nprint(tracks[0])\nprint(tracks[1])\nprint(tracks[2])\nprint(tracks[3])","extra":"Adapt the algorithm for five tracks; leave the middle track unchanged.","visual":{"kind":"example","lines":["REVERSE THE PLAYLIST","A, B, C, D"],"caption":"Example input"},"trace":{"input":"A, B, C, D","multipleInputs":true,"headers":["Line","index","opposite","saved","tracks[0]","tracks[1]","tracks[2]","tracks[3]","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,6,7,8,9,10,12,13,14,15],"algorithm":"Input four tracks → Swap two opposite pairs → Output modified array."},"flow":{"kind":"iteration","steps":[["io","Input four track names"],["process","Set index = 0"]],"decision":"Index ≤ 1?","loop":[["process","Calculate opposite index"],["process","Save current element"],["process","Swap opposite elements"],["process","Increase index by 1"]],"after":[["io","Output four stored names"]]}}},{"id":"j277-277-ocr-erl","challenge_id":"j277-277","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"277","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["1D arrays"],"learningFocus":"Accumulate a weighted sum using aligned elements in parallel arrays.","req":["Declare and populate the weights and marks arrays using individual assignments.","Initialise weightedTotal to zero; loop through indices 0 to 2, adding each mark multiplied by its matching weight.","After the loop use DIV 10 and display the weighted mark."],"hints":["Use array weights[3] and array marks[3].","Use weightedTotal = weightedTotal + marks[index] * weights[index].","Use finalMark = weightedTotal DIV 10."],"inlineHints":["Use array weights[3] and array marks[3].","Use weightedTotal = weightedTotal + marks[index] * weights[index].","Use finalMark = weightedTotal DIV 10."],"developmentChecks":["Enter 50, 60, 80; check marks and weights are aligned.","Check the running totals are 100, 280 and 680.","Check the displayed weighted mark is 68."],"tests":[["50, 60, 80","68","Normal"],["0, 0, 0","0","Boundary"],["100, 100, 100","100","Boundary"],["100, 0, 0","20","Normal"],["1, 1, 2","1","Normal"]],"code":"array weights[3]\narray marks[3]\nweights[0] = 2\nweights[1] = 3\nweights[2] = 5\nmarks[0] = int(input(\"Mark 1\"))\nmarks[1] = int(input(\"Mark 2\"))\nmarks[2] = int(input(\"Mark 3\"))\nweightedTotal = 0\nfor index = 0 to 2\n    weightedTotal = weightedTotal + marks[index] * weights[index]\nnext index\nfinalMark = weightedTotal DIV 10\nprint(finalMark)","extra":"Change the weights to 1, 4 and 5 and calculate new expected results.","visual":{"kind":"example","lines":["WEIGHTED ASSESSMENT","50, 60, 80"],"caption":"Example input"},"trace":{"input":"50, 60, 80","multipleInputs":true,"headers":["Line","marks","index","weightedTotal","finalMark","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,10,11,10,11,13,14],"algorithm":"Store weights and marks → Initialise total → Multiply and accumulate corresponding pairs → Divide and output."},"flow":{"kind":"iteration","steps":[["process","Store assessment weights"],["io","Input three marks"],["process","Set total = 0; index = 0"]],"decision":"Index ≤ 2?","loop":[["process","Add mark times its weight"],["process","Increase index by 1"]],"after":[["process","Divide total by 10 using DIV"],["io","Output weighted mark"]]}}},{"id":"j277-278-ocr-erl","challenge_id":"j277-278","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"278","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["1D arrays"],"learningFocus":"Build a derived array from a running state while traversing an input array.","req":["Declare two four-element arrays and input the four changes with individual assignments.","Set balance to 20. Loop through the changes, add each change to balance and save it in the corresponding history element.","Display each stored history element on its own line inside the loop."],"hints":["Use array changes[4] and array history[4].","Use balance = balance + changes[index] before assigning history[index].","Print history[index] inside the loop."],"inlineHints":["Use array changes[4] and array history[4].","Use balance = balance + changes[index] before assigning history[index].","Print history[index] inside the loop."],"developmentChecks":["Enter 5, -3, 0, 2 and check the stored changes.","Check the balance changes to 25, 22, 22, 24.","Check the four displayed values match the history array."],"tests":[["5, -3, 0, 2","25\n22\n22\n24","Normal"],["0, 0, 0, 0","20\n20\n20\n20","Normal"],["-20, -1, 1, 20","0\n-1\n0\n20","Boundary"],["1, 2, 3, 4","21\n23\n26\n30","Normal"]],"code":"array changes[4]\narray history[4]\nchanges[0] = int(input(\"Change 1\"))\nchanges[1] = int(input(\"Change 2\"))\nchanges[2] = int(input(\"Change 3\"))\nchanges[3] = int(input(\"Change 4\"))\nbalance = 20\nfor index = 0 to 3\n    balance = balance + changes[index]\n    history[index] = balance\n    print(history[index])\nnext index","extra":"Display the final balance again after the loop.","visual":{"kind":"example","lines":["BALANCE HISTORY","5, -3, 0, 2"],"caption":"Example input"},"trace":{"input":"5, -3, 0, 2","multipleInputs":true,"headers":["Line","index","changes[index]","balance","history[index]","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,8,9,10,11,8,9,10,11,8,9,10,11],"algorithm":"Input changes → Set starting balance → Apply and store each new balance → Output each history entry."},"flow":{"kind":"iteration","steps":[["io","Input four changes"],["process","Set balance = 20; index = 0"]],"decision":"Index ≤ 3?","loop":[["process","Apply indexed change"],["process","Save balance in history"],["io","Output history entry"],["process","Increase index by 1"]],"after":[]}}},{"id":"j277-279-ocr-erl","challenge_id":"j277-279","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"279","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["1D arrays"],"learningFocus":"Build an inverse mapping with data-dependent destination indices.","req":["Input the four distinct IDs into an order array and declare a positions array.","Assign each position to the element indexed by the corresponding performer ID, using individual statements.","Input a performer ID and display their stored position."],"hints":["Use two arrays of four elements.","For position 0 use positions[order[0]] = 0, then follow the pattern for positions 1–3.","Look up positions[performer] rather than order[performer]."],"inlineHints":["Use two arrays of four elements.","For position 0 use positions[order[0]] = 0, then follow the pattern for positions 1–3.","Look up positions[performer] rather than order[performer]."],"developmentChecks":["Enter 2, 0, 3, 1 and check the order.","Check positions contains 1, 3, 0, 2.","Enter performer 3 and check output 2."],"tests":[["2, 0, 3, 1, 3","2","Normal"],["0, 1, 2, 3, 0","0","Boundary"],["3, 2, 1, 0, 0","3","Boundary"],["1, 3, 0, 2, 2","3","Boundary"]],"code":"array order[4]\narray positions[4]\norder[0] = int(input(\"First performer\"))\norder[1] = int(input(\"Second performer\"))\norder[2] = int(input(\"Third performer\"))\norder[3] = int(input(\"Fourth performer\"))\npositions[order[0]] = 0\npositions[order[1]] = 1\npositions[order[2]] = 2\npositions[order[3]] = 3\nperformer = int(input(\"Performer ID\"))\nprint(positions[performer])","extra":"Display the one-based performance position instead.","visual":{"kind":"example","lines":["REVERSE INDEX","2, 0, 3, 1, 3"],"caption":"Example input"},"trace":{"input":"2, 0, 3, 1, 3","multipleInputs":true,"headers":["Line","positions[0]","positions[1]","positions[2]","positions[3]","order","performer","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12],"algorithm":"Input performer order → Build inverse position array → Input performer ID → Output position."},"flow":{"kind":"sequence","steps":[["io","Input four distinct IDs"],["process","Build inverse index array"],["io","Input performer ID"],["io","Output performance position"]]}}},{"id":"j277-280-ocr-erl","challenge_id":"j277-280","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"280","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["1D arrays"],"learningFocus":"Maintain a rolling sum by removing the outgoing value and adding the incoming value.","req":["Input the five temperatures and declare an output array of three elements.","Calculate the first three-value sum; store its integer mean. Update the sum twice by removing the outgoing temperature and adding the incoming temperature, storing each mean.","Display the three stored means."],"hints":["The first sum is readings[0] + readings[1] + readings[2].","For the second sum subtract readings[0] and add readings[3]; for the third subtract readings[1] and add readings[4].","Use DIV 3 for each mean; print the elements individually."],"inlineHints":["The first sum is readings[0] + readings[1] + readings[2].","For the second sum subtract readings[0] and add readings[3]; for the third subtract readings[1] and add readings[4].","Use DIV 3 for each mean; print the elements individually."],"developmentChecks":["Enter 3, 6, 9, 12, 15 and check the first sum is 18.","Check the next sums are 27 and 36.","Check 6, 9, 12 are printed; test a non-exact mean too."],"tests":[["3, 6, 9, 12, 15","6\n9\n12","Normal"],["0, 0, 0, 0, 0","0\n0\n0","Boundary"],["1, 1, 3, 2, 4","1\n2\n3","Normal"],["9, 0, 0, 0, 9","3\n0\n3","Normal"]],"code":"array readings[5]\narray smoothed[3]\nreadings[0] = int(input(\"Reading 1\"))\nreadings[1] = int(input(\"Reading 2\"))\nreadings[2] = int(input(\"Reading 3\"))\nreadings[3] = int(input(\"Reading 4\"))\nreadings[4] = int(input(\"Reading 5\"))\nwindowTotal = readings[0] + readings[1] + readings[2]\nsmoothed[0] = windowTotal DIV 3\nwindowTotal = windowTotal - readings[0] + readings[3]\nsmoothed[1] = windowTotal DIV 3\nwindowTotal = windowTotal - readings[1] + readings[4]\nsmoothed[2] = windowTotal DIV 3\nprint(smoothed[0])\nprint(smoothed[1])\nprint(smoothed[2])","extra":"Use a two-reading window instead.","visual":{"kind":"example","lines":["SMOOTH THE READINGS","3, 6, 9, 12, 15"],"caption":"Example input"},"trace":{"input":"3, 6, 9, 12, 15","multipleInputs":true,"headers":["Line","readings","windowTotal","smoothed[0]","smoothed[1]","smoothed[2]","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],"algorithm":"Input five readings → Calculate first window sum and mean → Update sum and store next two means → Output all means."},"flow":{"kind":"sequence","steps":[["io","Input five readings"],["process","Calculate first sum and mean"],["process","Slide window; store mean"],["process","Slide window; store mean"],["io","Output three means"]]}}}]
+[
+  {
+    "id": "j277-250-ocr-erl",
+    "challenge_id": "j277-250",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "250",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "String manipulation"
+      ],
+      "learningFocus": "Use sentinel-terminated parallel scanning to find a longest common prefix without relying on short-circuit evaluation.",
+      "req": [
+        "Input both route codes and append different sentinel characters to their ends.",
+        "Initialise the index to zero and advance while the characters at that index match.",
+        "Output the index where the scan stops, which equals the common-prefix length."
+      ],
+      "hints": [
+        "Use firstRoute + \"#\" and secondRoute + \"!\". Neither sentinel may appear in the input.",
+        "Compare substring(index,1) on both extended strings in a while loop.",
+        "Increase index only when the characters match; print index after the loop."
+      ],
+      "inlineHints": [
+        "Use firstRoute + \"#\" and secondRoute + \"!\". Neither sentinel may appear in the input.",
+        "Compare substring(index,1) on both extended strings in a while loop.",
+        "Increase index only when the characters match; print index after the loop."
+      ],
+      "developmentChecks": [
+        "Enter AB12 and AB9. Check the extended values are AB12# and AB9!.",
+        "Trace index 0, 1, 2; the comparison stops at index 2.",
+        "Test identical codes, a shorter prefix and codes differing at index 0."
+      ],
+      "tests": [
+        [
+          "AB12, AB9",
+          "2",
+          "Normal"
+        ],
+        [
+          "A, B",
+          "0",
+          "Boundary"
+        ],
+        [
+          "ABC, ABC",
+          "3",
+          "Boundary"
+        ],
+        [
+          "AB, ABC",
+          "2",
+          "Boundary"
+        ],
+        [
+          "ABC, AB",
+          "2",
+          "Boundary"
+        ],
+        [
+          "X1Z, X1Y",
+          "2",
+          "Normal"
+        ]
+      ],
+      "code": "firstRoute = input(\"First route\")\nsecondRoute = input(\"Second route\")\nfirstRoute = firstRoute + \"#\"\nsecondRoute = secondRoute + \"!\"\nindex = 0\nwhile firstRoute.substring(index,1) == secondRoute.substring(index,1)\n    index = index + 1\nendwhile\nprint(index)",
+      "extra": "Also display the first route's common prefix when its length is greater than zero, using selection.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "COMMON PREFIX",
+          "AB12, AB9"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "AB12, AB9",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "firstRoute",
+          "secondRoute",
+          "index",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          6,
+          7,
+          6,
+          9
+        ],
+        "algorithm": "Input codes → Append different sentinels → Scan matching characters → Output match count."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input both route codes"
+          ],
+          [
+            "process",
+            "Append different sentinels"
+          ],
+          [
+            "process",
+            "Set index = 0"
+          ]
+        ],
+        "decision": "Current characters match?",
+        "loop": [
+          [
+            "process",
+            "Increase index by 1"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output index"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-251-ocr-erl",
+    "challenge_id": "j277-251",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "251",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "String manipulation"
+      ],
+      "learningFocus": "Use a string as a lookup table and convert fixed-width numeric groups to zero-based positions.",
+      "req": [
+        "Input the encoded message and initialise an empty decoded string and alphabet lookup string.",
+        "Calculate the number of digit pairs. Loop through them, extracting two digits, casting to an integer and subtracting one for the alphabet index.",
+        "Extract the corresponding letter, append it to the decoded string and output the result after the loop."
+      ],
+      "hints": [
+        "Use \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\" as the lookup string; number of pairs is encoded.length DIV 2.",
+        "For pairNumber starting at zero, extract encoded.substring(pairNumber * 2,2) and cast with int().",
+        "Use alphabet.substring(letterNumber - 1,1) and append to decoded."
+      ],
+      "inlineHints": [
+        "Use \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\" as the lookup string; number of pairs is encoded.length DIV 2.",
+        "For pairNumber starting at zero, extract encoded.substring(pairNumber * 2,2) and cast with int().",
+        "Use alphabet.substring(letterNumber - 1,1) and append to decoded."
+      ],
+      "developmentChecks": [
+        "Enter 030120 and check there are three pairs.",
+        "Check 03, 01 and 20 become indices 2, 0 and 19, giving C, A and T.",
+        "Check CAT is the only final output."
+      ],
+      "tests": [
+        [
+          "030120",
+          "CAT",
+          "Normal"
+        ],
+        [
+          "01",
+          "A",
+          "Boundary"
+        ],
+        [
+          "26",
+          "Z",
+          "Boundary"
+        ],
+        [
+          "260126",
+          "ZAZ",
+          "Normal"
+        ],
+        [
+          "0805121215",
+          "HELLO",
+          "Normal"
+        ]
+      ],
+      "code": "encoded = input(\"Encoded message\")\nalphabet = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\ndecoded = \"\"\npairCount = encoded.length DIV 2\nfor pairNumber = 0 to pairCount - 1\n    digitPair = encoded.substring(pairNumber * 2,2)\n    letterNumber = int(digitPair)\n    letter = alphabet.substring(letterNumber - 1,1)\n    decoded = decoded + letter\nnext pairNumber\nprint(decoded)",
+      "extra": "Design an encoder for the reverse transformation.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "NUMBER-PAIR DECODER",
+          "030120"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "030120",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "encoded",
+          "pairCount",
+          "pairNumber",
+          "digitPair",
+          "letterNumber",
+          "letter",
+          "decoded",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          5,
+          6,
+          7,
+          8,
+          9,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11
+        ],
+        "algorithm": "Input digits → Initialise alphabet and result → Read pairs, convert to index and extract letters → Output decoded text."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input encoded message"
+          ],
+          [
+            "process",
+            "Set alphabet and empty result"
+          ],
+          [
+            "process",
+            "Find pair count; pair = 0"
+          ]
+        ],
+        "decision": "Pair number < pair count?",
+        "loop": [
+          [
+            "process",
+            "Extract two digits"
+          ],
+          [
+            "process",
+            "Cast and find alphabet index"
+          ],
+          [
+            "process",
+            "Append decoded letter"
+          ],
+          [
+            "process",
+            "Increase pair number"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output decoded message"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-252-ocr-erl",
+    "challenge_id": "j277-252",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "252",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Update an existing array element using its current value.",
+      "req": [
+        "Create a three-element array containing 5, 8 and 3.",
+        "Input the shelf index and number to add.",
+        "Add the quantity to the selected element and display its new value."
+      ],
+      "hints": [
+        "Declare array stock[3] and assign each element individually.",
+        "Use int(input(...)) for both inputs.",
+        "Use stock[shelf] = stock[shelf] + added."
+      ],
+      "inlineHints": [
+        "Declare array stock[3] and assign each element individually.",
+        "Use int(input(...)) for both inputs.",
+        "Use stock[shelf] = stock[shelf] + added."
+      ],
+      "developmentChecks": [
+        "Temporarily print stock[1]; check it is 8.",
+        "Enter 1 and 4.",
+        "Check the updated quantity is 12."
+      ],
+      "tests": [
+        [
+          "1, 4",
+          "12",
+          "Normal"
+        ],
+        [
+          "0, 0",
+          "5",
+          "Boundary"
+        ],
+        [
+          "2, 1",
+          "4",
+          "Boundary"
+        ],
+        [
+          "0, 10",
+          "15",
+          "Normal"
+        ]
+      ],
+      "code": "array stock[3]\nstock[0] = 5\nstock[1] = 8\nstock[2] = 3\nshelf = int(input(\"Shelf index\"))\nadded = int(input(\"Quantity to add\"))\nstock[shelf] = stock[shelf] + added\nprint(stock[shelf])",
+      "extra": "Display the original quantity before updating it.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "RESTOCK A SHELF",
+          "1, 4"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "1, 4",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "shelf",
+          "added",
+          "stock[0]",
+          "stock[1]",
+          "stock[2]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "algorithm": "Create stock array → Input shelf and quantity → Update selected element → Output new quantity."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Store three quantities"
+          ],
+          [
+            "io",
+            "Input shelf and quantity"
+          ],
+          [
+            "process",
+            "Add to selected element"
+          ],
+          [
+            "io",
+            "Output updated quantity"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-253-ocr-erl",
+    "challenge_id": "j277-253",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "253",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Swap two stored elements without losing either value.",
+      "req": [
+        "Declare a two-element array and input the two names into its elements.",
+        "Use a temporary variable to swap the elements.",
+        "Display both names in their new order."
+      ],
+      "hints": [
+        "Declare array performers[2]; use indices 0 and 1.",
+        "Save performers[0] before overwriting it.",
+        "Print performers[0] and performers[1] separately."
+      ],
+      "inlineHints": [
+        "Declare array performers[2]; use indices 0 and 1.",
+        "Save performers[0] before overwriting it.",
+        "Print performers[0] and performers[1] separately."
+      ],
+      "developmentChecks": [
+        "Enter Ada then Ben. Check the original order.",
+        "Temporarily display the saved name; it should be Ada.",
+        "Check Ben then Ada appear on separate lines."
+      ],
+      "tests": [
+        [
+          "Ada, Ben",
+          "Ben\nAda",
+          "Normal"
+        ],
+        [
+          "A, Z",
+          "Z\nA",
+          "Boundary"
+        ],
+        [
+          "Sam, Sam",
+          "Sam\nSam",
+          "Normal"
+        ],
+        [
+          "Jo, Lee",
+          "Lee\nJo",
+          "Normal"
+        ]
+      ],
+      "code": "array performers[2]\nperformers[0] = input(\"First name\")\nperformers[1] = input(\"Second name\")\nsavedName = performers[0]\nperformers[0] = performers[1]\nperformers[1] = savedName\nprint(performers[0])\nprint(performers[1])",
+      "extra": "Use three performers and swap the first and last.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "SWAP PLACES",
+          "Ada, Ben"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "Ada, Ben",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "performers[0]",
+          "performers[1]",
+          "savedName",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "algorithm": "Input two array elements → Save first element → Swap values → Output new order."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input two array elements"
+          ],
+          [
+            "process",
+            "Save first element"
+          ],
+          [
+            "process",
+            "Copy second to first"
+          ],
+          [
+            "process",
+            "Copy saved name to second"
+          ],
+          [
+            "io",
+            "Output both names"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-254-ocr-erl",
+    "challenge_id": "j277-254",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "254",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Translate one-based choices into zero-based array indices and combine two lookups.",
+      "req": [
+        "Store the three prices in an array.",
+        "Input two activity numbers from 1 to 3.",
+        "Look up both prices using the correct indices, add and display them."
+      ],
+      "hints": [
+        "Declare array prices[3] and store each price.",
+        "Use int(input(...)) for both choices.",
+        "Subtract 1 from each activity number before accessing prices."
+      ],
+      "inlineHints": [
+        "Declare array prices[3] and store each price.",
+        "Use int(input(...)) for both choices.",
+        "Subtract 1 from each activity number before accessing prices."
+      ],
+      "developmentChecks": [
+        "Check prices[0] is 4.",
+        "Enter activity numbers 1 and 3.",
+        "Check the combined price is 13."
+      ],
+      "tests": [
+        [
+          "1, 3",
+          "13",
+          "Boundary"
+        ],
+        [
+          "2, 2",
+          "14",
+          "Normal"
+        ],
+        [
+          "1, 1",
+          "8",
+          "Boundary"
+        ],
+        [
+          "3, 3",
+          "18",
+          "Boundary"
+        ]
+      ],
+      "code": "array prices[3]\nprices[0] = 4\nprices[1] = 7\nprices[2] = 9\nfirstChoice = int(input(\"First activity\"))\nsecondChoice = int(input(\"Second activity\"))\ntotal = prices[firstChoice - 1] + prices[secondChoice - 1]\nprint(total)",
+      "extra": "Display the two individual prices before the total.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "TWO ACTIVITIES",
+          "1, 3"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "1, 3",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "firstChoice",
+          "secondChoice",
+          "total",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "algorithm": "Store prices → Input two activity numbers → Convert to indices and add prices → Output total."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Store three prices"
+          ],
+          [
+            "io",
+            "Input activity numbers"
+          ],
+          [
+            "process",
+            "Look up and add prices"
+          ],
+          [
+            "io",
+            "Output total"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-255-ocr-erl",
+    "challenge_id": "j277-255",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "255",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Guard an array lookup using both index bounds.",
+      "req": [
+        "Store the three route names in an array.",
+        "Input a whole-number index.",
+        "If the index is between 0 and 2 inclusive, display the corresponding name; otherwise display Invalid index."
+      ],
+      "hints": [
+        "Declare array routes[3] and assign the strings.",
+        "Use int(input(...)).",
+        "Use index >= 0 AND index <= 2 before accessing routes[index]."
+      ],
+      "inlineHints": [
+        "Declare array routes[3] and assign the strings.",
+        "Use int(input(...)).",
+        "Use index >= 0 AND index <= 2 before accessing routes[index]."
+      ],
+      "developmentChecks": [
+        "Check routes[0] is Coast.",
+        "Enter 2 and then -1 in separate runs.",
+        "Check 2 gives Village and -1 or 3 gives Invalid index."
+      ],
+      "tests": [
+        [
+          "1",
+          "City",
+          "Normal"
+        ],
+        [
+          "0",
+          "Coast",
+          "Boundary"
+        ],
+        [
+          "2",
+          "Village",
+          "Boundary"
+        ],
+        [
+          "-1",
+          "Invalid index",
+          "Invalid"
+        ],
+        [
+          "3",
+          "Invalid index",
+          "Invalid"
+        ]
+      ],
+      "code": "array routes[3]\nroutes[0] = \"Coast\"\nroutes[1] = \"City\"\nroutes[2] = \"Village\"\nindex = int(input(\"Route index\"))\nif index >= 0 AND index <= 2 then\n    print(routes[index])\nelse\n    print(\"Invalid index\")\nendif",
+      "extra": "Extend the array by adding a fourth route.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "BUS ROUTE LOOKUP",
+          "1"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "1",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "index",
+          "index valid",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "algorithm": "Store route names → Input index → Check bounds → Output selected route or error."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Store route names"
+          ],
+          [
+            "io",
+            "Input route index"
+          ]
+        ],
+        "decision": "Index 0 to 2?",
+        "yes": "Output route name",
+        "no": "Output Invalid index"
+      }
+    }
+  },
+  {
+    "id": "j277-256-ocr-erl",
+    "challenge_id": "j277-256",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "256",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Compare two stored array elements to select the minimum.",
+      "req": [
+        "Declare a two-element array and input the two times.",
+        "Compare the values at indices 0 and 1.",
+        "Display the smaller value, or the first value when equal."
+      ],
+      "hints": [
+        "Use array times[2] and int(input(...)) for each element.",
+        "Use times[0] <= times[1].",
+        "Use if, else and endif to display one element."
+      ],
+      "inlineHints": [
+        "Use array times[2] and int(input(...)) for each element.",
+        "Use times[0] <= times[1].",
+        "Use if, else and endif to display one element."
+      ],
+      "developmentChecks": [
+        "Enter 30 and 28. Check both values are stored.",
+        "Check the comparison is false.",
+        "Check 28 appears; try equal times too."
+      ],
+      "tests": [
+        [
+          "30, 28",
+          "28",
+          "Normal"
+        ],
+        [
+          "15, 20",
+          "15",
+          "Normal"
+        ],
+        [
+          "25, 25",
+          "25",
+          "Boundary"
+        ],
+        [
+          "1, 2",
+          "1",
+          "Boundary"
+        ]
+      ],
+      "code": "array times[2]\ntimes[0] = int(input(\"First time\"))\ntimes[1] = int(input(\"Second time\"))\nif times[0] <= times[1] then\n    print(times[0])\nelse\n    print(times[1])\nendif",
+      "extra": "Display the winning swimmer's number instead, with swimmer 1 winning ties.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "COMPARE TIMES",
+          "30, 28"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "30, 28",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "times[0]",
+          "times[1]",
+          "comparison",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          7
+        ],
+        "algorithm": "Input two times into array → Compare elements → Output lower time."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input both array elements"
+          ]
+        ],
+        "decision": "First time ≤ second?",
+        "yes": "Output first time",
+        "no": "Output second time"
+      }
+    }
+  },
+  {
+    "id": "j277-257-ocr-erl",
+    "challenge_id": "j277-257",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "257",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Use a calculated neighbouring index to compare array elements.",
+      "req": [
+        "Store the four colours in an array.",
+        "Input a valid index from 0 to 2.",
+        "Compare the colour at that index with the colour at index + 1; display Same or Different."
+      ],
+      "hints": [
+        "Use array colours[4] and assign each string.",
+        "Use int(input(...)) for the index.",
+        "Compare colours[index] == colours[index + 1]."
+      ],
+      "inlineHints": [
+        "Use array colours[4] and assign each string.",
+        "Use int(input(...)) for the index.",
+        "Compare colours[index] == colours[index + 1]."
+      ],
+      "developmentChecks": [
+        "Check colours[1] and colours[2] both contain Blue.",
+        "Enter index 1.",
+        "Check 1 gives Same and 0 or 2 gives Different."
+      ],
+      "tests": [
+        [
+          "1",
+          "Same",
+          "Normal"
+        ],
+        [
+          "0",
+          "Different",
+          "Boundary"
+        ],
+        [
+          "2",
+          "Different",
+          "Boundary"
+        ]
+      ],
+      "code": "array colours[4]\ncolours[0] = \"Red\"\ncolours[1] = \"Blue\"\ncolours[2] = \"Blue\"\ncolours[3] = \"Green\"\nindex = int(input(\"First panel index\"))\nif colours[index] == colours[index + 1] then\n    print(\"Same\")\nelse\n    print(\"Different\")\nendif",
+      "extra": "Display the two colours before the decision.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "NEIGHBOURING COLOURS",
+          "1"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "1",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "index",
+          "colours[index]",
+          "colours[index + 1]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "algorithm": "Store panel colours → Input index → Compare neighbouring elements → Output result."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Store four colours"
+          ],
+          [
+            "io",
+            "Input first panel index"
+          ]
+        ],
+        "decision": "Neighbouring colours equal?",
+        "yes": "Output Same",
+        "no": "Output Different"
+      }
+    }
+  },
+  {
+    "id": "j277-258-ocr-erl",
+    "challenge_id": "j277-258",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "258",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Populate an array using a loop, then retrieve two known elements.",
+      "req": [
+        "Declare an array with three elements.",
+        "Use a for loop to input a name into each element in order.",
+        "After the loop display the first and last names."
+      ],
+      "hints": [
+        "Use array players[3].",
+        "Loop from index 0 to 2; assign input() to players[index].",
+        "Print players[0] and players[2] outside the loop."
+      ],
+      "inlineHints": [
+        "Use array players[3].",
+        "Loop from index 0 to 2; assign input() to players[index].",
+        "Print players[0] and players[2] outside the loop."
+      ],
+      "developmentChecks": [
+        "Check the array has three positions.",
+        "Enter Ada, Ben and Cy; check the indices are 0, 1, 2.",
+        "Check Ada and Cy are displayed."
+      ],
+      "tests": [
+        [
+          "Ada, Ben, Cy",
+          "Ada\nCy",
+          "Normal"
+        ],
+        [
+          "A, B, C",
+          "A\nC",
+          "Boundary"
+        ],
+        [
+          "Jo, Jo, Jo",
+          "Jo\nJo",
+          "Normal"
+        ],
+        [
+          "Ali, Eve, Max",
+          "Ali\nMax",
+          "Normal"
+        ]
+      ],
+      "code": "array players[3]\nfor index = 0 to 2\n    players[index] = input(\"Player name\")\nnext index\nprint(players[0])\nprint(players[2])",
+      "extra": "Also display the middle name.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "REGISTER ENTRIES",
+          "Ada, Ben, Cy"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "Ada, Ben, Cy",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "index",
+          "players[0]",
+          "players[1]",
+          "players[2]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          2,
+          3,
+          2,
+          3,
+          5,
+          6
+        ],
+        "algorithm": "Declare players → Repeat three times: input into indexed element → Output first and last."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Declare three-element array"
+          ],
+          [
+            "process",
+            "Set index = 0"
+          ]
+        ],
+        "decision": "Index ≤ 2?",
+        "loop": [
+          [
+            "io",
+            "Input name into element"
+          ],
+          [
+            "process",
+            "Increase index by 1"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output first and last names"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-259-ocr-erl",
+    "challenge_id": "j277-259",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "259",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Traverse an array backwards for a user-specified number of elements.",
+      "req": [
+        "Store the four group names in an array.",
+        "Input how many groups to call (1–4) and set the index to 3.",
+        "Repeat that many times: display the indexed group and decrease the index by one."
+      ],
+      "hints": [
+        "Declare array groups[4] and assign each name.",
+        "Use int(input(...)) and index = 3.",
+        "Use a for loop from 1 to count; print groups[index] and subtract one from index."
+      ],
+      "inlineHints": [
+        "Declare array groups[4] and assign each name.",
+        "Use int(input(...)) and index = 3.",
+        "Use a for loop from 1 to count; print groups[index] and subtract one from index."
+      ],
+      "developmentChecks": [
+        "Check groups[3] is Green.",
+        "Enter 2; the indices used should be 3 and 2.",
+        "Check Green then Blue appear; entering 4 should display all four."
+      ],
+      "tests": [
+        [
+          "2",
+          "Green\nBlue",
+          "Normal"
+        ],
+        [
+          "1",
+          "Green",
+          "Boundary"
+        ],
+        [
+          "4",
+          "Green\nBlue\nGold\nRed",
+          "Boundary"
+        ],
+        [
+          "3",
+          "Green\nBlue\nGold",
+          "Normal"
+        ]
+      ],
+      "code": "array groups[4]\ngroups[0] = \"Red\"\ngroups[1] = \"Gold\"\ngroups[2] = \"Blue\"\ngroups[3] = \"Green\"\ncount = int(input(\"Number to call\"))\nindex = 3\nfor callNumber = 1 to count\n    print(groups[index])\n    index = index - 1\nnext callNumber",
+      "extra": "Start from the first group and display the requested number in forward order.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "REVERSE QUEUE",
+          "2"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "2",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "count",
+          "callNumber",
+          "index",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          8,
+          9,
+          10
+        ],
+        "algorithm": "Store group names → Input count → Set last index → Output and decrement index for each call."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Store four group names"
+          ],
+          [
+            "io",
+            "Input number to call"
+          ],
+          [
+            "process",
+            "Set index = 3; call = 1"
+          ]
+        ],
+        "decision": "Call number ≤ count?",
+        "loop": [
+          [
+            "io",
+            "Output indexed group"
+          ],
+          [
+            "process",
+            "Decrease index by 1"
+          ],
+          [
+            "process",
+            "Increase call number"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-260-ocr-erl",
+    "challenge_id": "j277-260",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "260",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Accumulate a user-selected prefix of a stored array.",
+      "req": [
+        "Create an array with counts 6, 0, 4 and 9.",
+        "Input the number of boxes to include and initialise total to zero.",
+        "Loop over the required array elements, add each to total and display the result after the loop."
+      ],
+      "hints": [
+        "Use array donations[4] and assign the counts.",
+        "Use int(input(...)) for boxCount and total = 0.",
+        "Loop from index 0 to boxCount - 1 and add donations[index]."
+      ],
+      "inlineHints": [
+        "Use array donations[4] and assign the counts.",
+        "Use int(input(...)) for boxCount and total = 0.",
+        "Loop from index 0 to boxCount - 1 and add donations[index]."
+      ],
+      "developmentChecks": [
+        "Check the four values are stored.",
+        "Enter 3 and check total starts at 0.",
+        "Check the running totals 6, 6, 10 and final output 10."
+      ],
+      "tests": [
+        [
+          "3",
+          "10",
+          "Normal"
+        ],
+        [
+          "1",
+          "6",
+          "Boundary"
+        ],
+        [
+          "4",
+          "19",
+          "Boundary"
+        ],
+        [
+          "2",
+          "6",
+          "Normal"
+        ]
+      ],
+      "code": "array donations[4]\ndonations[0] = 6\ndonations[1] = 0\ndonations[2] = 4\ndonations[3] = 9\nboxCount = int(input(\"Number of boxes\"))\ntotal = 0\nfor index = 0 to boxCount - 1\n    total = total + donations[index]\nnext index\nprint(total)",
+      "extra": "Display the mean donation count for the selected boxes.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "WEEKLY DONATIONS",
+          "3"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "3",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "boxCount",
+          "index",
+          "total",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          8,
+          9,
+          8,
+          9,
+          11
+        ],
+        "algorithm": "Store donations → Input count and initialise total → Add selected elements in order → Output total."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Store four counts"
+          ],
+          [
+            "io",
+            "Input number of boxes"
+          ],
+          [
+            "process",
+            "Set total = 0; index = 0"
+          ]
+        ],
+        "decision": "Index < box count?",
+        "loop": [
+          [
+            "process",
+            "Add indexed donation count"
+          ],
+          [
+            "process",
+            "Increase index by 1"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output total"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-261-ocr-erl",
+    "challenge_id": "j277-261",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "261",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Shift array elements in a safe assignment order.",
+      "req": [
+        "Declare an array containing the initial readings and input the new temperature.",
+        "Shift the old readings one position towards index 0, then store the new reading at index 2.",
+        "Display the three updated elements in order."
+      ],
+      "hints": [
+        "Use array readings[3] and int(input(...)).",
+        "Copy readings[1] into readings[0] before changing readings[1].",
+        "Use three print statements; no loop is needed."
+      ],
+      "inlineHints": [
+        "Use array readings[3] and int(input(...)).",
+        "Copy readings[1] into readings[0] before changing readings[1].",
+        "Use three print statements; no loop is needed."
+      ],
+      "developmentChecks": [
+        "Enter 15 and check the initial array is 8, 12, 10.",
+        "Check the first two positions become 12 and 10, not two copies of 10.",
+        "Check the output is 12, 10, 15 on separate lines."
+      ],
+      "tests": [
+        [
+          "15",
+          "12\n10\n15",
+          "Normal"
+        ],
+        [
+          "0",
+          "12\n10\n0",
+          "Normal"
+        ],
+        [
+          "-4",
+          "12\n10\n-4",
+          "Normal"
+        ],
+        [
+          "10",
+          "12\n10\n10",
+          "Normal"
+        ]
+      ],
+      "code": "array readings[3]\nreadings[0] = 8\nreadings[1] = 12\nreadings[2] = 10\nnewReading = int(input(\"New temperature\"))\nreadings[0] = readings[1]\nreadings[1] = readings[2]\nreadings[2] = newReading\nprint(readings[0])\nprint(readings[1])\nprint(readings[2])",
+      "extra": "Extend the rolling history to four readings.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "ROLLING READINGS",
+          "15"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "15",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "newReading",
+          "readings[0]",
+          "readings[1]",
+          "readings[2]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "algorithm": "Store initial readings → Input next reading → Shift left in order → Store new reading → Output array."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Store initial readings"
+          ],
+          [
+            "io",
+            "Input new temperature"
+          ],
+          [
+            "process",
+            "Shift readings left"
+          ],
+          [
+            "process",
+            "Store newest reading"
+          ],
+          [
+            "io",
+            "Output all three readings"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-262-ocr-erl",
+    "challenge_id": "j277-262",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "262",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Use input-derived indices as frequency counters.",
+      "req": [
+        "Declare a three-element counts array and initialise every element to zero.",
+        "Input and count each of the three votes using its candidate number minus one as the index.",
+        "Display the three counts in candidate order."
+      ],
+      "hints": [
+        "Use counts[0] = 0 and equivalent assignments for the other two.",
+        "For each vote, use counts[vote - 1] = counts[vote - 1] + 1. Repeat the input and assignment statements three times.",
+        "Print the three elements individually."
+      ],
+      "inlineHints": [
+        "Use counts[0] = 0 and equivalent assignments for the other two.",
+        "For each vote, use counts[vote - 1] = counts[vote - 1] + 1. Repeat the input and assignment statements three times.",
+        "Print the three elements individually."
+      ],
+      "developmentChecks": [
+        "Check the initial totals are all zero.",
+        "Enter 2, 2, 1 and check the second count increases twice.",
+        "Check the final counts are 1, 2, 0."
+      ],
+      "tests": [
+        [
+          "2, 2, 1",
+          "1\n2\n0",
+          "Normal"
+        ],
+        [
+          "1, 1, 1",
+          "3\n0\n0",
+          "Boundary"
+        ],
+        [
+          "3, 3, 3",
+          "0\n0\n3",
+          "Boundary"
+        ],
+        [
+          "1, 2, 3",
+          "1\n1\n1",
+          "Normal"
+        ]
+      ],
+      "code": "array counts[3]\ncounts[0] = 0\ncounts[1] = 0\ncounts[2] = 0\nvote = int(input(\"First vote\"))\ncounts[vote - 1] = counts[vote - 1] + 1\nvote = int(input(\"Second vote\"))\ncounts[vote - 1] = counts[vote - 1] + 1\nvote = int(input(\"Third vote\"))\ncounts[vote - 1] = counts[vote - 1] + 1\nprint(counts[0])\nprint(counts[1])\nprint(counts[2])",
+      "extra": "Add a fourth vote.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "THREE VOTES",
+          "2, 2, 1"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "2, 2, 1",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "vote",
+          "counts[0]",
+          "counts[1]",
+          "counts[2]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "algorithm": "Initialise counts → Input and count three votes individually → Output candidate totals."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Initialise three counts"
+          ],
+          [
+            "io",
+            "Input first vote"
+          ],
+          [
+            "process",
+            "Increment selected count"
+          ],
+          [
+            "io",
+            "Input second vote"
+          ],
+          [
+            "process",
+            "Increment selected count"
+          ],
+          [
+            "io",
+            "Input third vote"
+          ],
+          [
+            "process",
+            "Increment selected count"
+          ],
+          [
+            "io",
+            "Output all counts"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-263-ocr-erl",
+    "challenge_id": "j277-263",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "263",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Use a shared index across parallel arrays to retrieve related data.",
+      "req": [
+        "Create separate arrays for the names and prices in the order shown.",
+        "Ask for the item index (0 to 2) and quantity. Calculate the total price using the selected price.",
+        "Display the selected name, a colon and the total without spaces, for example Pad:15."
+      ],
+      "hints": [
+        "Declare array names[3] and array prices[3].",
+        "Both arrays use the same item index; multiply prices[index] by quantity.",
+        "Use str(total) to concatenate the integer with the name."
+      ],
+      "inlineHints": [
+        "Declare array names[3] and array prices[3].",
+        "Both arrays use the same item index; multiply prices[index] by quantity.",
+        "Use str(total) to concatenate the integer with the name."
+      ],
+      "developmentChecks": [
+        "Check names[1] is Pad and prices[1] is 5.",
+        "Enter index 1 and quantity 3; check total is 15.",
+        "Check Pad:15 appears, then try index 2 and zero quantity."
+      ],
+      "tests": [
+        [
+          "1, 3",
+          "Pad:15",
+          "Normal"
+        ],
+        [
+          "0, 1",
+          "Pen:2",
+          "Boundary"
+        ],
+        [
+          "2, 0",
+          "Folder:0",
+          "Boundary"
+        ],
+        [
+          "2, 4",
+          "Folder:28",
+          "Normal"
+        ]
+      ],
+      "code": "array names[3]\narray prices[3]\nnames[0] = \"Pen\"\nnames[1] = \"Pad\"\nnames[2] = \"Folder\"\nprices[0] = 2\nprices[1] = 5\nprices[2] = 7\nindex = int(input(\"Item index\"))\nquantity = int(input(\"Quantity\"))\ntotal = prices[index] * quantity\nprint(names[index] + \":\" + str(total))",
+      "extra": "Also display the unit price.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "PICK AND PACK",
+          "1, 3"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "1, 3",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "index",
+          "quantity",
+          "total",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "algorithm": "Store parallel arrays → Input index and quantity → Calculate cost from matching price → Output name and total."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Store names and prices"
+          ],
+          [
+            "io",
+            "Input index and quantity"
+          ],
+          [
+            "process",
+            "Calculate selected item cost"
+          ],
+          [
+            "io",
+            "Output name and total"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-264-ocr-erl",
+    "challenge_id": "j277-264",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "264",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Compare aggregates of separate fixed array sections.",
+      "req": [
+        "Declare a four-element array and input all four times.",
+        "Add the first pair to get team A's total and the last pair for team B.",
+        "Use selection to display A if its total is lower; otherwise display B."
+      ],
+      "hints": [
+        "Input into times[0] through times[3].",
+        "Use times[0] + times[1] and times[2] + times[3].",
+        "Use < rather than <= because team B wins ties."
+      ],
+      "inlineHints": [
+        "Input into times[0] through times[3].",
+        "Use times[0] + times[1] and times[2] + times[3].",
+        "Use < rather than <= because team B wins ties."
+      ],
+      "developmentChecks": [
+        "Enter 12, 13, 14, 15; check the array.",
+        "Check totals 25 and 29.",
+        "Check A is displayed and a tied case displays B."
+      ],
+      "tests": [
+        [
+          "12, 13, 14, 15",
+          "A",
+          "Normal"
+        ],
+        [
+          "15, 16, 12, 13",
+          "B",
+          "Normal"
+        ],
+        [
+          "10, 20, 15, 15",
+          "B",
+          "Boundary"
+        ],
+        [
+          "1, 1, 1, 2",
+          "A",
+          "Boundary"
+        ]
+      ],
+      "code": "array times[4]\ntimes[0] = int(input(\"A runner 1\"))\ntimes[1] = int(input(\"A runner 2\"))\ntimes[2] = int(input(\"B runner 1\"))\ntimes[3] = int(input(\"B runner 2\"))\ntotalA = times[0] + times[1]\ntotalB = times[2] + times[3]\nif totalA < totalB then\n    print(\"A\")\nelse\n    print(\"B\")\nendif",
+      "extra": "Change the rule so team A wins ties.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "RELAY TEAMS",
+          "12, 13, 14, 15"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "12, 13, 14, 15",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "times",
+          "totalA",
+          "totalB",
+          "totalA < totalB",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "algorithm": "Input four times → Sum each pair → Compare totals → Output winning team."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input four times"
+          ],
+          [
+            "process",
+            "Calculate both team totals"
+          ]
+        ],
+        "decision": "Team A total lower?",
+        "yes": "Output A",
+        "no": "Output B"
+      }
+    }
+  },
+  {
+    "id": "j277-265-ocr-erl",
+    "challenge_id": "j277-265",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "265",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Use modulo to calculate a wraparound neighbour and combine two indexed conditions.",
+      "req": [
+        "Store the four occupancy values in an array.",
+        "Input a valid starting index and calculate the next index, wrapping from 3 to 0.",
+        "Display Available only if both indexed values are zero; otherwise display Unavailable."
+      ],
+      "hints": [
+        "Declare array seats[4] and assign the stated values.",
+        "Use nextIndex = (startIndex + 1) MOD 4.",
+        "Join both equality comparisons with AND."
+      ],
+      "inlineHints": [
+        "Declare array seats[4] and assign the stated values.",
+        "Use nextIndex = (startIndex + 1) MOD 4.",
+        "Join both equality comparisons with AND."
+      ],
+      "developmentChecks": [
+        "Check seats[2] is 1.",
+        "Enter 3 and check nextIndex becomes 0.",
+        "Check 3 is Available and 2 is Unavailable."
+      ],
+      "tests": [
+        [
+          "3",
+          "Available",
+          "Boundary"
+        ],
+        [
+          "0",
+          "Available",
+          "Boundary"
+        ],
+        [
+          "1",
+          "Unavailable",
+          "Normal"
+        ],
+        [
+          "2",
+          "Unavailable",
+          "Normal"
+        ]
+      ],
+      "code": "array seats[4]\nseats[0] = 0\nseats[1] = 0\nseats[2] = 1\nseats[3] = 0\nstartIndex = int(input(\"Starting seat\"))\nnextIndex = (startIndex + 1) MOD 4\nif seats[startIndex] == 0 AND seats[nextIndex] == 0 then\n    print(\"Available\")\nelse\n    print(\"Unavailable\")\nendif",
+      "extra": "Change the stored occupancy pattern and predict new results.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "TWO EMPTY SEATS",
+          "3"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "3",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "startIndex",
+          "nextIndex",
+          "seats[startIndex]",
+          "seats[nextIndex]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "algorithm": "Store occupancy → Input start → Calculate circular neighbour → Check both seats → Output availability."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Store seat occupancy"
+          ],
+          [
+            "io",
+            "Input starting seat"
+          ],
+          [
+            "process",
+            "Calculate next circular index"
+          ]
+        ],
+        "decision": "Both seats free?",
+        "yes": "Output Available",
+        "no": "Output Unavailable"
+      }
+    }
+  },
+  {
+    "id": "j277-266-ocr-erl",
+    "challenge_id": "j277-266",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "266",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Combine adjacent element comparisons to classify order.",
+      "req": [
+        "Create an array and store the three readings in input order.",
+        "Compare the first reading with the second and the second with the third.",
+        "Display Ordered if the first is no greater than the second and the second is no greater than the third; otherwise display Not ordered."
+      ],
+      "hints": [
+        "Use array readings[3] and int(input(...)).",
+        "Use readings[0] <= readings[1] and readings[1] <= readings[2].",
+        "Join conditions with AND; use selection to display a message."
+      ],
+      "inlineHints": [
+        "Use array readings[3] and int(input(...)).",
+        "Use readings[0] <= readings[1] and readings[1] <= readings[2].",
+        "Join conditions with AND; use selection to display a message."
+      ],
+      "developmentChecks": [
+        "Enter 2, 4, 4 and check all three elements.",
+        "Check both comparisons are true, including the equal pair.",
+        "Check Ordered is displayed and 2, 5, 3 gives Not ordered."
+      ],
+      "tests": [
+        [
+          "2, 4, 4",
+          "Ordered",
+          "Normal"
+        ],
+        [
+          "5, 5, 5",
+          "Ordered",
+          "Boundary"
+        ],
+        [
+          "1, 2, 3",
+          "Ordered",
+          "Normal"
+        ],
+        [
+          "3, 2, 4",
+          "Not ordered",
+          "Normal"
+        ],
+        [
+          "2, 5, 3",
+          "Not ordered",
+          "Normal"
+        ]
+      ],
+      "code": "array readings[3]\nreadings[0] = int(input(\"First reading\"))\nreadings[1] = int(input(\"Second reading\"))\nreadings[2] = int(input(\"Third reading\"))\nif readings[0] <= readings[1] AND readings[1] <= readings[2] then\n    print(\"Ordered\")\nelse\n    print(\"Not ordered\")\nendif",
+      "extra": "Change the comparisons to require strictly increasing readings.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "READING ORDER",
+          "2, 4, 4"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "2, 4, 4",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "readings[0]",
+          "readings[1]",
+          "readings[2]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "algorithm": "Input readings → Check adjacent pairs → Output order classification."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input three readings"
+          ]
+        ],
+        "decision": "Both pairs non-decreasing?",
+        "yes": "Output Ordered",
+        "no": "Output Not ordered"
+      }
+    }
+  },
+  {
+    "id": "j277-267-ocr-erl",
+    "challenge_id": "j277-267",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "267",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Use an extra sentinel element to guarantee a safe linear search.",
+      "req": [
+        "Create a five-element array. Store the four locker codes and input a whole-number target into index 4.",
+        "Start at index 0. While the indexed code does not match the target, increase the index by one.",
+        "Display the final index: 0 to 3 for the first matching locker code, or 4 if the code was not in the original list."
+      ],
+      "hints": [
+        "The fifth element is deliberately set to the target, not a fixed code.",
+        "Use while codes[index] != target; the sentinel makes the loop stop safely.",
+        "Do not add one to the result; output 4 for absent codes."
+      ],
+      "inlineHints": [
+        "The fifth element is deliberately set to the target, not a fixed code.",
+        "Use while codes[index] != target; the sentinel makes the loop stop safely.",
+        "Do not add one to the result; output 4 for absent codes."
+      ],
+      "developmentChecks": [
+        "Enter 27 and check codes[4] becomes 27.",
+        "Trace index 0 then 1, where the loop stops.",
+        "Check 14 returns 0, and 99 returns 4 without an invalid access."
+      ],
+      "tests": [
+        [
+          "27",
+          "1",
+          "Normal"
+        ],
+        [
+          "14",
+          "0",
+          "Boundary"
+        ],
+        [
+          "36",
+          "3",
+          "Boundary"
+        ],
+        [
+          "99",
+          "4",
+          "Boundary"
+        ],
+        [
+          "-1",
+          "4",
+          "Normal"
+        ]
+      ],
+      "code": "array codes[5]\ncodes[0] = 14\ncodes[1] = 27\ncodes[2] = 14\ncodes[3] = 36\ntarget = int(input(\"Target\"))\ncodes[4] = target\nindex = 0\nwhile codes[index] != target\n    index = index + 1\nendwhile\nprint(index)",
+      "extra": "Explain why the duplicate code 14 returns index 0 rather than 2.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "FIND A CODE",
+          "27"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "27",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "target",
+          "codes[4]",
+          "index",
+          "codes[index]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          9,
+          12
+        ],
+        "algorithm": "Store codes → Append target sentinel → Scan until match → Output first matching index."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Store four codes"
+          ],
+          [
+            "io",
+            "Input target"
+          ],
+          [
+            "process",
+            "Store sentinel; set index = 0"
+          ]
+        ],
+        "decision": "Indexed code differs?",
+        "loop": [
+          [
+            "process",
+            "Increase index by 1"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output index"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-268-ocr-erl",
+    "challenge_id": "j277-268",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "268",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Traverse adjacent pairs using the previous index.",
+      "req": [
+        "Declare an array and input four readings into its elements using individual assignments.",
+        "Use a loop from index 1 to 3 to calculate readings[index] minus readings[index - 1].",
+        "Display each of the three differences on a separate line inside the loop."
+      ],
+      "hints": [
+        "Use array readings[4] and four input assignments.",
+        "Start at 1 so index - 1 is always valid.",
+        "Store the difference and print it before next index."
+      ],
+      "inlineHints": [
+        "Use array readings[4] and four input assignments.",
+        "Start at 1 so index - 1 is always valid.",
+        "Store the difference and print it before next index."
+      ],
+      "developmentChecks": [
+        "Enter 10, 13, 13, 9 and check the array.",
+        "Check the differences are 3, 0 and -4.",
+        "Check exactly three output lines appear."
+      ],
+      "tests": [
+        [
+          "10, 13, 13, 9",
+          "3\n0\n-4",
+          "Normal"
+        ],
+        [
+          "0, 0, 0, 0",
+          "0\n0\n0",
+          "Boundary"
+        ],
+        [
+          "1, 2, 3, 4",
+          "1\n1\n1",
+          "Normal"
+        ],
+        [
+          "9, 6, 3, 0",
+          "-3\n-3\n-3",
+          "Normal"
+        ]
+      ],
+      "code": "array readings[4]\nreadings[0] = int(input(\"Reading 1\"))\nreadings[1] = int(input(\"Reading 2\"))\nreadings[2] = int(input(\"Reading 3\"))\nreadings[3] = int(input(\"Reading 4\"))\nfor index = 1 to 3\n    difference = readings[index] - readings[index - 1]\n    print(difference)\nnext index",
+      "extra": "Calculate the total change from the first to last reading.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CHANGE BETWEEN READINGS",
+          "10, 13, 13, 9"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "10, 13, 13, 9",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "readings",
+          "index",
+          "difference",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          6,
+          7,
+          8,
+          6,
+          7,
+          8
+        ],
+        "algorithm": "Input readings into array → Visit indices 1–3 → Subtract previous reading → Output each difference."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input four readings"
+          ],
+          [
+            "process",
+            "Set index = 1"
+          ]
+        ],
+        "decision": "Index ≤ 3?",
+        "loop": [
+          [
+            "process",
+            "Calculate adjacent difference"
+          ],
+          [
+            "io",
+            "Output difference"
+          ],
+          [
+            "process",
+            "Increase index by 1"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-269-ocr-erl",
+    "challenge_id": "j277-269",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "269",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Mutate every array element and accumulate the updated values in one pass.",
+      "req": [
+        "Create an array with the four stock quantities. Ask how many items to add and initialise total to zero.",
+        "Loop through all four indices, update each stored quantity and add the updated quantity to total.",
+        "After the loop, display the total, then the updated quantity at index 2, on separate lines."
+      ],
+      "hints": [
+        "Use array stock[4] and assign each initial quantity.",
+        "Use stock[index] = stock[index] + added before total = total + stock[index].",
+        "Keep both print statements after the loop."
+      ],
+      "inlineHints": [
+        "Use array stock[4] and assign each initial quantity.",
+        "Use stock[index] = stock[index] + added before total = total + stock[index].",
+        "Keep both print statements after the loop."
+      ],
+      "developmentChecks": [
+        "Enter 2 and check the initial quantities.",
+        "Check updated values 5, 9, 2 and 7, and running totals 5, 14, 16, 23.",
+        "Check 23 and 2 are printed."
+      ],
+      "tests": [
+        [
+          "2",
+          "23\n2",
+          "Normal"
+        ],
+        [
+          "0",
+          "15\n0",
+          "Boundary"
+        ],
+        [
+          "1",
+          "19\n1",
+          "Normal"
+        ],
+        [
+          "10",
+          "55\n10",
+          "Normal"
+        ]
+      ],
+      "code": "array stock[4]\nstock[0] = 3\nstock[1] = 7\nstock[2] = 0\nstock[3] = 5\nadded = int(input(\"Addition per item\"))\ntotal = 0\nfor index = 0 to 3\n    stock[index] = stock[index] + added\n    total = total + stock[index]\nnext index\nprint(total)\nprint(stock[2])",
+      "extra": "Display the updated first and last quantities as well.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "BULK STOCK ADJUSTMENT",
+          "2"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "2",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "added",
+          "index",
+          "stock[index]",
+          "total",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          8,
+          9,
+          10,
+          8,
+          9,
+          10,
+          8,
+          9,
+          10,
+          12,
+          13
+        ],
+        "algorithm": "Store stock → Input addition and initialise total → Update and sum every element → Output total and third element."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Store initial stock"
+          ],
+          [
+            "io",
+            "Input addition"
+          ],
+          [
+            "process",
+            "Set total = 0; index = 0"
+          ]
+        ],
+        "decision": "Index ≤ 3?",
+        "loop": [
+          [
+            "process",
+            "Update indexed stock"
+          ],
+          [
+            "process",
+            "Add updated stock to total"
+          ],
+          [
+            "process",
+            "Increase index by 1"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output total and stock[2]"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-270-ocr-erl",
+    "challenge_id": "j277-270",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "270",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Build cumulative totals and answer a range query with two array lookups.",
+      "req": [
+        "Store the four daily counts and declare a cumulative array with five elements.",
+        "Calculate the cumulative entries individually starting with zero.",
+        "Input the two day numbers and subtract the appropriate cumulative values to output the inclusive total."
+      ],
+      "hints": [
+        "Use separate arrays visits[4] and cumulative[5].",
+        "cumulative[1] = cumulative[0] + visits[0]; continue the pattern.",
+        "Use cumulative[lastDay] - cumulative[firstDay - 1]."
+      ],
+      "inlineHints": [
+        "Use separate arrays visits[4] and cumulative[5].",
+        "cumulative[1] = cumulative[0] + visits[0]; continue the pattern.",
+        "Use cumulative[lastDay] - cumulative[firstDay - 1]."
+      ],
+      "developmentChecks": [
+        "Check the visits array is 6, 3, 8, 5.",
+        "Check cumulative is 0, 6, 9, 17, 22.",
+        "Enter 2, 3 and check 11 is displayed."
+      ],
+      "tests": [
+        [
+          "2, 3",
+          "11",
+          "Normal"
+        ],
+        [
+          "1, 4",
+          "22",
+          "Boundary"
+        ],
+        [
+          "4, 4",
+          "5",
+          "Boundary"
+        ],
+        [
+          "1, 1",
+          "6",
+          "Boundary"
+        ],
+        [
+          "3, 4",
+          "13",
+          "Normal"
+        ]
+      ],
+      "code": "array visits[4]\narray cumulative[5]\nvisits[0] = 6\nvisits[1] = 3\nvisits[2] = 8\nvisits[3] = 5\ncumulative[0] = 0\ncumulative[1] = cumulative[0] + visits[0]\ncumulative[2] = cumulative[1] + visits[1]\ncumulative[3] = cumulative[2] + visits[2]\ncumulative[4] = cumulative[3] + visits[3]\nfirstDay = int(input(\"First day\"))\nlastDay = int(input(\"Last day\"))\ntotal = cumulative[lastDay] - cumulative[firstDay - 1]\nprint(total)",
+      "extra": "Display the number of included days too.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "RANGE TOTAL",
+          "2, 3"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "2, 3",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "cumulative[1]",
+          "cumulative[2]",
+          "cumulative[3]",
+          "cumulative[4]",
+          "firstDay",
+          "lastDay",
+          "total",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "algorithm": "Store daily visits → Build cumulative totals → Input day range → Subtract totals → Output range sum."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Store four visit counts"
+          ],
+          [
+            "process",
+            "Build cumulative totals"
+          ],
+          [
+            "io",
+            "Input first and last day"
+          ],
+          [
+            "process",
+            "Subtract cumulative totals"
+          ],
+          [
+            "io",
+            "Output range total"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-271-ocr-erl",
+    "challenge_id": "j277-271",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "271",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Use an array value as the index for the next lookup.",
+      "req": [
+        "Store the four next-gallery indices in an array.",
+        "Input the starting index and calculate three successive destinations using each result as the next index.",
+        "Display the three destinations in order."
+      ],
+      "hints": [
+        "Declare array nextGallery[4] and assign the given values.",
+        "firstStop = nextGallery[start]; secondStop = nextGallery[firstStop]; follow the same pattern.",
+        "Print firstStop, secondStop and thirdStop individually."
+      ],
+      "inlineHints": [
+        "Declare array nextGallery[4] and assign the given values.",
+        "firstStop = nextGallery[start]; secondStop = nextGallery[firstStop]; follow the same pattern.",
+        "Print firstStop, secondStop and thirdStop individually."
+      ],
+      "developmentChecks": [
+        "Check nextGallery[0] contains 2.",
+        "Enter 0 and trace the route 0 → 2 → 1 → 3.",
+        "Check the outputs are 2, 1 and 3."
+      ],
+      "tests": [
+        [
+          "0",
+          "2\n1\n3",
+          "Boundary"
+        ],
+        [
+          "1",
+          "3\n0\n2",
+          "Normal"
+        ],
+        [
+          "2",
+          "1\n3\n0",
+          "Normal"
+        ],
+        [
+          "3",
+          "0\n2\n1",
+          "Boundary"
+        ]
+      ],
+      "code": "array nextGallery[4]\nnextGallery[0] = 2\nnextGallery[1] = 3\nnextGallery[2] = 1\nnextGallery[3] = 0\nstart = int(input(\"Starting gallery\"))\nfirstStop = nextGallery[start]\nsecondStop = nextGallery[firstStop]\nthirdStop = nextGallery[secondStop]\nprint(firstStop)\nprint(secondStop)\nprint(thirdStop)",
+      "extra": "Find the fourth destination and compare it with the starting gallery.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "ROUTE CONNECTIONS",
+          "0"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "0",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "start",
+          "firstStop",
+          "secondStop",
+          "thirdStop",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "algorithm": "Store gallery links → Input start → Follow three indexed links → Output destinations."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Store gallery links"
+          ],
+          [
+            "io",
+            "Input starting gallery"
+          ],
+          [
+            "process",
+            "Find first destination"
+          ],
+          [
+            "process",
+            "Find second destination"
+          ],
+          [
+            "process",
+            "Find third destination"
+          ],
+          [
+            "io",
+            "Output all destinations"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-272-ocr-erl",
+    "challenge_id": "j277-272",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "272",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Perform two related indexed updates while preserving a total.",
+      "req": [
+        "Store the four balances and input both account indices and the amount.",
+        "Subtract the amount from the incorrect account and add it to the correct account.",
+        "Output the two corrected balances and the sum of all four elements."
+      ],
+      "hints": [
+        "Use array balances[4] and cast each input to an integer.",
+        "Update balances[wrongIndex] and balances[rightIndex] separately.",
+        "Add all four balances after the updates to check the total."
+      ],
+      "inlineHints": [
+        "Use array balances[4] and cast each input to an integer.",
+        "Update balances[wrongIndex] and balances[rightIndex] separately.",
+        "Add all four balances after the updates to check the total."
+      ],
+      "developmentChecks": [
+        "Check the initial total is 55.",
+        "Enter 1, 2, 7 and check the balances become 13 and 15.",
+        "Check output 13, 15, 55; the total is unchanged."
+      ],
+      "tests": [
+        [
+          "1, 2, 7",
+          "13\n15\n55",
+          "Normal"
+        ],
+        [
+          "0, 3, 0",
+          "12\n15\n55",
+          "Boundary"
+        ],
+        [
+          "2, 0, 8",
+          "0\n20\n55",
+          "Boundary"
+        ],
+        [
+          "3, 1, 15",
+          "0\n35\n55",
+          "Boundary"
+        ]
+      ],
+      "code": "array balances[4]\nbalances[0] = 12\nbalances[1] = 20\nbalances[2] = 8\nbalances[3] = 15\nwrongIndex = int(input(\"Incorrect account\"))\nrightIndex = int(input(\"Correct account\"))\namount = int(input(\"Amount\"))\nbalances[wrongIndex] = balances[wrongIndex] - amount\nbalances[rightIndex] = balances[rightIndex] + amount\ntotal = balances[0] + balances[1] + balances[2] + balances[3]\nprint(balances[wrongIndex])\nprint(balances[rightIndex])\nprint(total)",
+      "extra": "Display all four corrected balances.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CORRECT A PAYMENT",
+          "1, 2, 7"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "1, 2, 7",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "wrongIndex",
+          "rightIndex",
+          "amount",
+          "balances[wrongIndex]",
+          "balances[rightIndex]",
+          "total",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "algorithm": "Store balances → Input correction → Debit incorrect account and credit correct account → Calculate sum → Output corrected values."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Store account balances"
+          ],
+          [
+            "io",
+            "Input accounts and amount"
+          ],
+          [
+            "process",
+            "Subtract from wrong account"
+          ],
+          [
+            "process",
+            "Add to correct account"
+          ],
+          [
+            "process",
+            "Calculate total balance"
+          ],
+          [
+            "io",
+            "Output balances and total"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-273-ocr-erl",
+    "challenge_id": "j277-273",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "273",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Calculate the other indices cyclically and test both possible orders around a proposed median.",
+      "req": [
+        "Input three scores into an array and read the proposed index.",
+        "Calculate the other two indices using MOD 3 and retrieve the three values.",
+        "Use a single decision to check whether the proposed value lies between the other two in either order."
+      ],
+      "hints": [
+        "Declare array scores[3].",
+        "The other indices are (chosen + 1) MOD 3 and (chosen + 2) MOD 3.",
+        "Use (otherA <= candidate AND candidate <= otherB) OR (otherB <= candidate AND candidate <= otherA)."
+      ],
+      "inlineHints": [
+        "Declare array scores[3].",
+        "The other indices are (chosen + 1) MOD 3 and (chosen + 2) MOD 3.",
+        "Use (otherA <= candidate AND candidate <= otherB) OR (otherB <= candidate AND candidate <= otherA)."
+      ],
+      "developmentChecks": [
+        "Enter 4, 9, 6, 2 and check candidate = 6.",
+        "Check otherA and otherB are 4 and 9.",
+        "Check Correct is displayed; choosing index 1 should give Incorrect."
+      ],
+      "tests": [
+        [
+          "4, 9, 6, 2",
+          "Correct",
+          "Normal"
+        ],
+        [
+          "4, 9, 6, 1",
+          "Incorrect",
+          "Normal"
+        ],
+        [
+          "0, 0, 10, 0",
+          "Correct",
+          "Boundary"
+        ],
+        [
+          "10, 0, 10, 1",
+          "Incorrect",
+          "Boundary"
+        ],
+        [
+          "5, 5, 5, 2",
+          "Correct",
+          "Boundary"
+        ],
+        [
+          "8, 5, 2, 1",
+          "Correct",
+          "Normal"
+        ]
+      ],
+      "code": "array scores[3]\nscores[0] = int(input(\"Score 1\"))\nscores[1] = int(input(\"Score 2\"))\nscores[2] = int(input(\"Score 3\"))\nchosen = int(input(\"Proposed index\"))\ncandidate = scores[chosen]\notherA = scores[(chosen + 1) MOD 3]\notherB = scores[(chosen + 2) MOD 3]\nif (otherA <= candidate AND candidate <= otherB) OR (otherB <= candidate AND candidate <= otherA) then\n    print(\"Correct\")\nelse\n    print(\"Incorrect\")\nendif",
+      "extra": "Try a rule that requires the middle score to be strictly between the other two.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "MIDDLE SCORE",
+          "4, 9, 6, 2"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "4, 9, 6, 2",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "scores",
+          "chosen",
+          "candidate",
+          "otherA",
+          "otherB",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "algorithm": "Input scores and index → Retrieve candidate and cyclic neighbours → Test both possible orders → Output result."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input scores and index"
+          ],
+          [
+            "process",
+            "Find candidate and others"
+          ]
+        ],
+        "decision": "Candidate between others?",
+        "yes": "Output Correct",
+        "no": "Output Incorrect"
+      }
+    }
+  },
+  {
+    "id": "j277-274-ocr-erl",
+    "challenge_id": "j277-274",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "274",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Check two independent quantities against two indexed stock limits.",
+      "req": [
+        "Store stock in an array and input the two distinct item indices and their quantities separately in the order index, quantity, index, quantity.",
+        "Retrieve the available quantity for each request.",
+        "Use selection to accept only when both requested quantities are no greater than their corresponding stock."
+      ],
+      "hints": [
+        "Use array stock[4].",
+        "Use stock[firstIndex] and stock[secondIndex] to obtain the available quantities.",
+        "Combine both <= comparisons with AND."
+      ],
+      "inlineHints": [
+        "Use array stock[4].",
+        "Use stock[firstIndex] and stock[secondIndex] to obtain the available quantities.",
+        "Combine both <= comparisons with AND."
+      ],
+      "developmentChecks": [
+        "Enter 0, 5, 2, 7.",
+        "Check the available quantities are 5 and 7.",
+        "Check Accepted; increase either request by one and check Rejected."
+      ],
+      "tests": [
+        [
+          "0, 5, 2, 7",
+          "Accepted",
+          "Boundary"
+        ],
+        [
+          "0, 6, 2, 7",
+          "Rejected",
+          "Normal"
+        ],
+        [
+          "1, 2, 3, 5",
+          "Rejected",
+          "Normal"
+        ],
+        [
+          "1, 1, 3, 1",
+          "Accepted",
+          "Normal"
+        ],
+        [
+          "3, 4, 1, 2",
+          "Accepted",
+          "Boundary"
+        ]
+      ],
+      "code": "array stock[4]\nstock[0] = 5\nstock[1] = 2\nstock[2] = 7\nstock[3] = 4\nfirstIndex = int(input(\"First item\"))\nfirstQuantity = int(input(\"First quantity\"))\nsecondIndex = int(input(\"Second item\"))\nsecondQuantity = int(input(\"Second quantity\"))\nfirstAvailable = stock[firstIndex]\nsecondAvailable = stock[secondIndex]\nif firstQuantity <= firstAvailable AND secondQuantity <= secondAvailable then\n    print(\"Accepted\")\nelse\n    print(\"Rejected\")\nendif",
+      "extra": "Explain why allowing both requests for the same item would require a different check.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "BUNDLE RESERVATION",
+          "0, 5, 2, 7"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "0, 5, 2, 7",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "firstIndex",
+          "firstQuantity",
+          "secondIndex",
+          "secondQuantity",
+          "firstAvailable",
+          "secondAvailable",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "algorithm": "Store stock → Input both requests → Retrieve available quantities → Check both limits → Output result."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Store stock quantities"
+          ],
+          [
+            "io",
+            "Input both requests"
+          ],
+          [
+            "process",
+            "Retrieve available stock"
+          ]
+        ],
+        "decision": "Both requests fit stock?",
+        "yes": "Output Accepted",
+        "no": "Output Rejected"
+      }
+    }
+  },
+  {
+    "id": "j277-275-ocr-erl",
+    "challenge_id": "j277-275",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "275",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Recognise a permutation of three known values by testing all distinct pairs.",
+      "req": [
+        "Input the three values into an array.",
+        "Compare all three pairs of array elements for inequality.",
+        "Display Complete only when all three comparisons are true."
+      ],
+      "hints": [
+        "Declare array tiles[3] and use individual input assignments.",
+        "Check indices 0 and 1, 0 and 2, and 1 and 2.",
+        "Use != joined with AND in one decision."
+      ],
+      "inlineHints": [
+        "Declare array tiles[3] and use individual input assignments.",
+        "Check indices 0 and 1, 0 and 2, and 1 and 2.",
+        "Use != joined with AND in one decision."
+      ],
+      "developmentChecks": [
+        "Enter 2, 3, 1 and check each stored value.",
+        "Check all three pairs differ.",
+        "Check Complete for 2, 3, 1 and Duplicate for 2, 3, 2."
+      ],
+      "tests": [
+        [
+          "2, 3, 1",
+          "Complete",
+          "Normal"
+        ],
+        [
+          "1, 2, 3",
+          "Complete",
+          "Boundary"
+        ],
+        [
+          "3, 2, 1",
+          "Complete",
+          "Boundary"
+        ],
+        [
+          "1, 1, 2",
+          "Duplicate",
+          "Normal"
+        ],
+        [
+          "2, 3, 2",
+          "Duplicate",
+          "Normal"
+        ],
+        [
+          "3, 3, 3",
+          "Duplicate",
+          "Normal"
+        ]
+      ],
+      "code": "array tiles[3]\ntiles[0] = int(input(\"Tile 1\"))\ntiles[1] = int(input(\"Tile 2\"))\ntiles[2] = int(input(\"Tile 3\"))\nif tiles[0] != tiles[1] AND tiles[0] != tiles[2] AND tiles[1] != tiles[2] then\n    print(\"Complete\")\nelse\n    print(\"Duplicate\")\nendif",
+      "extra": "Extend the check to four values from 1 to 4.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "ONE OF EACH",
+          "2, 3, 1"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "2, 3, 1",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "tiles[0]",
+          "tiles[1]",
+          "tiles[2]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "algorithm": "Input three tiles → Compare every pair → Output whether all values differ."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input three tile values"
+          ]
+        ],
+        "decision": "Every pair different?",
+        "yes": "Output Complete",
+        "no": "Output Duplicate"
+      }
+    }
+  },
+  {
+    "id": "j277-276-ocr-erl",
+    "challenge_id": "j277-276",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "276",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Reverse an array in place by pairing indices from opposite ends.",
+      "req": [
+        "Declare and populate the array with four names using individual input statements.",
+        "Use a loop from index 0 to 1 to calculate the opposite index and swap the pair with a temporary variable.",
+        "After the loop display the four array elements with separate print statements."
+      ],
+      "hints": [
+        "Use array tracks[4].",
+        "The opposite index is 3 - index. Save tracks[index] before overwriting it.",
+        "Print all four stored values only after both swaps."
+      ],
+      "inlineHints": [
+        "Use array tracks[4].",
+        "The opposite index is 3 - index. Save tracks[index] before overwriting it.",
+        "Print all four stored values only after both swaps."
+      ],
+      "developmentChecks": [
+        "Enter A, B, C, D and check the original order.",
+        "Trace first swap to D, B, C, A; second to D, C, B, A.",
+        "Check four lines appear in reversed order."
+      ],
+      "tests": [
+        [
+          "A, B, C, D",
+          "D\nC\nB\nA",
+          "Normal"
+        ],
+        [
+          "One, Two, Three, Four",
+          "Four\nThree\nTwo\nOne",
+          "Normal"
+        ],
+        [
+          "X, X, Y, Y",
+          "Y\nY\nX\nX",
+          "Normal"
+        ],
+        [
+          "Z, Z, Z, Z",
+          "Z\nZ\nZ\nZ",
+          "Normal"
+        ]
+      ],
+      "code": "array tracks[4]\ntracks[0] = input(\"Track 1\")\ntracks[1] = input(\"Track 2\")\ntracks[2] = input(\"Track 3\")\ntracks[3] = input(\"Track 4\")\nfor index = 0 to 1\n    opposite = 3 - index\n    saved = tracks[index]\n    tracks[index] = tracks[opposite]\n    tracks[opposite] = saved\nnext index\nprint(tracks[0])\nprint(tracks[1])\nprint(tracks[2])\nprint(tracks[3])",
+      "extra": "Adapt the algorithm for five tracks; leave the middle track unchanged.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "REVERSE THE PLAYLIST",
+          "A, B, C, D"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "A, B, C, D",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "index",
+          "opposite",
+          "saved",
+          "tracks[0]",
+          "tracks[1]",
+          "tracks[2]",
+          "tracks[3]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15
+        ],
+        "algorithm": "Input four tracks → Swap two opposite pairs → Output modified array."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input four track names"
+          ],
+          [
+            "process",
+            "Set index = 0"
+          ]
+        ],
+        "decision": "Index ≤ 1?",
+        "loop": [
+          [
+            "process",
+            "Calculate opposite index"
+          ],
+          [
+            "process",
+            "Save current element"
+          ],
+          [
+            "process",
+            "Swap opposite elements"
+          ],
+          [
+            "process",
+            "Increase index by 1"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output four stored names"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-277-ocr-erl",
+    "challenge_id": "j277-277",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "277",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Accumulate a weighted sum using aligned elements in parallel arrays.",
+      "req": [
+        "Declare and populate the weights and marks arrays using individual assignments.",
+        "Initialise weightedTotal to zero; loop through indices 0 to 2, adding each mark multiplied by its matching weight.",
+        "After the loop use DIV 10 and display the weighted mark."
+      ],
+      "hints": [
+        "Use array weights[3] and array marks[3].",
+        "Use weightedTotal = weightedTotal + marks[index] * weights[index].",
+        "Use finalMark = weightedTotal DIV 10."
+      ],
+      "inlineHints": [
+        "Use array weights[3] and array marks[3].",
+        "Use weightedTotal = weightedTotal + marks[index] * weights[index].",
+        "Use finalMark = weightedTotal DIV 10."
+      ],
+      "developmentChecks": [
+        "Enter 50, 60, 80; check marks and weights are aligned.",
+        "Check the running totals are 100, 280 and 680.",
+        "Check the displayed weighted mark is 68."
+      ],
+      "tests": [
+        [
+          "50, 60, 80",
+          "68",
+          "Normal"
+        ],
+        [
+          "0, 0, 0",
+          "0",
+          "Boundary"
+        ],
+        [
+          "100, 100, 100",
+          "100",
+          "Boundary"
+        ],
+        [
+          "100, 0, 0",
+          "20",
+          "Normal"
+        ],
+        [
+          "1, 1, 2",
+          "1",
+          "Normal"
+        ]
+      ],
+      "code": "array weights[3]\narray marks[3]\nweights[0] = 2\nweights[1] = 3\nweights[2] = 5\nmarks[0] = int(input(\"Mark 1\"))\nmarks[1] = int(input(\"Mark 2\"))\nmarks[2] = int(input(\"Mark 3\"))\nweightedTotal = 0\nfor index = 0 to 2\n    weightedTotal = weightedTotal + marks[index] * weights[index]\nnext index\nfinalMark = weightedTotal DIV 10\nprint(finalMark)",
+      "extra": "Change the weights to 1, 4 and 5 and calculate new expected results.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "WEIGHTED ASSESSMENT",
+          "50, 60, 80"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "50, 60, 80",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "marks",
+          "index",
+          "weightedTotal",
+          "finalMark",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          10,
+          11,
+          10,
+          11,
+          13,
+          14
+        ],
+        "algorithm": "Store weights and marks → Initialise total → Multiply and accumulate corresponding pairs → Divide and output."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Store assessment weights"
+          ],
+          [
+            "io",
+            "Input three marks"
+          ],
+          [
+            "process",
+            "Set total = 0; index = 0"
+          ]
+        ],
+        "decision": "Index ≤ 2?",
+        "loop": [
+          [
+            "process",
+            "Add mark times its weight"
+          ],
+          [
+            "process",
+            "Increase index by 1"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "Divide total by 10 using DIV"
+          ],
+          [
+            "io",
+            "Output weighted mark"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-278-ocr-erl",
+    "challenge_id": "j277-278",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "278",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Build a derived array from a running state while traversing an input array.",
+      "req": [
+        "Declare two four-element arrays and input the four changes with individual assignments.",
+        "Set balance to 20. Loop through the changes, add each change to balance and save it in the corresponding history element.",
+        "Display each stored history element on its own line inside the loop."
+      ],
+      "hints": [
+        "Use array changes[4] and array history[4].",
+        "Use balance = balance + changes[index] before assigning history[index].",
+        "Print history[index] inside the loop."
+      ],
+      "inlineHints": [
+        "Use array changes[4] and array history[4].",
+        "Use balance = balance + changes[index] before assigning history[index].",
+        "Print history[index] inside the loop."
+      ],
+      "developmentChecks": [
+        "Enter 5, -3, 0, 2 and check the stored changes.",
+        "Check the balance changes to 25, 22, 22, 24.",
+        "Check the four displayed values match the history array."
+      ],
+      "tests": [
+        [
+          "5, -3, 0, 2",
+          "25\n22\n22\n24",
+          "Normal"
+        ],
+        [
+          "0, 0, 0, 0",
+          "20\n20\n20\n20",
+          "Normal"
+        ],
+        [
+          "-20, -1, 1, 20",
+          "0\n-1\n0\n20",
+          "Boundary"
+        ],
+        [
+          "1, 2, 3, 4",
+          "21\n23\n26\n30",
+          "Normal"
+        ]
+      ],
+      "code": "array changes[4]\narray history[4]\nchanges[0] = int(input(\"Change 1\"))\nchanges[1] = int(input(\"Change 2\"))\nchanges[2] = int(input(\"Change 3\"))\nchanges[3] = int(input(\"Change 4\"))\nbalance = 20\nfor index = 0 to 3\n    balance = balance + changes[index]\n    history[index] = balance\n    print(history[index])\nnext index",
+      "extra": "Display the final balance again after the loop.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "BALANCE HISTORY",
+          "5, -3, 0, 2"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "5, -3, 0, 2",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "index",
+          "changes[index]",
+          "balance",
+          "history[index]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          8,
+          9,
+          10,
+          11,
+          8,
+          9,
+          10,
+          11,
+          8,
+          9,
+          10,
+          11
+        ],
+        "algorithm": "Input changes → Set starting balance → Apply and store each new balance → Output each history entry."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input four changes"
+          ],
+          [
+            "process",
+            "Set balance = 20; index = 0"
+          ]
+        ],
+        "decision": "Index ≤ 3?",
+        "loop": [
+          [
+            "process",
+            "Apply indexed change"
+          ],
+          [
+            "process",
+            "Save balance in history"
+          ],
+          [
+            "io",
+            "Output history entry"
+          ],
+          [
+            "process",
+            "Increase index by 1"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-279-ocr-erl",
+    "challenge_id": "j277-279",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "279",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Build an inverse mapping with data-dependent destination indices.",
+      "req": [
+        "Input the four distinct IDs into an order array and declare a positions array.",
+        "Assign each position to the element indexed by the corresponding performer ID, using individual statements.",
+        "Input a performer ID and display their stored position."
+      ],
+      "hints": [
+        "Use two arrays of four elements.",
+        "For position 0 use positions[order[0]] = 0, then follow the pattern for positions 1–3.",
+        "Look up positions[performer] rather than order[performer]."
+      ],
+      "inlineHints": [
+        "Use two arrays of four elements.",
+        "For position 0 use positions[order[0]] = 0, then follow the pattern for positions 1–3.",
+        "Look up positions[performer] rather than order[performer]."
+      ],
+      "developmentChecks": [
+        "Enter 2, 0, 3, 1 and check the order.",
+        "Check positions contains 1, 3, 0, 2.",
+        "Enter performer 3 and check output 2."
+      ],
+      "tests": [
+        [
+          "2, 0, 3, 1, 3",
+          "2",
+          "Normal"
+        ],
+        [
+          "0, 1, 2, 3, 0",
+          "0",
+          "Boundary"
+        ],
+        [
+          "3, 2, 1, 0, 0",
+          "3",
+          "Boundary"
+        ],
+        [
+          "1, 3, 0, 2, 2",
+          "3",
+          "Boundary"
+        ]
+      ],
+      "code": "array order[4]\narray positions[4]\norder[0] = int(input(\"First performer\"))\norder[1] = int(input(\"Second performer\"))\norder[2] = int(input(\"Third performer\"))\norder[3] = int(input(\"Fourth performer\"))\npositions[order[0]] = 0\npositions[order[1]] = 1\npositions[order[2]] = 2\npositions[order[3]] = 3\nperformer = int(input(\"Performer ID\"))\nprint(positions[performer])",
+      "extra": "Display the one-based performance position instead.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "REVERSE INDEX",
+          "2, 0, 3, 1, 3"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "2, 0, 3, 1, 3",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "positions[0]",
+          "positions[1]",
+          "positions[2]",
+          "positions[3]",
+          "order",
+          "performer",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "algorithm": "Input performer order → Build inverse position array → Input performer ID → Output position."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input four distinct IDs"
+          ],
+          [
+            "process",
+            "Build inverse index array"
+          ],
+          [
+            "io",
+            "Input performer ID"
+          ],
+          [
+            "io",
+            "Output performance position"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-280-ocr-erl",
+    "challenge_id": "j277-280",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "280",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "1D arrays"
+      ],
+      "learningFocus": "Maintain a rolling sum by removing the outgoing value and adding the incoming value.",
+      "req": [
+        "Input the five temperatures and declare an output array of three elements.",
+        "Calculate the first three-value sum; store its integer mean. Update the sum twice by removing the outgoing temperature and adding the incoming temperature, storing each mean.",
+        "Display the three stored means."
+      ],
+      "hints": [
+        "The first sum is readings[0] + readings[1] + readings[2].",
+        "For the second sum subtract readings[0] and add readings[3]; for the third subtract readings[1] and add readings[4].",
+        "Use DIV 3 for each mean; print the elements individually."
+      ],
+      "inlineHints": [
+        "The first sum is readings[0] + readings[1] + readings[2].",
+        "For the second sum subtract readings[0] and add readings[3]; for the third subtract readings[1] and add readings[4].",
+        "Use DIV 3 for each mean; print the elements individually."
+      ],
+      "developmentChecks": [
+        "Enter 3, 6, 9, 12, 15 and check the first sum is 18.",
+        "Check the next sums are 27 and 36.",
+        "Check 6, 9, 12 are printed; test a non-exact mean too."
+      ],
+      "tests": [
+        [
+          "3, 6, 9, 12, 15",
+          "6\n9\n12",
+          "Normal"
+        ],
+        [
+          "0, 0, 0, 0, 0",
+          "0\n0\n0",
+          "Boundary"
+        ],
+        [
+          "1, 1, 3, 2, 4",
+          "1\n2\n3",
+          "Normal"
+        ],
+        [
+          "9, 0, 0, 0, 9",
+          "3\n0\n3",
+          "Normal"
+        ]
+      ],
+      "code": "array readings[5]\narray smoothed[3]\nreadings[0] = int(input(\"Reading 1\"))\nreadings[1] = int(input(\"Reading 2\"))\nreadings[2] = int(input(\"Reading 3\"))\nreadings[3] = int(input(\"Reading 4\"))\nreadings[4] = int(input(\"Reading 5\"))\nwindowTotal = readings[0] + readings[1] + readings[2]\nsmoothed[0] = windowTotal DIV 3\nwindowTotal = windowTotal - readings[0] + readings[3]\nsmoothed[1] = windowTotal DIV 3\nwindowTotal = windowTotal - readings[1] + readings[4]\nsmoothed[2] = windowTotal DIV 3\nprint(smoothed[0])\nprint(smoothed[1])\nprint(smoothed[2])",
+      "extra": "Use a two-reading window instead.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "SMOOTH THE READINGS",
+          "3, 6, 9, 12, 15"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "3, 6, 9, 12, 15",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "readings",
+          "windowTotal",
+          "smoothed[0]",
+          "smoothed[1]",
+          "smoothed[2]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "algorithm": "Input five readings → Calculate first window sum and mean → Update sum and store next two means → Output all means."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input five readings"
+          ],
+          [
+            "process",
+            "Calculate first sum and mean"
+          ],
+          [
+            "process",
+            "Slide window; store mean"
+          ],
+          [
+            "process",
+            "Slide window; store mean"
+          ],
+          [
+            "io",
+            "Output three means"
+          ]
+        ]
+      }
+    }
+  }
+]
