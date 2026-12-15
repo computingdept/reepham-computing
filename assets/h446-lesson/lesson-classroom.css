@@ -2373,3 +2373,58 @@ body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"]
     padding:0!important;font-weight:600;
   }
 }
+
+/* J277 You Do only: common exam-script presentation for the generated
+   Year 10 and mapped Year 11 answer renderers. Do not style questions,
+   source labels, marking instructions, code-first, or specialist artwork.
+   Credit annotations stay as authored; a tick denotes a complete credited
+   response, not an extra mark. */
+@media screen {
+  #you-do :is(.rhs-y-mark-stage,.rhs-bank-review-stage) :is(.rhs-y-model,.rhs-bank-answer-content) {
+    container-type:inline-size;
+    min-width:0;
+  }
+  #you-do :is(.rhs-y-mark-stage .rhs-y-answer-text,
+               .rhs-y-mark-stage .rhs-y-mark > p,
+               .rhs-y-mark-stage .rhs-credited-points .rhs-credited-text,
+               .rhs-bank-review-stage .rhs-bank-answer-point,
+               .rhs-bank-review-stage .rhs-graphic-answer):not(:has(pre,code,svg,img,table)) {
+    font-family:var(--rhs-exam-ink,"Segoe Print","Bradley Hand","Comic Sans MS",cursive)!important;
+    font-weight:400!important;
+    color:#151515!important;
+    font-size:clamp(20px,4.2cqi,36px)!important;
+    line-height:1.38!important;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+  }
+  #you-do :is(.rhs-y-mark-stage .rhs-y-answer-text,
+               .rhs-y-mark-stage .rhs-y-mark,
+               .rhs-y-mark-stage .rhs-credited-points > li,
+               .rhs-bank-review-stage .rhs-bank-answer-point,
+               .rhs-bank-review-stage .rhs-graphic-answer):not(:has(pre,code,svg,img,table)) {
+    border-bottom:1px dotted #777!important;
+    padding-bottom:6px!important;
+  }
+  #you-do .rhs-y-mark-stage .rhs-credited-points .rhs-credited-text::after {
+    content:"✓";
+    display:inline-block;
+    margin-left:.55em;
+    color:#176b37;
+    font:600 1em/1 Arial,Helvetica,sans-serif;
+  }
+  #you-do .rhs-y-mark-stage .rhs-y-model:has(.rhs-binary-worked) {
+    padding-top:4px;
+  }
+  #you-do .rhs-y-mark-stage .rhs-y-model .rhs-binary-worked {
+    container-type:inline-size;
+  }
+  #you-do .rhs-y-mark-stage .rhs-y-model .rhs-binary-line {
+    font-size:clamp(18px,4.5cqi,36px)!important;
+  }
+  #you-do .rhs-y-mark-stage .rhs-y-model .rhs-binary-worked td {
+    font-size:clamp(15px,3.8cqi,29px)!important;
+  }
+  #you-do .rhs-y-mark-stage .rhs-y-model .rhs-binary-worked th {
+    font-size:clamp(14px,3.3cqi,24px)!important;
+  }
+}
