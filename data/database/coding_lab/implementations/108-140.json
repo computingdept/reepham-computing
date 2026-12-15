@@ -3069,9 +3069,9 @@
       ],
       "learningFocus": "Interpret fixed-width text as both an identifier and numeric time without losing leading zeros.",
       "req": [
-        "Read the complete record as a string and extract the train, hour and minute fields.",
-        "Construct a display time from the unchanged hour and minute strings. Separately calculate the integer minutes after midnight.",
-        "Output the train identifier, formatted time and numeric minutes in order."
+        "Ask for the complete seven-digit record as a string. Extract the train identifier, hour and minute fields.",
+        "Join the original hour and minute strings with a colon between them. Separately calculate the number of minutes since midnight as an integer.",
+        "Display the unchanged train identifier, formatted time and minutes since midnight in that order."
       ],
       "hints": [
         "Use substring with zero-based start positions and field lengths.",
@@ -3308,9 +3308,9 @@
       ],
       "learningFocus": "Cast individual characters for arithmetic while preserving the original identifier for concatenation.",
       "req": [
-        "Read the four-character identifier and convert each digit individually into an integer.",
-        "Calculate the weighted sum and its remainder modulo 10.",
-        "Append the check digit as text to the original identifier; output the extended identifier and weighted sum."
+        "Ask for the four-character identifier as text. Cast each digit separately to an integer.",
+        "Add the first and third digits and twice the second and fourth digits. Use MOD 10 to calculate the check digit.",
+        "Append the check digit as text to the unchanged identifier. Display the extended identifier followed by the weighted sum on a separate line."
       ],
       "hints": [
         "Extract each single-character field with substring(position,1).",
@@ -3663,9 +3663,9 @@
       ],
       "learningFocus": "Compare one field as text and another as a number; combine the resulting Booleans.",
       "req": [
-        "Read the scanner reference, supervisor zone and supervisor parcel number using appropriate types.",
-        "Extract the scanner zone and cast the parcel-number field to an integer.",
-        "Calculate two separate Boolean matches, combine them and select the output."
+        "Ask for the scanner reference and supervisor's zone as text, and the supervisor's parcel number as an integer.",
+        "Extract the first character as the scanner zone. Cast the final three digits to an integer.",
+        "Create Boolean values for whether the zones match and whether the parcel numbers match. Combine them and display Match if both are true, or Mismatch otherwise."
       ],
       "hints": [
         "Use substring to isolate the two fields.",

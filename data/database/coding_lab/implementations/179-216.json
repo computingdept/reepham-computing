@@ -17,9 +17,9 @@
       ],
       "learningFocus": "Multiplication and DIV to update a growing term",
       "req": [
-        "Input target and starting deposit; initialize count and total.",
-        "Repeat: add deposit, count it and calculate next deposit until target met.",
-        "Output count, total and excess."
+        "Ask for the target and first deposit. Initialise the deposit count and total.",
+        "Repeat until the target is reached: add the current deposit to the total, increase the count and calculate the next deposit.",
+        "Display the deposit count, total saved and amount above the target."
       ],
       "hints": [
         "Use integer pence.",
@@ -3124,9 +3124,9 @@
       ],
       "learningFocus": "Express majority using pairwise conjunctions.",
       "req": [
-        "Read three votes and create Boolean variables.",
-        "Calculate whether at least two Booleans are true.",
-        "Output the result."
+        "Ask for three Y or N votes and create a Boolean value for whether each vote is Y.",
+        "Use comparisons and Boolean operators to calculate whether at least two votes are Y. Do not use arithmetic or selection.",
+        "Display the Boolean result."
       ],
       "hints": [
         "Compare each vote with Y.",
@@ -3263,9 +3263,9 @@
       ],
       "learningFocus": "Distinguish inclusive and strict compound comparisons.",
       "req": [
-        "Read both intervals.",
-        "Calculate inclusive containment and strict containment separately.",
-        "Output both flags."
+        "Ask for the start and end of the outer interval, then the start and end of the inner interval.",
+        "Calculate one Boolean for containment allowing equal endpoints and a second Boolean for strict containment without equal endpoints.",
+        "Display the first Boolean followed by the second."
       ],
       "hints": [
         "Use the specified input order.",
@@ -3540,9 +3540,9 @@
       ],
       "learningFocus": "Model an override as a separate OR branch with NOT.",
       "req": [
-        "Read three codes and create Boolean flags.",
-        "Apply the grouped access rule.",
-        "Select the message."
+        "Ask for the staff, emergency and locked codes. Create a Boolean value for whether each code is Y.",
+        "Calculate whether the person is a staff member and the door is not locked, or whether there is an emergency regardless of the lock.",
+        "Display Allow if the grouped condition is true, or Deny otherwise."
       ],
       "hints": [
         "Compare each code with Y.",
@@ -3668,9 +3668,9 @@
       ],
       "learningFocus": "Use two grouped four-comparison conditions and OR.",
       "req": [
-        "Read point coordinates.",
-        "Calculate a Boolean for each rectangle.",
-        "Select Hit if either is true."
+        "Ask for the x and y coordinates of the point.",
+        "Calculate a Boolean for whether the point lies inside or on the boundary of each rectangle.",
+        "Display Hit if either Boolean is true, or Miss otherwise."
       ],
       "hints": [
         "Each rectangle needs four comparisons joined by AND.",
@@ -3789,9 +3789,9 @@
       ],
       "learningFocus": "Combine primary comparison and tie-breaker using grouped Boolean logic.",
       "req": [
-        "Read both teams' values.",
-        "Calculate the compound rule for A ranking first.",
-        "Select the team."
+        "Ask for team A's points and goal difference, then team B's points and goal difference.",
+        "Calculate whether A has more points, or the same points and a goal difference at least as high as B's.",
+        "Display A if the condition is true, or B otherwise."
       ],
       "hints": [
         "Compare points first.",
@@ -3905,9 +3905,9 @@
       ],
       "learningFocus": "Maintain two independent cumulative AND flags and update the previous reading.",
       "req": [
-        "Read the first reading and initialize both flags.",
-        "Loop over the remaining readings, update each flag and replace the previous reading.",
-        "Output increasing then decreasing."
+        "Ask for the first reading and initialise both Boolean flags.",
+        "Loop through the remaining three readings. Compare each with the previous reading to update the increasing and decreasing flags, then store the current reading as the previous reading.",
+        "Display the increasing flag followed by the decreasing flag."
       ],
       "hints": [
         "Start both flags true.",
@@ -4066,9 +4066,9 @@
       ],
       "learningFocus": "Combine cumulative OR flags with a negated AND loop condition.",
       "req": [
-        "Initialize both seen flags and a counter.",
-        "Read signals while NOT (seenA AND seenB), updating both flags and count.",
-        "Output the count."
+        "Initialise the two Boolean flags seenA and seenB to record whether each signal has appeared, and initialise a counter.",
+        "Read signals while NOT (seenA AND seenB). Update the appropriate flag and count every signal read, including X.",
+        "Display the total number of readings processed."
       ],
       "hints": [
         "Start flags false and count zero.",
@@ -4214,9 +4214,9 @@
       ],
       "learningFocus": "Accumulate inequality across adjacent pairs while retaining the initial flag for a separate comparison.",
       "req": [
-        "Read first flag and initialize previous and alternating Boolean.",
-        "Read three more flags; update alternating and then previous.",
-        "Compare final with first and output both Booleans."
+        "Ask for the first flag. Store it as the previous flag and initialise the alternating Boolean.",
+        "Ask for the remaining three flags in turn. Update the alternating Boolean according to whether the current flag differs from the previous one, then update the previous flag.",
+        "Compare the final flag with the first. Display whether all successive flags differ, followed by whether the first and final flags match."
       ],
       "hints": [
         "Initialize alternating to true.",

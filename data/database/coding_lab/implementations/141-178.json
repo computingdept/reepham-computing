@@ -17,9 +17,9 @@
       ],
       "learningFocus": "Repeatedly convert real measurements to exact integer units, then convert the accumulated value back to real.",
       "req": [
-        "Initialize an integer unit total and define the scale factor.",
-        "Read three real measurements in a loop, cast each scaled measurement to an integer, output it and add it to the total.",
-        "Output the integer total followed by the real total in metres."
+        "Initialise an integer total for the number of eighth-metre units. Define the scale factor.",
+        "Use a loop to ask for three real measurements. Convert each measurement to an integer number of eighth-metre units, display it and add it to the total.",
+        "Display the combined integer unit count followed by its real equivalent in metres."
       ],
       "hints": [
         "Eight units represent one metre.",
@@ -300,9 +300,9 @@
       ],
       "learningFocus": "Check a string sentinel before casting through real to integer; maintain discrete counts and convert the final total back to real.",
       "req": [
-        "Initialize an integer batch count and integer part total. Read the first entry as text.",
-        "Repeat until DONE: convert the entry to real packs, scale and cast to integer parts, accumulate parts, count the batch and read the next entry.",
-        "Convert the final part total back to real packs and output batch count, part total and equivalent packs."
+        "Initialise an integer batch count and integer part total. Ask for the first entry as text.",
+        "Until DONE is entered, convert the entry to a real number of packs, multiply by 8 and cast the number of parts to an integer. Add the parts to the total, count the batch and ask for the next entry.",
+        "Convert the total parts back to a real number of packs. Display the batch count, total parts and equivalent packs in that order."
       ],
       "hints": [
         "Do not cast DONE. Check the original string before conversion.",
@@ -3551,9 +3551,9 @@
       ],
       "learningFocus": "Two ceiling divisions after a multi-factor product",
       "req": [
-        "Input dimensions and depth.",
-        "Calculate payload bits and round up bytes.",
-        "Round bytes up to blocks and output all three."
+        "Ask for the image width, height and bits per pixel.",
+        "Calculate the total number of bits, then calculate the number of bytes needed, rounding up to a whole byte.",
+        "Calculate how many 64-byte blocks are needed, rounding up. Display the bits, bytes and blocks in that order."
       ],
       "hints": [
         "Read integers.",
@@ -3684,9 +3684,9 @@
       ],
       "learningFocus": "Normalized modular subtraction",
       "req": [
-        "Input count, index and steps.",
-        "Reduce backwards steps using MOD.",
-        "Calculate and output offset and final index."
+        "Ask for the track count, current index and number of backwards steps.",
+        "Use MOD to reduce the number of backwards steps to an offset within one circuit of the playlist.",
+        "Calculate the final index without using a negative MOD operand. Display the offset and final index."
       ],
       "hints": [
         "Use integers.",
@@ -3806,9 +3806,9 @@
       ],
       "learningFocus": "Signed bracketed arithmetic and squared differences",
       "req": [
-        "Input point, origin and scale.",
-        "Calculate transformed coordinates.",
-        "Calculate squared displacement and output results."
+        "Ask for the point coordinates, origin coordinates and scale factor.",
+        "Calculate the new coordinates by scaling the point relative to the origin.",
+        "Calculate the square of the distance moved. Display the new x, new y and squared distance in that order."
       ],
       "hints": [
         "Use distinct coordinate identifiers.",
@@ -3951,9 +3951,9 @@
       ],
       "learningFocus": "Compare squared distance with squared radius",
       "req": [
-        "Input positions and radius.",
-        "Calculate and output squared distance.",
-        "Compare squared distance with radius squared."
+        "Ask for the robot's x and y coordinates, the station's x and y coordinates, and the signal radius.",
+        "Calculate and display the squared distance between the robot and station.",
+        "Compare the squared distance with the square of the radius. Display Connected if the robot is within or on the radius, or Offline otherwise. Do not calculate square roots."
       ],
       "hints": [
         "Use integers.",
@@ -4079,9 +4079,9 @@
       ],
       "learningFocus": "Compare linear and stepped tariffs",
       "req": [
-        "Input page count.",
-        "Calculate and output both costs.",
-        "Select cheaper tariff."
+        "Ask for the number of pages.",
+        "Calculate and display the costs of tariff A and tariff B in pence, in that order.",
+        "Use selection to display the cheaper tariff. Choose A if the costs match."
       ],
       "hints": [
         "Use integer pages.",
@@ -4205,9 +4205,9 @@
       ],
       "learningFocus": "Two independent modulo calculations",
       "req": [
-        "Input day number.",
-        "Calculate and display both remainders.",
-        "Select message when both are zero."
+        "Ask for a day number (a whole number of zero or more).",
+        "Calculate and display the remainder when the day number is divided by 12, followed by the remainder when divided by 8.",
+        "Display Both if both remainders are zero, or Not both otherwise."
       ],
       "hints": [
         "Use integer day.",
@@ -4325,9 +4325,9 @@
       ],
       "learningFocus": "Changing exponent in positional conversion",
       "req": [
-        "Initialize total.",
-        "Read four bits and add their positional contributions.",
-        "Output denary total."
+        "Initialise a total to hold the denary value.",
+        "Use a loop to ask for four binary digits, starting with the most significant bit. Multiply each digit by its corresponding power of two and add the result to the total.",
+        "Display the denary total."
       ],
       "hints": [
         "Start at zero.",
@@ -4462,9 +4462,9 @@
       ],
       "learningFocus": "Repeated modulo and ordered reassignment",
       "req": [
-        "Input two positive integers.",
-        "Loop to calculate remainder and update the pair until second is zero.",
-        "Output the remaining first value."
+        "Ask for two whole numbers greater than zero.",
+        "While the second number is not zero, calculate the first number MOD the second number, then replace the first number with the second and the second with the remainder.",
+        "Display the remaining first number, which is the greatest common divisor."
       ],
       "hints": [
         "Use meaningful identifiers.",

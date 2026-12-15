@@ -1,0 +1,900 @@
+{
+  "scope": "level_4_clarity_natural_language_batch_1",
+  "source_commit": "a5d9a07fe9734e5c0342b9b4f411871415045567",
+  "reviewed": 45,
+  "clarified": 36,
+  "retained": 9,
+  "policy": "Only story and requirement wording changed; IDs, requirement counts, code, tests and other fields unchanged. Database and embedded fallback verified for affected records; browser and automated terminal tests pending.",
+  "audit": [
+    {
+      "id": "19",
+      "status": "clarified"
+    },
+    {
+      "id": "20",
+      "status": "clarified"
+    },
+    {
+      "id": "21",
+      "status": "clarified"
+    },
+    {
+      "id": "22",
+      "status": "clarified"
+    },
+    {
+      "id": "23",
+      "status": "clarified"
+    },
+    {
+      "id": "24",
+      "status": "clarified"
+    },
+    {
+      "id": "25",
+      "status": "retained"
+    },
+    {
+      "id": "26",
+      "status": "retained"
+    },
+    {
+      "id": "27",
+      "status": "retained"
+    },
+    {
+      "id": "99",
+      "status": "clarified"
+    },
+    {
+      "id": "100",
+      "status": "clarified"
+    },
+    {
+      "id": "101",
+      "status": "clarified"
+    },
+    {
+      "id": "102",
+      "status": "clarified"
+    },
+    {
+      "id": "103",
+      "status": "clarified"
+    },
+    {
+      "id": "104",
+      "status": "clarified"
+    },
+    {
+      "id": "105",
+      "status": "clarified"
+    },
+    {
+      "id": "106",
+      "status": "retained"
+    },
+    {
+      "id": "107",
+      "status": "clarified"
+    },
+    {
+      "id": "135",
+      "status": "clarified"
+    },
+    {
+      "id": "136",
+      "status": "retained"
+    },
+    {
+      "id": "137",
+      "status": "clarified"
+    },
+    {
+      "id": "138",
+      "status": "retained"
+    },
+    {
+      "id": "139",
+      "status": "retained"
+    },
+    {
+      "id": "140",
+      "status": "clarified"
+    },
+    {
+      "id": "141",
+      "status": "clarified"
+    },
+    {
+      "id": "142",
+      "status": "retained"
+    },
+    {
+      "id": "143",
+      "status": "clarified"
+    },
+    {
+      "id": "171",
+      "status": "clarified"
+    },
+    {
+      "id": "172",
+      "status": "clarified"
+    },
+    {
+      "id": "173",
+      "status": "clarified"
+    },
+    {
+      "id": "174",
+      "status": "clarified"
+    },
+    {
+      "id": "175",
+      "status": "clarified"
+    },
+    {
+      "id": "176",
+      "status": "clarified"
+    },
+    {
+      "id": "177",
+      "status": "clarified"
+    },
+    {
+      "id": "178",
+      "status": "clarified"
+    },
+    {
+      "id": "179",
+      "status": "clarified"
+    },
+    {
+      "id": "207",
+      "status": "clarified"
+    },
+    {
+      "id": "208",
+      "status": "clarified"
+    },
+    {
+      "id": "209",
+      "status": "retained"
+    },
+    {
+      "id": "210",
+      "status": "clarified"
+    },
+    {
+      "id": "211",
+      "status": "clarified"
+    },
+    {
+      "id": "212",
+      "status": "clarified"
+    },
+    {
+      "id": "213",
+      "status": "clarified"
+    },
+    {
+      "id": "214",
+      "status": "clarified"
+    },
+    {
+      "id": "215",
+      "status": "clarified"
+    }
+  ],
+  "changes": [
+    {
+      "id": "19",
+      "before": {
+        "story": "An escape room uses a 5 × 6 grid. Start at (0,0); exit at (4,5); walls at (1,1), (1,2), (2,1).",
+        "req": [
+          "Create a procedure displayGrid(grid, row, col). Show the rover (P), exit (E), walls (#) and free spaces (.).",
+          "Create a Boolean function isValidMove(grid, row, col). Check row 0–4 and column 0–5 before looking in the array. Return true only for a free space.",
+          "Set up the 2D array. Use 0 for a free space and 1 for a wall. Call displayGrid to show the starting grid.",
+          "Use a condition-controlled loop to ask for N, S, E or W. Reject other commands. Call isValidMove before moving the rover.",
+          "Count only successful moves. Call displayGrid after each one. Stop at the exit and show the number of moves."
+        ]
+      },
+      "after": {
+        "story": "Guide a rover through a 5 × 6 escape room grid. It starts at (0,0) and must reach the exit at (4,5). Walls occupy (1,1), (1,2) and (2,1). Coordinates are given as (row, column).",
+        "req": [
+          "Create a procedure displayGrid(grid, row, col). Show the rover (P), exit (E), walls (#) and free spaces (.).",
+          "Create a Boolean function isValidMove(grid, row, col). Check row 0–4 and column 0–5 before looking in the array. Return true only for a free space.",
+          "Set up the 2D array. Use 0 for a free space and 1 for a wall. Call displayGrid to show the starting grid.",
+          "Use a condition-controlled loop to ask for N, S, E or W. Reject other commands. Call isValidMove before moving the rover.",
+          "Count only successful moves. Call displayGrid after each one. Stop at the exit and show the number of moves."
+        ]
+      }
+    },
+    {
+      "id": "20",
+      "before": {
+        "story": "A museum robot uses a 4 × 7 grid. Start at (0,0); exit at (3,6); walls at (1,1), (1,2), (2,1).",
+        "req": [
+          "Create a procedure displayGrid(grid, row, col). Show the rover (P), exit (E), walls (#) and free spaces (.).",
+          "Create a Boolean function isValidMove(grid, row, col). Check row 0–3 and column 0–6 before looking in the array. Return true only for a free space.",
+          "Set up the 2D array. Use 0 for a free space and 1 for a wall. Call displayGrid to show the starting grid.",
+          "Use a condition-controlled loop to ask for N, S, E or W. Reject other commands. Call isValidMove before moving the rover.",
+          "Count only successful moves. Call displayGrid after each one. Stop at the exit and show the number of moves."
+        ]
+      },
+      "after": {
+        "story": "Guide a museum robot through a 4 × 7 grid. It starts at (0,0) and must reach the exit at (3,6). Walls occupy (1,1), (1,2) and (2,1). Coordinates are given as (row, column).",
+        "req": [
+          "Create a procedure displayGrid(grid, row, col). Show the rover (P), exit (E), walls (#) and free spaces (.).",
+          "Create a Boolean function isValidMove(grid, row, col). Check row 0–3 and column 0–6 before looking in the array. Return true only for a free space.",
+          "Set up the 2D array. Use 0 for a free space and 1 for a wall. Call displayGrid to show the starting grid.",
+          "Use a condition-controlled loop to ask for N, S, E or W. Reject other commands. Call isValidMove before moving the rover.",
+          "Count only successful moves. Call displayGrid after each one. Stop at the exit and show the number of moves."
+        ]
+      }
+    },
+    {
+      "id": "21",
+      "before": {
+        "story": "A warehouse rover uses a 6 × 5 grid. Start at (0,0); exit at (5,4); walls at (1,1), (1,2), (2,1).",
+        "req": [
+          "Create a procedure displayGrid(grid, row, col). Show the rover (P), exit (E), walls (#) and free spaces (.).",
+          "Create a Boolean function isValidMove(grid, row, col). Check row 0–5 and column 0–4 before looking in the array. Return true only for a free space.",
+          "Set up the 2D array. Use 0 for a free space and 1 for a wall. Call displayGrid to show the starting grid.",
+          "Use a condition-controlled loop to ask for N, S, E or W. Reject other commands. Call isValidMove before moving the rover.",
+          "Count only successful moves. Call displayGrid after each one. Stop at the exit and show the number of moves."
+        ]
+      },
+      "after": {
+        "story": "Guide a warehouse rover through a 6 × 5 grid. It starts at (0,0) and must reach the exit at (5,4). Walls occupy (1,1), (1,2) and (2,1). Coordinates are given as (row, column).",
+        "req": [
+          "Create a procedure displayGrid(grid, row, col). Show the rover (P), exit (E), walls (#) and free spaces (.).",
+          "Create a Boolean function isValidMove(grid, row, col). Check row 0–5 and column 0–4 before looking in the array. Return true only for a free space.",
+          "Set up the 2D array. Use 0 for a free space and 1 for a wall. Call displayGrid to show the starting grid.",
+          "Use a condition-controlled loop to ask for N, S, E or W. Reject other commands. Call isValidMove before moving the rover.",
+          "Count only successful moves. Call displayGrid after each one. Stop at the exit and show the number of moves."
+        ]
+      }
+    },
+    {
+      "id": "22",
+      "before": {
+        "story": "School shop has product codes 1–4; each begins with 8 units.",
+        "req": [
+          "Create a Boolean function validCode(code). Use a range check. Return true only for codes 1–4.",
+          "Create a procedure report(stock). Show each product's stock, the total and all products with the lowest stock.",
+          "Create a 1D array with 4 products. Start each with 8 items. Use product code minus one as the index.",
+          "Use a condition-controlled loop for sell, restock, report and exit. Reject unknown menu choices. Call validCode before using the array.",
+          "Use a range check: quantities must be at least 1. Do not sell more than the current stock. Call report for the report option."
+        ]
+      },
+      "after": {
+        "story": "A school shop uses product codes 1 to 4. Each product starts with 8 items in stock.",
+        "req": [
+          "Create a Boolean function validCode(code). Use a range check. Return true only for codes 1–4.",
+          "Create a procedure report(stock). Show each product's stock, the total and all products with the lowest stock.",
+          "Create a 1D array with 4 products. Start each with 8 items. Use product code minus one as the index.",
+          "Use a condition-controlled loop for sell, restock, report and exit. Reject unknown menu choices. Call validCode before using the array.",
+          "Use a range check: quantities must be at least 1. Do not sell more than the current stock. Call report for the report option."
+        ]
+      }
+    },
+    {
+      "id": "23",
+      "before": {
+        "story": "Games shop has product codes 1–5; each begins with 12 units.",
+        "req": [
+          "Create a Boolean function validCode(code). Use a range check. Return true only for codes 1–5.",
+          "Create a procedure report(stock). Show each product's stock, the total and all products with the lowest stock.",
+          "Create a 1D array with 5 products. Start each with 12 items. Use product code minus one as the index.",
+          "Use a condition-controlled loop for sell, restock, report and exit. Reject unknown menu choices. Call validCode before using the array.",
+          "Use a range check: quantities must be at least 1. Do not sell more than the current stock. Call report for the report option."
+        ]
+      },
+      "after": {
+        "story": "A games shop uses product codes 1 to 5. Each product starts with 12 items in stock.",
+        "req": [
+          "Create a Boolean function validCode(code). Use a range check. Return true only for codes 1–5.",
+          "Create a procedure report(stock). Show each product's stock, the total and all products with the lowest stock.",
+          "Create a 1D array with 5 products. Start each with 12 items. Use product code minus one as the index.",
+          "Use a condition-controlled loop for sell, restock, report and exit. Reject unknown menu choices. Call validCode before using the array.",
+          "Use a range check: quantities must be at least 1. Do not sell more than the current stock. Call report for the report option."
+        ]
+      }
+    },
+    {
+      "id": "24",
+      "before": {
+        "story": "Stationery store has product codes 1–6; each begins with 15 units.",
+        "req": [
+          "Create a Boolean function validCode(code). Use a range check. Return true only for codes 1–6.",
+          "Create a procedure report(stock). Show each product's stock, the total and all products with the lowest stock.",
+          "Create a 1D array with 6 products. Start each with 15 items. Use product code minus one as the index.",
+          "Use a condition-controlled loop for sell, restock, report and exit. Reject unknown menu choices. Call validCode before using the array.",
+          "Use a range check: quantities must be at least 1. Do not sell more than the current stock. Call report for the report option."
+        ]
+      },
+      "after": {
+        "story": "A stationery shop uses product codes 1 to 6. Each product starts with 15 items in stock.",
+        "req": [
+          "Create a Boolean function validCode(code). Use a range check. Return true only for codes 1–6.",
+          "Create a procedure report(stock). Show each product's stock, the total and all products with the lowest stock.",
+          "Create a 1D array with 6 products. Start each with 15 items. Use product code minus one as the index.",
+          "Use a condition-controlled loop for sell, restock, report and exit. Reject unknown menu choices. Call validCode before using the array.",
+          "Use a range check: quantities must be at least 1. Do not sell more than the current stock. Call report for the report option."
+        ]
+      }
+    },
+    {
+      "id": "99",
+      "before": {
+        "story": "A youth club splits a whole-pound grant between three projects. The first receives 50%, the second 30%, both rounded down to whole pounds. The third receives everything left. Assume a non-negative grant.",
+        "req": [
+          "Input the grant and define named constants for the two percentages and the percentage divisor.",
+          "Calculate both rounded-down allocations, then allocate the entire remainder to the third project.",
+          "Output the three allocations in project order, followed by their combined total."
+        ]
+      },
+      "after": {
+        "story": "A youth club divides a grant between three projects. Enter the grant in whole pounds (zero or more). The first project receives 50% and the second receives 30%, each rounded down to the nearest whole pound. The third receives all the money left.",
+        "req": [
+          "Ask for the grant. Define named constants for both percentages and the percentage divisor.",
+          "Calculate the first two allocations, rounding each down to whole pounds. Give the third project the remaining money.",
+          "Display the three allocations in project order, followed by their combined total."
+        ]
+      }
+    },
+    {
+      "id": "100",
+      "before": {
+        "story": "A radio programme begins at a valid 24-hour time (hour 0–23, minute 0–59). Input the starting hour, starting minute and a non-negative duration in minutes. Output the number of midnights crossed, finishing hour and finishing minute, each on a separate line.",
+        "req": [
+          "Define constants for minutes per hour and minutes per day.",
+          "Read the three inputs and convert the start time plus duration into total minutes.",
+          "Derive and output the day offset, finishing hour and finishing minute."
+        ]
+      },
+      "after": {
+        "story": "A radio programme begins at a valid 24-hour time (hour 0–23, minute 0–59). Input the starting hour, starting minute and a non-negative duration in minutes. Output the number of midnights crossed, finishing hour and finishing minute, each on a separate line.",
+        "req": [
+          "Define constants for the number of minutes in an hour and in a day.",
+          "Ask for the starting hour, starting minute and duration. Convert the start time to minutes since midnight and add the duration.",
+          "Calculate and display the number of midnights crossed, the finishing hour and finishing minute on separate lines in that order."
+        ]
+      }
+    },
+    {
+      "id": "101",
+      "before": {
+        "story": "Two drivers each have a named route and a whole-number parcel count. They exchange routes, including the associated parcel counts. Enter route A name, count A, route B name, count B; display the new route A name and count, then the new route B name and count on four separate lines.",
+        "req": [
+          "Read and store both route names and parcel counts in appropriately named variables.",
+          "Exchange the names and counts using temporary variables; preserve each name/count pairing.",
+          "Output the four updated values in the stated order."
+        ]
+      },
+      "after": {
+        "story": "Two drivers each have a named route and a whole-number parcel count. They exchange routes, including the associated parcel counts. Enter route A name, count A, route B name, count B; display the new route A name and count, then the new route B name and count on four separate lines.",
+        "req": [
+          "Ask for route A's name and parcel count, then route B's name and parcel count. Store them using meaningful variable names.",
+          "Use temporary variables to swap both names and parcel counts. Keep each route name with its original count.",
+          "Display the new route A name and count, then the new route B name and count, on four separate lines."
+        ]
+      }
+    },
+    {
+      "id": "102",
+      "before": {
+        "story": "A studio has two bookings on the same day. Input start time in minutes after midnight and positive duration for each booking. Both bookings end on the same day. Output the two end times, then Clash if the bookings overlap, or Clear otherwise. Bookings that just touch do not overlap.",
+        "req": [
+          "Input the two start times and durations with meaningful identifiers.",
+          "Calculate both end times and display them in booking order.",
+          "Use selection to detect overlap, treating touching bookings as clear."
+        ]
+      },
+      "after": {
+        "story": "A studio has two bookings on the same day. Input start time in minutes after midnight and positive duration for each booking. Both bookings end on the same day. Output the two end times, then Clash if the bookings overlap, or Clear otherwise. Bookings that just touch do not overlap.",
+        "req": [
+          "Ask for the start time and duration of each booking, using meaningful variable names.",
+          "Calculate and display the end times for booking 1 and booking 2 in that order.",
+          "Use selection to display Clash if the bookings overlap, or Clear otherwise. If one ends exactly when the other starts, display Clear."
+        ]
+      }
+    },
+    {
+      "id": "103",
+      "before": {
+        "story": "A workshop starts with an expected stock count, receives items and uses items. Input starting count, received count, used count and the actual count at closing. All counts are non-negative; usage cannot exceed available stock. Display expected closing stock, then actual minus expected. Display Check if the discrepancy is outside the inclusive tolerance of -2 to 2, otherwise OK.",
+        "req": [
+          "Define a constant for the allowed discrepancy and input the four counts.",
+          "Calculate expected closing stock and signed discrepancy; output both.",
+          "Use selection to identify discrepancies outside the allowed range."
+        ]
+      },
+      "after": {
+        "story": "A workshop starts with an expected stock count, receives items and uses items. Input starting count, received count, used count and the actual count at closing. All counts are non-negative; usage cannot exceed available stock. Display expected closing stock, then actual minus expected. Display Check if the discrepancy is outside the inclusive tolerance of -2 to 2, otherwise OK.",
+        "req": [
+          "Define a constant for the allowed discrepancy. Ask for starting stock, items received, items used and actual closing stock.",
+          "Calculate expected closing stock and the difference (actual minus expected). Display both in that order.",
+          "Use selection to display Check if the difference is less than -2 or greater than 2, or OK otherwise."
+        ]
+      }
+    },
+    {
+      "id": "104",
+      "before": {
+        "story": "Two runners record an earlier and a later race time in whole seconds. All times are positive. Improvement is earlier time minus later time, so a slower race produces a negative improvement. Display both signed improvements, then the runner with the larger improvement (A or B). If equal, output A.",
+        "req": [
+          "Read the four race times, keeping runner and measurement names distinct.",
+          "Calculate each runner's signed improvement and display both in runner order.",
+          "Select the runner with the larger improvement, resolving ties as A."
+        ]
+      },
+      "after": {
+        "story": "Two runners record an earlier and a later race time in whole seconds. All times are positive. Improvement is earlier time minus later time, so a slower race produces a negative improvement. Display both signed improvements, then the runner with the larger improvement (A or B). If equal, output A.",
+        "req": [
+          "Ask for the earlier and later race times for each runner, using distinct variable names.",
+          "Calculate earlier time minus later time for each runner. Display A's improvement followed by B's, keeping negative results.",
+          "Display the runner with the larger improvement. Display A if both improvements are equal."
+        ]
+      }
+    },
+    {
+      "id": "105",
+      "before": {
+        "story": "Input a positive integer. Without converting it to a string, calculate the sum of its decimal digits and the number of digits. Output the sum followed by the count.",
+        "req": [
+          "Read the number and define a named constant for the decimal base.",
+          "Initialize the digit sum and count, then repeatedly extract and remove the final digit until no digits remain.",
+          "Output the sum and count."
+        ]
+      },
+      "after": {
+        "story": "Input a positive integer. Without converting it to a string, calculate the sum of its decimal digits and the number of digits. Output the sum followed by the count.",
+        "req": [
+          "Ask for a whole number greater than zero and define a named constant for the decimal base (10).",
+          "Initialise the digit sum and count. Repeatedly extract the last digit, add it to the sum, count it and remove it from the number until no digits remain.",
+          "Display the digit sum followed by the digit count."
+        ]
+      }
+    },
+    {
+      "id": "107",
+      "before": {
+        "story": "A machine produces 2 items in its first batch, then increases production by 2 items each batch. Given a positive whole-number target, run batches until the accumulated production reaches or exceeds the target. Output batch count, total produced and excess over target.",
+        "req": [
+          "Input the target, declare a constant for the batch increase and initialize production variables.",
+          "Use condition-controlled iteration to add each batch to the total, count the batch and increase the next batch size.",
+          "Output the number of batches, accumulated production and excess."
+        ]
+      },
+      "after": {
+        "story": "A machine produces 2 items in its first batch, then increases production by 2 items each batch. Given a positive whole-number target, run batches until the accumulated production reaches or exceeds the target. Output batch count, total produced and excess over target.",
+        "req": [
+          "Ask for the target. Declare a constant for the increase in batch size and initialise the production variables.",
+          "Use condition-controlled iteration to add the current batch size to the total, count the batch and increase the next batch size. Stop when the total meets or exceeds the target.",
+          "Display the number of batches, total produced and the amount produced above the target."
+        ]
+      }
+    },
+    {
+      "id": "135",
+      "before": {
+        "story": "A rail service receives a seven-digit record: the first three digits identify a train, and the remaining four digits are its departure time in HHMM format. Assume the time is valid. Output the unchanged train identifier, the departure time as a string in HH:MM format, and the time as an integer number of minutes after midnight.",
+        "req": [
+          "Read the complete record as a string and extract the train, hour and minute fields.",
+          "Construct a display time from the unchanged hour and minute strings. Separately calculate the integer minutes after midnight.",
+          "Output the train identifier, formatted time and numeric minutes in order."
+        ]
+      },
+      "after": {
+        "story": "A rail service receives a seven-digit record: the first three digits identify a train, and the remaining four digits are its departure time in HHMM format. Assume the time is valid. Output the unchanged train identifier, the departure time as a string in HH:MM format, and the time as an integer number of minutes after midnight.",
+        "req": [
+          "Ask for the complete seven-digit record as a string. Extract the train identifier, hour and minute fields.",
+          "Join the original hour and minute strings with a colon between them. Separately calculate the number of minutes since midnight as an integer.",
+          "Display the unchanged train identifier, formatted time and minutes since midnight in that order."
+        ]
+      }
+    },
+    {
+      "id": "137",
+      "before": {
+        "story": "An archive identifier is exactly four decimal digits, including any leading zeros. Create a check digit by adding the first and third digits, adding twice the second and fourth digits, then taking the remainder when divided by 10. Output the identifier with its check digit appended, followed by the weighted sum on a separate line.",
+        "req": [
+          "Read the four-character identifier and convert each digit individually into an integer.",
+          "Calculate the weighted sum and its remainder modulo 10.",
+          "Append the check digit as text to the original identifier; output the extended identifier and weighted sum."
+        ]
+      },
+      "after": {
+        "story": "An archive identifier is exactly four decimal digits, including any leading zeros. Create a check digit by adding the first and third digits, adding twice the second and fourth digits, then taking the remainder when divided by 10. Output the identifier with its check digit appended, followed by the weighted sum on a separate line.",
+        "req": [
+          "Ask for the four-character identifier as text. Cast each digit separately to an integer.",
+          "Add the first and third digits and twice the second and fourth digits. Use MOD 10 to calculate the check digit.",
+          "Append the check digit as text to the unchanged identifier. Display the extended identifier followed by the weighted sum on a separate line."
+        ]
+      }
+    },
+    {
+      "id": "140",
+      "before": {
+        "story": "A warehouse uses parcel references of the form one uppercase zone letter followed by three digits. A scanner reads the full reference. A supervisor separately enters a zone letter and a whole-number parcel number from 0 to 999. Assume the scanner reference has the required format. Output Match only when both the zone and numeric parcel number agree; otherwise output Mismatch. Leading zeros in the scanned parcel number do not change its numeric meaning.",
+        "req": [
+          "Read the scanner reference, supervisor zone and supervisor parcel number using appropriate types.",
+          "Extract the scanner zone and cast the parcel-number field to an integer.",
+          "Calculate two separate Boolean matches, combine them and select the output."
+        ]
+      },
+      "after": {
+        "story": "A warehouse uses parcel references of the form one uppercase zone letter followed by three digits. A scanner reads the full reference. A supervisor separately enters a zone letter and a whole-number parcel number from 0 to 999. Assume the scanner reference has the required format. Output Match only when both the zone and numeric parcel number agree; otherwise output Mismatch. Leading zeros in the scanned parcel number do not change its numeric meaning.",
+        "req": [
+          "Ask for the scanner reference and supervisor's zone as text, and the supervisor's parcel number as an integer.",
+          "Extract the first character as the scanner zone. Cast the final three digits to an integer.",
+          "Create Boolean values for whether the zones match and whether the parcel numbers match. Combine them and display Match if both are true, or Mismatch otherwise."
+        ]
+      }
+    },
+    {
+      "id": "141",
+      "before": {
+        "story": "A controller receives three measurements in metres, each a non-negative exact multiple of 0.125. Store their total as an integer number of eighth-metre units. For each measurement, output the integer unit count. After the three readings, output the combined unit count and its real equivalent in metres.",
+        "req": [
+          "Initialize an integer unit total and define the scale factor.",
+          "Read three real measurements in a loop, cast each scaled measurement to an integer, output it and add it to the total.",
+          "Output the integer total followed by the real total in metres."
+        ]
+      },
+      "after": {
+        "story": "A controller receives three measurements in metres, each a non-negative exact multiple of 0.125. Store their total as an integer number of eighth-metre units. For each measurement, output the integer unit count. After the three readings, output the combined unit count and its real equivalent in metres.",
+        "req": [
+          "Initialise an integer total for the number of eighth-metre units. Define the scale factor.",
+          "Use a loop to ask for three real measurements. Convert each measurement to an integer number of eighth-metre units, display it and add it to the total.",
+          "Display the combined integer unit count followed by its real equivalent in metres."
+        ]
+      }
+    },
+    {
+      "id": "143",
+      "before": {
+        "story": "A workshop records batches in text form until DONE. Each batch is a real-valued number of packs, with half-packs allowed; each pack contains 8 parts. Every numeric entry is a non-negative multiple of 0.5. Calculate the integer number of parts for each entry, accumulate an integer part total and count the number of batches. After DONE, output batch count, total parts and real equivalent packs. Assume at least one batch is recorded, and test inputs give fractional pack totals.",
+        "req": [
+          "Initialize an integer batch count and integer part total. Read the first entry as text.",
+          "Repeat until DONE: convert the entry to real packs, scale and cast to integer parts, accumulate parts, count the batch and read the next entry.",
+          "Convert the final part total back to real packs and output batch count, part total and equivalent packs."
+        ]
+      },
+      "after": {
+        "story": "A workshop records batches in text form until DONE. Each batch is a real-valued number of packs, with half-packs allowed; each pack contains 8 parts. Every numeric entry is a non-negative multiple of 0.5. Calculate the integer number of parts for each entry, accumulate an integer part total and count the number of batches. After DONE, output batch count, total parts and real equivalent packs. Assume at least one batch is recorded, and test inputs give fractional pack totals.",
+        "req": [
+          "Initialise an integer batch count and integer part total. Ask for the first entry as text.",
+          "Until DONE is entered, convert the entry to a real number of packs, multiply by 8 and cast the number of parts to an integer. Add the parts to the total, count the batch and ask for the next entry.",
+          "Convert the total parts back to a real number of packs. Display the batch count, total parts and equivalent packs in that order."
+        ]
+      }
+    },
+    {
+      "id": "171",
+      "before": {
+        "story": "Enter positive integer image width, height and bits per pixel. Output raw payload bits, bytes rounded up, and whole 64-byte blocks needed. Ignore metadata.",
+        "req": [
+          "Input dimensions and depth.",
+          "Calculate payload bits and round up bytes.",
+          "Round bytes up to blocks and output all three."
+        ]
+      },
+      "after": {
+        "story": "Enter the image width and height in pixels and the number of bits per pixel. All three are whole numbers greater than zero. Calculate the storage needed for the image data, ignoring metadata. Display the total bits, the number of bytes rounded up, and the number of 64-byte blocks needed, rounded up.",
+        "req": [
+          "Ask for the image width, height and bits per pixel.",
+          "Calculate the total number of bits, then calculate the number of bytes needed, rounding up to a whole byte.",
+          "Calculate how many 64-byte blocks are needed, rounding up. Display the bits, bytes and blocks in that order."
+        ]
+      }
+    },
+    {
+      "id": "172",
+      "before": {
+        "story": "Enter positive integer track count, valid zero-based current index and non-negative integer steps backwards. Output effective backwards offset and final index without a negative MOD operand.",
+        "req": [
+          "Input count, index and steps.",
+          "Reduce backwards steps using MOD.",
+          "Calculate and output offset and final index."
+        ]
+      },
+      "after": {
+        "story": "A playlist contains a positive whole number of tracks, indexed from zero. Enter the track count, a valid current track index and the number of steps to move backwards (a whole number of zero or more). The playlist wraps around at the start. Display the effective backwards offset after removing complete circuits, then the final index. Do not use a negative number as the left operand of MOD.",
+        "req": [
+          "Ask for the track count, current index and number of backwards steps.",
+          "Use MOD to reduce the number of backwards steps to an offset within one circuit of the playlist.",
+          "Calculate the final index without using a negative MOD operand. Display the offset and final index."
+        ]
+      }
+    },
+    {
+      "id": "173",
+      "before": {
+        "story": "Enter integer point x,y, origin x,y and positive integer scale. Scale the point about the origin. Output transformed x,y and squared distance moved. Coordinates may be negative.",
+        "req": [
+          "Input point, origin and scale.",
+          "Calculate transformed coordinates.",
+          "Calculate squared displacement and output results."
+        ]
+      },
+      "after": {
+        "story": "Enter the x and y coordinates of a point, the x and y coordinates of an origin, and a scale factor. All values are integers; coordinates may be negative and the scale factor must be greater than zero. Scale the point relative to the given origin. Display its new x and y coordinates, followed by the square of the distance the point has moved.",
+        "req": [
+          "Ask for the point coordinates, origin coordinates and scale factor.",
+          "Calculate the new coordinates by scaling the point relative to the origin.",
+          "Calculate the square of the distance moved. Display the new x, new y and squared distance in that order."
+        ]
+      }
+    },
+    {
+      "id": "174",
+      "before": {
+        "story": "Enter integer robot x,y, station x,y and non-negative integer signal radius. Output squared distance, then Connected if within or on radius, otherwise Offline. Do not calculate square roots.",
+        "req": [
+          "Input positions and radius.",
+          "Calculate and output squared distance.",
+          "Compare squared distance with radius squared."
+        ]
+      },
+      "after": {
+        "story": "Enter integer robot x,y, station x,y and non-negative integer signal radius. Output squared distance, then Connected if within or on radius, otherwise Offline. Do not calculate square roots.",
+        "req": [
+          "Ask for the robot's x and y coordinates, the station's x and y coordinates, and the signal radius.",
+          "Calculate and display the squared distance between the robot and station.",
+          "Compare the squared distance with the square of the radius. Display Connected if the robot is within or on the radius, or Offline otherwise. Do not calculate square roots."
+        ]
+      }
+    },
+    {
+      "id": "175",
+      "before": {
+        "story": "Enter positive integer page count. Tariff A costs 7p per page. B costs 40p plus 40p per bundle of up to ten pages, including a partially filled bundle. Output both costs in pence then cheaper tariff A or B (A on tie).",
+        "req": [
+          "Input page count.",
+          "Calculate and output both costs.",
+          "Select cheaper tariff."
+        ]
+      },
+      "after": {
+        "story": "A printing service has two tariffs. Tariff A costs 7p per page. Tariff B costs 40p plus 40p for each bundle of up to ten pages, including any partly filled bundle. Enter the number of pages as a whole number greater than zero. Display both costs in pence, followed by A or B for the cheaper tariff. Choose A if the costs are equal.",
+        "req": [
+          "Ask for the number of pages.",
+          "Calculate and display the costs of tariff A and tariff B in pence, in that order.",
+          "Use selection to display the cheaper tariff. Choose A if the costs match."
+        ]
+      }
+    },
+    {
+      "id": "176",
+      "before": {
+        "story": "An event repeats every 12 days from day zero and maintenance every 8 days. Enter non-negative integer day. Output both cycle remainders then Both if both happen that day, otherwise Not both.",
+        "req": [
+          "Input day number.",
+          "Calculate and display both remainders.",
+          "Select message when both are zero."
+        ]
+      },
+      "after": {
+        "story": "An event repeats every 12 days from day zero and maintenance every 8 days. Enter non-negative integer day. Output both cycle remainders then Both if both happen that day, otherwise Not both.",
+        "req": [
+          "Ask for a day number (a whole number of zero or more).",
+          "Calculate and display the remainder when the day number is divided by 12, followed by the remainder when divided by 8.",
+          "Display Both if both remainders are zero, or Not both otherwise."
+        ]
+      }
+    },
+    {
+      "id": "177",
+      "before": {
+        "story": "Input four binary digits as integers, most significant first. Use a loop and positional powers of two to calculate and output denary value.",
+        "req": [
+          "Initialize total.",
+          "Read four bits and add their positional contributions.",
+          "Output denary total."
+        ]
+      },
+      "after": {
+        "story": "Input four binary digits as integers, most significant first. Use a loop and positional powers of two to calculate and output denary value.",
+        "req": [
+          "Initialise a total to hold the denary value.",
+          "Use a loop to ask for four binary digits, starting with the most significant bit. Multiply each digit by its corresponding power of two and add the result to the total.",
+          "Display the denary total."
+        ]
+      }
+    },
+    {
+      "id": "178",
+      "before": {
+        "story": "Enter two positive integers. Repeatedly calculate first MOD second, replace first with second, and second with the remainder. Stop when second is zero and output first, the greatest common divisor.",
+        "req": [
+          "Input two positive integers.",
+          "Loop to calculate remainder and update the pair until second is zero.",
+          "Output the remaining first value."
+        ]
+      },
+      "after": {
+        "story": "Enter two positive integers. Repeatedly calculate first MOD second, replace first with second, and second with the remainder. Stop when second is zero and output first, the greatest common divisor.",
+        "req": [
+          "Ask for two whole numbers greater than zero.",
+          "While the second number is not zero, calculate the first number MOD the second number, then replace the first number with the second and the second with the remainder.",
+          "Display the remaining first number, which is the greatest common divisor."
+        ]
+      }
+    },
+    {
+      "id": "179",
+      "before": {
+        "story": "Enter positive integer target in pence and starting deposit of at least 2 pence. Each subsequent deposit increases by 50%, rounded down to a whole penny. Accumulate until target met or exceeded. Output deposit count, total and excess.",
+        "req": [
+          "Input target and starting deposit; initialize count and total.",
+          "Repeat: add deposit, count it and calculate next deposit until target met.",
+          "Output count, total and excess."
+        ]
+      },
+      "after": {
+        "story": "A savings plan increases each deposit by 50% compared with the previous deposit, rounding down to a whole penny. Enter the savings target in pence (greater than zero) and the first deposit (at least 2p), both as whole numbers. Continue making deposits until the total reaches or exceeds the target. Display the number of deposits, total saved and amount saved above the target.",
+        "req": [
+          "Ask for the target and first deposit. Initialise the deposit count and total.",
+          "Repeat until the target is reached: add the current deposit to the total, increase the count and calculate the next deposit.",
+          "Display the deposit count, total saved and amount above the target."
+        ]
+      }
+    },
+    {
+      "id": "207",
+      "before": {
+        "story": "Three members each enter Y or N. Output true if at least two voted Y; otherwise false. Use only comparisons and Boolean operators, not arithmetic or selection.",
+        "req": [
+          "Read three votes and create Boolean variables.",
+          "Calculate whether at least two Booleans are true.",
+          "Output the result."
+        ]
+      },
+      "after": {
+        "story": "Three members each enter Y or N. Output true if at least two voted Y; otherwise false. Use only comparisons and Boolean operators, not arithmetic or selection.",
+        "req": [
+          "Ask for three Y or N votes and create a Boolean value for whether each vote is Y.",
+          "Use comparisons and Boolean operators to calculate whether at least two votes are Y. Do not use arithmetic or selection.",
+          "Display the Boolean result."
+        ]
+      }
+    },
+    {
+      "id": "208",
+      "before": {
+        "story": "Input integer outer start, outer end, inner start and inner end; starts are before ends. Output true if the inner interval is entirely within the outer interval, including equal endpoints. Output a second Boolean for whether it is strictly inside with neither endpoint shared.",
+        "req": [
+          "Read both intervals.",
+          "Calculate inclusive containment and strict containment separately.",
+          "Output both flags."
+        ]
+      },
+      "after": {
+        "story": "Enter the start and end of an outer interval, followed by the start and end of an inner interval. Use integers, with each start before its end. Display true if the inner interval fits entirely inside the outer interval, allowing equal endpoints, or false otherwise. Then display true only if both inner endpoints lie strictly inside the outer interval, or false otherwise.",
+        "req": [
+          "Ask for the start and end of the outer interval, then the start and end of the inner interval.",
+          "Calculate one Boolean for containment allowing equal endpoints and a second Boolean for strict containment without equal endpoints.",
+          "Display the first Boolean followed by the second."
+        ]
+      }
+    },
+    {
+      "id": "210",
+      "before": {
+        "story": "Enter staff code Y/N, emergency code Y/N and locked code Y/N. Allow entry when staff and not locked, OR emergency regardless of lock. Display Allow or Deny.",
+        "req": [
+          "Read three codes and create Boolean flags.",
+          "Apply the grouped access rule.",
+          "Select the message."
+        ]
+      },
+      "after": {
+        "story": "Enter staff code Y/N, emergency code Y/N and locked code Y/N. Allow entry when staff and not locked, OR emergency regardless of lock. Display Allow or Deny.",
+        "req": [
+          "Ask for the staff, emergency and locked codes. Create a Boolean value for whether each code is Y.",
+          "Calculate whether the person is a staff member and the door is not locked, or whether there is an emergency regardless of the lock.",
+          "Display Allow if the grouped condition is true, or Deny otherwise."
+        ]
+      }
+    },
+    {
+      "id": "211",
+      "before": {
+        "story": "Enter integer point x and y. Two separate rectangles occupy x 0–4, y 0–4 and x 6–10, y 2–6 (all inclusive). Display Hit if the point lies in either rectangle, otherwise Miss.",
+        "req": [
+          "Read point coordinates.",
+          "Calculate a Boolean for each rectangle.",
+          "Select Hit if either is true."
+        ]
+      },
+      "after": {
+        "story": "Enter integer point x and y. Two separate rectangles occupy x 0–4, y 0–4 and x 6–10, y 2–6 (all inclusive). Display Hit if the point lies in either rectangle, otherwise Miss.",
+        "req": [
+          "Ask for the x and y coordinates of the point.",
+          "Calculate a Boolean for whether the point lies inside or on the boundary of each rectangle.",
+          "Display Hit if either Boolean is true, or Miss otherwise."
+        ]
+      }
+    },
+    {
+      "id": "212",
+      "before": {
+        "story": "Enter points and goal difference for team A, then points and goal difference for team B (all integers). Team A ranks first if its points are higher, or if points are equal and its goal difference is at least B's. Otherwise B ranks first. Output A or B.",
+        "req": [
+          "Read both teams' values.",
+          "Calculate the compound rule for A ranking first.",
+          "Select the team."
+        ]
+      },
+      "after": {
+        "story": "Enter points and goal difference for team A, then points and goal difference for team B (all integers). Team A ranks first if its points are higher, or if points are equal and its goal difference is at least B's. Otherwise B ranks first. Output A or B.",
+        "req": [
+          "Ask for team A's points and goal difference, then team B's points and goal difference.",
+          "Calculate whether A has more points, or the same points and a goal difference at least as high as B's.",
+          "Display A if the condition is true, or B otherwise."
+        ]
+      }
+    },
+    {
+      "id": "213",
+      "before": {
+        "story": "Input four integer readings in order. Track whether all adjacent pairs are strictly increasing and separately whether all are strictly decreasing. Output both flags in that order.",
+        "req": [
+          "Read the first reading and initialize both flags.",
+          "Loop over the remaining readings, update each flag and replace the previous reading.",
+          "Output increasing then decreasing."
+        ]
+      },
+      "after": {
+        "story": "Input four integer readings in order. Track whether all adjacent pairs are strictly increasing and separately whether all are strictly decreasing. Output both flags in that order.",
+        "req": [
+          "Ask for the first reading and initialise both Boolean flags.",
+          "Loop through the remaining three readings. Compare each with the previous reading to update the increasing and decreasing flags, then store the current reading as the previous reading.",
+          "Display the increasing flag followed by the decreasing flag."
+        ]
+      }
+    },
+    {
+      "id": "214",
+      "before": {
+        "story": "Read signal codes A, B or X until both A and B have been observed. Assume both eventually appear. Output the number of readings processed. Use two Boolean flags and stop when both are true.",
+        "req": [
+          "Initialize both seen flags and a counter.",
+          "Read signals while NOT (seenA AND seenB), updating both flags and count.",
+          "Output the count."
+        ]
+      },
+      "after": {
+        "story": "Read signal codes A, B or X until both A and B have been observed. Assume both eventually appear. Output the number of readings processed. Use two Boolean flags and stop when both are true.",
+        "req": [
+          "Initialise the two Boolean flags seenA and seenB to record whether each signal has appeared, and initialise a counter.",
+          "Read signals while NOT (seenA AND seenB). Update the appropriate flag and count every signal read, including X.",
+          "Display the total number of readings processed."
+        ]
+      }
+    },
+    {
+      "id": "215",
+      "before": {
+        "story": "Enter four binary flags (0 or 1) in order. Output true if each successive flag differs from the previous one, otherwise false. Separately output whether the final flag matches the first.",
+        "req": [
+          "Read first flag and initialize previous and alternating Boolean.",
+          "Read three more flags; update alternating and then previous.",
+          "Compare final with first and output both Booleans."
+        ]
+      },
+      "after": {
+        "story": "Enter four binary flags (0 or 1) in order. Output true if each successive flag differs from the previous one, otherwise false. Separately output whether the final flag matches the first.",
+        "req": [
+          "Ask for the first flag. Store it as the previous flag and initialise the alternating Boolean.",
+          "Ask for the remaining three flags in turn. Update the alternating Boolean according to whether the current flag differs from the previous one, then update the previous flag.",
+          "Compare the final flag with the first. Display whether all successive flags differ, followed by whether the first and final flags match."
+        ]
+      }
+    }
+  ]
+}

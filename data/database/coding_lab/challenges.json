@@ -92,32 +92,32 @@
   {
     "id": "j277-19",
     "title": "Grid navigation · Escape room",
-    "story": "An escape room uses a 5 × 6 grid. Start at (0,0); exit at (4,5); walls at (1,1), (1,2), (2,1)."
+    "story": "Guide a rover through a 5 × 6 escape room grid. It starts at (0,0) and must reach the exit at (4,5). Walls occupy (1,1), (1,2) and (2,1). Coordinates are given as (row, column)."
   },
   {
     "id": "j277-20",
     "title": "Grid navigation · Museum robot",
-    "story": "A museum robot uses a 4 × 7 grid. Start at (0,0); exit at (3,6); walls at (1,1), (1,2), (2,1)."
+    "story": "Guide a museum robot through a 4 × 7 grid. It starts at (0,0) and must reach the exit at (3,6). Walls occupy (1,1), (1,2) and (2,1). Coordinates are given as (row, column)."
   },
   {
     "id": "j277-21",
     "title": "Grid navigation · Warehouse rover",
-    "story": "A warehouse rover uses a 6 × 5 grid. Start at (0,0); exit at (5,4); walls at (1,1), (1,2), (2,1)."
+    "story": "Guide a warehouse rover through a 6 × 5 grid. It starts at (0,0) and must reach the exit at (5,4). Walls occupy (1,1), (1,2) and (2,1). Coordinates are given as (row, column)."
   },
   {
     "id": "j277-22",
     "title": "Stock manager · School shop",
-    "story": "School shop has product codes 1–4; each begins with 8 units."
+    "story": "A school shop uses product codes 1 to 4. Each product starts with 8 items in stock."
   },
   {
     "id": "j277-23",
     "title": "Stock manager · Games shop",
-    "story": "Games shop has product codes 1–5; each begins with 12 units."
+    "story": "A games shop uses product codes 1 to 5. Each product starts with 12 items in stock."
   },
   {
     "id": "j277-24",
     "title": "Stock manager · Stationery store",
-    "story": "Stationery store has product codes 1–6; each begins with 15 units."
+    "story": "A stationery shop uses product codes 1 to 6. Each product starts with 15 items in stock."
   },
   {
     "id": "j277-25",
@@ -492,7 +492,7 @@
   {
     "id": "j277-99",
     "title": "Resource allocation · Youth club",
-    "story": "A youth club splits a whole-pound grant between three projects. The first receives 50%, the second 30%, both rounded down to whole pounds. The third receives everything left. Assume a non-negative grant."
+    "story": "A youth club divides a grant between three projects. Enter the grant in whole pounds (zero or more). The first project receives 50% and the second receives 30%, each rounded down to the nearest whole pound. The third receives all the money left."
   },
   {
     "id": "j277-100",
@@ -852,17 +852,17 @@
   {
     "id": "j277-171",
     "title": "Image payload · Graphics system",
-    "story": "Enter positive integer image width, height and bits per pixel. Output raw payload bits, bytes rounded up, and whole 64-byte blocks needed. Ignore metadata."
+    "story": "Enter the image width and height in pixels and the number of bits per pixel. All three are whole numbers greater than zero. Calculate the storage needed for the image data, ignoring metadata. Display the total bits, the number of bytes rounded up, and the number of 64-byte blocks needed, rounded up."
   },
   {
     "id": "j277-172",
     "title": "Circular index · Playlist",
-    "story": "Enter positive integer track count, valid zero-based current index and non-negative integer steps backwards. Output effective backwards offset and final index without a negative MOD operand."
+    "story": "A playlist contains a positive whole number of tracks, indexed from zero. Enter the track count, a valid current track index and the number of steps to move backwards (a whole number of zero or more). The playlist wraps around at the start. Display the effective backwards offset after removing complete circuits, then the final index. Do not use a negative number as the left operand of MOD."
   },
   {
     "id": "j277-173",
     "title": "Coordinate transform · Map editor",
-    "story": "Enter integer point x,y, origin x,y and positive integer scale. Scale the point about the origin. Output transformed x,y and squared distance moved. Coordinates may be negative."
+    "story": "Enter the x and y coordinates of a point, the x and y coordinates of an origin, and a scale factor. All values are integers; coordinates may be negative and the scale factor must be greater than zero. Scale the point relative to the given origin. Display its new x and y coordinates, followed by the square of the distance the point has moved."
   },
   {
     "id": "j277-174",
@@ -872,7 +872,7 @@
   {
     "id": "j277-175",
     "title": "Printing tariffs · Print shop",
-    "story": "Enter positive integer page count. Tariff A costs 7p per page. B costs 40p plus 40p per bundle of up to ten pages, including a partially filled bundle. Output both costs in pence then cheaper tariff A or B (A on tie)."
+    "story": "A printing service has two tariffs. Tariff A costs 7p per page. Tariff B costs 40p plus 40p for each bundle of up to ten pages, including any partly filled bundle. Enter the number of pages as a whole number greater than zero. Display both costs in pence, followed by A or B for the cheaper tariff. Choose A if the costs are equal."
   },
   {
     "id": "j277-176",
@@ -892,7 +892,7 @@
   {
     "id": "j277-179",
     "title": "Instalment growth · Savings model",
-    "story": "Enter positive integer target in pence and starting deposit of at least 2 pence. Each subsequent deposit increases by 50%, rounded down to a whole penny. Accumulate until target met or exceeded. Output deposit count, total and excess."
+    "story": "A savings plan increases each deposit by 50% compared with the previous deposit, rounding down to a whole penny. Enter the savings target in pence (greater than zero) and the first deposit (at least 2p), both as whole numbers. Continue making deposits until the total reaches or exceeds the target. Display the number of deposits, total saved and amount saved above the target."
   },
   {
     "id": "j277-180",
@@ -1037,7 +1037,7 @@
   {
     "id": "j277-208",
     "title": "Interval containment · Booking system",
-    "story": "Input integer outer start, outer end, inner start and inner end; starts are before ends. Output true if the inner interval is entirely within the outer interval, including equal endpoints. Output a second Boolean for whether it is strictly inside with neither endpoint shared."
+    "story": "Enter the start and end of an outer interval, followed by the start and end of an inner interval. Use integers, with each start before its end. Display true if the inner interval fits entirely inside the outer interval, allowing equal endpoints, or false otherwise. Then display true only if both inner endpoints lie strictly inside the outer interval, or false otherwise."
   },
   {
     "id": "j277-209",

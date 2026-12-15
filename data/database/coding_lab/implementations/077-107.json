@@ -2553,9 +2553,9 @@
       ],
       "learningFocus": "Preserve an invariant: allocated amounts must add up to the original grant.",
       "req": [
-        "Input the grant and define named constants for the two percentages and the percentage divisor.",
-        "Calculate both rounded-down allocations, then allocate the entire remainder to the third project.",
-        "Output the three allocations in project order, followed by their combined total."
+        "Ask for the grant. Define named constants for both percentages and the percentage divisor.",
+        "Calculate the first two allocations, rounding each down to whole pounds. Give the third project the remaining money.",
+        "Display the three allocations in project order, followed by their combined total."
       ],
       "hints": [
         "Use whole-number division after multiplying by each percentage.",
@@ -2675,9 +2675,9 @@
       ],
       "learningFocus": "Keep units explicit and normalize a calculated time across multiple days.",
       "req": [
-        "Define constants for minutes per hour and minutes per day.",
-        "Read the three inputs and convert the start time plus duration into total minutes.",
-        "Derive and output the day offset, finishing hour and finishing minute."
+        "Define constants for the number of minutes in an hour and in a day.",
+        "Ask for the starting hour, starting minute and duration. Convert the start time to minutes since midnight and add the duration.",
+        "Calculate and display the number of midnights crossed, the finishing hour and finishing minute on separate lines in that order."
       ],
       "hints": [
         "A day contains 24 × 60 minutes.",
@@ -2798,9 +2798,9 @@
       ],
       "learningFocus": "Use temporary variables to swap related data without overwriting values.",
       "req": [
-        "Read and store both route names and parcel counts in appropriately named variables.",
-        "Exchange the names and counts using temporary variables; preserve each name/count pairing.",
-        "Output the four updated values in the stated order."
+        "Ask for route A's name and parcel count, then route B's name and parcel count. Store them using meaningful variable names.",
+        "Use temporary variables to swap both names and parcel counts. Keep each route name with its original count.",
+        "Display the new route A name and count, then the new route B name and count, on four separate lines."
       ],
       "hints": [
         "Route names are strings; counts are integers.",
@@ -2920,9 +2920,9 @@
       ],
       "learningFocus": "Derive interval endpoints and compare them using a compound condition.",
       "req": [
-        "Input the two start times and durations with meaningful identifiers.",
-        "Calculate both end times and display them in booking order.",
-        "Use selection to detect overlap, treating touching bookings as clear."
+        "Ask for the start time and duration of each booking, using meaningful variable names.",
+        "Calculate and display the end times for booking 1 and booking 2 in that order.",
+        "Use selection to display Clash if the bookings overlap, or Clear otherwise. If one ends exactly when the other starts, display Clear."
       ],
       "hints": [
         "End time is start plus duration.",
@@ -3033,9 +3033,9 @@
       ],
       "learningFocus": "Preserve expected and actual values; use a signed difference and two boundaries.",
       "req": [
-        "Define a constant for the allowed discrepancy and input the four counts.",
-        "Calculate expected closing stock and signed discrepancy; output both.",
-        "Use selection to identify discrepancies outside the allowed range."
+        "Define a constant for the allowed discrepancy. Ask for starting stock, items received, items used and actual closing stock.",
+        "Calculate expected closing stock and the difference (actual minus expected). Display both in that order.",
+        "Use selection to display Check if the difference is less than -2 or greater than 2, or OK otherwise."
       ],
       "hints": [
         "Expected stock is starting plus received minus used.",
@@ -3155,9 +3155,9 @@
       ],
       "learningFocus": "Compare two derived signed values rather than comparing the raw inputs.",
       "req": [
-        "Read the four race times, keeping runner and measurement names distinct.",
-        "Calculate each runner's signed improvement and display both in runner order.",
-        "Select the runner with the larger improvement, resolving ties as A."
+        "Ask for the earlier and later race times for each runner, using distinct variable names.",
+        "Calculate earlier time minus later time for each runner. Display A's improvement followed by B's, keeping negative results.",
+        "Display the runner with the larger improvement. Display A if both improvements are equal."
       ],
       "hints": [
         "Store earlier and later times separately for each runner.",
@@ -3268,9 +3268,9 @@
       ],
       "learningFocus": "Repeatedly reduce a working variable using DIV and accumulate separate statistics.",
       "req": [
-        "Read the number and define a named constant for the decimal base.",
-        "Initialize the digit sum and count, then repeatedly extract and remove the final digit until no digits remain.",
-        "Output the sum and count."
+        "Ask for a whole number greater than zero and define a named constant for the decimal base (10).",
+        "Initialise the digit sum and count. Repeatedly extract the last digit, add it to the sum, count it and remove it from the number until no digits remain.",
+        "Display the digit sum followed by the digit count."
       ],
       "hints": [
         "The decimal base is 10.",
@@ -3542,9 +3542,9 @@
       ],
       "learningFocus": "Update an increment as well as a running total and repetition counter.",
       "req": [
-        "Input the target, declare a constant for the batch increase and initialize production variables.",
-        "Use condition-controlled iteration to add each batch to the total, count the batch and increase the next batch size.",
-        "Output the number of batches, accumulated production and excess."
+        "Ask for the target. Declare a constant for the increase in batch size and initialise the production variables.",
+        "Use condition-controlled iteration to add the current batch size to the total, count the batch and increase the next batch size. Stop when the total meets or exceeds the target.",
+        "Display the number of batches, total produced and the amount produced above the target."
       ],
       "hints": [
         "Start the next batch at 2, production and batch count at 0.",
