@@ -57,7 +57,7 @@
     if(!head||new Set(head).size!==head.length||required.some(k=>!head.includes(k))||rows.some(r=>r.length!==head.length))throw Error('Invalid curriculum CSV');
     return rows.map(r=>Object.fromEntries(head.map((k,i)=>[k,r[i]])));
   }
-  async function readCurriculum(id){
+  async function readCurriculum(id,course='J277'){
     const fields={
       catchup:['course','lesson_id','stage_order','stage','protected','preview_question_refs','preview_objective_orders','preview_knowledge_orders','preview_vocabulary_pool_orders','preview_worked_example_legacy_ref','authored_exact_knowledge_map','authored_exact_vocabulary_map'],
       lessons:['course','lesson_id','hub_title','year_group','route_status'],
@@ -69,7 +69,7 @@
     const entries=await Promise.all(Object.entries(fields).map(async ([name,required])=>{
       const response=await fetch('../../../data/database/'+name+'.csv',{cache:'no-store'});
       if(!response.ok)throw Error('Shared curriculum source unavailable: '+name);
-      return [name,parseCurriculumCsv(await response.text(),required).filter(r=>r.course==='J277'&&r.lesson_id===id)];
+      return [name,parseCurriculumCsv(await response.text(),required).filter(r=>r.course===course&&r.lesson_id===id)];
     }));
     const data=Object.fromEntries(entries);
     if(data.lessons.length!==1||data.lessons[0].route_status!=='mapped')throw Error('No standard curriculum lesson '+id);
@@ -79,7 +79,7 @@
     };
     const register=ordered(data.catchup,'stage_order',['stage','protected']);
     if(register.length!==5||register.some((r,i)=>Number(r.stage_order)!==i+1||r.stage!==['do_now','i_do','we_do','you_do','review'][i]||r.protected!=='no'))throw Error('Invalid Catch Up register '+id);
-    const [retrievalRow,learningRow]=register,generated=Number(id)>=31;
+    const [retrievalRow,learningRow]=register,generated=course==='J277'&&Number(id)>=31;
     const splitRefs=value=>value?value.split(';'):[];
     const select=(rows,key,refs)=>{
       const keys=splitRefs(refs);
@@ -91,15 +91,15 @@
       });
     };
     const objectiveRows=ordered(data.objectives,'objective_order',['objective_text']);
-    const conceptRows=ordered(data.new_learning,'stage_order',['stage_title','teaching_text']);
+    const conceptRows=ordered(data.new_learning,'stage_order',course==='J277'?['stage_title','teaching_text']:[]);
     const vocabularyRows=ordered(data.vocabulary,'term_order',['term','definition']);
     const meta=data.lessons[0],objectives=select(objectiveRows,'objective_order',learningRow.preview_objective_orders).map(r=>r.objective_text);
     const concepts=(generated?select(conceptRows,'stage_order',learningRow.preview_knowledge_orders):conceptRows).map(r=>[r.stage_title,r.teaching_text]);
     const vocab=(generated?select(vocabularyRows,'term_order',learningRow.preview_vocabulary_pool_orders):vocabularyRows).map(r=>[r.term,r.definition]);
     if(generated&&learningRow.preview_worked_example_legacy_ref!=='lessons/j277/autumn2-'+id+'.json#'+id+'.m')throw Error('Unverified worked example source '+id);
-    if(!objectives.length||unique(concepts.map(r=>r[1])).length<3||unique(vocab.map(r=>r[1])).length<3||!meta.hub_title.trim()||!['10','11'].includes(meta.year_group))throw Error('Insufficient shared curriculum material '+id);
+    if(!objectives.length||(course==='J277'&&(unique(concepts.map(r=>r[1])).length<3||unique(vocab.map(r=>r[1])).length<3))||!meta.hub_title.trim()||!(course==='J277'?['10','11']:['12','13']).includes(meta.year_group))throw Error('Insufficient shared curriculum material '+id);
     const retrieval=ordered(data.do_now,'question_number',['question_id','question','format']);
-    if(retrieval.length!==4||retrieval.some((q,i)=>Number(q.question_number)!==i+1||q.question_id!=='J277-L'+id+'-Q'+(i+1)))throw Error('Incomplete retrieval records '+id);
+    if(retrieval.length!==4||retrieval.some((q,i)=>Number(q.question_number)!==i+1||q.question_id!==course+'-L'+id+'-Q'+(i+1)))throw Error('Incomplete retrieval records '+id);
     const questionRefs=splitRefs(retrievalRow.preview_question_refs);
     if(questionRefs.length<2||questionRefs.length>3||questionRefs.some((ref,i)=>ref!==retrieval[i].question_id))throw Error('Invalid registered retrieval selection '+id);
     const authoredMap=(value,pattern,rows,key)=>{
@@ -108,7 +108,7 @@
         const m=pattern.exec(ref);
         if(!m||result.has(m[1]))throw Error('Invalid authored Catch Up mapping '+id);
         const target=rows.find(r=>r[key]===m[2]);
-        if(!target)throw Error('Unknown authored Catch Up reference '+id);
+        if(!target||(key==='stage_order'&&(!target.stage_title.trim()||!target.teaching_text.trim())))throw Error('Unknown or incomplete authored Catch Up reference '+id);
         result.set(m[1],target);
       }
       return result;
@@ -275,11 +275,13 @@
   // questions. Reuse exact shared text matches rather than append a second
   // explanation or glossary. Non-identical wording is kept for reconciliation.
   async function previewAuthored(config){
-    const match=/^j277-(\d{3})$/.exec(config?.id||'');
-    if(!match||Number(match[1])<1||Number(match[1])>30)throw Error('Not an authored J277 Catch Up lesson');
-    if(protectedPreview.has(match[1]))return config;
+    const match=/^(j277|h446)-(\d{3})$/.exec(config?.id||'');
+    if(!match)throw Error('Not an authored Catch Up lesson');
+    const course=match[1].toUpperCase(),id=match[2],n=Number(id),h446=course==='H446';
+    if(n<1||(h446?(n>320||(n>=161&&n<=180)):n>30))throw Error('Not an eligible authored Catch Up lesson');
+    if(h446?['036','037'].includes(id):protectedPreview.has(id))return config;
     if(!Array.isArray(config.stages)||config.stages.length!==5||!Array.isArray(config.stages[1].blocks))throw Error('Invalid authored Catch Up configuration');
-    const curriculum=await readCurriculum(match[1]);
+    const curriculum=await readCurriculum(id,course);
     const stages=config.stages.slice(),learn=stages[1];
     stages[0]=mergeRetrieval(stages[0],curriculum);
     const vocab=new Map(curriculum.vocab.map(([term,definition])=>[clean(term).toLowerCase(),{term,definition}]));
@@ -308,10 +310,13 @@
       })};
     })};
     if(exactKnowledgeMatches!==curriculum.authoredKnowledge.size||exactVocabularyMatches!==curriculum.authoredVocabulary.size)throw Error('Unused authored Catch Up mapping '+config.id);
-    return compactPreview({...config,title:curriculum.meta.hub_title,year:Number(curriculum.meta.year_group),stages,
+    const preview={...config,title:h446?config.title:curriculum.meta.hub_title,year:Number(curriculum.meta.year_group),stages,
       curriculum_preview:{shared:['lessons','objectives','do_now_q1_q2',...(exactVocabularyMatches?['vocabulary']:[]),...(exactKnowledgeMatches?['new_learning_partial']:[])],legacy:['do_now_q3_fallbacks','do_now_q4','new_learning','i_do','we_do','you_do','review'],
       objectives:curriculum.objectives,exactKnowledgeMatches,exactVocabularyMatches,unreconciledVocabularyItems,status:'teacher_review_pending',
-      note:'Authored knowledge and practice retained without appending duplicate explanations. Unmatched glossary wording remains for reconciliation.'}});
+      note:'Authored knowledge and practice retained without appending duplicate explanations. Unmatched glossary wording remains for reconciliation.'}};
+    if(!h446)return compactPreview(preview);
+    // H446 authored assessment counts and original blocks are intentionally retained.
+    return {...preview,estimated_minutes:15,stages:stages.map((stage,i)=>({...stage,minutes:[2,3,3,5,2][i]})),curriculum_preview:{...preview.curriculum_preview,delivery:'essential_learning',timing_status:'target_not_timed',reference_register:'data/database/catchup.csv',retrieval_selfcheck:stages[0].questions.filter(q=>q.kind==='selfcheck').map(q=>q.source_question_id),objective_question_count:stages.slice(1).reduce((n,stage)=>n+stage.questions.length,0)}};
   }
   window.J277CatchupBuilder={build,buildCurriculumPreview:id=>build(id,{curriculum:true}),previewAuthored};
 })();
