@@ -2528,7 +2528,7 @@ prepareVerifiedExitTicket();
 // must not prevent the recap from displaying.
 if(document.getElementById('exit')&&
     /^\/lessons\/(?:j277|h446)\/lesson-\d{3}\/(?:(?:index|guided)\.html)?$/i.test(location.pathname)){
-  import('./exit-summary.js?v=20261205-summary-standard1')
+  import('./exit-summary.js?v=20261215-database1')
     .then(async ({prepareExitSummary})=>{
       if(await prepareExitSummary()&&current==='exit'){
         updateSignals('exit');
