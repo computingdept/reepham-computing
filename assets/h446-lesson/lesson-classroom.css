@@ -2282,3 +2282,62 @@ body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"]
     border-bottom:1px dotted var(--rhs-exam-line);
   }
 }
+
+/* Shared binary grid worked-answer component. Explicit authored opt-in only.
+   Teacher ticks are annotations, not automatically inferred mark awards. */
+@media screen {
+  #you-do .rhs-binary-worked{
+    width:100%;max-width:1120px;min-width:0;box-sizing:border-box;
+    display:grid;gap:clamp(8px,1.25vh,16px);text-align:left;color:#151515;
+    margin:0 auto;padding:clamp(4px,1vw,12px);
+  }
+  #you-do .rhs-binary-worked .rhs-binary-example{
+    min-width:0;display:grid;gap:clamp(5px,.8vh,10px);
+  }
+  #you-do .rhs-binary-worked .rhs-binary-title{
+    font:600 clamp(18px,1.65vw,27px)/1.2 Arial,Helvetica,sans-serif;
+    color:#151515;
+  }
+  #you-do .rhs-binary-worked table{
+    width:100%!important;table-layout:fixed;border-collapse:collapse!important;
+    margin:0!important;background:#fff!important;
+  }
+  #you-do .rhs-binary-worked :is(th,td){
+    text-align:center!important;border:1px solid #555!important;
+    padding:clamp(4px,.65vh,9px) 1px!important;line-height:1.1!important;
+    background:#fff!important;color:#151515!important;
+    font:400 clamp(18px,2.1vw,34px)/1.1 var(--rhs-exam-ink,"Segoe Print","Bradley Hand","Comic Sans MS",cursive)!important;
+  }
+  #you-do .rhs-binary-worked th{
+    font:600 clamp(15px,1.65vw,27px)/1.1 Arial,Helvetica,sans-serif!important;
+    background:#f2f2f2!important;
+  }
+  #you-do .rhs-binary-worked .rhs-binary-line{
+    display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+    border-bottom:1px dotted #666;
+    font:400 clamp(23px,3vw,46px)/1.25 var(--rhs-exam-ink,"Segoe Print","Bradley Hand","Comic Sans MS",cursive)!important;
+    color:#151515!important;
+  }
+  #you-do .rhs-binary-worked .rhs-teacher-tick{
+    color:#b4232c!important;font:600 clamp(21px,2.5vw,36px)/1 Arial,Helvetica,sans-serif!important;
+    flex-shrink:0;
+  }
+  #you-do .rhs-binary-worked .rhs-binary-mark-note{
+    font:400 clamp(12px,1.05vw,17px)/1.25 Arial,Helvetica,sans-serif;color:#555;
+  }
+  #you-do .rhs-binary-worked[data-example-count="2"]{
+    gap:clamp(8px,1vh,14px);
+  }
+  #you-do .rhs-binary-worked[data-example-count="2"] .rhs-binary-line{
+    font-size:clamp(20px,2.3vw,35px)!important;
+  }
+  #you-do .rhs-binary-worked[data-example-count="2"] :is(th,td){
+    padding:clamp(2px,.35vh,5px) 1px!important;
+    font-size:clamp(16px,1.65vw,26px)!important;
+  }
+  #you-do .j277-u-answer-content:has(.rhs-binary-worked){
+    width:100%!important;max-width:none!important;align-items:stretch!important;
+    text-align:left!important;
+  }
+  #you-do .youdo-solution:has(.rhs-binary-worked){overflow-y:auto!important;}
+}
