@@ -15,10 +15,10 @@ def read_csv(name):
 def clean(value):
     return " ".join(str(value or "").split())
 
-def scoped(name, order):
+def scoped(name, order, eligible):
     result = defaultdict(list)
     for row in read_csv(name):
-        if row["course"] == "H446":
+        if row["course"] == "H446" and row["lesson_id"] in eligible:
             result[row["lesson_id"]].append(row)
     for lesson, rows in result.items():
         keys = [int(r[order]) for r in rows]
@@ -31,8 +31,10 @@ def main():
     assert len(register) == 300 and len({r["lesson_id"] for r in register}) == 300
     assert {r["lesson_id"] for r in register if r["protected"] == "yes"} == {"036", "037"}
     assert not any(161 <= int(r["lesson_id"]) <= 180 for r in register)
-    knowledge = scoped("new_learning.csv", "stage_order")
-    vocabulary = scoped("vocabulary.csv", "term_order")
+    eligible = {r["lesson_id"] for r in register if r["protected"] == "no"}
+    assert len(eligible) == 298
+    knowledge = scoped("new_learning.csv", "stage_order", eligible)
+    vocabulary = scoped("vocabulary.csv", "term_order", eligible)
     result = []
     summary = Counter()
     for row in register:
