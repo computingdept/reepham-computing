@@ -34,117 +34,160 @@ main.answer-stage-wrap{height:100vh;margin:0;max-width:none;padding:72px 3vw 76p
 
 <section class="answer-stage">
   <article class="solution-card">
-    <span class="phase-tag">CODING CHALLENGE 1</span>
-    <h2>Student names</h2>
-    <pre class="solution-code">using System;
+    <span class="phase-tag">CODING CHALLENGE 1 OF 10</span>
+    <h2>Find 24</h2>
+    <p>Use the existing <code>scores</code> array from the lesson. Each solution is a C# snippet for <code>Main()</code>.</p>
+    <pre class="solution-code">Console.WriteLine(scores[0, 1, 1]);</pre>
+    <p><strong>Why it works:</strong> Layer 0, row 1, column 1.</p>
+    <div class="test-strip"><span>Output: 24</span></div>
+  </article>
+</section>
 
-public class Program
+<section class="answer-stage" hidden>
+  <article class="solution-card">
+    <span class="phase-tag">CODING CHALLENGE 2 OF 10</span>
+    <h2>Find 38</h2>
+    <p>Use the existing <code>scores</code> array from the lesson. Each solution is a C# snippet for <code>Main()</code>.</p>
+    <pre class="solution-code">Console.WriteLine(scores[0, 2, 2]);</pre>
+    <p><strong>Why it works:</strong> Layer 0, row 2, column 2.</p>
+    <div class="test-strip"><span>Output: 38</span></div>
+  </article>
+</section>
+
+<section class="answer-stage" hidden>
+  <article class="solution-card">
+    <span class="phase-tag">CODING CHALLENGE 3 OF 10</span>
+    <h2>Find the last value</h2>
+    <p>Use the existing <code>scores</code> array from the lesson. Each solution is a C# snippet for <code>Main()</code>.</p>
+    <pre class="solution-code">Console.WriteLine(scores[
+    scores.GetLength(0) - 1,
+    scores.GetLength(1) - 1,
+    scores.GetLength(2) - 1]);</pre>
+    <p><strong>Why it works:</strong> The last index in each dimension is its length minus one.</p>
+    <div class="test-strip"><span>Output: 70</span></div>
+  </article>
+</section>
+
+<section class="answer-stage" hidden>
+  <article class="solution-card">
+    <span class="phase-tag">CODING CHALLENGE 4 OF 10</span>
+    <h2>Change a value</h2>
+    <p>Use the existing <code>scores</code> array from the lesson. Each solution is a C# snippet for <code>Main()</code>.</p>
+    <pre class="solution-code">scores[0, 2, 1] = 99;
+Console.WriteLine(scores[0, 2, 1]);</pre>
+    <p><strong>Why it works:</strong> Assign the new value at the same indexes before reading it back.</p>
+    <div class="test-strip"><span>Output: 99</span></div>
+  </article>
+</section>
+
+<section class="answer-stage" hidden>
+  <article class="solution-card">
+    <span class="phase-tag">CODING CHALLENGE 5 OF 10</span>
+    <h2>Measure the array</h2>
+    <p>Use the existing <code>scores</code> array from the lesson. Each solution is a C# snippet for <code>Main()</code>.</p>
+    <pre class="solution-code">Console.WriteLine(scores.GetLength(0));
+Console.WriteLine(scores.GetLength(1));
+Console.WriteLine(scores.GetLength(2));</pre>
+    <p><strong>Why it works:</strong> Dimensions 0, 1 and 2 represent layers, rows and columns.</p>
+    <div class="test-strip"><span>Output: 2, 3, 4</span></div>
+  </article>
+</section>
+
+<section class="answer-stage" hidden>
+  <article class="solution-card">
+    <span class="phase-tag">CODING CHALLENGE 6 OF 10</span>
+    <h2>Output one row</h2>
+    <p>Use the existing <code>scores</code> array from the lesson. Each solution is a C# snippet for <code>Main()</code>.</p>
+    <pre class="solution-code">for (int column = 0; column &lt; scores.GetLength(2); column++)
 {
-    public static void Main()
+    Console.WriteLine(scores[0, 0, column]);
+}</pre>
+    <p><strong>Why it works:</strong> Keep layer and row fixed; vary only the column.</p>
+    <div class="test-strip"><span>Output: 12, 15, 18, 20</span></div>
+  </article>
+</section>
+
+<section class="answer-stage" hidden>
+  <article class="solution-card">
+    <span class="phase-tag">CODING CHALLENGE 7 OF 10</span>
+    <h2>Output the first layer</h2>
+    <p>Use the existing <code>scores</code> array from the lesson. Each solution is a C# snippet for <code>Main()</code>.</p>
+    <pre class="solution-code">for (int row = 0; row &lt; scores.GetLength(1); row++)
+{
+    for (int column = 0; column &lt; scores.GetLength(2); column++)
     {
-        string[] studentNames =
-        {
-            "Amelia", "Ben", "Charlie", "Daisy", "Ethan"
-        };
+        Console.WriteLine(scores[0, row, column]);
+    }
+}</pre>
+    <p><strong>Why it works:</strong> Fix the layer at 0 and traverse every row and column.</p>
+    <div class="test-strip"><span>12 outputs: 12, 15, 18, 20, 21, 24, 27, 30, 32, 35, 38, 40</span></div>
+  </article>
+</section>
 
-        Console.WriteLine(studentNames[0]);
-        Console.WriteLine(studentNames[studentNames.Length - 1]);
-
-        for (int i = 0; i &lt; studentNames.Length; i++)
+<section class="answer-stage" hidden>
+  <article class="solution-card">
+    <span class="phase-tag">CODING CHALLENGE 8 OF 10</span>
+    <h2>Traverse the whole array</h2>
+    <p>Use the existing <code>scores</code> array from the lesson. Each solution is a C# snippet for <code>Main()</code>.</p>
+    <pre class="solution-code">for (int layer = 0; layer &lt; scores.GetLength(0); layer++)
+{
+    for (int row = 0; row &lt; scores.GetLength(1); row++)
+    {
+        for (int column = 0; column &lt; scores.GetLength(2); column++)
         {
-            Console.WriteLine(studentNames[i]);
+            Console.WriteLine(scores[layer, row, column]);
         }
     }
 }</pre>
-    <p><strong>Key idea:</strong> a one-dimensional array needs one index. The final valid index is one less than its length.</p>
-    <div class="test-strip"><span>First = Amelia</span><span>Last = Ethan</span><span>5 names displayed</span></div>
+    <p><strong>Why it works:</strong> Use all three lengths, not hard-coded limits.</p>
+    <div class="test-strip"><span>24 outputs, first 12 and last 70</span></div>
   </article>
 </section>
 
 <section class="answer-stage" hidden>
   <article class="solution-card">
-    <span class="phase-tag">CODING CHALLENGE 2</span>
-    <h2>studentResults</h2>
-    <pre class="solution-code">using System;
-
-public class Program
+    <span class="phase-tag">CODING CHALLENGE 9 OF 10</span>
+    <h2>Calculate the total</h2>
+    <p>Use the existing <code>scores</code> array from the lesson. Each solution is a C# snippet for <code>Main()</code>.</p>
+    <pre class="solution-code">int total = 0;
+for (int layer = 0; layer &lt; scores.GetLength(0); layer++)
 {
-    public static void Main()
+    for (int row = 0; row &lt; scores.GetLength(1); row++)
     {
-        string[,] studentResults =
+        for (int column = 0; column &lt; scores.GetLength(2); column++)
         {
-            { "Amelia", "72" },
-            { "Ben", "65" },
-            { "Charlie", "81" },
-            { "Daisy", "59" },
-            { "Ethan", "90" }
-        };
-
-        Console.WriteLine(studentResults[0,0]);
-        Console.WriteLine(studentResults[0,1]);
-    }
-}</pre>
-    <p><strong>Why strings?</strong> one rectangular array has one element type. In this teaching example, both the name and the score are stored as strings.</p>
-    <div class="test-strip"><span>5 rows</span><span>2 columns</span><span>Amelia</span><span>72</span></div>
-  </article>
-</section>
-
-<section class="answer-stage" hidden>
-  <article class="solution-card">
-    <span class="phase-tag">CODING CHALLENGE 3</span>
-    <h2>Traverse every result</h2>
-    <pre class="solution-code">using System;
-
-public class Program
-{
-    public static void Main()
-    {
-        string[,] studentResults =
-        {
-            { "Amelia", "72" },
-            { "Ben", "65" },
-            { "Charlie", "81" },
-            { "Daisy", "59" },
-            { "Ethan", "90" }
-        };
-
-        for (int row = 0;
-             row &lt; studentResults.GetLength(0);
-             row++)
-        {
-            Console.WriteLine(
-                studentResults[row,0] + " " +
-                studentResults[row,1]);
+            total += scores[layer, row, column];
         }
     }
-}</pre>
-    <p><strong>Why <code>GetLength(0)</code>?</strong> dimension 0 is the row count, so the loop automatically follows however many students are stored.</p>
-    <div class="test-strip"><span>No hard-coded 5 in loop condition</span><span>All rows displayed</span></div>
+}
+Console.WriteLine(total);</pre>
+    <p><strong>Why it works:</strong> Initialise before traversing; output once after the loops.</p>
+    <div class="test-strip"><span>Original array total: 984; after task 4: 1048</span></div>
   </article>
 </section>
 
 <section class="answer-stage" hidden>
   <article class="solution-card">
-    <span class="phase-tag">CODING CHALLENGE 4</span>
-    <h2>Room readings</h2>
-    <pre class="solution-code">using System;
-
-public class Program
+    <span class="phase-tag">CODING CHALLENGE 10 OF 10</span>
+    <h2>Find the largest value</h2>
+    <p>Use the existing <code>scores</code> array from the lesson. Each solution is a C# snippet for <code>Main()</code>.</p>
+    <pre class="solution-code">int largest = scores[0, 0, 0];
+for (int layer = 0; layer &lt; scores.GetLength(0); layer++)
 {
-    public static void Main()
+    for (int row = 0; row &lt; scores.GetLength(1); row++)
     {
-        int[,,] readings = new int[2,3,4];
-
-        readings[1,2,3] = 21;
-
-        Console.WriteLine(readings[1,2,3]);
-        Console.WriteLine(readings.GetLength(0));
-        Console.WriteLine(readings.GetLength(1));
-        Console.WriteLine(readings.GetLength(2));
+        for (int column = 0; column &lt; scores.GetLength(2); column++)
+        {
+            if (scores[layer, row, column] &gt; largest)
+            {
+                largest = scores[layer, row, column];
+            }
+        }
     }
-}</pre>
-    <p><strong>Three dimensions:</strong> the array needs three indexes, and each dimension can be queried separately with <code>GetLength()</code>.</p>
-    <div class="test-strip"><span>Value = 21</span><span>Lengths = 2, 3, 4</span><span>24 elements in total</span></div>
+}
+Console.WriteLine(largest);</pre>
+    <p><strong>Why it works:</strong> For this non-empty array, initialise from an actual element so negative values also work.</p>
+    <div class="test-strip"><span>Original array maximum: 70; after task 4: 99</span></div>
   </article>
 </section>
 
