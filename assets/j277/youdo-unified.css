@@ -78,7 +78,7 @@
 }
 #you-do[data-j277-unified="true"] .j277-u-prompt,
 #you-do[data-j277-unified="true"] .j277-u-prompt p{
-  color:#26262a;line-height:var(--lesson-type-youdo-leading,1.4);font-weight:520;
+  color:#26262a;line-height:var(--lesson-type-youdo-leading,1.4);font-weight:var(--lesson-type-youdo-question-weight,520);
   font-size:var(--lesson-type-j277-youdo-prompt,clamp(24px,1.8vw,34px))!important
 }
 #you-do[data-j277-unified="true"] .j277-u-review .j277-u-mark-scheme{
@@ -126,13 +126,13 @@
 #you-do[data-j277-exam-answer-pages="true"] .j277-u-batch-grid{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   grid-template-rows:repeat(2,minmax(0,1fr));
-  gap:clamp(9px,1.1vw,15px);
+  gap:var(--lesson-type-youdo-question-gap,clamp(9px,1.1vw,15px));
   flex:1;min-height:0;
 }
 #you-do[data-j277-exam-answer-pages="true"] .j277-u-batch-card{
   min-width:0;min-height:0;overflow:auto;
   border:1px solid #e1e1e5;border-radius:14px;
-  padding:clamp(11px,1.2vw,18px);
+  padding:var(--lesson-type-youdo-card-padding,clamp(11px,1.2vw,18px));
   background:#fff;
   box-shadow:0 5px 24px rgba(0,0,0,.035);
   color:#1d1d1f;
@@ -149,7 +149,7 @@
 #you-do[data-j277-exam-answer-pages="true"] .j277-u-batch-prompt,
 #you-do[data-j277-exam-answer-pages="true"] .j277-u-batch-prompt p{
   color:#202024!important;font-size:clamp(17px,1.3vw,24px)!important;
-  font-weight:560;line-height:1.29;margin:0!important;
+  font-weight:var(--lesson-type-youdo-question-weight,560);line-height:1.29;margin:0!important;
 }
 #you-do[data-j277-exam-answer-pages="true"] .j277-u-batch-visual{
   margin-top:clamp(7px,1.1vh,12px);
