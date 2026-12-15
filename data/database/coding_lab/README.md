@@ -20,3 +20,7 @@ The existing page now attempts to load and validate the database before its norm
 
 ## Question clarity audit
 Level 1 wording review: see qa/clarity-level-1.json. The canonical database and embedded fallback are synchronised. Requirements retain the original count and order, so existing hint and development-check indices remain valid. Model code and test data are unchanged. The original migration source remains in the manifest as provenance, not the current authoring authority.
+
+### Whole-bank question-writing rule
+Teacher-written everyday English first; remove obvious input restrictions, preserve meaningful input formats and ranges, exact output, programming constructs, IDs and requirements order. Use specification vocabulary when it is being taught. Preserve file setup instructions.
+See qa/clarity-level-1-natural-language.json for second-pass decisions. Apply this rule to Levels 2–4. Regression and classroom review remain necessary.

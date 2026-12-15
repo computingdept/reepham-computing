@@ -1,1 +1,3952 @@
-[{"id":"j277-312-ocr-erl","challenge_id":"j277-312","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"312","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["2D arrays"],"learningFocus":"Transpose a rectangular array and translate a linear position into destination coordinates.","req":["Declare the source and destination grids and input the six source values individually.","Loop through the six destination positions; calculate destination row and column.","Copy the corresponding source cell with exchanged indices and print the destination value."],"hints":["Use array original[2,3] and array transposed[3,2].","The destination width is 2, so row = position DIV 2 and column = position MOD 2.","Use transposed[row,column] = original[column,row]."],"inlineHints":["Use array original[2,3] and array transposed[3,2].","The destination width is 2, so row = position DIV 2 and column = position MOD 2.","Use transposed[row,column] = original[column,row]."],"developmentChecks":["Enter 1, 2, 3, 4, 5, 6.","Check the first destination row becomes 1, 4.","Check the six printed values are 1, 4, 2, 5, 3, 6."],"tests":[["1, 2, 3, 4, 5, 6","1\n4\n2\n5\n3\n6","Normal"],["0, 0, 0, 0, 0, 0","0\n0\n0\n0\n0\n0","Normal"],["-1, 2, -3, 4, -5, 6","-1\n4\n2\n-5\n-3\n6","Normal"],["9, 8, 7, 6, 5, 4","9\n6\n8\n5\n7\n4","Normal"]],"code":"array original[2,3]\narray transposed[3,2]\noriginal[0,0] = int(input(\"Cell 1\"))\noriginal[0,1] = int(input(\"Cell 2\"))\noriginal[0,2] = int(input(\"Cell 3\"))\noriginal[1,0] = int(input(\"Cell 4\"))\noriginal[1,1] = int(input(\"Cell 5\"))\noriginal[1,2] = int(input(\"Cell 6\"))\nfor position = 0 to 5\n    row = position DIV 2\n    column = position MOD 2\n    transposed[row,column] = original[column,row]\n    print(transposed[row,column])\nnext position","extra":"Rewrite the traversal with nested loops as an extension.","visual":{"kind":"example","lines":["TRANSPOSE THE DISPLAY","1, 2, 3, 4, 5, 6"],"caption":"Example input"},"trace":{"input":"1, 2, 3, 4, 5, 6","multipleInputs":true,"headers":["Line","original","position","row","column","transposed[row,column]","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,9,10,11,12,13,9,10,11,12,13,9,10,11,12,13,9,10,11,12,13,9,10,11,12,13],"algorithm":"Input source grid → Visit every destination position → Calculate its coordinates → Copy transposed cell → Output cell."},"flow":{"kind":"iteration","steps":[["io","Input six source values"],["process","Declare destination grid"],["process","Set position = 0"]],"decision":"Position ≤ 5?","loop":[["process","Calculate row and column"],["process","Copy with exchanged indices"],["io","Output destination cell"],["process","Increase position by 1"]],"after":[]}}},{"id":"j277-313-ocr-erl","challenge_id":"j277-313","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"313","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["2D arrays"],"learningFocus":"Produce a derived row of two related aggregates for each source row.","req":["Declare the sales and summary arrays; input six quantities individually.","Loop over the three rows and calculate the total quantity and income from that row's two cells.","Store these values in the summary grid and print both stored cells for each stall."],"hints":["Both arrays have dimensions [3,2].","Use sales[row,0] + sales[row,1] and sales[row,0] * 2 + sales[row,1] * 3.","Store quantity at summary[row,0] and income at summary[row,1]."],"inlineHints":["Both arrays have dimensions [3,2].","Use sales[row,0] + sales[row,1] and sales[row,0] * 2 + sales[row,1] * 3.","Store quantity at summary[row,0] and income at summary[row,1]."],"developmentChecks":["Enter 2, 1, 0, 4, 3, 2.","Check stall 0 has quantity 3 and income 7.","Check outputs 3, 7, 4, 12, 5, 12."],"tests":[["2, 1, 0, 4, 3, 2","3\n7\n4\n12\n5\n12","Normal"],["0, 0, 0, 0, 0, 0","0\n0\n0\n0\n0\n0","Boundary"],["1, 0, 0, 1, 2, 2","1\n2\n1\n3\n4\n10","Normal"],["5, 5, 1, 1, 0, 3","10\n25\n2\n5\n3\n9","Normal"]],"code":"array sales[3,2]\narray summary[3,2]\nsales[0,0] = int(input(\"Stall 1 slot 1\"))\nsales[0,1] = int(input(\"Stall 1 slot 2\"))\nsales[1,0] = int(input(\"Stall 2 slot 1\"))\nsales[1,1] = int(input(\"Stall 2 slot 2\"))\nsales[2,0] = int(input(\"Stall 3 slot 1\"))\nsales[2,1] = int(input(\"Stall 3 slot 2\"))\nfor row = 0 to 2\n    summary[row,0] = sales[row,0] + sales[row,1]\n    summary[row,1] = sales[row,0] * 2 + sales[row,1] * 3\n    print(summary[row,0])\n    print(summary[row,1])\nnext row","extra":"Also calculate total income across all three stalls.","visual":{"kind":"example","lines":["DAILY INCOME","2, 1, 0, 4, 3, 2"],"caption":"Example input"},"trace":{"input":"2, 1, 0, 4, 3, 2","multipleInputs":true,"headers":["Line","sales","row","summary[row,0]","summary[row,1]","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,9,10,11,12,13,9,10,11,12,13],"algorithm":"Input sales → Loop over stalls → Calculate and store quantity and income → Output both summary cells."},"flow":{"kind":"iteration","steps":[["io","Input six sales quantities"],["process","Declare summary grid"],["process","Set row = 0"]],"decision":"Row ≤ 2?","loop":[["process","Store total quantity"],["process","Store total income"],["io","Output both summary cells"],["process","Increase row by 1"]],"after":[]}}},{"id":"j277-314-ocr-erl","challenge_id":"j277-314","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"314","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["2D arrays"],"learningFocus":"Compare all cells using a cumulative Boolean flag and calculated coordinates.","req":["Store the reference grid and input the candidate grid using individual assignments.","Initialise matches to true; loop over all six positions and calculate each row and column.","Combine the current flag with cell equality using AND; display the flag after the loop."],"hints":["Use two arrays of size [2,3].","Use row = position DIV 3 and column = position MOD 3.","Use matches = matches AND (reference[row,column] == candidate[row,column])."],"inlineHints":["Use two arrays of size [2,3].","Use row = position DIV 3 and column = position MOD 3.","Use matches = matches AND (reference[row,column] == candidate[row,column])."],"developmentChecks":["Enter 2, 4, 6, 1, 3, 5.","Check the flag stays true at all six positions.","Change only the first pixel and check the flag stays false through later matches."],"tests":[["2, 4, 6, 1, 3, 5","true","Normal"],["9, 4, 6, 1, 3, 5","false","Normal"],["2, 4, 6, 1, 3, 0","false","Normal"],["0, 0, 0, 0, 0, 0","false","Normal"],["2, 4, 6, 1, 5, 3","false","Normal"]],"code":"array reference[2,3]\nreference[0,0] = 2\nreference[0,1] = 4\nreference[0,2] = 6\nreference[1,0] = 1\nreference[1,1] = 3\nreference[1,2] = 5\narray candidate[2,3]\ncandidate[0,0] = int(input(\"Cell 1\"))\ncandidate[0,1] = int(input(\"Cell 2\"))\ncandidate[0,2] = int(input(\"Cell 3\"))\ncandidate[1,0] = int(input(\"Cell 4\"))\ncandidate[1,1] = int(input(\"Cell 5\"))\ncandidate[1,2] = int(input(\"Cell 6\"))\nmatches = true\nfor position = 0 to 5\n    row = position DIV 3\n    column = position MOD 3\n    matches = matches AND (reference[row,column] == candidate[row,column])\nnext position\nprint(matches)","extra":"Count matching cells instead of using a Boolean flag, using selection inside the loop.","visual":{"kind":"example","lines":["MATCH A PHOTOGRAPH","2, 4, 6, 1, 3, 5"],"caption":"Example input"},"trace":{"input":"2, 4, 6, 1, 3, 5","multipleInputs":true,"headers":["Line","candidate","position","row","column","matches","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,16,17,18,19,16,17,18,19,16,17,18,19,16,17,18,19,16,17,18,19,21],"algorithm":"Store reference and candidate → Initialise flag → Compare every indexed pair and accumulate equality → Output flag."},"flow":{"kind":"iteration","steps":[["process","Store reference grid"],["io","Input candidate grid"],["process","Set matches true; position 0"]],"decision":"Position ≤ 5?","loop":[["process","Calculate row and column"],["process","Combine equality with flag"],["process","Increase position by 1"]],"after":[["io","Output final match flag"]]}}},{"id":"j277-315-ocr-erl","challenge_id":"j277-315","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"315","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["2D arrays"],"learningFocus":"Perform a four-cell cyclic permutation without overwriting a value before it is copied.","req":["Declare and input the four cells of a 2×2 grid.","Save one corner and move the other three values into their clockwise destinations in a safe order.","Restore the saved corner into its new position and print all four cells in row order."],"hints":["Use four separate input assignments.","Save the top-left value. Move bottom-left into top-left, bottom-right into bottom-left, then top-right into bottom-right.","Place the saved value into top-right; print top row before bottom row."],"inlineHints":["Use four separate input assignments.","Save the top-left value. Move bottom-left into top-left, bottom-right into bottom-left, then top-right into bottom-right.","Place the saved value into top-right; print top row before bottom row."],"developmentChecks":["Enter A, B, C, D and check the original grid.","Check the temporary variable holds A while the other three cells move.","Check C, A, D, B are printed in that order."],"tests":[["A, B, C, D","C\nA\nD\nB","Normal"],["X, X, Y, Y","Y\nX\nY\nX","Normal"],["Z, Z, Z, Z","Z\nZ\nZ\nZ","Normal"],["1, 2, 3, 4","3\n1\n4\n2","Normal"]],"code":"array badge[2,2]\nbadge[0,0] = input(\"Top left\")\nbadge[0,1] = input(\"Top right\")\nbadge[1,0] = input(\"Bottom left\")\nbadge[1,1] = input(\"Bottom right\")\nsaved = badge[0,0]\nbadge[0,0] = badge[1,0]\nbadge[1,0] = badge[1,1]\nbadge[1,1] = badge[0,1]\nbadge[0,1] = saved\nprint(badge[0,0])\nprint(badge[0,1])\nprint(badge[1,0])\nprint(badge[1,1])","extra":"Adapt the assignments for an anticlockwise rotation.","visual":{"kind":"example","lines":["ROTATE A BADGE","A, B, C, D"],"caption":"Example input"},"trace":{"input":"A, B, C, D","multipleInputs":true,"headers":["Line","saved","badge[0,0]","badge[0,1]","badge[1,0]","badge[1,1]","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,14],"algorithm":"Input four cells → Save corner → Move three values safely → Restore saved corner → Output rotated grid."},"flow":{"kind":"sequence","steps":[["io","Input four badge cells"],["process","Save top-left cell"],["process","Move three other cells"],["process","Restore saved corner"],["io","Output rotated grid"]]}}},{"id":"j277-316-ocr-erl","challenge_id":"j277-316","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"316","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["2D arrays"],"learningFocus":"Chain two directed grid lookups and compare against a direct lookup using arithmetic.","req":["Populate the directed travel-time grid and input three stops.","Retrieve the time from start to intermediate and intermediate to final; add them.","Retrieve the direct time, subtract it from the two-leg total and output all three results."],"hints":["The row is departure and column is destination; reversing these changes the meaning.","Use minutes[start,middle] + minutes[middle,finish].","Use extra = routeTime - directTime; retain negative results."],"inlineHints":["The row is departure and column is destination; reversing these changes the meaning.","Use minutes[start,middle] + minutes[middle,finish].","Use extra = routeTime - directTime; retain negative results."],"developmentChecks":["Enter 0, 1, 2 and check the two legs are 4 and 3.","Check routeTime is 7 and directTime is 9.","Check 7, 9, -2 appear on separate lines; reverse the route to test direction."],"tests":[["0, 1, 2","7\n9\n-2","Normal"],["2, 1, 0","11\n8\n3","Normal"],["0, 0, 2","9\n9\n0","Boundary"],["1, 2, 1","9\n0\n9","Normal"],["2, 2, 2","0\n0\n0","Boundary"]],"code":"array minutes[3,3]\nminutes[0,0] = 0\nminutes[0,1] = 4\nminutes[0,2] = 9\nminutes[1,0] = 5\nminutes[1,1] = 0\nminutes[1,2] = 3\nminutes[2,0] = 8\nminutes[2,1] = 6\nminutes[2,2] = 0\nstart = int(input(\"Start stop\"))\nmiddle = int(input(\"Intermediate stop\"))\nfinish = int(input(\"Final stop\"))\nrouteTime = minutes[start,middle] + minutes[middle,finish]\ndirectTime = minutes[start,finish]\nextra = routeTime - directTime\nprint(routeTime)\nprint(directTime)\nprint(extra)","extra":"Extend the program to accept two intermediate stops.","visual":{"kind":"example","lines":["JOURNEY PLANNER","0, 1, 2"],"caption":"Example input"},"trace":{"input":"0, 1, 2","multipleInputs":true,"headers":["Line","start","middle","finish","routeTime","directTime","extra","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],"algorithm":"Store directed times → Input stops → Calculate two-leg time → Retrieve direct time → Calculate difference → Output results."},"flow":{"kind":"sequence","steps":[["process","Store journey time grid"],["io","Input three stop indices"],["process","Add the two route legs"],["process","Retrieve direct time"],["process","Calculate extra time"],["io","Output three results"]]}}},{"id":"j277-317-ocr-erl","challenge_id":"j277-317","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"317","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["2D arrays"],"learningFocus":"Build a derived 2D array from differently weighted source columns and retrieve a chosen result.","req":["Declare both grids and input four quantities.","Calculate each order's price and weight from the corresponding quantity cells, storing all four results individually.","Input the order index and display the two summary cells in that row."],"hints":["Use array quantities[2,2] and array summary[2,2].","For row 0, price is quantities[0,0] * 3 + quantities[0,1] * 5; weight uses 2 and 4 instead. Repeat for row 1.","Print summary[order,0] and summary[order,1]."],"inlineHints":["Use array quantities[2,2] and array summary[2,2].","For row 0, price is quantities[0,0] * 3 + quantities[0,1] * 5; weight uses 2 and 4 instead. Repeat for row 1.","Print summary[order,0] and summary[order,1]."],"developmentChecks":["Enter 2, 1, 0, 3 and check the quantities.","Check summary rows are 11, 8 and 15, 12.","Enter order 1 and check 15 then 12."],"tests":[["2, 1, 0, 3, 1","15\n12","Normal"],["2, 1, 0, 3, 0","11\n8","Normal"],["0, 0, 0, 0, 0","0\n0","Boundary"],["1, 2, 3, 4, 1","29\n22","Boundary"]],"code":"array quantities[2,2]\narray summary[2,2]\nquantities[0,0] = int(input(\"Order 1 product 1\"))\nquantities[0,1] = int(input(\"Order 1 product 2\"))\nquantities[1,0] = int(input(\"Order 2 product 1\"))\nquantities[1,1] = int(input(\"Order 2 product 2\"))\nsummary[0,0] = quantities[0,0] * 3 + quantities[0,1] * 5\nsummary[0,1] = quantities[0,0] * 2 + quantities[0,1] * 4\nsummary[1,0] = quantities[1,0] * 3 + quantities[1,1] * 5\nsummary[1,1] = quantities[1,0] * 2 + quantities[1,1] * 4\norder = int(input(\"Order index\"))\nprint(summary[order,0])\nprint(summary[order,1])","extra":"Store the unit prices and weights in a separate array.","visual":{"kind":"example","lines":["PACK FOUR ORDERS","2, 1, 0, 3, 1"],"caption":"Example input"},"trace":{"input":"2, 1, 0, 3, 1","multipleInputs":true,"headers":["Line","summary[0,0]","summary[0,1]","summary[1,0]","summary[1,1]","quantities","order","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13],"algorithm":"Input quantities → Calculate four summary cells → Input order index → Output stored price and weight."},"flow":{"kind":"sequence","steps":[["io","Input four quantities"],["process","Store order 1 summary"],["process","Store order 2 summary"],["io","Input order index"],["io","Output price and weight"]]}}},{"id":"j277-318-ocr-erl","challenge_id":"j277-318","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"318","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["2D arrays"],"learningFocus":"Test a whole rectangular region using four related indexed values.","req":["Store the occupancy grid and input the anchor coordinates.","Retrieve the four cells covered by the proposed stand.","Combine four equality checks with AND and output the result."],"hints":["Use array floor[3,3].","The covered cells use row and row + 1, column and column + 1.","Check each of the four cell values equals 0."],"inlineHints":["Use array floor[3,3].","The covered cells use row and row + 1, column and column + 1.","Check each of the four cell values equals 0."],"developmentChecks":["Enter 0, 0 and identify its four cells.","Check all four values are zero.","Check Fits, then try 0, 1 where one cell is occupied."],"tests":[["0, 0","Fits","Boundary"],["0, 1","Occupied","Boundary"],["1, 0","Occupied","Boundary"],["1, 1","Fits","Boundary"]],"code":"array floor[3,3]\nfloor[0,0] = 0\nfloor[0,1] = 0\nfloor[0,2] = 1\nfloor[1,0] = 0\nfloor[1,1] = 0\nfloor[1,2] = 0\nfloor[2,0] = 1\nfloor[2,1] = 0\nfloor[2,2] = 0\nrow = int(input(\"Top row\"))\ncolumn = int(input(\"Left column\"))\ntopLeft = floor[row,column]\ntopRight = floor[row,column + 1]\nbottomLeft = floor[row + 1,column]\nbottomRight = floor[row + 1,column + 1]\nif topLeft == 0 AND topRight == 0 AND bottomLeft == 0 AND bottomRight == 0 then\n    print(\"Fits\")\nelse\n    print(\"Occupied\")\nendif","extra":"Adapt the test to a rectangular stand covering two rows and three columns.","visual":{"kind":"example","lines":["RESERVE A SQUARE","0, 0"],"caption":"Example input"},"trace":{"input":"0, 0","multipleInputs":true,"headers":["Line","row","column","topLeft","topRight","bottomLeft","bottomRight","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],"algorithm":"Store floor grid → Input anchor → Read four required cells → Check all are free → Output result."},"flow":{"kind":"selection","steps":[["process","Store occupancy grid"],["io","Input stand coordinates"],["process","Read four required cells"]],"decision":"All four cells free?","yes":"Output Fits","no":"Output Occupied"}}},{"id":"j277-319-ocr-erl","challenge_id":"j277-319","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"319","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["2D arrays"],"learningFocus":"Combine alternative three-cell patterns while keeping the player input variable.","req":["Input all nine cells and the player symbol.","Calculate two Boolean variables, one for each diagonal, testing all three cells against the player.","Use OR to decide whether either diagonal wins and display the result."],"hints":["Use array board[3,3].","The main diagonal uses [0,0], [1,1], [2,2]; the opposite uses [0,2], [1,1], [2,0].","Join the three equalities within each diagonal using AND; then test mainWin OR oppositeWin."],"inlineHints":["Use array board[3,3].","The main diagonal uses [0,0], [1,1], [2,2]; the opposite uses [0,2], [1,1], [2,0].","Join the three equalities within each diagonal using AND; then test mainWin OR oppositeWin."],"developmentChecks":["Enter X, O, -, O, X, -, -, O, X, X.","Check mainWin is true and oppositeWin is false.","Check Win; repeat with player O and check No win."],"tests":[["X, O, -, O, X, -, -, O, X, X","Win","Normal"],["-, O, X, O, X, -, X, -, O, X","Win","Normal"],["X, O, -, O, X, -, -, O, X, O","No win","Normal"],["-, -, -, -, -, -, -, -, -, X","No win","Normal"],["O, X, O, X, O, X, O, X, O, O","Win","Normal"]],"code":"array board[3,3]\nboard[0,0] = input(\"Cell 1\")\nboard[0,1] = input(\"Cell 2\")\nboard[0,2] = input(\"Cell 3\")\nboard[1,0] = input(\"Cell 4\")\nboard[1,1] = input(\"Cell 5\")\nboard[1,2] = input(\"Cell 6\")\nboard[2,0] = input(\"Cell 7\")\nboard[2,1] = input(\"Cell 8\")\nboard[2,2] = input(\"Cell 9\")\nplayer = input(\"Player\")\nmainWin = board[0,0] == player AND board[1,1] == player AND board[2,2] == player\noppositeWin = board[0,2] == player AND board[1,1] == player AND board[2,0] == player\nif mainWin OR oppositeWin then\n    print(\"Win\")\nelse\n    print(\"No win\")\nendif","extra":"Extend the check to include a complete row and a complete column.","visual":{"kind":"example","lines":["WINNING LINE","X, O, -, O, X, -, -, O, X, X"],"caption":"Example input"},"trace":{"input":"X, O, -, O, X, -, -, O, X, X","multipleInputs":true,"headers":["Line","board","player","mainWin","oppositeWin","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"algorithm":"Input game grid and player → Calculate each diagonal result → Test either winning pattern → Output result."},"flow":{"kind":"selection","steps":[["io","Input grid and player"],["process","Calculate main diagonal win"],["process","Calculate opposite win"]],"decision":"Either diagonal wins?","yes":"Output Win","no":"Output No win"}}},{"id":"j277-320-ocr-erl","challenge_id":"j277-320","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"320","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["2D arrays"],"learningFocus":"Compare two coordinate-dependent paths and handle ties.","req":["Store the cost grid and input the starting coordinate.","Calculate both two-cell path costs, including the same destination cell in both totals.","Choose the cheaper route using selection; favour Right first for a tie."],"hints":["Right first visits [row,column + 1] then [row + 1,column + 1].","Down first visits [row + 1,column] then [row + 1,column + 1].","Use rightCost <= downCost."],"inlineHints":["Right first visits [row,column + 1] then [row + 1,column + 1].","Down first visits [row + 1,column] then [row + 1,column + 1].","Use rightCost <= downCost."],"developmentChecks":["Enter 0, 0; check costs are 14 and 12.","Check Down first is printed.","Try 0, 1 and check the cheaper route is Right first."],"tests":[["0, 0","Down first","Boundary"],["0, 1","Right first","Boundary"],["1, 0","Down first","Boundary"],["1, 1","Right first","Boundary"]],"code":"array costs[3,3]\ncosts[0,0] = 2\ncosts[0,1] = 5\ncosts[0,2] = 1\ncosts[1,0] = 3\ncosts[1,1] = 9\ncosts[1,2] = 2\ncosts[2,0] = 4\ncosts[2,1] = 2\ncosts[2,2] = 6\nrow = int(input(\"Start row\"))\ncolumn = int(input(\"Start column\"))\ndestinationCost = costs[row + 1,column + 1]\nrightCost = costs[row,column + 1] + destinationCost\ndownCost = costs[row + 1,column] + destinationCost\nif rightCost <= downCost then\n    print(\"Right first\")\nelse\n    print(\"Down first\")\nendif","extra":"Change a map value so the final region no longer ties, and retest.","visual":{"kind":"example","lines":["SAFER CORRIDOR","0, 0"],"caption":"Example input"},"trace":{"input":"0, 0","multipleInputs":true,"headers":["Line","row","column","destinationCost","rightCost","downCost","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,19],"algorithm":"Store costs → Input start → Calculate both route totals → Compare with tie rule → Output cheaper route."},"flow":{"kind":"selection","steps":[["process","Store hazard costs"],["io","Input start coordinates"],["process","Calculate both route costs"]],"decision":"Right cost ≤ down cost?","yes":"Output Right first","no":"Output Down first"}}},{"id":"j277-321-ocr-erl","challenge_id":"j277-321","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"321","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["2D arrays"],"learningFocus":"Map destination coordinates to two source coordinates and aggregate across a dimension.","req":["Declare source and summary grids and input eight readings with individual assignments.","Use a loop over the four destination positions; calculate destination row, column and corresponding first source row.","Sum the two source cells, store in the destination grid and print the stored value."],"hints":["Use array readings[4,2] and array summary[2,2].","row = position DIV 2; column = position MOD 2; sourceRow = row * 2.","Use readings[sourceRow,column] + readings[sourceRow + 1,column]."],"inlineHints":["Use array readings[4,2] and array summary[2,2].","row = position DIV 2; column = position MOD 2; sourceRow = row * 2.","Use readings[sourceRow,column] + readings[sourceRow + 1,column]."],"developmentChecks":["Enter 1, 2, 3, 4, 5, 6, 7, 8.","Check summary[0,0] uses source rows 0 and 1, column 0.","Check outputs 4, 6, 12, 14."],"tests":[["1, 2, 3, 4, 5, 6, 7, 8","4\n6\n12\n14","Normal"],["0, 0, 0, 0, 0, 0, 0, 0","0\n0\n0\n0","Normal"],["-1, 2, 1, -2, 5, 0, -3, 4","0\n0\n2\n4","Normal"],["9, 1, 0, 3, 2, 8, 7, 6","9\n4\n9\n14","Normal"]],"code":"array readings[4,2]\narray summary[2,2]\nreadings[0,0] = int(input(\"Cell 1\"))\nreadings[0,1] = int(input(\"Cell 2\"))\nreadings[1,0] = int(input(\"Cell 3\"))\nreadings[1,1] = int(input(\"Cell 4\"))\nreadings[2,0] = int(input(\"Cell 5\"))\nreadings[2,1] = int(input(\"Cell 6\"))\nreadings[3,0] = int(input(\"Cell 7\"))\nreadings[3,1] = int(input(\"Cell 8\"))\nfor position = 0 to 3\n    row = position DIV 2\n    column = position MOD 2\n    sourceRow = row * 2\n    summary[row,column] = readings[sourceRow,column] + readings[sourceRow + 1,column]\n    print(summary[row,column])\nnext position","extra":"Rewrite the four-position traversal using nested row and column loops.","visual":{"kind":"example","lines":["BLOCK SUMMARIES","1, 2, 3, 4, 5, 6, 7, 8"],"caption":"Example input"},"trace":{"input":"1, 2, 3, 4, 5, 6, 7, 8","multipleInputs":true,"headers":["Line","readings","position","row","column","sourceRow","summary[row,column]","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,11,12,13,14,15,16,11,12,13,14,15,16,11,12,13,14,15,16],"algorithm":"Input readings → Visit four summary positions → Map to paired source rows → Store and output sum."},"flow":{"kind":"iteration","steps":[["io","Input eight readings"],["process","Declare summary grid"],["process","Set position = 0"]],"decision":"Position ≤ 3?","loop":[["process","Find destination coordinates"],["process","Calculate first source row"],["process","Store sum of two cells"],["io","Output summary cell"],["process","Increase position by 1"]],"after":[]}}},{"id":"j277-322-ocr-erl","challenge_id":"j277-322","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"322","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["2D arrays"],"learningFocus":"Apply a cyclic row transformation to a rectangular grid using MOD and two coordinates.","req":["Store the original timetable and declare the output grid; input the shift.","Loop over six destination positions and calculate the destination row, column and source row.","Copy each lesson from the source row at the same column into the destination grid and print it."],"hints":["Use array timetable[3,2] and array shifted[3,2].","row = position DIV 2; column = position MOD 2; sourceRow = (row + shift) MOD 3.","Use shifted[row,column] = timetable[sourceRow,column]."],"inlineHints":["Use array timetable[3,2] and array shifted[3,2].","row = position DIV 2; column = position MOD 2; sourceRow = (row + shift) MOD 3.","Use shifted[row,column] = timetable[sourceRow,column]."],"developmentChecks":["Enter shift 1.","Check source rows are 1, 1, 2, 2, 0, 0 as position advances.","Check Maths, Music, English, History, Art, PE are printed."],"tests":[["1","Maths\nMusic\nEnglish\nHistory\nArt\nPE","Normal"],["0","Art\nPE\nMaths\nMusic\nEnglish\nHistory","Boundary"],["2","English\nHistory\nArt\nPE\nMaths\nMusic","Boundary"]],"code":"array timetable[3,2]\ntimetable[0,0] = \"Art\"\ntimetable[0,1] = \"PE\"\ntimetable[1,0] = \"Maths\"\ntimetable[1,1] = \"Music\"\ntimetable[2,0] = \"English\"\ntimetable[2,1] = \"History\"\narray shifted[3,2]\nshift = int(input(\"Row shift\"))\nfor position = 0 to 5\n    row = position DIV 2\n    column = position MOD 2\n    sourceRow = (row + shift) MOD 3\n    shifted[row,column] = timetable[sourceRow,column]\n    print(shifted[row,column])\nnext position","extra":"Use nested loops to visit the destination rows and columns instead.","visual":{"kind":"example","lines":["REORDER THE TIMETABLE","1"],"caption":"Example input"},"trace":{"input":"1","multipleInputs":false,"headers":["Line","shifted","shift","position","row","column","sourceRow","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,10,11,12,13,14,15,10,11,12,13,14,15,10,11,12,13,14,15,10,11,12,13,14,15,10,11,12,13,14,15],"algorithm":"Store timetable → Input shift → Traverse destination cells → Calculate cyclic source row → Copy and output each cell."},"flow":{"kind":"iteration","steps":[["process","Store original timetable"],["io","Input shift"],["process","Set position = 0"]],"decision":"Position ≤ 5?","loop":[["process","Find row and column"],["process","Calculate cyclic source row"],["process","Copy lesson to output grid"],["io","Output copied lesson"],["process","Increase position by 1"]],"after":[]}}},{"id":"j277-323-ocr-erl","challenge_id":"j277-323","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"323","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["2D arrays"],"learningFocus":"Combine input, indexed arithmetic and Boolean accumulation across an entire grid.","req":["Declare and initialise the capacity grid, load grid and remaining grid; initialise total to zero and fits to true.","Loop over positions 0–5. Calculate row and column, input the load into its cell and calculate that cell's remaining capacity.","Accumulate the total remaining capacity and combine the fit flag with a non-negative remaining-capacity test. Output total and flag after the loop."],"hints":["Use three arrays of dimensions [2,3].","row = position DIV 3 and column = position MOD 3; remaining[row,column] = capacity[row,column] - loads[row,column].","Add remaining[row,column] to total; fits = fits AND (remaining[row,column] >= 0)."],"inlineHints":["Use three arrays of dimensions [2,3].","row = position DIV 3 and column = position MOD 3; remaining[row,column] = capacity[row,column] - loads[row,column].","Add remaining[row,column] to total; fits = fits AND (remaining[row,column] >= 0)."],"developmentChecks":["Enter 5, 7, 3, 5, 2, 8.","Check the remaining cells are 0, 1, 0, 1, 0, 1.","Check 3 and true; then try a load exceeding capacity even if the overall total stays positive."],"tests":[["5, 7, 3, 5, 2, 8","3\ntrue","Normal"],["5, 8, 3, 6, 2, 9","0\ntrue","Boundary"],["6, 0, 0, 0, 0, 0","27\nfalse","Boundary"],["0, 0, 0, 0, 0, 0","33\ntrue","Boundary"],["6, 9, 4, 7, 3, 10","-6\nfalse","Normal"]],"code":"array capacity[2,3]\ncapacity[0,0] = 5\ncapacity[0,1] = 8\ncapacity[0,2] = 3\ncapacity[1,0] = 6\ncapacity[1,1] = 2\ncapacity[1,2] = 9\narray loads[2,3]\narray remaining[2,3]\ntotal = 0\nfits = true\nfor position = 0 to 5\n    row = position DIV 3\n    column = position MOD 3\n    loads[row,column] = int(input(\"Proposed load\"))\n    remaining[row,column] = capacity[row,column] - loads[row,column]\n    total = total + remaining[row,column]\n    fits = fits AND (remaining[row,column] >= 0)\nnext position\nprint(total)\nprint(fits)","extra":"Use selection inside nested loops to count the shelves that are overloaded.","visual":{"kind":"example","lines":["CHECK A LOADING PLAN","5, 7, 3, 5, 2, 8"],"caption":"Example input"},"trace":{"input":"5, 7, 3, 5, 2, 8","multipleInputs":true,"headers":["Line","loads","position","row","column","remaining[row,column]","total","fits","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,12,13,14,15,16,17,18,12,13,14,15,16,17,18,12,13,14,15,16,17,18,12,13,14,15,16,17,18,12,13,14,15,16,17,18,20,21],"algorithm":"Store capacities and initialise totals → Traverse six cells → Input and calculate remaining capacity → Update total and flag → Output both."},"flow":{"kind":"iteration","steps":[["process","Store capacities and arrays"],["process","Set total = 0; fits = true"],["process","Set position = 0"]],"decision":"Position ≤ 5?","loop":[["process","Find row and column"],["io","Input proposed load"],["process","Calculate remaining capacity"],["process","Add to total; update flag"],["process","Increase position by 1"]],"after":[["io","Output total and fit flag"]]}}},{"id":"j277-324-ocr-erl","challenge_id":"j277-324","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"324","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Subprograms"],"learningFocus":"Pass a string argument to a named procedure.","req":["Define showWelcome with one parameter named visitorName.","Inside the procedure, display Welcome followed by the supplied name.","Input a name in the main program and call showWelcome using that name."],"hints":["Start with procedure showWelcome(visitorName) and end with endprocedure.","Join the strings using +; use print, not return.","Use name = input(\"Name\") followed by showWelcome(name)."],"inlineHints":["Start with procedure showWelcome(visitorName) and end with endprocedure.","Join the strings using +; use print, not return.","Use name = input(\"Name\") followed by showWelcome(name)."],"developmentChecks":["Check the procedure has one parameter.","Try calling it with a test name such as Ada.","Check entering Sam displays Welcome Sam."],"tests":[["Sam","Welcome Sam","Normal"],["A","Welcome A","Boundary"],["Mary Jane","Welcome Mary Jane","Normal"]],"code":"procedure showWelcome(visitorName)\n    print(\"Welcome \" + visitorName)\nendprocedure\nname = input(\"Name\")\nshowWelcome(name)","extra":"Call the procedure for two different visitors.","visual":{"kind":"example","lines":["PERSONAL WELCOME","Sam"],"caption":"Example input"},"trace":{"input":"Sam","multipleInputs":false,"headers":["Line","name","visitorName","Output"],"execution":[4,5,1,2],"algorithm":"Input name → Call showWelcome with name → Procedure displays greeting → Return to caller and end."},"flow":{"kind":"sequence","steps":[["io","Input visitor name"],["process","Call showWelcome(name)"],["io","Display welcome message"]]}}},{"id":"j277-325-ocr-erl","challenge_id":"j277-325","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"325","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Subprograms"],"learningFocus":"Use a function return value in an assignment.","req":["Define doublePoints(points).","Return points multiplied by two; do not print from inside the function.","Input the original points, assign the function result to bonus and print bonus."],"hints":["Use function and endfunction.","Use return points * 2.","Use bonus = doublePoints(originalPoints)."],"inlineHints":["Use function and endfunction.","Use return points * 2.","Use bonus = doublePoints(originalPoints)."],"developmentChecks":["Check doublePoints has one parameter.","Test the function with 4; the returned value should be 8.","Check the main program prints 8 for input 4."],"tests":[["4","8","Normal"],["0","0","Boundary"],["1","2","Boundary"],["15","30","Normal"]],"code":"function doublePoints(points)\n    return points * 2\nendfunction\noriginalPoints = int(input(\"Points\"))\nbonus = doublePoints(originalPoints)\nprint(bonus)","extra":"Write a function that triples the points instead.","visual":{"kind":"example","lines":["DOUBLE THE POINTS","4"],"caption":"Example input"},"trace":{"input":"4","multipleInputs":false,"headers":["Line","originalPoints","points","bonus","Output"],"execution":[4,5,1,2,6],"algorithm":"Input points → Call doublePoints → Return doubled value → Store result → Output bonus."},"flow":{"kind":"sequence","steps":[["io","Input original points"],["process","Call doublePoints"],["process","Return and store bonus"],["io","Output bonus"]]}}},{"id":"j277-326-ocr-erl","challenge_id":"j277-326","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"326","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Subprograms"],"learningFocus":"Pass two arguments in the correct order and return a string.","req":["Define makeBadge with two meaningful parameters.","Return the two parameter values joined by a hyphen.","Input the two strings separately, call the function and display its result."],"hints":["Use function makeBadge(firstName,groupName).","Use return firstName + \"-\" + groupName.","Pass the name first and the group second."],"inlineHints":["Use function makeBadge(firstName,groupName).","Use return firstName + \"-\" + groupName.","Pass the name first and the group second."],"developmentChecks":["Check the function has two parameters.","Try makeBadge(\"Ada\",\"Blue\") and check the result.","Enter Jo and Red; check Jo-Red is displayed."],"tests":[["Jo, Red","Jo-Red","Normal"],["A, B","A-B","Boundary"],["Sam Lee, Green","Sam Lee-Green","Normal"]],"code":"function makeBadge(firstName,groupName)\n    return firstName + \"-\" + groupName\nendfunction\nname = input(\"Name\")\ngroup = input(\"Group\")\nbadge = makeBadge(name,group)\nprint(badge)","extra":"Return the group before the name.","visual":{"kind":"example","lines":["NAME BADGE","Jo, Red"],"caption":"Example input"},"trace":{"input":"Jo, Red","multipleInputs":true,"headers":["Line","name","group","firstName","groupName","badge","Output"],"execution":[4,5,6,1,2,7],"algorithm":"Input name and group → Call makeBadge with both arguments → Return joined string → Output badge."},"flow":{"kind":"sequence","steps":[["io","Input name and group"],["process","Call makeBadge"],["process","Return joined badge text"],["io","Output badge"]]}}},{"id":"j277-327-ocr-erl","challenge_id":"j277-327","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"327","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Subprograms"],"learningFocus":"Use a Boolean-returning function in a selection condition.","req":["Define isEven(ticketNumber).","Return a Boolean using MOD and an equality comparison.","Input a ticket number, call the function and display Even or Odd using selection."],"hints":["Use function isEven(ticketNumber).","Return ticketNumber MOD 2 == 0.","Store the returned Boolean in evenTicket and use if evenTicket then."],"inlineHints":["Use function isEven(ticketNumber).","Return ticketNumber MOD 2 == 0.","Store the returned Boolean in evenTicket and use if evenTicket then."],"developmentChecks":["Check the function returns true for 4.","Enter 7 and check evenTicket is false.","Check Odd for 7 and Even for 0."],"tests":[["7","Odd","Normal"],["0","Even","Boundary"],["1","Odd","Boundary"],["24","Even","Normal"]],"code":"function isEven(ticketNumber)\n    return ticketNumber MOD 2 == 0\nendfunction\nticket = int(input(\"Ticket\"))\nevenTicket = isEven(ticket)\nif evenTicket then\n    print(\"Even\")\nelse\n    print(\"Odd\")\nendif","extra":"Write an isOdd function and use it instead.","visual":{"kind":"example","lines":["EVEN TICKET","7"],"caption":"Example input"},"trace":{"input":"7","multipleInputs":false,"headers":["Line","ticket","ticketNumber","evenTicket","Output"],"execution":[4,5,1,2,6,9],"algorithm":"Input ticket → Call isEven → Store Boolean return → Select output."},"flow":{"kind":"selection","steps":[["io","Input ticket number"],["process","Call isEven; store Boolean"]],"decision":"Even ticket?","yes":"Output Even","no":"Output Odd"}}},{"id":"j277-328-ocr-erl","challenge_id":"j277-328","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"328","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Subprograms"],"learningFocus":"Separate a reusable calculation from a decision in the main program.","req":["Define parcelCost(quantity) and return its calculated cost.","Input the parcel quantity and store the returned cost.","Compare the cost with £12 and display the correct message."],"hints":["Use return quantity * 3.","Use total = parcelCost(parcelCount).","Use if total <= 12 then, including equality."],"inlineHints":["Use return quantity * 3.","Use total = parcelCost(parcelCount).","Use if total <= 12 then, including equality."],"developmentChecks":["Check parcelCost(3) returns 9.","Enter 4 and check total is 12.","Check Within budget for 4 and Over budget for 5."],"tests":[["4","Within budget","Boundary"],["5","Over budget","Boundary"],["0","Within budget","Boundary"],["2","Within budget","Normal"],["9","Over budget","Normal"]],"code":"function parcelCost(quantity)\n    return quantity * 3\nendfunction\nparcelCount = int(input(\"Parcels\"))\ntotal = parcelCost(parcelCount)\nif total <= 12 then\n    print(\"Within budget\")\nelse\n    print(\"Over budget\")\nendif","extra":"Input the budget rather than fixing it at £12.","visual":{"kind":"example","lines":["PARCEL CHARGE","4"],"caption":"Example input"},"trace":{"input":"4","multipleInputs":false,"headers":["Line","parcelCount","quantity","total","Output"],"execution":[4,5,1,2,6,7],"algorithm":"Input parcels → Call parcelCost → Store charge → Compare with budget → Output message."},"flow":{"kind":"selection","steps":[["io","Input parcel count"],["process","Call parcelCost; store total"]],"decision":"Total ≤ 12?","yes":"Output Within budget","no":"Output Over budget"}}},{"id":"j277-329-ocr-erl","challenge_id":"j277-329","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"329","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Subprograms"],"learningFocus":"Place selection inside a parameterised procedure instead of the main program.","req":["Define the procedure showStatus with a visitorCount parameter.","Inside the procedure, use selection to display the appropriate message.","Input the count in the main program and call the procedure."],"hints":["Use procedure showStatus(visitorCount).","Use if visitorCount < 10 then and else; place endif before endprocedure.","Pass the input variable as the argument; the procedure does not return a value."],"inlineHints":["Use procedure showStatus(visitorCount).","Use if visitorCount < 10 then and else; place endif before endprocedure.","Pass the input variable as the argument; the procedure does not return a value."],"developmentChecks":["Check the selection is inside showStatus.","Try a call with 9 and check Space available.","Check entering 10 displays Full."],"tests":[["9","Space available","Boundary"],["10","Full","Boundary"],["0","Space available","Boundary"],["15","Full","Normal"]],"code":"procedure showStatus(visitorCount)\n    if visitorCount < 10 then\n        print(\"Space available\")\n    else\n        print(\"Full\")\n    endif\nendprocedure\ncount = int(input(\"Visitor count\"))\nshowStatus(count)","extra":"Change the capacity to 15.","visual":{"kind":"example","lines":["ROOM MESSAGE","9"],"caption":"Example input"},"trace":{"input":"9","multipleInputs":false,"headers":["Line","count","visitorCount","Output"],"execution":[8,9,1,2,3],"algorithm":"Input count → Call showStatus → Inside procedure test capacity → Output message and return."},"flow":{"kind":"selection","steps":[["io","Input visitor count"],["process","Call showStatus(count)"]],"decision":"Visitor count < 10?","yes":"Output Space available","no":"Output Full"}}},{"id":"j277-330-ocr-erl","challenge_id":"j277-330","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"330","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Subprograms"],"learningFocus":"Call a parameterised procedure repeatedly with a changing argument.","req":["Define printLabel(labelNumber) to display a numbered label.","Input the number of labels.","Use a for loop from 1 to the requested count and call the procedure with the loop counter."],"hints":["Use print(\"Label \" + str(labelNumber)).","Cast the count using int(input(...)).","Use printLabel(number) inside the loop."],"inlineHints":["Use print(\"Label \" + str(labelNumber)).","Cast the count using int(input(...)).","Use printLabel(number) inside the loop."],"developmentChecks":["Check printLabel(2) displays Label 2.","Enter 3 and check the argument changes 1, 2, 3.","Check exactly three numbered labels appear."],"tests":[["3","Label 1\nLabel 2\nLabel 3","Normal"],["1","Label 1","Boundary"],["4","Label 1\nLabel 2\nLabel 3\nLabel 4","Boundary"],["2","Label 1\nLabel 2","Normal"]],"code":"procedure printLabel(labelNumber)\n    print(\"Label \" + str(labelNumber))\nendprocedure\ncount = int(input(\"Number of labels\"))\nfor number = 1 to count\n    printLabel(number)\nnext number","extra":"Start the label numbers at 10.","visual":{"kind":"example","lines":["NUMBERED LABELS","3"],"caption":"Example input"},"trace":{"input":"3","multipleInputs":false,"headers":["Line","count","number","labelNumber","Output"],"execution":[4,5,6,1,2,5,6,1,2,5,6,1,2],"algorithm":"Input count → Repeat for each number → Call printLabel → Procedure outputs label → Continue loop."},"flow":{"kind":"iteration","steps":[["io","Input label count"],["process","Set number = 1"]],"decision":"Number ≤ count?","loop":[["process","Call printLabel(number)"],["io","Procedure outputs label"],["process","Increase number by 1"]],"after":[]}}},{"id":"j277-331-ocr-erl","challenge_id":"j277-331","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"331","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Subprograms"],"learningFocus":"Reuse a returning function with different inputs during iteration.","req":["Define toCentimetres(metres) to return the converted value.","Use a for loop that repeats exactly three times.","Within the loop, input the length, call the function and print the result."],"hints":["Return metres * 100.","Use for reading = 1 to 3.","Assign centimetres = toCentimetres(length) and print centimetres inside the loop."],"inlineHints":["Return metres * 100.","Use for reading = 1 to 3.","Assign centimetres = toCentimetres(length) and print centimetres inside the loop."],"developmentChecks":["Check toCentimetres(2) returns 200.","Enter 1, 0 and 3 in successive iterations.","Check 100, 0 and 300 are displayed on separate lines."],"tests":[["1, 0, 3","100\n0\n300","Normal"],["0, 0, 0","0\n0\n0","Boundary"],["2, 4, 6","200\n400\n600","Normal"],["1, 1, 1","100\n100\n100","Normal"]],"code":"function toCentimetres(metres)\n    return metres * 100\nendfunction\nfor reading = 1 to 3\n    length = int(input(\"Metres\"))\n    centimetres = toCentimetres(length)\n    print(centimetres)\nnext reading","extra":"Write a function that converts metres to millimetres.","visual":{"kind":"example","lines":["CONVERT THREE LENGTHS","1, 0, 3"],"caption":"Example input"},"trace":{"input":"1, 0, 3","multipleInputs":true,"headers":["Line","reading","length","metres","centimetres","Output"],"execution":[4,5,6,1,2,7,4,5,6,1,2,7,4,5,6,1,2,7],"algorithm":"Repeat three times → Input length → Call conversion function → Return centimetres → Display result."},"flow":{"kind":"iteration","steps":[["process","Set reading = 1"]],"decision":"Reading ≤ 3?","loop":[["io","Input length in metres"],["process","Call toCentimetres"],["process","Store returned value"],["io","Output centimetres"],["process","Increase reading by 1"]],"after":[]}}},{"id":"j277-332-ocr-erl","challenge_id":"j277-332","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"332","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Subprograms"],"learningFocus":"Accumulate returned function values across a fixed number of calls.","req":["Define drinkCost(quantity) to return the cost.","Set total to zero; use a for loop for three orders, inputting each quantity and calling the function.","Add the returned cost to total in the loop; display total afterwards."],"hints":["Use return quantity * 4.","Use for order = 1 to 3 and cost = drinkCost(smoothies).","Use total = total + cost inside the loop and print(total) outside."],"inlineHints":["Use return quantity * 4.","Use for order = 1 to 3 and cost = drinkCost(smoothies).","Use total = total + cost inside the loop and print(total) outside."],"developmentChecks":["Check drinkCost(2) returns 8.","Enter 2, 1, 3 and check the running totals 8, 12, 24.","Check only 24 is displayed."],"tests":[["2, 1, 3","24","Normal"],["0, 0, 0","0","Boundary"],["1, 0, 0","4","Normal"],["5, 5, 5","60","Normal"]],"code":"function drinkCost(quantity)\n    return quantity * 4\nendfunction\ntotal = 0\nfor order = 1 to 3\n    smoothies = int(input(\"Smoothies\"))\n    cost = drinkCost(smoothies)\n    total = total + cost\nnext order\nprint(total)","extra":"Let the customer enter the number of orders before the loop.","visual":{"kind":"example","lines":["TOTAL SMOOTHIE COST","2, 1, 3"],"caption":"Example input"},"trace":{"input":"2, 1, 3","multipleInputs":true,"headers":["Line","order","smoothies","quantity","cost","total","Output"],"execution":[4,5,6,7,1,2,8,5,6,7,1,2,8,5,6,7,1,2,8,10],"algorithm":"Initialise total → For each order input quantity → Call drinkCost → Add returned cost → Output total after loop."},"flow":{"kind":"iteration","steps":[["process","Set total = 0; order = 1"]],"decision":"Order ≤ 3?","loop":[["io","Input smoothie quantity"],["process","Call drinkCost"],["process","Add returned cost to total"],["process","Increase order by 1"]],"after":[["io","Output final total"]]}}},{"id":"j277-333-ocr-erl","challenge_id":"j277-333","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"333","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Subprograms"],"learningFocus":"Reuse one procedure for different combinations of three arguments.","req":["Define showLine with three parameters and calculate the line cost inside it.","Input the two quantities in the main program.","Call the same procedure twice, supplying the correct names, quantities and unit prices."],"hints":["Use procedure showLine(itemName,quantity,unitPrice).","Use str(lineCost) when joining the cost to the item name.","Use showLine(\"Badge\",badges,2) and showLine(\"Card\",cards,3)."],"inlineHints":["Use procedure showLine(itemName,quantity,unitPrice).","Use str(lineCost) when joining the cost to the item name.","Use showLine(\"Badge\",badges,2) and showLine(\"Card\",cards,3)."],"developmentChecks":["Check showLine(\"Badge\",4,2) prints Badge:8.","Enter 4 and 3 and check the two main-program quantities.","Check Badge:8 and Card:9 appear in that order."],"tests":[["4, 3","Badge:8\nCard:9","Normal"],["0, 0","Badge:0\nCard:0","Boundary"],["1, 0","Badge:2\nCard:0","Boundary"],["2, 5","Badge:4\nCard:15","Normal"]],"code":"procedure showLine(itemName,quantity,unitPrice)\n    lineCost = quantity * unitPrice\n    print(itemName + \":\" + str(lineCost))\nendprocedure\nbadges = int(input(\"Badges\"))\ncards = int(input(\"Cards\"))\nshowLine(\"Badge\",badges,2)\nshowLine(\"Card\",cards,3)","extra":"Add a third item using the same procedure.","visual":{"kind":"example","lines":["PRINT A RECEIPT","4, 3"],"caption":"Example input"},"trace":{"input":"4, 3","multipleInputs":true,"headers":["Line","badges","cards","itemName","quantity","unitPrice","lineCost","Output"],"execution":[5,6,7,1,2,3,8,1,2,3],"algorithm":"Input two quantities → Call receipt procedure for badges → Call it again for cards → Output each line."},"flow":{"kind":"sequence","steps":[["io","Input badge and card counts"],["process","Call showLine for badges"],["io","Procedure outputs badge line"],["process","Call showLine for cards"],["io","Procedure outputs card line"]]}}},{"id":"j277-334-ocr-erl","challenge_id":"j277-334","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"334","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Subprograms"],"learningFocus":"Pass the returned value of one function into a second function.","req":["Define area(width,height) to return the rectangular area.","Define paintNeeded(panelArea) to return the required paint.","Input both dimensions, call the functions in order and display the final result."],"hints":["Use return width * height.","Use return panelArea * 3.","Store panelArea = area(panelWidth,panelHeight), then paint = paintNeeded(panelArea)."],"inlineHints":["Use return width * height.","Use return panelArea * 3.","Store panelArea = area(panelWidth,panelHeight), then paint = paintNeeded(panelArea)."],"developmentChecks":["Check area(4,5) returns 20.","Check paintNeeded(20) returns 60.","Enter 4 and 5 and confirm 60 is displayed."],"tests":[["4, 5","60","Normal"],["1, 1","3","Boundary"],["1, 8","24","Boundary"],["10, 7","210","Normal"]],"code":"function area(width,height)\n    return width * height\nendfunction\nfunction paintNeeded(panelArea)\n    return panelArea * 3\nendfunction\npanelWidth = int(input(\"Width\"))\npanelHeight = int(input(\"Height\"))\nsurface = area(panelWidth,panelHeight)\npaint = paintNeeded(surface)\nprint(paint)","extra":"Pass the paint rate as an additional parameter.","visual":{"kind":"example","lines":["PAINT ESTIMATOR","4, 5"],"caption":"Example input"},"trace":{"input":"4, 5","multipleInputs":true,"headers":["Line","panelWidth","panelHeight","width","height","surface","panelArea","paint","Output"],"execution":[7,8,9,1,2,10,4,5,11],"algorithm":"Input dimensions → Call area → Store returned area → Call paintNeeded with area → Output returned paint amount."},"flow":{"kind":"sequence","steps":[["io","Input panel dimensions"],["process","Call area function"],["process","Store returned area"],["process","Call paintNeeded(area)"],["io","Output paint needed"]]}}},{"id":"j277-335-ocr-erl","challenge_id":"j277-335","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"335","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Subprograms"],"learningFocus":"Use local intermediate variables and return a formatted string.","req":["Define formatTime(totalSeconds) and calculate minutes and seconds within it.","Convert both calculated values to strings and return them joined with a colon.","Input the elapsed seconds and call the function from the main program."],"hints":["Use minutes = totalSeconds DIV 60 and seconds = totalSeconds MOD 60.","Use return str(minutes) + \":\" + str(seconds).","Store the return value in label and print it."],"inlineHints":["Use minutes = totalSeconds DIV 60 and seconds = totalSeconds MOD 60.","Use return str(minutes) + \":\" + str(seconds).","Store the return value in label and print it."],"developmentChecks":["Check formatTime(65) calculates minutes = 1 and seconds = 5.","Check its returned string is 1:5.","Test 0, 59 and 60 seconds to check minute boundaries."],"tests":[["65","1:5","Normal"],["0","0:0","Boundary"],["59","0:59","Boundary"],["60","1:0","Boundary"],["3599","59:59","Boundary"]],"code":"function formatTime(totalSeconds)\n    minutes = totalSeconds DIV 60\n    seconds = totalSeconds MOD 60\n    return str(minutes) + \":\" + str(seconds)\nendfunction\nelapsed = int(input(\"Elapsed seconds\"))\nlabel = formatTime(elapsed)\nprint(label)","extra":"Return only the number of whole minutes in a separate function.","visual":{"kind":"example","lines":["CLOCK LABEL","65"],"caption":"Example input"},"trace":{"input":"65","multipleInputs":false,"headers":["Line","elapsed","totalSeconds","minutes","seconds","label","Output"],"execution":[6,7,1,2,3,4,8],"algorithm":"Input elapsed seconds → Call formatTime → Calculate minutes and seconds → Return formatted string → Output label."},"flow":{"kind":"sequence","steps":[["io","Input elapsed seconds"],["process","Call formatTime"],["process","Calculate minutes and seconds"],["process","Return formatted string"],["io","Output time label"]]}}},{"id":"j277-336-ocr-erl","challenge_id":"j277-336","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"336","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Subprograms"],"learningFocus":"Return a different value from each branch within a function.","req":["Define ticketPrice with an age parameter.","Inside the function, use selection to return the appropriate price.","Input the age in the main program, store the function result and display it."],"hints":["Use if age < 16 then.","Use return 3 in the true branch and return 6 in the else branch.","Use cost = ticketPrice(visitorAge); print cost outside the function."],"inlineHints":["Use if age < 16 then.","Use return 3 in the true branch and return 6 in the else branch.","Use cost = ticketPrice(visitorAge); print cost outside the function."],"developmentChecks":["Check ticketPrice(15) returns 3.","Check ticketPrice(16) returns 6.","Enter 15 and verify the main program displays 3 once."],"tests":[["15","3","Boundary"],["16","6","Boundary"],["0","3","Boundary"],["30","6","Normal"]],"code":"function ticketPrice(age)\n    if age < 16 then\n        return 3\n    else\n        return 6\n    endif\nendfunction\nvisitorAge = int(input(\"Age\"))\ncost = ticketPrice(visitorAge)\nprint(cost)","extra":"Use a second parameter to specify the adult price.","visual":{"kind":"example","lines":["TICKET TYPE","15"],"caption":"Example input"},"trace":{"input":"15","multipleInputs":false,"headers":["Line","visitorAge","age","cost","Output"],"execution":[8,9,1,2,3,10],"algorithm":"Input age → Call ticketPrice → Branch inside function → Return selected cost → Caller prints it."},"flow":{"kind":"selection","steps":[["io","Input visitor age"],["process","Call ticketPrice(age)"]],"decision":"Age < 16?","yes":"Return 3; output 3","no":"Return 6; output 6"}}},{"id":"j277-337-ocr-erl","challenge_id":"j277-337","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"337","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Subprograms"],"learningFocus":"Reuse a two-parameter Boolean function and combine its returned flags.","req":["Define canDispatch(weight,limit) to return a comparison.","Input the weight and two limits; call the function twice and store both flags.","Use AND in selection to output Both or Not both."],"hints":["Use return weight <= limit.","Use vanOK = canDispatch(parcelWeight,vanLimit) and bikeOK = canDispatch(parcelWeight,bikeLimit).","Use if vanOK AND bikeOK then."],"inlineHints":["Use return weight <= limit.","Use vanOK = canDispatch(parcelWeight,vanLimit) and bikeOK = canDispatch(parcelWeight,bikeLimit).","Use if vanOK AND bikeOK then."],"developmentChecks":["Enter 5, 10, 5 and check both function returns are true.","Check equality with a limit is allowed.","Enter 6, 10, 5 and check Not both is displayed."],"tests":[["5, 10, 5","Both","Boundary"],["6, 10, 5","Not both","Boundary"],["6, 5, 10","Not both","Normal"],["11, 10, 5","Not both","Normal"],["0, 0, 0","Both","Boundary"]],"code":"function canDispatch(weight,limit)\n    return weight <= limit\nendfunction\nparcelWeight = int(input(\"Weight\"))\nvanLimit = int(input(\"Van limit\"))\nbikeLimit = int(input(\"Bicycle limit\"))\nvanOK = canDispatch(parcelWeight,vanLimit)\nbikeOK = canDispatch(parcelWeight,bikeLimit)\nif vanOK AND bikeOK then\n    print(\"Both\")\nelse\n    print(\"Not both\")\nendif","extra":"Display whether at least one vehicle can carry the parcel.","visual":{"kind":"example","lines":["DELIVERY WINDOW","5, 10, 5"],"caption":"Example input"},"trace":{"input":"5, 10, 5","multipleInputs":true,"headers":["Line","parcelWeight","vanLimit","bikeLimit","weight","limit","vanOK","bikeOK","Output"],"execution":[4,5,6,7,1,2,8,1,2,9,10],"algorithm":"Input weight and limits → Call canDispatch for each vehicle → Combine flags → Output classification."},"flow":{"kind":"selection","steps":[["io","Input weight and limits"],["process","Call for van and bicycle"]],"decision":"Both flags true?","yes":"Output Both","no":"Output Not both"}}},{"id":"j277-338-ocr-erl","challenge_id":"j277-338","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"338","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Subprograms"],"learningFocus":"Use two parameters in a local calculation and selection within a procedure.","req":["Define showImprovement with oldTime and newTime parameters.","Calculate the difference inside the procedure, then select the output using that difference.","Input both times in the main program and call the procedure with the correct argument order."],"hints":["Use saved = oldTime - newTime.","Use if saved > 0 then and print(\"Saved:\" + str(saved)).","Call showImprovement(previous,current); the procedure has no return value."],"inlineHints":["Use saved = oldTime - newTime.","Use if saved > 0 then and print(\"Saved:\" + str(saved)).","Call showImprovement(previous,current); the procedure has no return value."],"developmentChecks":["Enter 30 and 25, check saved = 5.","Check Saved:5 appears.","Test equal times and a slower new time."],"tests":[["30, 25","Saved:5","Normal"],["20, 19","Saved:1","Boundary"],["20, 20","No improvement","Boundary"],["20, 21","No improvement","Normal"]],"code":"procedure showImprovement(oldTime,newTime)\n    saved = oldTime - newTime\n    if saved > 0 then\n        print(\"Saved:\" + str(saved))\n    else\n        print(\"No improvement\")\n    endif\nendprocedure\nprevious = int(input(\"Old time\"))\ncurrent = int(input(\"New time\"))\nshowImprovement(previous,current)","extra":"Display the number of seconds lost when the new time is slower.","visual":{"kind":"example","lines":["PERSONAL BEST","30, 25"],"caption":"Example input"},"trace":{"input":"30, 25","multipleInputs":true,"headers":["Line","previous","current","oldTime","newTime","saved","Output"],"execution":[9,10,11,1,2,3,4],"algorithm":"Input times → Call showImprovement → Calculate saved seconds → Test improvement → Display result."},"flow":{"kind":"selection","steps":[["io","Input previous and new times"],["process","Call showImprovement"],["process","Calculate seconds saved"]],"decision":"Seconds saved > 0?","yes":"Output Saved:value","no":"Output No improvement"}}},{"id":"j277-339-ocr-erl","challenge_id":"j277-339","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"339","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Subprograms"],"learningFocus":"Move iteration into a reusable procedure with two parameters.","req":["Define drawBorder with symbol and count parameters.","Inside the procedure, use a loop to print the symbol count times.","Input the symbol and repetition count in the main program, then call the procedure."],"hints":["Use procedure drawBorder(symbol,count).","Use for lineNumber = 1 to count, with print(symbol) inside.","Call drawBorder(character,repetitions) after both inputs."],"inlineHints":["Use procedure drawBorder(symbol,count).","Use for lineNumber = 1 to count, with print(symbol) inside.","Call drawBorder(character,repetitions) after both inputs."],"developmentChecks":["Check the loop is inside the procedure.","Enter # and 3; trace lineNumber = 1, 2, 3.","Check exactly three lines containing # are displayed."],"tests":[["#, 3","#\n#\n#","Normal"],["*, 1","*","Boundary"],["X, 5","X\nX\nX\nX\nX","Boundary"],["+, 2","+\n+","Normal"]],"code":"procedure drawBorder(symbol,count)\n    for lineNumber = 1 to count\n        print(symbol)\n    next lineNumber\nendprocedure\ncharacter = input(\"Symbol\")\nrepetitions = int(input(\"Repetitions\"))\ndrawBorder(character,repetitions)","extra":"Call the procedure again using a different symbol.","visual":{"kind":"example","lines":["DRAW A BORDER","#, 3"],"caption":"Example input"},"trace":{"input":"#, 3","multipleInputs":true,"headers":["Line","character","repetitions","symbol","count","lineNumber","Output"],"execution":[6,7,8,1,2,3,2,3,2,3],"algorithm":"Input symbol and count → Call drawBorder → Within procedure repeat output count times → Return."},"flow":{"kind":"iteration","steps":[["io","Input symbol and count"],["process","Call drawBorder"],["process","Set line number = 1"]],"decision":"Line number ≤ count?","loop":[["io","Output supplied symbol"],["process","Increase line number by 1"]],"after":[]}}},{"id":"j277-340-ocr-erl","challenge_id":"j277-340","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"340","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Subprograms"],"learningFocus":"Calculate a result using a condition-controlled loop inside a function.","req":["Define countdownTotal and initialise a local running total and counter.","Inside the function, use a while loop to add the counter and reduce it by one until it is no longer positive.","Return the total after the loop; call the function from the main program and display the result."],"hints":["Set total = 0 and counter = startNumber.","Use while counter > 0; add counter, then subtract one from counter.","Place return total after endwhile but before endfunction."],"inlineHints":["Set total = 0 and counter = startNumber.","Use while counter > 0; add counter, then subtract one from counter.","Place return total after endwhile but before endfunction."],"developmentChecks":["Check countdownTotal(3) adds 3, 2 and 1.","Check the running total becomes 3, 5, 6.","Check input 0 returns 0 without running the loop."],"tests":[["3","6","Normal"],["0","0","Boundary"],["1","1","Boundary"],["6","21","Boundary"],["4","10","Normal"]],"code":"function countdownTotal(startNumber)\n    total = 0\n    counter = startNumber\n    while counter > 0\n        total = total + counter\n        counter = counter - 1\n    endwhile\n    return total\nendfunction\nnumber = int(input(\"Start number\"))\nanswer = countdownTotal(number)\nprint(answer)","extra":"Return the sum of the squares of the numbers instead.","visual":{"kind":"example","lines":["SUM A COUNTDOWN","3"],"caption":"Example input"},"trace":{"input":"3","multipleInputs":false,"headers":["Line","number","startNumber","counter","total","answer","Output"],"execution":[10,11,1,2,3,4,5,6,4,5,6,4,5,6,4,8,12],"algorithm":"Input number → Call countdownTotal → Initialise local variables → Repeat additions and decrement → Return total → Output answer."},"flow":{"kind":"iteration","steps":[["io","Input starting number"],["process","Call countdownTotal"],["process","Set total and counter"]],"decision":"Counter > 0?","loop":[["process","Add counter to total"],["process","Decrease counter by 1"]],"after":[["process","Return total to caller"],["io","Output returned total"]]}}},{"id":"j277-341-ocr-erl","challenge_id":"j277-341","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"341","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Subprograms"],"learningFocus":"Feed a returned result back into the next call to maintain state.","req":["Define nextBalance with two parameters and return their sum.","Input the initial balance, then use a for loop to input exactly three deposits.","Call nextBalance on every iteration, replace the current balance with its return value, and output the final balance."],"hints":["Use return balance + deposit.","Use for payment = 1 to 3 and amount = int(input(...)).","Use currentBalance = nextBalance(currentBalance,amount) inside the loop."],"inlineHints":["Use return balance + deposit.","Use for payment = 1 to 3 and amount = int(input(...)).","Use currentBalance = nextBalance(currentBalance,amount) inside the loop."],"developmentChecks":["Check nextBalance(10,2) returns 12.","Enter 10, 2, 3, 4; trace the updated balances 12, 15, 19.","Check only the final balance 19 is printed."],"tests":[["10, 2, 3, 4","19","Normal"],["0, 0, 0, 0","0","Boundary"],["5, 0, 0, 0","5","Normal"],["0, 1, 2, 3","6","Normal"]],"code":"function nextBalance(balance,deposit)\n    return balance + deposit\nendfunction\ncurrentBalance = int(input(\"Initial balance\"))\nfor payment = 1 to 3\n    amount = int(input(\"Deposit\"))\n    currentBalance = nextBalance(currentBalance,amount)\nnext payment\nprint(currentBalance)","extra":"Adapt the function to subtract a withdrawal instead.","visual":{"kind":"example","lines":["GROW A SAVINGS POT","10, 2, 3, 4"],"caption":"Example input"},"trace":{"input":"10, 2, 3, 4","multipleInputs":true,"headers":["Line","currentBalance","payment","amount","balance","deposit","Output"],"execution":[4,5,6,7,1,2,5,6,7,1,2,5,6,7,1,2,9],"algorithm":"Input initial balance → Loop through three deposits → Call nextBalance → Replace current balance with returned value → Output final balance."},"flow":{"kind":"iteration","steps":[["io","Input initial balance"],["process","Set payment = 1"]],"decision":"Payment ≤ 3?","loop":[["io","Input deposit amount"],["process","Call nextBalance"],["process","Store updated balance"],["process","Increase payment by 1"]],"after":[["io","Output final balance"]]}}}]
+[
+  {
+    "id": "j277-312-ocr-erl",
+    "challenge_id": "j277-312",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "312",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Transpose a rectangular array and translate a linear position into destination coordinates.",
+      "req": [
+        "Declare the source and destination grids and input the six source values individually.",
+        "Loop through the six destination positions; calculate destination row and column.",
+        "Copy the corresponding source cell with exchanged indices and print the destination value."
+      ],
+      "hints": [
+        "Use array original[2,3] and array transposed[3,2].",
+        "The destination width is 2, so row = position DIV 2 and column = position MOD 2.",
+        "Use transposed[row,column] = original[column,row]."
+      ],
+      "inlineHints": [
+        "Use array original[2,3] and array transposed[3,2].",
+        "The destination width is 2, so row = position DIV 2 and column = position MOD 2.",
+        "Use transposed[row,column] = original[column,row]."
+      ],
+      "developmentChecks": [
+        "Enter 1, 2, 3, 4, 5, 6.",
+        "Check the first destination row becomes 1, 4.",
+        "Check the six printed values are 1, 4, 2, 5, 3, 6."
+      ],
+      "tests": [
+        [
+          "1, 2, 3, 4, 5, 6",
+          "1\n4\n2\n5\n3\n6",
+          "Normal"
+        ],
+        [
+          "0, 0, 0, 0, 0, 0",
+          "0\n0\n0\n0\n0\n0",
+          "Normal"
+        ],
+        [
+          "-1, 2, -3, 4, -5, 6",
+          "-1\n4\n2\n-5\n-3\n6",
+          "Normal"
+        ],
+        [
+          "9, 8, 7, 6, 5, 4",
+          "9\n6\n8\n5\n7\n4",
+          "Normal"
+        ]
+      ],
+      "code": "array original[2,3]\narray transposed[3,2]\noriginal[0,0] = int(input(\"Cell 1\"))\noriginal[0,1] = int(input(\"Cell 2\"))\noriginal[0,2] = int(input(\"Cell 3\"))\noriginal[1,0] = int(input(\"Cell 4\"))\noriginal[1,1] = int(input(\"Cell 5\"))\noriginal[1,2] = int(input(\"Cell 6\"))\nfor position = 0 to 5\n    row = position DIV 2\n    column = position MOD 2\n    transposed[row,column] = original[column,row]\n    print(transposed[row,column])\nnext position",
+      "extra": "Rewrite the traversal with nested loops as an extension.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "TRANSPOSE THE DISPLAY",
+          "1, 2, 3, 4, 5, 6"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "1, 2, 3, 4, 5, 6",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "original",
+          "position",
+          "row",
+          "column",
+          "transposed[row,column]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          9,
+          10,
+          11,
+          12,
+          13,
+          9,
+          10,
+          11,
+          12,
+          13,
+          9,
+          10,
+          11,
+          12,
+          13,
+          9,
+          10,
+          11,
+          12,
+          13,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "algorithm": "Input source grid → Visit every destination position → Calculate its coordinates → Copy transposed cell → Output cell."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input six source values"
+          ],
+          [
+            "process",
+            "Declare destination grid"
+          ],
+          [
+            "process",
+            "Set position = 0"
+          ]
+        ],
+        "decision": "Position ≤ 5?",
+        "loop": [
+          [
+            "process",
+            "Calculate row and column"
+          ],
+          [
+            "process",
+            "Copy with exchanged indices"
+          ],
+          [
+            "io",
+            "Output destination cell"
+          ],
+          [
+            "process",
+            "Increase position by 1"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-313-ocr-erl",
+    "challenge_id": "j277-313",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "313",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Produce a derived row of two related aggregates for each source row.",
+      "req": [
+        "Declare the sales and summary arrays; input six quantities individually.",
+        "Loop over the three rows and calculate the total quantity and income from that row's two cells.",
+        "Store these values in the summary grid and print both stored cells for each stall."
+      ],
+      "hints": [
+        "Both arrays have dimensions [3,2].",
+        "Use sales[row,0] + sales[row,1] and sales[row,0] * 2 + sales[row,1] * 3.",
+        "Store quantity at summary[row,0] and income at summary[row,1]."
+      ],
+      "inlineHints": [
+        "Both arrays have dimensions [3,2].",
+        "Use sales[row,0] + sales[row,1] and sales[row,0] * 2 + sales[row,1] * 3.",
+        "Store quantity at summary[row,0] and income at summary[row,1]."
+      ],
+      "developmentChecks": [
+        "Enter 2, 1, 0, 4, 3, 2.",
+        "Check stall 0 has quantity 3 and income 7.",
+        "Check outputs 3, 7, 4, 12, 5, 12."
+      ],
+      "tests": [
+        [
+          "2, 1, 0, 4, 3, 2",
+          "3\n7\n4\n12\n5\n12",
+          "Normal"
+        ],
+        [
+          "0, 0, 0, 0, 0, 0",
+          "0\n0\n0\n0\n0\n0",
+          "Boundary"
+        ],
+        [
+          "1, 0, 0, 1, 2, 2",
+          "1\n2\n1\n3\n4\n10",
+          "Normal"
+        ],
+        [
+          "5, 5, 1, 1, 0, 3",
+          "10\n25\n2\n5\n3\n9",
+          "Normal"
+        ]
+      ],
+      "code": "array sales[3,2]\narray summary[3,2]\nsales[0,0] = int(input(\"Stall 1 slot 1\"))\nsales[0,1] = int(input(\"Stall 1 slot 2\"))\nsales[1,0] = int(input(\"Stall 2 slot 1\"))\nsales[1,1] = int(input(\"Stall 2 slot 2\"))\nsales[2,0] = int(input(\"Stall 3 slot 1\"))\nsales[2,1] = int(input(\"Stall 3 slot 2\"))\nfor row = 0 to 2\n    summary[row,0] = sales[row,0] + sales[row,1]\n    summary[row,1] = sales[row,0] * 2 + sales[row,1] * 3\n    print(summary[row,0])\n    print(summary[row,1])\nnext row",
+      "extra": "Also calculate total income across all three stalls.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "DAILY INCOME",
+          "2, 1, 0, 4, 3, 2"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "2, 1, 0, 4, 3, 2",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "sales",
+          "row",
+          "summary[row,0]",
+          "summary[row,1]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          9,
+          10,
+          11,
+          12,
+          13,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "algorithm": "Input sales → Loop over stalls → Calculate and store quantity and income → Output both summary cells."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input six sales quantities"
+          ],
+          [
+            "process",
+            "Declare summary grid"
+          ],
+          [
+            "process",
+            "Set row = 0"
+          ]
+        ],
+        "decision": "Row ≤ 2?",
+        "loop": [
+          [
+            "process",
+            "Store total quantity"
+          ],
+          [
+            "process",
+            "Store total income"
+          ],
+          [
+            "io",
+            "Output both summary cells"
+          ],
+          [
+            "process",
+            "Increase row by 1"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-314-ocr-erl",
+    "challenge_id": "j277-314",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "314",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Compare all cells using a cumulative Boolean flag and calculated coordinates.",
+      "req": [
+        "Store the reference grid and input the candidate grid using individual assignments.",
+        "Initialise matches to true; loop over all six positions and calculate each row and column.",
+        "Combine the current flag with cell equality using AND; display the flag after the loop."
+      ],
+      "hints": [
+        "Use two arrays of size [2,3].",
+        "Use row = position DIV 3 and column = position MOD 3.",
+        "Use matches = matches AND (reference[row,column] == candidate[row,column])."
+      ],
+      "inlineHints": [
+        "Use two arrays of size [2,3].",
+        "Use row = position DIV 3 and column = position MOD 3.",
+        "Use matches = matches AND (reference[row,column] == candidate[row,column])."
+      ],
+      "developmentChecks": [
+        "Enter 2, 4, 6, 1, 3, 5.",
+        "Check the flag stays true at all six positions.",
+        "Change only the first pixel and check the flag stays false through later matches."
+      ],
+      "tests": [
+        [
+          "2, 4, 6, 1, 3, 5",
+          "true",
+          "Normal"
+        ],
+        [
+          "9, 4, 6, 1, 3, 5",
+          "false",
+          "Normal"
+        ],
+        [
+          "2, 4, 6, 1, 3, 0",
+          "false",
+          "Normal"
+        ],
+        [
+          "0, 0, 0, 0, 0, 0",
+          "false",
+          "Normal"
+        ],
+        [
+          "2, 4, 6, 1, 5, 3",
+          "false",
+          "Normal"
+        ]
+      ],
+      "code": "array reference[2,3]\nreference[0,0] = 2\nreference[0,1] = 4\nreference[0,2] = 6\nreference[1,0] = 1\nreference[1,1] = 3\nreference[1,2] = 5\narray candidate[2,3]\ncandidate[0,0] = int(input(\"Cell 1\"))\ncandidate[0,1] = int(input(\"Cell 2\"))\ncandidate[0,2] = int(input(\"Cell 3\"))\ncandidate[1,0] = int(input(\"Cell 4\"))\ncandidate[1,1] = int(input(\"Cell 5\"))\ncandidate[1,2] = int(input(\"Cell 6\"))\nmatches = true\nfor position = 0 to 5\n    row = position DIV 3\n    column = position MOD 3\n    matches = matches AND (reference[row,column] == candidate[row,column])\nnext position\nprint(matches)",
+      "extra": "Count matching cells instead of using a Boolean flag, using selection inside the loop.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "MATCH A PHOTOGRAPH",
+          "2, 4, 6, 1, 3, 5"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "2, 4, 6, 1, 3, 5",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "candidate",
+          "position",
+          "row",
+          "column",
+          "matches",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          16,
+          17,
+          18,
+          19,
+          16,
+          17,
+          18,
+          19,
+          16,
+          17,
+          18,
+          19,
+          16,
+          17,
+          18,
+          19,
+          16,
+          17,
+          18,
+          19,
+          21
+        ],
+        "algorithm": "Store reference and candidate → Initialise flag → Compare every indexed pair and accumulate equality → Output flag."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Store reference grid"
+          ],
+          [
+            "io",
+            "Input candidate grid"
+          ],
+          [
+            "process",
+            "Set matches true; position 0"
+          ]
+        ],
+        "decision": "Position ≤ 5?",
+        "loop": [
+          [
+            "process",
+            "Calculate row and column"
+          ],
+          [
+            "process",
+            "Combine equality with flag"
+          ],
+          [
+            "process",
+            "Increase position by 1"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output final match flag"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-315-ocr-erl",
+    "challenge_id": "j277-315",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "315",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Perform a four-cell cyclic permutation without overwriting a value before it is copied.",
+      "req": [
+        "Declare and input the four cells of a 2×2 grid.",
+        "Save one corner and move the other three values into their clockwise destinations in a safe order.",
+        "Restore the saved corner into its new position and print all four cells in row order."
+      ],
+      "hints": [
+        "Use four separate input assignments.",
+        "Save the top-left value. Move bottom-left into top-left, bottom-right into bottom-left, then top-right into bottom-right.",
+        "Place the saved value into top-right; print top row before bottom row."
+      ],
+      "inlineHints": [
+        "Use four separate input assignments.",
+        "Save the top-left value. Move bottom-left into top-left, bottom-right into bottom-left, then top-right into bottom-right.",
+        "Place the saved value into top-right; print top row before bottom row."
+      ],
+      "developmentChecks": [
+        "Enter A, B, C, D and check the original grid.",
+        "Check the temporary variable holds A while the other three cells move.",
+        "Check C, A, D, B are printed in that order."
+      ],
+      "tests": [
+        [
+          "A, B, C, D",
+          "C\nA\nD\nB",
+          "Normal"
+        ],
+        [
+          "X, X, Y, Y",
+          "Y\nX\nY\nX",
+          "Normal"
+        ],
+        [
+          "Z, Z, Z, Z",
+          "Z\nZ\nZ\nZ",
+          "Normal"
+        ],
+        [
+          "1, 2, 3, 4",
+          "3\n1\n4\n2",
+          "Normal"
+        ]
+      ],
+      "code": "array badge[2,2]\nbadge[0,0] = input(\"Top left\")\nbadge[0,1] = input(\"Top right\")\nbadge[1,0] = input(\"Bottom left\")\nbadge[1,1] = input(\"Bottom right\")\nsaved = badge[0,0]\nbadge[0,0] = badge[1,0]\nbadge[1,0] = badge[1,1]\nbadge[1,1] = badge[0,1]\nbadge[0,1] = saved\nprint(badge[0,0])\nprint(badge[0,1])\nprint(badge[1,0])\nprint(badge[1,1])",
+      "extra": "Adapt the assignments for an anticlockwise rotation.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "ROTATE A BADGE",
+          "A, B, C, D"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "A, B, C, D",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "saved",
+          "badge[0,0]",
+          "badge[0,1]",
+          "badge[1,0]",
+          "badge[1,1]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "algorithm": "Input four cells → Save corner → Move three values safely → Restore saved corner → Output rotated grid."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input four badge cells"
+          ],
+          [
+            "process",
+            "Save top-left cell"
+          ],
+          [
+            "process",
+            "Move three other cells"
+          ],
+          [
+            "process",
+            "Restore saved corner"
+          ],
+          [
+            "io",
+            "Output rotated grid"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-316-ocr-erl",
+    "challenge_id": "j277-316",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "316",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Chain two directed grid lookups and compare against a direct lookup using arithmetic.",
+      "req": [
+        "Populate the directed travel-time grid and input three stops.",
+        "Retrieve the time from start to intermediate and intermediate to final; add them.",
+        "Retrieve the direct time, subtract it from the two-leg total and output all three results."
+      ],
+      "hints": [
+        "The row is departure and column is destination; reversing these changes the meaning.",
+        "Use minutes[start,middle] + minutes[middle,finish].",
+        "Use extra = routeTime - directTime; retain negative results."
+      ],
+      "inlineHints": [
+        "The row is departure and column is destination; reversing these changes the meaning.",
+        "Use minutes[start,middle] + minutes[middle,finish].",
+        "Use extra = routeTime - directTime; retain negative results."
+      ],
+      "developmentChecks": [
+        "Enter 0, 1, 2 and check the two legs are 4 and 3.",
+        "Check routeTime is 7 and directTime is 9.",
+        "Check 7, 9, -2 appear on separate lines; reverse the route to test direction."
+      ],
+      "tests": [
+        [
+          "0, 1, 2",
+          "7\n9\n-2",
+          "Normal"
+        ],
+        [
+          "2, 1, 0",
+          "11\n8\n3",
+          "Normal"
+        ],
+        [
+          "0, 0, 2",
+          "9\n9\n0",
+          "Boundary"
+        ],
+        [
+          "1, 2, 1",
+          "9\n0\n9",
+          "Normal"
+        ],
+        [
+          "2, 2, 2",
+          "0\n0\n0",
+          "Boundary"
+        ]
+      ],
+      "code": "array minutes[3,3]\nminutes[0,0] = 0\nminutes[0,1] = 4\nminutes[0,2] = 9\nminutes[1,0] = 5\nminutes[1,1] = 0\nminutes[1,2] = 3\nminutes[2,0] = 8\nminutes[2,1] = 6\nminutes[2,2] = 0\nstart = int(input(\"Start stop\"))\nmiddle = int(input(\"Intermediate stop\"))\nfinish = int(input(\"Final stop\"))\nrouteTime = minutes[start,middle] + minutes[middle,finish]\ndirectTime = minutes[start,finish]\nextra = routeTime - directTime\nprint(routeTime)\nprint(directTime)\nprint(extra)",
+      "extra": "Extend the program to accept two intermediate stops.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "JOURNEY PLANNER",
+          "0, 1, 2"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "0, 1, 2",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "start",
+          "middle",
+          "finish",
+          "routeTime",
+          "directTime",
+          "extra",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "algorithm": "Store directed times → Input stops → Calculate two-leg time → Retrieve direct time → Calculate difference → Output results."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Store journey time grid"
+          ],
+          [
+            "io",
+            "Input three stop indices"
+          ],
+          [
+            "process",
+            "Add the two route legs"
+          ],
+          [
+            "process",
+            "Retrieve direct time"
+          ],
+          [
+            "process",
+            "Calculate extra time"
+          ],
+          [
+            "io",
+            "Output three results"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-317-ocr-erl",
+    "challenge_id": "j277-317",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "317",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Build a derived 2D array from differently weighted source columns and retrieve a chosen result.",
+      "req": [
+        "Declare both grids and input four quantities.",
+        "Calculate each order's price and weight from the corresponding quantity cells, storing all four results individually.",
+        "Input the order index and display the two summary cells in that row."
+      ],
+      "hints": [
+        "Use array quantities[2,2] and array summary[2,2].",
+        "For row 0, price is quantities[0,0] * 3 + quantities[0,1] * 5; weight uses 2 and 4 instead. Repeat for row 1.",
+        "Print summary[order,0] and summary[order,1]."
+      ],
+      "inlineHints": [
+        "Use array quantities[2,2] and array summary[2,2].",
+        "For row 0, price is quantities[0,0] * 3 + quantities[0,1] * 5; weight uses 2 and 4 instead. Repeat for row 1.",
+        "Print summary[order,0] and summary[order,1]."
+      ],
+      "developmentChecks": [
+        "Enter 2, 1, 0, 3 and check the quantities.",
+        "Check summary rows are 11, 8 and 15, 12.",
+        "Enter order 1 and check 15 then 12."
+      ],
+      "tests": [
+        [
+          "2, 1, 0, 3, 1",
+          "15\n12",
+          "Normal"
+        ],
+        [
+          "2, 1, 0, 3, 0",
+          "11\n8",
+          "Normal"
+        ],
+        [
+          "0, 0, 0, 0, 0",
+          "0\n0",
+          "Boundary"
+        ],
+        [
+          "1, 2, 3, 4, 1",
+          "29\n22",
+          "Boundary"
+        ]
+      ],
+      "code": "array quantities[2,2]\narray summary[2,2]\nquantities[0,0] = int(input(\"Order 1 product 1\"))\nquantities[0,1] = int(input(\"Order 1 product 2\"))\nquantities[1,0] = int(input(\"Order 2 product 1\"))\nquantities[1,1] = int(input(\"Order 2 product 2\"))\nsummary[0,0] = quantities[0,0] * 3 + quantities[0,1] * 5\nsummary[0,1] = quantities[0,0] * 2 + quantities[0,1] * 4\nsummary[1,0] = quantities[1,0] * 3 + quantities[1,1] * 5\nsummary[1,1] = quantities[1,0] * 2 + quantities[1,1] * 4\norder = int(input(\"Order index\"))\nprint(summary[order,0])\nprint(summary[order,1])",
+      "extra": "Store the unit prices and weights in a separate array.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "PACK FOUR ORDERS",
+          "2, 1, 0, 3, 1"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "2, 1, 0, 3, 1",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "summary[0,0]",
+          "summary[0,1]",
+          "summary[1,0]",
+          "summary[1,1]",
+          "quantities",
+          "order",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "algorithm": "Input quantities → Calculate four summary cells → Input order index → Output stored price and weight."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input four quantities"
+          ],
+          [
+            "process",
+            "Store order 1 summary"
+          ],
+          [
+            "process",
+            "Store order 2 summary"
+          ],
+          [
+            "io",
+            "Input order index"
+          ],
+          [
+            "io",
+            "Output price and weight"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-318-ocr-erl",
+    "challenge_id": "j277-318",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "318",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Test a whole rectangular region using four related indexed values.",
+      "req": [
+        "Store the occupancy grid and input the anchor coordinates.",
+        "Retrieve the four cells covered by the proposed stand.",
+        "Combine four equality checks with AND and output the result."
+      ],
+      "hints": [
+        "Use array floor[3,3].",
+        "The covered cells use row and row + 1, column and column + 1.",
+        "Check each of the four cell values equals 0."
+      ],
+      "inlineHints": [
+        "Use array floor[3,3].",
+        "The covered cells use row and row + 1, column and column + 1.",
+        "Check each of the four cell values equals 0."
+      ],
+      "developmentChecks": [
+        "Enter 0, 0 and identify its four cells.",
+        "Check all four values are zero.",
+        "Check Fits, then try 0, 1 where one cell is occupied."
+      ],
+      "tests": [
+        [
+          "0, 0",
+          "Fits",
+          "Boundary"
+        ],
+        [
+          "0, 1",
+          "Occupied",
+          "Boundary"
+        ],
+        [
+          "1, 0",
+          "Occupied",
+          "Boundary"
+        ],
+        [
+          "1, 1",
+          "Fits",
+          "Boundary"
+        ]
+      ],
+      "code": "array floor[3,3]\nfloor[0,0] = 0\nfloor[0,1] = 0\nfloor[0,2] = 1\nfloor[1,0] = 0\nfloor[1,1] = 0\nfloor[1,2] = 0\nfloor[2,0] = 1\nfloor[2,1] = 0\nfloor[2,2] = 0\nrow = int(input(\"Top row\"))\ncolumn = int(input(\"Left column\"))\ntopLeft = floor[row,column]\ntopRight = floor[row,column + 1]\nbottomLeft = floor[row + 1,column]\nbottomRight = floor[row + 1,column + 1]\nif topLeft == 0 AND topRight == 0 AND bottomLeft == 0 AND bottomRight == 0 then\n    print(\"Fits\")\nelse\n    print(\"Occupied\")\nendif",
+      "extra": "Adapt the test to a rectangular stand covering two rows and three columns.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "RESERVE A SQUARE",
+          "0, 0"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "0, 0",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "row",
+          "column",
+          "topLeft",
+          "topRight",
+          "bottomLeft",
+          "bottomRight",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "algorithm": "Store floor grid → Input anchor → Read four required cells → Check all are free → Output result."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Store occupancy grid"
+          ],
+          [
+            "io",
+            "Input stand coordinates"
+          ],
+          [
+            "process",
+            "Read four required cells"
+          ]
+        ],
+        "decision": "All four cells free?",
+        "yes": "Output Fits",
+        "no": "Output Occupied"
+      }
+    }
+  },
+  {
+    "id": "j277-319-ocr-erl",
+    "challenge_id": "j277-319",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "319",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Combine alternative three-cell patterns while keeping the player input variable.",
+      "req": [
+        "Input all nine cells and the player symbol.",
+        "Calculate two Boolean variables, one for each diagonal, testing all three cells against the player.",
+        "Use OR to decide whether either diagonal wins and display the result."
+      ],
+      "hints": [
+        "Use array board[3,3].",
+        "The main diagonal uses [0,0], [1,1], [2,2]; the opposite uses [0,2], [1,1], [2,0].",
+        "Join the three equalities within each diagonal using AND; then test mainWin OR oppositeWin."
+      ],
+      "inlineHints": [
+        "Use array board[3,3].",
+        "The main diagonal uses [0,0], [1,1], [2,2]; the opposite uses [0,2], [1,1], [2,0].",
+        "Join the three equalities within each diagonal using AND; then test mainWin OR oppositeWin."
+      ],
+      "developmentChecks": [
+        "Enter X, O, -, O, X, -, -, O, X, X.",
+        "Check mainWin is true and oppositeWin is false.",
+        "Check Win; repeat with player O and check No win."
+      ],
+      "tests": [
+        [
+          "X, O, -, O, X, -, -, O, X, X",
+          "Win",
+          "Normal"
+        ],
+        [
+          "-, O, X, O, X, -, X, -, O, X",
+          "Win",
+          "Normal"
+        ],
+        [
+          "X, O, -, O, X, -, -, O, X, O",
+          "No win",
+          "Normal"
+        ],
+        [
+          "-, -, -, -, -, -, -, -, -, X",
+          "No win",
+          "Normal"
+        ],
+        [
+          "O, X, O, X, O, X, O, X, O, O",
+          "Win",
+          "Normal"
+        ]
+      ],
+      "code": "array board[3,3]\nboard[0,0] = input(\"Cell 1\")\nboard[0,1] = input(\"Cell 2\")\nboard[0,2] = input(\"Cell 3\")\nboard[1,0] = input(\"Cell 4\")\nboard[1,1] = input(\"Cell 5\")\nboard[1,2] = input(\"Cell 6\")\nboard[2,0] = input(\"Cell 7\")\nboard[2,1] = input(\"Cell 8\")\nboard[2,2] = input(\"Cell 9\")\nplayer = input(\"Player\")\nmainWin = board[0,0] == player AND board[1,1] == player AND board[2,2] == player\noppositeWin = board[0,2] == player AND board[1,1] == player AND board[2,0] == player\nif mainWin OR oppositeWin then\n    print(\"Win\")\nelse\n    print(\"No win\")\nendif",
+      "extra": "Extend the check to include a complete row and a complete column.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "WINNING LINE",
+          "X, O, -, O, X, -, -, O, X, X"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "X, O, -, O, X, -, -, O, X, X",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "board",
+          "player",
+          "mainWin",
+          "oppositeWin",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "algorithm": "Input game grid and player → Calculate each diagonal result → Test either winning pattern → Output result."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input grid and player"
+          ],
+          [
+            "process",
+            "Calculate main diagonal win"
+          ],
+          [
+            "process",
+            "Calculate opposite win"
+          ]
+        ],
+        "decision": "Either diagonal wins?",
+        "yes": "Output Win",
+        "no": "Output No win"
+      }
+    }
+  },
+  {
+    "id": "j277-320-ocr-erl",
+    "challenge_id": "j277-320",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "320",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Compare two coordinate-dependent paths and handle ties.",
+      "req": [
+        "Store the cost grid and input the starting coordinate.",
+        "Calculate both two-cell path costs, including the same destination cell in both totals.",
+        "Choose the cheaper route using selection; favour Right first for a tie."
+      ],
+      "hints": [
+        "Right first visits [row,column + 1] then [row + 1,column + 1].",
+        "Down first visits [row + 1,column] then [row + 1,column + 1].",
+        "Use rightCost <= downCost."
+      ],
+      "inlineHints": [
+        "Right first visits [row,column + 1] then [row + 1,column + 1].",
+        "Down first visits [row + 1,column] then [row + 1,column + 1].",
+        "Use rightCost <= downCost."
+      ],
+      "developmentChecks": [
+        "Enter 0, 0; check costs are 14 and 12.",
+        "Check Down first is printed.",
+        "Try 0, 1 and check the cheaper route is Right first."
+      ],
+      "tests": [
+        [
+          "0, 0",
+          "Down first",
+          "Boundary"
+        ],
+        [
+          "0, 1",
+          "Right first",
+          "Boundary"
+        ],
+        [
+          "1, 0",
+          "Down first",
+          "Boundary"
+        ],
+        [
+          "1, 1",
+          "Right first",
+          "Boundary"
+        ]
+      ],
+      "code": "array costs[3,3]\ncosts[0,0] = 2\ncosts[0,1] = 5\ncosts[0,2] = 1\ncosts[1,0] = 3\ncosts[1,1] = 9\ncosts[1,2] = 2\ncosts[2,0] = 4\ncosts[2,1] = 2\ncosts[2,2] = 6\nrow = int(input(\"Start row\"))\ncolumn = int(input(\"Start column\"))\ndestinationCost = costs[row + 1,column + 1]\nrightCost = costs[row,column + 1] + destinationCost\ndownCost = costs[row + 1,column] + destinationCost\nif rightCost <= downCost then\n    print(\"Right first\")\nelse\n    print(\"Down first\")\nendif",
+      "extra": "Change a map value so the final region no longer ties, and retest.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "SAFER CORRIDOR",
+          "0, 0"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "0, 0",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "row",
+          "column",
+          "destinationCost",
+          "rightCost",
+          "downCost",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          19
+        ],
+        "algorithm": "Store costs → Input start → Calculate both route totals → Compare with tie rule → Output cheaper route."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Store hazard costs"
+          ],
+          [
+            "io",
+            "Input start coordinates"
+          ],
+          [
+            "process",
+            "Calculate both route costs"
+          ]
+        ],
+        "decision": "Right cost ≤ down cost?",
+        "yes": "Output Right first",
+        "no": "Output Down first"
+      }
+    }
+  },
+  {
+    "id": "j277-321-ocr-erl",
+    "challenge_id": "j277-321",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "321",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Map destination coordinates to two source coordinates and aggregate across a dimension.",
+      "req": [
+        "Declare source and summary grids and input eight readings with individual assignments.",
+        "Use a loop over the four destination positions; calculate destination row, column and corresponding first source row.",
+        "Sum the two source cells, store in the destination grid and print the stored value."
+      ],
+      "hints": [
+        "Use array readings[4,2] and array summary[2,2].",
+        "row = position DIV 2; column = position MOD 2; sourceRow = row * 2.",
+        "Use readings[sourceRow,column] + readings[sourceRow + 1,column]."
+      ],
+      "inlineHints": [
+        "Use array readings[4,2] and array summary[2,2].",
+        "row = position DIV 2; column = position MOD 2; sourceRow = row * 2.",
+        "Use readings[sourceRow,column] + readings[sourceRow + 1,column]."
+      ],
+      "developmentChecks": [
+        "Enter 1, 2, 3, 4, 5, 6, 7, 8.",
+        "Check summary[0,0] uses source rows 0 and 1, column 0.",
+        "Check outputs 4, 6, 12, 14."
+      ],
+      "tests": [
+        [
+          "1, 2, 3, 4, 5, 6, 7, 8",
+          "4\n6\n12\n14",
+          "Normal"
+        ],
+        [
+          "0, 0, 0, 0, 0, 0, 0, 0",
+          "0\n0\n0\n0",
+          "Normal"
+        ],
+        [
+          "-1, 2, 1, -2, 5, 0, -3, 4",
+          "0\n0\n2\n4",
+          "Normal"
+        ],
+        [
+          "9, 1, 0, 3, 2, 8, 7, 6",
+          "9\n4\n9\n14",
+          "Normal"
+        ]
+      ],
+      "code": "array readings[4,2]\narray summary[2,2]\nreadings[0,0] = int(input(\"Cell 1\"))\nreadings[0,1] = int(input(\"Cell 2\"))\nreadings[1,0] = int(input(\"Cell 3\"))\nreadings[1,1] = int(input(\"Cell 4\"))\nreadings[2,0] = int(input(\"Cell 5\"))\nreadings[2,1] = int(input(\"Cell 6\"))\nreadings[3,0] = int(input(\"Cell 7\"))\nreadings[3,1] = int(input(\"Cell 8\"))\nfor position = 0 to 3\n    row = position DIV 2\n    column = position MOD 2\n    sourceRow = row * 2\n    summary[row,column] = readings[sourceRow,column] + readings[sourceRow + 1,column]\n    print(summary[row,column])\nnext position",
+      "extra": "Rewrite the four-position traversal using nested row and column loops.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "BLOCK SUMMARIES",
+          "1, 2, 3, 4, 5, 6, 7, 8"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "1, 2, 3, 4, 5, 6, 7, 8",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "readings",
+          "position",
+          "row",
+          "column",
+          "sourceRow",
+          "summary[row,column]",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "algorithm": "Input readings → Visit four summary positions → Map to paired source rows → Store and output sum."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input eight readings"
+          ],
+          [
+            "process",
+            "Declare summary grid"
+          ],
+          [
+            "process",
+            "Set position = 0"
+          ]
+        ],
+        "decision": "Position ≤ 3?",
+        "loop": [
+          [
+            "process",
+            "Find destination coordinates"
+          ],
+          [
+            "process",
+            "Calculate first source row"
+          ],
+          [
+            "process",
+            "Store sum of two cells"
+          ],
+          [
+            "io",
+            "Output summary cell"
+          ],
+          [
+            "process",
+            "Increase position by 1"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-322-ocr-erl",
+    "challenge_id": "j277-322",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "322",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Apply a cyclic row transformation to a rectangular grid using MOD and two coordinates.",
+      "req": [
+        "Store the original timetable and declare the output grid; input the shift.",
+        "Loop over six destination positions and calculate the destination row, column and source row.",
+        "Copy each lesson from the source row at the same column into the destination grid and print it."
+      ],
+      "hints": [
+        "Use array timetable[3,2] and array shifted[3,2].",
+        "row = position DIV 2; column = position MOD 2; sourceRow = (row + shift) MOD 3.",
+        "Use shifted[row,column] = timetable[sourceRow,column]."
+      ],
+      "inlineHints": [
+        "Use array timetable[3,2] and array shifted[3,2].",
+        "row = position DIV 2; column = position MOD 2; sourceRow = (row + shift) MOD 3.",
+        "Use shifted[row,column] = timetable[sourceRow,column]."
+      ],
+      "developmentChecks": [
+        "Enter shift 1.",
+        "Check source rows are 1, 1, 2, 2, 0, 0 as position advances.",
+        "Check Maths, Music, English, History, Art, PE are printed."
+      ],
+      "tests": [
+        [
+          "1",
+          "Maths\nMusic\nEnglish\nHistory\nArt\nPE",
+          "Normal"
+        ],
+        [
+          "0",
+          "Art\nPE\nMaths\nMusic\nEnglish\nHistory",
+          "Boundary"
+        ],
+        [
+          "2",
+          "English\nHistory\nArt\nPE\nMaths\nMusic",
+          "Boundary"
+        ]
+      ],
+      "code": "array timetable[3,2]\ntimetable[0,0] = \"Art\"\ntimetable[0,1] = \"PE\"\ntimetable[1,0] = \"Maths\"\ntimetable[1,1] = \"Music\"\ntimetable[2,0] = \"English\"\ntimetable[2,1] = \"History\"\narray shifted[3,2]\nshift = int(input(\"Row shift\"))\nfor position = 0 to 5\n    row = position DIV 2\n    column = position MOD 2\n    sourceRow = (row + shift) MOD 3\n    shifted[row,column] = timetable[sourceRow,column]\n    print(shifted[row,column])\nnext position",
+      "extra": "Use nested loops to visit the destination rows and columns instead.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "REORDER THE TIMETABLE",
+          "1"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "1",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "shifted",
+          "shift",
+          "position",
+          "row",
+          "column",
+          "sourceRow",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "algorithm": "Store timetable → Input shift → Traverse destination cells → Calculate cyclic source row → Copy and output each cell."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Store original timetable"
+          ],
+          [
+            "io",
+            "Input shift"
+          ],
+          [
+            "process",
+            "Set position = 0"
+          ]
+        ],
+        "decision": "Position ≤ 5?",
+        "loop": [
+          [
+            "process",
+            "Find row and column"
+          ],
+          [
+            "process",
+            "Calculate cyclic source row"
+          ],
+          [
+            "process",
+            "Copy lesson to output grid"
+          ],
+          [
+            "io",
+            "Output copied lesson"
+          ],
+          [
+            "process",
+            "Increase position by 1"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-323-ocr-erl",
+    "challenge_id": "j277-323",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "323",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "2D arrays"
+      ],
+      "learningFocus": "Combine input, indexed arithmetic and Boolean accumulation across an entire grid.",
+      "req": [
+        "Declare and initialise the capacity grid, load grid and remaining grid; initialise total to zero and fits to true.",
+        "Loop over positions 0–5. Calculate row and column, input the load into its cell and calculate that cell's remaining capacity.",
+        "Accumulate the total remaining capacity and combine the fit flag with a non-negative remaining-capacity test. Output total and flag after the loop."
+      ],
+      "hints": [
+        "Use three arrays of dimensions [2,3].",
+        "row = position DIV 3 and column = position MOD 3; remaining[row,column] = capacity[row,column] - loads[row,column].",
+        "Add remaining[row,column] to total; fits = fits AND (remaining[row,column] >= 0)."
+      ],
+      "inlineHints": [
+        "Use three arrays of dimensions [2,3].",
+        "row = position DIV 3 and column = position MOD 3; remaining[row,column] = capacity[row,column] - loads[row,column].",
+        "Add remaining[row,column] to total; fits = fits AND (remaining[row,column] >= 0)."
+      ],
+      "developmentChecks": [
+        "Enter 5, 7, 3, 5, 2, 8.",
+        "Check the remaining cells are 0, 1, 0, 1, 0, 1.",
+        "Check 3 and true; then try a load exceeding capacity even if the overall total stays positive."
+      ],
+      "tests": [
+        [
+          "5, 7, 3, 5, 2, 8",
+          "3\ntrue",
+          "Normal"
+        ],
+        [
+          "5, 8, 3, 6, 2, 9",
+          "0\ntrue",
+          "Boundary"
+        ],
+        [
+          "6, 0, 0, 0, 0, 0",
+          "27\nfalse",
+          "Boundary"
+        ],
+        [
+          "0, 0, 0, 0, 0, 0",
+          "33\ntrue",
+          "Boundary"
+        ],
+        [
+          "6, 9, 4, 7, 3, 10",
+          "-6\nfalse",
+          "Normal"
+        ]
+      ],
+      "code": "array capacity[2,3]\ncapacity[0,0] = 5\ncapacity[0,1] = 8\ncapacity[0,2] = 3\ncapacity[1,0] = 6\ncapacity[1,1] = 2\ncapacity[1,2] = 9\narray loads[2,3]\narray remaining[2,3]\ntotal = 0\nfits = true\nfor position = 0 to 5\n    row = position DIV 3\n    column = position MOD 3\n    loads[row,column] = int(input(\"Proposed load\"))\n    remaining[row,column] = capacity[row,column] - loads[row,column]\n    total = total + remaining[row,column]\n    fits = fits AND (remaining[row,column] >= 0)\nnext position\nprint(total)\nprint(fits)",
+      "extra": "Use selection inside nested loops to count the shelves that are overloaded.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CHECK A LOADING PLAN",
+          "5, 7, 3, 5, 2, 8"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "5, 7, 3, 5, 2, 8",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "loads",
+          "position",
+          "row",
+          "column",
+          "remaining[row,column]",
+          "total",
+          "fits",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          20,
+          21
+        ],
+        "algorithm": "Store capacities and initialise totals → Traverse six cells → Input and calculate remaining capacity → Update total and flag → Output both."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Store capacities and arrays"
+          ],
+          [
+            "process",
+            "Set total = 0; fits = true"
+          ],
+          [
+            "process",
+            "Set position = 0"
+          ]
+        ],
+        "decision": "Position ≤ 5?",
+        "loop": [
+          [
+            "process",
+            "Find row and column"
+          ],
+          [
+            "io",
+            "Input proposed load"
+          ],
+          [
+            "process",
+            "Calculate remaining capacity"
+          ],
+          [
+            "process",
+            "Add to total; update flag"
+          ],
+          [
+            "process",
+            "Increase position by 1"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output total and fit flag"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-324-ocr-erl",
+    "challenge_id": "j277-324",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "324",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Pass a string argument to a named procedure.",
+      "req": [
+        "Define showWelcome with one parameter named visitorName.",
+        "Inside the procedure, display Welcome followed by the supplied name.",
+        "Input a name in the main program and call showWelcome using that name."
+      ],
+      "hints": [
+        "Start with procedure showWelcome(visitorName) and end with endprocedure.",
+        "Join the strings using +; use print, not return.",
+        "Use name = input(\"Name\") followed by showWelcome(name)."
+      ],
+      "inlineHints": [
+        "Start with procedure showWelcome(visitorName) and end with endprocedure.",
+        "Join the strings using +; use print, not return.",
+        "Use name = input(\"Name\") followed by showWelcome(name)."
+      ],
+      "developmentChecks": [
+        "Check the procedure has one parameter.",
+        "Try calling it with a test name such as Ada.",
+        "Check entering Sam displays Welcome Sam."
+      ],
+      "tests": [
+        [
+          "Sam",
+          "Welcome Sam",
+          "Normal"
+        ],
+        [
+          "A",
+          "Welcome A",
+          "Boundary"
+        ],
+        [
+          "Mary Jane",
+          "Welcome Mary Jane",
+          "Normal"
+        ]
+      ],
+      "code": "procedure showWelcome(visitorName)\n    print(\"Welcome \" + visitorName)\nendprocedure\nname = input(\"Name\")\nshowWelcome(name)",
+      "extra": "Call the procedure for two different visitors.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "PERSONAL WELCOME",
+          "Sam"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "Sam",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "name",
+          "visitorName",
+          "Output"
+        ],
+        "execution": [
+          4,
+          5,
+          1,
+          2
+        ],
+        "algorithm": "Input name → Call showWelcome with name → Procedure displays greeting → Return to caller and end."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input visitor name"
+          ],
+          [
+            "process",
+            "Call showWelcome(name)"
+          ],
+          [
+            "io",
+            "Display welcome message"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-325-ocr-erl",
+    "challenge_id": "j277-325",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "325",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Use a function return value in an assignment.",
+      "req": [
+        "Define doublePoints(points).",
+        "Return points multiplied by two; do not print from inside the function.",
+        "Input the original points, assign the function result to bonus and print bonus."
+      ],
+      "hints": [
+        "Use function and endfunction.",
+        "Use return points * 2.",
+        "Use bonus = doublePoints(originalPoints)."
+      ],
+      "inlineHints": [
+        "Use function and endfunction.",
+        "Use return points * 2.",
+        "Use bonus = doublePoints(originalPoints)."
+      ],
+      "developmentChecks": [
+        "Check doublePoints has one parameter.",
+        "Test the function with 4; the returned value should be 8.",
+        "Check the main program prints 8 for input 4."
+      ],
+      "tests": [
+        [
+          "4",
+          "8",
+          "Normal"
+        ],
+        [
+          "0",
+          "0",
+          "Boundary"
+        ],
+        [
+          "1",
+          "2",
+          "Boundary"
+        ],
+        [
+          "15",
+          "30",
+          "Normal"
+        ]
+      ],
+      "code": "function doublePoints(points)\n    return points * 2\nendfunction\noriginalPoints = int(input(\"Points\"))\nbonus = doublePoints(originalPoints)\nprint(bonus)",
+      "extra": "Write a function that triples the points instead.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "DOUBLE THE POINTS",
+          "4"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "4",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "originalPoints",
+          "points",
+          "bonus",
+          "Output"
+        ],
+        "execution": [
+          4,
+          5,
+          1,
+          2,
+          6
+        ],
+        "algorithm": "Input points → Call doublePoints → Return doubled value → Store result → Output bonus."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input original points"
+          ],
+          [
+            "process",
+            "Call doublePoints"
+          ],
+          [
+            "process",
+            "Return and store bonus"
+          ],
+          [
+            "io",
+            "Output bonus"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-326-ocr-erl",
+    "challenge_id": "j277-326",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "326",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Pass two arguments in the correct order and return a string.",
+      "req": [
+        "Define makeBadge with two parameters named firstName and groupName.",
+        "Return the two values joined by a hyphen.",
+        "Ask for the two names separately, call the function and display its result."
+      ],
+      "hints": [
+        "Use function makeBadge(firstName,groupName).",
+        "Use return firstName + \"-\" + groupName.",
+        "Pass the name first and the group second."
+      ],
+      "inlineHints": [
+        "Use function makeBadge(firstName,groupName).",
+        "Use return firstName + \"-\" + groupName.",
+        "Pass the name first and the group second."
+      ],
+      "developmentChecks": [
+        "Check the function has two parameters.",
+        "Try makeBadge(\"Ada\",\"Blue\") and check the result.",
+        "Enter Jo and Red; check Jo-Red is displayed."
+      ],
+      "tests": [
+        [
+          "Jo, Red",
+          "Jo-Red",
+          "Normal"
+        ],
+        [
+          "A, B",
+          "A-B",
+          "Boundary"
+        ],
+        [
+          "Sam Lee, Green",
+          "Sam Lee-Green",
+          "Normal"
+        ]
+      ],
+      "code": "function makeBadge(firstName,groupName)\n    return firstName + \"-\" + groupName\nendfunction\nname = input(\"Name\")\ngroup = input(\"Group\")\nbadge = makeBadge(name,group)\nprint(badge)",
+      "extra": "Return the group before the name.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "NAME BADGE",
+          "Jo, Red"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "Jo, Red",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "name",
+          "group",
+          "firstName",
+          "groupName",
+          "badge",
+          "Output"
+        ],
+        "execution": [
+          4,
+          5,
+          6,
+          1,
+          2,
+          7
+        ],
+        "algorithm": "Input name and group → Call makeBadge with both arguments → Return joined string → Output badge."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input name and group"
+          ],
+          [
+            "process",
+            "Call makeBadge"
+          ],
+          [
+            "process",
+            "Return joined badge text"
+          ],
+          [
+            "io",
+            "Output badge"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-327-ocr-erl",
+    "challenge_id": "j277-327",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "327",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Use a Boolean-returning function in a selection condition.",
+      "req": [
+        "Define isEven(ticketNumber).",
+        "Return a Boolean using MOD and an equality comparison.",
+        "Input a ticket number, call the function and display Even or Odd using selection."
+      ],
+      "hints": [
+        "Use function isEven(ticketNumber).",
+        "Return ticketNumber MOD 2 == 0.",
+        "Store the returned Boolean in evenTicket and use if evenTicket then."
+      ],
+      "inlineHints": [
+        "Use function isEven(ticketNumber).",
+        "Return ticketNumber MOD 2 == 0.",
+        "Store the returned Boolean in evenTicket and use if evenTicket then."
+      ],
+      "developmentChecks": [
+        "Check the function returns true for 4.",
+        "Enter 7 and check evenTicket is false.",
+        "Check Odd for 7 and Even for 0."
+      ],
+      "tests": [
+        [
+          "7",
+          "Odd",
+          "Normal"
+        ],
+        [
+          "0",
+          "Even",
+          "Boundary"
+        ],
+        [
+          "1",
+          "Odd",
+          "Boundary"
+        ],
+        [
+          "24",
+          "Even",
+          "Normal"
+        ]
+      ],
+      "code": "function isEven(ticketNumber)\n    return ticketNumber MOD 2 == 0\nendfunction\nticket = int(input(\"Ticket\"))\nevenTicket = isEven(ticket)\nif evenTicket then\n    print(\"Even\")\nelse\n    print(\"Odd\")\nendif",
+      "extra": "Write an isOdd function and use it instead.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "EVEN TICKET",
+          "7"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "7",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "ticket",
+          "ticketNumber",
+          "evenTicket",
+          "Output"
+        ],
+        "execution": [
+          4,
+          5,
+          1,
+          2,
+          6,
+          9
+        ],
+        "algorithm": "Input ticket → Call isEven → Store Boolean return → Select output."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input ticket number"
+          ],
+          [
+            "process",
+            "Call isEven; store Boolean"
+          ]
+        ],
+        "decision": "Even ticket?",
+        "yes": "Output Even",
+        "no": "Output Odd"
+      }
+    }
+  },
+  {
+    "id": "j277-328-ocr-erl",
+    "challenge_id": "j277-328",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "328",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Separate a reusable calculation from a decision in the main program.",
+      "req": [
+        "Define parcelCost(quantity) and return its calculated cost.",
+        "Input the parcel quantity and store the returned cost.",
+        "Compare the cost with £12 and display the correct message."
+      ],
+      "hints": [
+        "Use return quantity * 3.",
+        "Use total = parcelCost(parcelCount).",
+        "Use if total <= 12 then, including equality."
+      ],
+      "inlineHints": [
+        "Use return quantity * 3.",
+        "Use total = parcelCost(parcelCount).",
+        "Use if total <= 12 then, including equality."
+      ],
+      "developmentChecks": [
+        "Check parcelCost(3) returns 9.",
+        "Enter 4 and check total is 12.",
+        "Check Within budget for 4 and Over budget for 5."
+      ],
+      "tests": [
+        [
+          "4",
+          "Within budget",
+          "Boundary"
+        ],
+        [
+          "5",
+          "Over budget",
+          "Boundary"
+        ],
+        [
+          "0",
+          "Within budget",
+          "Boundary"
+        ],
+        [
+          "2",
+          "Within budget",
+          "Normal"
+        ],
+        [
+          "9",
+          "Over budget",
+          "Normal"
+        ]
+      ],
+      "code": "function parcelCost(quantity)\n    return quantity * 3\nendfunction\nparcelCount = int(input(\"Parcels\"))\ntotal = parcelCost(parcelCount)\nif total <= 12 then\n    print(\"Within budget\")\nelse\n    print(\"Over budget\")\nendif",
+      "extra": "Input the budget rather than fixing it at £12.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "PARCEL CHARGE",
+          "4"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "4",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "parcelCount",
+          "quantity",
+          "total",
+          "Output"
+        ],
+        "execution": [
+          4,
+          5,
+          1,
+          2,
+          6,
+          7
+        ],
+        "algorithm": "Input parcels → Call parcelCost → Store charge → Compare with budget → Output message."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input parcel count"
+          ],
+          [
+            "process",
+            "Call parcelCost; store total"
+          ]
+        ],
+        "decision": "Total ≤ 12?",
+        "yes": "Output Within budget",
+        "no": "Output Over budget"
+      }
+    }
+  },
+  {
+    "id": "j277-329-ocr-erl",
+    "challenge_id": "j277-329",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "329",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Place selection inside a parameterised procedure instead of the main program.",
+      "req": [
+        "Define the procedure showStatus with a visitorCount parameter.",
+        "Inside the procedure, use selection to display the appropriate message.",
+        "Input the count in the main program and call the procedure."
+      ],
+      "hints": [
+        "Use procedure showStatus(visitorCount).",
+        "Use if visitorCount < 10 then and else; place endif before endprocedure.",
+        "Pass the input variable as the argument; the procedure does not return a value."
+      ],
+      "inlineHints": [
+        "Use procedure showStatus(visitorCount).",
+        "Use if visitorCount < 10 then and else; place endif before endprocedure.",
+        "Pass the input variable as the argument; the procedure does not return a value."
+      ],
+      "developmentChecks": [
+        "Check the selection is inside showStatus.",
+        "Try a call with 9 and check Space available.",
+        "Check entering 10 displays Full."
+      ],
+      "tests": [
+        [
+          "9",
+          "Space available",
+          "Boundary"
+        ],
+        [
+          "10",
+          "Full",
+          "Boundary"
+        ],
+        [
+          "0",
+          "Space available",
+          "Boundary"
+        ],
+        [
+          "15",
+          "Full",
+          "Normal"
+        ]
+      ],
+      "code": "procedure showStatus(visitorCount)\n    if visitorCount < 10 then\n        print(\"Space available\")\n    else\n        print(\"Full\")\n    endif\nendprocedure\ncount = int(input(\"Visitor count\"))\nshowStatus(count)",
+      "extra": "Change the capacity to 15.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "ROOM MESSAGE",
+          "9"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "9",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "count",
+          "visitorCount",
+          "Output"
+        ],
+        "execution": [
+          8,
+          9,
+          1,
+          2,
+          3
+        ],
+        "algorithm": "Input count → Call showStatus → Inside procedure test capacity → Output message and return."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input visitor count"
+          ],
+          [
+            "process",
+            "Call showStatus(count)"
+          ]
+        ],
+        "decision": "Visitor count < 10?",
+        "yes": "Output Space available",
+        "no": "Output Full"
+      }
+    }
+  },
+  {
+    "id": "j277-330-ocr-erl",
+    "challenge_id": "j277-330",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "330",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Call a parameterised procedure repeatedly with a changing argument.",
+      "req": [
+        "Define printLabel(labelNumber) to display a numbered label.",
+        "Input the number of labels.",
+        "Use a for loop from 1 to the requested count and call the procedure with the loop counter."
+      ],
+      "hints": [
+        "Use print(\"Label \" + str(labelNumber)).",
+        "Cast the count using int(input(...)).",
+        "Use printLabel(number) inside the loop."
+      ],
+      "inlineHints": [
+        "Use print(\"Label \" + str(labelNumber)).",
+        "Cast the count using int(input(...)).",
+        "Use printLabel(number) inside the loop."
+      ],
+      "developmentChecks": [
+        "Check printLabel(2) displays Label 2.",
+        "Enter 3 and check the argument changes 1, 2, 3.",
+        "Check exactly three numbered labels appear."
+      ],
+      "tests": [
+        [
+          "3",
+          "Label 1\nLabel 2\nLabel 3",
+          "Normal"
+        ],
+        [
+          "1",
+          "Label 1",
+          "Boundary"
+        ],
+        [
+          "4",
+          "Label 1\nLabel 2\nLabel 3\nLabel 4",
+          "Boundary"
+        ],
+        [
+          "2",
+          "Label 1\nLabel 2",
+          "Normal"
+        ]
+      ],
+      "code": "procedure printLabel(labelNumber)\n    print(\"Label \" + str(labelNumber))\nendprocedure\ncount = int(input(\"Number of labels\"))\nfor number = 1 to count\n    printLabel(number)\nnext number",
+      "extra": "Start the label numbers at 10.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "NUMBERED LABELS",
+          "3"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "3",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "count",
+          "number",
+          "labelNumber",
+          "Output"
+        ],
+        "execution": [
+          4,
+          5,
+          6,
+          1,
+          2,
+          5,
+          6,
+          1,
+          2,
+          5,
+          6,
+          1,
+          2
+        ],
+        "algorithm": "Input count → Repeat for each number → Call printLabel → Procedure outputs label → Continue loop."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input label count"
+          ],
+          [
+            "process",
+            "Set number = 1"
+          ]
+        ],
+        "decision": "Number ≤ count?",
+        "loop": [
+          [
+            "process",
+            "Call printLabel(number)"
+          ],
+          [
+            "io",
+            "Procedure outputs label"
+          ],
+          [
+            "process",
+            "Increase number by 1"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-331-ocr-erl",
+    "challenge_id": "j277-331",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "331",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Reuse a returning function with different inputs during iteration.",
+      "req": [
+        "Define toCentimetres(metres) to return the converted value.",
+        "Use a for loop that repeats exactly three times.",
+        "Within the loop, input the length, call the function and print the result."
+      ],
+      "hints": [
+        "Return metres * 100.",
+        "Use for reading = 1 to 3.",
+        "Assign centimetres = toCentimetres(length) and print centimetres inside the loop."
+      ],
+      "inlineHints": [
+        "Return metres * 100.",
+        "Use for reading = 1 to 3.",
+        "Assign centimetres = toCentimetres(length) and print centimetres inside the loop."
+      ],
+      "developmentChecks": [
+        "Check toCentimetres(2) returns 200.",
+        "Enter 1, 0 and 3 in successive iterations.",
+        "Check 100, 0 and 300 are displayed on separate lines."
+      ],
+      "tests": [
+        [
+          "1, 0, 3",
+          "100\n0\n300",
+          "Normal"
+        ],
+        [
+          "0, 0, 0",
+          "0\n0\n0",
+          "Boundary"
+        ],
+        [
+          "2, 4, 6",
+          "200\n400\n600",
+          "Normal"
+        ],
+        [
+          "1, 1, 1",
+          "100\n100\n100",
+          "Normal"
+        ]
+      ],
+      "code": "function toCentimetres(metres)\n    return metres * 100\nendfunction\nfor reading = 1 to 3\n    length = int(input(\"Metres\"))\n    centimetres = toCentimetres(length)\n    print(centimetres)\nnext reading",
+      "extra": "Write a function that converts metres to millimetres.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CONVERT THREE LENGTHS",
+          "1, 0, 3"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "1, 0, 3",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "reading",
+          "length",
+          "metres",
+          "centimetres",
+          "Output"
+        ],
+        "execution": [
+          4,
+          5,
+          6,
+          1,
+          2,
+          7,
+          4,
+          5,
+          6,
+          1,
+          2,
+          7,
+          4,
+          5,
+          6,
+          1,
+          2,
+          7
+        ],
+        "algorithm": "Repeat three times → Input length → Call conversion function → Return centimetres → Display result."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Set reading = 1"
+          ]
+        ],
+        "decision": "Reading ≤ 3?",
+        "loop": [
+          [
+            "io",
+            "Input length in metres"
+          ],
+          [
+            "process",
+            "Call toCentimetres"
+          ],
+          [
+            "process",
+            "Store returned value"
+          ],
+          [
+            "io",
+            "Output centimetres"
+          ],
+          [
+            "process",
+            "Increase reading by 1"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-332-ocr-erl",
+    "challenge_id": "j277-332",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "332",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Accumulate returned function values across a fixed number of calls.",
+      "req": [
+        "Define drinkCost(quantity) to return the cost.",
+        "Set total to zero; use a for loop for three orders, inputting each quantity and calling the function.",
+        "Add the returned cost to total in the loop; display total afterwards."
+      ],
+      "hints": [
+        "Use return quantity * 4.",
+        "Use for order = 1 to 3 and cost = drinkCost(smoothies).",
+        "Use total = total + cost inside the loop and print(total) outside."
+      ],
+      "inlineHints": [
+        "Use return quantity * 4.",
+        "Use for order = 1 to 3 and cost = drinkCost(smoothies).",
+        "Use total = total + cost inside the loop and print(total) outside."
+      ],
+      "developmentChecks": [
+        "Check drinkCost(2) returns 8.",
+        "Enter 2, 1, 3 and check the running totals 8, 12, 24.",
+        "Check only 24 is displayed."
+      ],
+      "tests": [
+        [
+          "2, 1, 3",
+          "24",
+          "Normal"
+        ],
+        [
+          "0, 0, 0",
+          "0",
+          "Boundary"
+        ],
+        [
+          "1, 0, 0",
+          "4",
+          "Normal"
+        ],
+        [
+          "5, 5, 5",
+          "60",
+          "Normal"
+        ]
+      ],
+      "code": "function drinkCost(quantity)\n    return quantity * 4\nendfunction\ntotal = 0\nfor order = 1 to 3\n    smoothies = int(input(\"Smoothies\"))\n    cost = drinkCost(smoothies)\n    total = total + cost\nnext order\nprint(total)",
+      "extra": "Let the customer enter the number of orders before the loop.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "TOTAL SMOOTHIE COST",
+          "2, 1, 3"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "2, 1, 3",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "order",
+          "smoothies",
+          "quantity",
+          "cost",
+          "total",
+          "Output"
+        ],
+        "execution": [
+          4,
+          5,
+          6,
+          7,
+          1,
+          2,
+          8,
+          5,
+          6,
+          7,
+          1,
+          2,
+          8,
+          5,
+          6,
+          7,
+          1,
+          2,
+          8,
+          10
+        ],
+        "algorithm": "Initialise total → For each order input quantity → Call drinkCost → Add returned cost → Output total after loop."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Set total = 0; order = 1"
+          ]
+        ],
+        "decision": "Order ≤ 3?",
+        "loop": [
+          [
+            "io",
+            "Input smoothie quantity"
+          ],
+          [
+            "process",
+            "Call drinkCost"
+          ],
+          [
+            "process",
+            "Add returned cost to total"
+          ],
+          [
+            "process",
+            "Increase order by 1"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output final total"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-333-ocr-erl",
+    "challenge_id": "j277-333",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "333",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Reuse one procedure for different combinations of three arguments.",
+      "req": [
+        "Define showLine with three parameters and calculate the line cost inside it.",
+        "Input the two quantities in the main program.",
+        "Call the same procedure twice, supplying the correct names, quantities and unit prices."
+      ],
+      "hints": [
+        "Use procedure showLine(itemName,quantity,unitPrice).",
+        "Use str(lineCost) when joining the cost to the item name.",
+        "Use showLine(\"Badge\",badges,2) and showLine(\"Card\",cards,3)."
+      ],
+      "inlineHints": [
+        "Use procedure showLine(itemName,quantity,unitPrice).",
+        "Use str(lineCost) when joining the cost to the item name.",
+        "Use showLine(\"Badge\",badges,2) and showLine(\"Card\",cards,3)."
+      ],
+      "developmentChecks": [
+        "Check showLine(\"Badge\",4,2) prints Badge:8.",
+        "Enter 4 and 3 and check the two main-program quantities.",
+        "Check Badge:8 and Card:9 appear in that order."
+      ],
+      "tests": [
+        [
+          "4, 3",
+          "Badge:8\nCard:9",
+          "Normal"
+        ],
+        [
+          "0, 0",
+          "Badge:0\nCard:0",
+          "Boundary"
+        ],
+        [
+          "1, 0",
+          "Badge:2\nCard:0",
+          "Boundary"
+        ],
+        [
+          "2, 5",
+          "Badge:4\nCard:15",
+          "Normal"
+        ]
+      ],
+      "code": "procedure showLine(itemName,quantity,unitPrice)\n    lineCost = quantity * unitPrice\n    print(itemName + \":\" + str(lineCost))\nendprocedure\nbadges = int(input(\"Badges\"))\ncards = int(input(\"Cards\"))\nshowLine(\"Badge\",badges,2)\nshowLine(\"Card\",cards,3)",
+      "extra": "Add a third item using the same procedure.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "PRINT A RECEIPT",
+          "4, 3"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "4, 3",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "badges",
+          "cards",
+          "itemName",
+          "quantity",
+          "unitPrice",
+          "lineCost",
+          "Output"
+        ],
+        "execution": [
+          5,
+          6,
+          7,
+          1,
+          2,
+          3,
+          8,
+          1,
+          2,
+          3
+        ],
+        "algorithm": "Input two quantities → Call receipt procedure for badges → Call it again for cards → Output each line."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input badge and card counts"
+          ],
+          [
+            "process",
+            "Call showLine for badges"
+          ],
+          [
+            "io",
+            "Procedure outputs badge line"
+          ],
+          [
+            "process",
+            "Call showLine for cards"
+          ],
+          [
+            "io",
+            "Procedure outputs card line"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-334-ocr-erl",
+    "challenge_id": "j277-334",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "334",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Pass the returned value of one function into a second function.",
+      "req": [
+        "Define area(width,height) to return the rectangular area.",
+        "Define paintNeeded(panelArea) to return the required paint.",
+        "Input both dimensions, call the functions in order and display the final result."
+      ],
+      "hints": [
+        "Use return width * height.",
+        "Use return panelArea * 3.",
+        "Store panelArea = area(panelWidth,panelHeight), then paint = paintNeeded(panelArea)."
+      ],
+      "inlineHints": [
+        "Use return width * height.",
+        "Use return panelArea * 3.",
+        "Store panelArea = area(panelWidth,panelHeight), then paint = paintNeeded(panelArea)."
+      ],
+      "developmentChecks": [
+        "Check area(4,5) returns 20.",
+        "Check paintNeeded(20) returns 60.",
+        "Enter 4 and 5 and confirm 60 is displayed."
+      ],
+      "tests": [
+        [
+          "4, 5",
+          "60",
+          "Normal"
+        ],
+        [
+          "1, 1",
+          "3",
+          "Boundary"
+        ],
+        [
+          "1, 8",
+          "24",
+          "Boundary"
+        ],
+        [
+          "10, 7",
+          "210",
+          "Normal"
+        ]
+      ],
+      "code": "function area(width,height)\n    return width * height\nendfunction\nfunction paintNeeded(panelArea)\n    return panelArea * 3\nendfunction\npanelWidth = int(input(\"Width\"))\npanelHeight = int(input(\"Height\"))\nsurface = area(panelWidth,panelHeight)\npaint = paintNeeded(surface)\nprint(paint)",
+      "extra": "Pass the paint rate as an additional parameter.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "PAINT ESTIMATOR",
+          "4, 5"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "4, 5",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "panelWidth",
+          "panelHeight",
+          "width",
+          "height",
+          "surface",
+          "panelArea",
+          "paint",
+          "Output"
+        ],
+        "execution": [
+          7,
+          8,
+          9,
+          1,
+          2,
+          10,
+          4,
+          5,
+          11
+        ],
+        "algorithm": "Input dimensions → Call area → Store returned area → Call paintNeeded with area → Output returned paint amount."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input panel dimensions"
+          ],
+          [
+            "process",
+            "Call area function"
+          ],
+          [
+            "process",
+            "Store returned area"
+          ],
+          [
+            "process",
+            "Call paintNeeded(area)"
+          ],
+          [
+            "io",
+            "Output paint needed"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-335-ocr-erl",
+    "challenge_id": "j277-335",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "335",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Use local intermediate variables and return a formatted string.",
+      "req": [
+        "Define formatTime(totalSeconds) and calculate minutes and seconds within it.",
+        "Convert both calculated values to strings and return them joined with a colon.",
+        "Input the elapsed seconds and call the function from the main program."
+      ],
+      "hints": [
+        "Use minutes = totalSeconds DIV 60 and seconds = totalSeconds MOD 60.",
+        "Use return str(minutes) + \":\" + str(seconds).",
+        "Store the return value in label and print it."
+      ],
+      "inlineHints": [
+        "Use minutes = totalSeconds DIV 60 and seconds = totalSeconds MOD 60.",
+        "Use return str(minutes) + \":\" + str(seconds).",
+        "Store the return value in label and print it."
+      ],
+      "developmentChecks": [
+        "Check formatTime(65) calculates minutes = 1 and seconds = 5.",
+        "Check its returned string is 1:5.",
+        "Test 0, 59 and 60 seconds to check minute boundaries."
+      ],
+      "tests": [
+        [
+          "65",
+          "1:5",
+          "Normal"
+        ],
+        [
+          "0",
+          "0:0",
+          "Boundary"
+        ],
+        [
+          "59",
+          "0:59",
+          "Boundary"
+        ],
+        [
+          "60",
+          "1:0",
+          "Boundary"
+        ],
+        [
+          "3599",
+          "59:59",
+          "Boundary"
+        ]
+      ],
+      "code": "function formatTime(totalSeconds)\n    minutes = totalSeconds DIV 60\n    seconds = totalSeconds MOD 60\n    return str(minutes) + \":\" + str(seconds)\nendfunction\nelapsed = int(input(\"Elapsed seconds\"))\nlabel = formatTime(elapsed)\nprint(label)",
+      "extra": "Return only the number of whole minutes in a separate function.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CLOCK LABEL",
+          "65"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "65",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "elapsed",
+          "totalSeconds",
+          "minutes",
+          "seconds",
+          "label",
+          "Output"
+        ],
+        "execution": [
+          6,
+          7,
+          1,
+          2,
+          3,
+          4,
+          8
+        ],
+        "algorithm": "Input elapsed seconds → Call formatTime → Calculate minutes and seconds → Return formatted string → Output label."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input elapsed seconds"
+          ],
+          [
+            "process",
+            "Call formatTime"
+          ],
+          [
+            "process",
+            "Calculate minutes and seconds"
+          ],
+          [
+            "process",
+            "Return formatted string"
+          ],
+          [
+            "io",
+            "Output time label"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-336-ocr-erl",
+    "challenge_id": "j277-336",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "336",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Return a different value from each branch within a function.",
+      "req": [
+        "Define ticketPrice with an age parameter.",
+        "Inside the function, use selection to return the appropriate price.",
+        "Input the age in the main program, store the function result and display it."
+      ],
+      "hints": [
+        "Use if age < 16 then.",
+        "Use return 3 in the true branch and return 6 in the else branch.",
+        "Use cost = ticketPrice(visitorAge); print cost outside the function."
+      ],
+      "inlineHints": [
+        "Use if age < 16 then.",
+        "Use return 3 in the true branch and return 6 in the else branch.",
+        "Use cost = ticketPrice(visitorAge); print cost outside the function."
+      ],
+      "developmentChecks": [
+        "Check ticketPrice(15) returns 3.",
+        "Check ticketPrice(16) returns 6.",
+        "Enter 15 and verify the main program displays 3 once."
+      ],
+      "tests": [
+        [
+          "15",
+          "3",
+          "Boundary"
+        ],
+        [
+          "16",
+          "6",
+          "Boundary"
+        ],
+        [
+          "0",
+          "3",
+          "Boundary"
+        ],
+        [
+          "30",
+          "6",
+          "Normal"
+        ]
+      ],
+      "code": "function ticketPrice(age)\n    if age < 16 then\n        return 3\n    else\n        return 6\n    endif\nendfunction\nvisitorAge = int(input(\"Age\"))\ncost = ticketPrice(visitorAge)\nprint(cost)",
+      "extra": "Use a second parameter to specify the adult price.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "TICKET TYPE",
+          "15"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "15",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "visitorAge",
+          "age",
+          "cost",
+          "Output"
+        ],
+        "execution": [
+          8,
+          9,
+          1,
+          2,
+          3,
+          10
+        ],
+        "algorithm": "Input age → Call ticketPrice → Branch inside function → Return selected cost → Caller prints it."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input visitor age"
+          ],
+          [
+            "process",
+            "Call ticketPrice(age)"
+          ]
+        ],
+        "decision": "Age < 16?",
+        "yes": "Return 3; output 3",
+        "no": "Return 6; output 6"
+      }
+    }
+  },
+  {
+    "id": "j277-337-ocr-erl",
+    "challenge_id": "j277-337",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "337",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Reuse a two-parameter Boolean function and combine its returned flags.",
+      "req": [
+        "Define canDispatch(weight,limit) to return a comparison.",
+        "Input the weight and two limits; call the function twice and store both flags.",
+        "Use AND in selection to output Both or Not both."
+      ],
+      "hints": [
+        "Use return weight <= limit.",
+        "Use vanOK = canDispatch(parcelWeight,vanLimit) and bikeOK = canDispatch(parcelWeight,bikeLimit).",
+        "Use if vanOK AND bikeOK then."
+      ],
+      "inlineHints": [
+        "Use return weight <= limit.",
+        "Use vanOK = canDispatch(parcelWeight,vanLimit) and bikeOK = canDispatch(parcelWeight,bikeLimit).",
+        "Use if vanOK AND bikeOK then."
+      ],
+      "developmentChecks": [
+        "Enter 5, 10, 5 and check both function returns are true.",
+        "Check equality with a limit is allowed.",
+        "Enter 6, 10, 5 and check Not both is displayed."
+      ],
+      "tests": [
+        [
+          "5, 10, 5",
+          "Both",
+          "Boundary"
+        ],
+        [
+          "6, 10, 5",
+          "Not both",
+          "Boundary"
+        ],
+        [
+          "6, 5, 10",
+          "Not both",
+          "Normal"
+        ],
+        [
+          "11, 10, 5",
+          "Not both",
+          "Normal"
+        ],
+        [
+          "0, 0, 0",
+          "Both",
+          "Boundary"
+        ]
+      ],
+      "code": "function canDispatch(weight,limit)\n    return weight <= limit\nendfunction\nparcelWeight = int(input(\"Weight\"))\nvanLimit = int(input(\"Van limit\"))\nbikeLimit = int(input(\"Bicycle limit\"))\nvanOK = canDispatch(parcelWeight,vanLimit)\nbikeOK = canDispatch(parcelWeight,bikeLimit)\nif vanOK AND bikeOK then\n    print(\"Both\")\nelse\n    print(\"Not both\")\nendif",
+      "extra": "Display whether at least one vehicle can carry the parcel.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "DELIVERY WINDOW",
+          "5, 10, 5"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "5, 10, 5",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "parcelWeight",
+          "vanLimit",
+          "bikeLimit",
+          "weight",
+          "limit",
+          "vanOK",
+          "bikeOK",
+          "Output"
+        ],
+        "execution": [
+          4,
+          5,
+          6,
+          7,
+          1,
+          2,
+          8,
+          1,
+          2,
+          9,
+          10
+        ],
+        "algorithm": "Input weight and limits → Call canDispatch for each vehicle → Combine flags → Output classification."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input weight and limits"
+          ],
+          [
+            "process",
+            "Call for van and bicycle"
+          ]
+        ],
+        "decision": "Both flags true?",
+        "yes": "Output Both",
+        "no": "Output Not both"
+      }
+    }
+  },
+  {
+    "id": "j277-338-ocr-erl",
+    "challenge_id": "j277-338",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "338",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Use two parameters in a local calculation and selection within a procedure.",
+      "req": [
+        "Define showImprovement with oldTime and newTime parameters.",
+        "Calculate the difference inside the procedure, then select the output using that difference.",
+        "Input both times in the main program and call the procedure with the correct argument order."
+      ],
+      "hints": [
+        "Use saved = oldTime - newTime.",
+        "Use if saved > 0 then and print(\"Saved:\" + str(saved)).",
+        "Call showImprovement(previous,current); the procedure has no return value."
+      ],
+      "inlineHints": [
+        "Use saved = oldTime - newTime.",
+        "Use if saved > 0 then and print(\"Saved:\" + str(saved)).",
+        "Call showImprovement(previous,current); the procedure has no return value."
+      ],
+      "developmentChecks": [
+        "Enter 30 and 25, check saved = 5.",
+        "Check Saved:5 appears.",
+        "Test equal times and a slower new time."
+      ],
+      "tests": [
+        [
+          "30, 25",
+          "Saved:5",
+          "Normal"
+        ],
+        [
+          "20, 19",
+          "Saved:1",
+          "Boundary"
+        ],
+        [
+          "20, 20",
+          "No improvement",
+          "Boundary"
+        ],
+        [
+          "20, 21",
+          "No improvement",
+          "Normal"
+        ]
+      ],
+      "code": "procedure showImprovement(oldTime,newTime)\n    saved = oldTime - newTime\n    if saved > 0 then\n        print(\"Saved:\" + str(saved))\n    else\n        print(\"No improvement\")\n    endif\nendprocedure\nprevious = int(input(\"Old time\"))\ncurrent = int(input(\"New time\"))\nshowImprovement(previous,current)",
+      "extra": "Display the number of seconds lost when the new time is slower.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "PERSONAL BEST",
+          "30, 25"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "30, 25",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "previous",
+          "current",
+          "oldTime",
+          "newTime",
+          "saved",
+          "Output"
+        ],
+        "execution": [
+          9,
+          10,
+          11,
+          1,
+          2,
+          3,
+          4
+        ],
+        "algorithm": "Input times → Call showImprovement → Calculate saved seconds → Test improvement → Display result."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input previous and new times"
+          ],
+          [
+            "process",
+            "Call showImprovement"
+          ],
+          [
+            "process",
+            "Calculate seconds saved"
+          ]
+        ],
+        "decision": "Seconds saved > 0?",
+        "yes": "Output Saved:value",
+        "no": "Output No improvement"
+      }
+    }
+  },
+  {
+    "id": "j277-339-ocr-erl",
+    "challenge_id": "j277-339",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "339",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Move iteration into a reusable procedure with two parameters.",
+      "req": [
+        "Define drawBorder with symbol and count parameters.",
+        "Inside the procedure, use a loop to print the symbol count times.",
+        "Input the symbol and repetition count in the main program, then call the procedure."
+      ],
+      "hints": [
+        "Use procedure drawBorder(symbol,count).",
+        "Use for lineNumber = 1 to count, with print(symbol) inside.",
+        "Call drawBorder(character,repetitions) after both inputs."
+      ],
+      "inlineHints": [
+        "Use procedure drawBorder(symbol,count).",
+        "Use for lineNumber = 1 to count, with print(symbol) inside.",
+        "Call drawBorder(character,repetitions) after both inputs."
+      ],
+      "developmentChecks": [
+        "Check the loop is inside the procedure.",
+        "Enter # and 3; trace lineNumber = 1, 2, 3.",
+        "Check exactly three lines containing # are displayed."
+      ],
+      "tests": [
+        [
+          "#, 3",
+          "#\n#\n#",
+          "Normal"
+        ],
+        [
+          "*, 1",
+          "*",
+          "Boundary"
+        ],
+        [
+          "X, 5",
+          "X\nX\nX\nX\nX",
+          "Boundary"
+        ],
+        [
+          "+, 2",
+          "+\n+",
+          "Normal"
+        ]
+      ],
+      "code": "procedure drawBorder(symbol,count)\n    for lineNumber = 1 to count\n        print(symbol)\n    next lineNumber\nendprocedure\ncharacter = input(\"Symbol\")\nrepetitions = int(input(\"Repetitions\"))\ndrawBorder(character,repetitions)",
+      "extra": "Call the procedure again using a different symbol.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "DRAW A BORDER",
+          "#, 3"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "#, 3",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "character",
+          "repetitions",
+          "symbol",
+          "count",
+          "lineNumber",
+          "Output"
+        ],
+        "execution": [
+          6,
+          7,
+          8,
+          1,
+          2,
+          3,
+          2,
+          3,
+          2,
+          3
+        ],
+        "algorithm": "Input symbol and count → Call drawBorder → Within procedure repeat output count times → Return."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input symbol and count"
+          ],
+          [
+            "process",
+            "Call drawBorder"
+          ],
+          [
+            "process",
+            "Set line number = 1"
+          ]
+        ],
+        "decision": "Line number ≤ count?",
+        "loop": [
+          [
+            "io",
+            "Output supplied symbol"
+          ],
+          [
+            "process",
+            "Increase line number by 1"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-340-ocr-erl",
+    "challenge_id": "j277-340",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "340",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Calculate a result using a condition-controlled loop inside a function.",
+      "req": [
+        "Define countdownTotal and initialise a local running total and counter.",
+        "Inside the function, use a while loop to add the counter and reduce it by one until it is no longer positive.",
+        "Return the total after the loop; call the function from the main program and display the result."
+      ],
+      "hints": [
+        "Set total = 0 and counter = startNumber.",
+        "Use while counter > 0; add counter, then subtract one from counter.",
+        "Place return total after endwhile but before endfunction."
+      ],
+      "inlineHints": [
+        "Set total = 0 and counter = startNumber.",
+        "Use while counter > 0; add counter, then subtract one from counter.",
+        "Place return total after endwhile but before endfunction."
+      ],
+      "developmentChecks": [
+        "Check countdownTotal(3) adds 3, 2 and 1.",
+        "Check the running total becomes 3, 5, 6.",
+        "Check input 0 returns 0 without running the loop."
+      ],
+      "tests": [
+        [
+          "3",
+          "6",
+          "Normal"
+        ],
+        [
+          "0",
+          "0",
+          "Boundary"
+        ],
+        [
+          "1",
+          "1",
+          "Boundary"
+        ],
+        [
+          "6",
+          "21",
+          "Boundary"
+        ],
+        [
+          "4",
+          "10",
+          "Normal"
+        ]
+      ],
+      "code": "function countdownTotal(startNumber)\n    total = 0\n    counter = startNumber\n    while counter > 0\n        total = total + counter\n        counter = counter - 1\n    endwhile\n    return total\nendfunction\nnumber = int(input(\"Start number\"))\nanswer = countdownTotal(number)\nprint(answer)",
+      "extra": "Return the sum of the squares of the numbers instead.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "SUM A COUNTDOWN",
+          "3"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "3",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "number",
+          "startNumber",
+          "counter",
+          "total",
+          "answer",
+          "Output"
+        ],
+        "execution": [
+          10,
+          11,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          4,
+          5,
+          6,
+          4,
+          5,
+          6,
+          4,
+          8,
+          12
+        ],
+        "algorithm": "Input number → Call countdownTotal → Initialise local variables → Repeat additions and decrement → Return total → Output answer."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input starting number"
+          ],
+          [
+            "process",
+            "Call countdownTotal"
+          ],
+          [
+            "process",
+            "Set total and counter"
+          ]
+        ],
+        "decision": "Counter > 0?",
+        "loop": [
+          [
+            "process",
+            "Add counter to total"
+          ],
+          [
+            "process",
+            "Decrease counter by 1"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "Return total to caller"
+          ],
+          [
+            "io",
+            "Output returned total"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-341-ocr-erl",
+    "challenge_id": "j277-341",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "341",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Feed a returned result back into the next call to maintain state.",
+      "req": [
+        "Define nextBalance with two parameters and return their sum.",
+        "Input the initial balance, then use a for loop to input exactly three deposits.",
+        "Call nextBalance on every iteration, replace the current balance with its return value, and output the final balance."
+      ],
+      "hints": [
+        "Use return balance + deposit.",
+        "Use for payment = 1 to 3 and amount = int(input(...)).",
+        "Use currentBalance = nextBalance(currentBalance,amount) inside the loop."
+      ],
+      "inlineHints": [
+        "Use return balance + deposit.",
+        "Use for payment = 1 to 3 and amount = int(input(...)).",
+        "Use currentBalance = nextBalance(currentBalance,amount) inside the loop."
+      ],
+      "developmentChecks": [
+        "Check nextBalance(10,2) returns 12.",
+        "Enter 10, 2, 3, 4; trace the updated balances 12, 15, 19.",
+        "Check only the final balance 19 is printed."
+      ],
+      "tests": [
+        [
+          "10, 2, 3, 4",
+          "19",
+          "Normal"
+        ],
+        [
+          "0, 0, 0, 0",
+          "0",
+          "Boundary"
+        ],
+        [
+          "5, 0, 0, 0",
+          "5",
+          "Normal"
+        ],
+        [
+          "0, 1, 2, 3",
+          "6",
+          "Normal"
+        ]
+      ],
+      "code": "function nextBalance(balance,deposit)\n    return balance + deposit\nendfunction\ncurrentBalance = int(input(\"Initial balance\"))\nfor payment = 1 to 3\n    amount = int(input(\"Deposit\"))\n    currentBalance = nextBalance(currentBalance,amount)\nnext payment\nprint(currentBalance)",
+      "extra": "Adapt the function to subtract a withdrawal instead.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "GROW A SAVINGS POT",
+          "10, 2, 3, 4"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "10, 2, 3, 4",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "currentBalance",
+          "payment",
+          "amount",
+          "balance",
+          "deposit",
+          "Output"
+        ],
+        "execution": [
+          4,
+          5,
+          6,
+          7,
+          1,
+          2,
+          5,
+          6,
+          7,
+          1,
+          2,
+          5,
+          6,
+          7,
+          1,
+          2,
+          9
+        ],
+        "algorithm": "Input initial balance → Loop through three deposits → Call nextBalance → Replace current balance with returned value → Output final balance."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input initial balance"
+          ],
+          [
+            "process",
+            "Set payment = 1"
+          ]
+        ],
+        "decision": "Payment ≤ 3?",
+        "loop": [
+          [
+            "io",
+            "Input deposit amount"
+          ],
+          [
+            "process",
+            "Call nextBalance"
+          ],
+          [
+            "process",
+            "Store updated balance"
+          ],
+          [
+            "process",
+            "Increase payment by 1"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output final balance"
+          ]
+        ]
+      }
+    }
+  }
+]

@@ -1,1 +1,3504 @@
-[{"id":"j277-371-ocr-erl","challenge_id":"j277-371","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"371","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["File handling"],"learningFocus":"Transform multiple text fields from one file into a formatted destination record.","req":["Read the three fields from member.txt and close it.","Construct the formatted card string.","Create card.txt, write the card as a single line, close it and display Saved."],"hints":["Use three readLine() calls in order.","Use firstName + \" \" + surname + \": \" + club.","Use newFile, open, writeLine and close for card.txt."],"inlineHints":["Use three readLine() calls in order.","Use firstName + \" \" + surname + \": \" + club.","Use newFile, open, writeLine and close for card.txt."],"developmentChecks":["Prepare Ada / Lee / Chess.","Check cardText is Ada Lee: Chess.","Check card.txt contains exactly that one line and member.txt is unchanged."],"tests":[["Ada / Lee / Chess","Screen: Saved\ncard.txt: Ada Lee: Chess","Normal"],["A / B / C","Screen: Saved\ncard.txt: A B: C","Boundary"],["Sam / Jones / Art Club","Screen: Saved\ncard.txt: Sam Jones: Art Club","Normal"],["Jo / Smith / Music","Screen: Saved\ncard.txt: Jo Smith: Music","Normal"]],"code":"member = open(\"member.txt\")\nfirstName = member.readLine()\nsurname = member.readLine()\nclub = member.readLine()\nmember.close()\ncardText = firstName + \" \" + surname + \": \" + club\nnewFile(\"card.txt\")\ncard = open(\"card.txt\")\ncard.writeLine(cardText)\ncard.close()\nprint(\"Saved\")","extra":"Include a membership number read from a fourth line.","visual":{"kind":"example","lines":["EXPORT A CONTACT CARD","Ada / Lee / Chess"],"caption":"Example test setup"},"trace":{"input":"Ada / Lee / Chess","promptBefore":"Complete the trace table with card.txt absent and member.txt containing these three lines: ","headers":["Line","firstName","surname","club","cardText","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11],"algorithm":"Read three source lines → Close source → Build formatted string → Create destination → Write and close → Confirm saved."},"flow":{"kind":"sequence","steps":[["process","Read three member fields"],["process","Close member.txt"],["process","Build formatted card"],["process","Create and open card.txt"],["process","Write card and close"],["io","Output Saved"]]}}},{"id":"j277-372-ocr-erl","challenge_id":"j277-372","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"372","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["File handling"],"learningFocus":"Check a file-based text field against a length requirement.","req":["Open reference.txt, read the line and close the file.","Determine the length of the stored reference.","Use selection to display Valid for length five and Invalid otherwise."],"hints":["Use reference = source.readLine().","Use reference.length to obtain the number of characters.","Compare reference.length == 5."],"inlineHints":["Use reference = source.readLine().","Use reference.length to obtain the number of characters.","Compare reference.length == 5."],"developmentChecks":["Prepare AB123 and confirm the length is 5.","Check Valid is displayed.","Test AB12 and AB1234 to check both neighbouring lengths."],"tests":[["AB123","Valid","Normal"],["AB12","Invalid","Invalid"],["AB1234","Invalid","Invalid"],["A","Invalid","Invalid"],["00000","Valid","Normal"]],"code":"source = open(\"reference.txt\")\nreference = source.readLine()\nsource.close()\nlength = reference.length\nif length == 5 then\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif","extra":"Also check that the first character is A, after considering safe string indexing.","visual":{"kind":"example","lines":["CHECK A REFERENCE FORMAT","AB123"],"caption":"Example test setup"},"trace":{"input":"AB123","promptBefore":"Complete the trace table for this file setup ( / separates lines): ","headers":["Line","reference","length","Output"],"execution":[1,2,3,4,5,6],"algorithm":"Read reference and close → Find length → Compare with required length → Display decision."},"flow":{"kind":"selection","steps":[["process","Read and close reference.txt"],["process","Find reference length"]],"decision":"Length equals 5?","yes":"Output Valid","no":"Output Invalid"}}},{"id":"j277-373-ocr-erl","challenge_id":"j277-373","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"373","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["File handling"],"learningFocus":"Apply a compound Boolean condition to numeric data read from a file.","req":["Read the three temperatures from forecast.txt as integers and close it.","Compare the measured value with both inclusive limits.","Display In range or Out of range."],"hints":["Use three int(weather.readLine()) calls.","Use measured >= minimum AND measured <= maximum.","Include both boundary values."],"inlineHints":["Use three int(weather.readLine()) calls.","Use measured >= minimum AND measured <= maximum.","Include both boundary values."],"developmentChecks":["Prepare -2 / 8 / 3 and check the stored integers.","Check In range is displayed.","Test the minimum, maximum and values just outside them."],"tests":[["-2 / 8 / 3","In range","Normal"],["-2 / 8 / -2","In range","Boundary"],["-2 / 8 / 8","In range","Boundary"],["-2 / 8 / -3","Out of range","Boundary"],["-2 / 8 / 9","Out of range","Boundary"],["5 / 5 / 5","In range","Boundary"]],"code":"weather = open(\"forecast.txt\")\nminimum = int(weather.readLine())\nmaximum = int(weather.readLine())\nmeasured = int(weather.readLine())\nweather.close()\nif measured >= minimum AND measured <= maximum then\n    print(\"In range\")\nelse\n    print(\"Out of range\")\nendif","extra":"Display the difference from the nearest limit for out-of-range measurements.","visual":{"kind":"example","lines":["COMPARE THE FORECASTS","-2 / 8 / 3"],"caption":"Example test setup"},"trace":{"input":"-2 / 8 / 3","promptBefore":"Complete the trace table for this file setup ( / separates lines): ","headers":["Line","minimum","maximum","measured","Output"],"execution":[1,2,3,4,5,6,7],"algorithm":"Read and cast three lines → Close file → Check both limits → Output result."},"flow":{"kind":"selection","steps":[["process","Read three temperatures"],["process","Close forecast.txt"]],"decision":"Measurement in range?","yes":"Output In range","no":"Output Out of range"}}},{"id":"j277-374-ocr-erl","challenge_id":"j277-374","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"374","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["File handling"],"learningFocus":"Check EOF after a successful read to guard an optional second read.","req":["Open board.txt and read its first line.","Use endOfFile() to decide whether another line exists.","Display the second message only if it exists, otherwise display No second message. Close the file."],"hints":["The first line is guaranteed to exist.","Use if board.endOfFile() then.","Place the second readLine() inside the else branch and close after endif."],"inlineHints":["The first line is guaranteed to exist.","Use if board.endOfFile() then.","Place the second readLine() inside the else branch and close after endif."],"developmentChecks":["Prepare Welcome / Lunch.","Check EOF is false after reading Welcome and the program displays Lunch.","Reset to one line Welcome and check No second message without another read."],"tests":[["Welcome / Lunch","Lunch","Normal"],["Welcome","No second message","Boundary"],["A / B","B","Boundary"],["Same / Same","Same","Normal"]],"code":"board = open(\"board.txt\")\nfirstMessage = board.readLine()\nif board.endOfFile() then\n    print(\"No second message\")\nelse\n    secondMessage = board.readLine()\n    print(secondMessage)\nendif\nboard.close()","extra":"Extend the program to check whether a third message exists.","visual":{"kind":"example","lines":["CHECK THE SECOND LINE","Welcome / Lunch"],"caption":"Example test setup"},"trace":{"input":"Welcome / Lunch","promptBefore":"Complete the trace table for this file setup ( / separates lines): ","headers":["Line","firstMessage","secondMessage","Output"],"execution":[1,2,3,6,7,9],"algorithm":"Open file → Read first message → Check EOF → Display missing-message notice or read and display second → Close."},"flow":{"kind":"selection","steps":[["process","Open board.txt"],["process","Read first message"]],"decision":"At EOF?","yes":"Notify; close file","no":"Read, output, close"}}},{"id":"j277-375-ocr-erl","challenge_id":"j277-375","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"375","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["File handling"],"learningFocus":"Transform an unknown number of lines using a running line counter.","req":["Open register.txt; create and open numbered.txt; initialise count to zero.","Loop until source EOF, reading the next name and increasing count before writing the numbered line.","Close both files and display the count."],"hints":["Use separate source and destination variables.","Use count = count + 1 before str(count) + \":\" + name.","Write one line per name; close both after the loop."],"inlineHints":["Use separate source and destination variables.","Use count = count + 1 before str(count) + \":\" + name.","Write one line per name; close both after the loop."],"developmentChecks":["Prepare Ada / Ben / Cy.","Check output lines are 1:Ada, 2:Ben, 3:Cy.","Check the screen displays 3; test an empty source."],"tests":[["Ada / Ben / Cy","Screen: 3\nnumbered.txt: 1:Ada / 2:Ben / 3:Cy","Normal"],["Empty file","Screen: 0\nnumbered.txt: Empty file","Boundary"],["Ada","Screen: 1\nnumbered.txt: 1:Ada","Boundary"],["Jo / Jo","Screen: 2\nnumbered.txt: 1:Jo / 2:Jo","Normal"]],"code":"source = open(\"register.txt\")\nnewFile(\"numbered.txt\")\ndestination = open(\"numbered.txt\")\ncount = 0\nwhile NOT source.endOfFile()\n    name = source.readLine()\n    count = count + 1\n    destination.writeLine(str(count) + \":\" + name)\nendwhile\nsource.close()\ndestination.close()\nprint(count)","extra":"Start the numbering from a user-entered positive integer.","visual":{"kind":"example","lines":["NUMBER EVERY ENTRY","Ada / Ben / Cy"],"caption":"Example test setup"},"trace":{"input":"Ada / Ben / Cy","promptBefore":"Complete the trace table with numbered.txt initially absent and register.txt containing: ","headers":["Line","name","count","numbered.txt lines","Output"],"execution":[1,2,3,4,5,6,7,8,5,6,7,8,5,6,7,8,5,10,11,12],"algorithm":"Open source and create output → Initialise count → Read name, increment count, write numbered line until EOF → Close both → Display count."},"flow":{"kind":"iteration","steps":[["process","Open and create both files"],["process","Set count = 0"]],"decision":"Source not at EOF?","loop":[["process","Read next name"],["process","Increase count by 1"],["process","Write numbered entry"]],"after":[["process","Close both files"],["io","Output count"]]}}},{"id":"j277-376-ocr-erl","challenge_id":"j277-376","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"376","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["File handling"],"learningFocus":"Combine a fixed initial read with a count-controlled file loop.","req":["Open scores.txt and read the warm-up line without adding it to the total.","Set total to zero and use a for loop for exactly three subsequent reads.","Cast each score, add it to total, close the file and display the total."],"hints":["Read the warm-up before the loop.","Use for roundNumber = 1 to 3.","Use score = int(scores.readLine()) and add score inside the loop."],"inlineHints":["Read the warm-up before the loop.","Use for roundNumber = 1 to 3.","Use score = int(scores.readLine()) and add score inside the loop."],"developmentChecks":["Prepare 99 / 2 / 3 / 4.","Check warmUp is 99 and total initially 0.","Check the final total is 9, not 108."],"tests":[["99 / 2 / 3 / 4","9","Normal"],["0 / 0 / 0 / 0","0","Boundary"],["8 / 0 / 0 / 1","1","Boundary"],["1 / 5 / 5 / 5","15","Normal"]],"code":"scores = open(\"scores.txt\")\nwarmUp = scores.readLine()\ntotal = 0\nfor roundNumber = 1 to 3\n    score = int(scores.readLine())\n    total = total + score\nnext roundNumber\nscores.close()\nprint(total)","extra":"Store the three counted scores in an array as well.","visual":{"kind":"example","lines":["READ THE NEXT THREE SCORES","99 / 2 / 3 / 4"],"caption":"Example test setup"},"trace":{"input":"99 / 2 / 3 / 4","promptBefore":"Complete the trace table for this file setup ( / separates lines): ","headers":["Line","warmUp","roundNumber","score","total","Output"],"execution":[1,2,3,4,5,6,4,5,6,4,5,6,8,9],"algorithm":"Open file → Discard first line → Initialise total → Read three scores and accumulate → Close → Output total."},"flow":{"kind":"iteration","steps":[["process","Open scores.txt"],["process","Read and discard warm-up"],["process","Set total = 0; round = 1"]],"decision":"Round ≤ 3?","loop":[["process","Read and cast next score"],["process","Add score to total"],["process","Increase round by 1"]],"after":[["process","Close file"],["io","Output total"]]}}},{"id":"j277-377-ocr-erl","challenge_id":"j277-377","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"377","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["File handling"],"learningFocus":"Accumulate text from an unknown number of lines.","req":["Open responses.txt and initialise summary to an empty string.","Loop until EOF, reading each response and appending it followed by a semicolon.","Close the file and print summary once after the loop."],"hints":["Use summary = \"\" before the loop.","Use summary = summary + response + \";\".","Print only after closing the file."],"inlineHints":["Use summary = \"\" before the loop.","Use summary = summary + response + \";\".","Print only after closing the file."],"developmentChecks":["Prepare Yes / No / Yes.","Check summary becomes Yes; then Yes;No; then Yes;No;Yes;.","Check the final string is displayed once; test an empty file."],"tests":[["Yes / No / Yes","Yes;No;Yes;","Normal"],["Empty file","Blank line","Boundary"],["Yes","Yes;","Boundary"],["Maybe / No","Maybe;No;","Normal"]],"code":"responses = open(\"responses.txt\")\nsummary = \"\"\nwhile NOT responses.endOfFile()\n    response = responses.readLine()\n    summary = summary + response + \";\"\nendwhile\nresponses.close()\nprint(summary)","extra":"Write the final summary into a newly created summary.txt instead of displaying it.","visual":{"kind":"example","lines":["BUILD A SUMMARY","Yes / No / Yes"],"caption":"Example test setup"},"trace":{"input":"Yes / No / Yes","promptBefore":"Complete the trace table for this file setup ( / separates lines): ","headers":["Line","response","summary","Output"],"execution":[1,2,3,4,5,3,4,5,3,4,5,3,7,8],"algorithm":"Open file → Initialise empty summary → Read each line and append with separator → Close → Output summary."},"flow":{"kind":"iteration","steps":[["process","Open responses.txt"],["process","Set summary to empty string"]],"decision":"Not at EOF?","loop":[["process","Read next response"],["process","Append response and ;"]],"after":[["process","Close file"],["io","Output summary"]]}}},{"id":"j277-378-ocr-erl","challenge_id":"j277-378","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"378","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["File handling"],"learningFocus":"Derive a persisted result from multiple numeric fields with a defined invariant.","req":["Read and cast all three fields, then close cash.txt.","Subtract both payments from the opening balance.","Create balance.txt, write the result as text, close and display the balance."],"hints":["Use three readLine() calls and int().","Subtract both payments, not just the last.","Use str(balance) when writing."],"inlineHints":["Use three readLine() calls and int().","Subtract both payments, not just the last.","Use str(balance) when writing."],"developmentChecks":["Prepare 120 / 30 / 20.","Check balance is 70.","Check screen and destination both show 70 and the source is unchanged."],"tests":[["120 / 30 / 20","Screen: 70\nbalance.txt: 70","Normal"],["0 / 0 / 0","Screen: 0\nbalance.txt: 0","Boundary"],["50 / 50 / 0","Screen: 0\nbalance.txt: 0","Boundary"],["100 / 30 / 40","Screen: 30\nbalance.txt: 30","Normal"]],"code":"source = open(\"cash.txt\")\nopening = int(source.readLine())\nfirst = int(source.readLine())\nsecond = int(source.readLine())\nsource.close()\nbalance = opening - first - second\nnewFile(\"balance.txt\")\nresult = open(\"balance.txt\")\nresult.writeLine(str(balance))\nresult.close()\nprint(balance)","extra":"Also save the total spent on a second line.","visual":{"kind":"example","lines":["RECONCILE THE CASH TIN","120 / 30 / 20"],"caption":"Example test setup"},"trace":{"input":"120 / 30 / 20","promptBefore":"Complete the trace table using the first test's file setup. / separates lines; | separates files. Destination files are initially absent where specified: ","headers":["Line","opening","first","second","balance","balance.txt lines","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11],"algorithm":"Read three fields → Calculate remaining balance → Save and display."},"flow":{"kind":"sequence","steps":[["process","Read three numeric fields"],["process","Close source"],["process","Calculate remaining balance"],["process","Create and write balance.txt"],["process","Close destination"],["io","Display balance"]]}}},{"id":"j277-379-ocr-erl","challenge_id":"j277-379","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"379","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["File handling"],"learningFocus":"Combine file reading, fixed-width extraction, casting and formatted export.","req":["Read the complete asset code and close the source.","Extract department and numeric identifier; construct the new label.","Create label.txt, write exactly one line, close and display it."],"hints":["Use substring(0,2) for the department.","Use int(code.substring(2,4)).","Convert the number back to text with str()."],"inlineHints":["Use substring(0,2) for the department.","Use int(code.substring(2,4)).","Convert the number back to text with str()."],"developmentChecks":["Prepare AB0427.","Check department is AB and number is 427.","Check label.txt and screen both show AB-427; test ZZ0000."],"tests":[["AB0427","Screen: AB-427\nlabel.txt: AB-427","Normal"],["ZZ0000","Screen: ZZ-0\nlabel.txt: ZZ-0","Boundary"],["AA9999","Screen: AA-9999\nlabel.txt: AA-9999","Boundary"],["XY0008","Screen: XY-8\nlabel.txt: XY-8","Normal"]],"code":"source = open(\"asset.txt\")\ncode = source.readLine()\nsource.close()\ndepartment = code.substring(0,2)\nnumber = int(code.substring(2,4))\nlabel = department + \"-\" + str(number)\nnewFile(\"label.txt\")\ndestination = open(\"label.txt\")\ndestination.writeLine(label)\ndestination.close()\nprint(label)","extra":"Save the original asset code on a second line.","visual":{"kind":"example","lines":["REFORMAT ASSET LABELS","AB0427"],"caption":"Example test setup"},"trace":{"input":"AB0427","promptBefore":"Complete the trace table using the first test's file setup. / separates lines; | separates files. Destination files are initially absent where specified: ","headers":["Line","code","department","number","label","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11],"algorithm":"Read code → Extract fields → Format label → Write and display."},"flow":{"kind":"sequence","steps":[["process","Read and close asset.txt"],["process","Extract department and identifier"],["process","Build label"],["process","Create and write label.txt"],["process","Close destination"],["io","Display label"]]}}},{"id":"j277-380-ocr-erl","challenge_id":"j277-380","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"380","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["File handling"],"learningFocus":"Combine corresponding fields from two files into a structured numeric export.","req":["Read two quantities and two prices, casting to integers, and close both sources.","Calculate both item costs, subtotal and payable amount.","Write both costs and subtotal to invoice.txt in order, close it, and display the payable amount."],"hints":["Use separate file variables.","Multiply each quantity by its matching price.","Add the handling fee only to the displayed payable amount."],"inlineHints":["Use separate file variables.","Multiply each quantity by its matching price.","Add the handling fee only to the displayed payable amount."],"developmentChecks":["Prepare 2 / 3 | 4 / 5.","Check item costs 8 and 15 and subtotal 23.","Check invoice contains 8 / 15 / 23 and screen shows 26."],"tests":[["2 / 3 | 4 / 5","Screen: 26\ninvoice.txt: 8 / 15 / 23","Normal"],["0 / 0 | 4 / 5","Screen: 3\ninvoice.txt: 0 / 0 / 0","Boundary"],["1 / 1 | 0 / 0","Screen: 3\ninvoice.txt: 0 / 0 / 0","Boundary"],["3 / 2 | 10 / 7","Screen: 47\ninvoice.txt: 30 / 14 / 44","Normal"]],"code":"quantities = open(\"quantities.txt\")\nprices = open(\"prices.txt\")\nfirstQuantity = int(quantities.readLine())\nsecondQuantity = int(quantities.readLine())\nfirstPrice = int(prices.readLine())\nsecondPrice = int(prices.readLine())\nquantities.close()\nprices.close()\nfirstCost = firstQuantity * firstPrice\nsecondCost = secondQuantity * secondPrice\nsubtotal = firstCost + secondCost\npayable = subtotal + 3\nnewFile(\"invoice.txt\")\ninvoice = open(\"invoice.txt\")\ninvoice.writeLine(str(firstCost))\ninvoice.writeLine(str(secondCost))\ninvoice.writeLine(str(subtotal))\ninvoice.close()\nprint(payable)","extra":"Write the handling fee and payable amount as two additional lines.","visual":{"kind":"example","lines":["PREPARE A TWO-ITEM INVOICE","2 / 3 | 4 / 5"],"caption":"Example test setup"},"trace":{"input":"2 / 3 | 4 / 5","promptBefore":"Complete the trace table using the first test's file setup. / separates lines; | separates files. Destination files are initially absent where specified: ","headers":["Line","firstQuantity","secondQuantity","firstPrice","secondPrice","firstCost","secondCost","subtotal","payable","invoice.txt lines","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],"algorithm":"Read matching quantity and price fields → Calculate costs and subtotal → Write report → Display payable."},"flow":{"kind":"sequence","steps":[["process","Read quantity and price files"],["process","Close sources"],["process","Calculate line costs and subtotal"],["process","Add handling fee"],["process","Create invoice and write three lines"],["process","Close invoice"],["io","Display payable"]]}}},{"id":"j277-381-ocr-erl","challenge_id":"j277-381","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"381","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["File handling"],"learningFocus":"Apply a compound decision to two stored numeric fields.","req":["Read and cast both values and close the file.","Use a compound condition to check both requirements.","Display exactly Accepted or Review."],"hints":["Use int() on both lines.","Use score >= 50 AND completed == 1.","Use an else branch for every other valid record."],"inlineHints":["Use int() on both lines.","Use score >= 50 AND completed == 1.","Use an else branch for every other valid record."],"developmentChecks":["Prepare 49 / 1.","Check a completed record with score 49 is not accepted.","Test 50 / 1 and 50 / 0."],"tests":[["49 / 1","Review","Normal"],["50 / 1","Accepted","Boundary"],["50 / 0","Review","Boundary"],["100 / 1","Accepted","Normal"],["0 / 0","Review","Normal"]],"code":"source = open(\"result.txt\")\nscore = int(source.readLine())\ncompleted = int(source.readLine())\nsource.close()\nif score >= 50 AND completed == 1 then\n    print(\"Accepted\")\nelse\n    print(\"Review\")\nendif","extra":"Save the decision in a separate new file.","visual":{"kind":"example","lines":["CHECK A QUALIFICATION RECORD","49 / 1"],"caption":"Example test setup"},"trace":{"input":"49 / 1","promptBefore":"Complete the trace table using the first test's file setup. / separates lines; | separates files. Destination files are initially absent where specified: ","headers":["Line","score","completed","Output"],"execution":[1,2,3,4,5,8],"algorithm":"Read score and flag → Compare both conditions → Display decision."},"flow":{"kind":"selection","steps":[["process","Read and close result.txt"]],"decision":"Score ≥ 50 AND completed = 1?","yes":"Output Accepted","no":"Output Review"}}},{"id":"j277-382-ocr-erl","challenge_id":"j277-382","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"382","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["File handling"],"learningFocus":"Use nested selection to guard string extraction and conditionally write a file.","req":["Read the code, close the source and create and open route.txt.","Check length first, then extract and test the prefix only if length is six.","Write the prefix only if accepted; display Routed or Rejected and close the destination."],"hints":["Initialise accepted = false.","Use a nested if after code.length == 6.","Use OR between the two allowed prefixes.","Initialise prefix before the condition-controlled block so the values remain available afterwards."],"inlineHints":["Initialise accepted = false.","Use a nested if after code.length == 6.","Use OR between the two allowed prefixes.","Initialise prefix before the condition-controlled block so the values remain available afterwards."],"developmentChecks":["Prepare AB1234 and check the prefix is AB.","Check route.txt contains AB and screen shows Routed.","Reset and test A; check no substring is attempted and the destination is empty."],"tests":[["AB1234","Screen: Routed\nroute.txt: AB","Normal"],["CD0000","Screen: Routed\nroute.txt: CD","Normal"],["AB123","Screen: Rejected\nroute.txt: Empty file","Invalid"],["XY1234","Screen: Rejected\nroute.txt: Empty file","Invalid"],["A","Screen: Rejected\nroute.txt: Empty file","Invalid"]],"code":"source = open(\"dispatch.txt\")\ncode = source.readLine()\nsource.close()\nnewFile(\"route.txt\")\ndestination = open(\"route.txt\")\naccepted = false\nprefix = \"\"\nif code.length == 6 then\n    prefix = code.substring(0,2)\n    if prefix == \"AB\" OR prefix == \"CD\" then\n        accepted = true\n    endif\nendif\nif accepted == true then\n    destination.writeLine(prefix)\n    print(\"Routed\")\nelse\n    print(\"Rejected\")\nendif\ndestination.close()","extra":"Add a third allowed prefix.","visual":{"kind":"example","lines":["ROUTE A DISPATCH CODE","AB1234"],"caption":"Example test setup"},"trace":{"input":"AB1234","promptBefore":"Complete the trace table using the first test's file setup. / separates lines; | separates files. Destination files are initially absent where specified: ","headers":["Line","code","prefix","accepted","route.txt lines","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,14,15,16,20],"algorithm":"Initialise prefix → Read code → Create destination → Guard extraction by length → Test prefix → Write if accepted → Close."},"flow":{"kind":"selection","steps":[["process","Read code and create destination"],["process","Check length before extracting prefix"]],"decision":"Length six and prefix AB or CD?","yes":"Write prefix; output Routed; close","no":"Leave empty; output Rejected; close"}}},{"id":"j277-383-ocr-erl","challenge_id":"j277-383","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"383","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["File handling"],"learningFocus":"Use nested EOF guards and compare two stored strings safely.","req":["Open labels.txt and initialise the result to Incomplete.","Guard each read using endOfFile(); compare the labels only if both exist.","Close the source and display the final result once."],"hints":["Use if NOT source.endOfFile() then before each read.","Keep the default result unless two lines are available.","Place close() and print() outside both checks."],"inlineHints":["Use if NOT source.endOfFile() then before each read.","Keep the default result unless two lines are available.","Place close() and print() outside both checks."],"developmentChecks":["Prepare Red / Blue.","Check two reads occur and result is Mismatch.","Test one line and an empty file; neither should read past EOF."],"tests":[["Red / Blue","Mismatch","Normal"],["Red / Red","Match","Normal"],["Red","Incomplete","Boundary"],["Empty file","Incomplete","Boundary"],["Blue / Blue","Match","Normal"]],"code":"source = open(\"labels.txt\")\nresult = \"Incomplete\"\nif NOT source.endOfFile() then\n    first = source.readLine()\n    if NOT source.endOfFile() then\n        second = source.readLine()\n        if first == second then\n            result = \"Match\"\n        else\n            result = \"Mismatch\"\n        endif\n    endif\nendif\nsource.close()\nprint(result)","extra":"Write the final result into a newly created check.txt.","visual":{"kind":"example","lines":["CHECK A DUPLICATE LABEL","Red / Blue"],"caption":"Example test setup"},"trace":{"input":"Red / Blue","promptBefore":"Complete the trace table using the first test's file setup. / separates lines; | separates files. Destination files are initially absent where specified: ","headers":["Line","first","second","result","Output"],"execution":[1,2,3,4,5,6,7,10,14,15],"algorithm":"Open → Default Incomplete → Guard both reads → Compare if both exist → Close and display."},"flow":{"kind":"selection","steps":[["process","Open file; default Incomplete"],["process","Check EOF before each read"]],"decision":"Two lines available?","yes":"Compare; set Match or Mismatch; close and display","no":"Keep Incomplete; close and display"}}},{"id":"j277-384-ocr-erl","challenge_id":"j277-384","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"384","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["File handling"],"learningFocus":"Filter an unknown number of records while maintaining a count and writing selected records.","req":["Open the source, create and open passes.txt and initialise count.","Loop until EOF; read and cast each score and write/count it only when at least 10.","Close both files and display the count."],"hints":["Use while NOT source.endOfFile().","Put writeLine and count increment inside the if.","Use str(score) when writing."],"inlineHints":["Use while NOT source.endOfFile().","Put writeLine and count increment inside the if.","Use str(score) when writing."],"developmentChecks":["Prepare 4 / 10 / 12 / 9.","Check only 10 and 12 are written in order.","Check count is 2; test empty file and score 10."],"tests":[["4 / 10 / 12 / 9","Screen: 2\npasses.txt: 10 / 12","Normal"],["Empty file","Screen: 0\npasses.txt: Empty file","Boundary"],["10","Screen: 1\npasses.txt: 10","Boundary"],["9 / 0","Screen: 0\npasses.txt: Empty file","Normal"],["15 / 10 / 15","Screen: 3\npasses.txt: 15 / 10 / 15","Normal"]],"code":"source = open(\"scores.txt\")\nnewFile(\"passes.txt\")\ndestination = open(\"passes.txt\")\ncount = 0\nwhile NOT source.endOfFile()\n    score = int(source.readLine())\n    if score >= 10 then\n        destination.writeLine(str(score))\n        count = count + 1\n    endif\nendwhile\nsource.close()\ndestination.close()\nprint(count)","extra":"Also report the count of rejected scores.","visual":{"kind":"example","lines":["EXPORT QUALIFYING SCORES","4 / 10 / 12 / 9"],"caption":"Example test setup"},"trace":{"input":"4 / 10 / 12 / 9","promptBefore":"Complete the trace table using the first test's file setup. / separates lines; | separates files. Destination files are initially absent where specified: ","headers":["Line","score","count","passes.txt lines","Output"],"execution":[1,2,3,4,5,6,7,5,6,7,8,9,5,6,7,8,9,5,6,7,5,12,13,14],"algorithm":"Open files → Loop and filter scores → Write and count passes → Close and display."},"flow":{"kind":"iteration","steps":[["process","Open source and create destination"],["process","Set count = 0"]],"decision":"Not at EOF?","loop":[["process","Read next score"],["process","If score ≥ 10, write and increment count"]],"after":[["process","Close both files"],["io","Output count"]]}}},{"id":"j277-385-ocr-erl","challenge_id":"j277-385","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"385","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["File handling"],"learningFocus":"Initialise extrema from the first real record and handle empty input safely.","req":["Open the file and check whether it is empty.","For a non-empty file use the first reading for both extrema, then loop over the remaining readings and update each as needed.","Display the correct result and close the file in all cases."],"hints":["Check EOF before reading the first measurement.","Set highest and lowest to the first reading.","Use two independent if statements inside the loop."],"inlineHints":["Check EOF before reading the first measurement.","Set highest and lowest to the first reading.","Use two independent if statements inside the loop."],"developmentChecks":["Prepare 7 / 2 / 9 / 2.","Check highest and lowest begin at 7 and become 9 and 2.","Test empty file and a single zero."],"tests":[["7 / 2 / 9 / 2","9\n2","Normal"],["Empty file","No readings","Boundary"],["0","0\n0","Boundary"],["5 / 5 / 5","5\n5","Normal"],["2 / 8 / 1","8\n1","Normal"]],"code":"source = open(\"readings.txt\")\nif source.endOfFile() then\n    print(\"No readings\")\nelse\n    reading = int(source.readLine())\n    highest = reading\n    lowest = reading\n    while NOT source.endOfFile()\n        reading = int(source.readLine())\n        if reading > highest then\n            highest = reading\n        endif\n        if reading < lowest then\n            lowest = reading\n        endif\n    endwhile\n    print(highest)\n    print(lowest)\nendif\nsource.close()","extra":"Display the range (highest minus lowest) as a third line for non-empty files.","visual":{"kind":"example","lines":["FIND THE READING RANGE","7 / 2 / 9 / 2"],"caption":"Example test setup"},"trace":{"input":"7 / 2 / 9 / 2","promptBefore":"Complete the trace table using the first test's file setup. / separates lines; | separates files. Destination files are initially absent where specified: ","headers":["Line","reading","highest","lowest","Output"],"execution":[1,2,5,6,7,8,9,10,13,14,8,9,10,11,13,8,9,10,13,8,17,18,20],"algorithm":"Guard empty file → Initialise extrema from first reading → Loop through remaining values → Display and close."},"flow":{"kind":"iteration","steps":[["process","Open source"],["process","If empty output No readings; otherwise initialise extrema from first reading"]],"decision":"Non-empty file with unread lines?","loop":[["process","Read next measurement"],["process","Update highest or lowest when appropriate"]],"after":[["process","For non-empty file output highest and lowest"],["io","Close file"]]}}},{"id":"j277-386-ocr-erl","challenge_id":"j277-386","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"386","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["File handling"],"learningFocus":"Track absolute record positions separately from the number of matching records.","req":["Open entries.txt and create matches.txt; initialise lineNumber and count to zero.","Read each line until EOF, increasing lineNumber for every record; write the number and increase count only for A.","Close both files and display count."],"hints":["Increment lineNumber for every read.","Use entry == \"A\" for the match.","Write str(lineNumber), not str(count)."],"inlineHints":["Increment lineNumber for every read.","Use entry == \"A\" for the match.","Write str(lineNumber), not str(count)."],"developmentChecks":["Prepare A / B / A / C.","Check lineNumber reaches 4 and count reaches 2.","Check matches.txt contains 1 / 3; test no matches and empty file."],"tests":[["A / B / A / C","Screen: 2\nmatches.txt: 1 / 3","Normal"],["Empty file","Screen: 0\nmatches.txt: Empty file","Boundary"],["A","Screen: 1\nmatches.txt: 1","Boundary"],["B / C","Screen: 0\nmatches.txt: Empty file","Normal"],["A / A / A","Screen: 3\nmatches.txt: 1 / 2 / 3","Normal"]],"code":"source = open(\"entries.txt\")\nnewFile(\"matches.txt\")\ndestination = open(\"matches.txt\")\nlineNumber = 0\ncount = 0\nwhile NOT source.endOfFile()\n    entry = source.readLine()\n    lineNumber = lineNumber + 1\n    if entry == \"A\" then\n        destination.writeLine(str(lineNumber))\n        count = count + 1\n    endif\nendwhile\nsource.close()\ndestination.close()\nprint(count)","extra":"Read the target from a separate one-line file instead of using A.","visual":{"kind":"example","lines":["INDEX MATCHING RECORDS","A / B / A / C"],"caption":"Example test setup"},"trace":{"input":"A / B / A / C","promptBefore":"Complete the trace table using the first test's file setup. / separates lines; | separates files. Destination files are initially absent where specified: ","headers":["Line","entry","lineNumber","count","matches.txt lines","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,6,7,8,9,6,7,8,9,10,11,6,7,8,9,6,14,15,16],"algorithm":"Open files → Loop and increment position → Write positions of matches → Close and display count."},"flow":{"kind":"iteration","steps":[["process","Open source and create destination"],["process","Set lineNumber and count to zero"]],"decision":"Not at EOF?","loop":[["process","Read entry and increment lineNumber"],["process","If entry equals A, write position and increment count"]],"after":[["process","Close both files"],["io","Output count"]]}}},{"id":"j277-387-ocr-erl","challenge_id":"j277-387","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"387","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["File handling"],"learningFocus":"Combine reusable integer calculations, multiple fields and a structured export.","req":["Define boxesNeeded using DIV and return the rounded-up box count.","Read four values, calculate both box counts and both unused-space values.","Create packing.txt, write four results in order, close it and display total boxes."],"hints":["Use (items + capacity - 1) DIV capacity.","Unused spaces = boxes * capacity - items.","Convert each result with str() before writeLine()."],"inlineHints":["Use (items + capacity - 1) DIV capacity.","Unused spaces = boxes * capacity - items.","Convert each result with str() before writeLine()."],"developmentChecks":["Prepare 17 / 8 / 5 / 4; check box counts 4 and 2.","Check unused spaces are 3 and 0.","Check the file contains 4 / 3 / 2 / 0 and screen shows 6; test zero items."],"tests":[["17 / 8 / 5 / 4","Screen: 6\npacking.txt: 4 / 3 / 2 / 0","Normal"],["0 / 0 / 5 / 4","Screen: 0\npacking.txt: 0 / 0 / 0 / 0","Boundary"],["10 / 9 / 5 / 3","Screen: 5\npacking.txt: 2 / 0 / 3 / 0","Boundary"],["1 / 1 / 8 / 10","Screen: 2\npacking.txt: 1 / 7 / 1 / 9","Normal"],["4 / 2 / 1 / 1","Screen: 6\npacking.txt: 4 / 0 / 2 / 0","Boundary"]],"code":"function boxesNeeded(items,capacity)\n    return (items + capacity - 1) DIV capacity\nendfunction\nsource = open(\"order.txt\")\nfirstItems = int(source.readLine())\nsecondItems = int(source.readLine())\nfirstCapacity = int(source.readLine())\nsecondCapacity = int(source.readLine())\nsource.close()\nfirstBoxes = boxesNeeded(firstItems,firstCapacity)\nsecondBoxes = boxesNeeded(secondItems,secondCapacity)\nfirstUnused = firstBoxes * firstCapacity - firstItems\nsecondUnused = secondBoxes * secondCapacity - secondItems\nnewFile(\"packing.txt\")\ndestination = open(\"packing.txt\")\ndestination.writeLine(str(firstBoxes))\ndestination.writeLine(str(firstUnused))\ndestination.writeLine(str(secondBoxes))\ndestination.writeLine(str(secondUnused))\ndestination.close()\nprint(firstBoxes + secondBoxes)","extra":"Add combined unused spaces as a fifth line.","visual":{"kind":"example","lines":["PACK THE WAREHOUSE ORDER","17 / 8 / 5 / 4"],"caption":"Example test setup"},"trace":{"input":"17 / 8 / 5 / 4","promptBefore":"Trace the first test using the specified initial file contents. / separates lines; | separates files. Destinations are initially absent where specified: ","headers":["Line","firstItems","secondItems","firstCapacity","secondCapacity","firstBoxes","items","capacity","secondBoxes","firstUnused","secondUnused","packing.txt lines","Output"],"execution":[4,5,6,7,8,9,10,1,2,11,1,2,12,13,14,15,16,17,18,19,20,21],"algorithm":"Read order → Call function for each product → Calculate unused spaces → Save four fields → Display combined boxes."},"flow":{"kind":"sequence","steps":[["process","Read four fields; close source"],["process","Call boxesNeeded twice"],["process","Calculate unused spaces"],["process","Create and write packing.txt"],["process","Close destination"],["io","Display combined box count"]]}}},{"id":"j277-388-ocr-erl","challenge_id":"j277-388","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"388","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["File handling"],"learningFocus":"Separate stored text representation from numeric presentation using a helper function.","req":["Read both source fields and close both files.","Define replaceVenue and preserve the original six digits in the revised record.","Save the revised record, close the destination, and display the decoded row and ticket number."],"hints":["Use record.substring(3,6) for the unchanged suffix.","Extract row with substring(3,2) and ticket with substring(5,4).","Cast only the displayed fields to integers; do not cast the saved suffix."],"inlineHints":["Use record.substring(3,6) for the unchanged suffix.","Extract row with substring(3,2) and ticket with substring(5,4).","Cast only the displayed fields to integers; do not cast the saved suffix."],"developmentChecks":["Prepare NOR030027 | LON.","Check revised record is LON030027.","Check output is 3:27 and saved digits retain leading zeros."],"tests":[["NOR030027 | LON","Screen: 3:27\nrevised.txt: LON030027","Normal"],["ABC000000 | XYZ","Screen: 0:0\nrevised.txt: XYZ000000","Boundary"],["AAA999999 | BBB","Screen: 99:9999\nrevised.txt: BBB999999","Boundary"],["YRK120005 | YRK","Screen: 12:5\nrevised.txt: YRK120005","Normal"],["CAM010010 | NOR","Screen: 1:10\nrevised.txt: NOR010010","Normal"]],"code":"function replaceVenue(record,newVenue)\n    return newVenue + record.substring(3,6)\nendfunction\nticket = open(\"ticket.txt\")\nupdate = open(\"update.txt\")\noriginal = ticket.readLine()\nvenue = update.readLine()\nticket.close()\nupdate.close()\nrevised = replaceVenue(original,venue)\nrowNumber = int(revised.substring(3,2))\nticketNumber = int(revised.substring(5,4))\nnewFile(\"revised.txt\")\ndestination = open(\"revised.txt\")\ndestination.writeLine(revised)\ndestination.close()\nprint(str(rowNumber) + \":\" + str(ticketNumber))","extra":"Save the original record in a separate backup file.","visual":{"kind":"example","lines":["CORRECT A FIXED-WIDTH RECORD","NOR030027 | LON"],"caption":"Example test setup"},"trace":{"input":"NOR030027 | LON","promptBefore":"Trace the first test using the specified initial file contents. / separates lines; | separates files. Destinations are initially absent where specified: ","headers":["Line","original","venue","revised","record","newVenue","rowNumber","ticketNumber","Output"],"execution":[4,5,6,7,8,9,10,1,2,11,12,13,14,15,16,17],"algorithm":"Read record and new venue → Replace prefix → Decode numeric fields → Save preserved record → Display decoded fields."},"flow":{"kind":"sequence","steps":[["process","Read and close both source files"],["process","Call replaceVenue"],["process","Decode row and ticket"],["process","Create and write revised.txt"],["process","Close destination"],["io","Display row:ticket"]]}}},{"id":"j277-389-ocr-erl","challenge_id":"j277-389","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"389","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["File handling"],"learningFocus":"Transform numeric fields into a structured report using reusable formatting and signed arithmetic.","req":["Define coordinateText with two parameters; read and cast four fields.","Calculate destination coordinates and squared distance.","Create card.txt, write the three required lines, close and display the destination."],"hints":["Add horizontal movement to start x, and vertical movement to start y.","Use dx * dx + dy * dy for squared distance.","Call coordinateText for both start and destination."],"inlineHints":["Add horizontal movement to start x, and vertical movement to start y.","Use dx * dx + dy * dy for squared distance.","Call coordinateText for both start and destination."],"developmentChecks":["Prepare 3 / 4 / -2 / 5.","Check destination is 1,9 and squared distance is 29.","Check card contains 3,4 / 1,9 / 29; test no movement."],"tests":[["3 / 4 / -2 / 5","Screen: 1,9\ncard.txt: 3,4 / 1,9 / 29","Normal"],["0 / 0 / 0 / 0","Screen: 0,0\ncard.txt: 0,0 / 0,0 / 0","Boundary"],["-3 / -4 / 3 / 4","Screen: 0,0\ncard.txt: -3,-4 / 0,0 / 25","Normal"],["2 / 2 / -5 / -2","Screen: -3,0\ncard.txt: 2,2 / -3,0 / 29","Normal"],["10 / 10 / 0 / -1","Screen: 10,9\ncard.txt: 10,10 / 10,9 / 1","Normal"]],"code":"function coordinateText(x,y)\n    return str(x) + \",\" + str(y)\nendfunction\nsource = open(\"route.txt\")\nstartX = int(source.readLine())\nstartY = int(source.readLine())\ndx = int(source.readLine())\ndy = int(source.readLine())\nsource.close()\nendX = startX + dx\nendY = startY + dy\ndistanceSquared = dx * dx + dy * dy\nstartText = coordinateText(startX,startY)\nendText = coordinateText(endX,endY)\nnewFile(\"card.txt\")\ndestination = open(\"card.txt\")\ndestination.writeLine(startText)\ndestination.writeLine(endText)\ndestination.writeLine(str(distanceSquared))\ndestination.close()\nprint(endText)","extra":"Save the signed movements as an additional coordinate pair.","visual":{"kind":"example","lines":["RECONSTRUCT A ROUTE CARD","3 / 4 / -2 / 5"],"caption":"Example test setup"},"trace":{"input":"3 / 4 / -2 / 5","promptBefore":"Trace the first test using the specified initial file contents. / separates lines; | separates files. Destinations are initially absent where specified: ","headers":["Line","startX","startY","dx","dy","endX","endY","distanceSquared","startText","x","y","endText","Output"],"execution":[4,5,6,7,8,9,10,11,12,13,1,2,14,1,2,15,16,17,18,19,20,21],"algorithm":"Read route → Calculate destination and squared distance → Format both coordinates → Save report → Display destination."},"flow":{"kind":"sequence","steps":[["process","Read four route fields; close source"],["process","Calculate destination and distance squared"],["process","Call coordinateText twice"],["process","Write three lines to card.txt"],["process","Close destination"],["io","Display destination"]]}}},{"id":"j277-390-ocr-erl","challenge_id":"j277-390","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"390","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["File handling"],"learningFocus":"Select a signed discrepancy category and format its magnitude consistently.","req":["Read and cast both counts, close sources and calculate the signed difference.","Use selection to distinguish shortage, surplus and balanced stock.","Write the formatted result to a newly created file and display it."],"hints":["Compute counted - expected.","For shortage use 0 - difference to get a positive value.","Build one message and write it after selection.","Initialise message before the condition-controlled block so the values remain available afterwards."],"inlineHints":["Compute counted - expected.","For shortage use 0 - difference to get a positive value.","Build one message and write it after selection.","Initialise message before the condition-controlled block so the values remain available afterwards."],"developmentChecks":["Prepare 12 | 9; check difference is -3.","Check message is Shortage 3.","Test equal values and a surplus."],"tests":[["12 | 9","Screen: Shortage 3\ndiscrepancy.txt: Shortage 3","Normal"],["9 | 12","Screen: Surplus 3\ndiscrepancy.txt: Surplus 3","Normal"],["0 | 0","Screen: Balanced\ndiscrepancy.txt: Balanced","Boundary"],["5 | 4","Screen: Shortage 1\ndiscrepancy.txt: Shortage 1","Boundary"],["5 | 6","Screen: Surplus 1\ndiscrepancy.txt: Surplus 1","Boundary"],["8 | 8","Screen: Balanced\ndiscrepancy.txt: Balanced","Normal"]],"code":"expectedFile = open(\"expected.txt\")\ncountedFile = open(\"counted.txt\")\nexpected = int(expectedFile.readLine())\ncounted = int(countedFile.readLine())\nexpectedFile.close()\ncountedFile.close()\ndifference = counted - expected\nmessage = \"\"\nif difference == 0 then\n    message = \"Balanced\"\nelseif difference > 0 then\n    message = \"Surplus \" + str(difference)\nelse\n    message = \"Shortage \" + str(0 - difference)\nendif\nnewFile(\"discrepancy.txt\")\ndestination = open(\"discrepancy.txt\")\ndestination.writeLine(message)\ndestination.close()\nprint(message)","extra":"Save expected and counted values on two further lines.","visual":{"kind":"example","lines":["RESOLVE A STOCK DISCREPANCY","12 | 9"],"caption":"Example test setup"},"trace":{"input":"12 | 9","promptBefore":"Trace the first test using the specified initial file contents. / separates lines; | separates files. Destinations are initially absent where specified: ","headers":["Line","expected","counted","difference","message","Output"],"execution":[1,2,3,4,5,6,7,8,9,11,14,16,17,18,19,20],"algorithm":"Initialise message → Read counts → Calculate signed difference → Select message → Write and display."},"flow":{"kind":"selection","steps":[["process","Read both counts; close sources"],["process","Calculate counted minus expected"]],"decision":"Difference zero?","yes":"Set Balanced; save and display","no":"Check sign; set Surplus or Shortage with magnitude; save and display"}}},{"id":"j277-391-ocr-erl","challenge_id":"j277-391","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"391","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["File handling"],"learningFocus":"Use a reusable Boolean rule and conditional multi-line file output.","req":["Read all fields and close both sources; define canBook with four parameters.","Use the returned Boolean to determine the decision and calculate remaining places only for acceptance.","Create decision.txt; write the correct lines for each branch, close and display the decision."],"hints":["Parenthesise the OR condition before combining it with AND.","Check places <= available.","Write the remaining count only inside the accepted branch.","Initialise message before the condition-controlled block so the values remain available afterwards."],"inlineHints":["Parenthesise the OR condition before combining it with AND.","Check places <= available.","Write the remaining count only inside the accepted branch.","Initialise message before the condition-controlled block so the values remain available afterwards."],"developmentChecks":["Prepare 2 / Y / P | 3; check true and remaining 1.","Check 2 / N / P | 3 is rejected despite enough space.","Test exact capacity and insufficient capacity."],"tests":[["2 / Y / P | 3","Screen: Accepted\ndecision.txt: Accepted / 1","Normal"],["2 / N / P | 3","Screen: Rejected\ndecision.txt: Rejected","Normal"],["3 / N / O | 3","Screen: Accepted\ndecision.txt: Accepted / 0","Boundary"],["4 / Y / O | 3","Screen: Rejected\ndecision.txt: Rejected","Boundary"],["1 / Y / P | 0","Screen: Rejected\ndecision.txt: Rejected","Boundary"],["1 / N / O | 2","Screen: Accepted\ndecision.txt: Accepted / 1","Normal"]],"code":"function canBook(places,available,member,session)\n    return places <= available AND (member == \"Y\" OR session == \"O\")\nendfunction\nrequest = open(\"request.txt\")\ncapacity = open(\"capacity.txt\")\nplaces = int(request.readLine())\nmember = request.readLine()\nsession = request.readLine()\navailable = int(capacity.readLine())\nrequest.close()\ncapacity.close()\nnewFile(\"decision.txt\")\ndestination = open(\"decision.txt\")\nmessage = \"\"\nif canBook(places,available,member,session) then\n    message = \"Accepted\"\n    remaining = available - places\n    destination.writeLine(message)\n    destination.writeLine(str(remaining))\nelse\n    message = \"Rejected\"\n    destination.writeLine(message)\nendif\ndestination.close()\nprint(message)","extra":"For accepted requests also save the session code.","visual":{"kind":"example","lines":["AUTHORISE A RESERVATION","2 / Y / P | 3"],"caption":"Example test setup"},"trace":{"input":"2 / Y / P | 3","promptBefore":"Trace the first test using the specified initial file contents. / separates lines; | separates files. Destinations are initially absent where specified: ","headers":["Line","places","available","member","session","remaining","message","Output"],"execution":[4,5,6,7,8,9,10,11,12,13,14,15,1,2,16,17,18,19,24,25],"algorithm":"Initialise message → Read request and capacity → Call Boolean function → Write decision and optional remainder → Close and display."},"flow":{"kind":"selection","steps":[["process","Read and close both sources"],["process","Create destination; call canBook"]],"decision":"Fits capacity AND (member or off-peak)?","yes":"Write Accepted and remaining; close and display","no":"Write Rejected; close and display"}}},{"id":"j277-392-ocr-erl","challenge_id":"j277-392","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"392","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["File handling"],"learningFocus":"Combine nested EOF guards, exact record length and safe conditional export.","req":["Read at most two lines with EOF guards; initialise valid to false.","Check identifier length, status and that no third line exists.","Create verified.txt, conditionally write identifier, close files and display the result."],"hints":["Nest checks so no readLine() occurs at EOF.","After the second read, endOfFile() must be true.","Only reference identifier for output when valid is true.","Initialise identifier before the condition-controlled block so the values remain available afterwards."],"inlineHints":["Nest checks so no readLine() occurs at EOF.","After the second read, endOfFile() must be true.","Only reference identifier for output when valid is true.","Initialise identifier before the condition-controlled block so the values remain available afterwards."],"developmentChecks":["Prepare AB12 / READY; check valid is true.","Test AB12 / READY / EXTRA; check the third line causes rejection.","Test empty and one-line files without reading beyond EOF."],"tests":[["AB12 / READY","Screen: Valid\nverified.txt: AB12","Normal"],["Empty file","Screen: Invalid\nverified.txt: Empty file","Invalid"],["AB12","Screen: Invalid\nverified.txt: Empty file","Invalid"],["AB12 / READY / EXTRA","Screen: Invalid\nverified.txt: Empty file","Invalid"],["ABC / READY","Screen: Invalid\nverified.txt: Empty file","Invalid"],["AB12 / WAIT","Screen: Invalid\nverified.txt: Empty file","Invalid"]],"code":"source = open(\"submission.txt\")\nvalid = false\nidentifier = \"\"\nif NOT source.endOfFile() then\n    identifier = source.readLine()\n    if NOT source.endOfFile() then\n        status = source.readLine()\n        if source.endOfFile() AND identifier.length == 4 AND status == \"READY\" then\n            valid = true\n        endif\n    endif\nendif\nsource.close()\nnewFile(\"verified.txt\")\ndestination = open(\"verified.txt\")\nif valid == true then\n    destination.writeLine(identifier)\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif\ndestination.close()","extra":"Store a rejection reason in a separate new file.","visual":{"kind":"example","lines":["VERIFY A TWO-LINE SUBMISSION","AB12 / READY"],"caption":"Example test setup"},"trace":{"input":"AB12 / READY","promptBefore":"Trace the first test using the specified initial file contents. / separates lines; | separates files. Destinations are initially absent where specified: ","headers":["Line","identifier","status","valid","verified.txt lines","Output"],"execution":[1,2,3,4,5,6,7,8,9,13,14,15,16,17,18,22],"algorithm":"Initialise identifier → Guard both reads → Verify exact length and EOF → Close source → Write only valid identifier → Close destination."},"flow":{"kind":"selection","steps":[["process","Open source; default invalid"],["process","Guard reads and check exact two-line format"],["process","Close source; create destination"]],"decision":"Valid identifier and READY with no extra line?","yes":"Write identifier and display Valid; close","no":"Leave empty and display Invalid; close"}}},{"id":"j277-393-ocr-erl","challenge_id":"j277-393","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"393","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["File handling"],"learningFocus":"Process two unequal-length streams safely and track record positions across multiple loops.","req":["Open both sources, create the destination and initialise position and count.","Loop while both files have lines, comparing paired names and recording unequal positions.","Use separate loops for any extra lines, writing their positions. Close files and display mismatch count."],"hints":["Use NOT planned.endOfFile() AND NOT actual.endOfFile() for paired reads.","Increment position on every paired or unpaired line.","Each unmatched extra line counts as one mismatch."],"inlineHints":["Use NOT planned.endOfFile() AND NOT actual.endOfFile() for paired reads.","Increment position on every paired or unpaired line.","Each unmatched extra line counts as one mismatch."],"developmentChecks":["Prepare A / B / C | A / X; paired mismatch at 2.","Check extra planned record produces mismatch at 3.","Test both empty and actual longer."],"tests":[["A / B / C | A / X","Screen: 2\nmismatches.txt: 2 / 3","Normal"],["Empty file | Empty file","Screen: 0\nmismatches.txt: Empty file","Boundary"],["A | A / B / C","Screen: 2\nmismatches.txt: 2 / 3","Normal"],["Empty file | A","Screen: 1\nmismatches.txt: 1","Boundary"],["A / B | A / B","Screen: 0\nmismatches.txt: Empty file","Normal"],["A / B | X / Y","Screen: 2\nmismatches.txt: 1 / 2","Normal"]],"code":"planned = open(\"planned.txt\")\nactual = open(\"actual.txt\")\nnewFile(\"mismatches.txt\")\ndestination = open(\"mismatches.txt\")\nposition = 0\ncount = 0\nwhile NOT planned.endOfFile() AND NOT actual.endOfFile()\n    plannedName = planned.readLine()\n    actualName = actual.readLine()\n    position = position + 1\n    if plannedName != actualName then\n        destination.writeLine(str(position))\n        count = count + 1\n    endif\nendwhile\nwhile NOT planned.endOfFile()\n    plannedName = planned.readLine()\n    position = position + 1\n    destination.writeLine(str(position))\n    count = count + 1\nendwhile\nwhile NOT actual.endOfFile()\n    actualName = actual.readLine()\n    position = position + 1\n    destination.writeLine(str(position))\n    count = count + 1\nendwhile\nplanned.close()\nactual.close()\ndestination.close()\nprint(count)","extra":"Write the planned and actual names alongside each unequal paired position.","visual":{"kind":"example","lines":["COMPARE PARALLEL REGISTERS","A / B / C | A / X"],"caption":"Example test setup"},"trace":{"input":"A / B / C | A / X","promptBefore":"Trace the first test using the specified initial file contents. / separates lines; | separates files. Destinations are initially absent where specified: ","headers":["Line","position","plannedName","actualName","count","mismatches.txt lines","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,7,8,9,10,11,12,13,7,16,17,18,19,20,16,22,28,29,30,31],"algorithm":"Compare paired records until either EOF → Process leftovers in each file → Close and display count."},"flow":{"kind":"iteration","steps":[["process","Open both files and create destination"],["process","Set position and count to 0"]],"decision":"Both sources have unread lines?","loop":[["process","Read paired records; increment position"],["process","If unequal, write position and increment count"]],"after":[["process","Loop through remaining planned lines; write positions"],["process","Loop through remaining actual lines; write positions"],["process","Close all files"],["io","Display count"]]}}},{"id":"j277-394-ocr-erl","challenge_id":"j277-394","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"394","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["File handling"],"learningFocus":"Maintain current-run state and flush the final run after the EOF loop.","req":["Open source and create destination; guard the initial read against EOF.","Track current value and run length; write and count a run whenever a different value arrives.","After the loop write the last pending run, close both files and display the run count."],"hints":["Start a non-empty file with runLength = 1.","On a change, write the old value and count before resetting them.","Only flush the last run inside the non-empty-file branch."],"inlineHints":["Start a non-empty file with runLength = 1.","On a change, write the old value and count before resetting them.","Only flush the last run inside the non-empty-file branch."],"developmentChecks":["Prepare A / A / B / A; check runs A:2, B:1, A:1.","Check final run is written even at EOF.","Test empty file and a single repeated value."],"tests":[["A / A / B / A","Screen: 3\nruns.txt: A:2 / B:1 / A:1","Normal"],["Empty file","Screen: 0\nruns.txt: Empty file","Boundary"],["X","Screen: 1\nruns.txt: X:1","Boundary"],["X / X / X","Screen: 1\nruns.txt: X:3","Normal"],["A / B / C","Screen: 3\nruns.txt: A:1 / B:1 / C:1","Normal"],["B / B / A / A","Screen: 2\nruns.txt: B:2 / A:2","Normal"]],"code":"source = open(\"readings.txt\")\nnewFile(\"runs.txt\")\ndestination = open(\"runs.txt\")\nrunCount = 0\nif NOT source.endOfFile() then\n    currentValue = source.readLine()\n    runLength = 1\n    while NOT source.endOfFile()\n        value = source.readLine()\n        if value == currentValue then\n            runLength = runLength + 1\n        else\n            destination.writeLine(currentValue + \":\" + str(runLength))\n            runCount = runCount + 1\n            currentValue = value\n            runLength = 1\n        endif\n    endwhile\n    destination.writeLine(currentValue + \":\" + str(runLength))\n    runCount = runCount + 1\nendif\nsource.close()\ndestination.close()\nprint(runCount)","extra":"Display the greatest run length as an additional output.","visual":{"kind":"example","lines":["COMPRESS REPEATED READINGS","A / A / B / A"],"caption":"Example test setup"},"trace":{"input":"A / A / B / A","promptBefore":"Trace the first test using the specified initial file contents. / separates lines; | separates files. Destinations are initially absent where specified: ","headers":["Line","currentValue","value","runLength","runCount","runs.txt lines","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,8,9,10,13,14,15,16,8,9,10,13,14,15,16,8,19,20,22,23,24],"algorithm":"Guard first read → Accumulate consecutive repeats → Write completed runs on changes → Flush final run → Close and display."},"flow":{"kind":"iteration","steps":[["process","Open source and create destination"],["process","Set runCount to 0; if non-empty read first value and set runLength = 1"]],"decision":"Non-empty source with unread lines?","loop":[["process","Read next value"],["process","If same, increment runLength; otherwise write previous run and reset"]],"after":[["process","For non-empty source write and count final run"],["process","Close both files"],["io","Display runCount"]]}}},{"id":"j277-395-ocr-erl","challenge_id":"j277-395","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"395","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["File handling"],"learningFocus":"Process variable-length multi-line records with a guarded partial-record branch and filtered export.","req":["Open source, create destination and initialise completeCount and status.","Loop through names; check EOF before reading each score, update complete count and export only qualifying records.","Set Incomplete for a missing final score; close files and display count and status."],"hints":["Read the name first, then check source.endOfFile().","Increment completeCount only after reading a score.","Keep status Complete unless the final name has no score."],"inlineHints":["Read the name first, then check source.endOfFile().","Increment completeCount only after reading a score.","Keep status Complete unless the final name has no score."],"developmentChecks":["Prepare Ada / 80 / Ben / 79 / Cy; check complete count is 2.","Check only Ada:80 is saved and status is Incomplete.","Test a score of 80, empty input and a single name."],"tests":[["Ada / 80 / Ben / 79 / Cy","Screen: 2\nIncomplete\nfinalists.txt: Ada:80","Normal"],["Empty file","Screen: 0\nComplete\nfinalists.txt: Empty file","Boundary"],["Ada","Screen: 0\nIncomplete\nfinalists.txt: Empty file","Boundary"],["Ada / 79","Screen: 1\nComplete\nfinalists.txt: Empty file","Boundary"],["Ada / 80 / Ben / 100","Screen: 2\nComplete\nfinalists.txt: Ada:80 / Ben:100","Boundary"],["Ada / 0 / Ben / 81 / Cy / 80","Screen: 3\nComplete\nfinalists.txt: Ben:81 / Cy:80","Normal"]],"code":"source = open(\"results.txt\")\nnewFile(\"finalists.txt\")\ndestination = open(\"finalists.txt\")\ncompleteCount = 0\nstatus = \"Complete\"\nwhile NOT source.endOfFile()\n    name = source.readLine()\n    if source.endOfFile() then\n        status = \"Incomplete\"\n    else\n        score = int(source.readLine())\n        completeCount = completeCount + 1\n        if score >= 80 then\n            destination.writeLine(name + \":\" + str(score))\n        endif\n    endif\nendwhile\nsource.close()\ndestination.close()\nprint(completeCount)\nprint(status)","extra":"Also display the number of finalists exported.","visual":{"kind":"example","lines":["AUDIT PAIRED SCORE RECORDS","Ada / 80 / Ben / 79 / Cy"],"caption":"Example test setup"},"trace":{"input":"Ada / 80 / Ben / 79 / Cy","promptBefore":"Trace the first test using the specified initial file contents. / separates lines; | separates files. Destinations are initially absent where specified: ","headers":["Line","name","score","completeCount","status","finalists.txt lines","Output"],"execution":[1,2,3,4,5,6,7,8,11,12,13,14,6,7,8,11,12,13,6,7,8,9,6,18,19,20,21],"algorithm":"Read name → Guard missing score → Count complete record and conditionally export → Repeat until EOF → Close and report."},"flow":{"kind":"iteration","steps":[["process","Open source and create destination"],["process","Set completeCount = 0; status Complete"]],"decision":"Unread name available?","loop":[["process","Read name"],["process","If EOF set Incomplete; otherwise read score and count record"],["process","For complete records scoring at least 80 write name:score"]],"after":[["process","Close files"],["io","Display count and status"]]}}},{"id":"j277-396-ocr-erl","challenge_id":"j277-396","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"396","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Random number generation"],"learningFocus":"Use inclusive lower and upper integer bounds.","req":["Generate a random integer from 10 to 20 inclusive.","Store the result in a variable named locker.","Display locker."],"hints":["Use random(10,20).","Assign the result to locker.","Use print(locker)."],"inlineHints":["Use random(10,20).","Assign the result to locker.","Use print(locker)."],"developmentChecks":["Check the lower bound is 10, not 0.","Run several times and check every result is an integer from 10 to 20.","Temporarily use 10 and 20 to test the display; restore random generation."],"tests":[["Repeated normal runs (no input)","One integer from 10 to 20 inclusive.","Normal"],["Temporary test: replace random call(s) with 15 in order; restore afterwards.","15","Normal"],["Temporary test: replace random call(s) with 10 in order; restore afterwards.","10","Boundary"],["Temporary test: replace random call(s) with 20 in order; restore afterwards.","20","Boundary"]],"code":"locker = random(10,20)\nprint(locker)","extra":"Choose a locker from 101 to 120 instead.","visual":{"kind":"example","lines":["PICK A LOCKER","One integer from 10 to 20 inclusive."],"caption":"Allowed output, not a predicted random result"},"trace":{"input":"15","promptBefore":"Complete the trace table assuming the random values returned in order are ","headers":["Line","locker","Output"],"execution":[1,2],"algorithm":"Generate random locker number → Display."},"flow":{"kind":"sequence","steps":[["process","Generate locker number 10–20"],["io","Output locker"]]}}}]
+[
+  {
+    "id": "j277-371-ocr-erl",
+    "challenge_id": "j277-371",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "371",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Transform multiple text fields from one file into a formatted destination record.",
+      "req": [
+        "Read the three fields from member.txt and close it.",
+        "Construct the formatted card string.",
+        "Create card.txt, write the card as a single line, close it and display Saved."
+      ],
+      "hints": [
+        "Use three readLine() calls in order.",
+        "Use firstName + \" \" + surname + \": \" + club.",
+        "Use newFile, open, writeLine and close for card.txt."
+      ],
+      "inlineHints": [
+        "Use three readLine() calls in order.",
+        "Use firstName + \" \" + surname + \": \" + club.",
+        "Use newFile, open, writeLine and close for card.txt."
+      ],
+      "developmentChecks": [
+        "Prepare Ada / Lee / Chess.",
+        "Check cardText is Ada Lee: Chess.",
+        "Check card.txt contains exactly that one line and member.txt is unchanged."
+      ],
+      "tests": [
+        [
+          "Ada / Lee / Chess",
+          "Screen: Saved\ncard.txt: Ada Lee: Chess",
+          "Normal"
+        ],
+        [
+          "A / B / C",
+          "Screen: Saved\ncard.txt: A B: C",
+          "Boundary"
+        ],
+        [
+          "Sam / Jones / Art Club",
+          "Screen: Saved\ncard.txt: Sam Jones: Art Club",
+          "Normal"
+        ],
+        [
+          "Jo / Smith / Music",
+          "Screen: Saved\ncard.txt: Jo Smith: Music",
+          "Normal"
+        ]
+      ],
+      "code": "member = open(\"member.txt\")\nfirstName = member.readLine()\nsurname = member.readLine()\nclub = member.readLine()\nmember.close()\ncardText = firstName + \" \" + surname + \": \" + club\nnewFile(\"card.txt\")\ncard = open(\"card.txt\")\ncard.writeLine(cardText)\ncard.close()\nprint(\"Saved\")",
+      "extra": "Include a membership number read from a fourth line.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "EXPORT A CONTACT CARD",
+          "Ada / Lee / Chess"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "Ada / Lee / Chess",
+        "promptBefore": "Complete the trace table with card.txt absent and member.txt containing these three lines: ",
+        "headers": [
+          "Line",
+          "firstName",
+          "surname",
+          "club",
+          "cardText",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "algorithm": "Read three source lines → Close source → Build formatted string → Create destination → Write and close → Confirm saved."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Read three member fields"
+          ],
+          [
+            "process",
+            "Close member.txt"
+          ],
+          [
+            "process",
+            "Build formatted card"
+          ],
+          [
+            "process",
+            "Create and open card.txt"
+          ],
+          [
+            "process",
+            "Write card and close"
+          ],
+          [
+            "io",
+            "Output Saved"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-372-ocr-erl",
+    "challenge_id": "j277-372",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "372",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Check a file-based text field against a length requirement.",
+      "req": [
+        "Open reference.txt, read the line and close the file.",
+        "Determine the length of the stored reference.",
+        "Use selection to display Valid for length five and Invalid otherwise."
+      ],
+      "hints": [
+        "Use reference = source.readLine().",
+        "Use reference.length to obtain the number of characters.",
+        "Compare reference.length == 5."
+      ],
+      "inlineHints": [
+        "Use reference = source.readLine().",
+        "Use reference.length to obtain the number of characters.",
+        "Compare reference.length == 5."
+      ],
+      "developmentChecks": [
+        "Prepare AB123 and confirm the length is 5.",
+        "Check Valid is displayed.",
+        "Test AB12 and AB1234 to check both neighbouring lengths."
+      ],
+      "tests": [
+        [
+          "AB123",
+          "Valid",
+          "Normal"
+        ],
+        [
+          "AB12",
+          "Invalid",
+          "Invalid"
+        ],
+        [
+          "AB1234",
+          "Invalid",
+          "Invalid"
+        ],
+        [
+          "A",
+          "Invalid",
+          "Invalid"
+        ],
+        [
+          "00000",
+          "Valid",
+          "Normal"
+        ]
+      ],
+      "code": "source = open(\"reference.txt\")\nreference = source.readLine()\nsource.close()\nlength = reference.length\nif length == 5 then\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif",
+      "extra": "Also check that the first character is A, after considering safe string indexing.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CHECK A REFERENCE FORMAT",
+          "AB123"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "AB123",
+        "promptBefore": "Complete the trace table for this file setup ( / separates lines): ",
+        "headers": [
+          "Line",
+          "reference",
+          "length",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "algorithm": "Read reference and close → Find length → Compare with required length → Display decision."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Read and close reference.txt"
+          ],
+          [
+            "process",
+            "Find reference length"
+          ]
+        ],
+        "decision": "Length equals 5?",
+        "yes": "Output Valid",
+        "no": "Output Invalid"
+      }
+    }
+  },
+  {
+    "id": "j277-373-ocr-erl",
+    "challenge_id": "j277-373",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "373",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Apply a compound Boolean condition to numeric data read from a file.",
+      "req": [
+        "Read the three temperatures from forecast.txt as integers and close it.",
+        "Compare the measured value with both inclusive limits.",
+        "Display In range or Out of range."
+      ],
+      "hints": [
+        "Use three int(weather.readLine()) calls.",
+        "Use measured >= minimum AND measured <= maximum.",
+        "Include both boundary values."
+      ],
+      "inlineHints": [
+        "Use three int(weather.readLine()) calls.",
+        "Use measured >= minimum AND measured <= maximum.",
+        "Include both boundary values."
+      ],
+      "developmentChecks": [
+        "Prepare -2 / 8 / 3 and check the stored integers.",
+        "Check In range is displayed.",
+        "Test the minimum, maximum and values just outside them."
+      ],
+      "tests": [
+        [
+          "-2 / 8 / 3",
+          "In range",
+          "Normal"
+        ],
+        [
+          "-2 / 8 / -2",
+          "In range",
+          "Boundary"
+        ],
+        [
+          "-2 / 8 / 8",
+          "In range",
+          "Boundary"
+        ],
+        [
+          "-2 / 8 / -3",
+          "Out of range",
+          "Boundary"
+        ],
+        [
+          "-2 / 8 / 9",
+          "Out of range",
+          "Boundary"
+        ],
+        [
+          "5 / 5 / 5",
+          "In range",
+          "Boundary"
+        ]
+      ],
+      "code": "weather = open(\"forecast.txt\")\nminimum = int(weather.readLine())\nmaximum = int(weather.readLine())\nmeasured = int(weather.readLine())\nweather.close()\nif measured >= minimum AND measured <= maximum then\n    print(\"In range\")\nelse\n    print(\"Out of range\")\nendif",
+      "extra": "Display the difference from the nearest limit for out-of-range measurements.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "COMPARE THE FORECASTS",
+          "-2 / 8 / 3"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "-2 / 8 / 3",
+        "promptBefore": "Complete the trace table for this file setup ( / separates lines): ",
+        "headers": [
+          "Line",
+          "minimum",
+          "maximum",
+          "measured",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "algorithm": "Read and cast three lines → Close file → Check both limits → Output result."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Read three temperatures"
+          ],
+          [
+            "process",
+            "Close forecast.txt"
+          ]
+        ],
+        "decision": "Measurement in range?",
+        "yes": "Output In range",
+        "no": "Output Out of range"
+      }
+    }
+  },
+  {
+    "id": "j277-374-ocr-erl",
+    "challenge_id": "j277-374",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "374",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Check EOF after a successful read to guard an optional second read.",
+      "req": [
+        "Open board.txt and read its first line.",
+        "Use endOfFile() to decide whether another line exists.",
+        "Display the second message only if it exists, otherwise display No second message. Close the file."
+      ],
+      "hints": [
+        "The first line is guaranteed to exist.",
+        "Use if board.endOfFile() then.",
+        "Place the second readLine() inside the else branch and close after endif."
+      ],
+      "inlineHints": [
+        "The first line is guaranteed to exist.",
+        "Use if board.endOfFile() then.",
+        "Place the second readLine() inside the else branch and close after endif."
+      ],
+      "developmentChecks": [
+        "Prepare Welcome / Lunch.",
+        "Check EOF is false after reading Welcome and the program displays Lunch.",
+        "Reset to one line Welcome and check No second message without another read."
+      ],
+      "tests": [
+        [
+          "Welcome / Lunch",
+          "Lunch",
+          "Normal"
+        ],
+        [
+          "Welcome",
+          "No second message",
+          "Boundary"
+        ],
+        [
+          "A / B",
+          "B",
+          "Boundary"
+        ],
+        [
+          "Same / Same",
+          "Same",
+          "Normal"
+        ]
+      ],
+      "code": "board = open(\"board.txt\")\nfirstMessage = board.readLine()\nif board.endOfFile() then\n    print(\"No second message\")\nelse\n    secondMessage = board.readLine()\n    print(secondMessage)\nendif\nboard.close()",
+      "extra": "Extend the program to check whether a third message exists.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CHECK THE SECOND LINE",
+          "Welcome / Lunch"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "Welcome / Lunch",
+        "promptBefore": "Complete the trace table for this file setup ( / separates lines): ",
+        "headers": [
+          "Line",
+          "firstMessage",
+          "secondMessage",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          9
+        ],
+        "algorithm": "Open file → Read first message → Check EOF → Display missing-message notice or read and display second → Close."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Open board.txt"
+          ],
+          [
+            "process",
+            "Read first message"
+          ]
+        ],
+        "decision": "At EOF?",
+        "yes": "Notify; close file",
+        "no": "Read, output, close"
+      }
+    }
+  },
+  {
+    "id": "j277-375-ocr-erl",
+    "challenge_id": "j277-375",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "375",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Transform an unknown number of lines using a running line counter.",
+      "req": [
+        "Open register.txt; create and open numbered.txt; initialise count to zero.",
+        "Loop until source EOF, reading the next name and increasing count before writing the numbered line.",
+        "Close both files and display the count."
+      ],
+      "hints": [
+        "Use separate source and destination variables.",
+        "Use count = count + 1 before str(count) + \":\" + name.",
+        "Write one line per name; close both after the loop."
+      ],
+      "inlineHints": [
+        "Use separate source and destination variables.",
+        "Use count = count + 1 before str(count) + \":\" + name.",
+        "Write one line per name; close both after the loop."
+      ],
+      "developmentChecks": [
+        "Prepare Ada / Ben / Cy.",
+        "Check output lines are 1:Ada, 2:Ben, 3:Cy.",
+        "Check the screen displays 3; test an empty source."
+      ],
+      "tests": [
+        [
+          "Ada / Ben / Cy",
+          "Screen: 3\nnumbered.txt: 1:Ada / 2:Ben / 3:Cy",
+          "Normal"
+        ],
+        [
+          "Empty file",
+          "Screen: 0\nnumbered.txt: Empty file",
+          "Boundary"
+        ],
+        [
+          "Ada",
+          "Screen: 1\nnumbered.txt: 1:Ada",
+          "Boundary"
+        ],
+        [
+          "Jo / Jo",
+          "Screen: 2\nnumbered.txt: 1:Jo / 2:Jo",
+          "Normal"
+        ]
+      ],
+      "code": "source = open(\"register.txt\")\nnewFile(\"numbered.txt\")\ndestination = open(\"numbered.txt\")\ncount = 0\nwhile NOT source.endOfFile()\n    name = source.readLine()\n    count = count + 1\n    destination.writeLine(str(count) + \":\" + name)\nendwhile\nsource.close()\ndestination.close()\nprint(count)",
+      "extra": "Start the numbering from a user-entered positive integer.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "NUMBER EVERY ENTRY",
+          "Ada / Ben / Cy"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "Ada / Ben / Cy",
+        "promptBefore": "Complete the trace table with numbered.txt initially absent and register.txt containing: ",
+        "headers": [
+          "Line",
+          "name",
+          "count",
+          "numbered.txt lines",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          5,
+          6,
+          7,
+          8,
+          5,
+          6,
+          7,
+          8,
+          5,
+          10,
+          11,
+          12
+        ],
+        "algorithm": "Open source and create output → Initialise count → Read name, increment count, write numbered line until EOF → Close both → Display count."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Open and create both files"
+          ],
+          [
+            "process",
+            "Set count = 0"
+          ]
+        ],
+        "decision": "Source not at EOF?",
+        "loop": [
+          [
+            "process",
+            "Read next name"
+          ],
+          [
+            "process",
+            "Increase count by 1"
+          ],
+          [
+            "process",
+            "Write numbered entry"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "Close both files"
+          ],
+          [
+            "io",
+            "Output count"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-376-ocr-erl",
+    "challenge_id": "j277-376",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "376",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Combine a fixed initial read with a count-controlled file loop.",
+      "req": [
+        "Open scores.txt and read the warm-up line without adding it to the total.",
+        "Set total to zero and use a for loop for exactly three subsequent reads.",
+        "Cast each score, add it to total, close the file and display the total."
+      ],
+      "hints": [
+        "Read the warm-up before the loop.",
+        "Use for roundNumber = 1 to 3.",
+        "Use score = int(scores.readLine()) and add score inside the loop."
+      ],
+      "inlineHints": [
+        "Read the warm-up before the loop.",
+        "Use for roundNumber = 1 to 3.",
+        "Use score = int(scores.readLine()) and add score inside the loop."
+      ],
+      "developmentChecks": [
+        "Prepare 99 / 2 / 3 / 4.",
+        "Check warmUp is 99 and total initially 0.",
+        "Check the final total is 9, not 108."
+      ],
+      "tests": [
+        [
+          "99 / 2 / 3 / 4",
+          "9",
+          "Normal"
+        ],
+        [
+          "0 / 0 / 0 / 0",
+          "0",
+          "Boundary"
+        ],
+        [
+          "8 / 0 / 0 / 1",
+          "1",
+          "Boundary"
+        ],
+        [
+          "1 / 5 / 5 / 5",
+          "15",
+          "Normal"
+        ]
+      ],
+      "code": "scores = open(\"scores.txt\")\nwarmUp = scores.readLine()\ntotal = 0\nfor roundNumber = 1 to 3\n    score = int(scores.readLine())\n    total = total + score\nnext roundNumber\nscores.close()\nprint(total)",
+      "extra": "Store the three counted scores in an array as well.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "READ THE NEXT THREE SCORES",
+          "99 / 2 / 3 / 4"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "99 / 2 / 3 / 4",
+        "promptBefore": "Complete the trace table for this file setup ( / separates lines): ",
+        "headers": [
+          "Line",
+          "warmUp",
+          "roundNumber",
+          "score",
+          "total",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          4,
+          5,
+          6,
+          4,
+          5,
+          6,
+          8,
+          9
+        ],
+        "algorithm": "Open file → Discard first line → Initialise total → Read three scores and accumulate → Close → Output total."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Open scores.txt"
+          ],
+          [
+            "process",
+            "Read and discard warm-up"
+          ],
+          [
+            "process",
+            "Set total = 0; round = 1"
+          ]
+        ],
+        "decision": "Round ≤ 3?",
+        "loop": [
+          [
+            "process",
+            "Read and cast next score"
+          ],
+          [
+            "process",
+            "Add score to total"
+          ],
+          [
+            "process",
+            "Increase round by 1"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "Close file"
+          ],
+          [
+            "io",
+            "Output total"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-377-ocr-erl",
+    "challenge_id": "j277-377",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "377",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Accumulate text from an unknown number of lines.",
+      "req": [
+        "Open responses.txt and initialise summary to an empty string.",
+        "Loop until EOF, reading each response and appending it followed by a semicolon.",
+        "Close the file and print summary once after the loop."
+      ],
+      "hints": [
+        "Use summary = \"\" before the loop.",
+        "Use summary = summary + response + \";\".",
+        "Print only after closing the file."
+      ],
+      "inlineHints": [
+        "Use summary = \"\" before the loop.",
+        "Use summary = summary + response + \";\".",
+        "Print only after closing the file."
+      ],
+      "developmentChecks": [
+        "Prepare Yes / No / Yes.",
+        "Check summary becomes Yes; then Yes;No; then Yes;No;Yes;.",
+        "Check the final string is displayed once; test an empty file."
+      ],
+      "tests": [
+        [
+          "Yes / No / Yes",
+          "Yes;No;Yes;",
+          "Normal"
+        ],
+        [
+          "Empty file",
+          "Blank line",
+          "Boundary"
+        ],
+        [
+          "Yes",
+          "Yes;",
+          "Boundary"
+        ],
+        [
+          "Maybe / No",
+          "Maybe;No;",
+          "Normal"
+        ]
+      ],
+      "code": "responses = open(\"responses.txt\")\nsummary = \"\"\nwhile NOT responses.endOfFile()\n    response = responses.readLine()\n    summary = summary + response + \";\"\nendwhile\nresponses.close()\nprint(summary)",
+      "extra": "Write the final summary into a newly created summary.txt instead of displaying it.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "BUILD A SUMMARY",
+          "Yes / No / Yes"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "Yes / No / Yes",
+        "promptBefore": "Complete the trace table for this file setup ( / separates lines): ",
+        "headers": [
+          "Line",
+          "response",
+          "summary",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          3,
+          4,
+          5,
+          3,
+          4,
+          5,
+          3,
+          7,
+          8
+        ],
+        "algorithm": "Open file → Initialise empty summary → Read each line and append with separator → Close → Output summary."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Open responses.txt"
+          ],
+          [
+            "process",
+            "Set summary to empty string"
+          ]
+        ],
+        "decision": "Not at EOF?",
+        "loop": [
+          [
+            "process",
+            "Read next response"
+          ],
+          [
+            "process",
+            "Append response and ;"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "Close file"
+          ],
+          [
+            "io",
+            "Output summary"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-378-ocr-erl",
+    "challenge_id": "j277-378",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "378",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Derive a persisted result from multiple numeric fields with a defined invariant.",
+      "req": [
+        "Read and cast all three fields, then close cash.txt.",
+        "Subtract both payments from the opening balance.",
+        "Create balance.txt, write the result as text, close and display the balance."
+      ],
+      "hints": [
+        "Use three readLine() calls and int().",
+        "Subtract both payments, not just the last.",
+        "Use str(balance) when writing."
+      ],
+      "inlineHints": [
+        "Use three readLine() calls and int().",
+        "Subtract both payments, not just the last.",
+        "Use str(balance) when writing."
+      ],
+      "developmentChecks": [
+        "Prepare 120 / 30 / 20.",
+        "Check balance is 70.",
+        "Check screen and destination both show 70 and the source is unchanged."
+      ],
+      "tests": [
+        [
+          "120 / 30 / 20",
+          "Screen: 70\nbalance.txt: 70",
+          "Normal"
+        ],
+        [
+          "0 / 0 / 0",
+          "Screen: 0\nbalance.txt: 0",
+          "Boundary"
+        ],
+        [
+          "50 / 50 / 0",
+          "Screen: 0\nbalance.txt: 0",
+          "Boundary"
+        ],
+        [
+          "100 / 30 / 40",
+          "Screen: 30\nbalance.txt: 30",
+          "Normal"
+        ]
+      ],
+      "code": "source = open(\"cash.txt\")\nopening = int(source.readLine())\nfirst = int(source.readLine())\nsecond = int(source.readLine())\nsource.close()\nbalance = opening - first - second\nnewFile(\"balance.txt\")\nresult = open(\"balance.txt\")\nresult.writeLine(str(balance))\nresult.close()\nprint(balance)",
+      "extra": "Also save the total spent on a second line.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "RECONCILE THE CASH TIN",
+          "120 / 30 / 20"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "120 / 30 / 20",
+        "promptBefore": "Complete the trace table using the first test's file setup. / separates lines; | separates files. Destination files are initially absent where specified: ",
+        "headers": [
+          "Line",
+          "opening",
+          "first",
+          "second",
+          "balance",
+          "balance.txt lines",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "algorithm": "Read three fields → Calculate remaining balance → Save and display."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Read three numeric fields"
+          ],
+          [
+            "process",
+            "Close source"
+          ],
+          [
+            "process",
+            "Calculate remaining balance"
+          ],
+          [
+            "process",
+            "Create and write balance.txt"
+          ],
+          [
+            "process",
+            "Close destination"
+          ],
+          [
+            "io",
+            "Display balance"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-379-ocr-erl",
+    "challenge_id": "j277-379",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "379",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Combine file reading, fixed-width extraction, casting and formatted export.",
+      "req": [
+        "Read the complete asset code and close the source.",
+        "Extract department and numeric identifier; construct the new label.",
+        "Create label.txt, write exactly one line, close and display it."
+      ],
+      "hints": [
+        "Use substring(0,2) for the department.",
+        "Use int(code.substring(2,4)).",
+        "Convert the number back to text with str()."
+      ],
+      "inlineHints": [
+        "Use substring(0,2) for the department.",
+        "Use int(code.substring(2,4)).",
+        "Convert the number back to text with str()."
+      ],
+      "developmentChecks": [
+        "Prepare AB0427.",
+        "Check department is AB and number is 427.",
+        "Check label.txt and screen both show AB-427; test ZZ0000."
+      ],
+      "tests": [
+        [
+          "AB0427",
+          "Screen: AB-427\nlabel.txt: AB-427",
+          "Normal"
+        ],
+        [
+          "ZZ0000",
+          "Screen: ZZ-0\nlabel.txt: ZZ-0",
+          "Boundary"
+        ],
+        [
+          "AA9999",
+          "Screen: AA-9999\nlabel.txt: AA-9999",
+          "Boundary"
+        ],
+        [
+          "XY0008",
+          "Screen: XY-8\nlabel.txt: XY-8",
+          "Normal"
+        ]
+      ],
+      "code": "source = open(\"asset.txt\")\ncode = source.readLine()\nsource.close()\ndepartment = code.substring(0,2)\nnumber = int(code.substring(2,4))\nlabel = department + \"-\" + str(number)\nnewFile(\"label.txt\")\ndestination = open(\"label.txt\")\ndestination.writeLine(label)\ndestination.close()\nprint(label)",
+      "extra": "Save the original asset code on a second line.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "REFORMAT ASSET LABELS",
+          "AB0427"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "AB0427",
+        "promptBefore": "Complete the trace table using the first test's file setup. / separates lines; | separates files. Destination files are initially absent where specified: ",
+        "headers": [
+          "Line",
+          "code",
+          "department",
+          "number",
+          "label",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "algorithm": "Read code → Extract fields → Format label → Write and display."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Read and close asset.txt"
+          ],
+          [
+            "process",
+            "Extract department and identifier"
+          ],
+          [
+            "process",
+            "Build label"
+          ],
+          [
+            "process",
+            "Create and write label.txt"
+          ],
+          [
+            "process",
+            "Close destination"
+          ],
+          [
+            "io",
+            "Display label"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-380-ocr-erl",
+    "challenge_id": "j277-380",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "380",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Combine corresponding fields from two files into a structured numeric export.",
+      "req": [
+        "Read two quantities and two prices, casting to integers, and close both sources.",
+        "Calculate both item costs, subtotal and payable amount.",
+        "Write both costs and subtotal to invoice.txt in order, close it, and display the payable amount."
+      ],
+      "hints": [
+        "Use separate file variables.",
+        "Multiply each quantity by its matching price.",
+        "Add the handling fee only to the displayed payable amount."
+      ],
+      "inlineHints": [
+        "Use separate file variables.",
+        "Multiply each quantity by its matching price.",
+        "Add the handling fee only to the displayed payable amount."
+      ],
+      "developmentChecks": [
+        "Prepare 2 / 3 | 4 / 5.",
+        "Check item costs 8 and 15 and subtotal 23.",
+        "Check invoice contains 8 / 15 / 23 and screen shows 26."
+      ],
+      "tests": [
+        [
+          "2 / 3 | 4 / 5",
+          "Screen: 26\ninvoice.txt: 8 / 15 / 23",
+          "Normal"
+        ],
+        [
+          "0 / 0 | 4 / 5",
+          "Screen: 3\ninvoice.txt: 0 / 0 / 0",
+          "Boundary"
+        ],
+        [
+          "1 / 1 | 0 / 0",
+          "Screen: 3\ninvoice.txt: 0 / 0 / 0",
+          "Boundary"
+        ],
+        [
+          "3 / 2 | 10 / 7",
+          "Screen: 47\ninvoice.txt: 30 / 14 / 44",
+          "Normal"
+        ]
+      ],
+      "code": "quantities = open(\"quantities.txt\")\nprices = open(\"prices.txt\")\nfirstQuantity = int(quantities.readLine())\nsecondQuantity = int(quantities.readLine())\nfirstPrice = int(prices.readLine())\nsecondPrice = int(prices.readLine())\nquantities.close()\nprices.close()\nfirstCost = firstQuantity * firstPrice\nsecondCost = secondQuantity * secondPrice\nsubtotal = firstCost + secondCost\npayable = subtotal + 3\nnewFile(\"invoice.txt\")\ninvoice = open(\"invoice.txt\")\ninvoice.writeLine(str(firstCost))\ninvoice.writeLine(str(secondCost))\ninvoice.writeLine(str(subtotal))\ninvoice.close()\nprint(payable)",
+      "extra": "Write the handling fee and payable amount as two additional lines.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "PREPARE A TWO-ITEM INVOICE",
+          "2 / 3 | 4 / 5"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "2 / 3 | 4 / 5",
+        "promptBefore": "Complete the trace table using the first test's file setup. / separates lines; | separates files. Destination files are initially absent where specified: ",
+        "headers": [
+          "Line",
+          "firstQuantity",
+          "secondQuantity",
+          "firstPrice",
+          "secondPrice",
+          "firstCost",
+          "secondCost",
+          "subtotal",
+          "payable",
+          "invoice.txt lines",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "algorithm": "Read matching quantity and price fields → Calculate costs and subtotal → Write report → Display payable."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Read quantity and price files"
+          ],
+          [
+            "process",
+            "Close sources"
+          ],
+          [
+            "process",
+            "Calculate line costs and subtotal"
+          ],
+          [
+            "process",
+            "Add handling fee"
+          ],
+          [
+            "process",
+            "Create invoice and write three lines"
+          ],
+          [
+            "process",
+            "Close invoice"
+          ],
+          [
+            "io",
+            "Display payable"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-381-ocr-erl",
+    "challenge_id": "j277-381",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "381",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Apply a compound decision to two stored numeric fields.",
+      "req": [
+        "Read and cast both values and close the file.",
+        "Use a compound condition to check both requirements.",
+        "Display exactly Accepted or Review."
+      ],
+      "hints": [
+        "Use int() on both lines.",
+        "Use score >= 50 AND completed == 1.",
+        "Use an else branch for every other valid record."
+      ],
+      "inlineHints": [
+        "Use int() on both lines.",
+        "Use score >= 50 AND completed == 1.",
+        "Use an else branch for every other valid record."
+      ],
+      "developmentChecks": [
+        "Prepare 49 / 1.",
+        "Check a completed record with score 49 is not accepted.",
+        "Test 50 / 1 and 50 / 0."
+      ],
+      "tests": [
+        [
+          "49 / 1",
+          "Review",
+          "Normal"
+        ],
+        [
+          "50 / 1",
+          "Accepted",
+          "Boundary"
+        ],
+        [
+          "50 / 0",
+          "Review",
+          "Boundary"
+        ],
+        [
+          "100 / 1",
+          "Accepted",
+          "Normal"
+        ],
+        [
+          "0 / 0",
+          "Review",
+          "Normal"
+        ]
+      ],
+      "code": "source = open(\"result.txt\")\nscore = int(source.readLine())\ncompleted = int(source.readLine())\nsource.close()\nif score >= 50 AND completed == 1 then\n    print(\"Accepted\")\nelse\n    print(\"Review\")\nendif",
+      "extra": "Save the decision in a separate new file.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CHECK A QUALIFICATION RECORD",
+          "49 / 1"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "49 / 1",
+        "promptBefore": "Complete the trace table using the first test's file setup. / separates lines; | separates files. Destination files are initially absent where specified: ",
+        "headers": [
+          "Line",
+          "score",
+          "completed",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          8
+        ],
+        "algorithm": "Read score and flag → Compare both conditions → Display decision."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Read and close result.txt"
+          ]
+        ],
+        "decision": "Score ≥ 50 AND completed = 1?",
+        "yes": "Output Accepted",
+        "no": "Output Review"
+      }
+    }
+  },
+  {
+    "id": "j277-382-ocr-erl",
+    "challenge_id": "j277-382",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "382",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Use nested selection to guard string extraction and conditionally write a file.",
+      "req": [
+        "Read the code, close the source and create and open route.txt.",
+        "Check length first, then extract and test the prefix only if length is six.",
+        "Write the prefix only if accepted; display Routed or Rejected and close the destination."
+      ],
+      "hints": [
+        "Initialise accepted = false.",
+        "Use a nested if after code.length == 6.",
+        "Use OR between the two allowed prefixes.",
+        "Initialise prefix before the condition-controlled block so the values remain available afterwards."
+      ],
+      "inlineHints": [
+        "Initialise accepted = false.",
+        "Use a nested if after code.length == 6.",
+        "Use OR between the two allowed prefixes.",
+        "Initialise prefix before the condition-controlled block so the values remain available afterwards."
+      ],
+      "developmentChecks": [
+        "Prepare AB1234 and check the prefix is AB.",
+        "Check route.txt contains AB and screen shows Routed.",
+        "Reset and test A; check no substring is attempted and the destination is empty."
+      ],
+      "tests": [
+        [
+          "AB1234",
+          "Screen: Routed\nroute.txt: AB",
+          "Normal"
+        ],
+        [
+          "CD0000",
+          "Screen: Routed\nroute.txt: CD",
+          "Normal"
+        ],
+        [
+          "AB123",
+          "Screen: Rejected\nroute.txt: Empty file",
+          "Invalid"
+        ],
+        [
+          "XY1234",
+          "Screen: Rejected\nroute.txt: Empty file",
+          "Invalid"
+        ],
+        [
+          "A",
+          "Screen: Rejected\nroute.txt: Empty file",
+          "Invalid"
+        ]
+      ],
+      "code": "source = open(\"dispatch.txt\")\ncode = source.readLine()\nsource.close()\nnewFile(\"route.txt\")\ndestination = open(\"route.txt\")\naccepted = false\nprefix = \"\"\nif code.length == 6 then\n    prefix = code.substring(0,2)\n    if prefix == \"AB\" OR prefix == \"CD\" then\n        accepted = true\n    endif\nendif\nif accepted == true then\n    destination.writeLine(prefix)\n    print(\"Routed\")\nelse\n    print(\"Rejected\")\nendif\ndestination.close()",
+      "extra": "Add a third allowed prefix.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "ROUTE A DISPATCH CODE",
+          "AB1234"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "AB1234",
+        "promptBefore": "Complete the trace table using the first test's file setup. / separates lines; | separates files. Destination files are initially absent where specified: ",
+        "headers": [
+          "Line",
+          "code",
+          "prefix",
+          "accepted",
+          "route.txt lines",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          14,
+          15,
+          16,
+          20
+        ],
+        "algorithm": "Initialise prefix → Read code → Create destination → Guard extraction by length → Test prefix → Write if accepted → Close."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Read code and create destination"
+          ],
+          [
+            "process",
+            "Check length before extracting prefix"
+          ]
+        ],
+        "decision": "Length six and prefix AB or CD?",
+        "yes": "Write prefix; output Routed; close",
+        "no": "Leave empty; output Rejected; close"
+      }
+    }
+  },
+  {
+    "id": "j277-383-ocr-erl",
+    "challenge_id": "j277-383",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "383",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Use nested EOF guards and compare two stored strings safely.",
+      "req": [
+        "Open labels.txt and initialise the result to Incomplete.",
+        "Guard each read using endOfFile(); compare the labels only if both exist.",
+        "Close the source and display the final result once."
+      ],
+      "hints": [
+        "Use if NOT source.endOfFile() then before each read.",
+        "Keep the default result unless two lines are available.",
+        "Place close() and print() outside both checks."
+      ],
+      "inlineHints": [
+        "Use if NOT source.endOfFile() then before each read.",
+        "Keep the default result unless two lines are available.",
+        "Place close() and print() outside both checks."
+      ],
+      "developmentChecks": [
+        "Prepare Red / Blue.",
+        "Check two reads occur and result is Mismatch.",
+        "Test one line and an empty file; neither should read past EOF."
+      ],
+      "tests": [
+        [
+          "Red / Blue",
+          "Mismatch",
+          "Normal"
+        ],
+        [
+          "Red / Red",
+          "Match",
+          "Normal"
+        ],
+        [
+          "Red",
+          "Incomplete",
+          "Boundary"
+        ],
+        [
+          "Empty file",
+          "Incomplete",
+          "Boundary"
+        ],
+        [
+          "Blue / Blue",
+          "Match",
+          "Normal"
+        ]
+      ],
+      "code": "source = open(\"labels.txt\")\nresult = \"Incomplete\"\nif NOT source.endOfFile() then\n    first = source.readLine()\n    if NOT source.endOfFile() then\n        second = source.readLine()\n        if first == second then\n            result = \"Match\"\n        else\n            result = \"Mismatch\"\n        endif\n    endif\nendif\nsource.close()\nprint(result)",
+      "extra": "Write the final result into a newly created check.txt.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CHECK A DUPLICATE LABEL",
+          "Red / Blue"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "Red / Blue",
+        "promptBefore": "Complete the trace table using the first test's file setup. / separates lines; | separates files. Destination files are initially absent where specified: ",
+        "headers": [
+          "Line",
+          "first",
+          "second",
+          "result",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          10,
+          14,
+          15
+        ],
+        "algorithm": "Open → Default Incomplete → Guard both reads → Compare if both exist → Close and display."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Open file; default Incomplete"
+          ],
+          [
+            "process",
+            "Check EOF before each read"
+          ]
+        ],
+        "decision": "Two lines available?",
+        "yes": "Compare; set Match or Mismatch; close and display",
+        "no": "Keep Incomplete; close and display"
+      }
+    }
+  },
+  {
+    "id": "j277-384-ocr-erl",
+    "challenge_id": "j277-384",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "384",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Filter an unknown number of records while maintaining a count and writing selected records.",
+      "req": [
+        "Open the source, create and open passes.txt and initialise count.",
+        "Loop until EOF; read and cast each score and write/count it only when at least 10.",
+        "Close both files and display the count."
+      ],
+      "hints": [
+        "Use while NOT source.endOfFile().",
+        "Put writeLine and count increment inside the if.",
+        "Use str(score) when writing."
+      ],
+      "inlineHints": [
+        "Use while NOT source.endOfFile().",
+        "Put writeLine and count increment inside the if.",
+        "Use str(score) when writing."
+      ],
+      "developmentChecks": [
+        "Prepare 4 / 10 / 12 / 9.",
+        "Check only 10 and 12 are written in order.",
+        "Check count is 2; test empty file and score 10."
+      ],
+      "tests": [
+        [
+          "4 / 10 / 12 / 9",
+          "Screen: 2\npasses.txt: 10 / 12",
+          "Normal"
+        ],
+        [
+          "Empty file",
+          "Screen: 0\npasses.txt: Empty file",
+          "Boundary"
+        ],
+        [
+          "10",
+          "Screen: 1\npasses.txt: 10",
+          "Boundary"
+        ],
+        [
+          "9 / 0",
+          "Screen: 0\npasses.txt: Empty file",
+          "Normal"
+        ],
+        [
+          "15 / 10 / 15",
+          "Screen: 3\npasses.txt: 15 / 10 / 15",
+          "Normal"
+        ]
+      ],
+      "code": "source = open(\"scores.txt\")\nnewFile(\"passes.txt\")\ndestination = open(\"passes.txt\")\ncount = 0\nwhile NOT source.endOfFile()\n    score = int(source.readLine())\n    if score >= 10 then\n        destination.writeLine(str(score))\n        count = count + 1\n    endif\nendwhile\nsource.close()\ndestination.close()\nprint(count)",
+      "extra": "Also report the count of rejected scores.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "EXPORT QUALIFYING SCORES",
+          "4 / 10 / 12 / 9"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "4 / 10 / 12 / 9",
+        "promptBefore": "Complete the trace table using the first test's file setup. / separates lines; | separates files. Destination files are initially absent where specified: ",
+        "headers": [
+          "Line",
+          "score",
+          "count",
+          "passes.txt lines",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          5,
+          6,
+          7,
+          8,
+          9,
+          5,
+          6,
+          7,
+          8,
+          9,
+          5,
+          6,
+          7,
+          5,
+          12,
+          13,
+          14
+        ],
+        "algorithm": "Open files → Loop and filter scores → Write and count passes → Close and display."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Open source and create destination"
+          ],
+          [
+            "process",
+            "Set count = 0"
+          ]
+        ],
+        "decision": "Not at EOF?",
+        "loop": [
+          [
+            "process",
+            "Read next score"
+          ],
+          [
+            "process",
+            "If score ≥ 10, write and increment count"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "Close both files"
+          ],
+          [
+            "io",
+            "Output count"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-385-ocr-erl",
+    "challenge_id": "j277-385",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "385",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Initialise extrema from the first real record and handle empty input safely.",
+      "req": [
+        "Open the file and check whether it is empty.",
+        "For a non-empty file use the first reading for both extrema, then loop over the remaining readings and update each as needed.",
+        "Display the correct result and close the file in all cases."
+      ],
+      "hints": [
+        "Check EOF before reading the first measurement.",
+        "Set highest and lowest to the first reading.",
+        "Use two independent if statements inside the loop."
+      ],
+      "inlineHints": [
+        "Check EOF before reading the first measurement.",
+        "Set highest and lowest to the first reading.",
+        "Use two independent if statements inside the loop."
+      ],
+      "developmentChecks": [
+        "Prepare 7 / 2 / 9 / 2.",
+        "Check highest and lowest begin at 7 and become 9 and 2.",
+        "Test empty file and a single zero."
+      ],
+      "tests": [
+        [
+          "7 / 2 / 9 / 2",
+          "9\n2",
+          "Normal"
+        ],
+        [
+          "Empty file",
+          "No readings",
+          "Boundary"
+        ],
+        [
+          "0",
+          "0\n0",
+          "Boundary"
+        ],
+        [
+          "5 / 5 / 5",
+          "5\n5",
+          "Normal"
+        ],
+        [
+          "2 / 8 / 1",
+          "8\n1",
+          "Normal"
+        ]
+      ],
+      "code": "source = open(\"readings.txt\")\nif source.endOfFile() then\n    print(\"No readings\")\nelse\n    reading = int(source.readLine())\n    highest = reading\n    lowest = reading\n    while NOT source.endOfFile()\n        reading = int(source.readLine())\n        if reading > highest then\n            highest = reading\n        endif\n        if reading < lowest then\n            lowest = reading\n        endif\n    endwhile\n    print(highest)\n    print(lowest)\nendif\nsource.close()",
+      "extra": "Display the range (highest minus lowest) as a third line for non-empty files.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "FIND THE READING RANGE",
+          "7 / 2 / 9 / 2"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "7 / 2 / 9 / 2",
+        "promptBefore": "Complete the trace table using the first test's file setup. / separates lines; | separates files. Destination files are initially absent where specified: ",
+        "headers": [
+          "Line",
+          "reading",
+          "highest",
+          "lowest",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          13,
+          14,
+          8,
+          9,
+          10,
+          11,
+          13,
+          8,
+          9,
+          10,
+          13,
+          8,
+          17,
+          18,
+          20
+        ],
+        "algorithm": "Guard empty file → Initialise extrema from first reading → Loop through remaining values → Display and close."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Open source"
+          ],
+          [
+            "process",
+            "If empty output No readings; otherwise initialise extrema from first reading"
+          ]
+        ],
+        "decision": "Non-empty file with unread lines?",
+        "loop": [
+          [
+            "process",
+            "Read next measurement"
+          ],
+          [
+            "process",
+            "Update highest or lowest when appropriate"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "For non-empty file output highest and lowest"
+          ],
+          [
+            "io",
+            "Close file"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-386-ocr-erl",
+    "challenge_id": "j277-386",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "386",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Track absolute record positions separately from the number of matching records.",
+      "req": [
+        "Open entries.txt and create matches.txt; initialise lineNumber and count to zero.",
+        "Read each line until EOF, increasing lineNumber for every record; write the number and increase count only for A.",
+        "Close both files and display count."
+      ],
+      "hints": [
+        "Increment lineNumber for every read.",
+        "Use entry == \"A\" for the match.",
+        "Write str(lineNumber), not str(count)."
+      ],
+      "inlineHints": [
+        "Increment lineNumber for every read.",
+        "Use entry == \"A\" for the match.",
+        "Write str(lineNumber), not str(count)."
+      ],
+      "developmentChecks": [
+        "Prepare A / B / A / C.",
+        "Check lineNumber reaches 4 and count reaches 2.",
+        "Check matches.txt contains 1 / 3; test no matches and empty file."
+      ],
+      "tests": [
+        [
+          "A / B / A / C",
+          "Screen: 2\nmatches.txt: 1 / 3",
+          "Normal"
+        ],
+        [
+          "Empty file",
+          "Screen: 0\nmatches.txt: Empty file",
+          "Boundary"
+        ],
+        [
+          "A",
+          "Screen: 1\nmatches.txt: 1",
+          "Boundary"
+        ],
+        [
+          "B / C",
+          "Screen: 0\nmatches.txt: Empty file",
+          "Normal"
+        ],
+        [
+          "A / A / A",
+          "Screen: 3\nmatches.txt: 1 / 2 / 3",
+          "Normal"
+        ]
+      ],
+      "code": "source = open(\"entries.txt\")\nnewFile(\"matches.txt\")\ndestination = open(\"matches.txt\")\nlineNumber = 0\ncount = 0\nwhile NOT source.endOfFile()\n    entry = source.readLine()\n    lineNumber = lineNumber + 1\n    if entry == \"A\" then\n        destination.writeLine(str(lineNumber))\n        count = count + 1\n    endif\nendwhile\nsource.close()\ndestination.close()\nprint(count)",
+      "extra": "Read the target from a separate one-line file instead of using A.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "INDEX MATCHING RECORDS",
+          "A / B / A / C"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "A / B / A / C",
+        "promptBefore": "Complete the trace table using the first test's file setup. / separates lines; | separates files. Destination files are initially absent where specified: ",
+        "headers": [
+          "Line",
+          "entry",
+          "lineNumber",
+          "count",
+          "matches.txt lines",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          6,
+          7,
+          8,
+          9,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          6,
+          7,
+          8,
+          9,
+          6,
+          14,
+          15,
+          16
+        ],
+        "algorithm": "Open files → Loop and increment position → Write positions of matches → Close and display count."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Open source and create destination"
+          ],
+          [
+            "process",
+            "Set lineNumber and count to zero"
+          ]
+        ],
+        "decision": "Not at EOF?",
+        "loop": [
+          [
+            "process",
+            "Read entry and increment lineNumber"
+          ],
+          [
+            "process",
+            "If entry equals A, write position and increment count"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "Close both files"
+          ],
+          [
+            "io",
+            "Output count"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-387-ocr-erl",
+    "challenge_id": "j277-387",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "387",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Combine reusable integer calculations, multiple fields and a structured export.",
+      "req": [
+        "Define boxesNeeded using DIV and return the rounded-up box count.",
+        "Read four values, calculate both box counts and both unused-space values.",
+        "Create packing.txt, write four results in order, close it and display total boxes."
+      ],
+      "hints": [
+        "Use (items + capacity - 1) DIV capacity.",
+        "Unused spaces = boxes * capacity - items.",
+        "Convert each result with str() before writeLine()."
+      ],
+      "inlineHints": [
+        "Use (items + capacity - 1) DIV capacity.",
+        "Unused spaces = boxes * capacity - items.",
+        "Convert each result with str() before writeLine()."
+      ],
+      "developmentChecks": [
+        "Prepare 17 / 8 / 5 / 4; check box counts 4 and 2.",
+        "Check unused spaces are 3 and 0.",
+        "Check the file contains 4 / 3 / 2 / 0 and screen shows 6; test zero items."
+      ],
+      "tests": [
+        [
+          "17 / 8 / 5 / 4",
+          "Screen: 6\npacking.txt: 4 / 3 / 2 / 0",
+          "Normal"
+        ],
+        [
+          "0 / 0 / 5 / 4",
+          "Screen: 0\npacking.txt: 0 / 0 / 0 / 0",
+          "Boundary"
+        ],
+        [
+          "10 / 9 / 5 / 3",
+          "Screen: 5\npacking.txt: 2 / 0 / 3 / 0",
+          "Boundary"
+        ],
+        [
+          "1 / 1 / 8 / 10",
+          "Screen: 2\npacking.txt: 1 / 7 / 1 / 9",
+          "Normal"
+        ],
+        [
+          "4 / 2 / 1 / 1",
+          "Screen: 6\npacking.txt: 4 / 0 / 2 / 0",
+          "Boundary"
+        ]
+      ],
+      "code": "function boxesNeeded(items,capacity)\n    return (items + capacity - 1) DIV capacity\nendfunction\nsource = open(\"order.txt\")\nfirstItems = int(source.readLine())\nsecondItems = int(source.readLine())\nfirstCapacity = int(source.readLine())\nsecondCapacity = int(source.readLine())\nsource.close()\nfirstBoxes = boxesNeeded(firstItems,firstCapacity)\nsecondBoxes = boxesNeeded(secondItems,secondCapacity)\nfirstUnused = firstBoxes * firstCapacity - firstItems\nsecondUnused = secondBoxes * secondCapacity - secondItems\nnewFile(\"packing.txt\")\ndestination = open(\"packing.txt\")\ndestination.writeLine(str(firstBoxes))\ndestination.writeLine(str(firstUnused))\ndestination.writeLine(str(secondBoxes))\ndestination.writeLine(str(secondUnused))\ndestination.close()\nprint(firstBoxes + secondBoxes)",
+      "extra": "Add combined unused spaces as a fifth line.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "PACK THE WAREHOUSE ORDER",
+          "17 / 8 / 5 / 4"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "17 / 8 / 5 / 4",
+        "promptBefore": "Trace the first test using the specified initial file contents. / separates lines; | separates files. Destinations are initially absent where specified: ",
+        "headers": [
+          "Line",
+          "firstItems",
+          "secondItems",
+          "firstCapacity",
+          "secondCapacity",
+          "firstBoxes",
+          "items",
+          "capacity",
+          "secondBoxes",
+          "firstUnused",
+          "secondUnused",
+          "packing.txt lines",
+          "Output"
+        ],
+        "execution": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          1,
+          2,
+          11,
+          1,
+          2,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "algorithm": "Read order → Call function for each product → Calculate unused spaces → Save four fields → Display combined boxes."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Read four fields; close source"
+          ],
+          [
+            "process",
+            "Call boxesNeeded twice"
+          ],
+          [
+            "process",
+            "Calculate unused spaces"
+          ],
+          [
+            "process",
+            "Create and write packing.txt"
+          ],
+          [
+            "process",
+            "Close destination"
+          ],
+          [
+            "io",
+            "Display combined box count"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-388-ocr-erl",
+    "challenge_id": "j277-388",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "388",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Separate stored text representation from numeric presentation using a helper function.",
+      "req": [
+        "Read both source fields and close both files.",
+        "Define replaceVenue and preserve the original six digits in the revised record.",
+        "Save the revised record, close the destination, and display the decoded row and ticket number."
+      ],
+      "hints": [
+        "Use record.substring(3,6) for the unchanged suffix.",
+        "Extract row with substring(3,2) and ticket with substring(5,4).",
+        "Cast only the displayed fields to integers; do not cast the saved suffix."
+      ],
+      "inlineHints": [
+        "Use record.substring(3,6) for the unchanged suffix.",
+        "Extract row with substring(3,2) and ticket with substring(5,4).",
+        "Cast only the displayed fields to integers; do not cast the saved suffix."
+      ],
+      "developmentChecks": [
+        "Prepare NOR030027 | LON.",
+        "Check revised record is LON030027.",
+        "Check output is 3:27 and saved digits retain leading zeros."
+      ],
+      "tests": [
+        [
+          "NOR030027 | LON",
+          "Screen: 3:27\nrevised.txt: LON030027",
+          "Normal"
+        ],
+        [
+          "ABC000000 | XYZ",
+          "Screen: 0:0\nrevised.txt: XYZ000000",
+          "Boundary"
+        ],
+        [
+          "AAA999999 | BBB",
+          "Screen: 99:9999\nrevised.txt: BBB999999",
+          "Boundary"
+        ],
+        [
+          "YRK120005 | YRK",
+          "Screen: 12:5\nrevised.txt: YRK120005",
+          "Normal"
+        ],
+        [
+          "CAM010010 | NOR",
+          "Screen: 1:10\nrevised.txt: NOR010010",
+          "Normal"
+        ]
+      ],
+      "code": "function replaceVenue(record,newVenue)\n    return newVenue + record.substring(3,6)\nendfunction\nticket = open(\"ticket.txt\")\nupdate = open(\"update.txt\")\noriginal = ticket.readLine()\nvenue = update.readLine()\nticket.close()\nupdate.close()\nrevised = replaceVenue(original,venue)\nrowNumber = int(revised.substring(3,2))\nticketNumber = int(revised.substring(5,4))\nnewFile(\"revised.txt\")\ndestination = open(\"revised.txt\")\ndestination.writeLine(revised)\ndestination.close()\nprint(str(rowNumber) + \":\" + str(ticketNumber))",
+      "extra": "Save the original record in a separate backup file.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CORRECT A FIXED-WIDTH RECORD",
+          "NOR030027 | LON"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "NOR030027 | LON",
+        "promptBefore": "Trace the first test using the specified initial file contents. / separates lines; | separates files. Destinations are initially absent where specified: ",
+        "headers": [
+          "Line",
+          "original",
+          "venue",
+          "revised",
+          "record",
+          "newVenue",
+          "rowNumber",
+          "ticketNumber",
+          "Output"
+        ],
+        "execution": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          1,
+          2,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "algorithm": "Read record and new venue → Replace prefix → Decode numeric fields → Save preserved record → Display decoded fields."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Read and close both source files"
+          ],
+          [
+            "process",
+            "Call replaceVenue"
+          ],
+          [
+            "process",
+            "Decode row and ticket"
+          ],
+          [
+            "process",
+            "Create and write revised.txt"
+          ],
+          [
+            "process",
+            "Close destination"
+          ],
+          [
+            "io",
+            "Display row:ticket"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-389-ocr-erl",
+    "challenge_id": "j277-389",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "389",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Transform numeric fields into a structured report using reusable formatting and signed arithmetic.",
+      "req": [
+        "Define coordinateText with two parameters; read and cast four fields.",
+        "Calculate destination coordinates and squared distance.",
+        "Create card.txt, write the three required lines, close and display the destination."
+      ],
+      "hints": [
+        "Add horizontal movement to start x, and vertical movement to start y.",
+        "Use dx * dx + dy * dy for squared distance.",
+        "Call coordinateText for both start and destination."
+      ],
+      "inlineHints": [
+        "Add horizontal movement to start x, and vertical movement to start y.",
+        "Use dx * dx + dy * dy for squared distance.",
+        "Call coordinateText for both start and destination."
+      ],
+      "developmentChecks": [
+        "Prepare 3 / 4 / -2 / 5.",
+        "Check destination is 1,9 and squared distance is 29.",
+        "Check card contains 3,4 / 1,9 / 29; test no movement."
+      ],
+      "tests": [
+        [
+          "3 / 4 / -2 / 5",
+          "Screen: 1,9\ncard.txt: 3,4 / 1,9 / 29",
+          "Normal"
+        ],
+        [
+          "0 / 0 / 0 / 0",
+          "Screen: 0,0\ncard.txt: 0,0 / 0,0 / 0",
+          "Boundary"
+        ],
+        [
+          "-3 / -4 / 3 / 4",
+          "Screen: 0,0\ncard.txt: -3,-4 / 0,0 / 25",
+          "Normal"
+        ],
+        [
+          "2 / 2 / -5 / -2",
+          "Screen: -3,0\ncard.txt: 2,2 / -3,0 / 29",
+          "Normal"
+        ],
+        [
+          "10 / 10 / 0 / -1",
+          "Screen: 10,9\ncard.txt: 10,10 / 10,9 / 1",
+          "Normal"
+        ]
+      ],
+      "code": "function coordinateText(x,y)\n    return str(x) + \",\" + str(y)\nendfunction\nsource = open(\"route.txt\")\nstartX = int(source.readLine())\nstartY = int(source.readLine())\ndx = int(source.readLine())\ndy = int(source.readLine())\nsource.close()\nendX = startX + dx\nendY = startY + dy\ndistanceSquared = dx * dx + dy * dy\nstartText = coordinateText(startX,startY)\nendText = coordinateText(endX,endY)\nnewFile(\"card.txt\")\ndestination = open(\"card.txt\")\ndestination.writeLine(startText)\ndestination.writeLine(endText)\ndestination.writeLine(str(distanceSquared))\ndestination.close()\nprint(endText)",
+      "extra": "Save the signed movements as an additional coordinate pair.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "RECONSTRUCT A ROUTE CARD",
+          "3 / 4 / -2 / 5"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "3 / 4 / -2 / 5",
+        "promptBefore": "Trace the first test using the specified initial file contents. / separates lines; | separates files. Destinations are initially absent where specified: ",
+        "headers": [
+          "Line",
+          "startX",
+          "startY",
+          "dx",
+          "dy",
+          "endX",
+          "endY",
+          "distanceSquared",
+          "startText",
+          "x",
+          "y",
+          "endText",
+          "Output"
+        ],
+        "execution": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          1,
+          2,
+          14,
+          1,
+          2,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "algorithm": "Read route → Calculate destination and squared distance → Format both coordinates → Save report → Display destination."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Read four route fields; close source"
+          ],
+          [
+            "process",
+            "Calculate destination and distance squared"
+          ],
+          [
+            "process",
+            "Call coordinateText twice"
+          ],
+          [
+            "process",
+            "Write three lines to card.txt"
+          ],
+          [
+            "process",
+            "Close destination"
+          ],
+          [
+            "io",
+            "Display destination"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-390-ocr-erl",
+    "challenge_id": "j277-390",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "390",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Select a signed discrepancy category and format its magnitude consistently.",
+      "req": [
+        "Read and cast both counts, close sources and calculate the signed difference.",
+        "Use selection to distinguish shortage, surplus and balanced stock.",
+        "Write the formatted result to a newly created file and display it."
+      ],
+      "hints": [
+        "Compute counted - expected.",
+        "For shortage use 0 - difference to get a positive value.",
+        "Build one message and write it after selection.",
+        "Initialise message before the condition-controlled block so the values remain available afterwards."
+      ],
+      "inlineHints": [
+        "Compute counted - expected.",
+        "For shortage use 0 - difference to get a positive value.",
+        "Build one message and write it after selection.",
+        "Initialise message before the condition-controlled block so the values remain available afterwards."
+      ],
+      "developmentChecks": [
+        "Prepare 12 | 9; check difference is -3.",
+        "Check message is Shortage 3.",
+        "Test equal values and a surplus."
+      ],
+      "tests": [
+        [
+          "12 | 9",
+          "Screen: Shortage 3\ndiscrepancy.txt: Shortage 3",
+          "Normal"
+        ],
+        [
+          "9 | 12",
+          "Screen: Surplus 3\ndiscrepancy.txt: Surplus 3",
+          "Normal"
+        ],
+        [
+          "0 | 0",
+          "Screen: Balanced\ndiscrepancy.txt: Balanced",
+          "Boundary"
+        ],
+        [
+          "5 | 4",
+          "Screen: Shortage 1\ndiscrepancy.txt: Shortage 1",
+          "Boundary"
+        ],
+        [
+          "5 | 6",
+          "Screen: Surplus 1\ndiscrepancy.txt: Surplus 1",
+          "Boundary"
+        ],
+        [
+          "8 | 8",
+          "Screen: Balanced\ndiscrepancy.txt: Balanced",
+          "Normal"
+        ]
+      ],
+      "code": "expectedFile = open(\"expected.txt\")\ncountedFile = open(\"counted.txt\")\nexpected = int(expectedFile.readLine())\ncounted = int(countedFile.readLine())\nexpectedFile.close()\ncountedFile.close()\ndifference = counted - expected\nmessage = \"\"\nif difference == 0 then\n    message = \"Balanced\"\nelseif difference > 0 then\n    message = \"Surplus \" + str(difference)\nelse\n    message = \"Shortage \" + str(0 - difference)\nendif\nnewFile(\"discrepancy.txt\")\ndestination = open(\"discrepancy.txt\")\ndestination.writeLine(message)\ndestination.close()\nprint(message)",
+      "extra": "Save expected and counted values on two further lines.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "RESOLVE A STOCK DISCREPANCY",
+          "12 | 9"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "12 | 9",
+        "promptBefore": "Trace the first test using the specified initial file contents. / separates lines; | separates files. Destinations are initially absent where specified: ",
+        "headers": [
+          "Line",
+          "expected",
+          "counted",
+          "difference",
+          "message",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          14,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "algorithm": "Initialise message → Read counts → Calculate signed difference → Select message → Write and display."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Read both counts; close sources"
+          ],
+          [
+            "process",
+            "Calculate counted minus expected"
+          ]
+        ],
+        "decision": "Difference zero?",
+        "yes": "Set Balanced; save and display",
+        "no": "Check sign; set Surplus or Shortage with magnitude; save and display"
+      }
+    }
+  },
+  {
+    "id": "j277-391-ocr-erl",
+    "challenge_id": "j277-391",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "391",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Use a reusable Boolean rule and conditional multi-line file output.",
+      "req": [
+        "Read all fields and close both sources; define canBook with four parameters.",
+        "Use the returned Boolean to determine the decision and calculate remaining places only for acceptance.",
+        "Create decision.txt; write the correct lines for each branch, close and display the decision."
+      ],
+      "hints": [
+        "Parenthesise the OR condition before combining it with AND.",
+        "Check places <= available.",
+        "Write the remaining count only inside the accepted branch.",
+        "Initialise message before the condition-controlled block so the values remain available afterwards."
+      ],
+      "inlineHints": [
+        "Parenthesise the OR condition before combining it with AND.",
+        "Check places <= available.",
+        "Write the remaining count only inside the accepted branch.",
+        "Initialise message before the condition-controlled block so the values remain available afterwards."
+      ],
+      "developmentChecks": [
+        "Prepare 2 / Y / P | 3; check true and remaining 1.",
+        "Check 2 / N / P | 3 is rejected despite enough space.",
+        "Test exact capacity and insufficient capacity."
+      ],
+      "tests": [
+        [
+          "2 / Y / P | 3",
+          "Screen: Accepted\ndecision.txt: Accepted / 1",
+          "Normal"
+        ],
+        [
+          "2 / N / P | 3",
+          "Screen: Rejected\ndecision.txt: Rejected",
+          "Normal"
+        ],
+        [
+          "3 / N / O | 3",
+          "Screen: Accepted\ndecision.txt: Accepted / 0",
+          "Boundary"
+        ],
+        [
+          "4 / Y / O | 3",
+          "Screen: Rejected\ndecision.txt: Rejected",
+          "Boundary"
+        ],
+        [
+          "1 / Y / P | 0",
+          "Screen: Rejected\ndecision.txt: Rejected",
+          "Boundary"
+        ],
+        [
+          "1 / N / O | 2",
+          "Screen: Accepted\ndecision.txt: Accepted / 1",
+          "Normal"
+        ]
+      ],
+      "code": "function canBook(places,available,member,session)\n    return places <= available AND (member == \"Y\" OR session == \"O\")\nendfunction\nrequest = open(\"request.txt\")\ncapacity = open(\"capacity.txt\")\nplaces = int(request.readLine())\nmember = request.readLine()\nsession = request.readLine()\navailable = int(capacity.readLine())\nrequest.close()\ncapacity.close()\nnewFile(\"decision.txt\")\ndestination = open(\"decision.txt\")\nmessage = \"\"\nif canBook(places,available,member,session) then\n    message = \"Accepted\"\n    remaining = available - places\n    destination.writeLine(message)\n    destination.writeLine(str(remaining))\nelse\n    message = \"Rejected\"\n    destination.writeLine(message)\nendif\ndestination.close()\nprint(message)",
+      "extra": "For accepted requests also save the session code.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "AUTHORISE A RESERVATION",
+          "2 / Y / P | 3"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "2 / Y / P | 3",
+        "promptBefore": "Trace the first test using the specified initial file contents. / separates lines; | separates files. Destinations are initially absent where specified: ",
+        "headers": [
+          "Line",
+          "places",
+          "available",
+          "member",
+          "session",
+          "remaining",
+          "message",
+          "Output"
+        ],
+        "execution": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          1,
+          2,
+          16,
+          17,
+          18,
+          19,
+          24,
+          25
+        ],
+        "algorithm": "Initialise message → Read request and capacity → Call Boolean function → Write decision and optional remainder → Close and display."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Read and close both sources"
+          ],
+          [
+            "process",
+            "Create destination; call canBook"
+          ]
+        ],
+        "decision": "Fits capacity AND (member or off-peak)?",
+        "yes": "Write Accepted and remaining; close and display",
+        "no": "Write Rejected; close and display"
+      }
+    }
+  },
+  {
+    "id": "j277-392-ocr-erl",
+    "challenge_id": "j277-392",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "392",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Combine nested EOF guards, exact record length and safe conditional export.",
+      "req": [
+        "Read at most two lines with EOF guards; initialise valid to false.",
+        "Check identifier length, status and that no third line exists.",
+        "Create verified.txt, conditionally write identifier, close files and display the result."
+      ],
+      "hints": [
+        "Nest checks so no readLine() occurs at EOF.",
+        "After the second read, endOfFile() must be true.",
+        "Only reference identifier for output when valid is true.",
+        "Initialise identifier before the condition-controlled block so the values remain available afterwards."
+      ],
+      "inlineHints": [
+        "Nest checks so no readLine() occurs at EOF.",
+        "After the second read, endOfFile() must be true.",
+        "Only reference identifier for output when valid is true.",
+        "Initialise identifier before the condition-controlled block so the values remain available afterwards."
+      ],
+      "developmentChecks": [
+        "Prepare AB12 / READY; check valid is true.",
+        "Test AB12 / READY / EXTRA; check the third line causes rejection.",
+        "Test empty and one-line files without reading beyond EOF."
+      ],
+      "tests": [
+        [
+          "AB12 / READY",
+          "Screen: Valid\nverified.txt: AB12",
+          "Normal"
+        ],
+        [
+          "Empty file",
+          "Screen: Invalid\nverified.txt: Empty file",
+          "Invalid"
+        ],
+        [
+          "AB12",
+          "Screen: Invalid\nverified.txt: Empty file",
+          "Invalid"
+        ],
+        [
+          "AB12 / READY / EXTRA",
+          "Screen: Invalid\nverified.txt: Empty file",
+          "Invalid"
+        ],
+        [
+          "ABC / READY",
+          "Screen: Invalid\nverified.txt: Empty file",
+          "Invalid"
+        ],
+        [
+          "AB12 / WAIT",
+          "Screen: Invalid\nverified.txt: Empty file",
+          "Invalid"
+        ]
+      ],
+      "code": "source = open(\"submission.txt\")\nvalid = false\nidentifier = \"\"\nif NOT source.endOfFile() then\n    identifier = source.readLine()\n    if NOT source.endOfFile() then\n        status = source.readLine()\n        if source.endOfFile() AND identifier.length == 4 AND status == \"READY\" then\n            valid = true\n        endif\n    endif\nendif\nsource.close()\nnewFile(\"verified.txt\")\ndestination = open(\"verified.txt\")\nif valid == true then\n    destination.writeLine(identifier)\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif\ndestination.close()",
+      "extra": "Store a rejection reason in a separate new file.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "VERIFY A TWO-LINE SUBMISSION",
+          "AB12 / READY"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "AB12 / READY",
+        "promptBefore": "Trace the first test using the specified initial file contents. / separates lines; | separates files. Destinations are initially absent where specified: ",
+        "headers": [
+          "Line",
+          "identifier",
+          "status",
+          "valid",
+          "verified.txt lines",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          22
+        ],
+        "algorithm": "Initialise identifier → Guard both reads → Verify exact length and EOF → Close source → Write only valid identifier → Close destination."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Open source; default invalid"
+          ],
+          [
+            "process",
+            "Guard reads and check exact two-line format"
+          ],
+          [
+            "process",
+            "Close source; create destination"
+          ]
+        ],
+        "decision": "Valid identifier and READY with no extra line?",
+        "yes": "Write identifier and display Valid; close",
+        "no": "Leave empty and display Invalid; close"
+      }
+    }
+  },
+  {
+    "id": "j277-393-ocr-erl",
+    "challenge_id": "j277-393",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "393",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Process two unequal-length streams safely and track record positions across multiple loops.",
+      "req": [
+        "Open both sources, create the destination and initialise position and count.",
+        "Loop while both files have lines, comparing paired names and recording unequal positions.",
+        "Use separate loops for any extra lines, writing their positions. Close files and display mismatch count."
+      ],
+      "hints": [
+        "Use NOT planned.endOfFile() AND NOT actual.endOfFile() for paired reads.",
+        "Increment position on every paired or unpaired line.",
+        "Each unmatched extra line counts as one mismatch."
+      ],
+      "inlineHints": [
+        "Use NOT planned.endOfFile() AND NOT actual.endOfFile() for paired reads.",
+        "Increment position on every paired or unpaired line.",
+        "Each unmatched extra line counts as one mismatch."
+      ],
+      "developmentChecks": [
+        "Prepare A / B / C | A / X; paired mismatch at 2.",
+        "Check extra planned record produces mismatch at 3.",
+        "Test both empty and actual longer."
+      ],
+      "tests": [
+        [
+          "A / B / C | A / X",
+          "Screen: 2\nmismatches.txt: 2 / 3",
+          "Normal"
+        ],
+        [
+          "Empty file | Empty file",
+          "Screen: 0\nmismatches.txt: Empty file",
+          "Boundary"
+        ],
+        [
+          "A | A / B / C",
+          "Screen: 2\nmismatches.txt: 2 / 3",
+          "Normal"
+        ],
+        [
+          "Empty file | A",
+          "Screen: 1\nmismatches.txt: 1",
+          "Boundary"
+        ],
+        [
+          "A / B | A / B",
+          "Screen: 0\nmismatches.txt: Empty file",
+          "Normal"
+        ],
+        [
+          "A / B | X / Y",
+          "Screen: 2\nmismatches.txt: 1 / 2",
+          "Normal"
+        ]
+      ],
+      "code": "planned = open(\"planned.txt\")\nactual = open(\"actual.txt\")\nnewFile(\"mismatches.txt\")\ndestination = open(\"mismatches.txt\")\nposition = 0\ncount = 0\nwhile NOT planned.endOfFile() AND NOT actual.endOfFile()\n    plannedName = planned.readLine()\n    actualName = actual.readLine()\n    position = position + 1\n    if plannedName != actualName then\n        destination.writeLine(str(position))\n        count = count + 1\n    endif\nendwhile\nwhile NOT planned.endOfFile()\n    plannedName = planned.readLine()\n    position = position + 1\n    destination.writeLine(str(position))\n    count = count + 1\nendwhile\nwhile NOT actual.endOfFile()\n    actualName = actual.readLine()\n    position = position + 1\n    destination.writeLine(str(position))\n    count = count + 1\nendwhile\nplanned.close()\nactual.close()\ndestination.close()\nprint(count)",
+      "extra": "Write the planned and actual names alongside each unequal paired position.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "COMPARE PARALLEL REGISTERS",
+          "A / B / C | A / X"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "A / B / C | A / X",
+        "promptBefore": "Trace the first test using the specified initial file contents. / separates lines; | separates files. Destinations are initially absent where specified: ",
+        "headers": [
+          "Line",
+          "position",
+          "plannedName",
+          "actualName",
+          "count",
+          "mismatches.txt lines",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          7,
+          16,
+          17,
+          18,
+          19,
+          20,
+          16,
+          22,
+          28,
+          29,
+          30,
+          31
+        ],
+        "algorithm": "Compare paired records until either EOF → Process leftovers in each file → Close and display count."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Open both files and create destination"
+          ],
+          [
+            "process",
+            "Set position and count to 0"
+          ]
+        ],
+        "decision": "Both sources have unread lines?",
+        "loop": [
+          [
+            "process",
+            "Read paired records; increment position"
+          ],
+          [
+            "process",
+            "If unequal, write position and increment count"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "Loop through remaining planned lines; write positions"
+          ],
+          [
+            "process",
+            "Loop through remaining actual lines; write positions"
+          ],
+          [
+            "process",
+            "Close all files"
+          ],
+          [
+            "io",
+            "Display count"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-394-ocr-erl",
+    "challenge_id": "j277-394",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "394",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Maintain current-run state and flush the final run after the EOF loop.",
+      "req": [
+        "Open source and create destination; guard the initial read against EOF.",
+        "Track current value and run length; write and count a run whenever a different value arrives.",
+        "After the loop write the last pending run, close both files and display the run count."
+      ],
+      "hints": [
+        "Start a non-empty file with runLength = 1.",
+        "On a change, write the old value and count before resetting them.",
+        "Only flush the last run inside the non-empty-file branch."
+      ],
+      "inlineHints": [
+        "Start a non-empty file with runLength = 1.",
+        "On a change, write the old value and count before resetting them.",
+        "Only flush the last run inside the non-empty-file branch."
+      ],
+      "developmentChecks": [
+        "Prepare A / A / B / A; check runs A:2, B:1, A:1.",
+        "Check final run is written even at EOF.",
+        "Test empty file and a single repeated value."
+      ],
+      "tests": [
+        [
+          "A / A / B / A",
+          "Screen: 3\nruns.txt: A:2 / B:1 / A:1",
+          "Normal"
+        ],
+        [
+          "Empty file",
+          "Screen: 0\nruns.txt: Empty file",
+          "Boundary"
+        ],
+        [
+          "X",
+          "Screen: 1\nruns.txt: X:1",
+          "Boundary"
+        ],
+        [
+          "X / X / X",
+          "Screen: 1\nruns.txt: X:3",
+          "Normal"
+        ],
+        [
+          "A / B / C",
+          "Screen: 3\nruns.txt: A:1 / B:1 / C:1",
+          "Normal"
+        ],
+        [
+          "B / B / A / A",
+          "Screen: 2\nruns.txt: B:2 / A:2",
+          "Normal"
+        ]
+      ],
+      "code": "source = open(\"readings.txt\")\nnewFile(\"runs.txt\")\ndestination = open(\"runs.txt\")\nrunCount = 0\nif NOT source.endOfFile() then\n    currentValue = source.readLine()\n    runLength = 1\n    while NOT source.endOfFile()\n        value = source.readLine()\n        if value == currentValue then\n            runLength = runLength + 1\n        else\n            destination.writeLine(currentValue + \":\" + str(runLength))\n            runCount = runCount + 1\n            currentValue = value\n            runLength = 1\n        endif\n    endwhile\n    destination.writeLine(currentValue + \":\" + str(runLength))\n    runCount = runCount + 1\nendif\nsource.close()\ndestination.close()\nprint(runCount)",
+      "extra": "Display the greatest run length as an additional output.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "COMPRESS REPEATED READINGS",
+          "A / A / B / A"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "A / A / B / A",
+        "promptBefore": "Trace the first test using the specified initial file contents. / separates lines; | separates files. Destinations are initially absent where specified: ",
+        "headers": [
+          "Line",
+          "currentValue",
+          "value",
+          "runLength",
+          "runCount",
+          "runs.txt lines",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          8,
+          9,
+          10,
+          13,
+          14,
+          15,
+          16,
+          8,
+          9,
+          10,
+          13,
+          14,
+          15,
+          16,
+          8,
+          19,
+          20,
+          22,
+          23,
+          24
+        ],
+        "algorithm": "Guard first read → Accumulate consecutive repeats → Write completed runs on changes → Flush final run → Close and display."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Open source and create destination"
+          ],
+          [
+            "process",
+            "Set runCount to 0; if non-empty read first value and set runLength = 1"
+          ]
+        ],
+        "decision": "Non-empty source with unread lines?",
+        "loop": [
+          [
+            "process",
+            "Read next value"
+          ],
+          [
+            "process",
+            "If same, increment runLength; otherwise write previous run and reset"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "For non-empty source write and count final run"
+          ],
+          [
+            "process",
+            "Close both files"
+          ],
+          [
+            "io",
+            "Display runCount"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-395-ocr-erl",
+    "challenge_id": "j277-395",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "395",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Process variable-length multi-line records with a guarded partial-record branch and filtered export.",
+      "req": [
+        "Open source, create destination and initialise completeCount and status.",
+        "Loop through names; check EOF before reading each score, update complete count and export only qualifying records.",
+        "Set Incomplete for a missing final score; close files and display count and status."
+      ],
+      "hints": [
+        "Read the name first, then check source.endOfFile().",
+        "Increment completeCount only after reading a score.",
+        "Keep status Complete unless the final name has no score."
+      ],
+      "inlineHints": [
+        "Read the name first, then check source.endOfFile().",
+        "Increment completeCount only after reading a score.",
+        "Keep status Complete unless the final name has no score."
+      ],
+      "developmentChecks": [
+        "Prepare Ada / 80 / Ben / 79 / Cy; check complete count is 2.",
+        "Check only Ada:80 is saved and status is Incomplete.",
+        "Test a score of 80, empty input and a single name."
+      ],
+      "tests": [
+        [
+          "Ada / 80 / Ben / 79 / Cy",
+          "Screen: 2\nIncomplete\nfinalists.txt: Ada:80",
+          "Normal"
+        ],
+        [
+          "Empty file",
+          "Screen: 0\nComplete\nfinalists.txt: Empty file",
+          "Boundary"
+        ],
+        [
+          "Ada",
+          "Screen: 0\nIncomplete\nfinalists.txt: Empty file",
+          "Boundary"
+        ],
+        [
+          "Ada / 79",
+          "Screen: 1\nComplete\nfinalists.txt: Empty file",
+          "Boundary"
+        ],
+        [
+          "Ada / 80 / Ben / 100",
+          "Screen: 2\nComplete\nfinalists.txt: Ada:80 / Ben:100",
+          "Boundary"
+        ],
+        [
+          "Ada / 0 / Ben / 81 / Cy / 80",
+          "Screen: 3\nComplete\nfinalists.txt: Ben:81 / Cy:80",
+          "Normal"
+        ]
+      ],
+      "code": "source = open(\"results.txt\")\nnewFile(\"finalists.txt\")\ndestination = open(\"finalists.txt\")\ncompleteCount = 0\nstatus = \"Complete\"\nwhile NOT source.endOfFile()\n    name = source.readLine()\n    if source.endOfFile() then\n        status = \"Incomplete\"\n    else\n        score = int(source.readLine())\n        completeCount = completeCount + 1\n        if score >= 80 then\n            destination.writeLine(name + \":\" + str(score))\n        endif\n    endif\nendwhile\nsource.close()\ndestination.close()\nprint(completeCount)\nprint(status)",
+      "extra": "Also display the number of finalists exported.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "AUDIT PAIRED SCORE RECORDS",
+          "Ada / 80 / Ben / 79 / Cy"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "Ada / 80 / Ben / 79 / Cy",
+        "promptBefore": "Trace the first test using the specified initial file contents. / separates lines; | separates files. Destinations are initially absent where specified: ",
+        "headers": [
+          "Line",
+          "name",
+          "score",
+          "completeCount",
+          "status",
+          "finalists.txt lines",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          11,
+          12,
+          13,
+          14,
+          6,
+          7,
+          8,
+          11,
+          12,
+          13,
+          6,
+          7,
+          8,
+          9,
+          6,
+          18,
+          19,
+          20,
+          21
+        ],
+        "algorithm": "Read name → Guard missing score → Count complete record and conditionally export → Repeat until EOF → Close and report."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Open source and create destination"
+          ],
+          [
+            "process",
+            "Set completeCount = 0; status Complete"
+          ]
+        ],
+        "decision": "Unread name available?",
+        "loop": [
+          [
+            "process",
+            "Read name"
+          ],
+          [
+            "process",
+            "If EOF set Incomplete; otherwise read score and count record"
+          ],
+          [
+            "process",
+            "For complete records scoring at least 80 write name:score"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "Close files"
+          ],
+          [
+            "io",
+            "Display count and status"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-396-ocr-erl",
+    "challenge_id": "j277-396",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "396",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Random number generation"
+      ],
+      "learningFocus": "Use inclusive lower and upper integer bounds.",
+      "req": [
+        "Generate a random integer from 10 to 20 (including both).",
+        "Store the result in a variable named locker.",
+        "Display locker."
+      ],
+      "hints": [
+        "Use random(10,20).",
+        "Assign the result to locker.",
+        "Use print(locker)."
+      ],
+      "inlineHints": [
+        "Use random(10,20).",
+        "Assign the result to locker.",
+        "Use print(locker)."
+      ],
+      "developmentChecks": [
+        "Check the lower bound is 10, not 0.",
+        "Run several times and check every result is an integer from 10 to 20.",
+        "Temporarily use 10 and 20 to test the display; restore random generation."
+      ],
+      "tests": [
+        [
+          "Repeated normal runs (no input)",
+          "One integer from 10 to 20 inclusive.",
+          "Normal"
+        ],
+        [
+          "Temporary test: replace random call(s) with 15 in order; restore afterwards.",
+          "15",
+          "Normal"
+        ],
+        [
+          "Temporary test: replace random call(s) with 10 in order; restore afterwards.",
+          "10",
+          "Boundary"
+        ],
+        [
+          "Temporary test: replace random call(s) with 20 in order; restore afterwards.",
+          "20",
+          "Boundary"
+        ]
+      ],
+      "code": "locker = random(10,20)\nprint(locker)",
+      "extra": "Choose a locker from 101 to 120 instead.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "PICK A LOCKER",
+          "One integer from 10 to 20 inclusive."
+        ],
+        "caption": "Allowed output, not a predicted random result"
+      },
+      "trace": {
+        "input": "15",
+        "promptBefore": "Complete the trace table assuming the random values returned in order are ",
+        "headers": [
+          "Line",
+          "locker",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2
+        ],
+        "algorithm": "Generate random locker number → Display."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Generate locker number 10–20"
+          ],
+          [
+            "io",
+            "Output locker"
+          ]
+        ]
+      }
+    }
+  }
+]

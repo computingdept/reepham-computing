@@ -227,17 +227,17 @@
   {
     "id": "j277-46",
     "title": "Name badge · Character count",
-    "story": "A school badge printer needs to know how many characters are in a name. Assume the name is not empty."
+    "story": "A school badge printer needs to know how many characters are in a name. At least one character will be entered."
   },
   {
     "id": "j277-47",
     "title": "Library section · First character",
-    "story": "Library references beginning with F belong to fiction. All other references go to the other section. Assume the reference is not empty."
+    "story": "Library references beginning with a capital F belong to fiction. All other references go to the other section. Each reference contains at least one character."
   },
   {
     "id": "j277-48",
     "title": "LED display · One letter at a time",
-    "story": "An LED sign displays each character of a word on a separate line. Assume the word is not empty."
+    "story": "An LED sign displays each letter of a word on a separate line. The user will enter at least one character."
   },
   {
     "id": "j277-49",
@@ -247,12 +247,12 @@
   {
     "id": "j277-50",
     "title": "Score lookup · Arcade",
-    "story": "An arcade stores three high scores in order: 12, 25, 18 (indices 0, 1, 2). Assume the requested index is valid."
+    "story": "An arcade stores three high scores: 12, 25 and 18, at indices 0, 1 and 2."
   },
   {
     "id": "j277-51",
     "title": "Seat lookup · Theatre",
-    "story": "A theatre has two rows and two seats per row. Row 0 contains A1 and A2; row 1 contains B1 and B2. Assume both indices are 0 or 1."
+    "story": "A theatre has two rows and two seats per row. Row 0 contains A1 and A2; row 1 contains B1 and B2."
   },
   {
     "id": "j277-52",
@@ -262,7 +262,7 @@
   {
     "id": "j277-53",
     "title": "Dice roller · Board game",
-    "story": "A board game needs a single six-sided die roll. The output is a random whole number from 1 to 6 inclusive."
+    "story": "A board game needs to simulate rolling a six-sided die."
   },
   {
     "id": "j277-54",
@@ -272,27 +272,27 @@
   {
     "id": "j277-55",
     "title": "Temperature check · Sensor",
-    "story": "A temperature sensor calculates whether a whole-number reading is in the range 10 to 20 inclusive. It displays a Boolean result, without using selection."
+    "story": "A temperature sensor checks whether the reading is from 10 to 20 degrees, including both limits. Display a Boolean result without using selection."
   },
   {
     "id": "j277-56",
     "title": "Shopping budget · Stationery",
-    "story": "Pens cost £2 each. A shopper has £10. Assume the quantity is a non-negative whole number."
+    "story": "Pens cost £2 each. A shopper has £10 to spend."
   },
   {
     "id": "j277-57",
     "title": "Score target · Arcade",
-    "story": "An arcade stores three scores: 8, 12 and 15 at indices 0, 1 and 2. A score of at least 12 wins a prize. Assume the index entered is valid."
+    "story": "An arcade stores three scores: 8, 12 and 15 at indices 0, 1 and 2. A score of at least 12 wins a prize."
   },
   {
     "id": "j277-58",
     "title": "Seat availability · Cinema",
-    "story": "A 2 × 2 seating plan uses 0 for free and 1 for booked. Row 0 contains 0, 1; row 1 contains 1, 0. Assume both indices are 0 or 1."
+    "story": "A cinema seating plan uses 0 for free and 1 for booked. Row 0 contains 0, 1; row 1 contains 1, 0."
   },
   {
     "id": "j277-59",
     "title": "Ticket eligibility · Swimming",
-    "story": "A swimming club allows children aged 12 or over to attend an independent session. Write a Boolean function to check eligibility. Assume the age is a non-negative integer."
+    "story": "Children aged 12 or over can attend a swimming session without an adult. Write a function to check whether a child can attend."
   },
   {
     "id": "j277-60",
@@ -307,7 +307,7 @@
   {
     "id": "j277-62",
     "title": "Club membership · Record status",
-    "story": "A club stores each membership record as four characters: a three-digit ID followed by A (active) or E (expired). For example, 123A. Assume the record has the stated format."
+    "story": "A club stores each membership record as four characters: a three-digit ID followed by A (active) or E (expired). For example, 123A. Every record follows this format."
   },
   {
     "id": "j277-63",
@@ -317,17 +317,17 @@
   {
     "id": "j277-64",
     "title": "Temperature readings · Weather station",
-    "story": "Read three whole-number temperatures. Display true for each reading from 10 to 20 inclusive, or false otherwise."
+    "story": "A temperature sensor checks three readings. For each, display true if the temperature is from 10 to 20 degrees, including both limits, or false otherwise."
   },
   {
     "id": "j277-65",
     "title": "Display a row · Pixel grid",
-    "story": "A 2 × 3 pixel grid stores row 0 as 1, 2, 3 and row 1 as 4, 5, 6. Assume the selected row is 0 or 1."
+    "story": "A pixel grid has two rows and three columns. Row 0 contains 1, 2, 3; row 1 contains 4, 5, 6."
   },
   {
     "id": "j277-66",
     "title": "Repeat a message · Event",
-    "story": "A welcome message is displayed several times. Assume the number of repetitions is a whole number from 1 to 3."
+    "story": "An event organiser wants to display a welcome message between one and three times."
   },
   {
     "id": "j277-67",
@@ -342,7 +342,7 @@
   {
     "id": "j277-69",
     "title": "Extract member IDs · Library",
-    "story": "Enter two membership records. Each contains a three-character ID followed by one status character, for example 123A. Assume records have the correct format."
+    "story": "A library uses membership records containing a three-character ID followed by one status character, for example 123A. The user enters two records in this format."
   },
   {
     "id": "j277-70",
@@ -362,22 +362,22 @@
   {
     "id": "j277-73",
     "title": "Journey time · Coach trip",
-    "story": "A coach journey is recorded in hours and extra minutes. Convert the duration to minutes. Assume whole-number inputs, with extra minutes from 0 to 59."
+    "story": "A coach journey lasts a number of whole hours plus extra minutes (0 to 59). Convert the journey time into minutes."
   },
   {
     "id": "j277-74",
     "title": "Ticket total · Cinema",
-    "story": "Adult tickets cost £8 and child tickets cost £5. Calculate the cost of a group booking. Assume non-negative whole-number ticket quantities."
+    "story": "Adult cinema tickets cost £8 and child tickets cost £5. Calculate the total cost of a group booking."
   },
   {
     "id": "j277-75",
     "title": "Member price · School fair",
-    "story": "A school fair charges members £2 and non-members £3. The user enters Y for member or N for non-member. Assume only those two responses."
+    "story": "A school fair charges members £2 and non-members £3. Visitors enter Y for member or N for non-member."
   },
   {
     "id": "j277-76",
     "title": "Room capacity · Meeting",
-    "story": "A meeting room holds up to 20 people. The receptionist enters the number attending. Assume a non-negative whole number."
+    "story": "A meeting room holds up to 20 people. The receptionist needs to check whether everyone will fit."
   },
   {
     "id": "j277-77",
@@ -537,17 +537,17 @@
   {
     "id": "j277-108",
     "title": "Score bonus · Arcade",
-    "story": "An arcade adds 5 points to a player's entered whole-number score. Input returns text. Convert it before doing arithmetic."
+    "story": "An arcade adds 5 bonus points to a player's score. The score is entered as text and must be converted before adding the bonus."
   },
   {
     "id": "j277-109",
     "title": "Ribbon length · Craft club",
-    "story": "A craft club cuts two equal pieces from a ribbon. Ask for the length of one piece in metres, which may include a decimal fraction. Display the total length required."
+    "story": "A craft club cuts two equal pieces from a ribbon. The length of one piece in metres may include a decimal. Calculate the total length needed."
   },
   {
     "id": "j277-110",
     "title": "Room label · School",
-    "story": "A school identifies rooms using a one-character building code and a whole-number room number. Enter a single uppercase letter, then a positive room number. Display the label as one string, for example B12."
+    "story": "A school labels rooms with a capital letter for the building followed by the room number, for example B12. The room number is a positive whole number."
   },
   {
     "id": "j277-111",
@@ -557,7 +557,7 @@
   {
     "id": "j277-112",
     "title": "Parcel weight · Post room",
-    "story": "A postal service accepts parcels weighing no more than 2.5 kg. Enter a non-negative weight, which may include decimals. Display Accepted or Too heavy."
+    "story": "A parcel can weigh up to 2.5 kg. Its weight may include a decimal. Display Accepted or Too heavy."
   },
   {
     "id": "j277-113",
@@ -567,17 +567,17 @@
   {
     "id": "j277-114",
     "title": "Collect points · Quiz",
-    "story": "A quiz records exactly three whole-number scores. Ask for each score, convert it from input text and add it to a running total. Display the total once."
+    "story": "A quiz records three whole-number scores. Add them together and display the total once."
   },
   {
     "id": "j277-115",
     "title": "Water log · Greenhouse",
-    "story": "A greenhouse records three amounts of water used in litres. Each may contain a decimal fraction. Display the total volume after the three entries."
+    "story": "A greenhouse records three amounts of water used in litres. Each amount may include a decimal. Calculate the total."
   },
   {
     "id": "j277-116",
     "title": "Locker labels · Sports centre",
-    "story": "A sports centre prints three labels beginning at a user-entered positive whole-number locker number. Each label starts with the character L followed by its number, for example L7, L8, L9, on separate lines."
+    "story": "A sports centre prints three locker labels, starting at a locker number chosen by the user. For example, starting at 7 produces L7, L8 and L9 on separate lines."
   },
   {
     "id": "j277-117",
@@ -717,47 +717,47 @@
   {
     "id": "j277-144",
     "title": "Score difference · Sports day",
-    "story": "Two teams compete on sports day. Enter their scores as non-negative whole numbers, with the higher score first (or equal scores)."
+    "story": "Two teams compete on sports day. Enter the higher score first. If the teams draw, enter the same score twice."
   },
   {
     "id": "j277-145",
     "title": "Shared drink · Sports club",
-    "story": "Four players share a quantity of juice equally. The total amount in litres may be a decimal number or zero."
+    "story": "Four players share some juice equally. The amount of juice in litres may include a decimal."
   },
   {
     "id": "j277-146",
     "title": "Full teams · Playground",
-    "story": "A school puts pupils into teams of four. The number of pupils is a non-negative whole number."
+    "story": "A school is organising a sports day. Each team must have four pupils."
   },
   {
     "id": "j277-147",
     "title": "Even groups · Club",
-    "story": "A club wants to put all its members into pairs. Assume the number attending is a non-negative whole number."
+    "story": "A club wants to put all its members into pairs."
   },
   {
     "id": "j277-148",
     "title": "Square mat · Gym",
-    "story": "A square gym mat must cover no more than 16 square metres. Assume its side length is a positive whole number of metres."
+    "story": "A square gym mat must cover no more than 16 square metres. The side length is measured in whole metres."
   },
   {
     "id": "j277-149",
     "title": "Token balance · Arcade",
-    "story": "Input non-negative integer token balance and game cost. Display Play if paying leaves zero or more tokens, otherwise Save more."
+    "story": "An arcade player wants to check whether they have enough tokens to play a game."
   },
   {
     "id": "j277-150",
     "title": "Multiples · Number game",
-    "story": "Enter a positive integer. Display its first three positive multiples."
+    "story": "A number game displays the first three multiples of a whole number greater than zero."
   },
   {
     "id": "j277-151",
     "title": "Squares · Maths display",
-    "story": "Enter a positive integer. Output its square and the squares of the next two integers."
+    "story": "A maths display shows the square of a starting number and the squares of the next two numbers."
   },
   {
     "id": "j277-152",
     "title": "Paper bundles · Print room",
-    "story": "Enter a non-negative integer sheet count. Remove five sheets at a time while at least five remain. Output remaining sheets after each removal, then Finished."
+    "story": "A print room sorts sheets of paper into bundles of five. Display the number of sheets left after making each bundle."
   },
   {
     "id": "j277-153",
@@ -897,47 +897,47 @@
   {
     "id": "j277-180",
     "title": "Parcel weight",
-    "story": "A parcel must weigh 20 kg or less. Assume its weight is a non-negative whole number of kilograms. Do not use selection."
+    "story": "A parcel must weigh 20 kg or less. Do not use selection."
   },
   {
     "id": "j277-181",
     "title": "Ticket match",
-    "story": "A winning ticket has the number 42. Assume the ticket number is a non-negative whole number. Do not use selection."
+    "story": "A winning ticket has the number 42. Do not use selection."
   },
   {
     "id": "j277-182",
     "title": "Stock alert",
-    "story": "A shop needs to know whether any items are in stock. Assume the stock quantity is a non-negative whole number. Do not use selection."
+    "story": "A shop needs to know whether any items are in stock. Do not use selection."
   },
   {
     "id": "j277-183",
     "title": "Pool entry",
-    "story": "A swimming pool admits children aged eight or over. Assume the age is a non-negative whole number."
+    "story": "A swimming pool admits children aged eight or over."
   },
   {
     "id": "j277-184",
     "title": "Quiet room",
-    "story": "A quiet room must have a noise level below 40 decibels. Assume the reading is a non-negative whole number."
+    "story": "A quiet room must have a noise level below 40 decibels. Use whole-number readings."
   },
   {
     "id": "j277-185",
     "title": "High score",
-    "story": "An arcade awards a high score when a player's score is greater than 100. Assume the score is a non-negative whole number."
+    "story": "An arcade awards a high score when a player's score is greater than 100."
   },
   {
     "id": "j277-186",
     "title": "Lift load",
-    "story": "A lift can carry a load of up to 500 kg. Check three loads, each a non-negative whole number of kilograms."
+    "story": "A lift can carry up to 500 kg. Check three loads, measured in whole kilograms."
   },
   {
     "id": "j277-187",
     "title": "Locker check",
-    "story": "Locker 12 is unavailable. Check three locker numbers, each a non-negative whole number."
+    "story": "Locker 12 is unavailable. Check three locker numbers."
   },
   {
     "id": "j277-188",
     "title": "Race qualification",
-    "story": "A runner qualifies for a race if their time is below 60 seconds. Check three times, each a non-negative whole number of seconds."
+    "story": "A runner qualifies if their race time is below 60 seconds. Check three times, measured in whole seconds."
   },
   {
     "id": "j277-189",
@@ -1097,27 +1097,27 @@
   {
     "id": "j277-220",
     "title": "Ticket ending · Station desk",
-    "story": "A station desk routes tickets ending in R to the Return queue; all other tickets go to the Single queue. Enter a non-empty ticket reference. The final letter is case-sensitive."
+    "story": "A station desk sends tickets ending in a capital R to the Return queue. All other tickets go to the Single queue. Every ticket reference contains at least one character."
   },
   {
     "id": "j277-221",
     "title": "Colour match · Art club",
-    "story": "Two pupils enter paint colour names. Ignore differences between uppercase and lowercase letters, but not differences in spelling. Assume each input is a non-empty word using letters A–Z or a–z."
+    "story": "Two pupils enter paint colour names. Ignore differences between capital and lowercase letters, but not spelling. Each name uses at least one letter from A to Z."
   },
   {
     "id": "j277-222",
     "title": "Letter positions · Spelling club",
-    "story": "A spelling club needs a numbered list of the letters in a non-empty word. Number the letters from 1, displaying each position followed by a colon and the character, for example 1:C."
+    "story": "A spelling club needs a numbered list of the letters in a word. For example, CAT starts with 1:C. Number each letter from 1 onwards."
   },
   {
     "id": "j277-223",
     "title": "Mirror word · Puzzle stall",
-    "story": "A puzzle stall prints a word backwards. The user enters a non-empty word; the output must contain exactly the same characters in reverse order."
+    "story": "A puzzle stall prints a word backwards, using exactly the same letters in reverse order."
   },
   {
     "id": "j277-224",
     "title": "Double letters · Comic sign",
-    "story": "A comic sign makes words look stretched by displaying every character twice in succession. Enter a non-empty word, with no spaces."
+    "story": "A comic sign stretches a word by displaying each letter twice in a row. The word contains no spaces."
   },
   {
     "id": "j277-225",
@@ -1257,7 +1257,7 @@
   {
     "id": "j277-252",
     "title": "Restock a shelf · School shop",
-    "story": "A school shop has three shelves containing 5, 8 and 3 notebooks, in that order. Enter a shelf index from 0 to 2, then a non-negative whole number of notebooks to add. Display the updated quantity on that shelf."
+    "story": "A school shop has three shelves containing 5, 8 and 3 notebooks. Choose a shelf (index 0 to 2), then enter how many notebooks are being added. Display the new quantity on that shelf."
   },
   {
     "id": "j277-253",
@@ -1287,7 +1287,7 @@
   {
     "id": "j277-258",
     "title": "Register entries · Chess club",
-    "story": "A chess club records three non-empty player names in a one-dimensional array using a loop. After the loop, display the first and last names on separate lines."
+    "story": "A chess club records three player names in a one-dimensional array. After entering all three, display the first and last names on separate lines."
   },
   {
     "id": "j277-259",
@@ -1617,32 +1617,32 @@
   {
     "id": "j277-324",
     "title": "Personal welcome · Library",
-    "story": "A library kiosk asks for a visitor's name. Write a procedure called showWelcome with one parameter, visitorName. The procedure displays Welcome, followed by a space and the name. Input a non-empty name in the main program and call the procedure once."
+    "story": "A library kiosk welcomes a visitor by name. Use a procedure to display Welcome followed by a space and the visitor's name."
   },
   {
     "id": "j277-325",
     "title": "Double the points · Game club",
-    "story": "A game awards double points during a bonus round. Define a function doublePoints with a parameter points that returns twice its value. Input a non-negative integer in the main program, call the function, store its result and display it."
+    "story": "A game doubles a player's points in a bonus round. Use a function to calculate and return the new score."
   },
   {
     "id": "j277-326",
     "title": "Name badge · School event",
-    "story": "Write a function makeBadge that takes firstName and groupName as two parameters and returns them joined with a hyphen and no spaces. The main program inputs two non-empty strings separately, calls the function and prints the returned badge text."
+    "story": "A school event prints badges containing a first name and group name joined by a hyphen, with no spaces. For example, Amy-Red. Use a function to make the badge text."
   },
   {
     "id": "j277-327",
     "title": "Even ticket · Raffle desk",
-    "story": "Define a function isEven that receives an integer ticket number and returns true when the number is even, otherwise false. Input a non-negative integer ticket in the main program. Use the returned Boolean in an if statement to display Even or Odd."
+    "story": "A raffle desk needs to check whether a ticket number is even or odd. Use a Boolean function to make the decision."
   },
   {
     "id": "j277-328",
     "title": "Parcel charge · Post room",
-    "story": "Define a function parcelCost that receives the number of parcels and returns the total charge in pounds at £3 per parcel. Input a non-negative whole-number quantity and call the function. Display Within budget if the returned cost is at most £12; otherwise display Over budget."
+    "story": "A post room charges £3 per parcel. Use a function to calculate the total cost and check whether it is within a £12 budget."
   },
   {
     "id": "j277-329",
     "title": "Room message · Activity centre",
-    "story": "Write a procedure showStatus that accepts a whole-number count of visitors. Inside the procedure, display Space available when the count is below 10; otherwise display Full. The main program inputs a non-negative whole-number visitor count and calls the procedure once."
+    "story": "An activity centre has space for up to ten visitors. Use a procedure to display Space available when fewer than ten visitors are present, or Full otherwise."
   },
   {
     "id": "j277-330",
@@ -1652,12 +1652,12 @@
   {
     "id": "j277-331",
     "title": "Convert three lengths · Design class",
-    "story": "Define a function toCentimetres that accepts a whole-number length in metres and returns its value in centimetres. Use a loop to input three non-negative whole-number lengths, call the function for each and display each converted value on its own line."
+    "story": "A design class needs to convert three lengths from whole metres to centimetres. Use a function to convert each length and display the results on separate lines."
   },
   {
     "id": "j277-332",
     "title": "Total smoothie cost · Juice bar",
-    "story": "Write a function drinkCost that accepts the number of smoothies and returns the cost at £4 per smoothie. The main program inputs the quantities for three orders separately, uses the function for each order inside a loop and adds the returned costs to a running total. Quantities are non-negative integers. Display the final total once."
+    "story": "A juice bar charges £4 per smoothie. Three customers place orders. Use a function to work out the cost of each order, then display the total cost of all three orders."
   },
   {
     "id": "j277-333",
@@ -1797,47 +1797,47 @@
   {
     "id": "j277-360",
     "title": "Reverse the announcements · School office",
-    "story": "Before testing, create notices.txt in the ERL editor with exactly two non-empty lines. For example, Assembly / Lunch means Assembly on line 1 and Lunch on line 2. Reset the file to the contents shown in each test. The program reads the file and displays the two lines in reverse order. It needs no keyboard input and must not change the file."
+    "story": "A school office wants to display two announcements in reverse order.\nBefore testing: create notices.txt in the ERL editor with two lines of text. For example, Assembly / Lunch means Assembly on line 1 and Lunch on line 2. Reset the file for each test. No keyboard input is needed; do not change the file."
   },
   {
     "id": "j277-361",
     "title": "Stock delivery · Workshop",
-    "story": "Before testing, create quantities.txt with exactly two lines: the starting stock quantity, then the quantity delivered. Both are non-negative whole numbers stored as text. In the tests, 12 / 5 means 12 on line 1 and 5 on line 2. Reset the file for each test. The program adds the two quantities; no keyboard input is needed."
+    "story": "A workshop wants to add the number of items delivered to its starting stock.\nBefore testing: create quantities.txt with two lines, containing the starting quantity and delivered quantity. For example, 12 / 5 means 12 on line 1 and 5 on line 2. Reset the file for each test. No keyboard input is needed."
   },
   {
     "id": "j277-362",
     "title": "Save a booking · Community centre",
-    "story": "A community centre needs to save a booking name and room name to a text file. Both inputs are non-empty. Before each test, delete any existing booking.txt from the ERL editor. The program creates the file; do not create it in advance. In expected file contents, / separates two lines and is not part of the file."
+    "story": "A community centre wants to save a booking name and room name to a text file.\nBefore testing: delete any existing booking.txt in the ERL editor. Your program will create it. In the expected file contents, / represents a new line."
   },
   {
     "id": "j277-363",
     "title": "Check a dispatch label · Post room",
-    "story": "A post room checks a dispatch label against a label entered by the user. Before each test, create dispatch.txt containing exactly one non-empty line. The test format AB12 | AB12 means the file contains AB12 and the keyboard input is AB12. Do not include the | separator or surrounding spaces. Uppercase and lowercase letters must match exactly."
+    "story": "A post room checks a label entered by the user against a label stored in a file. Capital and lowercase letters must match exactly.\nBefore testing: create dispatch.txt with the label shown before | in the test data. Enter the text after | when the program asks for input. Do not include the separator or surrounding spaces."
   },
   {
     "id": "j277-364",
     "title": "Is there a message? · Reception",
-    "story": "A reception program checks whether a message file is empty. Before each test, create inbox.txt with the stated contents. An empty file has zero lines, not one blank line. The / symbol separates lines in the test data. Do not read any lines or change the file."
+    "story": "A reception program checks whether a message file is empty.\nBefore testing: create inbox.txt with the contents shown in the test. An empty file has no lines, not one blank line. The / symbol separates lines. Do not read or change the file."
   },
   {
     "id": "j277-365",
     "title": "Check the allowance · Travel office",
-    "story": "A travel office checks whether a journey is within its budget. Before each test, create allowance.txt with exactly two lines: the journey cost in pounds, then the allowed cost in pounds. Both are non-negative whole numbers stored as text. The / separator in tests means a new line. No keyboard input is needed."
+    "story": "A travel office checks whether a journey is within budget.\nBefore testing: create allowance.txt with two lines, containing the journey cost and the allowed cost in whole pounds. In the tests, / represents a new line. No keyboard input is needed."
   },
   {
     "id": "j277-366",
     "title": "Count the entries · Library club",
-    "story": "A library club wants to count its visitors. Before each test, create visitors.txt with one non-empty name per line, or zero lines for an empty file. The / symbol in test data separates lines. Count every entry, including repeated names."
+    "story": "A library club wants to count its visitors, including repeated names.\nBefore testing: create visitors.txt with one name on each line. The file may be empty. In the tests, / represents a new line."
   },
   {
     "id": "j277-367",
     "title": "Total collected · Charity stall",
-    "story": "A charity stall wants to add up its donations. Before each test, create donations.txt containing one non-negative whole-number amount in pounds per line. The file may be empty (zero lines). The / symbol in test data separates lines. Reset the file before every test."
+    "story": "A charity stall wants to add up its donations.\nBefore testing: create donations.txt with one donation in whole pounds on each line. The file may be empty. In the tests, / represents a new line."
   },
   {
     "id": "j277-368",
     "title": "Copy a reading list · Book club",
-    "story": "A book club wants to copy a reading list. Before each test, create reading.txt with one non-empty book title per line, or zero lines if it is empty. The / symbol in test data separates lines. Delete any existing copy.txt before testing. The program creates copy.txt and copies the titles in their original order without changing reading.txt."
+    "story": "A book club wants to copy its reading list without changing the original file.\nBefore testing: create reading.txt with one book title on each line. The file may be empty. In the tests, / represents a new line. Delete any existing copy.txt; your program will create it."
   },
   {
     "id": "j277-369",
@@ -1987,37 +1987,37 @@
   {
     "id": "j277-398",
     "title": "Create an addition question · Maths quiz",
-    "story": "Generate two random integers from 1 to 9 inclusive. Calculate their sum and display the first number, second number and sum on separate lines in that order. No keyboard input."
+    "story": "Generate two random integers from 1 to 9 (including both). Calculate their sum and display the first number, second number and sum on separate lines in that order. No keyboard input."
   },
   {
     "id": "j277-399",
     "title": "Draw a team · PE lesson",
-    "story": "Generate a random integer from 1 to 2 inclusive. Display the number. If it is 1, display Red; otherwise display Blue. No keyboard input."
+    "story": "Generate a random integer from 1 to 2 (including both). Display the number. If it is 1, display Red; otherwise display Blue. No keyboard input."
   },
   {
     "id": "j277-400",
     "title": "Unlock a reward · Arcade",
-    "story": "Generate a random integer from 0 to 10 inclusive and display it. If it is at least 7, display Reward; otherwise display Try again. No keyboard input."
+    "story": "Generate a random integer from 0 to 10 (including both) and display it. If it is at least 7, display Reward; otherwise display Try again. No keyboard input."
   },
   {
     "id": "j277-401",
     "title": "Compare the draws · Games club",
-    "story": "Generate two random integers from 1 to 4 inclusive using separate calls. Display the two numbers on separate lines. If the numbers match, display Match; otherwise display Different. No keyboard input."
+    "story": "Generate two random integers from 1 to 4 (including both) using separate calls. Display the two numbers on separate lines. If the numbers match, display Match; otherwise display Different. No keyboard input."
   },
   {
     "id": "j277-402",
     "title": "Fill a scoreboard · Sports day",
-    "story": "Generate four random integer practice scores from 0 to 9 inclusive. Use a for loop, generating a new score inside the loop and displaying it on its own line. No keyboard input."
+    "story": "Generate four random integer practice scores from 0 to 9 (including both). Use a for loop, generating a new score inside the loop and displaying it on its own line. No keyboard input."
   },
   {
     "id": "j277-403",
     "title": "Count robot steps · Coding club",
-    "story": "A robot moves a random number of steps from 1 to 3 inclusive on each of five turns. Use a for loop to generate each movement, display each movement on its own line and add it to a running total. After the loop, display the total on a sixth line. No keyboard input."
+    "story": "A robot moves a random number of steps from 1 to 3 (including both) on each of five turns. Use a for loop to generate each movement, display each movement on its own line and add it to a running total. After the loop, display the total on a sixth line. No keyboard input."
   },
   {
     "id": "j277-404",
     "title": "Generate a sample code · Puzzle club",
-    "story": "Build a three-character sample code by generating three random digits from 0 to 9 inclusive, one per loop iteration. Convert each digit to text and append it to a string. Display only the completed three-character code after the loop. Leading zeros and repeated digits are allowed. This is a puzzle code, not a secure password. No keyboard input."
+    "story": "Build a three-character sample code by generating three random digits from 0 to 9 (including both), one per loop iteration. Convert each digit to text and append it to a string. Display only the completed three-character code after the loop. Leading zeros and repeated digits are allowed. This is a puzzle code, not a secure password. No keyboard input."
   },
   {
     "id": "j277-405",

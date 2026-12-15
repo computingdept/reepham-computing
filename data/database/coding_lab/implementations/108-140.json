@@ -1,1 +1,3772 @@
-[{"id":"j277-108-ocr-erl","challenge_id":"j277-108","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"108","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Data types and casting"],"learningFocus":"Cast a string to an integer before addition.","req":["Ask for the score and store the original input as text.","Cast the input to an integer. Add 5 and display the new score."],"hints":["Use input() with a meaningful string identifier.","Use int() before adding the number 5."],"inlineHints":["Use input() with a meaningful string identifier.","Use int() before adding the number 5."],"developmentChecks":["Enter 12 and check the prompt accepts the text.","Check 12 gives 17, not 125."],"tests":[["0","5","Boundary"],["12","17","Normal"],["95","100","Normal"]],"code":"scoreText = input(\"Score\")\nscore = int(scoreText)\nnewScore = score + 5\nprint(newScore)","extra":"Ask for a different bonus as an integer.","visual":{"kind":"example","lines":["ARCADE BONUS","12 + 5 = 17"],"caption":"Cast a string to an integer before addition."},"trace":{"input":"12","headers":["Line","scoreText","score","newScore","Output"],"execution":[1,2,3,4],"algorithm":"Input text → Cast to integer → Add bonus → Output score."},"flow":{"kind":"sequence","steps":[["io","Input score as text"],["process","Cast to integer"],["process","Add five points"],["io","Output new score"]]}}},{"id":"j277-109-ocr-erl","challenge_id":"j277-109","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"109","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Data types and casting"],"learningFocus":"Cast text to a real number to preserve the fractional part.","req":["Ask for the length of one piece and cast the input to a real number.","Multiply the length by 2 and display the total."],"hints":["Use float(input(...)) to accept decimal values.","Multiply the real value by 2; do not cast it to an integer."],"inlineHints":["Use float(input(...)) to accept decimal values.","Multiply the real value by 2; do not cast it to an integer."],"developmentChecks":["Enter 1.25 and temporarily display the stored value.","Remove temporary output and check the total is 2.5."],"tests":[["0.25","0.5","Normal"],["1.25","2.5","Normal"],["2.75","5.5","Normal"]],"code":"pieceLength = float(input(\"Length in metres\"))\ntotalLength = pieceLength * 2\nprint(totalLength)","extra":"Ask for the number of pieces too.","visual":{"kind":"example","lines":["CRAFT RIBBON","1.25 m × 2"],"caption":"Cast text to a real number to preserve the fractional part."},"trace":{"input":"1.25","headers":["Line","pieceLength","totalLength","Output"],"execution":[1,2,3],"algorithm":"Input length → Cast to real → Double length → Output total."},"flow":{"kind":"sequence","steps":[["io","Input length as real"],["process","Double the length"],["io","Output total length"]]}}},{"id":"j277-110-ocr-erl","challenge_id":"j277-110","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"110","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Data types and casting"],"learningFocus":"Distinguish a character from a string and cast an integer to text before concatenation.","req":["Ask for the one-character building code and the room number as an integer.","Cast the number to a string and join it to the building code. Display the label."],"hints":["A character is one symbol; input stores it as a one-character string.","Use str(roomNumber) before joining it to text with +."],"inlineHints":["A character is one symbol; input stores it as a one-character string.","Use str(roomNumber) before joining it to text with +."],"developmentChecks":["Enter B and 12. Check the two inputs.","Check the result is B12 on one line."],"tests":[["B, 12","B12","Normal"],["A, 1","A1","Boundary"],["C, 25","C25","Normal"]],"code":"buildingCode = input(\"Building letter\")\nroomNumber = int(input(\"Room number\"))\nroomLabel = buildingCode + str(roomNumber)\nprint(roomLabel)","extra":"Insert a hyphen between building and room number.","visual":{"kind":"example","lines":["ROOM LABEL","B12"],"caption":"Distinguish a character from a string and cast an integer to text before concatenation."},"trace":{"input":"B, 12","multipleInputs":true,"headers":["Line","buildingCode","roomNumber","roomLabel","Output"],"execution":[1,2,3,4],"algorithm":"Input building letter and integer number → Cast number to string → Join and output label."},"flow":{"kind":"sequence","steps":[["io","Input letter and number"],["process","Cast number to string"],["process","Join label"],["io","Output label"]]}}},{"id":"j277-111-ocr-erl","challenge_id":"j277-111","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"111","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Data types and casting"],"learningFocus":"Use integer casting before a numerical comparison.","req":["Ask for an age and cast it to an integer.","Use selection to display Eligible if the age is at least 13, otherwise Too young."],"hints":["Use int(input(...)) for the age.","Use >= to include 13 itself."],"inlineHints":["Use int(input(...)) for the age.","Use >= to include 13 itself."],"developmentChecks":["Enter 9 and check it is stored as a number.","Test 9, 13 and 15; the messages should reflect numeric order."],"tests":[["9","Too young","Normal"],["12","Too young","Normal"],["13","Eligible","Boundary"],["15","Eligible","Normal"]],"code":"age = int(input(\"Age\"))\nif age >= 13 then\n    print(\"Eligible\")\nelse\n    print(\"Too young\")\nendif","extra":"Add another message for adult members.","visual":{"kind":"example","lines":["ACTIVITY CLUB","Minimum age 13"],"caption":"Use integer casting before a numerical comparison."},"trace":{"input":"9","headers":["Line","age","age >= 13","Output"],"execution":[1,2,5],"algorithm":"Input and cast age → Compare numerically → Output eligibility."},"flow":{"kind":"selection","steps":[["io","Input age as integer"]],"decision":"Age ≥ 13?","yes":"Eligible","no":"Too young"}}},{"id":"j277-112-ocr-erl","challenge_id":"j277-112","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"112","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Data types and casting"],"learningFocus":"Use real casting so fractional measurements remain accurate in selection.","req":["Ask for the parcel weight and cast to a real number.","Display Accepted for weights up to and including 2.5 kg; otherwise display Too heavy."],"hints":["Use float(input(...)), not int(input(...)).","Compare the real value with 2.5 using <=."],"inlineHints":["Use float(input(...)), not int(input(...)).","Compare the real value with 2.5 using <=."],"developmentChecks":["Enter 2.75 and check its fractional part is retained.","Test 2.25, 2.5 and 2.75."],"tests":[["2.25","Accepted","Normal"],["2.5","Accepted","Boundary"],["2.75","Too heavy","Normal"]],"code":"parcelWeightKg = float(input(\"Weight in kg\"))\nif parcelWeightKg <= 2.5 then\n    print(\"Accepted\")\nelse\n    print(\"Too heavy\")\nendif","extra":"Display a different message for parcels under 1 kg.","visual":{"kind":"example","lines":["POST ROOM","Limit 2.5 kg"],"caption":"Use real casting so fractional measurements remain accurate in selection."},"trace":{"input":"2.75","headers":["Line","parcelWeightKg","weight <= 2.5","Output"],"execution":[1,2,5],"algorithm":"Input and cast weight to real → Compare with limit → Output decision."},"flow":{"kind":"selection","steps":[["io","Input weight as real"]],"decision":"Weight ≤ 2.5 kg?","yes":"Accepted","no":"Too heavy"}}},{"id":"j277-113-ocr-erl","challenge_id":"j277-113","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"113","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Data types and casting"],"learningFocus":"Create a Boolean value from a character comparison and use it as a condition.","req":["Ask for the single-character door code.","Store the result of comparing the code with O in a Boolean variable.","Use that Boolean variable to choose the output."],"hints":["Keep the code as a one-character string.","Assign the comparison directly: a comparison produces a Boolean.","Use the Boolean variable itself as the if condition."],"inlineHints":["Keep the code as a one-character string.","Assign the comparison directly: a comparison produces a Boolean.","Use the Boolean variable itself as the if condition."],"developmentChecks":["Enter O and check the code.","Temporarily print the Boolean and check it is true for O.","Remove the temporary print. Check both codes."],"tests":[["O","Open","Normal"],["C","Closed","Normal"]],"code":"doorCode = input(\"Door code\")\nisOpen = doorCode == \"O\"\nif isOpen then\n    print(\"Open\")\nelse\n    print(\"Closed\")\nendif","extra":"Use another Boolean to indicate whether the door is closed.","visual":{"kind":"example","lines":["DOOR CONTROL","O / C"],"caption":"Create a Boolean value from a character comparison and use it as a condition."},"trace":{"input":"C","headers":["Line","doorCode","isOpen","Output"],"execution":[1,2,3,6],"algorithm":"Input character code → Calculate Boolean → Use Boolean to select message."},"flow":{"kind":"selection","steps":[["io","Input door code"],["process","Calculate Boolean isOpen"]],"decision":"Is door open?","yes":"Open","no":"Closed"}}},{"id":"j277-114-ocr-erl","challenge_id":"j277-114","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"114","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Data types and casting"],"learningFocus":"Cast each input inside count-controlled iteration before accumulation.","req":["Initialize an integer total to zero.","Repeat three times, casting each entered score to an integer before adding it.","Display the total after the loop."],"hints":["Use a meaningful total variable initialized to 0.","Use int(input(...)) inside a for loop.","Put print() after next."],"inlineHints":["Use a meaningful total variable initialized to 0.","Use int(input(...)) inside a for loop.","Put print() after next."],"developmentChecks":["Check the initial total is 0.","Enter 2, 3, 4 and check the updated totals are 2, 5, 9.","Check the final output is 9 once."],"tests":[["0, 0, 0","0","Boundary"],["2, 3, 4","9","Normal"],["10, 2, 5","17","Normal"]],"code":"totalScore = 0\nfor roundNumber = 1 to 3\n    roundScore = int(input(\"Score\"))\n    totalScore = totalScore + roundScore\nnext roundNumber\nprint(totalScore)","extra":"Display the mean score.","visual":{"kind":"example","lines":["QUIZ POINTS","Three integer scores"],"caption":"Cast each input inside count-controlled iteration before accumulation."},"trace":{"input":"2, 3, 4","multipleInputs":true,"headers":["Line","roundNumber","roundScore","totalScore","Output"],"execution":[1,2,3,4,2,3,4,2,3,4,6],"algorithm":"Initialize integer total → Repeat three times: input, cast, add → Output total."},"flow":{"kind":"iteration","steps":[["process","Set total score = 0"],["process","Set round number = 1"]],"decision":"Round number ≤ 3?","loop":[["io","Input score as integer"],["process","Add score to total"],["process","Increase round number"]],"after":[["io","Output total score"]]}}},{"id":"j277-115-ocr-erl","challenge_id":"j277-115","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"115","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Data types and casting"],"learningFocus":"Accumulate real numbers without discarding fractional values.","req":["Initialize a total volume of 0.0.","Use a loop to input three real-valued volumes and add each to the total.","Display the final volume."],"hints":["Use 0.0 for a real-valued starting total.","Use float(input(...)) on every reading.","Print the accumulated volume after the loop."],"inlineHints":["Use 0.0 for a real-valued starting total.","Use float(input(...)) on every reading.","Print the accumulated volume after the loop."],"developmentChecks":["Check the total starts at zero.","Enter 0.25, 1.5, 0.5; the final sum should be 2.25.","Check the program displays the total only once."],"tests":[["0.25, 1.5, 0.5","2.25","Normal"],["1.25, 2.5, 0.5","4.25","Normal"],["0.5, 0.5, 0.25","1.25","Normal"]],"code":"totalLitres = 0.0\nfor readingNumber = 1 to 3\n    waterLitres = float(input(\"Litres\"))\n    totalLitres = totalLitres + waterLitres\nnext readingNumber\nprint(totalLitres)","extra":"Display the mean water use.","visual":{"kind":"example","lines":["WATER LOG","Three real readings"],"caption":"Accumulate real numbers without discarding fractional values."},"trace":{"input":"0.25, 1.5, 0.5","multipleInputs":true,"headers":["Line","readingNumber","waterLitres","totalLitres","Output"],"execution":[1,2,3,4,2,3,4,2,3,4,6],"algorithm":"Initialize real total → Repeat three times: cast input to real and accumulate → Output total."},"flow":{"kind":"iteration","steps":[["process","Set total litres = 0.0"],["process","Set reading number = 1"]],"decision":"Reading number ≤ 3?","loop":[["io","Input volume as real"],["process","Add volume to total"],["process","Increase reading number"]],"after":[["io","Output total volume"]]}}},{"id":"j277-116-ocr-erl","challenge_id":"j277-116","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"116","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Data types and casting"],"learningFocus":"Use an integer counter for arithmetic, casting to string for each formatted output.","req":["Ask for the starting locker number as an integer.","Repeat three times. Display L followed by the current locker number, then increase that number by one."],"hints":["Use int(input(...)) so the number can increase.","Use str() for concatenation but keep the locker number variable numeric."],"inlineHints":["Use int(input(...)) so the number can increase.","Use str() for concatenation but keep the locker number variable numeric."],"developmentChecks":["Enter 7 and check the starting number.","Check the labels are L7, L8 and L9, not L7, L71 and L711."],"tests":[["1","L1\nL2\nL3","Boundary"],["7","L7\nL8\nL9","Normal"],["9","L9\nL10\nL11","Normal"]],"code":"lockerNumber = int(input(\"First locker\"))\nfor labelCount = 1 to 3\n    lockerLabel = \"L\" + str(lockerNumber)\n    print(lockerLabel)\n    lockerNumber = lockerNumber + 1\nnext labelCount","extra":"Allow the user to enter a different building letter.","visual":{"kind":"example","lines":["LOCKER LABELS","L7 / L8 / L9"],"caption":"Use an integer counter for arithmetic, casting to string for each formatted output."},"trace":{"input":"9","headers":["Line","labelCount","lockerNumber","lockerLabel","Output"],"execution":[1,2,3,4,5,2,3,4,5,2,3,4,5],"algorithm":"Input starting number → Repeat three times: cast for label, output, increment numeric variable."},"flow":{"kind":"iteration","steps":[["io","Input starting locker number"],["process","Set label counter = 1"]],"decision":"Label counter ≤ 3?","loop":[["process","Cast and create label"],["io","Output label"],["process","Increase locker number"],["process","Increase label counter"]],"after":[]}}},{"id":"j277-117-ocr-erl","challenge_id":"j277-117","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"117","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Data types and casting"],"learningFocus":"Keep a numeric-looking identifier as a string while casting quantities to integers.","req":["Input the reference and both quantities using appropriate data types.","Calculate the updated number of copies.","Output the original reference and the updated quantity on separate lines."],"hints":["A reference is an identifier, not a quantity. Keep its leading zeros.","Cast both quantities using int() before adding.","Print the unchanged reference first."],"inlineHints":["A reference is an identifier, not a quantity. Keep its leading zeros.","Cast both quantities using int() before adding.","Print the unchanged reference first."],"developmentChecks":["Enter 0047, 3, 2. Check that the reference retains both zeros.","Check that the updated number is 5.","Check both output lines with each supplied test."],"tests":[["0047, 3, 2","0047\n5","Normal"],["0001, 0, 4","0001\n4","Normal"],["1200, 8, 0","1200\n8","Normal"]],"code":"itemReference = input(\"Item reference\")\nexistingCopies = int(input(\"Existing copies\"))\nreceivedCopies = int(input(\"Received copies\"))\nupdatedCopies = existingCopies + receivedCopies\nprint(itemReference)\nprint(updatedCopies)","extra":"Explain why the reference should not be cast to an integer.","visual":{"kind":"example","lines":["LIBRARY RECEIPT","0047 / 5 copies"],"caption":"Keep a numeric-looking identifier as a string while casting quantities to integers."},"trace":{"input":"0047, 3, 2","multipleInputs":true,"headers":["Line","itemReference","existingCopies","receivedCopies","updatedCopies","Output"],"execution":[1,2,3,4,5,6],"algorithm":"Input reference as string and quantities as integers → Add quantities → Output reference and total."},"flow":{"kind":"sequence","steps":[["io","Input item reference"],["io","Input both quantities"],["process","Calculate updated copies"],["io","Output reference and total"]]}}},{"id":"j277-118-ocr-erl","challenge_id":"j277-118","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"118","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Data types and casting"],"learningFocus":"Distinguish string concatenation from numerical addition using the same inputs.","req":["Read both inputs as strings and construct the joined text.","Cast both original inputs to integers and calculate their sum.","Output the joined string followed by the numerical sum."],"hints":["Use + with the two string variables.","Use int() on each original string before adding.","The joined text and sum need different meaningful names."],"inlineHints":["Use + with the two string variables.","Use int() on each original string before adding.","The joined text and sum need different meaningful names."],"developmentChecks":["Check the joined text for 12 and 3 is 123.","Check their numeric sum is 15.","Run the supplied tests and compare both outputs."],"tests":[["12, 3","123\n15","Normal"],["2, 10","210\n12","Normal"],["9, 9","99\n18","Normal"]],"code":"firstText = input(\"First number\")\nsecondText = input(\"Second number\")\njoinedText = firstText + secondText\nnumberSum = int(firstText) + int(secondText)\nprint(joinedText)\nprint(numberSum)","extra":"Output the numeric product as well.","visual":{"kind":"example","lines":["NUMBER PUZZLE","12 + 3: 123 or 15?"],"caption":"Distinguish string concatenation from numerical addition using the same inputs."},"trace":{"input":"2, 10","multipleInputs":true,"headers":["Line","firstText","secondText","joinedText","numberSum","Output"],"execution":[1,2,3,4,5,6],"algorithm":"Input strings → Concatenate text → Cast and add numerically → Output both results."},"flow":{"kind":"sequence","steps":[["io","Input two number strings"],["process","Join the strings"],["process","Cast and add the numbers"],["io","Output both results"]]}}},{"id":"j277-119-ocr-erl","challenge_id":"j277-119","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"119","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Data types and casting"],"learningFocus":"Preserve the original text representation while using real values in calculations.","req":["Store both measurements as strings initially.","Cast them to real values and calculate the signed change.","Output the original ending text followed by the numeric change."],"hints":["Keep input() results unchanged so trailing zeros can be retained.","Use float() for both measurements, not int().","Print the original ending text before the calculated change."],"inlineHints":["Keep input() results unchanged so trailing zeros can be retained.","Use float() for both measurements, not int().","Print the original ending text before the calculated change."],"developmentChecks":["Enter 2.25 and 3.50. Check the strings are unchanged.","Check the change is 1.25.","Check that the first output is 3.50, not 3.5."],"tests":[["2.25, 3.50","3.50\n1.25","Normal"],["4.50, 3.25","3.25\n-1.25","Normal"],["1.25, 1.50","1.50\n0.25","Normal"]],"code":"startText = input(\"Starting level\")\nendText = input(\"Ending level\")\nstartLevel = float(startText)\nendLevel = float(endText)\nlevelChange = endLevel - startLevel\nprint(endText)\nprint(levelChange)","extra":"Also display the original starting text.","visual":{"kind":"example","lines":["SCIENCE LAB","2.25 → 3.50 cm"],"caption":"Preserve the original text representation while using real values in calculations."},"trace":{"input":"2.25, 3.50","multipleInputs":true,"headers":["Line","startText","endText","startLevel","endLevel","levelChange","Output"],"execution":[1,2,3,4,5,6,7],"algorithm":"Input measurement text → Cast both to real → Calculate change → Output original ending text and change."},"flow":{"kind":"sequence","steps":[["io","Input both measurement strings"],["process","Cast both to real"],["process","Calculate level change"],["io","Output text and change"]]}}},{"id":"j277-120-ocr-erl","challenge_id":"j277-120","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"120","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Data types and casting"],"learningFocus":"Compare numeric values rather than their alphabetical string order.","req":["Read the two priorities and cast each to an integer.","Use selection to compare their numeric values.","Display A or B; choose A for equal priorities."],"hints":["Input returns strings, even when digits are entered.","Convert both values before comparing them using <=.","A priority of 2 is higher than 10."],"inlineHints":["Input returns strings, even when digits are entered.","Convert both values before comparing them using <=.","A priority of 2 is higher than 10."],"developmentChecks":["Enter 2 and 10. Check both are integers.","Check the comparison selects A.","Check the reversed inputs and an equal pair."],"tests":[["2, 10","A","Normal"],["10, 2","B","Normal"],["7, 7","A","Normal"]],"code":"priorityA = int(input(\"Priority A\"))\npriorityB = int(input(\"Priority B\"))\nif priorityA <= priorityB then\n    print(\"A\")\nelse\n    print(\"B\")\nendif","extra":"Also display the selected priority number.","visual":{"kind":"example","lines":["DISPATCH PRIORITY","2 before 10"],"caption":"Compare numeric values rather than their alphabetical string order."},"trace":{"input":"10, 2","multipleInputs":true,"headers":["Line","priorityA","priorityB","A <= B","Output"],"execution":[1,2,3,6],"algorithm":"Input and cast priorities → Compare numerically → Output selected order."},"flow":{"kind":"selection","steps":[["io","Input both integer priorities"]],"decision":"Priority A ≤ B?","yes":"Output A","no":"Output B"}}},{"id":"j277-121-ocr-erl","challenge_id":"j277-121","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"121","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Data types and casting"],"learningFocus":"Retain fractional differences in real-valued comparisons.","req":["Read both temperatures as real numbers.","Calculate and display the signed temperature difference.","Use selection to decide whether the difference is within the stated inclusive range."],"hints":["Use float(input(...)) for each measurement.","Subtract the target from the actual reading.","Join two comparisons using AND."],"inlineHints":["Use float(input(...)) for each measurement.","Subtract the target from the actual reading.","Join two comparisons using AND."],"developmentChecks":["For 24.5 and 24.75, check the difference is 0.25.","Test an exact limit of -0.5.","Check that a difference of 0.75 produces Adjust."],"tests":[["24.5, 24.75","0.25\nIn range","Normal"],["25.0, 24.5","-0.5\nIn range","Boundary"],["24.0, 24.75","0.75\nAdjust","Normal"]],"code":"targetTemperature = float(input(\"Target\"))\nactualTemperature = float(input(\"Actual\"))\ndifference = actualTemperature - targetTemperature\nprint(difference)\nif (difference >= -0.5) AND (difference <= 0.5) then\n    print(\"In range\")\nelse\n    print(\"Adjust\")\nendif","extra":"Test a difference below -0.5.","visual":{"kind":"example","lines":["AQUARIUM","Tolerance ±0.5°C"],"caption":"Retain fractional differences in real-valued comparisons."},"trace":{"input":"24.0, 24.75","multipleInputs":true,"headers":["Line","targetTemperature","actualTemperature","difference","Output"],"execution":[1,2,3,4,5,8],"algorithm":"Cast temperatures to real → Calculate and output difference → Compare with tolerance → Output decision."},"flow":{"kind":"selection","steps":[["io","Input both real temperatures"],["process","Calculate difference"],["io","Output difference"]],"decision":"Within tolerance?","yes":"In range","no":"Adjust"}}},{"id":"j277-122-ocr-erl","challenge_id":"j277-122","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"122","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Data types and casting"],"learningFocus":"Use character, integer and Boolean data types together; store and combine Boolean expressions.","req":["Read the induction response as a one-character string and the score as an integer.","Create a Boolean for each requirement and combine them into a Boolean indicating readiness.","Use the combined Boolean in a selection statement."],"hints":["Do not cast the Y or N response to an integer.","Assign comparisons to meaningful Boolean variables.","Combine the two Boolean variables using AND."],"inlineHints":["Do not cast the Y or N response to an integer.","Assign comparisons to meaningful Boolean variables.","Combine the two Boolean variables using AND."],"developmentChecks":["Enter Y and 8 and check the input values.","Temporarily inspect the Boolean results for N and 9.","Check each failing requirement separately."],"tests":[["Y, 8","Ready","Boundary"],["N, 9","Not ready","Normal"],["Y, 7","Not ready","Normal"],["Y, 10","Ready","Normal"]],"code":"inductionCode = input(\"Induction Y/N\")\ntestScore = int(input(\"Score\"))\ninductionComplete = inductionCode == \"Y\"\ntestPassed = testScore >= 8\nisReady = inductionComplete AND testPassed\nif isReady then\n    print(\"Ready\")\nelse\n    print(\"Not ready\")\nendif","extra":"Add a separate Boolean for a higher award threshold.","visual":{"kind":"example","lines":["WORKSHOP CHECK","Induction + score"],"caption":"Use character, integer and Boolean data types together; store and combine Boolean expressions."},"trace":{"input":"N, 9","multipleInputs":true,"headers":["Line","inductionCode","testScore","inductionComplete","testPassed","isReady","Output"],"execution":[1,2,3,4,5,6,9],"algorithm":"Input character and integer → Create two Booleans → Combine them → Select output."},"flow":{"kind":"selection","steps":[["io","Input status and integer score"],["process","Calculate two Booleans"],["process","Combine readiness Boolean"]],"decision":"Is ready?","yes":"Ready","no":"Not ready"}}},{"id":"j277-123-ocr-erl","challenge_id":"j277-123","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"123","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Data types and casting"],"learningFocus":"Test the original string sentinel before casting numeric entries.","req":["Initialize an integer total and read the first entry as text.","Use a while loop to process entries until END. Cast only numeric entries and add each sale to the total.","Display the final total."],"hints":["Keep the entry as a string until you know it is not END.","Convert inside the loop, then read the next text entry.","Place the final print after endwhile."],"inlineHints":["Keep the entry as a string until you know it is not END.","Convert inside the loop, then read the next text entry.","Place the final print after endwhile."],"developmentChecks":["Enter END immediately and check zero is output.","Test 4, 6, END. Check the sentinel is never converted.","Check the output is 10, once."],"tests":[["END","0","Boundary"],["4, 6, END","10","Normal"],["0, 12, 3, END","15","Normal"]],"code":"totalSales = 0\nentryText = input(\"Sale or END\")\nwhile entryText != \"END\"\n    saleAmount = int(entryText)\n    totalSales = totalSales + saleAmount\n    entryText = input(\"Sale or END\")\nendwhile\nprint(totalSales)","extra":"Count how many sales were entered.","visual":{"kind":"example","lines":["POP-UP SHOP","Enter END to finish"],"caption":"Test the original string sentinel before casting numeric entries."},"trace":{"input":"4, 6, END","multipleInputs":true,"headers":["Line","entryText","saleAmount","totalSales","Output"],"execution":[1,2,3,4,5,6,3,4,5,6,3,8],"algorithm":"Initialize total → Input text → While not END: cast, add, input next → Output total."},"flow":{"kind":"iteration","steps":[["process","Initialize total sales"],["io","Input entry as text"]],"decision":"Entry not END?","loop":[["process","Cast entry to integer"],["process","Add sale amount"],["io","Input next entry"]],"after":[["io","Output total sales"]]}}},{"id":"j277-124-ocr-erl","challenge_id":"j277-124","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"124","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Data types and casting"],"learningFocus":"Use an integer loop count and real-valued measurements and mean.","req":["Read the reading count as an integer and initialize a real total.","Use count-controlled iteration to read and accumulate real measurements.","Calculate and output total and mean rainfall."],"hints":["Use int() for the count and 0.0 for the accumulated measurement.","Use float() for each measurement.","Divide the total by the count, using / rather than DIV."],"inlineHints":["Use int() for the count and 0.0 for the accumulated measurement.","Use float() for each measurement.","Divide the total by the count, using / rather than DIV."],"developmentChecks":["Enter count 2 and check the loop repeats twice.","Enter 0.5 and 1.0. Check the total is 1.5.","Check the mean is 0.75."],"tests":[["2, 0.5, 1.0","1.5\n0.75","Normal"],["1, 0.25","0.25\n0.25","Boundary"],["4, 0.5, 0.5, 1.0, 1.5","3.5\n0.875","Normal"]],"code":"readingCount = int(input(\"Readings\"))\ntotalRainfall = 0.0\nfor readingNumber = 1 to readingCount\n    rainfall = float(input(\"Millimetres\"))\n    totalRainfall = totalRainfall + rainfall\nnext readingNumber\nmeanRainfall = totalRainfall / readingCount\nprint(totalRainfall)\nprint(meanRainfall)","extra":"Ask for readings from another location and compare means.","visual":{"kind":"example","lines":["RAINFALL LOG","Whole count / real readings"],"caption":"Use an integer loop count and real-valued measurements and mean."},"trace":{"input":"2, 0.5, 1.0","multipleInputs":true,"headers":["Line","readingCount","readingNumber","rainfall","totalRainfall","meanRainfall","Output"],"execution":[1,2,3,4,5,3,4,5,7,8,9],"algorithm":"Input integer count → Initialize real total → Repeat: cast and accumulate reading → Calculate mean → Output both."},"flow":{"kind":"iteration","steps":[["io","Input integer reading count"],["process","Initialize real total"],["process","Set reading number = 1"]],"decision":"Reading number ≤ count?","loop":[["io","Input real rainfall"],["process","Add to total"],["process","Increase reading number"]],"after":[["process","Calculate mean rainfall"],["io","Output total and mean"]]}}},{"id":"j277-125-ocr-erl","challenge_id":"j277-125","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"125","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["Data types and casting"],"learningFocus":"Use string and integer values in repeated formatted output, preserving identifiers.","req":["Use count-controlled iteration for two order lines.","Read each reference as a string and its quantity as an integer. Calculate its line cost.","Cast the cost to a string, construct the output line and display it inside the loop."],"hints":["Repeat twice and preserve leading zeros in the reference.","Multiply the numeric quantity by 3.","Use str(lineCost) before concatenating the output text."],"inlineHints":["Repeat twice and preserve leading zeros in the reference.","Multiply the numeric quantity by 3.","Use str(lineCost) before concatenating the output text."],"developmentChecks":["Check the program accepts two pairs of inputs.","For 007 and 2 check that the cost is 6.","Check both formatted output lines in order."],"tests":[["007, 2, 014, 3","007: 6\n014: 9","Normal"],["A12, 1, 002, 0","A12: 3\n002: 0","Normal"],["001, 4, B03, 5","001: 12\nB03: 15","Normal"]],"code":"const unitPrice = 3\nfor orderNumber = 1 to 2\n    productReference = input(\"Reference\")\n    quantity = int(input(\"Quantity\"))\n    lineCost = quantity * unitPrice\n    receiptLine = productReference + \": \" + str(lineCost)\n    print(receiptLine)\nnext orderNumber","extra":"Accumulate and display the overall order cost.","visual":{"kind":"example","lines":["ORDER LINES","007: 6"],"caption":"Use string and integer values in repeated formatted output, preserving identifiers."},"trace":{"input":"007, 2, 014, 3","multipleInputs":true,"headers":["Line","orderNumber","productReference","quantity","lineCost","receiptLine","Output"],"execution":[1,2,3,4,5,6,7,2,3,4,5,6,7],"algorithm":"Set price → Repeat twice: input reference and quantity, calculate cost, cast and format, output line."},"flow":{"kind":"iteration","steps":[["process","Set unit price"],["process","Set order number = 1"]],"decision":"Order number ≤ 2?","loop":[["io","Input reference and quantity"],["process","Calculate line cost"],["process","Cast and format receipt line"],["io","Output receipt line"],["process","Increase order number"]],"after":[]}}},{"id":"j277-126-ocr-erl","challenge_id":"j277-126","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"126","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Data types and casting"],"learningFocus":"Extract fields and cast only the field used for arithmetic.","req":["Read the six-character code and extract its two fields.","Keep the meter identifier as text but cast the reading to an integer. Add 4.","Output the identifier followed by the corrected reading."],"hints":["Use substring(0,3) and substring(3,3).","Cast only the reading using int().","The meter ID must retain its leading zeros."],"inlineHints":["Use substring(0,3) and substring(3,3).","Cast only the reading using int().","The meter ID must retain its leading zeros."],"developmentChecks":["Enter 007025 and inspect the extracted fields.","Check 025 becomes the integer 25.","Check the outputs are 007 and 29."],"tests":[["007025","007\n29","Normal"],["001000","001\n4","Boundary"],["120096","120\n100","Normal"]],"code":"meterCode = input(\"Meter code\")\nmeterID = meterCode.substring(0,3)\nreadingText = meterCode.substring(3,3)\nmeterReading = int(readingText)\ncorrectedReading = meterReading + 4\nprint(meterID)\nprint(correctedReading)","extra":"Explain why casting the entire code loses information.","visual":{"kind":"example","lines":["METER CODE","007 | 025"],"caption":"Extract fields and cast only the field used for arithmetic."},"trace":{"input":"007025","headers":["Line","meterCode","meterID","readingText","meterReading","correctedReading","Output"],"execution":[1,2,3,4,5,6,7],"algorithm":"Input code → Extract both fields → Cast reading → Apply correction → Output."},"flow":{"kind":"sequence","steps":[["io","Input meter code"],["process","Extract both fields"],["process","Cast reading to integer"],["process","Add correction"],["io","Output ID and reading"]]}}},{"id":"j277-127-ocr-erl","challenge_id":"j277-127","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"127","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Data types and casting"],"learningFocus":"Convert string to real, scale to an exact integer, then cast to string for a command.","req":["Read the length as a real number.","Multiply by four and cast the exact result to an integer.","Construct and output the command string."],"hints":["Use float() for the input.","The scaled value is always a whole number, so no rounding is required.","Use str() on the integer count before joining it to the command."],"inlineHints":["Use float() for the input.","The scaled value is always a whole number, so no rounding is required.","Use str() on the integer count before joining it to the command."],"developmentChecks":["Enter 1.75 and check the real input.","Check the scaled integer is 7.","Check the output is CUT 7."],"tests":[["0","CUT 0","Boundary"],["1.75","CUT 7","Normal"],["2.5","CUT 10","Normal"]],"code":"lengthMetres = float(input(\"Length\"))\nquarterUnits = int(lengthMetres * 4)\ncutCommand = \"CUT \" + str(quarterUnits)\nprint(cutCommand)","extra":"Output a second command with twice the length.","visual":{"kind":"example","lines":["CUTTING MACHINE","1.75 m → CUT 7"],"caption":"Convert string to real, scale to an exact integer, then cast to string for a command."},"trace":{"input":"1.75","headers":["Line","lengthMetres","quarterUnits","cutCommand","Output"],"execution":[1,2,3,4],"algorithm":"Read real length → Scale and cast to integer → Cast count to string and form command → Output."},"flow":{"kind":"sequence","steps":[["io","Input real length"],["process","Scale and cast to integer"],["process","Construct command"],["io","Output command"]]}}},{"id":"j277-128-ocr-erl","challenge_id":"j277-128","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"128","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Data types and casting"],"learningFocus":"Use the same integers to produce both a formatted string and a real-valued result.","req":["Read numerator and denominator as integers.","Construct the fraction string by casting both integers to strings.","Divide to calculate the real value and output the two representations."],"hints":["Use meaningful names for both parts.","Insert a literal slash between the two strings.","Use / rather than DIV for the numerical division."],"inlineHints":["Use meaningful names for both parts.","Insert a literal slash between the two strings.","Use / rather than DIV for the numerical division."],"developmentChecks":["Enter 3 and 8 and check both integer inputs.","Check the fraction string is 3/8.","Check the real result is 0.375."],"tests":[["3, 8","3/8\n0.375","Normal"],["5, 4","5/4\n1.25","Normal"],["1, 2","1/2\n0.5","Normal"]],"code":"numerator = int(input(\"Numerator\"))\ndenominator = int(input(\"Denominator\"))\nfractionText = str(numerator) + \"/\" + str(denominator)\nfractionValue = numerator / denominator\nprint(fractionText)\nprint(fractionValue)","extra":"Explain the difference between the two output data types.","visual":{"kind":"example","lines":["FRACTION DISPLAY","3/8 = 0.375"],"caption":"Use the same integers to produce both a formatted string and a real-valued result."},"trace":{"input":"3, 8","multipleInputs":true,"headers":["Line","numerator","denominator","fractionText","fractionValue","Output"],"execution":[1,2,3,4,5,6],"algorithm":"Input two integers → Construct fraction string → Calculate real quotient → Output both."},"flow":{"kind":"sequence","steps":[["io","Input numerator and denominator"],["process","Build fraction string"],["process","Calculate real quotient"],["io","Output both representations"]]}}},{"id":"j277-129-ocr-erl","challenge_id":"j277-129","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"129","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Data types and casting"],"learningFocus":"Keep the identifier as text and use a numeric quantity and Boolean conditions independently.","req":["Input the shelf identifier and quantity with suitable data types.","Create Boolean values for an exact shelf match and an acceptable quantity.","Combine the Booleans to select the output."],"hints":["The shelf identifier is not an integer.","Use two inclusive comparisons for the quantity range.","Combine the two Boolean variables using AND."],"inlineHints":["The shelf identifier is not an integer.","Use two inclusive comparisons for the quantity range.","Combine the two Boolean variables using AND."],"developmentChecks":["Check 0042 retains the zeros.","Try 0042 and 12; both Boolean values should be true.","Test each failing condition independently."],"tests":[["0042, 12","Available","Boundary"],["0042, 13","Unavailable","Normal"],["0042, 0","Unavailable","Boundary"],["42, 5","Unavailable","Normal"]],"code":"shelfID = input(\"Shelf ID\")\nquantity = int(input(\"Quantity\"))\ncorrectShelf = shelfID == \"0042\"\nvalidQuantity = (quantity >= 1) AND (quantity <= 12)\nisAvailable = correctShelf AND validQuantity\nif isAvailable then\n    print(\"Available\")\nelse\n    print(\"Unavailable\")\nendif","extra":"Explain why int(shelfID) would make the last test unreliable.","visual":{"kind":"example","lines":["PARTS STORE","Shelf 0042 / stock 12"],"caption":"Keep the identifier as text and use a numeric quantity and Boolean conditions independently."},"trace":{"input":"42, 5","multipleInputs":true,"headers":["Line","shelfID","quantity","correctShelf","validQuantity","isAvailable","Output"],"execution":[1,2,3,4,5,6,9],"algorithm":"Input string ID and integer quantity → Calculate separate Booleans → Combine → Output decision."},"flow":{"kind":"selection","steps":[["io","Input shelf ID and quantity"],["process","Calculate two Booleans"],["process","Combine availability condition"]],"decision":"Is available?","yes":"Available","no":"Unavailable"}}},{"id":"j277-130-ocr-erl","challenge_id":"j277-130","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"130","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Data types and casting"],"learningFocus":"Cast an exact scaled real value to an integer before comparing quantities in the same units.","req":["Input the real length and integer available quantity.","Convert the length to an integer number of quarter-metre units and output it.","Use selection to decide whether the available units are sufficient."],"hints":["Use float() for length and int() for stock.","Multiply by four and cast to int(); valid lengths give exact integers.","Compare the two integer counts."],"inlineHints":["Use float() for length and int() for stock.","Multiply by four and cast to int(); valid lengths give exact integers.","Compare the two integer counts."],"developmentChecks":["Enter 2.25 and 9; check the calculated requirement is 9.","Check equality gives Fits.","Test an insufficient stock count."],"tests":[["2.25, 9","9\nFits","Boundary"],["1.75, 8","7\nFits","Normal"],["2.5, 9","10\nShort","Normal"]],"code":"lengthMetres = float(input(\"Length\"))\navailableUnits = int(input(\"Available units\"))\nrequiredUnits = int(lengthMetres * 4)\nprint(requiredUnits)\nif requiredUnits <= availableUnits then\n    print(\"Fits\")\nelse\n    print(\"Short\")\nendif","extra":"Display the number of spare units when the order fits.","visual":{"kind":"example","lines":["WORKSHOP STOCK","1 unit = 0.25 m"],"caption":"Cast an exact scaled real value to an integer before comparing quantities in the same units."},"trace":{"input":"2.5, 9","multipleInputs":true,"headers":["Line","lengthMetres","availableUnits","requiredUnits","Output"],"execution":[1,2,3,4,5,8],"algorithm":"Read real length and integer stock → Cast scaled requirement → Output requirement → Compare counts → Output decision."},"flow":{"kind":"selection","steps":[["io","Input length and stock"],["process","Scale and cast requirement"],["io","Output required units"]],"decision":"Enough units?","yes":"Fits","no":"Short"}}},{"id":"j277-131-ocr-erl","challenge_id":"j277-131","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"131","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Data types and casting"],"learningFocus":"Use a real quotient from integer inputs as the basis of a Boolean decision.","req":["Read the two counts as integers.","Calculate the proportion correct using real division and store the comparison with 0.75 as a Boolean.","Select the appropriate message using the Boolean."],"hints":["Use int() for the counts.","Use / rather than DIV.","Store the comparison in a meaningfully named Boolean."],"inlineHints":["Use int() for the counts.","Use / rather than DIV.","Store the comparison in a meaningfully named Boolean."],"developmentChecks":["Enter 3 and 4 and check the proportion is 0.75.","Check the Boolean is true at the threshold.","Test a score below the threshold."],"tests":[["3, 4","Secure","Boundary"],["5, 8","Practise","Normal"],["7, 8","Secure","Normal"],["0, 4","Practise","Boundary"]],"code":"correctCount = int(input(\"Correct\"))\nquestionCount = int(input(\"Questions\"))\nproportion = correctCount / questionCount\nisSecure = proportion >= 0.75\nif isSecure then\n    print(\"Secure\")\nelse\n    print(\"Practise\")\nendif","extra":"Display the percentage correct as well.","visual":{"kind":"example","lines":["QUIZ REVIEW","Threshold 75%"],"caption":"Use a real quotient from integer inputs as the basis of a Boolean decision."},"trace":{"input":"5, 8","multipleInputs":true,"headers":["Line","correctCount","questionCount","proportion","isSecure","Output"],"execution":[1,2,3,4,5,8],"algorithm":"Input integer counts → Calculate real proportion → Calculate Boolean → Output decision."},"flow":{"kind":"selection","steps":[["io","Input both integer counts"],["process","Calculate real proportion"],["process","Calculate Boolean isSecure"]],"decision":"Is secure?","yes":"Secure","no":"Practise"}}},{"id":"j277-132-ocr-erl","challenge_id":"j277-132","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"132","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Data types and casting"],"learningFocus":"Repeatedly extract and cast numeric fields while preserving string identifiers.","req":["Initialize an integer total and repeat three times.","Read each code, extract its identifier and quantity, and cast the quantity before adding it to the total. Output the identifier.","Output the total after the loop."],"hints":["The first two characters are text.","Use substring(2,3) and int() for the quantity.","Print each identifier inside the loop and total outside it."],"inlineHints":["The first two characters are text.","Use substring(2,3) and int() for the quantity.","Print each identifier inside the loop and total outside it."],"developmentChecks":["Check the total is initialized to zero.","Enter 01005 and check the ID is 01 and quantity is 5.","Use all three supplied codes and check the final total."],"tests":[["01005, 02012, A3003","01\n02\nA3\n20","Normal"],["AA000, BB000, CC001","AA\nBB\nCC\n1","Normal"],["00000, 01000, 02000","00\n01\n02\n0","Boundary"]],"code":"totalQuantity = 0\nfor scanNumber = 1 to 3\n    scanCode = input(\"Code\")\n    productID = scanCode.substring(0,2)\n    quantity = int(scanCode.substring(2,3))\n    totalQuantity = totalQuantity + quantity\n    print(productID)\nnext scanNumber\nprint(totalQuantity)","extra":"Output the original quantity text as part of each scan record.","visual":{"kind":"example","lines":["STOCKROOM SCAN","01 | 005"],"caption":"Repeatedly extract and cast numeric fields while preserving string identifiers."},"trace":{"input":"01005, 02012, A3003","multipleInputs":true,"headers":["Line","scanNumber","scanCode","productID","quantity","totalQuantity","Output"],"execution":[1,2,3,4,5,6,7,2,3,4,5,6,7,2,3,4,5,6,7,9],"algorithm":"Initialize total → Repeat three times: input code, extract fields, cast quantity, accumulate, output identifier → Output total."},"flow":{"kind":"iteration","steps":[["process","Initialize total quantity"],["process","Set scan number = 1"]],"decision":"Scan number ≤ 3?","loop":[["io","Input scan code"],["process","Extract ID and cast quantity"],["process","Add quantity to total"],["io","Output product ID"],["process","Increase scan number"]],"after":[["io","Output combined quantity"]]}}},{"id":"j277-133-ocr-erl","challenge_id":"j277-133","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"133","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Data types and casting"],"learningFocus":"Maintain integer count and real total while testing a string sentinel before casting.","req":["Initialize the count and total and read the first entry as text.","Process entries until STOP, casting each measurement to real and updating both totals.","Calculate the real mean and output count, total and mean."],"hints":["Keep the sentinel as a string.","Convert the entry only after checking it is not STOP.","Divide by the count after the loop."],"inlineHints":["Keep the sentinel as a string.","Convert the entry only after checking it is not STOP.","Divide by the count after the loop."],"developmentChecks":["Check the count and total start at zero.","Enter 0.5, 1.0, STOP; check count 2 and total 1.5.","Check the mean is 0.75 and STOP is not converted."],"tests":[["0.5, 1.0, STOP","2\n1.5\n0.75","Normal"],["1.25, STOP","1\n1.25\n1.25","Boundary"],["0.25, 0.5, 0.75, 1.0, STOP","4\n2.5\n0.625","Normal"]],"code":"readingCount = 0\ntotalReading = 0.0\nentryText = input(\"Reading or STOP\")\nwhile entryText != \"STOP\"\n    reading = float(entryText)\n    totalReading = totalReading + reading\n    readingCount = readingCount + 1\n    entryText = input(\"Reading or STOP\")\nendwhile\nmeanReading = totalReading / readingCount\nprint(readingCount)\nprint(totalReading)\nprint(meanReading)","extra":"Adapt the program to handle STOP as the first entry without dividing by zero.","visual":{"kind":"example","lines":["LAB SESSION","Real readings / STOP"],"caption":"Maintain integer count and real total while testing a string sentinel before casting."},"trace":{"input":"0.5, 1.0, STOP","multipleInputs":true,"headers":["Line","entryText","reading","readingCount","totalReading","meanReading","Output"],"execution":[1,2,3,4,5,6,7,8,4,5,6,7,8,4,10,11,12,13],"algorithm":"Initialize count and real total → Input text → While not STOP: cast, accumulate, count, read next → Calculate mean → Output."},"flow":{"kind":"iteration","steps":[["process","Initialize count and total"],["io","Input reading as text"]],"decision":"Entry not STOP?","loop":[["process","Cast entry to real"],["process","Update total and count"],["io","Input next entry"]],"after":[["process","Calculate mean"],["io","Output count, total, mean"]]}}},{"id":"j277-134-ocr-erl","challenge_id":"j277-134","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"134","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Data types and casting"],"learningFocus":"Use a real measurement for updates and cast through integer to string for each output.","req":["Read the track code as text and the starting distance as real.","Repeat three times: convert the current distance into an integer quarter-unit count, construct the command label and output it.","Increase the real distance by 0.25 after each label."],"hints":["Use float() for the starting measurement.","Multiply by four, cast to int(), then str() for concatenation.","Update the real distance after outputting the label."],"inlineHints":["Use float() for the starting measurement.","Multiply by four, cast to int(), then str() for concatenation.","Update the real distance after outputting the label."],"developmentChecks":["Enter T and 1.75 and inspect both values.","Check the first label is T7.","Check the next labels are T8 and T9."],"tests":[["T, 1.75","T7\nT8\nT9","Normal"],["A, 0","A0\nA1\nA2","Boundary"],["B, 2.25","B9\nB10\nB11","Normal"]],"code":"trackCode = input(\"Track code\")\ndistanceMetres = float(input(\"Distance\"))\nfor commandNumber = 1 to 3\n    quarterUnits = int(distanceMetres * 4)\n    commandLabel = trackCode + str(quarterUnits)\n    print(commandLabel)\n    distanceMetres = distanceMetres + 0.25\nnext commandNumber","extra":"Ask for the number of commands before the loop.","visual":{"kind":"example","lines":["RAILWAY COMMANDS","T7 / T8 / T9"],"caption":"Use a real measurement for updates and cast through integer to string for each output."},"trace":{"input":"T, 1.75","multipleInputs":true,"headers":["Line","trackCode","distanceMetres","commandNumber","quarterUnits","commandLabel","Output"],"execution":[1,2,3,4,5,6,7,3,4,5,6,7,3,4,5,6,7],"algorithm":"Input track and real distance → Repeat three times: scale and cast, form label, output, increase distance."},"flow":{"kind":"iteration","steps":[["io","Input track and distance"],["process","Set command counter = 1"]],"decision":"Command counter ≤ 3?","loop":[["process","Scale and cast to integer"],["process","Cast to string and join"],["io","Output command label"],["process","Increase real distance"],["process","Increase command counter"]],"after":[]}}},{"id":"j277-135-ocr-erl","challenge_id":"j277-135","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"135","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Data types and casting"],"learningFocus":"Interpret fixed-width text as both an identifier and numeric time without losing leading zeros.","req":["Read the complete record as a string and extract the train, hour and minute fields.","Construct a display time from the unchanged hour and minute strings. Separately calculate the integer minutes after midnight.","Output the train identifier, formatted time and numeric minutes in order."],"hints":["Use substring with zero-based start positions and field lengths.","Join the original hour and minute text using a colon; cast only for the calculation.","Multiply the integer hours by 60 and add the integer minutes."],"inlineHints":["Use substring with zero-based start positions and field lengths.","Join the original hour and minute text using a colon; cast only for the calculation.","Multiply the integer hours by 60 and add the integer minutes."],"developmentChecks":["For 0070905 check the fields are 007, 09 and 05.","Check both representations of the time.","Check the output is 007, 09:05 and 545, each on its own line."],"tests":[["0070905","007\n09:05\n545","Normal"],["0010000","001\n00:00\n0","Boundary"],["1202359","120\n23:59\n1439","Boundary"]],"code":"railRecord = input(\"Train record\")\ntrainID = railRecord.substring(0,3)\nhourText = railRecord.substring(3,2)\nminuteText = railRecord.substring(5,2)\ndisplayTime = hourText + \":\" + minuteText\nminutesAfterMidnight = int(hourText) * 60 + int(minuteText)\nprint(trainID)\nprint(displayTime)\nprint(minutesAfterMidnight)","extra":"Also display the departure hour as an integer.","visual":{"kind":"example","lines":["RAIL RECORD","007 | 09 | 05"],"caption":"Interpret fixed-width text as both an identifier and numeric time without losing leading zeros."},"trace":{"input":"0070905","headers":["Line","railRecord","trainID","hourText","minuteText","displayTime","minutesAfterMidnight","Output"],"execution":[1,2,3,4,5,6,7,8,9],"algorithm":"Input record → Extract string fields → Construct display time → Cast and calculate minutes → Output all three."},"flow":{"kind":"sequence","steps":[["io","Input train record"],["process","Extract three text fields"],["process","Construct formatted time"],["process","Cast and calculate minutes"],["io","Output ID, time, minutes"]]}}},{"id":"j277-136-ocr-erl","challenge_id":"j277-136","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"136","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Data types and casting"],"learningFocus":"Use an exact scaled representation in integers and convert back to real for reporting.","req":["Read both measurements as real values.","Convert each reading into an integer count of 0.125 g units and calculate the combined integer count.","Convert the combined count back to grams and output all four results."],"hints":["Multiplying by 8 gives an exact whole number for permitted inputs.","Cast the scaled values using int() before adding.","Use real division by 8, not DIV, when converting back."],"inlineHints":["Multiplying by 8 gives an exact whole number for permitted inputs.","Cast the scaled values using int() before adding.","Use real division by 8, not DIV, when converting back."],"developmentChecks":["Enter 0.375 and 1.25.","Check integer counts 3 and 10 and total count 13.","Check the final real value is 1.625."],"tests":[["0.375, 1.25","3\n10\n13\n1.625","Normal"],["0, 0.125","0\n1\n1\n0.125","Boundary"],["1.5, 2.125","12\n17\n29\n3.625","Normal"]],"code":"const unitsPerGram = 8\nfirstGrams = float(input(\"First grams\"))\nsecondGrams = float(input(\"Second grams\"))\nfirstUnits = int(firstGrams * unitsPerGram)\nsecondUnits = int(secondGrams * unitsPerGram)\ncombinedUnits = firstUnits + secondUnits\ncombinedGrams = combinedUnits / unitsPerGram\nprint(firstUnits)\nprint(secondUnits)\nprint(combinedUnits)\nprint(combinedGrams)","extra":"Explain why casting before multiplying would lose information.","visual":{"kind":"example","lines":["LABORATORY SCALE","1 unit = 0.125 g"],"caption":"Use an exact scaled representation in integers and convert back to real for reporting."},"trace":{"input":"0.375, 1.25","multipleInputs":true,"headers":["Line","firstGrams","secondGrams","firstUnits","secondUnits","combinedUnits","combinedGrams","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11],"algorithm":"Set scale → Input real readings → Scale and cast to integer → Add counts → Convert to real grams → Output."},"flow":{"kind":"sequence","steps":[["process","Set units per gram"],["io","Input real measurements"],["process","Scale and cast both values"],["process","Add integer counts"],["process","Convert to real grams"],["io","Output counts and grams"]]}}},{"id":"j277-137-ocr-erl","challenge_id":"j277-137","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"137","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Data types and casting"],"learningFocus":"Cast individual characters for arithmetic while preserving the original identifier for concatenation.","req":["Read the four-character identifier and convert each digit individually into an integer.","Calculate the weighted sum and its remainder modulo 10.","Append the check digit as text to the original identifier; output the extended identifier and weighted sum."],"hints":["Extract each single-character field with substring(position,1).","The weights in order are 1, 2, 1, 2.","Use str() to append the check digit without losing original zeros."],"inlineHints":["Extract each single-character field with substring(position,1).","The weights in order are 1, 2, 1, 2.","Use str() to append the check digit without losing original zeros."],"developmentChecks":["For 0123 check the four numeric digits are 0, 1, 2, 3.","Check the weighted sum is 10 and the check digit 0.","Check the extended identifier is 01230."],"tests":[["0123","01230\n10","Normal"],["0000","00000\n0","Boundary"],["9876","98764\n44","Normal"]],"code":"archiveID = input(\"Archive ID\")\nfirstDigit = int(archiveID.substring(0,1))\nsecondDigit = int(archiveID.substring(1,1))\nthirdDigit = int(archiveID.substring(2,1))\nfourthDigit = int(archiveID.substring(3,1))\nweightedSum = firstDigit + 2 * secondDigit + thirdDigit + 2 * fourthDigit\ncheckDigit = weightedSum MOD 10\nextendedID = archiveID + str(checkDigit)\nprint(extendedID)\nprint(weightedSum)","extra":"Explain the purpose of preserving the original identifier as a string.","visual":{"kind":"example","lines":["ARCHIVE REFERENCE","0123 → 01230"],"caption":"Cast individual characters for arithmetic while preserving the original identifier for concatenation."},"trace":{"input":"0123","headers":["Line","archiveID","firstDigit","secondDigit","thirdDigit","fourthDigit","weightedSum","checkDigit","extendedID","Output"],"execution":[1,2,3,4,5,6,7,8,9,10],"algorithm":"Input ID → Extract and cast four digits → Calculate weighted sum and remainder → Append as string → Output."},"flow":{"kind":"sequence","steps":[["io","Input archive identifier"],["process","Extract and cast four digits"],["process","Calculate weighted sum"],["process","Calculate check digit"],["process","Append digit as text"],["io","Output ID and sum"]]}}},{"id":"j277-138-ocr-erl","challenge_id":"j277-138","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"138","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Data types and casting"],"learningFocus":"Cast signed numeric text and scale to real before testing a Boolean range.","req":["Read the full signed measurement as a string and cast it to an integer.","Divide by 10 to obtain the real temperature and display it.","Calculate a Boolean indicating whether the temperature is outside the permitted range, then output the appropriate message."],"hints":["Use int() on the complete numeric text, including the minus sign if present.","Use /, not DIV, to obtain degrees Celsius.","Combine the lower and upper limit comparisons using OR."],"inlineHints":["Use int() on the complete numeric text, including the minus sign if present.","Use /, not DIV, to obtain degrees Celsius.","Combine the lower and upper limit comparisons using OR."],"developmentChecks":["For -025 check the integer value is -25.","Check the real temperature is -2.5.","Test an exact limit and a reading outside the range."],"tests":[["-025","-2.5\nOK","Boundary"],["035","3.5\nAlarm","Normal"],["-035","-3.5\nAlarm","Normal"],["015","1.5\nOK","Normal"]],"code":"readingText = input(\"Signed reading\")\ntemperatureTenths = int(readingText)\ntemperatureCelsius = temperatureTenths / 10\nprint(temperatureCelsius)\nisAlarm = (temperatureCelsius < -2.5) OR (temperatureCelsius > 2.5)\nif isAlarm then\n    print(\"Alarm\")\nelse\n    print(\"OK\")\nendif","extra":"Test a positive reading exactly on the upper limit.","visual":{"kind":"example","lines":["COLD STORE","-025 = -2.5°C"],"caption":"Cast signed numeric text and scale to real before testing a Boolean range."},"trace":{"input":"-035","headers":["Line","readingText","temperatureTenths","temperatureCelsius","isAlarm","Output"],"execution":[1,2,3,4,5,6,7],"algorithm":"Input signed text → Cast integer → Scale to real → Output temperature → Evaluate alarm Boolean → Output message."},"flow":{"kind":"selection","steps":[["io","Input signed reading"],["process","Cast to integer"],["process","Scale to real temperature"],["io","Output temperature"],["process","Calculate alarm Boolean"]],"decision":"Alarm active?","yes":"Alarm","no":"OK"}}},{"id":"j277-139-ocr-erl","challenge_id":"j277-139","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"139","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Data types and casting"],"learningFocus":"Compare real ratios calculated from mixed integer and real inputs; do not truncate the ratios.","req":["Read each price as an integer and volume as a real.","Calculate both costs per litre using real division.","Use selection to choose the cheaper option per litre, with A winning ties."],"hints":["The two inputs for each option require different types.","Divide the price by its own volume.","Compare the resulting real values directly."],"inlineHints":["The two inputs for each option require different types.","Divide the price by its own volume.","Compare the resulting real values directly."],"developmentChecks":["For 125, 2, 63, 1 check the unit costs are 62.5 and 63.","Check that A is chosen.","Test the other option winning and an exact tie."],"tests":[["125, 2, 63, 1","A","Normal"],["63, 1, 125, 2","B","Normal"],["150, 1.5, 200, 2","A","Normal"],["127, 2, 63, 1","B","Normal"]],"code":"priceA = int(input(\"Price A in pence\"))\nvolumeA = float(input(\"Volume A in litres\"))\npriceB = int(input(\"Price B in pence\"))\nvolumeB = float(input(\"Volume B in litres\"))\nunitCostA = priceA / volumeA\nunitCostB = priceB / volumeB\nif unitCostA <= unitCostB then\n    print(\"A\")\nelse\n    print(\"B\")\nendif","extra":"Display the winning unit cost as well.","visual":{"kind":"example","lines":["PAINT COMPARISON","Compare pence per litre"],"caption":"Compare real ratios calculated from mixed integer and real inputs; do not truncate the ratios."},"trace":{"input":"127, 2, 63, 1","multipleInputs":true,"headers":["Line","priceA","volumeA","priceB","volumeB","unitCostA","unitCostB","Output"],"execution":[1,2,3,4,5,6,7,10],"algorithm":"Input integer prices and real volumes → Calculate real ratios → Compare → Output option."},"flow":{"kind":"selection","steps":[["io","Input prices and volumes"],["process","Calculate both unit costs"]],"decision":"Unit cost A ≤ B?","yes":"Output A","no":"Output B"}}},{"id":"j277-140-ocr-erl","challenge_id":"j277-140","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"140","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Data types and casting"],"learningFocus":"Compare one field as text and another as a number; combine the resulting Booleans.","req":["Read the scanner reference, supervisor zone and supervisor parcel number using appropriate types.","Extract the scanner zone and cast the parcel-number field to an integer.","Calculate two separate Boolean matches, combine them and select the output."],"hints":["Use substring to isolate the two fields.","The scanned number 007 represents integer 7, but the zone is text.","Use AND to combine the two comparisons."],"inlineHints":["Use substring to isolate the two fields.","The scanned number 007 represents integer 7, but the zone is text.","Use AND to combine the two comparisons."],"developmentChecks":["Enter A007, A, 7 and check the extracted fields.","Check both match Booleans are true.","Test a wrong zone and a wrong parcel number separately."],"tests":[["A007, A, 7","Match","Normal"],["B007, A, 7","Mismatch","Normal"],["A007, A, 70","Mismatch","Normal"],["Z000, Z, 0","Match","Boundary"]],"code":"scanReference = input(\"Scanned reference\")\nexpectedZone = input(\"Zone\")\nexpectedNumber = int(input(\"Parcel number\"))\nscanZone = scanReference.substring(0,1)\nscanNumber = int(scanReference.substring(1,3))\nzoneMatches = scanZone == expectedZone\nnumberMatches = scanNumber == expectedNumber\nreferenceMatches = zoneMatches AND numberMatches\nif referenceMatches then\n    print(\"Match\")\nelse\n    print(\"Mismatch\")\nendif","extra":"Display the extracted scanner fields for an audit.","visual":{"kind":"example","lines":["PARCEL DISPATCH","A007 / A / 7"],"caption":"Compare one field as text and another as a number; combine the resulting Booleans."},"trace":{"input":"A007, A, 70","multipleInputs":true,"headers":["Line","scanReference","expectedZone","expectedNumber","scanZone","scanNumber","zoneMatches","numberMatches","referenceMatches","Output"],"execution":[1,2,3,4,5,6,7,8,9,12],"algorithm":"Input reference and expected fields → Extract and cast scanner number → Calculate both matches → Combine → Output decision."},"flow":{"kind":"selection","steps":[["io","Input reference and fields"],["process","Extract scanner fields"],["process","Calculate both matches"],["process","Combine match Booleans"]],"decision":"Reference matches?","yes":"Match","no":"Mismatch"}}}]
+[
+  {
+    "id": "j277-108-ocr-erl",
+    "challenge_id": "j277-108",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "108",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Cast a string to an integer before addition.",
+      "req": [
+        "Ask for the score and store the original input as text.",
+        "Cast the input to an integer. Add 5 and display the new score."
+      ],
+      "hints": [
+        "Use input() with a meaningful string identifier.",
+        "Use int() before adding the number 5."
+      ],
+      "inlineHints": [
+        "Use input() with a meaningful string identifier.",
+        "Use int() before adding the number 5."
+      ],
+      "developmentChecks": [
+        "Enter 12 and check the prompt accepts the text.",
+        "Check 12 gives 17, not 125."
+      ],
+      "tests": [
+        [
+          "0",
+          "5",
+          "Boundary"
+        ],
+        [
+          "12",
+          "17",
+          "Normal"
+        ],
+        [
+          "95",
+          "100",
+          "Normal"
+        ]
+      ],
+      "code": "scoreText = input(\"Score\")\nscore = int(scoreText)\nnewScore = score + 5\nprint(newScore)",
+      "extra": "Ask for a different bonus as an integer.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "ARCADE BONUS",
+          "12 + 5 = 17"
+        ],
+        "caption": "Cast a string to an integer before addition."
+      },
+      "trace": {
+        "input": "12",
+        "headers": [
+          "Line",
+          "scoreText",
+          "score",
+          "newScore",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "algorithm": "Input text → Cast to integer → Add bonus → Output score."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input score as text"
+          ],
+          [
+            "process",
+            "Cast to integer"
+          ],
+          [
+            "process",
+            "Add five points"
+          ],
+          [
+            "io",
+            "Output new score"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-109-ocr-erl",
+    "challenge_id": "j277-109",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "109",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Cast text to a real number to preserve the fractional part.",
+      "req": [
+        "Ask for the length of one piece and cast the input to a real number.",
+        "Multiply the length by 2 and display the total."
+      ],
+      "hints": [
+        "Use float(input(...)) to accept decimal values.",
+        "Multiply the real value by 2; do not cast it to an integer."
+      ],
+      "inlineHints": [
+        "Use float(input(...)) to accept decimal values.",
+        "Multiply the real value by 2; do not cast it to an integer."
+      ],
+      "developmentChecks": [
+        "Enter 1.25 and temporarily display the stored value.",
+        "Remove temporary output and check the total is 2.5."
+      ],
+      "tests": [
+        [
+          "0.25",
+          "0.5",
+          "Normal"
+        ],
+        [
+          "1.25",
+          "2.5",
+          "Normal"
+        ],
+        [
+          "2.75",
+          "5.5",
+          "Normal"
+        ]
+      ],
+      "code": "pieceLength = float(input(\"Length in metres\"))\ntotalLength = pieceLength * 2\nprint(totalLength)",
+      "extra": "Ask for the number of pieces too.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CRAFT RIBBON",
+          "1.25 m × 2"
+        ],
+        "caption": "Cast text to a real number to preserve the fractional part."
+      },
+      "trace": {
+        "input": "1.25",
+        "headers": [
+          "Line",
+          "pieceLength",
+          "totalLength",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3
+        ],
+        "algorithm": "Input length → Cast to real → Double length → Output total."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input length as real"
+          ],
+          [
+            "process",
+            "Double the length"
+          ],
+          [
+            "io",
+            "Output total length"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-110-ocr-erl",
+    "challenge_id": "j277-110",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "110",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Distinguish a character from a string and cast an integer to text before concatenation.",
+      "req": [
+        "Ask for the one-character building code and the room number as an integer.",
+        "Cast the number to a string and join it to the building code. Display the label."
+      ],
+      "hints": [
+        "A character is one symbol; input stores it as a one-character string.",
+        "Use str(roomNumber) before joining it to text with +."
+      ],
+      "inlineHints": [
+        "A character is one symbol; input stores it as a one-character string.",
+        "Use str(roomNumber) before joining it to text with +."
+      ],
+      "developmentChecks": [
+        "Enter B and 12. Check the two inputs.",
+        "Check the result is B12 on one line."
+      ],
+      "tests": [
+        [
+          "B, 12",
+          "B12",
+          "Normal"
+        ],
+        [
+          "A, 1",
+          "A1",
+          "Boundary"
+        ],
+        [
+          "C, 25",
+          "C25",
+          "Normal"
+        ]
+      ],
+      "code": "buildingCode = input(\"Building letter\")\nroomNumber = int(input(\"Room number\"))\nroomLabel = buildingCode + str(roomNumber)\nprint(roomLabel)",
+      "extra": "Insert a hyphen between building and room number.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "ROOM LABEL",
+          "B12"
+        ],
+        "caption": "Distinguish a character from a string and cast an integer to text before concatenation."
+      },
+      "trace": {
+        "input": "B, 12",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "buildingCode",
+          "roomNumber",
+          "roomLabel",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "algorithm": "Input building letter and integer number → Cast number to string → Join and output label."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input letter and number"
+          ],
+          [
+            "process",
+            "Cast number to string"
+          ],
+          [
+            "process",
+            "Join label"
+          ],
+          [
+            "io",
+            "Output label"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-111-ocr-erl",
+    "challenge_id": "j277-111",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "111",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Use integer casting before a numerical comparison.",
+      "req": [
+        "Ask for an age and cast it to an integer.",
+        "Use selection to display Eligible if the age is at least 13, otherwise Too young."
+      ],
+      "hints": [
+        "Use int(input(...)) for the age.",
+        "Use >= to include 13 itself."
+      ],
+      "inlineHints": [
+        "Use int(input(...)) for the age.",
+        "Use >= to include 13 itself."
+      ],
+      "developmentChecks": [
+        "Enter 9 and check it is stored as a number.",
+        "Test 9, 13 and 15; the messages should reflect numeric order."
+      ],
+      "tests": [
+        [
+          "9",
+          "Too young",
+          "Normal"
+        ],
+        [
+          "12",
+          "Too young",
+          "Normal"
+        ],
+        [
+          "13",
+          "Eligible",
+          "Boundary"
+        ],
+        [
+          "15",
+          "Eligible",
+          "Normal"
+        ]
+      ],
+      "code": "age = int(input(\"Age\"))\nif age >= 13 then\n    print(\"Eligible\")\nelse\n    print(\"Too young\")\nendif",
+      "extra": "Add another message for adult members.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "ACTIVITY CLUB",
+          "Minimum age 13"
+        ],
+        "caption": "Use integer casting before a numerical comparison."
+      },
+      "trace": {
+        "input": "9",
+        "headers": [
+          "Line",
+          "age",
+          "age >= 13",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          5
+        ],
+        "algorithm": "Input and cast age → Compare numerically → Output eligibility."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input age as integer"
+          ]
+        ],
+        "decision": "Age ≥ 13?",
+        "yes": "Eligible",
+        "no": "Too young"
+      }
+    }
+  },
+  {
+    "id": "j277-112-ocr-erl",
+    "challenge_id": "j277-112",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "112",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Use real casting so fractional measurements remain accurate in selection.",
+      "req": [
+        "Ask for the parcel weight and cast to a real number.",
+        "Display Accepted for weights up to and including 2.5 kg; otherwise display Too heavy."
+      ],
+      "hints": [
+        "Use float(input(...)), not int(input(...)).",
+        "Compare the real value with 2.5 using <=."
+      ],
+      "inlineHints": [
+        "Use float(input(...)), not int(input(...)).",
+        "Compare the real value with 2.5 using <=."
+      ],
+      "developmentChecks": [
+        "Enter 2.75 and check its fractional part is retained.",
+        "Test 2.25, 2.5 and 2.75."
+      ],
+      "tests": [
+        [
+          "2.25",
+          "Accepted",
+          "Normal"
+        ],
+        [
+          "2.5",
+          "Accepted",
+          "Boundary"
+        ],
+        [
+          "2.75",
+          "Too heavy",
+          "Normal"
+        ]
+      ],
+      "code": "parcelWeightKg = float(input(\"Weight in kg\"))\nif parcelWeightKg <= 2.5 then\n    print(\"Accepted\")\nelse\n    print(\"Too heavy\")\nendif",
+      "extra": "Display a different message for parcels under 1 kg.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "POST ROOM",
+          "Limit 2.5 kg"
+        ],
+        "caption": "Use real casting so fractional measurements remain accurate in selection."
+      },
+      "trace": {
+        "input": "2.75",
+        "headers": [
+          "Line",
+          "parcelWeightKg",
+          "weight <= 2.5",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          5
+        ],
+        "algorithm": "Input and cast weight to real → Compare with limit → Output decision."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input weight as real"
+          ]
+        ],
+        "decision": "Weight ≤ 2.5 kg?",
+        "yes": "Accepted",
+        "no": "Too heavy"
+      }
+    }
+  },
+  {
+    "id": "j277-113-ocr-erl",
+    "challenge_id": "j277-113",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "113",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Create a Boolean value from a character comparison and use it as a condition.",
+      "req": [
+        "Ask for the single-character door code.",
+        "Store the result of comparing the code with O in a Boolean variable.",
+        "Use that Boolean variable to choose the output."
+      ],
+      "hints": [
+        "Keep the code as a one-character string.",
+        "Assign the comparison directly: a comparison produces a Boolean.",
+        "Use the Boolean variable itself as the if condition."
+      ],
+      "inlineHints": [
+        "Keep the code as a one-character string.",
+        "Assign the comparison directly: a comparison produces a Boolean.",
+        "Use the Boolean variable itself as the if condition."
+      ],
+      "developmentChecks": [
+        "Enter O and check the code.",
+        "Temporarily print the Boolean and check it is true for O.",
+        "Remove the temporary print. Check both codes."
+      ],
+      "tests": [
+        [
+          "O",
+          "Open",
+          "Normal"
+        ],
+        [
+          "C",
+          "Closed",
+          "Normal"
+        ]
+      ],
+      "code": "doorCode = input(\"Door code\")\nisOpen = doorCode == \"O\"\nif isOpen then\n    print(\"Open\")\nelse\n    print(\"Closed\")\nendif",
+      "extra": "Use another Boolean to indicate whether the door is closed.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "DOOR CONTROL",
+          "O / C"
+        ],
+        "caption": "Create a Boolean value from a character comparison and use it as a condition."
+      },
+      "trace": {
+        "input": "C",
+        "headers": [
+          "Line",
+          "doorCode",
+          "isOpen",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "algorithm": "Input character code → Calculate Boolean → Use Boolean to select message."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input door code"
+          ],
+          [
+            "process",
+            "Calculate Boolean isOpen"
+          ]
+        ],
+        "decision": "Is door open?",
+        "yes": "Open",
+        "no": "Closed"
+      }
+    }
+  },
+  {
+    "id": "j277-114-ocr-erl",
+    "challenge_id": "j277-114",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "114",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Cast each input inside count-controlled iteration before accumulation.",
+      "req": [
+        "Initialize an integer total to zero.",
+        "Repeat three times, casting each entered score to an integer before adding it.",
+        "Display the total after the loop."
+      ],
+      "hints": [
+        "Use a meaningful total variable initialized to 0.",
+        "Use int(input(...)) inside a for loop.",
+        "Put print() after next."
+      ],
+      "inlineHints": [
+        "Use a meaningful total variable initialized to 0.",
+        "Use int(input(...)) inside a for loop.",
+        "Put print() after next."
+      ],
+      "developmentChecks": [
+        "Check the initial total is 0.",
+        "Enter 2, 3, 4 and check the updated totals are 2, 5, 9.",
+        "Check the final output is 9 once."
+      ],
+      "tests": [
+        [
+          "0, 0, 0",
+          "0",
+          "Boundary"
+        ],
+        [
+          "2, 3, 4",
+          "9",
+          "Normal"
+        ],
+        [
+          "10, 2, 5",
+          "17",
+          "Normal"
+        ]
+      ],
+      "code": "totalScore = 0\nfor roundNumber = 1 to 3\n    roundScore = int(input(\"Score\"))\n    totalScore = totalScore + roundScore\nnext roundNumber\nprint(totalScore)",
+      "extra": "Display the mean score.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "QUIZ POINTS",
+          "Three integer scores"
+        ],
+        "caption": "Cast each input inside count-controlled iteration before accumulation."
+      },
+      "trace": {
+        "input": "2, 3, 4",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "roundNumber",
+          "roundScore",
+          "totalScore",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          2,
+          3,
+          4,
+          2,
+          3,
+          4,
+          6
+        ],
+        "algorithm": "Initialize integer total → Repeat three times: input, cast, add → Output total."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Set total score = 0"
+          ],
+          [
+            "process",
+            "Set round number = 1"
+          ]
+        ],
+        "decision": "Round number ≤ 3?",
+        "loop": [
+          [
+            "io",
+            "Input score as integer"
+          ],
+          [
+            "process",
+            "Add score to total"
+          ],
+          [
+            "process",
+            "Increase round number"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output total score"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-115-ocr-erl",
+    "challenge_id": "j277-115",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "115",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Accumulate real numbers without discarding fractional values.",
+      "req": [
+        "Initialise the total volume to 0.0.",
+        "Use a loop to input three amounts as real numbers and add each to the total.",
+        "Display the total volume after the loop."
+      ],
+      "hints": [
+        "Use 0.0 for a real-valued starting total.",
+        "Use float(input(...)) on every reading.",
+        "Print the accumulated volume after the loop."
+      ],
+      "inlineHints": [
+        "Use 0.0 for a real-valued starting total.",
+        "Use float(input(...)) on every reading.",
+        "Print the accumulated volume after the loop."
+      ],
+      "developmentChecks": [
+        "Check the total starts at zero.",
+        "Enter 0.25, 1.5, 0.5; the final sum should be 2.25.",
+        "Check the program displays the total only once."
+      ],
+      "tests": [
+        [
+          "0.25, 1.5, 0.5",
+          "2.25",
+          "Normal"
+        ],
+        [
+          "1.25, 2.5, 0.5",
+          "4.25",
+          "Normal"
+        ],
+        [
+          "0.5, 0.5, 0.25",
+          "1.25",
+          "Normal"
+        ]
+      ],
+      "code": "totalLitres = 0.0\nfor readingNumber = 1 to 3\n    waterLitres = float(input(\"Litres\"))\n    totalLitres = totalLitres + waterLitres\nnext readingNumber\nprint(totalLitres)",
+      "extra": "Display the mean water use.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "WATER LOG",
+          "Three real readings"
+        ],
+        "caption": "Accumulate real numbers without discarding fractional values."
+      },
+      "trace": {
+        "input": "0.25, 1.5, 0.5",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "readingNumber",
+          "waterLitres",
+          "totalLitres",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          2,
+          3,
+          4,
+          2,
+          3,
+          4,
+          6
+        ],
+        "algorithm": "Initialize real total → Repeat three times: cast input to real and accumulate → Output total."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Set total litres = 0.0"
+          ],
+          [
+            "process",
+            "Set reading number = 1"
+          ]
+        ],
+        "decision": "Reading number ≤ 3?",
+        "loop": [
+          [
+            "io",
+            "Input volume as real"
+          ],
+          [
+            "process",
+            "Add volume to total"
+          ],
+          [
+            "process",
+            "Increase reading number"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output total volume"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-116-ocr-erl",
+    "challenge_id": "j277-116",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "116",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Use an integer counter for arithmetic, casting to string for each formatted output.",
+      "req": [
+        "Ask for the starting locker number as an integer.",
+        "Repeat three times. Display L followed by the current locker number, then increase that number by one."
+      ],
+      "hints": [
+        "Use int(input(...)) so the number can increase.",
+        "Use str() for concatenation but keep the locker number variable numeric."
+      ],
+      "inlineHints": [
+        "Use int(input(...)) so the number can increase.",
+        "Use str() for concatenation but keep the locker number variable numeric."
+      ],
+      "developmentChecks": [
+        "Enter 7 and check the starting number.",
+        "Check the labels are L7, L8 and L9, not L7, L71 and L711."
+      ],
+      "tests": [
+        [
+          "1",
+          "L1\nL2\nL3",
+          "Boundary"
+        ],
+        [
+          "7",
+          "L7\nL8\nL9",
+          "Normal"
+        ],
+        [
+          "9",
+          "L9\nL10\nL11",
+          "Normal"
+        ]
+      ],
+      "code": "lockerNumber = int(input(\"First locker\"))\nfor labelCount = 1 to 3\n    lockerLabel = \"L\" + str(lockerNumber)\n    print(lockerLabel)\n    lockerNumber = lockerNumber + 1\nnext labelCount",
+      "extra": "Allow the user to enter a different building letter.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "LOCKER LABELS",
+          "L7 / L8 / L9"
+        ],
+        "caption": "Use an integer counter for arithmetic, casting to string for each formatted output."
+      },
+      "trace": {
+        "input": "9",
+        "headers": [
+          "Line",
+          "labelCount",
+          "lockerNumber",
+          "lockerLabel",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          2,
+          3,
+          4,
+          5,
+          2,
+          3,
+          4,
+          5
+        ],
+        "algorithm": "Input starting number → Repeat three times: cast for label, output, increment numeric variable."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input starting locker number"
+          ],
+          [
+            "process",
+            "Set label counter = 1"
+          ]
+        ],
+        "decision": "Label counter ≤ 3?",
+        "loop": [
+          [
+            "process",
+            "Cast and create label"
+          ],
+          [
+            "io",
+            "Output label"
+          ],
+          [
+            "process",
+            "Increase locker number"
+          ],
+          [
+            "process",
+            "Increase label counter"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-117-ocr-erl",
+    "challenge_id": "j277-117",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "117",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Keep a numeric-looking identifier as a string while casting quantities to integers.",
+      "req": [
+        "Input the reference and both quantities using appropriate data types.",
+        "Calculate the updated number of copies.",
+        "Output the original reference and the updated quantity on separate lines."
+      ],
+      "hints": [
+        "A reference is an identifier, not a quantity. Keep its leading zeros.",
+        "Cast both quantities using int() before adding.",
+        "Print the unchanged reference first."
+      ],
+      "inlineHints": [
+        "A reference is an identifier, not a quantity. Keep its leading zeros.",
+        "Cast both quantities using int() before adding.",
+        "Print the unchanged reference first."
+      ],
+      "developmentChecks": [
+        "Enter 0047, 3, 2. Check that the reference retains both zeros.",
+        "Check that the updated number is 5.",
+        "Check both output lines with each supplied test."
+      ],
+      "tests": [
+        [
+          "0047, 3, 2",
+          "0047\n5",
+          "Normal"
+        ],
+        [
+          "0001, 0, 4",
+          "0001\n4",
+          "Normal"
+        ],
+        [
+          "1200, 8, 0",
+          "1200\n8",
+          "Normal"
+        ]
+      ],
+      "code": "itemReference = input(\"Item reference\")\nexistingCopies = int(input(\"Existing copies\"))\nreceivedCopies = int(input(\"Received copies\"))\nupdatedCopies = existingCopies + receivedCopies\nprint(itemReference)\nprint(updatedCopies)",
+      "extra": "Explain why the reference should not be cast to an integer.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "LIBRARY RECEIPT",
+          "0047 / 5 copies"
+        ],
+        "caption": "Keep a numeric-looking identifier as a string while casting quantities to integers."
+      },
+      "trace": {
+        "input": "0047, 3, 2",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "itemReference",
+          "existingCopies",
+          "receivedCopies",
+          "updatedCopies",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "algorithm": "Input reference as string and quantities as integers → Add quantities → Output reference and total."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input item reference"
+          ],
+          [
+            "io",
+            "Input both quantities"
+          ],
+          [
+            "process",
+            "Calculate updated copies"
+          ],
+          [
+            "io",
+            "Output reference and total"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-118-ocr-erl",
+    "challenge_id": "j277-118",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "118",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Distinguish string concatenation from numerical addition using the same inputs.",
+      "req": [
+        "Read both inputs as strings and construct the joined text.",
+        "Cast both original inputs to integers and calculate their sum.",
+        "Output the joined string followed by the numerical sum."
+      ],
+      "hints": [
+        "Use + with the two string variables.",
+        "Use int() on each original string before adding.",
+        "The joined text and sum need different meaningful names."
+      ],
+      "inlineHints": [
+        "Use + with the two string variables.",
+        "Use int() on each original string before adding.",
+        "The joined text and sum need different meaningful names."
+      ],
+      "developmentChecks": [
+        "Check the joined text for 12 and 3 is 123.",
+        "Check their numeric sum is 15.",
+        "Run the supplied tests and compare both outputs."
+      ],
+      "tests": [
+        [
+          "12, 3",
+          "123\n15",
+          "Normal"
+        ],
+        [
+          "2, 10",
+          "210\n12",
+          "Normal"
+        ],
+        [
+          "9, 9",
+          "99\n18",
+          "Normal"
+        ]
+      ],
+      "code": "firstText = input(\"First number\")\nsecondText = input(\"Second number\")\njoinedText = firstText + secondText\nnumberSum = int(firstText) + int(secondText)\nprint(joinedText)\nprint(numberSum)",
+      "extra": "Output the numeric product as well.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "NUMBER PUZZLE",
+          "12 + 3: 123 or 15?"
+        ],
+        "caption": "Distinguish string concatenation from numerical addition using the same inputs."
+      },
+      "trace": {
+        "input": "2, 10",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "firstText",
+          "secondText",
+          "joinedText",
+          "numberSum",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "algorithm": "Input strings → Concatenate text → Cast and add numerically → Output both results."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input two number strings"
+          ],
+          [
+            "process",
+            "Join the strings"
+          ],
+          [
+            "process",
+            "Cast and add the numbers"
+          ],
+          [
+            "io",
+            "Output both results"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-119-ocr-erl",
+    "challenge_id": "j277-119",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "119",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Preserve the original text representation while using real values in calculations.",
+      "req": [
+        "Store both measurements as strings initially.",
+        "Cast them to real values and calculate the signed change.",
+        "Output the original ending text followed by the numeric change."
+      ],
+      "hints": [
+        "Keep input() results unchanged so trailing zeros can be retained.",
+        "Use float() for both measurements, not int().",
+        "Print the original ending text before the calculated change."
+      ],
+      "inlineHints": [
+        "Keep input() results unchanged so trailing zeros can be retained.",
+        "Use float() for both measurements, not int().",
+        "Print the original ending text before the calculated change."
+      ],
+      "developmentChecks": [
+        "Enter 2.25 and 3.50. Check the strings are unchanged.",
+        "Check the change is 1.25.",
+        "Check that the first output is 3.50, not 3.5."
+      ],
+      "tests": [
+        [
+          "2.25, 3.50",
+          "3.50\n1.25",
+          "Normal"
+        ],
+        [
+          "4.50, 3.25",
+          "3.25\n-1.25",
+          "Normal"
+        ],
+        [
+          "1.25, 1.50",
+          "1.50\n0.25",
+          "Normal"
+        ]
+      ],
+      "code": "startText = input(\"Starting level\")\nendText = input(\"Ending level\")\nstartLevel = float(startText)\nendLevel = float(endText)\nlevelChange = endLevel - startLevel\nprint(endText)\nprint(levelChange)",
+      "extra": "Also display the original starting text.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "SCIENCE LAB",
+          "2.25 → 3.50 cm"
+        ],
+        "caption": "Preserve the original text representation while using real values in calculations."
+      },
+      "trace": {
+        "input": "2.25, 3.50",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "startText",
+          "endText",
+          "startLevel",
+          "endLevel",
+          "levelChange",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "algorithm": "Input measurement text → Cast both to real → Calculate change → Output original ending text and change."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input both measurement strings"
+          ],
+          [
+            "process",
+            "Cast both to real"
+          ],
+          [
+            "process",
+            "Calculate level change"
+          ],
+          [
+            "io",
+            "Output text and change"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-120-ocr-erl",
+    "challenge_id": "j277-120",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "120",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Compare numeric values rather than their alphabetical string order.",
+      "req": [
+        "Read the two priorities and cast each to an integer.",
+        "Use selection to compare their numeric values.",
+        "Display A or B; choose A for equal priorities."
+      ],
+      "hints": [
+        "Input returns strings, even when digits are entered.",
+        "Convert both values before comparing them using <=.",
+        "A priority of 2 is higher than 10."
+      ],
+      "inlineHints": [
+        "Input returns strings, even when digits are entered.",
+        "Convert both values before comparing them using <=.",
+        "A priority of 2 is higher than 10."
+      ],
+      "developmentChecks": [
+        "Enter 2 and 10. Check both are integers.",
+        "Check the comparison selects A.",
+        "Check the reversed inputs and an equal pair."
+      ],
+      "tests": [
+        [
+          "2, 10",
+          "A",
+          "Normal"
+        ],
+        [
+          "10, 2",
+          "B",
+          "Normal"
+        ],
+        [
+          "7, 7",
+          "A",
+          "Normal"
+        ]
+      ],
+      "code": "priorityA = int(input(\"Priority A\"))\npriorityB = int(input(\"Priority B\"))\nif priorityA <= priorityB then\n    print(\"A\")\nelse\n    print(\"B\")\nendif",
+      "extra": "Also display the selected priority number.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "DISPATCH PRIORITY",
+          "2 before 10"
+        ],
+        "caption": "Compare numeric values rather than their alphabetical string order."
+      },
+      "trace": {
+        "input": "10, 2",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "priorityA",
+          "priorityB",
+          "A <= B",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "algorithm": "Input and cast priorities → Compare numerically → Output selected order."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input both integer priorities"
+          ]
+        ],
+        "decision": "Priority A ≤ B?",
+        "yes": "Output A",
+        "no": "Output B"
+      }
+    }
+  },
+  {
+    "id": "j277-121-ocr-erl",
+    "challenge_id": "j277-121",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "121",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Retain fractional differences in real-valued comparisons.",
+      "req": [
+        "Read both temperatures as real numbers.",
+        "Calculate and display the signed temperature difference.",
+        "Use selection to decide whether the difference is within the stated inclusive range."
+      ],
+      "hints": [
+        "Use float(input(...)) for each measurement.",
+        "Subtract the target from the actual reading.",
+        "Join two comparisons using AND."
+      ],
+      "inlineHints": [
+        "Use float(input(...)) for each measurement.",
+        "Subtract the target from the actual reading.",
+        "Join two comparisons using AND."
+      ],
+      "developmentChecks": [
+        "For 24.5 and 24.75, check the difference is 0.25.",
+        "Test an exact limit of -0.5.",
+        "Check that a difference of 0.75 produces Adjust."
+      ],
+      "tests": [
+        [
+          "24.5, 24.75",
+          "0.25\nIn range",
+          "Normal"
+        ],
+        [
+          "25.0, 24.5",
+          "-0.5\nIn range",
+          "Boundary"
+        ],
+        [
+          "24.0, 24.75",
+          "0.75\nAdjust",
+          "Normal"
+        ]
+      ],
+      "code": "targetTemperature = float(input(\"Target\"))\nactualTemperature = float(input(\"Actual\"))\ndifference = actualTemperature - targetTemperature\nprint(difference)\nif (difference >= -0.5) AND (difference <= 0.5) then\n    print(\"In range\")\nelse\n    print(\"Adjust\")\nendif",
+      "extra": "Test a difference below -0.5.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "AQUARIUM",
+          "Tolerance ±0.5°C"
+        ],
+        "caption": "Retain fractional differences in real-valued comparisons."
+      },
+      "trace": {
+        "input": "24.0, 24.75",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "targetTemperature",
+          "actualTemperature",
+          "difference",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          8
+        ],
+        "algorithm": "Cast temperatures to real → Calculate and output difference → Compare with tolerance → Output decision."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input both real temperatures"
+          ],
+          [
+            "process",
+            "Calculate difference"
+          ],
+          [
+            "io",
+            "Output difference"
+          ]
+        ],
+        "decision": "Within tolerance?",
+        "yes": "In range",
+        "no": "Adjust"
+      }
+    }
+  },
+  {
+    "id": "j277-122-ocr-erl",
+    "challenge_id": "j277-122",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "122",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Use character, integer and Boolean data types together; store and combine Boolean expressions.",
+      "req": [
+        "Read the induction response as a one-character string and the score as an integer.",
+        "Create a Boolean for each requirement and combine them into a Boolean indicating readiness.",
+        "Use the combined Boolean in a selection statement."
+      ],
+      "hints": [
+        "Do not cast the Y or N response to an integer.",
+        "Assign comparisons to meaningful Boolean variables.",
+        "Combine the two Boolean variables using AND."
+      ],
+      "inlineHints": [
+        "Do not cast the Y or N response to an integer.",
+        "Assign comparisons to meaningful Boolean variables.",
+        "Combine the two Boolean variables using AND."
+      ],
+      "developmentChecks": [
+        "Enter Y and 8 and check the input values.",
+        "Temporarily inspect the Boolean results for N and 9.",
+        "Check each failing requirement separately."
+      ],
+      "tests": [
+        [
+          "Y, 8",
+          "Ready",
+          "Boundary"
+        ],
+        [
+          "N, 9",
+          "Not ready",
+          "Normal"
+        ],
+        [
+          "Y, 7",
+          "Not ready",
+          "Normal"
+        ],
+        [
+          "Y, 10",
+          "Ready",
+          "Normal"
+        ]
+      ],
+      "code": "inductionCode = input(\"Induction Y/N\")\ntestScore = int(input(\"Score\"))\ninductionComplete = inductionCode == \"Y\"\ntestPassed = testScore >= 8\nisReady = inductionComplete AND testPassed\nif isReady then\n    print(\"Ready\")\nelse\n    print(\"Not ready\")\nendif",
+      "extra": "Add a separate Boolean for a higher award threshold.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "WORKSHOP CHECK",
+          "Induction + score"
+        ],
+        "caption": "Use character, integer and Boolean data types together; store and combine Boolean expressions."
+      },
+      "trace": {
+        "input": "N, 9",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "inductionCode",
+          "testScore",
+          "inductionComplete",
+          "testPassed",
+          "isReady",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          9
+        ],
+        "algorithm": "Input character and integer → Create two Booleans → Combine them → Select output."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input status and integer score"
+          ],
+          [
+            "process",
+            "Calculate two Booleans"
+          ],
+          [
+            "process",
+            "Combine readiness Boolean"
+          ]
+        ],
+        "decision": "Is ready?",
+        "yes": "Ready",
+        "no": "Not ready"
+      }
+    }
+  },
+  {
+    "id": "j277-123-ocr-erl",
+    "challenge_id": "j277-123",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "123",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Test the original string sentinel before casting numeric entries.",
+      "req": [
+        "Initialize an integer total and read the first entry as text.",
+        "Use a while loop to process entries until END. Cast only numeric entries and add each sale to the total.",
+        "Display the final total."
+      ],
+      "hints": [
+        "Keep the entry as a string until you know it is not END.",
+        "Convert inside the loop, then read the next text entry.",
+        "Place the final print after endwhile."
+      ],
+      "inlineHints": [
+        "Keep the entry as a string until you know it is not END.",
+        "Convert inside the loop, then read the next text entry.",
+        "Place the final print after endwhile."
+      ],
+      "developmentChecks": [
+        "Enter END immediately and check zero is output.",
+        "Test 4, 6, END. Check the sentinel is never converted.",
+        "Check the output is 10, once."
+      ],
+      "tests": [
+        [
+          "END",
+          "0",
+          "Boundary"
+        ],
+        [
+          "4, 6, END",
+          "10",
+          "Normal"
+        ],
+        [
+          "0, 12, 3, END",
+          "15",
+          "Normal"
+        ]
+      ],
+      "code": "totalSales = 0\nentryText = input(\"Sale or END\")\nwhile entryText != \"END\"\n    saleAmount = int(entryText)\n    totalSales = totalSales + saleAmount\n    entryText = input(\"Sale or END\")\nendwhile\nprint(totalSales)",
+      "extra": "Count how many sales were entered.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "POP-UP SHOP",
+          "Enter END to finish"
+        ],
+        "caption": "Test the original string sentinel before casting numeric entries."
+      },
+      "trace": {
+        "input": "4, 6, END",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "entryText",
+          "saleAmount",
+          "totalSales",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          3,
+          4,
+          5,
+          6,
+          3,
+          8
+        ],
+        "algorithm": "Initialize total → Input text → While not END: cast, add, input next → Output total."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Initialize total sales"
+          ],
+          [
+            "io",
+            "Input entry as text"
+          ]
+        ],
+        "decision": "Entry not END?",
+        "loop": [
+          [
+            "process",
+            "Cast entry to integer"
+          ],
+          [
+            "process",
+            "Add sale amount"
+          ],
+          [
+            "io",
+            "Input next entry"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output total sales"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-124-ocr-erl",
+    "challenge_id": "j277-124",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "124",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Use an integer loop count and real-valued measurements and mean.",
+      "req": [
+        "Read the reading count as an integer and initialize a real total.",
+        "Use count-controlled iteration to read and accumulate real measurements.",
+        "Calculate and output total and mean rainfall."
+      ],
+      "hints": [
+        "Use int() for the count and 0.0 for the accumulated measurement.",
+        "Use float() for each measurement.",
+        "Divide the total by the count, using / rather than DIV."
+      ],
+      "inlineHints": [
+        "Use int() for the count and 0.0 for the accumulated measurement.",
+        "Use float() for each measurement.",
+        "Divide the total by the count, using / rather than DIV."
+      ],
+      "developmentChecks": [
+        "Enter count 2 and check the loop repeats twice.",
+        "Enter 0.5 and 1.0. Check the total is 1.5.",
+        "Check the mean is 0.75."
+      ],
+      "tests": [
+        [
+          "2, 0.5, 1.0",
+          "1.5\n0.75",
+          "Normal"
+        ],
+        [
+          "1, 0.25",
+          "0.25\n0.25",
+          "Boundary"
+        ],
+        [
+          "4, 0.5, 0.5, 1.0, 1.5",
+          "3.5\n0.875",
+          "Normal"
+        ]
+      ],
+      "code": "readingCount = int(input(\"Readings\"))\ntotalRainfall = 0.0\nfor readingNumber = 1 to readingCount\n    rainfall = float(input(\"Millimetres\"))\n    totalRainfall = totalRainfall + rainfall\nnext readingNumber\nmeanRainfall = totalRainfall / readingCount\nprint(totalRainfall)\nprint(meanRainfall)",
+      "extra": "Ask for readings from another location and compare means.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "RAINFALL LOG",
+          "Whole count / real readings"
+        ],
+        "caption": "Use an integer loop count and real-valued measurements and mean."
+      },
+      "trace": {
+        "input": "2, 0.5, 1.0",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "readingCount",
+          "readingNumber",
+          "rainfall",
+          "totalRainfall",
+          "meanRainfall",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9
+        ],
+        "algorithm": "Input integer count → Initialize real total → Repeat: cast and accumulate reading → Calculate mean → Output both."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input integer reading count"
+          ],
+          [
+            "process",
+            "Initialize real total"
+          ],
+          [
+            "process",
+            "Set reading number = 1"
+          ]
+        ],
+        "decision": "Reading number ≤ count?",
+        "loop": [
+          [
+            "io",
+            "Input real rainfall"
+          ],
+          [
+            "process",
+            "Add to total"
+          ],
+          [
+            "process",
+            "Increase reading number"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "Calculate mean rainfall"
+          ],
+          [
+            "io",
+            "Output total and mean"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-125-ocr-erl",
+    "challenge_id": "j277-125",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "125",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Use string and integer values in repeated formatted output, preserving identifiers.",
+      "req": [
+        "Use count-controlled iteration for two order lines.",
+        "Read each reference as a string and its quantity as an integer. Calculate its line cost.",
+        "Cast the cost to a string, construct the output line and display it inside the loop."
+      ],
+      "hints": [
+        "Repeat twice and preserve leading zeros in the reference.",
+        "Multiply the numeric quantity by 3.",
+        "Use str(lineCost) before concatenating the output text."
+      ],
+      "inlineHints": [
+        "Repeat twice and preserve leading zeros in the reference.",
+        "Multiply the numeric quantity by 3.",
+        "Use str(lineCost) before concatenating the output text."
+      ],
+      "developmentChecks": [
+        "Check the program accepts two pairs of inputs.",
+        "For 007 and 2 check that the cost is 6.",
+        "Check both formatted output lines in order."
+      ],
+      "tests": [
+        [
+          "007, 2, 014, 3",
+          "007: 6\n014: 9",
+          "Normal"
+        ],
+        [
+          "A12, 1, 002, 0",
+          "A12: 3\n002: 0",
+          "Normal"
+        ],
+        [
+          "001, 4, B03, 5",
+          "001: 12\nB03: 15",
+          "Normal"
+        ]
+      ],
+      "code": "const unitPrice = 3\nfor orderNumber = 1 to 2\n    productReference = input(\"Reference\")\n    quantity = int(input(\"Quantity\"))\n    lineCost = quantity * unitPrice\n    receiptLine = productReference + \": \" + str(lineCost)\n    print(receiptLine)\nnext orderNumber",
+      "extra": "Accumulate and display the overall order cost.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "ORDER LINES",
+          "007: 6"
+        ],
+        "caption": "Use string and integer values in repeated formatted output, preserving identifiers."
+      },
+      "trace": {
+        "input": "007, 2, 014, 3",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "orderNumber",
+          "productReference",
+          "quantity",
+          "lineCost",
+          "receiptLine",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "algorithm": "Set price → Repeat twice: input reference and quantity, calculate cost, cast and format, output line."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Set unit price"
+          ],
+          [
+            "process",
+            "Set order number = 1"
+          ]
+        ],
+        "decision": "Order number ≤ 2?",
+        "loop": [
+          [
+            "io",
+            "Input reference and quantity"
+          ],
+          [
+            "process",
+            "Calculate line cost"
+          ],
+          [
+            "process",
+            "Cast and format receipt line"
+          ],
+          [
+            "io",
+            "Output receipt line"
+          ],
+          [
+            "process",
+            "Increase order number"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-126-ocr-erl",
+    "challenge_id": "j277-126",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "126",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Extract fields and cast only the field used for arithmetic.",
+      "req": [
+        "Read the six-character code and extract its two fields.",
+        "Keep the meter identifier as text but cast the reading to an integer. Add 4.",
+        "Output the identifier followed by the corrected reading."
+      ],
+      "hints": [
+        "Use substring(0,3) and substring(3,3).",
+        "Cast only the reading using int().",
+        "The meter ID must retain its leading zeros."
+      ],
+      "inlineHints": [
+        "Use substring(0,3) and substring(3,3).",
+        "Cast only the reading using int().",
+        "The meter ID must retain its leading zeros."
+      ],
+      "developmentChecks": [
+        "Enter 007025 and inspect the extracted fields.",
+        "Check 025 becomes the integer 25.",
+        "Check the outputs are 007 and 29."
+      ],
+      "tests": [
+        [
+          "007025",
+          "007\n29",
+          "Normal"
+        ],
+        [
+          "001000",
+          "001\n4",
+          "Boundary"
+        ],
+        [
+          "120096",
+          "120\n100",
+          "Normal"
+        ]
+      ],
+      "code": "meterCode = input(\"Meter code\")\nmeterID = meterCode.substring(0,3)\nreadingText = meterCode.substring(3,3)\nmeterReading = int(readingText)\ncorrectedReading = meterReading + 4\nprint(meterID)\nprint(correctedReading)",
+      "extra": "Explain why casting the entire code loses information.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "METER CODE",
+          "007 | 025"
+        ],
+        "caption": "Extract fields and cast only the field used for arithmetic."
+      },
+      "trace": {
+        "input": "007025",
+        "headers": [
+          "Line",
+          "meterCode",
+          "meterID",
+          "readingText",
+          "meterReading",
+          "correctedReading",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "algorithm": "Input code → Extract both fields → Cast reading → Apply correction → Output."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input meter code"
+          ],
+          [
+            "process",
+            "Extract both fields"
+          ],
+          [
+            "process",
+            "Cast reading to integer"
+          ],
+          [
+            "process",
+            "Add correction"
+          ],
+          [
+            "io",
+            "Output ID and reading"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-127-ocr-erl",
+    "challenge_id": "j277-127",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "127",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Convert string to real, scale to an exact integer, then cast to string for a command.",
+      "req": [
+        "Read the length as a real number.",
+        "Multiply by four and cast the exact result to an integer.",
+        "Construct and output the command string."
+      ],
+      "hints": [
+        "Use float() for the input.",
+        "The scaled value is always a whole number, so no rounding is required.",
+        "Use str() on the integer count before joining it to the command."
+      ],
+      "inlineHints": [
+        "Use float() for the input.",
+        "The scaled value is always a whole number, so no rounding is required.",
+        "Use str() on the integer count before joining it to the command."
+      ],
+      "developmentChecks": [
+        "Enter 1.75 and check the real input.",
+        "Check the scaled integer is 7.",
+        "Check the output is CUT 7."
+      ],
+      "tests": [
+        [
+          "0",
+          "CUT 0",
+          "Boundary"
+        ],
+        [
+          "1.75",
+          "CUT 7",
+          "Normal"
+        ],
+        [
+          "2.5",
+          "CUT 10",
+          "Normal"
+        ]
+      ],
+      "code": "lengthMetres = float(input(\"Length\"))\nquarterUnits = int(lengthMetres * 4)\ncutCommand = \"CUT \" + str(quarterUnits)\nprint(cutCommand)",
+      "extra": "Output a second command with twice the length.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CUTTING MACHINE",
+          "1.75 m → CUT 7"
+        ],
+        "caption": "Convert string to real, scale to an exact integer, then cast to string for a command."
+      },
+      "trace": {
+        "input": "1.75",
+        "headers": [
+          "Line",
+          "lengthMetres",
+          "quarterUnits",
+          "cutCommand",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "algorithm": "Read real length → Scale and cast to integer → Cast count to string and form command → Output."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input real length"
+          ],
+          [
+            "process",
+            "Scale and cast to integer"
+          ],
+          [
+            "process",
+            "Construct command"
+          ],
+          [
+            "io",
+            "Output command"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-128-ocr-erl",
+    "challenge_id": "j277-128",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "128",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Use the same integers to produce both a formatted string and a real-valued result.",
+      "req": [
+        "Read numerator and denominator as integers.",
+        "Construct the fraction string by casting both integers to strings.",
+        "Divide to calculate the real value and output the two representations."
+      ],
+      "hints": [
+        "Use meaningful names for both parts.",
+        "Insert a literal slash between the two strings.",
+        "Use / rather than DIV for the numerical division."
+      ],
+      "inlineHints": [
+        "Use meaningful names for both parts.",
+        "Insert a literal slash between the two strings.",
+        "Use / rather than DIV for the numerical division."
+      ],
+      "developmentChecks": [
+        "Enter 3 and 8 and check both integer inputs.",
+        "Check the fraction string is 3/8.",
+        "Check the real result is 0.375."
+      ],
+      "tests": [
+        [
+          "3, 8",
+          "3/8\n0.375",
+          "Normal"
+        ],
+        [
+          "5, 4",
+          "5/4\n1.25",
+          "Normal"
+        ],
+        [
+          "1, 2",
+          "1/2\n0.5",
+          "Normal"
+        ]
+      ],
+      "code": "numerator = int(input(\"Numerator\"))\ndenominator = int(input(\"Denominator\"))\nfractionText = str(numerator) + \"/\" + str(denominator)\nfractionValue = numerator / denominator\nprint(fractionText)\nprint(fractionValue)",
+      "extra": "Explain the difference between the two output data types.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "FRACTION DISPLAY",
+          "3/8 = 0.375"
+        ],
+        "caption": "Use the same integers to produce both a formatted string and a real-valued result."
+      },
+      "trace": {
+        "input": "3, 8",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "numerator",
+          "denominator",
+          "fractionText",
+          "fractionValue",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "algorithm": "Input two integers → Construct fraction string → Calculate real quotient → Output both."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input numerator and denominator"
+          ],
+          [
+            "process",
+            "Build fraction string"
+          ],
+          [
+            "process",
+            "Calculate real quotient"
+          ],
+          [
+            "io",
+            "Output both representations"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-129-ocr-erl",
+    "challenge_id": "j277-129",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "129",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Keep the identifier as text and use a numeric quantity and Boolean conditions independently.",
+      "req": [
+        "Input the shelf identifier and quantity with suitable data types.",
+        "Create Boolean values for an exact shelf match and an acceptable quantity.",
+        "Combine the Booleans to select the output."
+      ],
+      "hints": [
+        "The shelf identifier is not an integer.",
+        "Use two inclusive comparisons for the quantity range.",
+        "Combine the two Boolean variables using AND."
+      ],
+      "inlineHints": [
+        "The shelf identifier is not an integer.",
+        "Use two inclusive comparisons for the quantity range.",
+        "Combine the two Boolean variables using AND."
+      ],
+      "developmentChecks": [
+        "Check 0042 retains the zeros.",
+        "Try 0042 and 12; both Boolean values should be true.",
+        "Test each failing condition independently."
+      ],
+      "tests": [
+        [
+          "0042, 12",
+          "Available",
+          "Boundary"
+        ],
+        [
+          "0042, 13",
+          "Unavailable",
+          "Normal"
+        ],
+        [
+          "0042, 0",
+          "Unavailable",
+          "Boundary"
+        ],
+        [
+          "42, 5",
+          "Unavailable",
+          "Normal"
+        ]
+      ],
+      "code": "shelfID = input(\"Shelf ID\")\nquantity = int(input(\"Quantity\"))\ncorrectShelf = shelfID == \"0042\"\nvalidQuantity = (quantity >= 1) AND (quantity <= 12)\nisAvailable = correctShelf AND validQuantity\nif isAvailable then\n    print(\"Available\")\nelse\n    print(\"Unavailable\")\nendif",
+      "extra": "Explain why int(shelfID) would make the last test unreliable.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "PARTS STORE",
+          "Shelf 0042 / stock 12"
+        ],
+        "caption": "Keep the identifier as text and use a numeric quantity and Boolean conditions independently."
+      },
+      "trace": {
+        "input": "42, 5",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "shelfID",
+          "quantity",
+          "correctShelf",
+          "validQuantity",
+          "isAvailable",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          9
+        ],
+        "algorithm": "Input string ID and integer quantity → Calculate separate Booleans → Combine → Output decision."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input shelf ID and quantity"
+          ],
+          [
+            "process",
+            "Calculate two Booleans"
+          ],
+          [
+            "process",
+            "Combine availability condition"
+          ]
+        ],
+        "decision": "Is available?",
+        "yes": "Available",
+        "no": "Unavailable"
+      }
+    }
+  },
+  {
+    "id": "j277-130-ocr-erl",
+    "challenge_id": "j277-130",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "130",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Cast an exact scaled real value to an integer before comparing quantities in the same units.",
+      "req": [
+        "Input the real length and integer available quantity.",
+        "Convert the length to an integer number of quarter-metre units and output it.",
+        "Use selection to decide whether the available units are sufficient."
+      ],
+      "hints": [
+        "Use float() for length and int() for stock.",
+        "Multiply by four and cast to int(); valid lengths give exact integers.",
+        "Compare the two integer counts."
+      ],
+      "inlineHints": [
+        "Use float() for length and int() for stock.",
+        "Multiply by four and cast to int(); valid lengths give exact integers.",
+        "Compare the two integer counts."
+      ],
+      "developmentChecks": [
+        "Enter 2.25 and 9; check the calculated requirement is 9.",
+        "Check equality gives Fits.",
+        "Test an insufficient stock count."
+      ],
+      "tests": [
+        [
+          "2.25, 9",
+          "9\nFits",
+          "Boundary"
+        ],
+        [
+          "1.75, 8",
+          "7\nFits",
+          "Normal"
+        ],
+        [
+          "2.5, 9",
+          "10\nShort",
+          "Normal"
+        ]
+      ],
+      "code": "lengthMetres = float(input(\"Length\"))\navailableUnits = int(input(\"Available units\"))\nrequiredUnits = int(lengthMetres * 4)\nprint(requiredUnits)\nif requiredUnits <= availableUnits then\n    print(\"Fits\")\nelse\n    print(\"Short\")\nendif",
+      "extra": "Display the number of spare units when the order fits.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "WORKSHOP STOCK",
+          "1 unit = 0.25 m"
+        ],
+        "caption": "Cast an exact scaled real value to an integer before comparing quantities in the same units."
+      },
+      "trace": {
+        "input": "2.5, 9",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "lengthMetres",
+          "availableUnits",
+          "requiredUnits",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          8
+        ],
+        "algorithm": "Read real length and integer stock → Cast scaled requirement → Output requirement → Compare counts → Output decision."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input length and stock"
+          ],
+          [
+            "process",
+            "Scale and cast requirement"
+          ],
+          [
+            "io",
+            "Output required units"
+          ]
+        ],
+        "decision": "Enough units?",
+        "yes": "Fits",
+        "no": "Short"
+      }
+    }
+  },
+  {
+    "id": "j277-131-ocr-erl",
+    "challenge_id": "j277-131",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "131",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Use a real quotient from integer inputs as the basis of a Boolean decision.",
+      "req": [
+        "Read the two counts as integers.",
+        "Calculate the proportion correct using real division and store the comparison with 0.75 as a Boolean.",
+        "Select the appropriate message using the Boolean."
+      ],
+      "hints": [
+        "Use int() for the counts.",
+        "Use / rather than DIV.",
+        "Store the comparison in a meaningfully named Boolean."
+      ],
+      "inlineHints": [
+        "Use int() for the counts.",
+        "Use / rather than DIV.",
+        "Store the comparison in a meaningfully named Boolean."
+      ],
+      "developmentChecks": [
+        "Enter 3 and 4 and check the proportion is 0.75.",
+        "Check the Boolean is true at the threshold.",
+        "Test a score below the threshold."
+      ],
+      "tests": [
+        [
+          "3, 4",
+          "Secure",
+          "Boundary"
+        ],
+        [
+          "5, 8",
+          "Practise",
+          "Normal"
+        ],
+        [
+          "7, 8",
+          "Secure",
+          "Normal"
+        ],
+        [
+          "0, 4",
+          "Practise",
+          "Boundary"
+        ]
+      ],
+      "code": "correctCount = int(input(\"Correct\"))\nquestionCount = int(input(\"Questions\"))\nproportion = correctCount / questionCount\nisSecure = proportion >= 0.75\nif isSecure then\n    print(\"Secure\")\nelse\n    print(\"Practise\")\nendif",
+      "extra": "Display the percentage correct as well.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "QUIZ REVIEW",
+          "Threshold 75%"
+        ],
+        "caption": "Use a real quotient from integer inputs as the basis of a Boolean decision."
+      },
+      "trace": {
+        "input": "5, 8",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "correctCount",
+          "questionCount",
+          "proportion",
+          "isSecure",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          8
+        ],
+        "algorithm": "Input integer counts → Calculate real proportion → Calculate Boolean → Output decision."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input both integer counts"
+          ],
+          [
+            "process",
+            "Calculate real proportion"
+          ],
+          [
+            "process",
+            "Calculate Boolean isSecure"
+          ]
+        ],
+        "decision": "Is secure?",
+        "yes": "Secure",
+        "no": "Practise"
+      }
+    }
+  },
+  {
+    "id": "j277-132-ocr-erl",
+    "challenge_id": "j277-132",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "132",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Repeatedly extract and cast numeric fields while preserving string identifiers.",
+      "req": [
+        "Initialize an integer total and repeat three times.",
+        "Read each code, extract its identifier and quantity, and cast the quantity before adding it to the total. Output the identifier.",
+        "Output the total after the loop."
+      ],
+      "hints": [
+        "The first two characters are text.",
+        "Use substring(2,3) and int() for the quantity.",
+        "Print each identifier inside the loop and total outside it."
+      ],
+      "inlineHints": [
+        "The first two characters are text.",
+        "Use substring(2,3) and int() for the quantity.",
+        "Print each identifier inside the loop and total outside it."
+      ],
+      "developmentChecks": [
+        "Check the total is initialized to zero.",
+        "Enter 01005 and check the ID is 01 and quantity is 5.",
+        "Use all three supplied codes and check the final total."
+      ],
+      "tests": [
+        [
+          "01005, 02012, A3003",
+          "01\n02\nA3\n20",
+          "Normal"
+        ],
+        [
+          "AA000, BB000, CC001",
+          "AA\nBB\nCC\n1",
+          "Normal"
+        ],
+        [
+          "00000, 01000, 02000",
+          "00\n01\n02\n0",
+          "Boundary"
+        ]
+      ],
+      "code": "totalQuantity = 0\nfor scanNumber = 1 to 3\n    scanCode = input(\"Code\")\n    productID = scanCode.substring(0,2)\n    quantity = int(scanCode.substring(2,3))\n    totalQuantity = totalQuantity + quantity\n    print(productID)\nnext scanNumber\nprint(totalQuantity)",
+      "extra": "Output the original quantity text as part of each scan record.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "STOCKROOM SCAN",
+          "01 | 005"
+        ],
+        "caption": "Repeatedly extract and cast numeric fields while preserving string identifiers."
+      },
+      "trace": {
+        "input": "01005, 02012, A3003",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "scanNumber",
+          "scanCode",
+          "productID",
+          "quantity",
+          "totalQuantity",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "algorithm": "Initialize total → Repeat three times: input code, extract fields, cast quantity, accumulate, output identifier → Output total."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Initialize total quantity"
+          ],
+          [
+            "process",
+            "Set scan number = 1"
+          ]
+        ],
+        "decision": "Scan number ≤ 3?",
+        "loop": [
+          [
+            "io",
+            "Input scan code"
+          ],
+          [
+            "process",
+            "Extract ID and cast quantity"
+          ],
+          [
+            "process",
+            "Add quantity to total"
+          ],
+          [
+            "io",
+            "Output product ID"
+          ],
+          [
+            "process",
+            "Increase scan number"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output combined quantity"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-133-ocr-erl",
+    "challenge_id": "j277-133",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "133",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Maintain integer count and real total while testing a string sentinel before casting.",
+      "req": [
+        "Initialize the count and total and read the first entry as text.",
+        "Process entries until STOP, casting each measurement to real and updating both totals.",
+        "Calculate the real mean and output count, total and mean."
+      ],
+      "hints": [
+        "Keep the sentinel as a string.",
+        "Convert the entry only after checking it is not STOP.",
+        "Divide by the count after the loop."
+      ],
+      "inlineHints": [
+        "Keep the sentinel as a string.",
+        "Convert the entry only after checking it is not STOP.",
+        "Divide by the count after the loop."
+      ],
+      "developmentChecks": [
+        "Check the count and total start at zero.",
+        "Enter 0.5, 1.0, STOP; check count 2 and total 1.5.",
+        "Check the mean is 0.75 and STOP is not converted."
+      ],
+      "tests": [
+        [
+          "0.5, 1.0, STOP",
+          "2\n1.5\n0.75",
+          "Normal"
+        ],
+        [
+          "1.25, STOP",
+          "1\n1.25\n1.25",
+          "Boundary"
+        ],
+        [
+          "0.25, 0.5, 0.75, 1.0, STOP",
+          "4\n2.5\n0.625",
+          "Normal"
+        ]
+      ],
+      "code": "readingCount = 0\ntotalReading = 0.0\nentryText = input(\"Reading or STOP\")\nwhile entryText != \"STOP\"\n    reading = float(entryText)\n    totalReading = totalReading + reading\n    readingCount = readingCount + 1\n    entryText = input(\"Reading or STOP\")\nendwhile\nmeanReading = totalReading / readingCount\nprint(readingCount)\nprint(totalReading)\nprint(meanReading)",
+      "extra": "Adapt the program to handle STOP as the first entry without dividing by zero.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "LAB SESSION",
+          "Real readings / STOP"
+        ],
+        "caption": "Maintain integer count and real total while testing a string sentinel before casting."
+      },
+      "trace": {
+        "input": "0.5, 1.0, STOP",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "entryText",
+          "reading",
+          "readingCount",
+          "totalReading",
+          "meanReading",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          4,
+          5,
+          6,
+          7,
+          8,
+          4,
+          10,
+          11,
+          12,
+          13
+        ],
+        "algorithm": "Initialize count and real total → Input text → While not STOP: cast, accumulate, count, read next → Calculate mean → Output."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Initialize count and total"
+          ],
+          [
+            "io",
+            "Input reading as text"
+          ]
+        ],
+        "decision": "Entry not STOP?",
+        "loop": [
+          [
+            "process",
+            "Cast entry to real"
+          ],
+          [
+            "process",
+            "Update total and count"
+          ],
+          [
+            "io",
+            "Input next entry"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "Calculate mean"
+          ],
+          [
+            "io",
+            "Output count, total, mean"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-134-ocr-erl",
+    "challenge_id": "j277-134",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "134",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Use a real measurement for updates and cast through integer to string for each output.",
+      "req": [
+        "Read the track code as text and the starting distance as real.",
+        "Repeat three times: convert the current distance into an integer quarter-unit count, construct the command label and output it.",
+        "Increase the real distance by 0.25 after each label."
+      ],
+      "hints": [
+        "Use float() for the starting measurement.",
+        "Multiply by four, cast to int(), then str() for concatenation.",
+        "Update the real distance after outputting the label."
+      ],
+      "inlineHints": [
+        "Use float() for the starting measurement.",
+        "Multiply by four, cast to int(), then str() for concatenation.",
+        "Update the real distance after outputting the label."
+      ],
+      "developmentChecks": [
+        "Enter T and 1.75 and inspect both values.",
+        "Check the first label is T7.",
+        "Check the next labels are T8 and T9."
+      ],
+      "tests": [
+        [
+          "T, 1.75",
+          "T7\nT8\nT9",
+          "Normal"
+        ],
+        [
+          "A, 0",
+          "A0\nA1\nA2",
+          "Boundary"
+        ],
+        [
+          "B, 2.25",
+          "B9\nB10\nB11",
+          "Normal"
+        ]
+      ],
+      "code": "trackCode = input(\"Track code\")\ndistanceMetres = float(input(\"Distance\"))\nfor commandNumber = 1 to 3\n    quarterUnits = int(distanceMetres * 4)\n    commandLabel = trackCode + str(quarterUnits)\n    print(commandLabel)\n    distanceMetres = distanceMetres + 0.25\nnext commandNumber",
+      "extra": "Ask for the number of commands before the loop.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "RAILWAY COMMANDS",
+          "T7 / T8 / T9"
+        ],
+        "caption": "Use a real measurement for updates and cast through integer to string for each output."
+      },
+      "trace": {
+        "input": "T, 1.75",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "trackCode",
+          "distanceMetres",
+          "commandNumber",
+          "quarterUnits",
+          "commandLabel",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          3,
+          4,
+          5,
+          6,
+          7,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "algorithm": "Input track and real distance → Repeat three times: scale and cast, form label, output, increase distance."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input track and distance"
+          ],
+          [
+            "process",
+            "Set command counter = 1"
+          ]
+        ],
+        "decision": "Command counter ≤ 3?",
+        "loop": [
+          [
+            "process",
+            "Scale and cast to integer"
+          ],
+          [
+            "process",
+            "Cast to string and join"
+          ],
+          [
+            "io",
+            "Output command label"
+          ],
+          [
+            "process",
+            "Increase real distance"
+          ],
+          [
+            "process",
+            "Increase command counter"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-135-ocr-erl",
+    "challenge_id": "j277-135",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "135",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Interpret fixed-width text as both an identifier and numeric time without losing leading zeros.",
+      "req": [
+        "Read the complete record as a string and extract the train, hour and minute fields.",
+        "Construct a display time from the unchanged hour and minute strings. Separately calculate the integer minutes after midnight.",
+        "Output the train identifier, formatted time and numeric minutes in order."
+      ],
+      "hints": [
+        "Use substring with zero-based start positions and field lengths.",
+        "Join the original hour and minute text using a colon; cast only for the calculation.",
+        "Multiply the integer hours by 60 and add the integer minutes."
+      ],
+      "inlineHints": [
+        "Use substring with zero-based start positions and field lengths.",
+        "Join the original hour and minute text using a colon; cast only for the calculation.",
+        "Multiply the integer hours by 60 and add the integer minutes."
+      ],
+      "developmentChecks": [
+        "For 0070905 check the fields are 007, 09 and 05.",
+        "Check both representations of the time.",
+        "Check the output is 007, 09:05 and 545, each on its own line."
+      ],
+      "tests": [
+        [
+          "0070905",
+          "007\n09:05\n545",
+          "Normal"
+        ],
+        [
+          "0010000",
+          "001\n00:00\n0",
+          "Boundary"
+        ],
+        [
+          "1202359",
+          "120\n23:59\n1439",
+          "Boundary"
+        ]
+      ],
+      "code": "railRecord = input(\"Train record\")\ntrainID = railRecord.substring(0,3)\nhourText = railRecord.substring(3,2)\nminuteText = railRecord.substring(5,2)\ndisplayTime = hourText + \":\" + minuteText\nminutesAfterMidnight = int(hourText) * 60 + int(minuteText)\nprint(trainID)\nprint(displayTime)\nprint(minutesAfterMidnight)",
+      "extra": "Also display the departure hour as an integer.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "RAIL RECORD",
+          "007 | 09 | 05"
+        ],
+        "caption": "Interpret fixed-width text as both an identifier and numeric time without losing leading zeros."
+      },
+      "trace": {
+        "input": "0070905",
+        "headers": [
+          "Line",
+          "railRecord",
+          "trainID",
+          "hourText",
+          "minuteText",
+          "displayTime",
+          "minutesAfterMidnight",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "algorithm": "Input record → Extract string fields → Construct display time → Cast and calculate minutes → Output all three."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input train record"
+          ],
+          [
+            "process",
+            "Extract three text fields"
+          ],
+          [
+            "process",
+            "Construct formatted time"
+          ],
+          [
+            "process",
+            "Cast and calculate minutes"
+          ],
+          [
+            "io",
+            "Output ID, time, minutes"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-136-ocr-erl",
+    "challenge_id": "j277-136",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "136",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Use an exact scaled representation in integers and convert back to real for reporting.",
+      "req": [
+        "Read both measurements as real values.",
+        "Convert each reading into an integer count of 0.125 g units and calculate the combined integer count.",
+        "Convert the combined count back to grams and output all four results."
+      ],
+      "hints": [
+        "Multiplying by 8 gives an exact whole number for permitted inputs.",
+        "Cast the scaled values using int() before adding.",
+        "Use real division by 8, not DIV, when converting back."
+      ],
+      "inlineHints": [
+        "Multiplying by 8 gives an exact whole number for permitted inputs.",
+        "Cast the scaled values using int() before adding.",
+        "Use real division by 8, not DIV, when converting back."
+      ],
+      "developmentChecks": [
+        "Enter 0.375 and 1.25.",
+        "Check integer counts 3 and 10 and total count 13.",
+        "Check the final real value is 1.625."
+      ],
+      "tests": [
+        [
+          "0.375, 1.25",
+          "3\n10\n13\n1.625",
+          "Normal"
+        ],
+        [
+          "0, 0.125",
+          "0\n1\n1\n0.125",
+          "Boundary"
+        ],
+        [
+          "1.5, 2.125",
+          "12\n17\n29\n3.625",
+          "Normal"
+        ]
+      ],
+      "code": "const unitsPerGram = 8\nfirstGrams = float(input(\"First grams\"))\nsecondGrams = float(input(\"Second grams\"))\nfirstUnits = int(firstGrams * unitsPerGram)\nsecondUnits = int(secondGrams * unitsPerGram)\ncombinedUnits = firstUnits + secondUnits\ncombinedGrams = combinedUnits / unitsPerGram\nprint(firstUnits)\nprint(secondUnits)\nprint(combinedUnits)\nprint(combinedGrams)",
+      "extra": "Explain why casting before multiplying would lose information.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "LABORATORY SCALE",
+          "1 unit = 0.125 g"
+        ],
+        "caption": "Use an exact scaled representation in integers and convert back to real for reporting."
+      },
+      "trace": {
+        "input": "0.375, 1.25",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "firstGrams",
+          "secondGrams",
+          "firstUnits",
+          "secondUnits",
+          "combinedUnits",
+          "combinedGrams",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "algorithm": "Set scale → Input real readings → Scale and cast to integer → Add counts → Convert to real grams → Output."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Set units per gram"
+          ],
+          [
+            "io",
+            "Input real measurements"
+          ],
+          [
+            "process",
+            "Scale and cast both values"
+          ],
+          [
+            "process",
+            "Add integer counts"
+          ],
+          [
+            "process",
+            "Convert to real grams"
+          ],
+          [
+            "io",
+            "Output counts and grams"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-137-ocr-erl",
+    "challenge_id": "j277-137",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "137",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Cast individual characters for arithmetic while preserving the original identifier for concatenation.",
+      "req": [
+        "Read the four-character identifier and convert each digit individually into an integer.",
+        "Calculate the weighted sum and its remainder modulo 10.",
+        "Append the check digit as text to the original identifier; output the extended identifier and weighted sum."
+      ],
+      "hints": [
+        "Extract each single-character field with substring(position,1).",
+        "The weights in order are 1, 2, 1, 2.",
+        "Use str() to append the check digit without losing original zeros."
+      ],
+      "inlineHints": [
+        "Extract each single-character field with substring(position,1).",
+        "The weights in order are 1, 2, 1, 2.",
+        "Use str() to append the check digit without losing original zeros."
+      ],
+      "developmentChecks": [
+        "For 0123 check the four numeric digits are 0, 1, 2, 3.",
+        "Check the weighted sum is 10 and the check digit 0.",
+        "Check the extended identifier is 01230."
+      ],
+      "tests": [
+        [
+          "0123",
+          "01230\n10",
+          "Normal"
+        ],
+        [
+          "0000",
+          "00000\n0",
+          "Boundary"
+        ],
+        [
+          "9876",
+          "98764\n44",
+          "Normal"
+        ]
+      ],
+      "code": "archiveID = input(\"Archive ID\")\nfirstDigit = int(archiveID.substring(0,1))\nsecondDigit = int(archiveID.substring(1,1))\nthirdDigit = int(archiveID.substring(2,1))\nfourthDigit = int(archiveID.substring(3,1))\nweightedSum = firstDigit + 2 * secondDigit + thirdDigit + 2 * fourthDigit\ncheckDigit = weightedSum MOD 10\nextendedID = archiveID + str(checkDigit)\nprint(extendedID)\nprint(weightedSum)",
+      "extra": "Explain the purpose of preserving the original identifier as a string.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "ARCHIVE REFERENCE",
+          "0123 → 01230"
+        ],
+        "caption": "Cast individual characters for arithmetic while preserving the original identifier for concatenation."
+      },
+      "trace": {
+        "input": "0123",
+        "headers": [
+          "Line",
+          "archiveID",
+          "firstDigit",
+          "secondDigit",
+          "thirdDigit",
+          "fourthDigit",
+          "weightedSum",
+          "checkDigit",
+          "extendedID",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "algorithm": "Input ID → Extract and cast four digits → Calculate weighted sum and remainder → Append as string → Output."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input archive identifier"
+          ],
+          [
+            "process",
+            "Extract and cast four digits"
+          ],
+          [
+            "process",
+            "Calculate weighted sum"
+          ],
+          [
+            "process",
+            "Calculate check digit"
+          ],
+          [
+            "process",
+            "Append digit as text"
+          ],
+          [
+            "io",
+            "Output ID and sum"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-138-ocr-erl",
+    "challenge_id": "j277-138",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "138",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Cast signed numeric text and scale to real before testing a Boolean range.",
+      "req": [
+        "Read the full signed measurement as a string and cast it to an integer.",
+        "Divide by 10 to obtain the real temperature and display it.",
+        "Calculate a Boolean indicating whether the temperature is outside the permitted range, then output the appropriate message."
+      ],
+      "hints": [
+        "Use int() on the complete numeric text, including the minus sign if present.",
+        "Use /, not DIV, to obtain degrees Celsius.",
+        "Combine the lower and upper limit comparisons using OR."
+      ],
+      "inlineHints": [
+        "Use int() on the complete numeric text, including the minus sign if present.",
+        "Use /, not DIV, to obtain degrees Celsius.",
+        "Combine the lower and upper limit comparisons using OR."
+      ],
+      "developmentChecks": [
+        "For -025 check the integer value is -25.",
+        "Check the real temperature is -2.5.",
+        "Test an exact limit and a reading outside the range."
+      ],
+      "tests": [
+        [
+          "-025",
+          "-2.5\nOK",
+          "Boundary"
+        ],
+        [
+          "035",
+          "3.5\nAlarm",
+          "Normal"
+        ],
+        [
+          "-035",
+          "-3.5\nAlarm",
+          "Normal"
+        ],
+        [
+          "015",
+          "1.5\nOK",
+          "Normal"
+        ]
+      ],
+      "code": "readingText = input(\"Signed reading\")\ntemperatureTenths = int(readingText)\ntemperatureCelsius = temperatureTenths / 10\nprint(temperatureCelsius)\nisAlarm = (temperatureCelsius < -2.5) OR (temperatureCelsius > 2.5)\nif isAlarm then\n    print(\"Alarm\")\nelse\n    print(\"OK\")\nendif",
+      "extra": "Test a positive reading exactly on the upper limit.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "COLD STORE",
+          "-025 = -2.5°C"
+        ],
+        "caption": "Cast signed numeric text and scale to real before testing a Boolean range."
+      },
+      "trace": {
+        "input": "-035",
+        "headers": [
+          "Line",
+          "readingText",
+          "temperatureTenths",
+          "temperatureCelsius",
+          "isAlarm",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "algorithm": "Input signed text → Cast integer → Scale to real → Output temperature → Evaluate alarm Boolean → Output message."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input signed reading"
+          ],
+          [
+            "process",
+            "Cast to integer"
+          ],
+          [
+            "process",
+            "Scale to real temperature"
+          ],
+          [
+            "io",
+            "Output temperature"
+          ],
+          [
+            "process",
+            "Calculate alarm Boolean"
+          ]
+        ],
+        "decision": "Alarm active?",
+        "yes": "Alarm",
+        "no": "OK"
+      }
+    }
+  },
+  {
+    "id": "j277-139-ocr-erl",
+    "challenge_id": "j277-139",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "139",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Compare real ratios calculated from mixed integer and real inputs; do not truncate the ratios.",
+      "req": [
+        "Read each price as an integer and volume as a real.",
+        "Calculate both costs per litre using real division.",
+        "Use selection to choose the cheaper option per litre, with A winning ties."
+      ],
+      "hints": [
+        "The two inputs for each option require different types.",
+        "Divide the price by its own volume.",
+        "Compare the resulting real values directly."
+      ],
+      "inlineHints": [
+        "The two inputs for each option require different types.",
+        "Divide the price by its own volume.",
+        "Compare the resulting real values directly."
+      ],
+      "developmentChecks": [
+        "For 125, 2, 63, 1 check the unit costs are 62.5 and 63.",
+        "Check that A is chosen.",
+        "Test the other option winning and an exact tie."
+      ],
+      "tests": [
+        [
+          "125, 2, 63, 1",
+          "A",
+          "Normal"
+        ],
+        [
+          "63, 1, 125, 2",
+          "B",
+          "Normal"
+        ],
+        [
+          "150, 1.5, 200, 2",
+          "A",
+          "Normal"
+        ],
+        [
+          "127, 2, 63, 1",
+          "B",
+          "Normal"
+        ]
+      ],
+      "code": "priceA = int(input(\"Price A in pence\"))\nvolumeA = float(input(\"Volume A in litres\"))\npriceB = int(input(\"Price B in pence\"))\nvolumeB = float(input(\"Volume B in litres\"))\nunitCostA = priceA / volumeA\nunitCostB = priceB / volumeB\nif unitCostA <= unitCostB then\n    print(\"A\")\nelse\n    print(\"B\")\nendif",
+      "extra": "Display the winning unit cost as well.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "PAINT COMPARISON",
+          "Compare pence per litre"
+        ],
+        "caption": "Compare real ratios calculated from mixed integer and real inputs; do not truncate the ratios."
+      },
+      "trace": {
+        "input": "127, 2, 63, 1",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "priceA",
+          "volumeA",
+          "priceB",
+          "volumeB",
+          "unitCostA",
+          "unitCostB",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          10
+        ],
+        "algorithm": "Input integer prices and real volumes → Calculate real ratios → Compare → Output option."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input prices and volumes"
+          ],
+          [
+            "process",
+            "Calculate both unit costs"
+          ]
+        ],
+        "decision": "Unit cost A ≤ B?",
+        "yes": "Output A",
+        "no": "Output B"
+      }
+    }
+  },
+  {
+    "id": "j277-140-ocr-erl",
+    "challenge_id": "j277-140",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "140",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Data types and casting"
+      ],
+      "learningFocus": "Compare one field as text and another as a number; combine the resulting Booleans.",
+      "req": [
+        "Read the scanner reference, supervisor zone and supervisor parcel number using appropriate types.",
+        "Extract the scanner zone and cast the parcel-number field to an integer.",
+        "Calculate two separate Boolean matches, combine them and select the output."
+      ],
+      "hints": [
+        "Use substring to isolate the two fields.",
+        "The scanned number 007 represents integer 7, but the zone is text.",
+        "Use AND to combine the two comparisons."
+      ],
+      "inlineHints": [
+        "Use substring to isolate the two fields.",
+        "The scanned number 007 represents integer 7, but the zone is text.",
+        "Use AND to combine the two comparisons."
+      ],
+      "developmentChecks": [
+        "Enter A007, A, 7 and check the extracted fields.",
+        "Check both match Booleans are true.",
+        "Test a wrong zone and a wrong parcel number separately."
+      ],
+      "tests": [
+        [
+          "A007, A, 7",
+          "Match",
+          "Normal"
+        ],
+        [
+          "B007, A, 7",
+          "Mismatch",
+          "Normal"
+        ],
+        [
+          "A007, A, 70",
+          "Mismatch",
+          "Normal"
+        ],
+        [
+          "Z000, Z, 0",
+          "Match",
+          "Boundary"
+        ]
+      ],
+      "code": "scanReference = input(\"Scanned reference\")\nexpectedZone = input(\"Zone\")\nexpectedNumber = int(input(\"Parcel number\"))\nscanZone = scanReference.substring(0,1)\nscanNumber = int(scanReference.substring(1,3))\nzoneMatches = scanZone == expectedZone\nnumberMatches = scanNumber == expectedNumber\nreferenceMatches = zoneMatches AND numberMatches\nif referenceMatches then\n    print(\"Match\")\nelse\n    print(\"Mismatch\")\nendif",
+      "extra": "Display the extracted scanner fields for an audit.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "PARCEL DISPATCH",
+          "A007 / A / 7"
+        ],
+        "caption": "Compare one field as text and another as a number; combine the resulting Booleans."
+      },
+      "trace": {
+        "input": "A007, A, 70",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "scanReference",
+          "expectedZone",
+          "expectedNumber",
+          "scanZone",
+          "scanNumber",
+          "zoneMatches",
+          "numberMatches",
+          "referenceMatches",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12
+        ],
+        "algorithm": "Input reference and expected fields → Extract and cast scanner number → Calculate both matches → Combine → Output decision."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input reference and fields"
+          ],
+          [
+            "process",
+            "Extract scanner fields"
+          ],
+          [
+            "process",
+            "Calculate both matches"
+          ],
+          [
+            "process",
+            "Combine match Booleans"
+          ]
+        ],
+        "decision": "Reference matches?",
+        "yes": "Match",
+        "no": "Mismatch"
+      }
+    }
+  }
+]
