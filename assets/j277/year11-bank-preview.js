@@ -179,12 +179,19 @@
   // Keep the original mark rule visible. Do not infer credit from semicolons.
   function workedAnswerMarkup(q){
     var w=q.workedAnswer;
-    if(!w||w.expected!==q.answer||!Array.isArray(w.headers)||!w.headers.length||
-       !Array.isArray(w.rows)||!w.rows.every(function(r){return Array.isArray(r)&&r.length===w.headers.length;})||
-       !Array.isArray(w.lines)||!w.lines.length)return "";
-    return '<div class="rhs-binary-worked" data-example-count="1"><div class="rhs-binary-example"><div class="rhs-binary-title">'+esc(w.title)+'</div>'+
-      '<table aria-label="'+esc(w.title)+' working grid"><thead><tr>'+w.headers.map(function(h){return '<th scope="col">'+esc(h)+'</th>';}).join("")+'</tr></thead><tbody>'+
-      w.rows.map(function(row){return '<tr>'+row.map(function(v){return '<td>'+esc(v)+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table>'+
+    if(!w||w.expected!==q.answer||!Array.isArray(w.lines)||!w.lines.length)return "";
+    var grid="";
+    if(w.headers||w.rows){
+      if(!Array.isArray(w.headers)||!w.headers.length||
+         !Array.isArray(w.rows)||!w.rows.every(function(r){return Array.isArray(r)&&r.length===w.headers.length;})||
+         (w.rowLabels&&(!Array.isArray(w.rowLabels)||w.rowLabels.length!==w.rows.length)))return "";
+      grid='<table aria-label="'+esc(w.title)+' working grid"><thead><tr>'+
+        (w.rowLabels?'<th scope="col">Step</th>':"")+
+        w.headers.map(function(h){return '<th scope="col">'+esc(h)+'</th>';}).join("")+'</tr></thead><tbody>'+
+        w.rows.map(function(row,i){return '<tr>'+(w.rowLabels?'<th scope="row">'+esc(w.rowLabels[i])+'</th>':"")+
+          row.map(function(v){return '<td>'+esc(v)+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table>';
+    }
+    return '<div class="rhs-binary-worked" data-example-count="1"><div class="rhs-binary-example"><div class="rhs-binary-title">'+esc(w.title)+'</div>'+grid+
       w.lines.map(function(line,i){return '<div class="rhs-binary-line"><span>'+esc(line)+'</span>'+
         (i===w.lines.length-1?'<span class="rhs-teacher-tick" aria-label="Correct complete response">✓</span>':"")+'</div>';}).join("")+'</div></div>';
   }
