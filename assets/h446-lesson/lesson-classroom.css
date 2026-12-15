@@ -2405,12 +2405,20 @@ body:not(.answer-page):has(.course-back:is([href*="j277-hub"],[href*="h446-hub"]
     border-bottom:1px dotted #777!important;
     padding-bottom:6px!important;
   }
-  #you-do .rhs-y-mark-stage .rhs-credited-points .rhs-credited-text::after {
-    content:"✓";
-    display:inline-block;
-    margin-left:.55em;
-    color:#176b37;
-    font:600 1em/1 Arial,Helvetica,sans-serif;
+  #you-do .rhs-y-mark-stage .rhs-y-complete-response {
+    position:relative;
+    padding-bottom:clamp(26px,3vh,40px);
+  }
+  #you-do .rhs-y-mark-stage .rhs-y-complete-response > .rhs-teacher-tick {
+    position:absolute;right:4px;bottom:4px;
+    color:#176b37!important;
+    font:600 clamp(24px,4.2cqi,36px)/1 Arial,Helvetica,sans-serif!important;
+  }
+  #you-do .rhs-y-mark-stage .rhs-credited-mark,
+  #you-do .rhs-bank-review-stage .rhs-bank-scoring,
+  #you-do .rhs-bank-review-stage .rhs-bank-scoring :is(p,li) {
+    font-family:Arial,Helvetica,sans-serif!important;
+    font-weight:400!important;
   }
   #you-do .rhs-y-mark-stage .rhs-y-model:has(.rhs-binary-worked) {
     padding-top:4px;
