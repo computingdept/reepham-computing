@@ -40,7 +40,48 @@
       [...rotate(others,seed%Math.max(1,others.length)),'It has no purpose in a computer system.'],
       seed,definition);
   }
-  async function build(id){
+  // Opt-in preview only: do not switch published Learn routes until source
+  // parity and independent-learning checks are complete.
+  const protectedPreview=new Set(['035','050','094','113','120','143','156','157']);
+  function parseCurriculumCsv(source,required){
+    const text=source.replace(/^\uFEFF/,'');let rows=[],row=[],field='',quoted=false;
+    for(let i=0;i<text.length;i++){
+      const c=text[i];
+      if(c==='"'){if(quoted&&text[i+1]==='"'){field+='"';i++;}else quoted=!quoted;}
+      else if(!quoted&&(c===','||c==='\n')){row.push(field);field='';if(c==='\n'){rows.push(row);row=[];}}
+      else if(c!=='\r'||quoted)field+=c;
+    }
+    if(quoted)throw Error('Unclosed curriculum CSV field');
+    if(row.length||field)rows.push([...row,field]);
+    const head=rows.shift();
+    if(!head||new Set(head).size!==head.length||required.some(k=>!head.includes(k))||rows.some(r=>r.length!==head.length))throw Error('Invalid curriculum CSV');
+    return rows.map(r=>Object.fromEntries(head.map((k,i)=>[k,r[i]])));
+  }
+  async function readCurriculum(id){
+    const fields={
+      lessons:['course','lesson_id','hub_title','year_group','route_status'],
+      objectives:['course','lesson_id','objective_order','objective_text'],
+      vocabulary:['course','lesson_id','term_order','term','definition'],
+      new_learning:['course','lesson_id','stage_order','stage_title','teaching_text']
+    };
+    const entries=await Promise.all(Object.entries(fields).map(async ([name,required])=>{
+      const response=await fetch('../../../data/database/'+name+'.csv',{cache:'no-store'});
+      if(!response.ok)throw Error('Shared curriculum source unavailable: '+name);
+      return [name,parseCurriculumCsv(await response.text(),required).filter(r=>r.course==='J277'&&r.lesson_id===id)];
+    }));
+    const data=Object.fromEntries(entries);
+    if(data.lessons.length!==1||data.lessons[0].route_status!=='mapped')throw Error('No standard curriculum lesson '+id);
+    const ordered=(rows,key,required)=>{
+      if(rows.some(r=>!Number.isInteger(Number(r[key]))||Number(r[key])<1||required.some(k=>!r[k]?.trim()))||new Set(rows.map(r=>Number(r[key]))).size!==rows.length)throw Error('Incomplete curriculum records '+id);
+      return rows.slice().sort((a,b)=>Number(a[key])-Number(b[key]));
+    };
+    const meta=data.lessons[0],objectives=ordered(data.objectives,'objective_order',['objective_text']).map(r=>r.objective_text);
+    const concepts=ordered(data.new_learning,'stage_order',['stage_title','teaching_text']).map(r=>[r.stage_title,r.teaching_text]);
+    const vocab=ordered(data.vocabulary,'term_order',['term','definition']).map(r=>[r.term,r.definition]);
+    if(!objectives.length||unique(concepts.map(r=>r[1])).length<3||unique(vocab.map(r=>r[1])).length<3||!meta.hub_title.trim()||!['10','11'].includes(meta.year_group))throw Error('Insufficient shared curriculum material '+id);
+    return {meta,objectives,concepts,vocab};
+  }
+  async function build(id,options={}){
     const num=Number(id), n=pad(num);
     if(!Number.isInteger(num)||num<31||num>164)throw Error('Not a generated Catch Up lesson');
     const [lessonResult,bankResult]=await Promise.all([
@@ -52,7 +93,9 @@
     const entry=(await bankResult.json()).lessons[n];
     if(!lesson||!entry||!Array.isArray(entry.questions)||entry.questions.length!==4)throw Error('Missing original lesson or Do Now');
     if(!Array.isArray(lesson.c)||lesson.c.length<3||!Array.isArray(lesson.v)||lesson.v.length<3||!lesson.m||!lesson.k||!lesson.e?.length)throw Error('Lesson does not meet the Catch Up source requirement');
-    const concepts=lesson.c, vocab=lesson.v;
+    const previewRequested=options.curriculum===true||(options.curriculum!==false&&typeof location!=='undefined'&&new URLSearchParams(location.search).get('curriculum')==='1');
+    const curriculum=previewRequested&&!protectedPreview.has(n)?await readCurriculum(n):null;
+    const concepts=curriculum?curriculum.concepts:lesson.c, vocab=curriculum?curriculum.vocab:lesson.v;
     const pool=unique([...concepts.map(a=>a[1]),...vocab.map(a=>a[1])]);
     const pair=(a,b)=>[clean(a),clean(b)];
     const stageDoNow={
@@ -65,10 +108,11 @@
     }));
     const idoQuestions=Array.from({length:3},(_,i)=>makeConcept('l'+(i+1),concepts[i%concepts.length],concepts,i+num));
     const stageI={
-      label:'I Do',minutes:4,lead:'Read the new knowledge and follow the same worked model as the classroom lesson.',
+      label:'I Do',minutes:4,lead:curriculum?'Database preview: review the shared objectives and knowledge, then follow the existing worked model.':'Read the new knowledge and follow the same worked model as the classroom lesson.',
       sign:'IDo_CodingIcon.png',
       blocks:[
-        ...concepts.slice(0,4).map(([term,meaning])=>({type:'paragraph',title:clean(term),text:clean(meaning)})),
+        ...(curriculum?[{type:'facts',title:'Learning objectives',items:curriculum.objectives}]:[]),
+        ...(curriculum?concepts:concepts.slice(0,4)).map(([term,meaning])=>({type:'paragraph',title:clean(term),text:clean(meaning)})),
         {type:'prompt',title:'I Do · '+clean(lesson.m.title||'Worked example'),text:clean(lesson.m.q)},
         ...worked
       ],
@@ -119,8 +163,9 @@
       makeConcept('c3',concepts[0],concepts,12+num)
     ];
     return {
-      schema_version:1,id:'j277-'+n,title:clean(lesson.t||entry.questions[0].lesson_title),
-      year:lesson.year11?11:10,estimated_minutes:18,pass_percent:80,
+      schema_version:1,id:'j277-'+n,title:clean(curriculum?curriculum.meta.hub_title:lesson.t||entry.questions[0].lesson_title),
+      year:curriculum?Number(curriculum.meta.year_group):lesson.year11?11:10,estimated_minutes:18,pass_percent:80,
+      ...(curriculum?{curriculum_preview:{shared:['lessons','objectives','new_learning','vocabulary'],legacy:['do_now','i_do','we_do','you_do','review'],status:'teacher_review_pending'}}:{}),
       intro:'Independent Catch Up based on the classroom lesson. Check your understanding and improve your answers.',
       draft:true,
       stages:[stageDoNow,stageI,stageWe,stageYou,{
@@ -131,5 +176,5 @@
       }]
     };
   }
-  window.J277CatchupBuilder={build};
+  window.J277CatchupBuilder={build,buildCurriculumPreview:id=>build(id,{curriculum:true})};
 })();
