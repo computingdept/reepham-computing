@@ -7,6 +7,7 @@ import re
 import sys
 from pathlib import Path
 import fitz
+from j277_authored_print_learning import reconcile as reconcile_authored_learning
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"tools/revision"))
@@ -48,6 +49,7 @@ def render(n,source,dest):
         data=copy.deepcopy((module.DATA if n>=9 else module.D)[n])
         data["retrieval"],refs=connect(data["retrieval"],source,n,True)
         tasks=data["retrieval"]
+        learning=reconcile_authored_learning(data,source,n)
         with fitz.open(module.MASTER) as pdf:
             for i,p in enumerate(pdf):
                 if n>=9:
@@ -62,6 +64,7 @@ def render(n,source,dest):
         data,paper,guide=d.source(n)
         data["r"],refs=connect(data["r"],source,n,True)
         tasks=data["r"]
+        learning=reconcile_authored_learning(data,source,n)
         with fitz.open(d.MASTER) as pdf:
             for i,p in enumerate(pdf):
                 d.label_page(p,n,data,paper,guide)
@@ -72,6 +75,7 @@ def render(n,source,dest):
         data,note=e.topic(n)
         data["r"],refs=connect(data["r"],source,n,n==16)
         tasks=data["r"]
+        learning=reconcile_authored_learning(data,source,n)
         if n>=17:
             for i,ref in enumerate(refs):
                 q=source["stages"][0]["questions"][i]
@@ -97,7 +101,7 @@ def render(n,source,dest):
         for i,opt in enumerate(source["stages"][0]["questions"][1]["options"]):
             if norm(opt) not in pupil:
                 issues.append({"type":"retrieval_choice_fit_or_extraction","option":i+1})
-    return refs,issues
+    return refs,issues,learning
 
 def main():
     p=argparse.ArgumentParser()
@@ -116,8 +120,8 @@ def main():
         source=read(args.source/(key+".json"))
         dest=out/(key+"_SHARED_RETRIEVAL_REVIEW.pdf")
         try:
-            refs,issues=render(n,source,dest)
-            row={"id":key,"status":"review_required" if issues else "retrieval_text_checks_passed_review_only","references":refs,"issues":issues,"pdf":dest.name}
+            refs,issues,learning=render(n,source,dest)
+            row={"id":key,"status":"review_required" if issues else "retrieval_text_checks_passed_review_only","references":refs,"learning_reconciliation":learning,"issues":issues,"pdf":dest.name}
         except Exception as exc:
             dest.unlink(missing_ok=True)
             row={"id":key,"status":"generation_failed","error":str(exc)}
