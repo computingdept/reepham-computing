@@ -389,7 +389,11 @@ function doNowNeedsResponseLine(prompt,heading=''){
     ||/\bwhy\b/i.test(text)
     ||/\b(?:show|give)\b[^.?!]*\b(?:working|calculations?|place values?|steps|method|decomposition|reasoning|reasons?)\b/i.test(text)
     ||/\bshow\s+how\b/i.test(text)
-    ||/\b(?:calculate|determine|convert)\b[^.?!]*\band\b[^.?!]*\b(?:calculate|determine|convert|give|find|on|in|to|for)\b/i.test(text)
+    // Multi-part calculations and longer scenario-based calculations need
+    // working space, unlike short single-value retrieval calculations.
+    ||/\b(?:calculate|determine|convert)\b[^.?!]*\band\b[^.?!]+/i.test(text)
+    ||/\b(?:calculate|determine|convert)\b/i.test(text)&&text.split(/\s+/).length>=20
+    ||(text.match(/\b(?:calculate|determine|convert)\b/gi)||[]).length>=2
     ||/\b(?:[2-9]|[1-9]\d+)\s+marks\b/i.test(text))return true;
   return false;
 }
