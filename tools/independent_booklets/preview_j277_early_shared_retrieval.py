@@ -43,6 +43,31 @@ def connect(original,source,n,inline):
     assert len(references) in (2,3)
     return tasks,references
 
+def topic_for_review(n):
+    if n not in (19,20):
+        return e.topic(n)
+    # The legacy renderer checks the retired local prompt array before
+    # consulting the authoritative Code First bank. These two lessons
+    # intentionally have no local prompts; require the complete bank entry.
+    lesson=f"{n:03d}"
+    data=read(ROOT/"lessons/j277"/f"autumn2-{lesson}.json")[lesson]
+    assert len(data["r"])==4 and len(data["e"])==3 and len(data["w"])>=1 and len(data["v"])>=4
+    paper,skill,note=e.GUIDE[n]
+    index=read(e.INDEX)
+    if skill:
+        item=index["skills"][skill]
+        assert item["paper"]==paper and item["spec"] in data["s"] and n in item["lessons"]
+    qs=read(ROOT/"lessons/j277/donow-bank-20261020.json")["lessons"][lesson]["questions"]
+    assert len(qs)==4 and len(qs[1]["options"])==4
+    data["r"]=[(q["question"],q["answer"]) for q in qs]
+    data["print_retrieval"]=qs
+    cm=read(ROOT/"lessons/j277/code-first-master-20261021.json")["lessons"][lesson]
+    assert all(isinstance(cm[k],str) and cm[k].strip() for k in ("task","starter","model","expected","language"))
+    data["print_code_master"]=cm
+    data["k"]={**data["k"],"q":cm["task"],"code":cm["starter"],
+               "a":"MODEL "+cm["language"]+"\n"+cm["model"]+"\nEXPECTED RESULT: "+cm["expected"]}
+    return data,note
+
 def render(n,source,dest):
     issues=[]
     if n<=10:
@@ -73,7 +98,7 @@ def render(n,source,dest):
             pdf.set_metadata({"subject":"Review only; shared retrieval integration"})
             pdf.save(dest,garbage=4,deflate=True)
     else:
-        data,note=e.topic(n)
+        data,note=topic_for_review(n)
         data["r"],refs=connect(data["r"],source,n,n==16)
         tasks=data["r"]
         learning=reconcile_authored_learning(data,source,n)
