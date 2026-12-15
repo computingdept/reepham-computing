@@ -179,3 +179,22 @@ body:has(.course-back[href*="h446-hub"]) #vocabulary .vocab-answer-value{
     background:transparent!important;
   }
 }
+
+/* Numbered courses only: identical pen stroke, blue for exam commands. */
+@media screen{
+  html[data-rhsc-page-markers] {--rhsc-command-ink:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%2056'%20preserveAspectRatio='none'%3E%3Cpath%20d='M3%2014%20Q55%2010%20103%2013%20T200%2011%20Q255%2013%20309%2011%20T397%2013%20L399%2043%20Q339%2047%20274%2044%20Q208%2047%20138%2045%20T3%2046Z'%20fill='%2399CEF5'%20fill-opacity='.86'/%3E%3C/svg%3E");}
+  html[data-rhsc-page-markers] body mark:is(.rhsc-shared-command,.j277-sm-command,.h446-youdo-command,.rhs-j277-command){
+    background-color:transparent!important;background-image:var(--rhsc-command-ink)!important;
+    background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+    color:inherit;box-shadow:none;border:0;border-radius:0;
+  }
+  html[data-rhsc-page-markers] body :is(mark,.rhsc-preview-term,.vocab-answer-value).rhsc-page-repeat{
+    background-color:transparent!important;background-image:none!important;text-decoration:none!important;
+  }
+  html[data-rhsc-page-markers] body mark.rhsc-page-repeat{font-weight:inherit!important;padding:0!important;color:inherit!important;}
+}
+@media screen and (prefers-contrast:more){
+  html[data-rhsc-page-markers] body mark:is(.rhsc-shared-command,.j277-sm-command,.h446-youdo-command,.rhs-j277-command):not(.rhsc-page-repeat){
+    background-image:none!important;text-decoration:underline;text-decoration-color:#245a91;
+  }
+}

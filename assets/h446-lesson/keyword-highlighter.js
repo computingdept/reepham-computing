@@ -9,7 +9,7 @@ var link=document.createElement('link');
 link.rel='stylesheet';
 link.href='../../../assets/h446-lesson/keyword-highlighter.css?v='+(
   /^\/lessons\/(?:j277|h446)\//i.test(location.pathname)
-    ? '20261115-keyterms-typography1' : '20261114-objectives2'
+    ? '20261215-page-brush1' : '20261114-objectives2'
 );
 document.head.appendChild(link);
 
@@ -109,6 +109,113 @@ function markCommands(){
     });
   });
 }
+
+/* J277/H446: first occurrence per visible teaching screen. */
+function installNumberedMarkers(){
+  document.documentElement.setAttribute('data-rhsc-page-markers','true');
+  var ids='do-now overview new-learning i-do we-do you-do vocabulary exit'.split(' ');
+  var phaseSelector=ids.map(function(id){return '#'+id}).join(',');
+  var markers='mark.rhsc-keyword,mark.rhsc-shared-keyword,mark.rhsc-shared-command,mark.j277-sm-command,mark.h446-youdo-command,mark.rhs-j277-command,.rhsc-preview-term,.vocab-answer-value';
+  var commands='mark.rhsc-shared-command,mark.j277-sm-command,mark.h446-youdo-command,mark.rhs-j277-command';
+  var blocked='script,style,pre,code,kbd,samp,svg,math,button,a,input,textarea,select,.phase-tag,.source-note,.stage-count,.vocab-stage-count,.focus-code,.j277-model-code,.j277-code-first,.j277-code-first-preview,.rhs-y-editor,.j277-u-editor,.handwriting,.student-ink,.exam-ink,[data-student-ink],.youdo-solution,.wedo-answer,.model-answer,.solution-card,.answer-panel,.j277-sm-review,.rhs-bank-answer-area,.rhs-y-review-body,.j277-u-answer-content';
+  var questions='#do-now .donow-question p,#do-now .review-question,#i-do .ido-reference :is(h2,h3,p),#i-do .prompt-panel :is(h2,h3,p),#we-do .wedo-reference :is(h2,h3,p),#we-do .wedo-question .question-text,#new-learning .question-text,#you-do :is(.question-text,.j277-sm-question,.rhs-bank-prompt,.rhs-bank-task,.rhs-bank-review-question>p,.rhs-y-question>p,.rhs-y-task,.rhs-y-challenge-card>p,.j277-u-prompt,.j277-u-batch-prompt,.youdo-question-prompt h2,.youdo-question-prompt h3,.rhs-y13-task,.y13-rhs-task)';
+  var prose='h1,h2,h3,h4,p,li,dt,dd,.question-text,.review-question,.rhs-bank-prompt,.rhs-bank-task,.rhs-y-task,.j277-u-prompt,.j277-u-batch-prompt,.rhs-y13-task,.y13-rhs-task,.vocab-question,.vocab-answer-value';
+  var words='Add|Analyse|Annotate|Calculate|Compare|Complete|Convert|Define|Describe|Design|Discuss|Draw|Evaluate|Explain|Give|Identify|Justify|Label|List|Order|Outline|Refine|Show|Solve|State|Tick|Write';
+  var norm=function(s){return s.replace(/\s+/g,' ').trim().toLowerCase()};
+  function visible(el){
+    if(!el||el.closest('[hidden],[aria-hidden="true"]')||!el.getClientRects().length)return false;
+    var style=getComputedStyle(el);
+    return style.visibility!=='hidden'&&style.visibility!=='collapse'&&style.display!=='none';
+  }
+  function wrapPage(node,start,length,cls){
+    var part=node.splitText(start);part.splitText(length);
+    var mark=document.createElement('mark');mark.className=cls;
+    mark.setAttribute('data-rhsc-page-generated','true');
+    mark.textContent=part.nodeValue;part.replaceWith(mark);
+  }
+  function refresh(){
+    observer.disconnect();
+    try{
+      var page=ids.map(function(id){return document.getElementById(id)}).find(visible);
+      if(!page)return;
+      page.querySelectorAll('[data-rhsc-page-generated]').forEach(function(mark){
+        var parent=mark.parentNode;mark.replaceWith(document.createTextNode(mark.textContent));parent.normalize();
+      });
+      page.querySelectorAll('.rhsc-page-repeat').forEach(function(el){el.classList.remove('rhsc-page-repeat')});
+      var usedKeywords=new Set(),usedCommands=new Set(),handled=new Set();
+      var terms=vocabulary.slice();
+      document.querySelectorAll('#overview .vocab-intro-list > span,#overview .rhsc-preview-term').forEach(function(el){
+        el.textContent.split(/\s+\/\s+/).forEach(function(term){
+          term=term.replace(/\s+/g,' ').trim();
+          if(term.length>=3&&term.length<=45&&/[a-z]/i.test(term)&&!terms.some(function(t){return norm(t)===norm(term)}))terms.push(term);
+        });
+      });
+      terms.sort(function(a,b){return b.length-a.length});
+      var walk=document.createTreeWalker(page,NodeFilter.SHOW_TEXT),nodes=[],node;
+      while((node=walk.nextNode()))nodes.push(node);
+      nodes.forEach(function(node){
+        var el=node.parentElement;
+        if(!el||!node.nodeValue.trim()||!visible(el)||el.closest(blocked))return;
+        var existing=el.closest(markers);
+        if(existing){
+          if(handled.has(existing))return;handled.add(existing);
+          var key=norm(existing.textContent),used=existing.matches(commands)?usedCommands:usedKeywords;
+          if(used.has(key))existing.classList.add('rhsc-page-repeat');else used.add(key);
+          return;
+        }
+        if(!el.closest(prose)||el.closest('mark,.vocab-answer,[data-vocab-answer]'))return;
+        var value=node.nodeValue,chosen=[],question=el.closest(questions);
+        if(question){
+          // Limit inferred commands to the beginning of an actual question or sentence.
+          var range=document.createRange();range.selectNodeContents(question);range.setEnd(node,0);
+          var prefix=range.toString(),full=prefix+value;
+          var re=new RegExp('(?:^|[.!?;:]\\s+)\\s*('+words+')\\b','gi'),m;
+          while((m=re.exec(full))){
+            var start=m.index+m[0].lastIndexOf(m[1])-prefix.length,k=norm(m[1]);
+            if(start<0||usedCommands.has(k))continue;
+            usedCommands.add(k);chosen.push({start:start,length:m[1].length,cls:'rhsc-shared-command'});
+          }
+        }
+        for(var offset=0;offset<value.length;){
+          var best=null;
+          terms.forEach(function(term){
+            var key=norm(term);if(usedKeywords.has(key))return;
+            var escaped=term.replace(/[-/\\^$*+?.()|[\]{}]/g,'\\$&');
+            var re=new RegExp('(^|[^A-Za-z0-9_])('+escaped+')(?=$|[^A-Za-z0-9_])','gi');
+            re.lastIndex=Math.max(0,offset-1);var m;
+            while((m=re.exec(value))){
+              var start=m.index+m[1].length,end=start+m[2].length;
+              if(start<offset||chosen.some(function(x){return start<x.start+x.length&&end>x.start}))continue;
+              if(!best||start<best.start||(start===best.start&&m[2].length>best.length))best={start:start,length:m[2].length,key:key,cls:'rhsc-shared-keyword'};
+              break;
+            }
+          });
+          if(!best)break;
+          usedKeywords.add(best.key);chosen.push(best);offset=best.start+best.length;
+        }
+        chosen.sort(function(a,b){return b.start-a.start}).forEach(function(m){wrapPage(node,m.start,m.length,m.cls)});
+      });
+    }finally{
+      observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','aria-hidden','class','style','data-answer-mode']});
+    }
+  }
+  var pending=false;
+  function schedule(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;refresh()})}
+  var observer=new MutationObserver(function(records){
+    if(records.some(function(r){
+      var el=r.target.nodeType===1?r.target:r.target.parentElement;
+      if(!el)return false;
+      if(el.closest('svg,pre,code'))return false;
+      return !!el.closest(phaseSelector)||r.type==='childList'&&Array.from(r.addedNodes).some(function(n){return n.nodeType===1&&(n.matches(phaseSelector)||n.querySelector(phaseSelector))});
+    }))schedule();
+  });
+  window.addEventListener('hashchange',schedule);
+  schedule();
+}
+if(/^\/lessons\/(?:j277|h446)\//i.test(location.pathname)&&typeof MutationObserver!=='undefined'){
+  installNumberedMarkers();return;
+}
+
 markVocabulary();
 markCommands();
 // J277 exam questions may load from JSON after the main lesson finishes.

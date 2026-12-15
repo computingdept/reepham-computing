@@ -2651,7 +2651,7 @@ catch (error) { console.error('Lesson identity decoration:', error); }
    It respects authored vocabulary, teacher reveals, and Code First. */
 if(/^\/lessons\/(?:j277|h446|year[789])\/lesson-\d{3}(?:\/|\.html|$)/i.test(location.pathname)){
   const markerModule=document.createElement('script');
-  markerModule.src='../../../assets/h446-lesson/keyword-highlighter.js?v='+(/^\/lessons\/h446\//i.test(location.pathname)?'20261213-h446-new-learning-stages1':'20261115-keyterms-typography1');
+  markerModule.src='../../../assets/h446-lesson/keyword-highlighter.js?v='+(/^\/lessons\/(?:j277|h446)\//i.test(location.pathname)?'20261215-page-brush1':'20261115-keyterms-typography1');
   markerModule.async=true;
   document.body.appendChild(markerModule);
 }
