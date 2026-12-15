@@ -1,1 +1,3822 @@
-[{"id":"j277-342-ocr-erl","challenge_id":"j277-342","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"342","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Subprograms"],"learningFocus":"Call a helper function from another function with distinct parameter sets.","req":["Define toMinutes with two parameters and return the number of minutes since midnight.","Define journeyLength with four parameters; call toMinutes for departure and arrival and return the difference.","Input the four values, call journeyLength and print its return value."],"hints":["Return hours * 60 + minutes.","Use startTotal = toMinutes(startHour,startMinute) and endTotal = toMinutes(endHour,endMinute).","Pass the inputs to journeyLength in the stated order."],"inlineHints":["Return hours * 60 + minutes.","Use startTotal = toMinutes(startHour,startMinute) and endTotal = toMinutes(endHour,endMinute).","Pass the inputs to journeyLength in the stated order."],"developmentChecks":["Check toMinutes(9,45) returns 585.","Check journeyLength(9,45,10,15) calculates 615 - 585.","Check 30 is displayed; test equal times too."],"tests":[["9, 45, 10, 15","30","Normal"],["0, 0, 0, 0","0","Boundary"],["0, 0, 23, 59","1439","Boundary"],["10, 59, 11, 0","1","Boundary"],["12, 15, 14, 45","150","Normal"]],"code":"function toMinutes(hours,minutes)\n    return hours * 60 + minutes\nendfunction\nfunction journeyLength(startHour,startMinute,endHour,endMinute)\n    startTotal = toMinutes(startHour,startMinute)\n    endTotal = toMinutes(endHour,endMinute)\n    return endTotal - startTotal\nendfunction\ndepartureHour = int(input(\"Departure hour\"))\ndepartureMinute = int(input(\"Departure minute\"))\narrivalHour = int(input(\"Arrival hour\"))\narrivalMinute = int(input(\"Arrival minute\"))\nduration = journeyLength(departureHour,departureMinute,arrivalHour,arrivalMinute)\nprint(duration)","extra":"Adapt the algorithm to support journeys finishing after midnight.","visual":{"kind":"example","lines":["JOURNEY DURATION","9, 45, 10, 15"],"caption":"Example input"},"trace":{"input":"9, 45, 10, 15","multipleInputs":true,"headers":["Line","departureHour","departureMinute","arrivalHour","arrivalMinute","startHour","startMinute","endHour","endMinute","startTotal","endTotal","hours","minutes","duration","Output"],"execution":[9,10,11,12,13,4,5,1,2,6,1,2,7,14],"algorithm":"Input times → Call journeyLength → Call toMinutes for each time → Return difference → Output duration."},"flow":{"kind":"sequence","steps":[["io","Input departure and arrival"],["process","Call journeyLength"],["process","Call toMinutes for start"],["process","Call toMinutes for end"],["process","Return time difference"],["io","Output duration"]]}}},{"id":"j277-343-ocr-erl","challenge_id":"j277-343","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"343","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Subprograms"],"learningFocus":"Separate string construction from output using a function called within a procedure.","req":["Define buildCode with two string parameters and return the hyphenated code.","Define showLabel with two parameters; call buildCode inside it and print the formatted label.","Input depot and parcel number as strings and call showLabel."],"hints":["Use return depot + \"-\" + number.","Use code = buildCode(depot,number) inside the procedure.","Do not cast the parcel number to an integer."],"inlineHints":["Use return depot + \"-\" + number.","Use code = buildCode(depot,number) inside the procedure.","Do not cast the parcel number to an integer."],"developmentChecks":["Check buildCode(\"NOR\",\"007\") returns NOR-007.","Check showLabel calls the function and displays Parcel: NOR-007.","Test parcel number 000 and verify all three digits remain."],"tests":[["NOR, 007","Parcel: NOR-007","Normal"],["LON, 000","Parcel: LON-000","Boundary"],["YRK, 999","Parcel: YRK-999","Boundary"],["EDI, 120","Parcel: EDI-120","Normal"]],"code":"function buildCode(depot,number)\n    return depot + \"-\" + number\nendfunction\nprocedure showLabel(depot,number)\n    code = buildCode(depot,number)\n    print(\"Parcel: \" + code)\nendprocedure\ndepotCode = input(\"Depot code\")\nparcelNumber = input(\"Parcel number\")\nshowLabel(depotCode,parcelNumber)","extra":"Call showLabel twice for two different parcels.","visual":{"kind":"example","lines":["PACKING LABELS","NOR, 007"],"caption":"Example input"},"trace":{"input":"NOR, 007","multipleInputs":true,"headers":["Line","depotCode","parcelNumber","depot","number","code","Output"],"execution":[8,9,10,4,5,1,2,6],"algorithm":"Input two strings → Call showLabel → Call buildCode → Return identifier → Procedure outputs label."},"flow":{"kind":"sequence","steps":[["io","Input depot and number"],["process","Call showLabel"],["process","Call buildCode"],["process","Return formatted code"],["io","Procedure outputs label"]]}}},{"id":"j277-344-ocr-erl","challenge_id":"j277-344","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"344","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Subprograms"],"learningFocus":"Use two independently reusable functions with a common argument set and combine results.","req":["Define rectangleArea and borderLength, each with length and width parameters.","Input the two dimensions and call both functions, storing each returned result.","Calculate the floor and border costs from the returned values and display their total."],"hints":["Return length * width from rectangleArea.","Return 2 * (length + width) from borderLength.","Multiply the area by 12 and the perimeter by 3 before adding them."],"inlineHints":["Return length * width from rectangleArea.","Return 2 * (length + width) from borderLength.","Multiply the area by 12 and the perimeter by 3 before adding them."],"developmentChecks":["Check rectangleArea(4,3) returns 12 and borderLength(4,3) returns 14.","Check the two costs are 144 and 42.","Check the combined cost is 186."],"tests":[["4, 3","186","Normal"],["1, 1","24","Boundary"],["1, 5","96","Boundary"],["10, 8","1068","Normal"],["3, 4","186","Normal"]],"code":"function rectangleArea(length,width)\n    return length * width\nendfunction\nfunction borderLength(length,width)\n    return 2 * (length + width)\nendfunction\nroomLength = int(input(\"Length\"))\nroomWidth = int(input(\"Width\"))\nfloorArea = rectangleArea(roomLength,roomWidth)\nperimeter = borderLength(roomLength,roomWidth)\nfloorCost = floorArea * 12\nborderCost = perimeter * 3\nprint(floorCost + borderCost)","extra":"Define a third function that accepts an area and a unit price.","visual":{"kind":"example","lines":["ROOM MATERIALS","4, 3"],"caption":"Example input"},"trace":{"input":"4, 3","multipleInputs":true,"headers":["Line","roomLength","roomWidth","floorArea","length","width","perimeter","floorCost","borderCost","Output"],"execution":[7,8,9,1,2,10,4,5,11,12,13],"algorithm":"Input dimensions → Call area and perimeter functions → Calculate two costs → Output combined cost."},"flow":{"kind":"sequence","steps":[["io","Input room dimensions"],["process","Call rectangleArea"],["process","Call borderLength"],["process","Calculate both costs"],["io","Output combined cost"]]}}},{"id":"j277-345-ocr-erl","challenge_id":"j277-345","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"345","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Subprograms"],"learningFocus":"Use a Boolean helper inside a function that returns a conditional calculation.","req":["Define qualifies(total) to return the threshold comparison.","Define discount(total) with selection based on a call to qualifies; return the correct discount.","Input the original total, call discount and subtract the returned amount before displaying the payable amount."],"hints":["Use return total >= 2000.","Use if qualifies(total) then and return total DIV 10, otherwise return 0.","Do not apply the discount twice."],"inlineHints":["Use return total >= 2000.","Use if qualifies(total) then and return total DIV 10, otherwise return 0.","Do not apply the discount twice."],"developmentChecks":["Check qualifies(1999) is false and qualifies(2000) is true.","Check discount(2005) returns 200 whole pence.","Check 2005 produces a payable amount of 1805."],"tests":[["2005","1805","Normal"],["1999","1999","Boundary"],["2000","1800","Boundary"],["0","0","Boundary"],["5000","4500","Normal"]],"code":"function qualifies(total)\n    return total >= 2000\nendfunction\nfunction discount(total)\n    if qualifies(total) then\n        return total DIV 10\n    else\n        return 0\n    endif\nendfunction\nsubtotal = int(input(\"Total pence\"))\nsaving = discount(subtotal)\npayable = subtotal - saving\nprint(payable)","extra":"Allow the discount threshold to be passed as a parameter.","visual":{"kind":"example","lines":["DISCOUNT DECISION","2005"],"caption":"Example input"},"trace":{"input":"2005","multipleInputs":false,"headers":["Line","subtotal","total","saving","payable","Output"],"execution":[11,12,4,5,1,2,6,13,14],"algorithm":"Input subtotal → Call discount → Call qualifies → Return calculated discount or zero → Subtract and output."},"flow":{"kind":"selection","steps":[["io","Input subtotal in pence"],["process","Call discount and qualifies"]],"decision":"Total at least 2000?","yes":"Output total less 10%","no":"Output unchanged total"}}},{"id":"j277-346-ocr-erl","challenge_id":"j277-346","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"346","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Subprograms"],"learningFocus":"Decompose a compound eligibility rule into two independent Boolean functions.","req":["Define meetsExperience to return whether games is at least five.","Define meetsRating to return whether rating is at least 1200 OR recommended equals 1.","Input all three values, call both functions and use AND in the final decision."],"hints":["Use return games >= 5.","Use return rating >= 1200 OR recommended == 1.","Store the two Boolean results and test both together."],"inlineHints":["Use return games >= 5.","Use return rating >= 1200 OR recommended == 1.","Store the two Boolean results and test both together."],"developmentChecks":["Enter 1100, 1, 5; both functions should return true.","Check Accepted appears.","Enter 1400, 0, 4 and check Rejected despite meeting the rating rule."],"tests":[["1100, 1, 5","Accepted","Normal"],["1200, 0, 5","Accepted","Boundary"],["1199, 0, 5","Rejected","Boundary"],["1400, 0, 4","Rejected","Boundary"],["1000, 1, 0","Rejected","Normal"],["1500, 1, 6","Accepted","Normal"]],"code":"function meetsExperience(games)\n    return games >= 5\nendfunction\nfunction meetsRating(rating,recommended)\n    return rating >= 1200 OR recommended == 1\nendfunction\nplayerRating = int(input(\"Rating\"))\nrecommendation = int(input(\"Recommendation\"))\ngamesPlayed = int(input(\"Games played\"))\nexperienceOK = meetsExperience(gamesPlayed)\nratingOK = meetsRating(playerRating,recommendation)\nif experienceOK AND ratingOK then\n    print(\"Accepted\")\nelse\n    print(\"Rejected\")\nendif","extra":"Require a higher experience threshold for all applicants.","visual":{"kind":"example","lines":["TOURNAMENT ENTRY","1100, 1, 5"],"caption":"Example input"},"trace":{"input":"1100, 1, 5","multipleInputs":true,"headers":["Line","playerRating","recommendation","gamesPlayed","experienceOK","games","ratingOK","rating","recommended","Output"],"execution":[7,8,9,10,1,2,11,4,5,12,13],"algorithm":"Input applicant details → Call experience and rating functions → Combine results → Output eligibility."},"flow":{"kind":"selection","steps":[["io","Input rating and experience"],["process","Call meetsExperience"],["process","Call meetsRating"]],"decision":"Both requirements met?","yes":"Output Accepted","no":"Output Rejected"}}},{"id":"j277-347-ocr-erl","challenge_id":"j277-347","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"347","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Subprograms"],"learningFocus":"Reuse a calculation inside a reporting procedure and apply a two-sided limit.","req":["Define difference with two parameters and return the signed difference.","Define reportReading with three parameters; call difference inside it.","Use selection in reportReading to test the tolerance range. Input the three values and call the procedure."],"hints":["Use return actual - target.","Assign gap = difference(actual,target).","Alert when gap < 0 - tolerance OR gap > tolerance."],"inlineHints":["Use return actual - target.","Assign gap = difference(actual,target).","Alert when gap < 0 - tolerance OR gap > tolerance."],"developmentChecks":["Enter 18, 20, 2 and check gap is -2.","Check OK is displayed at the lower boundary.","Enter 23, 20, 2 and check Alert."],"tests":[["18, 20, 2","OK","Boundary"],["17, 20, 2","Alert","Boundary"],["22, 20, 2","OK","Boundary"],["23, 20, 2","Alert","Boundary"],["20, 20, 0","OK","Boundary"],["-3, -5, 1","Alert","Normal"]],"code":"function difference(actual,target)\n    return actual - target\nendfunction\nprocedure reportReading(actual,target,tolerance)\n    gap = difference(actual,target)\n    if gap < 0 - tolerance OR gap > tolerance then\n        print(\"Alert\")\n    else\n        print(\"OK\")\n    endif\nendprocedure\nmeasured = int(input(\"Actual temperature\"))\nexpected = int(input(\"Target temperature\"))\nallowedGap = int(input(\"Tolerance\"))\nreportReading(measured,expected,allowedGap)","extra":"Display the signed difference before the status message.","visual":{"kind":"example","lines":["TEMPERATURE ALERT","18, 20, 2"],"caption":"Example input"},"trace":{"input":"18, 20, 2","multipleInputs":true,"headers":["Line","measured","expected","allowedGap","actual","target","tolerance","gap","Output"],"execution":[12,13,14,15,4,5,1,2,6,9],"algorithm":"Input temperatures and tolerance → Call reportReading → Call difference → Test tolerance → Output status."},"flow":{"kind":"selection","steps":[["io","Input reading and tolerance"],["process","Call reportReading"],["process","Call difference; store gap"]],"decision":"Gap outside tolerance?","yes":"Output Alert","no":"Output OK"}}},{"id":"j277-348-ocr-erl","challenge_id":"j277-348","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"348","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Subprograms"],"learningFocus":"Pass an array and a count as arguments; aggregate a selected prefix in the function.","req":["Declare sumSteps with an array parameter and a day-count parameter.","Inside the function, initialise total and use a loop through indices 0 to dayCount - 1; return the total.","Input four readings and a valid day count in the main program, call the function and display the result."],"hints":["Use function sumSteps(readings,dayCount).","Use total = total + readings[index] inside the loop; return total afterwards.","Pass the array name steps, not steps[index], in the function call."],"inlineHints":["Use function sumSteps(readings,dayCount).","Use total = total + readings[index] inside the loop; return total afterwards.","Pass the array name steps, not steps[index], in the function call."],"developmentChecks":["Enter 100, 200, 300, 400, 3.","Check the function adds elements 0, 1 and 2, not element 3.","Check the returned value is 600 and the main program displays it."],"tests":[["100, 200, 300, 400, 3","600","Normal"],["100, 200, 300, 400, 1","100","Boundary"],["100, 200, 300, 400, 4","1000","Boundary"],["0, 0, 0, 0, 4","0","Normal"],["7, 0, 3, 9, 2","7","Normal"]],"code":"function sumSteps(readings,dayCount)\n    total = 0\n    for index = 0 to dayCount - 1\n        total = total + readings[index]\n    next index\n    return total\nendfunction\narray steps[4]\nsteps[0] = int(input(\"Day 1\"))\nsteps[1] = int(input(\"Day 2\"))\nsteps[2] = int(input(\"Day 3\"))\nsteps[3] = int(input(\"Day 4\"))\ndays = int(input(\"Days to include\"))\nanswer = sumSteps(steps,days)\nprint(answer)","extra":"Add a starting index parameter to sum a selected range.","visual":{"kind":"example","lines":["ACCUMULATED STEPS","100, 200, 300, 400, 3"],"caption":"Example input"},"trace":{"input":"100, 200, 300, 400, 3","multipleInputs":true,"headers":["Line","steps","days","readings","dayCount","index","total","answer","Output"],"execution":[8,9,10,11,12,13,14,1,2,3,4,3,4,3,4,6,15],"algorithm":"Input array and count → Call sumSteps → Initialise total → Visit selected elements → Return sum → Output answer."},"flow":{"kind":"iteration","steps":[["io","Input array and day count"],["process","Call sumSteps"],["process","Set total = 0; index = 0"]],"decision":"Index < day count?","loop":[["process","Add readings[index]"],["process","Increase index by 1"]],"after":[["process","Return total"],["io","Output returned sum"]]}}},{"id":"j277-349-ocr-erl","challenge_id":"j277-349","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"349","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Subprograms"],"learningFocus":"Build a string inside a reusable function and combine its return value with other input.","req":["Define repeatText, initialise result to an empty string and counter to zero.","Use a while loop to append the supplied symbol count times, then return result.","Input two symbols and a count; call repeatText once for the first symbol, append the second symbol and print the banner."],"hints":["Use result = \"\" and counter = 0.","Use while counter < count and result = result + symbol, then increment counter.","Use firstPart = repeatText(firstSymbol,repetitions), then print(firstPart + secondSymbol)."],"inlineHints":["Use result = \"\" and counter = 0.","Use while counter < count and result = result + symbol, then increment counter.","Use firstPart = repeatText(firstSymbol,repetitions), then print(firstPart + secondSymbol)."],"developmentChecks":["Enter *, #, 3; first returned string should be ***.","Check the second symbol is appended once after the call returns.","Check ***# is printed; a count of zero should print only the second symbol."],"tests":[["*, #, 3","***#","Normal"],["A, B, 0","B","Boundary"],["X, Y, 1","XY","Boundary"],["+, -, 6","++++++-","Boundary"]],"code":"function repeatText(symbol,count)\n    result = \"\"\n    counter = 0\n    while counter < count\n        result = result + symbol\n        counter = counter + 1\n    endwhile\n    return result\nendfunction\nfirstSymbol = input(\"First symbol\")\nsecondSymbol = input(\"Second symbol\")\nrepetitions = int(input(\"Count\"))\nfirstPart = repeatText(firstSymbol,repetitions)\nprint(firstPart + secondSymbol)","extra":"Allow separate repeat counts for both symbols.","visual":{"kind":"example","lines":["BUILD A PATTERN","*, #, 3"],"caption":"Example input"},"trace":{"input":"*, #, 3","multipleInputs":true,"headers":["Line","firstSymbol","secondSymbol","repetitions","symbol","count","counter","result","firstPart","Output"],"execution":[10,11,12,13,1,2,3,4,5,6,4,5,6,4,5,6,4,8,14],"algorithm":"Input symbols and count → Call repeatText → Loop to build text → Return text → Append second symbol and output."},"flow":{"kind":"iteration","steps":[["io","Input symbols and count"],["process","Call repeatText"],["process","Set empty result; counter 0"]],"decision":"Counter < count?","loop":[["process","Append symbol to result"],["process","Increase counter by 1"]],"after":[["process","Return built text"],["process","Append second symbol"],["io","Output banner"]]}}},{"id":"j277-350-ocr-erl","challenge_id":"j277-350","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"350","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Subprograms"],"learningFocus":"Compose a returning function and a reporting procedure that manages state and a running total.","req":["Define nextDistance with two parameters and return their sum.","Define showPlan; initialise distance to startDistance and total to zero, then loop for the specified number of days.","Inside each iteration print the current distance, add it to total, then update distance using nextDistance. Print total after the loop; call the procedure from the main program."],"hints":["Use function nextDistance(distance,increase).","Use for day = 1 to days inside showPlan.","Print distance before calling nextDistance, so the first day is not increased prematurely."],"inlineHints":["Use function nextDistance(distance,increase).","Use for day = 1 to days inside showPlan.","Print distance before calling nextDistance, so the first day is not increased prematurely."],"developmentChecks":["Enter 5, 2, 3 and check day distances are 5, 7, 9.","Check total changes to 5, 12, 21.","Check output lines are 5, 7, 9, 21."],"tests":[["5, 2, 3","5\n7\n9\n21","Normal"],["0, 0, 1","0\n0","Boundary"],["3, 4, 1","3\n3","Boundary"],["2, 0, 3","2\n2\n2\n6","Normal"],["1, 1, 5","1\n2\n3\n4\n5\n15","Boundary"]],"code":"function nextDistance(distance,increase)\n    return distance + increase\nendfunction\nprocedure showPlan(startDistance,increase,days)\n    distance = startDistance\n    total = 0\n    for day = 1 to days\n        print(distance)\n        total = total + distance\n        distance = nextDistance(distance,increase)\n    next day\n    print(total)\nendprocedure\nstart = int(input(\"Starting distance\"))\ndailyIncrease = int(input(\"Daily increase\"))\ndayCount = int(input(\"Days\"))\nshowPlan(start,dailyIncrease,dayCount)","extra":"Return the plan's total from a function rather than printing it in a procedure.","visual":{"kind":"example","lines":["PROGRESSIVE TRAINING","5, 2, 3"],"caption":"Example input"},"trace":{"input":"5, 2, 3","multipleInputs":true,"headers":["Line","start","dailyIncrease","dayCount","startDistance","days","day","distance","increase","total","Output"],"execution":[14,15,16,17,4,5,6,7,8,9,10,1,2,7,8,9,10,1,2,7,8,9,10,1,2,12],"algorithm":"Input plan details → Call showPlan → Initialise distance and total → Print and accumulate distance; call helper for next distance → Print total."},"flow":{"kind":"iteration","steps":[["io","Input start, increase, days"],["process","Call showPlan"],["process","Set distance and total"],["process","Set day = 1"]],"decision":"Day ≤ days?","loop":[["io","Output current distance"],["process","Add distance to total"],["process","Call nextDistance"],["process","Increase day by 1"]],"after":[["io","Output total distance"]]}}},{"id":"j277-351-ocr-erl","challenge_id":"j277-351","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"351","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Subprograms"],"learningFocus":"Decompose a problem into two independent calculations called by a procedure, using a calculated argument.","req":["Define the two functions with items and capacity parameters.","Define showPacking to call both functions and display their results in the required order.","Input both delivery quantities and the positive capacity. Pass their sum as the first argument to showPacking."],"hints":["Use DIV to count complete boxes and MOD for leftovers.","Inside showPacking, assign each function result to a meaningful local variable.","Call showPacking(firstDelivery + secondDelivery,boxCapacity)."],"inlineHints":["Use DIV to count complete boxes and MOD for leftovers.","Inside showPacking, assign each function result to a meaningful local variable.","Call showPacking(firstDelivery + secondDelivery,boxCapacity)."],"developmentChecks":["Check wholeBoxes(17,5) returns 3 and spareItems(17,5) returns 2.","Check showPacking(17,5) prints 3 then 2.","Enter 8, 9, 5; test exact multiples and zero items."],"tests":[["8, 9, 5","3\n2","Normal"],["0, 0, 4","0\n0","Boundary"],["5, 5, 5","2\n0","Boundary"],["1, 2, 10","0\n3","Normal"],["1, 3, 1","4\n0","Boundary"]],"code":"function wholeBoxes(items,capacity)\n    return items DIV capacity\nendfunction\nfunction spareItems(items,capacity)\n    return items MOD capacity\nendfunction\nprocedure showPacking(items,capacity)\n    full = wholeBoxes(items,capacity)\n    spare = spareItems(items,capacity)\n    print(full)\n    print(spare)\nendprocedure\nfirstDelivery = int(input(\"First delivery\"))\nsecondDelivery = int(input(\"Second delivery\"))\nboxCapacity = int(input(\"Box capacity\"))\nshowPacking(firstDelivery + secondDelivery,boxCapacity)","extra":"Also calculate how many boxes are needed to hold all items.","visual":{"kind":"example","lines":["SPLIT A DELIVERY","8, 9, 5"],"caption":"Example input"},"trace":{"input":"8, 9, 5","multipleInputs":true,"headers":["Line","firstDelivery","secondDelivery","boxCapacity","items","capacity","full","spare","Output"],"execution":[13,14,15,16,7,8,1,2,9,4,5,10,11],"algorithm":"Input deliveries and capacity → Call showPacking with sum → Call wholeBoxes and spareItems → Print both return values."},"flow":{"kind":"sequence","steps":[["io","Input deliveries and capacity"],["process","Call showPacking with sum"],["process","Call wholeBoxes"],["process","Call spareItems"],["io","Output full boxes and spare"]]}}},{"id":"j277-352-ocr-erl","challenge_id":"j277-352","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"352","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Subprograms"],"learningFocus":"Distinguish local parameter reassignment from the caller's original value; avoid unintended cumulative updates.","req":["Define adjustedScore with score and change parameters, updating the local score and returning it.","Input originalScore and both adjustments; store the two independent function results.","Print the first result, second result and unchanged originalScore."],"hints":["Inside the function use score = score + change and return score.","Call adjustedScore(originalScore,firstChange) and adjustedScore(originalScore,secondChange).","Do not overwrite originalScore with a returned result."],"inlineHints":["Inside the function use score = score + change and return score.","Call adjustedScore(originalScore,firstChange) and adjustedScore(originalScore,secondChange).","Do not overwrite originalScore with a returned result."],"developmentChecks":["Enter 20, 3, -4.","Check the local score is 23 on the first call and 16 on the second.","Check outputs 23, 16, 20, rather than a cumulative second result."],"tests":[["20, 3, -4","23\n16\n20","Normal"],["0, 0, 0","0\n0\n0","Boundary"],["5, -5, 5","0\n10\n5","Normal"],["-2, 3, -3","1\n-5\n-2","Normal"]],"code":"function adjustedScore(score,change)\n    score = score + change\n    return score\nendfunction\noriginalScore = int(input(\"Original score\"))\nfirstChange = int(input(\"First change\"))\nsecondChange = int(input(\"Second change\"))\nfirstResult = adjustedScore(originalScore,firstChange)\nsecondResult = adjustedScore(originalScore,secondChange)\nprint(firstResult)\nprint(secondResult)\nprint(originalScore)","extra":"Create a third result that deliberately applies both changes cumulatively.","visual":{"kind":"example","lines":["INDEPENDENT ADJUSTMENTS","20, 3, -4"],"caption":"Example input"},"trace":{"input":"20, 3, -4","multipleInputs":true,"headers":["Line","originalScore","firstChange","secondChange","score","change","firstResult","secondResult","Output"],"execution":[5,6,7,8,1,2,3,9,1,2,3,10,11,12],"algorithm":"Input original and changes → Call adjustedScore twice with original value → Output both alternatives and original."},"flow":{"kind":"sequence","steps":[["io","Input score and two changes"],["process","Call adjustedScore for first"],["process","Call again using original"],["io","Output alternatives and original"]]}}},{"id":"j277-353-ocr-erl","challenge_id":"j277-353","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"353","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Subprograms"],"learningFocus":"Construct and invert a numeric representation using three cooperating functions.","req":["Define encodeLocation with two parameters.","Define decodeRow and decodeColumn with one code parameter each.","Input coordinates, store the encoded result, call both decoders with it and output the three values."],"hints":["Return row * 10 + column.","Return code DIV 10 and code MOD 10 respectively.","Pass the encoded result, not the original coordinates, to the decoders."],"inlineHints":["Return row * 10 + column.","Return code DIV 10 and code MOD 10 respectively.","Pass the encoded result, not the original coordinates, to the decoders."],"developmentChecks":["Enter 3, 7 and check encoded = 37.","Check the decoders return 3 and 7.","Check entering 0, 4 prints 4, 0, 4."],"tests":[["3, 7","37\n3\n7","Normal"],["0, 4","4\n0\n4","Boundary"],["9, 0","90\n9\n0","Boundary"],["9, 9","99\n9\n9","Boundary"],["0, 0","0\n0\n0","Boundary"]],"code":"function encodeLocation(row,column)\n    return row * 10 + column\nendfunction\nfunction decodeRow(code)\n    return code DIV 10\nendfunction\nfunction decodeColumn(code)\n    return code MOD 10\nendfunction\nshelfRow = int(input(\"Row\"))\nshelfColumn = int(input(\"Column\"))\nencoded = encodeLocation(shelfRow,shelfColumn)\nrecoveredRow = decodeRow(encoded)\nrecoveredColumn = decodeColumn(encoded)\nprint(encoded)\nprint(recoveredRow)\nprint(recoveredColumn)","extra":"Adapt the encoding to support column indices 0–99.","visual":{"kind":"example","lines":["PACK A LOCATION CODE","3, 7"],"caption":"Example input"},"trace":{"input":"3, 7","multipleInputs":true,"headers":["Line","shelfRow","shelfColumn","encoded","row","column","code","recoveredRow","recoveredColumn","Output"],"execution":[10,11,12,1,2,13,4,5,14,7,8,15,16,17],"algorithm":"Input coordinates → Call encoder → Pass encoded value to both decoders → Output code and recovered indices."},"flow":{"kind":"sequence","steps":[["io","Input row and column"],["process","Call encodeLocation"],["process","Call decodeRow"],["process","Call decodeColumn"],["io","Output code and indices"]]}}},{"id":"j277-354-ocr-erl","challenge_id":"j277-354","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"354","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Subprograms"],"learningFocus":"Use a reusable range predicate inside a function that sanitises a value.","req":["Define inRange to return whether speed lies between zero and maximum inclusive.","Define safeSetting to call inRange and return the original speed or zero using one if/else.","Input the proposed speed and maximum, call safeSetting and display the result."],"hints":["Use return speed >= 0 AND speed <= maximum.","Use if inRange(speed,maximum) then.","Do not simply cap values at the maximum; all invalid settings must return 0."],"inlineHints":["Use return speed >= 0 AND speed <= maximum.","Use if inRange(speed,maximum) then.","Do not simply cap values at the maximum; all invalid settings must return 0."],"developmentChecks":["Check inRange(8,8) returns true.","Check safeSetting(9,8) returns zero.","Enter 8, 8 and verify the output is 8; test negative and zero limits."],"tests":[["8, 8","8","Boundary"],["9, 8","0","Invalid"],["-1, 8","0","Invalid"],["0, 0","0","Boundary"],["4, 10","4","Normal"]],"code":"function inRange(speed,maximum)\n    return speed >= 0 AND speed <= maximum\nendfunction\nfunction safeSetting(speed,maximum)\n    if inRange(speed,maximum) then\n        return speed\n    else\n        return 0\n    endif\nendfunction\nrequested = int(input(\"Requested speed\"))\nlimit = int(input(\"Maximum speed\"))\nsafe = safeSetting(requested,limit)\nprint(safe)","extra":"Return a different safe default supplied as an additional parameter.","visual":{"kind":"example","lines":["LIMIT A MOTOR SETTING","8, 8"],"caption":"Example input"},"trace":{"input":"8, 8","multipleInputs":true,"headers":["Line","requested","limit","speed","maximum","safe","Output"],"execution":[11,12,13,4,5,1,2,6,14],"algorithm":"Input proposed speed and limit → Call safeSetting → Call inRange → Return requested value or zero → Output result."},"flow":{"kind":"selection","steps":[["io","Input requested speed and limit"],["process","Call safeSetting and inRange"]],"decision":"Speed within limits?","yes":"Return and print speed","no":"Return and print 0"}}},{"id":"j277-355-ocr-erl","challenge_id":"j277-355","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"355","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Subprograms"],"learningFocus":"Separate a reusable quotation calculation from a comparison-and-output procedure.","req":["Define quote with three parameters and return the full charge.","Input the five values and call quote for each printer using the same sheet count.","Define showChoice to compare both returned costs and print the selected printer and cost; call it with the two results."],"hints":["Use return setup + unitPrice * sheets.","Pass the correct setup and unit price to each call.","Use costA <= costB to choose A on a tie; convert cost to text with str."],"inlineHints":["Use return setup + unitPrice * sheets.","Pass the correct setup and unit price to each call.","Use costA <= costB to choose A on a tie; convert cost to text with str."],"developmentChecks":["Enter 10, 50, 4, 20, 6; quotes should be 90 and 80.","Check B:80 appears.","Use 10, 20, 3, 30, 2 to test a tie."],"tests":[["10, 50, 4, 20, 6","B:80","Normal"],["10, 20, 3, 30, 2","A:50","Boundary"],["1, 0, 0, 0, 1","A:0","Boundary"],["1, 1, 1, 0, 0","B:0","Boundary"],["5, 10, 2, 10, 3","A:20","Normal"]],"code":"function quote(setup,unitPrice,sheets)\n    return setup + unitPrice * sheets\nendfunction\nprocedure showChoice(costA,costB)\n    if costA <= costB then\n        print(\"A:\" + str(costA))\n    else\n        print(\"B:\" + str(costB))\n    endif\nendprocedure\nsheetCount = int(input(\"Sheets\"))\nsetupA = int(input(\"Setup A\"))\nunitA = int(input(\"Unit price A\"))\nsetupB = int(input(\"Setup B\"))\nunitB = int(input(\"Unit price B\"))\ntotalA = quote(setupA,unitA,sheetCount)\ntotalB = quote(setupB,unitB,sheetCount)\nshowChoice(totalA,totalB)","extra":"Make showChoice return the selected printer's name instead of printing it.","visual":{"kind":"example","lines":["CHOOSE THE BEST QUOTE","10, 50, 4, 20, 6"],"caption":"Example input"},"trace":{"input":"10, 50, 4, 20, 6","multipleInputs":true,"headers":["Line","sheetCount","setupA","unitA","setupB","unitB","totalA","setup","unitPrice","sheets","totalB","costA","costB","Output"],"execution":[11,12,13,14,15,16,1,2,17,1,2,18,4,5,8],"algorithm":"Input quotes → Call quote for each printer → Call showChoice with results → Compare and output cheaper quote."},"flow":{"kind":"selection","steps":[["io","Input sheets and both prices"],["process","Call quote for printer A"],["process","Call quote for printer B"],["process","Call showChoice"]],"decision":"Cost A ≤ cost B?","yes":"Output A and cost","no":"Output B and cost"}}},{"id":"j277-356-ocr-erl","challenge_id":"j277-356","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"356","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Subprograms"],"learningFocus":"Use a reusable extraction helper in both a calculation function and its caller.","req":["Define digitAt with the code and index parameters.","Define expectedDigit using two digitAt calls and the check-digit rule.","Input the code as text, compare the expected and supplied digits using function calls and display the result."],"hints":["Use int(code.substring(index,1)).","Use return (2 * firstDigit + secondDigit) MOD 10.","Call digitAt(deliveryCode,2) for the supplied check digit."],"inlineHints":["Use int(code.substring(index,1)).","Use return (2 * firstDigit + secondDigit) MOD 10.","Call digitAt(deliveryCode,2) for the supplied check digit."],"developmentChecks":["Check digitAt(\"037\",1) returns 3.","Check expectedDigit(\"033\") returns 3.","Check 033 is Accepted and 037 is Rejected."],"tests":[["033","Accepted","Normal"],["037","Rejected","Normal"],["000","Accepted","Boundary"],["998","Rejected","Normal"],["997","Accepted","Boundary"],["123","Rejected","Normal"],["124","Accepted","Normal"]],"code":"function digitAt(code,index)\n    return int(code.substring(index,1))\nendfunction\nfunction expectedDigit(code)\n    firstDigit = digitAt(code,0)\n    secondDigit = digitAt(code,1)\n    return (2 * firstDigit + secondDigit) MOD 10\nendfunction\ndeliveryCode = input(\"Three-digit code\")\nexpected = expectedDigit(deliveryCode)\nsupplied = digitAt(deliveryCode,2)\nif expected == supplied then\n    print(\"Accepted\")\nelse\n    print(\"Rejected\")\nendif","extra":"Change the weighting rule and create new valid and invalid test codes.","visual":{"kind":"example","lines":["CHECK A DELIVERY CODE","033"],"caption":"Example input"},"trace":{"input":"033","multipleInputs":false,"headers":["Line","deliveryCode","code","index","firstDigit","secondDigit","expected","supplied","Output"],"execution":[9,10,4,5,1,2,6,1,2,7,11,1,2,12,13],"algorithm":"Input code → Call expectedDigit with digitAt helpers → Call digitAt for supplied digit → Compare and output."},"flow":{"kind":"selection","steps":[["io","Input three-digit code"],["process","Call expectedDigit"],["process","Call digitAt for check digit"]],"decision":"Digits match?","yes":"Output Accepted","no":"Output Rejected"}}},{"id":"j277-357-ocr-erl","challenge_id":"j277-357","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"357","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Subprograms"],"learningFocus":"Pass an array to a search function with a documented sentinel precondition.","req":["Define firstMatch with the codes array and target parameters; initialise index to zero.","Within the function, advance index while codes[index] differs from target and return the final index.","In the main program initialise the five-element array and set element 4 to the target before calling firstMatch. Display its returned index."],"hints":["Use while codes[index] != target; increment index by one.","The sentinel guarantees a matching element exists before going out of bounds.","Pass the array name catalogue and the target, not one cell."],"inlineHints":["Use while codes[index] != target; increment index by one.","The sentinel guarantees a matching element exists before going out of bounds.","Pass the array name catalogue and the target, not one cell."],"developmentChecks":["Enter 24 and check catalogue[4] = 24.","Trace index 0 then 1, where firstMatch returns 1.","Test duplicate 17 (returns 0) and absent 99 (returns 4)."],"tests":[["24","1","Normal"],["17","0","Boundary"],["38","3","Boundary"],["99","4","Boundary"],["-1","4","Normal"]],"code":"function firstMatch(codes,target)\n    index = 0\n    while codes[index] != target\n        index = index + 1\n    endwhile\n    return index\nendfunction\narray catalogue[5]\ncatalogue[0] = 17\ncatalogue[1] = 24\ncatalogue[2] = 17\ncatalogue[3] = 38\ntargetID = int(input(\"Target ID\"))\ncatalogue[4] = targetID\nposition = firstMatch(catalogue,targetID)\nprint(position)","extra":"Explain why the caller must set the sentinel before invoking firstMatch.","visual":{"kind":"example","lines":["FIND A PRODUCT","24"],"caption":"Example input"},"trace":{"input":"24","multipleInputs":false,"headers":["Line","targetID","catalogue[4]","target","index","codes[index]","position","Output"],"execution":[8,9,10,11,12,13,14,15,1,2,3,4,3,6,16],"algorithm":"Prepare catalogue with sentinel → Call firstMatch → Scan until target found → Return index → Output position."},"flow":{"kind":"iteration","steps":[["process","Store four product IDs"],["io","Input target ID"],["process","Set sentinel; call firstMatch"],["process","Set index = 0"]],"decision":"Current ID differs?","loop":[["process","Increase index by 1"]],"after":[["process","Return matching index"],["io","Output returned position"]]}}},{"id":"j277-358-ocr-erl","challenge_id":"j277-358","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"358","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Subprograms"],"learningFocus":"Call a parameterised arithmetic helper inside a string-processing function's loop.","req":["Define weightedDigit to return digit times position.","Define checksum with a string parameter, initialise total to zero and loop through all character indices.","Extract and cast each digit; call weightedDigit with index + 1, accumulate the returned values and return total MOD 10. Input the code and print the function result."],"hints":["Use function weightedDigit(digit,position).","Use for index = 0 to code.length - 1 and int(code.substring(index,1)).","Use total = total + weightedDigit(digit,index + 1); return total MOD 10 after the loop."],"inlineHints":["Use function weightedDigit(digit,position).","Use for index = 0 to code.length - 1 and int(code.substring(index,1)).","Use total = total + weightedDigit(digit,index + 1); return total MOD 10 after the loop."],"developmentChecks":["Enter 123 and check weighted contributions are 1, 4, 9.","Check the running total ends at 14.","Check the displayed checksum is 4; test a leading zero."],"tests":[["123","4","Normal"],["0","0","Boundary"],["9","9","Boundary"],["012","8","Normal"],["99999","5","Boundary"],["00000","0","Boundary"]],"code":"function weightedDigit(digit,position)\n    return digit * position\nendfunction\nfunction checksum(code)\n    total = 0\n    for index = 0 to code.length - 1\n        digitValue = int(code.substring(index,1))\n        contribution = weightedDigit(digitValue,index + 1)\n        total = total + contribution\n    next index\n    return total MOD 10\nendfunction\nscan = input(\"Digit code\")\nresult = checksum(scan)\nprint(result)","extra":"Return the weighted total itself instead of the check digit.","visual":{"kind":"example","lines":["WEIGHTED CHECK","123"],"caption":"Example input"},"trace":{"input":"123","multipleInputs":false,"headers":["Line","scan","code","index","digitValue","digit","position","contribution","total","result","Output"],"execution":[13,14,4,5,6,7,8,1,2,9,6,7,8,1,2,9,6,7,8,1,2,9,11,15],"algorithm":"Input code → Call checksum → Iterate characters and call weightedDigit → Accumulate contributions → Return remainder → Output checksum."},"flow":{"kind":"iteration","steps":[["io","Input digit code"],["process","Call checksum; total = 0"],["process","Set index = 0"]],"decision":"Index < code length?","loop":[["process","Extract and cast digit"],["process","Call weightedDigit"],["process","Add returned contribution"],["process","Increase index by 1"]],"after":[["process","Return total MOD 10"],["io","Output check digit"]]}}},{"id":"j277-359-ocr-erl","challenge_id":"j277-359","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"359","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":4,"topics":["Subprograms"],"learningFocus":"Decompose a complete-array check into a reusable Boolean helper and a function that combines its results.","req":["Define withinTolerance with three parameters and return the two-sided comparison.","Define batchOK with an array parameter; set allOK to true and loop through all four indices, updating it with the returned Boolean.","Input target, tolerance and four measurements into the main program, call batchOK and print its returned flag."],"hints":["Use actual >= target - tolerance AND actual <= target + tolerance.","Use allOK = allOK AND withinTolerance(readings[index],target,tolerance), or store the helper result first.","A false result must remain false even if later readings are valid."],"inlineHints":["Use actual >= target - tolerance AND actual <= target + tolerance.","Use allOK = allOK AND withinTolerance(readings[index],target,tolerance), or store the helper result first.","A false result must remain false even if later readings are valid."],"developmentChecks":["Enter 10, 2, 8, 10, 12, 9; check each helper result is true.","Check the flag stays true across all four readings.","Enter 10, 2, 7, 10, 10, 10 and check false remains false after later successes."],"tests":[["10, 2, 8, 10, 12, 9","true","Boundary"],["10, 2, 7, 10, 10, 10","false","Boundary"],["10, 2, 10, 10, 10, 13","false","Boundary"],["0, 0, 0, 0, 0, 0","true","Boundary"],["-5, 1, -6, -5, -4, -5","true","Normal"],["5, 0, 5, 5, 4, 5","false","Normal"]],"code":"function withinTolerance(actual,target,tolerance)\n    return actual >= target - tolerance AND actual <= target + tolerance\nendfunction\nfunction batchOK(readings,target,tolerance)\n    allOK = true\n    for index = 0 to 3\n        readingOK = withinTolerance(readings[index],target,tolerance)\n        allOK = allOK AND readingOK\n    next index\n    return allOK\nendfunction\ntargetValue = int(input(\"Target\"))\nallowed = int(input(\"Tolerance\"))\narray measurements[4]\nmeasurements[0] = int(input(\"Measurement 1\"))\nmeasurements[1] = int(input(\"Measurement 2\"))\nmeasurements[2] = int(input(\"Measurement 3\"))\nmeasurements[3] = int(input(\"Measurement 4\"))\nresult = batchOK(measurements,targetValue,allowed)\nprint(result)","extra":"Add a fourth parameter to batchOK specifying how many array elements to check.","visual":{"kind":"example","lines":["CHECK THE BATCH","10, 2, 8, 10, 12, 9"],"caption":"Example input"},"trace":{"input":"10, 2, 8, 10, 12, 9","multipleInputs":true,"headers":["Line","targetValue","allowed","measurements","readings","target","tolerance","index","actual","readingOK","allOK","result","Output"],"execution":[12,13,14,15,16,17,18,19,4,5,6,7,1,2,8,6,7,1,2,8,6,7,1,2,8,6,7,1,2,8,10,20],"algorithm":"Input measurements and limits → Call batchOK → Loop over readings and call withinTolerance → Combine all flags → Return and output."},"flow":{"kind":"iteration","steps":[["io","Input target and readings"],["process","Call batchOK; allOK = true"],["process","Set index = 0"]],"decision":"Index ≤ 3?","loop":[["process","Call withinTolerance"],["process","Combine returned flag"],["process","Increase index by 1"]],"after":[["process","Return allOK"],["io","Output returned flag"]]}}},{"id":"j277-360-ocr-erl","challenge_id":"j277-360","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"360","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["File handling"],"learningFocus":"Read successive lines in order, then use the stored values in a different order.","req":["Open notices.txt and read the first and second lines into two variables.","Close the file.","Display the second line followed by the first line."],"hints":["Use notices = open(\"notices.txt\").","Use notices.readLine() twice; then notices.close().","Print the second variable first."],"inlineHints":["Use notices = open(\"notices.txt\").","Use notices.readLine() twice; then notices.close().","Print the second variable first."],"developmentChecks":["Prepare Assembly and Lunch on separate lines.","Check firstNotice and secondNotice contain different values.","Check Lunch appears before Assembly."],"tests":[["Assembly / Lunch","Lunch\nAssembly","Normal"],["A / B","B\nA","Boundary"],["Open / Open","Open\nOpen","Normal"],["Morning club / Bus home","Bus home\nMorning club","Normal"]],"code":"notices = open(\"notices.txt\")\nfirstNotice = notices.readLine()\nsecondNotice = notices.readLine()\nnotices.close()\nprint(secondNotice)\nprint(firstNotice)","extra":"Join both notices with a hyphen on one output line.","visual":{"kind":"example","lines":["REVERSE THE ANNOUNCEMENTS","Assembly / Lunch"],"caption":"Example test setup"},"trace":{"input":"Assembly / Lunch","promptBefore":"Complete the trace table for this file setup ( / separates lines): ","headers":["Line","firstNotice","secondNotice","Output"],"execution":[1,2,3,4,5,6],"algorithm":"Open file → Read two lines → Close file → Output in reverse order."},"flow":{"kind":"sequence","steps":[["process","Open notices.txt"],["process","Read first and second lines"],["process","Close file"],["io","Output lines in reverse"]]}}},{"id":"j277-361-ocr-erl","challenge_id":"j277-361","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"361","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["File handling"],"learningFocus":"Cast text read from a file before arithmetic.","req":["Open quantities.txt and read both lines.","Convert the stored text values to integers and close the file.","Add the quantities and display the total."],"hints":["Use int(stockFile.readLine()) for each value.","Use meaningful names starting and delivered.","Use print(starting + delivered)."],"inlineHints":["Use int(stockFile.readLine()) for each value.","Use meaningful names starting and delivered.","Use print(starting + delivered)."],"developmentChecks":["Prepare the two lines 12 and 5.","Check both variables contain integers, not strings.","Check 17 is displayed, not 125."],"tests":[["12 / 5","17","Normal"],["0 / 0","0","Boundary"],["0 / 7","7","Boundary"],["8 / 0","8","Boundary"]],"code":"stockFile = open(\"quantities.txt\")\nstarting = int(stockFile.readLine())\ndelivered = int(stockFile.readLine())\nstockFile.close()\ntotal = starting + delivered\nprint(total)","extra":"Also print the starting and delivered quantities.","visual":{"kind":"example","lines":["STOCK DELIVERY","12 / 5"],"caption":"Example test setup"},"trace":{"input":"12 / 5","promptBefore":"Complete the trace table for this file setup ( / separates lines): ","headers":["Line","starting","delivered","total","Output"],"execution":[1,2,3,4,5,6],"algorithm":"Open file → Read and cast both lines → Close → Add and output."},"flow":{"kind":"sequence","steps":[["process","Open quantities.txt"],["process","Read and cast two lines"],["process","Close file"],["process","Calculate total"],["io","Output total stock"]]}}},{"id":"j277-362-ocr-erl","challenge_id":"j277-362","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"362","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["File handling"],"learningFocus":"Create a new text file and write two user-supplied lines.","req":["Input the booking name and room name.","Create and open booking.txt, then write each value as a separate line in order.","Close the file and display Saved; inspect the file contents."],"hints":["Use newFile(\"booking.txt\") before open(\"booking.txt\").","Use booking.writeLine(name) and booking.writeLine(room).","Use booking.close() before print(\"Saved\")."],"inlineHints":["Use newFile(\"booking.txt\") before open(\"booking.txt\").","Use booking.writeLine(name) and booking.writeLine(room).","Use booking.close() before print(\"Saved\")."],"developmentChecks":["Enter Ada and Hall.","Check the new file contains Ada then Hall on separate lines.","Check the file is closed and the screen says Saved; reset before the next test."],"tests":[["Ada, Hall","Screen: Saved\nbooking.txt: Ada / Hall","Normal"],["A, B","Screen: Saved\nbooking.txt: A / B","Boundary"],["Chess club, Room 2","Screen: Saved\nbooking.txt: Chess club / Room 2","Normal"]],"code":"name = input(\"Booking name\")\nroom = input(\"Room\")\nnewFile(\"booking.txt\")\nbooking = open(\"booking.txt\")\nbooking.writeLine(name)\nbooking.writeLine(room)\nbooking.close()\nprint(\"Saved\")","extra":"Write a third line containing a date entered by the user.","visual":{"kind":"example","lines":["SAVE A BOOKING","Ada, Hall"],"caption":"Example test setup"},"trace":{"input":"Ada, Hall","promptBefore":"Complete the trace table with booking.txt initially absent and keyboard inputs in order: ","headers":["Line","name","room","booking.txt lines","Output"],"execution":[1,2,3,4,5,6,7,8],"algorithm":"Input booking details → Create and open file → Write two lines → Close → Confirm saved."},"flow":{"kind":"sequence","steps":[["io","Input booking and room"],["process","Create and open booking.txt"],["process","Write both lines"],["process","Close booking.txt"],["io","Output Saved"]]}}},{"id":"j277-363-ocr-erl","challenge_id":"j277-363","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"363","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["File handling"],"learningFocus":"Compare a stored string with a keyboard input.","req":["Open dispatch.txt, read its single line and close the file.","Input the expected label.","Use selection to display Match for equal strings, otherwise Mismatch."],"hints":["Store the readLine() result in storedLabel.","Use expectedLabel = input(\"Expected label\").","Compare storedLabel == expectedLabel."],"inlineHints":["Store the readLine() result in storedLabel.","Use expectedLabel = input(\"Expected label\").","Compare storedLabel == expectedLabel."],"developmentChecks":["Set the file to AB12 and enter AB12.","Check both variables hold the same string.","Check Match; try ab12 to check case sensitivity."],"tests":[["AB12 | AB12","Match","Normal"],["AB12 | ab12","Mismatch","Normal"],["A | A","Match","Boundary"],["XY | XZ","Mismatch","Normal"]],"code":"dispatch = open(\"dispatch.txt\")\nstoredLabel = dispatch.readLine()\ndispatch.close()\nexpectedLabel = input(\"Expected label\")\nif storedLabel == expectedLabel then\n    print(\"Match\")\nelse\n    print(\"Mismatch\")\nendif","extra":"Make comparison case-insensitive using .upper on both values.","visual":{"kind":"example","lines":["CHECK A DISPATCH LABEL","AB12 | AB12"],"caption":"Example test setup"},"trace":{"input":"AB12 | AB12","promptBefore":"Complete the trace table using the file line before | and the keyboard input after |: ","headers":["Line","storedLabel","expectedLabel","Output"],"execution":[1,2,3,4,5,6],"algorithm":"Open file → Read label and close → Input expected label → Compare → Output result."},"flow":{"kind":"selection","steps":[["process","Read and close dispatch.txt"],["io","Input expected label"]],"decision":"Labels match?","yes":"Output Match","no":"Output Mismatch"}}},{"id":"j277-364-ocr-erl","challenge_id":"j277-364","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"364","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["File handling"],"learningFocus":"Use endOfFile() as a Boolean condition before reading.","req":["Open inbox.txt.","Store the Boolean returned by endOfFile(), then close the file.","Use the Boolean in selection to display Empty or Messages waiting."],"hints":["Use inbox = open(\"inbox.txt\").","Use empty = inbox.endOfFile().","Use if empty then, with an else branch."],"inlineHints":["Use inbox = open(\"inbox.txt\").","Use empty = inbox.endOfFile().","Use if empty then, with an else branch."],"developmentChecks":["Create a file containing one line Hello.","Check empty is false and Messages waiting appears.","Reset it to an empty file; check Empty appears without reading a line."],"tests":[["Hello","Messages waiting","Normal"],["Empty file","Empty","Boundary"],["A","Messages waiting","Boundary"],["Hello / Goodbye","Messages waiting","Normal"]],"code":"inbox = open(\"inbox.txt\")\nempty = inbox.endOfFile()\ninbox.close()\nif empty then\n    print(\"Empty\")\nelse\n    print(\"Messages waiting\")\nendif","extra":"Read and display the first message only when the file is not empty.","visual":{"kind":"example","lines":["IS THERE A MESSAGE?","Hello"],"caption":"Example test setup"},"trace":{"input":"Hello","promptBefore":"Complete the trace table for this file setup ( / separates lines): ","headers":["Line","empty","Output"],"execution":[1,2,3,4,7],"algorithm":"Open file → Check EOF at start → Close → Select message."},"flow":{"kind":"selection","steps":[["process","Open inbox.txt"],["process","Store EOF flag; close file"]],"decision":"File empty?","yes":"Output Empty","no":"Output Messages waiting"}}},{"id":"j277-365-ocr-erl","challenge_id":"j277-365","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"365","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["File handling"],"learningFocus":"Use two numeric file values in a decision.","req":["Open allowance.txt and read the two lines as integers.","Close the file.","Compare cost with allowance and display the appropriate status."],"hints":["Use int(travel.readLine()) for each line.","Close with travel.close().","Use if cost <= allowance then, including equality."],"inlineHints":["Use int(travel.readLine()) for each line.","Close with travel.close().","Use if cost <= allowance then, including equality."],"developmentChecks":["Prepare 15 and 20 as separate lines.","Check cost = 15 and allowance = 20.","Check Approved; test the equality and over-limit cases."],"tests":[["15 / 20","Approved","Normal"],["20 / 20","Approved","Boundary"],["21 / 20","Too expensive","Boundary"],["0 / 0","Approved","Boundary"]],"code":"travel = open(\"allowance.txt\")\ncost = int(travel.readLine())\nallowance = int(travel.readLine())\ntravel.close()\nif cost <= allowance then\n    print(\"Approved\")\nelse\n    print(\"Too expensive\")\nendif","extra":"Display the difference between the cost and allowance.","visual":{"kind":"example","lines":["CHECK THE ALLOWANCE","15 / 20"],"caption":"Example test setup"},"trace":{"input":"15 / 20","promptBefore":"Complete the trace table for this file setup ( / separates lines): ","headers":["Line","cost","allowance","Output"],"execution":[1,2,3,4,5,6],"algorithm":"Open file → Read and cast both amounts → Close → Compare → Output status."},"flow":{"kind":"selection","steps":[["process","Read both numeric lines"],["process","Close allowance.txt"]],"decision":"Cost ≤ allowance?","yes":"Output Approved","no":"Output Too expensive"}}},{"id":"j277-366-ocr-erl","challenge_id":"j277-366","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"366","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["File handling"],"learningFocus":"Count an unknown number of lines using endOfFile().","req":["Open visitors.txt and initialise count to zero.","While the end of the file has not been reached, read a line and increase count by one.","Close the file and print the final count."],"hints":["Use count = 0 before the loop.","Use while NOT visitors.endOfFile() and readLine() inside the loop.","Print count after endwhile and close()."],"inlineHints":["Use count = 0 before the loop.","Use while NOT visitors.endOfFile() and readLine() inside the loop.","Print count after endwhile and close()."],"developmentChecks":["Prepare Ada, Ben and Cy on three lines.","Check count increases to 1, 2 and 3.","Check 3 is displayed; an empty file should display 0."],"tests":[["Ada / Ben / Cy","3","Normal"],["Empty file","0","Boundary"],["Ada","1","Boundary"],["Jo / Jo","2","Normal"]],"code":"visitors = open(\"visitors.txt\")\ncount = 0\nwhile NOT visitors.endOfFile()\n    visitor = visitors.readLine()\n    count = count + 1\nendwhile\nvisitors.close()\nprint(count)","extra":"Display each visitor name while counting.","visual":{"kind":"example","lines":["COUNT THE ENTRIES","Ada / Ben / Cy"],"caption":"Example test setup"},"trace":{"input":"Ada / Ben / Cy","promptBefore":"Complete the trace table for this file setup ( / separates lines): ","headers":["Line","visitor","count","Output"],"execution":[1,2,3,4,5,3,4,5,3,4,5,3,7,8],"algorithm":"Open file → Set count to zero → Read and count each line until EOF → Close and output."},"flow":{"kind":"iteration","steps":[["process","Open visitors.txt"],["process","Set count = 0"]],"decision":"Not at EOF?","loop":[["process","Read next visitor"],["process","Increase count by 1"]],"after":[["process","Close file"],["io","Output count"]]}}},{"id":"j277-367-ocr-erl","challenge_id":"j277-367","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"367","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["File handling"],"learningFocus":"Accumulate numeric file contents until EOF.","req":["Open donations.txt and initialise total to zero.","Use a while loop to read and cast each line and add the amount to total.","Close the file and display total after the loop."],"hints":["Use while NOT donations.endOfFile().","Use amount = int(donations.readLine()).","Add amount inside the loop; close and print outside."],"inlineHints":["Use while NOT donations.endOfFile().","Use amount = int(donations.readLine()).","Add amount inside the loop; close and print outside."],"developmentChecks":["Prepare 5, 0 and 12 on three lines.","Check the running totals are 5, 5, 17.","Check 17 is displayed; an empty file gives 0."],"tests":[["5 / 0 / 12","17","Normal"],["Empty file","0","Boundary"],["0","0","Boundary"],["9","9","Boundary"],["3 / 3 / 3 / 3","12","Normal"]],"code":"donations = open(\"donations.txt\")\ntotal = 0\nwhile NOT donations.endOfFile()\n    amount = int(donations.readLine())\n    total = total + amount\nendwhile\ndonations.close()\nprint(total)","extra":"Calculate the number of donations as well as their total.","visual":{"kind":"example","lines":["TOTAL COLLECTED","5 / 0 / 12"],"caption":"Example test setup"},"trace":{"input":"5 / 0 / 12","promptBefore":"Complete the trace table for this file setup ( / separates lines): ","headers":["Line","amount","total","Output"],"execution":[1,2,3,4,5,3,4,5,3,4,5,3,7,8],"algorithm":"Open file → Initialise total → Read, cast and add each line → Close → Output total."},"flow":{"kind":"iteration","steps":[["process","Open donations.txt"],["process","Set total = 0"]],"decision":"Not at EOF?","loop":[["process","Read and cast next line"],["process","Add amount to total"]],"after":[["process","Close file"],["io","Output total"]]}}},{"id":"j277-368-ocr-erl","challenge_id":"j277-368","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"368","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["File handling"],"learningFocus":"Copy an unknown number of lines between two open files.","req":["Open reading.txt, create copy.txt and open it.","Loop until the input file reaches EOF; read each line and write it to the output file.","Close both files and display Copied; inspect the copied file."],"hints":["Use different file variables for source and destination.","Use while NOT source.endOfFile(), title = source.readLine(), and destination.writeLine(title).","Use source.close() and destination.close() after the loop."],"inlineHints":["Use different file variables for source and destination.","Use while NOT source.endOfFile(), title = source.readLine(), and destination.writeLine(title).","Use source.close() and destination.close() after the loop."],"developmentChecks":["Prepare two lines: Dune and Matilda.","Check each read is followed by one write to the destination.","Check both titles appear in order in copy.txt and Copied appears on screen; repeat with an empty source."],"tests":[["Dune / Matilda","Screen: Copied\ncopy.txt: Dune / Matilda","Normal"],["Empty file","Screen: Copied\ncopy.txt: Empty file","Boundary"],["A","Screen: Copied\ncopy.txt: A","Boundary"],["Book One / Book One / Book Two","Screen: Copied\ncopy.txt: Book One / Book One / Book Two","Normal"]],"code":"source = open(\"reading.txt\")\nnewFile(\"copy.txt\")\ndestination = open(\"copy.txt\")\nwhile NOT source.endOfFile()\n    title = source.readLine()\n    destination.writeLine(title)\nendwhile\nsource.close()\ndestination.close()\nprint(\"Copied\")","extra":"Count the number of copied titles and display it after closing both files.","visual":{"kind":"example","lines":["COPY A READING LIST","Dune / Matilda"],"caption":"Example test setup"},"trace":{"input":"Dune / Matilda","promptBefore":"Complete the trace table with copy.txt initially absent and reading.txt containing these lines ( / separates lines): ","headers":["Line","title","copy.txt lines","Output"],"execution":[1,2,3,4,5,6,4,5,6,4,8,9,10],"algorithm":"Open source → Create and open destination → Read and write each line until EOF → Close both → Confirm."},"flow":{"kind":"iteration","steps":[["process","Open reading.txt"],["process","Create and open copy.txt"]],"decision":"Source not at EOF?","loop":[["process","Read next title"],["process","Write title to copy.txt"]],"after":[["process","Close both files"],["io","Output Copied"]]}}},{"id":"j277-369-ocr-erl","challenge_id":"j277-369","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"369","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["File handling"],"learningFocus":"Combine data from two source files and save a derived result.","req":["Open both source files, read their counts as integers and close them.","Calculate the combined count and create and open total.txt.","Write the total as text, close the destination and display the total."],"hints":["Use separate file variables for morning.txt and afternoon.txt.","Use newFile(\"total.txt\") before open().","Use result.writeLine(str(total))."],"inlineHints":["Use separate file variables for morning.txt and afternoon.txt.","Use newFile(\"total.txt\") before open().","Use result.writeLine(str(total))."],"developmentChecks":["Prepare 12 in morning.txt and 8 in afternoon.txt.","Check total is 20 and both source files are unchanged.","Check total.txt contains one line 20 and the screen displays 20."],"tests":[["12 | 8","Screen: 20\ntotal.txt: 20","Normal"],["0 | 0","Screen: 0\ntotal.txt: 0","Boundary"],["0 | 9","Screen: 9\ntotal.txt: 9","Boundary"],["25 | 17","Screen: 42\ntotal.txt: 42","Normal"]],"code":"morning = open(\"morning.txt\")\nafternoon = open(\"afternoon.txt\")\nmorningCount = int(morning.readLine())\nafternoonCount = int(afternoon.readLine())\nmorning.close()\nafternoon.close()\ntotal = morningCount + afternoonCount\nnewFile(\"total.txt\")\nresult = open(\"total.txt\")\nresult.writeLine(str(total))\nresult.close()\nprint(total)","extra":"Write both original counts followed by the total into the result file.","visual":{"kind":"example","lines":["COMBINE THE REGISTERS","12 | 8"],"caption":"Example test setup"},"trace":{"input":"12 | 8","promptBefore":"Complete the trace table with total.txt absent and one line in each source file (morning | afternoon): ","headers":["Line","morningCount","afternoonCount","total","total.txt lines","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,11,12],"algorithm":"Read both files → Close sources → Calculate total → Create destination → Write total and close → Display total."},"flow":{"kind":"sequence","steps":[["process","Open both source files"],["process","Read and cast both counts"],["process","Close both source files"],["process","Calculate total"],["process","Create and open total.txt"],["process","Write total and close"],["io","Display total"]]}}},{"id":"j277-370-ocr-erl","challenge_id":"j277-370","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"370","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":2,"topics":["File handling"],"learningFocus":"Extract and cast fixed-width fields from a text file.","req":["Open shelf.txt, read its line into a string and close the file.","Extract the first two and last two characters and cast each to an integer.","Display the row and column on separate lines."],"hints":["Use code = shelf.readLine().","Use int(code.substring(0,2)) and int(code.substring(2,2)).","Print rowNumber before columnNumber."],"inlineHints":["Use code = shelf.readLine().","Use int(code.substring(0,2)) and int(code.substring(2,2)).","Print rowNumber before columnNumber."],"developmentChecks":["Prepare 0307; confirm code remains four characters.","Check rowNumber is 3 and columnNumber is 7.","Check outputs 3 and 7; test 0000."],"tests":[["0307","3\n7","Normal"],["0000","0\n0","Boundary"],["9999","99\n99","Boundary"],["1204","12\n4","Normal"]],"code":"shelf = open(\"shelf.txt\")\ncode = shelf.readLine()\nshelf.close()\nrowNumber = int(code.substring(0,2))\ncolumnNumber = int(code.substring(2,2))\nprint(rowNumber)\nprint(columnNumber)","extra":"Display the original four-digit code after the decoded indices.","visual":{"kind":"example","lines":["DECODE A SHELF RECORD","0307"],"caption":"Example test setup"},"trace":{"input":"0307","promptBefore":"Complete the trace table for this file setup ( / separates lines): ","headers":["Line","code","rowNumber","columnNumber","Output"],"execution":[1,2,3,4,5,6,7],"algorithm":"Open file → Read record and close → Extract and cast both fields → Output indices."},"flow":{"kind":"sequence","steps":[["process","Open shelf.txt"],["process","Read code and close file"],["process","Extract and cast row"],["process","Extract and cast column"],["io","Output row and column"]]}}}]
+[
+  {
+    "id": "j277-342-ocr-erl",
+    "challenge_id": "j277-342",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "342",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Call a helper function from another function with distinct parameter sets.",
+      "req": [
+        "Define toMinutes with two parameters and return the number of minutes since midnight.",
+        "Define journeyLength with four parameters; call toMinutes for departure and arrival and return the difference.",
+        "Input the four values, call journeyLength and print its return value."
+      ],
+      "hints": [
+        "Return hours * 60 + minutes.",
+        "Use startTotal = toMinutes(startHour,startMinute) and endTotal = toMinutes(endHour,endMinute).",
+        "Pass the inputs to journeyLength in the stated order."
+      ],
+      "inlineHints": [
+        "Return hours * 60 + minutes.",
+        "Use startTotal = toMinutes(startHour,startMinute) and endTotal = toMinutes(endHour,endMinute).",
+        "Pass the inputs to journeyLength in the stated order."
+      ],
+      "developmentChecks": [
+        "Check toMinutes(9,45) returns 585.",
+        "Check journeyLength(9,45,10,15) calculates 615 - 585.",
+        "Check 30 is displayed; test equal times too."
+      ],
+      "tests": [
+        [
+          "9, 45, 10, 15",
+          "30",
+          "Normal"
+        ],
+        [
+          "0, 0, 0, 0",
+          "0",
+          "Boundary"
+        ],
+        [
+          "0, 0, 23, 59",
+          "1439",
+          "Boundary"
+        ],
+        [
+          "10, 59, 11, 0",
+          "1",
+          "Boundary"
+        ],
+        [
+          "12, 15, 14, 45",
+          "150",
+          "Normal"
+        ]
+      ],
+      "code": "function toMinutes(hours,minutes)\n    return hours * 60 + minutes\nendfunction\nfunction journeyLength(startHour,startMinute,endHour,endMinute)\n    startTotal = toMinutes(startHour,startMinute)\n    endTotal = toMinutes(endHour,endMinute)\n    return endTotal - startTotal\nendfunction\ndepartureHour = int(input(\"Departure hour\"))\ndepartureMinute = int(input(\"Departure minute\"))\narrivalHour = int(input(\"Arrival hour\"))\narrivalMinute = int(input(\"Arrival minute\"))\nduration = journeyLength(departureHour,departureMinute,arrivalHour,arrivalMinute)\nprint(duration)",
+      "extra": "Adapt the algorithm to support journeys finishing after midnight.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "JOURNEY DURATION",
+          "9, 45, 10, 15"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "9, 45, 10, 15",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "departureHour",
+          "departureMinute",
+          "arrivalHour",
+          "arrivalMinute",
+          "startHour",
+          "startMinute",
+          "endHour",
+          "endMinute",
+          "startTotal",
+          "endTotal",
+          "hours",
+          "minutes",
+          "duration",
+          "Output"
+        ],
+        "execution": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          4,
+          5,
+          1,
+          2,
+          6,
+          1,
+          2,
+          7,
+          14
+        ],
+        "algorithm": "Input times → Call journeyLength → Call toMinutes for each time → Return difference → Output duration."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input departure and arrival"
+          ],
+          [
+            "process",
+            "Call journeyLength"
+          ],
+          [
+            "process",
+            "Call toMinutes for start"
+          ],
+          [
+            "process",
+            "Call toMinutes for end"
+          ],
+          [
+            "process",
+            "Return time difference"
+          ],
+          [
+            "io",
+            "Output duration"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-343-ocr-erl",
+    "challenge_id": "j277-343",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "343",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Separate string construction from output using a function called within a procedure.",
+      "req": [
+        "Define buildCode with two string parameters and return the hyphenated code.",
+        "Define showLabel with two parameters; call buildCode inside it and print the formatted label.",
+        "Input depot and parcel number as strings and call showLabel."
+      ],
+      "hints": [
+        "Use return depot + \"-\" + number.",
+        "Use code = buildCode(depot,number) inside the procedure.",
+        "Do not cast the parcel number to an integer."
+      ],
+      "inlineHints": [
+        "Use return depot + \"-\" + number.",
+        "Use code = buildCode(depot,number) inside the procedure.",
+        "Do not cast the parcel number to an integer."
+      ],
+      "developmentChecks": [
+        "Check buildCode(\"NOR\",\"007\") returns NOR-007.",
+        "Check showLabel calls the function and displays Parcel: NOR-007.",
+        "Test parcel number 000 and verify all three digits remain."
+      ],
+      "tests": [
+        [
+          "NOR, 007",
+          "Parcel: NOR-007",
+          "Normal"
+        ],
+        [
+          "LON, 000",
+          "Parcel: LON-000",
+          "Boundary"
+        ],
+        [
+          "YRK, 999",
+          "Parcel: YRK-999",
+          "Boundary"
+        ],
+        [
+          "EDI, 120",
+          "Parcel: EDI-120",
+          "Normal"
+        ]
+      ],
+      "code": "function buildCode(depot,number)\n    return depot + \"-\" + number\nendfunction\nprocedure showLabel(depot,number)\n    code = buildCode(depot,number)\n    print(\"Parcel: \" + code)\nendprocedure\ndepotCode = input(\"Depot code\")\nparcelNumber = input(\"Parcel number\")\nshowLabel(depotCode,parcelNumber)",
+      "extra": "Call showLabel twice for two different parcels.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "PACKING LABELS",
+          "NOR, 007"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "NOR, 007",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "depotCode",
+          "parcelNumber",
+          "depot",
+          "number",
+          "code",
+          "Output"
+        ],
+        "execution": [
+          8,
+          9,
+          10,
+          4,
+          5,
+          1,
+          2,
+          6
+        ],
+        "algorithm": "Input two strings → Call showLabel → Call buildCode → Return identifier → Procedure outputs label."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input depot and number"
+          ],
+          [
+            "process",
+            "Call showLabel"
+          ],
+          [
+            "process",
+            "Call buildCode"
+          ],
+          [
+            "process",
+            "Return formatted code"
+          ],
+          [
+            "io",
+            "Procedure outputs label"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-344-ocr-erl",
+    "challenge_id": "j277-344",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "344",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Use two independently reusable functions with a common argument set and combine results.",
+      "req": [
+        "Define rectangleArea and borderLength, each with length and width parameters.",
+        "Input the two dimensions and call both functions, storing each returned result.",
+        "Calculate the floor and border costs from the returned values and display their total."
+      ],
+      "hints": [
+        "Return length * width from rectangleArea.",
+        "Return 2 * (length + width) from borderLength.",
+        "Multiply the area by 12 and the perimeter by 3 before adding them."
+      ],
+      "inlineHints": [
+        "Return length * width from rectangleArea.",
+        "Return 2 * (length + width) from borderLength.",
+        "Multiply the area by 12 and the perimeter by 3 before adding them."
+      ],
+      "developmentChecks": [
+        "Check rectangleArea(4,3) returns 12 and borderLength(4,3) returns 14.",
+        "Check the two costs are 144 and 42.",
+        "Check the combined cost is 186."
+      ],
+      "tests": [
+        [
+          "4, 3",
+          "186",
+          "Normal"
+        ],
+        [
+          "1, 1",
+          "24",
+          "Boundary"
+        ],
+        [
+          "1, 5",
+          "96",
+          "Boundary"
+        ],
+        [
+          "10, 8",
+          "1068",
+          "Normal"
+        ],
+        [
+          "3, 4",
+          "186",
+          "Normal"
+        ]
+      ],
+      "code": "function rectangleArea(length,width)\n    return length * width\nendfunction\nfunction borderLength(length,width)\n    return 2 * (length + width)\nendfunction\nroomLength = int(input(\"Length\"))\nroomWidth = int(input(\"Width\"))\nfloorArea = rectangleArea(roomLength,roomWidth)\nperimeter = borderLength(roomLength,roomWidth)\nfloorCost = floorArea * 12\nborderCost = perimeter * 3\nprint(floorCost + borderCost)",
+      "extra": "Define a third function that accepts an area and a unit price.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "ROOM MATERIALS",
+          "4, 3"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "4, 3",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "roomLength",
+          "roomWidth",
+          "floorArea",
+          "length",
+          "width",
+          "perimeter",
+          "floorCost",
+          "borderCost",
+          "Output"
+        ],
+        "execution": [
+          7,
+          8,
+          9,
+          1,
+          2,
+          10,
+          4,
+          5,
+          11,
+          12,
+          13
+        ],
+        "algorithm": "Input dimensions → Call area and perimeter functions → Calculate two costs → Output combined cost."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input room dimensions"
+          ],
+          [
+            "process",
+            "Call rectangleArea"
+          ],
+          [
+            "process",
+            "Call borderLength"
+          ],
+          [
+            "process",
+            "Calculate both costs"
+          ],
+          [
+            "io",
+            "Output combined cost"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-345-ocr-erl",
+    "challenge_id": "j277-345",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "345",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Use a Boolean helper inside a function that returns a conditional calculation.",
+      "req": [
+        "Define qualifies(total) to return the threshold comparison.",
+        "Define discount(total) with selection based on a call to qualifies; return the correct discount.",
+        "Input the original total, call discount and subtract the returned amount before displaying the payable amount."
+      ],
+      "hints": [
+        "Use return total >= 2000.",
+        "Use if qualifies(total) then and return total DIV 10, otherwise return 0.",
+        "Do not apply the discount twice."
+      ],
+      "inlineHints": [
+        "Use return total >= 2000.",
+        "Use if qualifies(total) then and return total DIV 10, otherwise return 0.",
+        "Do not apply the discount twice."
+      ],
+      "developmentChecks": [
+        "Check qualifies(1999) is false and qualifies(2000) is true.",
+        "Check discount(2005) returns 200 whole pence.",
+        "Check 2005 produces a payable amount of 1805."
+      ],
+      "tests": [
+        [
+          "2005",
+          "1805",
+          "Normal"
+        ],
+        [
+          "1999",
+          "1999",
+          "Boundary"
+        ],
+        [
+          "2000",
+          "1800",
+          "Boundary"
+        ],
+        [
+          "0",
+          "0",
+          "Boundary"
+        ],
+        [
+          "5000",
+          "4500",
+          "Normal"
+        ]
+      ],
+      "code": "function qualifies(total)\n    return total >= 2000\nendfunction\nfunction discount(total)\n    if qualifies(total) then\n        return total DIV 10\n    else\n        return 0\n    endif\nendfunction\nsubtotal = int(input(\"Total pence\"))\nsaving = discount(subtotal)\npayable = subtotal - saving\nprint(payable)",
+      "extra": "Allow the discount threshold to be passed as a parameter.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "DISCOUNT DECISION",
+          "2005"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "2005",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "subtotal",
+          "total",
+          "saving",
+          "payable",
+          "Output"
+        ],
+        "execution": [
+          11,
+          12,
+          4,
+          5,
+          1,
+          2,
+          6,
+          13,
+          14
+        ],
+        "algorithm": "Input subtotal → Call discount → Call qualifies → Return calculated discount or zero → Subtract and output."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input subtotal in pence"
+          ],
+          [
+            "process",
+            "Call discount and qualifies"
+          ]
+        ],
+        "decision": "Total at least 2000?",
+        "yes": "Output total less 10%",
+        "no": "Output unchanged total"
+      }
+    }
+  },
+  {
+    "id": "j277-346-ocr-erl",
+    "challenge_id": "j277-346",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "346",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Decompose a compound eligibility rule into two independent Boolean functions.",
+      "req": [
+        "Define meetsExperience to return whether games is at least five.",
+        "Define meetsRating to return whether rating is at least 1200 OR recommended equals 1.",
+        "Input all three values, call both functions and use AND in the final decision."
+      ],
+      "hints": [
+        "Use return games >= 5.",
+        "Use return rating >= 1200 OR recommended == 1.",
+        "Store the two Boolean results and test both together."
+      ],
+      "inlineHints": [
+        "Use return games >= 5.",
+        "Use return rating >= 1200 OR recommended == 1.",
+        "Store the two Boolean results and test both together."
+      ],
+      "developmentChecks": [
+        "Enter 1100, 1, 5; both functions should return true.",
+        "Check Accepted appears.",
+        "Enter 1400, 0, 4 and check Rejected despite meeting the rating rule."
+      ],
+      "tests": [
+        [
+          "1100, 1, 5",
+          "Accepted",
+          "Normal"
+        ],
+        [
+          "1200, 0, 5",
+          "Accepted",
+          "Boundary"
+        ],
+        [
+          "1199, 0, 5",
+          "Rejected",
+          "Boundary"
+        ],
+        [
+          "1400, 0, 4",
+          "Rejected",
+          "Boundary"
+        ],
+        [
+          "1000, 1, 0",
+          "Rejected",
+          "Normal"
+        ],
+        [
+          "1500, 1, 6",
+          "Accepted",
+          "Normal"
+        ]
+      ],
+      "code": "function meetsExperience(games)\n    return games >= 5\nendfunction\nfunction meetsRating(rating,recommended)\n    return rating >= 1200 OR recommended == 1\nendfunction\nplayerRating = int(input(\"Rating\"))\nrecommendation = int(input(\"Recommendation\"))\ngamesPlayed = int(input(\"Games played\"))\nexperienceOK = meetsExperience(gamesPlayed)\nratingOK = meetsRating(playerRating,recommendation)\nif experienceOK AND ratingOK then\n    print(\"Accepted\")\nelse\n    print(\"Rejected\")\nendif",
+      "extra": "Require a higher experience threshold for all applicants.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "TOURNAMENT ENTRY",
+          "1100, 1, 5"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "1100, 1, 5",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "playerRating",
+          "recommendation",
+          "gamesPlayed",
+          "experienceOK",
+          "games",
+          "ratingOK",
+          "rating",
+          "recommended",
+          "Output"
+        ],
+        "execution": [
+          7,
+          8,
+          9,
+          10,
+          1,
+          2,
+          11,
+          4,
+          5,
+          12,
+          13
+        ],
+        "algorithm": "Input applicant details → Call experience and rating functions → Combine results → Output eligibility."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input rating and experience"
+          ],
+          [
+            "process",
+            "Call meetsExperience"
+          ],
+          [
+            "process",
+            "Call meetsRating"
+          ]
+        ],
+        "decision": "Both requirements met?",
+        "yes": "Output Accepted",
+        "no": "Output Rejected"
+      }
+    }
+  },
+  {
+    "id": "j277-347-ocr-erl",
+    "challenge_id": "j277-347",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "347",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Reuse a calculation inside a reporting procedure and apply a two-sided limit.",
+      "req": [
+        "Define difference with two parameters and return the signed difference.",
+        "Define reportReading with three parameters; call difference inside it.",
+        "Use selection in reportReading to test the tolerance range. Input the three values and call the procedure."
+      ],
+      "hints": [
+        "Use return actual - target.",
+        "Assign gap = difference(actual,target).",
+        "Alert when gap < 0 - tolerance OR gap > tolerance."
+      ],
+      "inlineHints": [
+        "Use return actual - target.",
+        "Assign gap = difference(actual,target).",
+        "Alert when gap < 0 - tolerance OR gap > tolerance."
+      ],
+      "developmentChecks": [
+        "Enter 18, 20, 2 and check gap is -2.",
+        "Check OK is displayed at the lower boundary.",
+        "Enter 23, 20, 2 and check Alert."
+      ],
+      "tests": [
+        [
+          "18, 20, 2",
+          "OK",
+          "Boundary"
+        ],
+        [
+          "17, 20, 2",
+          "Alert",
+          "Boundary"
+        ],
+        [
+          "22, 20, 2",
+          "OK",
+          "Boundary"
+        ],
+        [
+          "23, 20, 2",
+          "Alert",
+          "Boundary"
+        ],
+        [
+          "20, 20, 0",
+          "OK",
+          "Boundary"
+        ],
+        [
+          "-3, -5, 1",
+          "Alert",
+          "Normal"
+        ]
+      ],
+      "code": "function difference(actual,target)\n    return actual - target\nendfunction\nprocedure reportReading(actual,target,tolerance)\n    gap = difference(actual,target)\n    if gap < 0 - tolerance OR gap > tolerance then\n        print(\"Alert\")\n    else\n        print(\"OK\")\n    endif\nendprocedure\nmeasured = int(input(\"Actual temperature\"))\nexpected = int(input(\"Target temperature\"))\nallowedGap = int(input(\"Tolerance\"))\nreportReading(measured,expected,allowedGap)",
+      "extra": "Display the signed difference before the status message.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "TEMPERATURE ALERT",
+          "18, 20, 2"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "18, 20, 2",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "measured",
+          "expected",
+          "allowedGap",
+          "actual",
+          "target",
+          "tolerance",
+          "gap",
+          "Output"
+        ],
+        "execution": [
+          12,
+          13,
+          14,
+          15,
+          4,
+          5,
+          1,
+          2,
+          6,
+          9
+        ],
+        "algorithm": "Input temperatures and tolerance → Call reportReading → Call difference → Test tolerance → Output status."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input reading and tolerance"
+          ],
+          [
+            "process",
+            "Call reportReading"
+          ],
+          [
+            "process",
+            "Call difference; store gap"
+          ]
+        ],
+        "decision": "Gap outside tolerance?",
+        "yes": "Output Alert",
+        "no": "Output OK"
+      }
+    }
+  },
+  {
+    "id": "j277-348-ocr-erl",
+    "challenge_id": "j277-348",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "348",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Pass an array and a count as arguments; aggregate a selected prefix in the function.",
+      "req": [
+        "Declare sumSteps with an array parameter and a day-count parameter.",
+        "Inside the function, initialise total and use a loop through indices 0 to dayCount - 1; return the total.",
+        "Input four readings and a valid day count in the main program, call the function and display the result."
+      ],
+      "hints": [
+        "Use function sumSteps(readings,dayCount).",
+        "Use total = total + readings[index] inside the loop; return total afterwards.",
+        "Pass the array name steps, not steps[index], in the function call."
+      ],
+      "inlineHints": [
+        "Use function sumSteps(readings,dayCount).",
+        "Use total = total + readings[index] inside the loop; return total afterwards.",
+        "Pass the array name steps, not steps[index], in the function call."
+      ],
+      "developmentChecks": [
+        "Enter 100, 200, 300, 400, 3.",
+        "Check the function adds elements 0, 1 and 2, not element 3.",
+        "Check the returned value is 600 and the main program displays it."
+      ],
+      "tests": [
+        [
+          "100, 200, 300, 400, 3",
+          "600",
+          "Normal"
+        ],
+        [
+          "100, 200, 300, 400, 1",
+          "100",
+          "Boundary"
+        ],
+        [
+          "100, 200, 300, 400, 4",
+          "1000",
+          "Boundary"
+        ],
+        [
+          "0, 0, 0, 0, 4",
+          "0",
+          "Normal"
+        ],
+        [
+          "7, 0, 3, 9, 2",
+          "7",
+          "Normal"
+        ]
+      ],
+      "code": "function sumSteps(readings,dayCount)\n    total = 0\n    for index = 0 to dayCount - 1\n        total = total + readings[index]\n    next index\n    return total\nendfunction\narray steps[4]\nsteps[0] = int(input(\"Day 1\"))\nsteps[1] = int(input(\"Day 2\"))\nsteps[2] = int(input(\"Day 3\"))\nsteps[3] = int(input(\"Day 4\"))\ndays = int(input(\"Days to include\"))\nanswer = sumSteps(steps,days)\nprint(answer)",
+      "extra": "Add a starting index parameter to sum a selected range.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "ACCUMULATED STEPS",
+          "100, 200, 300, 400, 3"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "100, 200, 300, 400, 3",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "steps",
+          "days",
+          "readings",
+          "dayCount",
+          "index",
+          "total",
+          "answer",
+          "Output"
+        ],
+        "execution": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          1,
+          2,
+          3,
+          4,
+          3,
+          4,
+          3,
+          4,
+          6,
+          15
+        ],
+        "algorithm": "Input array and count → Call sumSteps → Initialise total → Visit selected elements → Return sum → Output answer."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input array and day count"
+          ],
+          [
+            "process",
+            "Call sumSteps"
+          ],
+          [
+            "process",
+            "Set total = 0; index = 0"
+          ]
+        ],
+        "decision": "Index < day count?",
+        "loop": [
+          [
+            "process",
+            "Add readings[index]"
+          ],
+          [
+            "process",
+            "Increase index by 1"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "Return total"
+          ],
+          [
+            "io",
+            "Output returned sum"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-349-ocr-erl",
+    "challenge_id": "j277-349",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "349",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Build a string inside a reusable function and combine its return value with other input.",
+      "req": [
+        "Define repeatText, initialise result to an empty string and counter to zero.",
+        "Use a while loop to append the supplied symbol count times, then return result.",
+        "Input two symbols and a count; call repeatText once for the first symbol, append the second symbol and print the banner."
+      ],
+      "hints": [
+        "Use result = \"\" and counter = 0.",
+        "Use while counter < count and result = result + symbol, then increment counter.",
+        "Use firstPart = repeatText(firstSymbol,repetitions), then print(firstPart + secondSymbol)."
+      ],
+      "inlineHints": [
+        "Use result = \"\" and counter = 0.",
+        "Use while counter < count and result = result + symbol, then increment counter.",
+        "Use firstPart = repeatText(firstSymbol,repetitions), then print(firstPart + secondSymbol)."
+      ],
+      "developmentChecks": [
+        "Enter *, #, 3; first returned string should be ***.",
+        "Check the second symbol is appended once after the call returns.",
+        "Check ***# is printed; a count of zero should print only the second symbol."
+      ],
+      "tests": [
+        [
+          "*, #, 3",
+          "***#",
+          "Normal"
+        ],
+        [
+          "A, B, 0",
+          "B",
+          "Boundary"
+        ],
+        [
+          "X, Y, 1",
+          "XY",
+          "Boundary"
+        ],
+        [
+          "+, -, 6",
+          "++++++-",
+          "Boundary"
+        ]
+      ],
+      "code": "function repeatText(symbol,count)\n    result = \"\"\n    counter = 0\n    while counter < count\n        result = result + symbol\n        counter = counter + 1\n    endwhile\n    return result\nendfunction\nfirstSymbol = input(\"First symbol\")\nsecondSymbol = input(\"Second symbol\")\nrepetitions = int(input(\"Count\"))\nfirstPart = repeatText(firstSymbol,repetitions)\nprint(firstPart + secondSymbol)",
+      "extra": "Allow separate repeat counts for both symbols.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "BUILD A PATTERN",
+          "*, #, 3"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "*, #, 3",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "firstSymbol",
+          "secondSymbol",
+          "repetitions",
+          "symbol",
+          "count",
+          "counter",
+          "result",
+          "firstPart",
+          "Output"
+        ],
+        "execution": [
+          10,
+          11,
+          12,
+          13,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          4,
+          5,
+          6,
+          4,
+          5,
+          6,
+          4,
+          8,
+          14
+        ],
+        "algorithm": "Input symbols and count → Call repeatText → Loop to build text → Return text → Append second symbol and output."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input symbols and count"
+          ],
+          [
+            "process",
+            "Call repeatText"
+          ],
+          [
+            "process",
+            "Set empty result; counter 0"
+          ]
+        ],
+        "decision": "Counter < count?",
+        "loop": [
+          [
+            "process",
+            "Append symbol to result"
+          ],
+          [
+            "process",
+            "Increase counter by 1"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "Return built text"
+          ],
+          [
+            "process",
+            "Append second symbol"
+          ],
+          [
+            "io",
+            "Output banner"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-350-ocr-erl",
+    "challenge_id": "j277-350",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "350",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Compose a returning function and a reporting procedure that manages state and a running total.",
+      "req": [
+        "Define nextDistance with two parameters and return their sum.",
+        "Define showPlan; initialise distance to startDistance and total to zero, then loop for the specified number of days.",
+        "Inside each iteration print the current distance, add it to total, then update distance using nextDistance. Print total after the loop; call the procedure from the main program."
+      ],
+      "hints": [
+        "Use function nextDistance(distance,increase).",
+        "Use for day = 1 to days inside showPlan.",
+        "Print distance before calling nextDistance, so the first day is not increased prematurely."
+      ],
+      "inlineHints": [
+        "Use function nextDistance(distance,increase).",
+        "Use for day = 1 to days inside showPlan.",
+        "Print distance before calling nextDistance, so the first day is not increased prematurely."
+      ],
+      "developmentChecks": [
+        "Enter 5, 2, 3 and check day distances are 5, 7, 9.",
+        "Check total changes to 5, 12, 21.",
+        "Check output lines are 5, 7, 9, 21."
+      ],
+      "tests": [
+        [
+          "5, 2, 3",
+          "5\n7\n9\n21",
+          "Normal"
+        ],
+        [
+          "0, 0, 1",
+          "0\n0",
+          "Boundary"
+        ],
+        [
+          "3, 4, 1",
+          "3\n3",
+          "Boundary"
+        ],
+        [
+          "2, 0, 3",
+          "2\n2\n2\n6",
+          "Normal"
+        ],
+        [
+          "1, 1, 5",
+          "1\n2\n3\n4\n5\n15",
+          "Boundary"
+        ]
+      ],
+      "code": "function nextDistance(distance,increase)\n    return distance + increase\nendfunction\nprocedure showPlan(startDistance,increase,days)\n    distance = startDistance\n    total = 0\n    for day = 1 to days\n        print(distance)\n        total = total + distance\n        distance = nextDistance(distance,increase)\n    next day\n    print(total)\nendprocedure\nstart = int(input(\"Starting distance\"))\ndailyIncrease = int(input(\"Daily increase\"))\ndayCount = int(input(\"Days\"))\nshowPlan(start,dailyIncrease,dayCount)",
+      "extra": "Return the plan's total from a function rather than printing it in a procedure.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "PROGRESSIVE TRAINING",
+          "5, 2, 3"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "5, 2, 3",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "start",
+          "dailyIncrease",
+          "dayCount",
+          "startDistance",
+          "days",
+          "day",
+          "distance",
+          "increase",
+          "total",
+          "Output"
+        ],
+        "execution": [
+          14,
+          15,
+          16,
+          17,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          1,
+          2,
+          7,
+          8,
+          9,
+          10,
+          1,
+          2,
+          7,
+          8,
+          9,
+          10,
+          1,
+          2,
+          12
+        ],
+        "algorithm": "Input plan details → Call showPlan → Initialise distance and total → Print and accumulate distance; call helper for next distance → Print total."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input start, increase, days"
+          ],
+          [
+            "process",
+            "Call showPlan"
+          ],
+          [
+            "process",
+            "Set distance and total"
+          ],
+          [
+            "process",
+            "Set day = 1"
+          ]
+        ],
+        "decision": "Day ≤ days?",
+        "loop": [
+          [
+            "io",
+            "Output current distance"
+          ],
+          [
+            "process",
+            "Add distance to total"
+          ],
+          [
+            "process",
+            "Call nextDistance"
+          ],
+          [
+            "process",
+            "Increase day by 1"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output total distance"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-351-ocr-erl",
+    "challenge_id": "j277-351",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "351",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Decompose a problem into two independent calculations called by a procedure, using a calculated argument.",
+      "req": [
+        "Define the two functions with items and capacity parameters.",
+        "Define showPacking to call both functions and display their results in the required order.",
+        "Input both delivery quantities and the positive capacity. Pass their sum as the first argument to showPacking."
+      ],
+      "hints": [
+        "Use DIV to count complete boxes and MOD for leftovers.",
+        "Inside showPacking, assign each function result to a meaningful local variable.",
+        "Call showPacking(firstDelivery + secondDelivery,boxCapacity)."
+      ],
+      "inlineHints": [
+        "Use DIV to count complete boxes and MOD for leftovers.",
+        "Inside showPacking, assign each function result to a meaningful local variable.",
+        "Call showPacking(firstDelivery + secondDelivery,boxCapacity)."
+      ],
+      "developmentChecks": [
+        "Check wholeBoxes(17,5) returns 3 and spareItems(17,5) returns 2.",
+        "Check showPacking(17,5) prints 3 then 2.",
+        "Enter 8, 9, 5; test exact multiples and zero items."
+      ],
+      "tests": [
+        [
+          "8, 9, 5",
+          "3\n2",
+          "Normal"
+        ],
+        [
+          "0, 0, 4",
+          "0\n0",
+          "Boundary"
+        ],
+        [
+          "5, 5, 5",
+          "2\n0",
+          "Boundary"
+        ],
+        [
+          "1, 2, 10",
+          "0\n3",
+          "Normal"
+        ],
+        [
+          "1, 3, 1",
+          "4\n0",
+          "Boundary"
+        ]
+      ],
+      "code": "function wholeBoxes(items,capacity)\n    return items DIV capacity\nendfunction\nfunction spareItems(items,capacity)\n    return items MOD capacity\nendfunction\nprocedure showPacking(items,capacity)\n    full = wholeBoxes(items,capacity)\n    spare = spareItems(items,capacity)\n    print(full)\n    print(spare)\nendprocedure\nfirstDelivery = int(input(\"First delivery\"))\nsecondDelivery = int(input(\"Second delivery\"))\nboxCapacity = int(input(\"Box capacity\"))\nshowPacking(firstDelivery + secondDelivery,boxCapacity)",
+      "extra": "Also calculate how many boxes are needed to hold all items.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "SPLIT A DELIVERY",
+          "8, 9, 5"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "8, 9, 5",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "firstDelivery",
+          "secondDelivery",
+          "boxCapacity",
+          "items",
+          "capacity",
+          "full",
+          "spare",
+          "Output"
+        ],
+        "execution": [
+          13,
+          14,
+          15,
+          16,
+          7,
+          8,
+          1,
+          2,
+          9,
+          4,
+          5,
+          10,
+          11
+        ],
+        "algorithm": "Input deliveries and capacity → Call showPacking with sum → Call wholeBoxes and spareItems → Print both return values."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input deliveries and capacity"
+          ],
+          [
+            "process",
+            "Call showPacking with sum"
+          ],
+          [
+            "process",
+            "Call wholeBoxes"
+          ],
+          [
+            "process",
+            "Call spareItems"
+          ],
+          [
+            "io",
+            "Output full boxes and spare"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-352-ocr-erl",
+    "challenge_id": "j277-352",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "352",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Distinguish local parameter reassignment from the caller's original value; avoid unintended cumulative updates.",
+      "req": [
+        "Define adjustedScore with score and change parameters, updating the local score and returning it.",
+        "Input originalScore and both adjustments; store the two independent function results.",
+        "Print the first result, second result and unchanged originalScore."
+      ],
+      "hints": [
+        "Inside the function use score = score + change and return score.",
+        "Call adjustedScore(originalScore,firstChange) and adjustedScore(originalScore,secondChange).",
+        "Do not overwrite originalScore with a returned result."
+      ],
+      "inlineHints": [
+        "Inside the function use score = score + change and return score.",
+        "Call adjustedScore(originalScore,firstChange) and adjustedScore(originalScore,secondChange).",
+        "Do not overwrite originalScore with a returned result."
+      ],
+      "developmentChecks": [
+        "Enter 20, 3, -4.",
+        "Check the local score is 23 on the first call and 16 on the second.",
+        "Check outputs 23, 16, 20, rather than a cumulative second result."
+      ],
+      "tests": [
+        [
+          "20, 3, -4",
+          "23\n16\n20",
+          "Normal"
+        ],
+        [
+          "0, 0, 0",
+          "0\n0\n0",
+          "Boundary"
+        ],
+        [
+          "5, -5, 5",
+          "0\n10\n5",
+          "Normal"
+        ],
+        [
+          "-2, 3, -3",
+          "1\n-5\n-2",
+          "Normal"
+        ]
+      ],
+      "code": "function adjustedScore(score,change)\n    score = score + change\n    return score\nendfunction\noriginalScore = int(input(\"Original score\"))\nfirstChange = int(input(\"First change\"))\nsecondChange = int(input(\"Second change\"))\nfirstResult = adjustedScore(originalScore,firstChange)\nsecondResult = adjustedScore(originalScore,secondChange)\nprint(firstResult)\nprint(secondResult)\nprint(originalScore)",
+      "extra": "Create a third result that deliberately applies both changes cumulatively.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "INDEPENDENT ADJUSTMENTS",
+          "20, 3, -4"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "20, 3, -4",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "originalScore",
+          "firstChange",
+          "secondChange",
+          "score",
+          "change",
+          "firstResult",
+          "secondResult",
+          "Output"
+        ],
+        "execution": [
+          5,
+          6,
+          7,
+          8,
+          1,
+          2,
+          3,
+          9,
+          1,
+          2,
+          3,
+          10,
+          11,
+          12
+        ],
+        "algorithm": "Input original and changes → Call adjustedScore twice with original value → Output both alternatives and original."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input score and two changes"
+          ],
+          [
+            "process",
+            "Call adjustedScore for first"
+          ],
+          [
+            "process",
+            "Call again using original"
+          ],
+          [
+            "io",
+            "Output alternatives and original"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-353-ocr-erl",
+    "challenge_id": "j277-353",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "353",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Construct and invert a numeric representation using three cooperating functions.",
+      "req": [
+        "Define encodeLocation with two parameters.",
+        "Define decodeRow and decodeColumn with one code parameter each.",
+        "Input coordinates, store the encoded result, call both decoders with it and output the three values."
+      ],
+      "hints": [
+        "Return row * 10 + column.",
+        "Return code DIV 10 and code MOD 10 respectively.",
+        "Pass the encoded result, not the original coordinates, to the decoders."
+      ],
+      "inlineHints": [
+        "Return row * 10 + column.",
+        "Return code DIV 10 and code MOD 10 respectively.",
+        "Pass the encoded result, not the original coordinates, to the decoders."
+      ],
+      "developmentChecks": [
+        "Enter 3, 7 and check encoded = 37.",
+        "Check the decoders return 3 and 7.",
+        "Check entering 0, 4 prints 4, 0, 4."
+      ],
+      "tests": [
+        [
+          "3, 7",
+          "37\n3\n7",
+          "Normal"
+        ],
+        [
+          "0, 4",
+          "4\n0\n4",
+          "Boundary"
+        ],
+        [
+          "9, 0",
+          "90\n9\n0",
+          "Boundary"
+        ],
+        [
+          "9, 9",
+          "99\n9\n9",
+          "Boundary"
+        ],
+        [
+          "0, 0",
+          "0\n0\n0",
+          "Boundary"
+        ]
+      ],
+      "code": "function encodeLocation(row,column)\n    return row * 10 + column\nendfunction\nfunction decodeRow(code)\n    return code DIV 10\nendfunction\nfunction decodeColumn(code)\n    return code MOD 10\nendfunction\nshelfRow = int(input(\"Row\"))\nshelfColumn = int(input(\"Column\"))\nencoded = encodeLocation(shelfRow,shelfColumn)\nrecoveredRow = decodeRow(encoded)\nrecoveredColumn = decodeColumn(encoded)\nprint(encoded)\nprint(recoveredRow)\nprint(recoveredColumn)",
+      "extra": "Adapt the encoding to support column indices 0–99.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "PACK A LOCATION CODE",
+          "3, 7"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "3, 7",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "shelfRow",
+          "shelfColumn",
+          "encoded",
+          "row",
+          "column",
+          "code",
+          "recoveredRow",
+          "recoveredColumn",
+          "Output"
+        ],
+        "execution": [
+          10,
+          11,
+          12,
+          1,
+          2,
+          13,
+          4,
+          5,
+          14,
+          7,
+          8,
+          15,
+          16,
+          17
+        ],
+        "algorithm": "Input coordinates → Call encoder → Pass encoded value to both decoders → Output code and recovered indices."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input row and column"
+          ],
+          [
+            "process",
+            "Call encodeLocation"
+          ],
+          [
+            "process",
+            "Call decodeRow"
+          ],
+          [
+            "process",
+            "Call decodeColumn"
+          ],
+          [
+            "io",
+            "Output code and indices"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-354-ocr-erl",
+    "challenge_id": "j277-354",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "354",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Use a reusable range predicate inside a function that sanitises a value.",
+      "req": [
+        "Define inRange to return whether speed lies between zero and maximum inclusive.",
+        "Define safeSetting to call inRange and return the original speed or zero using one if/else.",
+        "Input the proposed speed and maximum, call safeSetting and display the result."
+      ],
+      "hints": [
+        "Use return speed >= 0 AND speed <= maximum.",
+        "Use if inRange(speed,maximum) then.",
+        "Do not simply cap values at the maximum; all invalid settings must return 0."
+      ],
+      "inlineHints": [
+        "Use return speed >= 0 AND speed <= maximum.",
+        "Use if inRange(speed,maximum) then.",
+        "Do not simply cap values at the maximum; all invalid settings must return 0."
+      ],
+      "developmentChecks": [
+        "Check inRange(8,8) returns true.",
+        "Check safeSetting(9,8) returns zero.",
+        "Enter 8, 8 and verify the output is 8; test negative and zero limits."
+      ],
+      "tests": [
+        [
+          "8, 8",
+          "8",
+          "Boundary"
+        ],
+        [
+          "9, 8",
+          "0",
+          "Invalid"
+        ],
+        [
+          "-1, 8",
+          "0",
+          "Invalid"
+        ],
+        [
+          "0, 0",
+          "0",
+          "Boundary"
+        ],
+        [
+          "4, 10",
+          "4",
+          "Normal"
+        ]
+      ],
+      "code": "function inRange(speed,maximum)\n    return speed >= 0 AND speed <= maximum\nendfunction\nfunction safeSetting(speed,maximum)\n    if inRange(speed,maximum) then\n        return speed\n    else\n        return 0\n    endif\nendfunction\nrequested = int(input(\"Requested speed\"))\nlimit = int(input(\"Maximum speed\"))\nsafe = safeSetting(requested,limit)\nprint(safe)",
+      "extra": "Return a different safe default supplied as an additional parameter.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "LIMIT A MOTOR SETTING",
+          "8, 8"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "8, 8",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "requested",
+          "limit",
+          "speed",
+          "maximum",
+          "safe",
+          "Output"
+        ],
+        "execution": [
+          11,
+          12,
+          13,
+          4,
+          5,
+          1,
+          2,
+          6,
+          14
+        ],
+        "algorithm": "Input proposed speed and limit → Call safeSetting → Call inRange → Return requested value or zero → Output result."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input requested speed and limit"
+          ],
+          [
+            "process",
+            "Call safeSetting and inRange"
+          ]
+        ],
+        "decision": "Speed within limits?",
+        "yes": "Return and print speed",
+        "no": "Return and print 0"
+      }
+    }
+  },
+  {
+    "id": "j277-355-ocr-erl",
+    "challenge_id": "j277-355",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "355",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Separate a reusable quotation calculation from a comparison-and-output procedure.",
+      "req": [
+        "Define quote with three parameters and return the full charge.",
+        "Input the five values and call quote for each printer using the same sheet count.",
+        "Define showChoice to compare both returned costs and print the selected printer and cost; call it with the two results."
+      ],
+      "hints": [
+        "Use return setup + unitPrice * sheets.",
+        "Pass the correct setup and unit price to each call.",
+        "Use costA <= costB to choose A on a tie; convert cost to text with str."
+      ],
+      "inlineHints": [
+        "Use return setup + unitPrice * sheets.",
+        "Pass the correct setup and unit price to each call.",
+        "Use costA <= costB to choose A on a tie; convert cost to text with str."
+      ],
+      "developmentChecks": [
+        "Enter 10, 50, 4, 20, 6; quotes should be 90 and 80.",
+        "Check B:80 appears.",
+        "Use 10, 20, 3, 30, 2 to test a tie."
+      ],
+      "tests": [
+        [
+          "10, 50, 4, 20, 6",
+          "B:80",
+          "Normal"
+        ],
+        [
+          "10, 20, 3, 30, 2",
+          "A:50",
+          "Boundary"
+        ],
+        [
+          "1, 0, 0, 0, 1",
+          "A:0",
+          "Boundary"
+        ],
+        [
+          "1, 1, 1, 0, 0",
+          "B:0",
+          "Boundary"
+        ],
+        [
+          "5, 10, 2, 10, 3",
+          "A:20",
+          "Normal"
+        ]
+      ],
+      "code": "function quote(setup,unitPrice,sheets)\n    return setup + unitPrice * sheets\nendfunction\nprocedure showChoice(costA,costB)\n    if costA <= costB then\n        print(\"A:\" + str(costA))\n    else\n        print(\"B:\" + str(costB))\n    endif\nendprocedure\nsheetCount = int(input(\"Sheets\"))\nsetupA = int(input(\"Setup A\"))\nunitA = int(input(\"Unit price A\"))\nsetupB = int(input(\"Setup B\"))\nunitB = int(input(\"Unit price B\"))\ntotalA = quote(setupA,unitA,sheetCount)\ntotalB = quote(setupB,unitB,sheetCount)\nshowChoice(totalA,totalB)",
+      "extra": "Make showChoice return the selected printer's name instead of printing it.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CHOOSE THE BEST QUOTE",
+          "10, 50, 4, 20, 6"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "10, 50, 4, 20, 6",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "sheetCount",
+          "setupA",
+          "unitA",
+          "setupB",
+          "unitB",
+          "totalA",
+          "setup",
+          "unitPrice",
+          "sheets",
+          "totalB",
+          "costA",
+          "costB",
+          "Output"
+        ],
+        "execution": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          1,
+          2,
+          17,
+          1,
+          2,
+          18,
+          4,
+          5,
+          8
+        ],
+        "algorithm": "Input quotes → Call quote for each printer → Call showChoice with results → Compare and output cheaper quote."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input sheets and both prices"
+          ],
+          [
+            "process",
+            "Call quote for printer A"
+          ],
+          [
+            "process",
+            "Call quote for printer B"
+          ],
+          [
+            "process",
+            "Call showChoice"
+          ]
+        ],
+        "decision": "Cost A ≤ cost B?",
+        "yes": "Output A and cost",
+        "no": "Output B and cost"
+      }
+    }
+  },
+  {
+    "id": "j277-356-ocr-erl",
+    "challenge_id": "j277-356",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "356",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Use a reusable extraction helper in both a calculation function and its caller.",
+      "req": [
+        "Define digitAt with the code and index parameters.",
+        "Define expectedDigit using two digitAt calls and the check-digit rule.",
+        "Input the code as text, compare the expected and supplied digits using function calls and display the result."
+      ],
+      "hints": [
+        "Use int(code.substring(index,1)).",
+        "Use return (2 * firstDigit + secondDigit) MOD 10.",
+        "Call digitAt(deliveryCode,2) for the supplied check digit."
+      ],
+      "inlineHints": [
+        "Use int(code.substring(index,1)).",
+        "Use return (2 * firstDigit + secondDigit) MOD 10.",
+        "Call digitAt(deliveryCode,2) for the supplied check digit."
+      ],
+      "developmentChecks": [
+        "Check digitAt(\"037\",1) returns 3.",
+        "Check expectedDigit(\"033\") returns 3.",
+        "Check 033 is Accepted and 037 is Rejected."
+      ],
+      "tests": [
+        [
+          "033",
+          "Accepted",
+          "Normal"
+        ],
+        [
+          "037",
+          "Rejected",
+          "Normal"
+        ],
+        [
+          "000",
+          "Accepted",
+          "Boundary"
+        ],
+        [
+          "998",
+          "Rejected",
+          "Normal"
+        ],
+        [
+          "997",
+          "Accepted",
+          "Boundary"
+        ],
+        [
+          "123",
+          "Rejected",
+          "Normal"
+        ],
+        [
+          "124",
+          "Accepted",
+          "Normal"
+        ]
+      ],
+      "code": "function digitAt(code,index)\n    return int(code.substring(index,1))\nendfunction\nfunction expectedDigit(code)\n    firstDigit = digitAt(code,0)\n    secondDigit = digitAt(code,1)\n    return (2 * firstDigit + secondDigit) MOD 10\nendfunction\ndeliveryCode = input(\"Three-digit code\")\nexpected = expectedDigit(deliveryCode)\nsupplied = digitAt(deliveryCode,2)\nif expected == supplied then\n    print(\"Accepted\")\nelse\n    print(\"Rejected\")\nendif",
+      "extra": "Change the weighting rule and create new valid and invalid test codes.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CHECK A DELIVERY CODE",
+          "033"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "033",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "deliveryCode",
+          "code",
+          "index",
+          "firstDigit",
+          "secondDigit",
+          "expected",
+          "supplied",
+          "Output"
+        ],
+        "execution": [
+          9,
+          10,
+          4,
+          5,
+          1,
+          2,
+          6,
+          1,
+          2,
+          7,
+          11,
+          1,
+          2,
+          12,
+          13
+        ],
+        "algorithm": "Input code → Call expectedDigit with digitAt helpers → Call digitAt for supplied digit → Compare and output."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input three-digit code"
+          ],
+          [
+            "process",
+            "Call expectedDigit"
+          ],
+          [
+            "process",
+            "Call digitAt for check digit"
+          ]
+        ],
+        "decision": "Digits match?",
+        "yes": "Output Accepted",
+        "no": "Output Rejected"
+      }
+    }
+  },
+  {
+    "id": "j277-357-ocr-erl",
+    "challenge_id": "j277-357",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "357",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Pass an array to a search function with a documented sentinel precondition.",
+      "req": [
+        "Define firstMatch with the codes array and target parameters; initialise index to zero.",
+        "Within the function, advance index while codes[index] differs from target and return the final index.",
+        "In the main program initialise the five-element array and set element 4 to the target before calling firstMatch. Display its returned index."
+      ],
+      "hints": [
+        "Use while codes[index] != target; increment index by one.",
+        "The sentinel guarantees a matching element exists before going out of bounds.",
+        "Pass the array name catalogue and the target, not one cell."
+      ],
+      "inlineHints": [
+        "Use while codes[index] != target; increment index by one.",
+        "The sentinel guarantees a matching element exists before going out of bounds.",
+        "Pass the array name catalogue and the target, not one cell."
+      ],
+      "developmentChecks": [
+        "Enter 24 and check catalogue[4] = 24.",
+        "Trace index 0 then 1, where firstMatch returns 1.",
+        "Test duplicate 17 (returns 0) and absent 99 (returns 4)."
+      ],
+      "tests": [
+        [
+          "24",
+          "1",
+          "Normal"
+        ],
+        [
+          "17",
+          "0",
+          "Boundary"
+        ],
+        [
+          "38",
+          "3",
+          "Boundary"
+        ],
+        [
+          "99",
+          "4",
+          "Boundary"
+        ],
+        [
+          "-1",
+          "4",
+          "Normal"
+        ]
+      ],
+      "code": "function firstMatch(codes,target)\n    index = 0\n    while codes[index] != target\n        index = index + 1\n    endwhile\n    return index\nendfunction\narray catalogue[5]\ncatalogue[0] = 17\ncatalogue[1] = 24\ncatalogue[2] = 17\ncatalogue[3] = 38\ntargetID = int(input(\"Target ID\"))\ncatalogue[4] = targetID\nposition = firstMatch(catalogue,targetID)\nprint(position)",
+      "extra": "Explain why the caller must set the sentinel before invoking firstMatch.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "FIND A PRODUCT",
+          "24"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "24",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "targetID",
+          "catalogue[4]",
+          "target",
+          "index",
+          "codes[index]",
+          "position",
+          "Output"
+        ],
+        "execution": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          1,
+          2,
+          3,
+          4,
+          3,
+          6,
+          16
+        ],
+        "algorithm": "Prepare catalogue with sentinel → Call firstMatch → Scan until target found → Return index → Output position."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Store four product IDs"
+          ],
+          [
+            "io",
+            "Input target ID"
+          ],
+          [
+            "process",
+            "Set sentinel; call firstMatch"
+          ],
+          [
+            "process",
+            "Set index = 0"
+          ]
+        ],
+        "decision": "Current ID differs?",
+        "loop": [
+          [
+            "process",
+            "Increase index by 1"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "Return matching index"
+          ],
+          [
+            "io",
+            "Output returned position"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-358-ocr-erl",
+    "challenge_id": "j277-358",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "358",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Call a parameterised arithmetic helper inside a string-processing function's loop.",
+      "req": [
+        "Define weightedDigit to return digit times position.",
+        "Define checksum with a string parameter, initialise total to zero and loop through all character indices.",
+        "Extract and cast each digit; call weightedDigit with index + 1, accumulate the returned values and return total MOD 10. Input the code and print the function result."
+      ],
+      "hints": [
+        "Use function weightedDigit(digit,position).",
+        "Use for index = 0 to code.length - 1 and int(code.substring(index,1)).",
+        "Use total = total + weightedDigit(digit,index + 1); return total MOD 10 after the loop."
+      ],
+      "inlineHints": [
+        "Use function weightedDigit(digit,position).",
+        "Use for index = 0 to code.length - 1 and int(code.substring(index,1)).",
+        "Use total = total + weightedDigit(digit,index + 1); return total MOD 10 after the loop."
+      ],
+      "developmentChecks": [
+        "Enter 123 and check weighted contributions are 1, 4, 9.",
+        "Check the running total ends at 14.",
+        "Check the displayed checksum is 4; test a leading zero."
+      ],
+      "tests": [
+        [
+          "123",
+          "4",
+          "Normal"
+        ],
+        [
+          "0",
+          "0",
+          "Boundary"
+        ],
+        [
+          "9",
+          "9",
+          "Boundary"
+        ],
+        [
+          "012",
+          "8",
+          "Normal"
+        ],
+        [
+          "99999",
+          "5",
+          "Boundary"
+        ],
+        [
+          "00000",
+          "0",
+          "Boundary"
+        ]
+      ],
+      "code": "function weightedDigit(digit,position)\n    return digit * position\nendfunction\nfunction checksum(code)\n    total = 0\n    for index = 0 to code.length - 1\n        digitValue = int(code.substring(index,1))\n        contribution = weightedDigit(digitValue,index + 1)\n        total = total + contribution\n    next index\n    return total MOD 10\nendfunction\nscan = input(\"Digit code\")\nresult = checksum(scan)\nprint(result)",
+      "extra": "Return the weighted total itself instead of the check digit.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "WEIGHTED CHECK",
+          "123"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "123",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "scan",
+          "code",
+          "index",
+          "digitValue",
+          "digit",
+          "position",
+          "contribution",
+          "total",
+          "result",
+          "Output"
+        ],
+        "execution": [
+          13,
+          14,
+          4,
+          5,
+          6,
+          7,
+          8,
+          1,
+          2,
+          9,
+          6,
+          7,
+          8,
+          1,
+          2,
+          9,
+          6,
+          7,
+          8,
+          1,
+          2,
+          9,
+          11,
+          15
+        ],
+        "algorithm": "Input code → Call checksum → Iterate characters and call weightedDigit → Accumulate contributions → Return remainder → Output checksum."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input digit code"
+          ],
+          [
+            "process",
+            "Call checksum; total = 0"
+          ],
+          [
+            "process",
+            "Set index = 0"
+          ]
+        ],
+        "decision": "Index < code length?",
+        "loop": [
+          [
+            "process",
+            "Extract and cast digit"
+          ],
+          [
+            "process",
+            "Call weightedDigit"
+          ],
+          [
+            "process",
+            "Add returned contribution"
+          ],
+          [
+            "process",
+            "Increase index by 1"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "Return total MOD 10"
+          ],
+          [
+            "io",
+            "Output check digit"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-359-ocr-erl",
+    "challenge_id": "j277-359",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "359",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 4,
+      "topics": [
+        "Subprograms"
+      ],
+      "learningFocus": "Decompose a complete-array check into a reusable Boolean helper and a function that combines its results.",
+      "req": [
+        "Define withinTolerance with three parameters and return the two-sided comparison.",
+        "Define batchOK with an array parameter; set allOK to true and loop through all four indices, updating it with the returned Boolean.",
+        "Input target, tolerance and four measurements into the main program, call batchOK and print its returned flag."
+      ],
+      "hints": [
+        "Use actual >= target - tolerance AND actual <= target + tolerance.",
+        "Use allOK = allOK AND withinTolerance(readings[index],target,tolerance), or store the helper result first.",
+        "A false result must remain false even if later readings are valid."
+      ],
+      "inlineHints": [
+        "Use actual >= target - tolerance AND actual <= target + tolerance.",
+        "Use allOK = allOK AND withinTolerance(readings[index],target,tolerance), or store the helper result first.",
+        "A false result must remain false even if later readings are valid."
+      ],
+      "developmentChecks": [
+        "Enter 10, 2, 8, 10, 12, 9; check each helper result is true.",
+        "Check the flag stays true across all four readings.",
+        "Enter 10, 2, 7, 10, 10, 10 and check false remains false after later successes."
+      ],
+      "tests": [
+        [
+          "10, 2, 8, 10, 12, 9",
+          "true",
+          "Boundary"
+        ],
+        [
+          "10, 2, 7, 10, 10, 10",
+          "false",
+          "Boundary"
+        ],
+        [
+          "10, 2, 10, 10, 10, 13",
+          "false",
+          "Boundary"
+        ],
+        [
+          "0, 0, 0, 0, 0, 0",
+          "true",
+          "Boundary"
+        ],
+        [
+          "-5, 1, -6, -5, -4, -5",
+          "true",
+          "Normal"
+        ],
+        [
+          "5, 0, 5, 5, 4, 5",
+          "false",
+          "Normal"
+        ]
+      ],
+      "code": "function withinTolerance(actual,target,tolerance)\n    return actual >= target - tolerance AND actual <= target + tolerance\nendfunction\nfunction batchOK(readings,target,tolerance)\n    allOK = true\n    for index = 0 to 3\n        readingOK = withinTolerance(readings[index],target,tolerance)\n        allOK = allOK AND readingOK\n    next index\n    return allOK\nendfunction\ntargetValue = int(input(\"Target\"))\nallowed = int(input(\"Tolerance\"))\narray measurements[4]\nmeasurements[0] = int(input(\"Measurement 1\"))\nmeasurements[1] = int(input(\"Measurement 2\"))\nmeasurements[2] = int(input(\"Measurement 3\"))\nmeasurements[3] = int(input(\"Measurement 4\"))\nresult = batchOK(measurements,targetValue,allowed)\nprint(result)",
+      "extra": "Add a fourth parameter to batchOK specifying how many array elements to check.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CHECK THE BATCH",
+          "10, 2, 8, 10, 12, 9"
+        ],
+        "caption": "Example input"
+      },
+      "trace": {
+        "input": "10, 2, 8, 10, 12, 9",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "targetValue",
+          "allowed",
+          "measurements",
+          "readings",
+          "target",
+          "tolerance",
+          "index",
+          "actual",
+          "readingOK",
+          "allOK",
+          "result",
+          "Output"
+        ],
+        "execution": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          4,
+          5,
+          6,
+          7,
+          1,
+          2,
+          8,
+          6,
+          7,
+          1,
+          2,
+          8,
+          6,
+          7,
+          1,
+          2,
+          8,
+          6,
+          7,
+          1,
+          2,
+          8,
+          10,
+          20
+        ],
+        "algorithm": "Input measurements and limits → Call batchOK → Loop over readings and call withinTolerance → Combine all flags → Return and output."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input target and readings"
+          ],
+          [
+            "process",
+            "Call batchOK; allOK = true"
+          ],
+          [
+            "process",
+            "Set index = 0"
+          ]
+        ],
+        "decision": "Index ≤ 3?",
+        "loop": [
+          [
+            "process",
+            "Call withinTolerance"
+          ],
+          [
+            "process",
+            "Combine returned flag"
+          ],
+          [
+            "process",
+            "Increase index by 1"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "Return allOK"
+          ],
+          [
+            "io",
+            "Output returned flag"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-360-ocr-erl",
+    "challenge_id": "j277-360",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "360",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Read successive lines in order, then use the stored values in a different order.",
+      "req": [
+        "Open notices.txt and read the first and second lines into two variables.",
+        "Close the file.",
+        "Display the second line followed by the first line."
+      ],
+      "hints": [
+        "Use notices = open(\"notices.txt\").",
+        "Use notices.readLine() twice; then notices.close().",
+        "Print the second variable first."
+      ],
+      "inlineHints": [
+        "Use notices = open(\"notices.txt\").",
+        "Use notices.readLine() twice; then notices.close().",
+        "Print the second variable first."
+      ],
+      "developmentChecks": [
+        "Prepare Assembly and Lunch on separate lines.",
+        "Check firstNotice and secondNotice contain different values.",
+        "Check Lunch appears before Assembly."
+      ],
+      "tests": [
+        [
+          "Assembly / Lunch",
+          "Lunch\nAssembly",
+          "Normal"
+        ],
+        [
+          "A / B",
+          "B\nA",
+          "Boundary"
+        ],
+        [
+          "Open / Open",
+          "Open\nOpen",
+          "Normal"
+        ],
+        [
+          "Morning club / Bus home",
+          "Bus home\nMorning club",
+          "Normal"
+        ]
+      ],
+      "code": "notices = open(\"notices.txt\")\nfirstNotice = notices.readLine()\nsecondNotice = notices.readLine()\nnotices.close()\nprint(secondNotice)\nprint(firstNotice)",
+      "extra": "Join both notices with a hyphen on one output line.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "REVERSE THE ANNOUNCEMENTS",
+          "Assembly / Lunch"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "Assembly / Lunch",
+        "promptBefore": "Complete the trace table for this file setup ( / separates lines): ",
+        "headers": [
+          "Line",
+          "firstNotice",
+          "secondNotice",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "algorithm": "Open file → Read two lines → Close file → Output in reverse order."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Open notices.txt"
+          ],
+          [
+            "process",
+            "Read first and second lines"
+          ],
+          [
+            "process",
+            "Close file"
+          ],
+          [
+            "io",
+            "Output lines in reverse"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-361-ocr-erl",
+    "challenge_id": "j277-361",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "361",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Cast text read from a file before arithmetic.",
+      "req": [
+        "Open quantities.txt and read both lines.",
+        "Convert the stored text values to integers and close the file.",
+        "Add the quantities and display the total."
+      ],
+      "hints": [
+        "Use int(stockFile.readLine()) for each value.",
+        "Use meaningful names starting and delivered.",
+        "Use print(starting + delivered)."
+      ],
+      "inlineHints": [
+        "Use int(stockFile.readLine()) for each value.",
+        "Use meaningful names starting and delivered.",
+        "Use print(starting + delivered)."
+      ],
+      "developmentChecks": [
+        "Prepare the two lines 12 and 5.",
+        "Check both variables contain integers, not strings.",
+        "Check 17 is displayed, not 125."
+      ],
+      "tests": [
+        [
+          "12 / 5",
+          "17",
+          "Normal"
+        ],
+        [
+          "0 / 0",
+          "0",
+          "Boundary"
+        ],
+        [
+          "0 / 7",
+          "7",
+          "Boundary"
+        ],
+        [
+          "8 / 0",
+          "8",
+          "Boundary"
+        ]
+      ],
+      "code": "stockFile = open(\"quantities.txt\")\nstarting = int(stockFile.readLine())\ndelivered = int(stockFile.readLine())\nstockFile.close()\ntotal = starting + delivered\nprint(total)",
+      "extra": "Also print the starting and delivered quantities.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "STOCK DELIVERY",
+          "12 / 5"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "12 / 5",
+        "promptBefore": "Complete the trace table for this file setup ( / separates lines): ",
+        "headers": [
+          "Line",
+          "starting",
+          "delivered",
+          "total",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "algorithm": "Open file → Read and cast both lines → Close → Add and output."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Open quantities.txt"
+          ],
+          [
+            "process",
+            "Read and cast two lines"
+          ],
+          [
+            "process",
+            "Close file"
+          ],
+          [
+            "process",
+            "Calculate total"
+          ],
+          [
+            "io",
+            "Output total stock"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-362-ocr-erl",
+    "challenge_id": "j277-362",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "362",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Create a new text file and write two user-supplied lines.",
+      "req": [
+        "Input the booking name and room name.",
+        "Create and open booking.txt, then write each value as a separate line in order.",
+        "Close the file and display Saved; inspect the file contents."
+      ],
+      "hints": [
+        "Use newFile(\"booking.txt\") before open(\"booking.txt\").",
+        "Use booking.writeLine(name) and booking.writeLine(room).",
+        "Use booking.close() before print(\"Saved\")."
+      ],
+      "inlineHints": [
+        "Use newFile(\"booking.txt\") before open(\"booking.txt\").",
+        "Use booking.writeLine(name) and booking.writeLine(room).",
+        "Use booking.close() before print(\"Saved\")."
+      ],
+      "developmentChecks": [
+        "Enter Ada and Hall.",
+        "Check the new file contains Ada then Hall on separate lines.",
+        "Check the file is closed and the screen says Saved; reset before the next test."
+      ],
+      "tests": [
+        [
+          "Ada, Hall",
+          "Screen: Saved\nbooking.txt: Ada / Hall",
+          "Normal"
+        ],
+        [
+          "A, B",
+          "Screen: Saved\nbooking.txt: A / B",
+          "Boundary"
+        ],
+        [
+          "Chess club, Room 2",
+          "Screen: Saved\nbooking.txt: Chess club / Room 2",
+          "Normal"
+        ]
+      ],
+      "code": "name = input(\"Booking name\")\nroom = input(\"Room\")\nnewFile(\"booking.txt\")\nbooking = open(\"booking.txt\")\nbooking.writeLine(name)\nbooking.writeLine(room)\nbooking.close()\nprint(\"Saved\")",
+      "extra": "Write a third line containing a date entered by the user.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "SAVE A BOOKING",
+          "Ada, Hall"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "Ada, Hall",
+        "promptBefore": "Complete the trace table with booking.txt initially absent and keyboard inputs in order: ",
+        "headers": [
+          "Line",
+          "name",
+          "room",
+          "booking.txt lines",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "algorithm": "Input booking details → Create and open file → Write two lines → Close → Confirm saved."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input booking and room"
+          ],
+          [
+            "process",
+            "Create and open booking.txt"
+          ],
+          [
+            "process",
+            "Write both lines"
+          ],
+          [
+            "process",
+            "Close booking.txt"
+          ],
+          [
+            "io",
+            "Output Saved"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-363-ocr-erl",
+    "challenge_id": "j277-363",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "363",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Compare a stored string with a keyboard input.",
+      "req": [
+        "Open dispatch.txt, read its single line and close the file.",
+        "Input the expected label.",
+        "Use selection to display Match for equal strings, otherwise Mismatch."
+      ],
+      "hints": [
+        "Store the readLine() result in storedLabel.",
+        "Use expectedLabel = input(\"Expected label\").",
+        "Compare storedLabel == expectedLabel."
+      ],
+      "inlineHints": [
+        "Store the readLine() result in storedLabel.",
+        "Use expectedLabel = input(\"Expected label\").",
+        "Compare storedLabel == expectedLabel."
+      ],
+      "developmentChecks": [
+        "Set the file to AB12 and enter AB12.",
+        "Check both variables hold the same string.",
+        "Check Match; try ab12 to check case sensitivity."
+      ],
+      "tests": [
+        [
+          "AB12 | AB12",
+          "Match",
+          "Normal"
+        ],
+        [
+          "AB12 | ab12",
+          "Mismatch",
+          "Normal"
+        ],
+        [
+          "A | A",
+          "Match",
+          "Boundary"
+        ],
+        [
+          "XY | XZ",
+          "Mismatch",
+          "Normal"
+        ]
+      ],
+      "code": "dispatch = open(\"dispatch.txt\")\nstoredLabel = dispatch.readLine()\ndispatch.close()\nexpectedLabel = input(\"Expected label\")\nif storedLabel == expectedLabel then\n    print(\"Match\")\nelse\n    print(\"Mismatch\")\nendif",
+      "extra": "Make comparison case-insensitive using .upper on both values.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CHECK A DISPATCH LABEL",
+          "AB12 | AB12"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "AB12 | AB12",
+        "promptBefore": "Complete the trace table using the file line before | and the keyboard input after |: ",
+        "headers": [
+          "Line",
+          "storedLabel",
+          "expectedLabel",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "algorithm": "Open file → Read label and close → Input expected label → Compare → Output result."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Read and close dispatch.txt"
+          ],
+          [
+            "io",
+            "Input expected label"
+          ]
+        ],
+        "decision": "Labels match?",
+        "yes": "Output Match",
+        "no": "Output Mismatch"
+      }
+    }
+  },
+  {
+    "id": "j277-364-ocr-erl",
+    "challenge_id": "j277-364",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "364",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Use endOfFile() as a Boolean condition before reading.",
+      "req": [
+        "Open inbox.txt.",
+        "Store the Boolean returned by endOfFile(), then close the file.",
+        "Use the Boolean in selection to display Empty or Messages waiting."
+      ],
+      "hints": [
+        "Use inbox = open(\"inbox.txt\").",
+        "Use empty = inbox.endOfFile().",
+        "Use if empty then, with an else branch."
+      ],
+      "inlineHints": [
+        "Use inbox = open(\"inbox.txt\").",
+        "Use empty = inbox.endOfFile().",
+        "Use if empty then, with an else branch."
+      ],
+      "developmentChecks": [
+        "Create a file containing one line Hello.",
+        "Check empty is false and Messages waiting appears.",
+        "Reset it to an empty file; check Empty appears without reading a line."
+      ],
+      "tests": [
+        [
+          "Hello",
+          "Messages waiting",
+          "Normal"
+        ],
+        [
+          "Empty file",
+          "Empty",
+          "Boundary"
+        ],
+        [
+          "A",
+          "Messages waiting",
+          "Boundary"
+        ],
+        [
+          "Hello / Goodbye",
+          "Messages waiting",
+          "Normal"
+        ]
+      ],
+      "code": "inbox = open(\"inbox.txt\")\nempty = inbox.endOfFile()\ninbox.close()\nif empty then\n    print(\"Empty\")\nelse\n    print(\"Messages waiting\")\nendif",
+      "extra": "Read and display the first message only when the file is not empty.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "IS THERE A MESSAGE?",
+          "Hello"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "Hello",
+        "promptBefore": "Complete the trace table for this file setup ( / separates lines): ",
+        "headers": [
+          "Line",
+          "empty",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          7
+        ],
+        "algorithm": "Open file → Check EOF at start → Close → Select message."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Open inbox.txt"
+          ],
+          [
+            "process",
+            "Store EOF flag; close file"
+          ]
+        ],
+        "decision": "File empty?",
+        "yes": "Output Empty",
+        "no": "Output Messages waiting"
+      }
+    }
+  },
+  {
+    "id": "j277-365-ocr-erl",
+    "challenge_id": "j277-365",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "365",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Use two numeric file values in a decision.",
+      "req": [
+        "Open allowance.txt and read the journey cost and allowance as integers, in that order.",
+        "Close the file.",
+        "Display Approved if the journey cost is no more than the allowance; otherwise display Too expensive."
+      ],
+      "hints": [
+        "Use int(travel.readLine()) for each line.",
+        "Close with travel.close().",
+        "Use if cost <= allowance then, including equality."
+      ],
+      "inlineHints": [
+        "Use int(travel.readLine()) for each line.",
+        "Close with travel.close().",
+        "Use if cost <= allowance then, including equality."
+      ],
+      "developmentChecks": [
+        "Prepare 15 and 20 as separate lines.",
+        "Check cost = 15 and allowance = 20.",
+        "Check Approved; test the equality and over-limit cases."
+      ],
+      "tests": [
+        [
+          "15 / 20",
+          "Approved",
+          "Normal"
+        ],
+        [
+          "20 / 20",
+          "Approved",
+          "Boundary"
+        ],
+        [
+          "21 / 20",
+          "Too expensive",
+          "Boundary"
+        ],
+        [
+          "0 / 0",
+          "Approved",
+          "Boundary"
+        ]
+      ],
+      "code": "travel = open(\"allowance.txt\")\ncost = int(travel.readLine())\nallowance = int(travel.readLine())\ntravel.close()\nif cost <= allowance then\n    print(\"Approved\")\nelse\n    print(\"Too expensive\")\nendif",
+      "extra": "Display the difference between the cost and allowance.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CHECK THE ALLOWANCE",
+          "15 / 20"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "15 / 20",
+        "promptBefore": "Complete the trace table for this file setup ( / separates lines): ",
+        "headers": [
+          "Line",
+          "cost",
+          "allowance",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "algorithm": "Open file → Read and cast both amounts → Close → Compare → Output status."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Read both numeric lines"
+          ],
+          [
+            "process",
+            "Close allowance.txt"
+          ]
+        ],
+        "decision": "Cost ≤ allowance?",
+        "yes": "Output Approved",
+        "no": "Output Too expensive"
+      }
+    }
+  },
+  {
+    "id": "j277-366-ocr-erl",
+    "challenge_id": "j277-366",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "366",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Count an unknown number of lines using endOfFile().",
+      "req": [
+        "Open visitors.txt and initialise count to zero.",
+        "While the end of the file has not been reached, read a line and increase count by one.",
+        "Close the file and print the final count."
+      ],
+      "hints": [
+        "Use count = 0 before the loop.",
+        "Use while NOT visitors.endOfFile() and readLine() inside the loop.",
+        "Print count after endwhile and close()."
+      ],
+      "inlineHints": [
+        "Use count = 0 before the loop.",
+        "Use while NOT visitors.endOfFile() and readLine() inside the loop.",
+        "Print count after endwhile and close()."
+      ],
+      "developmentChecks": [
+        "Prepare Ada, Ben and Cy on three lines.",
+        "Check count increases to 1, 2 and 3.",
+        "Check 3 is displayed; an empty file should display 0."
+      ],
+      "tests": [
+        [
+          "Ada / Ben / Cy",
+          "3",
+          "Normal"
+        ],
+        [
+          "Empty file",
+          "0",
+          "Boundary"
+        ],
+        [
+          "Ada",
+          "1",
+          "Boundary"
+        ],
+        [
+          "Jo / Jo",
+          "2",
+          "Normal"
+        ]
+      ],
+      "code": "visitors = open(\"visitors.txt\")\ncount = 0\nwhile NOT visitors.endOfFile()\n    visitor = visitors.readLine()\n    count = count + 1\nendwhile\nvisitors.close()\nprint(count)",
+      "extra": "Display each visitor name while counting.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "COUNT THE ENTRIES",
+          "Ada / Ben / Cy"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "Ada / Ben / Cy",
+        "promptBefore": "Complete the trace table for this file setup ( / separates lines): ",
+        "headers": [
+          "Line",
+          "visitor",
+          "count",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          3,
+          4,
+          5,
+          3,
+          4,
+          5,
+          3,
+          7,
+          8
+        ],
+        "algorithm": "Open file → Set count to zero → Read and count each line until EOF → Close and output."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Open visitors.txt"
+          ],
+          [
+            "process",
+            "Set count = 0"
+          ]
+        ],
+        "decision": "Not at EOF?",
+        "loop": [
+          [
+            "process",
+            "Read next visitor"
+          ],
+          [
+            "process",
+            "Increase count by 1"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "Close file"
+          ],
+          [
+            "io",
+            "Output count"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-367-ocr-erl",
+    "challenge_id": "j277-367",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "367",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Accumulate numeric file contents until EOF.",
+      "req": [
+        "Open donations.txt and initialise total to zero.",
+        "Use a while loop to read and cast each line and add the amount to total.",
+        "Close the file and display total after the loop."
+      ],
+      "hints": [
+        "Use while NOT donations.endOfFile().",
+        "Use amount = int(donations.readLine()).",
+        "Add amount inside the loop; close and print outside."
+      ],
+      "inlineHints": [
+        "Use while NOT donations.endOfFile().",
+        "Use amount = int(donations.readLine()).",
+        "Add amount inside the loop; close and print outside."
+      ],
+      "developmentChecks": [
+        "Prepare 5, 0 and 12 on three lines.",
+        "Check the running totals are 5, 5, 17.",
+        "Check 17 is displayed; an empty file gives 0."
+      ],
+      "tests": [
+        [
+          "5 / 0 / 12",
+          "17",
+          "Normal"
+        ],
+        [
+          "Empty file",
+          "0",
+          "Boundary"
+        ],
+        [
+          "0",
+          "0",
+          "Boundary"
+        ],
+        [
+          "9",
+          "9",
+          "Boundary"
+        ],
+        [
+          "3 / 3 / 3 / 3",
+          "12",
+          "Normal"
+        ]
+      ],
+      "code": "donations = open(\"donations.txt\")\ntotal = 0\nwhile NOT donations.endOfFile()\n    amount = int(donations.readLine())\n    total = total + amount\nendwhile\ndonations.close()\nprint(total)",
+      "extra": "Calculate the number of donations as well as their total.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "TOTAL COLLECTED",
+          "5 / 0 / 12"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "5 / 0 / 12",
+        "promptBefore": "Complete the trace table for this file setup ( / separates lines): ",
+        "headers": [
+          "Line",
+          "amount",
+          "total",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          3,
+          4,
+          5,
+          3,
+          4,
+          5,
+          3,
+          7,
+          8
+        ],
+        "algorithm": "Open file → Initialise total → Read, cast and add each line → Close → Output total."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Open donations.txt"
+          ],
+          [
+            "process",
+            "Set total = 0"
+          ]
+        ],
+        "decision": "Not at EOF?",
+        "loop": [
+          [
+            "process",
+            "Read and cast next line"
+          ],
+          [
+            "process",
+            "Add amount to total"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "Close file"
+          ],
+          [
+            "io",
+            "Output total"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-368-ocr-erl",
+    "challenge_id": "j277-368",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "368",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Copy an unknown number of lines between two open files.",
+      "req": [
+        "Open reading.txt. Create and open copy.txt.",
+        "Use a while loop to read each line from reading.txt and write it to copy.txt until the end of reading.txt is reached.",
+        "Close both files and display Copied. Inspect copy.txt to check the contents."
+      ],
+      "hints": [
+        "Use different file variables for source and destination.",
+        "Use while NOT source.endOfFile(), title = source.readLine(), and destination.writeLine(title).",
+        "Use source.close() and destination.close() after the loop."
+      ],
+      "inlineHints": [
+        "Use different file variables for source and destination.",
+        "Use while NOT source.endOfFile(), title = source.readLine(), and destination.writeLine(title).",
+        "Use source.close() and destination.close() after the loop."
+      ],
+      "developmentChecks": [
+        "Prepare two lines: Dune and Matilda.",
+        "Check each read is followed by one write to the destination.",
+        "Check both titles appear in order in copy.txt and Copied appears on screen; repeat with an empty source."
+      ],
+      "tests": [
+        [
+          "Dune / Matilda",
+          "Screen: Copied\ncopy.txt: Dune / Matilda",
+          "Normal"
+        ],
+        [
+          "Empty file",
+          "Screen: Copied\ncopy.txt: Empty file",
+          "Boundary"
+        ],
+        [
+          "A",
+          "Screen: Copied\ncopy.txt: A",
+          "Boundary"
+        ],
+        [
+          "Book One / Book One / Book Two",
+          "Screen: Copied\ncopy.txt: Book One / Book One / Book Two",
+          "Normal"
+        ]
+      ],
+      "code": "source = open(\"reading.txt\")\nnewFile(\"copy.txt\")\ndestination = open(\"copy.txt\")\nwhile NOT source.endOfFile()\n    title = source.readLine()\n    destination.writeLine(title)\nendwhile\nsource.close()\ndestination.close()\nprint(\"Copied\")",
+      "extra": "Count the number of copied titles and display it after closing both files.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "COPY A READING LIST",
+          "Dune / Matilda"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "Dune / Matilda",
+        "promptBefore": "Complete the trace table with copy.txt initially absent and reading.txt containing these lines ( / separates lines): ",
+        "headers": [
+          "Line",
+          "title",
+          "copy.txt lines",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          4,
+          5,
+          6,
+          4,
+          8,
+          9,
+          10
+        ],
+        "algorithm": "Open source → Create and open destination → Read and write each line until EOF → Close both → Confirm."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Open reading.txt"
+          ],
+          [
+            "process",
+            "Create and open copy.txt"
+          ]
+        ],
+        "decision": "Source not at EOF?",
+        "loop": [
+          [
+            "process",
+            "Read next title"
+          ],
+          [
+            "process",
+            "Write title to copy.txt"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "Close both files"
+          ],
+          [
+            "io",
+            "Output Copied"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-369-ocr-erl",
+    "challenge_id": "j277-369",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "369",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Combine data from two source files and save a derived result.",
+      "req": [
+        "Open both source files, read their counts as integers and close them.",
+        "Calculate the combined count and create and open total.txt.",
+        "Write the total as text, close the destination and display the total."
+      ],
+      "hints": [
+        "Use separate file variables for morning.txt and afternoon.txt.",
+        "Use newFile(\"total.txt\") before open().",
+        "Use result.writeLine(str(total))."
+      ],
+      "inlineHints": [
+        "Use separate file variables for morning.txt and afternoon.txt.",
+        "Use newFile(\"total.txt\") before open().",
+        "Use result.writeLine(str(total))."
+      ],
+      "developmentChecks": [
+        "Prepare 12 in morning.txt and 8 in afternoon.txt.",
+        "Check total is 20 and both source files are unchanged.",
+        "Check total.txt contains one line 20 and the screen displays 20."
+      ],
+      "tests": [
+        [
+          "12 | 8",
+          "Screen: 20\ntotal.txt: 20",
+          "Normal"
+        ],
+        [
+          "0 | 0",
+          "Screen: 0\ntotal.txt: 0",
+          "Boundary"
+        ],
+        [
+          "0 | 9",
+          "Screen: 9\ntotal.txt: 9",
+          "Boundary"
+        ],
+        [
+          "25 | 17",
+          "Screen: 42\ntotal.txt: 42",
+          "Normal"
+        ]
+      ],
+      "code": "morning = open(\"morning.txt\")\nafternoon = open(\"afternoon.txt\")\nmorningCount = int(morning.readLine())\nafternoonCount = int(afternoon.readLine())\nmorning.close()\nafternoon.close()\ntotal = morningCount + afternoonCount\nnewFile(\"total.txt\")\nresult = open(\"total.txt\")\nresult.writeLine(str(total))\nresult.close()\nprint(total)",
+      "extra": "Write both original counts followed by the total into the result file.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "COMBINE THE REGISTERS",
+          "12 | 8"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "12 | 8",
+        "promptBefore": "Complete the trace table with total.txt absent and one line in each source file (morning | afternoon): ",
+        "headers": [
+          "Line",
+          "morningCount",
+          "afternoonCount",
+          "total",
+          "total.txt lines",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "algorithm": "Read both files → Close sources → Calculate total → Create destination → Write total and close → Display total."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Open both source files"
+          ],
+          [
+            "process",
+            "Read and cast both counts"
+          ],
+          [
+            "process",
+            "Close both source files"
+          ],
+          [
+            "process",
+            "Calculate total"
+          ],
+          [
+            "process",
+            "Create and open total.txt"
+          ],
+          [
+            "process",
+            "Write total and close"
+          ],
+          [
+            "io",
+            "Display total"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-370-ocr-erl",
+    "challenge_id": "j277-370",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "370",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 2,
+      "topics": [
+        "File handling"
+      ],
+      "learningFocus": "Extract and cast fixed-width fields from a text file.",
+      "req": [
+        "Open shelf.txt, read its line into a string and close the file.",
+        "Extract the first two and last two characters and cast each to an integer.",
+        "Display the row and column on separate lines."
+      ],
+      "hints": [
+        "Use code = shelf.readLine().",
+        "Use int(code.substring(0,2)) and int(code.substring(2,2)).",
+        "Print rowNumber before columnNumber."
+      ],
+      "inlineHints": [
+        "Use code = shelf.readLine().",
+        "Use int(code.substring(0,2)) and int(code.substring(2,2)).",
+        "Print rowNumber before columnNumber."
+      ],
+      "developmentChecks": [
+        "Prepare 0307; confirm code remains four characters.",
+        "Check rowNumber is 3 and columnNumber is 7.",
+        "Check outputs 3 and 7; test 0000."
+      ],
+      "tests": [
+        [
+          "0307",
+          "3\n7",
+          "Normal"
+        ],
+        [
+          "0000",
+          "0\n0",
+          "Boundary"
+        ],
+        [
+          "9999",
+          "99\n99",
+          "Boundary"
+        ],
+        [
+          "1204",
+          "12\n4",
+          "Normal"
+        ]
+      ],
+      "code": "shelf = open(\"shelf.txt\")\ncode = shelf.readLine()\nshelf.close()\nrowNumber = int(code.substring(0,2))\ncolumnNumber = int(code.substring(2,2))\nprint(rowNumber)\nprint(columnNumber)",
+      "extra": "Display the original four-digit code after the decoded indices.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "DECODE A SHELF RECORD",
+          "0307"
+        ],
+        "caption": "Example test setup"
+      },
+      "trace": {
+        "input": "0307",
+        "promptBefore": "Complete the trace table for this file setup ( / separates lines): ",
+        "headers": [
+          "Line",
+          "code",
+          "rowNumber",
+          "columnNumber",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "algorithm": "Open file → Read record and close → Extract and cast both fields → Output indices."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Open shelf.txt"
+          ],
+          [
+            "process",
+            "Read code and close file"
+          ],
+          [
+            "process",
+            "Extract and cast row"
+          ],
+          [
+            "process",
+            "Extract and cast column"
+          ],
+          [
+            "io",
+            "Output row and column"
+          ]
+        ]
+      }
+    }
+  }
+]

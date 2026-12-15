@@ -1,1 +1,3906 @@
-[{"id":"j277-39-ocr-erl","challenge_id":"j277-39","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"39","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Arrays","Iteration","Variables"],"req":["Make a one-dimensional array. Store the 6 scores shown above.","Use a loop to show the scores in the same order."],"tests":[["Run program","3, 8, 2, 6, 4, 9 (one per line)",null],["First value","3",null],["Last value","9",null]],"hints":["An array is like a row of numbered boxes. Create 6 boxes with array scores[6]. The first index is 0, so try scores[0] = 3. Store the other scores in order.","Rather than writing a print statement for every score, use count-controlled iteration. Try for i = 0 to 5. Inside the loop, print(scores[i]) displays the current box. Finish with next i."],"code":"array scores[6]\nscores[0] = 3\nscores[1] = 8\nscores[2] = 2\nscores[3] = 6\nscores[4] = 4\nscores[5] = 9\nfor i = 0 to 5\n    print(scores[i])\nnext i","extra":"Display the scores in reverse order.","visual":{"kind":"array","values":[3,8,2,6,4,9]},"inlineHints":["An array is like a row of numbered boxes. Create 6 boxes with array scores[6]. The first index is 0, so try scores[0] = 3. Store the other scores in order.","Rather than writing a print statement for every score, use count-controlled iteration. Try for i = 0 to 5. Inside the loop, print(scores[i]) displays the current box. Finish with next i."],"developmentChecks":["Try print(scores[0]). Does it show 3? Remove this test line afterwards.","Press Run. Do all the scores appear in order, once each?"],"trace":{"input":"Run program","promptBefore":"Complete the trace table for this terminal test (no keyboard input is needed): ","multipleInputs":false,"headers":["Line","scores","i","Output"],"execution":[1,2,3,4,5,6,7,8,9,8,9,8,9,8,9,8,9,8,9],"algorithm":"Declare and initialise array → Visit each index → Output each array element."}}},{"id":"j277-40-ocr-erl","challenge_id":"j277-40","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"40","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Subprograms"],"req":["Create a procedure called showMenu(). It needs no parameters.","Inside it, show \"1 Play\" and \"2 Quit\" on separate lines.","Call showMenu() twice in the main program."],"tests":[["First call","1 Play / 2 Quit",null],["Second call","1 Play / 2 Quit",null],["Whole program","Four lines in total",null]],"hints":["A procedure is a named block of code you can reuse. Start with procedure showMenu() and finish with endprocedure. The empty brackets mean it has no parameters.","You want each menu option on its own line. Use one print() statement for each option inside the procedure. For example: print(\"1 Play\")","Creating a procedure does not run it. You must call it. Write showMenu() after endprocedure, then call it once more."],"code":"procedure showMenu()\n    print(\"1 Play\")\n    print(\"2 Quit\")\nendprocedure\nshowMenu()\nshowMenu()","extra":"Add a third option to the procedure.","visual":{"kind":"procedure","lines":["1 Play","2 Quit"]},"inlineHints":["A procedure is a named block of code you can reuse. Start with procedure showMenu() and finish with endprocedure. The empty brackets mean it has no parameters.","You want each menu option on its own line. Use one print() statement for each option inside the procedure. For example: print(\"1 Play\")","Creating a procedure does not run it. You must call it. Write showMenu() after endprocedure, then call it once more."],"developmentChecks":["Finish the procedure with endprocedure. Press Run. Are there any errors?","Call the procedure once to try it. Do both menu choices appear?","Press Run. Does the menu appear twice?"],"trace":{"input":"Whole program","promptBefore":"Complete the output trace table for this terminal test (no variables or keyboard input): ","multipleInputs":false,"headers":["Line","Output"],"execution":[5,1,2,3,6,1,2,3],"algorithm":"Define procedure → Call procedure twice → Output two menu lines per call."}}},{"id":"j277-41-ocr-erl","challenge_id":"j277-41","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"41","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Subprograms"],"req":["Create a procedure called showOptions(). It needs no parameters.","Inside it, show \"1 Borrow\" and \"2 Return\" on separate lines.","Call showOptions() twice in the main program."],"tests":[["First call","1 Borrow / 2 Return",null],["Second call","1 Borrow / 2 Return",null],["Whole program","Four lines in total",null]],"hints":["A procedure is a named block of code you can reuse. Start with procedure showOptions() and finish with endprocedure. The empty brackets mean it has no parameters.","You want each menu option on its own line. Use one print() statement for each option inside the procedure. For example: print(\"1 Borrow\")","Creating a procedure does not run it. You must call it. Write showOptions() after endprocedure, then call it once more."],"code":"procedure showOptions()\n    print(\"1 Borrow\")\n    print(\"2 Return\")\nendprocedure\nshowOptions()\nshowOptions()","extra":"Add a third option to the procedure.","visual":{"kind":"procedure","lines":["1 Borrow","2 Return"]},"inlineHints":["A procedure is a named block of code you can reuse. Start with procedure showOptions() and finish with endprocedure. The empty brackets mean it has no parameters.","You want each menu option on its own line. Use one print() statement for each option inside the procedure. For example: print(\"1 Borrow\")","Creating a procedure does not run it. You must call it. Write showOptions() after endprocedure, then call it once more."],"developmentChecks":["Finish the procedure with endprocedure. Press Run. Are there any errors?","Call the procedure once to try it. Do both menu choices appear?","Press Run. Does the menu appear twice?"],"trace":{"input":"Whole program","promptBefore":"Complete the output trace table for this terminal test (no variables or keyboard input): ","multipleInputs":false,"headers":["Line","Output"],"execution":[5,1,2,3,6,1,2,3],"algorithm":"Define procedure → Call procedure twice → Output two menu lines per call."}}},{"id":"j277-42-ocr-erl","challenge_id":"j277-42","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"42","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Subprograms"],"req":["Create a procedure called showMenu(). It needs no parameters.","Inside it, show \"1 Drinks\" and \"2 Snacks\" on separate lines.","Call showMenu() twice in the main program."],"tests":[["First call","1 Drinks / 2 Snacks",null],["Second call","1 Drinks / 2 Snacks",null],["Whole program","Four lines in total",null]],"hints":["A procedure is a named block of code you can reuse. Start with procedure showMenu() and finish with endprocedure. The empty brackets mean it has no parameters.","You want each menu option on its own line. Use one print() statement for each option inside the procedure. For example: print(\"1 Drinks\")","Creating a procedure does not run it. You must call it. Write showMenu() after endprocedure, then call it once more."],"code":"procedure showMenu()\n    print(\"1 Drinks\")\n    print(\"2 Snacks\")\nendprocedure\nshowMenu()\nshowMenu()","extra":"Add a third option to the procedure.","visual":{"kind":"procedure","lines":["1 Drinks","2 Snacks"]},"inlineHints":["A procedure is a named block of code you can reuse. Start with procedure showMenu() and finish with endprocedure. The empty brackets mean it has no parameters.","You want each menu option on its own line. Use one print() statement for each option inside the procedure. For example: print(\"1 Drinks\")","Creating a procedure does not run it. You must call it. Write showMenu() after endprocedure, then call it once more."],"developmentChecks":["Finish the procedure with endprocedure. Press Run. Are there any errors?","Call the procedure once to try it. Do both menu choices appear?","Press Run. Does the menu appear twice?"],"trace":{"input":"Whole program","promptBefore":"Complete the output trace table for this terminal test (no variables or keyboard input): ","multipleInputs":false,"headers":["Line","Output"],"execution":[5,1,2,3,6,1,2,3],"algorithm":"Define procedure → Call procedure twice → Output two menu lines per call."}}},{"id":"j277-43-ocr-erl","challenge_id":"j277-43","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"43","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Subprograms","Selection","Iteration"],"req":["Create a Boolean function canEnter(value). Return true if value is 12 or more. Otherwise return false.","In the main program, use a loop to ask for five whole numbers. Call your function for each one.","Show Accepted or Rejected for each number. Count and show how many are accepted."],"tests":[["12, 12, 12, 12, 12","All accepted; total 5","Normal"],["11, 11, 11, 11, 11","All rejected; total 0","Normal"],["11, 12, 13, 0, 12","Rejected, Accepted, Accepted, Rejected, Accepted; total 3","Normal"],["14, 14, 14, 14, 14","All accepted; total 5","Normal"]],"hints":["A Boolean has only two possible values: true or false. A comparison can produce a Boolean result directly. How can your function return that result?","You know there are five inputs, so use count-controlled iteration. Each input is text until you cast it to an integer. Pass each value as an argument to your function.","Use the Boolean returned by your function to make a decision. How will you keep a count of the accepted values without counting rejected ones?"],"code":"function canEnter(value)\n    return value >= 12\nendfunction\ncount = 0\nfor i = 1 to 5\n    value = int(input(\"age\"))\n    if canEnter(value) then\n        print(\"Accepted\")\n        count = count + 1\n    else\n        print(\"Rejected\")\n    endif\nnext i\nprint(count)","extra":"Display the percentage accepted.","visual":{"kind":"threshold","threshold":12},"inlineHints":["A Boolean has only two possible values: true or false. A comparison can produce a Boolean result directly. How can your function return that result?","You know there are five inputs, so use count-controlled iteration. Each input is text until you cast it to an integer. Pass each value as an argument to your function.","Use the Boolean returned by your function to make a decision. How will you keep a count of the accepted values without counting rejected ones?"],"developmentChecks":["Call your function with 11 and 12. Do you get false, then true?","Run the loop. Check that the function is called for all five numbers.","Try a mixture of accepted and rejected numbers. Does the final count match yours?"],"trace":{"input":"11, 12, 13, 0, 12","multipleInputs":true,"headers":["Line","count","i","value","Output"],"execution":[4,5,6,7,1,2,11,5,6,7,1,2,8,9,5,6,7,1,2,8,9,5,6,7,1,2,11,5,6,7,1,2,8,9,14],"algorithm":"Repeat for five values → Call validation function → Output acceptance or rejection → Increment accepted count → Output final count."}}},{"id":"j277-44-ocr-erl","challenge_id":"j277-44","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"44","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Subprograms","Selection","Iteration"],"req":["Create a Boolean function hasPassed(value). Return true if value is 7 or more. Otherwise return false.","In the main program, use a loop to ask for five whole numbers. Call your function for each one.","Show Accepted or Rejected for each number. Count and show how many are accepted."],"tests":[["7, 7, 7, 7, 7","All accepted; total 5","Normal"],["6, 6, 6, 6, 6","All rejected; total 0","Normal"],["6, 7, 8, 0, 7","Rejected, Accepted, Accepted, Rejected, Accepted; total 3","Normal"],["9, 9, 9, 9, 9","All accepted; total 5","Normal"]],"hints":["A Boolean has only two possible values: true or false. A comparison can produce a Boolean result directly. How can your function return that result?","You know there are five inputs, so use count-controlled iteration. Each input is text until you cast it to an integer. Pass each value as an argument to your function.","Use the Boolean returned by your function to make a decision. How will you keep a count of the accepted values without counting rejected ones?"],"code":"function hasPassed(value)\n    return value >= 7\nendfunction\ncount = 0\nfor i = 1 to 5\n    value = int(input(\"score\"))\n    if hasPassed(value) then\n        print(\"Accepted\")\n        count = count + 1\n    else\n        print(\"Rejected\")\n    endif\nnext i\nprint(count)","extra":"Display the percentage accepted.","visual":{"kind":"threshold","threshold":7},"inlineHints":["A Boolean has only two possible values: true or false. A comparison can produce a Boolean result directly. How can your function return that result?","You know there are five inputs, so use count-controlled iteration. Each input is text until you cast it to an integer. Pass each value as an argument to your function.","Use the Boolean returned by your function to make a decision. How will you keep a count of the accepted values without counting rejected ones?"],"developmentChecks":["Call your function with 6 and 7. Do you get false, then true?","Run the loop. Check that the function is called for all five numbers.","Try a mixture of accepted and rejected numbers. Does the final count match yours?"],"trace":{"input":"6, 7, 8, 0, 7","multipleInputs":true,"headers":["Line","count","i","value","Output"],"execution":[4,5,6,7,1,2,11,5,6,7,1,2,8,9,5,6,7,1,2,8,9,5,6,7,1,2,11,5,6,7,1,2,8,9,14],"algorithm":"Repeat for five values → Call validation function → Output acceptance or rejection → Increment accepted count → Output final count."}}},{"id":"j277-45-ocr-erl","challenge_id":"j277-45","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"45","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":3,"topics":["Subprograms","Selection","Iteration"],"req":["Create a Boolean function qualifies(value). Return true if value is 15 or more. Otherwise return false.","In the main program, use a loop to ask for five whole numbers. Call your function for each one.","Show Accepted or Rejected for each number. Count and show how many are accepted."],"tests":[["15, 15, 15, 15, 15","All accepted; total 5","Normal"],["14, 14, 14, 14, 14","All rejected; total 0","Normal"],["14, 15, 16, 0, 15","Rejected, Accepted, Accepted, Rejected, Accepted; total 3","Normal"],["17, 17, 17, 17, 17","All accepted; total 5","Normal"]],"hints":["A Boolean has only two possible values: true or false. A comparison can produce a Boolean result directly. How can your function return that result?","You know there are five inputs, so use count-controlled iteration. Each input is text until you cast it to an integer. Pass each value as an argument to your function.","Use the Boolean returned by your function to make a decision. How will you keep a count of the accepted values without counting rejected ones?"],"code":"function qualifies(value)\n    return value >= 15\nendfunction\ncount = 0\nfor i = 1 to 5\n    value = int(input(\"score\"))\n    if qualifies(value) then\n        print(\"Accepted\")\n        count = count + 1\n    else\n        print(\"Rejected\")\n    endif\nnext i\nprint(count)","extra":"Display the percentage accepted.","visual":{"kind":"threshold","threshold":15},"inlineHints":["A Boolean has only two possible values: true or false. A comparison can produce a Boolean result directly. How can your function return that result?","You know there are five inputs, so use count-controlled iteration. Each input is text until you cast it to an integer. Pass each value as an argument to your function.","Use the Boolean returned by your function to make a decision. How will you keep a count of the accepted values without counting rejected ones?"],"developmentChecks":["Call your function with 14 and 15. Do you get false, then true?","Run the loop. Check that the function is called for all five numbers.","Try a mixture of accepted and rejected numbers. Does the final count match yours?"],"trace":{"input":"14, 15, 16, 0, 15","multipleInputs":true,"headers":["Line","count","i","value","Output"],"execution":[4,5,6,7,1,2,11,5,6,7,1,2,8,9,5,6,7,1,2,8,9,5,6,7,1,2,11,5,6,7,1,2,8,9,14],"algorithm":"Repeat for five values → Call validation function → Output acceptance or rejection → Increment accepted count → Output final count."}}},{"id":"j277-46-ocr-erl","challenge_id":"j277-46","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"46","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["String manipulation"],"req":["Ask for a name.","Find its length and display the number of characters."],"tests":[["A","1","Boundary"],["Ada","3","Normal"],["Jo Lee","6","Normal"]],"hints":["Use input() to store text in a variable.","A string's .length property gives the number of characters, including spaces."],"code":"name = input(\"Name\")\nsize = name.length\nprint(size)","extra":"Display the name in uppercase as well.","visual":{"kind":"example","lines":["NAME BADGE","Ada"],"caption":"Example name"},"inlineHints":["Use input() to store text in a variable.","A string's .length property gives the number of characters, including spaces."],"developmentChecks":["Run the program. Can you enter a name?","Enter Ada. Does the program display 3?"],"trace":{"input":"Ada","headers":["Line","name","size","Output"],"execution":[1,2,3],"algorithm":"Input name → Find length → Output length."},"flow":{"kind":"sequence","steps":[["io","Input name"],["process","Find name length"],["io","Output length"]]}}},{"id":"j277-47-ocr-erl","challenge_id":"j277-47","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"47","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["String manipulation"],"req":["Ask for a library reference.","Extract its first character.","Display Fiction if it is F; otherwise display Other."],"tests":[["F","Fiction","Boundary"],["F12","Fiction","Normal"],["N7","Other","Normal"]],"hints":["Use input() to store the reference as a string.","Use .substring(0,1) to extract one character from index 0.","Use if, else and endif to choose the output. Use == to compare strings."],"code":"reference = input(\"Reference\")\nfirst = reference.substring(0,1)\nif first == \"F\" then\n    print(\"Fiction\")\nelse\n    print(\"Other\")\nendif","extra":"Recognise lowercase f as well.","visual":{"kind":"example","lines":["LIBRARY REFERENCE","F12"],"caption":"First character identifies the section"},"inlineHints":["Use input() to store the reference as a string.","Use .substring(0,1) to extract one character from index 0.","Use if, else and endif to choose the output. Use == to compare strings."],"developmentChecks":["Enter F12. Is the reference accepted?","Temporarily print the extracted character. For F12 it should be F.","Remove the temporary print. Try F12 and N7. Check both messages."],"trace":{"input":"N7","headers":["Line","reference","first","first == F","Output"],"execution":[1,2,3,6],"algorithm":"Input reference → Extract first character → If F output Fiction, otherwise Other."},"flow":{"kind":"selection","steps":[["io","Input reference"],["process","Extract first character"]],"decision":"First character = F?","yes":"Output Fiction","no":"Output Other"}}},{"id":"j277-48-ocr-erl","challenge_id":"j277-48","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"48","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["String manipulation"],"req":["Ask for a word.","Use count-controlled iteration to visit each character in order.","Display each character on a separate line."],"tests":[["A","A","Boundary"],["CAT","C\nA\nT","Normal"],["CODE","C\nO\nD\nE","Normal"]],"hints":["Store the word using input().","The first index is 0 and the last is word.length - 1. Use a for loop.","Use .substring(i,1) to extract one character at the current index."],"code":"word = input(\"Word\")\nfor i = 0 to word.length - 1\n    letter = word.substring(i,1)\n    print(letter)\nnext i","extra":"Display the letters in reverse order.","visual":{"kind":"example","lines":["LED SIGN","C  A  T"],"caption":"One character at a time"},"inlineHints":["Store the word using input().","The first index is 0 and the last is word.length - 1. Use a for loop.","Use .substring(i,1) to extract one character at the current index."],"developmentChecks":["Run the program and enter CAT.","Temporarily print i. For CAT the indices should be 0, 1, 2.","Remove the temporary print. Check that C, A and T appear separately."],"trace":{"input":"CAT","headers":["Line","word","i","letter","Output"],"execution":[1,2,3,4,2,3,4,2,3,4],"algorithm":"Input word → Visit each index from 0 to length minus 1 → Extract and display its character."},"flow":{"kind":"iteration","steps":[["io","Input word"],["process","Set index = 0"]],"decision":"Index < word length?","loop":[["process","Extract character"],["io","Output character"],["process","Increase index by 1"]]}}},{"id":"j277-49-ocr-erl","challenge_id":"j277-49","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"49","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Authentication"],"req":["Ask for the training password.","Compare the input with code7. Display Access granted if it matches exactly; otherwise display Access denied."],"tests":[["code7","Access granted","Normal"],["Code7","Access denied","Normal"],["wrong","Access denied","Normal"]],"hints":["Store the entered password using input(). Treat it as a string.","Use == to compare the string with \"code7\". Use if, else and endif."],"code":"password = input(\"Training password\")\nif password == \"code7\" then\n    print(\"Access granted\")\nelse\n    print(\"Access denied\")\nendif","extra":"Ask for a fictional username too.","visual":{"kind":"example","lines":["TRAINING LOGIN","Password: •••••"],"caption":"Fictional account"},"inlineHints":["Store the entered password using input(). Treat it as a string.","Use == to compare the string with \"code7\". Use if, else and endif."],"developmentChecks":["Run the program. Is the password prompt displayed?","Try code7 and wrong. Check the two different messages."],"trace":{"input":"Code7","headers":["Line","password","password == code7","Output"],"execution":[1,2,5],"algorithm":"Input password → Compare with training password → Output access decision."},"flow":{"kind":"selection","steps":[["io","Input password"]],"decision":"Password matches?","yes":"Access granted","no":"Access denied"}}},{"id":"j277-50-ocr-erl","challenge_id":"j277-50","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"50","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["1D arrays"],"req":["Store the three scores in a 1D array.","Ask for an index from 0 to 2.","Display the score at that index."],"hints":["Use the array keyword and assign the values in square brackets.","Use int(input(...)) to read the integer index.","Use scores[index] to retrieve the stored value."],"inlineHints":["Use the array keyword and assign the values in square brackets.","Use int(input(...)) to read the integer index.","Use scores[index] to retrieve the stored value."],"developmentChecks":["Temporarily display scores[0]. Check it is 12.","Enter 1 and temporarily print the index to check it.","Remove temporary prints. Enter 1. The score should be 25."],"tests":[["0","12","Boundary"],["1","25","Normal"],["2","18","Boundary"]],"code":"array scores = [12,25,18]\nindex = int(input(\"Index\"))\nscore = scores[index]\nprint(score)","extra":"Display the index before the score.","visual":{"kind":"example","lines":["ARCADE SCORES","12   25   18"],"caption":"Indices: 0, 1, 2"},"trace":{"input":"1","headers":["Line","index","score","Output"],"execution":[1,2,3,4],"algorithm":"Store scores → Input index → Read score → Output score."},"flow":{"kind":"sequence","steps":[["process","Store three scores"],["io","Input index"],["process","Read score at index"],["io","Output score"]]}}},{"id":"j277-51-ocr-erl","challenge_id":"j277-51","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"51","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["2D arrays"],"req":["Declare a 2D array with two rows and two columns. Store the four seat labels.","Ask for the row index and column index.","Display the selected seat label."],"hints":["Declare array seats[2,2]. Assign each of the four cells individually.","Use two int(input(...)) statements.","Access a cell with seats[row,col]."],"inlineHints":["Declare array seats[2,2]. Assign each of the four cells individually.","Use two int(input(...)) statements.","Access a cell with seats[row,col]."],"developmentChecks":["Temporarily display seats[1,0]. Check it is B1.","Enter row 0 and column 1. Temporarily display the indices.","Remove temporary prints. Enter 0 then 1. Check it displays A2."],"tests":[["0, 0","A1","Boundary"],["0, 1","A2","Normal"],["1, 1","B2","Boundary"],["4, 2","Runtime error: index out of range","Invalid"]],"code":"array seats[2,2]\nseats[0,0] = \"A1\"\nseats[0,1] = \"A2\"\nseats[1,0] = \"B1\"\nseats[1,1] = \"B2\"\nrow = int(input(\"Row\"))\ncol = int(input(\"Column\"))\nseat = seats[row,col]\nprint(seat)","extra":"Display the row and column as well.","visual":{"kind":"example","lines":["THEATRE SEATS","A1  A2  /  B1  B2"],"caption":"Rows 0–1, columns 0–1"},"trace":{"input":"0, 1","multipleInputs":true,"headers":["Line","row","col","seat","Output"],"execution":[1,2,3,4,5,6,7,8,9],"algorithm":"Store seats → Input row and column → Read cell → Output seat label."},"flow":{"kind":"sequence","steps":[["process","Store four seat labels"],["io","Input row and column"],["process","Read selected cell"],["io","Output seat label"]]}}},{"id":"j277-52-ocr-erl","challenge_id":"j277-52","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"52","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["File handling"],"req":["Open notice.txt.","Read its first line and store it in a variable.","Close the file and display the stored line."],"hints":["Use open(\"notice.txt\") and store the returned file handle.","Use the file handle's .readLine() method.","Use .close() followed by print() for the saved text."],"inlineHints":["Use open(\"notice.txt\") and store the returned file handle.","Use the file handle's .readLine() method.","Use .close() followed by print() for the saved text."],"developmentChecks":["Create notice.txt before running the program. Check it opens.","Temporarily print the stored line; it should be Hello.","Remove the temporary print. Check the file is closed and Hello is displayed once."],"tests":[["First line: Hello","Hello","Normal"],["First line: Welcome","Welcome","Normal"],["First line: A","A","Normal"]],"code":"notice = open(\"notice.txt\")\nmessage = notice.readLine()\nnotice.close()\nprint(message)","extra":"Read and display the second line before closing the file.","visual":{"kind":"example","lines":["notice.txt","Hello"],"caption":"First line of a prepared text file"},"trace":{"input":"Hello","promptBefore":"Complete the trace table assuming the first line of notice.txt is ","headers":["Line","message","Output"],"execution":[1,2,3,4],"algorithm":"Open file → Read first line → Close file → Output message."},"flow":{"kind":"sequence","steps":[["process","Open notice.txt"],["process","Read first line"],["process","Close file"],["io","Output message"]]}}},{"id":"j277-53-ocr-erl","challenge_id":"j277-53","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"53","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Random number generation"],"req":["Generate a random integer between 1 and 6.","Display the result."],"hints":["Use random(1,6) and assign the result to a variable.","Use print() to display that variable."],"inlineHints":["Use random(1,6) and assign the result to a variable.","Use print() to display that variable."],"developmentChecks":["Run several times. Check the generated values are within the range.","Run three more times. Each result must be a whole number from 1 to 6."],"tests":[["Run 1 (no input)","Integer 1–6 inclusive","Normal"],["Run 2 (no input)","Integer 1–6 inclusive","Normal"],["Run 3 (no input)","Integer 1–6 inclusive","Normal"]],"code":"roll = random(1,6)\nprint(roll)","extra":"Generate and display the total of two dice.","visual":{"kind":"example","lines":["DICE ROLL","1  2  3  4  5  6"],"caption":"Possible integer results"},"trace":{"input":"4","promptBefore":"Complete the trace table assuming random(1,6) returns ","headers":["Line","roll","Output"],"execution":[1,2],"algorithm":"Generate a random integer from 1 to 6 → Output roll."},"flow":{"kind":"sequence","steps":[["process","Generate random roll 1–6"],["io","Output roll"]]}}},{"id":"j277-54-ocr-erl","challenge_id":"j277-54","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"54","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Records","String manipulation"],"req":["Ask for the six-character record.","Extract the three-character ID and the three-character initials into separate variables.","Display the ID, then the initials on separate lines."],"hints":["Use input() to store the complete record as text.","Use substring(0,3) and substring(3,3). Each extracts three characters.","Use two print() statements."],"inlineHints":["Use input() to store the complete record as text.","Use substring(0,3) and substring(3,3). Each extracts three characters.","Use two print() statements."],"developmentChecks":["Enter 123ABC. Check the record is accepted.","Temporarily display the two extracted fields. Check 123 and ABC.","Run with 456XYZ. Check the two lines are 456 and XYZ."],"tests":[["123ABC","123\nABC","Normal"],["456XYZ","456\nXYZ","Normal"],["007JTK","007\nJTK","Normal"]],"code":"member = input(\"Record\")\nmemberID = member.substring(0,3)\ninitials = member.substring(3,3)\nprint(memberID)\nprint(initials)","extra":"Join the two fields with a hyphen.","visual":{"kind":"example","lines":["MEMBER RECORD","123 | ABC"],"caption":"One record with two fields"},"trace":{"input":"007JTK","headers":["Line","member","memberID","initials","Output"],"execution":[1,2,3,4,5],"algorithm":"Input record → Extract ID and initials → Output both fields."},"flow":{"kind":"sequence","steps":[["io","Input member record"],["process","Extract ID and initials"],["io","Output ID and initials"]]}}},{"id":"j277-55-ocr-erl","challenge_id":"j277-55","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"55","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Comparison and Boolean operators"],"req":["Ask for a whole-number temperature.","Use comparison operators and AND to calculate whether the temperature is in the range 10 to 20 inclusive.","Display the Boolean result (true or false)."],"hints":["Cast the input to an integer.","Combine (temperature >= 10) and (temperature <= 20) with AND.","Store the Boolean expression in a variable and print it directly."],"inlineHints":["Cast the input to an integer.","Combine (temperature >= 10) and (temperature <= 20) with AND.","Store the Boolean expression in a variable and print it directly."],"developmentChecks":["Enter 15. Check that the input is stored.","Temporarily print the Boolean expression. For 15 it should be true.","Run with 9, 10 and 21. Check false, true and false."],"tests":[["9","false","Normal"],["10","true","Boundary"],["20","true","Boundary"],["21","false","Normal"]],"code":"temperature = int(input(\"Temperature\"))\ninRange = (temperature >= 10) AND (temperature <= 20)\nprint(inRange)","extra":"Also display whether the reading is below zero.","visual":{"kind":"example","lines":["TEMPERATURE RANGE","10 – 20"],"caption":"Inclusive range"},"trace":{"input":"10","headers":["Line","temperature","inRange","Output"],"execution":[1,2,3],"algorithm":"Input temperature → Calculate Boolean expression → Output result."},"flow":{"kind":"sequence","steps":[["io","Input temperature"],["process","Calculate range result"],["io","Output Boolean result"]]}}},{"id":"j277-56-ocr-erl","challenge_id":"j277-56","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"56","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Arithmetic operators"],"req":["Ask for the number of pens.","Calculate the total cost.","Display Affordable if the total is £10 or less; otherwise display Too expensive."],"hints":["Use int(input(...)) to read a whole number.","Multiply the quantity by 2.","Compare the total with 10 using <= and use if, else and endif."],"inlineHints":["Use int(input(...)) to read a whole number.","Multiply the quantity by 2.","Compare the total with 10 using <= and use if, else and endif."],"developmentChecks":["Enter 3. Check that the quantity is stored.","Temporarily display the total. Three pens cost 6.","Remove the temporary print. Test 5 and 6 pens."],"tests":[["4","Affordable","Normal"],["5","Affordable","Boundary"],["6","Too expensive","Normal"]],"code":"quantity = int(input(\"Quantity\"))\ntotal = quantity * 2\nif total <= 10 then\n    print(\"Affordable\")\nelse\n    print(\"Too expensive\")\nendif","extra":"Display the amount left if the shopper can afford the pens.","visual":{"kind":"example","lines":["PENS: £2 EACH","Budget £10"],"caption":"Fixed price and budget"},"trace":{"input":"6","headers":["Line","quantity","total","total <= 10","Output"],"execution":[1,2,3,6],"algorithm":"Input quantity → Calculate total cost → Compare with budget → Output decision."},"flow":{"kind":"selection","steps":[["io","Input quantity"],["process","Calculate total cost"]],"decision":"Total cost ≤ £10?","yes":"Affordable","no":"Too expensive"}}},{"id":"j277-57-ocr-erl","challenge_id":"j277-57","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"57","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["1D arrays"],"req":["Declare a 1D array and store the three scores.","Ask for the index and retrieve the score.","Display Prize if the selected score is at least 12; otherwise display No prize."],"hints":["Use array scores[3] and assign each element individually.","Read an integer and access scores[index].","Use >= in an if statement."],"inlineHints":["Use array scores[3] and assign each element individually.","Read an integer and access scores[index].","Use >= in an if statement."],"developmentChecks":["Temporarily print scores[0]. Check 8.","Enter index 1 and temporarily print the score. Check 12.","Remove temporary prints. Test indices 0 and 1."],"tests":[["0","No prize","Normal"],["1","Prize","Normal"],["2","Prize","Normal"]],"code":"array scores[3]\nscores[0] = 8\nscores[1] = 12\nscores[2] = 15\nindex = int(input(\"Index\"))\nscore = scores[index]\nif score >= 12 then\n    print(\"Prize\")\nelse\n    print(\"No prize\")\nendif","extra":"Display the selected score as well.","visual":{"kind":"example","lines":["ARCADE SCORES","8    12    15"],"caption":"Indices 0, 1, 2"},"trace":{"input":"0","headers":["Line","index","score","score >= 12","Output"],"execution":[1,2,3,4,5,6,7,10],"algorithm":"Store scores → Input index → Retrieve score → Check prize threshold → Output decision."},"flow":{"kind":"selection","steps":[["process","Store three scores"],["io","Input index"],["process","Retrieve score"]],"decision":"Score ≥ 12?","yes":"Prize","no":"No prize"}}},{"id":"j277-58-ocr-erl","challenge_id":"j277-58","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"58","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["2D arrays"],"req":["Create the 2D array and store the four values.","Ask for row and column indices and retrieve the cell.","Display Free if the value is 0; otherwise display Booked."],"hints":["Use array seats[2,2] and assign each cell individually.","Use two int(input(...)) statements and seats[row,col].","Use == 0 in an if statement."],"inlineHints":["Use array seats[2,2] and assign each cell individually.","Use two int(input(...)) statements and seats[row,col].","Use == 0 in an if statement."],"developmentChecks":["Temporarily print seats[0,1]. Check 1.","Enter 1 then 1. Temporarily print the cell. Check 0.","Remove temporary prints. Try 0,1 and 1,1."],"tests":[["0, 0","Free","Normal"],["0, 1","Booked","Normal"],["1, 1","Free","Normal"]],"code":"array seats[2,2]\nseats[0,0] = 0\nseats[0,1] = 1\nseats[1,0] = 1\nseats[1,1] = 0\nrow = int(input(\"Row\"))\ncol = int(input(\"Column\"))\nseat = seats[row,col]\nif seat == 0 then\n    print(\"Free\")\nelse\n    print(\"Booked\")\nendif","extra":"Add a second seat to check.","visual":{"kind":"example","lines":["CINEMA SEATS","0  1  /  1  0"],"caption":"0 = free, 1 = booked"},"trace":{"input":"0, 1","multipleInputs":true,"headers":["Line","row","col","seat","Output"],"execution":[1,2,3,4,5,6,7,8,9,12],"algorithm":"Store seating plan → Input row and column → Read seat → Check if free → Output decision."},"flow":{"kind":"selection","steps":[["process","Store seating plan"],["io","Input row and column"],["process","Read selected seat"]],"decision":"Seat value = 0?","yes":"Free","no":"Booked"}}},{"id":"j277-59-ocr-erl","challenge_id":"j277-59","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"59","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Subprograms"],"req":["Define a function eligible(age) that returns the Boolean expression age >= 12.","Ask for an age and call the function.","Use the returned value to display Allowed or Adult needed."],"hints":["Use function eligible(age), return and endfunction.","Use int(input(...)) and store the returned Boolean in a variable.","Use if allowed then followed by else and endif."],"inlineHints":["Use function eligible(age), return and endfunction.","Use int(input(...)) and store the returned Boolean in a variable.","Use if allowed then followed by else and endif."],"developmentChecks":["Temporarily call eligible(12) and check the returned value is true.","Enter 11 and temporarily print the result. Check false.","Remove temporary prints. Test ages 11 and 12."],"tests":[["11","Adult needed","Normal"],["12","Allowed","Boundary"],["13","Allowed","Normal"]],"code":"function eligible(age)\n    return age >= 12\nendfunction\nyears = int(input(\"Age\"))\nallowed = eligible(years)\nif allowed then\n    print(\"Allowed\")\nelse\n    print(\"Adult needed\")\nendif","extra":"Change the function to check both a lower and an upper age limit.","visual":{"kind":"example","lines":["SWIMMING CLUB","Age 12+"],"caption":"Function returns a Boolean"},"trace":{"input":"11","headers":["Line","years","age (parameter)","allowed","Output"],"execution":[4,5,1,2,6,9],"algorithm":"Input age → Call eligibility function → Use returned Boolean → Output decision."},"flow":{"kind":"selection","steps":[["io","Input age"],["process","Call eligibility function"]],"decision":"Allowed?","yes":"Allowed","no":"Adult needed"}}},{"id":"j277-60-ocr-erl","challenge_id":"j277-60","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"60","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["File handling"],"req":["Open status.txt and read its first line.","Close the file.","Display Office open if the line is OPEN; otherwise display Office closed."],"hints":["Use open() and .readLine().","Use the file handle's .close() method.","Compare the saved string with \"OPEN\" using ==."],"inlineHints":["Use open() and .readLine().","Use the file handle's .close() method.","Compare the saved string with \"OPEN\" using ==."],"developmentChecks":["Create status.txt and temporarily display the read line.","Close the file after reading.","Remove the temporary print. Change the line to CLOSED and check the message."],"tests":[["First line: OPEN","Office open","Normal"],["First line: CLOSED","Office closed","Normal"]],"code":"statusFile = open(\"status.txt\")\nstatus = statusFile.readLine()\nstatusFile.close()\nif status == \"OPEN\" then\n    print(\"Office open\")\nelse\n    print(\"Office closed\")\nendif","extra":"Also display the stored status.","visual":{"kind":"example","lines":["status.txt","OPEN"],"caption":"One prepared line of text"},"trace":{"input":"CLOSED","promptBefore":"Complete the trace table assuming the first line of status.txt is ","headers":["Line","status","status == OPEN","Output"],"execution":[1,2,3,4,7],"algorithm":"Open file → Read status → Close file → Check status → Output decision."},"flow":{"kind":"selection","steps":[["process","Open status.txt"],["process","Read first line"],["process","Close file"]],"decision":"Status = OPEN?","yes":"Office open","no":"Office closed"}}},{"id":"j277-61-ocr-erl","challenge_id":"j277-61","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"61","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Random number generation"],"req":["Generate a random whole number from 1 to 6 and store it.","Display the roll.","Display Bonus for a roll of 6; otherwise display No bonus."],"hints":["Use random(1,6).","Use print(roll).","Use if roll == 6 then, else and endif."],"inlineHints":["Use random(1,6).","Use print(roll).","Use if roll == 6 then, else and endif."],"developmentChecks":["Run repeatedly and check all generated values are within the range.","Check the displayed number is the generated roll.","Run repeatedly and compare the bonus message with the displayed number."],"tests":[["Repeated runs; inspect displayed roll","Integer 1–6, then Bonus for 6 or No bonus otherwise","Normal"],["Temporary test: replace random(1,6) with 6; restore afterwards","6\nBonus","Boundary"],["Temporary test: replace random(1,6) with 1; restore afterwards","1\nNo bonus","Boundary"]],"code":"roll = random(1,6)\nprint(roll)\nif roll == 6 then\n    print(\"Bonus\")\nelse\n    print(\"No bonus\")\nendif","extra":"Give a bonus for a roll of 5 or 6.","visual":{"kind":"example","lines":["DICE BONUS","Roll a 6"],"caption":"Random result determines reward"},"trace":{"input":"6","promptBefore":"Complete the trace table assuming random(1,6) returns ","headers":["Line","roll","roll == 6","Output"],"execution":[1,2,3,4],"algorithm":"Generate roll → Display roll → Check for 6 → Output bonus message."},"flow":{"kind":"selection","steps":[["process","Generate roll 1–6"],["io","Output roll"]],"decision":"Roll = 6?","yes":"Bonus","no":"No bonus"}}},{"id":"j277-62-ocr-erl","challenge_id":"j277-62","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"62","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Records"],"req":["Ask for the membership record.","Extract its status field (the final character).","Display Active member if the status is A; otherwise display Expired member."],"hints":["Store the whole record as a string.","Use substring(3,1) to extract the fourth character.","Compare the extracted character with \"A\"."],"inlineHints":["Store the whole record as a string.","Use substring(3,1) to extract the fourth character.","Compare the extracted character with \"A\"."],"developmentChecks":["Enter 123A and check the record is stored.","Temporarily display the status. Check A.","Remove the temporary print. Test 123A and 123E."],"tests":[["123A","Active member","Normal"],["123E","Expired member","Normal"],["007A","Active member","Normal"]],"code":"member = input(\"Record\")\nstatus = member.substring(3,1)\nif status == \"A\" then\n    print(\"Active member\")\nelse\n    print(\"Expired member\")\nendif","extra":"Extract and display the member ID too.","visual":{"kind":"example","lines":["MEMBER RECORD","123 | A"],"caption":"ID field and status field"},"trace":{"input":"123E","headers":["Line","member","status","status == A","Output"],"execution":[1,2,3,6],"algorithm":"Input record → Extract status field → Check for A → Output decision."},"flow":{"kind":"selection","steps":[["io","Input member record"],["process","Extract status field"]],"decision":"Status = A?","yes":"Active member","no":"Expired member"}}},{"id":"j277-63-ocr-erl","challenge_id":"j277-63","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"63","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Input validation"],"req":["Ask for a registration code as text.","Perform a length check: exactly four characters.","Display Valid if the length is correct; otherwise display Invalid."],"hints":["Use input() without casting.","Use .length to find the number of characters.","Use if size == 4 then, else and endif."],"inlineHints":["Use input() without casting.","Use .length to find the number of characters.","Use if size == 4 then, else and endif."],"developmentChecks":["Enter ABCD. Check the input is stored.","Temporarily display the length. Check 4.","Remove the temporary print. Test three, four and five characters."],"tests":[["ABC","Invalid","Boundary"],["ABCD","Valid","Boundary"],["ABCDE","Invalid","Boundary"]],"code":"code = input(\"Registration code\")\nsize = code.length\nif size == 4 then\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif","extra":"Also require the first character to be S, checking length first.","visual":{"kind":"example","lines":["REGISTRATION CODE","Exactly 4 characters"],"caption":"Length check"},"trace":{"input":"ABC","headers":["Line","code","size","size == 4","Output"],"execution":[1,2,3,6],"algorithm":"Input code → Find length → Check exact length → Output validation result."},"flow":{"kind":"selection","steps":[["io","Input registration code"],["process","Find code length"]],"decision":"Length = 4?","yes":"Valid","no":"Invalid"}}},{"id":"j277-64-ocr-erl","challenge_id":"j277-64","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"64","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Comparison and Boolean operators"],"req":["Use a for loop to input three temperatures.","Calculate and display the Boolean result for each reading using AND."],"hints":["Use for i = 1 to 3 and next i.","Combine two comparisons with AND and print the result."],"inlineHints":["Use for i = 1 to 3 and next i.","Combine two comparisons with AND and print the result."],"developmentChecks":["Check the input prompt appears three times.","Try 9, 10 and 21. Check false, true, false."],"tests":[["9, 10, 21","false\ntrue\nfalse","Normal"],["10, 15, 20","true\ntrue\ntrue","Boundary"],["0, 22, 30","false\nfalse\nfalse","Normal"]],"code":"for i = 1 to 3\n    temperature = int(input(\"Temperature\"))\n    inRange = (temperature >= 10) AND (temperature <= 20)\n    print(inRange)\nnext i","extra":"Change the range to 5–15.","visual":{"kind":"example","lines":["TEMPERATURES","10 – 20"],"caption":"Inclusive range"},"trace":{"input":"9, 10, 21","multipleInputs":true,"headers":["Line","i","temperature","inRange","Output"],"execution":[1,2,3,4,1,2,3,4,1,2,3,4],"algorithm":"Repeat three times: input reading, calculate range result, output Boolean."},"flow":{"kind":"iteration","steps":[["process","Set counter = 1"]],"decision":"Counter ≤ 3?","loop":[["io","Input temperature"],["process","Calculate range result"],["io","Output Boolean"],["process","Increase counter by 1"]],"after":[]}}},{"id":"j277-65-ocr-erl","challenge_id":"j277-65","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"65","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["2D arrays"],"req":["Declare and fill the 2D array.","Ask for a row index.","Use a for loop to display its three values on separate lines."],"hints":["Use array pixels[2,3] and assign each cell.","Read the integer row index.","Loop from column 0 to 2 and print pixels[row,col]."],"inlineHints":["Use array pixels[2,3] and assign each cell.","Read the integer row index.","Loop from column 0 to 2 and print pixels[row,col]."],"developmentChecks":["Temporarily print pixels[1,2]. Check 6.","Enter 1 and check the stored index.","Remove temporary prints. Enter 1. Check 4, 5, 6."],"tests":[["0","1\n2\n3","Normal"],["1","4\n5\n6","Normal"]],"code":"array pixels[2,3]\npixels[0,0] = 1\npixels[0,1] = 2\npixels[0,2] = 3\npixels[1,0] = 4\npixels[1,1] = 5\npixels[1,2] = 6\nrow = int(input(\"Row\"))\nfor col = 0 to 2\n    print(pixels[row,col])\nnext col","extra":"Display both rows using two loops.","visual":{"kind":"example","lines":["PIXEL GRID","1 2 3 / 4 5 6"],"caption":"Two rows, three columns"},"trace":{"input":"1","headers":["Line","row","col","Output"],"execution":[1,2,3,4,5,6,7,8,9,10,9,10,9,10],"algorithm":"Store grid → Input row → Repeat for columns 0 to 2: output cell."},"flow":{"kind":"iteration","steps":[["process","Store pixel grid"],["io","Input row"],["process","Set column = 0"]],"decision":"Column ≤ 2?","loop":[["io","Output selected cell"],["process","Increase column by 1"]],"after":[]}}},{"id":"j277-66-ocr-erl","challenge_id":"j277-66","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"66","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Subprograms"],"req":["Define a procedure welcome() that displays Welcome.","Ask for the number of repetitions.","Use a for loop to call the procedure that many times."],"hints":["Use procedure welcome() and endprocedure.","Use int(input(...)).","Call welcome() inside the loop."],"inlineHints":["Use procedure welcome() and endprocedure.","Use int(input(...)).","Call welcome() inside the loop."],"developmentChecks":["Temporarily call the procedure once. Check Welcome.","Enter 2. Check the repetition count.","Remove the temporary call. Enter 2. Check two messages."],"tests":[["1","Welcome","Boundary"],["2","Welcome\nWelcome","Normal"],["3","Welcome\nWelcome\nWelcome","Boundary"]],"code":"procedure welcome()\n    print(\"Welcome\")\nendprocedure\ntimes = int(input(\"Repetitions\"))\nfor i = 1 to times\n    welcome()\nnext i","extra":"Add a second line to the procedure.","visual":{"kind":"example","lines":["EVENT DISPLAY","Welcome"],"caption":"Repeat a procedure call"},"trace":{"input":"2","headers":["Line","times","i","Output"],"execution":[4,5,6,1,2,5,6,1,2],"algorithm":"Input repetitions → Repeat the requested number of times: call welcome procedure."},"flow":{"kind":"iteration","steps":[["io","Input repetitions"],["process","Set counter = 1"]],"decision":"Counter ≤ repetitions?","loop":[["process","Call welcome procedure"],["process","Increase counter by 1"]],"after":[]}}},{"id":"j277-67-ocr-erl","challenge_id":"j277-67","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"67","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["File handling"],"req":["Open messages.txt.","Use a condition-controlled loop to read and display each line.","Close the file."],"hints":["Use open(\"messages.txt\").","Use while NOT file.endOfFile(), readLine() and print().","Use .close() after the loop."],"inlineHints":["Use open(\"messages.txt\").","Use while NOT file.endOfFile(), readLine() and print().","Use .close() after the loop."],"developmentChecks":["Create the file containing Hello and Welcome on separate lines.","Check both lines appear once.","Check close() is outside the loop."],"tests":[["Lines: Hello / Welcome","Hello\nWelcome","Normal"],["Lines: A","A","Normal"],["Empty file","No message output","Boundary"]],"code":"file = open(\"messages.txt\")\nwhile NOT file.endOfFile()\n    message = file.readLine()\n    print(message)\nendwhile\nfile.close()","extra":"Count the number of messages.","visual":{"kind":"example","lines":["messages.txt","Hello / Welcome"],"caption":"Prepared text file"},"trace":{"input":"Hello / Welcome","promptBefore":"Complete the trace table assuming the file contains these two lines in order: ","headers":["Line","message","Output"],"execution":[1,2,3,4,2,3,4,2,6],"algorithm":"Open file → While not at end: read and output line → Close file."},"flow":{"kind":"iteration","steps":[["process","Open messages.txt"]],"decision":"More lines?","loop":[["process","Read next line"],["io","Output message"]],"after":[["process","Close file"]]}}},{"id":"j277-68-ocr-erl","challenge_id":"j277-68","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"68","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Random number generation"],"req":["Use a for loop to repeat three times.","Generate a random integer between 1 and 6 and display it each time."],"hints":["Use for i = 1 to 3.","Assign random(1,6) to roll and print roll inside the loop."],"inlineHints":["Use for i = 1 to 3.","Assign random(1,6) to roll and print roll inside the loop."],"developmentChecks":["Temporarily display the counter. Check 1, 2, 3.","Remove the temporary print. Check three integers between 1 and 6."],"tests":[["Run 1 (no input)","3 integers in 1–6","Normal"],["Run 2 (no input)","3 integers in 1–6","Normal"],["Run 3 (no input)","3 integers in 1–6","Normal"]],"code":"for i = 1 to 3\n    roll = random(1,6)\n    print(roll)\nnext i","extra":"Calculate the total of the rolls.","visual":{"kind":"example","lines":["THREE DICE","1–6  1–6  1–6"],"caption":"Three random outcomes"},"trace":{"input":"2, 6, 1","promptBefore":"Complete the trace table assuming the random values returned in order are ","headers":["Line","i","roll","Output"],"execution":[1,2,3,1,2,3,1,2,3],"algorithm":"Repeat three times: generate a die roll and output it."},"flow":{"kind":"iteration","steps":[["process","Set counter = 1"]],"decision":"Counter ≤ 3?","loop":[["process","Generate roll 1–6"],["io","Output roll"],["process","Increase counter by 1"]],"after":[]}}},{"id":"j277-69-ocr-erl","challenge_id":"j277-69","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"69","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Records"],"req":["Use a for loop to read two membership records.","Extract the first three characters of each record and display its ID."],"hints":["Use for i = 1 to 2 and input().","Use substring(0,3) and print()."],"inlineHints":["Use for i = 1 to 2 and input().","Use substring(0,3) and print()."],"developmentChecks":["Check the prompt appears twice.","Enter 123A and 007E. Check 123 and 007."],"tests":[["123A, 007E","123\n007","Normal"],["001A, 002A","001\n002","Normal"],["999E, 100A","999\n100","Normal"]],"code":"for i = 1 to 2\n    member = input(\"Record\")\n    memberID = member.substring(0,3)\n    print(memberID)\nnext i","extra":"Display the status field too.","visual":{"kind":"example","lines":["MEMBER RECORDS","123A / 007E"],"caption":"ID plus status field"},"trace":{"input":"123A, 007E","multipleInputs":true,"headers":["Line","i","member","memberID","Output"],"execution":[1,2,3,4,1,2,3,4],"algorithm":"Repeat twice: input record, extract ID, output ID."},"flow":{"kind":"iteration","steps":[["process","Set counter = 1"]],"decision":"Counter ≤ 2?","loop":[["io","Input member record"],["process","Extract member ID"],["io","Output member ID"],["process","Increase counter by 1"]],"after":[]}}},{"id":"j277-70-ocr-erl","challenge_id":"j277-70","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"70","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Input validation"],"req":["Ask for a registration code.","Use a while loop to ask again while its length is not four.","Display Valid when the loop ends."],"hints":["Use input() to store the code.","Use while code.length != 4 and update code inside the loop.","Place print(\"Valid\") after endwhile."],"inlineHints":["Use input() to store the code.","Use while code.length != 4 and update code inside the loop.","Place print(\"Valid\") after endwhile."],"developmentChecks":["Enter ABC and check it is stored.","Enter ABC then ABCDE then ABCD. Check the prompt repeats.","Check Valid appears once after ABCD."],"tests":[["ABCD","Valid","Boundary"],["ABC, ABCD","Valid","Normal"],["ABCDE, ABC, WXYZ","Valid","Normal"]],"code":"code = input(\"Registration code\")\nwhile code.length != 4\n    code = input(\"Try again\")\nendwhile\nprint(\"Valid\")","extra":"Check a six-character code instead.","visual":{"kind":"example","lines":["REGISTRATION","4 characters"],"caption":"Retry until length is correct"},"trace":{"input":"ABC, ABCD","multipleInputs":true,"headers":["Line","code","length != 4","Output"],"execution":[1,2,3,2,5],"algorithm":"Input code → While length is not 4: input again → Output Valid."},"flow":{"kind":"iteration","steps":[["io","Input code"]],"decision":"Length ≠ 4?","loop":[["io","Input code again"]],"after":[["io","Output Valid"]]}}},{"id":"j277-71-ocr-erl","challenge_id":"j277-71","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"71","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Authentication"],"req":["Ask for the fictional password.","Use a condition-controlled loop to ask again while it is incorrect.","Display Access granted after the correct password is entered."],"hints":["Use input() to store a string.","Use while password != \"code7\" and update password inside the loop.","Place print(\"Access granted\") after endwhile."],"inlineHints":["Use input() to store a string.","Use while password != \"code7\" and update password inside the loop.","Place print(\"Access granted\") after endwhile."],"developmentChecks":["Check the first prompt appears.","Enter wrong then code7. Check the second prompt appears.","Check Access granted appears once after code7."],"tests":[["code7","Access granted","Normal"],["wrong, code7","Access granted","Normal"],["Code7, nope, code7","Access granted","Normal"]],"code":"password = input(\"Training password\")\nwhile password != \"code7\"\n    password = input(\"Try again\")\nendwhile\nprint(\"Access granted\")","extra":"Consider why real logins limit repeated attempts.","visual":{"kind":"example","lines":["TRAINING LOGIN","Password: •••••"],"caption":"Fictional practice account"},"trace":{"input":"wrong, code7","multipleInputs":true,"headers":["Line","password","password != code7","Output"],"execution":[1,2,3,2,5],"algorithm":"Input password → While incorrect: input again → Output Access granted."},"flow":{"kind":"iteration","steps":[["io","Input training password"]],"decision":"Password incorrect?","loop":[["io","Input password again"]],"after":[["io","Output Access granted"]]}}},{"id":"j277-72-ocr-erl","challenge_id":"j277-72","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"72","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Variables, constants, input and output"],"req":["Ask for the visitor's name and the room they are visiting. Choose a meaningful variable name for each.","Display the name followed by the room, on separate lines."],"hints":["Use two input() statements. Names and room codes are strings.","Use two print() statements, in the required order."],"inlineHints":["Use two input() statements. Names and room codes are strings.","Use two print() statements, in the required order."],"developmentChecks":["Enter Alex and C2. Check both prompts appear.","Check Alex and C2 appear on separate lines in that order."],"tests":[["Alex, C2","Alex\nC2","Normal"],["Sam, A1","Sam\nA1","Normal"],["Jo, B12","Jo\nB12","Normal"]],"code":"visitorName = input(\"Visitor name\")\nroomCode = input(\"Room\")\nprint(visitorName)\nprint(roomCode)","extra":"Add a third input for the reason for the visit.","visual":{"kind":"example","lines":["VISITOR LABEL","Alex / C2"],"caption":"Two separately named inputs"},"trace":{"input":"Alex, C2","multipleInputs":true,"headers":["Line","visitorName","roomCode","Output"],"execution":[1,2,3,4],"algorithm":"Input visitor name → Input room code → Output name → Output room code."},"flow":{"kind":"sequence","steps":[["io","Input visitor name"],["io","Input room code"],["io","Output name"],["io","Output room code"]]},"learningFocus":"Choose meaningful identifiers for two string inputs; output values in the required order."}},{"id":"j277-73-ocr-erl","challenge_id":"j277-73","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"73","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Variables, constants, input and output"],"req":["Declare a meaningful constant for 60 minutes per hour.","Ask for the hours and extra minutes. Use meaningful variable names.","Convert the hours into minutes, add the extra minutes, and display the total."],"hints":["Use const followed by a meaningful name and = 60.","Use int(input(...)) for both whole-number inputs.","Multiply the hours by the constant, then add the extra minutes."],"inlineHints":["Use const followed by a meaningful name and = 60.","Use int(input(...)) for both whole-number inputs.","Multiply the hours by the constant, then add the extra minutes."],"developmentChecks":["Temporarily print the constant. Check 60.","Enter 1 and 30. Check both values are stored.","Remove temporary prints. Check that 1 hour and 30 minutes gives 90."],"tests":[["0, 0","0","Boundary"],["1, 30","90","Normal"],["2, 15","135","Normal"]],"code":"const minutesPerHour = 60\nhours = int(input(\"Hours\"))\nextraMinutes = int(input(\"Extra minutes\"))\ntotalMinutes = hours * minutesPerHour + extraMinutes\nprint(totalMinutes)","extra":"Also convert the total minutes to seconds.","visual":{"kind":"example","lines":["JOURNEY TIME","1 h 30 min"],"caption":"A constant conversion factor"},"trace":{"input":"1, 30","multipleInputs":true,"headers":["Line","minutesPerHour","hours","extraMinutes","totalMinutes","Output"],"execution":[1,2,3,4,5],"algorithm":"Set conversion constant → Input hours and minutes → Calculate total minutes → Output total."},"flow":{"kind":"sequence","steps":[["process","Set minutes per hour = 60"],["io","Input hours and minutes"],["process","Calculate total minutes"],["io","Output total minutes"]]},"learningFocus":"Use two numeric inputs, a named constant and an intermediate calculation."}},{"id":"j277-74-ocr-erl","challenge_id":"j277-74","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"74","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Variables, constants, input and output"],"req":["Declare meaningful constants for the adult and child ticket prices.","Ask for the number of adult tickets and child tickets.","Calculate and display the total cost in pounds."],"hints":["Use const for both fixed prices.","Use two integer inputs; each represents a different ticket quantity.","Multiply each quantity by its own price, then add the two costs."],"inlineHints":["Use const for both fixed prices.","Use two integer inputs; each represents a different ticket quantity.","Multiply each quantity by its own price, then add the two costs."],"developmentChecks":["Temporarily print both constants. Check 8 and 5.","Enter 2 adults and 1 child. Check both inputs.","Remove temporary prints. The total should be 21."],"tests":[["0, 0","0","Boundary"],["2, 1","21","Normal"],["1, 3","23","Normal"]],"code":"const adultPrice = 8\nconst childPrice = 5\nadultTickets = int(input(\"Adult tickets\"))\nchildTickets = int(input(\"Child tickets\"))\ntotalCost = adultTickets * adultPrice + childTickets * childPrice\nprint(totalCost)","extra":"Display the cost of adult tickets and child tickets separately.","visual":{"kind":"example","lines":["CINEMA PRICES","Adult £8 / Child £5"],"caption":"Two fixed prices, two changing quantities"},"trace":{"input":"2, 1","multipleInputs":true,"headers":["Line","adultPrice","childPrice","adultTickets","childTickets","totalCost","Output"],"execution":[1,2,3,4,5,6],"algorithm":"Set fixed prices → Input quantities → Calculate total cost → Output cost."},"flow":{"kind":"sequence","steps":[["process","Set adult and child prices"],["io","Input both ticket quantities"],["process","Calculate total cost"],["io","Output total cost"]]},"learningFocus":"Distinguish two constants from two changing quantities and name a calculated result."}},{"id":"j277-75-ocr-erl","challenge_id":"j277-75","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"75","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Variables, constants, input and output"],"req":["Declare a constant for each ticket price.","Ask whether the visitor is a member (Y or N).","Display the correct price using selection and your constants."],"hints":["Use const to store the two fixed prices.","Use input() to store the membership response.","Compare the response with \"Y\" and output the relevant price."],"inlineHints":["Use const to store the two fixed prices.","Use input() to store the membership response.","Compare the response with \"Y\" and output the relevant price."],"developmentChecks":["Temporarily print the fixed prices. Check 2 and 3.","Enter Y and check the stored response.","Remove temporary prints. Check that Y gives 2 and N gives 3."],"tests":[["Y","2","Normal"],["N","3","Normal"]],"code":"const memberPrice = 2\nconst standardPrice = 3\nmembership = input(\"Member? Y/N\")\nif membership == \"Y\" then\n    print(memberPrice)\nelse\n    print(standardPrice)\nendif","extra":"Display the appropriate ticket description as well.","visual":{"kind":"example","lines":["FAIR TICKETS","Member £2 / Other £3"],"caption":"Select a fixed price"},"trace":{"input":"N","headers":["Line","memberPrice","standardPrice","membership","Output"],"execution":[1,2,3,4,7],"algorithm":"Set prices → Input membership → Choose and output correct price."},"flow":{"kind":"selection","steps":[["process","Set ticket prices"],["io","Input membership"]],"decision":"Member = Y?","yes":"Output member price","no":"Output standard price"},"learningFocus":"Use a string input to choose between two named constants."}},{"id":"j277-76-ocr-erl","challenge_id":"j277-76","language_id":"ocr-erl","curriculum_ids":["j277"],"legacy_id":"76","paradigm":"procedural","runtime":"ocr-erl","framework":null,"source_fields":{"level":1,"topics":["Variables, constants, input and output"],"req":["Declare a constant for the room capacity.","Ask for the number of people attending.","Display Fits if the number is no greater than the capacity; otherwise display Too many."],"hints":["Use const capacity = 20 or an equally meaningful name.","Read a whole number with int(input(...)).","Use <= in an if statement to include the capacity itself."],"inlineHints":["Use const capacity = 20 or an equally meaningful name.","Read a whole number with int(input(...)).","Use <= in an if statement to include the capacity itself."],"developmentChecks":["Temporarily print the capacity. Check 20.","Enter 20 and check it is stored.","Remove temporary prints. Check that 20 fits and 21 does not."],"tests":[["19","Fits","Normal"],["20","Fits","Boundary"],["21","Too many","Normal"]],"code":"const roomCapacity = 20\nattendeeCount = int(input(\"Attendees\"))\nif attendeeCount <= roomCapacity then\n    print(\"Fits\")\nelse\n    print(\"Too many\")\nendif","extra":"Display the number of free places when the group fits.","visual":{"kind":"example","lines":["MEETING ROOM","Capacity 20"],"caption":"Boundary comparison using a constant"},"trace":{"input":"21","headers":["Line","roomCapacity","attendeeCount","Output"],"execution":[1,2,3,6],"algorithm":"Set capacity → Input attendee count → Compare with capacity → Output decision."},"flow":{"kind":"selection","steps":[["process","Set room capacity"],["io","Input attendee count"]],"decision":"Count ≤ capacity?","yes":"Fits","no":"Too many"},"learningFocus":"Choose a meaningful constant for a limit and compare a changing input with it."}}]
+[
+  {
+    "id": "j277-39-ocr-erl",
+    "challenge_id": "j277-39",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "39",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Arrays",
+        "Iteration",
+        "Variables"
+      ],
+      "req": [
+        "Create a one-dimensional array containing the 6 scores shown above.",
+        "Use a loop to display each score on a separate line, in the original order."
+      ],
+      "tests": [
+        [
+          "Run program",
+          "3, 8, 2, 6, 4, 9 (one per line)",
+          null
+        ],
+        [
+          "First value",
+          "3",
+          null
+        ],
+        [
+          "Last value",
+          "9",
+          null
+        ]
+      ],
+      "hints": [
+        "An array is like a row of numbered boxes. Create 6 boxes with array scores[6]. The first index is 0, so try scores[0] = 3. Store the other scores in order.",
+        "Rather than writing a print statement for every score, use count-controlled iteration. Try for i = 0 to 5. Inside the loop, print(scores[i]) displays the current box. Finish with next i."
+      ],
+      "code": "array scores[6]\nscores[0] = 3\nscores[1] = 8\nscores[2] = 2\nscores[3] = 6\nscores[4] = 4\nscores[5] = 9\nfor i = 0 to 5\n    print(scores[i])\nnext i",
+      "extra": "Display the scores in reverse order.",
+      "visual": {
+        "kind": "array",
+        "values": [
+          3,
+          8,
+          2,
+          6,
+          4,
+          9
+        ]
+      },
+      "inlineHints": [
+        "An array is like a row of numbered boxes. Create 6 boxes with array scores[6]. The first index is 0, so try scores[0] = 3. Store the other scores in order.",
+        "Rather than writing a print statement for every score, use count-controlled iteration. Try for i = 0 to 5. Inside the loop, print(scores[i]) displays the current box. Finish with next i."
+      ],
+      "developmentChecks": [
+        "Try print(scores[0]). Does it show 3? Remove this test line afterwards.",
+        "Press Run. Do all the scores appear in order, once each?"
+      ],
+      "trace": {
+        "input": "Run program",
+        "promptBefore": "Complete the trace table for this terminal test (no keyboard input is needed): ",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "scores",
+          "i",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          8,
+          9,
+          8,
+          9,
+          8,
+          9,
+          8,
+          9,
+          8,
+          9
+        ],
+        "algorithm": "Declare and initialise array → Visit each index → Output each array element."
+      }
+    }
+  },
+  {
+    "id": "j277-40-ocr-erl",
+    "challenge_id": "j277-40",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "40",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Subprograms"
+      ],
+      "req": [
+        "Create a procedure called showMenu(). It needs no parameters.",
+        "Inside it, show \"1 Play\" and \"2 Quit\" on separate lines.",
+        "Call showMenu() twice in the main program."
+      ],
+      "tests": [
+        [
+          "First call",
+          "1 Play / 2 Quit",
+          null
+        ],
+        [
+          "Second call",
+          "1 Play / 2 Quit",
+          null
+        ],
+        [
+          "Whole program",
+          "Four lines in total",
+          null
+        ]
+      ],
+      "hints": [
+        "A procedure is a named block of code you can reuse. Start with procedure showMenu() and finish with endprocedure. The empty brackets mean it has no parameters.",
+        "You want each menu option on its own line. Use one print() statement for each option inside the procedure. For example: print(\"1 Play\")",
+        "Creating a procedure does not run it. You must call it. Write showMenu() after endprocedure, then call it once more."
+      ],
+      "code": "procedure showMenu()\n    print(\"1 Play\")\n    print(\"2 Quit\")\nendprocedure\nshowMenu()\nshowMenu()",
+      "extra": "Add a third option to the procedure.",
+      "visual": {
+        "kind": "procedure",
+        "lines": [
+          "1 Play",
+          "2 Quit"
+        ]
+      },
+      "inlineHints": [
+        "A procedure is a named block of code you can reuse. Start with procedure showMenu() and finish with endprocedure. The empty brackets mean it has no parameters.",
+        "You want each menu option on its own line. Use one print() statement for each option inside the procedure. For example: print(\"1 Play\")",
+        "Creating a procedure does not run it. You must call it. Write showMenu() after endprocedure, then call it once more."
+      ],
+      "developmentChecks": [
+        "Finish the procedure with endprocedure. Press Run. Are there any errors?",
+        "Call the procedure once to try it. Do both menu choices appear?",
+        "Press Run. Does the menu appear twice?"
+      ],
+      "trace": {
+        "input": "Whole program",
+        "promptBefore": "Complete the output trace table for this terminal test (no variables or keyboard input): ",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "Output"
+        ],
+        "execution": [
+          5,
+          1,
+          2,
+          3,
+          6,
+          1,
+          2,
+          3
+        ],
+        "algorithm": "Define procedure → Call procedure twice → Output two menu lines per call."
+      }
+    }
+  },
+  {
+    "id": "j277-41-ocr-erl",
+    "challenge_id": "j277-41",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "41",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Subprograms"
+      ],
+      "req": [
+        "Create a procedure called showOptions(). It needs no parameters.",
+        "Inside it, show \"1 Borrow\" and \"2 Return\" on separate lines.",
+        "Call showOptions() twice in the main program."
+      ],
+      "tests": [
+        [
+          "First call",
+          "1 Borrow / 2 Return",
+          null
+        ],
+        [
+          "Second call",
+          "1 Borrow / 2 Return",
+          null
+        ],
+        [
+          "Whole program",
+          "Four lines in total",
+          null
+        ]
+      ],
+      "hints": [
+        "A procedure is a named block of code you can reuse. Start with procedure showOptions() and finish with endprocedure. The empty brackets mean it has no parameters.",
+        "You want each menu option on its own line. Use one print() statement for each option inside the procedure. For example: print(\"1 Borrow\")",
+        "Creating a procedure does not run it. You must call it. Write showOptions() after endprocedure, then call it once more."
+      ],
+      "code": "procedure showOptions()\n    print(\"1 Borrow\")\n    print(\"2 Return\")\nendprocedure\nshowOptions()\nshowOptions()",
+      "extra": "Add a third option to the procedure.",
+      "visual": {
+        "kind": "procedure",
+        "lines": [
+          "1 Borrow",
+          "2 Return"
+        ]
+      },
+      "inlineHints": [
+        "A procedure is a named block of code you can reuse. Start with procedure showOptions() and finish with endprocedure. The empty brackets mean it has no parameters.",
+        "You want each menu option on its own line. Use one print() statement for each option inside the procedure. For example: print(\"1 Borrow\")",
+        "Creating a procedure does not run it. You must call it. Write showOptions() after endprocedure, then call it once more."
+      ],
+      "developmentChecks": [
+        "Finish the procedure with endprocedure. Press Run. Are there any errors?",
+        "Call the procedure once to try it. Do both menu choices appear?",
+        "Press Run. Does the menu appear twice?"
+      ],
+      "trace": {
+        "input": "Whole program",
+        "promptBefore": "Complete the output trace table for this terminal test (no variables or keyboard input): ",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "Output"
+        ],
+        "execution": [
+          5,
+          1,
+          2,
+          3,
+          6,
+          1,
+          2,
+          3
+        ],
+        "algorithm": "Define procedure → Call procedure twice → Output two menu lines per call."
+      }
+    }
+  },
+  {
+    "id": "j277-42-ocr-erl",
+    "challenge_id": "j277-42",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "42",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Subprograms"
+      ],
+      "req": [
+        "Create a procedure called showMenu(). It needs no parameters.",
+        "Inside it, show \"1 Drinks\" and \"2 Snacks\" on separate lines.",
+        "Call showMenu() twice in the main program."
+      ],
+      "tests": [
+        [
+          "First call",
+          "1 Drinks / 2 Snacks",
+          null
+        ],
+        [
+          "Second call",
+          "1 Drinks / 2 Snacks",
+          null
+        ],
+        [
+          "Whole program",
+          "Four lines in total",
+          null
+        ]
+      ],
+      "hints": [
+        "A procedure is a named block of code you can reuse. Start with procedure showMenu() and finish with endprocedure. The empty brackets mean it has no parameters.",
+        "You want each menu option on its own line. Use one print() statement for each option inside the procedure. For example: print(\"1 Drinks\")",
+        "Creating a procedure does not run it. You must call it. Write showMenu() after endprocedure, then call it once more."
+      ],
+      "code": "procedure showMenu()\n    print(\"1 Drinks\")\n    print(\"2 Snacks\")\nendprocedure\nshowMenu()\nshowMenu()",
+      "extra": "Add a third option to the procedure.",
+      "visual": {
+        "kind": "procedure",
+        "lines": [
+          "1 Drinks",
+          "2 Snacks"
+        ]
+      },
+      "inlineHints": [
+        "A procedure is a named block of code you can reuse. Start with procedure showMenu() and finish with endprocedure. The empty brackets mean it has no parameters.",
+        "You want each menu option on its own line. Use one print() statement for each option inside the procedure. For example: print(\"1 Drinks\")",
+        "Creating a procedure does not run it. You must call it. Write showMenu() after endprocedure, then call it once more."
+      ],
+      "developmentChecks": [
+        "Finish the procedure with endprocedure. Press Run. Are there any errors?",
+        "Call the procedure once to try it. Do both menu choices appear?",
+        "Press Run. Does the menu appear twice?"
+      ],
+      "trace": {
+        "input": "Whole program",
+        "promptBefore": "Complete the output trace table for this terminal test (no variables or keyboard input): ",
+        "multipleInputs": false,
+        "headers": [
+          "Line",
+          "Output"
+        ],
+        "execution": [
+          5,
+          1,
+          2,
+          3,
+          6,
+          1,
+          2,
+          3
+        ],
+        "algorithm": "Define procedure → Call procedure twice → Output two menu lines per call."
+      }
+    }
+  },
+  {
+    "id": "j277-43-ocr-erl",
+    "challenge_id": "j277-43",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "43",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Subprograms",
+        "Selection",
+        "Iteration"
+      ],
+      "req": [
+        "Create a Boolean function canEnter(value). Return true if value is 12 or more. Otherwise return false.",
+        "In the main program, use a loop to ask for five whole numbers. Call your function for each one.",
+        "Show Accepted or Rejected for each number. Count and show how many are accepted."
+      ],
+      "tests": [
+        [
+          "12, 12, 12, 12, 12",
+          "All accepted; total 5",
+          "Normal"
+        ],
+        [
+          "11, 11, 11, 11, 11",
+          "All rejected; total 0",
+          "Normal"
+        ],
+        [
+          "11, 12, 13, 0, 12",
+          "Rejected, Accepted, Accepted, Rejected, Accepted; total 3",
+          "Normal"
+        ],
+        [
+          "14, 14, 14, 14, 14",
+          "All accepted; total 5",
+          "Normal"
+        ]
+      ],
+      "hints": [
+        "A Boolean has only two possible values: true or false. A comparison can produce a Boolean result directly. How can your function return that result?",
+        "You know there are five inputs, so use count-controlled iteration. Each input is text until you cast it to an integer. Pass each value as an argument to your function.",
+        "Use the Boolean returned by your function to make a decision. How will you keep a count of the accepted values without counting rejected ones?"
+      ],
+      "code": "function canEnter(value)\n    return value >= 12\nendfunction\ncount = 0\nfor i = 1 to 5\n    value = int(input(\"age\"))\n    if canEnter(value) then\n        print(\"Accepted\")\n        count = count + 1\n    else\n        print(\"Rejected\")\n    endif\nnext i\nprint(count)",
+      "extra": "Display the percentage accepted.",
+      "visual": {
+        "kind": "threshold",
+        "threshold": 12
+      },
+      "inlineHints": [
+        "A Boolean has only two possible values: true or false. A comparison can produce a Boolean result directly. How can your function return that result?",
+        "You know there are five inputs, so use count-controlled iteration. Each input is text until you cast it to an integer. Pass each value as an argument to your function.",
+        "Use the Boolean returned by your function to make a decision. How will you keep a count of the accepted values without counting rejected ones?"
+      ],
+      "developmentChecks": [
+        "Call your function with 11 and 12. Do you get false, then true?",
+        "Run the loop. Check that the function is called for all five numbers.",
+        "Try a mixture of accepted and rejected numbers. Does the final count match yours?"
+      ],
+      "trace": {
+        "input": "11, 12, 13, 0, 12",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "count",
+          "i",
+          "value",
+          "Output"
+        ],
+        "execution": [
+          4,
+          5,
+          6,
+          7,
+          1,
+          2,
+          11,
+          5,
+          6,
+          7,
+          1,
+          2,
+          8,
+          9,
+          5,
+          6,
+          7,
+          1,
+          2,
+          8,
+          9,
+          5,
+          6,
+          7,
+          1,
+          2,
+          11,
+          5,
+          6,
+          7,
+          1,
+          2,
+          8,
+          9,
+          14
+        ],
+        "algorithm": "Repeat for five values → Call validation function → Output acceptance or rejection → Increment accepted count → Output final count."
+      }
+    }
+  },
+  {
+    "id": "j277-44-ocr-erl",
+    "challenge_id": "j277-44",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "44",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Subprograms",
+        "Selection",
+        "Iteration"
+      ],
+      "req": [
+        "Create a Boolean function hasPassed(value). Return true if value is 7 or more. Otherwise return false.",
+        "In the main program, use a loop to ask for five whole numbers. Call your function for each one.",
+        "Show Accepted or Rejected for each number. Count and show how many are accepted."
+      ],
+      "tests": [
+        [
+          "7, 7, 7, 7, 7",
+          "All accepted; total 5",
+          "Normal"
+        ],
+        [
+          "6, 6, 6, 6, 6",
+          "All rejected; total 0",
+          "Normal"
+        ],
+        [
+          "6, 7, 8, 0, 7",
+          "Rejected, Accepted, Accepted, Rejected, Accepted; total 3",
+          "Normal"
+        ],
+        [
+          "9, 9, 9, 9, 9",
+          "All accepted; total 5",
+          "Normal"
+        ]
+      ],
+      "hints": [
+        "A Boolean has only two possible values: true or false. A comparison can produce a Boolean result directly. How can your function return that result?",
+        "You know there are five inputs, so use count-controlled iteration. Each input is text until you cast it to an integer. Pass each value as an argument to your function.",
+        "Use the Boolean returned by your function to make a decision. How will you keep a count of the accepted values without counting rejected ones?"
+      ],
+      "code": "function hasPassed(value)\n    return value >= 7\nendfunction\ncount = 0\nfor i = 1 to 5\n    value = int(input(\"score\"))\n    if hasPassed(value) then\n        print(\"Accepted\")\n        count = count + 1\n    else\n        print(\"Rejected\")\n    endif\nnext i\nprint(count)",
+      "extra": "Display the percentage accepted.",
+      "visual": {
+        "kind": "threshold",
+        "threshold": 7
+      },
+      "inlineHints": [
+        "A Boolean has only two possible values: true or false. A comparison can produce a Boolean result directly. How can your function return that result?",
+        "You know there are five inputs, so use count-controlled iteration. Each input is text until you cast it to an integer. Pass each value as an argument to your function.",
+        "Use the Boolean returned by your function to make a decision. How will you keep a count of the accepted values without counting rejected ones?"
+      ],
+      "developmentChecks": [
+        "Call your function with 6 and 7. Do you get false, then true?",
+        "Run the loop. Check that the function is called for all five numbers.",
+        "Try a mixture of accepted and rejected numbers. Does the final count match yours?"
+      ],
+      "trace": {
+        "input": "6, 7, 8, 0, 7",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "count",
+          "i",
+          "value",
+          "Output"
+        ],
+        "execution": [
+          4,
+          5,
+          6,
+          7,
+          1,
+          2,
+          11,
+          5,
+          6,
+          7,
+          1,
+          2,
+          8,
+          9,
+          5,
+          6,
+          7,
+          1,
+          2,
+          8,
+          9,
+          5,
+          6,
+          7,
+          1,
+          2,
+          11,
+          5,
+          6,
+          7,
+          1,
+          2,
+          8,
+          9,
+          14
+        ],
+        "algorithm": "Repeat for five values → Call validation function → Output acceptance or rejection → Increment accepted count → Output final count."
+      }
+    }
+  },
+  {
+    "id": "j277-45-ocr-erl",
+    "challenge_id": "j277-45",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "45",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 3,
+      "topics": [
+        "Subprograms",
+        "Selection",
+        "Iteration"
+      ],
+      "req": [
+        "Create a Boolean function qualifies(value). Return true if value is 15 or more. Otherwise return false.",
+        "In the main program, use a loop to ask for five whole numbers. Call your function for each one.",
+        "Show Accepted or Rejected for each number. Count and show how many are accepted."
+      ],
+      "tests": [
+        [
+          "15, 15, 15, 15, 15",
+          "All accepted; total 5",
+          "Normal"
+        ],
+        [
+          "14, 14, 14, 14, 14",
+          "All rejected; total 0",
+          "Normal"
+        ],
+        [
+          "14, 15, 16, 0, 15",
+          "Rejected, Accepted, Accepted, Rejected, Accepted; total 3",
+          "Normal"
+        ],
+        [
+          "17, 17, 17, 17, 17",
+          "All accepted; total 5",
+          "Normal"
+        ]
+      ],
+      "hints": [
+        "A Boolean has only two possible values: true or false. A comparison can produce a Boolean result directly. How can your function return that result?",
+        "You know there are five inputs, so use count-controlled iteration. Each input is text until you cast it to an integer. Pass each value as an argument to your function.",
+        "Use the Boolean returned by your function to make a decision. How will you keep a count of the accepted values without counting rejected ones?"
+      ],
+      "code": "function qualifies(value)\n    return value >= 15\nendfunction\ncount = 0\nfor i = 1 to 5\n    value = int(input(\"score\"))\n    if qualifies(value) then\n        print(\"Accepted\")\n        count = count + 1\n    else\n        print(\"Rejected\")\n    endif\nnext i\nprint(count)",
+      "extra": "Display the percentage accepted.",
+      "visual": {
+        "kind": "threshold",
+        "threshold": 15
+      },
+      "inlineHints": [
+        "A Boolean has only two possible values: true or false. A comparison can produce a Boolean result directly. How can your function return that result?",
+        "You know there are five inputs, so use count-controlled iteration. Each input is text until you cast it to an integer. Pass each value as an argument to your function.",
+        "Use the Boolean returned by your function to make a decision. How will you keep a count of the accepted values without counting rejected ones?"
+      ],
+      "developmentChecks": [
+        "Call your function with 14 and 15. Do you get false, then true?",
+        "Run the loop. Check that the function is called for all five numbers.",
+        "Try a mixture of accepted and rejected numbers. Does the final count match yours?"
+      ],
+      "trace": {
+        "input": "14, 15, 16, 0, 15",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "count",
+          "i",
+          "value",
+          "Output"
+        ],
+        "execution": [
+          4,
+          5,
+          6,
+          7,
+          1,
+          2,
+          11,
+          5,
+          6,
+          7,
+          1,
+          2,
+          8,
+          9,
+          5,
+          6,
+          7,
+          1,
+          2,
+          8,
+          9,
+          5,
+          6,
+          7,
+          1,
+          2,
+          11,
+          5,
+          6,
+          7,
+          1,
+          2,
+          8,
+          9,
+          14
+        ],
+        "algorithm": "Repeat for five values → Call validation function → Output acceptance or rejection → Increment accepted count → Output final count."
+      }
+    }
+  },
+  {
+    "id": "j277-46-ocr-erl",
+    "challenge_id": "j277-46",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "46",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "String manipulation"
+      ],
+      "req": [
+        "Input the person's name.",
+        "Find and display the number of characters in the name, including spaces."
+      ],
+      "tests": [
+        [
+          "A",
+          "1",
+          "Boundary"
+        ],
+        [
+          "Ada",
+          "3",
+          "Normal"
+        ],
+        [
+          "Jo Lee",
+          "6",
+          "Normal"
+        ]
+      ],
+      "hints": [
+        "Use input() to store text in a variable.",
+        "A string's .length property gives the number of characters, including spaces."
+      ],
+      "code": "name = input(\"Name\")\nsize = name.length\nprint(size)",
+      "extra": "Display the name in uppercase as well.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "NAME BADGE",
+          "Ada"
+        ],
+        "caption": "Example name"
+      },
+      "inlineHints": [
+        "Use input() to store text in a variable.",
+        "A string's .length property gives the number of characters, including spaces."
+      ],
+      "developmentChecks": [
+        "Run the program. Can you enter a name?",
+        "Enter Ada. Does the program display 3?"
+      ],
+      "trace": {
+        "input": "Ada",
+        "headers": [
+          "Line",
+          "name",
+          "size",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3
+        ],
+        "algorithm": "Input name → Find length → Output length."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input name"
+          ],
+          [
+            "process",
+            "Find name length"
+          ],
+          [
+            "io",
+            "Output length"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-47-ocr-erl",
+    "challenge_id": "j277-47",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "47",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "String manipulation"
+      ],
+      "req": [
+        "Ask for a library reference.",
+        "Extract its first character.",
+        "Display Fiction if it is F; otherwise display Other."
+      ],
+      "tests": [
+        [
+          "F",
+          "Fiction",
+          "Boundary"
+        ],
+        [
+          "F12",
+          "Fiction",
+          "Normal"
+        ],
+        [
+          "N7",
+          "Other",
+          "Normal"
+        ]
+      ],
+      "hints": [
+        "Use input() to store the reference as a string.",
+        "Use .substring(0,1) to extract one character from index 0.",
+        "Use if, else and endif to choose the output. Use == to compare strings."
+      ],
+      "code": "reference = input(\"Reference\")\nfirst = reference.substring(0,1)\nif first == \"F\" then\n    print(\"Fiction\")\nelse\n    print(\"Other\")\nendif",
+      "extra": "Recognise lowercase f as well.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "LIBRARY REFERENCE",
+          "F12"
+        ],
+        "caption": "First character identifies the section"
+      },
+      "inlineHints": [
+        "Use input() to store the reference as a string.",
+        "Use .substring(0,1) to extract one character from index 0.",
+        "Use if, else and endif to choose the output. Use == to compare strings."
+      ],
+      "developmentChecks": [
+        "Enter F12. Is the reference accepted?",
+        "Temporarily print the extracted character. For F12 it should be F.",
+        "Remove the temporary print. Try F12 and N7. Check both messages."
+      ],
+      "trace": {
+        "input": "N7",
+        "headers": [
+          "Line",
+          "reference",
+          "first",
+          "first == F",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "algorithm": "Input reference → Extract first character → If F output Fiction, otherwise Other."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input reference"
+          ],
+          [
+            "process",
+            "Extract first character"
+          ]
+        ],
+        "decision": "First character = F?",
+        "yes": "Output Fiction",
+        "no": "Output Other"
+      }
+    }
+  },
+  {
+    "id": "j277-48-ocr-erl",
+    "challenge_id": "j277-48",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "48",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "String manipulation"
+      ],
+      "req": [
+        "Ask for a word.",
+        "Use count-controlled iteration to visit each character in order.",
+        "Display each character on a separate line."
+      ],
+      "tests": [
+        [
+          "A",
+          "A",
+          "Boundary"
+        ],
+        [
+          "CAT",
+          "C\nA\nT",
+          "Normal"
+        ],
+        [
+          "CODE",
+          "C\nO\nD\nE",
+          "Normal"
+        ]
+      ],
+      "hints": [
+        "Store the word using input().",
+        "The first index is 0 and the last is word.length - 1. Use a for loop.",
+        "Use .substring(i,1) to extract one character at the current index."
+      ],
+      "code": "word = input(\"Word\")\nfor i = 0 to word.length - 1\n    letter = word.substring(i,1)\n    print(letter)\nnext i",
+      "extra": "Display the letters in reverse order.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "LED SIGN",
+          "C  A  T"
+        ],
+        "caption": "One character at a time"
+      },
+      "inlineHints": [
+        "Store the word using input().",
+        "The first index is 0 and the last is word.length - 1. Use a for loop.",
+        "Use .substring(i,1) to extract one character at the current index."
+      ],
+      "developmentChecks": [
+        "Run the program and enter CAT.",
+        "Temporarily print i. For CAT the indices should be 0, 1, 2.",
+        "Remove the temporary print. Check that C, A and T appear separately."
+      ],
+      "trace": {
+        "input": "CAT",
+        "headers": [
+          "Line",
+          "word",
+          "i",
+          "letter",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          2,
+          3,
+          4,
+          2,
+          3,
+          4
+        ],
+        "algorithm": "Input word → Visit each index from 0 to length minus 1 → Extract and display its character."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input word"
+          ],
+          [
+            "process",
+            "Set index = 0"
+          ]
+        ],
+        "decision": "Index < word length?",
+        "loop": [
+          [
+            "process",
+            "Extract character"
+          ],
+          [
+            "io",
+            "Output character"
+          ],
+          [
+            "process",
+            "Increase index by 1"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-49-ocr-erl",
+    "challenge_id": "j277-49",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "49",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Authentication"
+      ],
+      "req": [
+        "Ask for the training password.",
+        "Compare the input with code7. Display Access granted if it matches exactly; otherwise display Access denied."
+      ],
+      "tests": [
+        [
+          "code7",
+          "Access granted",
+          "Normal"
+        ],
+        [
+          "Code7",
+          "Access denied",
+          "Normal"
+        ],
+        [
+          "wrong",
+          "Access denied",
+          "Normal"
+        ]
+      ],
+      "hints": [
+        "Store the entered password using input(). Treat it as a string.",
+        "Use == to compare the string with \"code7\". Use if, else and endif."
+      ],
+      "code": "password = input(\"Training password\")\nif password == \"code7\" then\n    print(\"Access granted\")\nelse\n    print(\"Access denied\")\nendif",
+      "extra": "Ask for a fictional username too.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "TRAINING LOGIN",
+          "Password: •••••"
+        ],
+        "caption": "Fictional account"
+      },
+      "inlineHints": [
+        "Store the entered password using input(). Treat it as a string.",
+        "Use == to compare the string with \"code7\". Use if, else and endif."
+      ],
+      "developmentChecks": [
+        "Run the program. Is the password prompt displayed?",
+        "Try code7 and wrong. Check the two different messages."
+      ],
+      "trace": {
+        "input": "Code7",
+        "headers": [
+          "Line",
+          "password",
+          "password == code7",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          5
+        ],
+        "algorithm": "Input password → Compare with training password → Output access decision."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input password"
+          ]
+        ],
+        "decision": "Password matches?",
+        "yes": "Access granted",
+        "no": "Access denied"
+      }
+    }
+  },
+  {
+    "id": "j277-50-ocr-erl",
+    "challenge_id": "j277-50",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "50",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "1D arrays"
+      ],
+      "req": [
+        "Store the three scores in a 1D array.",
+        "Ask for an index from 0 to 2.",
+        "Display the score at that index."
+      ],
+      "hints": [
+        "Use the array keyword and assign the values in square brackets.",
+        "Use int(input(...)) to read the integer index.",
+        "Use scores[index] to retrieve the stored value."
+      ],
+      "inlineHints": [
+        "Use the array keyword and assign the values in square brackets.",
+        "Use int(input(...)) to read the integer index.",
+        "Use scores[index] to retrieve the stored value."
+      ],
+      "developmentChecks": [
+        "Temporarily display scores[0]. Check it is 12.",
+        "Enter 1 and temporarily print the index to check it.",
+        "Remove temporary prints. Enter 1. The score should be 25."
+      ],
+      "tests": [
+        [
+          "0",
+          "12",
+          "Boundary"
+        ],
+        [
+          "1",
+          "25",
+          "Normal"
+        ],
+        [
+          "2",
+          "18",
+          "Boundary"
+        ]
+      ],
+      "code": "array scores = [12,25,18]\nindex = int(input(\"Index\"))\nscore = scores[index]\nprint(score)",
+      "extra": "Display the index before the score.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "ARCADE SCORES",
+          "12   25   18"
+        ],
+        "caption": "Indices: 0, 1, 2"
+      },
+      "trace": {
+        "input": "1",
+        "headers": [
+          "Line",
+          "index",
+          "score",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "algorithm": "Store scores → Input index → Read score → Output score."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Store three scores"
+          ],
+          [
+            "io",
+            "Input index"
+          ],
+          [
+            "process",
+            "Read score at index"
+          ],
+          [
+            "io",
+            "Output score"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-51-ocr-erl",
+    "challenge_id": "j277-51",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "51",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "2D arrays"
+      ],
+      "req": [
+        "Declare a 2D array with two rows and two columns. Store the four seat labels.",
+        "Ask for the row index and column index.",
+        "Display the selected seat label."
+      ],
+      "hints": [
+        "Declare array seats[2,2]. Assign each of the four cells individually.",
+        "Use two int(input(...)) statements.",
+        "Access a cell with seats[row,col]."
+      ],
+      "inlineHints": [
+        "Declare array seats[2,2]. Assign each of the four cells individually.",
+        "Use two int(input(...)) statements.",
+        "Access a cell with seats[row,col]."
+      ],
+      "developmentChecks": [
+        "Temporarily display seats[1,0]. Check it is B1.",
+        "Enter row 0 and column 1. Temporarily display the indices.",
+        "Remove temporary prints. Enter 0 then 1. Check it displays A2."
+      ],
+      "tests": [
+        [
+          "0, 0",
+          "A1",
+          "Boundary"
+        ],
+        [
+          "0, 1",
+          "A2",
+          "Normal"
+        ],
+        [
+          "1, 1",
+          "B2",
+          "Boundary"
+        ],
+        [
+          "4, 2",
+          "Runtime error: index out of range",
+          "Invalid"
+        ]
+      ],
+      "code": "array seats[2,2]\nseats[0,0] = \"A1\"\nseats[0,1] = \"A2\"\nseats[1,0] = \"B1\"\nseats[1,1] = \"B2\"\nrow = int(input(\"Row\"))\ncol = int(input(\"Column\"))\nseat = seats[row,col]\nprint(seat)",
+      "extra": "Display the row and column as well.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "THEATRE SEATS",
+          "A1  A2  /  B1  B2"
+        ],
+        "caption": "Rows 0–1, columns 0–1"
+      },
+      "trace": {
+        "input": "0, 1",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "row",
+          "col",
+          "seat",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "algorithm": "Store seats → Input row and column → Read cell → Output seat label."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Store four seat labels"
+          ],
+          [
+            "io",
+            "Input row and column"
+          ],
+          [
+            "process",
+            "Read selected cell"
+          ],
+          [
+            "io",
+            "Output seat label"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-52-ocr-erl",
+    "challenge_id": "j277-52",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "52",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "File handling"
+      ],
+      "req": [
+        "Open notice.txt.",
+        "Read its first line and store it in a variable.",
+        "Close the file and display the stored line."
+      ],
+      "hints": [
+        "Use open(\"notice.txt\") and store the returned file handle.",
+        "Use the file handle's .readLine() method.",
+        "Use .close() followed by print() for the saved text."
+      ],
+      "inlineHints": [
+        "Use open(\"notice.txt\") and store the returned file handle.",
+        "Use the file handle's .readLine() method.",
+        "Use .close() followed by print() for the saved text."
+      ],
+      "developmentChecks": [
+        "Create notice.txt before running the program. Check it opens.",
+        "Temporarily print the stored line; it should be Hello.",
+        "Remove the temporary print. Check the file is closed and Hello is displayed once."
+      ],
+      "tests": [
+        [
+          "First line: Hello",
+          "Hello",
+          "Normal"
+        ],
+        [
+          "First line: Welcome",
+          "Welcome",
+          "Normal"
+        ],
+        [
+          "First line: A",
+          "A",
+          "Normal"
+        ]
+      ],
+      "code": "notice = open(\"notice.txt\")\nmessage = notice.readLine()\nnotice.close()\nprint(message)",
+      "extra": "Read and display the second line before closing the file.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "notice.txt",
+          "Hello"
+        ],
+        "caption": "First line of a prepared text file"
+      },
+      "trace": {
+        "input": "Hello",
+        "promptBefore": "Complete the trace table assuming the first line of notice.txt is ",
+        "headers": [
+          "Line",
+          "message",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "algorithm": "Open file → Read first line → Close file → Output message."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Open notice.txt"
+          ],
+          [
+            "process",
+            "Read first line"
+          ],
+          [
+            "process",
+            "Close file"
+          ],
+          [
+            "io",
+            "Output message"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-53-ocr-erl",
+    "challenge_id": "j277-53",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "53",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Random number generation"
+      ],
+      "req": [
+        "Generate a random integer between 1 and 6.",
+        "Display the result."
+      ],
+      "hints": [
+        "Use random(1,6) and assign the result to a variable.",
+        "Use print() to display that variable."
+      ],
+      "inlineHints": [
+        "Use random(1,6) and assign the result to a variable.",
+        "Use print() to display that variable."
+      ],
+      "developmentChecks": [
+        "Run several times. Check the generated values are within the range.",
+        "Run three more times. Each result must be a whole number from 1 to 6."
+      ],
+      "tests": [
+        [
+          "Run 1 (no input)",
+          "Integer 1–6 inclusive",
+          "Normal"
+        ],
+        [
+          "Run 2 (no input)",
+          "Integer 1–6 inclusive",
+          "Normal"
+        ],
+        [
+          "Run 3 (no input)",
+          "Integer 1–6 inclusive",
+          "Normal"
+        ]
+      ],
+      "code": "roll = random(1,6)\nprint(roll)",
+      "extra": "Generate and display the total of two dice.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "DICE ROLL",
+          "1  2  3  4  5  6"
+        ],
+        "caption": "Possible integer results"
+      },
+      "trace": {
+        "input": "4",
+        "promptBefore": "Complete the trace table assuming random(1,6) returns ",
+        "headers": [
+          "Line",
+          "roll",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2
+        ],
+        "algorithm": "Generate a random integer from 1 to 6 → Output roll."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Generate random roll 1–6"
+          ],
+          [
+            "io",
+            "Output roll"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-54-ocr-erl",
+    "challenge_id": "j277-54",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "54",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Records",
+        "String manipulation"
+      ],
+      "req": [
+        "Ask for the six-character record.",
+        "Extract the three-character ID and the three-character initials into separate variables.",
+        "Display the ID, then the initials on separate lines."
+      ],
+      "hints": [
+        "Use input() to store the complete record as text.",
+        "Use substring(0,3) and substring(3,3). Each extracts three characters.",
+        "Use two print() statements."
+      ],
+      "inlineHints": [
+        "Use input() to store the complete record as text.",
+        "Use substring(0,3) and substring(3,3). Each extracts three characters.",
+        "Use two print() statements."
+      ],
+      "developmentChecks": [
+        "Enter 123ABC. Check the record is accepted.",
+        "Temporarily display the two extracted fields. Check 123 and ABC.",
+        "Run with 456XYZ. Check the two lines are 456 and XYZ."
+      ],
+      "tests": [
+        [
+          "123ABC",
+          "123\nABC",
+          "Normal"
+        ],
+        [
+          "456XYZ",
+          "456\nXYZ",
+          "Normal"
+        ],
+        [
+          "007JTK",
+          "007\nJTK",
+          "Normal"
+        ]
+      ],
+      "code": "member = input(\"Record\")\nmemberID = member.substring(0,3)\ninitials = member.substring(3,3)\nprint(memberID)\nprint(initials)",
+      "extra": "Join the two fields with a hyphen.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "MEMBER RECORD",
+          "123 | ABC"
+        ],
+        "caption": "One record with two fields"
+      },
+      "trace": {
+        "input": "007JTK",
+        "headers": [
+          "Line",
+          "member",
+          "memberID",
+          "initials",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "algorithm": "Input record → Extract ID and initials → Output both fields."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input member record"
+          ],
+          [
+            "process",
+            "Extract ID and initials"
+          ],
+          [
+            "io",
+            "Output ID and initials"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-55-ocr-erl",
+    "challenge_id": "j277-55",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "55",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Comparison and Boolean operators"
+      ],
+      "req": [
+        "Ask for a whole-number temperature.",
+        "Use comparison operators and AND to calculate whether the temperature is in the range 10 to 20 inclusive.",
+        "Display the Boolean result (true or false)."
+      ],
+      "hints": [
+        "Cast the input to an integer.",
+        "Combine (temperature >= 10) and (temperature <= 20) with AND.",
+        "Store the Boolean expression in a variable and print it directly."
+      ],
+      "inlineHints": [
+        "Cast the input to an integer.",
+        "Combine (temperature >= 10) and (temperature <= 20) with AND.",
+        "Store the Boolean expression in a variable and print it directly."
+      ],
+      "developmentChecks": [
+        "Enter 15. Check that the input is stored.",
+        "Temporarily print the Boolean expression. For 15 it should be true.",
+        "Run with 9, 10 and 21. Check false, true and false."
+      ],
+      "tests": [
+        [
+          "9",
+          "false",
+          "Normal"
+        ],
+        [
+          "10",
+          "true",
+          "Boundary"
+        ],
+        [
+          "20",
+          "true",
+          "Boundary"
+        ],
+        [
+          "21",
+          "false",
+          "Normal"
+        ]
+      ],
+      "code": "temperature = int(input(\"Temperature\"))\ninRange = (temperature >= 10) AND (temperature <= 20)\nprint(inRange)",
+      "extra": "Also display whether the reading is below zero.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "TEMPERATURE RANGE",
+          "10 – 20"
+        ],
+        "caption": "Inclusive range"
+      },
+      "trace": {
+        "input": "10",
+        "headers": [
+          "Line",
+          "temperature",
+          "inRange",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3
+        ],
+        "algorithm": "Input temperature → Calculate Boolean expression → Output result."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input temperature"
+          ],
+          [
+            "process",
+            "Calculate range result"
+          ],
+          [
+            "io",
+            "Output Boolean result"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-56-ocr-erl",
+    "challenge_id": "j277-56",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "56",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Arithmetic operators"
+      ],
+      "req": [
+        "Ask for the number of pens.",
+        "Calculate the total cost.",
+        "Display Affordable if the total is £10 or less; otherwise display Too expensive."
+      ],
+      "hints": [
+        "Use int(input(...)) to read a whole number.",
+        "Multiply the quantity by 2.",
+        "Compare the total with 10 using <= and use if, else and endif."
+      ],
+      "inlineHints": [
+        "Use int(input(...)) to read a whole number.",
+        "Multiply the quantity by 2.",
+        "Compare the total with 10 using <= and use if, else and endif."
+      ],
+      "developmentChecks": [
+        "Enter 3. Check that the quantity is stored.",
+        "Temporarily display the total. Three pens cost 6.",
+        "Remove the temporary print. Test 5 and 6 pens."
+      ],
+      "tests": [
+        [
+          "4",
+          "Affordable",
+          "Normal"
+        ],
+        [
+          "5",
+          "Affordable",
+          "Boundary"
+        ],
+        [
+          "6",
+          "Too expensive",
+          "Normal"
+        ]
+      ],
+      "code": "quantity = int(input(\"Quantity\"))\ntotal = quantity * 2\nif total <= 10 then\n    print(\"Affordable\")\nelse\n    print(\"Too expensive\")\nendif",
+      "extra": "Display the amount left if the shopper can afford the pens.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "PENS: £2 EACH",
+          "Budget £10"
+        ],
+        "caption": "Fixed price and budget"
+      },
+      "trace": {
+        "input": "6",
+        "headers": [
+          "Line",
+          "quantity",
+          "total",
+          "total <= 10",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "algorithm": "Input quantity → Calculate total cost → Compare with budget → Output decision."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input quantity"
+          ],
+          [
+            "process",
+            "Calculate total cost"
+          ]
+        ],
+        "decision": "Total cost ≤ £10?",
+        "yes": "Affordable",
+        "no": "Too expensive"
+      }
+    }
+  },
+  {
+    "id": "j277-57-ocr-erl",
+    "challenge_id": "j277-57",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "57",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "1D arrays"
+      ],
+      "req": [
+        "Declare a 1D array and store the three scores.",
+        "Ask for the index and retrieve the score.",
+        "Display Prize if the selected score is at least 12; otherwise display No prize."
+      ],
+      "hints": [
+        "Use array scores[3] and assign each element individually.",
+        "Read an integer and access scores[index].",
+        "Use >= in an if statement."
+      ],
+      "inlineHints": [
+        "Use array scores[3] and assign each element individually.",
+        "Read an integer and access scores[index].",
+        "Use >= in an if statement."
+      ],
+      "developmentChecks": [
+        "Temporarily print scores[0]. Check 8.",
+        "Enter index 1 and temporarily print the score. Check 12.",
+        "Remove temporary prints. Test indices 0 and 1."
+      ],
+      "tests": [
+        [
+          "0",
+          "No prize",
+          "Normal"
+        ],
+        [
+          "1",
+          "Prize",
+          "Normal"
+        ],
+        [
+          "2",
+          "Prize",
+          "Normal"
+        ]
+      ],
+      "code": "array scores[3]\nscores[0] = 8\nscores[1] = 12\nscores[2] = 15\nindex = int(input(\"Index\"))\nscore = scores[index]\nif score >= 12 then\n    print(\"Prize\")\nelse\n    print(\"No prize\")\nendif",
+      "extra": "Display the selected score as well.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "ARCADE SCORES",
+          "8    12    15"
+        ],
+        "caption": "Indices 0, 1, 2"
+      },
+      "trace": {
+        "input": "0",
+        "headers": [
+          "Line",
+          "index",
+          "score",
+          "score >= 12",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          10
+        ],
+        "algorithm": "Store scores → Input index → Retrieve score → Check prize threshold → Output decision."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Store three scores"
+          ],
+          [
+            "io",
+            "Input index"
+          ],
+          [
+            "process",
+            "Retrieve score"
+          ]
+        ],
+        "decision": "Score ≥ 12?",
+        "yes": "Prize",
+        "no": "No prize"
+      }
+    }
+  },
+  {
+    "id": "j277-58-ocr-erl",
+    "challenge_id": "j277-58",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "58",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "2D arrays"
+      ],
+      "req": [
+        "Create the 2D array and store the four values.",
+        "Ask for row and column indices and retrieve the cell.",
+        "Display Free if the value is 0; otherwise display Booked."
+      ],
+      "hints": [
+        "Use array seats[2,2] and assign each cell individually.",
+        "Use two int(input(...)) statements and seats[row,col].",
+        "Use == 0 in an if statement."
+      ],
+      "inlineHints": [
+        "Use array seats[2,2] and assign each cell individually.",
+        "Use two int(input(...)) statements and seats[row,col].",
+        "Use == 0 in an if statement."
+      ],
+      "developmentChecks": [
+        "Temporarily print seats[0,1]. Check 1.",
+        "Enter 1 then 1. Temporarily print the cell. Check 0.",
+        "Remove temporary prints. Try 0,1 and 1,1."
+      ],
+      "tests": [
+        [
+          "0, 0",
+          "Free",
+          "Normal"
+        ],
+        [
+          "0, 1",
+          "Booked",
+          "Normal"
+        ],
+        [
+          "1, 1",
+          "Free",
+          "Normal"
+        ]
+      ],
+      "code": "array seats[2,2]\nseats[0,0] = 0\nseats[0,1] = 1\nseats[1,0] = 1\nseats[1,1] = 0\nrow = int(input(\"Row\"))\ncol = int(input(\"Column\"))\nseat = seats[row,col]\nif seat == 0 then\n    print(\"Free\")\nelse\n    print(\"Booked\")\nendif",
+      "extra": "Add a second seat to check.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CINEMA SEATS",
+          "0  1  /  1  0"
+        ],
+        "caption": "0 = free, 1 = booked"
+      },
+      "trace": {
+        "input": "0, 1",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "row",
+          "col",
+          "seat",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12
+        ],
+        "algorithm": "Store seating plan → Input row and column → Read seat → Check if free → Output decision."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Store seating plan"
+          ],
+          [
+            "io",
+            "Input row and column"
+          ],
+          [
+            "process",
+            "Read selected seat"
+          ]
+        ],
+        "decision": "Seat value = 0?",
+        "yes": "Free",
+        "no": "Booked"
+      }
+    }
+  },
+  {
+    "id": "j277-59-ocr-erl",
+    "challenge_id": "j277-59",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "59",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Subprograms"
+      ],
+      "req": [
+        "Define a function eligible(age) that returns the Boolean result of checking whether the age is at least 12.",
+        "Input an age and pass it to the function.",
+        "Use the returned value to display Allowed if true, or Adult needed if false."
+      ],
+      "hints": [
+        "Use function eligible(age), return and endfunction.",
+        "Use int(input(...)) and store the returned Boolean in a variable.",
+        "Use if allowed then followed by else and endif."
+      ],
+      "inlineHints": [
+        "Use function eligible(age), return and endfunction.",
+        "Use int(input(...)) and store the returned Boolean in a variable.",
+        "Use if allowed then followed by else and endif."
+      ],
+      "developmentChecks": [
+        "Temporarily call eligible(12) and check the returned value is true.",
+        "Enter 11 and temporarily print the result. Check false.",
+        "Remove temporary prints. Test ages 11 and 12."
+      ],
+      "tests": [
+        [
+          "11",
+          "Adult needed",
+          "Normal"
+        ],
+        [
+          "12",
+          "Allowed",
+          "Boundary"
+        ],
+        [
+          "13",
+          "Allowed",
+          "Normal"
+        ]
+      ],
+      "code": "function eligible(age)\n    return age >= 12\nendfunction\nyears = int(input(\"Age\"))\nallowed = eligible(years)\nif allowed then\n    print(\"Allowed\")\nelse\n    print(\"Adult needed\")\nendif",
+      "extra": "Change the function to check both a lower and an upper age limit.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "SWIMMING CLUB",
+          "Age 12+"
+        ],
+        "caption": "Function returns a Boolean"
+      },
+      "trace": {
+        "input": "11",
+        "headers": [
+          "Line",
+          "years",
+          "age (parameter)",
+          "allowed",
+          "Output"
+        ],
+        "execution": [
+          4,
+          5,
+          1,
+          2,
+          6,
+          9
+        ],
+        "algorithm": "Input age → Call eligibility function → Use returned Boolean → Output decision."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input age"
+          ],
+          [
+            "process",
+            "Call eligibility function"
+          ]
+        ],
+        "decision": "Allowed?",
+        "yes": "Allowed",
+        "no": "Adult needed"
+      }
+    }
+  },
+  {
+    "id": "j277-60-ocr-erl",
+    "challenge_id": "j277-60",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "60",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "File handling"
+      ],
+      "req": [
+        "Open status.txt and read its first line.",
+        "Close the file.",
+        "Display Office open if the line is OPEN; otherwise display Office closed."
+      ],
+      "hints": [
+        "Use open() and .readLine().",
+        "Use the file handle's .close() method.",
+        "Compare the saved string with \"OPEN\" using ==."
+      ],
+      "inlineHints": [
+        "Use open() and .readLine().",
+        "Use the file handle's .close() method.",
+        "Compare the saved string with \"OPEN\" using ==."
+      ],
+      "developmentChecks": [
+        "Create status.txt and temporarily display the read line.",
+        "Close the file after reading.",
+        "Remove the temporary print. Change the line to CLOSED and check the message."
+      ],
+      "tests": [
+        [
+          "First line: OPEN",
+          "Office open",
+          "Normal"
+        ],
+        [
+          "First line: CLOSED",
+          "Office closed",
+          "Normal"
+        ]
+      ],
+      "code": "statusFile = open(\"status.txt\")\nstatus = statusFile.readLine()\nstatusFile.close()\nif status == \"OPEN\" then\n    print(\"Office open\")\nelse\n    print(\"Office closed\")\nendif",
+      "extra": "Also display the stored status.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "status.txt",
+          "OPEN"
+        ],
+        "caption": "One prepared line of text"
+      },
+      "trace": {
+        "input": "CLOSED",
+        "promptBefore": "Complete the trace table assuming the first line of status.txt is ",
+        "headers": [
+          "Line",
+          "status",
+          "status == OPEN",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          7
+        ],
+        "algorithm": "Open file → Read status → Close file → Check status → Output decision."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Open status.txt"
+          ],
+          [
+            "process",
+            "Read first line"
+          ],
+          [
+            "process",
+            "Close file"
+          ]
+        ],
+        "decision": "Status = OPEN?",
+        "yes": "Office open",
+        "no": "Office closed"
+      }
+    }
+  },
+  {
+    "id": "j277-61-ocr-erl",
+    "challenge_id": "j277-61",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "61",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Random number generation"
+      ],
+      "req": [
+        "Generate a random whole number from 1 to 6 and store it.",
+        "Display the roll.",
+        "Display Bonus for a roll of 6; otherwise display No bonus."
+      ],
+      "hints": [
+        "Use random(1,6).",
+        "Use print(roll).",
+        "Use if roll == 6 then, else and endif."
+      ],
+      "inlineHints": [
+        "Use random(1,6).",
+        "Use print(roll).",
+        "Use if roll == 6 then, else and endif."
+      ],
+      "developmentChecks": [
+        "Run repeatedly and check all generated values are within the range.",
+        "Check the displayed number is the generated roll.",
+        "Run repeatedly and compare the bonus message with the displayed number."
+      ],
+      "tests": [
+        [
+          "Repeated runs; inspect displayed roll",
+          "Integer 1–6, then Bonus for 6 or No bonus otherwise",
+          "Normal"
+        ],
+        [
+          "Temporary test: replace random(1,6) with 6; restore afterwards",
+          "6\nBonus",
+          "Boundary"
+        ],
+        [
+          "Temporary test: replace random(1,6) with 1; restore afterwards",
+          "1\nNo bonus",
+          "Boundary"
+        ]
+      ],
+      "code": "roll = random(1,6)\nprint(roll)\nif roll == 6 then\n    print(\"Bonus\")\nelse\n    print(\"No bonus\")\nendif",
+      "extra": "Give a bonus for a roll of 5 or 6.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "DICE BONUS",
+          "Roll a 6"
+        ],
+        "caption": "Random result determines reward"
+      },
+      "trace": {
+        "input": "6",
+        "promptBefore": "Complete the trace table assuming random(1,6) returns ",
+        "headers": [
+          "Line",
+          "roll",
+          "roll == 6",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "algorithm": "Generate roll → Display roll → Check for 6 → Output bonus message."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Generate roll 1–6"
+          ],
+          [
+            "io",
+            "Output roll"
+          ]
+        ],
+        "decision": "Roll = 6?",
+        "yes": "Bonus",
+        "no": "No bonus"
+      }
+    }
+  },
+  {
+    "id": "j277-62-ocr-erl",
+    "challenge_id": "j277-62",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "62",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Records"
+      ],
+      "req": [
+        "Ask for the membership record.",
+        "Extract its status field (the final character).",
+        "Display Active member if the status is A; otherwise display Expired member."
+      ],
+      "hints": [
+        "Store the whole record as a string.",
+        "Use substring(3,1) to extract the fourth character.",
+        "Compare the extracted character with \"A\"."
+      ],
+      "inlineHints": [
+        "Store the whole record as a string.",
+        "Use substring(3,1) to extract the fourth character.",
+        "Compare the extracted character with \"A\"."
+      ],
+      "developmentChecks": [
+        "Enter 123A and check the record is stored.",
+        "Temporarily display the status. Check A.",
+        "Remove the temporary print. Test 123A and 123E."
+      ],
+      "tests": [
+        [
+          "123A",
+          "Active member",
+          "Normal"
+        ],
+        [
+          "123E",
+          "Expired member",
+          "Normal"
+        ],
+        [
+          "007A",
+          "Active member",
+          "Normal"
+        ]
+      ],
+      "code": "member = input(\"Record\")\nstatus = member.substring(3,1)\nif status == \"A\" then\n    print(\"Active member\")\nelse\n    print(\"Expired member\")\nendif",
+      "extra": "Extract and display the member ID too.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "MEMBER RECORD",
+          "123 | A"
+        ],
+        "caption": "ID field and status field"
+      },
+      "trace": {
+        "input": "123E",
+        "headers": [
+          "Line",
+          "member",
+          "status",
+          "status == A",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "algorithm": "Input record → Extract status field → Check for A → Output decision."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input member record"
+          ],
+          [
+            "process",
+            "Extract status field"
+          ]
+        ],
+        "decision": "Status = A?",
+        "yes": "Active member",
+        "no": "Expired member"
+      }
+    }
+  },
+  {
+    "id": "j277-63-ocr-erl",
+    "challenge_id": "j277-63",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "63",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Input validation"
+      ],
+      "req": [
+        "Ask for a registration code as text.",
+        "Perform a length check: exactly four characters.",
+        "Display Valid if the length is correct; otherwise display Invalid."
+      ],
+      "hints": [
+        "Use input() without casting.",
+        "Use .length to find the number of characters.",
+        "Use if size == 4 then, else and endif."
+      ],
+      "inlineHints": [
+        "Use input() without casting.",
+        "Use .length to find the number of characters.",
+        "Use if size == 4 then, else and endif."
+      ],
+      "developmentChecks": [
+        "Enter ABCD. Check the input is stored.",
+        "Temporarily display the length. Check 4.",
+        "Remove the temporary print. Test three, four and five characters."
+      ],
+      "tests": [
+        [
+          "ABC",
+          "Invalid",
+          "Boundary"
+        ],
+        [
+          "ABCD",
+          "Valid",
+          "Boundary"
+        ],
+        [
+          "ABCDE",
+          "Invalid",
+          "Boundary"
+        ]
+      ],
+      "code": "code = input(\"Registration code\")\nsize = code.length\nif size == 4 then\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif",
+      "extra": "Also require the first character to be S, checking length first.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "REGISTRATION CODE",
+          "Exactly 4 characters"
+        ],
+        "caption": "Length check"
+      },
+      "trace": {
+        "input": "ABC",
+        "headers": [
+          "Line",
+          "code",
+          "size",
+          "size == 4",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "algorithm": "Input code → Find length → Check exact length → Output validation result."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "io",
+            "Input registration code"
+          ],
+          [
+            "process",
+            "Find code length"
+          ]
+        ],
+        "decision": "Length = 4?",
+        "yes": "Valid",
+        "no": "Invalid"
+      }
+    }
+  },
+  {
+    "id": "j277-64-ocr-erl",
+    "challenge_id": "j277-64",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "64",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Comparison and Boolean operators"
+      ],
+      "req": [
+        "Use a for loop to input three temperatures.",
+        "Calculate and display the Boolean result for each reading using AND."
+      ],
+      "hints": [
+        "Use for i = 1 to 3 and next i.",
+        "Combine two comparisons with AND and print the result."
+      ],
+      "inlineHints": [
+        "Use for i = 1 to 3 and next i.",
+        "Combine two comparisons with AND and print the result."
+      ],
+      "developmentChecks": [
+        "Check the input prompt appears three times.",
+        "Try 9, 10 and 21. Check false, true, false."
+      ],
+      "tests": [
+        [
+          "9, 10, 21",
+          "false\ntrue\nfalse",
+          "Normal"
+        ],
+        [
+          "10, 15, 20",
+          "true\ntrue\ntrue",
+          "Boundary"
+        ],
+        [
+          "0, 22, 30",
+          "false\nfalse\nfalse",
+          "Normal"
+        ]
+      ],
+      "code": "for i = 1 to 3\n    temperature = int(input(\"Temperature\"))\n    inRange = (temperature >= 10) AND (temperature <= 20)\n    print(inRange)\nnext i",
+      "extra": "Change the range to 5–15.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "TEMPERATURES",
+          "10 – 20"
+        ],
+        "caption": "Inclusive range"
+      },
+      "trace": {
+        "input": "9, 10, 21",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "i",
+          "temperature",
+          "inRange",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4
+        ],
+        "algorithm": "Repeat three times: input reading, calculate range result, output Boolean."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Set counter = 1"
+          ]
+        ],
+        "decision": "Counter ≤ 3?",
+        "loop": [
+          [
+            "io",
+            "Input temperature"
+          ],
+          [
+            "process",
+            "Calculate range result"
+          ],
+          [
+            "io",
+            "Output Boolean"
+          ],
+          [
+            "process",
+            "Increase counter by 1"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-65-ocr-erl",
+    "challenge_id": "j277-65",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "65",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "2D arrays"
+      ],
+      "req": [
+        "Declare and fill the 2D array.",
+        "Ask for a row index.",
+        "Use a for loop to display its three values on separate lines."
+      ],
+      "hints": [
+        "Use array pixels[2,3] and assign each cell.",
+        "Read the integer row index.",
+        "Loop from column 0 to 2 and print pixels[row,col]."
+      ],
+      "inlineHints": [
+        "Use array pixels[2,3] and assign each cell.",
+        "Read the integer row index.",
+        "Loop from column 0 to 2 and print pixels[row,col]."
+      ],
+      "developmentChecks": [
+        "Temporarily print pixels[1,2]. Check 6.",
+        "Enter 1 and check the stored index.",
+        "Remove temporary prints. Enter 1. Check 4, 5, 6."
+      ],
+      "tests": [
+        [
+          "0",
+          "1\n2\n3",
+          "Normal"
+        ],
+        [
+          "1",
+          "4\n5\n6",
+          "Normal"
+        ]
+      ],
+      "code": "array pixels[2,3]\npixels[0,0] = 1\npixels[0,1] = 2\npixels[0,2] = 3\npixels[1,0] = 4\npixels[1,1] = 5\npixels[1,2] = 6\nrow = int(input(\"Row\"))\nfor col = 0 to 2\n    print(pixels[row,col])\nnext col",
+      "extra": "Display both rows using two loops.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "PIXEL GRID",
+          "1 2 3 / 4 5 6"
+        ],
+        "caption": "Two rows, three columns"
+      },
+      "trace": {
+        "input": "1",
+        "headers": [
+          "Line",
+          "row",
+          "col",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          9,
+          10,
+          9,
+          10
+        ],
+        "algorithm": "Store grid → Input row → Repeat for columns 0 to 2: output cell."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Store pixel grid"
+          ],
+          [
+            "io",
+            "Input row"
+          ],
+          [
+            "process",
+            "Set column = 0"
+          ]
+        ],
+        "decision": "Column ≤ 2?",
+        "loop": [
+          [
+            "io",
+            "Output selected cell"
+          ],
+          [
+            "process",
+            "Increase column by 1"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-66-ocr-erl",
+    "challenge_id": "j277-66",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "66",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Subprograms"
+      ],
+      "req": [
+        "Define a procedure welcome() that displays Welcome.",
+        "Ask for the number of repetitions.",
+        "Use a for loop to call the procedure that many times."
+      ],
+      "hints": [
+        "Use procedure welcome() and endprocedure.",
+        "Use int(input(...)).",
+        "Call welcome() inside the loop."
+      ],
+      "inlineHints": [
+        "Use procedure welcome() and endprocedure.",
+        "Use int(input(...)).",
+        "Call welcome() inside the loop."
+      ],
+      "developmentChecks": [
+        "Temporarily call the procedure once. Check Welcome.",
+        "Enter 2. Check the repetition count.",
+        "Remove the temporary call. Enter 2. Check two messages."
+      ],
+      "tests": [
+        [
+          "1",
+          "Welcome",
+          "Boundary"
+        ],
+        [
+          "2",
+          "Welcome\nWelcome",
+          "Normal"
+        ],
+        [
+          "3",
+          "Welcome\nWelcome\nWelcome",
+          "Boundary"
+        ]
+      ],
+      "code": "procedure welcome()\n    print(\"Welcome\")\nendprocedure\ntimes = int(input(\"Repetitions\"))\nfor i = 1 to times\n    welcome()\nnext i",
+      "extra": "Add a second line to the procedure.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "EVENT DISPLAY",
+          "Welcome"
+        ],
+        "caption": "Repeat a procedure call"
+      },
+      "trace": {
+        "input": "2",
+        "headers": [
+          "Line",
+          "times",
+          "i",
+          "Output"
+        ],
+        "execution": [
+          4,
+          5,
+          6,
+          1,
+          2,
+          5,
+          6,
+          1,
+          2
+        ],
+        "algorithm": "Input repetitions → Repeat the requested number of times: call welcome procedure."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input repetitions"
+          ],
+          [
+            "process",
+            "Set counter = 1"
+          ]
+        ],
+        "decision": "Counter ≤ repetitions?",
+        "loop": [
+          [
+            "process",
+            "Call welcome procedure"
+          ],
+          [
+            "process",
+            "Increase counter by 1"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-67-ocr-erl",
+    "challenge_id": "j277-67",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "67",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "File handling"
+      ],
+      "req": [
+        "Open messages.txt.",
+        "Use a condition-controlled loop to read and display each line.",
+        "Close the file."
+      ],
+      "hints": [
+        "Use open(\"messages.txt\").",
+        "Use while NOT file.endOfFile(), readLine() and print().",
+        "Use .close() after the loop."
+      ],
+      "inlineHints": [
+        "Use open(\"messages.txt\").",
+        "Use while NOT file.endOfFile(), readLine() and print().",
+        "Use .close() after the loop."
+      ],
+      "developmentChecks": [
+        "Create the file containing Hello and Welcome on separate lines.",
+        "Check both lines appear once.",
+        "Check close() is outside the loop."
+      ],
+      "tests": [
+        [
+          "Lines: Hello / Welcome",
+          "Hello\nWelcome",
+          "Normal"
+        ],
+        [
+          "Lines: A",
+          "A",
+          "Normal"
+        ],
+        [
+          "Empty file",
+          "No message output",
+          "Boundary"
+        ]
+      ],
+      "code": "file = open(\"messages.txt\")\nwhile NOT file.endOfFile()\n    message = file.readLine()\n    print(message)\nendwhile\nfile.close()",
+      "extra": "Count the number of messages.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "messages.txt",
+          "Hello / Welcome"
+        ],
+        "caption": "Prepared text file"
+      },
+      "trace": {
+        "input": "Hello / Welcome",
+        "promptBefore": "Complete the trace table assuming the file contains these two lines in order: ",
+        "headers": [
+          "Line",
+          "message",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          2,
+          3,
+          4,
+          2,
+          6
+        ],
+        "algorithm": "Open file → While not at end: read and output line → Close file."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Open messages.txt"
+          ]
+        ],
+        "decision": "More lines?",
+        "loop": [
+          [
+            "process",
+            "Read next line"
+          ],
+          [
+            "io",
+            "Output message"
+          ]
+        ],
+        "after": [
+          [
+            "process",
+            "Close file"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-68-ocr-erl",
+    "challenge_id": "j277-68",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "68",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Random number generation"
+      ],
+      "req": [
+        "Use a for loop to repeat three times.",
+        "Generate a random integer between 1 and 6 and display it each time."
+      ],
+      "hints": [
+        "Use for i = 1 to 3.",
+        "Assign random(1,6) to roll and print roll inside the loop."
+      ],
+      "inlineHints": [
+        "Use for i = 1 to 3.",
+        "Assign random(1,6) to roll and print roll inside the loop."
+      ],
+      "developmentChecks": [
+        "Temporarily display the counter. Check 1, 2, 3.",
+        "Remove the temporary print. Check three integers between 1 and 6."
+      ],
+      "tests": [
+        [
+          "Run 1 (no input)",
+          "3 integers in 1–6",
+          "Normal"
+        ],
+        [
+          "Run 2 (no input)",
+          "3 integers in 1–6",
+          "Normal"
+        ],
+        [
+          "Run 3 (no input)",
+          "3 integers in 1–6",
+          "Normal"
+        ]
+      ],
+      "code": "for i = 1 to 3\n    roll = random(1,6)\n    print(roll)\nnext i",
+      "extra": "Calculate the total of the rolls.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "THREE DICE",
+          "1–6  1–6  1–6"
+        ],
+        "caption": "Three random outcomes"
+      },
+      "trace": {
+        "input": "2, 6, 1",
+        "promptBefore": "Complete the trace table assuming the random values returned in order are ",
+        "headers": [
+          "Line",
+          "i",
+          "roll",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          1,
+          2,
+          3,
+          1,
+          2,
+          3
+        ],
+        "algorithm": "Repeat three times: generate a die roll and output it."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Set counter = 1"
+          ]
+        ],
+        "decision": "Counter ≤ 3?",
+        "loop": [
+          [
+            "process",
+            "Generate roll 1–6"
+          ],
+          [
+            "io",
+            "Output roll"
+          ],
+          [
+            "process",
+            "Increase counter by 1"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-69-ocr-erl",
+    "challenge_id": "j277-69",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "69",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Records"
+      ],
+      "req": [
+        "Use a for loop to read two membership records.",
+        "Extract the first three characters of each record and display its ID."
+      ],
+      "hints": [
+        "Use for i = 1 to 2 and input().",
+        "Use substring(0,3) and print()."
+      ],
+      "inlineHints": [
+        "Use for i = 1 to 2 and input().",
+        "Use substring(0,3) and print()."
+      ],
+      "developmentChecks": [
+        "Check the prompt appears twice.",
+        "Enter 123A and 007E. Check 123 and 007."
+      ],
+      "tests": [
+        [
+          "123A, 007E",
+          "123\n007",
+          "Normal"
+        ],
+        [
+          "001A, 002A",
+          "001\n002",
+          "Normal"
+        ],
+        [
+          "999E, 100A",
+          "999\n100",
+          "Normal"
+        ]
+      ],
+      "code": "for i = 1 to 2\n    member = input(\"Record\")\n    memberID = member.substring(0,3)\n    print(memberID)\nnext i",
+      "extra": "Display the status field too.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "MEMBER RECORDS",
+          "123A / 007E"
+        ],
+        "caption": "ID plus status field"
+      },
+      "trace": {
+        "input": "123A, 007E",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "i",
+          "member",
+          "memberID",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4
+        ],
+        "algorithm": "Repeat twice: input record, extract ID, output ID."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "process",
+            "Set counter = 1"
+          ]
+        ],
+        "decision": "Counter ≤ 2?",
+        "loop": [
+          [
+            "io",
+            "Input member record"
+          ],
+          [
+            "process",
+            "Extract member ID"
+          ],
+          [
+            "io",
+            "Output member ID"
+          ],
+          [
+            "process",
+            "Increase counter by 1"
+          ]
+        ],
+        "after": []
+      }
+    }
+  },
+  {
+    "id": "j277-70-ocr-erl",
+    "challenge_id": "j277-70",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "70",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Input validation"
+      ],
+      "req": [
+        "Ask for a registration code.",
+        "Use a while loop to ask again while its length is not four.",
+        "Display Valid when the loop ends."
+      ],
+      "hints": [
+        "Use input() to store the code.",
+        "Use while code.length != 4 and update code inside the loop.",
+        "Place print(\"Valid\") after endwhile."
+      ],
+      "inlineHints": [
+        "Use input() to store the code.",
+        "Use while code.length != 4 and update code inside the loop.",
+        "Place print(\"Valid\") after endwhile."
+      ],
+      "developmentChecks": [
+        "Enter ABC and check it is stored.",
+        "Enter ABC then ABCDE then ABCD. Check the prompt repeats.",
+        "Check Valid appears once after ABCD."
+      ],
+      "tests": [
+        [
+          "ABCD",
+          "Valid",
+          "Boundary"
+        ],
+        [
+          "ABC, ABCD",
+          "Valid",
+          "Normal"
+        ],
+        [
+          "ABCDE, ABC, WXYZ",
+          "Valid",
+          "Normal"
+        ]
+      ],
+      "code": "code = input(\"Registration code\")\nwhile code.length != 4\n    code = input(\"Try again\")\nendwhile\nprint(\"Valid\")",
+      "extra": "Check a six-character code instead.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "REGISTRATION",
+          "4 characters"
+        ],
+        "caption": "Retry until length is correct"
+      },
+      "trace": {
+        "input": "ABC, ABCD",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "code",
+          "length != 4",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          2,
+          5
+        ],
+        "algorithm": "Input code → While length is not 4: input again → Output Valid."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input code"
+          ]
+        ],
+        "decision": "Length ≠ 4?",
+        "loop": [
+          [
+            "io",
+            "Input code again"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output Valid"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-71-ocr-erl",
+    "challenge_id": "j277-71",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "71",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Authentication"
+      ],
+      "req": [
+        "Ask for the fictional password.",
+        "Use a condition-controlled loop to ask again while it is incorrect.",
+        "Display Access granted after the correct password is entered."
+      ],
+      "hints": [
+        "Use input() to store a string.",
+        "Use while password != \"code7\" and update password inside the loop.",
+        "Place print(\"Access granted\") after endwhile."
+      ],
+      "inlineHints": [
+        "Use input() to store a string.",
+        "Use while password != \"code7\" and update password inside the loop.",
+        "Place print(\"Access granted\") after endwhile."
+      ],
+      "developmentChecks": [
+        "Check the first prompt appears.",
+        "Enter wrong then code7. Check the second prompt appears.",
+        "Check Access granted appears once after code7."
+      ],
+      "tests": [
+        [
+          "code7",
+          "Access granted",
+          "Normal"
+        ],
+        [
+          "wrong, code7",
+          "Access granted",
+          "Normal"
+        ],
+        [
+          "Code7, nope, code7",
+          "Access granted",
+          "Normal"
+        ]
+      ],
+      "code": "password = input(\"Training password\")\nwhile password != \"code7\"\n    password = input(\"Try again\")\nendwhile\nprint(\"Access granted\")",
+      "extra": "Consider why real logins limit repeated attempts.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "TRAINING LOGIN",
+          "Password: •••••"
+        ],
+        "caption": "Fictional practice account"
+      },
+      "trace": {
+        "input": "wrong, code7",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "password",
+          "password != code7",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          2,
+          5
+        ],
+        "algorithm": "Input password → While incorrect: input again → Output Access granted."
+      },
+      "flow": {
+        "kind": "iteration",
+        "steps": [
+          [
+            "io",
+            "Input training password"
+          ]
+        ],
+        "decision": "Password incorrect?",
+        "loop": [
+          [
+            "io",
+            "Input password again"
+          ]
+        ],
+        "after": [
+          [
+            "io",
+            "Output Access granted"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "j277-72-ocr-erl",
+    "challenge_id": "j277-72",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "72",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "req": [
+        "Ask for the visitor's name and the room they are visiting. Choose a meaningful variable name for each.",
+        "Display the name followed by the room, on separate lines."
+      ],
+      "hints": [
+        "Use two input() statements. Names and room codes are strings.",
+        "Use two print() statements, in the required order."
+      ],
+      "inlineHints": [
+        "Use two input() statements. Names and room codes are strings.",
+        "Use two print() statements, in the required order."
+      ],
+      "developmentChecks": [
+        "Enter Alex and C2. Check both prompts appear.",
+        "Check Alex and C2 appear on separate lines in that order."
+      ],
+      "tests": [
+        [
+          "Alex, C2",
+          "Alex\nC2",
+          "Normal"
+        ],
+        [
+          "Sam, A1",
+          "Sam\nA1",
+          "Normal"
+        ],
+        [
+          "Jo, B12",
+          "Jo\nB12",
+          "Normal"
+        ]
+      ],
+      "code": "visitorName = input(\"Visitor name\")\nroomCode = input(\"Room\")\nprint(visitorName)\nprint(roomCode)",
+      "extra": "Add a third input for the reason for the visit.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "VISITOR LABEL",
+          "Alex / C2"
+        ],
+        "caption": "Two separately named inputs"
+      },
+      "trace": {
+        "input": "Alex, C2",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "visitorName",
+          "roomCode",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "algorithm": "Input visitor name → Input room code → Output name → Output room code."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "io",
+            "Input visitor name"
+          ],
+          [
+            "io",
+            "Input room code"
+          ],
+          [
+            "io",
+            "Output name"
+          ],
+          [
+            "io",
+            "Output room code"
+          ]
+        ]
+      },
+      "learningFocus": "Choose meaningful identifiers for two string inputs; output values in the required order."
+    }
+  },
+  {
+    "id": "j277-73-ocr-erl",
+    "challenge_id": "j277-73",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "73",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "req": [
+        "Declare a meaningful constant for 60 minutes per hour.",
+        "Ask for the hours and extra minutes. Use meaningful variable names.",
+        "Convert the hours into minutes, add the extra minutes, and display the total."
+      ],
+      "hints": [
+        "Use const followed by a meaningful name and = 60.",
+        "Use int(input(...)) for both whole-number inputs.",
+        "Multiply the hours by the constant, then add the extra minutes."
+      ],
+      "inlineHints": [
+        "Use const followed by a meaningful name and = 60.",
+        "Use int(input(...)) for both whole-number inputs.",
+        "Multiply the hours by the constant, then add the extra minutes."
+      ],
+      "developmentChecks": [
+        "Temporarily print the constant. Check 60.",
+        "Enter 1 and 30. Check both values are stored.",
+        "Remove temporary prints. Check that 1 hour and 30 minutes gives 90."
+      ],
+      "tests": [
+        [
+          "0, 0",
+          "0",
+          "Boundary"
+        ],
+        [
+          "1, 30",
+          "90",
+          "Normal"
+        ],
+        [
+          "2, 15",
+          "135",
+          "Normal"
+        ]
+      ],
+      "code": "const minutesPerHour = 60\nhours = int(input(\"Hours\"))\nextraMinutes = int(input(\"Extra minutes\"))\ntotalMinutes = hours * minutesPerHour + extraMinutes\nprint(totalMinutes)",
+      "extra": "Also convert the total minutes to seconds.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "JOURNEY TIME",
+          "1 h 30 min"
+        ],
+        "caption": "A constant conversion factor"
+      },
+      "trace": {
+        "input": "1, 30",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "minutesPerHour",
+          "hours",
+          "extraMinutes",
+          "totalMinutes",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "algorithm": "Set conversion constant → Input hours and minutes → Calculate total minutes → Output total."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Set minutes per hour = 60"
+          ],
+          [
+            "io",
+            "Input hours and minutes"
+          ],
+          [
+            "process",
+            "Calculate total minutes"
+          ],
+          [
+            "io",
+            "Output total minutes"
+          ]
+        ]
+      },
+      "learningFocus": "Use two numeric inputs, a named constant and an intermediate calculation."
+    }
+  },
+  {
+    "id": "j277-74-ocr-erl",
+    "challenge_id": "j277-74",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "74",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "req": [
+        "Declare meaningful constants for the adult and child ticket prices.",
+        "Ask for the number of adult tickets and child tickets.",
+        "Calculate and display the total cost in pounds."
+      ],
+      "hints": [
+        "Use const for both fixed prices.",
+        "Use two integer inputs; each represents a different ticket quantity.",
+        "Multiply each quantity by its own price, then add the two costs."
+      ],
+      "inlineHints": [
+        "Use const for both fixed prices.",
+        "Use two integer inputs; each represents a different ticket quantity.",
+        "Multiply each quantity by its own price, then add the two costs."
+      ],
+      "developmentChecks": [
+        "Temporarily print both constants. Check 8 and 5.",
+        "Enter 2 adults and 1 child. Check both inputs.",
+        "Remove temporary prints. The total should be 21."
+      ],
+      "tests": [
+        [
+          "0, 0",
+          "0",
+          "Boundary"
+        ],
+        [
+          "2, 1",
+          "21",
+          "Normal"
+        ],
+        [
+          "1, 3",
+          "23",
+          "Normal"
+        ]
+      ],
+      "code": "const adultPrice = 8\nconst childPrice = 5\nadultTickets = int(input(\"Adult tickets\"))\nchildTickets = int(input(\"Child tickets\"))\ntotalCost = adultTickets * adultPrice + childTickets * childPrice\nprint(totalCost)",
+      "extra": "Display the cost of adult tickets and child tickets separately.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "CINEMA PRICES",
+          "Adult £8 / Child £5"
+        ],
+        "caption": "Two fixed prices, two changing quantities"
+      },
+      "trace": {
+        "input": "2, 1",
+        "multipleInputs": true,
+        "headers": [
+          "Line",
+          "adultPrice",
+          "childPrice",
+          "adultTickets",
+          "childTickets",
+          "totalCost",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "algorithm": "Set fixed prices → Input quantities → Calculate total cost → Output cost."
+      },
+      "flow": {
+        "kind": "sequence",
+        "steps": [
+          [
+            "process",
+            "Set adult and child prices"
+          ],
+          [
+            "io",
+            "Input both ticket quantities"
+          ],
+          [
+            "process",
+            "Calculate total cost"
+          ],
+          [
+            "io",
+            "Output total cost"
+          ]
+        ]
+      },
+      "learningFocus": "Distinguish two constants from two changing quantities and name a calculated result."
+    }
+  },
+  {
+    "id": "j277-75-ocr-erl",
+    "challenge_id": "j277-75",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "75",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "req": [
+        "Declare a constant for each ticket price.",
+        "Ask whether the visitor is a member (Y or N).",
+        "Display the correct price using selection and your constants."
+      ],
+      "hints": [
+        "Use const to store the two fixed prices.",
+        "Use input() to store the membership response.",
+        "Compare the response with \"Y\" and output the relevant price."
+      ],
+      "inlineHints": [
+        "Use const to store the two fixed prices.",
+        "Use input() to store the membership response.",
+        "Compare the response with \"Y\" and output the relevant price."
+      ],
+      "developmentChecks": [
+        "Temporarily print the fixed prices. Check 2 and 3.",
+        "Enter Y and check the stored response.",
+        "Remove temporary prints. Check that Y gives 2 and N gives 3."
+      ],
+      "tests": [
+        [
+          "Y",
+          "2",
+          "Normal"
+        ],
+        [
+          "N",
+          "3",
+          "Normal"
+        ]
+      ],
+      "code": "const memberPrice = 2\nconst standardPrice = 3\nmembership = input(\"Member? Y/N\")\nif membership == \"Y\" then\n    print(memberPrice)\nelse\n    print(standardPrice)\nendif",
+      "extra": "Display the appropriate ticket description as well.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "FAIR TICKETS",
+          "Member £2 / Other £3"
+        ],
+        "caption": "Select a fixed price"
+      },
+      "trace": {
+        "input": "N",
+        "headers": [
+          "Line",
+          "memberPrice",
+          "standardPrice",
+          "membership",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          4,
+          7
+        ],
+        "algorithm": "Set prices → Input membership → Choose and output correct price."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Set ticket prices"
+          ],
+          [
+            "io",
+            "Input membership"
+          ]
+        ],
+        "decision": "Member = Y?",
+        "yes": "Output member price",
+        "no": "Output standard price"
+      },
+      "learningFocus": "Use a string input to choose between two named constants."
+    }
+  },
+  {
+    "id": "j277-76-ocr-erl",
+    "challenge_id": "j277-76",
+    "language_id": "ocr-erl",
+    "curriculum_ids": [
+      "j277"
+    ],
+    "legacy_id": "76",
+    "paradigm": "procedural",
+    "runtime": "ocr-erl",
+    "framework": null,
+    "source_fields": {
+      "level": 1,
+      "topics": [
+        "Variables, constants, input and output"
+      ],
+      "req": [
+        "Declare a constant for the room capacity.",
+        "Ask for the number of people attending.",
+        "Display Fits if the number is no greater than the capacity; otherwise display Too many."
+      ],
+      "hints": [
+        "Use const capacity = 20 or an equally meaningful name.",
+        "Read a whole number with int(input(...)).",
+        "Use <= in an if statement to include the capacity itself."
+      ],
+      "inlineHints": [
+        "Use const capacity = 20 or an equally meaningful name.",
+        "Read a whole number with int(input(...)).",
+        "Use <= in an if statement to include the capacity itself."
+      ],
+      "developmentChecks": [
+        "Temporarily print the capacity. Check 20.",
+        "Enter 20 and check it is stored.",
+        "Remove temporary prints. Check that 20 fits and 21 does not."
+      ],
+      "tests": [
+        [
+          "19",
+          "Fits",
+          "Normal"
+        ],
+        [
+          "20",
+          "Fits",
+          "Boundary"
+        ],
+        [
+          "21",
+          "Too many",
+          "Normal"
+        ]
+      ],
+      "code": "const roomCapacity = 20\nattendeeCount = int(input(\"Attendees\"))\nif attendeeCount <= roomCapacity then\n    print(\"Fits\")\nelse\n    print(\"Too many\")\nendif",
+      "extra": "Display the number of free places when the group fits.",
+      "visual": {
+        "kind": "example",
+        "lines": [
+          "MEETING ROOM",
+          "Capacity 20"
+        ],
+        "caption": "Boundary comparison using a constant"
+      },
+      "trace": {
+        "input": "21",
+        "headers": [
+          "Line",
+          "roomCapacity",
+          "attendeeCount",
+          "Output"
+        ],
+        "execution": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "algorithm": "Set capacity → Input attendee count → Compare with capacity → Output decision."
+      },
+      "flow": {
+        "kind": "selection",
+        "steps": [
+          [
+            "process",
+            "Set room capacity"
+          ],
+          [
+            "io",
+            "Input attendee count"
+          ]
+        ],
+        "decision": "Count ≤ capacity?",
+        "yes": "Fits",
+        "no": "Too many"
+      },
+      "learningFocus": "Choose a meaningful constant for a limit and compare a changing input with it."
+    }
+  }
+]

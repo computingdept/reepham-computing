@@ -17,3 +17,6 @@ Validation: reconstruct each J277 object from its original ID, problem title and
 ## Runtime integration (15 December 2026)
 
 The existing page now attempts to load and validate the database before its normal initial render. On failed loading, timeout or local file use, it retains the original embedded bank. `?bank=embedded` explicitly selects that baseline for comparisons. `document.documentElement.dataset.codingLabSource` records `database`, `embedded`, or `fallback` for diagnostics. No existing student UI, challenge ID or content was rewritten. The embedded baseline is intentionally retained until browser checks pass; the Node regression still compares all 515 records to it. Browser workflow exercises fixed challenge IDs, selector changes and failed network requests. Browser and external ERL/OneNote end-to-end testing are distinct checks.
+
+## Question clarity audit
+Level 1 wording review: see qa/clarity-level-1.json. The canonical database and embedded fallback are synchronised. Requirements retain the original count and order, so existing hint and development-check indices remain valid. Model code and test data are unchanged. The original migration source remains in the manifest as provenance, not the current authoring authority.
