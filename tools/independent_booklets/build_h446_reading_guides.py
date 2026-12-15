@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+"""H446 reading-guide review generator. Shared sources only, no publishing.
+
+Reading content comes from lesson, objectives, New Learning and vocabulary
+tables. Knowledge checks reuse explicitly linked existing revision MCQs.
+No invented questions, filler, silent truncation or legacy booklet overwrites.
+"""
+import argparse
+import csv
+import hashlib
+import html
+import json
+import random
+import re
+from collections import defaultdict, Counter
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[2]
+SECTIONS=("1-1","1-2","1-3","1-4","1-5","2-1","2-2-1","2-2-2","2-3")
+IDS=[f"{n:03d}" for n in (*range(1,161),*range(181,321))]
+PROTECTED={"036","037"}
+
+def norm(s):
+    return " ".join(str(s).split())
+
+def load_rows(name):
+    with (ROOT/"data/database"/name).open(encoding="utf-8-sig",newline="") as f:
+        result=defaultdict(list)
+        for row in csv.DictReader(f):
+            if row["course"]=="H446":
+                result[row["lesson_id"]].append(row)
+        return result
+
+def ordered(rows,key):
+    assert len({r[key] for r in rows})==len(rows),("duplicate order",key)
+    return sorted(rows,key=lambda r:int(r[key]))
+
+def bank():
+    by_lesson=defaultdict(list)
+    total=0
+    for section in SECTIONS:
+        path=f"revision/h446/section-{section}/bank.js"
+        text=(ROOT/path).read_text(encoding="utf-8-sig")
+        match=re.search(r"\bconst\s+SKILLS\s*=\s*(\[)",text)
+        assert match,path
+        skills,_=json.JSONDecoder().raw_decode(text[match.start(1):])
+        for skill in skills:
+            questions=skill["questions"]
+            total+=len(questions)
+            for lesson in skill.get("lessons",[]):
+                by_lesson[f"{int(lesson):03d}"].append((path,skill))
+    return by_lesson,total
+
+def choice_candidates(path,skill,lesson):
+    for q in skill["questions"]:
+        prompt=q["prompt"]
+        options=q["options"]
+        # This is a text knowledge check. Preserve source-dependent code,
+        # tables and special rendered figures in their existing online quiz.
+        if any(q.get(k) for k in ("code","table","figure","image","diagram","svg","resource","resources")):
+            continue
+        if "function is 1 for (A,B)" in prompt or prompt.startswith("Inputs (A,B) are ordered"):
+            continue
+        if re.search(r"\b(?:diagram|figure|table|code|graph|image)\s+(?:above|below|shown|provided)\b|\b(?:above|below|following)\s+(?:diagram|figure|table|code|graph|image)\b",prompt,re.I):
+            continue
+        if len(options)!=4 or len(set(map(norm,options)))!=4 or q["answer"] not in options or not norm(q.get("explanation","")):
+            continue
+        shuffled=list(options)
+        seed=int(hashlib.sha256((lesson+":"+path+":"+q["id"]).encode()).hexdigest()[:16],16)
+        random.Random(seed).shuffle(shuffled)
+        yield {"id":q["id"],"bank_path":path,"skill_id":skill.get("id",skill.get("key")),
+               "skill_title":skill["title"],"prompt":prompt,"options":shuffled,
+               "answer":q["answer"],"explanation":q["explanation"]}
+
+def select_questions(links,lesson):
+    # Round robin across explicitly mapped skill banks rather than selecting
+    # ten questions from the first skill of a multi-topic lesson.
+    queues=[list(choice_candidates(path,skill,lesson)) for path,skill in links]
+    seen=set()
+    chosen=[]
+    while any(queues) and len(chosen)<10:
+        for queue in queues:
+            while queue:
+                q=queue.pop(0)
+                key=norm(q["prompt"]).casefold()
+                if key in seen:
+                    continue
+                seen.add(key)
+                chosen.append(q)
+                break
+            if len(chosen)==10:
+                break
+    return chosen
+
+def resolve_all():
+    tables={name:load_rows(name+".csv") for name in ("lessons","objectives","new_learning","vocabulary","visual_assets")}
+    banks,total=bank()
+    for lesson in IDS:
+        if lesson in PROTECTED:
+            yield {"lesson_id":lesson,"status":"protected_existing_print_unchanged"}
+            continue
+        meta=tables["lessons"][lesson]
+        assert len(meta)==1 and meta[0]["route_status"]=="mapped",lesson
+        meta=meta[0]
+        objectives=ordered(tables["objectives"][lesson],"objective_order")
+        knowledge=ordered(tables["new_learning"][lesson],"stage_order")
+        vocab=ordered(tables["vocabulary"][lesson],"term_order")
+        assert objectives and all(norm(r["objective_text"]) for r in objectives),lesson
+        assert vocab and all(norm(r["term"]) and norm(r["definition"]) for r in vocab),lesson
+        complete=[r for r in knowledge if norm(r["stage_title"]) and norm(r["teaching_text"])]
+        assert complete,lesson
+        # Preserve original examples and indentation; collapse exact repeated
+        # examples only, because stages can share the same code listing.
+        examples_seen=set()
+        reading=[]
+        for row in complete:
+            example=row.get("worked_text_example","")
+            key=norm(example)
+            show=bool(key and key not in examples_seen)
+            if show:examples_seen.add(key)
+            reading.append({"order":row["stage_order"],"title":row["stage_title"],"text":row["teaching_text"],
+                            "example":example if show else "",
+                            "visual_dependency":row.get("visual_dependency",""),
+                            "source_path":row["source_path"]})
+        visuals=[{"id":v["asset_id"],"label":v["label"],"type":v["asset_type"],
+                  "locator":v["locator"],"source_path":v["source_path"]}
+                 for v in tables["visual_assets"][lesson] if v["phase"]=="new-learning"]
+        links=banks[lesson]
+        questions=select_questions(links,lesson)
+        blockers=[]
+        if len(complete)!=len(knowledge):
+            blockers.append("incomplete_new_learning_rows")
+        if visuals or any(r["visual_dependency"] for r in reading):
+            blockers.append("visual_selection_and_render_review")
+        if len(questions)!=10:
+            blockers.append("ten_question_mapping_required")
+        else:
+            # Bank lesson numbers may be stale after changes to the scheme of
+            # work. Explicit mapping is a candidate, not semantic approval.
+            blockers.append("mcq_objective_alignment_review")
+        yield {"lesson_id":lesson,"status":"review_only","title":meta["hub_title"],
+               "spec":meta["hub_spec_ref"],"year":meta["year_group"],"source_path":meta["source_path"],
+               "objectives":[{"order":r["objective_order"],"text":r["objective_text"]} for r in objectives],
+               "knowledge":reading,"vocabulary":[{"order":r["term_order"],"term":r["term"],"definition":r["definition"]} for r in vocab],
+               "blank_knowledge_orders":[r["stage_order"] for r in knowledge if r not in complete],
+               "visual_references":visuals,"linked_skills":[{"bank_path":p,"id":s.get("id",s.get("key")),"title":s["title"]} for p,s in links],
+               "questions":questions,"blockers":blockers,"mastery_target":8,"bank_question_total":total}
+
+def render(payload,out):
+    from reportlab.lib import colors
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import ParagraphStyle
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,PageBreak,KeepTogether
+    import fitz
+    fontdir=Path("/usr/share/fonts/truetype/dejavu")
+    if "Guide" not in pdfmetrics.getRegisteredFontNames():
+        for name,file in (("Guide","DejaVuSans.ttf"),("GuideBold","DejaVuSans-Bold.ttf"),("GuideMono","DejaVuSansMono.ttf")):
+            pdfmetrics.registerFont(TTFont(name,str(fontdir/file)))
+        pdfmetrics.registerFontFamily("Guide",normal="Guide",bold="GuideBold")
+    styles={
+      "title":ParagraphStyle("title",fontName="GuideBold",fontSize=18,leading=23,spaceAfter=8,textColor=colors.HexColor("#17212b")),
+      "section":ParagraphStyle("section",fontName="GuideBold",fontSize=12,leading=16,spaceBefore=12,spaceAfter=5,keepWithNext=True),
+      "body":ParagraphStyle("body",fontName="Guide",fontSize=9.5,leading=13,spaceAfter=5),
+      "small":ParagraphStyle("small",fontName="Guide",fontSize=8.5,leading=11,spaceAfter=4),
+      "question":ParagraphStyle("question",fontName="GuideBold",fontSize=9.5,leading=12,spaceBefore=7,spaceAfter=3),
+      "option":ParagraphStyle("option",fontName="Guide",fontSize=9,leading=11.5,leftIndent=11,spaceAfter=2),
+      "example":ParagraphStyle("example",fontName="GuideMono",fontSize=8,leading=10,spaceAfter=5),
+    }
+    def safe(t):
+        return html.escape(str(t)).replace("\n","<br/>")
+    def p(t,style="body"):
+        return Paragraph(safe(t),styles[style])
+    def bold_pair(a,b):
+        return Paragraph("<b>"+safe(a)+"</b> — "+safe(b),styles["body"])
+    def page(canvas,doc):
+        w,h=A4
+        canvas.setFont("Guide",8)
+        canvas.setFillColor(colors.HexColor("#333333"))
+        canvas.drawString(36,h-23,"RHS COMPUTING  |  OCR H446  |  LESSON "+payload["lesson_id"])
+        canvas.drawRightString(w-36,h-23,"REVIEW ONLY")
+        canvas.line(36,h-30,w-36,h-30)
+        canvas.drawString(36,20,"Year "+payload["year"]+"  |  "+payload["spec"])
+        canvas.drawRightString(w-36,20,str(doc.page))
+    def build(path,story):
+        SimpleDocTemplate(str(path),pagesize=A4,leftMargin=36,rightMargin=36,topMargin=42,bottomMargin=35,
+                          title="H446 "+payload["lesson_id"]+" "+payload["title"]).build(story,onFirstPage=page,onLaterPages=page)
+        with fitz.open(path) as doc:
+            assert len(doc)>0
+            for pg in doc:
+                assert round(pg.rect.width)==595 and round(pg.rect.height)==842
+                for word in pg.get_text("words"):
+                    assert 0<=word[0]<=word[2]<=pg.rect.width and 0<=word[1]<=word[3]<=pg.rect.height
+            return len(doc)
+    story=[p(payload["title"],"title"),p("Lesson reading and revision · "+payload["spec"],"small"),p("Learning objectives","section")]
+    story.extend(p("• "+r["text"]) for r in payload["objectives"])
+    story.append(p("Essential knowledge","section"))
+    for item in payload["knowledge"]:
+        story.append(bold_pair(item["title"],item["text"]))
+        if item["example"]:
+            story.append(p(item["example"],"example"))
+    story.append(p("Key vocabulary","section"))
+    story.extend(bold_pair(r["term"],r["definition"]) for r in payload["vocabulary"])
+    if "visual_selection_and_render_review" in payload["blockers"]:
+        story.append(p("Review draft: consult the original lesson's New Learning diagrams; printable visual selection is not yet verified.","small"))
+    if payload["blank_knowledge_orders"]:
+        story.append(p("Review draft: some shared New Learning records require source checking.","small"))
+    questions=payload["questions"]
+    if len(questions)==10:
+        story.extend([PageBreak(),p("Knowledge check","title"),p("Choose one answer per question. Aim for 8 out of 10. Check the separate answer sheet afterwards.")])
+        answers=[p("Knowledge check — answers","title")]
+        for i,q in enumerate(questions,1):
+            story.append(KeepTogether([p(f"{i}. {q['prompt']}","question")]+
+                         [p(f"{chr(65+j)}. {opt}","option") for j,opt in enumerate(q["options"])]))
+            letter=chr(65+q["options"].index(q["answer"]))
+            answers.append(bold_pair(f"{i}. {letter} — {q['answer']}",q["explanation"]))
+        answer_file=out/(payload["lesson_id"]+"-answers.pdf")
+        answer_pages=build(answer_file,answers)
+    else:
+        story.append(p("Knowledge check pending: ten suitable, explicitly linked questions have not yet been established.","small"))
+        answer_pages=0
+    path=out/(payload["lesson_id"]+"-guide.pdf")
+    pages=build(path,story)
+    return {"guide_pages":pages,"answer_pages":answer_pages}
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--out",required=True,type=Path)
+    parser.add_argument("--render",action="store_true")
+    parser.add_argument("--pilot",nargs="*",help="Optional IDs to render; source audit always covers full course")
+    args=parser.parse_args()
+    out=args.out.resolve()
+    assert out.is_relative_to(ROOT/"build"),"Review output must stay under build/"
+    out.mkdir(parents=True,exist_ok=True)
+    records=[]
+    counts=Counter()
+    for payload in resolve_all():
+        lesson=payload["lesson_id"]
+        if lesson in PROTECTED:
+            records.append(payload)
+            counts["protected"]+=1
+            continue
+        counts["reading_sources"]+=1
+        counts["explicit_bank_link"]+=bool(payload["linked_skills"])
+        counts["ten_text_mcq_candidates"]+=len(payload["questions"])==10
+        counts["incomplete_knowledge_rows"]+=bool(payload["blank_knowledge_orders"])
+        counts["visual_review"]+="visual_selection_and_render_review" in payload["blockers"]
+        record={"lesson_id":lesson,"title":payload["title"],"status":"review_only","questions":len(payload["questions"]),
+                "blockers":payload["blockers"],"linked_skills":payload["linked_skills"]}
+        (out/(lesson+".json")).write_text(json.dumps(payload,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+        if args.render and (args.pilot is None or lesson in args.pilot):
+            try:
+                record.update(render(payload,out))
+                counts["pdf_generated"]+=1
+                counts["guide_at_most_two_pages"]+=record["guide_pages"]<=2
+            except Exception as exc:
+                record["render_error"]=repr(exc)
+                counts["render_failed"]+=1
+        records.append(record)
+    assert len(records)==300 and counts["reading_sources"]==298 and counts["protected"]==2
+    manifest={"status":"review_only","counts":dict(counts),"records":records}
+    (out/"manifest.json").write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    print("H446_PRINT_GUIDE_SUMMARY "+json.dumps(dict(counts),sort_keys=True))
+    for r in records:
+        if "render_error" in r:print("H446_PRINT_GUIDE_ERROR "+json.dumps(r))
+    assert not counts["render_failed"]
+
+if __name__=="__main__":
+    main()
