@@ -129,6 +129,326 @@ REVIEW_SPECIAL_CASES={
 }
 
 
+# Topic shortlist for the outstanding lesson queue, reviewed against lesson titles
+# and objectives. Not a semantic approval of individual questions.
+GAP_TOPIC_SHORTLIST={
+    "119": [
+        "12-waterfall-spiral"
+    ],
+    "120": [
+        "12-algorithms",
+        "23-design",
+        "221-b",
+        "221-a"
+    ],
+    "121": [
+        "12-algorithms",
+        "221-a",
+        "221-loops",
+        "221-e"
+    ],
+    "122": [
+        "12-waterfall-spiral",
+        "12-agile",
+        "221-a"
+    ],
+    "129": [
+        "13-dictionary",
+        "13-compression"
+    ],
+    "135": [
+        "13-relationships",
+        "13-foundations",
+        "13-integrity-index"
+    ],
+    "141": [
+        "13-transactions"
+    ],
+    "181": [
+        "221-b"
+    ],
+    "205": [
+        "23-design",
+        "12-algorithms",
+        "142-arrays",
+        "221-loops"
+    ],
+    "206": [
+        "23-choice",
+        "142-arrays",
+        "142-linked",
+        "142-stacks",
+        "142-queues",
+        "142-hash",
+        "142-bst"
+    ],
+    "207": [
+        "23-choice",
+        "23-complexity"
+    ],
+    "208": [
+        "221-a",
+        "221-loops",
+        "221-d",
+        "23-design"
+    ],
+    "209": [
+        "141-b",
+        "141-c",
+        "141-d",
+        "141-e",
+        "141-f",
+        "141-g",
+        "141-h",
+        "141-i"
+    ],
+    "211": [
+        "142-arrays",
+        "142-linked",
+        "142-stacks",
+        "142-queues",
+        "142-hash",
+        "142-bst"
+    ],
+    "219": [
+        "23-dijkstra",
+        "23-complexity",
+        "142-graphs"
+    ],
+    "228": [
+        "12-oop",
+        "221-f",
+        "142-arrays",
+        "221-a"
+    ],
+    "230": [
+        "12-paradigms",
+        "12-oop",
+        "12-procedural",
+        "221-f"
+    ],
+    "232": [
+        "221-e",
+        "12-procedural"
+    ],
+    "235": [
+        "221-e",
+        "221-a",
+        "12-algorithms"
+    ],
+    "236": [
+        "12-algorithms",
+        "23-design",
+        "221-a",
+        "221-loops"
+    ],
+    "237": [],
+    "240": [
+        "21-3",
+        "222-c",
+        "221-d"
+    ],
+    "241": [
+        "21-4",
+        "143-model",
+        "143-gates",
+        "221-a"
+    ],
+    "243": [
+        "222-f-backtracking",
+        "221-b"
+    ],
+    "244": [
+        "222-f-performance"
+    ],
+    "245": [
+        "222-f-data-mining"
+    ],
+    "247": [
+        "222-f-pipelining",
+        "11-pipeline"
+    ],
+    "248": [
+        "222-f-visualisation"
+    ],
+    "258": [
+        "11-fde",
+        "11-components",
+        "11-performance",
+        "11-pipeline",
+        "11-ram-rom",
+        "12-virtual-memory"
+    ],
+    "262": [
+        "12-lmc",
+        "11-components"
+    ],
+    "263": [
+        "12-lmc",
+        "221-a"
+    ],
+    "265": [
+        "12-lmc",
+        "12-os",
+        "12-os-types",
+        "12-short-scheduling",
+        "12-feedback"
+    ],
+    "272": [
+        "13-foundations",
+        "13-sql-join",
+        "13-sql-select"
+    ],
+    "296": [
+        "15-decisions",
+        "15-ai",
+        "15-workforce",
+        "15-personal",
+        "15-monitoring"
+    ],
+    "298": [
+        "222-f-backtracking",
+        "221-b"
+    ],
+    "299": [
+        "222-f-data-mining",
+        "222-f-visualisation"
+    ],
+    "301": [
+        "23-complexity",
+        "23-choice"
+    ],
+    "303": [
+        "142-arrays",
+        "221-d",
+        "221-parameters"
+    ],
+    "311": [
+        "142-arrays",
+        "221-a",
+        "221-loops",
+        "23-design"
+    ],
+    "006": [
+        "141-h",
+        "141-g",
+        "141-d"
+    ],
+    "009": [
+        "221-a",
+        "12-procedural",
+        "21-4"
+    ],
+    "011": [
+        "221-d",
+        "221-parameters",
+        "12-procedural",
+        "221-c"
+    ],
+    "013": [
+        "142-arrays",
+        "221-a"
+    ],
+    "015": [
+        "142-arrays",
+        "221-a",
+        "221-loops"
+    ],
+    "016": [
+        "142-arrays",
+        "221-a",
+        "221-loops",
+        "221-e"
+    ],
+    "024": [
+        "142-linked",
+        "142-bst",
+        "142-trees",
+        "23-linked",
+        "23-trees"
+    ],
+    "025": [
+        "23-binary",
+        "23-complexity",
+        "221-loops"
+    ],
+    "032": [
+        "221-a",
+        "142-arrays",
+        "142-records",
+        "142-lists",
+        "142-tuples"
+    ],
+    "033": [
+        "142-hash",
+        "13-hashing",
+        "142-arrays",
+        "142-linked"
+    ],
+    "034": [
+        "142-hash",
+        "13-hashing",
+        "221-e"
+    ],
+    "039": [
+        "12-oop",
+        "221-f"
+    ],
+    "040": [
+        "12-oop",
+        "221-f",
+        "221-parameters"
+    ],
+    "041": [
+        "12-oop",
+        "221-f",
+        "221-a"
+    ],
+    "042": [
+        "12-oop",
+        "221-f"
+    ],
+    "055": [
+        "23-choice",
+        "23-complexity",
+        "142-arrays",
+        "142-linked",
+        "142-stacks",
+        "142-queues",
+        "142-hash"
+    ],
+    "057": [
+        "12-oop",
+        "221-f",
+        "142-queues",
+        "13-foundations",
+        "142-records"
+    ],
+    "062": [
+        "21-3",
+        "222-c",
+        "221-d"
+    ],
+    "069": [
+        "222-f-data-mining",
+        "222-f-visualisation"
+    ]
+}
+REVIEW_SPECIAL_CASES.update({
+    "212": "Timed Paper 2 algorithms practice; avoid replacing independent practice.",
+    "213": "Timed Paper 1 data and logic practice; avoid replacing independent practice.",
+    "214": "Synoptic assessment; preserve independent assessment.",
+    "215": "Assessment feedback: select questions from diagnosed misconceptions.",
+    "250": "Synoptic assessment and review; preserve independent practice.",
+    "304": "Final specification checkpoint; use identified gaps.",
+    "305": "End-of-content synoptic assessment; preserve independent assessment.",
+    "307": "Examiner feedback: use diagnosed misconceptions, not operating-system feedback queues.",
+    "309": "Examiner feedback: select from identified algorithm and notation errors, not operating-system feedback queues.",
+    "035": "Focused synoptic revision and independent marking; select from the actual 1.4 gaps.",
+    "058": "Independent data structures assessment; keep assessment separate."
+})
+
+
 def mapping_candidates(catalogue,links,meta,objectives,lesson):
     # Review suggestions only: specification overlap and literal topic overlap
     # are evidence for a reviewer, not proof of objective alignment.
@@ -152,6 +472,10 @@ def mapping_candidates(catalogue,links,meta,objectives,lesson):
         same_spec=bool(lesson_refs & refs(skill.get('spec','')))
         linked=identity(path,skill) in explicit
         review_reason=REVIEW_TOPIC_LINKS.get(lesson,{}).get(identity(path,skill)[1],"")
+        if lesson in GAP_TOPIC_SHORTLIST:
+            if identity(path,skill)[1] not in GAP_TOPIC_SHORTLIST[lesson]:
+                continue
+            review_reason=review_reason or "Reviewed topic shortlist for this lesson; individual question alignment pending."
         if not (linked or review_reason or shared or (same_spec and objective_hits)):
             continue
         count=sum(1 for _ in choice_candidates(path,skill,lesson))
