@@ -174,6 +174,29 @@
       (reveal?'<div class="rhs-flow-fallback" hidden>Diagram unavailable. The answer text and marking guidance remain available.</div>':"")+
       '</div></div><span class="rhs-bank-source">'+esc(q.reference)+'</span></section>';
   }
+
+  // Use authored working only where it matches the verified bank answer.
+  // Keep the original mark rule visible. Do not infer credit from semicolons.
+  function workedAnswerMarkup(q){
+    var w=q.workedAnswer;
+    if(!w||w.expected!==q.answer||!Array.isArray(w.headers)||!w.headers.length||
+       !Array.isArray(w.rows)||!w.rows.every(function(r){return Array.isArray(r)&&r.length===w.headers.length;})||
+       !Array.isArray(w.lines)||!w.lines.length)return "";
+    return '<div class="rhs-binary-worked" data-example-count="1"><div class="rhs-binary-example"><div class="rhs-binary-title">'+esc(w.title)+'</div>'+
+      '<table aria-label="'+esc(w.title)+' working grid"><thead><tr>'+w.headers.map(function(h){return '<th scope="col">'+esc(h)+'</th>';}).join("")+'</tr></thead><tbody>'+
+      w.rows.map(function(row){return '<tr>'+row.map(function(v){return '<td>'+esc(v)+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table>'+
+      w.lines.map(function(line,i){return '<div class="rhs-binary-line"><span>'+esc(line)+'</span>'+
+        (i===w.lines.length-1?'<span class="rhs-teacher-tick" aria-label="Correct complete response">✓</span>':"")+'</div>';}).join("")+'</div></div>';
+  }
+  function bankModelAnswer(q){
+    var worked=workedAnswerMarkup(q);
+    if(worked)return worked;
+    // Explicitly authored one-mark, single-answer rules may receive one tick.
+    // Keep multi-mark, alternative and specialist schemes unchanged.
+    var one=q.marks===1&&/^(?:1|one) correct (?:answer|option|selection)\.?$/i.test(String(q.rule||"").trim())&&
+      !/[;\r\n]/.test(q.answer)&&!/(?:\bor\b|\bany\b|\baccept\b)/i.test(q.answer);
+    return one?'<div class="rhs-marked-script"><div class="rhs-marked-response"><span class="rhs-response-text">'+esc(q.answer)+'</span><span class="rhs-teacher-tick" aria-label="Correct complete response">✓</span></div></div>':answerParts(q.answer);
+  }
   function answerParts(s){
     // Semicolons in the already-authored answer are presentation separators,
     // not automatically separate credited marks. The marking rule controls credit.
@@ -275,7 +298,7 @@
       (q.answerFigure?'<figure class="rhs-bank-answer-figure"><img src="'+esc(q.answerFigure)+'" alt="Worked answer diagram" loading="eager"></figure>':"")+
       '<div class="rhs-bank-answer-content">'+
       '<span class="rhs-bank-label">ACCEPTABLE ANSWER POINTS</span>'+
-      '<div class="rhs-bank-answer-list">'+answerParts(q.answer)+'</div>'+
+      '<div class="rhs-bank-answer-list">'+bankModelAnswer(q)+'</div>'+
       '<div class="rhs-bank-scoring"><span class="rhs-bank-label">HOW TO AWARD MARKS</span>'+
       '<p>'+lineBreaks(q.rule)+'</p></div>'+
       '<div class="rhs-bank-source">'+esc(q.reference)+'</div>'+
@@ -316,7 +339,7 @@
       return {
         id:slot.rhs_question_id,marks:slot.marks,reference:src.ocr_reference,
         question:src.rhs_question_text,answer:src.rhs_verified_answer_points,
-        rule:src.rhs_verified_marking_rule,
+        rule:src.rhs_verified_marking_rule,workedAnswer:slot.worked_answer,
         // Question and worked-answer SVGs remain separate.
         // Internal review statuses never appear on lesson screens.
         figure:/^\/assets\/j277\/exam-figures\/[\w-]+\.svg$/.test(src.rhs_visual_question_svg||"")
