@@ -243,7 +243,7 @@
       visual:""
     }]).concat(data.questions.map(function(item,i){
       return {question:item[0],answer:item[1],visual:(data.visuals||[])[i]||"",
-        label:"Exam practice"};
+        workedMarkup:(data.workedMarkup||[])[i]||"",label:"Exam practice"};
     }));
     if(questions.length!==4 || questions.some(function(q){
       return !q.question||!q.answer;
@@ -301,7 +301,7 @@
         '<div class="rhs-j277-answer-layout">'+questionText(q.question)+'<div class="rhs-y-review-body'+(q.visual?' rhs-y-with-visual':'')+'">'+
         (q.visual?'<div class="rhs-y-visual">'+q.visual+'</div>':"")+
         '<div class="rhs-y-model">'+shortLabel("MODEL ANSWER · MARKING POINTS")+
-        markFromText(q.answer,marks)+'</div></div></div>',
+        (q.workedMarkup||markFromText(q.answer,marks))+'</div></div></div>',
         "rhs-y-mark-stage"));
     });
     var installed=prepareHost(host,container,stages,3);
