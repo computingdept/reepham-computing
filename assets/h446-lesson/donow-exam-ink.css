@@ -1,10 +1,17 @@
-/* Opt-in Do Now handwriting and readability. Dotted answer lines are reserved for You Do exam practice. */
+/* Lesson 001 typography pilot. Handwriting belongs only to You Do examination responses. */
 @media screen{
-  #do-now[data-exam-ink-pilot] .donow-review-question > p{font:400 var(--lesson-type-wedo-question,clamp(23px,2vw,32px))/1.32 var(--lesson-type-sans,Arial,Helvetica,sans-serif);color:#161616;}
-  #do-now[data-exam-ink-pilot] .donow-review-answer > .review-answer{
-    color:#151515!important;font-family:"Segoe Print","Bradley Hand","Comic Sans MS","Chalkboard SE",cursive!important;
-    font-size:clamp(23px,2.1vw,34px)!important;font-weight:400!important;line-height:1.65!important;
+  #do-now[data-classroom-type-pilot] .donow-review-question > p{font:400 var(--lesson-type-wedo-question,clamp(23px,2vw,32px))/1.32 var(--lesson-type-sans,Arial,Helvetica,sans-serif);color:#161616;}
+  #do-now[data-classroom-type-pilot] .donow-review-answer > .review-answer{
+    color:#151515!important;font-family:var(--lesson-type-sans,Arial,Helvetica,sans-serif)!important;
+    font-size:clamp(23px,2.1vw,34px)!important;font-weight:400!important;line-height:1.35!important;
     margin:12px 0 8px;padding:0 3px;
   }
-  #do-now[data-exam-ink-pilot] .donow-review-answer > p:not(.review-answer){font-family:var(--lesson-type-sans,Arial,Helvetica,sans-serif);font-size:var(--lesson-type-wedo-question,clamp(23px,2vw,32px));line-height:1.35;color:#161616;}
+  #do-now[data-classroom-type-pilot] .donow-review-answer > p:not(.review-answer){font-family:var(--lesson-type-sans,Arial,Helvetica,sans-serif);font-size:var(--lesson-type-wedo-question,clamp(23px,2vw,32px));line-height:1.35;color:#161616;}
+  /* The repeated question, headings, Code First and marking labels retain standard type. */
+  #you-do[data-exam-ink-pilot][data-j277-exam-answer-pages="true"] .j277-u-answer-page .j277-u-answer-content :is(p,li,pre){
+    color:#151515!important;font-family:"Segoe Print","Bradley Hand","Comic Sans MS","Chalkboard SE",cursive!important;
+    font-weight:400!important;
+  }
+  #you-do[data-exam-ink-pilot][data-j277-exam-answer-pages="true"] .j277-u-answer-page .j277-u-answer-content :is(p,li,pre) strong{font-weight:400;color:inherit}
+  #you-do[data-exam-ink-pilot][data-j277-exam-answer-pages="true"] .j277-u-answer-page .j277-u-answer-content pre{background:transparent!important;}
 }
