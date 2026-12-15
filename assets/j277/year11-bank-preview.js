@@ -12,6 +12,7 @@
   var h446Preview=["096","100","109","110","118","137"].includes(lessonId)&&new URLSearchParams(location.search).get("youdo-style")==="h446"&&!!window.RHSYouDoLayout;
 
   var sharedPresentation=!!window.RHSYouDoLayout;
+  var specialistPaper=["106","107","115"].includes(lessonId)&&new URLSearchParams(location.search).get("paper-reference")==="1";
   // Explicit four-card comparison is limited to L096; normal adaptive grouping remains unchanged.
   var fourPreview=h446Preview&&lessonId==="096"&&new URLSearchParams(location.search).get("youdo-layout")==="4";
   var fourQuestionReview=lessonId==="129"&&new URLSearchParams(location.search).get("youdo-review")==="4";
@@ -281,7 +282,28 @@
       '<div class="rhs-flow-fallback" hidden>'+lineBreaks(q.answer)+'</div></div></div>'+
       '<span class="rhs-bank-source">'+esc(q.reference)+'</span></section></div></article>';
   }
+  // The reference component owns the responsive layout; authored question,
+  // answer, figures, marking guidance and source remain authoritative.
+  function specialistPaperScreen(q,index,total){
+    if(!q.answerFigure)return null;
+    var trace=traceParts(q);
+    var question=trace?trace.before+trace.code.replace('class="rhs-trace-code"','class="rhs-trace-code rhs-paper-code"')+trace.after:
+      '<div class="rhs-paper-question">'+questionLines(originalQuestion(q.question))+'</div>';
+    if(q.figure)question+='<img class="rhs-paper-figure" src="'+esc(q.figure)+'" alt="Question illustration" loading="eager">';
+    var answer='<span class="rhs-paper-label">MODEL ANSWER</span>'+
+      '<img class="rhs-paper-figure rhs-flow-figure" src="'+esc(q.answerFigure)+'" alt="'+esc(q.answer)+'" loading="eager">'+
+      '<div class="rhs-flow-fallback" hidden>Diagram unavailable. The authored answer and marking guidance are shown below.</div>'+
+      '<div class="rhs-paper-guidance"><strong>Acceptable answer points:</strong> '+lineBreaks(q.answer)+'</div>'+
+      '<div class="rhs-paper-guidance"><strong>Marking guidance:</strong> '+lineBreaks(q.rule)+'</div>'+
+      '<div class="rhs-paper-note">'+esc(q.reference)+'</div>';
+    return '<article class="exam-card youdo-question rhs-y-stage rhs-bank-stage rhs-bank-review-stage rhs-flow-review rhs-paper-pilot-stage" hidden>'+
+      header("SELF-MARK · QUESTION "+(index+1)+" OF "+total,q.marks+" MARK"+(q.marks===1?"":"S"))+
+      '<div class="rhs-paper"><div class="rhs-paper-pair"><div class="rhs-paper-panel">'+question+
+      '</div><div class="rhs-paper-panel">'+answer+'</div></div></div></article>';
+  }
   function markScreen(q,index,total){
+    var paper=specialistPaper?specialistPaperScreen(q,index,total):null;
+    if(paper)return paper;
     var wide=wideCard(q,index,total,true);
     if(wide)return '<article class="exam-card youdo-question rhs-y-stage rhs-bank-stage rhs-bank-review-stage rhs-flow-review" hidden>'+
       '<div class="rhs-bank-grid" data-count="1">'+wide+'</div></article>';
