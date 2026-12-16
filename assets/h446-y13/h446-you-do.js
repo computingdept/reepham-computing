@@ -289,11 +289,18 @@
     });
   }
 
-  // First complete-lesson trial: the three point-marked answers in Lesson 270.
-  // The already approved Q4 banded preview below is left untouched.
-  if(/^\/lessons\/h446\/lesson-270\/(?:index\.html)?$/.test(location.pathname)&&
-     new URLSearchParams(location.search).get("exam-feedback")==="1"){
-    previewPointMarkedAnswers([["RHS-H446-089",3],["RHS-H446-008",2],["RHS-H446-095",1]])
+  // Verified mapped prose answers only. Lesson 270 remains the approved reference.
+  // Unlinked, specialist and mismatched cards are not included in this batch.
+  const pointPreviewMappings={
+    "267":[["RHS-H446-171",3]],
+    "268":[["RHS-H446-007",3],["RHS-H446-287",2],["RHS-H446-289",2]],
+    "269":[["RHS-H446-169",1],["RHS-H446-170",6]],
+    "270":[["RHS-H446-089",3],["RHS-H446-008",2],["RHS-H446-095",1]],
+    "271":[["RHS-H446-009",4],["RHS-H446-162",3],["RHS-H446-160",1]]
+  };
+  const pointPreviewLesson=location.pathname.match(/^\/lessons\/h446\/lesson-(\d{3})\/(?:index\.html)?$/)?.[1];
+  if(pointPreviewMappings[pointPreviewLesson]&&new URLSearchParams(location.search).get("exam-feedback")==="1"){
+    previewPointMarkedAnswers(pointPreviewMappings[pointPreviewLesson])
       .catch(error=>console.warn("H446 student model preview: original answers retained",error));
   }
 
