@@ -6,6 +6,17 @@ export function feedbackMarkup(record,config){
  const m=groupModel(record,config);let cursor=0,body="";
  for(const g of m.groups){body+=escapeHtml(m.answer.slice(cursor,g.pos))+escapeHtml(g.anchor);if(g.credited)body+='<span class="rhs-award-tick" role="img" aria-label="'+escapeHtml(g.label)+', one mark" title="'+escapeHtml(g.label)+'"> ✓</span>';cursor=g.end;}
  body+=escapeHtml(m.answer.slice(cursor));
+ // Code is never interrupted by ticks: attach each credit to its anchor's final line.
+ if(m.format==="code"){
+   let offset=0;
+   body=m.answer.split("\n").map(line=>{
+     const end=offset+line.length;
+     const groups=m.groups.filter(g=>g.credited&&g.end>offset&&g.end<=end);
+     const ticks=groups.map(g=>'<span class="rhs-award-tick" role="img" aria-label="'+escapeHtml(g.label)+', one mark" title="'+escapeHtml(g.label)+'">✓</span>').join("");
+     offset=end+1;
+     return '<div class="rhs-feedback-code-line"><span class="rhs-feedback-code-text">'+escapeHtml(line)+'</span><span class="rhs-feedback-code-marks">'+ticks+'</span></div>';
+   }).join("");
+ }
  const alternate=m.groups.filter(g=>!g.credited).map(g=>escapeHtml(g.label));
  const validSource=/^https:\/\/www\.ocr\.org\.uk\/Images\/[^\s]+\.pdf$/i.test(m.source);
  return '<div class="rhs-feedback-model"><div class="rhs-feedback-answer '+(m.format==="code"?"rhs-feedback-code":"")+'">'+body+'</div><p class="rhs-feedback-total">'+m.max+'/'+m.max+' illustrative model marks · not automated grading</p>'+(alternate.length?'<p class="rhs-feedback-alternatives">Other available credit (maximum already reached): '+alternate.join('; ')+'</p>':'')+(m.comment||m.misconception?'<details class="rhs-feedback-notes"><summary>Examiner feedback</summary>'+(m.comment?'<p>'+escapeHtml(m.comment)+'</p>':'')+(m.misconception?'<p><strong>Common misconception:</strong> '+escapeHtml(m.misconception)+'</p>':'')+(validSource?'<p><a href="'+escapeHtml(m.source)+'" target="_blank" rel="noopener noreferrer">OCR examiner report</a> '+escapeHtml(m.location)+'</p>':'')+'</details>':'')+'</div>';
