@@ -384,29 +384,39 @@
         visualPending:slot.visual_decision==="requires_source_figure_review"
       };
     });
-    // Explicit opt-in on one mapped, non-visual coding question only.
-    if(lessonId==="162"&&new URLSearchParams(location.search).get("exam-feedback")==="1"){
+    // Teacher opt-in: only explicitly reviewed, mapped non-specialist answers.
+    if(new URLSearchParams(location.search).get("exam-feedback")==="1"){
       try{
-        var pin=mapped.find(q=>q.id==="RHS-J277-214"), src=bank.get("RHS-J277-214");
-        if(!pin||!src||pin.marks!==6||pin.figure||pin.answerFigure||pin.workedAnswer||pin.visualPending||src.visual_status!=="not_required")
-          throw Error("PIN mapping or specialist layout changed");
-        var feedback=await import("/assets/rhs-youdo/exam-feedback-preview.mjs?v=20261216-feedback5");
-        var configResponse=await fetch("/data/exam-questions/exam-feedback-pilot.json",{cache:"no-store"});
-        if(!configResponse.ok)throw Error("Feedback configuration unavailable");
-        var config=(await configResponse.json())[pin.id];
-        var model=feedback.groupModel(src,config);
-        if(model.format!=="code"||model.max!==pin.marks||model.groups.filter(g=>g.credited).length!==pin.marks)
-          throw Error("Incorrect PIN award groups");
-        var template=document.createElement("template");
-        template.innerHTML=feedback.feedbackMarkup(src,config);
-        if(template.content.querySelectorAll(".rhs-award-tick").length!==pin.marks)
-          throw Error("Incorrect PIN tick count");
-        template.content.querySelector(".rhs-feedback-total")?.remove();
-        var sheet=document.createElement("link");
-        sheet.rel="stylesheet";
-        sheet.href="/assets/rhs-youdo/exam-feedback-preview.css?v=20261216-feedback5";
-        await new Promise((resolve,reject)=>{sheet.onload=resolve;sheet.onerror=()=>{sheet.remove();reject(Error("Feedback stylesheet unavailable"));};document.head.append(sheet);});
-        pin.studentModelMarkup=template.innerHTML;
+        var approved=new Set(["RHS-J277-118","RHS-J277-133","RHS-J277-135","RHS-J277-141","RHS-J277-142","RHS-J277-143","RHS-J277-026","RHS-J277-027","RHS-J277-028","RHS-J277-029","RHS-J277-077","RHS-J277-058","RHS-J277-059","RHS-J277-005","RHS-J277-061","RHS-J277-022","RHS-J277-023","RHS-J277-071","RHS-J277-019","RHS-J277-024","RHS-J277-214"]);
+        var candidates=mapped.filter(q=>approved.has(q.id)&&!q.figure&&!q.answerFigure&&!q.workedAnswer&&!q.visualPending);
+        if(candidates.length){
+          var feedback=await import("/assets/rhs-youdo/exam-feedback-preview.mjs?v=20261216-feedback6");
+          var configResponse=await fetch("/data/exam-questions/exam-feedback-pilot.json",{cache:"no-store"});
+          if(!configResponse.ok)throw Error("Feedback configuration unavailable");
+          var configs=await configResponse.json(),rendered=[];
+          for(var q of candidates){
+            try{
+              var src=bank.get(q.id);
+              if(!src||src.visual_status!=="not_required"||Number(src.marks)!==q.marks)throw Error("Mapping changed");
+              var model=feedback.groupModel(src,configs[q.id]);
+              if(model.max!==q.marks||model.groups.filter(g=>g.credited).length!==q.marks)throw Error("Incorrect award groups");
+              var template=document.createElement("template");
+              // New annotations are local marking-rule checks only; do not display
+              // unconfirmed OCR commentary on these additional classroom previews.
+              template.innerHTML=feedback.feedbackMarkup(src,configs[q.id],{includeFeedback:q.id==="RHS-J277-214"});
+              if(template.content.querySelectorAll(".rhs-award-tick").length!==q.marks)throw Error("Incorrect tick count");
+              template.content.querySelector(".rhs-feedback-total")?.remove();
+              rendered.push([q,template.innerHTML]);
+            }catch(error){console.warn("J277 feedback pilot: existing answer retained",q.id,error);}
+          }
+          if(rendered.length){
+            var sheet=document.createElement("link");
+            sheet.rel="stylesheet";
+            sheet.href="/assets/rhs-youdo/exam-feedback-preview.css?v=20261216-feedback6";
+            await new Promise((resolve,reject)=>{sheet.onload=resolve;sheet.onerror=()=>{sheet.remove();reject(Error("Feedback stylesheet unavailable"));};document.head.append(sheet);});
+            rendered.forEach(([q,html])=>q.studentModelMarkup=html);
+          }
+        }
       }catch(error){console.warn("J277 feedback pilot: existing answer retained",error);}
     }
     if(!fourQuestionReview)return mapped;

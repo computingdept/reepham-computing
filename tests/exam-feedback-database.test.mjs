@@ -47,3 +47,12 @@ test("one tick above each explicit keyword; credited anchors and model text unch
   assert.doesNotMatch(html,/rhs-feedback-code-marks/);
  }
 });
+
+test("new Year 11 annotation batch preserves awarded mark counts without unconfirmed source notes",()=>{
+ for(const id of ["RHS-J277-118","RHS-J277-133","RHS-J277-135","RHS-J277-141","RHS-J277-142","RHS-J277-143","RHS-J277-026","RHS-J277-027","RHS-J277-028","RHS-J277-029","RHS-J277-077","RHS-J277-058","RHS-J277-059","RHS-J277-005","RHS-J277-061","RHS-J277-022","RHS-J277-023","RHS-J277-071","RHS-J277-019","RHS-J277-024"]){
+  const r=bank.get(id),c=config[id],html=feedbackMarkup(r,c,{includeFeedback:false});
+  assert.equal(r.visual_status,"not_required",id);
+  assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);
+  assert.doesNotMatch(html,/rhs-feedback-notes/);
+ }
+});

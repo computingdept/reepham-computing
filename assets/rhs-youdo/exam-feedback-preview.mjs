@@ -23,7 +23,7 @@ export function selectFeedback(r){
   if(!comment&&!technique)return null;
   return {status,comment,technique,misconception:status==="ocr_observation_verified"&&r.misconception_source==="OCR_examiner_report"?r.common_misconceptions?.trim()||"":"",source:r.examiner_report_source,location:r.examiner_report_location};
 }
-export function feedbackMarkup(record,config){
+export function feedbackMarkup(record,config,{includeFeedback=true}={}){
  const m=groupModel(record,config);
  const annotate=(start,end)=>{
    let cursor=start,body="";
@@ -44,7 +44,7 @@ export function feedbackMarkup(record,config){
    }).join("");
  }
  const alternate=m.groups.filter(g=>!g.credited).map(g=>escapeHtml(g.label));
- const review=selectFeedback(record);
+ const review=includeFeedback?selectFeedback(record):null;
  const heading=review?.status==="ocr_report_guidance"?"OCR examination guidance":review?.status==="ocr_series_feedback"?"OCR series feedback":"OCR examiner feedback";
  const note=review?.comment?'<details class="rhs-feedback-notes"><summary>'+heading+'</summary><p>'+escapeHtml(review.comment)+'</p>'+(review.misconception?'<p><strong>Common misconception:</strong> '+escapeHtml(review.misconception)+'</p>':'')+'<p><a href="'+escapeHtml(review.source)+'" target="_blank" rel="noopener noreferrer">OCR examiner report</a> '+escapeHtml(review.location)+'</p></details>':'';
  const advice=review?.technique?'<details class="rhs-feedback-notes"><summary>RHS exam technique</summary><p>'+escapeHtml(review.technique)+'</p></details>':'';
