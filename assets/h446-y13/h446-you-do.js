@@ -336,7 +336,13 @@
     "261":[["RHS-H446-084",3],["RHS-H446-189",4,"Two paired same-feature comparisons, up to two marks per pair. Unpaired lists cannot earn the full four."]],
     "263":[["RHS-H446-365",2,"One mark for checking accumulator result, one for the zero/positive branch action."]],
     "264":[["RHS-H446-091",4,"Up to two distinct OS functions, each worth a correct role (1) plus a specific example or development (1), four total. Do not credit scheduling or interrupt-handling."],["RHS-H446-006",1],["RHS-H446-007",3]],
-    "265":[["RHS-H446-091",4,"Up to two distinct OS functions, each worth a correct role (1) plus a specific example or development (1), four total. Do not credit scheduling or interrupt-handling."],["RHS-H446-084",3]]
+    "265":[["RHS-H446-091",4,"Up to two distinct OS functions, each worth a correct role (1) plus a specific example or development (1), four total. Do not credit scheduling or interrupt-handling."],["RHS-H446-084",3]],
+    "241":[["RHS-H446-321",3,"One mark for suit comparison, one for number comparison, one for corresponding true/false returns."]],
+    "251":[["RHS-H446-253",3],["RHS-H446-251",2,"One mark per distinct valid role, maximum two."],["RHS-H446-364",2,"One mark for temporary CPU-local storage and one for its high-speed or specific processing use."]],
+    "252":[["RHS-H446-001",3],["RHS-H446-080",1]],
+    "253":[["RHS-H446-336",2,"One mark per distinct accurate performance factor."],["RHS-H446-249",3,"One mark for overlapping fetch/decode, another for execute being overlapped, and one for concurrent progress of different instructions. Multiple CPU cores are not required."],["RHS-H446-398",2,"One mark for overlapping instructions/reduced idle stages and one for throughput gain. Do not claim a single instruction has fewer stages."]],
+    "254":[["RHS-H446-244",2,"One mark for shared memory for code and data and one for shared bus/access or stored-program detail."],["RHS-H446-245",1],["RHS-H446-010",4,"Two fully paired comparisons of different architectural features. Two marks per comparison when both systems are correctly contrasted; four total."]],
+    "255":[["RHS-H446-012",4,"Award two marks per full, same-feature RISC-versus-CISC comparison; maximum four. Listing unrelated statements without a matched contrast does not earn full comparison credit."]]
   };
   const pointPreviewLesson=location.pathname.match(/^\/lessons\/h446\/lesson-(\d{3})\/(?:index\.html)?$/)?.[1];
   if(pointPreviewMappings[pointPreviewLesson]&&new URLSearchParams(location.search).get("exam-feedback")==="1"){
