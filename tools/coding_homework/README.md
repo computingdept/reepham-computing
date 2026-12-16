@@ -7,3 +7,6 @@ The review workflow renders both drafts using Chromium print media, checks the D
 
 ## Handwriting review rule
 Review-only: full-width code tables with 7.5 mm handwriting rows and a maximum of 14 writable lines; compact top toolkit retains original example text. Seven longer Year 11 exercises use explicit line masks in homework/print_code_policy.json, deriving all supplied code from the central implementation. No source scaffold, challenge, model, test or published booklet is altered. The partial-code masks are a pedagogical review decision, not yet teacher-approved. Print and visual validation required.
+
+## 16 December 2026 — dense print corrections
+The first 14-line draft passed all structural and PDF pagination checks, and every Year 10 page passed overflow inspection. Three Year 11 code pages (27, 43, 51: challenges 04, 16, 05) overflowed. These three masks are now 10, 6 and 10 student-written lines respectively; other lines remain legible, supplied verbatim from the original model. The dense pages have slightly tighter surrounding gaps and 10 mm test rows; the full-width 7.5 mm handwriting rule is unchanged. New print and teacher visual checks remain required. No publication.

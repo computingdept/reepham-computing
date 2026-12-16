@@ -73,7 +73,7 @@ test("printed code has at most 14 full-width handwriting rows and seven model-li
     const count=rows.filter(r=>r[1]==="handwrite").length;
     assert.ok(count>0&&count<=14,a.assignment);
     assert.ok(section.includes('data-handwritten-lines="'+count+'"'));
-    assert.ok(section.includes('class="code-page"'));
+    assert.match(section,/class="code-page(?: code-long)?"/);
     const ref=assignments.find(x=>x.id===a.assignment);
     const plan=policy.scaffolds.find(x=>x.implementation_id===ref.implementation_id);
     if(plan){
