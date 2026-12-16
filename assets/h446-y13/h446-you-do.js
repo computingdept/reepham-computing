@@ -313,7 +313,21 @@
     "290":[["RHS-H446-168",3],["RHS-H446-337",4]],
     "291":[["RHS-H446-350",4,"Two marks for meaningful HTML roles and two for CSS roles. Do not give 'formatting' as the only definition of HTML."]],
     "294":[["RHS-H446-355",4],["RHS-H446-356",1],["RHS-H446-357",2]],
-    "295":[["RHS-H446-118",3],["RHS-H446-119",3,"One mark per distinct appropriate principle, maximum three. The RHS answer uses modern UK GDPR terms; reconcile with OCR's dated 2024 wording at final source review."],["RHS-H446-266",2]]
+    "295":[["RHS-H446-118",3],["RHS-H446-119",3,"One mark per distinct appropriate principle, maximum three. The RHS answer uses modern UK GDPR terms; reconcile with OCR's dated 2024 wording at final source review."],["RHS-H446-266",2]],
+    "299":[["RHS-H446-051",3],["RHS-H446-052",2]],
+    "300":[["RHS-H446-317",1,"One mark for modelling and assessing performance."]],
+    "301":[["RHS-H446-137",2,"One mark for identifying linear growth/O(n), one for time increasing proportionally with input size."],["RHS-H446-139",1],["RHS-H446-140",1]],
+    "304":[["RHS-H446-099",1],["RHS-H446-135",1]],
+    "307":[["RHS-H446-244",2,"One mark for shared memory for code and data and one for shared bus/access or stored-program detail."],["RHS-H446-337",4]],
+    "309":[["RHS-H446-324",2],["RHS-H446-293",4,"One point each: first comparison, advance, repeat/stop, return position or not found. Order must be logical."],["RHS-H446-135",1]],
+    "311":[["RHS-H446-298",4,"Two feature-and-purpose pairs, with one mark for the writing feature and use, and one for the test/debug feature and use (four marks total)."]],
+    "312":[["RHS-H446-106",1],["RHS-H446-108",2]],
+    "313":[["RHS-H446-007",3]],
+    "314":[["RHS-H446-350",4,"Two marks for meaningful HTML roles and two for CSS roles. Do not give 'formatting' as the only definition of HTML."]],
+    "315":[["RHS-H446-111",2,"One mark for rules (plural) of communication, one for standardisation/interoperability/predictable data format."],["RHS-H446-267",5,"One mark per distinct accurate comparison/streaming consequence (max five). Do not award bare 'faster downloads': the context is streaming."]],
+    "318":[["RHS-H446-001",3],["RHS-H446-012",4,"Award two marks per full, same-feature RISC-versus-CISC comparison; maximum four. Listing unrelated statements without a matched contrast does not earn full comparison credit."],["RHS-H446-099",1]],
+    "319":[["RHS-H446-134",3],["RHS-H446-135",1],["RHS-H446-324",2],["RHS-H446-388",5,"One mark per distinct accurate pivot/partition/recursive/termination step, up to five. Handle ties consistently."]],
+    "320":[["RHS-H446-001",3],["RHS-H446-293",4,"One point each: first comparison, advance, repeat/stop, return position or not found. Order must be logical."]]
   };
   const pointPreviewLesson=location.pathname.match(/^\/lessons\/h446\/lesson-(\d{3})\/(?:index\.html)?$/)?.[1];
   if(pointPreviewMappings[pointPreviewLesson]&&new URLSearchParams(location.search).get("exam-feedback")==="1"){
