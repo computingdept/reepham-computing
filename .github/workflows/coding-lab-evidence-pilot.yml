@@ -73,8 +73,9 @@ jobs:
               assert.equal(await p.locator('#'+id).evaluate(e=>e.open),false);
             }
             await p.locator('#planSolution summary').click();
-            await p.locator('#journeyPlanDone').click();
-            assert.equal(await p.locator('#planSolution .journey-phase-mark').textContent(),'✓');
+            assert.equal(await p.locator('#journeyPlanDone').count(),0);
+            await p.waitForFunction(()=>document.querySelector('#planSolution .journey-phase-mark').textContent==='✓');
+            assert.equal(await p.evaluate(()=>labEvidence(current).journey.plan),true);
             await p.locator('#planSolution summary').click();
             await p.locator('#labWrite summary').click();
             const stepCount=await p.evaluate(()=>current.req.length);
@@ -118,7 +119,7 @@ jobs:
             const journeyDoc=await p.evaluate(()=>currentNotebookDocument());
             assert.ok(journeyDoc.plain.includes('Trace score: 68 / 68'));
             assert.ok(!journeyDoc.plain.includes('total = total + value'));
-            assert.ok(journeyDoc.plain.includes('Plan reviewed'));
+            assert.ok(journeyDoc.plain.includes('Plan opened'));
             assert.deepEqual(errors,[]);
           }finally{await browser.close()}
           JS

@@ -1276,7 +1276,7 @@ function paintJourneyMarks(){
 }
 function journeyEvidenceLines(e){
  const j=e.journey,score=journeyScore();
- return ["Learning journey (student self-confirmation)","I Do: "+(j.plan?"Plan reviewed":"Incomplete"),"We Do: "+j.step+" / "+current.req.length+" scaffolded steps reviewed","You Do: "+(j.written?"Code written and run (self-reported)":"Code not confirmed"),"Trace score: "+(score?score.correct+" / "+score.maximum:"Not checked")];
+ return ["Learning journey (student self-confirmation)","I Do: "+(j.plan?"Plan opened":"Not opened"),"We Do: "+j.step+" / "+current.req.length+" scaffolded steps reviewed","You Do: "+(j.written?"Code written and run (self-reported)":"Code not confirmed"),"Trace score: "+(score?score.correct+" / "+score.maximum:"Not checked")];
 }
 function journeyReadyToExport(){
  const j=labEvidence(current).journey,n=labEvidenceCounts(current);
@@ -1284,15 +1284,13 @@ function journeyReadyToExport(){
 }
 function recordJourneyCopy(){const j=labEvidence(current).journey;j.copied=true;saveLabEvidence(current);refreshJourney();}
 function refreshJourney(){
- if(!journeyPilot||!current||!$("journeyPlanDone"))return;
+ if(!journeyPilot||!current||!$("journeyScaffoldDone"))return;
  const j=labEvidence(current).journey,n=labEvidenceCounts(current),scaffoldDone=j.step===current.req.length,testsDone=n.testsDone===current.tests.length&&n.ownDone===n.ownTotal;
- $("journeyPlanDone").textContent=j.plan?"✓ Plan reviewed":"Mark plan reviewed";
- $("journeyPlanDone").disabled=j.plan;
  $("journeyScaffoldDone").textContent=scaffoldDone?"✓ Scaffold reviewed":"Mark scaffold reviewed";
  $("journeyScaffoldDone").disabled=scaffoldDone;
  const ready=journeyReadyToExport();$("notebookExport").hidden=!ready;
  $("journeyEvidencePending").hidden=ready;
- for(const [id,done] of [["planSolution",j.plan],["labWrite",scaffoldDone],["journeyYouDo",j.written&&testsDone&&j.checked]]){const mark=$(id).querySelector(".journey-phase-mark");mark.textContent=done?"✓":"";mark.setAttribute("aria-label",done?"Completed":"Not completed");}
+ for(const [id,done] of [["planSolution",j.plan],["labWrite",scaffoldDone],["journeyYouDo",j.written&&testsDone&&j.checked]]){const mark=$(id).querySelector(".journey-phase-mark");mark.textContent=done?"✓":"";mark.setAttribute("aria-label",id==="planSolution"?(done?"Opened":"Not opened"):(done?"Completed":"Not completed"));}
  const check=$("journeyCheck");if(check)check.disabled=!journeyAnswer||n.traceDone!==n.traceTotal;
  const score=$("journeyScore");if(score&&!journeyAnswer)score.textContent="Trace marking unavailable. Reload to try again.";
  $("journeySummary").textContent=(j.plan?"✓":"1")+" Plan · "+(scaffoldDone?"✓":"2")+" Scaffold · "+(j.written&&testsDone&&j.checked?"✓":"3")+" Independent practice";
@@ -1317,7 +1315,7 @@ function setupJourney(c){
  const status=el("p","","journey-summary");status.id="journeySummary";plan.before(status);
  const button=(id,label,fn)=>{const b=el("button",label,"primary");b.type="button";b.id=id;b.addEventListener("click",fn);return b;};
  setJourneyPhaseIcon(plan.querySelector("summary"),"model","1. Plan your solution — I Do");
- plan.open=false;plan.append(button("journeyPlanDone","Mark plan reviewed",()=>{j.plan=true;saveLabEvidence(c);refreshJourney();}));
+ plan.open=false;plan.addEventListener("toggle",()=>{if(plan.open&&!j.plan){j.plan=true;saveLabEvidence(c);refreshJourney();}});
  setJourneyPhaseIcon(scaffold.querySelector("summary"),"together","2. Scaffolded code — We Do");
  const body=el("div",undefined,"journey-scaffold");scaffold.replaceChildren(scaffold.firstElementChild,body);
  for(let i=0;i<c.req.length;i++){
