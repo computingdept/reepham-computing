@@ -201,3 +201,30 @@ This is a lesson-placement queue, separate from the earlier question-bank annota
 | 320 | 192 F | 1 |
 
 Register reconstructed from the actual per-lesson integration checks for 221–320. Grouped U entries retain lesson-range scope; expand to individual card positions when revisiting. No claim of full lesson coverage or completed source moderation. Approved reference H446 270; teacher visually confirmed 273,281,286; other previews remain subject to review. Exact old marking-rule matches are permitted only where the specific old rule has been reviewed against the updated database rule; use current rule in preview. Keep source/wording holds and specialist queue intact. 221–240 eligible prose placements identified for next implementation; update coverage after commit. Next passes: finish mapped prose for 181–220 and applicable Year 12; then plain/code/working/holistic integration, supplementary mapping, linked alternatives, source and browser regression, teacher sign-off. Do not add answers merely to fill missing links.
+
+
+### Classroom integration extension — Lessons 201–220
+
+20 further eligible point-marked placements connected; total now 113 unique H446 database answers across 143 placements (including the Lesson 270 banded pilot). Shared renderer commit 58c57f940c08a5480d5dfb07bc60efb5b7a7ae3f; all ten affected lesson cache keys refreshed. Exact source mappings, mark counts and existing annotation renderers checked; reviewed legacy rules use the current database rule in preview. No bank content, specialist panels or default release changed. Browser verification remains outstanding.
+
+| Lesson | Deferred linked IDs (reason) | U |
+|---|---|---:|
+| 201 | 374 F (existing wording hold) | 0 |
+| 202 | None | 0 |
+| 203 | 028 S | 0 |
+| 204 | 025 S | 0 |
+| 205 | 222 M | 0 |
+| 206 | None | 0 |
+| 207 | 386 S | 0 |
+| 208 | None | 0 |
+| 209 | 102,186,273 F | 0 |
+| 210 | 066 S | 0 |
+| 211 | 053 S | 0 |
+| 212–214 | — | 9 |
+| 215 | 207 S; 103 F | 0 |
+| 216 | — | 3 |
+| 217 | None | 0 |
+| 218–219 | — | 4 |
+| 220 | — | 4 |
+
+Next first-pass scope: Lessons 181–200, then Year 12. Retain all earlier queues, including unlinked original teaching questions; no invented mappings.
