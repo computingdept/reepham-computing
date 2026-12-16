@@ -67,9 +67,9 @@ jobs:
             assert.ok(await p.locator('#workspaceTestList input[type=checkbox]').count()>0);
             await p.evaluate(()=>sessionStorage.clear());
             await p.goto(url+'&journey=1');
-            await p.locator('#journeyYouDo summary').waitFor({state:'visible'});
+            await p.locator('#journeyYouDo > summary').waitFor({state:'visible'});
             for(const id of ['planSolution','labWrite','journeyYouDo']){
-              assert.equal(await p.locator('#'+id+' summary').isVisible(),true);
+              assert.equal(await p.locator('#'+id+' > summary').isVisible(),true);
               assert.equal(await p.locator('#'+id).evaluate(e=>e.open),false);
             }
             await p.locator('#planSolution summary').click();
@@ -85,7 +85,7 @@ jobs:
             await p.waitForFunction(()=>document.querySelector('#labWrite .journey-phase-mark').textContent==='✓');
             assert.equal(await p.evaluate(()=>labEvidence(current).journey.step===current.req.length),true);
             await p.locator('#labWrite summary').click();
-            await p.locator('#journeyYouDo summary').click();
+            await p.locator('#journeyYouDo > summary').click();
             assert.equal(await p.locator('#journeyWriteDone').count(),0);
             assert.notEqual(await p.locator('#journeyYouDo .journey-phase-mark').textContent(),'✓');
             assert.equal(await p.locator('#copyNotebookEntry').isVisible(),true);
@@ -107,9 +107,9 @@ jobs:
             await p.waitForFunction(()=>document.querySelector('#splitter').getAttribute('aria-valuenow')==='33');
             await p.locator('#labTrace summary').click();
             await p.waitForFunction(()=>document.querySelector('#splitter').getAttribute('aria-valuenow')==='65');
-            await p.locator('#journeyYouDo summary').click();
+            await p.locator('#journeyYouDo > summary').click();
             await p.waitForFunction(()=>document.querySelector('#splitter').getAttribute('aria-valuenow')==='33');
-            await p.locator('#journeyYouDo summary').click();
+            await p.locator('#journeyYouDo > summary').click();
             await p.waitForFunction(()=>document.querySelector('#splitter').getAttribute('aria-valuenow')==='65');
             assert.equal(await p.locator('#labTrace .journey-code-image img').count(),1);
             assert.equal(await p.locator('#labTrace pre').count(),0);
