@@ -1,6 +1,6 @@
 /* Opt-in classroom feedback pilot. Ordinary delivery is untouched. */
 import {parseBank} from "./student-answer-pilot.mjs?v=20261216-student-pilot2";
-import {feedbackMarkup,groupModel} from "./exam-feedback-preview.mjs?v=20261216-feedback1";
+import {feedbackMarkup,groupModel} from "./exam-feedback-preview.mjs?v=20261216-feedback3";
 
 export async function installFeedback(){
   if(!/^\/lessons\/h446\/lesson-260\/(?:index\.html)?$/.test(location.pathname)||

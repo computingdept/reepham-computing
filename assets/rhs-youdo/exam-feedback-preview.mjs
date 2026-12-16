@@ -18,6 +18,11 @@ export function feedbackMarkup(record,config){
    }).join("");
  }
  const alternate=m.groups.filter(g=>!g.credited).map(g=>escapeHtml(g.label));
- const validSource=/^https:\/\/www\.ocr\.org\.uk\/Images\/[^\s]+\.pdf$/i.test(m.source);
- return '<div class="rhs-feedback-model"><div class="rhs-feedback-answer '+(m.format==="code"?"rhs-feedback-code":"")+'">'+body+'</div><p class="rhs-feedback-total">'+m.max+'/'+m.max+' illustrative model marks · not automated grading</p>'+(alternate.length?'<p class="rhs-feedback-alternatives">Other available credit (maximum already reached): '+alternate.join('; ')+'</p>':'')+(m.comment||m.misconception?'<details class="rhs-feedback-notes"><summary>Examiner feedback</summary>'+(m.comment?'<p>'+escapeHtml(m.comment)+'</p>':'')+(m.misconception?'<p><strong>Common misconception:</strong> '+escapeHtml(m.misconception)+'</p>':'')+(validSource?'<p><a href="'+escapeHtml(m.source)+'" target="_blank" rel="noopener noreferrer">OCR examiner report</a> '+escapeHtml(m.location)+'</p>':'')+'</details>':'')+'</div>';
+ const review=config.feedback_review;
+ const sourceMatches=review&&review.source===m.source&&review.location===m.location&&/^https:\/\/www\.ocr\.org\.uk\/Images\/[^\s]+\.pdf$/i.test(m.source);
+ const verified=sourceMatches&&review.status==="ocr_observation_verified";
+ const technique=sourceMatches&&["ocr_observation_verified","adapted_technique_only"].includes(review.status)?review.exam_technique:"";
+ const note=verified&&review.ocr_observation?'<details class="rhs-feedback-notes"><summary>OCR examiner feedback</summary><p>'+escapeHtml(review.ocr_observation)+'</p>'+(review.misconception?'<p><strong>Common misconception:</strong> '+escapeHtml(review.misconception)+'</p>':'')+'<p><a href="'+escapeHtml(m.source)+'" target="_blank" rel="noopener noreferrer">OCR examiner report</a> '+escapeHtml(m.location)+'</p></details>':'';
+ const advice=technique?'<details class="rhs-feedback-notes"><summary>Exam technique</summary><p>'+escapeHtml(technique)+'</p></details>':'';
+ return '<div class="rhs-feedback-model"><div class="rhs-feedback-answer '+(m.format==="code"?"rhs-feedback-code":"")+'">'+body+'</div><p class="rhs-feedback-total">'+m.max+'/'+m.max+' illustrative model marks · not automated grading</p>'+(alternate.length?'<p class="rhs-feedback-alternatives">Other available credit (maximum already reached): '+alternate.join('; ')+'</p>':'')+note+advice+'</div>';
 }
