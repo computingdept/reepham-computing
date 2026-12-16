@@ -211,3 +211,17 @@ test("page 52 contains the full ERL reference categories and SQL without changin
   assert.equal(b.pages,52);assert.equal(b.assignments.at(-1).code,51);
  }}finally{await rm(dir,{recursive:true,force:true});}
 });
+
+
+test("back-cover flowchart symbols and complete selection and iteration diagrams use approved three-column layout",async()=>{
+ const dir=await mkdtemp(join(tmpdir(),"coding-homework-design-reference-"));
+ try{for(const b of await generate(dir)){
+  const html=await readFile(join(dir,b.file),"utf8");
+  const page=html.split('data-kind="back" data-page="52"')[1].split("</section>")[0];
+  assert.ok(html.includes("grid-template-columns:minmax(0,30fr) minmax(0,35fr) minmax(0,35fr)"));
+  assert.ok(page.includes('class="flow-reference"'));
+  assert.equal((page.match(/class="cheat-column"/g)||[]).length,2);
+  for(const label of ["Flowchart symbols","Selection flowchart","Count-controlled iteration flowchart","Terminator","Input / Output","Process","Decision","Flow line","Yes","No","M35 190H7V101H22"])assert.ok(page.includes(label),label);
+  assert.equal((page.match(/<svg /g)||[]).length,3);
+ }}finally{await rm(dir,{recursive:true,force:true});}
+});
