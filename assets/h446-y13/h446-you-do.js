@@ -233,6 +233,70 @@
     })().catch(error=>console.warn("H446 student-answer pilot: original answers retained",error));
   }
 
+  // Shared plain-answer integration: exact bank ID, prompt, marks and rule.
+  // Specialist layouts, banded answers and unapproved mappings are excluded.
+  async function previewPointMarkedAnswers(expected){
+    const [bankReader,feedback,bankResponse,configResponse]=await Promise.all([
+      import("/assets/rhs-youdo/student-answer-pilot.mjs?v=20261216-student-pilot2"),
+      import("/assets/rhs-youdo/exam-feedback-preview.mjs?v=20261216-feedback13"),
+      fetch("/data/exam-questions/h446-rhs-practice-drafts.csv",{cache:"no-store"}),
+      fetch("/data/exam-questions/exam-feedback-pilot.json",{cache:"no-store"})
+    ]);
+    if(!bankResponse.ok||!configResponse.ok)throw Error("Student answer source unavailable");
+    const bank=bankReader.parseBank(await bankResponse.text()),configs=await configResponse.json();
+    const normalize=s=>String(s).replace(/\s+/g," ").trim();
+    const plans=expected.map(([id,marks])=>{
+      const record=bank.get(id);
+      bankReader.selectModel(record,id,marks);
+      const cards=[...root.querySelectorAll(".youdo-question[data-rhs-bank-id]")].filter(c=>c.dataset.rhsBankId===id);
+      if(cards.length!==1||configs[id]?.format!=="prose")throw Error("Unapproved plain answer mapping: "+id);
+      const card=cards[0],prompt=card.querySelector(".youdo-question-prompt"),solution=card.querySelector(".youdo-solution");
+      const heading=solution?.querySelector(":scope > strong"),answer=solution?.querySelector(":scope > p.rhs-y13-answer"),marking=solution?.querySelector(":scope > p.rhs-y13-marking");
+      const context=prompt?.querySelector(".rhs-y13-context"),task=prompt?.querySelector(".rhs-y13-task");
+      if(!task||!heading||!answer||!marking||
+         normalize([context?.textContent,task.textContent].filter(Boolean).join("\n"))!==normalize(record.rhs_question_text)||
+         normalize(marking.textContent.replace(/^Marking:\s*/i,""))!==normalize(record.rhs_verified_marking_rule)||
+         !new RegExp("\\b"+marks+" MARKS?\\b","i").test(heading.textContent)||
+         card.querySelector("pre,table,svg,img,figure"))throw Error("Prompt or layout mismatch: "+id);
+      const template=document.createElement("template");
+      template.innerHTML=feedback.feedbackMarkup(record,configs[id],{includeFeedback:false});
+      if(template.content.querySelectorAll(".rhs-award-tick").length!==marks)throw Error("Incorrect award anchors: "+id);
+      template.content.querySelector(".rhs-feedback-total")?.remove();
+      const model=template.content.firstElementChild;
+      if(!model?.matches(".rhs-feedback-model"))throw Error("Student model unavailable: "+id);
+      const details=document.createElement("details"),summary=document.createElement("summary");
+      summary.textContent="Teacher answer points";
+      details.append(summary,answer.cloneNode(true));
+      return {heading,answer,marking,model,details,marks};
+    });
+    // Validate every planned answer and load its styles before replacing any.
+    const sheets=["unannotated-model-answer.css?v=20261216-model1","exam-feedback-preview.css?v=20261216-feedback13"].map(url=>{
+      const sheet=document.createElement("link");
+      sheet.rel="stylesheet";
+      sheet.href="/assets/rhs-youdo/"+url;
+      return sheet;
+    });
+    try{
+      await Promise.all(sheets.map(sheet=>new Promise((resolve,reject)=>{
+        sheet.onload=resolve;sheet.onerror=()=>reject(Error("Student answer stylesheet unavailable"));
+        document.head.append(sheet);
+      })));
+    }catch(error){sheets.forEach(sheet=>sheet.remove());throw error;}
+    plans.forEach(p=>{
+      p.heading.textContent="STUDENT MODEL ANSWER · PREVIEW · "+p.marks+" MARK"+(p.marks===1?"":"S");
+      p.answer.replaceWith(p.model);
+      p.marking.after(p.details);
+    });
+  }
+
+  // First complete-lesson trial: the three point-marked answers in Lesson 270.
+  // The already approved Q4 banded preview below is left untouched.
+  if(/^\/lessons\/h446\/lesson-270\/(?:index\.html)?$/.test(location.pathname)&&
+     new URLSearchParams(location.search).get("exam-feedback")==="1"){
+    previewPointMarkedAnswers([["RHS-H446-089",3],["RHS-H446-008",2],["RHS-H446-095",1]])
+      .catch(error=>console.warn("H446 student model preview: original answers retained",error));
+  }
+
   // Teacher opt-in: one source-matched nine-mark AO teaching example.
   if(/^\/lessons\/h446\/lesson-270\/(?:index\.html)?$/.test(location.pathname)&&
      new URLSearchParams(location.search).get("exam-feedback")==="1"){
