@@ -1323,7 +1323,7 @@ function setupJourney(c){
  }
  scaffold.addEventListener("toggle",()=>{if(scaffold.open&&j.step!==c.req.length){j.step=c.req.length;saveLabEvidence(c);refreshJourney();}});
  const independent=el("details",undefined,"lab-section");independent.id="journeyYouDo";independent.append(el("summary"));setJourneyPhaseIcon(independent.firstElementChild,"independent","3. Independent practice — You Do");scaffold.after(independent);
- const write=el("div",undefined,"journey-independent-write");write.append(el("h3","Write code"),el("p","Complete the challenge in the ERL editor. Run your finished program independently.","notebook-note"),button("journeyWriteDone","Mark code written and run",()=>{j.written=true;saveLabEvidence(c);refreshJourney();}));independent.append(write,ref,tests,trace);
+ const write=el("div",undefined,"journey-independent-write");write.append(el("h3","Write code"),el("p","Complete the challenge in the ERL editor. Run your finished program independently.","notebook-note"),button("journeyWriteDone","Mark code written and run",()=>{j.written=true;saveLabEvidence(c);refreshJourney();}));ref.querySelector("summary").textContent="ERL syntax support";ref.open=false;independent.append(write,ref,tests,trace);
  tests.querySelector("summary").textContent="Test code — record results";
  trace.querySelector("summary").textContent="Trace code — check at the end";
  $("labReflection").hidden=true;
