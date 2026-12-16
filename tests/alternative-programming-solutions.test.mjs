@@ -4,7 +4,7 @@ import {readFileSync} from "node:fs";
 import {parseBank} from "../assets/rhs-youdo/student-answer-pilot.mjs";
 import {alternativeMarkup} from "../assets/rhs-youdo/alternative-programming-preview.mjs";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
-const bank=parseBank(read("data/exam-questions/j277-rhs-practice-drafts.csv"));
+const bank=new Map([...parseBank(read("data/exam-questions/j277-rhs-practice-drafts.csv")),...parseBank(read("data/exam-questions/h446-rhs-practice-drafts.csv"))]);
 const solutions=JSON.parse(read("data/exam-questions/alternative-programming-solutions.json"));
 function runSubset(code,scenario){
  const spec=Array.isArray(scenario)?{inputs:scenario}:scenario;
@@ -33,7 +33,21 @@ function runSubset(code,scenario){
  new Function("input","print","int","float","str","random","SoundAlarm","bindings","args","let steps=0;"+(decl?"let "+decl+";\n":"")+js+(fn?"\nprint("+fn+"(...args));":""))(input,x=>out.push(x),x=>Number.parseInt(x,10),Number,String,random,()=>out.push("ALARM"),bindings,args);
  if(pos!==inputs.length||rpos!==randoms.length)throw Error("unused input/random fixture");return out;
 }
-test("alternative solutions preserve marks, reject stale primary and execute authored ERL subset",()=>{for(const [id,options] of Object.entries(solutions)){const r=bank.get(id);for(const s of options){const html=alternativeMarkup(r,s);assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);assert.doesNotMatch(html,/rhs-feedback-notes/);assert.throws(()=>alternativeMarkup({...r,model_student_answer:r.model_student_answer+" changed"},s));for(const [input,expected] of s.validation.cases)assert.deepEqual(runSubset(s.code,input),expected,id);}}});
+function runCSharpSubset(code,scenario){
+ const state=JSON.parse(JSON.stringify(scenario.state||{})),args=scenario.args||[],inputs=scenario.inputs||[],out=[];let pos=0,method=null;
+ let js=code.replace(/^public (?:void|bool) (\w+)\(([^)]*)\)/m,(_,name,parameters)=>{method=name;return "function "+name+"("+parameters.split(",").map(x=>x.trim().split(/\s+/).pop()).join(",")+")";})
+ .replace(/\bint\.Parse\(Console\.ReadLine\(\)\)/g,"readInt()")
+ .replace(/\bConsole\.WriteLine\(/g,"print(")
+ .replace(/\b(\w+)\.ToString\(\)/g,"String($1)")
+ .replace(/\bnumber\s*\/=\s*8;/g,"number = Math.trunc(number / 8);")
+ .replace(/\b(?:int|string|bool)\s+(\w+)\s*=/g,"let $1 =")
+ .replace(/\bdo\s*\{/g,"do { if(++steps>1000)throw Error('loop limit');");
+ const keys=Object.keys(state),declarations=keys.map(k=>"let "+k+"=state["+JSON.stringify(k)+"];").join("\n");
+ const end=method?"\nconst result="+method+"(...args);\nreturn [result ?? null,{"+keys.join(",")+"}];":"\nreturn out;";
+ const result=new Function("state","args","out","readInt","print","let steps=0;\n"+declarations+"\n"+js+end)(state,args,out,()=>{if(pos>=inputs.length)throw Error("extra input");return Number.parseInt(inputs[pos++],10);},v=>out.push(v));
+ if(pos!==inputs.length)throw Error("unused input");return result;
+}
+test("alternative solutions preserve marks, reject stale primary and execute authored ERL subset",()=>{for(const [id,options] of Object.entries(solutions)){const r=bank.get(id);for(const s of options){const html=alternativeMarkup(r,s);assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);assert.doesNotMatch(html,/rhs-feedback-notes/);assert.throws(()=>alternativeMarkup({...r,model_student_answer:r.model_student_answer+" changed"},s));for(const [input,expected] of s.validation.cases)assert.deepEqual(s.language==="C#"?runCSharpSubset(s.code,input):runSubset(s.code,input),expected,id);}}});
 
 import {loadAnswerSolutions,answerChoices} from "../data/exam-questions/answer-solutions-loader.mjs";
 import {fingerprint} from "../assets/rhs-youdo/exam-feedback-preview.mjs";

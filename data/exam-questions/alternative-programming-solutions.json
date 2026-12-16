@@ -1304,5 +1304,465 @@
         "status": "teacher_review_pending"
       }
     }
+  ],
+  "RHS-H446-226": [
+    {
+      "solution_id": "RHS-H446-226-ALT1",
+      "language": "C#",
+      "label": "DO…WHILE handles zero without a special case",
+      "code": "int number = int.Parse(Console.ReadLine());\nstring digits = \"\";\ndo\n{\n    int remainder = number % 8;\n    digits = remainder.ToString() + digits;\n    number /= 8;\n} while (number > 0);\nConsole.WriteLine(digits);",
+      "primary_fingerprint": "2df7ed57",
+      "annotation": {
+        "format": "code",
+        "groups": [
+          [
+            "Input",
+            "int number = int.Parse(Console.ReadLine());",
+            "int.Parse(Console.ReadLine())",
+            13
+          ],
+          [
+            "Remainder",
+            "int remainder = number % 8;",
+            "number % 8",
+            16
+          ],
+          [
+            "Integer division",
+            "number /= 8;",
+            "number /= 8",
+            0
+          ],
+          [
+            "Repetition",
+            "} while (number > 0);",
+            "number > 0",
+            9
+          ],
+          [
+            "Prepend digit",
+            "digits = remainder.ToString() + digits;",
+            "remainder.ToString() + digits",
+            9
+          ],
+          [
+            "Correct output including zero",
+            "Console.WriteLine(digits);",
+            "Console.WriteLine(digits)",
+            0
+          ]
+        ],
+        "fingerprint": "17b8e91a"
+      },
+      "validation": {
+        "method": "Restricted C# subset translated to JavaScript, not native compilation",
+        "cases": [
+          [
+            {
+              "inputs": [
+                0
+              ]
+            },
+            [
+              "0"
+            ]
+          ],
+          [
+            {
+              "inputs": [
+                7
+              ]
+            },
+            [
+              "7"
+            ]
+          ],
+          [
+            {
+              "inputs": [
+                8
+              ]
+            },
+            [
+              "10"
+            ]
+          ],
+          [
+            {
+              "inputs": [
+                63
+              ]
+            },
+            [
+              "77"
+            ]
+          ],
+          [
+            {
+              "inputs": [
+                64
+              ]
+            },
+            [
+              "100"
+            ]
+          ],
+          [
+            {
+              "inputs": [
+                83
+              ]
+            },
+            [
+              "123"
+            ]
+          ],
+          [
+            {
+              "inputs": [
+                2147483647
+              ]
+            },
+            [
+              "17777777777"
+            ]
+          ]
+        ],
+        "status": "teacher_review_pending",
+        "layout_review": "requires_original_monospaced_code_panel"
+      }
+    }
+  ],
+  "RHS-H446-400": [
+    {
+      "solution_id": "RHS-H446-400-ALT1",
+      "language": "C#",
+      "label": "Explicit pointer wraparound rather than MOD",
+      "code": "public bool enqueue(int value)\n{\n    if (count == 6)\n    {\n        return false;\n    }\n    queueData[tail] = value;\n    tail++;\n    if (tail == 6)\n    {\n        tail = 0;\n    }\n    count++;\n    return true;\n}",
+      "primary_fingerprint": "145444cc",
+      "annotation": {
+        "format": "code",
+        "groups": [
+          [
+            "Capacity test",
+            "if (count == 6)",
+            "count == 6",
+            4
+          ],
+          [
+            "Failure return",
+            "return false;",
+            "return false",
+            0
+          ],
+          [
+            "Store value",
+            "queueData[tail] = value;",
+            "queueData[tail] = value",
+            0
+          ],
+          [
+            "Advance pointer",
+            "tail++;",
+            "tail++",
+            0
+          ],
+          [
+            "Wrap at six",
+            "if (tail == 6)\n    {\n        tail = 0;\n    }",
+            "tail = 0",
+            29
+          ]
+        ],
+        "fingerprint": "fb0a8b93"
+      },
+      "validation": {
+        "method": "Restricted C# subset translated to JavaScript, not native compilation",
+        "cases": [
+          [
+            {
+              "args": [
+                11
+              ],
+              "state": {
+                "queueData": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "tail": 0,
+                "head": 0,
+                "count": 0
+              }
+            },
+            [
+              true,
+              {
+                "queueData": [
+                  11,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "tail": 1,
+                "head": 0,
+                "count": 1
+              }
+            ]
+          ],
+          [
+            {
+              "args": [
+                19
+              ],
+              "state": {
+                "queueData": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  0
+                ],
+                "tail": 5,
+                "head": 0,
+                "count": 5
+              }
+            },
+            [
+              true,
+              {
+                "queueData": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  19
+                ],
+                "tail": 0,
+                "head": 0,
+                "count": 6
+              }
+            ]
+          ],
+          [
+            {
+              "args": [
+                99
+              ],
+              "state": {
+                "queueData": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "tail": 2,
+                "head": 2,
+                "count": 6
+              }
+            },
+            [
+              false,
+              {
+                "queueData": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "tail": 2,
+                "head": 2,
+                "count": 6
+              }
+            ]
+          ],
+          [
+            {
+              "args": [
+                12
+              ],
+              "state": {
+                "queueData": [
+                  1,
+                  0,
+                  0,
+                  4,
+                  5,
+                  6
+                ],
+                "tail": 1,
+                "head": 3,
+                "count": 4
+              }
+            },
+            [
+              true,
+              {
+                "queueData": [
+                  1,
+                  12,
+                  0,
+                  4,
+                  5,
+                  6
+                ],
+                "tail": 2,
+                "head": 3,
+                "count": 5
+              }
+            ]
+          ]
+        ],
+        "status": "teacher_review_pending",
+        "layout_review": "not_required"
+      }
+    }
+  ],
+  "RHS-H446-156": [
+    {
+      "solution_id": "RHS-H446-156-ALT1",
+      "language": "C#",
+      "label": "Switch statement instead of IF and ELSE IF",
+      "code": "public void updateValues(string pType, int pValue)\n{\n    switch (pType)\n    {\n        case \"money\":\n            money += pValue;\n            break;\n        case \"experience\":\n            experience += pValue;\n            break;\n    }\n}",
+      "primary_fingerprint": "cd438e68",
+      "annotation": {
+        "format": "code",
+        "groups": [
+          [
+            "Public procedure",
+            "public void updateValues",
+            "updateValues",
+            12
+          ],
+          [
+            "Both ordered parameters",
+            "string pType, int pValue",
+            "string pType, int pValue",
+            0
+          ],
+          [
+            "Money check",
+            "case \"money\":",
+            "\"money\"",
+            5
+          ],
+          [
+            "Experience check",
+            "case \"experience\":",
+            "\"experience\"",
+            5
+          ],
+          [
+            "Both exclusive updates",
+            "experience += pValue;",
+            "experience += pValue",
+            0
+          ]
+        ],
+        "fingerprint": "56961f0a"
+      },
+      "validation": {
+        "method": "Restricted C# subset translated to JavaScript, not native compilation",
+        "cases": [
+          [
+            {
+              "args": [
+                "money",
+                7
+              ],
+              "state": {
+                "money": 5,
+                "experience": 4,
+                "roadPosition": 10
+              }
+            },
+            [
+              null,
+              {
+                "money": 12,
+                "experience": 4,
+                "roadPosition": 10
+              }
+            ]
+          ],
+          [
+            {
+              "args": [
+                "experience",
+                3
+              ],
+              "state": {
+                "money": 5,
+                "experience": 4,
+                "roadPosition": 10
+              }
+            },
+            [
+              null,
+              {
+                "money": 5,
+                "experience": 7,
+                "roadPosition": 10
+              }
+            ]
+          ],
+          [
+            {
+              "args": [
+                "other",
+                10
+              ],
+              "state": {
+                "money": 5,
+                "experience": 4,
+                "roadPosition": 10
+              }
+            },
+            [
+              null,
+              {
+                "money": 5,
+                "experience": 4,
+                "roadPosition": 10
+              }
+            ]
+          ],
+          [
+            {
+              "args": [
+                "money",
+                0
+              ],
+              "state": {
+                "money": 5,
+                "experience": 4,
+                "roadPosition": 10
+              }
+            },
+            [
+              null,
+              {
+                "money": 5,
+                "experience": 4,
+                "roadPosition": 10
+              }
+            ]
+          ]
+        ],
+        "status": "teacher_review_pending",
+        "layout_review": "requires_original_monospaced_code_panel"
+      }
+    }
   ]
 }
