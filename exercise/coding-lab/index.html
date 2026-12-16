@@ -1278,7 +1278,7 @@ function paintJourneyMarks(){
 }
 function journeyEvidenceLines(e){
  const j=e.journey,score=journeyScore();
- return ["Learning journey (student self-confirmation)","I Do: "+(j.plan?"Plan opened":"Not opened"),"We Do: "+j.step+" / "+current.req.length+" scaffolded steps reviewed","You Do: "+(j.written?"Code written and run (self-reported)":"Code not confirmed"),"Trace score: "+(score?score.correct+" / "+score.maximum:"Not checked")];
+ return ["Learning journey (student self-confirmation)","I Do: "+(j.plan?"Plan opened":"Not opened"),"We Do: "+(j.step===current.req.length?"Scaffold opened":"Not opened"),"You Do: "+(j.written?"Code written and run (self-reported)":"Code not confirmed"),"Trace score: "+(score?score.correct+" / "+score.maximum:"Not checked")];
 }
 function journeyReadyToExport(){
  const j=labEvidence(current).journey,n=labEvidenceCounts(current);
@@ -1286,13 +1286,11 @@ function journeyReadyToExport(){
 }
 function recordJourneyCopy(){const j=labEvidence(current).journey;j.copied=true;saveLabEvidence(current);refreshJourney();}
 function refreshJourney(){
- if(!journeyPilot||!current||!$("journeyScaffoldDone"))return;
+ if(!journeyPilot||!current||!$("journeyEvidence"))return;
  const j=labEvidence(current).journey,n=labEvidenceCounts(current),scaffoldDone=j.step===current.req.length,testsDone=n.testsDone===current.tests.length&&n.ownDone===n.ownTotal;
- $("journeyScaffoldDone").textContent=scaffoldDone?"✓ Scaffold reviewed":"Mark scaffold reviewed";
- $("journeyScaffoldDone").disabled=scaffoldDone;
  const ready=journeyReadyToExport();$("journeyEvidence").disabled=!ready;$("notebookExport").hidden=false;
  $("copyNotebookEntry").title=ready?"Copy your evidence to OneNote":"Complete the three phases and check your trace to unlock copying";
- for(const [id,done] of [["planSolution",j.plan],["labWrite",scaffoldDone],["journeyYouDo",j.written&&testsDone&&j.checked]]){const mark=$(id).querySelector(".journey-phase-mark");mark.textContent=done?"✓":"";mark.setAttribute("aria-label",id==="planSolution"?(done?"Opened":"Not opened"):(done?"Completed":"Not completed"));}
+ for(const [id,done] of [["planSolution",j.plan],["labWrite",scaffoldDone],["journeyYouDo",j.written&&testsDone&&j.checked]]){const mark=$(id).querySelector(".journey-phase-mark");mark.textContent=done?"✓":"";mark.setAttribute("aria-label",id!=="journeyYouDo"?(done?"Opened":"Not opened"):(done?"Completed":"Not completed"));}
  const check=$("journeyCheck");if(check)check.disabled=!journeyAnswer||n.traceDone!==n.traceTotal;
  const score=$("journeyScore");if(score&&!journeyAnswer)score.textContent="Trace marking unavailable. Reload to try again.";
  $("journeyWriteDone").textContent=j.written?"✓ Code written and run":"Mark code written and run";
@@ -1323,7 +1321,7 @@ function setupJourney(c){
   step.append(el("p",(i+1)+". "+c.req[i]),el("p","Guidance: "+c.inlineHints[i],"notebook-note"),el("p","Try it: "+c.developmentChecks[i],"notebook-note"));
   body.append(step);
  }
- body.append(button("journeyScaffoldDone","Mark scaffold reviewed",()=>{j.step=c.req.length;saveLabEvidence(c);refreshJourney();}));
+ scaffold.addEventListener("toggle",()=>{if(scaffold.open&&j.step!==c.req.length){j.step=c.req.length;saveLabEvidence(c);refreshJourney();}});
  const independent=el("details",undefined,"lab-section");independent.id="journeyYouDo";independent.append(el("summary"));setJourneyPhaseIcon(independent.firstElementChild,"independent","3. Independent practice — You Do");scaffold.after(independent);
  const write=el("div",undefined,"journey-independent-write");write.append(el("h3","Write code"),el("p","Complete the challenge in the ERL editor. Run your finished program independently.","notebook-note"),button("journeyWriteDone","Mark code written and run",()=>{j.written=true;saveLabEvidence(c);refreshJourney();}));independent.append(write,ref,tests,trace);
  tests.querySelector("summary").textContent="Test code — record results";

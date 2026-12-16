@@ -81,7 +81,9 @@ jobs:
             const stepCount=await p.evaluate(()=>current.req.length);
             assert.equal(await p.locator('.journey-scaffold-step:visible').count(),stepCount);
             assert.equal(await p.locator('#journeyStepNext').count(),0);
-            await p.locator('#journeyScaffoldDone').click();
+            assert.equal(await p.locator('#journeyScaffoldDone').count(),0);
+            await p.waitForFunction(()=>document.querySelector('#labWrite .journey-phase-mark').textContent==='✓');
+            assert.equal(await p.evaluate(()=>labEvidence(current).journey.step===current.req.length),true);
             await p.locator('#labWrite summary').click();
             await p.locator('#journeyYouDo summary').click();
             await p.locator('#journeyWriteDone').click();
