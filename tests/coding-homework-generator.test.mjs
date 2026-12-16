@@ -200,3 +200,14 @@ test("every design page links to the exact legacy Coding Lab workspace",async()=
   assert.equal(checked,48);
  }finally{await rm(dir,{recursive:true,force:true});}
 });
+
+
+test("page 52 contains the full ERL reference categories and SQL without changing pagination",async()=>{
+ const dir=await mkdtemp(join(tmpdir(),"coding-homework-cheat-"));
+ try{for(const b of await generate(dir)){
+  const html=await readFile(join(dir,b.file),"utf8");
+  const page=html.split('data-kind="back" data-page="52"')[1].split("</section>")[0];
+  for(const term of ["OCR J277","const limit","global total","input(","print(","str(","int(","float(","real(","bool(","MOD","DIV","elseif","endif","switch","endswitch","step -2","endwhile","until","substring(",".length",".left(",".right(",".upper",".lower","ASC(","CHR(","array scores","array grid[2,3]","endprocedure","endfunction","newFile(",".readLine(",".writeLine(",".endOfFile(",".close(","random(","SELECT Name, Score","FROM Players","WHERE Score","sections 2.2 and 3c"])assert.ok(page.includes(term),term);
+  assert.equal(b.pages,52);assert.equal(b.assignments.at(-1).code,51);
+ }}finally{await rm(dir,{recursive:true,force:true});}
+});
