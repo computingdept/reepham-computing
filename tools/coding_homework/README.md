@@ -10,3 +10,6 @@ Review-only: full-width code tables with 7.5 mm handwriting rows and a maximum o
 
 ## 16 December 2026 — dense print corrections
 The first 14-line draft passed all structural and PDF pagination checks, and every Year 10 page passed overflow inspection. Three Year 11 code pages (27, 43, 51: challenges 04, 16, 05) overflowed. These three masks are now 10, 6 and 10 student-written lines respectively; other lines remain legible, supplied verbatim from the original model. The dense pages have slightly tighter surrounding gaps and 10 mm test rows; the full-width 7.5 mm handwriting rule is unchanged. New print and teacher visual checks remain required. No publication.
+
+## Trace table trial
+Five short Year 10 sequence/selection code pages now include trace tables below testing. The print_trace_policy.json file lists assignment IDs only. The renderer reads the input, model headings and execution line numbers from the central implementation trace; student cells remain blank. Model line references are intentional scaffolding. Trace rows are 7 mm, code handwriting rows remain 7.5 mm. No source challenge or trace is modified. Iteration traces (14–23 rows in early tasks) and other assignments are excluded from this initial trial rather than compressed or silently truncated. Print workflow and teacher visual review are required before expansion.
