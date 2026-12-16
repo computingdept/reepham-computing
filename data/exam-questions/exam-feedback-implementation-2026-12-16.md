@@ -22,3 +22,20 @@ Run local HTTP server at repository root and open /qa/exam-feedback/index.html. 
 ## Deferred second pass: level-of-response extended answers
 
 **Agreed; pending current annotation pass.** Three eight-mark extended-response questions have been flagged; reconfirm IDs and source marking modes before implementation. Review all source-defined level-of-response questions across J277 and H446, not tariff alone. Preserve question IDs, model answers and local maxima. Use the relevant OCR level descriptors, achieved band and justification instead of individual green ticks. Do not invent examiner comments or unjustified exact marks. Keep verified OCR feedback distinct from teaching guidance. Validate dedicated presentation and classroom layout. No changes to current first-pass annotation scope or live delivery.
+
+## J277 first-pass exception inventory — 16 December 2026
+
+Database read-back: 148/225 J277, 7/410 H446, 155/635 combined annotation records. All 77 unannotated J277 IDs are classified below, mutually exclusive. Classification is from current question bank, marking rules and recorded visual status/paths; it does not certify SVG artwork, classroom rendering or final moderation. Existing SVGs and original question/answer/tariff remain unchanged. This is a work queue, not annotation completion. Continue H446 standard pass; retain outstanding J277 specialist work and the agreed second-pass level-of-response/alternative-programming scope.
+
+| Queue | Count | RHS-J277 ID suffixes | Required handling |
+|---|---:|---|---|
+| Level-of-response (second pass) | 4 | 015, 084, 130, 178 | Use holistic source bands, not individual ticks. Four confirmed, not the three initially flagged. |
+| Non-SVG worked calculations | 5 | 002, 003, 136, 172, 191 | Preserve method/result separation and carry grid; no duplicate marking. |
+| Non-SVG grouped programming | 3 | 055, 169, 225 | Shared or non-contiguous credits require explicit grouped anchors; alternative solutions stay second pass. |
+| Wording correction hold | 1 | 129 | Final utility software gap is ambiguous; coordinated correction required before approval. |
+| SVG circuit, flowchart, network or bitmap | 9 | 033, 036, 069, 098, 125, 145, 154, 201, 211 | Verify actual diagrams and grouped marks; 201 question visual only. |
+| SVG trace tables, truth tables and merge sort | 8 | 039, 040, 091, 099, 153, 163, 212, 222 | Verify whole-row or stage credits, ordering, and follow-through. |
+| SVG numerical working or number conversion | 5 | 057, 060, 116, 120, 190 | Verify actual cells/carry/method credits. |
+| Other SVG-backed answers | 42 | 001, 007, 010, 018, 020, 021, 030, 044, 047, 048, 049, 051, 054, 062, 068, 074, 078, 086, 101, 102, 105, 107, 112, 115, 117, 128, 144, 155, 161, 162, 165, 166, 175, 183, 186, 194, 197, 206, 213, 217, 218, 219 | Includes standard prose, cloze, code, classification and table tasks. Inspect existing answer SVG and mapping before choosing safe annotations; do not replace visuals by default. |
+
+Total outstanding: 77. Review existing correction queue alongside these IDs; visual status may be conservative and does not imply every item needs a bespoke diagram. No regression tests or browser checks executed by this inventory.
