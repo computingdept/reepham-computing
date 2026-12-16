@@ -259,6 +259,9 @@ body:not(.workspace) footer{margin-top:24px;font-size:12px}
 .journey-pilot #journeyYouDo .lab-section{margin:8px 0}
 .journey-pilot .journey-code-image{overflow:auto;background:#f1f6f3;border:1px solid var(--line);border-radius:6px;margin:8px 0;user-select:none}
 .journey-pilot .journey-code-image img{display:block;max-width:none;user-select:none;-webkit-user-drag:none}
+.journey-pilot .trace-evidence-table{width:100%;min-width:0;table-layout:fixed}
+.journey-pilot .trace-evidence-table th:first-child,.journey-pilot .trace-evidence-table td:first-child{width:48px}
+.journey-pilot .trace-entry{width:100%;min-width:0;box-sizing:border-box}
 .journey-pilot .trace-entry[data-mark="correct"]{background:#eaf5ed;border:2px solid #27804a}
 .journey-pilot .trace-entry[data-mark="incorrect"]{background:#fff0ef;border:2px solid #aa3030}
 .journey-pilot #journeyCheck{width:100%;margin-top:6px}
@@ -1185,7 +1188,7 @@ function updateLabEvidence(c){
  const n=labEvidenceCounts(c);
  const t=$("labEvidenceTestProgress"),tr=$("labEvidenceTraceProgress");
  if(t)t.textContent=(n.testsDone+n.ownDone)+" / "+(c.tests.length+n.ownTotal)+" tests recorded";
- if(tr)tr.textContent=n.traceDone+" / "+n.traceTotal+" trace cells completed";
+ if(tr){tr.hidden=journeyPilot;tr.textContent=journeyPilot?"":n.traceDone+" / "+n.traceTotal+" trace cells completed";}
  saveLabEvidence(c);progress();if(journeyPilot)refreshJourney();
 }
 function evidenceText(label,row,key,onInput,placeholder){
@@ -1225,7 +1228,7 @@ function renderLabEvidence(c){
  const tr=notebookTrace(c),panel=$("labTrace"),body=panel.querySelector(".lab-trace-body");
  panel.hidden=!tr;
  if(tr){
-  body.replaceChildren(el("p","Trace the supplied program after completing your code. Enter each value; use a dash (–) for no change or no value. Do not leave a cell empty.","notebook-note"),el("p",tr.question),journeyPilot?traceCodeImage(tr.code):el("pre",tr.code.map((line,i)=>(i+1)+"  "+line).join("\n"),"trace-code"));
+  body.replaceChildren(el("p",journeyPilot?"Enter a value only when it changes. Leave all other cells blank. Check your trace when ready.":"Trace the supplied program after completing your code. Enter each value; use a dash (–) for no change or no value. Do not leave a cell empty.","notebook-note"),el("p",tr.question),journeyPilot?traceCodeImage(tr.code):el("pre",tr.code.map((line,i)=>(i+1)+"  "+line).join("\n"),"trace-code"));
   const counter=el("p","","evidence-progress");counter.id="labEvidenceTraceProgress";counter.setAttribute("aria-live","polite");
   const scroll=el("div",undefined,"trace-scroll"),nav=el("div",undefined,"trace-navigation"),previous=el("button","‹ Previous"),next=el("button","Next ›"),pageLabel=el("span","","muted");
   previous.type=next.type="button";nav.append(previous,pageLabel,next);body.append(counter,scroll);if(!journeyPilot)body.append(nav);
@@ -1236,7 +1239,7 @@ function renderLabEvidence(c){
    for(let i=page*pageSize;i<Math.min((page+1)*pageSize,tr.execution.length);i++){
     const row=el("tr");row.append(el("td",String(tr.execution[i])));
     for(let j=0;j<tr.headers.length-1;j++){
-     const td=el("td"),input=document.createElement("input");input.type="text";input.className="trace-entry";input.placeholder="…";input.value=evidence.trace[i][j];input.setAttribute("aria-label","Trace row "+(i+1)+", "+tr.headers[j+1]);input.required=true;
+     const td=el("td"),input=document.createElement("input");input.type="text";input.className="trace-entry";input.placeholder=journeyPilot?"":"…";input.value=evidence.trace[i][j];input.setAttribute("aria-label","Trace row "+(i+1)+", "+tr.headers[j+1]);input.required=!journeyPilot;
      if(journeyPilot){input.dataset.row=String(i);input.dataset.col=String(j);}
      input.addEventListener("input",()=>{evidence.trace[i][j]=input.value;if(journeyPilot){evidence.journey.checked=false;evidence.journey.copied=false;clearJourneyMarks();}updateLabEvidence(c)});td.append(input);row.append(td);
     }tbody.append(row);
@@ -1244,7 +1247,7 @@ function renderLabEvidence(c){
    table.append(thead,tbody);scroll.replaceChildren(table);pageLabel.textContent="Rows "+(page*pageSize+1)+"–"+Math.min((page+1)*pageSize,tr.execution.length)+" / "+tr.execution.length;previous.disabled=page===0;next.disabled=page>=pages-1;if(journeyPilot)paintJourneyMarks();
   }
   previous.addEventListener("click",()=>{if(page>0){page--;showPage()}});next.addEventListener("click",()=>{if(page<pages-1){page++;showPage()}});showPage();
-  if(journeyPilot){const check=el("button","Check my trace","primary");check.id="journeyCheck";check.type="button";const score=el("p","","evidence-progress");score.id="journeyScore";score.setAttribute("aria-live","polite");check.addEventListener("click",()=>{if(!journeyAnswer||labEvidenceCounts(c).traceDone!==labEvidenceCounts(c).traceTotal)return;evidence.journey.checked=true;updateLabEvidence(c);paintJourneyMarks();});body.append(check,score);}
+  if(journeyPilot){const check=el("button","Check my trace","primary");check.id="journeyCheck";check.type="button";const score=el("p","","evidence-progress");score.id="journeyScore";score.setAttribute("aria-live","polite");check.addEventListener("click",()=>{if(!journeyAnswer)return;evidence.journey.checked=true;updateLabEvidence(c);paintJourneyMarks();});body.append(check,score);}
  }
  updateLabEvidence(c);
 }
@@ -1264,7 +1267,8 @@ function traceCodeImage(lines){
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'"><rect width="100%" height="100%" fill="#f1f6f3"/><g font-family="Consolas,monospace" font-size="14" fill="#172c24" xml:space="preserve">'+lines.map((line,i)=>'<text x="12" y="'+(22+i*21)+'" fill="#63756c">'+(i+1)+'</text><text x="42" y="'+(22+i*21)+'">'+escape(line)+'</text>').join("")+'</g></svg>';
  const wrap=el("div",undefined,"journey-code-image"),img=el("img");img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);img.alt="Numbered ERL trace program: "+lines.map((line,i)=>(i+1)+" "+line).join("; ");img.draggable=false;wrap.append(img);return wrap;
 }
-function normJourney(v){return String(v).trim().replace(/^[-–—]$/,"–")}
+function normJourney(v){return String(v).trim().replace(/^[-–—]$/,"")}
+function journeyTraceAttempted(){return !!journeyAnswer&&journeyAnswer.every((row,i)=>row.every((v,j)=>!normJourney(v)||!!normJourney(labEvidence(current).trace[i][j])))}
 function journeyCellCorrect(i,j){return !!journeyAnswer&&normJourney(labEvidence(current).trace[i][j])===normJourney(journeyAnswer[i][j])}
 function journeyScore(){
  if(!journeyAnswer||!labEvidence(current).journey.checked)return null;
@@ -1274,7 +1278,7 @@ function clearJourneyMarks(){document.querySelectorAll(".trace-entry").forEach(i
 function paintJourneyMarks(){
  const score=journeyScore();if(!score){clearJourneyMarks();return;}
  document.querySelectorAll(".trace-entry[data-row]").forEach(i=>{const ok=journeyCellCorrect(Number(i.dataset.row),Number(i.dataset.col));i.dataset.mark=ok?"correct":"incorrect";i.setAttribute("aria-invalid",String(!ok));});
- if($("journeyScore"))$("journeyScore").textContent=score.correct+" / "+score.maximum+" correct. "+(score.correct===score.maximum?"All correct.":"Review highlighted cells and check again.");
+ if($("journeyScore"))$("journeyScore").textContent=score.correct===score.maximum?"All correct.":"Review the red cells and check again.";
 }
 function journeyEvidenceLines(e){
  const j=e.journey,score=journeyScore(),n=labEvidenceCounts(current);
@@ -1282,7 +1286,7 @@ function journeyEvidenceLines(e){
 }
 function journeyReadyToExport(){
  const j=labEvidence(current).journey,n=labEvidenceCounts(current);
- return j.plan&&j.step===current.req.length&&n.testsDone===current.tests.length&&n.ownDone===n.ownTotal&&n.traceDone===n.traceTotal&&j.checked&&!!journeyAnswer;
+ return j.plan&&j.step===current.req.length&&n.testsDone===current.tests.length&&n.ownDone===n.ownTotal&&journeyTraceAttempted()&&j.checked;
 }
 function recordJourneyCopy(){const j=labEvidence(current).journey;j.copied=true;saveLabEvidence(current);refreshJourney();}
 function refreshJourney(){
@@ -1290,8 +1294,8 @@ function refreshJourney(){
  const j=labEvidence(current).journey,n=labEvidenceCounts(current),scaffoldDone=j.step===current.req.length,testsDone=n.testsDone===current.tests.length&&n.ownDone===n.ownTotal;
  const ready=journeyReadyToExport();$("journeyEvidence").disabled=!ready;$("notebookExport").hidden=false;
  $("copyNotebookEntry").title=ready?"Copy your evidence to OneNote":"Complete the three phases and check your trace to unlock copying";
- for(const [id,done] of [["planSolution",j.plan],["labWrite",scaffoldDone],["journeyYouDo",testsDone&&n.traceDone===n.traceTotal&&j.checked&&!!journeyAnswer]]){const mark=$(id).querySelector(".journey-phase-mark");mark.textContent=done?"✓":"";mark.setAttribute("aria-label",id!=="journeyYouDo"?(done?"Opened":"Not opened"):(done?"Completed":"Not completed"));}
- const check=$("journeyCheck");if(check)check.disabled=!journeyAnswer||n.traceDone!==n.traceTotal;
+ for(const [id,done] of [["planSolution",j.plan],["labWrite",scaffoldDone],["journeyYouDo",testsDone&&journeyTraceAttempted()&&j.checked]]){const mark=$(id).querySelector(".journey-phase-mark");mark.textContent=done?"✓":"";mark.setAttribute("aria-label",id!=="journeyYouDo"?(done?"Opened":"Not opened"):(done?"Completed":"Not completed"));}
+ const check=$("journeyCheck");if(check)check.disabled=!journeyAnswer;
  const score=$("journeyScore");if(score&&!journeyAnswer)score.textContent="Trace marking unavailable. Reload to try again.";
  $("journeyCopyStatus").textContent=j.copied?"✓ Evidence copied. Paste into OneNote and add your finished code.":"";
  $("completion").hidden=true;

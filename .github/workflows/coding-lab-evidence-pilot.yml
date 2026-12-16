@@ -113,9 +113,14 @@ jobs:
             await p.waitForFunction(()=>document.querySelector('#splitter').getAttribute('aria-valuenow')==='65');
             assert.equal(await p.locator('#labTrace .journey-code-image img').count(),1);
             assert.equal(await p.locator('#labTrace pre').count(),0);
-            assert.equal(await p.locator('#journeyCheck').isDisabled(),true);
+            assert.equal(await p.locator('#journeyCheck').isDisabled(),false);
             const answer=await p.evaluate(()=>journeyAnswer);
-            const firstAttempt=answer.map(row=>row.slice());firstAttempt[0][0]='incorrect';
+            const firstAttempt=answer.map(row=>row.map(v=>v==='–'?'':v));
+            firstAttempt[0][0]='incorrect';firstAttempt[0][2]='';
+            await p.locator('#journeyCheck').click();
+            assert.equal(await p.locator('.trace-entry[data-row="0"][data-col="2"]').getAttribute('data-mark'),'incorrect');
+            assert.equal(await p.locator('.trace-entry[data-row="0"][data-col="0"]').getAttribute('data-mark'),'correct');
+            assert.equal(await p.locator('#copyNotebookEntry').isDisabled(),true);
             assert.equal(await p.locator('.trace-navigation').count(),0);
             assert.equal(await p.locator('.trace-entry').count(),answer.flat().length);
             for(const cell of await p.locator('.trace-entry').all()){
@@ -124,12 +129,22 @@ jobs:
             }
             assert.equal(await p.locator('#journeyCheck').isDisabled(),false);
             await p.locator('#journeyCheck').click();
-            assert.match(await p.locator('#journeyScore').textContent(),/67 \/ 68 correct/);
+            assert.match(await p.locator('#journeyScore').textContent(),/Review the red cells/);
+            assert.equal(await p.evaluate(()=>journeyScore().correct),66);
             assert.equal(await p.locator('.trace-entry').first().getAttribute('data-mark'),'incorrect');
-            await p.locator('.trace-entry').first().fill(answer[0][0]);
+            const missing=p.locator('.trace-entry[data-row="0"][data-col="2"]');
+            assert.equal(await missing.getAttribute('data-mark'),'incorrect');
+            assert.equal(await missing.inputValue(),'');
+            assert.equal(await p.locator('.trace-entry').first().inputValue(),'incorrect');
+            assert.equal(await p.locator('#copyNotebookEntry').isDisabled(),true);
+            await p.locator('.trace-entry').first().fill('');
+            await missing.fill(answer[0][2]);
             assert.equal(await p.locator('#copyNotebookEntry').isDisabled(),true);
             await p.locator('#journeyCheck').click();
-            assert.match(await p.locator('#journeyScore').textContent(),/68 \/ 68 correct/);
+            assert.match(await p.locator('#journeyScore').textContent(),/All correct/);
+            assert.equal(await p.evaluate(()=>journeyScore().correct),68);
+            assert.equal(await p.locator('.trace-entry[data-mark="correct"]').count(),68);
+            assert.equal(await p.locator('.trace-entry').first().inputValue(),'');
             assert.equal(await p.locator('#copyNotebookEntry').isVisible(),true);
             await p.waitForFunction(()=>!document.querySelector('#copyNotebookEntry').matches(':disabled'));
             const journeyDoc=await p.evaluate(()=>currentNotebookDocument());
