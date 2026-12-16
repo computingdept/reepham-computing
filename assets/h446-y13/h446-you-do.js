@@ -327,7 +327,16 @@
     "315":[["RHS-H446-111",2,"One mark for rules (plural) of communication, one for standardisation/interoperability/predictable data format."],["RHS-H446-267",5,"One mark per distinct accurate comparison/streaming consequence (max five). Do not award bare 'faster downloads': the context is streaming."]],
     "318":[["RHS-H446-001",3],["RHS-H446-012",4,"Award two marks per full, same-feature RISC-versus-CISC comparison; maximum four. Listing unrelated statements without a matched contrast does not earn full comparison credit."],["RHS-H446-099",1]],
     "319":[["RHS-H446-134",3],["RHS-H446-135",1],["RHS-H446-324",2],["RHS-H446-388",5,"One mark per distinct accurate pivot/partition/recursive/termination step, up to five. Handle ties consistently."]],
-    "320":[["RHS-H446-001",3],["RHS-H446-293",4,"One point each: first comparison, advance, repeat/stop, return position or not found. Order must be logical."]]
+    "320":[["RHS-H446-001",3],["RHS-H446-293",4,"One point each: first comparison, advance, repeat/stop, return position or not found. Order must be logical."]],
+    "256":[["RHS-H446-005",2,"One mark for each distinct benefit directly connected to rendering or displaying game graphics; up to two. Generic statements about the number of GPU cores are insufficient."],["RHS-H446-013",2],["RHS-H446-191",2]],
+    "257":[["RHS-H446-002",4,"Input device 1; contextual input use 1; output device 1; contextual output use 1. The claimed use must fit the named device and game-development setting."],["RHS-H446-087",2,"One mark for a suitable sensor, one for a valid linked measurement. An unsuitable output device earns no follow-through use mark."]],
+    "258":[["RHS-H446-081",3,"One mark for overlapping stages, one for higher instruction throughput, one for less idle hardware/waiting. Do not give credit for a claim that a single entire FDE cycle becomes faster."],["RHS-H446-336",2,"One mark per distinct accurate performance factor."],["RHS-H446-086",3]],
+    "259":[["RHS-H446-003",2,"One mark for solid-state or magnetic storage, one for a suitable reason linked to that type. Do not credit optical storage for this reference-linked task."],["RHS-H446-088",4]],
+    "260":[["RHS-H446-086",3],["RHS-H446-337",4]],
+    "261":[["RHS-H446-084",3],["RHS-H446-189",4,"Two paired same-feature comparisons, up to two marks per pair. Unpaired lists cannot earn the full four."]],
+    "263":[["RHS-H446-365",2,"One mark for checking accumulator result, one for the zero/positive branch action."]],
+    "264":[["RHS-H446-091",4,"Up to two distinct OS functions, each worth a correct role (1) plus a specific example or development (1), four total. Do not credit scheduling or interrupt-handling."],["RHS-H446-006",1],["RHS-H446-007",3]],
+    "265":[["RHS-H446-091",4,"Up to two distinct OS functions, each worth a correct role (1) plus a specific example or development (1), four total. Do not credit scheduling or interrupt-handling."],["RHS-H446-084",3]]
   };
   const pointPreviewLesson=location.pathname.match(/^\/lessons\/h446\/lesson-(\d{3})\/(?:index\.html)?$/)?.[1];
   if(pointPreviewMappings[pointPreviewLesson]&&new URLSearchParams(location.search).get("exam-feedback")==="1"){
