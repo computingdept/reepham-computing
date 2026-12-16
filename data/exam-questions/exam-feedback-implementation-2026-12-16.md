@@ -105,3 +105,99 @@ J277-130: selected PEE anchors (writing scaffold; not awarded marks). H446-014: 
 ## Banded teaching annotations — complete selective rollout
 
 Teacher approved the trial presentation. Added selected PEE evidence to remaining three J277 eight-mark responses and AO1/AO2/AO3 teaching evidence to remaining 29 H446 banded responses, using only existing answer wording and stored guidance. 34/34 banded records now annotated, 175 total labels including the unchanged two trials. These are local illustrative teaching labels, not definitive question-specific OCR AO allocations or marks; source moderation outstanding. Existing band ranges, source/visual holds (including H446-303 and J277-015), primary answers, point annotations and alternatives retained. All 34 exact text/anchor and fallback checks passed; 361 point routes, 240 plain routes and 15 alternatives passed actual renderer checks. No CSS, lesson or existing primary renderer changes. Browser and full Node suite outstanding; teacher preview only. Stop banded content expansion here.
+
+
+## Classroom integration revisit register — 16 December 2026
+
+This is a lesson-placement queue, separate from the earlier question-bank annotation inventory above. A bank answer being complete does not establish classroom integration. Preserve all original layouts, questions and answers pending the relevant review. No new content or default release. Reused IDs must be checked at every placement. IDs below are RHS-H446 suffixes; U = unlinked teaching/supplementary cards (number of cards), S = specialist/visual status, F = other format (plain, code or banded; classify using existing configuration), M = prompt/layout mismatch. Do not infer missing links; use existing source and database evidence. Revisit all listed items, not just the ones with IDs.
+
+| Lesson | Deferred linked IDs (reason) | U |
+|---|---|---:|
+| 221 | — | 2 |
+| 222 | — | 3 |
+| 223 | 071 S; 076 M | 0 |
+| 224 | 207 S | 1 |
+| 225 | — | 4 |
+| 226 | 210,382 S | 1 |
+| 227 | 232 S | 2 |
+| 228 | — | 3 |
+| 229 | — | 1 |
+| 230 | — | 3 |
+| 231 | 159 F | 2 |
+| 232 | 201 S; 385 M; 390 F | 1 |
+| 233 | — | 4 |
+| 234 | 286 F | 3 |
+| 235 | 061,066 S | 2 |
+| 236 | 123,226 S | 2 |
+| 237 | 232 S | 3 |
+| 238 | — | 2 |
+| 239 | — | 2 |
+| 240 | — | 2 |
+| 241 | 359 F | 2 |
+| 242–248 | — | 27 |
+| 249 | 227 S; 317 M; 318 F | 1 |
+| 250 | — | 3 |
+| 251 | — | 1 |
+| 252 | 079 F | 1 |
+| 253–255 | — | 5 |
+| 256–259 | — | 6 |
+| 260 | 090 M; 164 F | 0 |
+| 261 | — | 2 |
+| 262 | 023 F; 082,083 S | 1 |
+| 263 | 247,248 S | 1 |
+| 264 | — | 1 |
+| 265 | 023 F | 1 |
+| 266 | 172 F | 3 |
+| 267 | — | 3 |
+| 268 | 092 S (matching table) | 0 |
+| 269 | — | 2 |
+| 270–271 | None after Q2/legacy-rule reconciliation | 0 |
+| 272 | 342,259,034 S | 1 |
+| 273 | None | 0 |
+| 274 | 030 S | 1 |
+| 275 | 037 F; 255,256,257,258 S | 0 |
+| 276 | 038,256 S | 2 |
+| 277 | 199 S | 0 |
+| 278 | 034 S | 3 |
+| 279 | 033,197 S | 2 |
+| 280 | — | 3 |
+| 281 | None | 0 |
+| 282 | — | 1 |
+| 283 | 290 F | 1 |
+| 284–285 | — | 8 |
+| 286 | 036 S | 1 |
+| 287 | 036 S | 2 |
+| 288 | 192 F | 3 |
+| 289 | — | 4 |
+| 290 | 192 F | 1 |
+| 291 | 193 S; 351 F | 1 |
+| 292 | 194 F; 041,352 S | 1 |
+| 293 | 110 S; 353,354 M | 1 |
+| 294 | — | 1 |
+| 295 | 358 F | 0 |
+| 296 | 275 F | 3 |
+| 297 | 093 F | 3 |
+| 298 | — | 4 |
+| 299 | 383 F | 1 |
+| 300 | 127,318 F | 1 |
+| 301 | 138 M | 0 |
+| 302 | 226,066 S | 2 |
+| 303 | 222 M; 201 S | 2 |
+| 304 | 079 F | 1 |
+| 305–306 | — | 6 |
+| 307 | 273 F | 1 |
+| 308 | — | 3 |
+| 309 | — | 1 |
+| 310 | 224,323,326 M; 325 S | 0 |
+| 311 | 226,066 S | 1 |
+| 312 | 273,186 F | 0 |
+| 313 | 079,023 F | 1 |
+| 314 | 259 S; 353 M | 1 |
+| 315 | 192 F | 1 |
+| 316 | 340,113 F | 2 |
+| 317 | 335,159 F | 2 |
+| 318 | 103 F | 0 |
+| 319 | None | 0 |
+| 320 | 192 F | 1 |
+
+Register reconstructed from the actual per-lesson integration checks for 221–320. Grouped U entries retain lesson-range scope; expand to individual card positions when revisiting. No claim of full lesson coverage or completed source moderation. Approved reference H446 270; teacher visually confirmed 273,281,286; other previews remain subject to review. Exact old marking-rule matches are permitted only where the specific old rule has been reviewed against the updated database rule; use current rule in preview. Keep source/wording holds and specialist queue intact. 221–240 eligible prose placements identified for next implementation; update coverage after commit. Next passes: finish mapped prose for 181–220 and applicable Year 12; then plain/code/working/holistic integration, supplementary mapping, linked alternatives, source and browser regression, teacher sign-off. Do not add answers merely to fill missing links.
