@@ -4,3 +4,17 @@
 
 ## Opt-in teacher preview
 Run local HTTP server at repository root and open /qa/exam-feedback/index.html. Five question-specific explicit annotation sets, backed by current bank records, illustrate separate versus grouped register marks, compound PIN checks, capped C# stack marks and SQL. Source fields are read on demand. Any changes to prompt, max, model or marking rule invalidate the annotation fingerprint; no heuristic ticks or automatic student grading. Alternative credit remains visible without exceeding maximum. Examiner feedback is collapsed and absent if not supported by stored provenance. 10 logic checks performed in the implementation call (count and stale-model rejection for five cases). Browser, classroom and native C# validation still outstanding. No existing lesson, shared live renderer, bank record, or formal assessment changed. Teacher preview is not student publication.
+
+## Deferred next pass: alternative programming solutions
+
+**Status: agreed; pending current marking-annotation pass.** Record this as a programming-only follow-up for both J277 and H446. Do not interrupt or restart the current keyword-tick annotation pass, and do not create extra theory answers.
+
+- Review coding questions individually for genuinely different, valid approaches. Retain the simplest exam-ready model answer as the default. Add one or two alternatives where useful (two or three total solutions); do not manufacture trivial variations or offer alternatives that contradict an explicitly required method, language, signature or scaffold.
+- Use OCR ERL for J277 and C# for H446, respecting question-specific language requirements. Preserve original prompt, maximum marks, dependencies, grouped marking points and local marking rule.
+- Store alternatives against the existing question ID in a related question-solution structure in the central question database, rather than duplicating question records. Each solution needs code, approach label, its own explicit award anchors and tick targets, a fingerprint tied to assessed content and marking rule, and execution/validation evidence. Keep the existing primary model intact. Final schema is a decision for the next pass, not this annotation pass.
+- Validate syntax, expected behaviour and relevant normal, boundary and invalid-input cases where applicable. Check each solution against the source-aligned local mark scheme, including follow-through and capped credit; never claim multiple examples are full-mark answers merely because their output agrees on one test.
+- Show one solution at a time via a compact Model answer / Alternative 1 / Alternative 2 selector. Omit unused options. Each solution has independent green ticks above its actual marking points; do not combine marks across solutions or introduce automatic student grading.
+- Reuse question-level examiner feedback only where it applies to the selected solution and provenance is established. Keep alternative-specific technique separate from OCR observations.
+- Release gate: audit coverage and exclusions, execution tests, anchor/fingerprint and mark-count checks, stale-data rejection, specialist layout preservation, and classroom TV/compact/mobile reveal and selector regression. Keep previews opt-in until reviewed.
+
+**Completion evidence required:** question IDs reviewed, counts with one/two/three solutions and reasons for exclusions, validated solution records, test results and classroom preview links. No alternative solution authoring or live deployment has been performed by this audit entry.
