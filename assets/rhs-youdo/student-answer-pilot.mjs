@@ -26,17 +26,26 @@ export function parseBank(text) {
   }
   return bank;
 }
-export function selectModel(record,id,marks){
+export function selectModel(record,id,marks,approvedVisual=null){
   if(!record||record.rhs_question_id!==id||Number(record.marks)!==marks||
     !record.rhs_question_text?.trim()||!record.model_student_answer?.trim()||
     !record.rhs_verified_answer_points?.trim()||!record.rhs_verified_marking_rule?.trim()||
-    record.visual_status!=="not_required")throw Error("Unmatched or specialist student answer: "+id);
+    (record.visual_status!=="not_required"||approvedVisual!==null)&&record.visual_status!==approvedVisual)throw Error("Unmatched or specialist student answer: "+id);
   return record.model_student_answer;
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-export function modelMarkup(answer){
-  // Keep paragraph/line boundaries; do not split prose into invented marks.
-  return '<div class="rhs-db-model-response" data-student-answer-preview="true" style="color:#111">'+
-    '<div class="rhs-db-student-ink" style="font-family:Kalam,\'Segoe Print\',\'Bradley Hand\',cursive;font-weight:400;font-size:clamp(20px,2.1vw,28px);line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere">'+esc(answer)+'</div>'+
-    '<span class="rhs-teacher-tick" style="display:block;text-align:right;color:#176b37;font:700 30px/1.2 Arial" aria-label="Correct complete response">✓</span></div>';
+export function modelMarkup(answer,format="prose"){
+  const tick='<span class="rhs-teacher-tick" style="display:block;text-align:right;color:#176b37;font:700 30px/1.2 Arial" aria-label="Correct complete response">✓</span>';
+  const ink="font-family:Kalam,'Segoe Print','Bradley Hand',cursive;font-weight:400;font-size:clamp(20px,2.1vw,28px);line-height:1.55";
+  let body;
+  if(format==="code"){
+    body='<pre class="rhs-db-student-code" style="margin:0;white-space:pre-wrap;tab-size:4;font-family:monospace;font-size:clamp(18px,1.7vw,25px);line-height:1.5"><code>'+esc(answer)+'</code></pre>';
+  }else if(format==="table"){
+    const rows=answer.split(/\r?\n/).map(line=>line.split("|").map(cell=>cell.trim()));
+    if(rows.length<2||rows[0].length<2||rows.some(row=>row.length!==rows[0].length||row.some(cell=>!cell)))throw Error("Invalid model answer table");
+    body='<table class="rhs-db-student-table" style="width:100%;border-collapse:collapse;text-align:left;'+ink+'"><thead><tr>'+rows[0].map(cell=>'<th scope="col" style="border-bottom:2px solid #777;padding:5px 8px">'+esc(cell)+'</th>').join("")+'</tr></thead><tbody>'+rows.slice(1).map(row=>'<tr>'+row.map(cell=>'<td style="border-bottom:1px dotted #777;padding:5px 8px">'+esc(cell)+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
+  }else if(format==="prose"){
+    body='<div class="rhs-db-student-ink" style="'+ink+';white-space:pre-wrap;overflow-wrap:anywhere">'+esc(answer)+'</div>';
+  }else throw Error("Unsupported model answer format");
+  return '<div class="rhs-db-model-response" data-student-answer-preview="true" style="color:#111">'+body+tick+'</div>';
 }
