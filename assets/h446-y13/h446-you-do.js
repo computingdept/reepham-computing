@@ -245,7 +245,7 @@
     if(!bankResponse.ok||!configResponse.ok)throw Error("Student answer source unavailable");
     const bank=bankReader.parseBank(await bankResponse.text()),configs=await configResponse.json();
     const normalize=s=>String(s).replace(/\s+/g," ").trim();
-    const plans=expected.map(([id,marks])=>{
+    const plans=expected.map(([id,marks,legacyRule])=>{
       const record=bank.get(id);
       bankReader.selectModel(record,id,marks);
       const cards=[...root.querySelectorAll(".youdo-question[data-rhs-bank-id]")].filter(c=>c.dataset.rhsBankId===id);
@@ -255,7 +255,7 @@
       const context=prompt?.querySelector(".rhs-y13-context"),task=prompt?.querySelector(".rhs-y13-task");
       if(!task||!heading||!answer||!marking||
          normalize([context?.textContent,task.textContent].filter(Boolean).join("\n"))!==normalize(record.rhs_question_text)||
-         normalize(marking.textContent.replace(/^Marking:\s*/i,""))!==normalize(record.rhs_verified_marking_rule)||
+         normalize(marking.textContent.replace(/^Marking:\s*/i,""))!==normalize(legacyRule??record.rhs_verified_marking_rule)||
          !new RegExp("\\b"+marks+" MARKS?\\b","i").test(heading.textContent)||
          card.querySelector("pre,table,svg,img,figure"))throw Error("Prompt or layout mismatch: "+id);
       const template=document.createElement("template");
@@ -267,7 +267,7 @@
       const details=document.createElement("details"),summary=document.createElement("summary");
       summary.textContent="Teacher answer points";
       details.append(summary,answer.cloneNode(true));
-      return {heading,answer,marking,model,details,marks};
+      return {heading,answer,marking,model,details,marks,updatedRule:legacyRule?record.rhs_verified_marking_rule:null};
     });
     // Validate every planned answer and load its styles before replacing any.
     const sheets=["unannotated-model-answer.css?v=20261216-model1","exam-feedback-preview.css?v=20261216-feedback13"].map(url=>{
@@ -285,6 +285,11 @@
     plans.forEach(p=>{
       p.heading.textContent="STUDENT MODEL ANSWER · PREVIEW · "+p.marks+" MARK"+(p.marks===1?"":"S");
       p.answer.replaceWith(p.model);
+      if(p.updatedRule){
+        const label=document.createElement("strong");
+        label.textContent="Marking:";
+        p.marking.replaceChildren(label,document.createTextNode(" "+p.updatedRule));
+      }
       p.marking.after(p.details);
     });
   }
@@ -296,7 +301,7 @@
     "268":[["RHS-H446-007",3],["RHS-H446-287",2],["RHS-H446-289",2]],
     "269":[["RHS-H446-169",1],["RHS-H446-170",6]],
     "270":[["RHS-H446-089",3],["RHS-H446-008",2],["RHS-H446-095",1]],
-    "271":[["RHS-H446-009",4],["RHS-H446-162",3],["RHS-H446-160",1]]
+    "271":[["RHS-H446-009",4],["RHS-H446-161",4,"Two marks per suitable software type + business-specific task; no spreadsheet (given); don't award a standalone brand name as software type."],["RHS-H446-162",3],["RHS-H446-160",1]]
   };
   const pointPreviewLesson=location.pathname.match(/^\/lessons\/h446\/lesson-(\d{3})\/(?:index\.html)?$/)?.[1];
   if(pointPreviewMappings[pointPreviewLesson]&&new URLSearchParams(location.search).get("exam-feedback")==="1"){
