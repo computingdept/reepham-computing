@@ -39,3 +39,24 @@ Database read-back: 148/225 J277, 7/410 H446, 155/635 combined annotation record
 | Other SVG-backed answers | 42 | 001, 007, 010, 018, 020, 021, 030, 044, 047, 048, 049, 051, 054, 062, 068, 074, 078, 086, 101, 102, 105, 107, 112, 115, 117, 128, 144, 155, 161, 162, 165, 166, 175, 183, 186, 194, 197, 206, 213, 217, 218, 219 | Includes standard prose, cloze, code, classification and table tasks. Inspect existing answer SVG and mapping before choosing safe annotations; do not replace visuals by default. |
 
 Total outstanding: 77. Review existing correction queue alongside these IDs; visual status may be conservative and does not imply every item needs a bespoke diagram. No regression tests or browser checks executed by this inventory.
+
+## H446 first-pass exception inventory — 16 December 2026
+
+Current configuration: J277 148/225, H446 213/410, combined 361/635. All 197 remaining H446 question IDs are listed once below; 141 have a recorded visual/layout review requirement and 56 have no such requirement. Queue classification uses current bank topic, mark rule and visual status; it is not final marking moderation or visual verification. Original answers and marks are unchanged. Retain the J277 inventory (77) and alternative programming second-pass commitment. Extended responses must use holistic levels, not a tick for each mark.
+
+| Queue | Count | RHS-H446 ID suffixes | Required handling |
+|---|---:|---|---|
+| Holistic level-of-response (second pass) | 30 | 014, 024, 035, 050, 057, 078, 093, 109, 113, 124, 127, 159, 172, 192, 205, 213, 227, 243, 254, 275, 286, 303, 307, 335, 340, 358, 368, 383, 390, 409 | Use actual source bands and applied evaluation; preserve any supporting table/diagram. Do not treat 333 as holistic merely because it has eight marks. |
+| Nonvisual calculation and Boolean working | 12 | 019, 101, 102, 103, 104, 186, 187, 272, 273, 347, 349, 359 | Method/result, carries, nibble, normalisation or compound expression credits; preserve working. 348 is in wording hold. |
+| Nonvisual programming, HTML/CSS and grouped code | 4 | 023, 194, 351, 400 | Support whole functional credit including non-contiguous code/braces/anchor tags; review alternate solutions later. |
+| Nonvisual standard marking moderation | 5 | 011, 037, 079, 164, 290 | Check distinct versus overlapping points and maximum credits; no mark inflation. |
+| Nonvisual question wording/source alignment hold | 8 | 150, 178, 318, 322, 348, 374, 376, 399 | Resolve existing mismatch, extra demand, or supplied answer before annotation. |
+| Nonvisual legal currency check | 1 | 195 | Check source alignment and current legal wording before approval; not a new legal-advice task. |
+| Visual logic gates, truth tables, Karnaugh maps and adders | 10 | 025, 027, 028, 105, 202, 203, 204, 361, 362, 363 | Verify gate symbols, grouping, rows and cells. |
+| Visual trees, graphs, pathfinding and structure diagrams | 21 | 058, 067, 069, 114, 115, 116, 144, 145, 207, 210, 212, 300, 301, 302, 314, 315, 371, 372, 380, 382, 401 | Verify actual diagram, trace or traversal and grouped credits; 303 belongs to holistic queue. |
+| Visual traces, sorting, stack/queue/list grids | 19 | 044, 053, 128, 129, 136, 174, 175, 176, 214, 215, 216, 217, 225, 306, 325, 327, 369, 370, 397 | Verify row, order, grouped marks and follow-through; inspect whether 370 needs code treatment too. |
+| Visual databases, SQL and ERDs | 12 | 033, 034, 038, 197, 255, 256, 257, 258, 259, 341, 343, 344 | Check schema, query syntax, paired conditions, keys and relationship marks. |
+| Visual LMC, code and programming panels | 59 | 022, 041, 045, 046, 048, 054, 055, 056, 066, 071, 072, 073, 074, 075, 082, 083, 121, 123, 132, 133, 152, 153, 155, 156, 157, 158, 173, 193, 201, 218, 226, 237, 238, 240, 241, 247, 248, 268, 269, 283, 294, 296, 305, 329, 331, 332, 333, 352, 366, 367, 384, 391, 393, 394, 395, 396, 404, 407, 408 | Preserve monospaced code/indentation and original supplied panels; group functional criteria. 333 is a code task, not a levels question. |
+| Visual other tables, calculations and matching | 16 | 004, 020, 030, 036, 061, 092, 094, 110, 146, 163, 232, 274, 281, 386, 403, 410 | Inspect actual layout and grouped answer mapping; some may use standard renderer after verification. |
+
+Coverage: 197 H446 outstanding; 77 J277 outstanding; 274 combined. Categories are mutually exclusive primary queues; any secondary visual/wording dependency still applies. Next tackle shared marking formats across both specifications. Automated regression execution and classroom rendering remain outstanding.
