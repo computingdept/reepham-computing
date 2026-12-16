@@ -304,7 +304,10 @@
     "271":[["RHS-H446-009",4],["RHS-H446-161",4,"Two marks per suitable software type + business-specific task; no spreadsheet (given); don't award a standalone brand name as software type."],["RHS-H446-162",3],["RHS-H446-160",1]],
     "273":[["RHS-H446-279",1],["RHS-H446-280",4],["RHS-H446-031",2],["RHS-H446-032",2]],
     "274":[["RHS-H446-097",2,"One mark for linking code/modules/libraries and one for the executable output or resolution of required references."],["RHS-H446-098",2]],
-    "277":[["RHS-H446-198",2],["RHS-H446-039",2],["RHS-H446-040",2]]
+    "277":[["RHS-H446-198",2],["RHS-H446-039",2],["RHS-H446-040",2]],
+    "281":[["RHS-H446-262",2],["RHS-H446-263",1],["RHS-H446-264",3],["RHS-H446-265",1]],
+    "282":[["RHS-H446-112",6],["RHS-H446-165",3],["RHS-H446-111",2,"One mark for rules (plural) of communication, one for standardisation/interoperability/predictable data format."]],
+    "283":[["RHS-H446-291",2],["RHS-H446-168",3]]
   };
   const pointPreviewLesson=location.pathname.match(/^\/lessons\/h446\/lesson-(\d{3})\/(?:index\.html)?$/)?.[1];
   if(pointPreviewMappings[pointPreviewLesson]&&new URLSearchParams(location.search).get("exam-feedback")==="1"){
