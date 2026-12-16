@@ -269,7 +269,6 @@ body:not(.workspace) footer{margin-top:24px;font-size:12px}
 .journey-pilot .journey-phase-tile{background:#c1e5f5;border:2px solid #7aabce;color:#0a3258;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 90px;min-height:38px;padding:5px 6px;font:700 13px/1.12 Arial,Helvetica,sans-serif;white-space:nowrap}
 .journey-pilot .journey-phase-tile .journey-phase-icon{color:inherit;width:19px;height:19px;flex:0 0 19px}
 .journey-pilot .journey-phase-tile svg{width:19px;height:19px}
-.journey-pilot .journey-phase-title{flex:1;min-width:0}
 .journey-pilot #toggle-solutionWrap,.journey-pilot #solutionWrap{display:none!important}
 .journey-pilot .journey-phase-mark{color:var(--green);font-weight:700}
 .journey-pilot .journey-scaffold-step{padding:8px 0;border-bottom:1px solid var(--line)}
@@ -1293,7 +1292,6 @@ function refreshJourney(){
  for(const [id,done] of [["planSolution",j.plan],["labWrite",scaffoldDone],["journeyYouDo",j.written&&testsDone&&j.checked]]){const mark=$(id).querySelector(".journey-phase-mark");mark.textContent=done?"✓":"";mark.setAttribute("aria-label",id==="planSolution"?(done?"Opened":"Not opened"):(done?"Completed":"Not completed"));}
  const check=$("journeyCheck");if(check)check.disabled=!journeyAnswer||n.traceDone!==n.traceTotal;
  const score=$("journeyScore");if(score&&!journeyAnswer)score.textContent="Trace marking unavailable. Reload to try again.";
- $("journeySummary").textContent=(j.plan?"✓":"1")+" Plan · "+(scaffoldDone?"✓":"2")+" Scaffold · "+(j.written&&testsDone&&j.checked?"✓":"3")+" Independent practice";
  $("journeyWriteDone").textContent=j.written?"✓ Code written and run":"Mark code written and run";
  $("journeyWriteDone").disabled=j.written;
  $("journeyCopyStatus").textContent=j.copied?"✓ Evidence copied. Paste into OneNote and add your finished code.":"";
@@ -1306,13 +1304,12 @@ function setJourneyPhaseIcon(summary,kind,label){
  icon.setAttribute("aria-hidden","true");
  icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+journeyPhaseIcons[kind]+'</svg>';
  tile.append(icon,el("span",names[kind]));
- summary.replaceChildren(tile,el("span",label.replace(/^[123]\. /,"").replace(/ — (I Do|We Do|You Do)$/,""),"journey-phase-title"),el("span","","journey-phase-mark"));
+ summary.replaceChildren(tile,el("span","","journey-phase-mark"));
 }
 function setupJourney(c){
  const j=labEvidence(c).journey;
  document.body.classList.add("journey-pilot");
  const plan=$("planSolution"),scaffold=$("labWrite"),tests=$("labTerminal"),trace=$("labTrace"),ref=$("erlReference");
- const status=el("p","","journey-summary");status.id="journeySummary";plan.before(status);
  const button=(id,label,fn)=>{const b=el("button",label,"primary");b.type="button";b.id=id;b.addEventListener("click",fn);return b;};
  setJourneyPhaseIcon(plan.querySelector("summary"),"model","1. Plan your solution — I Do");
  plan.open=false;plan.addEventListener("toggle",()=>{if(plan.open&&!j.plan){j.plan=true;saveLabEvidence(c);refreshJourney();}});
