@@ -298,10 +298,13 @@
   // Unlinked, specialist and mismatched cards are not included in this batch.
   const pointPreviewMappings={
     "267":[["RHS-H446-171",3]],
-    "268":[["RHS-H446-007",3],["RHS-H446-287",2],["RHS-H446-289",2]],
+    "268":[["RHS-H446-007",3],["RHS-H446-287",2],["RHS-H446-288",3,"One for time slicing, one for repeated cycling/requeue, one for multitasking responsiveness."],["RHS-H446-289",2]],
     "269":[["RHS-H446-169",1],["RHS-H446-170",6]],
     "270":[["RHS-H446-089",3],["RHS-H446-008",2],["RHS-H446-095",1]],
-    "271":[["RHS-H446-009",4],["RHS-H446-161",4,"Two marks per suitable software type + business-specific task; no spreadsheet (given); don't award a standalone brand name as software type."],["RHS-H446-162",3],["RHS-H446-160",1]]
+    "271":[["RHS-H446-009",4],["RHS-H446-161",4,"Two marks per suitable software type + business-specific task; no spreadsheet (given); don't award a standalone brand name as software type."],["RHS-H446-162",3],["RHS-H446-160",1]],
+    "273":[["RHS-H446-279",1],["RHS-H446-280",4],["RHS-H446-031",2],["RHS-H446-032",2]],
+    "274":[["RHS-H446-097",2,"One mark for linking code/modules/libraries and one for the executable output or resolution of required references."],["RHS-H446-098",2]],
+    "277":[["RHS-H446-198",2],["RHS-H446-039",2],["RHS-H446-040",2]]
   };
   const pointPreviewLesson=location.pathname.match(/^\/lessons\/h446\/lesson-(\d{3})\/(?:index\.html)?$/)?.[1];
   if(pointPreviewMappings[pointPreviewLesson]&&new URLSearchParams(location.search).get("exam-feedback")==="1"){
