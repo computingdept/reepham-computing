@@ -264,7 +264,13 @@ body:not(.workspace) footer{margin-top:24px;font-size:12px}
 .journey-pilot #journeyCheck{width:100%;margin-top:6px}
 .journey-pilot #journeyPlanDone,.journey-pilot #journeyWriteDone{width:100%;font-size:14px;margin:6px 0}
 .journey-pilot #journeyEvidence #notebookExport{margin:6px 0}
-.journey-pilot .journey-phase-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 26px;width:26px;height:26px;color:var(--green)}.journey-pilot .journey-phase-icon svg{width:24px;height:24px}</style></head><body><main>
+.journey-pilot .journey-phase-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 26px;width:26px;height:26px;color:var(--green)}.journey-pilot .journey-phase-icon svg{width:24px;height:24px}
+/* Match the shared lesson signal-phase palette; compact for the Coding Lab sidebar. */
+.journey-pilot .journey-phase-tile{background:#c1e5f5;border:2px solid #7aabce;color:#0a3258;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 90px;min-height:38px;padding:5px 6px;font:700 13px/1.12 Arial,Helvetica,sans-serif;white-space:nowrap}
+.journey-pilot .journey-phase-tile .journey-phase-icon{color:inherit;width:19px;height:19px;flex:0 0 19px}
+.journey-pilot .journey-phase-tile svg{width:19px;height:19px}
+.journey-pilot .journey-phase-title{flex:1;min-width:0}
+</style></head><body><main>
 <header><a href="/exercise/paper2/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Paper 2 Skills</a><span class="course">RHS Computing · J277</span></header>
 <div class="mast"><h1>Coding Lab</h1><p>Homework booklets: <a href="homework/year-10-coding-homework.pdf">Year 10 (PDF)</a> · <a href="homework/year-11-coding-homework.pdf">Year 11 (PDF)</a></p></div>
 <section class="controls" aria-label="Generate a challenge"><label class="control">1. Challenge level<select id="level"><option value="1" selected>Level 1 – Starter</option><option value="2">Level 2 – Developer</option><option value="3">Level 3 – Advanced</option><option value="4">Level 4 – Expert</option></select><span id="levelDescription" class="level-description">Build your confidence.</span></label><label class="control">2. Programming construct<select id="construct"><option value="Sequence">Sequence</option><option value="Selection">Selection</option><option value="Iteration">Iteration</option></select></label><label class="control">3. Topic<select id="topic"></select></label><button id="generate" class="primary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 8a7 7 0 0 1 12-2l2 3M4 15l2 3a7 7 0 0 0 12-2"/></svg>New challenge</button></section>
@@ -1289,7 +1295,14 @@ function refreshJourney(){
  $("completion").hidden=true;
 }
 const journeyPhaseIcons={"model":"<path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","together":"<circle cx=\"8\" cy=\"7\" r=\"3\"/><circle cx=\"17\" cy=\"8\" r=\"2.5\"/><path d=\"M2 21v-3a6 6 0 0 1 12 0v3M15 15a5 5 0 0 1 7 5v1\"/>","independent":"<path d=\"m4 20 4.5-1 11-11-3.5-3.5-11 11L4 20Z\"/><path d=\"M14.5 6.5 18 10\"/>"};
-function setJourneyPhaseIcon(summary,kind,label){const icon=el("span",undefined,"journey-phase-icon");icon.setAttribute("aria-hidden","true");icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+journeyPhaseIcons[kind]+'</svg>';summary.replaceChildren(icon,el("span",label));}
+function setJourneyPhaseIcon(summary,kind,label){
+ const names={model:"I Do",together:"We Do",independent:"You Do"};
+ const tile=el("span",undefined,"journey-phase-tile"),icon=el("span",undefined,"journey-phase-icon");
+ icon.setAttribute("aria-hidden","true");
+ icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+journeyPhaseIcons[kind]+'</svg>';
+ tile.append(icon,el("span",names[kind]));
+ summary.replaceChildren(tile,el("span",label.replace(/^[123]\. /,"").replace(/ — (I Do|We Do|You Do)$/,""),"journey-phase-title"));
+}
 function setupJourney(c){
  const j=labEvidence(c).journey;
  document.body.classList.add("journey-pilot");
