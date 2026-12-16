@@ -181,6 +181,53 @@
     });
   }
 
+  // Deliberately restricted to the two plain-prose answers in lesson 181.
+  // Match the complete prompt, ID and marks before touching either answer.
+  // Normal classroom delivery and specialist layouts are unchanged.
+  if(/^\/lessons\/h446\/lesson-181\/(?:index\.html)?$/.test(location.pathname)&&
+     new URLSearchParams(location.search).get("student-answer")==="1"){
+    (async()=>{
+      const renderer=await import("/assets/rhs-youdo/student-answer-pilot.mjs");
+      const response=await fetch("/data/exam-questions/h446-rhs-practice-drafts.csv",{cache:"no-store"});
+      if(!response.ok)throw Error("Student answer bank unavailable");
+      const bank=renderer.parseBank(await response.text());
+      const cards=[...root.querySelectorAll('.youdo-question[data-rhs-bank-id]')];
+      const expected=new Map([["RHS-H446-324",2],["RHS-H446-224",3]]);
+      if(cards.length!==expected.size||new Set(cards.map(c=>c.dataset.rhsBankId)).size!==expected.size)throw Error("Unexpected pilot cards");
+      const normalize=s=>String(s).replace(/\s+/g," ").trim();
+      const plans=cards.map(card=>{
+        const id=card.dataset.rhsBankId,marks=expected.get(id),record=bank.get(id);
+        if(!marks)throw Error("Unexpected student answer ID");
+        const model=renderer.selectModel(record,id,marks);
+        const prompt=card.querySelector(".youdo-question-prompt");
+        const solution=card.querySelector(".youdo-solution");
+        const heading=solution?.querySelector(":scope > strong");
+        const answer=solution?.querySelector(":scope > p.rhs-y13-answer");
+        const marking=solution?.querySelector(":scope > p.rhs-y13-marking");
+        const text=[...prompt.querySelectorAll(".rhs-y13-context,.rhs-y13-code,.rhs-y13-task")].map(n=>n.textContent).join("\n");
+        if(normalize(text)!==normalize(record.rhs_question_text)||
+           !heading||!answer||!marking||
+           !new RegExp("\\b"+marks+" MARKS?\\b","i").test(heading.textContent)||
+           solution.querySelector("pre,table,svg,img,figure"))throw Error("Prompt or layout mismatch: "+id);
+        const template=document.createElement("template");
+        template.innerHTML=renderer.modelMarkup(model);
+        const details=document.createElement("details");
+        const summary=document.createElement("summary");
+        summary.textContent="Teacher answer points";
+        const original=document.createElement("p");
+        original.textContent=answer.textContent;
+        details.append(summary,original);
+        return {heading,answer,marking,model:template.content.firstElementChild,details,marks};
+      });
+      // All cards validated before making any replacements.
+      plans.forEach(p=>{
+        p.heading.textContent="STUDENT MODEL ANSWER · PREVIEW · "+p.marks+" MARKS";
+        p.answer.replaceWith(p.model);
+        p.marking.after(p.details);
+      });
+    })().catch(error=>console.warn("H446 student-answer pilot: original answers retained",error));
+  }
+
   // Choose stable, ordered groups. Never split a question or change its content.
   // Measure the actual cards at their real desktop size, before displaying them.
   // All temporary visibility and dataset values are restored synchronously.
