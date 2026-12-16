@@ -93,30 +93,35 @@ test("printed code has at most 14 full-width handwriting rows and seven model-li
  }finally{await rm(dir,{recursive:true,force:true});}
 });
 
-test("short Year 10 trace trial uses model input, headings and execution order without answers",async()=>{
+
+test("all 48 homework trace decisions are explicit; full and prefix traces use only model scaffolding",async()=>{
  const dir=await mkdtemp(join(tmpdir(),"coding-homework-trace-"));
  try{
   const root=new URL("../data/database/coding_lab/",import.meta.url);
   const read=async p=>JSON.parse(await readFile(new URL(p,root),"utf8"));
-  const policy=await read("homework/print_trace_policy.json");
-  const assignments=await read("homework/assignments.json");
-  const implementations=await read("implementations/019-038.json");
+  const policy=await read("homework/print_trace_policy.json"),assignments=await read("homework/assignments.json"),manifest=await read("manifest.json");
+  const implementations=(await Promise.all(manifest.tables.implementations.map(read))).flat();
   const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  let checked=0;
+  assert.equal(policy.decisions.length,48);
+  assert.equal(new Set(policy.decisions.map(x=>x.assignment_id)).size,48);
+  let checked=0,shown=0;
   for(const b of await generate(dir)){
    const html=await readFile(join(dir,b.file),"utf8");
    for(const a of b.assignments){
     const page=html.split('data-kind="code" data-page="'+a.code+'" data-assignment="'+a.assignment+'"')[1].split("</section>")[0];
-    if(!policy.assignments.includes(a.assignment)){assert.ok(!page.includes('class="trace-task"'));continue;}
+    const decision=policy.decisions.find(x=>x.assignment_id===a.assignment);
+    assert.ok(decision);checked++;
+    if(decision.mode==="omit"){assert.ok(decision.reason);assert.ok(!page.includes('class="trace-task"'));continue;}
     const impl=implementations.find(v=>v.id===assignments.find(x=>x.id===a.assignment).implementation_id);
     const t=impl.source_fields.trace;
     const block=page.split('class="trace-task"')[1].split("</div>")[0];
-    assert.ok(block.includes("Input: "+esc(t.input)+"."));
-    const expected='<table class="trace-table"><thead><tr>'+t.headers.map(h=>'<th>'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+t.execution.map(n=>'<tr><td>'+String(n).padStart(2,"0")+'</td>'+t.headers.slice(1).map(()=>'<td></td>').join("")+'</tr>').join("")+'</tbody></table>';
-    assert.ok(block.includes(expected),a.assignment);
-    checked++;
+    assert.ok(block.includes(esc(t.input)+"."));
+    const execution=decision.mode==="prefix"?t.execution.slice(0,decision.row_count):t.execution;
+    if(decision.mode==="prefix"){assert.ok(block.includes("Trace part of your code"));assert.ok(block.includes(esc(decision.instruction)));}
+    const expected='<table class="trace-table"><thead><tr>'+t.headers.map(h=>'<th>'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+execution.map(n=>'<tr><td>'+String(n).padStart(2,"0")+'</td>'+t.headers.slice(1).map(()=>'<td></td>').join("")+'</tr>').join("")+'</tbody></table>';
+    assert.ok(block.includes(expected),a.assignment);shown++;
    }
   }
-  assert.equal(checked,5);
+  assert.equal(checked,48);assert.equal(shown,policy.decisions.filter(x=>x.mode!=="omit").length);
  }finally{await rm(dir,{recursive:true,force:true});}
 });

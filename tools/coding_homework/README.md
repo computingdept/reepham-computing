@@ -13,3 +13,6 @@ The first 14-line draft passed all structural and PDF pagination checks, and eve
 
 ## Trace table trial
 Five short Year 10 sequence/selection code pages now include trace tables below testing. The print_trace_policy.json file lists assignment IDs only. The renderer reads the input, model headings and execution line numbers from the central implementation trace; student cells remain blank. Model line references are intentional scaffolding. Trace rows are 7 mm, code handwriting rows remain 7.5 mm. No source challenge or trace is modified. Iteration traces (14–23 rows in early tasks) and other assignments are excluded from this initial trial rather than compressed or silently truncated. Print workflow and teacher visual review are required before expansion.
+
+## Whole-homework trace audit
+All 48 assignments classified: 23 full traces, 11 initial contiguous excerpts, 14 omitted with documented reasons. Excerpts stop at the stated teaching point and do not claim to be full traces. File/random prompts are preserved from the original trace context. No code or trace data is duplicated; no changes to the frozen bank, writing rows or page count. This is a review draft; automated print validation and teacher visual review remain necessary.

@@ -38,10 +38,17 @@ function printCode(s,model,policy){
  return {table,mode,long:!!plan&&lines.length>=28};
 }
 function printTrace(a,model,policy){
- if(!policy.assignments.includes(a.id))return "";
+ const decision=policy.decisions.find(x=>x.assignment_id===a.id);
+ if(!decision)throw Error("Missing trace decision "+a.id);
+ if(decision.mode==="omit")return "";
  const t=model.trace;
  if(!t||typeof t.input!=="string"||!t.input.trim()||!Array.isArray(t.headers)||t.headers[0]!=="Line"||t.headers.length<2||!Array.isArray(t.execution)||!t.execution.length||t.execution.some(n=>!Number.isInteger(n)||n<1||n>model.code.split("\n").length))throw Error("Invalid trace "+a.id);
- return '<div class="trace-task"><h3>Trace your code</h3><p class="small">Input: '+esc(t.input)+'. Complete the trace table. The line numbers and headings follow the model solution.</p><table class="trace-table"><thead><tr>'+t.headers.map(h=>'<th>'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+t.execution.map(n=>'<tr><td>'+String(n).padStart(2,"0")+'</td>'+t.headers.slice(1).map(()=>'<td></td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+ const partial=decision.mode==="prefix";
+ if(partial&&(!Number.isInteger(decision.row_count)||decision.row_count<1||decision.row_count>=t.execution.length||!decision.instruction))throw Error("Invalid trace excerpt "+a.id);
+ if(!partial&&decision.mode!=="full")throw Error("Unknown trace mode "+a.id);
+ const execution=partial?t.execution.slice(0,decision.row_count):t.execution;
+ const context=t.promptBefore?String(t.promptBefore).trim()+" "+t.input+".":"Input: "+t.input+".";
+ return '<div class="trace-task"><h3>'+(partial?"Trace part of your code":"Trace your code")+'</h3><p class="small">'+esc(context)+(partial?" "+esc(decision.instruction):" Complete the trace table.")+' Line numbers and headings follow the model solution.</p><table class="trace-table"><thead><tr>'+t.headers.map(h=>'<th>'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+execution.map(n=>'<tr><td>'+String(n).padStart(2,"0")+'</td>'+t.headers.slice(1).map(()=>'<td></td>').join("")+'</tr>').join("")+'</tbody></table></div>';
 }
 function graphSVG(ex,g){
  const P={sequence:{start:[210,25],input:[210,95],calculate:[210,165],output:[210,235],end:[210,305]},selection:{start:[270,25],input:[270,95],decision:[270,170],yes:[135,250],no:[405,250],end:[270,330]},iteration:{start:[200,25],initialise:[200,90],decision:[200,165],input:[200,245],accumulate:[200,315],increment:[200,385],output:[440,385],end:[440,465]}}[ex.template_id];
