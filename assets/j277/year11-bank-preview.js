@@ -329,8 +329,7 @@
       '<div class="rhs-bank-answer-content">'+
       '<span class="rhs-bank-label">'+(q.studentModelMarkup?'STUDENT MODEL ANSWER · PREVIEW':'ACCEPTABLE ANSWER POINTS')+'</span>'+
       '<div class="rhs-bank-answer-list">'+bankModelAnswer(q)+'</div>'+
-      '<div class="rhs-bank-scoring"><span class="rhs-bank-label">HOW TO AWARD MARKS</span>'+
-      '<p>'+lineBreaks(q.rule)+'</p>'+(q.studentModelMarkup?'<details><summary>Teacher answer points</summary><p>'+lineBreaks(q.answer)+'</p></details>':"")+(q.studentModelWorking?'<details><summary>Database student working</summary><pre style="white-space:pre-wrap">'+esc(q.studentModelWorking)+'</pre></details>':"")+'</div>'+
+      '<div class="rhs-bank-scoring">'+(q.bandedModel?'':'<span class="rhs-bank-label">HOW TO AWARD MARKS</span><p>'+lineBreaks(q.rule)+'</p>')+(q.studentModelMarkup?'<details><summary>Teacher answer points</summary><p>'+lineBreaks(q.answer)+'</p></details>':"")+(q.studentModelWorking?'<details><summary>Database student working</summary><pre style="white-space:pre-wrap">'+esc(q.studentModelWorking)+'</pre></details>':"")+'</div>'+
       '<div class="rhs-bank-source">'+esc(q.reference)+'</div>'+
       '</div></div></div></article>';
   }
@@ -418,6 +417,46 @@
           }
         }
       }catch(error){console.warn("J277 feedback pilot: existing answer retained",error);}
+    }
+    // Teacher-only banded-response pilot: one previously reviewed PEE example.
+    if(lessonId==="155"&&new URLSearchParams(location.search).get("exam-feedback")==="1"){
+      try{
+        var target=mapped.find(q=>q.id==="RHS-J277-130");
+        var record=bank.get("RHS-J277-130");
+        if(!target||!record||target.marks!==8||record.visual_status!=="not_required"||
+           target.figure||target.answerFigure||target.workedAnswer||target.visualPending||
+           target.question!==record.rhs_question_text||target.rule!==record.rhs_verified_marking_rule)
+          throw Error("Banded response mapping changed");
+        var [banded,bandResponse]=await Promise.all([
+          import("/assets/rhs-youdo/banded-response-preview.mjs?v=20261216-band2"),
+          fetch("/data/exam-questions/banded-response-preview.json",{cache:"no-store"})
+        ]);
+        if(!bandResponse.ok)throw Error("Banded response configuration unavailable");
+        var bandConfigs=await bandResponse.json();
+        var bandConfig=bandConfigs[target.id];
+        if(bandConfig?.range_status!=="stored_guidance"||bandConfig?.teaching_annotations?.kind!=="PEE")
+          throw Error("Banded response configuration requires review");
+        var bandTemplate=document.createElement("template");
+        bandTemplate.innerHTML=banded.bandedResponseMarkup(record,bandConfig);
+        if(!bandTemplate.content.querySelector(".rhs-banded-response")||
+           !bandTemplate.content.querySelector(".rhs-band-teaching-legend")||
+           bandTemplate.content.querySelector(".rhs-award-tick"))
+          throw Error("Banded response presentation requires review");
+        var bandSheets=["unannotated-model-answer.css?v=20261216-model1","banded-response-preview.css?v=20261216-band2"].map(url=>{
+          var sheet=document.createElement("link");
+          sheet.rel="stylesheet";
+          sheet.href="/assets/rhs-youdo/"+url;
+          return sheet;
+        });
+        try{
+          await Promise.all(bandSheets.map(sheet=>new Promise((resolve,reject)=>{
+            sheet.onload=resolve;sheet.onerror=()=>reject(Error("Banded stylesheet unavailable"));
+            document.head.append(sheet);
+          })));
+        }catch(error){bandSheets.forEach(sheet=>sheet.remove());throw error;}
+        target.studentModelMarkup=bandTemplate.innerHTML;
+        target.bandedModel=true;
+      }catch(error){console.warn("J277 banded feedback pilot: existing answer retained",error);}
     }
     if(!fourQuestionReview)return mapped;
     var review=row.four_question_review;
