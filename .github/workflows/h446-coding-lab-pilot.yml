@@ -1,0 +1,83 @@
+name: H446 Coding Lab pilot
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'exercise/h446/coding-lab/**'
+      - 'data/database/coding_lab/h446-pilot.json'
+      - 'tests/h446-coding-lab-pilot.test.mjs'
+      - '.github/workflows/h446-coding-lab-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/h446-coding-lab-pilot.test.mjs tests/coding-lab-database.test.mjs
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Compile and run all eight original C# model programs
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, subprocess, tempfile
+          bank=json.loads(pathlib.Path('data/database/coding_lab/h446-pilot.json').read_text())
+          cases=[('4\n7\n2\n','13'),('42\n','1'),('5\n','120'),('','10\n20\n30\n40'),('','80\n100'),('','True\n30\nFalse\n30'),('','3\n7'),('','True\nFalse\nFalse\nTrue\nTrue')]
+          with tempfile.TemporaryDirectory() as d:
+              p=pathlib.Path(d)
+              subprocess.run(['dotnet','new','console','--framework','net8.0','--output',d],check=True)
+              for row,(stdin,expected) in zip(bank['implementations'],cases,strict=True):
+                  (p/'Program.cs').write_text(row['source_fields']['code'])
+                  subprocess.run(['dotnet','build','--no-restore','-v','quiet'],cwd=d,check=True)
+                  result=subprocess.run(['dotnet','run','--no-build'],cwd=d,input=stdin,text=True,capture_output=True,check=True)
+                  assert result.stdout.strip()==expected,(row['id'],result.stdout,expected)
+                  print(row['id'],'PASS')
+          PY
+      - name: Install browser
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Check pilot selectors and workspace without external editor dependency
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/h446-server.log 2>&1 &
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          const browser=await chromium.launch();
+          try{
+            const page=await browser.newPage({viewport:{width:1440,height:900}});
+            const errors=[];page.on('pageerror',e=>errors.push(e.message));
+            await page.route('https://dotnetfiddle.net/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<h1>External editor stub</h1>'}));
+            const base='http://127.0.0.1:8765/exercise/h446/coding-lab/';
+            await page.goto(base);
+            await page.locator('#lab').waitFor({state:'visible'});
+            for(const p of ['procedural','oop']){
+              await page.selectOption('#paradigm',p);
+              for(const n of ['1','2','3','4']){
+                await page.selectOption('#level',n);
+                assert.ok((await page.locator('#number').textContent()).includes('Level '+n));
+                assert.ok(await page.locator('.req').count()>0);
+                assert.ok(await page.locator('#testTable tbody tr').count()>=3);
+                assert.ok(await page.locator('#start').getAttribute('href'));
+              }
+            }
+            await page.selectOption('#level','1');
+            await page.locator('.req input').first().check();
+            assert.match(await page.locator('#count').textContent(),/^1 \/ /);
+            const href=await page.locator('#start').getAttribute('href');
+            await page.goto(new URL(href,base).href);
+            await page.locator('#editorPane').waitFor({state:'visible'});
+            assert.equal(await page.locator('#fiddle').getAttribute('src'),'https://dotnetfiddle.net/Widget/CsCons');
+            assert.equal(await page.locator('#title').textContent(),'Player health system');
+            await page.locator('#trace summary').click();
+            await page.locator('#revealTrace').click();
+            assert.ok((await page.locator('#traceTable').textContent()).includes('80'));
+            assert.deepEqual(errors,[]);
+          }finally{await browser.close()}
+          JS
