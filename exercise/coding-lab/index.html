@@ -1190,8 +1190,8 @@ function renderLabEvidence(c){
  for(const {t,i} of sortedTests(c)){const type=t[2]||"Other";if(type!==prev){groups.push(el("h4",({Boundary:"B",Invalid:"I",Normal:"N",Erroneous:"E"}[type]||"")+" · "+type,"test-group"));prev=type}groups.push(build(evidence.tests[i],i))}
  if(c.level>=3)groups.push(build(evidence.own,-1,true));
  root.append(...groups);
- const old=$("workspaceTests").querySelector(".test-routine");if(old)old.textContent="Record the actual result for every test.";
- const note=$("workspaceTests").querySelector(".notebook-note");if(note)note.textContent="Your recorded test results are included when you Copy to OneNote. Paste your finished ERL code into OneNote as text.";
+ const old=$("workspaceTests").querySelector(".test-routine");if(old)old.hidden=true;
+ const note=$("workspaceTests").querySelector(":scope > .notebook-note");if(note)note.textContent="Your recorded test results are included when you Copy to OneNote. Paste your finished ERL code into OneNote as text.";
  const tr=notebookTrace(c),panel=$("labTrace"),body=panel.querySelector(".lab-trace-body");
  panel.hidden=!tr;
  if(tr){
@@ -1275,7 +1275,7 @@ async function initialiseCodingLab(){
 if(workspace&&requested){
  document.body.classList.add("workspace");document.title=requested.title+" · Coding Lab";
  $("level").value=String(requested.level);refreshConstructs();const chosenConstruct=params.get("construct");$("construct").value=constructFocus(requested).includes(chosenConstruct)?chosenConstruct:constructFocus(requested)[0];topics();if(availableTopics(requested.level,$("construct").value).includes(canonicalTopic(params.get("focus"))))$("topic").value=canonicalTopic(params.get("focus"));
- const back=document.querySelector("header a");back.href="./";back.replaceChildren(document.createTextNode("‹ Coding Lab"));
+ const back=document.querySelector("header a");back.href=evidencePilot?"?evidence=1":"./";back.replaceChildren(document.createTextNode("‹ Coding Lab"));
  $("splitter").hidden=false;$("editorPane").hidden=false;
  const labVisualPanel=setupLabWorkspaceSections(requested);
  show(requested);labVisualPanel.open=false;$("erlFrame").src=$("externalEditor").href;
