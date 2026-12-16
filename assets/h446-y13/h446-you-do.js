@@ -307,7 +307,13 @@
     "277":[["RHS-H446-198",2],["RHS-H446-039",2],["RHS-H446-040",2]],
     "281":[["RHS-H446-262",2],["RHS-H446-263",1],["RHS-H446-264",3],["RHS-H446-265",1]],
     "282":[["RHS-H446-112",6],["RHS-H446-165",3],["RHS-H446-111",2,"One mark for rules (plural) of communication, one for standardisation/interoperability/predictable data format."]],
-    "283":[["RHS-H446-291",2],["RHS-H446-168",3]]
+    "283":[["RHS-H446-291",2],["RHS-H446-168",3]],
+    "286":[["RHS-H446-267",5,"One mark per distinct accurate comparison/streaming consequence (max five). Do not award bare 'faster downloads': the context is streaming."],["RHS-H446-096",3,"Three valid developed points from no irreversible loss, complete reconstruction, preserved text integrity/accuracy, risks of unreadable or incorrect text under lossy. One idea repeated cannot earn several marks."]],
+    "287":[["RHS-H446-096",3,"Three valid developed points from no irreversible loss, complete reconstruction, preserved text integrity/accuracy, risks of unreadable or incorrect text under lossy. One idea repeated cannot earn several marks."]],
+    "290":[["RHS-H446-168",3],["RHS-H446-337",4]],
+    "291":[["RHS-H446-350",4,"Two marks for meaningful HTML roles and two for CSS roles. Do not give 'formatting' as the only definition of HTML."]],
+    "294":[["RHS-H446-355",4],["RHS-H446-356",1],["RHS-H446-357",2]],
+    "295":[["RHS-H446-118",3],["RHS-H446-119",3,"One mark per distinct appropriate principle, maximum three. The RHS answer uses modern UK GDPR terms; reconcile with OCR's dated 2024 wording at final source review."],["RHS-H446-266",2]]
   };
   const pointPreviewLesson=location.pathname.match(/^\/lessons\/h446\/lesson-(\d{3})\/(?:index\.html)?$/)?.[1];
   if(pointPreviewMappings[pointPreviewLesson]&&new URLSearchParams(location.search).get("exam-feedback")==="1"){
