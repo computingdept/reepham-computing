@@ -1398,6 +1398,18 @@ if(workspace&&requested){
  show(requested);if(journeyPilot)setupJourney(requested);labVisualPanel.open=false;$("erlFrame").src=$("externalEditor").href;
  const split=$("splitter");
  function resize(p){p=Math.max(30,Math.min(70,Math.round(p)));document.body.style.setProperty("--left",p+"%");split.setAttribute("aria-valuenow",String(p))}
+ if(journeyPilot){
+  const tracePanel=$("labTrace"),independent=$("journeyYouDo");
+  let normalWidth=null;
+  const adaptTraceWidth=()=>{
+   const visible=independent.open&&tracePanel.open;
+   if(visible&&normalWidth===null){normalWidth=Number(split.getAttribute("aria-valuenow"))||30;resize(Math.max(65,normalWidth));}
+   else if(!visible&&normalWidth!==null){const width=normalWidth;normalWidth=null;resize(width);}
+  };
+  tracePanel.addEventListener("toggle",adaptTraceWidth);
+  independent.addEventListener("toggle",adaptTraceWidth);
+ }
+
  split.addEventListener("pointerdown",e=>{if(e.button!==0)return;split.setPointerCapture(e.pointerId);document.body.classList.add("resizing");e.preventDefault()});
  split.addEventListener("pointermove",e=>{if(split.hasPointerCapture(e.pointerId))resize(e.clientX/window.innerWidth*100)});
  function stop(){document.body.classList.remove("resizing")}

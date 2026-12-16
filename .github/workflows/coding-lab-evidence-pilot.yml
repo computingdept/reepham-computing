@@ -98,6 +98,18 @@ jobs:
               await row.getByRole('button',{name:'Fail',exact:true}).click();
             }
             await p.locator('#labTrace summary').click();
+            await p.waitForFunction(()=>document.querySelector('#splitter').getAttribute('aria-valuenow')==='65');
+            await p.locator('#labTrace summary').click();
+            await p.waitForFunction(()=>document.querySelector('#splitter').getAttribute('aria-valuenow')==='30');
+            await p.locator('#splitter').focus();
+            await p.keyboard.press('ArrowRight');
+            await p.waitForFunction(()=>document.querySelector('#splitter').getAttribute('aria-valuenow')==='33');
+            await p.locator('#labTrace summary').click();
+            await p.waitForFunction(()=>document.querySelector('#splitter').getAttribute('aria-valuenow')==='65');
+            await p.locator('#journeyYouDo summary').click();
+            await p.waitForFunction(()=>document.querySelector('#splitter').getAttribute('aria-valuenow')==='33');
+            await p.locator('#journeyYouDo summary').click();
+            await p.waitForFunction(()=>document.querySelector('#splitter').getAttribute('aria-valuenow')==='65');
             assert.equal(await p.locator('#labTrace .journey-code-image img').count(),1);
             assert.equal(await p.locator('#labTrace pre').count(),0);
             assert.equal(await p.locator('#journeyCheck').isDisabled(),true);
