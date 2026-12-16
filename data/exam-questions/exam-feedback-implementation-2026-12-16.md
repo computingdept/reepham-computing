@@ -60,3 +60,8 @@ Current configuration: J277 148/225, H446 213/410, combined 361/635. All 197 rem
 | Visual other tables, calculations and matching | 16 | 004, 020, 030, 036, 061, 092, 094, 110, 146, 163, 232, 274, 281, 386, 403, 410 | Inspect actual layout and grouped answer mapping; some may use standard renderer after verification. |
 
 Coverage: 197 H446 outstanding; 77 J277 outstanding; 274 combined. Categories are mutually exclusive primary queues; any secondary visual/wording dependency still applies. Next tackle shared marking formats across both specifications. Automated regression execution and classroom rendering remain outstanding.
+
+
+## Model-answer coverage first — 16 December 2026
+
+All 635 bank records contain nonblank model_student_answer (225 J277, 410 H446). The teacher preview now lists all bank questions, retaining the existing annotation renderer for the 361 configured questions without changing their content, config or renderer. The remaining 274 use a plain, escaped model answer, with Kalam for handwritten prose, monospace for 54 explicit code answers and 4 alignment-sensitive working/structure answers. No extra ticks, marking guidance, feedback or alternative solutions added. The preview loads the repository's existing Kalam font explicitly. All 274 fallback strings checked in the implementation call for exact escaped answer preservation and absence of awarded ticks. Specialist diagrams/tables are not replaced or approved; this preview displays stored text only for these remaining questions. Classroom lesson mapping, browser/font loading and visual fit, full Node regression and release remain outstanding. Ordinary student delivery unchanged. Freeze manual annotation pass pending model-answer presentation review.

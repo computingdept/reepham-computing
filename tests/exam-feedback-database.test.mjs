@@ -143,3 +143,12 @@ test("H446 processor, web, search and OOP annotations preserve marks",()=>{
 test("Final H446 standard question batch preserves marks",()=>{
  for(const id of ["RHS-H446-379","RHS-H446-385","RHS-H446-387","RHS-H446-388","RHS-H446-389","RHS-H446-392","RHS-H446-398","RHS-H446-402","RHS-H446-405","RHS-H446-406"]){const r=bank.get(id),html=feedbackMarkup(r,config[id],{includeFeedback:false});assert.equal(r.visual_status,"not_required",id);assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);assert.doesNotMatch(html,/rhs-feedback-notes/);}
 });
+
+
+import {unannotatedModelMarkup} from "../assets/rhs-youdo/unannotated-model-answer.mjs";
+test("every bank question has a model answer and all unannotated answers have a safe plain reveal",()=>{
+ assert.equal(bank.size,635);
+ for(const [id,r] of bank){assert.ok(r.model_student_answer.trim(),id);if(config[id])continue;const html=unannotatedModelMarkup(r);assert.match(html,/rhs-unannotated-model/,id);assert.doesNotMatch(html,/rhs-award-tick|rhs-teacher-tick|rhs-feedback-notes/,id);}
+ const html=unannotatedModelMarkup(bank.get("RHS-H446-351"));assert.match(html,/&lt;a href=/);assert.doesNotMatch(html,/<a href=/);assert.match(html,/rhs-unannotated-code/);
+ assert.match(unannotatedModelMarkup(bank.get("RHS-J277-015")),/rhs-unannotated-ink/);
+});
