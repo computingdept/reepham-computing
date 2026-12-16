@@ -81,3 +81,28 @@ jobs:
             assert.deepEqual(errors,[]);
           }finally{await browser.close()}
           JS
+
+      - name: Package standalone local HTML preview
+        if: always()
+        run: |
+          mkdir -p local-preview
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          root=Path('data/database/coding_lab')
+          s=Path('exercise/h446/coding-lab/index.html').read_text()
+          loader=(root/'loader.mjs').read_text().replace('export function ','function ').replace('export async function ','async function ')
+          s=s.replace('import {validateCodingLab} from "/data/database/coding_lab/loader.mjs";',loader)
+          data={name:json.loads((root/name).read_text()) for name in ['h446-pilot.json','languages.json','curricula.json']}
+          old='const json=async file=>{const r=await fetch(base+file);if(!r.ok)throw Error("Could not load "+file);return r.json();};'
+          assert s.count(old)==1
+          s=s.replace(old,'const localData='+json.dumps(data,ensure_ascii=False).replace('</','<\\/')+'; const json=async file=>localData[file];')
+          s=s.replace('href="/exercise/h446/tools.html"','href="https://rhsccs.org/exercise/h446/tools.html"')
+          s=s.replace('$("back").href="./"','$("back").href=location.pathname')
+          Path('local-preview/h446-coding-lab.html').write_text(s)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h446-coding-lab-local-preview
+          path: local-preview/
