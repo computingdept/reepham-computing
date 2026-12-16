@@ -5,6 +5,7 @@
 <title>H446 Coding Lab · RHS Computing</title>
 <style>
 :root{--ink:#1e302a;--green:#215846;--muted:#5b6963;--line:#d5dfd9;--soft:#f3f7f4}*{box-sizing:border-box}body{margin:0;background:white;color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:960px;margin:auto;padding:24px 28px 44px}a{color:var(--green);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}header a{font-size:13px}.course{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:650}h1,h2,h3,p{margin:0}h1{font-size:40px;letter-spacing:-1.6px;line-height:1.1}h2{font-size:29px;letter-spacing:-.8px;line-height:1.2}h3{font-size:15px}button,select,textarea{font:inherit;color:inherit;border:1px solid #cdd8d1;border-radius:8px;background:white;padding:8px 12px}button,select{min-height:40px}button{cursor:pointer;font-weight:600}button:hover{background:var(--soft)}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #80b59e;outline-offset:2px}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#193f33}.controls{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:start;padding:18px 0}.control{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:650;min-width:0}.control select{width:100%;font-size:14px}.controls button{align-self:center;margin-top:12px}.challenge{border:1px solid var(--line);border-radius:12px;padding:20px}.eyebrow{color:var(--green);font-size:12px;text-transform:uppercase;font-weight:700;letter-spacing:.08em;margin-bottom:4px}.story{margin:12px 0 16px}.task-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}.requirements-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.count,.muted{color:var(--muted);font-size:13px}.req{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.req input{accent-color:var(--green);margin-top:5px;width:17px;height:17px;flex:none}.req:has(input:checked) span{text-decoration:line-through;color:var(--muted)}.visual{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:15px;display:grid;gap:10px;align-content:start}.visual p{font-size:13px}.diagram-node{background:white;border:1px solid #8ba39a;border-radius:6px;padding:8px;text-align:center;font-size:13px}.diagram-arrow{text-align:center;line-height:1;color:var(--green)}.uml{background:white;border:1px solid #46655b;font:13px/1.5 Consolas,monospace;overflow-wrap:anywhere}.uml div{padding:7px 10px;border-top:1px solid #46655b}.uml strong{display:block;text-align:center;padding:8px;font-family:inherit}.relationship{text-align:center;font-size:12px;color:var(--muted)}.start{display:block;text-align:center;margin-top:12px;padding:11px;border-radius:8px}.support{display:grid;gap:8px;margin-top:18px}details{border:1px solid var(--line);border-radius:8px;padding:0 12px}summary{cursor:pointer;color:var(--green);font-weight:650;padding:10px 0}details>div{padding:0 0 12px}pre{background:#f5f7f6;border:1px solid var(--line);padding:12px;border-radius:6px;font:13px/1.5 Consolas,"Courier New",monospace;white-space:pre;overflow:auto;margin:8px 0}ol{padding-left:22px;margin:6px 0}li{padding:3px 0}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;border:1px solid var(--line);padding:7px;vertical-align:top}th{background:var(--soft)}.note{font-size:13px;color:var(--muted);margin:7px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.workspace .controls,.workspace .mast,.workspace .task-side,.workspace footer{display:none}.workspace .task-grid{display:block}.workspace main{margin:0;max-width:none;padding:18px 16px;min-width:0;overflow:auto;height:100dvh}.workspace{display:grid;grid-template-columns:minmax(0,var(--left,40%)) 7px minmax(0,1fr);height:100dvh}.workspace .challenge{border:0;padding:0}.workspace h2{font-size:25px}.workspace #editorPane{height:100dvh;display:flex;flex-direction:column;min-width:0}.editor-bar{padding:8px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}.editor-bar a{font-size:12px}.editor-bar button{font-size:12px;min-height:30px;padding:4px 8px}iframe{flex:1;width:100%;min-height:200px;border:0}.workspace #splitter{background:#d9e3dd;cursor:col-resize;touch-action:none}.workspace #splitter:hover{background:#a3bbae}footer{margin:20px 0;color:var(--muted);font-size:12px}[hidden]{display:none!important}.status{font-size:13px;color:var(--green);margin:5px 0}.workspace .notebook{width:100%;margin:10px 0}.checkcell{text-align:center}.checkcell input{accent-color:var(--green)}@media(max-width:850px){.controls{grid-template-columns:1fr 1fr}.task-grid{grid-template-columns:1fr}.workspace{display:block;height:auto}.workspace main{height:auto}.workspace #editorPane{height:75vh}.workspace #splitter{display:none}}@media print{#editorPane,#splitter,.controls,.actions,.notebook,.start,footer{display:none!important}}
+.review-phase{padding:0 12px;border-left:4px solid #215846}.review-phase>summary{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0}.phase-check{color:#16703d;font-weight:750}.scaffold-step{padding:8px 0;border-top:1px solid var(--line)}.scaffold-step p{margin:4px 0}.review-trace input{width:100%;min-width:65px;font:inherit;border:1px solid #cdd8d1;border-radius:4px;padding:7px;color:inherit;background:white;text-align:center}.review-test textarea{width:100%;min-width:100px;min-height:64px;padding:5px}.review-test select{width:100%;min-width:85px;padding:5px}.review-trace input[data-mark="correct"]{background:#e3f5e8;border-color:#26854d;color:#175b31}.review-trace input[data-mark="incorrect"]{background:#fce8e7;border-color:#c33b36;color:#8f2622}.review-code{overflow:auto;max-height:310px;border:1px solid var(--line);border-radius:6px;background:#f3f7f4;margin:8px 0}.review-code img{display:block;max-width:none}.review-journey .notebook:disabled{opacity:.5;cursor:not-allowed}.review-journey #copyStatus textarea{max-width:100%}.review-journey .support{margin-top:10px}.review-phase>div{padding-bottom:10px}.review-journey .review-test td,.review-journey .review-trace td{padding:4px}.review-phase .phase-name{display:flex;align-items:center;gap:8px}.review-phase .phase-icon{width:26px;height:26px;display:grid;place-items:center;border-radius:6px;background:#215846;color:white;font-size:13px}
 </style></head>
 <body>
 <main>
@@ -38,7 +39,7 @@
 <script type="module">
 import {validateCodingLab} from "/data/database/coding_lab/loader.mjs";
 const $=id=>document.getElementById(id),el=(tag,t,cls)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;if(cls)e.className=cls;return e;};
-const base="/data/database/coding_lab/",params=new URLSearchParams(location.search),workspace=params.get("workspace")==="1";
+const base="/data/database/coding_lab/",params=new URLSearchParams(location.search),workspace=params.get("workspace")==="1",review=workspace&&params.get("journey")==="review";
 const json=async file=>{const r=await fetch(base+file);if(!r.ok)throw Error("Could not load "+file);return r.json();};
 let bank=[],current,fields,traceVisible=false;
 const levelDescriptions=["","Practise one concept.","Combine programming concepts.","Solve a more complex problem.","Design and implement independently."];
@@ -68,8 +69,8 @@ function render(c){
  $("testTable").replaceChildren(table(["Type","Input / method calls","Expected result","Pass"],f.tests.map(t=>[t.type,t.input,t.expected]),true));
  $("traceTitle").textContent=isOop?"Object state trace":"Trace table";traceVisible=false;$("traceTable").replaceChildren(table(f.trace.headers,f.trace.rows.map(row=>row.map((v,i)=>i===0?v:""))));$("revealTrace").textContent="Reveal worked trace";
  document.querySelectorAll(".support details").forEach(d=>d.open=false);
- $("copyStatus").textContent="";$("start").href="?workspace=1&id="+encodeURIComponent(c.challenge_id);
- if(workspace){$("heading").textContent="1. Write and test";$("notebook").hidden=false;$("tests").open=true;}
+ $("copyStatus").textContent="";$("start").href="?workspace=1&id="+encodeURIComponent(c.challenge_id)+(params.get("journey")==="review"?"&journey=review":"");
+ if(workspace){$("heading").textContent="1. Write and test";$("notebook").hidden=false;$("tests").open=true;if(review)setupReview(c);}
 }
 function choose(){const items=selected().filter(c=>c.source_fields.topics.includes($("topic").value));if(items.length){const i=items.findIndex(c=>c===current);render(items[(i+1)%items.length]);}}
 async function copy(text,label,source){
@@ -77,9 +78,70 @@ async function copy(text,label,source){
  catch(e){if(source){source.closest("details").open=true;const range=document.createRange();range.selectNodeContents(source);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);$("copyStatus").textContent="Selected. Press Ctrl+C or Cmd+C.";return;}const area=el("textarea");area.value=text;area.setAttribute("aria-label","OneNote text to copy");area.style.width="100%";$("copyStatus").replaceChildren(el("p","Automatic copy unavailable. Select and copy the text below."),area);area.select();}
 }
 function notebook(){
+ if(review)return reviewNotebook();
  const f=fields,req=[...document.querySelectorAll(".req input")],checks=[...document.querySelectorAll(".test-check")];
  return [current.title,"H446 · C# · "+(current.paradigm==="oop"?"Object-oriented":"Procedural"),current.story,"Requirements",...f.req.map((r,i)=>(req[i].checked?"[x] ":"[ ] ")+r),"My code: paste your C# here.","Testing",...f.tests.map((t,i)=>t.type+": "+t.input+" → "+t.expected+" | "+(checks[i].checked?"Pass (self-checked)":"Actual result: ______")),"Reflection: What worked? What would you improve?"].join("\n");
 }
+
+let reviewState,reviewCells=[],phaseMarks={},reviewCheck,reviewStatus,reviewTestRows=[];
+const reviewKey=c=>"rhs-h446-review-v1:"+c.id;
+function traceMatch(actual,expected){return String(actual).trim()===(expected===fields.trace.blank?"":String(expected).trim());}
+function loadReview(c){
+ const f=c.source_fields,signature=JSON.stringify([f.req,f.tests,f.trace]);
+ const fresh={signature,plan:false,scaffold:false,checked:false,tests:f.tests.map(()=>({actual:"",result:""})),trace:f.trace.rows.map(row=>row.slice(1).map(()=>""))};
+ try{const saved=JSON.parse(sessionStorage.getItem(reviewKey(c))||"null");if(saved?.signature===signature){fresh.plan=saved.plan===true;fresh.scaffold=saved.scaffold===true;fresh.checked=saved.checked===true;fresh.tests=fresh.tests.map((_,i)=>({actual:typeof saved.tests?.[i]?.actual==="string"?saved.tests[i].actual:"",result:["Pass","Fail"].includes(saved.tests?.[i]?.result)?saved.tests[i].result:""}));fresh.trace=fresh.trace.map((row,i)=>row.map((_,j)=>typeof saved.trace?.[i]?.[j]==="string"?saved.trace[i][j]:""));}}catch{}
+ return fresh;
+}
+function reviewScore(){return {correct:fields.trace.rows.reduce((n,row,i)=>n+row.slice(1).filter((v,j)=>traceMatch(reviewState.trace[i][j],v)).length,0),total:fields.trace.rows.reduce((n,row)=>n+row.length-1,0)};}
+function reviewReady(){const score=reviewScore();return reviewState.plan&&reviewState.scaffold&&reviewState.tests.every(t=>t.actual.trim()&&["Pass","Fail"].includes(t.result))&&reviewState.checked&&score.correct===score.total;}
+function refreshReview(){
+ if(!reviewState)return;
+ try{sessionStorage.setItem(reviewKey(current),JSON.stringify(reviewState));}catch{}
+ const score=reviewScore(),ready=reviewReady();
+ phaseMarks.plan.textContent=reviewState.plan?"✓":"";
+ phaseMarks.scaffold.textContent=reviewState.scaffold?"✓":"";
+ phaseMarks.independent.textContent=ready?"✓":"";
+ reviewCells.forEach(({input,i,j,expected})=>{if(reviewState.checked)input.dataset.mark=traceMatch(reviewState.trace[i][j],expected)?"correct":"incorrect";else delete input.dataset.mark;});
+ reviewStatus.textContent=reviewState.checked?(score.correct===score.total?"All correct.":score.correct+" / "+score.total+" correct. Review the red cells."):"";
+ $("notebook").disabled=!ready;
+}
+function reviewPhase(id,title,icon,key){
+ const d=el("details",undefined,"review-phase"),summary=el("summary"),name=el("span",undefined,"phase-name"),symbol=el("span",icon,"phase-icon"),mark=el("span","","phase-check");
+ d.id=id;symbol.setAttribute("aria-hidden","true");name.append(symbol,el("span",title));summary.append(name,mark);d.append(summary);phaseMarks[key]=mark;return d;
+}
+function reviewCodeImage(code){
+ const lines=code.split("\n"),esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"),width=Math.max(350,...lines.map(l=>l.length*8+50)),height=lines.length*20+16;
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'"><rect width="100%" height="100%" fill="#f3f7f4"/><g font-family="Consolas,monospace" font-size="13" fill="#1e302a" xml:space="preserve">'+lines.map((l,i)=>'<text x="9" y="'+(20+i*20)+'" fill="#687a72">'+(i+1)+'</text><text x="39" y="'+(20+i*20)+'">'+esc(l)+'</text>').join("")+'</g></svg>';
+ const wrap=el("div",undefined,"review-code"),img=el("img");img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);img.alt="C# model program for tracing: "+code;img.draggable=false;wrap.append(img);return wrap;
+}
+function setupReview(c){
+ document.body.classList.add("review-journey");
+ reviewState=loadReview(c);reviewCells=[];phaseMarks={};reviewTestRows=[];
+ const f=c.source_fields,support=document.querySelector(".support"),plan=reviewPhase("reviewPlan","1. Plan your solution — I Do","1","plan"),scaffold=reviewPhase("reviewScaffold","2. Scaffolded code — We Do","2","scaffold"),independent=reviewPhase("reviewIndependent","3. Independent practice — You Do","3","independent");
+ const planBody=el("div");planBody.append(el("p",c.paradigm==="oop"?"Study the class design before coding.":"Study the algorithm before coding.","note"),diagram(f));plan.append(planBody);
+ const scaffoldBody=el("div");for(const item of f.scaffold){const step=el("div",undefined,"scaffold-step");step.append(el("p",(item.requirement_index+1)+". "+f.req[item.requirement_index]),el("p",item.guidance,"note"));scaffoldBody.append(step);}scaffoldBody.append($("starter"));scaffold.append(scaffoldBody);
+ const independentBody=el("div");independentBody.append(el("h3","Write code"),el("p","Complete the C# program in the editor. Keep your own code in OneNote.","note"),$("reference"));
+ const testPanel=$("tests");testPanel.querySelector("summary").textContent="Test code — record results";testPanel.querySelector(".note").textContent="Run each test. Record the actual output or method result, then select Pass or Fail. Method tests need their own calls in Main.";
+ const t=table(["Type","Input / method calls","Expected result","Actual result","Result"],f.tests.map(x=>[x.type,x.input,x.expected,"",""]));t.className="review-test";
+ [...t.tBodies[0].rows].forEach((row,i)=>{const actual=el("textarea"),result=el("select");actual.setAttribute("aria-label","Actual result for test "+(i+1));actual.value=reviewState.tests[i].actual;for(const value of ["","Pass","Fail"]){const o=el("option",value||"Select");o.value=value;result.append(o);}result.setAttribute("aria-label","Result for test "+(i+1));result.value=reviewState.tests[i].result;result.disabled=!actual.value.trim();actual.addEventListener("input",()=>{reviewState.tests[i].actual=actual.value;reviewState.tests[i].result="";result.value="";result.disabled=!actual.value.trim();refreshReview();});result.addEventListener("change",()=>{reviewState.tests[i].result=result.value;refreshReview();});row.cells[3].append(actual);row.cells[4].append(result);reviewTestRows.push({actual,result});});$("testTable").replaceChildren(t);
+ const tracePanel=$("trace");$("traceTitle").textContent="Trace code — check at the end";tracePanel.querySelector(".note").textContent=f.trace.scenario+" "+(f.trace.mode==="returns"?"Enter each returned value.":"Record the state shown by each column after the listed operation, including unchanged values.")+" Leave a cell blank only when no value applies."; $("revealTrace").hidden=true;
+ const traceWrap=$("traceTable"),traceTable=table(f.trace.headers,f.trace.rows.map(row=>row.map((v,j)=>j===0?v:"")));traceTable.className="review-trace";
+ [...traceTable.tBodies[0].rows].forEach((row,i)=>{for(let j=1;j<row.cells.length;j++){const input=el("input");input.type="text";input.setAttribute("aria-label","Trace row "+(i+1)+", "+f.trace.headers[j]);input.value=reviewState.trace[i][j-1];input.addEventListener("input",()=>{reviewState.trace[i][j-1]=input.value;reviewState.checked=false;refreshReview();});row.cells[j].append(input);reviewCells.push({input,i,j:j-1,expected:f.trace.rows[i][j]});}});
+ reviewCheck=el("button","Check my trace","primary");reviewCheck.type="button";reviewCheck.id="reviewCheck";reviewStatus=el("p","","status");reviewStatus.id="reviewScore";reviewStatus.setAttribute("aria-live","polite");reviewCheck.addEventListener("click",()=>{reviewState.checked=true;refreshReview();});traceWrap.replaceChildren(reviewCodeImage(f.code),traceTable,reviewCheck,reviewStatus);
+ independentBody.append(testPanel,tracePanel);independent.append(independentBody);
+ $("requirements").hidden=true;$("heading").parentElement.hidden=true;$("pilotNote").hidden=true;
+ const exportButton=$("notebook"),status=$("copyStatus");support.replaceChildren(plan,scaffold,independent,exportButton,status);
+ for(const [panel,key] of [[plan,"plan"],[scaffold,"scaffold"]])panel.addEventListener("toggle",()=>{if(panel.open){reviewState[key]=true;refreshReview();}});
+ for(const panel of [plan,scaffold,independent,$("starter"),$("reference"),testPanel,tracePanel])panel.open=false;
+ let originalWidth=null;const adapt=()=>{const desktop=window.innerWidth>850;if(desktop&&independent.open&&tracePanel.open&&originalWidth===null){originalWidth=Number($("splitter").getAttribute("aria-valuenow"));setSplit(window.innerWidth*Math.max(65,originalWidth)/100);}else if(originalWidth!==null&&(!independent.open||!tracePanel.open||!desktop)){setSplit(window.innerWidth*originalWidth/100);originalWidth=null;}};
+ tracePanel.addEventListener("toggle",adapt);independent.addEventListener("toggle",adapt);refreshReview();
+}
+function reviewNotebook(){
+ if(!reviewReady())return "";
+ const score=reviewScore();
+ return [current.title,"H446 · C# · "+(current.paradigm==="oop"?"Object-oriented":"Procedural"),current.story,"I Do: Plan opened","We Do: Scaffold opened","Requirements",...fields.req,"You Do: My code — paste your C# here.","Testing (self-assessed)",...fields.tests.map((t,i)=>t.type+": "+t.input+" | Expected: "+t.expected+" | Actual: "+reviewState.tests[i].actual+" | "+reviewState.tests[i].result),"Trace: "+fields.trace.scenario,fields.trace.headers.join(" | "),...fields.trace.rows.map((r,i)=>[r[0],...reviewState.trace[i]].join(" | ")),"Trace score: "+score.correct+" / "+score.total].join("\n");
+}
+
 function setSplit(x){const pct=Math.max(28,Math.min(70,x/window.innerWidth*100));document.body.style.setProperty("--left",pct+"%");$("splitter").setAttribute("aria-valuenow",Math.round(pct));}
 async function init(){
  try{
@@ -89,12 +151,12 @@ async function init(){
  if(bank.length!==8)throw Error("Incomplete pilot bank");
  const initial=bank.find(c=>c.challenge_id===params.get("id"))||bank[0];$("level").value=String(initial.source_fields.level);$("paradigm").value=initial.paradigm;topics();$("topic").value=initial.source_fields.topic;render(initial);
  $("lab").hidden=false;$("loadStatus").hidden=true;
- if(workspace){document.body.classList.add("workspace");$("back").href="./";$("back").textContent="‹ H446 Coding Lab";$("splitter").hidden=false;$("editorPane").hidden=false;$("fiddle").src="https://dotnetfiddle.net/Widget/CsCons";}
+ if(workspace){document.body.classList.add("workspace");$("back").href=review?"?journey=review":"./";$("back").textContent="‹ H446 Coding Lab";$("splitter").hidden=false;$("editorPane").hidden=false;$("fiddle").src="https://dotnetfiddle.net/Widget/CsCons";}
  }catch(e){$("loadStatus").textContent="Unable to load the H446 pilot. "+e.message;}
 }
 for(const id of ["level","paradigm"]){$(id).addEventListener("change",()=>{topics();choose()});}
 $("topic").addEventListener("change",choose);$("generate").addEventListener("click",choose);
-$("copyStarter").addEventListener("click",()=>copy(fields.starter,"Starter code",$("starterCode")));$("editorStarter").addEventListener("click",()=>copy(fields.starter,"Starter code",$("starterCode")));$("copyModel").addEventListener("click",()=>copy(fields.code,"Model code",$("modelCode")));$("notebook").addEventListener("click",()=>copy(notebook(),"OneNote evidence"));
+$("copyStarter").addEventListener("click",()=>copy(fields.starter,"Starter code",$("starterCode")));$("editorStarter").addEventListener("click",()=>copy(fields.starter,"Starter code",$("starterCode")));$("copyModel").addEventListener("click",()=>copy(fields.code,"Model code",$("modelCode")));$("notebook").addEventListener("click",()=>{if(!review||reviewReady())copy(notebook(),"OneNote evidence");});
 $("revealTrace").addEventListener("click",()=>{traceVisible=!traceVisible;$("traceTable").replaceChildren(table(fields.trace.headers,fields.trace.rows.map(row=>row.map((v,i)=>traceVisible||i===0?v:""))));$("revealTrace").textContent=traceVisible?"Hide worked trace":"Reveal worked trace";});
 $("splitter").addEventListener("pointerdown",e=>{$("splitter").setPointerCapture(e.pointerId);$("fiddle").style.pointerEvents="none";setSplit(e.clientX)});$("splitter").addEventListener("pointermove",e=>{if($("splitter").hasPointerCapture(e.pointerId))setSplit(e.clientX)});$("splitter").addEventListener("lostpointercapture",()=>{$("fiddle").style.pointerEvents=""});$("splitter").addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();setSplit(window.innerWidth*(Number($("splitter").getAttribute("aria-valuenow"))+(e.key==="ArrowLeft"?-2:2))/100)}});
 init();

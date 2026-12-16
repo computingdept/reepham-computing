@@ -108,6 +108,89 @@ jobs:
           }finally{await browser.close()}
           JS
 
+      - name: Verify all eight reviewed workspaces and evidence
+        run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 > /tmp/h446-review.log 2>&1 &
+          for attempt in $(seq 1 20); do curl -fsS http://127.0.0.1:8766/exercise/h446/coding-lab/ >/dev/null && break; sleep 1; done
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          import {readFile} from 'node:fs/promises';
+          const bank=JSON.parse(await readFile('data/database/coding_lab/h446-pilot.json','utf8'));
+          const browser=await chromium.launch();
+          try{
+            const context=await browser.newContext({viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write']});
+            const page=await context.newPage(),errors=[];
+            page.on('pageerror',e=>errors.push(e.message));
+            await page.route('https://dotnetfiddle.net/**',r=>r.fulfill({body:'Editor stub',contentType:'text/html'}));
+            const base='http://127.0.0.1:8766/exercise/h446/coding-lab/';
+            await page.goto(base+'?journey=review');
+            await page.locator('#lab').waitFor({state:'visible'});
+            assert.match(await page.locator('#start').getAttribute('href'),/journey=review/);
+            for(const c of bank.implementations){
+              const f=c.source_fields,url=base+'?workspace=1&id='+c.challenge_id+'&journey=review';
+              await page.goto(url);
+              await page.locator('#reviewIndependent > summary').waitFor({state:'visible'});
+              for(const id of ['reviewPlan','reviewScaffold','reviewIndependent']){
+                assert.equal(await page.locator('#'+id).evaluate(e=>e.open),false);
+              }
+              assert.ok(await page.locator('#notebook').isDisabled());
+              assert.equal(await page.locator('#reviewScaffold .scaffold-step').count(),f.req.length);
+              assert.ok(await page.locator(c.paradigm==='oop'?'#reviewPlan .uml':'#reviewPlan .diagram-node').count());
+              await page.locator('#reviewPlan > summary').click();
+              await page.waitForFunction(()=>document.querySelector('#reviewPlan .phase-check').textContent==='✓');
+              await page.locator('#reviewScaffold > summary').click();
+              await page.waitForFunction(()=>document.querySelector('#reviewScaffold .phase-check').textContent==='✓');
+              await page.locator('#reviewIndependent > summary').click();
+              await page.locator('#tests > summary').click();
+              const rows=page.locator('.review-test tbody tr');
+              assert.equal(await rows.count(),f.tests.length);
+              for(let i=0;i<f.tests.length;i++){
+                const row=rows.nth(i);
+                assert.ok(await row.locator('select').isDisabled());
+                await row.locator('textarea').fill(i===0?'Incorrect result':f.tests[i].expected);
+                await row.locator('select').selectOption(i===0?'Fail':'Pass');
+              }
+              await page.locator('#trace > summary').click();
+              await page.waitForFunction(()=>document.querySelector('#splitter').getAttribute('aria-valuenow')==='65');
+              assert.equal(await page.locator('.review-code img').count(),1);
+              assert.ok(await page.locator('#revealTrace').isHidden());
+              const inputs=page.locator('.review-trace input'),values=f.trace.rows.flatMap(r=>r.slice(1));
+              assert.equal(await inputs.count(),values.length);
+              await inputs.first().fill('wrong');
+              await page.locator('#reviewCheck').click();
+              assert.equal(await inputs.first().getAttribute('data-mark'),'incorrect');
+              assert.equal(await inputs.first().inputValue(),'wrong');
+              assert.ok(await page.locator('#notebook').isDisabled());
+              for(let i=0;i<values.length;i++)await inputs.nth(i).fill(values[i]===f.trace.blank?'':values[i]);
+              await page.locator('#reviewCheck').click();
+              assert.equal(await page.locator('.review-trace input[data-mark="correct"]').count(),values.length);
+              assert.equal(await page.locator('#reviewScore').textContent(),'All correct.');
+              assert.equal(await page.locator('#notebook').isDisabled(),false);
+              await page.locator('#notebook').click();
+              await page.waitForFunction(()=>document.querySelector('#copyStatus').textContent.includes('copied'));
+              const exported=await page.evaluate(()=>navigator.clipboard.readText());
+              assert.ok(exported.includes('Trace score: '+values.length+' / '+values.length));
+              assert.ok(exported.includes('Actual: Incorrect result | Fail'));
+              assert.ok(!exported.includes(f.code));
+              await page.reload();
+              await page.locator('#reviewIndependent > summary').click();
+              await page.locator('#tests > summary').click();
+              assert.equal(await rows.first().locator('textarea').inputValue(),'Incorrect result');
+              assert.equal(await rows.first().locator('select').inputValue(),'Fail');
+              await page.locator('#trace > summary').click();
+              assert.equal(await page.locator('.review-trace input[data-mark="correct"]').count(),values.length);
+              assert.equal(await page.locator('#notebook').isDisabled(),false);
+              await rows.first().locator('textarea').fill('Corrected');
+              assert.ok(await page.locator('#notebook').isDisabled());
+              await page.locator('#trace > summary').click();
+              await page.waitForFunction(()=>document.querySelector('#splitter').getAttribute('aria-valuenow')==='40');
+              console.log(c.id,'review passed');
+            }
+            assert.deepEqual(errors,[]);
+          }finally{await browser.close()}
+          JS
+
       - name: Package standalone local HTML preview
         if: always()
         run: |
@@ -124,7 +207,7 @@ jobs:
           assert s.count(old)==1
           s=s.replace(old,'const localData='+json.dumps(data,ensure_ascii=False).replace('</','<\\/')+'; const json=async file=>localData[file];')
           s=s.replace('href="/exercise/h446/tools.html"','href="https://rhsccs.org/exercise/h446/tools.html"')
-          s=s.replace('$("back").href="./"','$("back").href=location.pathname')
+          s=s.replace('$("back").href=review?"?journey=review":"./"','$("back").href=location.pathname+(review?"?journey=review":"")')
           Path('local-preview/h446-coding-lab.html').write_text(s)
           PY
       - uses: actions/upload-artifact@v4
