@@ -330,7 +330,7 @@
       '<span class="rhs-bank-label">'+(q.studentModelMarkup?'STUDENT MODEL ANSWER · PREVIEW':'ACCEPTABLE ANSWER POINTS')+'</span>'+
       '<div class="rhs-bank-answer-list">'+bankModelAnswer(q)+'</div>'+
       '<div class="rhs-bank-scoring"><span class="rhs-bank-label">HOW TO AWARD MARKS</span>'+
-      '<p>'+lineBreaks(q.rule)+'</p>'+(q.studentModelMarkup?'<details><summary>Teacher answer points</summary><p>'+lineBreaks(q.answer)+'</p></details>':"")+'</div>'+
+      '<p>'+lineBreaks(q.rule)+'</p>'+(q.studentModelMarkup?'<details><summary>Teacher answer points</summary><p>'+lineBreaks(q.answer)+'</p></details>':"")+(q.studentModelWorking?'<details><summary>Database student working</summary><pre style="white-space:pre-wrap">'+esc(q.studentModelWorking)+'</pre></details>':"")+'</div>'+
       '<div class="rhs-bank-source">'+esc(q.reference)+'</div>'+
       '</div></div></div></article>';
   }
@@ -351,7 +351,7 @@
       throw new Error("Expected mapped Year 11 questions for lesson "+lessonId);
     var assignment=row.additional_exam_practice||[];
     if(assignment.length<1 || assignment.length>6)throw new Error("Expected one to six mapped exam questions for lesson "+lessonId);
-    var studentPilot=lessonId==="096"&&new URLSearchParams(location.search).get("student-answer")==="1";
+    var studentPilot=["096","100","129"].includes(lessonId)&&new URLSearchParams(location.search).get("student-answer")==="1";
     var studentRenderer=studentPilot?await import("/assets/rhs-youdo/student-answer-pilot.mjs"):null;
     var studentBank=studentRenderer?studentRenderer.parseBank(results[1]):null;
     var records=parseCsv(results[1]);
@@ -373,7 +373,8 @@
         id:slot.rhs_question_id,marks:slot.marks,reference:src.ocr_reference,
         question:src.rhs_question_text,answer:src.rhs_verified_answer_points,
         rule:src.rhs_verified_marking_rule,workedAnswer:slot.worked_answer,
-        studentModelMarkup:studentRenderer?studentRenderer.modelMarkup(studentRenderer.selectModel(studentBank.get(slot.rhs_question_id),slot.rhs_question_id,slot.marks)):"",
+        studentModelMarkup:studentRenderer&&slot.visual_decision==="no_visual_needed"&&!slot.worked_answer?studentRenderer.modelMarkup(studentRenderer.selectModel(studentBank.get(slot.rhs_question_id),slot.rhs_question_id,slot.marks),["RHS-J277-220","RHS-J277-221"].includes(slot.rhs_question_id)?"code":"prose"):"",
+        studentModelWorking:studentRenderer&&slot.rhs_question_id==="RHS-J277-002"&&slot.worked_answer?studentRenderer.selectModel(studentBank.get(slot.rhs_question_id),slot.rhs_question_id,slot.marks):"",
         // Question and worked-answer SVGs remain separate.
         // Internal review statuses never appear on lesson screens.
         figure:/^\/assets\/j277\/exam-figures\/[\w-]+\.svg$/.test(src.rhs_visual_question_svg||"")
