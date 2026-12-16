@@ -28,3 +28,24 @@ test("isolated H446 pilot uses existing registry and one challenge per level and
   }
  }
 });
+
+test("each pilot requirement has guidance, each trace has a scenario, and each published test is executable",async()=>{
+ const bundle=await read("h446-pilot.json");
+ let count=0;
+ for(const v of bundle.implementations){
+  const f=v.source_fields;
+  assert.deepEqual(f.scaffold.map(s=>s.requirement_index),f.req.map((_,i)=>i));
+  assert.ok(f.scaffold.every(s=>typeof s.guidance==="string"&&s.guidance.trim()));
+  assert.ok(f.trace.scenario.trim());
+  assert.ok(["state","returns"].includes(f.trace.mode));
+  assert.equal(f.trace.blank,"—");
+  assert.ok(f.trace.rows.every(row=>row.every(cell=>typeof cell==="string")));
+  for(const t of f.tests){
+   assert.equal(typeof t.execution.stdin,"string");
+   assert.ok(typeof t.execution.stdout==="string"&&t.execution.stdout.length);
+   if(t.execution.main!==undefined)assert.ok(t.execution.main.trim());
+   count++;
+  }
+ }
+ assert.equal(count,bundle.manifest.counts.tests);
+});
