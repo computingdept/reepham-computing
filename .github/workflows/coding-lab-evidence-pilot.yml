@@ -151,6 +151,40 @@ jobs:
             assert.ok(journeyDoc.plain.includes('Trace score: 68 / 68'));
             assert.ok(!journeyDoc.plain.includes('total = total + value'));
             assert.ok(journeyDoc.plain.includes('Plan opened'));
+            for(const id of ['30','32','51','470']){
+              await p.evaluate(()=>sessionStorage.clear());
+              await p.goto('http://127.0.0.1:8765/exercise/coding-lab/?workspace=1&id='+id+'&journey=1');
+              await p.locator('#journeyYouDo > summary').waitFor({state:'visible'});
+              assert.equal(await p.evaluate(()=>!!journeyAnswer),true);
+              await p.locator('#planSolution > summary').click();
+              await p.waitForFunction(()=>document.querySelector('#planSolution .journey-phase-mark').textContent==='✓');
+              await p.locator('#labWrite > summary').click();
+              await p.waitForFunction(()=>document.querySelector('#labWrite .journey-phase-mark').textContent==='✓');
+              await p.locator('#journeyYouDo > summary').click();
+              await p.locator('#labTerminal > summary').click();
+              for(const row of await p.locator('#workspaceTestList .evidence-test').all()){
+                for(const field of await row.locator('textarea').all())await field.fill('Recorded evidence');
+                await row.getByRole('button',{name:'Pass',exact:true}).click();
+              }
+              await p.locator('#labTrace > summary').click();
+              await p.waitForFunction(()=>document.querySelector('#splitter').getAttribute('aria-valuenow')==='65');
+              const expected=await p.evaluate(()=>journeyAnswer);
+              const cells=p.locator('.trace-entry');
+              assert.equal(await cells.count(),expected.flat().length);
+              await p.locator('#journeyCheck').click();
+              assert.ok(await p.locator('.trace-entry[data-mark="incorrect"]').count()>0);
+              for(const cell of await cells.all()){
+                const i=Number(await cell.getAttribute('data-row')),j=Number(await cell.getAttribute('data-col')),v=expected[i][j];
+                if(v!=='–')await cell.fill(v);
+              }
+              await p.locator('#journeyCheck').click();
+              assert.equal(await p.locator('.trace-entry[data-mark="correct"]').count(),expected.flat().length);
+              await p.waitForFunction(()=>!document.querySelector('#copyNotebookEntry').matches(':disabled'));
+              assert.ok((await p.evaluate(()=>currentNotebookDocument())).plain.includes('Trace score: '+expected.flat().length+' / '+expected.flat().length));
+            }
+            await p.goto('http://127.0.0.1:8765/exercise/coding-lab/?workspace=1&id=31&journey=1');
+            await p.waitForFunction(()=>document.documentElement.dataset.codingLabSource!=='loading'&&!document.body.inert);
+            assert.equal(await p.locator('#journeyYouDo').count(),0);
             assert.deepEqual(errors,[]);
           }finally{await browser.close()}
           JS
