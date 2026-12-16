@@ -226,6 +226,31 @@ body:not(.workspace) footer{margin-top:24px;font-size:12px}
 .workspace #labWrite .lab-test-panel .check{padding:0;font-size:14px;line-height:1.45}
 @media(max-width:760px){.workspace #labWrite .lab-step-button{min-height:36px}}
 .visual[hidden],.workspace #labVisual[hidden]{display:none!important}
+
+/* Workspace evidence pilot only; no changes to the legacy test or booklet renderer. */
+.workspace .evidence-test{padding:10px 0 12px;border-bottom:1px solid var(--line)}
+.workspace .evidence-test p{margin:3px 0;font-size:14px;overflow-wrap:anywhere}
+.workspace .evidence-label{display:block;font-weight:700;color:var(--green);font-size:13px;margin:8px 0 4px}
+.workspace .evidence-input{display:block;width:100%;min-width:0;resize:vertical;border:1px solid #819b90;border-radius:6px;padding:8px;font:14px/1.4 inherit;font-family:inherit;background:#fff;color:var(--ink)}
+.workspace .evidence-input:placeholder-shown{border:2px solid #a06925;background:#fffcf5}
+.workspace .evidence-input:focus,.workspace .trace-entry:focus{outline:2px solid #397760;outline-offset:1px}
+.workspace .evidence-result{display:flex;gap:6px;margin:7px 0}
+.workspace .evidence-result button{flex:1;font-size:14px;min-height:36px}
+.workspace .evidence-result button[aria-pressed="true"]{background:#21483d;color:white;border-color:#21483d}
+.workspace .evidence-result button[aria-pressed="true"][data-result="Fail"]{background:#a32626;border-color:#a32626}
+.workspace .evidence-result button:disabled{opacity:.48;cursor:not-allowed}
+.workspace .evidence-status{font-size:12px;color:var(--muted);font-weight:650}
+.workspace .evidence-status[data-recorded="true"]{color:var(--green)}
+.workspace .evidence-progress{font-size:13px;font-weight:700;color:var(--green);margin:4px 0 8px}
+.workspace .trace-code{white-space:pre;overflow:auto;background:#f4f7f5;padding:9px;border:1px solid var(--line);font:13px/1.4 Consolas,monospace;max-height:240px}
+.workspace .trace-scroll{overflow:auto;max-width:100%;border:1px solid var(--line)}
+.workspace .trace-evidence-table{border-collapse:collapse;min-width:100%;width:max-content;font-size:13px}
+.workspace .trace-evidence-table th,.workspace .trace-evidence-table td{border:1px solid var(--line);padding:4px;vertical-align:middle;text-align:left}
+.workspace .trace-evidence-table th{background:#edf2ef}
+.workspace .trace-entry{width:85px;min-height:34px;border:1px solid #819b90;border-radius:4px;padding:5px;font:13px Consolas,monospace;background:white}
+.workspace .trace-entry:placeholder-shown{background:#fffcf5}
+.workspace .trace-navigation{display:flex;justify-content:space-between;align-items:center;gap:5px;margin:8px 0}
+.workspace .trace-navigation button{min-height:34px;font-size:13px}
 </style></head><body><main>
 <header><a href="/exercise/paper2/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Paper 2 Skills</a><span class="course">RHS Computing · J277</span></header>
 <div class="mast"><h1>Coding Lab</h1><p>Homework booklets: <a href="homework/year-10-coding-homework.pdf">Year 10 (PDF)</a> · <a href="homework/year-11-coding-homework.pdf">Year 11 (PDF)</a></p></div>
@@ -275,7 +300,8 @@ function refreshSelection(){
 function state(){return states.get(current.id)}
 function progress(){
  const st=state(),n=st.checked.filter(Boolean).length,writeDone=n+(st.devChecked||[]).filter(Boolean).length,writeTotal=current.req.length*2;
- const total=writeTotal+current.tests.length+(st.finalTotal||0),done=writeDone+(st.testChecked||[]).filter(Boolean).length+(st.finalChecked||[]).filter(Boolean).length;
+ const recorded=evidencePilot?labEvidenceCounts(current):null;
+ const total=writeTotal+current.tests.length+(st.finalTotal||0)+(recorded?.traceTotal||0)+(recorded?.ownTotal||0),done=writeDone+(recorded?recorded.testsDone:(st.testChecked||[]).filter(Boolean).length)+(st.finalChecked||[]).filter(Boolean).length+(recorded?.traceDone||0)+(recorded?.ownDone||0);
  $("count").textContent=workspace?writeDone+" / "+writeTotal:n+" / "+current.req.length;
  const bar=$("labWriteProgress");if(bar){bar.max=writeTotal;bar.value=writeDone}
  $("completion").hidden=!workspace||done!==total;
@@ -367,8 +393,8 @@ function renderTests(){const st=testState(),level=current.level;const instructio
 $("addTest").addEventListener("click",()=>{testState().testRows.push({type:"",data:"",expected:"",actual:"",result:"",custom:true});renderTests();$("tests").lastElementChild.querySelector("select").focus()});
 $("revealTypes").addEventListener("click",()=>{const st=testState();st.revealTypes=!st.revealTypes;$("revealTypes").textContent=st.revealTypes?"Hide test data types":"Reveal test data types";renderTests()});
 $("refine").addEventListener("input",()=>testState().refinement=$("refine").value);
-const params=new URLSearchParams(location.search),workspace=params.get("workspace")==="1";
-function workspaceUrl(c,focus,construct){const q=new URLSearchParams({workspace:"1",id:c.id});if(focus&&focus!=="all"&&matchesTopic(c,focus))q.set("focus",canonicalTopic(focus));if(construct&&construct!=="all"&&matchesConstruct(c,construct))q.set("construct",construct);return "?"+q.toString()}
+const params=new URLSearchParams(location.search),workspace=params.get("workspace")==="1",evidencePilot=workspace&&params.get("evidence")==="1";
+function workspaceUrl(c,focus,construct){const q=new URLSearchParams({workspace:"1",id:c.id});if(params.get("evidence")==="1")q.set("evidence","1");if(focus&&focus!=="all"&&matchesTopic(c,focus))q.set("focus",canonicalTopic(focus));if(construct&&construct!=="all"&&matchesConstruct(c,construct))q.set("construct",construct);return "?"+q.toString()}
 function selectedFocus(){const f=params.get("focus");return f&&matchesTopic(current,f)?canonicalTopic(f):"Mixed skills"}
 // Pilot trace tables follow one existing terminal test, not a new test case.
 function notebookTrace(c){
@@ -378,7 +404,7 @@ function notebookTrace(c){
  if(c.id==="34")return {input:c.tests.find(t=>t[0]==="1, 2, 3, 4, 5")[0],scenario:"A football team records five daily goal counts. The program calculates the total.",question:"Complete the trace table for the inputs 1, 2, 3, 4, 5 in that order. Record values at the lines shown.",code:c.code.split("\n"),headers:["Line","i","value","total","Output"],execution:[1,...Array.from({length:5},()=>[2,3,4]).flat(),6],algorithm:"Set total to 0. Repeat five times: input a goal count and add it to total. Output total.",multipleInputs:true};
  return null;
 }
-function notebookDocument(c,focus,date,flowchartPng=""){
+function notebookDocument(c,focus,date,flowchartPng="",evidence=null){
  const e=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
  const p=(v,bold=false)=>'<p style="margin:0 0 7px;line-height:1.4;">'+(bold?'<strong>'+e(v)+'</strong>':e(v))+'</p>';
  const empty=()=>'<p style="margin:0 0 9px;">&nbsp;</p>';
@@ -387,30 +413,30 @@ function notebookDocument(c,focus,date,flowchartPng=""){
  const noScreenshots="Do not use the Snipping Tool or paste a screenshot.";
  const copyWarning='<p style="color:#a32020;font-weight:bold;margin:0 0 8px;">'+e(noScreenshots)+'</p>';
  const givenInput=v=>'<strong style="color:#176b3a;font-weight:700;"><font color="#176b3a">'+e(v)+'</font></strong>';
- const testRows=sortedTests(c).map(({t})=>[t[2]||"Other",t[0],t[1],"",""]);
- if(c.level>=3)testRows.push(["My own test","","","",""]);
+ const testRows=sortedTests(c).map(({t,i})=>[t[2]||"Other",t[0],t[1],evidence?.tests[i]?.actual||"",evidence?.tests[i]?.result||""]);
+ if(c.level>=3){const own=evidence?.own;testRows.push(["My own test",own?.data||"",own?.expected||"",own?.actual||"",own?.result||""]);}
  const headers=["Type","Input / action","Expected","Actual","Pass / Fail"];
  const cellStyle="border:1px solid #a8b5ae;vertical-align:top;padding:5px;overflow-wrap:anywhere;";
  const trace=notebookTrace(c);
  const traceQuestion=trace?'<p style="margin:8px 0 7px;"><strong>'+(trace.promptBefore?e(trace.promptBefore)+givenInput(trace.input)+'.':trace.multipleInputs?'Complete the trace table for the inputs '+givenInput(trace.input)+' in that order. Record values at the lines shown.':'Complete the trace table for an input of '+givenInput(trace.input)+'.')+'</strong></p>':"";
  const heading=v=>'<p style="margin:16px 0 8px;font-size:14pt;"><strong>'+e(v)+'</strong></p>';
  const numbered=trace?trace.code.map((line,i)=>(i+1)+"  "+line):[];
- const traceRows=trace?trace.execution.map(n=>[String(n),...trace.headers.slice(1).map(()=>"")]):[];
+ const traceRows=trace?trace.execution.map((n,i)=>[String(n),...trace.headers.slice(1).map((_,j)=>evidence?.trace[i]?.[j]||"")]):[];
  const traceWidths=trace?trace.headers.length===3?[15,45,40]:trace.headers.length===4?[15,28,32,25]:trace.headers.length===5?[12,15,23,25,25]:[10,...Array(trace.headers.length-1).fill(90/(trace.headers.length-1))]:[];
  const traceCode=numbered.map(line=>'<p style="font-family:Consolas,monospace;font-size:11pt;margin:0;white-space:pre-wrap;">'+e(line).replace(/ /g,"&nbsp;")+'</p>').join("");
-  const miniTable=(head,body,widths)=>'<table border="1" cellpadding="5" cellspacing="0" width="100%" style="border-collapse:collapse;width:100%;font-size:11pt;"><tbody><tr>'+head.map((h,i)=>'<td bgcolor="#eeeeee" width="'+widths[i]+'%" style="'+cellStyle+'"><strong>'+e(h)+'</strong></td>').join("")+'</tr>'+body.map(row=>'<tr>'+row.map((v,i)=>'<td style="'+cellStyle+'">'+(v===""?'&nbsp;':head===headers&&i===1?givenInput(v):e(v))+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
+  const miniTable=(head,body,widths)=>'<table border="1" cellpadding="5" cellspacing="0" width="100%" style="border-collapse:collapse;width:100%;font-size:11pt;"><tbody><tr>'+head.map((h,i)=>'<td bgcolor="#eeeeee" width="'+widths[i]+'%" style="'+cellStyle+'"><strong>'+e(h)+'</strong></td>').join("")+'</tr>'+body.map(row=>'<tr>'+row.map((v,i)=>'<td style="'+cellStyle+'">'+(v===""?'&nbsp;':head===headers&&i===1?givenInput(v):e(v).replace(/\r?\n/g,'<br>'))+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
   const task=(title,instruction,body)=>'<tr><td width="185" bgcolor="#f2f2f2" valign="top" style="width:185px;'+cellStyle+'">'+p(title,true)+p(instruction)+'</td><td width="555" valign="top" style="width:555px;'+cellStyle+'">'+body+'</td></tr>';
   const intro=heading(c.title)+p("Coding Lab ID: "+c.id+" · "+levelNames[c.level]+" · "+date)+p(c.story)+c.req.map((v,i)=>p((i+1)+". "+v)).join("");
   const flow=flowchartPng?'<p><img src="'+e(flowchartPng)+'" width="'+(c.id==="30"?260:330)+'" alt="'+e(trace?.algorithm||"Algorithm flowchart")+'" /></p>':p(trace?.algorithm||"Flowchart not yet available for this challenge.");
   const iterative=p("Syntax errors",true)+p("Errors that break the grammatical rules of a programming language.")+p('Example: Missing a closing bracket in print("Hello".')+p("List any syntax errors you found:",true)+empty()+empty()+p("Logic errors",true)+p("Errors that cause a program to produce unexpected output.")+p("Example: Using + instead of * to calculate a total cost.")+p("List any logic errors you found:",true)+empty()+empty()+p('No errors? Write "None".');
   const finished=p(pastePrompt,true)+copyWarning+empty()+empty()+empty()+empty()+empty();
-  const tasks='<table border="1" cellpadding="8" cellspacing="0" width="740" style="border-collapse:collapse;width:740px;font-family:Calibri,Arial,sans-serif;font-size:12pt;"><tbody>'+task("1. Iterative testing","Identify and correct errors.",iterative)+task("2. Finished code",copyInstructions.join(" "),finished)+task("3. Final / terminal testing","Complete the test plan.",miniTable(headers,testRows,[16,24,26,22,12]))+task("4. Trace table","Complete the trace table.",(trace?p("Study the following ERL code.")+traceCode+traceQuestion+miniTable(trace.headers,traceRows,traceWidths):p("Trace table not yet available for this challenge.")))+'</tbody></table>';
+  const tasks='<table border="1" cellpadding="8" cellspacing="0" width="740" style="border-collapse:collapse;width:740px;font-family:Calibri,Arial,sans-serif;font-size:12pt;"><tbody>'+task("1. Iterative testing","Identify and correct errors.",iterative)+task("2. Finished code",copyInstructions.join(" "),finished)+task("3. Final / terminal testing",evidence?"Recorded in Coding Lab. Blank entries are incomplete.":"Complete the test plan.",miniTable(headers,testRows,[16,24,26,22,12]))+task("4. Trace table",evidence?"Recorded in Coding Lab. A dash means no change or no value.":"Complete the trace table.",(trace?p("Study the following ERL code.")+traceCode+traceQuestion+miniTable(trace.headers,traceRows,traceWidths):p("Trace table not yet available for this challenge.")))+'</tbody></table>';
   const html='<html><body>'+intro+flow+tasks+heading("Teacher feedback")+empty()+'</body></html>';
   const lines=[c.title,"Coding Lab ID: "+c.id+" · "+levelNames[c.level]+" · "+date,c.story,...c.req.map((v,i)=>(i+1)+". "+v),"",trace?.algorithm||"Flowchart not yet available for this challenge.","","1. Iterative testing","Syntax errors","Errors that break the grammatical rules of a programming language.",'Example: Missing a closing bracket in print("Hello".',"List any syntax errors you found:","","","Logic errors","Errors that cause a program to produce unexpected output.","Example: Using + instead of * to calculate a total cost.","List any logic errors you found:","","",'No errors? Write "None".',"","2. Finished code",...copyInstructions,pastePrompt,noScreenshots,"","","","3. Final / terminal testing",headers.join(" | "),...testRows.map(row=>row.join(" | ")),"","4. Trace table",...(trace?["Study the following ERL code.",...numbered,"",trace.question,trace.headers.join(" | "),...traceRows.map(row=>row.join(" | "))]:["Trace table not yet available for this challenge."]),"","Teacher feedback",""];
   return {html,plain:lines.join("\n")};
 }
 function currentNotebookDocument(){
- return notebookDocument(current,selectedFocus(),new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),notebookFlowchartImages.get(current.id)||"");
+ return notebookDocument(current,selectedFocus(),new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),notebookFlowchartImages.get(current.id)||"",evidencePilot?labEvidence(current):null);
 }
 function selectNotebookPreview(){
  $("notebookPlain").hidden=true;$("notebookPreview").hidden=false;$("selectNotebookTable").hidden=false;
@@ -427,6 +453,7 @@ function hideNotebookPreview(){
  window.getSelection()?.removeAllRanges();$("manualCopy").hidden=true;$("labCopyFallback").hidden=true;
 }
 async function copyNotebook(){
+ if(evidencePilot&&!confirmLabEvidence())return;
  const doc=currentNotebookDocument(),status=$("notebookStatus");
  $("labCopyFallback").hidden=true;
  // Use the browser's native rich copy first, with the actual rendered page selected.
@@ -445,6 +472,7 @@ async function copyNotebook(){
  }
 }
 async function copyNotebookText(){
+ if(evidencePilot&&!confirmLabEvidence())return;
  const doc=currentNotebookDocument(),status=$("notebookStatus");
  $("manualCopy").hidden=false;$("notebookPreview").hidden=true;$("selectNotebookTable").hidden=true;
  const area=$("notebookPlain");area.hidden=false;area.value=doc.plain;area.focus();area.select();
@@ -1082,18 +1110,119 @@ function setupLabWorkspaceSections(c){
  // Keep the original terminal heading for its aria-labelledby relationship, but avoid duplication.
  $("workspaceTestHeading").style.cssText="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap";
  const completion=$("completion");tests.after(completion);
- const reflection=make("labReflection","3. Reflect and improve");
+ if(evidencePilot){const trace=make("labTrace","3. Trace your program");trace.append(el("div",undefined,"lab-trace-body"));tests.after(trace);}
+ const reflection=make("labReflection",evidencePilot?"4. Reflect and improve":"3. Reflect and improve");
  reflection.append(el("p","In OneNote, record one error you found during development, how you fixed it and what you learned."));
- tests.after(reflection);
+ (evidencePilot?$("labTrace"):tests).after(reflection);
  // Allow the first render to measure the SVG before closing the visual panel.
  return visualPanel;
 }
+
+const labEvidenceCache=new Map();
+function labEvidence(c){
+ if(labEvidenceCache.has(c.id))return labEvidenceCache.get(c.id);
+ const tr=notebookTrace(c);
+ const signature=JSON.stringify([c.tests,tr?.headers,tr?.execution,tr?.input,tr?.code]);
+ const fresh={signature,tests:c.tests.map(()=>({actual:"",result:""})),own:{data:"",expected:"",actual:"",result:""},trace:tr?tr.execution.map(()=>tr.headers.slice(1).map(()=>"")):[]};
+ const text=v=>typeof v==="string"?v:"";
+ try{
+  const old=JSON.parse(sessionStorage.getItem("rhs-coding-lab-evidence-v1:"+c.id)||"null");
+  if(old?.signature===signature){
+   const clean=x=>({actual:text(x?.actual),result:text(x?.actual).trim()&&["Pass","Fail"].includes(x?.result)?x.result:""});
+   fresh.tests=fresh.tests.map((_,i)=>clean(old.tests?.[i]));
+   fresh.own={data:text(old.own?.data),expected:text(old.own?.expected),...clean(old.own)};
+   fresh.trace=fresh.trace.map((row,i)=>row.map((_,j)=>text(old.trace?.[i]?.[j])));
+  }
+ }catch{}
+ labEvidenceCache.set(c.id,fresh);return fresh;
+}
+function saveLabEvidence(c){
+ try{sessionStorage.setItem("rhs-coding-lab-evidence-v1:"+c.id,JSON.stringify(labEvidence(c)))}catch{}
+}
+function recordedTest(row){return !!row.actual.trim()&&["Pass","Fail"].includes(row.result)}
+function labEvidenceCounts(c){
+ const e=labEvidence(c),ownTotal=c.level>=3?1:0;
+ return {testsDone:e.tests.filter(recordedTest).length,traceDone:e.trace.flat().filter(v=>v.trim()).length,traceTotal:e.trace.flat().length,ownTotal,ownDone:ownTotal&&e.own.data.trim()&&e.own.expected.trim()&&recordedTest(e.own)?1:0};
+}
+function confirmLabEvidence(){
+ const n=labEvidenceCounts(current),pending=[];
+ if(n.testsDone!==current.tests.length)pending.push((current.tests.length-n.testsDone)+" supplied tests");
+ if(n.ownDone!==n.ownTotal)pending.push("your own test");
+ if(n.traceDone!==n.traceTotal)pending.push((n.traceTotal-n.traceDone)+" trace cells");
+ return !pending.length||window.confirm("Evidence not yet recorded: "+pending.join(", ")+". Copy the incomplete page anyway?");
+}
+function updateLabEvidence(c){
+ const n=labEvidenceCounts(c);
+ const t=$("labEvidenceTestProgress"),tr=$("labEvidenceTraceProgress");
+ if(t)t.textContent=(n.testsDone+n.ownDone)+" / "+(c.tests.length+n.ownTotal)+" tests recorded";
+ if(tr)tr.textContent=n.traceDone+" / "+n.traceTotal+" trace cells completed";
+ saveLabEvidence(c);progress();
+}
+function evidenceText(label,row,key,onInput,placeholder){
+ const l=el("label",undefined,"evidence-label");l.append(el("span",label));
+ const a=document.createElement("textarea");a.className="evidence-input";a.rows=2;a.value=row[key];a.placeholder=placeholder;a.required=true;a.setAttribute("aria-label",label);
+ a.addEventListener("input",()=>{row[key]=a.value;onInput()});l.append(a);return l;
+}
+function renderLabEvidence(c){
+ const evidence=labEvidence(c),root=$("workspaceTestList"),summary=el("p","","evidence-progress");summary.id="labEvidenceTestProgress";summary.setAttribute("aria-live","polite");
+ root.replaceChildren(el("p","Run each test. Enter exactly what your program displays, even when the result is wrong. Then choose Pass or Fail. Every test needs evidence.","notebook-note"),summary);
+ const groups=[];let prev=null;
+ const build=(row,index,own=false)=>{
+  const wrap=el("div",undefined,"evidence-test"),buttons=el("div",undefined,"evidence-result"),status=el("p","","evidence-status");
+  status.setAttribute("aria-live","polite");
+  const ready=()=>!!row.actual.trim()&&(!own||!!row.data.trim()&&!!row.expected.trim());
+  const refresh=()=>{
+   if(!ready())row.result="";
+   for(const b of buttons.children){b.disabled=!ready();b.setAttribute("aria-pressed",String(b.dataset.result===row.result))}
+   const complete=ready()&&recordedTest(row);
+   status.dataset.recorded=String(complete);status.textContent=complete?"✓ Evidence recorded — "+row.result:ready()?"Choose Pass or Fail.":"Required: enter "+(own?"input, expected and actual results.":"your actual result.");
+   updateLabEvidence(c);
+  };
+  if(own){
+   wrap.append(el("h4","Your own test (required)","test-group"),evidenceText("Input / action (required)",row,"data",()=>{row.result="";refresh()},"Enter test data or action"),evidenceText("Expected result (required)",row,"expected",()=>{row.result="";refresh()},"Predict the result"));
+  }else{
+   const t=c.tests[index];wrap.append(el("p","Input / action: "+t[0]),el("p","Expected result: "+t[1]));
+  }
+  wrap.append(evidenceText("Actual result (required)",row,"actual",()=>{row.result="";refresh()},"Type the output or error here…"));
+  for(const result of ["Pass","Fail"]){const b=el("button",result);b.type="button";b.dataset.result=result;b.addEventListener("click",()=>{if(ready()){row.result=result;refresh()}});buttons.append(b)}
+  wrap.append(buttons,status);refresh();return wrap;
+ };
+ for(const {t,i} of sortedTests(c)){const type=t[2]||"Other";if(type!==prev){groups.push(el("h4",({Boundary:"B",Invalid:"I",Normal:"N",Erroneous:"E"}[type]||"")+" · "+type,"test-group"));prev=type}groups.push(build(evidence.tests[i],i))}
+ if(c.level>=3)groups.push(build(evidence.own,-1,true));
+ root.append(...groups);
+ const old=$("workspaceTests").querySelector(".test-routine");if(old)old.textContent="Record the actual result for every test.";
+ const note=$("workspaceTests").querySelector(".notebook-note");if(note)note.textContent="Your recorded test results are included when you Copy to OneNote. Paste your finished ERL code into OneNote as text.";
+ const tr=notebookTrace(c),panel=$("labTrace"),body=panel.querySelector(".lab-trace-body");
+ panel.hidden=!tr;
+ if(tr){
+  body.replaceChildren(el("p","Trace the supplied program after completing your code. Enter each value; use a dash (–) for no change or no value. Do not leave a cell empty.","notebook-note"),el("p",tr.question),el("pre",tr.code.map((line,i)=>(i+1)+"  "+line).join("\n"),"trace-code"));
+  const counter=el("p","","evidence-progress");counter.id="labEvidenceTraceProgress";counter.setAttribute("aria-live","polite");
+  const scroll=el("div",undefined,"trace-scroll"),nav=el("div",undefined,"trace-navigation"),previous=el("button","‹ Previous"),next=el("button","Next ›"),pageLabel=el("span","","muted");
+  previous.type=next.type="button";nav.append(previous,pageLabel,next);body.append(counter,scroll,nav);
+  let page=0;const pageSize=12,pages=Math.ceil(tr.execution.length/pageSize);
+  function showPage(){
+   const table=el("table",undefined,"trace-evidence-table"),thead=el("thead"),head=el("tr"),tbody=el("tbody");
+   for(const h of tr.headers){const th=el("th",h);th.scope="col";head.append(th)}thead.append(head);
+   for(let i=page*pageSize;i<Math.min((page+1)*pageSize,tr.execution.length);i++){
+    const row=el("tr");row.append(el("td",String(tr.execution[i])));
+    for(let j=0;j<tr.headers.length-1;j++){
+     const td=el("td"),input=document.createElement("input");input.type="text";input.className="trace-entry";input.placeholder="…";input.value=evidence.trace[i][j];input.setAttribute("aria-label","Trace row "+(i+1)+", "+tr.headers[j+1]);input.required=true;
+     input.addEventListener("input",()=>{evidence.trace[i][j]=input.value;updateLabEvidence(c)});td.append(input);row.append(td);
+    }tbody.append(row);
+   }
+   table.append(thead,tbody);scroll.replaceChildren(table);pageLabel.textContent="Rows "+(page*pageSize+1)+"–"+Math.min((page+1)*pageSize,tr.execution.length)+" / "+tr.execution.length;previous.disabled=page===0;next.disabled=page>=pages-1;
+  }
+  previous.addEventListener("click",()=>{if(page>0){page--;showPage()}});next.addEventListener("click",()=>{if(page<pages-1){page++;showPage()}});showPage();
+ }
+ updateLabEvidence(c);
+}
+
 function workspaceChecklist(c){
  const st=state();if(!st.testChecked)st.testChecked=c.tests.map(()=>false);if(!st.finalChecked)st.finalChecked=[];
  const groups=[];let prev=null;
  for(const {t,i} of sortedTests(c)){const type=t[2],label=type==="Boundary"?"B · Boundary":type==="Invalid"?"I · Invalid":type==="Normal"?"N · Normal":type==="Erroneous"?"E · Erroneous":null;if(label&&type!==prev){groups.push(el("h4",label,"test-group"));prev=type}groups.push(checkRow(testLabel(t),!!st.testChecked[i],v=>st.testChecked[i]=v))}
- $("workspaceTestList").replaceChildren(...groups);
- const final=[];if(c.level>=3)final.push("Try one extra test of your own. Record what you tried, what you expected and what happened in Class Notebook.");if(c.level===4)final.push("Check your code is easy to read and works as intended. Fix any errors and test again.");
+ if(evidencePilot){renderLabEvidence(c);}else $("workspaceTestList").replaceChildren(...groups);
+ const final=[];if(c.level>=3&&!evidencePilot)final.push("Try one extra test of your own. Record what you tried, what you expected and what happened in Class Notebook.");if(c.level===4)final.push("Check your code is easy to read and works as intended. Fix any errors and test again.");
  st.finalTasks=final;st.finalTotal=final.length;
  $("workspaceFinal").replaceChildren(...final.map((t,i)=>checkRow(t,!!st.finalChecked[i],v=>st.finalChecked[i]=v)));
  $("programHeading").textContent="1. Write and test";$("developmentRoutine").hidden=true;$("iterativeName").hidden=true;$("workspaceTests").hidden=false;$("notebookExport").hidden=false;$("erlReference").hidden=false;$("erlReference").open=false;renderErlReference(c);renderSolutionFlowchart(c);
