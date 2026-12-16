@@ -110,3 +110,26 @@ jobs:
             assert.deepEqual(errors,[]);
           }finally{await browser.close()}
           JS
+
+      - name: Package standalone Challenge 34 review
+        if: always()
+        run: |
+          mkdir -p local-preview
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          s=Path('exercise/coding-lab/index.html').read_text()
+          answers=json.loads(Path('data/database/coding_lab/qa/worked-traces-pilot.json').read_text())
+          old='const response=await fetch("../../data/database/coding_lab/qa/worked-traces-pilot.json",{cache:"no-cache"});if(!response.ok)throw Error("Answer unavailable");'
+          assert s.count(old)==1
+          s=s.replace(old,'const response={json:async()=>'+json.dumps(answers,ensure_ascii=False)+'};')
+          old='const params=new URLSearchParams(location.search),'
+          assert s.count(old)==1
+          s=s.replace(old,'const params=new URLSearchParams(location.search||"?workspace=1&id=34&journey=1"),')
+          Path('local-preview/j277-coding-lab-journey.html').write_text(s)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: j277-journey-local-preview
+          path: local-preview/
