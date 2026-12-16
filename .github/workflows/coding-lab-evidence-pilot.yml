@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'exercise/coding-lab/index.html'
+      - 'data/database/coding_lab/qa/worked-traces-pilot.json'
       - '.github/workflows/coding-lab-evidence-pilot.yml'
   workflow_dispatch:
 permissions:
@@ -64,6 +65,48 @@ jobs:
             assert.equal(await p.locator('.evidence-test').count(),0);
             assert.equal(await p.locator('#labTrace').count(),0);
             assert.ok(await p.locator('#workspaceTestList input[type=checkbox]').count()>0);
+            await p.evaluate(()=>sessionStorage.clear());
+            await p.goto(url+'&journey=1');
+            await p.locator('#journeyPlanDone').waitFor({state:'visible'});
+            assert.equal(await p.locator('#labWrite').isVisible(),false);
+            assert.equal(await p.locator('#journeyYouDo').isVisible(),false);
+            await p.locator('#journeyPlanDone').click();
+            const stepCount=await p.evaluate(()=>current.req.length);
+            for(let i=0;i<stepCount;i++)await p.locator('#journeyStepNext').click();
+            await p.locator('#journeyWriteDone').click();
+            const tests=p.locator('#workspaceTestList .evidence-test');
+            for(let i=0;i<await tests.count();i++){
+              const row=tests.nth(i);
+              for(const area of await row.locator('textarea').all())await area.fill('Recorded evidence');
+              await row.getByRole('button',{name:'Fail',exact:true}).click();
+            }
+            await p.locator('#labTrace summary').click();
+            assert.equal(await p.locator('#labTrace .journey-code-image img').count(),1);
+            assert.equal(await p.locator('#labTrace pre').count(),0);
+            assert.equal(await p.locator('#journeyCheck').isDisabled(),true);
+            const answer=await p.evaluate(()=>journeyAnswer);
+            const firstAttempt=answer.map(row=>row.slice());firstAttempt[0][0]='incorrect';
+            for(let page=0;page<Math.ceil(answer.length/12);page++){
+              for(const cell of await p.locator('.trace-entry').all()){
+                const i=Number(await cell.getAttribute('data-row')),j=Number(await cell.getAttribute('data-col'));
+                await cell.fill(firstAttempt[i][j]);
+              }
+              if(page+1<Math.ceil(answer.length/12))await p.locator('.trace-navigation button').last().click();
+            }
+            assert.equal(await p.locator('#journeyCheck').isDisabled(),false);
+            await p.locator('#journeyCheck').click();
+            assert.match(await p.locator('#journeyScore').textContent(),/67 \/ 68 correct/);
+            await p.locator('.trace-navigation button').first().click();
+            assert.equal(await p.locator('.trace-entry').first().getAttribute('data-mark'),'incorrect');
+            await p.locator('.trace-entry').first().fill(answer[0][0]);
+            assert.equal(await p.locator('#journeyEvidence').isVisible(),false);
+            await p.locator('#journeyCheck').click();
+            assert.match(await p.locator('#journeyScore').textContent(),/68 \/ 68 correct/);
+            assert.equal(await p.locator('#journeyEvidence').isVisible(),true);
+            const journeyDoc=await p.evaluate(()=>currentNotebookDocument());
+            assert.ok(journeyDoc.plain.includes('Trace score: 68 / 68'));
+            assert.ok(!journeyDoc.plain.includes('total = total + value'));
+            assert.ok(journeyDoc.plain.includes('Plan reviewed'));
             assert.deepEqual(errors,[]);
           }finally{await browser.close()}
           JS
