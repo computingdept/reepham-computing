@@ -65,3 +65,7 @@ test("second J277 annotation batch preserves grouped credits and hides unconfirm
   assert.doesNotMatch(html,/rhs-feedback-notes/);
  }
 });
+
+test("file handling, validation and debugging annotations preserve grouped marks",()=>{
+ for(const id of ["RHS-J277-100","RHS-J277-103","RHS-J277-104","RHS-J277-113","RHS-J277-152","RHS-J277-159","RHS-J277-164","RHS-J277-209","RHS-J277-050","RHS-J277-043","RHS-J277-092","RHS-J277-093"]){const r=bank.get(id),html=feedbackMarkup(r,config[id],{includeFeedback:false});assert.equal(r.visual_status,"not_required",id);assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);assert.doesNotMatch(html,/rhs-feedback-notes/);}
+});
