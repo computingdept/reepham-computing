@@ -6,6 +6,37 @@ const root=new URL("../../data/database/coding_lab/",import.meta.url);
 const read=async p=>JSON.parse(await readFile(new URL(p,root),"utf8"));
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const CSS="@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;background:#ddd;font:12pt/1.3 Arial,sans-serif;color:#111}h1,h2,h3,p{margin:0 0 2mm}h1{font-size:32pt}h2{font-size:19pt}h3{font-size:13pt}.page{width:210mm;height:297mm;padding:12mm 13mm 11mm;background:white;margin:6mm auto;display:flex;flex-direction:column;gap:3mm;break-after:page}.page:last-child{break-after:auto}.head,.foot{display:flex;justify-content:space-between;font-size:9pt}.foot{border-top:1px solid #999;padding-top:2mm;margin-top:auto}.body{flex:1;min-height:0;display:flex;flex-direction:column;gap:3mm}.title{border-bottom:1px solid;padding-bottom:2mm}.sub,.small{font-size:10pt}.cols{display:grid;grid-template-columns:52mm 1fr;gap:4mm;min-height:0}.design{flex:1;border-top:1px solid;padding-top:3mm}.side{border-right:1px solid #999;padding-right:3mm;font-size:10pt}.plan{display:flex;flex-direction:column;min-height:0}.space{flex:1;border:1px solid #aaa;min-height:80mm}.lines{height:12mm;background:repeating-linear-gradient(transparent 0 5mm,#aaa 5mm 5.2mm);margin-bottom:3mm}.flow{width:100%;max-height:155mm}.tool{white-space:pre-wrap;font-size:10pt}.no-tool{display:block}.req{margin:0;padding-left:5mm}.schedule{display:grid;grid-template-columns:1fr 1fr;gap:3mm}.week{border:1px solid #999;padding:3mm}.week ul{padding-left:5mm;margin:1mm 0}table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{border:1px solid #aaa;vertical-align:top;padding:1mm;overflow-wrap:anywhere}.code td{height:5mm;font:10pt/1.1 Consolas,monospace;white-space:pre-wrap;padding:0 1mm}.code.dense td{height:4.5mm}.code td:first-child{width:9mm;text-align:center;color:#555}.tests{font-size:10pt}.tests td{height:11mm;white-space:pre-wrap}.tests th{text-align:left;background:#eee}.tests th:first-child{width:42%}.tests th:nth-child(2){width:20%}.cover{margin-top:40mm}.entry{padding:7mm 0;border-bottom:1px solid}.page[data-kind=code] .body{gap:2mm}@media print{body{background:white}.page{margin:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}}";
+const PRINT_CODE_CSS=".code-page{display:flex;flex-direction:column;gap:1.5mm}.code-page .tool-top{border:1px solid #999;padding:1.5mm 2mm}.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:1mm 4mm}.tool-example{min-width:0;font:9pt/1.2 Arial,sans-serif}.tool-example pre{margin:0;white-space:pre-wrap;font:9pt/1.15 Consolas,monospace}.tool-example p{margin:0}.code tr.handwrite td{height:7.5mm;vertical-align:middle}.code tr.provided td{height:3.6mm;font-size:9.5pt;line-height:1.02;vertical-align:middle;background:#f4f4f4}.code td:first-child{width:9mm}.code-page h3{margin:0}.page[data-kind=code] .body{gap:1.5mm}";
+const toolkitGroups={"28":[2,2,2,2],"31":[2,6],"34":[2,5,2],"29":[2,2,2,2],"32":[2,6],"35":[2,5,2],"30":[2,2],"55":[3,3],"36":[2,5],"46":[2,2],"37":[2,2],"40":[4,2],"81":[2,2],"190":[3,3],"225":[2,2]};
+function topToolkit(s,id){
+ if(!s.toolkit_text.length)return "";
+ const sizes=toolkitGroups[String(Number(id.slice(5)))];
+ if(!sizes||sizes.reduce((a,b)=>a+b,0)!==s.toolkit_text.length)throw Error("Unmapped toolkit "+id);
+ let i=0;
+ const groups=sizes.map(n=>{const lines=s.toolkit_text.slice(i,i+=n);return '<div class="tool-example"><pre>'+esc(lines.slice(0,-1).join("\n"))+'</pre><p>'+esc(lines.at(-1))+'</p></div>';});
+ return '<aside class="tool-top"><h3>Coding Toolkit</h3><div class="tool-grid">'+groups.join("")+'</div></aside>';
+}
+function printCode(s,model,policy){
+ const lines=model.code.split("\n");
+ const plan=policy.scaffolds.find(x=>x.implementation_id===s.implementation_id);
+ const max=policy.maximum_handwritten_lines;
+ let rows,mode=s.code_mode;
+ if(plan){
+  if(lines.length!==plan.model_line_count||new Set(plan.handwritten_lines).size!==plan.handwritten_lines.length||plan.handwritten_lines.some(n=>!Number.isInteger(n)||n<1||n>lines.length)||plan.handwritten_lines.length>max)throw Error("Stale print mask "+s.implementation_id);
+  const missing=new Set(plan.handwritten_lines);
+  rows=lines.map((text,i)=>({text:missing.has(i+1)?"":text,write:missing.has(i+1)}));
+  mode="complete_lines";
+ }else{
+  if(lines.filter(l=>l.trim()).length>max)throw Error("Missing print mask "+s.implementation_id);
+  const map=new Map(s.printed_code.map(p=>[p.line,p.text]));
+  const count=Math.min(max,Math.max(s.writing_lines,lines.length));
+  rows=Array.from({length:count},(_,i)=>{const text=map.get(i+1)??"";return {text,write:!text||text.includes("............")};});
+ }
+ const handwritten=rows.filter(r=>r.write).length;
+ if(handwritten>max)throw Error("Handwriting budget exceeded");
+ const table='<table class="code" data-handwritten-lines="'+handwritten+'"><tbody>'+rows.map((r,i)=>'<tr class="'+(r.write?"handwrite":"provided")+'"><td>'+String(i+1).padStart(2,"0")+'</td><td>'+esc(r.text)+'</td></tr>').join("")+'</tbody></table>';
+ return {table,mode};
+}
 function graphSVG(ex,g){
  const P={sequence:{start:[210,25],input:[210,95],calculate:[210,165],output:[210,235],end:[210,305]},selection:{start:[270,25],input:[270,95],decision:[270,170],yes:[135,250],no:[405,250],end:[270,330]},iteration:{start:[200,25],initialise:[200,90],decision:[200,165],input:[200,245],accumulate:[200,315],increment:[200,385],output:[440,385],end:[440,465]}}[ex.template_id];
  const R={"decision:yes":[[160,170],[135,170],[135,228]],"decision:no":[[380,170],[405,170],[405,228]],"yes:end":[[135,272],[135,295],[270,295],[270,308]],"no:end":[[405,272],[405,295],[270,295],[270,308]],"increment:decision":[[200,407],[200,425],[25,425],[25,165],[90,165]],"decision:output":[[310,165],[440,165],[440,363]]};
@@ -19,7 +50,7 @@ function graphSVG(ex,g){
 }
 export async function generate(output){
  const db=await loadCodingLab(read);
- const [books,assignments,scaffolds,flows,audits]=await Promise.all(["booklets","assignments","code_test_scaffolds","flowcharts","reconciliation"].map(x=>read("homework/"+x+".json")));
+ const [books,assignments,scaffolds,flows,audits,policy]=await Promise.all(["booklets","assignments","code_test_scaffolds","flowcharts","reconciliation","print_code_policy"].map(x=>read("homework/"+x+".json")));
  await mkdir(output,{recursive:true});const report=[];
  for(const b of books){
   const rows=assignments.filter(a=>a.booklet_id===b.id).sort((a,b)=>a.week-b.week||a.position-b.position);
@@ -41,16 +72,15 @@ export async function generate(output){
    const toolkit='<h3>Flowchart toolkit</h3><p>Start/End — terminator</p><p>Input/output — parallelogram</p><p>Process — rectangle</p><p>Decision — diamond</p>';
    const prompts=["What data is needed?","What must be calculated or checked?","What must be displayed?"].map(t=>'<p><strong>'+t+'</strong></p><div class="lines"></div>').join("");
    add("design",heading(a,c,"Design")+'<h3>Scenario and requirements</h3><p>'+esc(c.story)+'</p><ul class="req">'+model.req.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul><div class="cols design"><aside class="side">'+(a.flowchart_toolkit?toolkit:"<h3>Planning checklist</h3>")+prompts+'</aside><div class="plan"><h3>'+(flow?"Complete your flowchart":"Plan your algorithm")+'</h3>'+(flow?graphSVG(flow,flows.templates[flow.template_id]):'<p>Draw a flowchart or write structured algorithm steps.</p><div class="space"></div>')+'</div></div>',a);
-   const lineMap=new Map(s.printed_code.map(p=>[p.line,p.text]));
-   const code='<table class="code '+(s.writing_lines>=24?"dense":"")+'"><tbody>'+Array.from({length:s.writing_lines},(_,i)=>'<tr><td>'+String(i+1).padStart(2,"0")+'</td><td>'+esc(lineMap.get(i+1))+'</td></tr>').join("")+'</tbody></table>';
-   const tool=s.toolkit_text.length?'<aside class="side"><h3>Coding Toolkit</h3><div class="tool">'+esc(s.toolkit_text.join("\n"))+'</div></aside>':"";
+   const print=printCode(s,model,policy);
+   const tool=topToolkit(s,c.id);
    const tests='<h3>Testing</h3><p class="small">'+esc(s.testing_instruction)+'</p><table class="tests"><thead><tr><th>Test data</th><th>Test data type</th><th>Expected output</th></tr></thead><tbody>'+s.test_rows.map((t,i)=>{const review=audit.tests.find(x=>x.slot===i+1)?.classification_review;const shownType=t.shown_type==null?t.shown_type:review?.status==="reviewed"?review.homework_type:t.shown_type;return '<tr><td>'+esc(t.input)+'</td><td>'+esc(shownType)+'</td><td>'+esc(t.shown_expected)+'</td></tr>';}).join("")+'</tbody></table><p class="small">Normal = typical valid data. Boundary = at or next to a limit. Invalid = should be rejected. Use N/A when a type does not apply.</p>';
-   add("code",heading(a,c,"Code & Test")+'<div class="cols '+(tool?"":"no-tool")+'">'+tool+'<div><h3>Write your code</h3><p class="small">'+(s.code_mode==="complete_code"?"Complete the missing code.":"Write your own OCR ERL solution. Indent code clearly.")+'</p>'+code+'</div></div>'+tests+(s.optional_extension?'<p class="small">Optional: try another Coding Lab challenge online and record your work in OneNote.</p>':""),a);
+   add("code",heading(a,c,"Code & Test")+'<div class="code-page">'+tool+'<h3>Write your code</h3><p class="small">'+(print.mode==="complete_lines"?"Complete the missing lines of OCR ERL. Use the printed code to help you. Indent clearly.":print.mode==="complete_code"?"Complete the missing code.":"Write your own OCR ERL solution. Indent code clearly.")+'</p>'+print.table+'</div>'+tests+(s.optional_extension?'<p class="small">Optional: try another Coding Lab challenge online and record your work in OneNote.</p>':""),a);
    map.push({assignment:a.id,design:d,code:d+1});
   }
   add("back",'<p>Reepham Computing · Coding Lab</p>');if(pages.length!==52)throw Error("Page count");
   const file="year-"+year+"-coding-homework-review.html";
-  await writeFile(resolve(output,file),'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Year '+year+' Coding Lab review</title><style>'+CSS+'</style></head><body>'+pages.join("\n")+'</body></html>');
+  await writeFile(resolve(output,file),'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Year '+year+' Coding Lab review</title><style>'+CSS+PRINT_CODE_CSS+'</style></head><body>'+pages.join("\n")+'</body></html>');
   report.push({year,file,pages:52,assignments:map,review_only:true});
  }
  await writeFile(resolve(output,"page-map.json"),JSON.stringify(report,null,2)+"\n");return report;

@@ -4,3 +4,6 @@ Run `node tools/coding_homework/generate.mjs OUTPUT_DIRECTORY`. It reads the cen
 
 ## Automated print checks
 The review workflow renders both drafts using Chromium print media, checks the DOM for overflow and footer collisions, creates PDFs and checks physical page count, A4 dimensions and sequential printed footers with Poppler. Audit JSON and draft PDFs are uploaded even on validation failure. These checks do not replace visual inspection or physical duplex booklet testing. No publishing is enabled.
+
+## Handwriting review rule
+Review-only: full-width code tables with 7.5 mm handwriting rows and a maximum of 14 writable lines; compact top toolkit retains original example text. Seven longer Year 11 exercises use explicit line masks in homework/print_code_policy.json, deriving all supplied code from the central implementation. No source scaffold, challenge, model, test or published booklet is altered. The partial-code masks are a pedagogical review decision, not yet teacher-approved. Print and visual validation required.

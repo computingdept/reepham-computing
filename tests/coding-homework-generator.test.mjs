@@ -55,3 +55,40 @@ test("all seven rendered homework graphs preserve original blanks, symbols, labe
   assert.equal(blanks,11);
  }finally{await rm(dir,{recursive:true,force:true});}
 });
+
+test("printed code has at most 14 full-width handwriting rows and seven model-linked partial solutions",async()=>{
+ const dir=await mkdtemp(join(tmpdir(),"coding-homework-writing-"));
+ try{
+  const policy=JSON.parse(await readFile(new URL("../data/database/coding_lab/homework/print_code_policy.json",import.meta.url),"utf8"));
+  const assignments=JSON.parse(await readFile(new URL("../data/database/coding_lab/homework/assignments.json",import.meta.url),"utf8"));
+  const manifest=JSON.parse(await readFile(new URL("../data/database/coding_lab/manifest.json",import.meta.url),"utf8"));
+  const implementations=(await Promise.all(manifest.tables.implementations.map(p=>readFile(new URL("../data/database/coding_lab/"+p,import.meta.url),"utf8").then(JSON.parse)))).flat();
+  const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  let scaffolded=0,checked=0;
+  for(const b of await generate(dir)){
+   const html=await readFile(join(dir,b.file),"utf8");
+   for(const a of b.assignments){
+    const section=html.split('data-kind="code" data-page="'+a.code+'" data-assignment="'+a.assignment+'"')[1].split("</section>")[0];
+    const rows=[...section.matchAll(/<tr class="(handwrite|provided)"><td>(\d+)<\/td><td>(.*?)<\/td><\/tr>/g)];
+    const count=rows.filter(r=>r[1]==="handwrite").length;
+    assert.ok(count>0&&count<=14,a.assignment);
+    assert.ok(section.includes('data-handwritten-lines="'+count+'"'));
+    assert.ok(section.includes('class="code-page"'));
+    const ref=assignments.find(x=>x.id===a.assignment);
+    const plan=policy.scaffolds.find(x=>x.implementation_id===ref.implementation_id);
+    if(plan){
+     scaffolded++;
+     const lines=implementations.find(x=>x.id===ref.implementation_id).source_fields.code.split("\n");
+     assert.equal(rows.length,lines.length);
+     for(const [i,r] of rows.entries()){
+      const missing=plan.handwritten_lines.includes(i+1);
+      assert.equal(r[1],missing?"handwrite":"provided");
+      assert.equal(r[3],missing?"":esc(lines[i]));
+     }
+    }
+    checked++;
+   }
+  }
+  assert.equal(scaffolded,7);assert.equal(checked,48);
+ }finally{await rm(dir,{recursive:true,force:true});}
+});
