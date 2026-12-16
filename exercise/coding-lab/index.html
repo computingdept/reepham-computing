@@ -1285,12 +1285,14 @@ function journeyTraceInstructions(c,tr){
 }
 function normJourney(v){return String(v).trim()}
 function compactJourneyArray(value){
- let quoted=false,escaped=false,result="";
+ let quoted=false,escaped=false,result="",plain="";
+ const flush=()=>{result+=plain.replace(/\s*([\[\],])\s*/g,"$1");plain="";};
  for(const ch of value){
   if(quoted){result+=ch;if(escaped)escaped=false;else if(ch==="\\")escaped=true;else if(ch==='"')quoted=false;}
-  else if(ch==='"'){quoted=true;result+=ch;}
-  else if(!/\s/.test(ch))result+=ch;
+  else if(ch==='"'){flush();quoted=true;result+=ch;}
+  else plain+=ch;
  }
+ flush();
  return quoted||escaped?null:result;
 }
 function journeyValuesMatch(actual,expected,header){
