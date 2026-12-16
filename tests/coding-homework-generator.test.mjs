@@ -225,3 +225,22 @@ test("back-cover flowchart symbols and complete selection and iteration diagrams
   assert.equal((page.match(/<svg /g)||[]).length,3);
  }}finally{await rm(dir,{recursive:true,force:true});}
 });
+
+
+test("explicit release edition removes only review markings and retains student content",async()=>{
+ const dir=await mkdtemp(join(tmpdir(),"coding-homework-release-"));
+ try{
+  const reviewDir=join(dir,"review"),releaseDir=join(dir,"release");
+  const review=await generate(reviewDir),release=await generate(releaseDir,{release:true});
+  for(const b of release){
+   assert.equal(b.review_only,false);assert.equal(b.pages,52);
+   assert.equal(b.file,"year-"+b.year+"-coding-homework.html");
+   const previous=review.find(x=>x.year===b.year);
+   assert.deepEqual(b.assignments,previous.assignments);
+   const html=await readFile(join(releaseDir,b.file),"utf8");
+   const draft=await readFile(join(reviewDir,previous.file),"utf8");
+   assert.ok(!/REVIEW DRAFT|NOT FOR DISTRIBUTION/.test(html));
+   assert.equal(html,draft.replace(/ · REVIEW DRAFT/g,"").replace('<p class="small"><strong>TEACHER REVIEW DRAFT — NOT FOR DISTRIBUTION</strong></p>',"").replace("Coding Lab review</title>","Coding Lab homework</title>"));
+  }
+ }finally{await rm(dir,{recursive:true,force:true});}
+});
