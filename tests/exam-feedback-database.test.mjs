@@ -92,3 +92,8 @@ test("representation, compression, licensing and network annotations preserve ma
 test("remaining standard J277 answers preserve mark counts and code anchors",()=>{
  for(const id of ["RHS-J277-106","RHS-J277-146","RHS-J277-147","RHS-J277-170","RHS-J277-171","RHS-J277-173","RHS-J277-174","RHS-J277-181","RHS-J277-182","RHS-J277-184","RHS-J277-187","RHS-J277-188","RHS-J277-189","RHS-J277-192","RHS-J277-193","RHS-J277-195","RHS-J277-198","RHS-J277-202","RHS-J277-203","RHS-J277-215","RHS-J277-216","RHS-J277-223","RHS-J277-004","RHS-J277-006","RHS-J277-067"]){const r=bank.get(id),html=feedbackMarkup(r,config[id],{includeFeedback:false});assert.equal(r.visual_status,"not_required",id);assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);assert.doesNotMatch(html,/rhs-feedback-notes/);}
 });
+
+
+test("H446 processor, OS and representation annotations preserve marks",()=>{
+ for(const id of ["RHS-H446-001","RHS-H446-002","RHS-H446-003","RHS-H446-005","RHS-H446-006","RHS-H446-007","RHS-H446-008","RHS-H446-009","RHS-H446-010","RHS-H446-012","RHS-H446-013","RHS-H446-015","RHS-H446-016","RHS-H446-017","RHS-H446-018","RHS-H446-021"]){const r=bank.get(id),html=feedbackMarkup(r,config[id],{includeFeedback:false});assert.equal(r.visual_status,"not_required",id);assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);assert.doesNotMatch(html,/rhs-feedback-notes/);}
+});
