@@ -423,9 +423,8 @@ function renderTests(){const st=testState(),level=current.level;const instructio
 $("addTest").addEventListener("click",()=>{testState().testRows.push({type:"",data:"",expected:"",actual:"",result:"",custom:true});renderTests();$("tests").lastElementChild.querySelector("select").focus()});
 $("revealTypes").addEventListener("click",()=>{const st=testState();st.revealTypes=!st.revealTypes;$("revealTypes").textContent=st.revealTypes?"Hide test data types":"Reveal test data types";renderTests()});
 $("refine").addEventListener("input",()=>testState().refinement=$("refine").value);
-const journeyValidatedIds=new Set(["30","32","34","51","470"]);
-const params=new URLSearchParams(location.search),workspace=params.get("workspace")==="1",journeyReview=workspace&&params.get("journey")==="review",journeyPilot=journeyReview||workspace&&params.get("journey")==="1"&&journeyValidatedIds.has(params.get("id")),evidencePilot=workspace&&(params.get("evidence")==="1"||journeyPilot);
-function workspaceUrl(c,focus,construct){const q=new URLSearchParams({workspace:"1",id:c.id});if(params.get("journey")==="review")q.set("journey","review");else if(params.get("journey")==="1"&&journeyValidatedIds.has(c.id))q.set("journey","1");else if(params.get("evidence")==="1"||params.get("journey")==="1")q.set("evidence","1");if(focus&&focus!=="all"&&matchesTopic(c,focus))q.set("focus",canonicalTopic(focus));if(construct&&construct!=="all"&&matchesConstruct(c,construct))q.set("construct",construct);return "?"+q.toString()}
+const params=new URLSearchParams(location.search),workspace=params.get("workspace")==="1",journeyMode=params.get("journey"),legacyMode=journeyMode==="legacy",evidenceOnly=params.get("evidence")==="1"&&journeyMode!=="review"&&journeyMode!=="1",journeyPilot=workspace&&!legacyMode&&!evidenceOnly,evidencePilot=workspace&&!legacyMode&&(evidenceOnly||journeyPilot);
+function workspaceUrl(c,focus,construct){const q=new URLSearchParams({workspace:"1",id:c.id});if(legacyMode)q.set("journey","legacy");else if(journeyMode==="review"||journeyMode==="1")q.set("journey",journeyMode);else if(evidenceOnly)q.set("evidence","1");if(focus&&focus!=="all"&&matchesTopic(c,focus))q.set("focus",canonicalTopic(focus));if(construct&&construct!=="all"&&matchesConstruct(c,construct))q.set("construct",construct);return "?"+q.toString()}
 function selectedFocus(){const f=params.get("focus");return f&&matchesTopic(current,f)?canonicalTopic(f):"Mixed skills"}
 // Pilot trace tables follow one existing terminal test, not a new test case.
 function notebookTrace(c){
@@ -1433,7 +1432,7 @@ async function initialiseCodingLab(){
 if(workspace&&requested){
  document.body.classList.add("workspace");document.title=requested.title+" · Coding Lab";
  $("level").value=String(requested.level);refreshConstructs();const chosenConstruct=params.get("construct");$("construct").value=constructFocus(requested).includes(chosenConstruct)?chosenConstruct:constructFocus(requested)[0];topics();if(availableTopics(requested.level,$("construct").value).includes(canonicalTopic(params.get("focus"))))$("topic").value=canonicalTopic(params.get("focus"));
- const back=document.querySelector("header a");back.href=params.get("journey")==="1"?"?journey=1":evidencePilot?"?evidence=1":"./";back.replaceChildren(document.createTextNode("‹ Coding Lab"));
+ const back=document.querySelector("header a");back.href=legacyMode?"?journey=legacy":journeyMode==="review"?"?journey=review":journeyMode==="1"?"?journey=1":evidenceOnly?"?evidence=1":"./";back.replaceChildren(document.createTextNode("‹ Coding Lab"));
  $("splitter").hidden=false;$("editorPane").hidden=false;
  const labVisualPanel=setupLabWorkspaceSections(requested);
  if(journeyPilot)await loadJourneyAnswer(requested);

@@ -18,11 +18,14 @@ const base="http://127.0.0.1:8765/exercise/coding-lab/";
   for(const id of ["01","30","32","34","515"]){
    await open("?workspace=1&id="+id,"database");
    assert.match(await page.locator("#number").textContent(),new RegExp("Challenge "+id+" ·"));
+   assert.equal(await page.locator("#journeyYouDo").count(),1);
+   assert.equal(await page.evaluate(()=>!!journeyAnswer),true);
    const db=await snapshot();
    assert.ok(db.solution.length>0&&db.workspaceTestList.length>0);
    if(["30","32","34"].includes(id))assert.ok(await page.locator("#flowchartPreview svg").count());
    await open("?workspace=1&id="+id+"&bank=embedded","embedded");
    assert.deepEqual(await snapshot(),db);
+   assert.equal(await page.evaluate(()=>!!journeyAnswer),true);
   }
   await open("","database");
   await page.locator("#level").selectOption("4");

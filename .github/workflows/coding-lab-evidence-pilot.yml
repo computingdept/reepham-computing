@@ -60,13 +60,13 @@ jobs:
             assert.equal(await p.locator('.trace-entry').first().inputValue(),'17');
             await p.locator('.evidence-test textarea').first().fill('corrected');
             assert.equal(await p.locator('.evidence-test button[data-result="Fail"]').first().getAttribute('aria-pressed'),'false');
-            await p.goto(url);
+            await p.goto(url+'&journey=legacy');
             await p.locator('#labTerminal summary').click();
             assert.equal(await p.locator('.evidence-test').count(),0);
             assert.equal(await p.locator('#labTrace').count(),0);
             assert.ok(await p.locator('#workspaceTestList input[type=checkbox]').count()>0);
             await p.evaluate(()=>sessionStorage.clear());
-            await p.goto(url+'&journey=1');
+            await p.goto(url);
             await p.locator('#journeyYouDo > summary').waitFor({state:'visible'});
             for(const id of ['planSolution','labWrite','journeyYouDo']){
               assert.equal(await p.locator('#'+id+' > summary').isVisible(),true);
@@ -153,7 +153,7 @@ jobs:
             assert.ok(journeyDoc.plain.includes('Plan opened'));
             for(const id of ['30','32','51','470']){
               await p.evaluate(()=>sessionStorage.clear());
-              await p.goto('http://127.0.0.1:8765/exercise/coding-lab/?workspace=1&id='+id+'&journey=1');
+              await p.goto('http://127.0.0.1:8765/exercise/coding-lab/?workspace=1&id='+id);
               await p.locator('#journeyYouDo > summary').waitFor({state:'visible'});
               assert.equal(await p.evaluate(()=>!!journeyAnswer),true);
               await p.locator('#planSolution > summary').click();
@@ -183,8 +183,8 @@ jobs:
               assert.ok((await p.evaluate(()=>currentNotebookDocument())).plain.includes('Trace score: '+expected.flat().length+' / '+expected.flat().length));
             }
             await p.goto('http://127.0.0.1:8765/exercise/coding-lab/?workspace=1&id=31&journey=1');
-            await p.waitForFunction(()=>document.documentElement.dataset.codingLabSource!=='loading'&&!document.body.inert);
-            assert.equal(await p.locator('#journeyYouDo').count(),0);
+            await p.locator('#journeyYouDo > summary').waitFor({state:'visible'});
+            assert.equal(await p.evaluate(()=>!!journeyAnswer),true);
             assert.deepEqual(errors,[]);
           }finally{await browser.close()}
           JS
@@ -242,7 +242,7 @@ jobs:
             assert.ok(formatting.every(Boolean));
             for(const id of ['142','37','319','362','238','21']){
               await p.evaluate(()=>sessionStorage.clear());
-              await p.goto(base+'?workspace=1&id='+id+'&journey=review');
+              await p.goto(base+'?workspace=1&id='+id);
               await p.locator('#journeyYouDo > summary').waitFor({state:'visible'});
               await p.locator('#journeyYouDo > summary').click();
               await p.locator('#labTrace > summary').click();
@@ -270,9 +270,14 @@ jobs:
               assert.equal(await first.getAttribute('data-mark'),'incorrect');
               assert.equal(await first.inputValue(),'deliberately incorrect');
             }
-            await p.goto(base+'?workspace=1&id=31');
+            await p.goto(base+'?workspace=1&id=31&journey=legacy');
             await p.waitForFunction(()=>document.documentElement.dataset.codingLabSource!=='loading'&&!document.body.inert);
             assert.equal(await p.locator('#journeyYouDo').count(),0);
+            assert.equal(await p.evaluate(()=>workspaceUrl(bank.find(c=>c.id==='142'),'all','all').includes('journey=legacy')),true);
+            await p.goto(base+'?workspace=1&id=31');
+            await p.locator('#journeyYouDo > summary').waitFor({state:'visible'});
+            assert.equal(await p.evaluate(()=>!!journeyAnswer),true);
+            assert.equal(await p.evaluate(()=>workspaceUrl(bank.find(c=>c.id==='142'),'all','all').includes('journey=')),false);
             assert.deepEqual(errors,[]);
           }finally{await browser.close()}
           JS
