@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H446 Coding Lab · RHS Computing</title>
+<style>
+:root{--ink:#1e302a;--green:#215846;--muted:#5b6963;--line:#d5dfd9;--soft:#f3f7f4}*{box-sizing:border-box}body{margin:0;background:white;color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:960px;margin:auto;padding:24px 28px 44px}a{color:var(--green);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}header a{font-size:13px}.course{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:650}h1,h2,h3,p{margin:0}h1{font-size:40px;letter-spacing:-1.6px;line-height:1.1}h2{font-size:29px;letter-spacing:-.8px;line-height:1.2}h3{font-size:15px}button,select,textarea{font:inherit;color:inherit;border:1px solid #cdd8d1;border-radius:8px;background:white;padding:8px 12px}button,select{min-height:40px}button{cursor:pointer;font-weight:600}button:hover{background:var(--soft)}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #80b59e;outline-offset:2px}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#193f33}.controls{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:start;padding:18px 0}.control{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:650;min-width:0}.control select{width:100%;font-size:14px}.controls button{align-self:center;margin-top:12px}.challenge{border:1px solid var(--line);border-radius:12px;padding:20px}.eyebrow{color:var(--green);font-size:12px;text-transform:uppercase;font-weight:700;letter-spacing:.08em;margin-bottom:4px}.story{margin:12px 0 16px}.task-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}.requirements-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.count,.muted{color:var(--muted);font-size:13px}.req{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.req input{accent-color:var(--green);margin-top:5px;width:17px;height:17px;flex:none}.req:has(input:checked) span{text-decoration:line-through;color:var(--muted)}.visual{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:15px;display:grid;gap:10px;align-content:start}.visual p{font-size:13px}.diagram-node{background:white;border:1px solid #8ba39a;border-radius:6px;padding:8px;text-align:center;font-size:13px}.diagram-arrow{text-align:center;line-height:1;color:var(--green)}.uml{background:white;border:1px solid #46655b;font:13px/1.5 Consolas,monospace;overflow-wrap:anywhere}.uml div{padding:7px 10px;border-top:1px solid #46655b}.uml strong{display:block;text-align:center;padding:8px;font-family:inherit}.relationship{text-align:center;font-size:12px;color:var(--muted)}.start{display:block;text-align:center;margin-top:12px;padding:11px;border-radius:8px}.support{display:grid;gap:8px;margin-top:18px}details{border:1px solid var(--line);border-radius:8px;padding:0 12px}summary{cursor:pointer;color:var(--green);font-weight:650;padding:10px 0}details>div{padding:0 0 12px}pre{background:#f5f7f6;border:1px solid var(--line);padding:12px;border-radius:6px;font:13px/1.5 Consolas,"Courier New",monospace;white-space:pre;overflow:auto;margin:8px 0}ol{padding-left:22px;margin:6px 0}li{padding:3px 0}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;border:1px solid var(--line);padding:7px;vertical-align:top}th{background:var(--soft)}.note{font-size:13px;color:var(--muted);margin:7px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.workspace .controls,.workspace .mast,.workspace .task-side,.workspace footer{display:none}.workspace .task-grid{display:block}.workspace main{margin:0;max-width:none;padding:18px 16px;min-width:0;overflow:auto;height:100dvh}.workspace{display:grid;grid-template-columns:minmax(0,var(--left,40%)) 7px minmax(0,1fr);height:100dvh}.workspace .challenge{border:0;padding:0}.workspace h2{font-size:25px}.workspace #editorPane{height:100dvh;display:flex;flex-direction:column;min-width:0}.editor-bar{padding:8px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}.editor-bar a{font-size:12px}.editor-bar button{font-size:12px;min-height:30px;padding:4px 8px}iframe{flex:1;width:100%;min-height:200px;border:0}.workspace #splitter{background:#d9e3dd;cursor:col-resize;touch-action:none}.workspace #splitter:hover{background:#a3bbae}footer{margin:20px 0;color:var(--muted);font-size:12px}[hidden]{display:none!important}.status{font-size:13px;color:var(--green);margin:5px 0}.workspace .notebook{width:100%;margin:10px 0}.checkcell{text-align:center}.checkcell input{accent-color:var(--green)}@media(max-width:850px){.controls{grid-template-columns:1fr 1fr}.task-grid{grid-template-columns:1fr}.workspace{display:block;height:auto}.workspace main{height:auto}.workspace #editorPane{height:75vh}.workspace #splitter{display:none}}@media print{#editorPane,#splitter,.controls,.actions,.notebook,.start,footer{display:none!important}}
+</style></head>
+<body>
+<main>
+<header><a id="back" href="/exercise/h446/tools.html">‹ H446 Skills</a><span class="course">RHS Computing · H446</span></header>
+<div class="mast"><h1>H446 Coding Lab</h1><p class="note">C# · Procedural and object-oriented programming · Teacher pilot</p></div>
+<p id="loadStatus" role="status">Loading pilot challenges…</p>
+<section id="lab" hidden>
+<div class="controls" aria-label="Generate a challenge">
+<label class="control">1. Challenge level<select id="level"><option value="1">Level 1 – Starter</option><option value="2">Level 2 – Developer</option><option value="3">Level 3 – Advanced</option><option value="4">Level 4 – Expert</option></select><span class="muted" id="levelDescription"></span></label>
+<label class="control">2. Paradigm<select id="paradigm"><option value="procedural">Procedural</option><option value="oop">Object-oriented</option></select></label>
+<label class="control">3. Programming topic<select id="topic"></select></label>
+<button class="primary" id="generate">New challenge</button></div>
+<article class="challenge"><p class="eyebrow" id="number"></p><h2 id="title"></h2>
+<button class="primary notebook" id="notebook" hidden>Copy to OneNote</button><p id="copyStatus" class="status" role="status"></p>
+<div class="task-grid"><div><p class="story" id="story"></p><div class="requirements-head"><h3 id="heading">Your program must</h3><span class="count" id="count"></span></div><div id="requirements"></div></div>
+<div class="task-side"><div class="visual" id="visual"></div><a class="primary start" id="start" target="_blank" rel="noopener">Start challenge ↗</a></div></div>
+<section class="support" aria-label="Challenge resources">
+<details id="design"><summary id="designTitle">Design guide</summary><div id="designBody"></div></details>
+<details id="reference"><summary>C# reference</summary><div><pre id="referenceCode"></pre></div></details>
+<details id="starter"><summary>Starter code</summary><div><pre id="starterCode"></pre><button id="copyStarter">Copy starter code</button><p class="note">Paste into .NET Fiddle and complete the program.</p></div></details>
+<details id="hints"><summary>Hints</summary><div><ol id="hintList"></ol></div></details>
+<details id="tests"><summary>Test plan</summary><div><p class="note">Run your code, compare the results, and tick successful tests. For method tests, write the calls in Main.</p><div class="table-wrap" id="testTable"></div></div></details>
+<details id="trace"><summary id="traceTitle">Trace table</summary><div><p class="note">Predict each state before revealing the example.</p><button id="revealTrace">Reveal worked trace</button><div class="table-wrap" id="traceTable"></div></div></details>
+<details id="solution"><summary>Model solution</summary><div><p class="note">Attempt the challenge first. The model contains an example test sequence; adapt Main to run the other tests.</p><pre id="modelCode"></pre><button id="copyModel">Copy model code</button></div></details>
+</section>
+<p class="note" id="pilotNote">Pilot: one challenge at each level in each paradigm. C# is executed by .NET Fiddle; test results are self-checked.</p>
+</article><footer>Build your skills at your own pace. Self-checked practice.</footer>
+</section></main>
+<div id="splitter" role="separator" aria-label="Resize challenge and editor" aria-orientation="vertical" aria-valuemin="28" aria-valuemax="70" aria-valuenow="40" tabindex="0" hidden></div>
+<section id="editorPane" aria-label="C# editor" hidden><div class="editor-bar"><strong>C# · .NET Fiddle</strong><button id="editorStarter">Copy starter code</button><a href="https://dotnetfiddle.net/" target="_blank" rel="noopener noreferrer">Open separately ↗</a></div><iframe id="fiddle" title=".NET Fiddle C# console editor" referrerpolicy="strict-origin-when-cross-origin"></iframe></section>
+<script type="module">
+import {validateCodingLab} from "/data/database/coding_lab/loader.mjs";
+const $=id=>document.getElementById(id),el=(tag,t,cls)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;if(cls)e.className=cls;return e;};
+const base="/data/database/coding_lab/",params=new URLSearchParams(location.search),workspace=params.get("workspace")==="1";
+const json=async file=>{const r=await fetch(base+file);if(!r.ok)throw Error("Could not load "+file);return r.json();};
+let bank=[],current,fields,traceVisible=false;
+const levelDescriptions=["","Practise one concept.","Combine programming concepts.","Solve a more complex problem.","Design and implement independently."];
+function diagram(c){
+ const root=el("div");
+ if(c.classes){c.classes.forEach(m=>{if(m.base)root.append(el("p","↑ inherits from "+m.base,"relationship"));const box=el("div",undefined,"uml");box.append(el("strong",m.name));for(const group of [m.fields,m.methods]){const b=el("div");for(const line of group)b.append(el("p",line));box.append(b);}root.append(box);if(m.association)root.append(el("p",m.association,"relationship"));});}
+ else c.design.forEach((step,i)=>{if(i)root.append(el("div","↓","diagram-arrow"));root.append(el("div",step,"diagram-node"));});
+ return root;
+}
+function table(headers,rows,checkboxes=false){
+ const t=el("table"),head=el("thead"),tr=el("tr");
+ headers.forEach(h=>{const th=el("th",h);th.scope="col";tr.append(th)});head.append(tr);t.append(head);const b=el("tbody");
+ rows.forEach((row,i)=>{const r=el("tr");row.forEach(value=>r.append(el("td",String(value))));if(checkboxes){const cell=el("td",undefined,"checkcell"),check=el("input");check.type="checkbox";check.className="test-check";check.setAttribute("aria-label","Test "+(i+1)+" passed");cell.append(check);r.append(cell);}b.append(r)});t.append(b);return t;
+}
+function updateCount(){const req=[...document.querySelectorAll(".req input")];$("count").textContent=req.filter(x=>x.checked).length+" / "+req.length;}
+function selected(){return bank.filter(c=>c.source_fields.level===Number($("level").value)&&c.paradigm===$("paradigm").value);}
+function topics(){const options=[...new Set(selected().flatMap(c=>c.source_fields.topics))];$("topic").replaceChildren(...options.map(t=>{const o=el("option",t);o.value=t;return o}));$("levelDescription").textContent=levelDescriptions[Number($("level").value)];}
+function render(c){
+ current=c;fields=c.source_fields;const f=fields,isOop=c.paradigm==="oop";
+ $("number").textContent="Challenge "+c.challenge_id.slice(-3)+" · Level "+f.level+" · "+(isOop?"Object-oriented":"Procedural");
+ $("title").textContent=c.title;$("story").textContent=c.story;
+ $("requirements").replaceChildren(...f.req.map((r,i)=>{const label=el("label",undefined,"req"),check=el("input");check.type="checkbox";check.addEventListener("change",updateCount);label.append(check,el("span",r));return label;}));updateCount();
+ $("visual").replaceChildren(el("h3",isOop?"Class design":"Algorithm plan"),diagram(f));
+ $("designTitle").textContent=isOop?"Class diagram":"Design guide";$("designBody").replaceChildren(diagram(f));
+ $("referenceCode").textContent=f.reference;$("starterCode").textContent=f.starter;$("modelCode").textContent=f.code;
+ $("hintList").replaceChildren(...f.hints.map(h=>el("li",h)));
+ $("testTable").replaceChildren(table(["Type","Input / method calls","Expected result","Pass"],f.tests.map(t=>[t.type,t.input,t.expected]),true));
+ $("traceTitle").textContent=isOop?"Object state trace":"Trace table";traceVisible=false;$("traceTable").replaceChildren(table(f.trace.headers,f.trace.rows.map(row=>row.map((v,i)=>i===0?v:""))));$("revealTrace").textContent="Reveal worked trace";
+ document.querySelectorAll(".support details").forEach(d=>d.open=false);
+ $("copyStatus").textContent="";$("start").href="?workspace=1&id="+encodeURIComponent(c.challenge_id);
+ if(workspace){$("heading").textContent="1. Write and test";$("notebook").hidden=false;$("tests").open=true;}
+}
+function choose(){const items=selected().filter(c=>c.source_fields.topics.includes($("topic").value));if(items.length){const i=items.findIndex(c=>c===current);render(items[(i+1)%items.length]);}}
+async function copy(text,label,source){
+ try{await navigator.clipboard.writeText(text);$("copyStatus").textContent=label+" copied.";return;}
+ catch(e){if(source){source.closest("details").open=true;const range=document.createRange();range.selectNodeContents(source);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);$("copyStatus").textContent="Selected. Press Ctrl+C or Cmd+C.";return;}const area=el("textarea");area.value=text;area.setAttribute("aria-label","OneNote text to copy");area.style.width="100%";$("copyStatus").replaceChildren(el("p","Automatic copy unavailable. Select and copy the text below."),area);area.select();}
+}
+function notebook(){
+ const f=fields,req=[...document.querySelectorAll(".req input")],checks=[...document.querySelectorAll(".test-check")];
+ return [current.title,"H446 · C# · "+(current.paradigm==="oop"?"Object-oriented":"Procedural"),current.story,"Requirements",...f.req.map((r,i)=>(req[i].checked?"[x] ":"[ ] ")+r),"My code: paste your C# here.","Testing",...f.tests.map((t,i)=>t.type+": "+t.input+" → "+t.expected+" | "+(checks[i].checked?"Pass (self-checked)":"Actual result: ______")),"Reflection: What worked? What would you improve?"].join("\n");
+}
+function setSplit(x){const pct=Math.max(28,Math.min(70,x/window.innerWidth*100));document.body.style.setProperty("--left",pct+"%");$("splitter").setAttribute("aria-valuenow",Math.round(pct));}
+async function init(){
+ try{
+ const [bundle,languages,curricula]=await Promise.all([json("h446-pilot.json"),json("languages.json"),json("curricula.json")]);
+ const db=validateCodingLab(bundle.manifest,{challenges:bundle.challenges,implementations:bundle.implementations,languages,curricula});
+ bank=db.tables.implementations.filter(v=>v.language_id==="csharp"&&v.curriculum_ids.includes("h446")).map(v=>({...v,...db.challenges.get(v.challenge_id),id:v.id}));
+ if(bank.length!==8)throw Error("Incomplete pilot bank");
+ const initial=bank.find(c=>c.challenge_id===params.get("id"))||bank[0];$("level").value=String(initial.source_fields.level);$("paradigm").value=initial.paradigm;topics();$("topic").value=initial.source_fields.topic;render(initial);
+ $("lab").hidden=false;$("loadStatus").hidden=true;
+ if(workspace){document.body.classList.add("workspace");$("back").href="./";$("back").textContent="‹ H446 Coding Lab";$("splitter").hidden=false;$("editorPane").hidden=false;$("fiddle").src="https://dotnetfiddle.net/Widget/CsCons";}
+ }catch(e){$("loadStatus").textContent="Unable to load the H446 pilot. "+e.message;}
+}
+for(const id of ["level","paradigm"]){$(id).addEventListener("change",()=>{topics();choose()});}
+$("topic").addEventListener("change",choose);$("generate").addEventListener("click",choose);
+$("copyStarter").addEventListener("click",()=>copy(fields.starter,"Starter code",$("starterCode")));$("editorStarter").addEventListener("click",()=>copy(fields.starter,"Starter code",$("starterCode")));$("copyModel").addEventListener("click",()=>copy(fields.code,"Model code",$("modelCode")));$("notebook").addEventListener("click",()=>copy(notebook(),"OneNote evidence"));
+$("revealTrace").addEventListener("click",()=>{traceVisible=!traceVisible;$("traceTable").replaceChildren(table(fields.trace.headers,fields.trace.rows.map(row=>row.map((v,i)=>traceVisible||i===0?v:""))));$("revealTrace").textContent=traceVisible?"Hide worked trace":"Reveal worked trace";});
+$("splitter").addEventListener("pointerdown",e=>{$("splitter").setPointerCapture(e.pointerId);$("fiddle").style.pointerEvents="none";setSplit(e.clientX)});$("splitter").addEventListener("pointermove",e=>{if($("splitter").hasPointerCapture(e.pointerId))setSplit(e.clientX)});$("splitter").addEventListener("lostpointercapture",()=>{$("fiddle").style.pointerEvents=""});$("splitter").addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();setSplit(window.innerWidth*(Number($("splitter").getAttribute("aria-valuenow"))+(e.key==="ArrowLeft"?-2:2))/100)}});
+init();
+</script>
+</body></html>
