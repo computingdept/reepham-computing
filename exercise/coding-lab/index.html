@@ -264,6 +264,9 @@ body:not(.workspace) footer{margin-top:24px;font-size:12px}
 .journey-pilot #journeyCheck{width:100%;margin-top:6px}
 .journey-pilot #journeyPlanDone,.journey-pilot #journeyWriteDone{width:100%;font-size:14px;margin:6px 0}
 .journey-pilot #journeyEvidence #notebookExport{margin:6px 0}
+.journey-pilot .journey-copy{border:0;margin:8px 0 0;padding:0;min-width:0}
+.journey-pilot .journey-copy:disabled #copyNotebookEntry{opacity:.55;cursor:not-allowed}
+.journey-pilot #journeyCopyStatus:empty{display:none}
 .journey-pilot .journey-phase-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 26px;width:26px;height:26px;color:var(--green)}.journey-pilot .journey-phase-icon svg{width:24px;height:24px}
 /* Match the shared lesson signal-phase palette; compact for the Coding Lab sidebar. */
 .journey-pilot .journey-phase-tile{background:#c1e5f5;border:2px solid #7aabce;color:#0a3258;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 90px;min-height:38px;padding:5px 6px;font:700 13px/1.12 Arial,Helvetica,sans-serif;white-space:nowrap}
@@ -1287,8 +1290,8 @@ function refreshJourney(){
  const j=labEvidence(current).journey,n=labEvidenceCounts(current),scaffoldDone=j.step===current.req.length,testsDone=n.testsDone===current.tests.length&&n.ownDone===n.ownTotal;
  $("journeyScaffoldDone").textContent=scaffoldDone?"✓ Scaffold reviewed":"Mark scaffold reviewed";
  $("journeyScaffoldDone").disabled=scaffoldDone;
- const ready=journeyReadyToExport();$("notebookExport").hidden=!ready;
- $("journeyEvidencePending").hidden=ready;
+ const ready=journeyReadyToExport();$("journeyEvidence").disabled=!ready;$("notebookExport").hidden=false;
+ $("copyNotebookEntry").title=ready?"Copy your evidence to OneNote":"Complete the three phases and check your trace to unlock copying";
  for(const [id,done] of [["planSolution",j.plan],["labWrite",scaffoldDone],["journeyYouDo",j.written&&testsDone&&j.checked]]){const mark=$(id).querySelector(".journey-phase-mark");mark.textContent=done?"✓":"";mark.setAttribute("aria-label",id==="planSolution"?(done?"Opened":"Not opened"):(done?"Completed":"Not completed"));}
  const check=$("journeyCheck");if(check)check.disabled=!journeyAnswer||n.traceDone!==n.traceTotal;
  const score=$("journeyScore");if(score&&!journeyAnswer)score.textContent="Trace marking unavailable. Reload to try again.";
@@ -1326,9 +1329,9 @@ function setupJourney(c){
  tests.querySelector("summary").textContent="Test code — record results";
  trace.querySelector("summary").textContent="Trace code — check at the end";
  $("labReflection").hidden=true;
- const evidence=el("details",undefined,"lab-section");evidence.id="journeyEvidence";evidence.append(el("summary","Record evidence"),el("p","Copy your evidence to OneNote. Paste your finished ERL program as text into the code space.","notebook-note"),$("notebookExport"));const pending=el("p","Review the plan and scaffold, write code, record all tests and check the trace to unlock evidence export.","notebook-note");pending.id="journeyEvidencePending";const copied=el("p","","evidence-progress");copied.id="journeyCopyStatus";evidence.append(pending,copied);independent.append(evidence);
+ const evidence=el("fieldset",undefined,"journey-copy");evidence.id="journeyEvidence";evidence.setAttribute("aria-label","Copy to OneNote");evidence.append($("notebookExport"));const copied=el("p","","evidence-progress");copied.id="journeyCopyStatus";evidence.append(copied);independent.after(evidence);
  // All phase headings remain available; students choose what to expand.
- for(const panel of [plan,scaffold,independent,tests,trace,ref,evidence])panel.open=false;
+ for(const panel of [plan,scaffold,independent,tests,trace,ref])panel.open=false;
  refreshJourney();paintJourneyMarks();
 }
 

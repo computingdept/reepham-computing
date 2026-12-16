@@ -85,8 +85,9 @@ jobs:
             await p.locator('#labWrite summary').click();
             await p.locator('#journeyYouDo summary').click();
             await p.locator('#journeyWriteDone').click();
-            assert.equal(await p.locator('#journeyEvidence summary').isVisible(),true);
-            assert.equal(await p.locator('#notebookExport').isVisible(),false);
+            assert.equal(await p.locator('#copyNotebookEntry').isVisible(),true);
+            assert.equal(await p.locator('#copyNotebookEntry').isDisabled(),true);
+            assert.equal(await p.locator('#journeyEvidence summary').count(),0);
             await p.locator('#labTerminal summary').click();
             const tests=p.locator('#workspaceTestList .evidence-test');
             for(let i=0;i<await tests.count();i++){
@@ -111,11 +112,11 @@ jobs:
             assert.match(await p.locator('#journeyScore').textContent(),/67 \/ 68 correct/);
             assert.equal(await p.locator('.trace-entry').first().getAttribute('data-mark'),'incorrect');
             await p.locator('.trace-entry').first().fill(answer[0][0]);
-            assert.equal(await p.locator('#notebookExport').evaluate(e=>e.hidden),true);
+            assert.equal(await p.locator('#copyNotebookEntry').isDisabled(),true);
             await p.locator('#journeyCheck').click();
             assert.match(await p.locator('#journeyScore').textContent(),/68 \/ 68 correct/);
-            await p.locator('#journeyEvidence summary').click();
-            assert.equal(await p.locator('#notebookExport').isVisible(),true);
+            assert.equal(await p.locator('#copyNotebookEntry').isVisible(),true);
+            await p.waitForFunction(()=>!document.querySelector('#copyNotebookEntry').matches(':disabled'));
             const journeyDoc=await p.evaluate(()=>currentNotebookDocument());
             assert.ok(journeyDoc.plain.includes('Trace score: 68 / 68'));
             assert.ok(!journeyDoc.plain.includes('total = total + value'));
