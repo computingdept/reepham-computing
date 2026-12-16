@@ -77,3 +77,8 @@ test("CPU, embedded systems and programming annotations preserve grouped marks",
 test("networking and programming terminology annotations preserve grouped marks",()=>{
  for(const id of ["RHS-J277-109","RHS-J277-111","RHS-J277-126","RHS-J277-127","RHS-J277-151","RHS-J277-179","RHS-J277-180","RHS-J277-185","RHS-J277-199","RHS-J277-200","RHS-J277-038","RHS-J277-064","RHS-J277-080","RHS-J277-081","RHS-J277-012","RHS-J277-011","RHS-J277-014","RHS-J277-063","RHS-J277-008","RHS-J277-009","RHS-J277-065","RHS-J277-066","RHS-J277-075","RHS-J277-013"]){const r=bank.get(id),html=feedbackMarkup(r,config[id],{includeFeedback:false});assert.equal(r.visual_status,"not_required",id);assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);assert.doesNotMatch(html,/rhs-feedback-notes/);}
 });
+
+
+test("security, utilities, translator and IDE annotations preserve marks",()=>{
+ for(const id of ["RHS-J277-157","RHS-J277-158","RHS-J277-176","RHS-J277-177","RHS-J277-204","RHS-J277-016","RHS-J277-017","RHS-J277-045","RHS-J277-079"]){const r=bank.get(id),html=feedbackMarkup(r,config[id],{includeFeedback:false});assert.equal(r.visual_status,"not_required",id);assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);assert.doesNotMatch(html,/rhs-feedback-notes/);}
+});
