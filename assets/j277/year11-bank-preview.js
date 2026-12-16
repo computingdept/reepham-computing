@@ -387,10 +387,10 @@
     // Teacher opt-in: only explicitly reviewed, mapped non-specialist answers.
     if(new URLSearchParams(location.search).get("exam-feedback")==="1"){
       try{
-        var approved=new Set(["RHS-J277-118","RHS-J277-133","RHS-J277-135","RHS-J277-141","RHS-J277-142","RHS-J277-143","RHS-J277-026","RHS-J277-027","RHS-J277-028","RHS-J277-029","RHS-J277-077","RHS-J277-058","RHS-J277-059","RHS-J277-005","RHS-J277-061","RHS-J277-022","RHS-J277-023","RHS-J277-071","RHS-J277-019","RHS-J277-024","RHS-J277-214","RHS-J277-110","RHS-J277-114","RHS-J277-132","RHS-J277-148","RHS-J277-149","RHS-J277-150","RHS-J277-156","RHS-J277-160","RHS-J277-167","RHS-J277-168","RHS-J277-205","RHS-J277-207","RHS-J277-208","RHS-J277-025","RHS-J277-032","RHS-J277-037","RHS-J277-042","RHS-J277-041","RHS-J277-096","RHS-J277-097","RHS-J277-094","RHS-J277-095","RHS-J277-052","RHS-J277-053","RHS-J277-100","RHS-J277-103","RHS-J277-104","RHS-J277-113","RHS-J277-152","RHS-J277-159","RHS-J277-164","RHS-J277-209","RHS-J277-050","RHS-J277-043","RHS-J277-092","RHS-J277-093","RHS-J277-108","RHS-J277-137","RHS-J277-139","RHS-J277-140","RHS-J277-210","RHS-J277-220","RHS-J277-221","RHS-J277-224","RHS-J277-085","RHS-J277-046","RHS-J277-090","RHS-J277-031"]);
+        var approved=new Set(["RHS-J277-118","RHS-J277-133","RHS-J277-135","RHS-J277-141","RHS-J277-142","RHS-J277-143","RHS-J277-026","RHS-J277-027","RHS-J277-028","RHS-J277-029","RHS-J277-077","RHS-J277-058","RHS-J277-059","RHS-J277-005","RHS-J277-061","RHS-J277-022","RHS-J277-023","RHS-J277-071","RHS-J277-019","RHS-J277-024","RHS-J277-214","RHS-J277-110","RHS-J277-114","RHS-J277-132","RHS-J277-148","RHS-J277-149","RHS-J277-150","RHS-J277-156","RHS-J277-160","RHS-J277-167","RHS-J277-168","RHS-J277-205","RHS-J277-207","RHS-J277-208","RHS-J277-025","RHS-J277-032","RHS-J277-037","RHS-J277-042","RHS-J277-041","RHS-J277-096","RHS-J277-097","RHS-J277-094","RHS-J277-095","RHS-J277-052","RHS-J277-053","RHS-J277-100","RHS-J277-103","RHS-J277-104","RHS-J277-113","RHS-J277-152","RHS-J277-159","RHS-J277-164","RHS-J277-209","RHS-J277-050","RHS-J277-043","RHS-J277-092","RHS-J277-093","RHS-J277-108","RHS-J277-137","RHS-J277-139","RHS-J277-140","RHS-J277-210","RHS-J277-220","RHS-J277-221","RHS-J277-224","RHS-J277-085","RHS-J277-046","RHS-J277-090","RHS-J277-031","RHS-J277-109","RHS-J277-111","RHS-J277-126","RHS-J277-127","RHS-J277-151","RHS-J277-179","RHS-J277-180","RHS-J277-185","RHS-J277-199","RHS-J277-200","RHS-J277-038","RHS-J277-064","RHS-J277-080","RHS-J277-081","RHS-J277-012","RHS-J277-011","RHS-J277-014","RHS-J277-063","RHS-J277-008","RHS-J277-009","RHS-J277-065","RHS-J277-066","RHS-J277-075","RHS-J277-013"]);
         var candidates=mapped.filter(q=>approved.has(q.id)&&!q.figure&&!q.answerFigure&&!q.workedAnswer&&!q.visualPending);
         if(candidates.length){
-          var feedback=await import("/assets/rhs-youdo/exam-feedback-preview.mjs?v=20261216-feedback9");
+          var feedback=await import("/assets/rhs-youdo/exam-feedback-preview.mjs?v=20261216-feedback10");
           var configResponse=await fetch("/data/exam-questions/exam-feedback-pilot.json",{cache:"no-store"});
           if(!configResponse.ok)throw Error("Feedback configuration unavailable");
           var configs=await configResponse.json(),rendered=[];
@@ -412,7 +412,7 @@
           if(rendered.length){
             var sheet=document.createElement("link");
             sheet.rel="stylesheet";
-            sheet.href="/assets/rhs-youdo/exam-feedback-preview.css?v=20261216-feedback9";
+            sheet.href="/assets/rhs-youdo/exam-feedback-preview.css?v=20261216-feedback10";
             await new Promise((resolve,reject)=>{sheet.onload=resolve;sheet.onerror=()=>{sheet.remove();reject(Error("Feedback stylesheet unavailable"));};document.head.append(sheet);});
             rendered.forEach(([q,html])=>q.studentModelMarkup=html);
           }
