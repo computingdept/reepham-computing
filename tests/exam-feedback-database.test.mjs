@@ -102,3 +102,9 @@ test("H446 processor, OS and representation annotations preserve marks",()=>{
 test("H446 algorithms, software, databases and data structure annotations preserve marks",()=>{
  for(const id of ["RHS-H446-026","RHS-H446-029","RHS-H446-031","RHS-H446-032","RHS-H446-039","RHS-H446-040","RHS-H446-042","RHS-H446-043","RHS-H446-047","RHS-H446-049","RHS-H446-051","RHS-H446-052","RHS-H446-060","RHS-H446-062","RHS-H446-063","RHS-H446-064","RHS-H446-065","RHS-H446-068","RHS-H446-070","RHS-H446-076","RHS-H446-077","RHS-H446-080","RHS-H446-081"]){const r=bank.get(id),html=feedbackMarkup(r,config[id],{includeFeedback:false});assert.equal(r.visual_status,"not_required",id);assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);assert.doesNotMatch(html,/rhs-feedback-notes/);}
 });
+
+
+test("H446 hardware, networking, OOP and data protection annotations preserve marks",()=>{
+ for(const id of ["RHS-H446-100","RHS-H446-106","RHS-H446-107","RHS-H446-108","RHS-H446-111","RHS-H446-112","RHS-H446-117","RHS-H446-118","RHS-H446-119","RHS-H446-084","RHS-H446-085","RHS-H446-086","RHS-H446-087","RHS-H446-088","RHS-H446-089","RHS-H446-091","RHS-H446-095","RHS-H446-096","RHS-H446-097","RHS-H446-098","RHS-H446-099"]){const r=bank.get(id),html=feedbackMarkup(r,config[id],{includeFeedback:false});assert.equal(r.visual_status,"not_required",id);assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);assert.doesNotMatch(html,/rhs-feedback-notes/);}
+ const r=bank.get("RHS-H446-117"),m=groupModel(r,config[r.rhs_question_id]);assert.equal(m.groups.filter(g=>g.credited).length,5);assert.equal(m.groups.find(g=>g.label==="All four instance attributes").anchor.split("\n").length,4);assert.equal(m.groups.find(g=>g.label==="All four corresponding assignments").anchor.split("\n").length,4);
+});
