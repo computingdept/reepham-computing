@@ -1277,12 +1277,12 @@ function paintJourneyMarks(){
  if($("journeyScore"))$("journeyScore").textContent=score.correct+" / "+score.maximum+" correct. "+(score.correct===score.maximum?"All correct.":"Review highlighted cells and check again.");
 }
 function journeyEvidenceLines(e){
- const j=e.journey,score=journeyScore();
- return ["Learning journey (student self-confirmation)","I Do: "+(j.plan?"Plan opened":"Not opened"),"We Do: "+(j.step===current.req.length?"Scaffold opened":"Not opened"),"You Do: "+(j.written?"Code written and run (self-reported)":"Code not confirmed"),"Trace score: "+(score?score.correct+" / "+score.maximum:"Not checked")];
+ const j=e.journey,score=journeyScore(),n=labEvidenceCounts(current);
+ return ["Learning journey (section access and recorded evidence)","I Do: "+(j.plan?"Plan opened":"Not opened"),"We Do: "+(j.step===current.req.length?"Scaffold opened":"Not opened"),"You Do: "+(n.testsDone===current.tests.length&&n.ownDone===n.ownTotal?"Test results recorded (student-reported)":"Test evidence incomplete"),"Trace score: "+(score?score.correct+" / "+score.maximum:"Not checked")];
 }
 function journeyReadyToExport(){
  const j=labEvidence(current).journey,n=labEvidenceCounts(current);
- return j.plan&&j.step===current.req.length&&j.written&&n.testsDone===current.tests.length&&n.ownDone===n.ownTotal&&n.traceDone===n.traceTotal&&j.checked&&!!journeyAnswer;
+ return j.plan&&j.step===current.req.length&&n.testsDone===current.tests.length&&n.ownDone===n.ownTotal&&n.traceDone===n.traceTotal&&j.checked&&!!journeyAnswer;
 }
 function recordJourneyCopy(){const j=labEvidence(current).journey;j.copied=true;saveLabEvidence(current);refreshJourney();}
 function refreshJourney(){
@@ -1290,11 +1290,9 @@ function refreshJourney(){
  const j=labEvidence(current).journey,n=labEvidenceCounts(current),scaffoldDone=j.step===current.req.length,testsDone=n.testsDone===current.tests.length&&n.ownDone===n.ownTotal;
  const ready=journeyReadyToExport();$("journeyEvidence").disabled=!ready;$("notebookExport").hidden=false;
  $("copyNotebookEntry").title=ready?"Copy your evidence to OneNote":"Complete the three phases and check your trace to unlock copying";
- for(const [id,done] of [["planSolution",j.plan],["labWrite",scaffoldDone],["journeyYouDo",j.written&&testsDone&&j.checked]]){const mark=$(id).querySelector(".journey-phase-mark");mark.textContent=done?"✓":"";mark.setAttribute("aria-label",id!=="journeyYouDo"?(done?"Opened":"Not opened"):(done?"Completed":"Not completed"));}
+ for(const [id,done] of [["planSolution",j.plan],["labWrite",scaffoldDone],["journeyYouDo",testsDone&&n.traceDone===n.traceTotal&&j.checked&&!!journeyAnswer]]){const mark=$(id).querySelector(".journey-phase-mark");mark.textContent=done?"✓":"";mark.setAttribute("aria-label",id!=="journeyYouDo"?(done?"Opened":"Not opened"):(done?"Completed":"Not completed"));}
  const check=$("journeyCheck");if(check)check.disabled=!journeyAnswer||n.traceDone!==n.traceTotal;
  const score=$("journeyScore");if(score&&!journeyAnswer)score.textContent="Trace marking unavailable. Reload to try again.";
- $("journeyWriteDone").textContent=j.written?"✓ Code written and run":"Mark code written and run";
- $("journeyWriteDone").disabled=j.written;
  $("journeyCopyStatus").textContent=j.copied?"✓ Evidence copied. Paste into OneNote and add your finished code.":"";
  $("completion").hidden=true;
 }
@@ -1323,7 +1321,7 @@ function setupJourney(c){
  }
  scaffold.addEventListener("toggle",()=>{if(scaffold.open&&j.step!==c.req.length){j.step=c.req.length;saveLabEvidence(c);refreshJourney();}});
  const independent=el("details",undefined,"lab-section");independent.id="journeyYouDo";independent.append(el("summary"));setJourneyPhaseIcon(independent.firstElementChild,"independent","3. Independent practice — You Do");scaffold.after(independent);
- const write=el("div",undefined,"journey-independent-write");write.append(el("h3","Write code"),el("p","Complete the challenge in the ERL editor. Run your finished program independently.","notebook-note"),button("journeyWriteDone","Mark code written and run",()=>{j.written=true;saveLabEvidence(c);refreshJourney();}));ref.querySelector("summary").textContent="ERL syntax support";ref.open=false;independent.append(write,ref,tests,trace);
+ const write=el("div",undefined,"journey-independent-write");write.append(el("h3","Write code"),el("p","Complete the challenge in the ERL editor. Run your finished program independently.","notebook-note"));ref.querySelector("summary").textContent="ERL syntax support";ref.open=false;independent.append(write,ref,tests,trace);
  tests.querySelector("summary").textContent="Test code — record results";
  trace.querySelector("summary").textContent="Trace code — check at the end";
  $("labReflection").hidden=true;

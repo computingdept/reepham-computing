@@ -86,7 +86,8 @@ jobs:
             assert.equal(await p.evaluate(()=>labEvidence(current).journey.step===current.req.length),true);
             await p.locator('#labWrite summary').click();
             await p.locator('#journeyYouDo summary').click();
-            await p.locator('#journeyWriteDone').click();
+            assert.equal(await p.locator('#journeyWriteDone').count(),0);
+            assert.notEqual(await p.locator('#journeyYouDo .journey-phase-mark').textContent(),'✓');
             assert.equal(await p.locator('#copyNotebookEntry').isVisible(),true);
             assert.equal(await p.locator('#copyNotebookEntry').isDisabled(),true);
             assert.equal(await p.locator('#journeyEvidence summary').count(),0);
