@@ -18,3 +18,7 @@ Run local HTTP server at repository root and open /qa/exam-feedback/index.html. 
 - Release gate: audit coverage and exclusions, execution tests, anchor/fingerprint and mark-count checks, stale-data rejection, specialist layout preservation, and classroom TV/compact/mobile reveal and selector regression. Keep previews opt-in until reviewed.
 
 **Completion evidence required:** question IDs reviewed, counts with one/two/three solutions and reasons for exclusions, validated solution records, test results and classroom preview links. No alternative solution authoring or live deployment has been performed by this audit entry.
+
+## Deferred second pass: level-of-response extended answers
+
+**Agreed; pending current annotation pass.** Three eight-mark extended-response questions have been flagged; reconfirm IDs and source marking modes before implementation. Review all source-defined level-of-response questions across J277 and H446, not tariff alone. Preserve question IDs, model answers and local maxima. Use the relevant OCR level descriptors, achieved band and justification instead of individual green ticks. Do not invent examiner comments or unjustified exact marks. Keep verified OCR feedback distinct from teaching guidance. Validate dedicated presentation and classroom layout. No changes to current first-pass annotation scope or live delivery.
