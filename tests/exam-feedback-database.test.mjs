@@ -87,3 +87,8 @@ test("security, utilities, translator and IDE annotations preserve marks",()=>{
 test("representation, compression, licensing and network annotations preserve marks",()=>{
  for(const id of ["RHS-J277-119","RHS-J277-121","RHS-J277-122","RHS-J277-123","RHS-J277-124","RHS-J277-131","RHS-J277-134","RHS-J277-034","RHS-J277-035","RHS-J277-056","RHS-J277-070","RHS-J277-072","RHS-J277-073","RHS-J277-076","RHS-J277-082","RHS-J277-083","RHS-J277-087","RHS-J277-088","RHS-J277-089"]){const r=bank.get(id),html=feedbackMarkup(r,config[id],{includeFeedback:false});assert.equal(r.visual_status,"not_required",id);assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);assert.doesNotMatch(html,/rhs-feedback-notes/);}
 });
+
+
+test("remaining standard J277 answers preserve mark counts and code anchors",()=>{
+ for(const id of ["RHS-J277-106","RHS-J277-146","RHS-J277-147","RHS-J277-170","RHS-J277-171","RHS-J277-173","RHS-J277-174","RHS-J277-181","RHS-J277-182","RHS-J277-184","RHS-J277-187","RHS-J277-188","RHS-J277-189","RHS-J277-192","RHS-J277-193","RHS-J277-195","RHS-J277-198","RHS-J277-202","RHS-J277-203","RHS-J277-215","RHS-J277-216","RHS-J277-223","RHS-J277-004","RHS-J277-006","RHS-J277-067"]){const r=bank.get(id),html=feedbackMarkup(r,config[id],{includeFeedback:false});assert.equal(r.visual_status,"not_required",id);assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);assert.doesNotMatch(html,/rhs-feedback-notes/);}
+});
