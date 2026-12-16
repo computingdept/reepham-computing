@@ -270,6 +270,10 @@ body:not(.workspace) footer{margin-top:24px;font-size:12px}
 .journey-pilot .journey-phase-tile .journey-phase-icon{color:inherit;width:19px;height:19px;flex:0 0 19px}
 .journey-pilot .journey-phase-tile svg{width:19px;height:19px}
 .journey-pilot .journey-phase-title{flex:1;min-width:0}
+.journey-pilot .journey-phase-mark{color:var(--green);font-weight:700}
+.journey-pilot .journey-scaffold-step{padding:8px 0;border-bottom:1px solid var(--line)}
+.journey-pilot .journey-scaffold-step p{margin:4px 0}
+.journey-pilot #journeyScaffoldDone{width:100%;margin-top:8px}
 </style></head><body><main>
 <header><a href="/exercise/paper2/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Paper 2 Skills</a><span class="course">RHS Computing · J277</span></header>
 <div class="mast"><h1>Coding Lab</h1><p>Homework booklets: <a href="homework/year-10-coding-homework.pdf">Year 10 (PDF)</a> · <a href="homework/year-11-coding-homework.pdf">Year 11 (PDF)</a></p></div>
@@ -1221,8 +1225,8 @@ function renderLabEvidence(c){
   body.replaceChildren(el("p","Trace the supplied program after completing your code. Enter each value; use a dash (–) for no change or no value. Do not leave a cell empty.","notebook-note"),el("p",tr.question),journeyPilot?traceCodeImage(tr.code):el("pre",tr.code.map((line,i)=>(i+1)+"  "+line).join("\n"),"trace-code"));
   const counter=el("p","","evidence-progress");counter.id="labEvidenceTraceProgress";counter.setAttribute("aria-live","polite");
   const scroll=el("div",undefined,"trace-scroll"),nav=el("div",undefined,"trace-navigation"),previous=el("button","‹ Previous"),next=el("button","Next ›"),pageLabel=el("span","","muted");
-  previous.type=next.type="button";nav.append(previous,pageLabel,next);body.append(counter,scroll,nav);
-  let page=0;const pageSize=12,pages=Math.ceil(tr.execution.length/pageSize);
+  previous.type=next.type="button";nav.append(previous,pageLabel,next);body.append(counter,scroll);if(!journeyPilot)body.append(nav);
+  let page=0;const pageSize=journeyPilot?tr.execution.length:12,pages=Math.ceil(tr.execution.length/pageSize);
   function showPage(){
    const table=el("table",undefined,"trace-evidence-table"),thead=el("thead"),head=el("tr"),tbody=el("tbody");
    for(const h of tr.headers){const th=el("th",h);th.scope="col";head.append(th)}thead.append(head);
@@ -1281,15 +1285,17 @@ function recordJourneyCopy(){const j=labEvidence(current).journey;j.copied=true;
 function refreshJourney(){
  if(!journeyPilot||!current||!$("journeyPlanDone"))return;
  const j=labEvidence(current).journey,n=labEvidenceCounts(current),scaffoldDone=j.step===current.req.length,testsDone=n.testsDone===current.tests.length&&n.ownDone===n.ownTotal;
- $("journeyPlanDone").textContent=j.plan?"✓ Plan reviewed":"Plan reviewed — continue";
+ $("journeyPlanDone").textContent=j.plan?"✓ Plan reviewed":"Mark plan reviewed";
  $("journeyPlanDone").disabled=j.plan;
- $("labWrite").hidden=!j.plan;$("journeyYouDo").hidden=!scaffoldDone;
- $("labTerminal").hidden=!j.written;$("labTrace").hidden=!j.written||!testsDone;
- $("journeyEvidence").hidden=!journeyReadyToExport();
+ $("journeyScaffoldDone").textContent=scaffoldDone?"✓ Scaffold reviewed":"Mark scaffold reviewed";
+ $("journeyScaffoldDone").disabled=scaffoldDone;
+ const ready=journeyReadyToExport();$("notebookExport").hidden=!ready;
+ $("journeyEvidencePending").hidden=ready;
+ for(const [id,done] of [["planSolution",j.plan],["labWrite",scaffoldDone],["journeyYouDo",j.written&&testsDone&&j.checked]]){const mark=$(id).querySelector(".journey-phase-mark");mark.textContent=done?"✓":"";mark.setAttribute("aria-label",done?"Completed":"Not completed");}
  const check=$("journeyCheck");if(check)check.disabled=!journeyAnswer||n.traceDone!==n.traceTotal;
  const score=$("journeyScore");if(score&&!journeyAnswer)score.textContent="Trace marking unavailable. Reload to try again.";
  $("journeySummary").textContent=(j.plan?"✓":"1")+" Plan · "+(scaffoldDone?"✓":"2")+" Scaffold · "+(j.written&&testsDone&&j.checked?"✓":"3")+" Independent practice";
- $("journeyWriteDone").textContent=j.written?"✓ Code written and run":"Code written and run — continue";
+ $("journeyWriteDone").textContent=j.written?"✓ Code written and run":"Mark code written and run";
  $("journeyWriteDone").disabled=j.written;
  $("journeyCopyStatus").textContent=j.copied?"✓ Evidence copied. Paste into OneNote and add your finished code.":"";
  $("completion").hidden=true;
@@ -1301,7 +1307,7 @@ function setJourneyPhaseIcon(summary,kind,label){
  icon.setAttribute("aria-hidden","true");
  icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+journeyPhaseIcons[kind]+'</svg>';
  tile.append(icon,el("span",names[kind]));
- summary.replaceChildren(tile,el("span",label.replace(/^[123]\. /,"").replace(/ — (I Do|We Do|You Do)$/,""),"journey-phase-title"));
+ summary.replaceChildren(tile,el("span",label.replace(/^[123]\. /,"").replace(/ — (I Do|We Do|You Do)$/,""),"journey-phase-title"),el("span","","journey-phase-mark"));
 }
 function setupJourney(c){
  const j=labEvidence(c).journey;
@@ -1310,28 +1316,25 @@ function setupJourney(c){
  const status=el("p","","journey-summary");status.id="journeySummary";plan.before(status);
  const button=(id,label,fn)=>{const b=el("button",label,"primary");b.type="button";b.id=id;b.addEventListener("click",fn);return b;};
  setJourneyPhaseIcon(plan.querySelector("summary"),"model","1. Plan your solution — I Do");
- plan.open=!j.plan;plan.append(button("journeyPlanDone","Plan reviewed — continue",()=>{j.plan=true;saveLabEvidence(c);refreshJourney();plan.open=false;scaffold.open=true;}));
+ plan.open=false;plan.append(button("journeyPlanDone","Mark plan reviewed",()=>{j.plan=true;saveLabEvidence(c);refreshJourney();}));
  setJourneyPhaseIcon(scaffold.querySelector("summary"),"together","2. Scaffolded code — We Do");
  const body=el("div",undefined,"journey-scaffold");scaffold.replaceChildren(scaffold.firstElementChild,body);
- const stepLabel=el("p","","evidence-progress"),req=el("p"),hint=el("p","","notebook-note"),run=el("p","","notebook-note"),next=button("journeyStepNext","Next step",()=>{j.step=Math.min(j.step+1,c.req.length);saveLabEvidence(c);renderStep();refreshJourney();if(j.step===c.req.length){scaffold.open=false;$("journeyYouDo").open=true;}});
- const back=button("journeyStepBack","Previous step",()=>{if(j.step>0){j.step--;j.written=false;j.checked=false;j.copied=false;saveLabEvidence(c);renderStep();refreshJourney();}});
- const actions=el("div",undefined,"journey-buttons");actions.append(back,next);body.append(stepLabel,req,hint,run,actions);
- function renderStep(){
-  const i=Math.min(j.step,c.req.length-1),done=j.step===c.req.length;
-  stepLabel.textContent=done?"✓ All scaffolded steps reviewed":"Step "+(i+1)+" / "+c.req.length;
-  req.textContent=c.req[i];hint.textContent="Guidance: "+c.inlineHints[i];run.textContent="Try it: "+c.developmentChecks[i];next.textContent=i===c.req.length-1?"Finish scaffold":"Next step";next.disabled=done;back.disabled=j.step===0;
- }renderStep();
+ for(let i=0;i<c.req.length;i++){
+  const step=el("div",undefined,"journey-scaffold-step");
+  step.append(el("p",(i+1)+". "+c.req[i]),el("p","Guidance: "+c.inlineHints[i],"notebook-note"),el("p","Try it: "+c.developmentChecks[i],"notebook-note"));
+  body.append(step);
+ }
+ body.append(button("journeyScaffoldDone","Mark scaffold reviewed",()=>{j.step=c.req.length;saveLabEvidence(c);refreshJourney();}));
  const independent=el("details",undefined,"lab-section");independent.id="journeyYouDo";independent.append(el("summary"));setJourneyPhaseIcon(independent.firstElementChild,"independent","3. Independent practice — You Do");scaffold.after(independent);
- const write=el("div",undefined,"journey-independent-write");write.append(el("h3","Write code"),el("p","Complete the challenge in the ERL editor. Run your finished program independently.","notebook-note"),button("journeyWriteDone","Code written and run — continue",()=>{j.written=true;saveLabEvidence(c);refreshJourney();tests.open=true;}));independent.append(write,ref,tests,trace);
+ const write=el("div",undefined,"journey-independent-write");write.append(el("h3","Write code"),el("p","Complete the challenge in the ERL editor. Run your finished program independently.","notebook-note"),button("journeyWriteDone","Mark code written and run",()=>{j.written=true;saveLabEvidence(c);refreshJourney();}));independent.append(write,ref,tests,trace);
  tests.querySelector("summary").textContent="Test code — record results";
  trace.querySelector("summary").textContent="Trace code — check at the end";
  $("labReflection").hidden=true;
- const evidence=el("details",undefined,"lab-section");evidence.id="journeyEvidence";evidence.append(el("summary","Record evidence"),el("p","Copy your evidence to OneNote. Paste your finished ERL program as text into the code space.","notebook-note"),$("notebookExport"));const copied=el("p","","evidence-progress");copied.id="journeyCopyStatus";evidence.append(copied);independent.append(evidence);
- // The independent phase is only available after the plan and scaffold are confirmed.
- independent.open=scaffoldDoneFor(j,c);scaffold.open=j.plan&&!scaffoldDoneFor(j,c);
+ const evidence=el("details",undefined,"lab-section");evidence.id="journeyEvidence";evidence.append(el("summary","Record evidence"),el("p","Copy your evidence to OneNote. Paste your finished ERL program as text into the code space.","notebook-note"),$("notebookExport"));const pending=el("p","Review the plan and scaffold, write code, record all tests and check the trace to unlock evidence export.","notebook-note");pending.id="journeyEvidencePending";const copied=el("p","","evidence-progress");copied.id="journeyCopyStatus";evidence.append(pending,copied);independent.append(evidence);
+ // All phase headings remain available; students choose what to expand.
+ for(const panel of [plan,scaffold,independent,tests,trace,ref,evidence])panel.open=false;
  refreshJourney();paintJourneyMarks();
 }
-function scaffoldDoneFor(j,c){return j.plan&&j.step===c.req.length}
 
 function workspaceChecklist(c){
  const st=state();if(!st.testChecked)st.testChecked=c.tests.map(()=>false);if(!st.finalChecked)st.finalChecked=[];

@@ -67,13 +67,26 @@ jobs:
             assert.ok(await p.locator('#workspaceTestList input[type=checkbox]').count()>0);
             await p.evaluate(()=>sessionStorage.clear());
             await p.goto(url+'&journey=1');
-            await p.locator('#journeyPlanDone').waitFor({state:'visible'});
-            assert.equal(await p.locator('#labWrite').isVisible(),false);
-            assert.equal(await p.locator('#journeyYouDo').isVisible(),false);
+            await p.locator('#journeyYouDo summary').waitFor({state:'visible'});
+            for(const id of ['planSolution','labWrite','journeyYouDo']){
+              assert.equal(await p.locator('#'+id+' summary').isVisible(),true);
+              assert.equal(await p.locator('#'+id).evaluate(e=>e.open),false);
+            }
+            await p.locator('#planSolution summary').click();
             await p.locator('#journeyPlanDone').click();
+            assert.equal(await p.locator('#planSolution .journey-phase-mark').textContent(),'✓');
+            await p.locator('#planSolution summary').click();
+            await p.locator('#labWrite summary').click();
             const stepCount=await p.evaluate(()=>current.req.length);
-            for(let i=0;i<stepCount;i++)await p.locator('#journeyStepNext').click();
+            assert.equal(await p.locator('.journey-scaffold-step:visible').count(),stepCount);
+            assert.equal(await p.locator('#journeyStepNext').count(),0);
+            await p.locator('#journeyScaffoldDone').click();
+            await p.locator('#labWrite summary').click();
+            await p.locator('#journeyYouDo summary').click();
             await p.locator('#journeyWriteDone').click();
+            assert.equal(await p.locator('#journeyEvidence summary').isVisible(),true);
+            assert.equal(await p.locator('#notebookExport').isVisible(),false);
+            await p.locator('#labTerminal summary').click();
             const tests=p.locator('#workspaceTestList .evidence-test');
             for(let i=0;i<await tests.count();i++){
               const row=tests.nth(i);
@@ -86,23 +99,22 @@ jobs:
             assert.equal(await p.locator('#journeyCheck').isDisabled(),true);
             const answer=await p.evaluate(()=>journeyAnswer);
             const firstAttempt=answer.map(row=>row.slice());firstAttempt[0][0]='incorrect';
-            for(let page=0;page<Math.ceil(answer.length/12);page++){
-              for(const cell of await p.locator('.trace-entry').all()){
-                const i=Number(await cell.getAttribute('data-row')),j=Number(await cell.getAttribute('data-col'));
-                await cell.fill(firstAttempt[i][j]);
-              }
-              if(page+1<Math.ceil(answer.length/12))await p.locator('.trace-navigation button').last().click();
+            assert.equal(await p.locator('.trace-navigation').count(),0);
+            assert.equal(await p.locator('.trace-entry').count(),answer.flat().length);
+            for(const cell of await p.locator('.trace-entry').all()){
+              const i=Number(await cell.getAttribute('data-row')),j=Number(await cell.getAttribute('data-col'));
+              await cell.fill(firstAttempt[i][j]);
             }
             assert.equal(await p.locator('#journeyCheck').isDisabled(),false);
             await p.locator('#journeyCheck').click();
             assert.match(await p.locator('#journeyScore').textContent(),/67 \/ 68 correct/);
-            await p.locator('.trace-navigation button').first().click();
             assert.equal(await p.locator('.trace-entry').first().getAttribute('data-mark'),'incorrect');
             await p.locator('.trace-entry').first().fill(answer[0][0]);
-            assert.equal(await p.locator('#journeyEvidence').isVisible(),false);
+            assert.equal(await p.locator('#notebookExport').evaluate(e=>e.hidden),true);
             await p.locator('#journeyCheck').click();
             assert.match(await p.locator('#journeyScore').textContent(),/68 \/ 68 correct/);
-            assert.equal(await p.locator('#journeyEvidence').isVisible(),true);
+            await p.locator('#journeyEvidence summary').click();
+            assert.equal(await p.locator('#notebookExport').isVisible(),true);
             const journeyDoc=await p.evaluate(()=>currentNotebookDocument());
             assert.ok(journeyDoc.plain.includes('Trace score: 68 / 68'));
             assert.ok(!journeyDoc.plain.includes('total = total + value'));
