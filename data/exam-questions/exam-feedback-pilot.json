@@ -140,5 +140,99 @@
       ]
     ],
     "fingerprint": "7d228558"
+  },
+  "RHS-H446-059": {
+    "format": "prose",
+    "groups": [
+      [
+        "Initial S row",
+        "S | 0 | —"
+      ],
+      [
+        "Both B and A rows",
+        "B | 2 | S\nA | 3 | B"
+      ],
+      [
+        "C row",
+        "C | 8 | A"
+      ],
+      [
+        "D row",
+        "D | 10 | B"
+      ],
+      [
+        "T row",
+        "T | 11 | C"
+      ],
+      [
+        "Route AND cost",
+        "Shortest path: S → B → A → C → T\nTotal cost: 2 + 1 + 5 + 3 = 11"
+      ]
+    ],
+    "fingerprint": "8106b7ad"
+  },
+  "RHS-H446-125": {
+    "format": "prose",
+    "groups": [
+      [
+        "Initial S row",
+        "S | 0 | 9 | 9 | —"
+      ],
+      [
+        "Both A and B records",
+        "A | 4 | 7 | 11 | S\nB | 2 | 6 | 8 | S"
+      ],
+      [
+        "C record",
+        "C | 6 | 4 | 10 | B"
+      ],
+      [
+        "D record",
+        "D | 9 | 3 | 12 | B"
+      ],
+      [
+        "G record",
+        "G | 10 | 0 | 10 | C"
+      ],
+      [
+        "Route AND cost",
+        "Shortest route: S → B → C → G\nTotal cost = 2 + 4 + 4 = 10"
+      ]
+    ],
+    "fingerprint": "10cb4123"
+  },
+  "RHS-H446-381": {
+    "format": "prose",
+    "groups": [
+      [
+        "Initial L record",
+        "L | 0 | 8 | 8 | —"
+      ],
+      [
+        "M record",
+        "M | 3 | 8 | 11 | L"
+      ],
+      [
+        "N record",
+        "N | 5 | 4 | 9 | L"
+      ],
+      [
+        "P record",
+        "P | 6 | 3 | 9 | N"
+      ],
+      [
+        "Q improvement record",
+        "Q | 9 → 8 | 1 | 10 → 9 | N → P"
+      ],
+      [
+        "Z improvement record",
+        "Z | 12 → 10 | 0 | 12 → 10 | P → Q"
+      ],
+      [
+        "Route AND cost",
+        "Route: L → N → P → Q → Z\nCost = 5 + 1 + 2 + 2 = 10"
+      ]
+    ],
+    "fingerprint": "07df58e9"
   }
 }
