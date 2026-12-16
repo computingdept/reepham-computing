@@ -458,6 +458,36 @@
         target.bandedModel=true;
       }catch(error){console.warn("J277 banded feedback pilot: existing answer retained",error);}
     }
+    // Teacher opt-in: one existing linked programming alternative, no new answers.
+    if(lessonId==="162"&&new URLSearchParams(location.search).get("exam-feedback")==="1"){
+      try{
+        var target=mapped.find(q=>q.id==="RHS-J277-214");
+        var record=bank.get("RHS-J277-214");
+        if(!target?.studentModelMarkup||!record||target.marks!==6||record.visual_status!=="not_required"||
+           target.figure||target.answerFigure||target.workedAnswer||target.visualPending||
+           target.question!==record.rhs_question_text||target.rule!==record.rhs_verified_marking_rule)
+          throw Error("Alternative answer mapping changed");
+        var [solutions,alternatives,response]=await Promise.all([
+          import("/data/exam-questions/answer-solutions-loader.mjs"),
+          import("/assets/rhs-youdo/alternative-programming-preview.mjs"),
+          fetch("/data/exam-questions/alternative-programming-solutions.json",{cache:"no-store"})
+        ]);
+        if(!response.ok)throw Error("Alternative answer database unavailable");
+        var raw=await response.json();
+        var index=solutions.loadAnswerSolutions(bank,{[target.id]:raw[target.id]});
+        var choices=solutions.answerChoices(record,index);
+        if(index.rejected.length||choices.length<2)throw Error("Alternative answer requires review");
+        var models=choices.map(choice=>{
+          var template=document.createElement("template");
+          template.innerHTML=choice.solution?alternatives.alternativeMarkup(record,choice.solution):target.studentModelMarkup;
+          if(template.content.querySelectorAll(".rhs-award-tick").length!==target.marks)
+            throw Error("Incorrect alternative mark count");
+          template.content.querySelector(".rhs-feedback-total")?.remove();
+          return {number:choice.number,label:choice.label,html:template.innerHTML};
+        });
+        target.answerChoices=models;
+      }catch(error){console.warn("J277 alternative pilot: primary retained",error);}
+    }
     if(!fourQuestionReview)return mapped;
     var review=row.four_question_review;
     if(!review||review.status!=="teacher_review_pending"||review.questions.length!==2||
@@ -498,6 +528,41 @@
       if(slides.length!==groups.length+questions.length ||
          slides.some(function(node){return !node.matches(".rhs-bank-stage.youdo-question");}))
         throw new Error("Unexpected exam-bank screen structure");
+      // Attach controls only to eligible marking screens. The answer panel is
+      // the only content replaced; the question, navigation and marking rule stay fixed.
+      slides.slice(groups.length).forEach(function(stage,i){
+        var choices=questions[i]?.answerChoices;
+        if(!choices||choices.length<2)return;
+        var answer=stage.querySelector(".rhs-bank-answer-list");
+        if(!answer)return;
+        var picker=document.createElement("div");
+        picker.setAttribute("role","group");
+        picker.setAttribute("aria-label","Answer options");
+        picker.style.cssText="display:flex;gap:6px;margin:6px 0;align-items:center";
+        function select(choice){
+          answer.innerHTML=choice.html;
+          picker.querySelectorAll("button").forEach(function(b){
+            var active=Number(b.dataset.answerNumber)===choice.number;
+            b.setAttribute("aria-pressed",String(active));
+            b.style.background=active?"#222":"#fff";
+            b.style.color=active?"#fff":"#111";
+          });
+        }
+        choices.forEach(function(choice){
+          var button=document.createElement("button");
+          button.type="button";
+          button.dataset.answerNumber=String(choice.number);
+          button.textContent=String(choice.number);
+          button.title=choice.label;
+          button.setAttribute("aria-label","Answer "+choice.number+": "+choice.label);
+          button.style.cssText="min-width:2.4rem;min-height:2.2rem;border:1px solid #aaa;border-radius:5px;font:inherit;cursor:pointer";
+          button.addEventListener("click",function(event){event.stopPropagation();select(choice);});
+          button.addEventListener("keydown",function(event){if(event.key==="Enter"||event.key===" ")event.stopPropagation();});
+          picker.append(button);
+        });
+        answer.before(picker);
+        select(choices[0]);
+      });
       slides.forEach(function(node){node.hidden=true;});
       rolling.replaceChildren.apply(rolling,codeScreens.concat(slides));
       // Keep the verified answer text available if a worked SVG fails to load.
