@@ -955,5 +955,354 @@
         "status": "teacher_review_pending"
       }
     }
+  ],
+  "RHS-J277-160": [
+    {
+      "solution_id": "RHS-J277-160-ALT1",
+      "language": "OCR ERL",
+      "label": "Return immediately at either boundary",
+      "code": "function moveCharacter(direction, position)\n    if direction == \"left\" then\n        position = position - 5\n    else\n        position = position + 5\n    endif\n    if position < 1 then\n        return 1\n    endif\n    if position > 512 then\n        return 512\n    endif\n    return position\nendfunction",
+      "primary_fingerprint": "8a3a9d65",
+      "annotation": {
+        "format": "code",
+        "groups": [
+          [
+            "Use both parameters",
+            "direction, position",
+            "direction, position",
+            0
+          ],
+          [
+            "Selection",
+            "if direction == \"left\" then",
+            "if",
+            0
+          ],
+          [
+            "Left movement",
+            "position = position - 5",
+            "position - 5",
+            11
+          ],
+          [
+            "Right movement",
+            "position = position + 5",
+            "position + 5",
+            11
+          ],
+          [
+            "Both boundaries",
+            "if position < 1 then\n        return 1\n    endif\n    if position > 512 then\n        return 512\n    endif",
+            "return 512",
+            83
+          ],
+          [
+            "Return position",
+            "return position",
+            "return position",
+            0
+          ]
+        ],
+        "fingerprint": "0fec1821"
+      },
+      "validation": {
+        "method": "Execution of authored ERL subset via JavaScript translation; not a native OCR ERL runtime",
+        "cases": [
+          [
+            {
+              "args": [
+                "left",
+                1
+              ]
+            },
+            [
+              1
+            ]
+          ],
+          [
+            {
+              "args": [
+                "left",
+                6
+              ]
+            },
+            [
+              1
+            ]
+          ],
+          [
+            {
+              "args": [
+                "left",
+                7
+              ]
+            },
+            [
+              2
+            ]
+          ],
+          [
+            {
+              "args": [
+                "right",
+                507
+              ]
+            },
+            [
+              512
+            ]
+          ],
+          [
+            {
+              "args": [
+                "right",
+                508
+              ]
+            },
+            [
+              512
+            ]
+          ],
+          [
+            {
+              "args": [
+                "right",
+                512
+              ]
+            },
+            [
+              512
+            ]
+          ],
+          [
+            {
+              "args": [
+                "right",
+                100
+              ]
+            },
+            [
+              105
+            ]
+          ]
+        ],
+        "status": "teacher_review_pending"
+      }
+    }
+  ],
+  "RHS-J277-169": [
+    {
+      "solution_id": "RHS-J277-169-ALT1",
+      "language": "OCR ERL",
+      "label": "Use the first team's score as the starting maximum",
+      "code": "teamName = input(\"Enter team name or stop\")\nif teamName != \"stop\" then\n    highestScore = int(input(\"Enter score\"))\n    winningTeam = teamName\n    teamName = input(\"Enter team name or stop\")\n    while teamName != \"stop\"\n        score = int(input(\"Enter score\"))\n        if score > highestScore then\n            highestScore = score\n            winningTeam = teamName\n        endif\n        teamName = input(\"Enter team name or stop\")\n    endwhile\n    print(winningTeam)\n    print(highestScore)\nendif",
+      "primary_fingerprint": "958c0d45",
+      "annotation": {
+        "format": "code",
+        "groups": [
+          [
+            "Both inputs",
+            "highestScore = int(input(\"Enter score\"))",
+            "highestScore",
+            0
+          ],
+          [
+            "Iteration",
+            "while teamName != \"stop\"",
+            "while",
+            0
+          ],
+          [
+            "Sentinel termination",
+            "        teamName = input(\"Enter team name or stop\")\n    endwhile",
+            "teamName = input(\"Enter team name or stop\")",
+            8
+          ],
+          [
+            "Highest score",
+            "if score > highestScore then\n            highestScore = score",
+            "highestScore = score",
+            41
+          ],
+          [
+            "Corresponding team",
+            "            winningTeam = teamName",
+            "winningTeam = teamName",
+            12
+          ],
+          [
+            "Both outputs",
+            "print(winningTeam)\n    print(highestScore)",
+            "print(highestScore)",
+            23
+          ]
+        ],
+        "fingerprint": "66960170"
+      },
+      "validation": {
+        "method": "Execution of authored ERL subset via JavaScript translation; not a native OCR ERL runtime",
+        "cases": [
+          [
+            [
+              "stop"
+            ],
+            []
+          ],
+          [
+            [
+              "A",
+              -8,
+              "stop"
+            ],
+            [
+              "A",
+              -8
+            ]
+          ],
+          [
+            [
+              "A",
+              -8,
+              "B",
+              -3,
+              "C",
+              -5,
+              "stop"
+            ],
+            [
+              "B",
+              -3
+            ]
+          ],
+          [
+            [
+              "A",
+              20,
+              "B",
+              10,
+              "stop"
+            ],
+            [
+              "A",
+              20
+            ]
+          ],
+          [
+            [
+              "A",
+              1,
+              "B",
+              2,
+              "C",
+              3,
+              "stop"
+            ],
+            [
+              "C",
+              3
+            ]
+          ],
+          [
+            [
+              "A",
+              5,
+              "B",
+              5,
+              "stop"
+            ],
+            [
+              "A",
+              5
+            ]
+          ]
+        ],
+        "status": "teacher_review_pending"
+      }
+    }
+  ],
+  "RHS-J277-220": [
+    {
+      "solution_id": "RHS-J277-220-ALT1",
+      "language": "OCR ERL",
+      "label": "Return the calculated expression directly",
+      "code": "function calculatePrice(quantity)\n    return quantity * 60\nendfunction",
+      "primary_fingerprint": "37e911a2",
+      "annotation": {
+        "format": "code",
+        "groups": [
+          [
+            "Function definition",
+            "function calculatePrice",
+            "calculatePrice",
+            9
+          ],
+          [
+            "Parameter",
+            "(quantity)",
+            "quantity",
+            1
+          ],
+          [
+            "Calculation",
+            "quantity * 60",
+            "quantity * 60",
+            0
+          ],
+          [
+            "Return result",
+            "return ",
+            "return",
+            0
+          ]
+        ],
+        "fingerprint": "f3dd34c3"
+      },
+      "validation": {
+        "method": "Execution of authored ERL subset via JavaScript translation; not a native OCR ERL runtime",
+        "cases": [
+          [
+            {
+              "args": [
+                0
+              ]
+            },
+            [
+              0
+            ]
+          ],
+          [
+            {
+              "args": [
+                1
+              ]
+            },
+            [
+              60
+            ]
+          ],
+          [
+            {
+              "args": [
+                3
+              ]
+            },
+            [
+              180
+            ]
+          ],
+          [
+            {
+              "args": [
+                25
+              ]
+            },
+            [
+              1500
+            ]
+          ]
+        ],
+        "status": "teacher_review_pending"
+      }
+    }
   ]
 }
