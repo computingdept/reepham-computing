@@ -82,3 +82,8 @@ test("networking and programming terminology annotations preserve grouped marks"
 test("security, utilities, translator and IDE annotations preserve marks",()=>{
  for(const id of ["RHS-J277-157","RHS-J277-158","RHS-J277-176","RHS-J277-177","RHS-J277-204","RHS-J277-016","RHS-J277-017","RHS-J277-045","RHS-J277-079"]){const r=bank.get(id),html=feedbackMarkup(r,config[id],{includeFeedback:false});assert.equal(r.visual_status,"not_required",id);assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);assert.doesNotMatch(html,/rhs-feedback-notes/);}
 });
+
+
+test("representation, compression, licensing and network annotations preserve marks",()=>{
+ for(const id of ["RHS-J277-119","RHS-J277-121","RHS-J277-122","RHS-J277-123","RHS-J277-124","RHS-J277-131","RHS-J277-134","RHS-J277-034","RHS-J277-035","RHS-J277-056","RHS-J277-070","RHS-J277-072","RHS-J277-073","RHS-J277-076","RHS-J277-082","RHS-J277-083","RHS-J277-087","RHS-J277-088","RHS-J277-089"]){const r=bank.get(id),html=feedbackMarkup(r,config[id],{includeFeedback:false});assert.equal(r.visual_status,"not_required",id);assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);assert.doesNotMatch(html,/rhs-feedback-notes/);}
+});
