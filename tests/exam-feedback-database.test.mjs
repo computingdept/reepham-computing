@@ -1,0 +1,40 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {parseBank} from "../assets/rhs-youdo/student-answer-pilot.mjs";
+import {feedbackFingerprint,selectFeedback,feedbackMarkup,groupModel} from "../assets/rhs-youdo/exam-feedback-preview.mjs";
+const load=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
+const bank=new Map(["j277","h446"].flatMap(c=>[...parseBank(load("data/exam-questions/"+c+"-rhs-practice-drafts.csv"))]));
+const config=JSON.parse(load("data/exam-questions/exam-feedback-pilot.json"));
+test("all 635 records and 490 classifications; fingerprints valid",()=>{
+ assert.equal(bank.size,635);
+ const rows=[...bank.values()].filter(r=>r.feedback_relevance_status!=="not_applicable");
+ assert.equal(rows.length,490);
+ for(const r of rows)assert.equal(feedbackFingerprint(r),r.feedback_review_fingerprint,r.rhs_question_id);
+});
+test("all explicit tick groups remain valid and legacy duplicate notes are removed",()=>{
+ for(const [id,c] of Object.entries(config)){
+  assert.equal(c.feedback_review,undefined,id);
+  const r=bank.get(id),m=groupModel(r,c);
+  assert.equal(m.groups.filter(g=>g.credited).length,Number(r.marks),id);
+  assert.equal((feedbackMarkup(r,c).match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);
+ }
+});
+test("PIN retains OCR feedback; ROM shows adapted RHS technique only",()=>{
+ const pin=bank.get("RHS-J277-214"),rom=bank.get("RHS-H446-090");
+ assert.equal(selectFeedback(pin).status,"ocr_observation_verified");
+ assert.match(feedbackMarkup(pin,config[pin.rhs_question_id]),/OCR examiner feedback/);
+ const markup=feedbackMarkup(rom,config[rom.rhs_question_id]);
+ assert.match(markup,/RHS exam technique/);
+ assert.doesNotMatch(markup,/OCR examiner feedback/);
+});
+test("stale or suppressed feedback fails closed without removing model marks",()=>{
+ const pin=bank.get("RHS-J277-214");
+ for(const field of ["marks","rhs_question_text","model_student_answer","rhs_verified_marking_rule","rhs_examiner_insight","common_misconceptions","examiner_report_location","rhs_exam_technique"]){
+  assert.equal(selectFeedback({...pin,[field]:pin[field]+" changed"}),null,field);
+ }
+ const stale={...pin,rhs_examiner_insight:"Changed"};
+ assert.equal(selectFeedback(stale),null);
+ assert.equal((feedbackMarkup(stale,config[pin.rhs_question_id]).match(/class="rhs-award-tick"/g)||[]).length,6);
+ for(const r of bank.values())if(["not_applicable","suppressed_not_useful","teacher_only_source_note"].includes(r.feedback_relevance_status))assert.equal(selectFeedback(r),null,r.rhs_question_id);
+});

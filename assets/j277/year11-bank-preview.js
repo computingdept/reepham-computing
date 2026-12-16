@@ -390,7 +390,7 @@
         var pin=mapped.find(q=>q.id==="RHS-J277-214"), src=bank.get("RHS-J277-214");
         if(!pin||!src||pin.marks!==6||pin.figure||pin.answerFigure||pin.workedAnswer||pin.visualPending||src.visual_status!=="not_required")
           throw Error("PIN mapping or specialist layout changed");
-        var feedback=await import("/assets/rhs-youdo/exam-feedback-preview.mjs?v=20261216-feedback3");
+        var feedback=await import("/assets/rhs-youdo/exam-feedback-preview.mjs?v=20261216-feedback4");
         var configResponse=await fetch("/data/exam-questions/exam-feedback-pilot.json",{cache:"no-store"});
         if(!configResponse.ok)throw Error("Feedback configuration unavailable");
         var config=(await configResponse.json())[pin.id];
