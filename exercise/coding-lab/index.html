@@ -424,8 +424,8 @@ $("addTest").addEventListener("click",()=>{testState().testRows.push({type:"",da
 $("revealTypes").addEventListener("click",()=>{const st=testState();st.revealTypes=!st.revealTypes;$("revealTypes").textContent=st.revealTypes?"Hide test data types":"Reveal test data types";renderTests()});
 $("refine").addEventListener("input",()=>testState().refinement=$("refine").value);
 const journeyValidatedIds=new Set(["30","32","34","51","470"]);
-const params=new URLSearchParams(location.search),workspace=params.get("workspace")==="1",journeyPilot=workspace&&params.get("journey")==="1"&&journeyValidatedIds.has(params.get("id")),evidencePilot=workspace&&(params.get("evidence")==="1"||journeyPilot);
-function workspaceUrl(c,focus,construct){const q=new URLSearchParams({workspace:"1",id:c.id});if(params.get("journey")==="1"&&journeyValidatedIds.has(c.id))q.set("journey","1");else if(params.get("evidence")==="1"||params.get("journey")==="1")q.set("evidence","1");if(focus&&focus!=="all"&&matchesTopic(c,focus))q.set("focus",canonicalTopic(focus));if(construct&&construct!=="all"&&matchesConstruct(c,construct))q.set("construct",construct);return "?"+q.toString()}
+const params=new URLSearchParams(location.search),workspace=params.get("workspace")==="1",journeyReview=workspace&&params.get("journey")==="review",journeyPilot=journeyReview||workspace&&params.get("journey")==="1"&&journeyValidatedIds.has(params.get("id")),evidencePilot=workspace&&(params.get("evidence")==="1"||journeyPilot);
+function workspaceUrl(c,focus,construct){const q=new URLSearchParams({workspace:"1",id:c.id});if(params.get("journey")==="review")q.set("journey","review");else if(params.get("journey")==="1"&&journeyValidatedIds.has(c.id))q.set("journey","1");else if(params.get("evidence")==="1"||params.get("journey")==="1")q.set("evidence","1");if(focus&&focus!=="all"&&matchesTopic(c,focus))q.set("focus",canonicalTopic(focus));if(construct&&construct!=="all"&&matchesConstruct(c,construct))q.set("construct",construct);return "?"+q.toString()}
 function selectedFocus(){const f=params.get("focus");return f&&matchesTopic(current,f)?canonicalTopic(f):"Mixed skills"}
 // Pilot trace tables follow one existing terminal test, not a new test case.
 function notebookTrace(c){
@@ -1230,7 +1230,7 @@ function renderLabEvidence(c){
  const tr=notebookTrace(c),panel=$("labTrace"),body=panel.querySelector(".lab-trace-body");
  panel.hidden=!tr;
  if(tr){
-  body.replaceChildren(el("p",journeyPilot?"Enter a value only when it changes. Leave all other cells blank. Check your trace when ready.":"Trace the supplied program after completing your code. Enter each value; use a dash (–) for no change or no value. Do not leave a cell empty.","notebook-note"),el("p",tr.question),journeyPilot?traceCodeImage(tr.code):el("pre",tr.code.map((line,i)=>(i+1)+"  "+line).join("\n"),"trace-code"));
+  body.replaceChildren(el("p",journeyPilot?journeyTraceInstructions(c,tr):"Trace the supplied program after completing your code. Enter each value; use a dash (–) for no change or no value. Do not leave a cell empty.","notebook-note"),el("p",tr.question),journeyPilot?traceCodeImage(tr.code):el("pre",tr.code.map((line,i)=>(i+1)+"  "+line).join("\n"),"trace-code"));
   const counter=el("p","","evidence-progress");counter.id="labEvidenceTraceProgress";counter.setAttribute("aria-live","polite");
   const scroll=el("div",undefined,"trace-scroll"),nav=el("div",undefined,"trace-navigation"),previous=el("button","‹ Previous"),next=el("button","Next ›"),pageLabel=el("span","","muted");
   previous.type=next.type="button";nav.append(previous,pageLabel,next);body.append(counter,scroll);if(!journeyPilot)body.append(nav);
@@ -1256,10 +1256,15 @@ function renderLabEvidence(c){
 
 
 let journeyAnswer=null;
+function journeyRecordMatches(c,r){
+ const tr=notebookTrace(c);
+ return !!tr&&!!r&&r.legacy_id===c.id&&r.code===c.code&&r.input===tr.input&&JSON.stringify(r.headers)===JSON.stringify(tr.headers)&&JSON.stringify(r.execution)===JSON.stringify(tr.execution)&&Array.isArray(r.rows)&&r.rows.length===tr.execution.length&&r.rows.every(row=>Array.isArray(row)&&row.length===tr.headers.length-1&&row.every(v=>typeof v==="string"));
+}
 async function loadJourneyAnswer(c){
+ journeyAnswer=null;
  try{const response=await fetch("../../data/database/coding_lab/qa/worked-traces-pilot.json",{cache:"no-cache"});if(!response.ok)throw Error("Answer unavailable");
- const data=await response.json(),tr=notebookTrace(c),r=data.records.find(x=>x.legacy_id===c.id);
- if(!r||r.code!==c.code||r.input!==tr.input||JSON.stringify(r.headers)!==JSON.stringify(tr.headers)||JSON.stringify(r.execution)!==JSON.stringify(tr.execution)||r.rows.length!==tr.execution.length||r.rows.some(row=>row.length!==tr.headers.length-1))throw Error("Trace answer does not match source");
+ const data=await response.json(),r=data.records.find(x=>x.legacy_id===c.id);
+ if(!journeyRecordMatches(c,r))throw Error("Trace answer does not match source");
  journeyAnswer=r.rows;
  }catch(e){console.warn("Worked trace unavailable",e)}
 }
@@ -1269,17 +1274,48 @@ function traceCodeImage(lines){
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'"><rect width="100%" height="100%" fill="#f1f6f3"/><g font-family="Consolas,monospace" font-size="14" fill="#172c24" xml:space="preserve">'+lines.map((line,i)=>'<text x="12" y="'+(22+i*21)+'" fill="#63756c">'+(i+1)+'</text><text x="42" y="'+(22+i*21)+'">'+escape(line)+'</text>').join("")+'</g></svg>';
  const wrap=el("div",undefined,"journey-code-image"),img=el("img");img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);img.alt="Numbered ERL trace program: "+lines.map((line,i)=>(i+1)+" "+line).join("; ");img.draggable=false;wrap.append(img);return wrap;
 }
-function normJourney(v){return String(v).trim().replace(/^[-–—]$/,"")}
-function journeyTraceAttempted(){return !!journeyAnswer&&journeyAnswer.every((row,i)=>row.every((v,j)=>!normJourney(v)||!!normJourney(labEvidence(current).trace[i][j])))}
-function journeyCellCorrect(i,j){return !!journeyAnswer&&normJourney(labEvidence(current).trace[i][j])===normJourney(journeyAnswer[i][j])}
+function journeyTraceInstructions(c,tr){
+ const notes=["Record assigned values and outputs. Leave cells blank when there is no value to record. For condition or read-only expression columns, record the result when evaluated."];
+ if(c.code.includes('""'))notes.push('Use "" for an empty string.');
+ const arrays=[...c.code.matchAll(/^array\s+(\w+)\[/gm)].map(m=>m[1]);
+ if(tr.headers.some(h=>arrays.includes(h)))notes.push('For a whole-array column, use [8, ?, ?]; ? means not assigned yet. Quote text values, and use nested brackets for 2D arrays.');
+ if(tr.headers.some(h=>h.endsWith(".txt lines")))notes.push('Write Empty file on creation; after each write, separate file lines with /.');
+ notes.push("Check your trace when ready.");
+ return notes.join(" ");
+}
+function normJourney(v){return String(v).trim()}
+function compactJourneyArray(value){
+ let quoted=false,escaped=false,result="";
+ for(const ch of value){
+  if(quoted){result+=ch;if(escaped)escaped=false;else if(ch==="\\")escaped=true;else if(ch==='"')quoted=false;}
+  else if(ch==='"'){quoted=true;result+=ch;}
+  else if(!/\s/.test(ch))result+=ch;
+ }
+ return quoted||escaped?null:result;
+}
+function journeyValuesMatch(actual,expected,header){
+ const a=normJourney(actual),e=normJourney(expected);
+ // A plain hyphen is a real character, not a missing value.
+ if(e==="–")return a===""||a==="–"||a==="—";
+ if(e.startsWith("[")&&e.endsWith("]"))return a.startsWith("[")&&a.endsWith("]")&&compactJourneyArray(a)===compactJourneyArray(e);
+ if(header.endsWith(".txt lines")&&e.includes(" / "))return a.split(/\s*\/\s*/).join(" / ")===e;
+ return a===e;
+}
+function journeyTraceAttempted(){
+ if(!journeyAnswer)return false;
+ const trace=labEvidence(current).trace;
+ return journeyAnswer.every((row,i)=>row.every((v,j)=>v==="–"||!!normJourney(trace[i][j])&&!/^[–—]$/.test(normJourney(trace[i][j]))));
+}
+function journeyCellCorrect(i,j){return !!journeyAnswer&&journeyValuesMatch(labEvidence(current).trace[i][j],journeyAnswer[i][j],notebookTrace(current).headers[j+1])}
 function journeyScore(){
  if(!journeyAnswer||!labEvidence(current).journey.checked)return null;
- const rows=labEvidence(current).trace;return {correct:rows.reduce((n,row,i)=>n+row.filter((_,j)=>journeyCellCorrect(i,j)).length,0),maximum:rows.flat().length};
+ const rows=labEvidence(current).trace,headers=notebookTrace(current).headers;return {correct:rows.reduce((n,row,i)=>n+row.filter((v,j)=>journeyValuesMatch(v,journeyAnswer[i][j],headers[j+1])).length,0),maximum:rows.flat().length};
 }
 function clearJourneyMarks(){document.querySelectorAll(".trace-entry").forEach(i=>{i.removeAttribute("data-mark");i.removeAttribute("aria-invalid")});const score=$("journeyScore");if(score)score.textContent="";}
 function paintJourneyMarks(){
  const score=journeyScore();if(!score){clearJourneyMarks();return;}
- document.querySelectorAll(".trace-entry[data-row]").forEach(i=>{const ok=journeyCellCorrect(Number(i.dataset.row),Number(i.dataset.col));i.dataset.mark=ok?"correct":"incorrect";i.setAttribute("aria-invalid",String(!ok));});
+ const trace=labEvidence(current).trace,headers=notebookTrace(current).headers;
+ document.querySelectorAll(".trace-entry[data-row]").forEach(cell=>{const i=Number(cell.dataset.row),j=Number(cell.dataset.col),ok=journeyValuesMatch(trace[i][j],journeyAnswer[i][j],headers[j+1]);cell.dataset.mark=ok?"correct":"incorrect";cell.setAttribute("aria-invalid",String(!ok));});
  if($("journeyScore"))$("journeyScore").textContent=score.correct===score.maximum?"All correct.":"Review the red cells and check again.";
 }
 function journeyEvidenceLines(e){
