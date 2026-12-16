@@ -56,3 +56,12 @@ test("new Year 11 annotation batch preserves awarded mark counts without unconfi
   assert.doesNotMatch(html,/rhs-feedback-notes/);
  }
 });
+
+test("second J277 annotation batch preserves grouped credits and hides unconfirmed source notes",()=>{
+ for(const id of ["RHS-J277-110","RHS-J277-114","RHS-J277-132","RHS-J277-148","RHS-J277-149","RHS-J277-150","RHS-J277-156","RHS-J277-160","RHS-J277-167","RHS-J277-168","RHS-J277-205","RHS-J277-207","RHS-J277-208","RHS-J277-025","RHS-J277-032","RHS-J277-037","RHS-J277-042","RHS-J277-041","RHS-J277-096","RHS-J277-097","RHS-J277-094","RHS-J277-095","RHS-J277-052","RHS-J277-053"]){
+  const r=bank.get(id),c=config[id],html=feedbackMarkup(r,c,{includeFeedback:false});
+  assert.equal(r.visual_status,"not_required",id);
+  assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);
+  assert.doesNotMatch(html,/rhs-feedback-notes/);
+ }
+});
