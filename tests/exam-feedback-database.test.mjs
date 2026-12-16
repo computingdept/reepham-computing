@@ -69,3 +69,7 @@ test("second J277 annotation batch preserves grouped credits and hides unconfirm
 test("file handling, validation and debugging annotations preserve grouped marks",()=>{
  for(const id of ["RHS-J277-100","RHS-J277-103","RHS-J277-104","RHS-J277-113","RHS-J277-152","RHS-J277-159","RHS-J277-164","RHS-J277-209","RHS-J277-050","RHS-J277-043","RHS-J277-092","RHS-J277-093"]){const r=bank.get(id),html=feedbackMarkup(r,config[id],{includeFeedback:false});assert.equal(r.visual_status,"not_required",id);assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);assert.doesNotMatch(html,/rhs-feedback-notes/);}
 });
+
+test("CPU, embedded systems and programming annotations preserve grouped marks",()=>{
+ for(const id of ["RHS-J277-108","RHS-J277-137","RHS-J277-139","RHS-J277-140","RHS-J277-210","RHS-J277-220","RHS-J277-221","RHS-J277-224","RHS-J277-085","RHS-J277-046","RHS-J277-090","RHS-J277-031"]){const r=bank.get(id),html=feedbackMarkup(r,config[id],{includeFeedback:false});assert.equal(r.visual_status,"not_required",id);assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);assert.doesNotMatch(html,/rhs-feedback-notes/);}
+});
