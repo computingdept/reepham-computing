@@ -123,3 +123,8 @@ test("H446 networking, OS, representation and data structure annotations preserv
 test("H446 trees, algorithms, OOP and processor annotations preserve marks",()=>{
  for(const id of ["RHS-H446-208","RHS-H446-209","RHS-H446-211","RHS-H446-219","RHS-H446-220","RHS-H446-221","RHS-H446-222","RHS-H446-223","RHS-H446-224","RHS-H446-228","RHS-H446-229","RHS-H446-230","RHS-H446-231","RHS-H446-233","RHS-H446-234","RHS-H446-235","RHS-H446-236","RHS-H446-239","RHS-H446-242","RHS-H446-244","RHS-H446-245","RHS-H446-246","RHS-H446-249","RHS-H446-250","RHS-H446-251","RHS-H446-252"]){const r=bank.get(id),html=feedbackMarkup(r,config[id],{includeFeedback:false});assert.equal(r.visual_status,"not_required",id);assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);assert.doesNotMatch(html,/rhs-feedback-notes/);}
 });
+
+
+test("H446 transaction, representation, translation and scheduling annotations preserve marks",()=>{
+ for(const id of ["RHS-H446-253","RHS-H446-260","RHS-H446-261","RHS-H446-262","RHS-H446-263","RHS-H446-264","RHS-H446-265","RHS-H446-266","RHS-H446-267","RHS-H446-270","RHS-H446-271","RHS-H446-276","RHS-H446-277","RHS-H446-278","RHS-H446-279","RHS-H446-280","RHS-H446-282","RHS-H446-284","RHS-H446-285","RHS-H446-287","RHS-H446-288","RHS-H446-289","RHS-H446-291"]){const r=bank.get(id),html=feedbackMarkup(r,config[id],{includeFeedback:false});assert.equal(r.visual_status,"not_required",id);assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);assert.doesNotMatch(html,/rhs-feedback-notes/);}
+});
