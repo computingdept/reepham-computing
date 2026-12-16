@@ -113,3 +113,8 @@ test("H446 hardware, networking, OOP and data protection annotations preserve ma
 test("H446 data structures, complexity, computational thinking and software annotations preserve marks",()=>{
  for(const id of ["RHS-H446-120","RHS-H446-122","RHS-H446-126","RHS-H446-130","RHS-H446-131","RHS-H446-134","RHS-H446-135","RHS-H446-137","RHS-H446-138","RHS-H446-139","RHS-H446-140","RHS-H446-141","RHS-H446-142","RHS-H446-143","RHS-H446-147","RHS-H446-148","RHS-H446-149","RHS-H446-151","RHS-H446-154","RHS-H446-160","RHS-H446-161","RHS-H446-162","RHS-H446-165","RHS-H446-166"]){const r=bank.get(id),html=feedbackMarkup(r,config[id],{includeFeedback:false});assert.equal(r.visual_status,"not_required",id);assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);assert.doesNotMatch(html,/rhs-feedback-notes/);}
 });
+
+
+test("H446 networking, OS, representation and data structure annotations preserve marks",()=>{
+ for(const id of ["RHS-H446-167","RHS-H446-168","RHS-H446-169","RHS-H446-170","RHS-H446-171","RHS-H446-177","RHS-H446-179","RHS-H446-180","RHS-H446-181","RHS-H446-182","RHS-H446-183","RHS-H446-184","RHS-H446-185","RHS-H446-188","RHS-H446-189","RHS-H446-190","RHS-H446-191","RHS-H446-196","RHS-H446-198","RHS-H446-200","RHS-H446-206"]){const r=bank.get(id),html=feedbackMarkup(r,config[id],{includeFeedback:false});assert.equal(r.visual_status,"not_required",id);assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);assert.doesNotMatch(html,/rhs-feedback-notes/);}
+});
