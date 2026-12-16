@@ -1,0 +1,88 @@
+name: Publish approved December 2026 coding homework
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-approved-coding-homework.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: approved-coding-homework-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify the approved successful release build and artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/"$GITHUB_REPOSITORY"/actions/runs/49790641194 > /tmp/approved-run.json
+          gh api repos/"$GITHUB_REPOSITORY"/actions/artifacts/16994818832 > /tmp/approved-artifact.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open('/tmp/approved-run.json'))
+          a=json.load(open('/tmp/approved-artifact.json'))
+          assert r['head_sha']=='8da6906241595a745699d782eaf24f1fc4e6e781'
+          assert r['status']=='completed' and r['conclusion']=='success'
+          assert a['id']==16994818832 and a['name']=='coding-homework-student-editions' and not a['expired']
+          assert a['workflow_run']['id']==r['id']
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: coding-homework-student-editions
+          run-id: 49790641194
+          github-token: ${{ github.token }}
+          path: approved-output
+      - name: Validate the exact approved PDFs again
+        run: |
+          sudo apt-get install -y poppler-utils
+          python3 tools/coding_homework/check-pdf.py approved-output
+          for year in 10 11; do
+            pdf="approved-output/year-$year-coding-homework.pdf"
+            pdftotext "$pdf" "/tmp/year-$year.txt"
+            if grep -Ei 'REVIEW DRAFT|NOT FOR DISTRIBUTION' "/tmp/year-$year.txt"; then exit 1; fi
+          done
+      - name: Install approved PDFs and add links to the Coding Lab landing view
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil, json
+          root=Path('exercise/coding-lab')
+          dest=root/'homework'
+          paths=[dest/f'year-{y}-coding-homework.pdf' for y in (10,11)]
+          source=Path('approved-output')
+          report=json.loads((source/'page-map.json').read_text())
+          assert {b['year'] for b in report}=={10,11}
+          assert all(b['pages']==52 and b['review_only'] is False for b in report)
+          p=root/'index.html'
+          s=p.read_text()
+          old='<div class="mast"><h1>Coding Lab</h1></div>'
+          new='<div class="mast"><h1>Coding Lab</h1><p>Homework booklets: <a href="homework/year-10-coding-homework.pdf">Year 10 (PDF)</a> · <a href="homework/year-11-coding-homework.pdf">Year 11 (PDF)</a></p></div>'
+          if all(p.exists() for p in paths) and new in s:
+              assert all(p.read_bytes()==(source/p.name).read_bytes() for p in paths), 'Different published edition already exists'
+          else:
+              assert not any(p.exists() for p in paths), 'Existing PDF must not be overwritten automatically'
+              assert s.count(old)==1, 'Coding Lab landing markup changed'
+              dest.mkdir(parents=True,exist_ok=True)
+              for f in paths:
+                  shutil.copyfile(source/f.name,f)
+              # Byte-preserving replacement: no modifications to the challenge bank or workspace.
+              original=p.read_bytes()
+              assert original.count(old.encode())==1
+              p.write_bytes(original.replace(old.encode(),new.encode(),1))
+          PY
+      - name: Commit the approved release to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- exercise/coding-lab/index.html exercise/coding-lab/homework/year-10-coding-homework.pdf exercise/coding-lab/homework/year-11-coding-homework.pdf
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish teacher-approved Year 10 and Year 11 coding homework booklets"
+          git push origin HEAD:main
