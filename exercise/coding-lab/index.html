@@ -1261,7 +1261,7 @@ function normJourney(v){return String(v).trim().replace(/^[-–—]$/,"–")}
 function journeyCellCorrect(i,j){return !!journeyAnswer&&normJourney(labEvidence(current).trace[i][j])===normJourney(journeyAnswer[i][j])}
 function journeyScore(){
  if(!journeyAnswer||!labEvidence(current).journey.checked)return null;
- const rows=labEvidence(current).trace;return {correct:rows.reduce((n,row,i)=>n+row.filter((_,j)=>journeyCellCorrect(i,j)).length,maximum:rows.flat().length};
+ const rows=labEvidence(current).trace;return {correct:rows.reduce((n,row,i)=>n+row.filter((_,j)=>journeyCellCorrect(i,j)).length,0),maximum:rows.flat().length};
 }
 function clearJourneyMarks(){document.querySelectorAll(".trace-entry").forEach(i=>{i.removeAttribute("data-mark");i.removeAttribute("aria-invalid")});const score=$("journeyScore");if(score)score.textContent="";}
 function paintJourneyMarks(){
