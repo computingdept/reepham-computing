@@ -37,3 +37,19 @@ jobs:
         with:
           name: coding-homework-review-drafts
           path: review-output/
+      - name: Generate student-ready release candidates
+        run: node tools/coding_homework/generate.mjs release-output --release
+      - name: Render and audit student editions
+        run: node tools/coding_homework/render-review.mjs release-output
+      - name: Check student PDF pagination and review markings
+        run: |
+          python3 tools/coding_homework/check-pdf.py release-output
+          for pdf in release-output/*.pdf; do
+            pdftotext "$pdf" "${pdf%.pdf}.txt"
+            if grep -Ei 'REVIEW DRAFT|NOT FOR DISTRIBUTION' "${pdf%.pdf}.txt"; then exit 1; fi
+            rm "${pdf%.pdf}.txt"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coding-homework-student-editions
+          path: release-output/
