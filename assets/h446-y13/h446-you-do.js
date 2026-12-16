@@ -342,7 +342,17 @@
     "252":[["RHS-H446-001",3],["RHS-H446-080",1]],
     "253":[["RHS-H446-336",2,"One mark per distinct accurate performance factor."],["RHS-H446-249",3,"One mark for overlapping fetch/decode, another for execute being overlapped, and one for concurrent progress of different instructions. Multiple CPU cores are not required."],["RHS-H446-398",2,"One mark for overlapping instructions/reduced idle stages and one for throughput gain. Do not claim a single instruction has fewer stages."]],
     "254":[["RHS-H446-244",2,"One mark for shared memory for code and data and one for shared bus/access or stored-program detail."],["RHS-H446-245",1],["RHS-H446-010",4,"Two fully paired comparisons of different architectural features. Two marks per comparison when both systems are correctly contrasted; four total."]],
-    "255":[["RHS-H446-012",4,"Award two marks per full, same-feature RISC-versus-CISC comparison; maximum four. Listing unrelated statements without a matched contrast does not earn full comparison credit."]]
+    "255":[["RHS-H446-012",4,"Award two marks per full, same-feature RISC-versus-CISC comparison; maximum four. Listing unrelated statements without a matched contrast does not earn full comparison credit."]],
+    "224":[["RHS-H446-208",2,"One mark for locating the leaf, one for clearing its parent's link (and optional cleanup)."],["RHS-H446-209",4,"Four points: root comparison; equality action; correct left/right selection; repeat and terminate on found/null."]],
+    "226":[["RHS-H446-211",2]],
+    "227":[["RHS-H446-298",4,"Two feature-and-purpose pairs, with one mark for the writing feature and use, and one for the test/debug feature and use (four marks total)."]],
+    "228":[["RHS-H446-375",3]],
+    "229":[["RHS-H446-375",3],["RHS-H446-392",2,"One mark for parent-to-child inheritance and one for applying reuse to the gallery/workshop."],["RHS-H446-242",4]],
+    "230":[["RHS-H446-239",2]],
+    "231":[["RHS-H446-297",2]],
+    "238":[["RHS-H446-309",3],["RHS-H446-310",2]],
+    "239":[["RHS-H446-311",2,"One mark for keeping reusable data, one for specific faster access/reduced computation benefit."],["RHS-H446-299",2]],
+    "240":[["RHS-H446-319",3],["RHS-H446-234",2]]
   };
   const pointPreviewLesson=location.pathname.match(/^\/lessons\/h446\/lesson-(\d{3})\/(?:index\.html)?$/)?.[1];
   if(pointPreviewMappings[pointPreviewLesson]&&new URLSearchParams(location.search).get("exam-feedback")==="1"){
