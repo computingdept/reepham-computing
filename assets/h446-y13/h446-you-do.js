@@ -233,6 +233,65 @@
     })().catch(error=>console.warn("H446 student-answer pilot: original answers retained",error));
   }
 
+  // Teacher opt-in: one source-matched nine-mark AO teaching example.
+  if(/^\/lessons\/h446\/lesson-270\/(?:index\.html)?$/.test(location.pathname)&&
+     new URLSearchParams(location.search).get("exam-feedback")==="1"){
+    (async()=>{
+      const id="RHS-H446-014",marks=9;
+      const [renderer,banded,bankResponse,configResponse]=await Promise.all([
+        import("/assets/rhs-youdo/student-answer-pilot.mjs?v=20261216-student-pilot2"),
+        import("/assets/rhs-youdo/banded-response-preview.mjs?v=20261216-band2"),
+        fetch("/data/exam-questions/h446-rhs-practice-drafts.csv",{cache:"no-store"}),
+        fetch("/data/exam-questions/banded-response-preview.json",{cache:"no-store"})
+      ]);
+      if(!bankResponse.ok||!configResponse.ok)throw Error("Banded response source unavailable");
+      const record=renderer.parseBank(await bankResponse.text()).get(id);
+      const config=(await configResponse.json())[id];
+      renderer.selectModel(record,id,marks);
+      if(config?.range_status!=="stored_guidance"||config?.teaching_annotations?.kind!=="AO")
+        throw Error("Banded response configuration requires review");
+      const cards=root.querySelectorAll('.youdo-question[data-rhs-bank-id="RHS-H446-014"]');
+      if(cards.length!==1)throw Error("Unexpected banded response mapping");
+      const card=cards[0],prompt=card.querySelector(".youdo-question-prompt"),solution=card.querySelector(".youdo-solution");
+      const heading=solution?.querySelector(":scope > strong");
+      const answer=solution?.querySelector(":scope > p.rhs-y13-answer");
+      const marking=solution?.querySelector(":scope > p.rhs-y13-marking");
+      const context=prompt?.querySelector(".rhs-y13-context");
+      const task=prompt?.querySelector(".rhs-y13-task");
+      const normalize=s=>String(s).replace(/\s+/g," ").trim();
+      if(!context||!task||!heading||!answer||!marking||
+         normalize(context.textContent+"\n"+task.textContent)!==normalize(record.rhs_question_text)||
+         normalize(marking.textContent.replace(/^Marking:\s*/i,""))!==normalize(record.rhs_verified_marking_rule)||
+         !/\b9 MARKS?\b/i.test(heading.textContent)||
+         card.querySelector("pre,table,svg,img,figure"))throw Error("Banded response prompt or layout mismatch");
+      const template=document.createElement("template");
+      template.innerHTML=banded.bandedResponseMarkup(record,config);
+      const model=template.content.firstElementChild;
+      if(!model?.matches(".rhs-banded-response")||
+         !model.querySelector(".rhs-band-teaching-legend")||
+         model.querySelector(".rhs-award-tick"))throw Error("Banded response presentation requires review");
+      const sheets=["unannotated-model-answer.css?v=20261216-model1","banded-response-preview.css?v=20261216-band2"].map(url=>{
+        const sheet=document.createElement("link");
+        sheet.rel="stylesheet";
+        sheet.href="/assets/rhs-youdo/"+url;
+        return sheet;
+      });
+      try{
+        await Promise.all(sheets.map(sheet=>new Promise((resolve,reject)=>{
+          sheet.onload=resolve;sheet.onerror=()=>reject(Error("Banded stylesheet unavailable"));
+          document.head.append(sheet);
+        })));
+      }catch(error){sheets.forEach(sheet=>sheet.remove());throw error;}
+      const details=document.createElement("details");
+      const summary=document.createElement("summary");
+      summary.textContent="Teacher answer points";
+      details.append(summary,answer.cloneNode(true));
+      heading.textContent="STUDENT MODEL ANSWER · PREVIEW · 9 MARKS";
+      answer.replaceWith(model);
+      marking.replaceWith(details);
+    })().catch(error=>console.warn("H446 banded feedback pilot: original answer retained",error));
+  }
+
   // Choose stable, ordered groups. Never split a question or change its content.
   // Measure the actual cards at their real desktop size, before displaying them.
   // All temporary visibility and dataset values are restored synchronously.
