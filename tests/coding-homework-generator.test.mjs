@@ -4,6 +4,8 @@ import {mkdtemp,readFile,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {generate} from "../tools/coding_homework/generate.mjs";
+import {qrMatrix,qrSVG} from "../tools/coding_homework/qr.mjs";
+import {createHash} from "node:crypto";
 test("two 52-page drafts with 24 correctly facing pairs",async()=>{
  const dir=await mkdtemp(join(tmpdir(),"coding-homework-"));
  try{const report=await generate(dir);assert.equal(report.length,2);
@@ -160,4 +162,41 @@ test("combined front cover includes all 24 completion boxes, six due dates and s
   assert.ok(html.includes('data-kind="testing-reference" data-page="3"'));
   assert.equal(b.assignments[0].design,4);assert.equal(b.assignments.at(-1).code,51);assert.equal(b.pages,52);
  }}finally{await rm(dir,{recursive:true,force:true});}
+});
+
+
+test("QR matrix matches an independently generated version 4-L reference",()=>{
+ const url="https://rhsccs.org/exercise/coding-lab/?workspace=1&id=32";
+ const matrix=qrMatrix(url);
+ assert.equal(matrix.length,33);assert.ok(matrix.every(row=>row.length===33));
+ const digest=createHash("sha256").update(matrix.flat().map(v=>v?"1":"0").join("")).digest("hex");
+ assert.equal(digest,"71f99268cc55feda891403f48069a9d6f885b426bafcf96cbee1703b903575b9");
+ assert.throws(()=>qrMatrix("a".repeat(79)));
+});
+
+test("every design page links to the exact legacy Coding Lab workspace",async()=>{
+ const dir=await mkdtemp(join(tmpdir(),"coding-homework-qr-"));
+ try{
+  const root=new URL("../data/database/coding_lab/",import.meta.url);
+  const read=async p=>JSON.parse(await readFile(new URL(p,root),"utf8"));
+  const manifest=await read("manifest.json"),assignments=await read("homework/assignments.json");
+  const implementations=(await Promise.all(manifest.tables.implementations.map(read))).flat();
+  let checked=0;
+  for(const b of await generate(dir)){
+   const html=await readFile(join(dir,b.file),"utf8");
+   for(const a of b.assignments){
+    const page=html.split('data-kind="design" data-page="'+a.design+'" data-assignment="'+a.assignment+'"')[1].split("</section>")[0];
+    const assignment=assignments.find(x=>x.id===a.assignment);
+    const v=implementations.find(x=>x.id===assignment.implementation_id);
+    const url="https://rhsccs.org/exercise/coding-lab/?"+new URLSearchParams({workspace:"1",id:v.legacy_id}).toString();
+    assert.ok(page.includes('href="'+url.replace(/&/g,"&amp;")+'"'),a.assignment);
+    assert.ok(page.includes(qrSVG(url)),a.assignment);
+    assert.ok(page.includes("Paper first. Code second."));
+    assert.ok(!page.includes("structured algorithm steps"));
+    assert.match(page,/Complete your flowchart|Draw your flowchart/);
+    checked++;
+   }
+  }
+  assert.equal(checked,48);
+ }finally{await rm(dir,{recursive:true,force:true});}
 });
