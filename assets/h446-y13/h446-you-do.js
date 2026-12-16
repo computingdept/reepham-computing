@@ -352,7 +352,17 @@
     "231":[["RHS-H446-297",2]],
     "238":[["RHS-H446-309",3],["RHS-H446-310",2]],
     "239":[["RHS-H446-311",2,"One mark for keeping reusable data, one for specific faster access/reduced computation benefit."],["RHS-H446-299",2]],
-    "240":[["RHS-H446-319",3],["RHS-H446-234",2]]
+    "240":[["RHS-H446-319",3],["RHS-H446-234",2]],
+    "202":[["RHS-H446-106",1],["RHS-H446-107",1],["RHS-H446-108",2],["RHS-H446-360",2]],
+    "204":[["RHS-H446-026",2,"One mark for the half-adder's two-bit/no-carry-in limitation; one for the full-adder's third carry-in bit."]],
+    "205":[["RHS-H446-200",1]],
+    "206":[["RHS-H446-151",3],["RHS-H446-206",2],["RHS-H446-373",2]],
+    "207":[["RHS-H446-389",2,"One mark for smaller subproblems and one for solving/composing them into overall sorted result."]],
+    "208":[["RHS-H446-234",2],["RHS-H446-405",2,"One mark for safe string initialisation/concatenation and one for empty-case detection."],["RHS-H446-406",3,"One mark per genuinely different and relevant role of iteration/selection, maximum three."]],
+    "210":[["RHS-H446-298",4,"Two feature-and-purpose pairs, with one mark for the writing feature and use, and one for the test/debug feature and use (four marks total)."]],
+    "211":[["RHS-H446-130",2],["RHS-H446-068",2]],
+    "215":[["RHS-H446-043",2]],
+    "217":[["RHS-H446-388",5,"One mark per distinct accurate pivot/partition/recursive/termination step, up to five. Handle ties consistently."],["RHS-H446-047",3],["RHS-H446-389",2,"One mark for smaller subproblems and one for solving/composing them into overall sorted result."]]
   };
   const pointPreviewLesson=location.pathname.match(/^\/lessons\/h446\/lesson-(\d{3})\/(?:index\.html)?$/)?.[1];
   if(pointPreviewMappings[pointPreviewLesson]&&new URLSearchParams(location.search).get("exam-feedback")==="1"){
