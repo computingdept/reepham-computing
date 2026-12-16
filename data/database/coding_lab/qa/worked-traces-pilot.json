@@ -1249,6 +1249,1254 @@
           "true"
         ]
       ]
+    },
+    {
+      "legacy_id": "56",
+      "input": "6",
+      "headers": [
+        "Line",
+        "quantity",
+        "total",
+        "total <= 10",
+        "Output"
+      ],
+      "execution": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "code": "quantity = int(input(\"Quantity\"))\ntotal = quantity * 2\nif total <= 10 then\n    print(\"Affordable\")\nelse\n    print(\"Too expensive\")\nendif",
+      "rows": [
+        [
+          "6",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "12",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "false",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Too expensive"
+        ]
+      ]
+    },
+    {
+      "legacy_id": "57",
+      "input": "0",
+      "headers": [
+        "Line",
+        "index",
+        "score",
+        "score >= 12",
+        "Output"
+      ],
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10
+      ],
+      "code": "array scores[3]\nscores[0] = 8\nscores[1] = 12\nscores[2] = 15\nindex = int(input(\"Index\"))\nscore = scores[index]\nif score >= 12 then\n    print(\"Prize\")\nelse\n    print(\"No prize\")\nendif",
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "0",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "8",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "false",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "No prize"
+        ]
+      ]
+    },
+    {
+      "legacy_id": "58",
+      "input": "0, 1",
+      "headers": [
+        "Line",
+        "row",
+        "col",
+        "seat",
+        "Output"
+      ],
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        12
+      ],
+      "code": "array seats[2,2]\nseats[0,0] = 0\nseats[0,1] = 1\nseats[1,0] = 1\nseats[1,1] = 0\nrow = int(input(\"Row\"))\ncol = int(input(\"Column\"))\nseat = seats[row,col]\nif seat == 0 then\n    print(\"Free\")\nelse\n    print(\"Booked\")\nendif",
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "0",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "1",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Booked"
+        ]
+      ]
+    },
+    {
+      "legacy_id": "59",
+      "input": "11",
+      "headers": [
+        "Line",
+        "years",
+        "age (parameter)",
+        "allowed",
+        "Output"
+      ],
+      "execution": [
+        4,
+        5,
+        1,
+        2,
+        6,
+        9
+      ],
+      "code": "function eligible(age)\n    return age >= 12\nendfunction\nyears = int(input(\"Age\"))\nallowed = eligible(years)\nif allowed then\n    print(\"Allowed\")\nelse\n    print(\"Adult needed\")\nendif",
+      "rows": [
+        [
+          "11",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "11",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "false",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Adult needed"
+        ]
+      ]
+    },
+    {
+      "legacy_id": "60",
+      "input": "CLOSED",
+      "headers": [
+        "Line",
+        "status",
+        "status == OPEN",
+        "Output"
+      ],
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "code": "statusFile = open(\"status.txt\")\nstatus = statusFile.readLine()\nstatusFile.close()\nif status == \"OPEN\" then\n    print(\"Office open\")\nelse\n    print(\"Office closed\")\nendif",
+      "rows": [
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "CLOSED",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "false",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Office closed"
+        ]
+      ]
+    },
+    {
+      "legacy_id": "61",
+      "input": "6",
+      "headers": [
+        "Line",
+        "roll",
+        "roll == 6",
+        "Output"
+      ],
+      "execution": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "code": "roll = random(1,6)\nprint(roll)\nif roll == 6 then\n    print(\"Bonus\")\nelse\n    print(\"No bonus\")\nendif",
+      "rows": [
+        [
+          "6",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "6"
+        ],
+        [
+          "–",
+          "true",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Bonus"
+        ]
+      ]
+    },
+    {
+      "legacy_id": "62",
+      "input": "123E",
+      "headers": [
+        "Line",
+        "member",
+        "status",
+        "status == A",
+        "Output"
+      ],
+      "execution": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "code": "member = input(\"Record\")\nstatus = member.substring(3,1)\nif status == \"A\" then\n    print(\"Active member\")\nelse\n    print(\"Expired member\")\nendif",
+      "rows": [
+        [
+          "123E",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "E",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "false",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Expired member"
+        ]
+      ]
+    },
+    {
+      "legacy_id": "63",
+      "input": "ABC",
+      "headers": [
+        "Line",
+        "code",
+        "size",
+        "size == 4",
+        "Output"
+      ],
+      "execution": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "code": "code = input(\"Registration code\")\nsize = code.length\nif size == 4 then\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif",
+      "rows": [
+        [
+          "ABC",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "false",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Invalid"
+        ]
+      ]
+    },
+    {
+      "legacy_id": "64",
+      "input": "9, 10, 21",
+      "headers": [
+        "Line",
+        "i",
+        "temperature",
+        "inRange",
+        "Output"
+      ],
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        4
+      ],
+      "code": "for i = 1 to 3\n    temperature = int(input(\"Temperature\"))\n    inRange = (temperature >= 10) AND (temperature <= 20)\n    print(inRange)\nnext i",
+      "rows": [
+        [
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "9",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "false",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "false"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "10",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "true",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "true"
+        ],
+        [
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "21",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "false",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "false"
+        ]
+      ]
+    },
+    {
+      "legacy_id": "65",
+      "input": "1",
+      "headers": [
+        "Line",
+        "row",
+        "col",
+        "Output"
+      ],
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        9,
+        10,
+        9,
+        10
+      ],
+      "code": "array pixels[2,3]\npixels[0,0] = 1\npixels[0,1] = 2\npixels[0,2] = 3\npixels[1,0] = 4\npixels[1,1] = 5\npixels[1,2] = 6\nrow = int(input(\"Row\"))\nfor col = 0 to 2\n    print(pixels[row,col])\nnext col",
+      "rows": [
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "4"
+        ],
+        [
+          "–",
+          "1",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "5"
+        ],
+        [
+          "–",
+          "2",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "6"
+        ]
+      ]
+    },
+    {
+      "legacy_id": "66",
+      "input": "2",
+      "headers": [
+        "Line",
+        "times",
+        "i",
+        "Output"
+      ],
+      "execution": [
+        4,
+        5,
+        6,
+        1,
+        2,
+        5,
+        6,
+        1,
+        2
+      ],
+      "code": "procedure welcome()\n    print(\"Welcome\")\nendprocedure\ntimes = int(input(\"Repetitions\"))\nfor i = 1 to times\n    welcome()\nnext i",
+      "rows": [
+        [
+          "2",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Welcome"
+        ],
+        [
+          "–",
+          "2",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Welcome"
+        ]
+      ]
+    },
+    {
+      "legacy_id": "67",
+      "input": "Hello / Welcome",
+      "headers": [
+        "Line",
+        "message",
+        "Output"
+      ],
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4,
+        2,
+        6
+      ],
+      "code": "file = open(\"messages.txt\")\nwhile NOT file.endOfFile()\n    message = file.readLine()\n    print(message)\nendwhile\nfile.close()",
+      "rows": [
+        [
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–"
+        ],
+        [
+          "Hello",
+          "–"
+        ],
+        [
+          "–",
+          "Hello"
+        ],
+        [
+          "–",
+          "–"
+        ],
+        [
+          "Welcome",
+          "–"
+        ],
+        [
+          "–",
+          "Welcome"
+        ],
+        [
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–"
+        ]
+      ]
+    },
+    {
+      "legacy_id": "68",
+      "input": "2, 6, 1",
+      "headers": [
+        "Line",
+        "i",
+        "roll",
+        "Output"
+      ],
+      "execution": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3
+      ],
+      "code": "for i = 1 to 3\n    roll = random(1,6)\n    print(roll)\nnext i",
+      "rows": [
+        [
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "2"
+        ],
+        [
+          "2",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "6",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "6"
+        ],
+        [
+          "3",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "1"
+        ]
+      ]
+    },
+    {
+      "legacy_id": "69",
+      "input": "123A, 007E",
+      "headers": [
+        "Line",
+        "i",
+        "member",
+        "memberID",
+        "Output"
+      ],
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        4
+      ],
+      "code": "for i = 1 to 2\n    member = input(\"Record\")\n    memberID = member.substring(0,3)\n    print(memberID)\nnext i",
+      "rows": [
+        [
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "123A",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "123",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "123"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "007E",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "007",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "007"
+        ]
+      ]
+    },
+    {
+      "legacy_id": "70",
+      "input": "ABC, ABCD",
+      "headers": [
+        "Line",
+        "code",
+        "length != 4",
+        "Output"
+      ],
+      "execution": [
+        1,
+        2,
+        3,
+        2,
+        5
+      ],
+      "code": "code = input(\"Registration code\")\nwhile code.length != 4\n    code = input(\"Try again\")\nendwhile\nprint(\"Valid\")",
+      "rows": [
+        [
+          "ABC",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "true",
+          "–"
+        ],
+        [
+          "ABCD",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "false",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Valid"
+        ]
+      ]
+    },
+    {
+      "legacy_id": "71",
+      "input": "wrong, code7",
+      "headers": [
+        "Line",
+        "password",
+        "password != code7",
+        "Output"
+      ],
+      "execution": [
+        1,
+        2,
+        3,
+        2,
+        5
+      ],
+      "code": "password = input(\"Training password\")\nwhile password != \"code7\"\n    password = input(\"Try again\")\nendwhile\nprint(\"Access granted\")",
+      "rows": [
+        [
+          "wrong",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "true",
+          "–"
+        ],
+        [
+          "code7",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "false",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Access granted"
+        ]
+      ]
+    },
+    {
+      "legacy_id": "72",
+      "input": "Alex, C2",
+      "headers": [
+        "Line",
+        "visitorName",
+        "roomCode",
+        "Output"
+      ],
+      "execution": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "code": "visitorName = input(\"Visitor name\")\nroomCode = input(\"Room\")\nprint(visitorName)\nprint(roomCode)",
+      "rows": [
+        [
+          "Alex",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "C2",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Alex"
+        ],
+        [
+          "–",
+          "–",
+          "C2"
+        ]
+      ]
+    },
+    {
+      "legacy_id": "73",
+      "input": "1, 30",
+      "headers": [
+        "Line",
+        "minutesPerHour",
+        "hours",
+        "extraMinutes",
+        "totalMinutes",
+        "Output"
+      ],
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "code": "const minutesPerHour = 60\nhours = int(input(\"Hours\"))\nextraMinutes = int(input(\"Extra minutes\"))\ntotalMinutes = hours * minutesPerHour + extraMinutes\nprint(totalMinutes)",
+      "rows": [
+        [
+          "60",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "30",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "90",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "90"
+        ]
+      ]
+    },
+    {
+      "legacy_id": "74",
+      "input": "2, 1",
+      "headers": [
+        "Line",
+        "adultPrice",
+        "childPrice",
+        "adultTickets",
+        "childTickets",
+        "totalCost",
+        "Output"
+      ],
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "code": "const adultPrice = 8\nconst childPrice = 5\nadultTickets = int(input(\"Adult tickets\"))\nchildTickets = int(input(\"Child tickets\"))\ntotalCost = adultTickets * adultPrice + childTickets * childPrice\nprint(totalCost)",
+      "rows": [
+        [
+          "8",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "5",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "21",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "21"
+        ]
+      ]
+    },
+    {
+      "legacy_id": "75",
+      "input": "N",
+      "headers": [
+        "Line",
+        "memberPrice",
+        "standardPrice",
+        "membership",
+        "Output"
+      ],
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "code": "const memberPrice = 2\nconst standardPrice = 3\nmembership = input(\"Member? Y/N\")\nif membership == \"Y\" then\n    print(memberPrice)\nelse\n    print(standardPrice)\nendif",
+      "rows": [
+        [
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "N",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "3"
+        ]
+      ]
+    },
+    {
+      "legacy_id": "76",
+      "input": "21",
+      "headers": [
+        "Line",
+        "roomCapacity",
+        "attendeeCount",
+        "Output"
+      ],
+      "execution": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "code": "const roomCapacity = 20\nattendeeCount = int(input(\"Attendees\"))\nif attendeeCount <= roomCapacity then\n    print(\"Fits\")\nelse\n    print(\"Too many\")\nendif",
+      "rows": [
+        [
+          "20",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "21",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Too many"
+        ]
+      ]
     }
   ]
 }
