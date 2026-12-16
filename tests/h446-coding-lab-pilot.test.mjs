@@ -1,0 +1,30 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {validateCodingLab} from "../data/database/coding_lab/loader.mjs";
+const root=new URL("../data/database/coding_lab/",import.meta.url);
+const read=async name=>JSON.parse(await readFile(new URL(name,root),"utf8"));
+test("isolated H446 pilot uses existing registry and one challenge per level and paradigm",async()=>{
+ const [bundle,languages,curricula,j277]=await Promise.all(["h446-pilot.json","languages.json","curricula.json","manifest.json"].map(read));
+ const db=validateCodingLab(bundle.manifest,{challenges:bundle.challenges,implementations:bundle.implementations,languages,curricula});
+ assert.equal(db.implementations.size,8);
+ assert.equal(bundle.manifest.counts.tests,28);
+ assert.equal(j277.counts.challenges,515);
+ assert.equal(j277.counts.implementations,515);
+ assert.ok(!j277.tables.implementations.some(p=>p.includes("h446-pilot")));
+ for(const paradigm of ["procedural","oop"]){
+  const rows=bundle.implementations.filter(v=>v.paradigm===paradigm);
+  assert.deepEqual(rows.map(v=>v.source_fields.level),[1,2,3,4]);
+  for(const v of rows){
+   const f=v.source_fields;
+   assert.ok(v.id.startsWith("h446-pilot-"));
+   assert.equal(v.language_id,"csharp");
+   assert.deepEqual(v.curriculum_ids,["h446"]);
+   for(const key of ["starter","code","reference"])assert.ok(typeof f[key]==="string"&&f[key].length>10,key);
+   for(const key of ["req","tests","hints","topics"])assert.ok(f[key].length>0,key);
+   assert.ok(f.tests.every(t=>t.type&&t.input&&t.expected));
+   assert.ok(f.trace.rows.every(r=>r.length===f.trace.headers.length));
+   assert.ok(paradigm==="oop"?f.classes.length:f.design.length);
+  }
+ }
+});
