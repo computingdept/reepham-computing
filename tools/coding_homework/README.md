@@ -16,3 +16,6 @@ Five short Year 10 sequence/selection code pages now include trace tables below 
 
 ## Whole-homework trace audit
 All 48 assignments classified: 23 full traces, 11 initial contiguous excerpts, 14 omitted with documented reasons. Excerpts stop at the stated teaching point and do not claim to be full traces. File/random prompts are preserved from the original trace context. No code or trace data is duplicated; no changes to the frozen bank, writing rows or page count. This is a review draft; automated print validation and teacher visual review remain necessary.
+
+## Trace print-fit correction
+Workflow 49764047466 passed model-linked trace regression and 52-page PDF checks for both books, but reported 25 overflowing pages. The new policy uses 16 full traces, 5 meaningful prefixes and 27 online-only traces. Four crowded exercises have shorter meaningful prefixes; remaining large overflows are omitted rather than reducing code-writing space. Minor overflows are addressed by tighter surrounding spacing and concise repeated instructions. Code rows remain 7.5 mm and trace rows 7 mm. No source content changed. Requires another successful print workflow and visual approval.
