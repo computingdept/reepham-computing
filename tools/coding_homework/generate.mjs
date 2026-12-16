@@ -17,6 +17,30 @@ function challengeSupport(v,c){
  const number=String(Number(c.id.slice(5))).padStart(3,"0");
  return '<div class="challenge-support"><h3>Paper first. Code second.</h3><p>Practising on paper prepares you for the exam. Have a go first, then test, debug and improve your code online.</p>'+qrSVG(url)+'<p><strong>Coding Lab · Challenge '+esc(number)+'</strong></p><a href="'+esc(url)+'">rhsccs.org/exercise/coding-lab/<wbr>?'+esc(url.split("?")[1])+'</a></div>';
 }
+const CHEAT_SHEET_CSS=".page[data-kind=back] .body{gap:1.8mm}.cheat-title{font-size:19pt;margin:0}.cheat-intro{font-size:9.5pt;margin:0}.cheat-grid{display:grid;grid-template-columns:1fr 1fr;gap:4mm}.cheat-column{display:flex;flex-direction:column;gap:1.5mm;min-width:0}.cheat-block{border-top:1px solid #777;padding-top:1mm}.cheat-block h3{font-size:10.5pt;margin:0 0 .6mm}.cheat-block pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:9pt/1.18 Consolas,monospace}.cheat-block p{margin:.6mm 0 0;font:9pt/1.2 Arial,sans-serif}.cheat-source{font-size:8.5pt;margin:0}";
+const cheatColumns=[
+ [
+ ["Variables, data types and comments", 'count = 7             // integer\nprice = 2.5           // real\nready = true          // Boolean\nletter = "B"          // character\nname = "Sam"          // string\nconst limit = 10      // constant\nglobal total = 0      // global',"Local variables belong to a subprogram."],
+ ["Input, output and casting",'name = input("Name")\nage = int(input("Age"))\nprint(name + str(age))\nfloat("2.5")          // 2.5\nreal("2.5")           // 2.5\nbool("True")          // true',"input reads text; casting changes its type."],
+ ["Operators",'7 + 3 = 10     7 - 3 = 4\n7 * 3 = 21     8 / 2 = 4\n2 ^ 3 = 8      7 DIV 3 = 2\n7 MOD 3 = 1\n==  !=  <  <=  >  >=\n(age >= 12 AND age <= 16)\nready OR finished\nNOT ready',"Examples on the first four lines show results, not assignment statements. Use = to assign, == to compare."],
+ ["Selection",'if score >= 80 then\n    print("Gold")\nelseif score >= 50 then\n    print("Silver")\nelse\n    print("Bronze")\nendif',"Choose a branch using conditions."],
+ ["Switch / case",'switch choice:\n    case 1:\n        print("Start")\n    default:\n        print("Exit")\nendswitch',"Choose using a specific value."],
+ ["Count-controlled iteration",'for i = 1 to 5\n    print(i)\nnext i\nfor i = 10 to 2 step -2\n    print(i)\nnext i',"Both endpoints are included; step sets the change."],
+ ["Condition-controlled iteration",'n = 0\nwhile n < 3\n    n = n + 1\nendwhile\ndo\n    age = int(input("Age"))\nuntil age >= 0',"while checks first; do/until checks last."]
+ ],
+ [
+ ["String handling",'word = "Coding"\nword.length           // 6\nword.substring(1,3)   // "odi"\nword.left(2)          // "Co"\nword.right(2)         // "ng"\nword.upper            // "CODING"\nword.lower            // "coding"\nword + " Lab"         // join\nASC("B")              // 66\nCHR(66)               // "B"',"Indices begin at 0; substring uses start and length."],
+ ["1D and 2D arrays / records",'array scores[3]\nscores[0] = 8\narray marks = [4, 7, 9]\narray grid[2,3]\ngrid[1,2] = 6\nprint(grid[1,2])',"Fixed size, one data type, zero-based. A 2D array can represent rows (records) and columns (fields)."],
+ ["Procedures and functions",'procedure show(score)\n    print(score)\nendprocedure\nshow(8)\nfunction triple(n)\n    return n * 3\nendfunction\nanswer = triple(4)\nfunction same(values)\n    return values\nendfunction\ncopy = same(marks)',"Parameters pass data in; functions return data. Arrays can be passed and returned."],
+ ["File handling",'newFile("notes.txt")\nf = open("notes.txt")\nf.writeLine("Hello")\nf.close()\nf = open("notes.txt")\nwhile NOT f.endOfFile()\n    print(f.readLine())\nendwhile\nf.close()',"writeLine appends; readLine reads the next line. Close files when finished."],
+ ["Random numbers",'dice = random(1,6)\nr = random(0.0,1.0)',"Integer bounds give integers; real bounds give reals. Bounds included."],
+ ["SQL (not ERL)",'SELECT Name, Score\nFROM Players\nWHERE Score >= 50',"Select fields from records that match a condition."],
+ ["Exam reminders", '',"Indent nested code. Give variables meaningful names. Initialise totals and counters. Check array bounds. See pages 2–3 for worked examples."]
+ ]
+];
+function cheatSheet(){
+ return '<h2 class="cheat-title">OCR J277 · Coding cheat sheet</h2><p class="cheat-intro">Keep this beside you during homework and revision. Each example is a separate pattern, not one complete program.</p><div class="cheat-grid">'+cheatColumns.map(col=>'<div class="cheat-column">'+col.map(([title,code,note])=>'<div class="cheat-block"><h3>'+esc(title)+'</h3>'+(code?'<pre>'+esc(code)+'</pre>':'')+'<p>'+esc(note)+'</p></div>').join("")+'</div>').join("")+'</div><p class="cheat-source">Based on Cambridge OCR J277 specification v3.1, sections 2.2 and 3c. Original worked examples. <a href="https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf">ocr.org.uk/j277</a></p>';
+}
 const toolkitGroups={"28":[2,2,2,2],"31":[2,6],"34":[2,5,2],"29":[2,2,2,2],"32":[2,6],"35":[2,5,2],"30":[2,2],"55":[3,3],"36":[2,5],"46":[2,2],"37":[2,2],"40":[4,2],"81":[2,2],"190":[3,3],"225":[2,2]};
 function topToolkit(s,id){
  if(!s.toolkit_text.length)return "";
@@ -115,9 +139,9 @@ export async function generate(output){
    add("code",heading(a,c,"Code & Test")+'<div class="code-page'+(print.long?' code-long':'')+'">'+tool+'<p class="task-instruction"><strong>Write your code.</strong> '+(print.mode==="complete_lines"?"Complete the missing lines of OCR ERL. Use the printed code to help you. Indent clearly.":print.mode==="complete_code"?"Complete the missing code.":"Write your own OCR ERL solution. Indent code clearly.")+'</p>'+print.table+'</div>'+tests+printTrace(a,model,tracePolicy),a,s.optional_extension);
    map.push({assignment:a.id,design:d,code:d+1});
   }
-  add("back",'<p>Reepham Computing · Coding Lab</p>');if(pages.length!==52)throw Error("Page count");
+  add("back",cheatSheet());if(pages.length!==52)throw Error("Page count");
   const file="year-"+year+"-coding-homework-review.html";
-  await writeFile(resolve(output,file),'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Year '+year+' Coding Lab review</title><style>'+CSS+PRINT_CODE_CSS+COMPACT_WORKBOOK_CSS+FRONT_MATTER_CSS+CHALLENGE_SUPPORT_CSS+'</style></head><body>'+pages.join("\n")+'</body></html>');
+  await writeFile(resolve(output,file),'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Year '+year+' Coding Lab review</title><style>'+CSS+PRINT_CODE_CSS+COMPACT_WORKBOOK_CSS+FRONT_MATTER_CSS+CHALLENGE_SUPPORT_CSS+CHEAT_SHEET_CSS+'</style></head><body>'+pages.join("\n")+'</body></html>');
   report.push({year,file,pages:52,assignments:map,review_only:true});
  }
  await writeFile(resolve(output,"page-map.json"),JSON.stringify(report,null,2)+"\n");return report;
