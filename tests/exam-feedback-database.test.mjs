@@ -38,3 +38,12 @@ test("stale or suppressed feedback fails closed without removing model marks",()
  assert.equal((feedbackMarkup(stale,config[pin.rhs_question_id]).match(/class="rhs-award-tick"/g)||[]).length,6);
  for(const r of bank.values())if(["not_applicable","suppressed_not_useful","teacher_only_source_note"].includes(r.feedback_relevance_status))assert.equal(selectFeedback(r),null,r.rhs_question_id);
 });
+
+test("one tick above each explicit keyword; credited anchors and model text unchanged",()=>{
+ for(const [id,c] of Object.entries(config)){
+  const r=bank.get(id),m=groupModel(r,c),html=feedbackMarkup(r,c);
+  for(const g of m.groups){assert.equal(m.answer.slice(g.tickPos,g.tickEnd),g.target,id);assert.ok(g.tickPos>=g.pos&&g.tickEnd<=g.end,id);}
+  assert.equal((html.match(/class="rhs-mark-target"/g)||[]).length,Number(r.marks),id);
+  assert.doesNotMatch(html,/rhs-feedback-code-marks/);
+ }
+});

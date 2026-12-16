@@ -390,7 +390,7 @@
         var pin=mapped.find(q=>q.id==="RHS-J277-214"), src=bank.get("RHS-J277-214");
         if(!pin||!src||pin.marks!==6||pin.figure||pin.answerFigure||pin.workedAnswer||pin.visualPending||src.visual_status!=="not_required")
           throw Error("PIN mapping or specialist layout changed");
-        var feedback=await import("/assets/rhs-youdo/exam-feedback-preview.mjs?v=20261216-feedback4");
+        var feedback=await import("/assets/rhs-youdo/exam-feedback-preview.mjs?v=20261216-feedback5");
         var configResponse=await fetch("/data/exam-questions/exam-feedback-pilot.json",{cache:"no-store"});
         if(!configResponse.ok)throw Error("Feedback configuration unavailable");
         var config=(await configResponse.json())[pin.id];
@@ -404,7 +404,7 @@
         template.content.querySelector(".rhs-feedback-total")?.remove();
         var sheet=document.createElement("link");
         sheet.rel="stylesheet";
-        sheet.href="/assets/rhs-youdo/exam-feedback-preview.css?v=20261216-feedback2";
+        sheet.href="/assets/rhs-youdo/exam-feedback-preview.css?v=20261216-feedback5";
         await new Promise((resolve,reject)=>{sheet.onload=resolve;sheet.onerror=()=>{sheet.remove();reject(Error("Feedback stylesheet unavailable"));};document.head.append(sheet);});
         pin.studentModelMarkup=template.innerHTML;
       }catch(error){console.warn("J277 feedback pilot: existing answer retained",error);}

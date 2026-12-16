@@ -1,6 +1,6 @@
 /* Opt-in classroom feedback pilot. Ordinary delivery is untouched. */
 import {parseBank} from "./student-answer-pilot.mjs?v=20261216-student-pilot2";
-import {feedbackMarkup,groupModel} from "./exam-feedback-preview.mjs?v=20261216-feedback4";
+import {feedbackMarkup,groupModel} from "./exam-feedback-preview.mjs?v=20261216-feedback5";
 
 export async function installFeedback(){
   if(!/^\/lessons\/h446\/lesson-260\/(?:index\.html)?$/.test(location.pathname)||
@@ -38,7 +38,7 @@ export async function installFeedback(){
   rendered.querySelector(".rhs-feedback-total")?.remove();
   const sheet=document.createElement("link");
   sheet.rel="stylesheet";
-  sheet.href="/assets/rhs-youdo/exam-feedback-preview.css?v=20261216-feedback1";
+  sheet.href="/assets/rhs-youdo/exam-feedback-preview.css?v=20261216-feedback5";
   // Wait for the scoped stylesheet before replacing any existing content.
   await new Promise((resolve,reject)=>{sheet.onload=resolve;sheet.onerror=()=>{sheet.remove();reject(Error("Feedback stylesheet unavailable"));};document.head.append(sheet);});
   answer.replaceWith(rendered);
