@@ -197,6 +197,7 @@
         (i===w.lines.length-1?'<span class="rhs-teacher-tick" aria-label="Correct complete response">✓</span>':"")+'</div>';}).join("")+'</div></div>';
   }
   function bankModelAnswer(q){
+    if(q.studentModelMarkup)return q.studentModelMarkup;
     var worked=workedAnswerMarkup(q);
     if(worked)return worked;
     // Explicitly authored one-mark, single-answer rules may receive one tick.
@@ -326,10 +327,10 @@
       '<div class="rhs-bank-answer-area'+(q.answerFigure?' rhs-bank-answer-area--with-figure':'')+'">'+
       (q.answerFigure?'<figure class="rhs-bank-answer-figure"><img src="'+esc(q.answerFigure)+'" alt="Worked answer diagram" loading="eager"></figure>':"")+
       '<div class="rhs-bank-answer-content">'+
-      '<span class="rhs-bank-label">ACCEPTABLE ANSWER POINTS</span>'+
+      '<span class="rhs-bank-label">'+(q.studentModelMarkup?'STUDENT MODEL ANSWER · PREVIEW':'ACCEPTABLE ANSWER POINTS')+'</span>'+
       '<div class="rhs-bank-answer-list">'+bankModelAnswer(q)+'</div>'+
       '<div class="rhs-bank-scoring"><span class="rhs-bank-label">HOW TO AWARD MARKS</span>'+
-      '<p>'+lineBreaks(q.rule)+'</p></div>'+
+      '<p>'+lineBreaks(q.rule)+'</p>'+(q.studentModelMarkup?'<details><summary>Teacher answer points</summary><p>'+lineBreaks(q.answer)+'</p></details>':"")+'</div>'+
       '<div class="rhs-bank-source">'+esc(q.reference)+'</div>'+
       '</div></div></div></article>';
   }
@@ -350,6 +351,9 @@
       throw new Error("Expected mapped Year 11 questions for lesson "+lessonId);
     var assignment=row.additional_exam_practice||[];
     if(assignment.length<1 || assignment.length>6)throw new Error("Expected one to six mapped exam questions for lesson "+lessonId);
+    var studentPilot=lessonId==="096"&&new URLSearchParams(location.search).get("student-answer")==="1";
+    var studentRenderer=studentPilot?await import("/assets/rhs-youdo/student-answer-pilot.mjs"):null;
+    var studentBank=studentRenderer?studentRenderer.parseBank(results[1]):null;
     var records=parseCsv(results[1]);
     var bank=new Map(records.map(function(item){return [item.rhs_question_id,item];}));
     var ids=new Set();
@@ -369,6 +373,7 @@
         id:slot.rhs_question_id,marks:slot.marks,reference:src.ocr_reference,
         question:src.rhs_question_text,answer:src.rhs_verified_answer_points,
         rule:src.rhs_verified_marking_rule,workedAnswer:slot.worked_answer,
+        studentModelMarkup:studentRenderer?studentRenderer.modelMarkup(studentRenderer.selectModel(studentBank.get(slot.rhs_question_id),slot.rhs_question_id,slot.marks)):"",
         // Question and worked-answer SVGs remain separate.
         // Internal review statuses never appear on lesson screens.
         figure:/^\/assets\/j277\/exam-figures\/[\w-]+\.svg$/.test(src.rhs_visual_question_svg||"")
