@@ -138,3 +138,8 @@ test("H446 search, scope, abstraction, recursion and queue annotations preserve 
 test("H446 processor, web, search and OOP annotations preserve marks",()=>{
  for(const id of ["RHS-H446-336","RHS-H446-337","RHS-H446-338","RHS-H446-339","RHS-H446-345","RHS-H446-346","RHS-H446-350","RHS-H446-353","RHS-H446-354","RHS-H446-355","RHS-H446-356","RHS-H446-357","RHS-H446-360","RHS-H446-364","RHS-H446-365","RHS-H446-373","RHS-H446-375","RHS-H446-377","RHS-H446-378"]){const r=bank.get(id),html=feedbackMarkup(r,config[id],{includeFeedback:false});assert.equal(r.visual_status,"not_required",id);assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);assert.doesNotMatch(html,/rhs-feedback-notes/);}
 });
+
+
+test("Final H446 standard question batch preserves marks",()=>{
+ for(const id of ["RHS-H446-379","RHS-H446-385","RHS-H446-387","RHS-H446-388","RHS-H446-389","RHS-H446-392","RHS-H446-398","RHS-H446-402","RHS-H446-405","RHS-H446-406"]){const r=bank.get(id),html=feedbackMarkup(r,config[id],{includeFeedback:false});assert.equal(r.visual_status,"not_required",id);assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);assert.doesNotMatch(html,/rhs-feedback-notes/);}
+});
