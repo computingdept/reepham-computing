@@ -181,49 +181,53 @@
     });
   }
 
-  // Deliberately restricted to the verified preview cards in lessons 181 and 185.
+  // Deliberately restricted to the verified preview cards in lessons 181, 182 and 185.
   // Match the complete prompt, ID and marks before touching either answer.
   // Normal classroom delivery and specialist layouts are unchanged.
-  if(/^\/lessons\/h446\/lesson-(181|185)\/(?:index\.html)?$/.test(location.pathname)&&
+  if(/^\/lessons\/h446\/lesson-(181|182|185)\/(?:index\.html)?$/.test(location.pathname)&&
      new URLSearchParams(location.search).get("student-answer")==="1"){
     (async()=>{
-      const renderer=await import("/assets/rhs-youdo/student-answer-pilot.mjs");
+      const renderer=await import("/assets/rhs-youdo/student-answer-pilot.mjs?v=20261216-student-pilot2");
       const response=await fetch("/data/exam-questions/h446-rhs-practice-drafts.csv",{cache:"no-store"});
       if(!response.ok)throw Error("Student answer bank unavailable");
       const bank=renderer.parseBank(await response.text());
       const cards=[...root.querySelectorAll('.youdo-question[data-rhs-bank-id]')];
       const tablePilot=/lesson-185\//.test(location.pathname);
-      const expected=new Map(tablePilot?[["RHS-H446-044",5]]:[["RHS-H446-324",2],["RHS-H446-224",3]]);
+      const tracePilot=/lesson-182\//.test(location.pathname);
+      const expected=new Map(tracePilot?[["RHS-H446-325",5]]:tablePilot?[["RHS-H446-044",5]]:[["RHS-H446-324",2],["RHS-H446-224",3]]);
       if(cards.length!==expected.size||new Set(cards.map(c=>c.dataset.rhsBankId)).size!==expected.size)throw Error("Unexpected pilot cards");
       const normalize=s=>String(s).replace(/\s+/g," ").trim();
       const plans=cards.map(card=>{
         const id=card.dataset.rhsBankId,marks=expected.get(id),record=bank.get(id);
         if(!marks)throw Error("Unexpected student answer ID");
-        const model=renderer.selectModel(record,id,marks,tablePilot?"requires_original_table_layout_and_projector_review":null);
+        const model=renderer.selectModel(record,id,marks,tracePilot?"requires_original_recursion_trace_grid":tablePilot?"requires_original_table_layout_and_projector_review":null);
         const prompt=card.querySelector(".youdo-question-prompt");
         const solution=card.querySelector(".youdo-solution");
         const heading=solution?.querySelector(":scope > strong");
         const answer=solution?.querySelector(":scope > p.rhs-y13-answer");
         const marking=solution?.querySelector(":scope > p.rhs-y13-marking");
+        const trace=tracePilot?solution?.querySelector(":scope > table.h446-trace-answer"):null;
         const text=[...prompt.querySelectorAll(".rhs-y13-context,.rhs-y13-code,.rhs-y13-task")].map(n=>n.textContent).join("\n");
         if(normalize(text)!==normalize(record.rhs_question_text)||
            !heading||!answer||!marking||
            !new RegExp("\\b"+marks+" MARKS?\\b","i").test(heading.textContent)||
-           solution.querySelector("pre,table,svg,img,figure"))throw Error("Prompt or layout mismatch: "+id);
+           (tracePilot?!trace||solution.querySelector("pre,svg,img,figure")||solution.querySelectorAll("table").length!==1:solution.querySelector("pre,table,svg,img,figure")))throw Error("Prompt or layout mismatch: "+id);
         const template=document.createElement("template");
-        template.innerHTML=renderer.modelMarkup(model,tablePilot?"table":"prose");
+        template.innerHTML=renderer.modelMarkup(model,tracePilot?"recursion-trace":tablePilot?"table":"prose");
         const details=document.createElement("details");
         const summary=document.createElement("summary");
         summary.textContent="Teacher answer points";
         const original=document.createElement("p");
         original.textContent=answer.textContent;
-        details.append(summary,original);
-        return {heading,answer,marking,model:template.content.firstElementChild,details,marks};
+        details.append(summary);
+        if(trace)details.append(trace.cloneNode(true));
+        details.append(original);
+        return {heading,answer,marking,model:template.content.firstElementChild,details,marks,trace};
       });
       // All cards validated before making any replacements.
       plans.forEach(p=>{
         p.heading.textContent="STUDENT MODEL ANSWER · PREVIEW · "+p.marks+" MARKS";
-        p.answer.replaceWith(p.model);
+        if(p.trace){p.trace.replaceWith(p.model);p.answer.remove();}else p.answer.replaceWith(p.model);
         p.marking.after(p.details);
       });
     })().catch(error=>console.warn("H446 student-answer pilot: original answers retained",error));

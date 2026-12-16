@@ -352,7 +352,7 @@
     var assignment=row.additional_exam_practice||[];
     if(assignment.length<1 || assignment.length>6)throw new Error("Expected one to six mapped exam questions for lesson "+lessonId);
     var studentPilot=["096","100","129"].includes(lessonId)&&new URLSearchParams(location.search).get("student-answer")==="1";
-    var studentRenderer=studentPilot?await import("/assets/rhs-youdo/student-answer-pilot.mjs"):null;
+    var studentRenderer=studentPilot?await import("/assets/rhs-youdo/student-answer-pilot.mjs?v=20261216-student-pilot2"):null;
     var studentBank=studentRenderer?studentRenderer.parseBank(results[1]):null;
     var records=parseCsv(results[1]);
     var bank=new Map(records.map(function(item){return [item.rhs_question_id,item];}));
