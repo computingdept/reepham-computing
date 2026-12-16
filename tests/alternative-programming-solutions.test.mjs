@@ -6,19 +6,32 @@ import {alternativeMarkup} from "../assets/rhs-youdo/alternative-programming-pre
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 const bank=parseBank(read("data/exam-questions/j277-rhs-practice-drafts.csv"));
 const solutions=JSON.parse(read("data/exam-questions/alternative-programming-solutions.json"));
-function runSubset(code,inputs){
- const vars=new Set();const lines=code.split("\n").map(x=>x.trim()).filter(Boolean);const js=lines.map(line=>{
+function runSubset(code,scenario){
+ const spec=Array.isArray(scenario)?{inputs:scenario}:scenario;
+ const inputs=spec.inputs||[],randoms=spec.random||[],bindings=spec.bindings||{},args=spec.args||[];
+ const vars=new Set(Object.keys(bindings)),params=new Set();let fn=null;
+ const lines=code.split("\n").map(x=>x.trim()).filter(Boolean);
+ const js=lines.map(line=>{
+  let m;
+  if((m=line.match(/^function (\w+)\(([^)]*)\)$/))){fn=m[1];for(const name of m[2].split(",").map(x=>x.trim()).filter(Boolean))params.add(name);return "function "+fn+"("+m[2]+"){"}
+  if(line==="endfunction")return "}";
+  if(/^return .+$/.test(line))return line+";";
   if(/^if .* then$/.test(line))return "if ("+line.slice(3,-5)+") {";
   if(/^while /.test(line))return "while ("+line.slice(6)+") { if(++steps>1000)throw Error('loop limit');";
+  if(line==="do")return "do {if(++steps>1000)throw Error('loop limit');";
+  if(/^until /.test(line))return "} while (!("+line.slice(6)+"));";
   if(line==="else")return "} else {";
   if(line==="endif"||line==="endwhile")return "}";
-  if(/^print\(.+\)$/.test(line))return line+";";
-  const m=line.match(/^([A-Za-z_]\w*) = (.+)$/);if(!m)throw Error("unsupported ERL line: "+line);vars.add(m[1]);return line+";";
+  if(/^print\(.+\)$/.test(line)||line==="SoundAlarm()")return line+";";
+  m=line.match(/^([A-Za-z_]\w*) = (.+)$/);if(!m)throw Error("unsupported ERL line: "+line);vars.add(m[1]);return line+";";
  }).join("\n").replace(/\bAND\b/g,"&&").replace(/\bOR\b/g,"||").replace(/(?<![!=<>])==(?!=)/g,"===").replace(/!=(?!=)/g,"!==");
- const out=[];let pos=0;
+ for(const name of params)vars.delete(name);
+ const out=[];let pos=0,rpos=0;
  const input=()=>{if(pos>=inputs.length)throw Error("extra input");return String(inputs[pos++])};
- new Function("input","print","int","float","let steps=0;let "+[...vars].join(",")+";\n"+js)(input,x=>out.push(x),x=>Number.parseInt(x,10),Number);
- if(pos!==inputs.length)throw Error("unused input");return out;
+ const random=(lo,hi)=>{if(rpos>=randoms.length)throw Error("extra random call");const v=randoms[rpos++];if(!Number.isInteger(v)||v<lo||v>hi)throw Error("random fixture out of range");return v;};
+ const decl=[...vars].map(name=>name+(Object.hasOwn(bindings,name)?" = bindings["+JSON.stringify(name)+"]":"")).join(",");
+ new Function("input","print","int","float","str","random","SoundAlarm","bindings","args","let steps=0;"+(decl?"let "+decl+";\n":"")+js+(fn?"\nprint("+fn+"(...args));":""))(input,x=>out.push(x),x=>Number.parseInt(x,10),Number,String,random,()=>out.push("ALARM"),bindings,args);
+ if(pos!==inputs.length||rpos!==randoms.length)throw Error("unused input/random fixture");return out;
 }
 test("alternative solutions preserve marks, reject stale primary and execute authored ERL subset",()=>{for(const [id,options] of Object.entries(solutions)){const r=bank.get(id);for(const s of options){const html=alternativeMarkup(r,s);assert.equal((html.match(/class="rhs-award-tick"/g)||[]).length,Number(r.marks),id);assert.doesNotMatch(html,/rhs-feedback-notes/);assert.throws(()=>alternativeMarkup({...r,model_student_answer:r.model_student_answer+" changed"},s));for(const [input,expected] of s.validation.cases)assert.deepEqual(runSubset(s.code,input),expected,id);}}});
 

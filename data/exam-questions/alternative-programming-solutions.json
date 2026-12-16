@@ -423,5 +423,537 @@
         "status": "teacher_review_pending"
       }
     }
+  ],
+  "RHS-J277-104": [
+    {
+      "solution_id": "RHS-J277-104-ALT1",
+      "language": "OCR ERL",
+      "label": "Condition-controlled quiz loop",
+      "code": "score = 0\nquestion = 1\nwhile question <= 3\n    num1 = random(1, 10)\n    num2 = random(1, 10)\n    answer = int(input(str(num1) + \" + \" + str(num2) + \" = \"))\n    if answer == num1 + num2 then\n        score = score + 1\n    endif\n    question = question + 1\nendwhile\nprint(score)",
+      "primary_fingerprint": "cbd655bd",
+      "annotation": {
+        "format": "code",
+        "groups": [
+          [
+            "Two random operands",
+            "num1 = random(1, 10)\n    num2 = random(1, 10)",
+            "num2 = random(1, 10)",
+            25
+          ],
+          [
+            "Prompt and response",
+            "answer = int(input(str(num1) + \" + \" + str(num2) + \" = \"))",
+            "input(str(num1) + \" + \" + str(num2) + \" = \")",
+            13
+          ],
+          [
+            "Check answer",
+            "if answer == num1 + num2 then",
+            "answer == num1 + num2",
+            3
+          ],
+          [
+            "Increment score",
+            "score = score + 1",
+            "score = score + 1",
+            0
+          ],
+          [
+            "Three repetitions",
+            "while question <= 3",
+            "question <= 3",
+            6
+          ],
+          [
+            "Output score",
+            "print(score)",
+            "print(score)",
+            0
+          ],
+          [
+            "Initial score (alternative credit, cap six)",
+            "score = 0",
+            "score = 0",
+            0
+          ]
+        ],
+        "fingerprint": "58d743bb"
+      },
+      "validation": {
+        "method": "Execution of authored ERL subset via JavaScript translation; not a native OCR ERL runtime",
+        "cases": [
+          [
+            {
+              "inputs": [
+                2,
+                20,
+                10
+              ],
+              "random": [
+                1,
+                1,
+                10,
+                10,
+                4,
+                6
+              ]
+            },
+            [
+              3
+            ]
+          ],
+          [
+            {
+              "inputs": [
+                2,
+                19,
+                9
+              ],
+              "random": [
+                1,
+                1,
+                10,
+                10,
+                4,
+                6
+              ]
+            },
+            [
+              1
+            ]
+          ],
+          [
+            {
+              "inputs": [
+                0,
+                0,
+                0
+              ],
+              "random": [
+                1,
+                10,
+                10,
+                1,
+                5,
+                5
+              ]
+            },
+            [
+              0
+            ]
+          ]
+        ],
+        "status": "teacher_review_pending"
+      }
+    }
+  ],
+  "RHS-J277-106": [
+    {
+      "solution_id": "RHS-J277-106-ALT1",
+      "language": "OCR ERL",
+      "label": "Nested selection",
+      "code": "if SystemArmed then\n    if DoorSensorActive OR WindowSensorActive then\n        SoundAlarm()\n    endif\nendif",
+      "primary_fingerprint": "e16b097f",
+      "annotation": {
+        "format": "code",
+        "groups": [
+          [
+            "Selection",
+            "\n    if ",
+            "if",
+            5
+          ],
+          [
+            "Armed condition",
+            "if SystemArmed then",
+            "SystemArmed",
+            3
+          ],
+          [
+            "Either sensor",
+            "DoorSensorActive OR WindowSensorActive",
+            "DoorSensorActive OR WindowSensorActive",
+            0
+          ],
+          [
+            "Alarm call",
+            "SoundAlarm()",
+            "SoundAlarm()",
+            0
+          ]
+        ],
+        "fingerprint": "daa3a571"
+      },
+      "validation": {
+        "method": "Execution of authored ERL subset via JavaScript translation; not a native OCR ERL runtime",
+        "cases": [
+          [
+            {
+              "bindings": {
+                "SystemArmed": false,
+                "DoorSensorActive": false,
+                "WindowSensorActive": false
+              }
+            },
+            []
+          ],
+          [
+            {
+              "bindings": {
+                "SystemArmed": false,
+                "DoorSensorActive": false,
+                "WindowSensorActive": true
+              }
+            },
+            []
+          ],
+          [
+            {
+              "bindings": {
+                "SystemArmed": false,
+                "DoorSensorActive": true,
+                "WindowSensorActive": false
+              }
+            },
+            []
+          ],
+          [
+            {
+              "bindings": {
+                "SystemArmed": false,
+                "DoorSensorActive": true,
+                "WindowSensorActive": true
+              }
+            },
+            []
+          ],
+          [
+            {
+              "bindings": {
+                "SystemArmed": true,
+                "DoorSensorActive": false,
+                "WindowSensorActive": false
+              }
+            },
+            []
+          ],
+          [
+            {
+              "bindings": {
+                "SystemArmed": true,
+                "DoorSensorActive": false,
+                "WindowSensorActive": true
+              }
+            },
+            [
+              "ALARM"
+            ]
+          ],
+          [
+            {
+              "bindings": {
+                "SystemArmed": true,
+                "DoorSensorActive": true,
+                "WindowSensorActive": false
+              }
+            },
+            [
+              "ALARM"
+            ]
+          ],
+          [
+            {
+              "bindings": {
+                "SystemArmed": true,
+                "DoorSensorActive": true,
+                "WindowSensorActive": true
+              }
+            },
+            [
+              "ALARM"
+            ]
+          ]
+        ],
+        "status": "teacher_review_pending"
+      }
+    }
+  ],
+  "RHS-J277-225": [
+    {
+      "solution_id": "RHS-J277-225-ALT1",
+      "language": "OCR ERL",
+      "label": "Post-condition stock loop",
+      "code": "tickets = 500\ndo\n    requested = int(input(\"How many tickets?\"))\n    if requested > 0 AND requested <= tickets then\n        print(\"Tickets booked\")\n        tickets = tickets - requested\n    else\n        print(\"Not enough tickets\")\n    endif\nuntil tickets == 0",
+      "primary_fingerprint": "deebbc3a",
+      "annotation": {
+        "format": "code",
+        "groups": [
+          [
+            "Request input",
+            "requested = int(input(\"How many tickets?\"))",
+            "requested",
+            0
+          ],
+          [
+            "Stock check",
+            "requested > 0 AND requested <= tickets",
+            "requested <= tickets",
+            18
+          ],
+          [
+            "Both correct messages (grouped)",
+            "print(\"Not enough tickets\")",
+            "print(\"Not enough tickets\")",
+            0
+          ],
+          [
+            "Deduct only on success",
+            "tickets = tickets - requested",
+            "tickets - requested",
+            10
+          ],
+          [
+            "Iteration",
+            "do\n",
+            "do",
+            0
+          ],
+          [
+            "Repeat until stock exhausted",
+            "until tickets == 0",
+            "tickets == 0",
+            6
+          ]
+        ],
+        "fingerprint": "b79a684e"
+      },
+      "validation": {
+        "method": "Execution of authored ERL subset via JavaScript translation; not a native OCR ERL runtime",
+        "cases": [
+          [
+            [
+              500
+            ],
+            [
+              "Tickets booked"
+            ]
+          ],
+          [
+            [
+              501,
+              200,
+              300
+            ],
+            [
+              "Not enough tickets",
+              "Tickets booked",
+              "Tickets booked"
+            ]
+          ],
+          [
+            [
+              0,
+              -1,
+              499,
+              2,
+              1
+            ],
+            [
+              "Not enough tickets",
+              "Not enough tickets",
+              "Tickets booked",
+              "Not enough tickets",
+              "Tickets booked"
+            ]
+          ]
+        ],
+        "status": "teacher_review_pending"
+      }
+    }
+  ],
+  "RHS-J277-052": [
+    {
+      "solution_id": "RHS-J277-052-ALT1",
+      "language": "OCR ERL",
+      "label": "Choose the rate, then calculate once",
+      "code": "function newPrice(nights, room)\n    if room == \"basic\" then\n        rate = 60\n    else\n        rate = 80\n    endif\n    price = nights * rate\n    return price\nendfunction",
+      "primary_fingerprint": "a9e62883",
+      "annotation": {
+        "format": "code",
+        "groups": [
+          [
+            "Function definition",
+            "function newPrice",
+            "newPrice",
+            9
+          ],
+          [
+            "Both parameters",
+            "nights, room",
+            "nights, room",
+            0
+          ],
+          [
+            "Both rates and calculation",
+            "if room == \"basic\" then\n        rate = 60\n    else\n        rate = 80\n    endif\n    price = nights * rate",
+            "nights * rate",
+            91
+          ],
+          [
+            "Return price",
+            "return price",
+            "return price",
+            0
+          ]
+        ],
+        "fingerprint": "015d2640"
+      },
+      "validation": {
+        "method": "Execution of authored ERL subset via JavaScript translation; not a native OCR ERL runtime",
+        "cases": [
+          [
+            {
+              "args": [
+                1,
+                "basic"
+              ]
+            },
+            [
+              60
+            ]
+          ],
+          [
+            {
+              "args": [
+                5,
+                "premium"
+              ]
+            },
+            [
+              400
+            ]
+          ],
+          [
+            {
+              "args": [
+                3,
+                "basic"
+              ]
+            },
+            [
+              180
+            ]
+          ],
+          [
+            {
+              "args": [
+                0,
+                "premium"
+              ]
+            },
+            [
+              0
+            ]
+          ]
+        ],
+        "status": "teacher_review_pending"
+      }
+    }
+  ],
+  "RHS-J277-055": [
+    {
+      "solution_id": "RHS-J277-055-ALT1",
+      "language": "OCR ERL",
+      "label": "Post-condition loop with a sentinel guard",
+      "code": "do\n    hours = int(input(\"Hours parked\"))\n    if hours != 0 then\n        electric = input(\"Electric vehicle? (yes/no)\")\n        if electric == \"yes\" then\n            print(hours * 2)\n        else\n            print(hours * 4)\n        endif\n    endif\nuntil hours == 0",
+      "primary_fingerprint": "6ebff272",
+      "annotation": {
+        "format": "code",
+        "groups": [
+          [
+            "Both inputs",
+            "hours = int(input(\"Hours parked\"))\n    if hours != 0 then\n        electric = input(\"Electric vehicle? (yes/no)\")",
+            "electric = input(\"Electric vehicle? (yes/no)\")",
+            66
+          ],
+          [
+            "Electric status",
+            "if electric == \"yes\" then",
+            "electric == \"yes\"",
+            3
+          ],
+          [
+            "Electric charge and output",
+            "print(hours * 2)",
+            "print(hours * 2)",
+            0
+          ],
+          [
+            "Other charge and output",
+            "print(hours * 4)",
+            "print(hours * 4)",
+            0
+          ],
+          [
+            "Repeated processing",
+            "do\n",
+            "do",
+            0
+          ],
+          [
+            "Zero termination",
+            "until hours == 0",
+            "hours == 0",
+            6
+          ]
+        ],
+        "fingerprint": "8dd4eca8"
+      },
+      "validation": {
+        "method": "Execution of authored ERL subset via JavaScript translation; not a native OCR ERL runtime",
+        "cases": [
+          [
+            [
+              0
+            ],
+            []
+          ],
+          [
+            [
+              2,
+              "yes",
+              3,
+              "no",
+              0
+            ],
+            [
+              4,
+              12
+            ]
+          ],
+          [
+            [
+              1,
+              "no",
+              0
+            ],
+            [
+              4
+            ]
+          ],
+          [
+            [
+              -2,
+              "yes",
+              0
+            ],
+            [
+              -4
+            ]
+          ]
+        ],
+        "status": "teacher_review_pending"
+      }
+    }
   ]
 }
