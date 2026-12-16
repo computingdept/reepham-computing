@@ -17,29 +17,86 @@ function challengeSupport(v,c){
  const number=String(Number(c.id.slice(5))).padStart(3,"0");
  return '<div class="challenge-support"><h3>Paper first. Code second.</h3><p>Practising on paper prepares you for the exam. Have a go first, then test, debug and improve your code online.</p>'+qrSVG(url)+'<p><strong>Coding Lab · Challenge '+esc(number)+'</strong></p><a href="'+esc(url)+'">rhsccs.org/exercise/coding-lab/<wbr>?'+esc(url.split("?")[1])+'</a></div>';
 }
-const CHEAT_SHEET_CSS=".page[data-kind=back] .body{gap:1.8mm}.cheat-title{font-size:19pt;margin:0}.cheat-intro{font-size:9.5pt;margin:0}.cheat-grid{display:grid;grid-template-columns:1fr 1fr;gap:4mm}.cheat-column{display:flex;flex-direction:column;gap:1.5mm;min-width:0}.cheat-block{border-top:1px solid #777;padding-top:1mm}.cheat-block h3{font-size:10.5pt;margin:0 0 .6mm}.cheat-block pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:9pt/1.18 Consolas,monospace}.cheat-block p{margin:.6mm 0 0;font:9pt/1.2 Arial,sans-serif}.cheat-source{font-size:8.5pt;margin:0}";
+const CHEAT_SHEET_CSS=".page[data-kind=back]{padding:9mm 11mm 9mm;gap:1.5mm}.page[data-kind=back] .body{gap:1.1mm}.cheat-title{font-size:18pt;line-height:1.1;margin:0}.cheat-intro{font-size:9pt;line-height:1.15;margin:0}.cheat-grid{display:grid;grid-template-columns:minmax(0,30fr) minmax(0,35fr) minmax(0,35fr);gap:2.5mm}.cheat-column{display:flex;flex-direction:column;gap:.9mm;min-width:0}.cheat-block{border-top:1px solid #777;padding-top:.6mm}.cheat-block h3{font-size:10pt;line-height:1.1;margin:0 0 .4mm}.cheat-block pre{margin:0;white-space:pre-wrap;overflow-wrap:normal;font:9pt/1.08 Consolas,monospace}.cheat-block p{margin:.4mm 0 0;font:8.5pt/1.1 Arial,sans-serif}.cheat-source{font-size:8pt;line-height:1.1;margin:0}.page[data-kind=back] .foot{padding-top:1mm}.flow-reference{border-right:1px solid #777;padding-right:2mm;min-width:0}.flow-reference h3{font-size:10pt;line-height:1.1;border-bottom:1px solid #999;margin:0 0 .7mm;padding:.6mm 0}.flow-reference svg{display:block;width:100%;height:auto;margin:0 0 1mm}.flow-reference p{font:8.5pt/1.2 Arial,sans-serif;margin:0}";
+const CHEAT_FLOW_REFERENCE="<div class=\"flow-reference\"><h3>Flowchart symbols</h3><svg aria-label=\"Flowchart symbols\" role=\"img\" viewBox=\"0 0 180 166\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"white\" stroke=\"black\" stroke-width=\"1.3\"><rect height=\"24\" rx=\"12\" width=\"79\" x=\"2\" y=\"3\"/><path d=\"M11 35 H81 L73 59 H3 Z\"/><rect height=\"24\" width=\"78\" x=\"3\" y=\"67\"/><path d=\"M42 97 L81 112 L42 127 L3 112 Z\"/><path d=\"M42 134 V160 M37 154 L42 160 L47 154\" fill=\"none\"/></g><g font-family=\"Arial,sans-serif\" font-size=\"10.5\" text-anchor=\"middle\"><text x=\"42\" y=\"18\">Start / End</text><text x=\"42\" y=\"50\">INPUT x</text><text x=\"42\" y=\"82\">total = 0</text><text x=\"42\" y=\"115\">x &gt; 5?</text></g><g font-family=\"Arial,sans-serif\" font-size=\"11.5\"><text x=\"87\" y=\"18\">Terminator</text><text x=\"87\" y=\"50\">Input / Output</text><text x=\"87\" y=\"82\">Process</text><text x=\"87\" y=\"116\">Decision</text><text x=\"87\" y=\"151\">Flow line</text></g></svg><h3>Selection</h3><svg aria-label=\"Selection flowchart\" role=\"img\" viewBox=\"0 0 140 210\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"s-arrow\" markerHeight=\"5\" markerWidth=\"5\" orient=\"auto\" refX=\"4\" refY=\"2.5\"><path d=\"M0 0 L5 2.5 L0 5Z\"/></marker></defs><g fill=\"white\" stroke=\"black\" stroke-width=\"1.2\"><rect height=\"22\" rx=\"11\" width=\"60\" x=\"40\" y=\"2\"/><path d=\"M28 40 H118 L112 63 H22 Z\"/><path d=\"M70 78 L125 104 L70 130 L15 104Z\"/><path d=\"M10 147 H66 L60 173 H4Z M80 147 H136 L130 173 H74Z\"/><rect height=\"21\" rx=\"10.5\" width=\"60\" x=\"40\" y=\"187\"/></g><g fill=\"none\" marker-end=\"url(#s-arrow)\" stroke=\"black\" stroke-width=\"1.1\"><path d=\"M70 24V40\"/><path d=\"M70 63V78\"/><path d=\"M15 104H8V136H35V147\"/><path d=\"M125 104H134V136H105V147\"/><path d=\"M35 173V180H70V187\"/><path d=\"M105 173V180H70V187\"/></g><g font-family=\"Arial,sans-serif\" font-size=\"10.5\" text-anchor=\"middle\"><text x=\"70\" y=\"16\">Start</text><text x=\"70\" y=\"54\">INPUT score</text><text x=\"70\" y=\"107\">score ≥ 5?</text><text x=\"15\" y=\"98\">Yes</text><text x=\"125\" y=\"98\">No</text><text x=\"35\" y=\"157\">OUTPUT</text><text x=\"35\" y=\"168\">\"Pass\"</text><text x=\"105\" y=\"157\">OUTPUT</text><text x=\"105\" y=\"168\">\"Retry\"</text><text x=\"70\" y=\"201\">End</text></g></svg><h3>Iteration</h3><svg aria-label=\"Count-controlled iteration flowchart\" role=\"img\" viewBox=\"0 0 140 234\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"i-arrow\" markerHeight=\"5\" markerWidth=\"5\" orient=\"auto\" refX=\"4\" refY=\"2.5\"><path d=\"M0 0 L5 2.5 L0 5Z\"/></marker></defs><g fill=\"white\" stroke=\"black\" stroke-width=\"1.2\"><rect height=\"22\" rx=\"11\" width=\"62\" x=\"39\" y=\"2\"/><rect height=\"23\" width=\"70\" x=\"35\" y=\"39\"/><path d=\"M70 77 L118 101 L70 125 L22 101Z\"/><path d=\"M36 141 H110 L104 164 H30Z\"/><rect height=\"23\" width=\"70\" x=\"35\" y=\"179\"/><rect height=\"21\" rx=\"10.5\" width=\"62\" x=\"39\" y=\"211\"/></g><g fill=\"none\" marker-end=\"url(#i-arrow)\" stroke=\"black\" stroke-width=\"1.1\"><path d=\"M70 24V39\"/><path d=\"M70 62V77\"/><path d=\"M70 125V141\"/><path d=\"M70 164V179\"/><path d=\"M35 190H7V101H22\"/><path d=\"M118 101H133V221H101\"/></g><g font-family=\"Arial,sans-serif\" font-size=\"10.5\" text-anchor=\"middle\"><text x=\"70\" y=\"16\">Start</text><text x=\"70\" y=\"54\">i = 1</text><text x=\"70\" y=\"104\">i ≤ 3?</text><text x=\"84\" y=\"135\">Yes</text><text x=\"125\" y=\"94\">No</text><text x=\"70\" y=\"155\">OUTPUT i</text><text x=\"70\" y=\"194\">i = i + 1</text><text x=\"70\" y=\"225\">End</text></g></svg><p>Yes: repeat.<br/>No: leave the loop.</p></div>";
 const cheatColumns=[
- [
- ["Variables, data types and comments", 'count = 7             // integer\nprice = 2.5           // real\nready = true          // Boolean\nletter = \'B\'          // character\nname = "Sam"          // string\nconst limit = 10      // constant\nglobal total = 0      // global',"Local variables belong to a subprogram."],
- ["Input, output and casting",'name = input("Name")\nage = int(input("Age"))\nprint(name + str(age))\nfloat("2.5")          // 2.5\nreal("2.5")           // 2.5\nbool("True")          // true',"input reads text; casting changes its type."],
- ["Operators",'7 + 3          // 10\n7 - 3          // 4\n7 * 3          // 21\n8 / 2          // 4\n2 ^ 3          // 8\n7 DIV 3        // 2\n7 MOD 3        // 1\n==  !=  <  <=  >  >=\nage >= 12 AND age <= 16\nready OR finished\nNOT ready',"Use = to assign, == to compare."],
- ["Selection",'if score >= 80 then\n    print("Gold")\nelseif score >= 50 then\n    print("Silver")\nelse\n    print("Bronze")\nendif',"Choose a branch using conditions."],
- ["Switch / case",'switch choice:\n    case 1:\n        print("Start")\n    default:\n        print("Exit")\nendswitch',"Choose using a specific value."],
- ["Count-controlled iteration",'for i = 1 to 5\n    print(i)\nnext i\nfor i = 10 to 2 step -2\n    print(i)\nnext i',"Both endpoints are included; step sets the change."],
- ["Condition-controlled iteration",'n = 0\nwhile n < 3\n    n = n + 1\nendwhile\ndo\n    age = int(input("Age"))\nuntil age >= 0',"while checks first; do/until checks last."]
- ],
- [
- ["String handling",'word = "Coding"\nword.length           // 6\nword.substring(1,3)   // "odi"\nword.left(2)          // "Co"\nword.right(2)         // "ng"\nword.upper            // "CODING"\nword.lower            // "coding"\nword + " Lab"         // join\nASC(\'B\')              // 66\nCHR(66)               // \'B\'',"Indices begin at 0; substring uses start and length."],
- ["1D and 2D arrays / records",'array scores[3]\nscores[0] = 8\narray marks = [4, 7, 9]\narray grid[2,3]\ngrid[1,2] = 6\nprint(grid[1,2])',"Fixed size, one data type, zero-based. A 2D array can represent rows (records) and columns (fields)."],
- ["Procedures and functions",'procedure show(score)\n    print(score)\nendprocedure\nshow(8)\nfunction triple(n)\n    return n * 3\nendfunction\nanswer = triple(4)\nfunction same(values)\n    return values\nendfunction\ncopy = same(marks)',"Parameters pass data in; functions return data. Arrays can be passed and returned."],
- ["File handling",'newFile("notes.txt")\nf = open("notes.txt")\nf.writeLine("Hello")\nf.close()\nf = open("notes.txt")\nwhile NOT f.endOfFile()\n    print(f.readLine())\nendwhile\nf.close()',"writeLine appends; readLine reads the next line. Close files when finished."],
- ["Random numbers",'dice = random(1,6)\nr = random(0.0,1.0)',"Integer bounds give integers; real bounds give reals. Bounds included."],
- ["SQL (not ERL)",'SELECT Name, Score\nFROM Players\nWHERE Score >= 50',"Select fields from records that match a condition."],
- ["Exam reminders", '',"Indent nested code. Give variables meaningful names. Initialise totals and counters. Check array bounds. See pages 2–3 for worked examples."]
- ]
+  [
+    [
+      "Variables & data types",
+      "count = 7  // integer\nprice = 2.5  // real\nready = true  // Boolean\nletter = 'B'  // character\nname = \"Sam\"  // string\nconst limit = 10  // constant\nglobal total = 0  // global",
+      "Local variables belong to a subprogram."
+    ],
+    [
+      "Input, output & casting",
+      "name = input(\"Name\")\nage = int(input(\"Age\"))\nprint(name + str(age))\nfloat(\"2.5\")  // 2.5\nreal(\"2.5\")  // 2.5\nbool(\"True\")  // true",
+      "Input reads text. Cast to change type."
+    ],
+    [
+      "Operators",
+      "7 + 3  // 10\n7 - 3  // 4\n7 * 3  // 21\n8 / 2  // 4\n2 ^ 3  // 8\n7 DIV 3  // 2\n7 MOD 3  // 1\n== != < <= > >=\nready AND valid\nready OR finished\nNOT ready",
+      "Assign with =; compare with ==."
+    ],
+    [
+      "Selection",
+      "if score >= 80 then\n    print(\"Gold\")\nelseif score >= 50 then\n    print(\"Silver\")\nelse\n    print(\"Bronze\")\nendif",
+      ""
+    ],
+    [
+      "Switch / case",
+      "switch choice:\n    case 1:\n        print(\"Start\")\n    default:\n        print(\"Exit\")\nendswitch",
+      ""
+    ],
+    [
+      "Count-controlled loop",
+      "for i = 1 to 5\n    print(i)\nnext i\nfor i = 10 to 2 step -2\n    print(i)\nnext i",
+      "step sets the change."
+    ],
+    [
+      "Condition-controlled loop",
+      "n = 0\nwhile n < 3\n    n = n + 1\nendwhile\ndo\n    age = int(input(\"Age\"))\nuntil age >= 0",
+      "while checks first; until checks last."
+    ]
+  ],
+  [
+    [
+      "Strings",
+      "word = \"Coding\"\nword.length  // 6\nword.substring(1,3)  // \"odi\"\nword.left(2)  // \"Co\"\nword.right(2)  // \"ng\"\nword.upper  // \"CODING\"\nword.lower  // \"coding\"\nword + \" Lab\"  // join\nASC('B')  // 66\nCHR(66)  // 'B'",
+      "Index starts at 0. Substring: start, length."
+    ],
+    [
+      "Arrays & records",
+      "array scores[3]\nscores[0] = 8\narray marks = [4, 7, 9]\narray grid[2,3]\ngrid[1,2] = 6\nprint(grid[1,2])",
+      "Fixed size; one type. Rows = records; columns = fields."
+    ],
+    [
+      "Procedures & functions",
+      "procedure show(score)\n    print(score)\nendprocedure\nshow(8)\nfunction triple(n)\n    return n * 3\nendfunction\nanswer = triple(4)\nfunction same(values)\n    return values\nendfunction\ncopy = same(marks)",
+      "Parameters pass data in; functions return data, including arrays."
+    ],
+    [
+      "Files",
+      "newFile(\"notes.txt\")\nf = open(\"notes.txt\")\nf.writeLine(\"Hello\")\nf.close()\nf = open(\"notes.txt\")\nwhile NOT f.endOfFile()\n    print(f.readLine())\nendwhile\nf.close()",
+      "writeLine appends; readLine reads next line."
+    ],
+    [
+      "Random numbers",
+      "dice = random(1,6)\nr = random(0.0,1.0)",
+      "Integers or reals; bounds included."
+    ],
+    [
+      "SQL (not ERL)",
+      "SELECT Name, Score\nFROM Players\nWHERE Score >= 50",
+      ""
+    ],
+    [
+      "Exam reminders",
+      "",
+      "Indent. Name variables clearly. Initialise counters. Check bounds."
+    ]
+  ]
 ];
 function cheatSheet(){
- return '<h2 class="cheat-title">OCR J277 · Coding cheat sheet</h2><p class="cheat-intro">Keep this beside you during homework and revision. Each example is a separate pattern, not one complete program.</p><div class="cheat-grid">'+cheatColumns.map(col=>'<div class="cheat-column">'+col.map(([title,code,note])=>'<div class="cheat-block"><h3>'+esc(title)+'</h3>'+(code?'<pre>'+esc(code)+'</pre>':'')+'<p>'+esc(note)+'</p></div>').join("")+'</div>').join("")+'</div><p class="cheat-source">Based on Cambridge OCR J277 specification v3.1, sections 2.2 and 3c. Original worked examples. <a href="https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf">ocr.org.uk/j277</a></p>';
+ return '<h2 class="cheat-title">OCR J277 · Design &amp; coding cheat sheet</h2><p class="cheat-intro">Use the flowcharts to plan, and the OCR ERL examples to write code. Each code example is a separate pattern.</p><div class="cheat-grid">'+CHEAT_FLOW_REFERENCE+cheatColumns.map(col=>'<div class="cheat-column">'+col.map(([title,code,note])=>'<div class="cheat-block"><h3>'+esc(title)+'</h3>'+(code?'<pre>'+esc(code)+'</pre>':'')+(note?'<p>'+esc(note)+'</p>':'')+'</div>').join("")+'</div>').join("")+'</div><p class="cheat-source">Based on Cambridge OCR J277 specification v3.1, sections 2.2 and 3c. Original worked examples. <a href="https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf">ocr.org.uk/j277</a></p>';
 }
 const toolkitGroups={"28":[2,2,2,2],"31":[2,6],"34":[2,5,2],"29":[2,2,2,2],"32":[2,6],"35":[2,5,2],"30":[2,2],"55":[3,3],"36":[2,5],"46":[2,2],"37":[2,2],"40":[4,2],"81":[2,2],"190":[3,3],"225":[2,2]};
 function topToolkit(s,id){
