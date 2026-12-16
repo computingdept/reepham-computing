@@ -181,10 +181,10 @@
     });
   }
 
-  // Deliberately restricted to the two plain-prose answers in lesson 181.
+  // Deliberately restricted to the verified preview cards in lessons 181 and 185.
   // Match the complete prompt, ID and marks before touching either answer.
   // Normal classroom delivery and specialist layouts are unchanged.
-  if(/^\/lessons\/h446\/lesson-181\/(?:index\.html)?$/.test(location.pathname)&&
+  if(/^\/lessons\/h446\/lesson-(181|185)\/(?:index\.html)?$/.test(location.pathname)&&
      new URLSearchParams(location.search).get("student-answer")==="1"){
     (async()=>{
       const renderer=await import("/assets/rhs-youdo/student-answer-pilot.mjs");
@@ -192,13 +192,14 @@
       if(!response.ok)throw Error("Student answer bank unavailable");
       const bank=renderer.parseBank(await response.text());
       const cards=[...root.querySelectorAll('.youdo-question[data-rhs-bank-id]')];
-      const expected=new Map([["RHS-H446-324",2],["RHS-H446-224",3]]);
+      const tablePilot=/lesson-185\//.test(location.pathname);
+      const expected=new Map(tablePilot?[["RHS-H446-044",5]]:[["RHS-H446-324",2],["RHS-H446-224",3]]);
       if(cards.length!==expected.size||new Set(cards.map(c=>c.dataset.rhsBankId)).size!==expected.size)throw Error("Unexpected pilot cards");
       const normalize=s=>String(s).replace(/\s+/g," ").trim();
       const plans=cards.map(card=>{
         const id=card.dataset.rhsBankId,marks=expected.get(id),record=bank.get(id);
         if(!marks)throw Error("Unexpected student answer ID");
-        const model=renderer.selectModel(record,id,marks);
+        const model=renderer.selectModel(record,id,marks,tablePilot?"requires_original_table_layout_and_projector_review":null);
         const prompt=card.querySelector(".youdo-question-prompt");
         const solution=card.querySelector(".youdo-solution");
         const heading=solution?.querySelector(":scope > strong");
@@ -210,7 +211,7 @@
            !new RegExp("\\b"+marks+" MARKS?\\b","i").test(heading.textContent)||
            solution.querySelector("pre,table,svg,img,figure"))throw Error("Prompt or layout mismatch: "+id);
         const template=document.createElement("template");
-        template.innerHTML=renderer.modelMarkup(model);
+        template.innerHTML=renderer.modelMarkup(model,tablePilot?"table":"prose");
         const details=document.createElement("details");
         const summary=document.createElement("summary");
         summary.textContent="Teacher answer points";
