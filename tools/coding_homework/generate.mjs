@@ -152,7 +152,7 @@ function graphSVG(ex,g){
  const dims=ex.template_id==="sequence"?"420 335":ex.template_id==="selection"?"540 360":"560 495";
  return '<svg class="flow" viewBox="0 0 '+dims+'" role="img" aria-label="Complete the flowchart"><defs><marker id="'+marker+'" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z"/></marker></defs>'+edges+nodes+'</svg>';
 }
-export async function generate(output){
+export async function generate(output,{release=false}={}){
  const db=await loadCodingLab(read);
  const [books,assignments,scaffolds,flows,audits,policy,tracePolicy]=await Promise.all(["booklets","assignments","code_test_scaffolds","flowcharts","reconciliation","print_code_policy","print_trace_policy"].map(x=>read("homework/"+x+".json")));
  await mkdir(output,{recursive:true});const report=[];
@@ -160,11 +160,11 @@ export async function generate(output){
   const rows=assignments.filter(a=>a.booklet_id===b.id).sort((a,b)=>a.week-b.week||a.position-b.position);
   if(rows.length!==24)throw Error("Expected 24 assignments");
   const pages=[],map=[],year=b.year_group;
-  function add(kind,body,a,optionalExtension=false){const n=pages.length+1;pages.push('<section class="page" data-kind="'+kind+'" data-page="'+n+'"'+(a?' data-assignment="'+esc(a.id)+'"':"")+'><div class="head"><b>REEPHAM COMPUTING / OCR J277</b><b>YEAR '+year+' · REVIEW DRAFT</b></div><div class="body">'+body+'</div><div class="foot"><span>rhsccs.org / Coding Lab</span>'+(optionalExtension?'<span>Optional extension: see page 3</span>':"")+'<span>'+n+' / 52</span></div></section>');}
+  function add(kind,body,a,optionalExtension=false){const n=pages.length+1;pages.push('<section class="page" data-kind="'+kind+'" data-page="'+n+'"'+(a?' data-assignment="'+esc(a.id)+'"':"")+'><div class="head"><b>REEPHAM COMPUTING / OCR J277</b><b>YEAR '+year+(release?"":" · REVIEW DRAFT")+'</b></div><div class="body">'+body+'</div><div class="foot"><span>rhsccs.org / Coding Lab</span>'+(optionalExtension?'<span>Optional extension: see page 3</span>':"")+'<span>'+n+' / 52</span></div></section>');}
   const heading=(a,c,label)=>'<div class="title"><div class="sub">Homework '+a.week+' · Challenge '+String(Number(c.id.slice(5))).padStart(3,"0")+' · '+label+'</div><h2>'+esc(c.title)+'</h2></div>';
   const scoreLabels=["Outstanding","Good","Satisfactory","Needs to Improve","Cause for Concern"];
   const weekCards=b.weeks.map(w=>'<div class="front-week"><h3>Week '+w.week+'</h3><p class="week-topic">'+esc(w.title)+'</p><ul class="challenge-checklist">'+rows.filter(a=>a.week===w.week).map(a=>'<li><span class="challenge-check" aria-label="Completion tick box"></span><span>'+esc(db.challenges.get(a.challenge_id).title)+'</span></li>').join("")+'</ul><p class="week-due"><strong>Due:</strong> ______________</p><div class="week-score"><strong>Homework score:</strong>'+scoreLabels.map((label,i)=>'<span class="score-option" aria-label="'+esc(label)+'">'+(i+1)+'</span>').join("")+'</div></div>').join("");
-  add("cover",'<div class="front-title"><h1>Coding Lab</h1><h2>Year '+year+' | Six-week homework</h2><p class="small"><strong>TEACHER REVIEW DRAFT — NOT FOR DISTRIBUTION</strong></p></div><div class="front-details"><span>Name:</span><span>Class:</span><span>Teacher:</span></div><div class="front-routine"><p><strong>Weekly routine:</strong> Design → Code → Test → Trace → OneNote</p><p>Draw a flowchart, write in OCR ERL, predict test outputs and complete the trace where provided. Use the matching Coding Lab challenge online and record your work in OneNote.</p></div><h2 class="front-schedule-title">Homework schedule</h2><div class="front-schedule">'+weekCards+'</div><div class="score-key"><strong>Homework score key:</strong> '+scoreLabels.map((label,i)=>(i+1)+' – '+esc(label)).join(' · ')+'</div>');
+  add("cover",'<div class="front-title"><h1>Coding Lab</h1><h2>Year '+year+' | Six-week homework</h2>'+(release?"":'<p class="small"><strong>TEACHER REVIEW DRAFT — NOT FOR DISTRIBUTION</strong></p>')+'</div><div class="front-details"><span>Name:</span><span>Class:</span><span>Teacher:</span></div><div class="front-routine"><p><strong>Weekly routine:</strong> Design → Code → Test → Trace → OneNote</p><p>Draw a flowchart, write in OCR ERL, predict test outputs and complete the trace where provided. Use the matching Coding Lab challenge online and record your work in OneNote.</p></div><h2 class="front-schedule-title">Homework schedule</h2><div class="front-schedule">'+weekCards+'</div><div class="score-key"><strong>Homework score key:</strong> '+scoreLabels.map((label,i)=>(i+1)+' – '+esc(label)).join(' · ')+'</div>');
   const syntaxExamples=[
    ["Input and output",'name = input("Name")\nprint(name)',"Read a value and display it."],
    ["Variables and arithmetic",'length = 4\nwidth = 3\narea = length * width',"Use = to assign a value."],
@@ -197,10 +197,10 @@ export async function generate(output){
    map.push({assignment:a.id,design:d,code:d+1});
   }
   add("back",cheatSheet());if(pages.length!==52)throw Error("Page count");
-  const file="year-"+year+"-coding-homework-review.html";
-  await writeFile(resolve(output,file),'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Year '+year+' Coding Lab review</title><style>'+CSS+PRINT_CODE_CSS+COMPACT_WORKBOOK_CSS+FRONT_MATTER_CSS+CHALLENGE_SUPPORT_CSS+CHEAT_SHEET_CSS+'</style></head><body>'+pages.join("\n")+'</body></html>');
-  report.push({year,file,pages:52,assignments:map,review_only:true});
+  const file="year-"+year+"-coding-homework"+(release?"":"-review")+".html";
+  await writeFile(resolve(output,file),'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Year '+year+' Coding Lab'+(release?" homework":" review")+'</title><style>'+CSS+PRINT_CODE_CSS+COMPACT_WORKBOOK_CSS+FRONT_MATTER_CSS+CHALLENGE_SUPPORT_CSS+CHEAT_SHEET_CSS+'</style></head><body>'+pages.join("\n")+'</body></html>');
+  report.push({year,file,pages:52,assignments:map,review_only:!release});
  }
  await writeFile(resolve(output,"page-map.json"),JSON.stringify(report,null,2)+"\n");return report;
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){if(!process.argv[2])throw Error("Specify output directory");await generate(resolve(process.argv[2]));}
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){if(!process.argv[2])throw Error("Specify output directory");if(process.argv.slice(3).some(x=>x!=="--release"))throw Error("Unknown generator flag");await generate(resolve(process.argv[2]),{release:process.argv.includes("--release")});}
