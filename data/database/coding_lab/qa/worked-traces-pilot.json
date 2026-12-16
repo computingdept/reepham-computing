@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "convention": "Record new or assigned values on each executed line; dash indicates no recorded value/change. Output recorded on print line.",
+  "records": [
+    {
+      "legacy_id": "30",
+      "input": "4",
+      "headers": [
+        "Line",
+        "quantity",
+        "total",
+        "Output"
+      ],
+      "execution": [
+        1,
+        2,
+        3
+      ],
+      "code": "quantity = int(input(\"Quantity\"))\ntotal = quantity * 4\nprint(total)",
+      "rows": [
+        [
+          "4",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "16",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "16"
+        ]
+      ]
+    },
+    {
+      "legacy_id": "32",
+      "input": "5",
+      "headers": [
+        "Line",
+        "value",
+        "value >= 5",
+        "Output"
+      ],
+      "execution": [
+        1,
+        2,
+        3
+      ],
+      "code": "value = int(input(\"score\"))\nif value >= 5 then\n    print(\"Pass\")\nelse\n    print(\"Try again\")\nendif",
+      "rows": [
+        [
+          "5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "true",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Pass"
+        ]
+      ]
+    },
+    {
+      "legacy_id": "34",
+      "input": "1, 2, 3, 4, 5",
+      "headers": [
+        "Line",
+        "i",
+        "value",
+        "total",
+        "Output"
+      ],
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4,
+        6
+      ],
+      "code": "total = 0\nfor i = 1 to 5\n    value = int(input(\"Value\"))\n    total = total + value\nnext i\nprint(total)",
+      "rows": [
+        [
+          "–",
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "1",
+          "–"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "3",
+          "–"
+        ],
+        [
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "6",
+          "–"
+        ],
+        [
+          "4",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "4",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "10",
+          "–"
+        ],
+        [
+          "5",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "15",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "15"
+        ]
+      ]
+    },
+    {
+      "legacy_id": "51",
+      "input": "0, 1",
+      "headers": [
+        "Line",
+        "row",
+        "col",
+        "seat",
+        "Output"
+      ],
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "code": "array seats[2,2]\nseats[0,0] = \"A1\"\nseats[0,1] = \"A2\"\nseats[1,0] = \"B1\"\nseats[1,1] = \"B2\"\nrow = int(input(\"Row\"))\ncol = int(input(\"Column\"))\nseat = seats[row,col]\nprint(seat)",
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "0",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "A2",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "A2"
+        ]
+      ]
+    },
+    {
+      "legacy_id": "470",
+      "input": "Sam",
+      "headers": [
+        "Line",
+        "visitorName",
+        "Length > 0?",
+        "Output"
+      ],
+      "execution": [
+        1,
+        2,
+        3
+      ],
+      "code": "visitorName = input(\"Visitor name\")\nif visitorName.length > 0 then\n    print(\"Valid\")\nelse\n    print(\"Invalid\")\nendif",
+      "rows": [
+        [
+          "Sam",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "true",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Valid"
+        ]
+      ]
+    }
+  ]
+}
