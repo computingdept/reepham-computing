@@ -16,18 +16,18 @@ export async function installFeedback(){
     task=prompt?.querySelector(".rhs-y13-task");
   if(!task||!heading||!answer||!marking||answer.children.length||
      solution.querySelector("pre,table,svg,img,figure,code")||
-     !/\\b1 MARK\\b/i.test(heading.textContent)||
-     !/\\[1\\]$/.test(task.textContent.trim()))throw Error("Unexpected question or solution layout");
+     !/\b1 MARK\b/i.test(heading.textContent)||
+     !/\[1\]$/.test(task.textContent.trim()))throw Error("Unexpected question or solution layout");
   const get=async path=>{const r=await fetch(path,{cache:"no-store"});if(!r.ok)throw Error("Feedback data unavailable");return r;};
   const [bank,configs]=await Promise.all([
     get("/data/exam-questions/h446-rhs-practice-drafts.csv").then(r=>r.text()).then(parseBank),
     get("/data/exam-questions/exam-feedback-pilot.json").then(r=>r.json())
   ]);
-  const record=bank.get(id),normalize=s=>String(s).replace(/\\s+/g," ").trim();
+  const record=bank.get(id),normalize=s=>String(s).replace(/\s+/g," ").trim();
   if(!record||Number(record.marks)!==marks||record.visual_status!=="not_required"||
      normalize(record.rhs_question_text)!==normalize(task.textContent)||
      normalize(record.model_student_answer)!==normalize(answer.textContent)||
-     normalize(record.rhs_verified_marking_rule)!==normalize(marking.textContent.replace(/^Marking:\\s*/i,"")))
+     normalize(record.rhs_verified_marking_rule)!==normalize(marking.textContent.replace(/^Marking:\s*/i,"")))
     throw Error("Classroom prompt, model or rule differs from bank");
   const model=groupModel(record,configs[id]);
   if(model.format!=="prose"||model.groups.filter(g=>g.credited).length!==marks)throw Error("Unexpected mark groups");
