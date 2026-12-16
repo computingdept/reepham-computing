@@ -125,3 +125,20 @@ test("all 48 homework trace decisions are explicit; full and prefix traces use o
   assert.equal(checked,48);assert.equal(shown,policy.decisions.filter(x=>x.mode!=="omit").length);
  }finally{await rm(dir,{recursive:true,force:true});}
 });
+
+
+test("all design pages have separate dotted input, process and output response lines",async()=>{
+ const dir=await mkdtemp(join(tmpdir(),"coding-homework-ipo-"));
+ try{for(const b of await generate(dir)){
+  const html=await readFile(join(dir,b.file),"utf8");
+  for(const a of b.assignments){
+   const page=html.split('data-kind="design" data-page="'+a.design+'" data-assignment="'+a.assignment+'"')[1].split("</section>")[0];
+   for(const [label,n] of [["Inputs",2],["Processes / checks",3],["Outputs",2]]){
+    const expected='<div class="ipo-group"><p><strong>'+label+'</strong></p>'+'<div class="ipo-line"></div>'.repeat(n)+'</div>';
+    assert.ok(page.includes(expected),a.assignment+" "+label);
+   }
+   assert.ok(!page.includes('class="lines"'));
+  }
+  assert.ok(html.includes(".ipo-line{height:7.5mm;border-bottom:1px dotted #222;background:none}"));
+ }}finally{await rm(dir,{recursive:true,force:true});}
+});
