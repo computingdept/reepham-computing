@@ -142,3 +142,22 @@ test("all design pages have separate dotted input, process and output response l
   assert.ok(html.includes(".ipo-line{height:7.5mm;border-bottom:1px dotted #222;background:none}"));
  }}finally{await rm(dir,{recursive:true,force:true});}
 });
+
+
+test("combined front cover includes all 24 completion boxes, six due dates and six weekly score scales",async()=>{
+ const dir=await mkdtemp(join(tmpdir(),"coding-homework-cover-"));
+ try{for(const b of await generate(dir)){
+  const html=await readFile(join(dir,b.file),"utf8");
+  const cover=html.split('data-kind="cover" data-page="1"')[1].split("</section>")[0];
+  assert.equal((cover.match(/class="front-week"/g)||[]).length,6);
+  assert.equal((cover.match(/class="challenge-check"/g)||[]).length,24);
+  assert.equal((cover.match(/class="week-due"/g)||[]).length,6);
+  assert.equal((cover.match(/class="week-score"/g)||[]).length,6);
+  assert.equal((cover.match(/class="score-option"/g)||[]).length,30);
+  for(const label of ["Outstanding","Good","Satisfactory","Needs to Improve","Cause for Concern"])assert.ok(cover.includes(label));
+  assert.ok(cover.includes("Weekly routine:"));
+  assert.ok(html.includes('data-kind="syntax" data-page="2"'));
+  assert.ok(html.includes('data-kind="testing-reference" data-page="3"'));
+  assert.equal(b.assignments[0].design,4);assert.equal(b.assignments.at(-1).code,51);assert.equal(b.pages,52);
+ }}finally{await rm(dir,{recursive:true,force:true});}
+});
