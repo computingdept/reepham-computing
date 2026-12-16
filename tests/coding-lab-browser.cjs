@@ -13,7 +13,7 @@ const base="http://127.0.0.1:8765/exercise/coding-lab/";
    await page.waitForFunction(s=>document.documentElement.dataset.codingLabSource===s&&!document.body.inert&&!!document.querySelector("#title").textContent,source);
   }
   async function snapshot(){
-   return page.evaluate(()=>Object.fromEntries(["number","title","story","requirements","solution","workspaceTestList","flowchartPreview"].map(id=>[id,document.getElementById(id).textContent])));
+   return page.evaluate(()=>{const ids=["number","title","story","solution","workspaceTestList","flowchartPreview"];const snapshot=Object.fromEntries(ids.map(id=>[id,document.getElementById(id).textContent]));const scaffold=document.querySelector(".journey-scaffold");if(!scaffold)throw Error("Missing reviewed scaffold");snapshot.requirements=scaffold.textContent;return snapshot;});
   }
   for(const id of ["01","30","32","34","515"]){
    await open("?workspace=1&id="+id,"database");
@@ -21,7 +21,8 @@ const base="http://127.0.0.1:8765/exercise/coding-lab/";
    assert.equal(await page.locator("#journeyYouDo").count(),1);
    assert.equal(await page.evaluate(()=>!!journeyAnswer),true);
    const db=await snapshot();
-   assert.ok(db.solution.length>0&&db.workspaceTestList.length>0);
+   assert.ok(db.solution.length>0&&db.workspaceTestList.length>0&&db.requirements.length>0);
+   assert.equal(await page.locator(".journey-scaffold-step").count(),await page.evaluate(()=>current.req.length));
    if(["30","32","34"].includes(id))assert.ok(await page.locator("#flowchartPreview svg").count());
    await open("?workspace=1&id="+id+"&bank=embedded","embedded");
    assert.deepEqual(await snapshot(),db);
