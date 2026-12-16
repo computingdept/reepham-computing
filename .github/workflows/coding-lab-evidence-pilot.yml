@@ -189,6 +189,93 @@ jobs:
           }finally{await browser.close()}
           JS
 
+      - name: Verify whole-bank review and marking conventions
+        run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 > /tmp/whole-bank-server.log 2>&1 &
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          const browser=await chromium.launch();
+          try {
+            const p=await browser.newPage({viewport:{width:1440,height:900}});
+            const errors=[];p.on('pageerror',e=>errors.push(e.message));
+            await p.route('https://www.examreferencelanguage.co.uk/**',r=>r.fulfill({body:'Editor stub',contentType:'text/html'}));
+            const base='http://127.0.0.1:8766/exercise/coding-lab/';
+            for(const embedded of [false,true]){
+              await p.goto(base+'?workspace=1&id=31&journey=review'+(embedded?'&bank=embedded':''));
+              await p.locator('#journeyYouDo > summary').waitFor({state:'visible'});
+              assert.equal(await p.evaluate(()=>document.documentElement.dataset.codingLabSource),embedded?'embedded':'database');
+              const audit=await p.evaluate(async()=>{
+                const response=await fetch('../../data/database/coding_lab/qa/worked-traces-pilot.json');
+                const data=await response.json(),answers=new Map(data.records.map(r=>[r.legacy_id,r]));
+                let cells=0,bad=[];
+                for(const c of bank){
+                  const r=answers.get(c.id);
+                  if(!journeyRecordMatches(c,r)){bad.push(c.id);continue}
+                  for(const row of r.rows)for(let j=0;j<row.length;j++){
+                    cells++;
+                    if(!journeyValuesMatch(row[j]==='–'?'':row[j],row[j],r.headers[j+1]))bad.push(c.id+':cell');
+                  }
+                }
+                return {bank:bank.length,answers:answers.size,cells,bad};
+              });
+              assert.deepEqual(audit,{bank:515,answers:515,cells:58674,bad:[]});
+              assert.equal(await p.evaluate(()=>workspaceUrl(bank.find(c=>c.id==='142'),'all','all').includes('journey=review')),true);
+            }
+            const formatting=await p.evaluate(()=>[
+              journeyValuesMatch('','–','value'),
+              !journeyValuesMatch('-','–','value'),
+              journeyValuesMatch('-','-','separator'),
+              !journeyValuesMatch('','-','separator'),
+              journeyValuesMatch('""','""','value'),
+              !journeyValuesMatch('','""','value'),
+              journeyValuesMatch('[8,?,?]','[8, ?, ?]','scores'),
+              journeyValuesMatch('[[1,2], [3,4]]','[[1, 2], [3, 4]]','grid'),
+              !journeyValuesMatch('["AB"]','["A B"]','names'),
+              !journeyValuesMatch('[8,0,0]','[8, ?, ?]','scores'),
+              !journeyValuesMatch('47','0047','code'),
+              journeyValuesMatch('Ada/Hall','Ada / Hall','booking.txt lines'),
+              !journeyValuesMatch('Ada/Hall','Ada / Hall','message'),
+              !journeyValuesMatch('','Empty file','booking.txt lines')
+            ]);
+            assert.ok(formatting.every(Boolean));
+            for(const id of ['142','37','319','362','238','21']){
+              await p.evaluate(()=>sessionStorage.clear());
+              await p.goto(base+'?workspace=1&id='+id+'&journey=review');
+              await p.locator('#journeyYouDo > summary').waitFor({state:'visible'});
+              await p.locator('#journeyYouDo > summary').click();
+              await p.locator('#labTrace > summary').click();
+              assert.equal(await p.locator('.trace-navigation').count(),0);
+              assert.equal(await p.locator('#journeyCheck').isDisabled(),false);
+              const info=await p.evaluate(()=>{
+                const expected=journeyAnswer;
+                if(!expected)throw Error('Missing worked trace');
+                const inputs=[...document.querySelectorAll('.trace-entry')];
+                if(inputs.length!==expected.flat().length)throw Error('Wrong cell count');
+                const state=labEvidence(current);
+                // Populate through the same state and visible controls without thousands of simulated keystrokes.
+                for(const cell of inputs){
+                  const i=+cell.dataset.row,j=+cell.dataset.col,v=expected[i][j];
+                  cell.value=state.trace[i][j]=v==='–'?'':v;
+                }
+                return {cells:inputs.length,example:expected.flat().find(v=>v!=='–')};
+              });
+              await p.locator('#journeyCheck').click();
+              assert.equal(await p.locator('.trace-entry[data-mark="correct"]').count(),info.cells);
+              assert.equal(await p.locator('#journeyScore').textContent(),'All correct.');
+              const first=p.locator('.trace-entry').first();
+              await first.fill('deliberately incorrect');
+              await p.locator('#journeyCheck').click();
+              assert.equal(await first.getAttribute('data-mark'),'incorrect');
+              assert.equal(await first.inputValue(),'deliberately incorrect');
+            }
+            await p.goto(base+'?workspace=1&id=31');
+            await p.waitForFunction(()=>document.documentElement.dataset.codingLabSource!=='loading'&&!document.body.inert);
+            assert.equal(await p.locator('#journeyYouDo').count(),0);
+            assert.deepEqual(errors,[]);
+          }finally{await browser.close()}
+          JS
+
       - name: Package standalone Challenge 34 review
         if: always()
         run: |
