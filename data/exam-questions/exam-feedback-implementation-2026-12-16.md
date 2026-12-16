@@ -100,3 +100,8 @@ Separate read-only levels-of-response renderer, explicit 34 question links and m
 ## Two banded teaching-annotation trials
 
 J277-130: selected PEE anchors (writing scaffold; not awarded marks). H446-014: selected AO1 knowledge, AO2 application, AO3 evaluation anchors checked against the original June 2025 H446/01 Q2(b) mark scheme pp. 13–15. Original model wording and marking rules remain unchanged; labels above short phrases with a compact legend, scoped CSS. Optional bad anchors fall back to the existing banded answer. Two pilot records only; 32 other banded renderings byte-identical, 361 point routes, 240 plain routes and 15 alternative routes checked unchanged. Browser fit, full Node suite and classroom integration remain outstanding. No rollout until teacher visual review.
+
+
+## Banded teaching annotations — complete selective rollout
+
+Teacher approved the trial presentation. Added selected PEE evidence to remaining three J277 eight-mark responses and AO1/AO2/AO3 teaching evidence to remaining 29 H446 banded responses, using only existing answer wording and stored guidance. 34/34 banded records now annotated, 175 total labels including the unchanged two trials. These are local illustrative teaching labels, not definitive question-specific OCR AO allocations or marks; source moderation outstanding. Existing band ranges, source/visual holds (including H446-303 and J277-015), primary answers, point annotations and alternatives retained. All 34 exact text/anchor and fallback checks passed; 361 point routes, 240 plain routes and 15 alternatives passed actual renderer checks. No CSS, lesson or existing primary renderer changes. Browser and full Node suite outstanding; teacher preview only. Stop banded content expansion here.
