@@ -404,8 +404,9 @@
         fetch("/data/exam-questions/banded-response-preview.json",{cache:"no-store"})
       ]);
       if(!bankResponse.ok||!configResponse.ok)throw Error("Banded response source unavailable");
-      const record=renderer.parseBank(await bankResponse.text()).get(id);
-      const config=(await configResponse.json())[id];
+      const [bankText,bandsText]=await Promise.all([bankResponse.text(),configResponse.text()]);
+      const record=renderer.parseBank(bankText).get(id);
+      const config=JSON.parse(bandsText)[id];
       renderer.selectModel(record,id,marks);
       if(config?.range_status!=="stored_guidance"||config?.teaching_annotations?.kind!=="AO")
         throw Error("Banded response configuration requires review");
@@ -424,7 +425,16 @@
          !/\b9 MARKS?\b/i.test(heading.textContent)||
          card.querySelector("pre,table,svg,img,figure"))throw Error("Banded response prompt or layout mismatch");
       const template=document.createElement("template");
-      template.innerHTML=banded.bandedResponseMarkup(record,config);
+      const legacyMarkup=banded.bandedResponseMarkup(record,config);
+      let chosenMarkup=legacyMarkup;
+      if(new URLSearchParams(location.search).get("central-question")==="1"){
+        const central=await import("/data/database/central-banded-preview.mjs");
+        const candidate=await central.renderBandedPreview(bankText,bandsText);
+        if(JSON.stringify(candidate.record)!==JSON.stringify(record)||candidate.markup!==legacyMarkup)
+          throw Error("Central banded preview differs from original");
+        chosenMarkup=candidate.markup;
+      }
+      template.innerHTML=chosenMarkup;
       const model=template.content.firstElementChild;
       if(!model?.matches(".rhs-banded-response")||
          !model.querySelector(".rhs-band-teaching-legend")||
