@@ -353,6 +353,26 @@
     var studentPilot=["096","100","129"].includes(lessonId)&&new URLSearchParams(location.search).get("student-answer")==="1";
     var studentRenderer=studentPilot?await import("/assets/rhs-youdo/student-answer-pilot.mjs?v=20261216-student-pilot2"):null;
     var studentBank=studentRenderer?studentRenderer.parseBank(results[1]):null;
+    var centralStudent=null;
+    if(studentPilot&&new URLSearchParams(location.search).get("central-question")==="1"){
+      try{
+        var central=await import("/data/database/central-specialist-preview.mjs");
+        centralStudent=await central.openSpecialistPreview(results[1],"J277",lessonId);
+      }catch(error){console.warn("J277 central student preview: existing route retained",error);}
+    }
+    function studentOutput(slot,format){
+      var record=studentBank.get(slot.rhs_question_id);
+      var answer=studentRenderer.selectModel(record,slot.rhs_question_id,slot.marks);
+      var legacy=format==="working"?answer:studentRenderer.modelMarkup(answer,format);
+      if(centralStudent){
+        try{
+          var candidate=centralStudent(slot.rhs_question_id,slot.marks,format);
+          if(JSON.stringify(candidate.record)!==JSON.stringify(record)||candidate.output!==legacy)throw Error("Central student answer differs from original");
+          return candidate.output;
+        }catch(error){console.warn("J277 central student preview: existing answer retained",slot.rhs_question_id,error);}
+      }
+      return legacy;
+    }
     var records=parseCsv(results[1]);
     var bank=new Map(records.map(function(item){return [item.rhs_question_id,item];}));
     var ids=new Set();
@@ -372,8 +392,8 @@
         id:slot.rhs_question_id,marks:slot.marks,reference:src.ocr_reference,
         question:src.rhs_question_text,answer:src.rhs_verified_answer_points,
         rule:src.rhs_verified_marking_rule,workedAnswer:slot.worked_answer,
-        studentModelMarkup:studentRenderer&&slot.visual_decision==="no_visual_needed"&&!slot.worked_answer?studentRenderer.modelMarkup(studentRenderer.selectModel(studentBank.get(slot.rhs_question_id),slot.rhs_question_id,slot.marks),["RHS-J277-220","RHS-J277-221"].includes(slot.rhs_question_id)?"code":"prose"):"",
-        studentModelWorking:studentRenderer&&slot.rhs_question_id==="RHS-J277-002"&&slot.worked_answer?studentRenderer.selectModel(studentBank.get(slot.rhs_question_id),slot.rhs_question_id,slot.marks):"",
+        studentModelMarkup:studentRenderer&&slot.visual_decision==="no_visual_needed"&&!slot.worked_answer?studentOutput(slot,["RHS-J277-220","RHS-J277-221"].includes(slot.rhs_question_id)?"code":"prose"):"",
+        studentModelWorking:studentRenderer&&slot.rhs_question_id==="RHS-J277-002"&&slot.worked_answer?studentOutput(slot,"working"):"",
         // Question and worked-answer SVGs remain separate.
         // Internal review statuses never appear on lesson screens.
         figure:/^\/assets\/j277\/exam-figures\/[\w-]+\.svg$/.test(src.rhs_visual_question_svg||"")

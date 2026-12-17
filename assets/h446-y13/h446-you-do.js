@@ -190,7 +190,13 @@
       const renderer=await import("/assets/rhs-youdo/student-answer-pilot.mjs?v=20261216-student-pilot2");
       const response=await fetch("/data/exam-questions/h446-rhs-practice-drafts.csv",{cache:"no-store"});
       if(!response.ok)throw Error("Student answer bank unavailable");
-      const bank=renderer.parseBank(await response.text());
+      const bankText=await response.text(),bank=renderer.parseBank(bankText);
+      let centralStudent=null;
+      if(new URLSearchParams(location.search).get("central-question")==="1"){
+        const central=await import("/data/database/central-specialist-preview.mjs");
+        const lesson=location.pathname.match(/lesson-(181|182|185)\//)[1];
+        centralStudent=await central.openSpecialistPreview(bankText,"H446",lesson);
+      }
       const cards=[...root.querySelectorAll('.youdo-question[data-rhs-bank-id]')];
       const tablePilot=/lesson-185\//.test(location.pathname);
       const tracePilot=/lesson-182\//.test(location.pathname);
@@ -213,7 +219,15 @@
            !new RegExp("\\b"+marks+" MARKS?\\b","i").test(heading.textContent)||
            (tracePilot?!trace||solution.querySelector("pre,svg,img,figure")||solution.querySelectorAll("table").length!==1:solution.querySelector("pre,table,svg,img,figure")))throw Error("Prompt or layout mismatch: "+id);
         const template=document.createElement("template");
-        template.innerHTML=renderer.modelMarkup(model,tracePilot?"recursion-trace":tablePilot?"table":"prose");
+        const format=tracePilot?"recursion-trace":tablePilot?"table":"prose";
+        const legacyMarkup=renderer.modelMarkup(model,format);
+        let chosenMarkup=legacyMarkup;
+        if(centralStudent){
+          const candidate=centralStudent(id,marks,format);
+          if(JSON.stringify(candidate.record)!==JSON.stringify(record)||candidate.output!==legacyMarkup)throw Error("Central student answer differs from original: "+id);
+          chosenMarkup=candidate.output;
+        }
+        template.innerHTML=chosenMarkup;
         const details=document.createElement("details");
         const summary=document.createElement("summary");
         summary.textContent="Teacher answer points";
