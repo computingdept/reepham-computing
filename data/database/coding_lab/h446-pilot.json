@@ -2,9 +2,9 @@
   "manifest": {
     "schema_version": 1,
     "counts": {
-      "challenges": 32,
-      "implementations": 32,
-      "tests": 108
+      "challenges": 40,
+      "implementations": 40,
+      "tests": 132
     },
     "state": "h446_isolated_pilot"
   },
@@ -168,6 +168,46 @@
       "id": "h446-pilot-032",
       "title": "Folder size calculator",
       "story": "A folder contains a non-negative own file size and child folders. The folders form a tree with no cycles or shared children. Calculate the total size recursively."
+    },
+    {
+      "id": "h446-pilot-033",
+      "title": "Read the scores file",
+      "story": "A club stores one valid integer score per line in a text file. Write a procedure to create a sample file and a function to calculate the sum. The file may be empty."
+    },
+    {
+      "id": "h446-pilot-034",
+      "title": "Competition records",
+      "story": "Store competitors' names and scores as records. Find the name of the highest-scoring competitor; ties go to the first record."
+    },
+    {
+      "id": "h446-pilot-035",
+      "title": "Local and global counters",
+      "story": "Explore how a local variable can have the same name as a class-level static field without changing that field. The static field starts at 10."
+    },
+    {
+      "id": "h446-pilot-036",
+      "title": "Vowel mask",
+      "story": "Replace every English vowel in a string with an asterisk. Keep all other characters unchanged, including spaces. Return the result."
+    },
+    {
+      "id": "h446-pilot-037",
+      "title": "Search comparison counter",
+      "story": "Compare linear search and binary search on the same ascending array of unique integers. Count examined elements, not individual relational operators. Both searches stop when the target is found or no candidates remain."
+    },
+    {
+      "id": "h446-pilot-038",
+      "title": "Shared playlist tracks",
+      "story": "A track has a non-negative duration in seconds. A playlist stores references to existing Track objects; the same track can appear in several playlists."
+    },
+    {
+      "id": "h446-pilot-039",
+      "title": "Thermostat controls",
+      "story": "A thermostat starts at 20 degrees. It accepts whole-number settings from 10 to 30 inclusive and rejects settings outside that range without changing its state."
+    },
+    {
+      "id": "h446-pilot-040",
+      "title": "Notification interface",
+      "story": "A notification service accepts different alert objects through a shared interface. Simulate messages by returning text; no real email or SMS is sent."
     }
   ],
   "implementations": [
@@ -4371,6 +4411,993 @@
           {
             "requirement_index": 3,
             "guidance": "Use root size 2, child a size 3 with a child of size 4, and child b size 5."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-033-csharp",
+      "challenge_id": "h446-pilot-033",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Text file handling",
+        "req": [
+          "Create a temporary file and write the supplied scores, one per line.",
+          "Write TotalFile(string path) to read the file line by line.",
+          "Convert each line to an integer and accumulate a total; return zero for an empty file.",
+          "Display the total and delete the temporary file in finally."
+        ],
+        "hints": [
+          "Use Path.GetTempFileName and File.WriteAllLines.",
+          "Use foreach with File.ReadLines(path).",
+          "Use int.Parse on each valid line and start total at zero.",
+          "Use try/finally so the sample file is deleted even if processing fails."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "File lines 4,7,2",
+            "expected": "13",
+            "execution": {
+              "stdin": "",
+              "stdout": "13"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Empty file",
+            "expected": "0",
+            "execution": {
+              "stdin": "",
+              "stdout": "0",
+              "main": "Run(new string[0]);"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "File lines 0,-2,5",
+            "expected": "3",
+            "execution": {
+              "stdin": "",
+              "stdout": "3",
+              "main": "Run(new string[] {\"0\",\"-2\",\"5\"});"
+            }
+          }
+        ],
+        "reference": "foreach (string line in File.ReadLines(path))\n{\n    // Convert and accumulate\n}",
+        "starter": "using System;\nusing System.IO;\nclass Program\n{\n    // Implement TotalFile and Run\n    static void Main()\n    {\n        Run(new string[] {\"4\",\"7\",\"2\"});\n    }\n}",
+        "code": "using System;\nusing System.IO;\nclass Program\n{\n    static int TotalFile(string path)\n    {\n        int total = 0;\n        foreach (string line in File.ReadLines(path))\n        {\n            total += int.Parse(line);\n        }\n        return total;\n    }\n    static void Run(string[] lines)\n    {\n        string path = Path.GetTempFileName();\n        try\n        {\n            File.WriteAllLines(path, lines);\n            Console.WriteLine(TotalFile(path));\n        }\n        finally\n        {\n            File.Delete(path);\n        }\n    }\n    static void Main()\n    {\n        Run(new string[] {\"4\",\"7\",\"2\"});\n    }\n}",
+        "design": [
+          "Create temporary file",
+          "Write sample lines",
+          "Read each line and add score",
+          "Display total",
+          "Delete temporary file"
+        ],
+        "trace": {
+          "scenario": "Trace TotalFile for the sample containing 4, 7 and 2. Record line and total after each addition.",
+          "headers": [
+            "Iteration",
+            "line",
+            "total"
+          ],
+          "rows": [
+            [
+              "1",
+              "4",
+              "4"
+            ],
+            [
+              "2",
+              "7",
+              "11"
+            ],
+            [
+              "3",
+              "2",
+              "13"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Text file handling"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use Path.GetTempFileName and File.WriteAllLines."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Use foreach with File.ReadLines(path)."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Use int.Parse on each valid line and start total at zero."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Use try/finally so the sample file is deleted even if processing fails."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-034-csharp",
+      "challenge_id": "h446-pilot-034",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Records",
+        "req": [
+          "Define a Result struct with Name and Score fields.",
+          "Create an array of Result records.",
+          "Write Best to scan the records, retaining the index of the first highest score.",
+          "Return empty if there are no records; otherwise display the winning name."
+        ],
+        "hints": [
+          "A struct groups related fields of different types.",
+          "Use object initialisers to populate each record.",
+          "Start at index zero; update best only when a strictly larger score is found.",
+          "Check array length before reading the first element."
+        ],
+        "tests": [
+          {
+            "type": "Tie",
+            "input": "A=4, B=9, C=9",
+            "expected": "B",
+            "execution": {
+              "stdin": "",
+              "stdout": "B"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "No records",
+            "expected": "empty",
+            "execution": {
+              "stdin": "",
+              "stdout": "empty",
+              "main": "Console.WriteLine(Best(new Result[0]));"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "One record Jo=-3",
+            "expected": "Jo",
+            "execution": {
+              "stdin": "",
+              "stdout": "Jo",
+              "main": "Console.WriteLine(Best(new Result[] {new Result { Name=\"Jo\", Score=-3 }}));"
+            }
+          }
+        ],
+        "reference": "struct Result\n{\n    public string Name;\n    public int Score;\n}",
+        "starter": "using System;\nclass Program\n{\n    struct Result { public string Name; public int Score; }\n    // Implement Best\n    static void Main()\n    {\n        // Create records and display winner\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    struct Result\n    {\n        public string Name;\n        public int Score;\n    }\n    static string Best(Result[] results)\n    {\n        if (results.Length == 0) return \"empty\";\n        int best = 0;\n        for (int i = 1; i < results.Length; i++)\n            if (results[i].Score > results[best].Score) best = i;\n        return results[best].Name;\n    }\n    static void Main()\n    {\n        Result[] results = { new Result { Name=\"A\", Score=4 }, new Result { Name=\"B\", Score=9 }, new Result { Name=\"C\", Score=9 } }; Console.WriteLine(Best(results));\n    }\n}",
+        "design": [
+          "Define record fields",
+          "Check whether array is empty",
+          "Scan scores and update best index",
+          "Return name at best index"
+        ],
+        "trace": {
+          "scenario": "Trace the model records A=4, B=9, C=9. Record best index and best score after initialisation and each comparison.",
+          "headers": [
+            "Stage",
+            "best",
+            "results[best].Score"
+          ],
+          "rows": [
+            [
+              "Initial",
+              "0",
+              "4"
+            ],
+            [
+              "i=1",
+              "1",
+              "9"
+            ],
+            [
+              "i=2",
+              "1",
+              "9"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Records"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "A struct groups related fields of different types."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Use object initialisers to populate each record."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Start at index zero; update best only when a strictly larger score is found."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Check array length before reading the first element."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-035-csharp",
+      "challenge_id": "h446-pilot-035",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Variable scope",
+        "req": [
+          "Declare a static count field initialised to 10.",
+          "Write Calculate(int input) with a local count equal to input plus 2; return it.",
+          "Write Increment() to increase the static field by one.",
+          "In Main, call Calculate, display the static count, call Increment and display the static count again."
+        ],
+        "hints": [
+          "Declare the field outside all methods.",
+          "Declare a separate local int count inside Calculate; it shadows the field.",
+          "Do not declare another local count inside Increment.",
+          "Display the returned local value separately from the field."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Run(5)",
+            "expected": "7; 10; 11",
+            "execution": {
+              "stdin": "",
+              "stdout": "7\n10\n11"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Run(0)",
+            "expected": "2; 10; 11",
+            "execution": {
+              "stdin": "",
+              "stdout": "2\n10\n11",
+              "main": "Run(0);"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "Run(-2)",
+            "expected": "0; 10; 11",
+            "execution": {
+              "stdin": "",
+              "stdout": "0\n10\n11",
+              "main": "Run(-2);"
+            }
+          }
+        ],
+        "reference": "static int count = 10;\nstatic int Calculate(int input)\n{\n    int count = input + 2;\n    // Return local count\n}",
+        "starter": "using System;\nclass Program\n{\n    static int count = 10;\n    // Implement Calculate and Increment\n    static void Main()\n    {\n        // Test with input 5\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static int count = 10;\n    static int Calculate(int input)\n    {\n        int count = input + 2;\n        return count;\n    }\n    static void Increment()\n    {\n        count++;\n    }\n    static void Run(int value)\n    {\n        Console.WriteLine(Calculate(value));\n        Console.WriteLine(count);\n        Increment();\n        Console.WriteLine(count);\n    }\n    static void Main()\n    {\n        Run(5);\n    }\n}",
+        "design": [
+          "Initialise static field",
+          "Call Calculate using local count",
+          "Print unchanged static field",
+          "Increment static field",
+          "Print updated field"
+        ],
+        "trace": {
+          "scenario": "For Run(5), record local count in Calculate and static count at the indicated stages. Leave local count blank outside Calculate.",
+          "headers": [
+            "Stage",
+            "Local count",
+            "Static count"
+          ],
+          "rows": [
+            [
+              "Initial",
+              "—",
+              "10"
+            ],
+            [
+              "Inside Calculate",
+              "7",
+              "10"
+            ],
+            [
+              "After Calculate",
+              "—",
+              "10"
+            ],
+            [
+              "After Increment",
+              "—",
+              "11"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Variable scope"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Declare the field outside all methods."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Declare a separate local int count inside Calculate; it shadows the field."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Do not declare another local count inside Increment."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Display the returned local value separately from the field."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-036-csharp",
+      "challenge_id": "h446-pilot-036",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "String manipulation",
+        "req": [
+          "Write Mask(string text), initially setting result to an empty string.",
+          "Loop through characters using an index.",
+          "Use IndexOf to test whether the character is an upper- or lower-case vowel.",
+          "Append an asterisk for a vowel, otherwise the original character, then return result."
+        ],
+        "hints": [
+          "Strings are indexed from zero.",
+          "Use i < text.Length.",
+          "Search the string AEIOUaeiou; IndexOf returns -1 if not found.",
+          "Use += to append the chosen character."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Code",
+            "expected": "C*d*",
+            "execution": {
+              "stdin": "",
+              "stdout": "C*d*"
+            }
+          },
+          {
+            "type": "Mixed case",
+            "input": "AEi z",
+            "expected": "*** z",
+            "execution": {
+              "stdin": "",
+              "stdout": "*** z",
+              "main": "Console.WriteLine(Mask(\"AEi z\"));"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Empty string; display its length",
+            "expected": "0",
+            "execution": {
+              "stdin": "",
+              "stdout": "0",
+              "main": "Console.WriteLine(Mask(\"\").Length);"
+            }
+          }
+        ],
+        "reference": "char ch = text[i];\nif (\"AEIOUaeiou\".IndexOf(ch) >= 0)\n    { /* append asterisk */ }",
+        "starter": "using System;\nclass Program\n{\n    // Implement Mask\n    static void Main()\n    {\n        // Display Mask(\"Code\")\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static string Mask(string text)\n    {\n        string result = \"\";\n        for (int i = 0; i < text.Length; i++)\n        {\n            char ch = text[i];\n            if (\"AEIOUaeiou\".IndexOf(ch) >= 0) result += '*';\n            else result += ch;\n        }\n        return result;\n    }\n    static void Main()\n    {\n        Console.WriteLine(Mask(\"Code\"));\n    }\n}",
+        "design": [
+          "Start empty result",
+          "Read next character",
+          "Check if vowel",
+          "Append mask or original character",
+          "Return result"
+        ],
+        "trace": {
+          "scenario": "Trace Mask(\"Code\"). Record ch and the full result after each loop iteration.",
+          "headers": [
+            "i",
+            "ch",
+            "result"
+          ],
+          "rows": [
+            [
+              "0",
+              "C",
+              "C"
+            ],
+            [
+              "1",
+              "o",
+              "C*"
+            ],
+            [
+              "2",
+              "d",
+              "C*d"
+            ],
+            [
+              "3",
+              "e",
+              "C*d*"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "String manipulation"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Strings are indexed from zero."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Use i < text.Length."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Search the string AEIOUaeiou; IndexOf returns -1 if not found."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Use += to append the chosen character."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-037-csharp",
+      "challenge_id": "h446-pilot-037",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Algorithm efficiency",
+        "req": [
+          "Create SearchCounter with Linear and Binary methods.",
+          "Count one examination each time a candidate array element is checked.",
+          "Implement linear search and binary search on the same sorted array.",
+          "Return and display each count; compare the counts for found and absent targets."
+        ],
+        "hints": [
+          "Each method accepts int[] a and int target, returning int.",
+          "Start checks at zero; increment once per loop iteration.",
+          "Linear checks each element in order; binary halves the remaining range.",
+          "Call both methods with identical inputs. A lower count here does not prove a complexity class by itself."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "1,3,5,7,9,11,13; target 13",
+            "expected": "7; 3",
+            "execution": {
+              "stdin": "",
+              "stdout": "7\n3"
+            }
+          },
+          {
+            "type": "Absent",
+            "input": "1,3,5; target 2",
+            "expected": "3; 2",
+            "execution": {
+              "stdin": "",
+              "stdout": "3\n2",
+              "main": "SearchCounter s=new SearchCounter(); int[] a={1,3,5}; Console.WriteLine(s.Linear(a,2)); Console.WriteLine(s.Binary(a,2));"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Empty array; target 1",
+            "expected": "0; 0",
+            "execution": {
+              "stdin": "",
+              "stdout": "0\n0",
+              "main": "SearchCounter s=new SearchCounter(); int[] a=new int[0]; Console.WriteLine(s.Linear(a,1)); Console.WriteLine(s.Binary(a,1));"
+            }
+          }
+        ],
+        "reference": "int checks = 0;\n// Increment once per examined element.",
+        "starter": "using System;\nclass SearchCounter { /* Linear and Binary */ }\nclass Program { static void Main() { /* compare */ } }",
+        "code": "using System;\nclass SearchCounter\n{\n    public int Linear(int[] a, int target)\n    {\n        int checks = 0;\n        for (int i = 0; i < a.Length; i++)\n        {\n            checks++;\n            if (a[i] == target) break;\n        }\n        return checks;\n    }\n    public int Binary(int[] a, int target)\n    {\n        int low = 0, high = a.Length - 1, checks = 0;\n        while (low <= high)\n        {\n            int mid = low + (high-low)/2;\n            checks++;\n            if (a[mid] == target) break;\n            if (a[mid] < target) low = mid+1;\n            else high = mid-1;\n        }\n        return checks;\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        SearchCounter s = new SearchCounter();\n        int[] a = {1,3,5,7,9,11,13};\n        Console.WriteLine(s.Linear(a,13));\n        Console.WriteLine(s.Binary(a,13));\n    }\n}",
+        "classes": [
+          {
+            "name": "SearchCounter",
+            "fields": [],
+            "methods": [
+              "+ Linear(a,target) : int",
+              "+ Binary(a,target) : int"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Trace Binary for the model array and target 13. Record low, high, mid and checks immediately after incrementing checks.",
+          "headers": [
+            "Visit",
+            "low",
+            "high",
+            "mid",
+            "checks"
+          ],
+          "rows": [
+            [
+              "1",
+              "0",
+              "6",
+              "3",
+              "1"
+            ],
+            [
+              "2",
+              "4",
+              "6",
+              "5",
+              "2"
+            ],
+            [
+              "3",
+              "6",
+              "6",
+              "6",
+              "3"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Algorithm efficiency"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Each method accepts int[] a and int target, returning int."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Start checks at zero; increment once per loop iteration."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Linear checks each element in order; binary halves the remaining range."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Call both methods with identical inputs. A lower count here does not prove a complexity class by itself."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-038-csharp",
+      "challenge_id": "h446-pilot-038",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Object aggregation",
+        "req": [
+          "Create Track with a private duration, constructor and GetSeconds.",
+          "Create Playlist with a list of Track references.",
+          "Write Add to append a track and Duration to calculate total seconds.",
+          "Create two playlists sharing one Track and display their independent totals."
+        ],
+        "hints": [
+          "Store the duration in an instance field.",
+          "Use List<Track> to retain references.",
+          "Add the supplied reference directly; sum each entry's duration.",
+          "Construct two tracks of 120 and 90 seconds, add both to p and only the first to q."
+        ],
+        "tests": [
+          {
+            "type": "Shared track",
+            "input": "p has 120,90; q has 120",
+            "expected": "210; 120",
+            "execution": {
+              "stdin": "",
+              "stdout": "210\n120"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "Empty playlist",
+            "expected": "0",
+            "execution": {
+              "stdin": "",
+              "stdout": "0",
+              "main": "Console.WriteLine(new Playlist().Duration());"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Add the same 10-second track twice",
+            "expected": "20",
+            "execution": {
+              "stdin": "",
+              "stdout": "20",
+              "main": "Playlist p=new Playlist(); Track t=new Track(10); p.Add(t); p.Add(t); Console.WriteLine(p.Duration());"
+            }
+          }
+        ],
+        "reference": "private List<Track> tracks = new List<Track>();\n// Store existing references.",
+        "starter": "using System;\nusing System.Collections.Generic;\nclass Track { /* duration */ }\nclass Playlist { /* references and methods */ }\nclass Program { static void Main() { /* test */ } }",
+        "code": "using System;\nusing System.Collections.Generic;\nclass Track\n{\n    private int seconds;\n    public Track(int seconds) { this.seconds = seconds; }\n    public int GetSeconds() { return seconds; }\n}\nclass Playlist\n{\n    private List<Track> tracks = new List<Track>();\n    public void Add(Track t) { tracks.Add(t); }\n    public int Duration()\n    {\n        int total = 0;\n        foreach (Track t in tracks) total += t.GetSeconds();\n        return total;\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        Track a = new Track(120), b = new Track(90);\n        Playlist p = new Playlist(), q = new Playlist();\n        p.Add(a); p.Add(b); q.Add(a);\n        Console.WriteLine(p.Duration());\n        Console.WriteLine(q.Duration());\n    }\n}",
+        "classes": [
+          {
+            "name": "Track",
+            "fields": [
+              "− seconds : int"
+            ],
+            "methods": [
+              "+ Track(seconds)",
+              "+ GetSeconds() : int"
+            ]
+          },
+          {
+            "name": "Playlist",
+            "fields": [
+              "− tracks : List<Track>"
+            ],
+            "methods": [
+              "+ Add(t) : void",
+              "+ Duration() : int"
+            ],
+            "association": "Playlists reference independently existing tracks"
+          }
+        ],
+        "trace": {
+          "scenario": "Trace the playlists after each Add in Main. Record p.Duration() and q.Duration().",
+          "headers": [
+            "Operation",
+            "p duration",
+            "q duration"
+          ],
+          "rows": [
+            [
+              "Construct",
+              "0",
+              "0"
+            ],
+            [
+              "p.Add(a)",
+              "120",
+              "0"
+            ],
+            [
+              "p.Add(b)",
+              "210",
+              "0"
+            ],
+            [
+              "q.Add(a)",
+              "210",
+              "120"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Object aggregation"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Store the duration in an instance field."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Use List<Track> to retain references."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Add the supplied reference directly; sum each entry's duration."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Construct two tracks of 120 and 90 seconds, add both to p and only the first to q."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-039-csharp",
+      "challenge_id": "h446-pilot-039",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Properties and validation",
+        "req": [
+          "Create a Thermostat class with a private temperature field initially 20.",
+          "Expose Temperature as a property with a public getter and private setter.",
+          "Write SetTemperature to validate the requested setting before updating the property.",
+          "Return whether the change succeeded and test valid and invalid settings."
+        ],
+        "hints": [
+          "Use an instance field so objects maintain independent settings.",
+          "The getter returns the field; the private setter assigns value.",
+          "Reject values below 10 or above 30 before assigning.",
+          "Return true only after updating; inspect the property after a rejected change."
+        ],
+        "tests": [
+          {
+            "type": "Normal and invalid",
+            "input": "Set 25, then 35, inspect property",
+            "expected": "True; False; 25",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\nFalse\n25"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Set 10, then 30, inspect property",
+            "expected": "True; True; 30",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\nTrue\n30",
+              "main": "Thermostat t=new Thermostat(); Console.WriteLine(t.SetTemperature(10)); Console.WriteLine(t.SetTemperature(30)); Console.WriteLine(t.Temperature);"
+            }
+          },
+          {
+            "type": "Invalid",
+            "input": "Set 9, inspect property",
+            "expected": "False; 20",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\n20",
+              "main": "Thermostat t=new Thermostat(); Console.WriteLine(t.SetTemperature(9)); Console.WriteLine(t.Temperature);"
+            }
+          }
+        ],
+        "reference": "public int Temperature\n{\n    get { return temperature; }\n    private set { temperature = value; }\n}",
+        "starter": "using System;\nclass Thermostat { /* field, property and method */ }\nclass Program { static void Main() { /* test */ } }",
+        "code": "using System;\nclass Thermostat\n{\n    private int temperature = 20;\n    public int Temperature\n    {\n        get { return temperature; }\n        private set { temperature = value; }\n    }\n    public bool SetTemperature(int value)\n    {\n        if (value < 10 || value > 30) return false;\n        Temperature = value;\n        return true;\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        Thermostat t = new Thermostat();\n        Console.WriteLine(t.SetTemperature(25));\n        Console.WriteLine(t.SetTemperature(35));\n        Console.WriteLine(t.Temperature);\n    }\n}",
+        "classes": [
+          {
+            "name": "Thermostat",
+            "fields": [
+              "− temperature : int",
+              "+ Temperature : int (private set)"
+            ],
+            "methods": [
+              "+ SetTemperature(value) : bool"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Trace a new Thermostat, then calls SetTemperature(25) and SetTemperature(35). Record return value and Temperature after each stage.",
+          "headers": [
+            "Stage",
+            "Return",
+            "Temperature"
+          ],
+          "rows": [
+            [
+              "Construct",
+              "—",
+              "20"
+            ],
+            [
+              "SetTemperature(25)",
+              "True",
+              "25"
+            ],
+            [
+              "SetTemperature(35)",
+              "False",
+              "25"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Properties and validation"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use an instance field so objects maintain independent settings."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "The getter returns the field; the private setter assigns value."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Reject values below 10 or above 30 before assigning."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Return true only after updating; inspect the property after a rejected change."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-040-csharp",
+      "challenge_id": "h446-pilot-040",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Interface-based polymorphism",
+        "req": [
+          "Define IAlert with a Message method returning string.",
+          "Implement EmailAlert and SmsAlert using the interface.",
+          "Write Send accepting an IAlert and returning its Message result.",
+          "Store both implementations in an IAlert array and display the messages using a loop."
+        ],
+        "hints": [
+          "An interface declares the required method signature.",
+          "Each implementation supplies its own public Message method.",
+          "Send depends on the interface rather than the concrete class.",
+          "Use foreach and call Send with each reference."
+        ],
+        "tests": [
+          {
+            "type": "Mixed",
+            "input": "EmailAlert then SmsAlert",
+            "expected": "Email; SMS",
+            "execution": {
+              "stdin": "",
+              "stdout": "Email\nSMS"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "Send one SmsAlert",
+            "expected": "SMS",
+            "execution": {
+              "stdin": "",
+              "stdout": "SMS",
+              "main": "Console.WriteLine(Send(new SmsAlert()));"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "Send one EmailAlert",
+            "expected": "Email",
+            "execution": {
+              "stdin": "",
+              "stdout": "Email",
+              "main": "Console.WriteLine(Send(new EmailAlert()));"
+            }
+          }
+        ],
+        "reference": "interface IAlert\n{\n    string Message();\n}",
+        "starter": "using System;\ninterface IAlert { string Message(); }\n// Implement both classes\nclass Program { static void Main() { /* test */ } }",
+        "code": "using System;\ninterface IAlert\n{\n    string Message();\n}\nclass EmailAlert : IAlert\n{\n    public string Message() { return \"Email\"; }\n}\nclass SmsAlert : IAlert\n{\n    public string Message() { return \"SMS\"; }\n}\nclass Program\n{\n    static string Send(IAlert alert)\n    {\n        return alert.Message();\n    }\n    static void Main()\n    {\n        IAlert[] alerts = {new EmailAlert(), new SmsAlert()};\n        foreach (IAlert alert in alerts) Console.WriteLine(Send(alert));\n    }\n}",
+        "classes": [
+          {
+            "name": "IAlert (interface)",
+            "fields": [],
+            "methods": [
+              "+ Message() : string"
+            ]
+          },
+          {
+            "name": "EmailAlert",
+            "fields": [],
+            "methods": [
+              "+ Message() : string"
+            ],
+            "association": "Implements IAlert"
+          },
+          {
+            "name": "SmsAlert",
+            "fields": [],
+            "methods": [
+              "+ Message() : string"
+            ],
+            "association": "Implements IAlert"
+          }
+        ],
+        "trace": {
+          "scenario": "Trace the loop over the two model objects. Record the concrete runtime type and the value returned by Send.",
+          "headers": [
+            "Iteration",
+            "Runtime type",
+            "Send return"
+          ],
+          "rows": [
+            [
+              "1",
+              "EmailAlert",
+              "Email"
+            ],
+            [
+              "2",
+              "SmsAlert",
+              "SMS"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Interface-based polymorphism"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "An interface declares the required method signature."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Each implementation supplies its own public Message method."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Send depends on the interface rather than the concrete class."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Use foreach and call Send with each reference."
           }
         ]
       }
