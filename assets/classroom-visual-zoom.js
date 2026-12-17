@@ -292,6 +292,52 @@
   function isExamLesson() {
     return /^\/lessons\/(?:j277|h446)\/lesson-\d{3}(?:\/|\.html|$)/i.test(location.pathname);
   }
+  // Clicker presentation button: only existing visible image zoom targets.
+  function currentVisual() {
+    const page=document.querySelector(".page.active");
+    if (!page) return null;
+    let best=null, bestArea=0;
+    for (const target of page.querySelectorAll(selector)) {
+      if (target.hasAttribute("data-classroom-code-zoom")) continue;
+      const image=target.matches("svg, img")?target:target.querySelector("svg, img");
+      if (!image || image.matches("[aria-hidden='true'], .icon, .iconimg, .lucide, [data-icon]") ||
+          image.closest("[hidden], [aria-hidden='true'], [data-no-zoom], [data-interactive], [data-flowchart-code], .rhsc-visual-zoom")) continue;
+      let visible=true;
+      for (let node=image;node;node=node.parentElement) {
+        const style=getComputedStyle(node);
+        if (style.display==="none" || style.visibility!=="visible" || Number(style.opacity)===0) {visible=false;break;}
+        if (node.tagName.toLowerCase()==="details" && !node.open) {visible=false;break;}
+        if (node===page) break;
+      }
+      if (!visible || !image.getClientRects().length) continue;
+      const r=image.getBoundingClientRect();
+      const w=Math.min(r.right,window.innerWidth)-Math.max(r.left,0);
+      const h=Math.min(r.bottom,window.innerHeight)-Math.max(r.top,0);
+      if (w<32 || h<32) continue;
+      const area=w*h;
+      if (area>bestArea) {best=target;bestArea=area;}
+    }
+    return best;
+  }
+
+  document.addEventListener("keydown",event=>{
+    if (!isExamLesson() || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
+    const target=event.target;
+    if (target.isContentEditable || target.closest?.("input,textarea,select,[contenteditable]:not([contenteditable='false']),[role='textbox'],.monaco-editor,.ace_editor,.CodeMirror,.cm-editor")) return;
+    // Escape is close-only; F5/Shift+F5 toggle. Some clickers alternate these.
+    if (event.key==="Escape" && dialog?.open) {
+      event.preventDefault();event.stopImmediatePropagation();
+      if (!event.repeat) dialog.close();
+      return;
+    }
+    if (event.key!=="F5" || document.querySelector("dialog[open]:not(.rhsc-visual-zoom)")) return;
+    event.preventDefault();event.stopImmediatePropagation();
+    if (event.repeat) return;
+    if (dialog?.open) {dialog.close();return;}
+    const visual=currentVisual();
+    if (visual) enlarge(visual);
+  },true);
+
   document.addEventListener("keydown",event=>{
     if (!dockedOpen()) return;
     if (event.key==="Escape") {
