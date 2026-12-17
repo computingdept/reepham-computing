@@ -110,14 +110,79 @@ def instrument(number, code):
         code = replace(code,"foreach (Shape shape in shapes)\n            total += shape.Area();",
             "foreach (Shape shape in shapes)\n        {\n            int area = shape.Area();\n            total += area;\n            "+
             emit('"Iteration " + (++iteration)',"shape.GetType().Name","area","total")+"\n        }")
+    elif number == 17:
+        anchor = "                    swapped = true;\n                }\n            }"
+        code = replace(code, anchor, "                    swapped = true;\n                }\n                if (end == a.Length - 1) " + emit("j",'string.Join(",",a)',"swapped") + "\n            }")
+    elif number == 18:
+        code = after(code, "a[j + 1] = key;", emit("i","key",'string.Join(",",a)'))
+    elif number == 19:
+        trace = 'if (low == 0 && high == a.Length - 1) ' + emit("k","i","j",'string.Join(",",new ArraySegment<int>(temp,0,k))')
+        code = after(code, "else temp[k++] = a[j++];", trace)
+        for condition, append in [("i <= mid","temp[k++] = a[i++];"),("j <= high","temp[k++] = a[j++];")]:
+            code = replace(code, "while ("+condition+") "+append, "while ("+condition+") { "+append+" "+trace+" }")
+    elif number == 20:
+        anchor = "                Swap(a, i, j);\n            }\n        }"
+        trace = 'if (low == 0 && high == a.Length - 1) '
+        code = replace(code, anchor, "                Swap(a, i, j);\n            }\n            "+trace+emit('"j = " + j',"i",'string.Join(",",a)')+"\n        }")
+        code = after(code, "Swap(a, i + 1, high);", trace+row("Pivot swap","i",'string.Join(",",a)'))
+    elif number == 21:
+        code = after(code, "private Node head;", 'public string AuditHead() { return head == null ? "—" : head.Value.ToString(); }')
+        body = ["IntList list = new IntList();",row("Initial","list.AuditHead()","list.Values()")]
+        for call in ["AddFirst(4)","AddFirst(7)","RemoveFirst()"]:
+            body += ["list."+call+";",row(call,"list.AuditHead()","list.Values()")]
+        code = main(code,"\n".join(body))
+    elif number == 22:
+        code = replace(code, "public bool Contains(int value)\n    {", "public bool Contains(int value)\n    {\n        int visit = 0;")
+        code = replace(code, "if (value == n.Value) return true;", emit("++visit","n.Value",'value == n.Value ? "Found" : value < n.Value ? "Left" : "Right"')+"\n            if (value == n.Value) return true;")
+        code = replace(code, "Console.WriteLine(tree.Contains(7));", "")
+    elif number == 23:
+        code = after(code, "if (n.Right != null) pending.Enqueue(n.Right);", emit("n.Value",'pending.Count == 0 ? "empty" : string.Join(",",System.Linq.Enumerable.Select(pending,item => item.Value))','string.Join(",",result)'))
+    elif number == 24:
+        code = after(code, "result.Add(n.Value);", emit("result.Count","n.Value",'string.Join(",",result)'))
+    elif number == 25:
+        state = 'string.Join(",",Array.ConvertAll(dist,x => x == int.MaxValue ? "inf" : x.ToString()))'
+        code = after(code, "dist[start] = 0;", row("Initial",state))
+        code = replace(code, 'if (u == goal) return dist[u] + "|" + Path(prev, start, goal);',
+            'if (u == goal) { '+emit("u",state)+' return dist[u] + "|" + Path(prev, start, goal); }')
+        anchor = "                if (candidate < dist[v]) { dist[v] = candidate; prev[v] = u; }\n            }"
+        code = after(code, anchor, emit("u",state))
+    elif number == 26:
+        code = after(code, "g[start] = 0;", "int selection = 0;")
+        code = after(code, "closed[u] = true;", emit("++selection","u","g[u]","h[u]","g[u]+h[u]"))
+    elif number == 27:
+        code = replace(code, "class Program\n{", "class Program\n{\n    static int visit = 0;")
+        code = after(code, "visited[r,c] = true;", emit("++visit","r","c","grid[r,c]"))
+    elif number == 28:
+        code = after(code, "int[] totals = new int[grid.GetLength(0)];", "int addition = 0;")
+        code = replace(code, "totals[r] += grid[r,c];", "{ totals[r] += grid[r,c]; "+emit("++addition","r","c","totals[r]")+" }")
+    elif number == 29:
+        code = after(code, "private bool[] used = new bool[5];",
+            'public string AuditTable() { return string.Join(",",System.Linq.Enumerable.Select(keys,(key,i) => used[i] ? key.ToString() : "?")); }')
+        body = ["HashTable t = new HashTable();", "foreach (int key in new int[] {4,9,14}) { t.Add(key); "+emit("key","t.Find(key)","t.AuditTable()")+" }"]
+        code = main(code,"\n".join(body))
+    elif number == 30:
+        code = after(code, "public Node Left, Right;", 'public string AuditName = "";')
+        code = replace(code, "return 1 + Math.Max(left,right);",
+            "int height = 1 + Math.Max(left,right);\n        "+emit("AuditName","left","right","height")+"\n        return height;")
+        code = after(code, "root.Left.Right = new Node();", 'root.AuditName = "Root"; root.Left.AuditName = "L"; root.Right.AuditName = "R"; root.Left.Right.AuditName = "LR";')
+    elif number == 31:
+        body = ["Graph g = new Graph(4);",row("Initial","g.Neighbours(0)","g.Neighbours(1)")]
+        for call in ["AddEdge(0,1)","AddEdge(0,2)","AddEdge(1,3)"]:
+            body += ["g."+call+";",row(call,"g.Neighbours(0)","g.Neighbours(1)")]
+        code = main(code,"\n".join(body))
+    elif number == 32:
+        code = after(code, "private int ownSize;", 'public string AuditName = "";')
+        code = replace(code, "return total;",emit("AuditName","ownSize","total-ownSize","total")+"\n        return total;")
+        code = replace(code, "a.Add(new Folder(4));", 'Folder grandchild = new Folder(4); grandchild.AuditName = "Grandchild"; a.Add(grandchild);')
+        code = after(code, "root.Add(a); root.Add(b);", 'root.AuditName = "root"; a.AuditName = "a"; b.AuditName = "b";')
     else:
         raise ValueError(f"No independent instrumentation for {number}")
     return code, stdin
 
 def run():
     bank = json.loads(BANK.read_text())
-    audited = [v for v in bank["implementations"] if 1 <= int(v["challenge_id"].split("-")[-1]) <= 16]
-    assert len(audited) == 16
+    audited = [v for v in bank["implementations"] if 1 <= int(v["challenge_id"].split("-")[-1]) <= 32]
+    assert len(audited) == 32
     rows = cells = 0
     with tempfile.TemporaryDirectory() as directory:
         p = pathlib.Path(directory)

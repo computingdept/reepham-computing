@@ -66,7 +66,7 @@ jobs:
                       print(row['id'],case['input'],'PASS')
               assert count==bank['manifest']['counts']['tests']
           PY
-      - name: Independently execute worked traces 001–016
+      - name: Independently execute worked traces 001–032
         run: python3 tests/h446-trace-audit.py
       - name: Install browser
         run: |
