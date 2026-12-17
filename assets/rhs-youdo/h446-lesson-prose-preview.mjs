@@ -61,13 +61,24 @@ export async function previewLessonProse(root){
   if(!prompt||!heading||!list||solution.children.length!==2||card.querySelector("pre,code,table,svg,img,figure"))throw Error("Unsupported card format");
   const response=await fetch("/data/database/you_do.csv",{cache:"no-store"});
   if(!response.ok)throw Error("Lesson database unavailable");
-  const {record,parts,markup}=selectLessonProse(await response.text());
+  const csv=await response.text();
+  const {record,parts,markup}=selectLessonProse(csv);
   const actual=[...list.querySelectorAll(":scope > li")];
   if(normalize(prompt.textContent)!==normalize(record.rhs_question_text)&&
      normalize([...prompt.children].map(n=>n.textContent).join(" "))!==normalize(record.rhs_question_text))throw Error("Question changed");
   if(normalize(heading.textContent)!=="WORKED ANSWER · 3 MARKS"||actual.length!==parts.length||
      actual.some((li,i)=>normalize(li.querySelector(".rhs-credited-text")?.textContent)!==normalize(parts[i])||normalize(li.querySelector(".rhs-credited-mark")?.textContent)!=="[1]"))throw Error("Original marking points changed");
-  const template=document.createElement("template");template.innerHTML=markup;
+  // Isolated opt-in only. All original card checks above and stylesheet/fallback
+  // checks below remain in force. The normal preview path remains unchanged.
+  let chosenMarkup=markup;
+  if(new URLSearchParams(location.search).get("central-question")==="1"){
+    const central=await import("../../data/database/central-original-preview.mjs");
+    const candidate=await central.renderOriginalPreview(csv);
+    if(JSON.stringify(candidate.record)!==JSON.stringify(record)||candidate.markup!==markup)
+      throw Error("Central preview differs from original");
+    chosenMarkup=candidate.markup;
+  }
+  const template=document.createElement("template");template.innerHTML=chosenMarkup;
   template.content.querySelector(".rhs-feedback-total")?.remove();
   const model=template.content.firstElementChild;
   if(!model?.matches(".rhs-feedback-model"))throw Error("Model render missing");

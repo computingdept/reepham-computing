@@ -47,7 +47,7 @@ export function readOriginalLesson070(source) {
  * explicit owner and identity evidence. All links fail closed on invalid data.
  */
 export function createQuestionReadModel({banks,points,bands,alternatives,originals=[]}) {
-  if (!Array.isArray(banks) || !banks.length || !Array.isArray(originals)) throw Error("Expected source banks");
+  if (!Array.isArray(banks) || !Array.isArray(originals) || (!banks.length && !originals.length)) throw Error("Expected source banks");
   const bank = new Map(), entries = new Map(), byVersion = new Map(), metadata = new Map();
   const pointData=linkedData(points), bandData=linkedData(bands), altData=linkedData(alternatives);
   function add(record,meta) {
