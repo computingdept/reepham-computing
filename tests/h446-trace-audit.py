@@ -175,14 +175,69 @@ def instrument(number, code):
         code = replace(code, "return total;",emit("AuditName","ownSize","total-ownSize","total")+"\n        return total;")
         code = replace(code, "a.Add(new Folder(4));", 'Folder grandchild = new Folder(4); grandchild.AuditName = "Grandchild"; a.Add(grandchild);')
         code = after(code, "root.Add(a); root.Add(b);", 'root.AuditName = "root"; a.AuditName = "a"; b.AuditName = "b";')
+    elif number == 33:
+        code = after(code, "int total = 0;", "int iteration = 0;")
+        code = after(code, "total += int.Parse(line);", emit("++iteration","line","total"))
+    elif number == 34:
+        code = after(code, "int best = 0;", row("Initial","best","results[best].Score"))
+        code = replace(code, "for (int i = 1; i < results.Length; i++)\n            if (results[i].Score > results[best].Score) best = i;",
+            "for (int i = 1; i < results.Length; i++)\n        {\n            if (results[i].Score > results[best].Score) best = i;\n            "+emit('"i=" + i',"best","results[best].Score")+"\n        }")
+    elif number == 35:
+        code = after(code, "int count = input + 2;", row("Inside Calculate","count","Program.count"))
+        code = replace(code, "Console.WriteLine(Calculate(value));", row("Initial",literal("—"),"count")+"\n        Console.WriteLine(Calculate(value));\n        "+row("After Calculate",literal("—"),"count"))
+        code = after(code, "Increment();", row("After Increment",literal("—"),"count"))
+    elif number == 36:
+        code = after(code, "else result += ch;", emit("i","ch","result"))
+    elif number == 37:
+        code = after(code, "int mid = low + (high-low)/2;\n            checks++;", emit("checks","low","high","mid","checks"))
+    elif number == 38:
+        code = after(code, "Playlist p = new Playlist(), q = new Playlist();", row("Construct","p.Duration()","q.Duration()"))
+        code = replace(code, "p.Add(a); p.Add(b); q.Add(a);", "\n        ".join(call+";\n        "+row(call,"p.Duration()","q.Duration()") for call in ["p.Add(a)","p.Add(b)","q.Add(a)"]))
+    elif number == 39:
+        code = main(code, "\n".join(["Thermostat t = new Thermostat();",row("Construct",literal("—"),"t.Temperature"),row("SetTemperature(25)","t.SetTemperature(25)","t.Temperature"),row("SetTemperature(35)","t.SetTemperature(35)","t.Temperature")]))
+    elif number == 40:
+        code = replace(code, "foreach (IAlert alert in alerts) Console.WriteLine(Send(alert));", "int iteration = 0;\n        foreach (IAlert alert in alerts) "+emit("++iteration","alert.GetType().Name","Send(alert)"))
+    elif number == 41:
+        code = after(code, "int[] totals = new int[stock.GetLength(0)];", "int step = 0;")
+        code = replace(code, "totals[b] += stock[b,r,c];", "{ totals[b] += stock[b,r,c]; "+emit("++step","b","r","c","totals[b]")+" }")
+    elif number == 42:
+        code = after(code, "var position = start;", row("Initial","position.x","position.y"))
+        code = replace(code, "foreach (var move in moves) position = Move(position, move);",
+            "foreach (var move in moves) { position = Move(position, move); "+emit('"(" + move.dx + "," + move.dy + ")"',"position.x","position.y")+" }")
+    elif number == 43:
+        code = after(code, "int result = 1;", row("Initial","result","iterations"))
+        code = after(code, "iterations++;", emit('"i=" + i',"result","iterations"))
+    elif number == 44:
+        code = main(code, "foreach (int n in new int[] {1,2,4,8}) { int[] counts = Counts(n); "+emit("n",*[f"counts[{i}]" for i in range(5)])+" }")
+    elif number == 45:
+        code = after(code, "if (!seen[v]) { seen[v] = true; pending.Enqueue(v); }",
+            emit("u",'pending.Count == 0 ? "empty" : string.Join(",",pending)','string.Join(",",order)'))
+        code = replace(code, "Console.WriteLine(g.RemoveEdge(0,1));\n        Console.WriteLine(g.Traverse(0));","")
+    elif number == 46:
+        code = after(code, "private Node head;", 'public string AuditHead() { return head == null ? "—" : head.Value.ToString(); }')
+        body = ["IntList l = new IntList();"]
+        for call in ["AddFirst(8)","AddFirst(4)","InsertAfter(4,6)","Remove(6)"]:
+            if call.startswith("AddFirst"):
+                body += ["l."+call+";",row(call,"l.AuditHead()","l.Values()",literal("—"))]
+            else:
+                body += ["bool result"+str(len(body))+" = l."+call+";",row(call,"l.AuditHead()","l.Values()","result"+str(len(body)))]
+        code = main(code,"\n".join(body))
+    elif number == 47:
+        code = replace(code, "t.Delete(8);", row("Before deletion","t.Root()","t.InOrder()")+"\n        t.Delete(8);\n        "+row("After Delete(8)","t.Root()","t.InOrder()"))
+    elif number == 48:
+        body = ["HashTable t = new HashTable();"]
+        for index, call in enumerate(["Add(4)","Add(9)","Add(14)","Remove(9)","Find(14)","Add(19)","Find(19)"]):
+            result = "result"+str(index)
+            body += ["var "+result+" = t."+call+";",row(call,"t.States()",result)]
+        code = main(code,"\n".join(body))
     else:
         raise ValueError(f"No independent instrumentation for {number}")
     return code, stdin
 
 def run():
     bank = json.loads(BANK.read_text())
-    audited = [v for v in bank["implementations"] if 1 <= int(v["challenge_id"].split("-")[-1]) <= 32]
-    assert len(audited) == 32
+    audited = [v for v in bank["implementations"] if 1 <= int(v["challenge_id"].split("-")[-1]) <= 48]
+    assert len(audited) == 48
     rows = cells = 0
     with tempfile.TemporaryDirectory() as directory:
         p = pathlib.Path(directory)
