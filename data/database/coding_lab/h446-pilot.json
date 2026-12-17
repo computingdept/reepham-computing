@@ -17,7 +17,7 @@
     {
       "id": "h446-pilot-002",
       "title": "Find the first match",
-      "story": "A club stores member numbers in an array. Find the first position of a requested number."
+      "story": "A club stores member numbers in an array. Find the index of the first matching number. The first array element has index 0."
     },
     {
       "id": "h446-pilot-003",
@@ -122,12 +122,12 @@
     {
       "id": "h446-pilot-023",
       "title": "Breadth-first traversal",
-      "story": "Visit nodes in a binary tree using the required traversal order. Return their values as a comma-separated string, or empty for an empty tree."
+      "story": "Visit every node in a binary tree in breadth-first order (level by level, from left to right). Return the visited values separated by commas, or the text empty for an empty tree."
     },
     {
       "id": "h446-pilot-024",
       "title": "Depth-first post-order traversal",
-      "story": "Visit nodes in a binary tree using the required traversal order. Return their values as a comma-separated string, or empty for an empty tree."
+      "story": "Visit every node in a binary tree in depth-first post-order (left subtree, right subtree, then the node itself). Return the visited values separated by commas, or the text empty for an empty tree."
     },
     {
       "id": "h446-pilot-025",
@@ -182,7 +182,7 @@
     {
       "id": "h446-pilot-035",
       "title": "Local and global counters",
-      "story": "Explore how a local variable can have the same name as a class-level static field without changing that field. The static field starts at 10."
+      "story": "Explore variable scope in C#. A local variable can have the same name as a class-level static field without changing that field. The static field starts at 10."
     },
     {
       "id": "h446-pilot-036",
@@ -192,7 +192,7 @@
     {
       "id": "h446-pilot-037",
       "title": "Search comparison counter",
-      "story": "Compare linear search and binary search on the same ascending array of unique integers. Count examined elements, not individual relational operators. Both searches stop when the target is found or no candidates remain."
+      "story": "Compare linear search and binary search on the same array of distinct integers in ascending order. Count one examination per array element checked, not every comparison operator. Both searches stop when the target is found or no candidates remain."
     },
     {
       "id": "h446-pilot-038",
@@ -227,7 +227,7 @@
     {
       "id": "h446-pilot-044",
       "title": "Growth-rate laboratory",
-      "story": "For positive integer n from 1 to 12, count selected operations in five bounded examples of complexity. The examples model constant, logarithmic, linear, quadratic and exponential growth."
+      "story": "For an integer n from 1 to 12, count operations in five short examples. Compare constant, logarithmic, linear, quadratic and exponential growth."
     },
     {
       "id": "h446-pilot-045",
@@ -379,7 +379,7 @@
         "req": [
           "Use the array { 17, 42, 9, 42, 31 }.",
           "Read a member number.",
-          "Use linear search to return the first matching index.",
+          "Use linear search to find and display the index of the first matching number.",
           "Display -1 if the number is absent."
         ],
         "hints": [
@@ -612,10 +612,10 @@
         "level": 4,
         "topic": "Data structures",
         "req": [
-          "Store three integers in an array.",
-          "Maintain front, rear and count.",
-          "Implement Enqueue(int job) returning false when full.",
-          "Implement Dequeue() returning -1 when empty. Job IDs are positive.",
+          "Create an integer array with space for three waiting jobs.",
+          "Maintain front (next item to remove), rear (next insertion position) and count (number of waiting jobs).",
+          "Implement Enqueue(int job). Add the job and return true if there is space; return false if the queue is full.",
+          "Implement Dequeue(). Remove and return the oldest job ID, or return -1 if the queue is empty. Job IDs are positive.",
           "Wrap indices using modulo. Write a test sequence in Main."
         ],
         "hints": [
@@ -1151,8 +1151,8 @@
         "topic": "Class design and collections",
         "req": [
           "Create a Book class with a unique ID and private on-loan state.",
-          "Provide Borrow() and ReturnBook() methods that reject invalid state changes.",
-          "Create a Library class that stores Book objects in a collection.",
+          "Write Borrow() and ReturnBook(). Return true when the loan state changes; otherwise return false.",
+          "Create a Library class that stores Book objects in a collection. Write Add(Book book) to add a book and return true, or return false if its ID is already stored.",
           "Implement BorrowById(int id) and ReturnById(int id), returning false for an unknown ID.",
           "Test independent book state, repeated loans and unknown IDs."
         ],
@@ -1319,7 +1319,7 @@
         "req": [
           "Read the age as a string.",
           "Use int.TryParse and check the age is between 0 and 120 inclusive.",
-          "Display Invalid for invalid input, Child for a valid age below 16, or Adult otherwise."
+          "Display Invalid for an invalid age. For a valid age, display Child if under 16, or Adult if 16 or over."
         ],
         "hints": [
           "Use Console.ReadLine to read the input.",
@@ -1694,8 +1694,8 @@
         "level": 3,
         "topic": "Stack implementation",
         "req": [
-          "Store three positive action IDs in an array and use top = -1 for an empty stack.",
-          "Implement Push(int id), returning false if full.",
+          "Create an integer array with room for three positive action IDs. Set top to -1 for an empty stack.",
+          "Implement Push(int id). Return true after adding the ID, or false if the stack is full.",
           "Implement Pop(), returning the last ID or -1 if empty.",
           "Implement Peek(), returning the last ID without removing it, or -1 if empty.",
           "Test the stack in Main."
@@ -1837,7 +1837,7 @@
         "req": [
           "Create a Counter class with a private integer count.",
           "Use a constructor to initialise count to the supplied non-negative starting value.",
-          "Write Increment() and GetCount() methods.",
+          "Write Increment() to add one to count, and GetCount() to return count.",
           "Create two counters and demonstrate that incrementing one does not affect the other."
         ],
         "hints": [
@@ -1960,7 +1960,7 @@
           "Create a Seat class with a private Boolean reserved, initially false.",
           "Implement Reserve(), returning false if already reserved; otherwise reserve it and return true.",
           "Implement Cancel(), returning false if not reserved; otherwise cancel it and return true.",
-          "Implement IsReserved() and test the state transitions."
+          "Write IsReserved() to return the current reserved value. Test successful and rejected reservations and cancellations."
         ],
         "hints": [
           "Use an instance field and set its initial value to false.",
@@ -2091,7 +2091,7 @@
         "req": [
           "Create a Member class with a private name, constructor and GetName().",
           "Create a Pupil class derived from Member, with a private yearGroup.",
-          "Use the base constructor to initialise the inherited part of a Pupil.",
+          "Call the Member constructor from the Pupil constructor to initialise the name.",
           "Add GetYearGroup() and show that a Pupil can use the inherited GetName() method."
         ],
         "hints": [
@@ -2683,7 +2683,7 @@
           "Copy temp back"
         ],
         "trace": {
-          "scenario": "Trace the final Merge call for the model array 5, 2, 4, 1, after both halves have been sorted to 2, 5 and 1, 4. Record i, j and the populated prefix of temp after each append. Separate values with commas and no spaces.",
+          "scenario": "Trace the final Merge call for the array 5, 2, 4, 1. At this point the two halves are 2, 5 and 1, 4. After each value is added to temp, record i, j and the values stored so far in temp. Use commas without spaces.",
           "headers": [
             "Append",
             "i",
@@ -2889,7 +2889,7 @@
         "req": [
           "Create Node with an integer Value and a Next reference.",
           "Create IntList with a private head reference.",
-          "Implement AddFirst and RemoveFirst, returning false on an empty list.",
+          "Implement AddFirst to insert a new node at the head. Implement RemoveFirst to remove the head, returning true if removed or false if the list is empty.",
           "Implement Values to traverse from head and return comma-separated values, or empty if there are no nodes."
         ],
         "hints": [
@@ -3430,8 +3430,8 @@
         "req": [
           "Store the supplied graph as a weighted adjacency matrix.",
           "Initialise distances, predecessors and visited flags.",
-          "Repeatedly select the unvisited vertex with the smallest finite distance and relax its neighbours.",
-          "Return cost and comma-separated path as cost|path, or Unreachable."
+          "Repeatedly select the unvisited vertex with the smallest known distance. Relax its neighbours: update a distance and predecessor if a shorter route is found.",
+          "Return the cost, a vertical bar (|), then the route as comma-separated vertex numbers. Return Unreachable if there is no route."
         ],
         "hints": [
           "Use a two-dimensional array. Zero means no connection.",
@@ -3550,8 +3550,8 @@
         "req": [
           "Use the supplied weighted graph and heuristic estimates.",
           "Track g, the known cost from the start, and predecessors.",
-          "Select an unclosed reachable vertex using the lowest f = g + h; relax neighbours using g.",
-          "Return the cost and reconstructed route as cost|path, or Unreachable."
+          "Select a reachable vertex that has not been closed, choosing the lowest f = g + h. Update a neighbour's g and predecessor if a cheaper route to it is found.",
+          "Return the cost, a vertical bar (|), then the route as comma-separated vertex numbers. Return Unreachable if there is no route."
         ],
         "hints": [
           "The heuristic array is indexed by vertex. It estimates remaining cost.",
@@ -3680,7 +3680,7 @@
         "topic": "Backtracking",
         "req": [
           "Represent the maze using a two-dimensional integer array.",
-          "Write recursive Solve with guards for walls, bounds and visited cells.",
+          "Write recursive Solve. Reject coordinates outside the grid, walls and cells already visited.",
           "Mark a valid cell as visited, return true at the goal, and try neighbours in right, down, left, up order.",
           "Return false when all choices fail, and display whether a route exists."
         ],
@@ -3956,7 +3956,7 @@
         "req": [
           "Create HashTable with private key and occupied-slot arrays.",
           "Use key modulo 5 as the initial index.",
-          "Implement Add using linear probing with wraparound; reject duplicates and full tables.",
+          "Implement Add using linear probing, wrapping back to slot 0 when needed. Return true for a new key, or false for a duplicate key or full table.",
           "Implement Find returning the key's slot or -1."
         ],
         "hints": [
@@ -4135,7 +4135,7 @@
           }
         ],
         "trace": {
-          "scenario": "Trace the model tree in return order. Name the grandchild LR, the root's left child L, its right child R and the root Root. Record the two child heights and returned height.",
+          "scenario": "Trace the model tree in the order the Height calls finish. Use LR for the left child's right child, L for the root's left child, R for the root's right child and Root for the root. Record the two child heights and the returned height.",
           "headers": [
             "Node",
             "left",
@@ -4472,7 +4472,7 @@
           "Create a temporary file and write the supplied scores, one per line.",
           "Write TotalFile(string path) to read the file line by line.",
           "Convert each line to an integer and accumulate a total; return zero for an empty file.",
-          "Display the total and delete the temporary file in finally."
+          "Display the total. Use a finally block to delete the temporary file after the test."
         ],
         "hints": [
           "Use Path.GetTempFileName and File.WriteAllLines.",
@@ -4587,7 +4587,7 @@
         "req": [
           "Define a Result struct with Name and Score fields.",
           "Create an array of Result records.",
-          "Write Best to scan the records, retaining the index of the first highest score.",
+          "Write Best to scan the records. Keep the index of the highest score found so far; keep the earlier record if two scores are equal.",
           "Return empty if there are no records; otherwise display the winning name."
         ],
         "hints": [
@@ -4703,7 +4703,7 @@
           "Declare a static count field initialised to 10.",
           "Write Calculate(int input) with a local count equal to input plus 2; return it.",
           "Write Increment() to increase the static field by one.",
-          "In Main, call Calculate, display the static count, call Increment and display the static count again."
+          "Call Calculate and display its return value. Display the static count, call Increment, then display the static count again."
         ],
         "hints": [
           "Declare the field outside all methods.",
@@ -4823,7 +4823,7 @@
         "req": [
           "Write Mask(string text), initially setting result to an empty string.",
           "Loop through characters using an index.",
-          "Use IndexOf to test whether the character is an upper- or lower-case vowel.",
+          "Use IndexOf to check whether each character is one of A, E, I, O, U or their lowercase equivalents.",
           "Append an asterisk for a vowel, otherwise the original character, then return result."
         ],
         "hints": [
@@ -5615,7 +5615,7 @@
         "level": 2,
         "topic": "Tuples",
         "req": [
-          "Represent the position and each offset using two-element named tuples.",
+          "Use named two-element tuples: (x, y) for position and (dx, dy) for movement.",
           "Write Move to return a new position tuple without changing its parameters.",
           "Write Walk to apply an array of offsets in order.",
           "Display the final x and y values separated by a comma."
@@ -5738,7 +5738,7 @@
           "Write Recursive with a base case n=0 returning 1; count every call including the base case.",
           "Write Iterative with a running product, counting each loop iteration.",
           "Display both results, followed by the recursive call count and iterative iteration count.",
-          "Explain the call-stack space difference: recursive O(n) versus iterative O(1) auxiliary space for these implementations."
+          "Explain in your own notes why this recursive version uses O(n) extra call-stack space, while the iterative version uses O(1) extra space."
         ],
         "hints": [
           "Pass a counter by ref and increment before testing the base case.",
@@ -5862,8 +5862,8 @@
         "req": [
           "Count one operation for the constant example and one per halving while k>1 for the logarithmic example.",
           "Count iterations of a single n-step loop and of two nested n-step loops.",
-          "Count 2^n iterations using a bounded loop; display all five counts in the given order.",
-          "Identify the growth classes O(1), O(log n), O(n), O(n²) and O(2^n); explain why operation counts illustrate but do not alone prove a complexity class."
+          "Count 2^n iterations using a loop. Display counts in this order: constant, logarithmic, linear, quadratic, exponential.",
+          "In your own notes, match the examples to O(1), O(log n), O(n), O(n²) and O(2^n). Explain why these counts illustrate growth rates but do not prove complexity on their own."
         ],
         "hints": [
           "Start k at n and use integer division by two.",
@@ -6009,8 +6009,8 @@
         "req": [
           "Create DirectedGraph with one private adjacency list per vertex.",
           "Implement AddEdge without duplicates and RemoveEdge returning whether the edge existed.",
-          "Implement breadth-first Traverse using a queue and visited flags; follow only outgoing edges.",
-          "Mark a vertex when enqueued and display reachable vertices in discovery order."
+          "Implement breadth-first Traverse using a queue and visited flags. Follow outgoing edges only.",
+          "Mark each vertex as visited when adding it to the queue. Display the reachable vertices in the order they are visited."
         ],
         "hints": [
           "Allocate and initialise an array of List<int>.",
@@ -6146,8 +6146,8 @@
         "topic": "Linked list insertion and deletion",
         "req": [
           "Create Node and IntList with a private head; implement AddFirst.",
-          "Implement InsertAfter, preserving the remainder of the list.",
-          "Implement Remove, correctly handling the head, middle and tail.",
+          "Implement InsertAfter to insert after the first matching key. Keep the links to the remaining nodes.",
+          "Implement Remove to delete the first matching key, including when it is the first or last node.",
           "Return false for an absent key and implement Values to inspect list order."
         ],
         "hints": [
@@ -6300,9 +6300,9 @@
         "topic": "Binary search tree deletion",
         "req": [
           "Implement Node and a recursive Insert that returns the subtree root.",
-          "Write recursive Delete, following the correct branch and returning null for a missing subtree.",
-          "Handle deletion of a leaf or a node with one child by returning the surviving child or null.",
-          "For two children, copy the in-order successor and delete that successor from the right subtree.",
+          "Write recursive Delete. Follow the left or right branch until the key is found. Return null when the subtree is empty.",
+          "For a leaf, return null. For a node with just one child, return that child.",
+          "For two children, copy the in-order successor (smallest value in the right subtree), then delete that successor from the right subtree.",
           "Assign returned roots to their parent references; implement InOrder to verify the ordering."
         ],
         "hints": [
@@ -6456,8 +6456,8 @@
         "topic": "Hash table deletion",
         "req": [
           "Store keys and slot states: 0 never used, 1 occupied, 2 deleted.",
-          "Implement Find with bounded linear probing; stop only at a never-used slot or after five probes.",
-          "Implement Add, rejecting duplicates before reusing the first available slot.",
+          "Implement Find. Probe at most five slots, skipping deleted slots. Stop if the key is found or a never-used slot is reached.",
+          "Implement Add. First reject duplicate keys; then use the first never-used or deleted slot, or return false if none is available.",
           "Implement Remove by finding the key and marking its slot deleted; return false if absent.",
           "Test a collision chain, a deletion and reuse of a deleted slot."
         ],
