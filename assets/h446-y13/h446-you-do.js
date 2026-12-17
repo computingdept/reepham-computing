@@ -385,6 +385,13 @@
       .catch(error=>console.warn("H446 student model preview: original answers retained",error));
   }
 
+  // Original Year 12 lesson record; no invented exam-bank mapping.
+  if(year12&&pointPreviewLesson==="070"&&new URLSearchParams(location.search).get("exam-feedback")==="1"){
+    import("/assets/rhs-youdo/h446-lesson-prose-preview.mjs?v=20261217-a713ae4")
+      .then(module=>module.previewLessonProse(root))
+      .catch(error=>console.warn("H446 lesson prose preview: original answer retained",error));
+  }
+
   // Teacher opt-in: one source-matched nine-mark AO teaching example.
   if(/^\/lessons\/h446\/lesson-270\/(?:index\.html)?$/.test(location.pathname)&&
      new URLSearchParams(location.search).get("exam-feedback")==="1"){
