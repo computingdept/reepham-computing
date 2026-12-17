@@ -324,17 +324,17 @@
     if (!isExamLesson() || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
     const target=event.target;
     if (target.isContentEditable || target.closest?.("input,textarea,select,[contenteditable]:not([contenteditable='false']),[role='textbox'],.monaco-editor,.ace_editor,.CodeMirror,.cm-editor")) return;
-    // Escape is close-only; F5/Shift+F5 toggle. Some clickers alternate these.
-    if (event.key==="Escape" && dialog?.open) {
-      event.preventDefault();event.stopImmediatePropagation();
-      if (!event.repeat) dialog.close();
-      return;
-    }
-    if (event.key!=="F5" || document.querySelector("dialog[open]:not(.rhsc-visual-zoom)")) return;
+    // Presentation remotes can send F5, Shift+F5 or Escape. Z provides
+    // a normal browser key for testing without a physical remote.
+    const key=event.key.toLowerCase();
+    if (!["f5","escape","z"].includes(key) || document.querySelector("dialog[open]:not(.rhsc-visual-zoom)")) return;
+    if (key==="escape" && event.shiftKey) return;
+    const visual=dialog?.open?null:currentVisual();
+    // Preserve normal Escape/Z when nothing is available to enlarge.
+    if (!dialog?.open && !visual && key!=="f5") return;
     event.preventDefault();event.stopImmediatePropagation();
     if (event.repeat) return;
     if (dialog?.open) {dialog.close();return;}
-    const visual=currentVisual();
     if (visual) enlarge(visual);
   },true);
 
