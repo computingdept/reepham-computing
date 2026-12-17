@@ -2,9 +2,9 @@
   "manifest": {
     "schema_version": 1,
     "counts": {
-      "challenges": 16,
-      "implementations": 16,
-      "tests": 56
+      "challenges": 24,
+      "implementations": 24,
+      "tests": 84
     },
     "state": "h446_isolated_pilot"
   },
@@ -88,6 +88,46 @@
       "id": "h446-pilot-016",
       "title": "Shape area collection",
       "story": "A design tool stores rectangles and squares together. Calculate the total area using a polymorphic collection. Dimensions are positive integers small enough to avoid overflow."
+    },
+    {
+      "id": "h446-pilot-017",
+      "title": "Bubble sort",
+      "story": "A leaderboard stores integer scores. Sort them into ascending order using bubble sort, without a built-in sorting method."
+    },
+    {
+      "id": "h446-pilot-018",
+      "title": "Insertion sort",
+      "story": "A small set of integer readings needs sorting into ascending order using insertion sort."
+    },
+    {
+      "id": "h446-pilot-019",
+      "title": "Merge sort",
+      "story": "Sort integer readings into ascending order using recursive merge sort and an auxiliary array."
+    },
+    {
+      "id": "h446-pilot-020",
+      "title": "Quicksort",
+      "story": "Sort an integer array into ascending order using recursive quicksort and the final element as pivot."
+    },
+    {
+      "id": "h446-pilot-021",
+      "title": "Linked list",
+      "story": "Build a singly linked list of integer values using your own nodes, not a built-in linked list."
+    },
+    {
+      "id": "h446-pilot-022",
+      "title": "Binary search tree",
+      "story": "Store unique integer keys in a binary search tree using linked nodes. Insert values and search for a target."
+    },
+    {
+      "id": "h446-pilot-023",
+      "title": "Breadth-first traversal",
+      "story": "Visit nodes in a binary tree using the required traversal order. Return their values as a comma-separated string, or empty for an empty tree."
+    },
+    {
+      "id": "h446-pilot-024",
+      "title": "Depth-first post-order traversal",
+      "story": "Visit nodes in a binary tree using the required traversal order. Return their values as a comma-separated string, or empty for an empty tree."
     }
   ],
   "implementations": [
@@ -2192,6 +2232,1064 @@
           {
             "requirement_index": 3,
             "guidance": "Test a rectangle 3 by 4 and square of side 5; also test an empty array."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-017-csharp",
+      "challenge_id": "h446-pilot-017",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Bubble sort",
+        "req": [
+          "Write BubbleSort(int[] a) using nested loops.",
+          "Compare adjacent values and swap only when out of order.",
+          "Reduce the unsorted range after each pass; stop early when no swaps occur.",
+          "Display the sorted array."
+        ],
+        "hints": [
+          "The outer loop sets the last unsorted index.",
+          "Use a temporary integer to swap adjacent items.",
+          "Reset a Boolean at the start of each pass and set it after a swap.",
+          "Use string.Join to display the array."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "5, 1, 4, 2",
+            "expected": "1,2,4,5",
+            "execution": {
+              "stdin": "",
+              "stdout": "1,2,4,5"
+            }
+          },
+          {
+            "type": "Already sorted",
+            "input": "1, 2, 3",
+            "expected": "1,2,3",
+            "execution": {
+              "stdin": "",
+              "stdout": "1,2,3",
+              "main": "int[] a = { 1, 2, 3 }; BubbleSort(a); Console.WriteLine(string.Join(\",\", a));"
+            }
+          },
+          {
+            "type": "Duplicates",
+            "input": "4, 1, 4, 1",
+            "expected": "1,1,4,4",
+            "execution": {
+              "stdin": "",
+              "stdout": "1,1,4,4",
+              "main": "int[] a = { 4, 1, 4, 1 }; BubbleSort(a); Console.WriteLine(string.Join(\",\", a));"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Empty array",
+            "expected": "empty",
+            "execution": {
+              "stdin": "",
+              "stdout": "empty",
+              "main": "int[] a = new int[0]; BubbleSort(a); Console.WriteLine(a.Length == 0 ? \"empty\" : string.Join(\",\", a));"
+            }
+          }
+        ],
+        "reference": "static void BubbleSort(int[] a)\n{\n    // Sort the supplied array in place\n}",
+        "starter": "using System;\nclass Program\n{\n    // Implement BubbleSort\n    static void Main()\n    {\n        int[] a = { 5, 1, 4, 2 }; BubbleSort(a); Console.WriteLine(string.Join(\",\", a));\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static void BubbleSort(int[] a)\n    {\n        for (int end = a.Length - 1; end > 0; end--)\n        {\n            bool swapped = false;\n            for (int j = 0; j < end; j++)\n            {\n                if (a[j] > a[j + 1])\n                {\n                    int temp = a[j];\n                    a[j] = a[j + 1];\n                    a[j + 1] = temp;\n                    swapped = true;\n                }\n            }\n            if (!swapped) break;\n        }\n    }\n    static void Main()\n    {\n        int[] a = { 5, 1, 4, 2 }; BubbleSort(a); Console.WriteLine(string.Join(\",\", a));\n    }\n}",
+        "design": [
+          "Set end to last index",
+          "Compare and swap adjacent pairs",
+          "Reduce end after a pass",
+          "Stop if no swaps or no unsorted pairs"
+        ],
+        "trace": {
+          "scenario": "Trace the first complete pass for 5, 1, 4, 2. After each comparison, record the full array as comma-separated integers without spaces, and swapped (True or False).",
+          "headers": [
+            "Comparison j",
+            "Array",
+            "swapped"
+          ],
+          "rows": [
+            [
+              "0",
+              "1,5,4,2",
+              "True"
+            ],
+            [
+              "1",
+              "1,4,5,2",
+              "True"
+            ],
+            [
+              "2",
+              "1,4,2,5",
+              "True"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Bubble sort"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "The outer loop sets the last unsorted index."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Use a temporary integer to swap adjacent items."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Reset a Boolean at the start of each pass and set it after a swap."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Use string.Join to display the array."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-018-csharp",
+      "challenge_id": "h446-pilot-018",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Insertion sort",
+        "req": [
+          "Write InsertionSort(int[] a), starting at index 1.",
+          "Save the current value as key and shift larger preceding values right.",
+          "Insert key into the gap and continue until sorted.",
+          "Display the result."
+        ],
+        "hints": [
+          "Treat the first item as a sorted prefix.",
+          "Use j to move left, checking j >= 0 before indexing.",
+          "When the loop finishes, write key to j + 1.",
+          "Use string.Join to print the array."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "5, 2, 4, 1",
+            "expected": "1,2,4,5",
+            "execution": {
+              "stdin": "",
+              "stdout": "1,2,4,5"
+            }
+          },
+          {
+            "type": "Duplicates",
+            "input": "3, 1, 3",
+            "expected": "1,3,3",
+            "execution": {
+              "stdin": "",
+              "stdout": "1,3,3",
+              "main": "int[] a = { 3, 1, 3 }; InsertionSort(a); Console.WriteLine(string.Join(\",\", a));"
+            }
+          },
+          {
+            "type": "Already sorted",
+            "input": "1, 2, 3",
+            "expected": "1,2,3",
+            "execution": {
+              "stdin": "",
+              "stdout": "1,2,3",
+              "main": "int[] a = { 1, 2, 3 }; InsertionSort(a); Console.WriteLine(string.Join(\",\", a));"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Empty array",
+            "expected": "empty",
+            "execution": {
+              "stdin": "",
+              "stdout": "empty",
+              "main": "int[] a = new int[0]; InsertionSort(a); Console.WriteLine(a.Length == 0 ? \"empty\" : string.Join(\",\", a));"
+            }
+          }
+        ],
+        "reference": "static void InsertionSort(int[] a)\n{\n    // Sort the supplied array in place\n}",
+        "starter": "using System;\nclass Program\n{\n    // Implement InsertionSort\n    static void Main()\n    {\n        int[] a = { 5, 2, 4, 1 }; InsertionSort(a); Console.WriteLine(string.Join(\",\", a));\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static void InsertionSort(int[] a)\n    {\n        for (int i = 1; i < a.Length; i++)\n        {\n            int key = a[i];\n            int j = i - 1;\n            while (j >= 0 && a[j] > key)\n            {\n                a[j + 1] = a[j];\n                j--;\n            }\n            a[j + 1] = key;\n        }\n    }\n    static void Main()\n    {\n        int[] a = { 5, 2, 4, 1 }; InsertionSort(a); Console.WriteLine(string.Join(\",\", a));\n    }\n}",
+        "design": [
+          "Choose next key",
+          "Shift larger sorted-prefix values right",
+          "Insert key",
+          "Repeat until all items processed"
+        ],
+        "trace": {
+          "scenario": "Trace 5, 2, 4, 1. After each insertion record key and the complete array as comma-separated integers without spaces.",
+          "headers": [
+            "i",
+            "key",
+            "Array"
+          ],
+          "rows": [
+            [
+              "1",
+              "2",
+              "2,5,4,1"
+            ],
+            [
+              "2",
+              "4",
+              "2,4,5,1"
+            ],
+            [
+              "3",
+              "1",
+              "1,2,4,5"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Insertion sort"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Treat the first item as a sorted prefix."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Use j to move left, checking j >= 0 before indexing."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "When the loop finishes, write key to j + 1."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Use string.Join to print the array."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-019-csharp",
+      "challenge_id": "h446-pilot-019",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Merge sort",
+        "req": [
+          "Write a recursive Sort method with a base case for ranges of zero or one item.",
+          "Split the range and recursively sort each half.",
+          "Merge the two sorted ranges into a temporary array using two read indices.",
+          "Copy the merged range back into the original array and display the sorted result."
+        ],
+        "hints": [
+          "Use inclusive low and high bounds; stop when low >= high.",
+          "Compute mid and call Sort for low..mid and mid+1..high.",
+          "Compare the next unmerged elements; copy the smaller, then copy any remaining values.",
+          "Copy temp[p] to a[low+p]. Call Sort from MergeSort."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "5, 2, 4, 1",
+            "expected": "1,2,4,5",
+            "execution": {
+              "stdin": "",
+              "stdout": "1,2,4,5"
+            }
+          },
+          {
+            "type": "Duplicates",
+            "input": "3, 1, 3, 2",
+            "expected": "1,2,3,3",
+            "execution": {
+              "stdin": "",
+              "stdout": "1,2,3,3",
+              "main": "int[] a = { 3, 1, 3, 2 }; MergeSort(a); Console.WriteLine(string.Join(\",\", a));"
+            }
+          },
+          {
+            "type": "Single",
+            "input": "7",
+            "expected": "7",
+            "execution": {
+              "stdin": "",
+              "stdout": "7",
+              "main": "int[] a = { 7 }; MergeSort(a); Console.WriteLine(string.Join(\",\", a));"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Empty array",
+            "expected": "empty",
+            "execution": {
+              "stdin": "",
+              "stdout": "empty",
+              "main": "int[] a = new int[0]; MergeSort(a); Console.WriteLine(a.Length == 0 ? \"empty\" : string.Join(\",\", a));"
+            }
+          }
+        ],
+        "reference": "static void MergeSort(int[] a)\n{\n    // Sort the supplied array in place\n}",
+        "starter": "using System;\nclass Program\n{\n    // Implement MergeSort\n    static void Main()\n    {\n        int[] a = { 5, 2, 4, 1 }; MergeSort(a); Console.WriteLine(string.Join(\",\", a));\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static void MergeSort(int[] a)\n    {\n        Sort(a, 0, a.Length - 1);\n    }\n    static void Sort(int[] a, int low, int high)\n    {\n        if (low >= high) return;\n        int mid = low + (high - low) / 2;\n        Sort(a, low, mid);\n        Sort(a, mid + 1, high);\n        Merge(a, low, mid, high);\n    }\n    static void Merge(int[] a, int low, int mid, int high)\n    {\n        int[] temp = new int[high - low + 1];\n        int i = low, j = mid + 1, k = 0;\n        while (i <= mid && j <= high)\n        {\n            if (a[i] <= a[j]) temp[k++] = a[i++];\n            else temp[k++] = a[j++];\n        }\n        while (i <= mid) temp[k++] = a[i++];\n        while (j <= high) temp[k++] = a[j++];\n        for (int p = 0; p < temp.Length; p++) a[low + p] = temp[p];\n    }\n    static void Main()\n    {\n        int[] a = { 5, 2, 4, 1 }; MergeSort(a); Console.WriteLine(string.Join(\",\", a));\n    }\n}",
+        "design": [
+          "Stop for range length <= 1",
+          "Divide at mid",
+          "Recursively sort both halves",
+          "Merge ordered halves into temp",
+          "Copy temp back"
+        ],
+        "trace": {
+          "scenario": "Trace the final Merge call for the model array 5, 2, 4, 1, after both halves have been sorted to 2, 5 and 1, 4. Record i, j and the populated prefix of temp after each append. Separate values with commas and no spaces.",
+          "headers": [
+            "Append",
+            "i",
+            "j",
+            "temp prefix"
+          ],
+          "rows": [
+            [
+              "1",
+              "0",
+              "3",
+              "1"
+            ],
+            [
+              "2",
+              "1",
+              "3",
+              "1,2"
+            ],
+            [
+              "3",
+              "1",
+              "4",
+              "1,2,4"
+            ],
+            [
+              "4",
+              "2",
+              "4",
+              "1,2,4,5"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Merge sort"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use inclusive low and high bounds; stop when low >= high."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Compute mid and call Sort for low..mid and mid+1..high."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Compare the next unmerged elements; copy the smaller, then copy any remaining values."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Copy temp[p] to a[low+p]. Call Sort from MergeSort."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-020-csharp",
+      "challenge_id": "h446-pilot-020",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Quicksort",
+        "req": [
+          "Choose the final element of each range as pivot.",
+          "Partition the range so values no greater than pivot precede it.",
+          "Return the pivot's final index and recursively sort the ranges on either side.",
+          "Stop when a range has at most one item; display the result."
+        ],
+        "hints": [
+          "Save a[high] as pivot.",
+          "Start i at low - 1; scan j from low to high - 1; increment i and swap when a[j] <= pivot.",
+          "Swap the pivot into i + 1, return that index and exclude it from both recursive calls.",
+          "Check low >= high before partitioning. Use QuickSort as the entry point."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "4, 1, 3, 2",
+            "expected": "1,2,3,4",
+            "execution": {
+              "stdin": "",
+              "stdout": "1,2,3,4"
+            }
+          },
+          {
+            "type": "Duplicates",
+            "input": "3, 1, 3, 2",
+            "expected": "1,2,3,3",
+            "execution": {
+              "stdin": "",
+              "stdout": "1,2,3,3",
+              "main": "int[] a = { 3, 1, 3, 2 }; QuickSort(a); Console.WriteLine(string.Join(\",\", a));"
+            }
+          },
+          {
+            "type": "Reverse",
+            "input": "5, 4, 3, 2, 1",
+            "expected": "1,2,3,4,5",
+            "execution": {
+              "stdin": "",
+              "stdout": "1,2,3,4,5",
+              "main": "int[] a = { 5, 4, 3, 2, 1 }; QuickSort(a); Console.WriteLine(string.Join(\",\", a));"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Empty array",
+            "expected": "empty",
+            "execution": {
+              "stdin": "",
+              "stdout": "empty",
+              "main": "int[] a = new int[0]; QuickSort(a); Console.WriteLine(a.Length == 0 ? \"empty\" : string.Join(\",\", a));"
+            }
+          }
+        ],
+        "reference": "static void QuickSort(int[] a)\n{\n    // Sort the supplied array in place\n}",
+        "starter": "using System;\nclass Program\n{\n    // Implement QuickSort\n    static void Main()\n    {\n        int[] a = { 4, 1, 3, 2 }; QuickSort(a); Console.WriteLine(string.Join(\",\", a));\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static void QuickSort(int[] a)\n    {\n        Sort(a, 0, a.Length - 1);\n    }\n    static void Sort(int[] a, int low, int high)\n    {\n        if (low >= high) return;\n        int p = Partition(a, low, high);\n        Sort(a, low, p - 1);\n        Sort(a, p + 1, high);\n    }\n    static int Partition(int[] a, int low, int high)\n    {\n        int pivot = a[high], i = low - 1;\n        for (int j = low; j < high; j++)\n        {\n            if (a[j] <= pivot)\n            {\n                i++;\n                Swap(a, i, j);\n            }\n        }\n        Swap(a, i + 1, high);\n        return i + 1;\n    }\n    static void Swap(int[] a, int i, int j)\n    {\n        int temp = a[i];\n        a[i] = a[j];\n        a[j] = temp;\n    }\n    static void Main()\n    {\n        int[] a = { 4, 1, 3, 2 }; QuickSort(a); Console.WriteLine(string.Join(\",\", a));\n    }\n}",
+        "design": [
+          "Check base case",
+          "Choose final element as pivot",
+          "Partition using i and j",
+          "Move pivot into final position",
+          "Recursively sort left and right"
+        ],
+        "trace": {
+          "scenario": "Trace the first Partition call for 4, 1, 3, 2. Record i and the full array after each j comparison and after the final pivot swap. Use comma-separated integers without spaces.",
+          "headers": [
+            "Stage",
+            "i",
+            "Array"
+          ],
+          "rows": [
+            [
+              "j = 0",
+              "-1",
+              "4,1,3,2"
+            ],
+            [
+              "j = 1",
+              "0",
+              "1,4,3,2"
+            ],
+            [
+              "j = 2",
+              "0",
+              "1,4,3,2"
+            ],
+            [
+              "Pivot swap",
+              "0",
+              "1,2,3,4"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Quicksort"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Save a[high] as pivot."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Start i at low - 1; scan j from low to high - 1; increment i and swap when a[j] <= pivot."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Swap the pivot into i + 1, return that index and exclude it from both recursive calls."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Check low >= high before partitioning. Use QuickSort as the entry point."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-021-csharp",
+      "challenge_id": "h446-pilot-021",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Linked list",
+        "req": [
+          "Create Node with an integer Value and a Next reference.",
+          "Create IntList with a private head reference.",
+          "Implement AddFirst and RemoveFirst, returning false on an empty list.",
+          "Implement Values to traverse from head and return comma-separated values, or empty if there are no nodes."
+        ],
+        "hints": [
+          "The constructor assigns Value; Next starts as null.",
+          "A null head represents an empty list.",
+          "Link a new node to the old head before updating head. For removal, move head to head.Next.",
+          "Follow Next until null and join values without a trailing comma."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Add 4, add 7, show values, remove first, show values",
+            "expected": "7,4; True; 4",
+            "execution": {
+              "stdin": "",
+              "stdout": "7,4\nTrue\n4"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "Remove from empty list; show values",
+            "expected": "False; empty",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\nempty",
+              "main": "IntList l = new IntList(); Console.WriteLine(l.RemoveFirst()); Console.WriteLine(l.Values());"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Add 9, remove, show values",
+            "expected": "True; empty",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\nempty",
+              "main": "IntList l = new IntList(); l.AddFirst(9); Console.WriteLine(l.RemoveFirst()); Console.WriteLine(l.Values());"
+            }
+          }
+        ],
+        "reference": "class Node\n{\n    public int Value;\n    public Node Next;\n    // Constructor\n}",
+        "starter": "using System;\nclass Node { /* fields and constructor */ }\nclass IntList { /* head and methods */ }\nclass Program { static void Main() { /* test list */ } }",
+        "code": "using System;\nclass Node\n{\n    public int Value;\n    public Node Next;\n    public Node(int value) { Value = value; }\n}\nclass IntList\n{\n    private Node head;\n    public void AddFirst(int value)\n    {\n        Node n = new Node(value);\n        n.Next = head;\n        head = n;\n    }\n    public bool RemoveFirst()\n    {\n        if (head == null) return false;\n        head = head.Next;\n        return true;\n    }\n    public string Values()\n    {\n        string result = \"\";\n        for (Node n = head; n != null; n = n.Next)\n            result += (result == \"\" ? \"\" : \",\") + n.Value;\n        return result == \"\" ? \"empty\" : result;\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        IntList list = new IntList();\n        list.AddFirst(4);\n        list.AddFirst(7);\n        Console.WriteLine(list.Values());\n        Console.WriteLine(list.RemoveFirst());\n        Console.WriteLine(list.Values());\n    }\n}",
+        "classes": [
+          {
+            "name": "Node",
+            "fields": [
+              "+ Value : int",
+              "+ Next : Node"
+            ],
+            "methods": [
+              "+ Node(value)"
+            ]
+          },
+          {
+            "name": "IntList",
+            "fields": [
+              "− head : Node"
+            ],
+            "methods": [
+              "+ AddFirst(value) : void",
+              "+ RemoveFirst() : bool",
+              "+ Values() : string"
+            ],
+            "association": "Head references first Node; each Node references the next"
+          }
+        ],
+        "trace": {
+          "scenario": "Start with an empty IntList, add 4, add 7, then remove the first node. Record the head value (blank when null) and Values() after each operation. Write empty for an empty list; use commas without spaces.",
+          "headers": [
+            "Operation",
+            "head.Value",
+            "Values()"
+          ],
+          "rows": [
+            [
+              "Initial",
+              "—",
+              "empty"
+            ],
+            [
+              "AddFirst(4)",
+              "4",
+              "4"
+            ],
+            [
+              "AddFirst(7)",
+              "7",
+              "7,4"
+            ],
+            [
+              "RemoveFirst()",
+              "4",
+              "4"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Linked list"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "The constructor assigns Value; Next starts as null."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "A null head represents an empty list."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Link a new node to the old head before updating head. For removal, move head to head.Next."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Follow Next until null and join values without a trailing comma."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-022-csharp",
+      "challenge_id": "h446-pilot-022",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Binary search trees",
+        "req": [
+          "Create Node with Value, Left and Right fields.",
+          "Create SearchTree with a private root reference.",
+          "Implement Insert, placing smaller keys left and larger keys right; ignore duplicates.",
+          "Implement Contains, returning true for a matching key and false when the search reaches null."
+        ],
+        "hints": [
+          "Each new node has two null child references.",
+          "An empty tree has null root.",
+          "Start at root, follow the appropriate child, and create a node at the first missing link.",
+          "Compare at each visited node and choose a single branch."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Insert 8,3,10,6; search 6 and 7",
+            "expected": "True; False",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\nFalse"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "Search an empty tree for 1",
+            "expected": "False",
+            "execution": {
+              "stdin": "",
+              "stdout": "False",
+              "main": "SearchTree t = new SearchTree(); Console.WriteLine(t.Contains(1));"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Insert 5 twice; search 5 and 4",
+            "expected": "True; False",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\nFalse",
+              "main": "SearchTree t = new SearchTree(); t.Insert(5); t.Insert(5); Console.WriteLine(t.Contains(5)); Console.WriteLine(t.Contains(4));"
+            }
+          }
+        ],
+        "reference": "class Node\n{\n    public int Value;\n    public Node Left, Right;\n}",
+        "starter": "using System;\nclass Node { /* value and child links */ }\nclass SearchTree { /* root, Insert and Contains */ }\nclass Program { static void Main() { /* test */ } }",
+        "code": "using System;\nclass Node\n{\n    public int Value;\n    public Node Left, Right;\n    public Node(int value) { Value = value; }\n}\nclass SearchTree\n{\n    private Node root;\n    public void Insert(int value)\n    {\n        if (root == null) { root = new Node(value); return; }\n        Node n = root;\n        while (true)\n        {\n            if (value == n.Value) return;\n            if (value < n.Value)\n            {\n                if (n.Left == null) { n.Left = new Node(value); return; }\n                n = n.Left;\n            }\n            else\n            {\n                if (n.Right == null) { n.Right = new Node(value); return; }\n                n = n.Right;\n            }\n        }\n    }\n    public bool Contains(int value)\n    {\n        Node n = root;\n        while (n != null)\n        {\n            if (value == n.Value) return true;\n            n = value < n.Value ? n.Left : n.Right;\n        }\n        return false;\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        SearchTree tree = new SearchTree();\n        foreach (int v in new int[] {8,3,10,6}) tree.Insert(v);\n        Console.WriteLine(tree.Contains(6));\n        Console.WriteLine(tree.Contains(7));\n    }\n}",
+        "classes": [
+          {
+            "name": "Node",
+            "fields": [
+              "+ Value : int",
+              "+ Left : Node",
+              "+ Right : Node"
+            ],
+            "methods": [
+              "+ Node(value)"
+            ]
+          },
+          {
+            "name": "SearchTree",
+            "fields": [
+              "− root : Node"
+            ],
+            "methods": [
+              "+ Insert(value) : void",
+              "+ Contains(value) : bool"
+            ],
+            "association": "Root references a binary tree of Nodes"
+          }
+        ],
+        "trace": {
+          "scenario": "After inserting 8, 3, 10, 6, trace Contains(6). Record each node value and the decision (Left, Right or Found).",
+          "headers": [
+            "Visit",
+            "n.Value",
+            "Decision"
+          ],
+          "rows": [
+            [
+              "1",
+              "8",
+              "Left"
+            ],
+            [
+              "2",
+              "3",
+              "Right"
+            ],
+            [
+              "3",
+              "6",
+              "Found"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Binary search trees"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Each new node has two null child references."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "An empty tree has null root."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Start at root, follow the appropriate child, and create a node at the first missing link."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Compare at each visited node and choose a single branch."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-023-csharp",
+      "challenge_id": "h446-pilot-023",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Breadth-first traversal",
+        "req": [
+          "Use a Queue<Node> and return empty for a null root.",
+          "Enqueue the root, then repeatedly dequeue the next node and record its value.",
+          "Enqueue non-null left and right children in that order.",
+          "Return the visited values separated by commas."
+        ],
+        "hints": [
+          "A queue is FIFO and stores node references.",
+          "Stop when the queue becomes empty.",
+          "Check each child before enqueuing it.",
+          "Use a List<int> and string.Join."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Tree 8 with left 3, right 10; 3 has right 6",
+            "expected": "8,3,10,6",
+            "execution": {
+              "stdin": "",
+              "stdout": "8,3,10,6"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "Null root",
+            "expected": "empty",
+            "execution": {
+              "stdin": "",
+              "stdout": "empty",
+              "main": "Console.WriteLine(BreadthFirst(null));"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Single node 5",
+            "expected": "5",
+            "execution": {
+              "stdin": "",
+              "stdout": "5",
+              "main": "Console.WriteLine(BreadthFirst(new Node(5)));"
+            }
+          }
+        ],
+        "reference": "static string BreadthFirst(Node root)\n{\n    List<int> result = new List<int>();\n    // Visit nodes in the required order\n}",
+        "starter": "using System;\nusing System.Collections.Generic;\nclass Node\n{\n    public int Value;\n    public Node Left, Right;\n    public Node(int value) { Value = value; }\n}\nclass Program\n{\n    // Implement BreadthFirst(Node root)\n    static void Main()\n    {\n        Node root = new Node(8);\n        root.Left = new Node(3);\n        root.Right = new Node(10);\n        root.Left.Right = new Node(6);\n        // Display traversal\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\nclass Node\n{\n    public int Value;\n    public Node Left, Right;\n    public Node(int value) { Value = value; }\n}\nclass Program\n{\n    static string BreadthFirst(Node root)\n    {\n        if (root == null) return \"empty\";\n        Queue<Node> pending = new Queue<Node>();\n        List<int> result = new List<int>();\n        pending.Enqueue(root);\n        while (pending.Count > 0)\n        {\n            Node n = pending.Dequeue();\n            result.Add(n.Value);\n            if (n.Left != null) pending.Enqueue(n.Left);\n            if (n.Right != null) pending.Enqueue(n.Right);\n        }\n        return string.Join(\",\", result);\n    }\n    static void Main()\n    {\n        Node root = new Node(8);\n        root.Left = new Node(3);\n        root.Right = new Node(10);\n        root.Left.Right = new Node(6);\n        Console.WriteLine(BreadthFirst(root));\n    }\n}",
+        "classes": [
+          {
+            "name": "Node",
+            "fields": [
+              "+ Value : int",
+              "+ Left : Node",
+              "+ Right : Node"
+            ],
+            "methods": [
+              "+ Node(value)"
+            ],
+            "association": "Each node can reference two child nodes"
+          },
+          {
+            "name": "Program",
+            "fields": [],
+            "methods": [
+              "− static BreadthFirst(root) : string"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Trace the model tree. After processing each dequeued node and enqueuing its children, record the pending queue from front to rear and the visited values. Use commas without spaces; write empty for an empty queue.",
+          "headers": [
+            "Node processed",
+            "Pending queue",
+            "Visited"
+          ],
+          "rows": [
+            [
+              "8",
+              "3,10",
+              "8"
+            ],
+            [
+              "3",
+              "10,6",
+              "8,3"
+            ],
+            [
+              "10",
+              "6",
+              "8,3,10"
+            ],
+            [
+              "6",
+              "empty",
+              "8,3,10,6"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Breadth-first traversal"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "A queue is FIFO and stores node references."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Stop when the queue becomes empty."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Check each child before enqueuing it."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Use a List<int> and string.Join."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-024-csharp",
+      "challenge_id": "h446-pilot-024",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Depth-first post-order traversal",
+        "req": [
+          "Write PostOrder, returning empty for a null root.",
+          "Write recursive Visit with a null base case.",
+          "Visit the left subtree, then the right subtree, then record the current node.",
+          "Return the recorded values in visit order."
+        ],
+        "hints": [
+          "Create a List<int> to collect the visited values.",
+          "Return immediately when n is null.",
+          "Add the current value after both recursive calls return.",
+          "Join the list with commas."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Tree 8 with left 3, right 10; 3 has right 6",
+            "expected": "6,3,10,8",
+            "execution": {
+              "stdin": "",
+              "stdout": "6,3,10,8"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "Null root",
+            "expected": "empty",
+            "execution": {
+              "stdin": "",
+              "stdout": "empty",
+              "main": "Console.WriteLine(PostOrder(null));"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Single node 5",
+            "expected": "5",
+            "execution": {
+              "stdin": "",
+              "stdout": "5",
+              "main": "Console.WriteLine(PostOrder(new Node(5)));"
+            }
+          }
+        ],
+        "reference": "static string PostOrder(Node root)\n{\n    List<int> result = new List<int>();\n    // Visit nodes in the required order\n}",
+        "starter": "using System;\nusing System.Collections.Generic;\nclass Node\n{\n    public int Value;\n    public Node Left, Right;\n    public Node(int value) { Value = value; }\n}\nclass Program\n{\n    // Implement PostOrder(Node root)\n    static void Main()\n    {\n        Node root = new Node(8);\n        root.Left = new Node(3);\n        root.Right = new Node(10);\n        root.Left.Right = new Node(6);\n        // Display traversal\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\nclass Node\n{\n    public int Value;\n    public Node Left, Right;\n    public Node(int value) { Value = value; }\n}\nclass Program\n{\n    static string PostOrder(Node root)\n    {\n        if (root == null) return \"empty\";\n        List<int> result = new List<int>();\n        Visit(root, result);\n        return string.Join(\",\", result);\n    }\n    static void Visit(Node n, List<int> result)\n    {\n        if (n == null) return;\n        Visit(n.Left, result);\n        Visit(n.Right, result);\n        result.Add(n.Value);\n    }\n    static void Main()\n    {\n        Node root = new Node(8);\n        root.Left = new Node(3);\n        root.Right = new Node(10);\n        root.Left.Right = new Node(6);\n        Console.WriteLine(PostOrder(root));\n    }\n}",
+        "classes": [
+          {
+            "name": "Node",
+            "fields": [
+              "+ Value : int",
+              "+ Left : Node",
+              "+ Right : Node"
+            ],
+            "methods": [
+              "+ Node(value)"
+            ],
+            "association": "Each node can reference two child nodes"
+          },
+          {
+            "name": "Program",
+            "fields": [],
+            "methods": [
+              "− static PostOrder(root) : string"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Trace the model tree using post-order (left, right, root). After each result.Add, record the node just added and the full visited sequence. Use comma-separated integers without spaces.",
+          "headers": [
+            "Append",
+            "n.Value",
+            "Visited"
+          ],
+          "rows": [
+            [
+              "1",
+              "6",
+              "6"
+            ],
+            [
+              "2",
+              "3",
+              "6,3"
+            ],
+            [
+              "3",
+              "10",
+              "6,3,10"
+            ],
+            [
+              "4",
+              "8",
+              "6,3,10,8"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Depth-first post-order traversal"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Create a List<int> to collect the visited values."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Return immediately when n is null."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Add the current value after both recursive calls return."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Join the list with commas."
           }
         ]
       }
