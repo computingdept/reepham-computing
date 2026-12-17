@@ -2,9 +2,9 @@
   "manifest": {
     "schema_version": 1,
     "counts": {
-      "challenges": 24,
-      "implementations": 24,
-      "tests": 84
+      "challenges": 32,
+      "implementations": 32,
+      "tests": 108
     },
     "state": "h446_isolated_pilot"
   },
@@ -128,6 +128,46 @@
       "id": "h446-pilot-024",
       "title": "Depth-first post-order traversal",
       "story": "Visit nodes in a binary tree using the required traversal order. Return their values as a comma-separated string, or empty for an empty tree."
+    },
+    {
+      "id": "h446-pilot-025",
+      "title": "Shortest delivery route",
+      "story": "Find the shortest route through a weighted graph using Dijkstra's algorithm. Vertices are numbered from zero. A zero matrix entry means no edge; positive weights and path sums are below 10000."
+    },
+    {
+      "id": "h446-pilot-026",
+      "title": "Heuristic route search",
+      "story": "Use A* to find a shortest route on a weighted graph. The supplied heuristic is consistent and is zero at the goal. Zero matrix entries indicate no edge. Costs and estimates are non-negative and below 10000."
+    },
+    {
+      "id": "h446-pilot-027",
+      "title": "Maze explorer",
+      "story": "A maze uses 0 for an open square, 1 for a wall and 2 for the goal. Starting at row 0, column 0, determine whether the goal is reachable by moving right, down, left or up."
+    },
+    {
+      "id": "h446-pilot-028",
+      "title": "Weekly sales grid",
+      "story": "A shop records daily sales in a two-dimensional array, with one row per department. Calculate each department's total."
+    },
+    {
+      "id": "h446-pilot-029",
+      "title": "Hash table with collisions",
+      "story": "Store unique non-negative integer keys in a five-slot hash table. Resolve collisions with linear probing. Deletion is not required."
+    },
+    {
+      "id": "h446-pilot-030",
+      "title": "Recursive tree height",
+      "story": "Find a binary tree's height measured in nodes along its longest root-to-leaf path. A leaf has height 1."
+    },
+    {
+      "id": "h446-pilot-031",
+      "title": "Undirected graph connections",
+      "story": "Represent a simple undirected graph using adjacency lists. Vertex numbers are valid indices; edges connect distinct vertices."
+    },
+    {
+      "id": "h446-pilot-032",
+      "title": "Folder size calculator",
+      "story": "A folder contains a non-negative own file size and child folders. The folders form a tree with no cycles or shared children. Calculate the total size recursively."
     }
   ],
   "implementations": [
@@ -3290,6 +3330,1047 @@
           {
             "requirement_index": 3,
             "guidance": "Join the list with commas."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-025-csharp",
+      "challenge_id": "h446-pilot-025",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Dijkstra",
+        "req": [
+          "Store the supplied graph as a weighted adjacency matrix.",
+          "Initialise distances, predecessors and visited flags.",
+          "Repeatedly select the unvisited vertex with the smallest finite distance and relax its neighbours.",
+          "Return cost and comma-separated path as cost|path, or Unreachable."
+        ],
+        "hints": [
+          "Use a two-dimensional array. Zero means no connection.",
+          "Set all distances to int.MaxValue, all predecessors to -1 and the start distance to zero.",
+          "Scan for the smallest unvisited distance; update a neighbour only if the candidate is smaller.",
+          "Walk predecessors backwards from the goal. Stop only when the goal is selected or no reachable vertex remains."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Model graph; 0 to 3",
+            "expected": "6|0,1,2,3",
+            "execution": {
+              "stdin": "",
+              "stdout": "6|0,1,2,3"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Model graph; 0 to 0",
+            "expected": "0|0",
+            "execution": {
+              "stdin": "",
+              "stdout": "0|0",
+              "main": "int[,] edges = { {0,2,5,0}, {2,0,1,7}, {5,1,0,3}, {0,7,3,0} }; Console.WriteLine(Search(edges,0,0));"
+            }
+          },
+          {
+            "type": "Disconnected",
+            "input": "Two vertices with no edge; 0 to 1",
+            "expected": "Unreachable",
+            "execution": {
+              "stdin": "",
+              "stdout": "Unreachable",
+              "main": "int[,] edges = new int[2,2]; Console.WriteLine(Search(edges,0,1));"
+            }
+          }
+        ],
+        "reference": "int candidate = dist[u] + edges[u,v];\n// If smaller, update distance and predecessor.",
+        "starter": "using System;\nclass Program\n{\n    // Implement Search and Path\n    static void Main()\n    {\n        int[,] edges = { {0,2,5,0}, {2,0,1,7}, {5,1,0,3}, {0,7,3,0} };\n        // Display Search(edges, 0, 3)\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static string Search(int[,] edges, int start, int goal)\n    {\n        int n = edges.GetLength(0);\n        int[] dist = new int[n], prev = new int[n];\n        bool[] done = new bool[n];\n        for (int i = 0; i < n; i++) { dist[i] = int.MaxValue; prev[i] = -1; }\n        dist[start] = 0;\n        for (int step = 0; step < n; step++)\n        {\n            int u = -1;\n            for (int i = 0; i < n; i++)\n                if (!done[i] && (u == -1 || dist[i] < dist[u])) u = i;\n            if (u == -1 || dist[u] == int.MaxValue) break;\n            done[u] = true;\n            if (u == goal) return dist[u] + \"|\" + Path(prev, start, goal);\n            for (int v = 0; v < n; v++)\n            {\n                if (done[v] || edges[u,v] == 0) continue;\n                int candidate = dist[u] + edges[u,v];\n                if (candidate < dist[v]) { dist[v] = candidate; prev[v] = u; }\n            }\n        }\n        return \"Unreachable\";\n    }\n    static string Path(int[] prev, int start, int goal)\n    {\n        string path = goal.ToString();\n        int v = goal;\n        while (v != start)\n        {\n            v = prev[v];\n            path = v + \",\" + path;\n        }\n        return path;\n    }\n    static void Main()\n    {\n        int[,] edges = { {0,2,5,0}, {2,0,1,7}, {5,1,0,3}, {0,7,3,0} };\n        Console.WriteLine(Search(edges, 0, 3));\n    }\n}",
+        "design": [
+          "Initialise distances and predecessors",
+          "Select the nearest unvisited vertex",
+          "If goal, reconstruct path",
+          "Relax outgoing edges",
+          "Repeat until goal or unreachable"
+        ],
+        "trace": {
+          "scenario": "Use the model graph, start 0, goal 3. Record the full distance array after processing each vertex (for the goal, immediately on selection). Enter comma-separated values without spaces; use inf for infinity.",
+          "headers": [
+            "Vertex",
+            "dist"
+          ],
+          "rows": [
+            [
+              "Initial",
+              "0,inf,inf,inf"
+            ],
+            [
+              "0",
+              "0,2,5,inf"
+            ],
+            [
+              "1",
+              "0,2,3,9"
+            ],
+            [
+              "2",
+              "0,2,3,6"
+            ],
+            [
+              "3",
+              "0,2,3,6"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Dijkstra"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use a two-dimensional array. Zero means no connection."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Set all distances to int.MaxValue, all predecessors to -1 and the start distance to zero."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Scan for the smallest unvisited distance; update a neighbour only if the candidate is smaller."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Walk predecessors backwards from the goal. Stop only when the goal is selected or no reachable vertex remains."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-026-csharp",
+      "challenge_id": "h446-pilot-026",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "A*",
+        "req": [
+          "Use the supplied weighted graph and heuristic estimates.",
+          "Track g, the known cost from the start, and predecessors.",
+          "Select an unclosed reachable vertex using the lowest f = g + h; relax neighbours using g.",
+          "Return the cost and reconstructed route as cost|path, or Unreachable."
+        ],
+        "hints": [
+          "The heuristic array is indexed by vertex. It estimates remaining cost.",
+          "Initialise unknown g values to infinity and the start to zero.",
+          "Exclude unknown g before adding h; use the candidate g, not f, when updating neighbours.",
+          "With a consistent heuristic, stop when selecting the goal and reconstruct using predecessors."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Model graph and heuristic, 0 to 3",
+            "expected": "6|0,1,2,3",
+            "execution": {
+              "stdin": "",
+              "stdout": "6|0,1,2,3"
+            }
+          },
+          {
+            "type": "Zero heuristic",
+            "input": "Same graph with h = 0,0,0,0",
+            "expected": "6|0,1,2,3",
+            "execution": {
+              "stdin": "",
+              "stdout": "6|0,1,2,3",
+              "main": "int[,] edges = { {0,2,5,0}, {2,0,1,7}, {5,1,0,3}, {0,7,3,0} }; Console.WriteLine(Search(edges,new int[4],0,3));"
+            }
+          },
+          {
+            "type": "Disconnected",
+            "input": "Two unconnected vertices, zero heuristic",
+            "expected": "Unreachable",
+            "execution": {
+              "stdin": "",
+              "stdout": "Unreachable",
+              "main": "Console.WriteLine(Search(new int[2,2],new int[2],0,1));"
+            }
+          }
+        ],
+        "reference": "int f = g[u] + h[u];\nint candidate = g[u] + edges[u,v];",
+        "starter": "using System;\nclass Program\n{\n    // Implement Search and Path\n    static void Main()\n    {\n        int[,] edges = { {0,2,5,0}, {2,0,1,7}, {5,1,0,3}, {0,7,3,0} };\n        int[] h = {5,4,3,0};\n        // Display result\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static string Search(int[,] edges, int[] h, int start, int goal)\n    {\n        int n = edges.GetLength(0);\n        int[] g = new int[n], prev = new int[n];\n        bool[] closed = new bool[n];\n        for (int i = 0; i < n; i++) { g[i] = int.MaxValue; prev[i] = -1; }\n        g[start] = 0;\n        while (true)\n        {\n            int u = -1;\n            for (int i = 0; i < n; i++)\n                if (!closed[i] && g[i] != int.MaxValue &&\n                    (u == -1 || g[i] + h[i] < g[u] + h[u])) u = i;\n            if (u == -1) return \"Unreachable\";\n            closed[u] = true;\n            if (u == goal) return g[u] + \"|\" + Path(prev, start, goal);\n            for (int v = 0; v < n; v++)\n            {\n                if (closed[v] || edges[u,v] == 0) continue;\n                int candidate = g[u] + edges[u,v];\n                if (candidate < g[v]) { g[v] = candidate; prev[v] = u; }\n            }\n        }\n    }\n    static string Path(int[] prev, int start, int goal)\n    {\n        string path = goal.ToString();\n        int v = goal;\n        while (v != start)\n        {\n            v = prev[v];\n            path = v + \",\" + path;\n        }\n        return path;\n    }\n    static void Main()\n    {\n        int[,] edges = { {0,2,5,0}, {2,0,1,7}, {5,1,0,3}, {0,7,3,0} };\n        int[] h = {5,4,3,0};\n        Console.WriteLine(Search(edges,h,0,3));\n    }\n}",
+        "design": [
+          "Initialise g and predecessors",
+          "Choose reachable vertex with minimum g+h",
+          "If goal, return cost and path",
+          "Relax outgoing edges using candidate g",
+          "Repeat"
+        ],
+        "trace": {
+          "scenario": "Trace the supplied graph with h = 5,4,3,0 and goal 3. Record the selected vertex's g, h and f immediately on selection.",
+          "headers": [
+            "Selection",
+            "Vertex",
+            "g",
+            "h",
+            "f"
+          ],
+          "rows": [
+            [
+              "1",
+              "0",
+              "0",
+              "5",
+              "5"
+            ],
+            [
+              "2",
+              "1",
+              "2",
+              "4",
+              "6"
+            ],
+            [
+              "3",
+              "2",
+              "3",
+              "3",
+              "6"
+            ],
+            [
+              "4",
+              "3",
+              "6",
+              "0",
+              "6"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "A*"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "The heuristic array is indexed by vertex. It estimates remaining cost."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Initialise unknown g values to infinity and the start to zero."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Exclude unknown g before adding h; use the candidate g, not f, when updating neighbours."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "With a consistent heuristic, stop when selecting the goal and reconstruct using predecessors."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-027-csharp",
+      "challenge_id": "h446-pilot-027",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Backtracking",
+        "req": [
+          "Represent the maze using a two-dimensional integer array.",
+          "Write recursive Solve with guards for walls, bounds and visited cells.",
+          "Mark a valid cell as visited, return true at the goal, and try neighbours in right, down, left, up order.",
+          "Return false when all choices fail, and display whether a route exists."
+        ],
+        "hints": [
+          "Use GetLength for the two dimensions.",
+          "Check bounds before indexing; use a Boolean visited array.",
+          "Return immediately when any recursive call succeeds. Keep visited marks because only reachability matters.",
+          "Create a fresh visited array for each search."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Model maze with dead end",
+            "expected": "True",
+            "execution": {
+              "stdin": "",
+              "stdout": "True"
+            }
+          },
+          {
+            "type": "Blocked",
+            "input": "0,1 / 1,2",
+            "expected": "False",
+            "execution": {
+              "stdin": "",
+              "stdout": "False",
+              "main": "int[,] g = {{0,1},{1,2}}; Console.WriteLine(ReachGoal(g));"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "One cell containing goal",
+            "expected": "True",
+            "execution": {
+              "stdin": "",
+              "stdout": "True",
+              "main": "int[,] g = {{2}}; Console.WriteLine(ReachGoal(g));"
+            }
+          }
+        ],
+        "reference": "if (Solve(grid,visited,r,c+1)) return true;\n// Try the other directions if the call fails.",
+        "starter": "using System;\nclass Program\n{\n    // Implement Solve and ReachGoal\n    static void Main()\n    {\n        int[,] grid = { {0,0,1}, {0,1,1}, {0,0,2} };\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static bool Solve(int[,] grid, bool[,] visited, int r, int c)\n    {\n        if (r < 0 || c < 0 || r >= grid.GetLength(0) ||\n            c >= grid.GetLength(1) || grid[r,c] == 1 || visited[r,c])\n            return false;\n        visited[r,c] = true;\n        if (grid[r,c] == 2) return true;\n        if (Solve(grid,visited,r,c+1) || Solve(grid,visited,r+1,c) ||\n            Solve(grid,visited,r,c-1) || Solve(grid,visited,r-1,c))\n            return true;\n        return false;\n    }\n    static bool ReachGoal(int[,] grid)\n    {\n        return Solve(grid,new bool[grid.GetLength(0),grid.GetLength(1)],0,0);\n    }\n    static void Main()\n    {\n        int[,] grid = { {0,0,1}, {0,1,1}, {0,0,2} };\n        Console.WriteLine(ReachGoal(grid));\n    }\n}",
+        "design": [
+          "Reject invalid or visited cell",
+          "Mark valid cell",
+          "Return true if goal",
+          "Try neighbours in fixed order",
+          "Return false to previous call if all fail"
+        ],
+        "trace": {
+          "scenario": "Trace only the valid cells marked visited in the model maze, in first-visit order. Record row, column and grid value. Ignore rejected recursive calls.",
+          "headers": [
+            "Visit",
+            "r",
+            "c",
+            "grid[r,c]"
+          ],
+          "rows": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "2",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "3",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "4",
+              "2",
+              "0",
+              "0"
+            ],
+            [
+              "5",
+              "2",
+              "1",
+              "0"
+            ],
+            [
+              "6",
+              "2",
+              "2",
+              "2"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Backtracking"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use GetLength for the two dimensions."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Check bounds before indexing; use a Boolean visited array."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Return immediately when any recursive call succeeds. Keep visited marks because only reachability matters."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Create a fresh visited array for each search."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-028-csharp",
+      "challenge_id": "h446-pilot-028",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Multidimensional arrays",
+        "req": [
+          "Store the supplied sales figures in a two-dimensional array.",
+          "Write RowTotals returning an integer array with one total per row.",
+          "Use nested loops to add each value to the corresponding row total.",
+          "Display the totals separated by commas."
+        ],
+        "hints": [
+          "Declare int[,] and initialise rows in braces.",
+          "Allocate the output array using GetLength(0).",
+          "Loop over rows outside columns; use GetLength(1) for columns.",
+          "Return the array and use string.Join in Main."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "2,4,1 / 3,0,5",
+            "expected": "7,8",
+            "execution": {
+              "stdin": "",
+              "stdout": "7,8"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "One row with one value",
+            "expected": "9",
+            "execution": {
+              "stdin": "",
+              "stdout": "9",
+              "main": "Console.WriteLine(string.Join(\",\",RowTotals(new int[,] {{9}})));"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "Two rows with one column each",
+            "expected": "0,6",
+            "execution": {
+              "stdin": "",
+              "stdout": "0,6",
+              "main": "Console.WriteLine(string.Join(\",\",RowTotals(new int[,] {{0},{6}})));"
+            }
+          }
+        ],
+        "reference": "for (int r = 0; r < grid.GetLength(0); r++)\n    for (int c = 0; c < grid.GetLength(1); c++)\n        { /* accumulate */ }",
+        "starter": "using System;\nclass Program\n{\n    // Implement RowTotals\n    static void Main()\n    {\n        int[,] grid = {{2,4,1},{3,0,5}};\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static int[] RowTotals(int[,] grid)\n    {\n        int[] totals = new int[grid.GetLength(0)];\n        for (int r = 0; r < grid.GetLength(0); r++)\n            for (int c = 0; c < grid.GetLength(1); c++)\n                totals[r] += grid[r,c];\n        return totals;\n    }\n    static void Main()\n    {\n        int[,] grid = {{2,4,1},{3,0,5}};\n        Console.WriteLine(string.Join(\",\",RowTotals(grid)));\n    }\n}",
+        "design": [
+          "Allocate row totals",
+          "For each row",
+          "For each column add value",
+          "Return and display totals"
+        ],
+        "trace": {
+          "scenario": "Trace the model grid. After each addition, record r, c and totals[r].",
+          "headers": [
+            "Addition",
+            "r",
+            "c",
+            "totals[r]"
+          ],
+          "rows": [
+            [
+              "1",
+              "0",
+              "0",
+              "2"
+            ],
+            [
+              "2",
+              "0",
+              "1",
+              "6"
+            ],
+            [
+              "3",
+              "0",
+              "2",
+              "7"
+            ],
+            [
+              "4",
+              "1",
+              "0",
+              "3"
+            ],
+            [
+              "5",
+              "1",
+              "1",
+              "3"
+            ],
+            [
+              "6",
+              "1",
+              "2",
+              "8"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Multidimensional arrays"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Declare int[,] and initialise rows in braces."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Allocate the output array using GetLength(0)."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Loop over rows outside columns; use GetLength(1) for columns."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Return the array and use string.Join in Main."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-029-csharp",
+      "challenge_id": "h446-pilot-029",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Hashing",
+        "req": [
+          "Create HashTable with private key and occupied-slot arrays.",
+          "Use key modulo 5 as the initial index.",
+          "Implement Add using linear probing with wraparound; reject duplicates and full tables.",
+          "Implement Find returning the key's slot or -1."
+        ],
+        "hints": [
+          "Use a separate Boolean array so key zero is valid.",
+          "Calculate the initial index using %.",
+          "Probe no more than five slots and wrap with modulo.",
+          "Stop at an unused slot or after five unsuccessful probes."
+        ],
+        "tests": [
+          {
+            "type": "Collision",
+            "input": "Add 4,9,14; find each",
+            "expected": "4; 0; 1",
+            "execution": {
+              "stdin": "",
+              "stdout": "4\n0\n1"
+            }
+          },
+          {
+            "type": "Duplicate",
+            "input": "Add 0 twice; find 0 and 5",
+            "expected": "True; False; 0; -1",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\nFalse\n0\n-1",
+              "main": "HashTable t = new HashTable(); Console.WriteLine(t.Add(0)); Console.WriteLine(t.Add(0)); Console.WriteLine(t.Find(0)); Console.WriteLine(t.Find(5));"
+            }
+          },
+          {
+            "type": "Full",
+            "input": "Fill slots with 0 to 4; add 5; find 5",
+            "expected": "False; -1",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\n-1",
+              "main": "HashTable t = new HashTable(); for(int i=0;i<5;i++) t.Add(i); Console.WriteLine(t.Add(5)); Console.WriteLine(t.Find(5));"
+            }
+          }
+        ],
+        "reference": "int start = key % keys.Length;\nint i = (start + step) % keys.Length;",
+        "starter": "using System;\nclass HashTable { /* fields, Add and Find */ }\nclass Program { static void Main() { /* test */ } }",
+        "code": "using System;\nclass HashTable\n{\n    private int[] keys = new int[5];\n    private bool[] used = new bool[5];\n    public bool Add(int key)\n    {\n        int start = key % keys.Length;\n        for (int step = 0; step < keys.Length; step++)\n        {\n            int i = (start + step) % keys.Length;\n            if (used[i] && keys[i] == key) return false;\n            if (!used[i]) { keys[i] = key; used[i] = true; return true; }\n        }\n        return false;\n    }\n    public int Find(int key)\n    {\n        int start = key % keys.Length;\n        for (int step = 0; step < keys.Length; step++)\n        {\n            int i = (start + step) % keys.Length;\n            if (!used[i]) return -1;\n            if (keys[i] == key) return i;\n        }\n        return -1;\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        HashTable t = new HashTable();\n        t.Add(4); t.Add(9); t.Add(14);\n        Console.WriteLine(t.Find(4));\n        Console.WriteLine(t.Find(9));\n        Console.WriteLine(t.Find(14));\n    }\n}",
+        "classes": [
+          {
+            "name": "HashTable",
+            "fields": [
+              "− keys : int[]",
+              "− used : bool[]"
+            ],
+            "methods": [
+              "+ Add(key) : bool",
+              "+ Find(key) : int"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Starting empty, add 4, 9 and 14. Record the final slot for each insertion and the full table in index order. Use ? for unused slots and commas without spaces.",
+          "headers": [
+            "Key added",
+            "Slot",
+            "Table"
+          ],
+          "rows": [
+            [
+              "4",
+              "4",
+              "?,?,?,?,4"
+            ],
+            [
+              "9",
+              "0",
+              "9,?,?,?,4"
+            ],
+            [
+              "14",
+              "1",
+              "9,14,?,?,4"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Hashing"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use a separate Boolean array so key zero is valid."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Calculate the initial index using %."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Probe no more than five slots and wrap with modulo."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Stop at an unused slot or after five unsuccessful probes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-030-csharp",
+      "challenge_id": "h446-pilot-030",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Recursive object methods",
+        "req": [
+          "Create Node with Left and Right references.",
+          "Implement Height as an instance method using recursive calls on existing children.",
+          "Treat a missing child as height zero and return one plus the larger child height.",
+          "Construct a tree and display its height."
+        ],
+        "hints": [
+          "Child references are null until assigned.",
+          "Call Left.Height and Right.Height only if the reference is not null.",
+          "Use Math.Max to choose the longer subtree.",
+          "Build the model tree with a root, two children and one grandchild."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Model tree",
+            "expected": "3",
+            "execution": {
+              "stdin": "",
+              "stdout": "3"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Single node",
+            "expected": "1",
+            "execution": {
+              "stdin": "",
+              "stdout": "1",
+              "main": "Console.WriteLine(new Node().Height());"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "Root with one right child",
+            "expected": "2",
+            "execution": {
+              "stdin": "",
+              "stdout": "2",
+              "main": "Node r=new Node(); r.Right=new Node(); Console.WriteLine(r.Height());"
+            }
+          }
+        ],
+        "reference": "int left = Left == null ? 0 : Left.Height();\n// Repeat for right and combine",
+        "starter": "using System;\nclass Node { public Node Left, Right; /* Height */ }\nclass Program { static void Main() { /* test */ } }",
+        "code": "using System;\nclass Node\n{\n    public Node Left, Right;\n    public int Height()\n    {\n        int left = Left == null ? 0 : Left.Height();\n        int right = Right == null ? 0 : Right.Height();\n        return 1 + Math.Max(left,right);\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        Node root = new Node();\n        root.Left = new Node();\n        root.Right = new Node();\n        root.Left.Right = new Node();\n        Console.WriteLine(root.Height());\n    }\n}",
+        "classes": [
+          {
+            "name": "Node",
+            "fields": [
+              "+ Left : Node",
+              "+ Right : Node"
+            ],
+            "methods": [
+              "+ Height() : int"
+            ],
+            "association": "A node may reference two child nodes"
+          }
+        ],
+        "trace": {
+          "scenario": "Trace the model tree in return order. Name the grandchild LR, the root's left child L, its right child R and the root Root. Record the two child heights and returned height.",
+          "headers": [
+            "Node",
+            "left",
+            "right",
+            "Return"
+          ],
+          "rows": [
+            [
+              "LR",
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "L",
+              "0",
+              "1",
+              "2"
+            ],
+            [
+              "R",
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "Root",
+              "2",
+              "1",
+              "3"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Recursive object methods"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Child references are null until assigned."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Call Left.Height and Right.Height only if the reference is not null."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Use Math.Max to choose the longer subtree."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Build the model tree with a root, two children and one grandchild."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-031-csharp",
+      "challenge_id": "h446-pilot-031",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Graph representation",
+        "req": [
+          "Create Graph with a private array of integer lists, one per vertex.",
+          "Initialise every list in the constructor.",
+          "Implement AddEdge to add the connection in both directions without duplicates.",
+          "Implement Neighbours returning values in insertion order, or empty."
+        ],
+        "hints": [
+          "Use List<int>[] for the adjacency lists.",
+          "Allocate the array and then each list separately.",
+          "Check Contains before adding each endpoint to the other's list.",
+          "Use string.Join or return empty if the list has no items."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Model graph; neighbours of 0 and 1",
+            "expected": "1,2; 0,3",
+            "execution": {
+              "stdin": "",
+              "stdout": "1,2\n0,3"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Isolated vertex 2",
+            "expected": "empty",
+            "execution": {
+              "stdin": "",
+              "stdout": "empty",
+              "main": "Graph g=new Graph(3); Console.WriteLine(g.Neighbours(2));"
+            }
+          },
+          {
+            "type": "Duplicate",
+            "input": "Add 0-1 twice, inspect both lists",
+            "expected": "1; 0",
+            "execution": {
+              "stdin": "",
+              "stdout": "1\n0",
+              "main": "Graph g=new Graph(2); g.AddEdge(0,1); g.AddEdge(0,1); Console.WriteLine(g.Neighbours(0)); Console.WriteLine(g.Neighbours(1));"
+            }
+          }
+        ],
+        "reference": "private List<int>[] neighbours;\n// Initialise a separate List<int> for every vertex.",
+        "starter": "using System;\nusing System.Collections.Generic;\nclass Graph { /* fields and methods */ }\nclass Program { static void Main() { /* test */ } }",
+        "code": "using System;\nusing System.Collections.Generic;\nclass Graph\n{\n    private List<int>[] neighbours;\n    public Graph(int n)\n    {\n        neighbours = new List<int>[n];\n        for (int i = 0; i < n; i++) neighbours[i] = new List<int>();\n    }\n    public void AddEdge(int a, int b)\n    {\n        if (!neighbours[a].Contains(b)) neighbours[a].Add(b);\n        if (!neighbours[b].Contains(a)) neighbours[b].Add(a);\n    }\n    public string Neighbours(int v)\n    {\n        return neighbours[v].Count == 0 ? \"empty\" : string.Join(\",\",neighbours[v]);\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        Graph g = new Graph(4);\n        g.AddEdge(0,1); g.AddEdge(0,2); g.AddEdge(1,3);\n        Console.WriteLine(g.Neighbours(0));\n        Console.WriteLine(g.Neighbours(1));\n    }\n}",
+        "classes": [
+          {
+            "name": "Graph",
+            "fields": [
+              "− neighbours : List<int>[]"
+            ],
+            "methods": [
+              "+ Graph(n)",
+              "+ AddEdge(a,b) : void",
+              "+ Neighbours(v) : string"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Trace the model graph after each insertion. Record the neighbours of vertices 0 and 1 in insertion order. Enter empty for an empty list and use commas without spaces.",
+          "headers": [
+            "Operation",
+            "Neighbours(0)",
+            "Neighbours(1)"
+          ],
+          "rows": [
+            [
+              "Initial",
+              "empty",
+              "empty"
+            ],
+            [
+              "AddEdge(0,1)",
+              "1",
+              "0"
+            ],
+            [
+              "AddEdge(0,2)",
+              "1,2",
+              "0"
+            ],
+            [
+              "AddEdge(1,3)",
+              "1,2",
+              "0,3"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Graph representation"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use List<int>[] for the adjacency lists."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Allocate the array and then each list separately."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Check Contains before adding each endpoint to the other's list."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Use string.Join or return empty if the list has no items."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-032-csharp",
+      "challenge_id": "h446-pilot-032",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Recursion and composition",
+        "req": [
+          "Create Folder with a private ownSize and a list of child Folder objects.",
+          "Initialise the own size in a constructor and implement Add.",
+          "Write recursive TotalSize to sum ownSize and every child's total size.",
+          "Construct the supplied folder hierarchy and display the result."
+        ],
+        "hints": [
+          "Use List<Folder> to hold child references.",
+          "Add attaches an existing Folder to the list; the caller supplies a valid tree.",
+          "Start with ownSize and use foreach to call TotalSize on each child.",
+          "Use root size 2, child a size 3 with a child of size 4, and child b size 5."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Model hierarchy",
+            "expected": "14",
+            "execution": {
+              "stdin": "",
+              "stdout": "14"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "One empty folder",
+            "expected": "0",
+            "execution": {
+              "stdin": "",
+              "stdout": "0",
+              "main": "Console.WriteLine(new Folder(0).TotalSize());"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "Folder 1 with two children of sizes 2 and 3",
+            "expected": "6",
+            "execution": {
+              "stdin": "",
+              "stdout": "6",
+              "main": "Folder f=new Folder(1); f.Add(new Folder(2)); f.Add(new Folder(3)); Console.WriteLine(f.TotalSize());"
+            }
+          }
+        ],
+        "reference": "int total = ownSize;\nforeach (Folder child in children)\n    { /* accumulate recursive result */ }",
+        "starter": "using System;\nusing System.Collections.Generic;\nclass Folder { /* fields and methods */ }\nclass Program { static void Main() { /* test */ } }",
+        "code": "using System;\nusing System.Collections.Generic;\nclass Folder\n{\n    private int ownSize;\n    private List<Folder> children = new List<Folder>();\n    public Folder(int size) { ownSize = size; }\n    public void Add(Folder child) { children.Add(child); }\n    public int TotalSize()\n    {\n        int total = ownSize;\n        foreach (Folder child in children) total += child.TotalSize();\n        return total;\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        Folder root = new Folder(2);\n        Folder a = new Folder(3);\n        Folder b = new Folder(5);\n        a.Add(new Folder(4));\n        root.Add(a); root.Add(b);\n        Console.WriteLine(root.TotalSize());\n    }\n}",
+        "classes": [
+          {
+            "name": "Folder",
+            "fields": [
+              "− ownSize : int",
+              "− children : List<Folder>"
+            ],
+            "methods": [
+              "+ Folder(size)",
+              "+ Add(child) : void",
+              "+ TotalSize() : int"
+            ],
+            "association": "A folder contains zero or more child folders"
+          }
+        ],
+        "trace": {
+          "scenario": "Trace the model folder hierarchy in return order. Record each folder's own size, combined child totals and returned total.",
+          "headers": [
+            "Folder",
+            "ownSize",
+            "Child totals",
+            "Return"
+          ],
+          "rows": [
+            [
+              "Grandchild",
+              "4",
+              "0",
+              "4"
+            ],
+            [
+              "a",
+              "3",
+              "4",
+              "7"
+            ],
+            [
+              "b",
+              "5",
+              "0",
+              "5"
+            ],
+            [
+              "root",
+              "2",
+              "12",
+              "14"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Recursion and composition"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use List<Folder> to hold child references."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Add attaches an existing Folder to the list; the caller supplies a valid tree."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Start with ownSize and use foreach to call TotalSize on each child."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Use root size 2, child a size 3 with a child of size 4, and child b size 5."
           }
         ]
       }
