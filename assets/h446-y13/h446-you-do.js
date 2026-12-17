@@ -243,7 +243,13 @@
       fetch("/data/exam-questions/exam-feedback-pilot.json",{cache:"no-store"})
     ]);
     if(!bankResponse.ok||!configResponse.ok)throw Error("Student answer source unavailable");
-    const bank=bankReader.parseBank(await bankResponse.text()),configs=await configResponse.json();
+    const [bankText,pointText]=await Promise.all([bankResponse.text(),configResponse.text()]);
+    const bank=bankReader.parseBank(bankText),configs=JSON.parse(pointText);
+    let centralModels=null;
+    if(new URLSearchParams(location.search).get("central-question")==="1"){
+      const central=await import("/data/database/central-point-preview.mjs");
+      centralModels=await central.renderPointPreview(bankText,pointText,expected);
+    }
     const normalize=s=>String(s).replace(/\s+/g," ").trim();
     const plans=expected.map(([id,marks,legacyRule])=>{
       const record=bank.get(id);
@@ -259,7 +265,15 @@
          !new RegExp("\\b"+marks+" MARKS?\\b","i").test(heading.textContent)||
          card.querySelector("pre,table,svg,img,figure"))throw Error("Prompt or layout mismatch: "+id);
       const template=document.createElement("template");
-      template.innerHTML=feedback.feedbackMarkup(record,configs[id],{includeFeedback:false});
+      const legacyMarkup=feedback.feedbackMarkup(record,configs[id],{includeFeedback:false});
+      let chosenMarkup=legacyMarkup;
+      if(centralModels){
+        const candidate=centralModels.get(id);
+        if(!candidate||JSON.stringify(candidate.record)!==JSON.stringify(record)||candidate.markup!==legacyMarkup)
+          throw Error("Central point preview differs from original: "+id);
+        chosenMarkup=candidate.markup;
+      }
+      template.innerHTML=chosenMarkup;
       if(template.content.querySelectorAll(".rhs-award-tick").length!==marks)throw Error("Incorrect award anchors: "+id);
       template.content.querySelector(".rhs-feedback-total")?.remove();
       const model=template.content.firstElementChild;
