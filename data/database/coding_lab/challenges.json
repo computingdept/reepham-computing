@@ -1707,57 +1707,57 @@
   {
     "id": "j277-342",
     "title": "Journey duration · Bus company",
-    "story": "Define a function toMinutes(hours,minutes) that converts a time of day to minutes since midnight. Define a second function journeyLength(startHour,startMinute,endHour,endMinute) which calls toMinutes twice and returns the difference. Input departure hour, departure minute, arrival hour and arrival minute separately. All times are valid and the arrival is on the same day, no earlier than departure. Display the journey length in minutes."
+    "story": "Write a program that asks for the departure hour, departure minute, arrival hour and arrival minute of a journey. All times are valid and arrival is on the same day, no earlier than departure. Display the journey length in minutes. Use a function called toMinutes(hours,minutes) to return the minutes since midnight and a function called journeyLength(startHour,startMinute,endHour,endMinute) that uses toMinutes."
   },
   {
     "id": "j277-343",
     "title": "Packing labels · Fulfilment centre",
-    "story": "A fulfilment centre identifies a parcel with a three-character depot code and a three-digit parcel number. Define a function buildCode(depot,number) returning depot joined to the three-digit number with a hyphen. The number is entered as text so leading zeros are retained. Define a procedure showLabel(depot,number) which calls buildCode and prints the returned code prefixed with Parcel: followed by one space. Input a depot code and a three-digit number, then call showLabel."
+    "story": "A parcel label contains a three-character depot code and a three-digit parcel number. Write a program that asks for both values and displays a label such as Parcel: ABC-007, preserving leading zeros. Use a function called buildCode(depot,number) to return the joined code and a procedure called showLabel(depot,number) to display the label using buildCode."
   },
   {
     "id": "j277-344",
     "title": "Room materials · Refurbishment",
-    "story": "A room has a rectangular floor. Write a function rectangleArea(length,width) returning the area. Write a function borderLength(length,width) returning its perimeter. Enter two positive whole-number dimensions in metres. The floor covering costs £12 per square metre and border material costs £3 per metre. Call both functions with the same dimensions, calculate the two costs and output their combined total."
+    "story": "A rectangular room needs floor covering costing £12 per square metre and border material costing £3 per metre. Write a program that asks for the length and width in positive whole metres and displays the combined cost in pounds. Use functions called rectangleArea(length,width) and borderLength(length,width) to return the area and perimeter."
   },
   {
     "id": "j277-345",
     "title": "Discount decision · Bookshop",
-    "story": "A bookshop offers a discount of 10% on purchases of £20 or more. Prices are stored in whole pence. Define a Boolean function qualifies(total) returning whether the total reaches 2000 pence. Define a function discount(total) which calls qualifies and returns the whole-pence discount (total DIV 10 if eligible, otherwise zero). Input a non-negative whole-pence total and display the amount payable after subtracting the discount."
+    "story": "A bookshop gives a 10% discount on purchases costing £20 or more, rounded down to a whole penny. Write a program that asks for the total in non-negative whole pence and displays the amount payable in pence. Use a Boolean function called qualifies(total) to check eligibility and a function called discount(total) that uses qualifies to return the discount."
   },
   {
     "id": "j277-346",
     "title": "Tournament entry · Chess club",
-    "story": "A chess tournament accepts players who either have a rating of at least 1200 or have a coach recommendation, provided they have played at least five games. Define function meetsExperience(games) and function meetsRating(rating,recommended), each returning a Boolean. The recommendation input is 1 for yes and 0 for no. Input rating, recommendation and games played as non-negative integers (recommendation must be 0 or 1). Call both functions and display Accepted only when both results are true, otherwise Rejected."
+    "story": "A chess tournament accepts a player who has played at least five games and either has a rating of at least 1200 or has a coach recommendation. Write a program that asks for the rating, recommendation (1 for yes, 0 for no) and number of games played, as non-negative whole numbers. Use Boolean functions called meetsExperience(games) and meetsRating(rating,recommended). Display Accepted if the player meets the rules, or Rejected otherwise."
   },
   {
     "id": "j277-347",
     "title": "Temperature alert · Science technician",
-    "story": "Define function difference(actual,target) that returns actual minus target. Define procedure reportReading(actual,target,tolerance) which calls difference and displays Alert if the result is outside the inclusive range from -tolerance to +tolerance; otherwise display OK. Input actual and target temperatures as integers and a non-negative whole-number tolerance. Call the procedure once."
+    "story": "Write a program that asks for actual and target temperatures as whole numbers and an allowed tolerance as a non-negative whole number. Display OK if the actual temperature is within the tolerance of the target, including both limits, or Alert otherwise. Use a function called difference(actual,target) to return actual minus target and a procedure called reportReading(actual,target,tolerance) that uses the function and displays the message."
   },
   {
     "id": "j277-348",
     "title": "Accumulated steps · Walking club",
-    "story": "Define function sumSteps(readings,dayCount) that returns the sum of the first dayCount elements of a one-dimensional array. The main program declares an array of four elements and inputs four non-negative integer step counts individually. Input dayCount from 1 to 4, call sumSteps once and output its return value. Use a loop inside the function."
+    "story": "Write a program that asks for four non-negative whole-number step counts and stores them in an array. Ask how many of the first days to include, from 1 to 4, and display their combined step count. Use a function called sumSteps(readings,dayCount) containing a loop to return the total."
   },
   {
     "id": "j277-349",
     "title": "Build a pattern · Text banner",
-    "story": "Define a function repeatText(symbol,count) that returns a string containing count copies of symbol. Each symbol is a single character and count is an integer from 0 to 6. In the main program, ask for two different symbols and a count. Call repeatText once using the first symbol and count, then add the second symbol to the end of the returned string. Display the resulting banner. Use a while loop in the function so that a count of zero returns an empty string."
+    "story": "Write a banner program that asks for two different single-character symbols and a repetition count from 0 to 6. Display the first symbol repeated that many times, followed by the second symbol once. Use a function called repeatText(symbol,count) that returns the repeated text using a while loop. A count of zero must return an empty string from the function."
   },
   {
     "id": "j277-350",
     "title": "Progressive training · Cycling club",
-    "story": "Define function nextDistance(distance,increase) which returns distance plus increase. Define procedure showPlan(startDistance,increase,days) which calls nextDistance in a loop. Day 1 uses startDistance; each following day increases by the supplied amount. The procedure prints each day's distance on its own line and finally prints the total distance. Input a non-negative integer starting distance, non-negative integer increase and number of days from 1 to 5. Call showPlan once."
+    "story": "Write a training plan program that asks for a starting distance, a daily increase and a number of days from 1 to 5. Distances and increases are non-negative whole numbers. Day 1 uses the starting distance; each later day increases by the given amount. Display each day's distance on a separate line, then the total. Use a function called nextDistance(distance,increase) and a procedure called showPlan(startDistance,increase,days) that uses the function in a loop."
   },
   {
     "id": "j277-351",
     "title": "Split a delivery · Equipment store",
-    "story": "An equipment store has two deliveries containing non-negative whole numbers of items. Boxes each hold a positive whole-number capacity. Define wholeBoxes(items,capacity) to return the number of completely filled boxes and spareItems(items,capacity) to return the leftover items. Define a procedure showPacking(items,capacity) that calls both functions and prints the two returned values, full boxes first, one per line. Input both delivery quantities and box capacity; call the procedure with their combined quantity."
+    "story": "An equipment store receives two deliveries. Write a program that asks for both quantities as non-negative whole numbers and the positive whole-number capacity of a box. Display the number of full boxes that can be packed from both deliveries combined, then the number of items left over, on separate lines. Use functions called wholeBoxes(items,capacity) and spareItems(items,capacity), and a procedure called showPacking(items,capacity) that uses both functions."
   },
   {
     "id": "j277-352",
     "title": "Independent adjustments · Score editor",
-    "story": "A score editor allows two possible adjustments to the same original integer score. Define a function adjustedScore(score,change) that changes its local parameter score by adding change, then returns score. Input the original score and two signed integer adjustments separately. Call adjustedScore twice, both times using the unchanged original score, and display the two alternative results followed by the original score, one per line."
+    "story": "Write a score editor that asks for an original whole-number score and two signed whole-number adjustments. Calculate each adjusted score separately, using the same original score both times. Display the first adjusted score, the second adjusted score and the unchanged original score on separate lines. Use a function called adjustedScore(score,change) that changes its local score parameter and returns the result."
   },
   {
     "id": "j277-353",
@@ -1767,122 +1767,122 @@
   {
     "id": "j277-354",
     "title": "Limit a motor setting · Robotics club",
-    "story": "A training robot accepts integer speed settings from 0 to a user-entered non-negative maximum. Define a Boolean function inRange(speed,maximum). Define a function safeSetting(speed,maximum) that calls inRange and returns the speed if valid, or returns 0 if invalid. Input a proposed speed (any integer) and a non-negative maximum, then display the returned safe setting."
+    "story": "A training robot accepts whole-number speeds from zero up to a given maximum, including both limits. Write a program that asks for a proposed speed (which may be negative) and a non-negative maximum. Display the proposed speed if valid, or 0 otherwise. Use a Boolean function called inRange(speed,maximum) and a function called safeSetting(speed,maximum) that uses inRange."
   },
   {
     "id": "j277-355",
     "title": "Choose the best quote · Printing service",
-    "story": "Two printers quote a setup fee and a cost per sheet, in whole pence. Define function quote(setup,unitPrice,sheets) which returns setup plus unitPrice multiplied by sheets. Input the positive sheet count followed by printer A's setup fee and unit price, then printer B's setup fee and unit price. All fees and unit prices are non-negative integers. Define procedure showChoice(costA,costB) which displays the cheaper printer and its cost as A:value or B:value (no spaces); choose A when prices tie. Call quote twice, then showChoice once."
+    "story": "Two printers charge a setup fee plus a price per sheet. Write a program that asks for a positive whole-number sheet count, printer A's setup fee and unit price, then printer B's setup fee and unit price. All prices are non-negative whole pence. Display the cheaper printer and its total cost in the format A:value or B:value, without spaces. Choose A if the costs are equal. Use a function called quote(setup,unitPrice,sheets) and a procedure called showChoice(costA,costB)."
   },
   {
     "id": "j277-356",
     "title": "Check a delivery code · Dispatch centre",
-    "story": "A dispatch code is three decimal digits entered as text. The third digit must equal the remainder when the sum of twice the first digit and the second digit is divided by 10. Define digitAt(code,index) to extract and cast one digit using substring. Define expectedDigit(code) to call digitAt twice and return the calculated check digit. The main program inputs a valid three-digit string (leading zeros allowed), calls expectedDigit and digitAt for the supplied third digit, then displays Accepted if the digits match, otherwise Rejected."
+    "story": "A dispatch code contains three decimal digits, including possible leading zeros. Its third digit must equal the remainder when twice the first digit plus the second digit is divided by 10. Write a program that asks for a three-digit code and displays Accepted if its check digit is correct, or Rejected otherwise. Use functions called digitAt(code,index) and expectedDigit(code), with expectedDigit using digitAt."
   },
   {
     "id": "j277-357",
     "title": "Find a product · Catalogue",
-    "story": "A catalogue stores four integer product IDs: 17, 24, 17, 38. The main program declares a five-element array, stores these four IDs and inputs a target integer. Copy the target into element 4 as a sentinel. Define function firstMatch(codes,target) that starts at index 0, uses a while loop to advance until the indexed value equals target, then returns the index. Display the returned index. A result of 4 means the target was absent from the four original IDs."
+    "story": "A catalogue stores the product IDs 17, 24, 17 and 38 at indices 0 to 3. Write a program that asks for a whole-number target ID and displays its first matching index, or 4 if not found. Use a five-element array with the target stored at index 4 as a sentinel, and a function called firstMatch(codes,target) containing a while loop."
   },
   {
     "id": "j277-358",
     "title": "Weighted check · Library scanner",
-    "story": "A scanner receives a non-empty string of 1–5 decimal digits. Define function weightedDigit(digit,position) which returns the integer digit multiplied by the one-based position. Define function checksum(code) which loops through each character, calls weightedDigit for that digit and position, accumulates the results and returns the total MOD 10. The main program inputs the digit string and displays checksum(code). Leading zeros must be preserved."
+    "story": "Write a program that asks for a string of 1 to 5 decimal digits, preserving any leading zeros. Multiply each digit by its position counting from 1, add the results and display the remainder when the total is divided by 10. Use a function called weightedDigit(digit,position) and a function called checksum(code) that uses weightedDigit in a loop."
   },
   {
     "id": "j277-359",
     "title": "Check the batch · Quality control",
-    "story": "A technician enters a target integer measurement, a non-negative integer tolerance and four actual integer measurements. Define Boolean function withinTolerance(actual,target,tolerance) returning true if actual lies within the inclusive tolerance limits around target. Define function batchOK(readings,target,tolerance) accepting a four-element array of readings. Inside it, loop through every element and call withinTolerance, combining the returned flag with a cumulative Boolean using AND. Return the final flag. In the main program store the four measurements individually in an array and display the returned Boolean true or false. Do not use if statements."
+    "story": "Write a program that asks for a whole-number target measurement, a non-negative whole-number tolerance and four whole-number actual measurements. Store the actual measurements in an array. Display true if all four readings are within the allowed tolerance of the target, including both limits, or false otherwise. Use Boolean functions called withinTolerance(actual,target,tolerance) and batchOK(readings,target,tolerance), with batchOK using the first function in a loop. Do not use if statements."
   },
   {
     "id": "j277-360",
     "title": "Reverse the announcements · School office",
-    "story": "A school office wants to display two announcements in reverse order.\nBefore testing: create notices.txt in the ERL editor with two lines of text. For example, Assembly / Lunch means Assembly on line 1 and Lunch on line 2. Reset the file for each test. No keyboard input is needed; do not change the file."
+    "story": "Write a school office program that reads two announcements from notices.txt and displays the second announcement followed by the first, on separate lines. Do not change the file.\nBefore testing: create notices.txt in the ERL editor with two lines of text. Assembly / Lunch means Assembly on line 1 and Lunch on line 2. Reset the file for each test. No keyboard input is needed."
   },
   {
     "id": "j277-361",
     "title": "Stock delivery · Workshop",
-    "story": "A workshop wants to add the number of items delivered to its starting stock.\nBefore testing: create quantities.txt with two lines, containing the starting quantity and delivered quantity. For example, 12 / 5 means 12 on line 1 and 5 on line 2. Reset the file for each test. No keyboard input is needed."
+    "story": "Write a workshop program that reads the starting stock quantity and the delivered quantity from quantities.txt and displays their combined total.\nBefore testing: create quantities.txt with two whole-number quantities on separate lines. For example, 12 / 5 means 12 on line 1 and 5 on line 2. Reset the file for each test. No keyboard input is needed."
   },
   {
     "id": "j277-362",
     "title": "Save a booking · Community centre",
-    "story": "A community centre wants to save a booking name and room name to a text file.\nBefore testing: delete any existing booking.txt in the ERL editor. Your program will create it. In the expected file contents, / represents a new line."
+    "story": "Write a community centre program that asks for a booking name and room name. Save them to booking.txt on separate lines, booking name first, then display Saved.\nBefore testing: delete any existing booking.txt in the ERL editor. Your program will create it. In the expected file contents, / represents a new line."
   },
   {
     "id": "j277-363",
     "title": "Check a dispatch label · Post room",
-    "story": "A post room checks a label entered by the user against a label stored in a file. Capital and lowercase letters must match exactly.\nBefore testing: create dispatch.txt with the label shown before | in the test data. Enter the text after | when the program asks for input. Do not include the separator or surrounding spaces."
+    "story": "Write a post room program that reads a label from dispatch.txt and asks the user for an expected label. Display Match if the labels are identical, including capital and lowercase letters, or Mismatch otherwise.\nBefore testing: create dispatch.txt with the label shown before | in the test data. Enter the text after | when the program asks for input. Do not include the separator or surrounding spaces."
   },
   {
     "id": "j277-364",
     "title": "Is there a message? · Reception",
-    "story": "A reception program checks whether a message file is empty.\nBefore testing: create inbox.txt with the contents shown in the test. An empty file has no lines, not one blank line. The / symbol separates lines. Do not read or change the file."
+    "story": "Write a reception program that checks inbox.txt. Display Empty if the file contains no lines, or Messages waiting otherwise. Do not read any lines or change the file.\nBefore testing: create inbox.txt with the contents shown in the test. An empty file has no lines, not one blank line. The / symbol separates lines."
   },
   {
     "id": "j277-365",
     "title": "Check the allowance · Travel office",
-    "story": "A travel office checks whether a journey is within budget.\nBefore testing: create allowance.txt with two lines, containing the journey cost and the allowed cost in whole pounds. In the tests, / represents a new line. No keyboard input is needed."
+    "story": "Write a travel office program that reads a journey cost and its allowed budget from allowance.txt. Display Approved if the journey costs no more than the allowance, or Too expensive otherwise.\nBefore testing: create allowance.txt with two whole-pound amounts, journey cost first and allowance second. In the tests, / represents a new line. No keyboard input is needed."
   },
   {
     "id": "j277-366",
     "title": "Count the entries · Library club",
-    "story": "A library club wants to count its visitors, including repeated names.\nBefore testing: create visitors.txt with one name on each line. The file may be empty. In the tests, / represents a new line."
+    "story": "Write a library club program that reads visitors.txt and displays the total number of visitors recorded, counting repeated names as separate visits. Display zero if the file is empty.\nBefore testing: create visitors.txt with one name on each line. The file may be empty. In the tests, / represents a new line."
   },
   {
     "id": "j277-367",
     "title": "Total collected · Charity stall",
-    "story": "A charity stall wants to add up its donations.\nBefore testing: create donations.txt with one donation in whole pounds on each line. The file may be empty. In the tests, / represents a new line."
+    "story": "Write a charity stall program that reads the donations stored in donations.txt and displays their total in pounds. Display zero if the file is empty.\nBefore testing: create donations.txt with one donation in whole pounds on each line. The file may be empty. In the tests, / represents a new line."
   },
   {
     "id": "j277-368",
     "title": "Copy a reading list · Book club",
-    "story": "A book club wants to copy its reading list without changing the original file.\nBefore testing: create reading.txt with one book title on each line. The file may be empty. In the tests, / represents a new line. Delete any existing copy.txt; your program will create it."
+    "story": "Write a book club program that copies every line of reading.txt to a new file called copy.txt, preserving the original order without changing reading.txt. Display Copied. If the source is empty, the new file must also be empty.\nBefore testing: create reading.txt with one book title on each line. The file may be empty. In the tests, / represents a new line. Delete any existing copy.txt."
   },
   {
     "id": "j277-369",
     "title": "Combine the registers · School trip",
-    "story": "A school trip needs to combine two attendance registers and save the total.\nBefore testing: create morning.txt and afternoon.txt with one attendance count in each. The test data gives the morning count before | and the afternoon count after it. Reset both files and delete any existing total.txt before each test."
+    "story": "Write a school trip program that reads attendance counts from morning.txt and afternoon.txt, adds them together, saves the total on one line in total.txt and displays the total.\nBefore testing: create morning.txt and afternoon.txt with one attendance count in each. The test data gives the morning count before | and the afternoon count after it. Reset both files and delete any existing total.txt before each test."
   },
   {
     "id": "j277-370",
     "title": "Decode a shelf record · Archive",
-    "story": "An archive stores shelf locations as four digits: the first two for the row and the last two for the column. Display both as integers, without leading zeros.\nBefore testing: create shelf.txt containing the four-digit string shown in the test. No keyboard input is needed."
+    "story": "Write an archive program that reads a four-digit shelf code from shelf.txt. The first two digits give the row and the last two give the column. Display the row and column as whole numbers without leading zeros, on separate lines.\nBefore testing: create shelf.txt containing the four-digit string shown in the test. No keyboard input is needed."
   },
   {
     "id": "j277-371",
     "title": "Export a contact card · Club office",
-    "story": "A club office creates a contact card in the format Firstname Surname: Club name.\nBefore testing: create member.txt with three lines (first name, surname, club name). The / separator in the test data means a new line. Delete any existing card.txt. No keyboard input is needed."
+    "story": "Write a club office program that reads a first name, surname and club name from member.txt. Save a contact card on one line in card.txt, in the format Firstname Surname: Club name. Display Saved.\nBefore testing: create member.txt with three lines (first name, surname, club name). The / separator means a new line. Delete any existing card.txt. No keyboard input is needed."
   },
   {
     "id": "j277-372",
     "title": "Check a reference format · Equipment loan",
-    "story": "An equipment loan system checks whether a stored reference contains exactly five characters.\nBefore testing: create reference.txt containing the reference shown in the test, on one line."
+    "story": "Write an equipment loan program that reads a reference from reference.txt. Display Valid if it contains exactly five characters, or Invalid otherwise.\nBefore testing: create reference.txt containing the reference shown in the test, on one line."
   },
   {
     "id": "j277-373",
     "title": "Compare the forecasts · Weather station",
-    "story": "A weather station checks whether a temperature is within the forecast range.\nBefore testing: create forecast.txt with three lines: minimum, maximum and measured temperature, in that order. Use whole numbers. The minimum is never greater than the maximum. The / separator in tests means a new line."
+    "story": "Write a weather station program that reads a minimum, maximum and measured temperature from forecast.txt. Display In range if the measured temperature is between the minimum and maximum, including both limits, or Out of range otherwise.\nBefore testing: create forecast.txt with three whole-number temperatures in that order. The minimum is never greater than the maximum. The / separator means a new line."
   },
   {
     "id": "j277-374",
     "title": "Check the second line · Message board",
-    "story": "A message board displays a second message only if one exists.\nBefore testing: create board.txt with one or two message lines, as shown in each test. The / separator means a new line. Do not read a line that does not exist."
+    "story": "Write a message board program that reads board.txt and displays its second message if one exists, or No second message otherwise. Do not read beyond the end of the file.\nBefore testing: create board.txt with one or two message lines, as shown in each test. The / separator means a new line."
   },
   {
     "id": "j277-375",
     "title": "Number every entry · Club register",
-    "story": "A club wants to number every name in its register, starting at 1. Save each line as number:name, with no spaces around the colon.\nBefore testing: create register.txt with one name per line, or no lines if empty. The / separator means a new line. Delete any existing numbered.txt."
+    "story": "Write a club program that reads every name in register.txt and saves a numbered list to numbered.txt. Number the names from 1, using number:name on each line with no spaces around the colon. Display how many names were written. An empty register produces an empty numbered file.\nBefore testing: create register.txt with one name per line, or no lines if empty. The / separator means a new line. Delete any existing numbered.txt."
   },
   {
     "id": "j277-376",
     "title": "Read the next three scores · Games club",
-    "story": "A games club records four scores. The first is a warm-up score and must not be included in the total.\nBefore testing: create scores.txt with the four whole-number scores shown in the test, one per line. The / separator means a new line. No keyboard input is needed."
+    "story": "Write a games club program that reads four scores from scores.txt. The first score is a warm-up and must not count. Display the total of the remaining three scores.\nBefore testing: create scores.txt with the four whole-number scores shown in the test, one per line. The / separator means a new line. No keyboard input is needed."
   },
   {
     "id": "j277-377",
     "title": "Build a summary · Survey office",
-    "story": "A survey office joins all its responses into one string, with a semicolon after every response, including the last. An empty file produces a blank line.\nBefore testing: create responses.txt with one response word per line, or no lines if empty. The / separator means a new line."
+    "story": "Write a survey program that reads responses.txt and displays all its responses joined into one line, with a semicolon after every response, including the last. An empty file produces a blank line.\nBefore testing: create responses.txt with one response word per line, or no lines if empty. The / separator means a new line."
   },
   {
     "id": "j277-378",
@@ -1892,7 +1892,7 @@
   {
     "id": "j277-379",
     "title": "Reformat asset labels · IT workshop",
-    "story": "Prepare asset.txt with one six-character line: two uppercase letters followed by four digits. Reset it for each test and ensure label.txt is absent. Extract the two-letter department and the four-digit number, cast the number to an integer to remove leading zeros, and join the department, a hyphen and the number. Save and display the resulting label."
+    "story": "Prepare asset.txt with one six-character line: two uppercase department letters followed by four digits. Reset it for each test and ensure label.txt is absent. Write a program that reads the code and creates a label containing the department, a hyphen and the number without leading zeros. Save the label on one line in label.txt and display it."
   },
   {
     "id": "j277-380",
