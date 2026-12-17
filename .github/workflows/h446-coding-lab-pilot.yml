@@ -6,6 +6,7 @@ on:
       - 'exercise/h446/coding-lab/**'
       - 'data/database/coding_lab/h446-pilot.json'
       - 'tests/h446-coding-lab-pilot.test.mjs'
+      - 'tests/h446-trace-audit.py'
       - '.github/workflows/h446-coding-lab-pilot.yml'
   workflow_dispatch:
 permissions:
@@ -13,7 +14,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -65,6 +66,8 @@ jobs:
                       print(row['id'],case['input'],'PASS')
               assert count==bank['manifest']['counts']['tests']
           PY
+      - name: Independently execute worked traces 001–016
+        run: python3 tests/h446-trace-audit.py
       - name: Install browser
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
