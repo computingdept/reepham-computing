@@ -392,7 +392,12 @@
           var feedback=await import("/assets/rhs-youdo/exam-feedback-preview.mjs?v=20261216-feedback13");
           var configResponse=await fetch("/data/exam-questions/exam-feedback-pilot.json",{cache:"no-store"});
           if(!configResponse.ok)throw Error("Feedback configuration unavailable");
-          var configs=await configResponse.json(),rendered=[];
+          var pointText=await configResponse.text(),configs=JSON.parse(pointText),rendered=[];
+          var centralPoint=null;
+          if(new URLSearchParams(location.search).get("central-question")==="1"){
+            var central=await import("/data/database/central-j277-preview.mjs");
+            centralPoint=await central.openJ277Preview(results[1],pointText,"point");
+          }
           for(var q of candidates){
             try{
               var src=bank.get(q.id);
@@ -402,7 +407,15 @@
               var template=document.createElement("template");
               // New annotations are local marking-rule checks only; do not display
               // unconfirmed OCR commentary on these additional classroom previews.
-              template.innerHTML=feedback.feedbackMarkup(src,configs[q.id],{includeFeedback:q.id==="RHS-J277-214"});
+              var legacyMarkup=feedback.feedbackMarkup(src,configs[q.id],{includeFeedback:q.id==="RHS-J277-214"});
+              var chosenMarkup=legacyMarkup;
+              if(centralPoint){
+                var candidate=centralPoint(q.id,q.marks);
+                if(JSON.stringify(candidate.record)!==JSON.stringify(src)||candidate.markup!==legacyMarkup)
+                  throw Error("Central point preview differs from original");
+                chosenMarkup=candidate.markup;
+              }
+              template.innerHTML=chosenMarkup;
               if(template.content.querySelectorAll(".rhs-award-tick").length!==q.marks)throw Error("Incorrect tick count");
               template.content.querySelector(".rhs-feedback-total")?.remove();
               rendered.push([q,template.innerHTML]);
@@ -432,12 +445,22 @@
           fetch("/data/exam-questions/banded-response-preview.json",{cache:"no-store"})
         ]);
         if(!bandResponse.ok)throw Error("Banded response configuration unavailable");
-        var bandConfigs=await bandResponse.json();
+        var bandText=await bandResponse.text(),bandConfigs=JSON.parse(bandText);
         var bandConfig=bandConfigs[target.id];
         if(bandConfig?.range_status!=="stored_guidance"||bandConfig?.teaching_annotations?.kind!=="PEE")
           throw Error("Banded response configuration requires review");
         var bandTemplate=document.createElement("template");
-        bandTemplate.innerHTML=banded.bandedResponseMarkup(record,bandConfig);
+        var legacyBandMarkup=banded.bandedResponseMarkup(record,bandConfig);
+        var chosenBandMarkup=legacyBandMarkup;
+        if(new URLSearchParams(location.search).get("central-question")==="1"){
+          var central=await import("/data/database/central-j277-preview.mjs");
+          var centralBand=await central.openJ277Preview(results[1],bandText,"banded");
+          var candidate=centralBand(target.id,target.marks);
+          if(JSON.stringify(candidate.record)!==JSON.stringify(record)||candidate.markup!==legacyBandMarkup)
+            throw Error("Central banded preview differs from original");
+          chosenBandMarkup=candidate.markup;
+        }
+        bandTemplate.innerHTML=chosenBandMarkup;
         if(!bandTemplate.content.querySelector(".rhs-banded-response")||
            !bandTemplate.content.querySelector(".rhs-band-teaching-legend")||
            bandTemplate.content.querySelector(".rhs-award-tick"))
