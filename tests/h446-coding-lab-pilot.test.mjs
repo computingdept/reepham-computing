@@ -4,17 +4,18 @@ import {readFile} from "node:fs/promises";
 import {validateCodingLab} from "../data/database/coding_lab/loader.mjs";
 const root=new URL("../data/database/coding_lab/",import.meta.url);
 const read=async name=>JSON.parse(await readFile(new URL(name,root),"utf8"));
-test("isolated H446 pilot uses existing registry and one challenge per level and paradigm",async()=>{
+test("isolated H446 bank uses existing registry and covers every level and paradigm",async()=>{
  const [bundle,languages,curricula,j277]=await Promise.all(["h446-pilot.json","languages.json","curricula.json","manifest.json"].map(read));
  const db=validateCodingLab(bundle.manifest,{challenges:bundle.challenges,implementations:bundle.implementations,languages,curricula});
- assert.equal(db.implementations.size,8);
- assert.equal(bundle.manifest.counts.tests,28);
+ assert.equal(db.implementations.size,16);
+ assert.equal(bundle.manifest.counts.tests,56);
  assert.equal(j277.counts.challenges,515);
  assert.equal(j277.counts.implementations,515);
  assert.ok(!j277.tables.implementations.some(p=>p.includes("h446-pilot")));
  for(const paradigm of ["procedural","oop"]){
   const rows=bundle.implementations.filter(v=>v.paradigm===paradigm);
-  assert.deepEqual(rows.map(v=>v.source_fields.level),[1,2,3,4]);
+  assert.equal(rows.length,8);
+  assert.deepEqual([...new Set(rows.map(v=>v.source_fields.level))].sort(),[1,2,3,4]);
   for(const v of rows){
    const f=v.source_fields;
    assert.ok(v.id.startsWith("h446-pilot-"));

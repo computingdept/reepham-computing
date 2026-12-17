@@ -31,7 +31,7 @@
 <details id="trace"><summary id="traceTitle">Trace table</summary><div><p class="note">Predict each state before revealing the example.</p><button id="revealTrace">Reveal worked trace</button><div class="table-wrap" id="traceTable"></div></div></details>
 <details id="solution"><summary>Model solution</summary><div><p class="note">Attempt the challenge first. The model contains an example test sequence; adapt Main to run the other tests.</p><pre id="modelCode"></pre><button id="copyModel">Copy model code</button></div></details>
 </section>
-<p class="note" id="pilotNote">Pilot: one challenge at each level in each paradigm. C# is executed by .NET Fiddle; test results are self-checked.</p>
+<p class="note" id="pilotNote">Pilot: choose a paradigm, level and programming topic. C# is executed by .NET Fiddle; test results are self-checked.</p>
 </article><footer>Build your skills at your own pace. Self-checked practice.</footer>
 </section></main>
 <div id="splitter" role="separator" aria-label="Resize challenge and editor" aria-orientation="vertical" aria-valuemin="28" aria-valuemax="70" aria-valuenow="40" tabindex="0" hidden></div>
@@ -148,7 +148,7 @@ async function init(){
  const [bundle,languages,curricula]=await Promise.all([json("h446-pilot.json"),json("languages.json"),json("curricula.json")]);
  const db=validateCodingLab(bundle.manifest,{challenges:bundle.challenges,implementations:bundle.implementations,languages,curricula});
  bank=db.tables.implementations.filter(v=>v.language_id==="csharp"&&v.curriculum_ids.includes("h446")).map(v=>({...v,...db.challenges.get(v.challenge_id),id:v.id}));
- if(bank.length!==8)throw Error("Incomplete pilot bank");
+ if(bank.length!==bundle.manifest.counts.implementations)throw Error("Incomplete pilot bank");
  const initial=bank.find(c=>c.challenge_id===params.get("id"))||bank[0];$("level").value=String(initial.source_fields.level);$("paradigm").value=initial.paradigm;topics();$("topic").value=initial.source_fields.topic;render(initial);
  $("lab").hidden=false;$("loadStatus").hidden=true;
  if(workspace){document.body.classList.add("workspace");$("back").href=review?"?journey=review":"./";$("back").textContent="‹ H446 Coding Lab";$("splitter").hidden=false;$("editorPane").hidden=false;$("fiddle").src="https://dotnetfiddle.net/Widget/CsCons";}

@@ -2,9 +2,9 @@
   "manifest": {
     "schema_version": 1,
     "counts": {
-      "challenges": 8,
-      "implementations": 8,
-      "tests": 28
+      "challenges": 16,
+      "implementations": 16,
+      "tests": 56
     },
     "state": "h446_isolated_pilot"
   },
@@ -48,6 +48,46 @@
       "id": "h446-pilot-008",
       "title": "Library lending system",
       "story": "A small library needs a catalogue of books that can be borrowed and returned. Design cooperating classes."
+    },
+    {
+      "id": "h446-pilot-009",
+      "title": "Ticket category",
+      "story": "A cinema uses a person's age to choose a ticket category. Ages must be whole numbers from 0 to 120."
+    },
+    {
+      "id": "h446-pilot-010",
+      "title": "Score bonus",
+      "story": "A game doubles a score for a display without changing the original, then adds a bonus to the original score."
+    },
+    {
+      "id": "h446-pilot-011",
+      "title": "Find the locker",
+      "story": "Locker numbers are stored in a sorted integer array. Find the zero-based index of a requested locker using binary search."
+    },
+    {
+      "id": "h446-pilot-012",
+      "title": "Undo stack",
+      "story": "An editor remembers up to three positive action IDs. Implement a last-in, first-out stack using an array."
+    },
+    {
+      "id": "h446-pilot-013",
+      "title": "Visitor counters",
+      "story": "Two museum entrances each have their own visitor counter. The counters must keep separate totals."
+    },
+    {
+      "id": "h446-pilot-014",
+      "title": "Seat reservation",
+      "story": "A theatre seat can be available or reserved. Only valid state changes are allowed."
+    },
+    {
+      "id": "h446-pilot-015",
+      "title": "School members",
+      "story": "A school stores a member's name. A pupil also has a year group. Use inheritance to share the name behaviour."
+    },
+    {
+      "id": "h446-pilot-016",
+      "title": "Shape area collection",
+      "story": "A design tool stores rectangles and squares together. Calculate the total area using a polymorphic collection. Dimensions are positive integers small enough to avoid overflow."
     }
   ],
   "implementations": [
@@ -1099,6 +1139,1059 @@
           {
             "requirement_index": 4,
             "guidance": "Add books 1 and 2 and test valid, repeated and unknown-ID operations."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-009-csharp",
+      "challenge_id": "h446-pilot-009",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 1,
+        "topic": "Selection and validation",
+        "req": [
+          "Read the age as a string.",
+          "Use int.TryParse and check the age is between 0 and 120 inclusive.",
+          "Display Invalid for invalid input, Child for a valid age below 16, or Adult otherwise."
+        ],
+        "hints": [
+          "Use Console.ReadLine to read the input.",
+          "Store the combined Boolean result of parsing and the range check.",
+          "Start with Invalid; if the input is valid, select Child or Adult using if and else."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "15",
+            "expected": "Child",
+            "execution": {
+              "stdin": "15\n",
+              "stdout": "Child"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "16",
+            "expected": "Adult",
+            "execution": {
+              "stdin": "16\n",
+              "stdout": "Adult"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "0",
+            "expected": "Child",
+            "execution": {
+              "stdin": "0\n",
+              "stdout": "Child"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "120",
+            "expected": "Adult",
+            "execution": {
+              "stdin": "120\n",
+              "stdout": "Adult"
+            }
+          },
+          {
+            "type": "Invalid",
+            "input": "121",
+            "expected": "Invalid",
+            "execution": {
+              "stdin": "121\n",
+              "stdout": "Invalid"
+            }
+          },
+          {
+            "type": "Invalid",
+            "input": "abc",
+            "expected": "Invalid",
+            "execution": {
+              "stdin": "abc\n",
+              "stdout": "Invalid"
+            }
+          }
+        ],
+        "reference": "bool valid = int.TryParse(text, out int age);\nif (valid && age >= 0 && age <= 120)\n{\n    // Select a category\n}",
+        "starter": "using System;\nclass Program\n{\n    static void Main()\n    {\n        string text = Console.ReadLine();\n        // Validate and classify\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static void Main()\n    {\n        string text = Console.ReadLine();\n        bool valid = int.TryParse(text, out int age) && age >= 0 && age <= 120;\n        string category = \"Invalid\";\n        if (valid)\n        {\n            if (age < 16)\n                category = \"Child\";\n            else\n                category = \"Adult\";\n        }\n        Console.WriteLine(category);\n    }\n}",
+        "design": [
+          "Read age text",
+          "Validate integer and range",
+          "If valid, compare age with 16",
+          "Display the category or Invalid"
+        ],
+        "trace": {
+          "scenario": "Enter 15. Record the values after each labelled stage. Leave cells blank before a variable has been assigned.",
+          "headers": [
+            "Stage",
+            "age",
+            "valid",
+            "category"
+          ],
+          "rows": [
+            [
+              "After validation",
+              "15",
+              "True",
+              "—"
+            ],
+            [
+              "After initial category",
+              "15",
+              "True",
+              "Invalid"
+            ],
+            [
+              "After selection",
+              "15",
+              "True",
+              "Child"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Selection and validation"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use Console.ReadLine to read the input."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Store the combined Boolean result of parsing and the range check."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Start with Invalid; if the input is valid, select Child or Adult using if and else."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-010-csharp",
+      "challenge_id": "h446-pilot-010",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Parameter passing",
+        "req": [
+          "Write DoubleValue(int score), returning twice the parameter without changing the caller's variable.",
+          "Write AddBonus(ref int score), adding 3 to the caller's score.",
+          "Read an integer score; display the doubled value, the original score, and the score after AddBonus."
+        ],
+        "hints": [
+          "Return score * 2 from a static int function; ordinary int parameters are passed by value.",
+          "Use static void and ref in both the declaration and the call.",
+          "Store the returned value separately. Print the original before calling AddBonus, then print it again."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "5",
+            "expected": "10; 5; 8",
+            "execution": {
+              "stdin": "5\n",
+              "stdout": "10\n5\n8"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "0",
+            "expected": "0; 0; 3",
+            "execution": {
+              "stdin": "0\n",
+              "stdout": "0\n0\n3"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "12",
+            "expected": "24; 12; 15",
+            "execution": {
+              "stdin": "12\n",
+              "stdout": "24\n12\n15"
+            }
+          }
+        ],
+        "reference": "static int DoubleValue(int score) { /* return a value */ }\nstatic void AddBonus(ref int score) { /* update caller */ }",
+        "starter": "using System;\nclass Program\n{\n    // Write the function and procedure here\n    static void Main()\n    {\n        int score = int.Parse(Console.ReadLine());\n        // Call both methods and display values\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static int DoubleValue(int score)\n    {\n        return score * 2;\n    }\n    static void AddBonus(ref int score)\n    {\n        score += 3;\n    }\n    static void Main()\n    {\n        int score = int.Parse(Console.ReadLine());\n        int doubled = DoubleValue(score);\n        Console.WriteLine(doubled);\n        Console.WriteLine(score);\n        AddBonus(ref score);\n        Console.WriteLine(score);\n    }\n}",
+        "design": [
+          "Read score",
+          "Call DoubleValue by value",
+          "Display doubled and unchanged original",
+          "Call AddBonus by reference",
+          "Display updated original"
+        ],
+        "trace": {
+          "scenario": "Enter 5. Trace the variables in Main after each labelled operation.",
+          "headers": [
+            "Stage",
+            "score",
+            "doubled"
+          ],
+          "rows": [
+            [
+              "Read score",
+              "5",
+              "—"
+            ],
+            [
+              "DoubleValue returns",
+              "5",
+              "10"
+            ],
+            [
+              "AddBonus returns",
+              "8",
+              "10"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Parameter passing"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Return score * 2 from a static int function; ordinary int parameters are passed by value."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Use static void and ref in both the declaration and the call."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Store the returned value separately. Print the original before calling AddBonus, then print it again."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-011-csharp",
+      "challenge_id": "h446-pilot-011",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Binary search",
+        "req": [
+          "Use the sorted array { 3, 8, 12, 17, 21, 29, 34 }.",
+          "Read the target and initialise low and high to the first and last indices.",
+          "Use binary search to compare the middle element and discard the appropriate half.",
+          "Display the matching index, or -1 if no match exists."
+        ],
+        "hints": [
+          "Keep the original ascending order.",
+          "Set low to 0 and high to array.Length - 1.",
+          "Repeat while low <= high. Compute mid, compare values[mid], and update low or high when no match is found.",
+          "Initialise result to -1; set it to mid and break on a match."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "21",
+            "expected": "4",
+            "execution": {
+              "stdin": "21\n",
+              "stdout": "4"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "3",
+            "expected": "0",
+            "execution": {
+              "stdin": "3\n",
+              "stdout": "0"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "34",
+            "expected": "6",
+            "execution": {
+              "stdin": "34\n",
+              "stdout": "6"
+            }
+          },
+          {
+            "type": "Absent",
+            "input": "10",
+            "expected": "-1",
+            "execution": {
+              "stdin": "10\n",
+              "stdout": "-1"
+            }
+          }
+        ],
+        "reference": "while (low <= high)\n{\n    int mid = low + (high - low) / 2;\n    // Compare and adjust bounds\n}",
+        "starter": "using System;\nclass Program\n{\n    static void Main()\n    {\n        int[] values = { 3, 8, 12, 17, 21, 29, 34 };\n        // Read target and search\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static void Main()\n    {\n        int[] values = { 3, 8, 12, 17, 21, 29, 34 };\n        int target = int.Parse(Console.ReadLine());\n        int low = 0, high = values.Length - 1, result = -1;\n        while (low <= high)\n        {\n            int mid = low + (high - low) / 2;\n            if (values[mid] == target)\n            {\n                result = mid;\n                break;\n            }\n            if (values[mid] < target)\n                low = mid + 1;\n            else\n                high = mid - 1;\n        }\n        Console.WriteLine(result);\n    }\n}",
+        "design": [
+          "Set low, high and result",
+          "While low <= high, calculate mid",
+          "If equal, store index and stop",
+          "Otherwise discard lower or upper half",
+          "Display result"
+        ],
+        "trace": {
+          "scenario": "Search for 21. At each comparison, after mid is calculated but before changing either bound, record low, high, mid and values[mid].",
+          "headers": [
+            "Comparison",
+            "low",
+            "high",
+            "mid",
+            "values[mid]"
+          ],
+          "rows": [
+            [
+              "1",
+              "0",
+              "6",
+              "3",
+              "17"
+            ],
+            [
+              "2",
+              "4",
+              "6",
+              "5",
+              "29"
+            ],
+            [
+              "3",
+              "4",
+              "4",
+              "4",
+              "21"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Binary search"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Keep the original ascending order."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Set low to 0 and high to array.Length - 1."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Repeat while low <= high. Compute mid, compare values[mid], and update low or high when no match is found."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Initialise result to -1; set it to mid and break on a match."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-012-csharp",
+      "challenge_id": "h446-pilot-012",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Stack implementation",
+        "req": [
+          "Store three positive action IDs in an array and use top = -1 for an empty stack.",
+          "Implement Push(int id), returning false if full.",
+          "Implement Pop(), returning the last ID or -1 if empty.",
+          "Implement Peek(), returning the last ID without removing it, or -1 if empty.",
+          "Test the stack in Main."
+        ],
+        "hints": [
+          "Use a static int array and a static top index.",
+          "Check top against array.Length - 1 before incrementing top and storing the ID.",
+          "Check for top < 0 before reading; decrement top after reading.",
+          "Read the same top element without changing top.",
+          "Push 5 and 9, peek, then pop three times; also test the full boundary."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Push 5, push 9, peek, pop three times",
+            "expected": "True; True; 9; 9; 5; -1",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\nTrue\n9\n9\n5\n-1"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Push 1, 2, 3, 4",
+            "expected": "True; True; True; False",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\nTrue\nTrue\nFalse",
+              "main": "foreach (int id in new int[] {1,2,3,4}) Console.WriteLine(Push(id));"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "Peek and pop empty stack",
+            "expected": "-1; -1",
+            "execution": {
+              "stdin": "",
+              "stdout": "-1\n-1",
+              "main": "Console.WriteLine(Peek()); Console.WriteLine(Pop());"
+            }
+          }
+        ],
+        "reference": "static int[] actions = new int[3];\nstatic int top = -1;\n// Use top to access the most recent action",
+        "starter": "using System;\nclass Program\n{\n    static int[] actions = new int[3];\n    static int top = -1;\n    // Write Push, Pop and Peek\n    static void Main()\n    {\n        // Test the stack\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static int[] actions = new int[3];\n    static int top = -1;\n    static bool Push(int id)\n    {\n        if (top == actions.Length - 1) return false;\n        actions[++top] = id;\n        return true;\n    }\n    static int Pop()\n    {\n        if (top < 0) return -1;\n        int id = actions[top];\n        top--;\n        return id;\n    }\n    static int Peek()\n    {\n        if (top < 0) return -1;\n        return actions[top];\n    }\n    static void Main()\n    {\n        Console.WriteLine(Push(5));\n        Console.WriteLine(Push(9));\n        Console.WriteLine(Peek());\n        Console.WriteLine(Pop());\n        Console.WriteLine(Pop());\n        Console.WriteLine(Pop());\n    }\n}",
+        "design": [
+          "Initialise top to -1",
+          "Push: check full, increment top, store item",
+          "Pop: check empty, read and decrement top",
+          "Peek: check empty, read without changing top"
+        ],
+        "trace": {
+          "scenario": "Follow Main from an empty stack. After each listed call, record its returned value and the top index. For the initial state there is no return value.",
+          "headers": [
+            "Operation",
+            "Return",
+            "top"
+          ],
+          "rows": [
+            [
+              "Initial",
+              "—",
+              "-1"
+            ],
+            [
+              "Push(5)",
+              "True",
+              "0"
+            ],
+            [
+              "Push(9)",
+              "True",
+              "1"
+            ],
+            [
+              "Peek()",
+              "9",
+              "1"
+            ],
+            [
+              "Pop()",
+              "9",
+              "0"
+            ],
+            [
+              "Pop()",
+              "5",
+              "-1"
+            ],
+            [
+              "Pop()",
+              "-1",
+              "-1"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Stack implementation"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use a static int array and a static top index."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Check top against array.Length - 1 before incrementing top and storing the ID."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Check for top < 0 before reading; decrement top after reading."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Read the same top element without changing top."
+          },
+          {
+            "requirement_index": 4,
+            "guidance": "Push 5 and 9, peek, then pop three times; also test the full boundary."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-013-csharp",
+      "challenge_id": "h446-pilot-013",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 1,
+        "topic": "Independent objects",
+        "req": [
+          "Create a Counter class with a private integer count.",
+          "Use a constructor to initialise count to the supplied non-negative starting value.",
+          "Write Increment() and GetCount() methods.",
+          "Create two counters and demonstrate that incrementing one does not affect the other."
+        ],
+        "hints": [
+          "Declare count inside the class, without static.",
+          "Assign the constructor parameter to the instance field.",
+          "Increment changes count; GetCount returns the current value.",
+          "Construct north with 2 and south with 5; increment north twice and display both totals."
+        ],
+        "tests": [
+          {
+            "type": "Independence",
+            "input": "north=2, south=5; increment north twice; display both",
+            "expected": "4; 5",
+            "execution": {
+              "stdin": "",
+              "stdout": "4\n5"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Counter(0); display count",
+            "expected": "0",
+            "execution": {
+              "stdin": "",
+              "stdout": "0",
+              "main": "Counter c = new Counter(0); Console.WriteLine(c.GetCount());"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "Counter(7); increment once; display count",
+            "expected": "8",
+            "execution": {
+              "stdin": "",
+              "stdout": "8",
+              "main": "Counter c = new Counter(7); c.Increment(); Console.WriteLine(c.GetCount());"
+            }
+          }
+        ],
+        "reference": "class Counter\n{\n    private int count;\n    public Counter(int start) { /* initialise */ }\n}",
+        "starter": "using System;\nclass Counter\n{\n    private int count;\n    // Constructor and methods\n}\nclass Program\n{\n    static void Main()\n    {\n        // Create two independent counters\n    }\n}",
+        "code": "using System;\nclass Counter\n{\n    private int count;\n    public Counter(int start) { count = start; }\n    public void Increment() { count++; }\n    public int GetCount() { return count; }\n}\nclass Program\n{\n    static void Main()\n    {\n        Counter north = new Counter(2);\n        Counter south = new Counter(5);\n        north.Increment();\n        north.Increment();\n        Console.WriteLine(north.GetCount());\n        Console.WriteLine(south.GetCount());\n    }\n}",
+        "classes": [
+          {
+            "name": "Counter",
+            "fields": [
+              "− count : int"
+            ],
+            "methods": [
+              "+ Counter(start)",
+              "+ Increment() : void",
+              "+ GetCount() : int"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Construct north with 2 and south with 5, then increment north twice. Record both object states after each operation.",
+          "headers": [
+            "Operation",
+            "north.count",
+            "south.count"
+          ],
+          "rows": [
+            [
+              "Construct both",
+              "2",
+              "5"
+            ],
+            [
+              "north.Increment()",
+              "3",
+              "5"
+            ],
+            [
+              "north.Increment()",
+              "4",
+              "5"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Independent objects"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Declare count inside the class, without static."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Assign the constructor parameter to the instance field."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Increment changes count; GetCount returns the current value."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Construct north with 2 and south with 5; increment north twice and display both totals."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-014-csharp",
+      "challenge_id": "h446-pilot-014",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Encapsulated state changes",
+        "req": [
+          "Create a Seat class with a private Boolean reserved, initially false.",
+          "Implement Reserve(), returning false if already reserved; otherwise reserve it and return true.",
+          "Implement Cancel(), returning false if not reserved; otherwise cancel it and return true.",
+          "Implement IsReserved() and test the state transitions."
+        ],
+        "hints": [
+          "Use an instance field and set its initial value to false.",
+          "Guard against the already-reserved state before changing it.",
+          "Guard against an available seat before clearing reserved.",
+          "Use a getter returning bool. Test repeated reserve and cancel calls."
+        ],
+        "tests": [
+          {
+            "type": "State sequence",
+            "input": "Reserve twice, cancel twice, display reserved",
+            "expected": "True; False; True; False; False",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\nFalse\nTrue\nFalse\nFalse"
+            }
+          },
+          {
+            "type": "Invalid state",
+            "input": "Cancel a new seat; display reserved",
+            "expected": "False; False",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\nFalse",
+              "main": "Seat s = new Seat(); Console.WriteLine(s.Cancel()); Console.WriteLine(s.IsReserved());"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "Reserve a new seat; display reserved",
+            "expected": "True; True",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\nTrue",
+              "main": "Seat s = new Seat(); Console.WriteLine(s.Reserve()); Console.WriteLine(s.IsReserved());"
+            }
+          }
+        ],
+        "reference": "private bool reserved = false;\npublic bool IsReserved() { return reserved; }\n// Guard each state-changing method",
+        "starter": "using System;\nclass Seat\n{\n    private bool reserved = false;\n    // Write Reserve, Cancel and IsReserved\n}\nclass Program\n{\n    static void Main()\n    {\n        // Test a seat\n    }\n}",
+        "code": "using System;\nclass Seat\n{\n    private bool reserved = false;\n    public bool Reserve()\n    {\n        if (reserved) return false;\n        reserved = true;\n        return true;\n    }\n    public bool Cancel()\n    {\n        if (!reserved) return false;\n        reserved = false;\n        return true;\n    }\n    public bool IsReserved() { return reserved; }\n}\nclass Program\n{\n    static void Main()\n    {\n        Seat seat = new Seat();\n        Console.WriteLine(seat.Reserve());\n        Console.WriteLine(seat.Reserve());\n        Console.WriteLine(seat.Cancel());\n        Console.WriteLine(seat.Cancel());\n        Console.WriteLine(seat.IsReserved());\n    }\n}",
+        "classes": [
+          {
+            "name": "Seat",
+            "fields": [
+              "− reserved : bool"
+            ],
+            "methods": [
+              "+ Reserve() : bool",
+              "+ Cancel() : bool",
+              "+ IsReserved() : bool"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Start with a new Seat. Follow the first four method calls in Main and record each return value and the reserved field afterwards.",
+          "headers": [
+            "Operation",
+            "Return",
+            "reserved"
+          ],
+          "rows": [
+            [
+              "Construct",
+              "—",
+              "False"
+            ],
+            [
+              "Reserve()",
+              "True",
+              "True"
+            ],
+            [
+              "Reserve()",
+              "False",
+              "True"
+            ],
+            [
+              "Cancel()",
+              "True",
+              "False"
+            ],
+            [
+              "Cancel()",
+              "False",
+              "False"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Encapsulated state changes"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use an instance field and set its initial value to false."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Guard against the already-reserved state before changing it."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Guard against an available seat before clearing reserved."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Use a getter returning bool. Test repeated reserve and cancel calls."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-015-csharp",
+      "challenge_id": "h446-pilot-015",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Inheritance and shared behaviour",
+        "req": [
+          "Create a Member class with a private name, constructor and GetName().",
+          "Create a Pupil class derived from Member, with a private yearGroup.",
+          "Use the base constructor to initialise the inherited part of a Pupil.",
+          "Add GetYearGroup() and show that a Pupil can use the inherited GetName() method."
+        ],
+        "hints": [
+          "Keep the field private in Member; expose it through a public getter.",
+          "Declare class Pupil : Member and add the new field.",
+          "Use : base(name) on the Pupil constructor and assign yearGroup in its body.",
+          "Create a Pupil in Main and print its name and year group; also test a Member directly."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Pupil(Alex, 12); display name and year",
+            "expected": "Alex; 12",
+            "execution": {
+              "stdin": "",
+              "stdout": "Alex\n12"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "Pupil(Sam, 13); display name and year",
+            "expected": "Sam; 13",
+            "execution": {
+              "stdin": "",
+              "stdout": "Sam\n13",
+              "main": "Pupil p = new Pupil(\"Sam\",13); Console.WriteLine(p.GetName()); Console.WriteLine(p.GetYearGroup());"
+            }
+          },
+          {
+            "type": "Base class",
+            "input": "Member(Jo); display name",
+            "expected": "Jo",
+            "execution": {
+              "stdin": "",
+              "stdout": "Jo",
+              "main": "Member m = new Member(\"Jo\"); Console.WriteLine(m.GetName());"
+            }
+          }
+        ],
+        "reference": "class Member { /* constructor and getter */ }\nclass Pupil : Member\n{\n    public Pupil(string name, int yearGroup) : base(name) { /* initialise */ }\n}",
+        "starter": "using System;\nclass Member\n{\n    // Name, constructor and getter\n}\nclass Pupil : Member\n{\n    // Year group and constructor calling base\n}\nclass Program\n{\n    static void Main()\n    {\n        // Create and test objects\n    }\n}",
+        "code": "using System;\nclass Member\n{\n    private string name;\n    public Member(string name) { this.name = name; }\n    public string GetName() { return name; }\n}\nclass Pupil : Member\n{\n    private int yearGroup;\n    public Pupil(string name, int yearGroup) : base(name)\n    {\n        this.yearGroup = yearGroup;\n    }\n    public int GetYearGroup() { return yearGroup; }\n}\nclass Program\n{\n    static void Main()\n    {\n        Pupil pupil = new Pupil(\"Alex\", 12);\n        Console.WriteLine(pupil.GetName());\n        Console.WriteLine(pupil.GetYearGroup());\n    }\n}",
+        "classes": [
+          {
+            "name": "Member",
+            "fields": [
+              "− name : string"
+            ],
+            "methods": [
+              "+ Member(name)",
+              "+ GetName() : string"
+            ]
+          },
+          {
+            "name": "Pupil",
+            "base": "Member",
+            "fields": [
+              "− yearGroup : int"
+            ],
+            "methods": [
+              "+ Pupil(name, yearGroup)",
+              "+ GetYearGroup() : int"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Follow Main. Record the values exposed by the getters after the object is constructed, and the result of each listed getter call. Enter names without quotation marks; there is no return from construction.",
+          "headers": [
+            "Operation",
+            "GetName() value",
+            "GetYearGroup() value",
+            "Return"
+          ],
+          "rows": [
+            [
+              "Construct pupil",
+              "Alex",
+              "12",
+              "—"
+            ],
+            [
+              "pupil.GetName()",
+              "Alex",
+              "12",
+              "Alex"
+            ],
+            [
+              "pupil.GetYearGroup()",
+              "Alex",
+              "12",
+              "12"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Inheritance and shared behaviour"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Keep the field private in Member; expose it through a public getter."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Declare class Pupil : Member and add the new field."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Use : base(name) on the Pupil constructor and assign yearGroup in its body."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Create a Pupil in Main and print its name and year group; also test a Member directly."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-016-csharp",
+      "challenge_id": "h446-pilot-016",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Polymorphic collections",
+        "req": [
+          "Declare an abstract Shape class with an abstract int Area() method.",
+          "Implement Rectangle and Square classes that inherit Shape and override Area().",
+          "Write TotalArea(Shape[] shapes) to sum each object's area using the same method call.",
+          "Create a mixed array and display its total area."
+        ],
+        "hints": [
+          "Use abstract for both the class and the method declaration.",
+          "Store the dimensions in private fields; initialise in constructors; override Area for each formula.",
+          "Use foreach with a Shape reference, accumulating each returned area.",
+          "Test a rectangle 3 by 4 and square of side 5; also test an empty array."
+        ],
+        "tests": [
+          {
+            "type": "Mixed collection",
+            "input": "Rectangle(3,4), Square(5); total area",
+            "expected": "37",
+            "execution": {
+              "stdin": "",
+              "stdout": "37"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Empty array; total area",
+            "expected": "0",
+            "execution": {
+              "stdin": "",
+              "stdout": "0",
+              "main": "Console.WriteLine(TotalArea(new Shape[0]));"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "Square(2), Rectangle(2,3), Square(3); total area",
+            "expected": "19",
+            "execution": {
+              "stdin": "",
+              "stdout": "19",
+              "main": "Shape[] s = { new Square(2), new Rectangle(2,3), new Square(3) }; Console.WriteLine(TotalArea(s));"
+            }
+          }
+        ],
+        "reference": "abstract class Shape\n{\n    public abstract int Area();\n}\n// Derived classes implement public override int Area()",
+        "starter": "using System;\nabstract class Shape\n{\n    public abstract int Area();\n}\n// Implement Rectangle and Square\nclass Program\n{\n    // Write TotalArea\n    static void Main()\n    {\n        // Test a mixed array\n    }\n}",
+        "code": "using System;\nabstract class Shape\n{\n    public abstract int Area();\n}\nclass Rectangle : Shape\n{\n    private int width, height;\n    public Rectangle(int width, int height)\n    {\n        this.width = width;\n        this.height = height;\n    }\n    public override int Area() { return width * height; }\n}\nclass Square : Shape\n{\n    private int side;\n    public Square(int side) { this.side = side; }\n    public override int Area() { return side * side; }\n}\nclass Program\n{\n    static int TotalArea(Shape[] shapes)\n    {\n        int total = 0;\n        foreach (Shape shape in shapes)\n            total += shape.Area();\n        return total;\n    }\n    static void Main()\n    {\n        Shape[] shapes = { new Rectangle(3, 4), new Square(5) };\n        Console.WriteLine(TotalArea(shapes));\n    }\n}",
+        "classes": [
+          {
+            "name": "Shape (abstract)",
+            "fields": [],
+            "methods": [
+              "+ abstract Area() : int"
+            ]
+          },
+          {
+            "name": "Rectangle",
+            "base": "Shape",
+            "fields": [
+              "− width : int",
+              "− height : int"
+            ],
+            "methods": [
+              "+ Rectangle(width, height)",
+              "+ override Area() : int"
+            ]
+          },
+          {
+            "name": "Square",
+            "base": "Shape",
+            "fields": [
+              "− side : int"
+            ],
+            "methods": [
+              "+ Square(side)",
+              "+ override Area() : int"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Trace TotalArea for the mixed array in Main. Record the runtime type, area returned and total after each addition. No shape or area applies before the loop.",
+          "headers": [
+            "Stage",
+            "Runtime type",
+            "Area()",
+            "total"
+          ],
+          "rows": [
+            [
+              "Before loop",
+              "—",
+              "—",
+              "0"
+            ],
+            [
+              "Iteration 1",
+              "Rectangle",
+              "12",
+              "12"
+            ],
+            [
+              "Iteration 2",
+              "Square",
+              "25",
+              "37"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Polymorphic collections"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use abstract for both the class and the method declaration."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Store the dimensions in private fields; initialise in constructors; override Area for each formula."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Use foreach with a Shape reference, accumulating each returned area."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Test a rectangle 3 by 4 and square of side 5; also test an empty array."
           }
         ]
       }
