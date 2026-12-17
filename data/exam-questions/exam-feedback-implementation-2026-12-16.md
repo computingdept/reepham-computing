@@ -228,3 +228,26 @@ Register reconstructed from the actual per-lesson integration checks for 221–3
 | 220 | — | 4 |
 
 Next first-pass scope: Lessons 181–200, then Year 12. Retain all earlier queues, including unlinked original teaching questions; no invented mappings.
+
+
+### Classroom integration extension — Lessons 181–200 (17 December 2026)
+
+35 further eligible point-marked placements connected. Year 13 first-pass scope (181–320) has now been checked for eligible mapped prose using the shared preview renderer. Total 139 unique H446 bank answers across 178 classroom placements (including 270 banded pilot); not complete integration of all 410 bank questions. Renderer commit e47680edaf91f26c2e2a6d35254d261115682c0c; all 15 affected lesson cache keys refreshed. Earlier student-answer pilots preserved; on 181 the older student-answer flag takes precedence if both preview flags are present. Exact prompt, marks, format, rule and existing anchor checks performed at source level; no browser regression executed. Original answers and default delivery unchanged.
+
+| Lesson | Deferred linked IDs (reason) | U |
+|---|---|---:|
+| 181 | 224 M (existing earlier pilot retained) | 0 |
+| 182 | 325 S (earlier trace pilot retained) | 0 |
+| 183 | 323,326 M | 0 |
+| 184 | None | 0 |
+| 185 | 044 S (earlier table pilot retained) | 0 |
+| 186–187 | None | 0 |
+| 188 | 135 M; 384 S | 0 |
+| 189 | 138,139,140 M | 0 |
+| 190–193 | None | 0 |
+| 194 | 103,187 F | 0 |
+| 195 | 019 F | 0 |
+| 196 | 178 F (existing wording hold) | 0 |
+| 197–200 | None | 0 |
+
+Next: Year 12 mapped prose, using actual Year 12 controller/card structure rather than assuming parity with Year 13. Retain all deferred queues and revisit existing classroom pilots before release. No speculative links or new answers.
