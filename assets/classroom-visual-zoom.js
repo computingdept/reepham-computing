@@ -111,7 +111,8 @@
     // Static fallback modal must not advance a hidden lesson.
     dialog.addEventListener("keydown", event => {
       if (dialog.classList.contains("rhsc-docked-zoom")) return;
-      if (["ArrowLeft","ArrowRight","PageUp","PageDown"].includes(event.key)) {
+      if (["ArrowLeft","ArrowRight","PageUp","PageDown"].includes(event.key) ||
+          (isExamLesson() && ["n","p"].includes(event.key.toLowerCase()))) {
         event.preventDefault();
         event.stopPropagation();
       }
@@ -288,15 +289,23 @@
     } else if (event.target.closest?.(".navwrap [data-page], .navwrap a")) closeBeforeNavigation();
   },true);
 
+  function isExamLesson() {
+    return /^\/lessons\/(?:j277|h446)\/lesson-\d{3}(?:\/|\.html|$)/i.test(location.pathname);
+  }
   document.addEventListener("keydown",event=>{
     if (!dockedOpen()) return;
     if (event.key==="Escape") {
       event.preventDefault();event.stopImmediatePropagation();dialog.close();return;
     }
-    if (event.altKey||event.ctrlKey||event.metaKey||event.shiftKey) return;
-    const direction=["ArrowLeft","PageUp"].includes(event.key)?-1:["ArrowRight","PageDown"].includes(event.key)?1:0;
-    if (!direction || event.target.closest?.("input,textarea,select,[contenteditable='true']")) return;
+    const classroom=isExamLesson();
+    const key=event.key.toLowerCase();
+    const letter=classroom&&["n","p"].includes(key);
+    if (event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||(event.shiftKey&&!letter)||event.isComposing) return;
+    const direction=["ArrowLeft","PageUp"].includes(event.key)||(letter&&key==="p")?-1:
+      ["ArrowRight","PageDown"].includes(event.key)||(letter&&key==="n")?1:0;
+    if (!direction || event.target.isContentEditable || event.target.closest?.("input,textarea,select,[contenteditable]:not([contenteditable='false']),[role='textbox'],[role='combobox'],[role='slider'],[role='spinbutton'],[role='listbox'],[role='tablist'],[role='menu'],[role='grid'],.monaco-editor,.CodeMirror,.cm-editor")) return;
     event.preventDefault();event.stopImmediatePropagation();
+    if (classroom&&event.repeat) return;
     document.getElementById(direction<0?"previous":"advance")?.click();
   },true);
   window.addEventListener("resize",()=>{
