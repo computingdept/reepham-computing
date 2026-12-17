@@ -12,242 +12,242 @@
     {
       "id": "h446-pilot-001",
       "title": "Running total",
-      "story": "A games club records the points earned in three rounds. Calculate the total."
+      "story": "A games club records scores from three rounds. Write a program that asks for three whole-number scores, one at a time, and displays their total after all three have been entered."
     },
     {
       "id": "h446-pilot-002",
       "title": "Find the first match",
-      "story": "A club stores member numbers in an array. Find the index of the first matching number. The first array element has index 0."
+      "story": "A club stores these member numbers: 17, 42, 9, 42, 31. Write a program that asks for a member number and uses linear search to display the index of its first occurrence. The first index is 0. Display -1 if the number is not found."
     },
     {
       "id": "h446-pilot-003",
       "title": "Factorial calculator",
-      "story": "A maths tool calculates the factorial of an integer between 0 and 10."
+      "story": "Write a program that asks for a whole number from 0 to 10 and displays its factorial using recursion. The factorial of 0 is 1. Display Invalid if the input is not a whole number or is outside the allowed range."
     },
     {
       "id": "h446-pilot-004",
       "title": "Circular print queue",
-      "story": "A printer can hold three waiting jobs. Implement a bounded circular queue using an array, not a built-in Queue."
+      "story": "A printer can hold three waiting jobs, each with a positive whole-number ID. Write a circular queue using an array. Enqueue must add a job and return true if there is room, or false if full. Dequeue must remove and return the oldest job ID, or -1 if empty. Test that a freed space can be used again and jobs leave in the correct order."
     },
     {
       "id": "h446-pilot-005",
       "title": "Player health system",
-      "story": "Create a class for a player in a game. Each player has their own name and health."
+      "story": "Write a program using a Player class. Each player has a name and a whole-number health value that cannot fall below zero. A player can take damage, but a negative damage amount must not change their health. Create Alex and Sam with 100 health each. Apply 20 damage to Alex and display both players' remaining health."
     },
     {
       "id": "h446-pilot-006",
       "title": "Digital wallet",
-      "story": "A digital wallet protects its balance. Spending must never make the balance negative."
+      "story": "Write a program using a Wallet class that stores a whole-number balance. A negative starting balance is treated as zero. A spending request is accepted only if the amount is greater than zero and no more than the available balance. An accepted payment reduces the balance; a rejected payment leaves it unchanged. Spend returns true or false, and GetBalance returns the remaining balance. Start with £50, try spending £20 and then £60 from the same wallet, and display the result and balance after each attempt."
     },
     {
       "id": "h446-pilot-007",
       "title": "Delivery charges",
-      "story": "A shop offers standard and express deliveries. Different delivery types calculate their own charge."
+      "story": "A shop charges £3 for standard delivery and £7 for express delivery. Write a program using Delivery and ExpressDelivery classes with inheritance and polymorphism. Store one delivery of each type together and display each delivery's charge."
     },
     {
       "id": "h446-pilot-008",
       "title": "Library lending system",
-      "story": "A small library needs a catalogue of books that can be borrowed and returned. Design cooperating classes."
+      "story": "Write a library program using Book and Library classes. Each book has a unique ID and is initially available. A book can be borrowed only when available and returned only when on loan. Adding a duplicate ID, borrowing or returning an unknown book, or attempting an invalid loan change must return false; successful operations return true. Add books 1 and 2, then display the results of borrowing 1 twice, borrowing 99, borrowing 2 and returning 1."
     },
     {
       "id": "h446-pilot-009",
       "title": "Ticket category",
-      "story": "A cinema uses a person's age to choose a ticket category. Ages must be whole numbers from 0 to 120."
+      "story": "Write a cinema ticket program that asks for a person's age. Accept only whole numbers from 0 to 120 inclusive. Display Child for a valid age below 16, Adult for a valid age of 16 or above, or Invalid for any other input."
     },
     {
       "id": "h446-pilot-010",
       "title": "Score bonus",
-      "story": "A game doubles a score for a display without changing the original, then adds a bonus to the original score."
+      "story": "A game needs to display a doubled score without changing the original score, then add a bonus of 3 to the original. Write a program that asks for a whole-number score and displays the doubled value, the unchanged original score and the score after the bonus, in that order. Use parameter passing by value and by reference."
     },
     {
       "id": "h446-pilot-011",
       "title": "Find the locker",
-      "story": "Locker numbers are stored in a sorted integer array. Find the zero-based index of a requested locker using binary search."
+      "story": "Locker numbers are stored in order: 3, 8, 12, 17, 21, 29, 34. Write a program that asks for a locker number and uses binary search to display its index, starting at 0. Display -1 if the locker is not found."
     },
     {
       "id": "h446-pilot-012",
       "title": "Undo stack",
-      "story": "An editor remembers up to three positive action IDs. Implement a last-in, first-out stack using an array."
+      "story": "An editor remembers up to three positive whole-number action IDs. Write an array-based stack. Push adds an ID and returns true, or false if full. Pop removes and returns the most recent ID; Peek returns that ID without removing it. Both return -1 when empty. Test by pushing 5 and 9, peeking, then popping three times. Display the results."
     },
     {
       "id": "h446-pilot-013",
       "title": "Visitor counters",
-      "story": "Two museum entrances each have their own visitor counter. The counters must keep separate totals."
+      "story": "Two museum entrances have separate visitor counters. Write a Counter class that can start at a given non-negative whole number, increase its count by one and return its current count. Create a north counter starting at 2 and a south counter starting at 5. Increase north twice and display both counts."
     },
     {
       "id": "h446-pilot-014",
       "title": "Seat reservation",
-      "story": "A theatre seat can be available or reserved. Only valid state changes are allowed."
+      "story": "Write a Seat class for a theatre. A new seat is available. A reservation succeeds only if the seat is available, and a cancellation succeeds only if it is reserved. Each operation returns true if successful or false otherwise. Reserve the same seat twice, cancel twice, and display the results followed by whether the seat is still reserved."
     },
     {
       "id": "h446-pilot-015",
       "title": "School members",
-      "story": "A school stores a member's name. A pupil also has a year group. Use inheritance to share the name behaviour."
+      "story": "A school keeps each member's name and, for pupils, their year group. Write Member and Pupil classes using inheritance so a pupil has both details. Create a pupil named Alex in Year 12 and display their name and year group. A Member object must also be able to provide its name."
     },
     {
       "id": "h446-pilot-016",
       "title": "Shape area collection",
-      "story": "A design tool stores rectangles and squares together. Calculate the total area using a polymorphic collection. Dimensions are positive integers small enough to avoid overflow."
+      "story": "A design tool stores rectangles and squares in the same collection. Write a program using an abstract Shape class and polymorphism to calculate the total area of a collection. Dimensions are positive whole numbers small enough to avoid overflow. Test with a rectangle of width 3 and height 4 and a square of side 5. Display the total area; an empty collection has area zero."
     },
     {
       "id": "h446-pilot-017",
       "title": "Bubble sort",
-      "story": "A leaderboard stores integer scores. Sort them into ascending order using bubble sort, without a built-in sorting method."
+      "story": "Write a program that uses bubble sort to arrange whole-number scores from lowest to highest, without a built-in sorting method. Use the scores 5, 1, 4, 2 as a test and display the sorted values separated by commas. The program must also handle duplicate scores, an already sorted array and an empty array."
     },
     {
       "id": "h446-pilot-018",
       "title": "Insertion sort",
-      "story": "A small set of integer readings needs sorting into ascending order using insertion sort."
+      "story": "Write a program that uses insertion sort to arrange whole-number readings from lowest to highest. Test with 5, 2, 4, 1 and display the sorted values separated by commas. The program must also handle duplicate values, an already sorted array and an empty array."
     },
     {
       "id": "h446-pilot-019",
       "title": "Merge sort",
-      "story": "Sort integer readings into ascending order using recursive merge sort and an auxiliary array."
+      "story": "Write a program that uses recursive merge sort with a temporary array to arrange whole-number readings from lowest to highest. Test with 5, 2, 4, 1 and display the sorted values separated by commas. The program must also handle duplicates, a single value and an empty array."
     },
     {
       "id": "h446-pilot-020",
       "title": "Quicksort",
-      "story": "Sort an integer array into ascending order using recursive quicksort and the final element as pivot."
+      "story": "Write a program that uses recursive quicksort to arrange whole numbers from lowest to highest. Use the last element of each range as the pivot. Test with 4, 1, 3, 2 and display the sorted values separated by commas. The program must handle duplicates, reverse order and an empty array."
     },
     {
       "id": "h446-pilot-021",
       "title": "Linked list",
-      "story": "Build a singly linked list of integer values using your own nodes, not a built-in linked list."
+      "story": "Write a singly linked list for whole numbers using your own nodes, not a built-in linked list. It must add a number at the front, remove the first number and return the list contents in order, separated by commas. Removal returns false if empty, or true if successful. An empty list returns the text empty. Add 4 then 7, display the list, remove the first item and display the result and remaining list."
     },
     {
       "id": "h446-pilot-022",
       "title": "Binary search tree",
-      "story": "Store unique integer keys in a binary search tree using linked nodes. Insert values and search for a target."
+      "story": "Write a binary search tree for unique whole numbers using linked nodes. It must allow insertion and searching, ignore duplicate insertions and return true if a searched value is present or false otherwise. Insert 8, 3, 10 and 6, then display whether 6 and 7 are present."
     },
     {
       "id": "h446-pilot-023",
       "title": "Breadth-first traversal",
-      "story": "Visit every node in a binary tree in breadth-first order (level by level, from left to right). Return the visited values separated by commas, or the text empty for an empty tree."
+      "story": "Write a program that visits every node of a binary tree in breadth-first order, level by level from left to right. Use a tree with root 8, left child 3, right child 10, and right child 6 under node 3. Return and display the visited values separated by commas. Return empty for a tree with no nodes."
     },
     {
       "id": "h446-pilot-024",
       "title": "Depth-first post-order traversal",
-      "story": "Visit every node in a binary tree in depth-first post-order (left subtree, right subtree, then the node itself). Return the visited values separated by commas, or the text empty for an empty tree."
+      "story": "Write a program that visits every node of a binary tree in depth-first post-order: left subtree, right subtree, then the node itself. Use a tree with root 8, left child 3, right child 10, and right child 6 under node 3. Return and display the visited values separated by commas. Return empty for a tree with no nodes."
     },
     {
       "id": "h446-pilot-025",
       "title": "Shortest delivery route",
-      "story": "Find the shortest route through a weighted graph using Dijkstra's algorithm. Vertices are numbered from zero. A zero matrix entry means no edge; positive weights and path sums are below 10000."
+      "story": "Write a program using Dijkstra's algorithm to find the shortest route in a weighted graph. Vertices are numbered from 0. Use the following undirected connections and costs: 0–1: 2, 0–2: 5, 1–2: 1, 1–3: 7, 2–3: 3. Store them in an adjacency matrix with 0 meaning no edge. Costs and path totals are below 10000. Find the route from 0 to 3 and display the cost, a vertical bar, and the comma-separated vertex numbers. Display Unreachable if no route exists."
     },
     {
       "id": "h446-pilot-026",
       "title": "Heuristic route search",
-      "story": "Use A* to find a shortest route on a weighted graph. The supplied heuristic is consistent and is zero at the goal. Zero matrix entries indicate no edge. Costs and estimates are non-negative and below 10000."
+      "story": "Write a program using A* to find a shortest route in a weighted graph. Use these undirected connections and costs: 0–1: 2, 0–2: 5, 1–2: 1, 1–3: 7, 2–3: 3. Use a matrix with 0 meaning no edge and heuristic estimates of 5, 4, 3, 0 for vertices 0 to 3. The heuristic is consistent and zero at the goal. Find the route from 0 to 3 and display the cost, a vertical bar and the comma-separated vertex numbers, or Unreachable if no route exists. Costs and estimates are non-negative and below 10000."
     },
     {
       "id": "h446-pilot-027",
       "title": "Maze explorer",
-      "story": "A maze uses 0 for an open square, 1 for a wall and 2 for the goal. Starting at row 0, column 0, determine whether the goal is reachable by moving right, down, left or up."
+      "story": "Write a program that uses recursive backtracking to decide whether a maze's goal can be reached from row 0, column 0. The maze rows are 0,0,1; 0,1,1; and 0,0,2. A 0 is open, 1 is a wall and 2 is the goal. Try directions in the order right, down, left, up. Do not leave the grid, enter walls or revisit cells. Display True if a route exists or False otherwise."
     },
     {
       "id": "h446-pilot-028",
       "title": "Weekly sales grid",
-      "story": "A shop records daily sales in a two-dimensional array, with one row per department. Calculate each department's total."
+      "story": "A shop stores daily sales in a two-dimensional array. Department 1 has sales of 2, 4 and 1; department 2 has sales of 3, 0 and 5. Write a program that calculates each department's total and displays the totals in row order, separated by commas. It must work for other array sizes."
     },
     {
       "id": "h446-pilot-029",
       "title": "Hash table with collisions",
-      "story": "Store unique non-negative integer keys in a five-slot hash table. Resolve collisions with linear probing. Deletion is not required."
+      "story": "Write a five-slot hash table for unique non-negative whole-number keys. Use key modulo 5 and linear probing, including wraparound. Add returns true for a successful insertion or false for a duplicate or full table. Find returns the key's slot number or -1 if absent. Add 4, 9 and 14 and display each key's slot. Deletion is not required."
     },
     {
       "id": "h446-pilot-030",
       "title": "Recursive tree height",
-      "story": "Find a binary tree's height measured in nodes along its longest root-to-leaf path. A leaf has height 1."
+      "story": "Write a program that calculates the height of a binary tree recursively. Height is the number of nodes on the longest path from root to leaf; a leaf has height 1. Test a root with left and right children, where the left child also has a right child. Display the height of the tree."
     },
     {
       "id": "h446-pilot-031",
       "title": "Undirected graph connections",
-      "story": "Represent a simple undirected graph using adjacency lists. Vertex numbers are valid indices; edges connect distinct vertices."
+      "story": "Write a program representing an undirected graph using adjacency lists. Adding a connection between two different vertices must make each a neighbour of the other, without duplicate connections. Return neighbours in insertion order, separated by commas, or empty if there are none. Create vertices 0 to 3, add connections 0–1, 0–2 and 1–3, and display the neighbours of 0 and 1."
     },
     {
       "id": "h446-pilot-032",
       "title": "Folder size calculator",
-      "story": "A folder contains a non-negative own file size and child folders. The folders form a tree with no cycles or shared children. Calculate the total size recursively."
+      "story": "Write a Folder class that stores a folder's own non-negative file size and its child folders. Calculate the total size recursively, including all descendants. A root folder has size 2 and children a (size 3) and b (size 5). Folder a contains a child of size 4. Display the root's total size. Assume no cycles or shared children."
     },
     {
       "id": "h446-pilot-033",
       "title": "Read the scores file",
-      "story": "A club stores one valid integer score per line in a text file. Write a procedure to create a sample file and a function to calculate the sum. The file may be empty."
+      "story": "A club stores one valid whole-number score per line in a text file. Write a program that creates a temporary file containing 4, 7 and 2 on separate lines, reads the scores, and displays their total. The total for an empty file is zero. Delete the temporary file after testing, even if an error occurs."
     },
     {
       "id": "h446-pilot-034",
       "title": "Competition records",
-      "story": "Store competitors' names and scores as records. Find the name of the highest-scoring competitor; ties go to the first record."
+      "story": "Write a program that stores competitors' names and whole-number scores as records. Find and display the name with the highest score. If scores are tied, choose the first matching record. Display empty if there are no records. Test with A scoring 4, B scoring 9 and C scoring 9."
     },
     {
       "id": "h446-pilot-035",
       "title": "Local and global counters",
-      "story": "Explore variable scope in C#. A local variable can have the same name as a class-level static field without changing that field. The static field starts at 10."
+      "story": "Write a program to demonstrate variable scope. A class-level static count starts at 10. Calculate takes a whole number and returns a local count equal to that number plus 2, without changing the static count. Increment increases the static count by one. Test Calculate with 5 and display its result, the static count before Increment and the static count afterwards."
     },
     {
       "id": "h446-pilot-036",
       "title": "Vowel mask",
-      "story": "Replace every English vowel in a string with an asterisk. Keep all other characters unchanged, including spaces. Return the result."
+      "story": "Write a function that accepts text and replaces every English vowel (A, E, I, O, U, upper or lowercase) with an asterisk. Keep all other characters, including spaces, unchanged. Return the new text and display the result for Code. An empty string must remain empty."
     },
     {
       "id": "h446-pilot-037",
       "title": "Search comparison counter",
-      "story": "Compare linear search and binary search on the same array of distinct integers in ascending order. Count one examination per array element checked, not every comparison operator. Both searches stop when the target is found or no candidates remain."
+      "story": "Write a program that compares linear and binary search on an ascending array of distinct whole numbers. Count one examination per element checked until the target is found or the search ends. Use 1, 3, 5, 7, 9, 11, 13 and target 13 to display the linear count followed by the binary count. Also test an absent target and an empty array."
     },
     {
       "id": "h446-pilot-038",
       "title": "Shared playlist tracks",
-      "story": "A track has a non-negative duration in seconds. A playlist stores references to existing Track objects; the same track can appear in several playlists."
+      "story": "Write Track and Playlist classes. Each track has a non-negative duration in seconds. A playlist can add existing tracks and return their combined duration, counting every occurrence. An empty playlist lasts zero seconds. Create a 120-second track and a 90-second track. Add both to playlist p and share the 120-second track with playlist q. Display the two total durations."
     },
     {
       "id": "h446-pilot-039",
       "title": "Thermostat controls",
-      "story": "A thermostat starts at 20 degrees. It accepts whole-number settings from 10 to 30 inclusive and rejects settings outside that range without changing its state."
+      "story": "Write a Thermostat class that starts at 20 degrees. It accepts whole-number settings from 10 to 30 inclusive. Setting a valid temperature returns true; an invalid setting returns false and leaves the temperature unchanged. The current temperature can be read but not set directly from outside the class. Try 25 then 35 and display each result followed by the final temperature."
     },
     {
       "id": "h446-pilot-040",
       "title": "Notification interface",
-      "story": "A notification service accepts different alert objects through a shared interface. Simulate messages by returning text; no real email or SMS is sent."
+      "story": "Write a program that simulates email and text alerts using a common IAlert interface. An EmailAlert returns the text Email and an SmsAlert returns SMS. A Send operation must work with either type. Store one of each together and display their messages in that order. Do not send real messages."
     },
     {
       "id": "h446-pilot-041",
       "title": "Warehouse stock cube",
-      "story": "Each warehouse contains rows of shelves. A three-dimensional integer array stores item counts by warehouse, row and shelf. Find each warehouse total."
+      "story": "A warehouse stores item counts by warehouse, row and shelf in a three-dimensional array. Warehouse 1 has rows [2,1] and [3,4]; warehouse 2 has rows [5,0] and [1,2]. Write a program that calculates and displays each warehouse's total, separated by commas. It must work for other array sizes."
     },
     {
       "id": "h446-pilot-042",
       "title": "Robot coordinates",
-      "story": "Represent a robot's position as a tuple of integer coordinates. Each move is a tuple containing changes to x and y. Calculate the final position."
+      "story": "Write a program that represents a robot's position and movement using named pairs of whole numbers (tuples). A move returns the updated position without changing its original arguments. Start at (2,3), then apply moves (1,-2), (-3,4) and (2,0) in order. Display the final x and y coordinates separated by a comma. With no moves, return the starting position."
     },
     {
       "id": "h446-pilot-043",
       "title": "Factorial two ways",
-      "story": "For a supplied integer n from 0 to 10, calculate n! recursively and iteratively. Compare recursive calls with loop iterations; explain why recursion uses additional call-stack space."
+      "story": "Write a program that calculates the factorial of a whole number from 0 to 10 in two ways: recursively and iteratively. Count all recursive calls, including the base case, and all loop iterations. Test with 4 and display both factorial results, then the call count and iteration count. In your notes explain the difference in extra call-stack space."
     },
     {
       "id": "h446-pilot-044",
       "title": "Growth-rate laboratory",
-      "story": "For an integer n from 1 to 12, count operations in five short examples. Compare constant, logarithmic, linear, quadratic and exponential growth."
+      "story": "Write a program that compares five growth rates for a whole number n from 1 to 12. Count one constant operation, the integer halvings needed to reduce n to 1, n single-loop steps, n by n nested-loop steps and 2^n steps. Test n = 4 and display the counts in that order, separated by commas. In your notes identify the Big O class of each example and explain the limits of using these counts as evidence."
     },
     {
       "id": "h446-pilot-045",
       "title": "One-way route network",
-      "story": "Create a directed graph with adjacency lists and valid vertex indices. Add or remove individual one-way edges, then traverse the vertices reachable from a start vertex in breadth-first order."
+      "story": "Write a directed graph class for vertices numbered from 0. Add one-way connections without duplicates and remove a connection, returning true if it existed or false if absent. Given a starting vertex, return the reachable vertices in breadth-first order, considering neighbours in insertion order. Use connections 0→1, 0→2, 1→3, 2→3 and 3→0. Display traversal from 0, the result of removing 0→1, and the new traversal from 0."
     },
     {
       "id": "h446-pilot-046",
       "title": "Linked list editing",
-      "story": "Extend a singly linked list to insert a value after the first matching key, and remove the first matching key. Return false if the key is absent."
+      "story": "Write a singly linked list that can add an item at the front, insert a new item after the first matching key, and remove the first matching key. Insertion after a key and removal return true if successful or false if the key is absent. Display list values in order, separated by commas, or empty for no items. Build the list 4,8, insert 6 after 4 and then remove 6, displaying each result and list."
     },
     {
       "id": "h446-pilot-047",
       "title": "Delete a binary search tree node",
-      "story": "Implement deletion in a binary search tree of unique integers. For a node with two children, replace its value with the smallest value in its right subtree."
+      "story": "Write a binary search tree for unique whole numbers that supports insertion and deletion. Deleting an absent key leaves the tree unchanged. Deletion must work for a leaf, a node with one child and a node with two children; in the last case use the in-order successor. Insert 8, 3, 12, 10, 14 and 11, delete 8, then display the root and the values in ascending (in-order) order. Display empty for an empty tree."
     },
     {
       "id": "h446-pilot-048",
       "title": "Hash table deletion markers",
-      "story": "Maintain unique non-negative integer keys in a five-slot hash table. Use linear probing and deletion markers (tombstones) so that deleting one key does not hide other colliding keys."
+      "story": "Write a five-slot hash table for unique non-negative whole numbers. Use linear probing and distinguish never-used, occupied and deleted slots. Add returns true for a new key or false if duplicate or full. Find returns a slot number or -1 if absent. Remove returns true if deleted or false if absent. Deletion must not prevent finding other keys, and deleted slots must be reusable. Add 4, 9 and 14, remove 9, find 14, add 19 and find 19. Display the results of the last four operations."
     }
   ],
   "implementations": [
