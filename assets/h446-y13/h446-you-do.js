@@ -362,10 +362,25 @@
     "210":[["RHS-H446-298",4,"Two feature-and-purpose pairs, with one mark for the writing feature and use, and one for the test/debug feature and use (four marks total)."]],
     "211":[["RHS-H446-130",2],["RHS-H446-068",2]],
     "215":[["RHS-H446-043",2]],
-    "217":[["RHS-H446-388",5,"One mark per distinct accurate pivot/partition/recursive/termination step, up to five. Handle ties consistently."],["RHS-H446-047",3],["RHS-H446-389",2,"One mark for smaller subproblems and one for solving/composing them into overall sorted result."]]
+    "217":[["RHS-H446-388",5,"One mark per distinct accurate pivot/partition/recursive/termination step, up to five. Handle ties consistently."],["RHS-H446-047",3],["RHS-H446-389",2,"One mark for smaller subproblems and one for solving/composing them into overall sorted result."]],
+    "181":[["RHS-H446-324",2]],
+    "184":[["RHS-H446-042",5,"Five marks for five distinct accurate stages from: flag/condition; adjacent comparison; no swap for ordered pair; swap disordered pair; exchange using temporary storage; update flag; finish full pass; repeat passes until ordered. The explanation of multiple passes must be clear."],["RHS-H446-043",2]],
+    "186":[["RHS-H446-230",5],["RHS-H446-231",2]],
+    "187":[["RHS-H446-134",3],["RHS-H446-293",4,"One point each: first comparison, advance, repeat/stop, return position or not found. Order must be logical."]],
+    "189":[["RHS-H446-137",2,"One mark for identifying linear growth/O(n), one for time increasing proportionally with input size."]],
+    "190":[["RHS-H446-062",2],["RHS-H446-063",2],["RHS-H446-064",2]],
+    "191":[["RHS-H446-320",1],["RHS-H446-223",2]],
+    "192":[["RHS-H446-065",2],["RHS-H446-295",2,"One mark for a clear value copy and one for a reference to original data and mutation effect."]],
+    "193":[["RHS-H446-099",1],["RHS-H446-018",2,"Award one mark for division/scaling down and one for the factor of eight (or 2³)."],["RHS-H446-100",1,"One mark for either valid alternative."]],
+    "195":[["RHS-H446-188",2]],
+    "196":[["RHS-H446-179",1],["RHS-H446-141",2],["RHS-H446-304",1]],
+    "197":[["RHS-H446-177",2],["RHS-H446-130",2],["RHS-H446-328",1],["RHS-H446-334",3,"One mark for two correct pointer roles, one for tail advancement on enqueue, one for head advancement on dequeue."]],
+    "198":[["RHS-H446-070",3],["RHS-H446-180",3,"One mark for head, one for reading the next-pointer of the first node, one for following it to the second node/data (and handling end-of-list if mentioned)."]],
+    "199":[["RHS-H446-142",2],["RHS-H446-143",1],["RHS-H446-068",2],["RHS-H446-209",4,"Four points: root comparison; equality action; correct left/right selection; repeat and terminate on found/null."]],
+    "200":[["RHS-H446-312",1],["RHS-H446-313",1],["RHS-H446-126",4]]
   };
   const pointPreviewLesson=location.pathname.match(/^\/lessons\/h446\/lesson-(\d{3})\/(?:index\.html)?$/)?.[1];
-  if(pointPreviewMappings[pointPreviewLesson]&&new URLSearchParams(location.search).get("exam-feedback")==="1"){
+  if(pointPreviewMappings[pointPreviewLesson]&&new URLSearchParams(location.search).get("exam-feedback")==="1"&&!(pointPreviewLesson==="181"&&new URLSearchParams(location.search).get("student-answer")==="1")){
     previewPointMarkedAnswers(pointPreviewMappings[pointPreviewLesson])
       .catch(error=>console.warn("H446 student model preview: original answers retained",error));
   }
