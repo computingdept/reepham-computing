@@ -2727,7 +2727,7 @@ if(/^\/lessons\/(?:h446|year[789])\/lesson-\d{3}\//i.test(location.pathname)){
   zoomStyle.href='/assets/classroom-visual-zoom.css?v=20261213-dockedzoom1';
   document.head.appendChild(zoomStyle);
   const zoomScript=document.createElement('script');
-  zoomScript.src='/assets/classroom-visual-zoom.js?v=20261213-dockedzoom1';
+  zoomScript.src='/assets/classroom-visual-zoom.js?v=20261217-clicker2';
   zoomScript.async=true;
   document.body.appendChild(zoomScript);
 }
