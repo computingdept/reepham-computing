@@ -63,7 +63,9 @@ export function createQuestionReadModel({banks,points,bands,alternatives,origina
     const owner=sourceRef(source);
     for (const record of parseBank(source.text).values()) {
       if (!nonblank(record.rhs_verified_answer_points)) throw Error("Missing answer points: "+record.rhs_question_id);
-      add(record,{course_id:source.course_id,origin_kind:"rhs_practice",owner,capture:owner,
+      const origin_kind=source.origin_kind??"rhs_practice";
+      if(!["rhs_practice","synthetic_demo"].includes(origin_kind)||(origin_kind==="synthetic_demo"&&(record.draft_status!=="synthetic_demo_only"||record.ocr_question_id||record.ocr_reference||record.rhs_answer_source)))throw Error("Invalid bank origin or synthetic provenance");
+      add(record,{course_id:source.course_id,origin_kind,owner,capture:owner,
         source_status:record.draft_status});
     }
   }
@@ -78,12 +80,13 @@ export function createQuestionReadModel({banks,points,bands,alternatives,origina
       source_status:original.source_status,annotation:copy(original.annotation)});
   }
   for (const [id,config] of Object.entries(pointData)) {
-    if (metadata.get(id)?.origin_kind!=="rhs_practice" || Object.hasOwn(bandData,id))
+    if (!["rhs_practice","synthetic_demo"].includes(metadata.get(id)?.origin_kind) || Object.hasOwn(bandData,id))
       throw Error("Invalid or conflicting point link: "+id);
     groupModel(bank.get(id),config);
   }
   for (const [id,config] of Object.entries(bandData)) {
-    if (metadata.get(id)?.origin_kind!=="rhs_practice") throw Error("Invalid banded link: "+id);
+    if (!["rhs_practice","synthetic_demo"].includes(metadata.get(id)?.origin_kind)) throw Error("Invalid banded link: "+id);
+    if(metadata.get(id)?.origin_kind==="synthetic_demo"&&(!config.presentation_policy||!config.teaching_annotations))throw Error("Synthetic banded policy required");
     selectBandedResponse(bank.get(id),config);
     if (config.teaching_annotations) teachingAnnotationMarkup(bank.get(id),config);
   }

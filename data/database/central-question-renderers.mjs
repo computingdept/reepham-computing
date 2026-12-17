@@ -23,7 +23,7 @@ export function renderDetached(model,id,{mode,answer_id,includeFeedback=false,fo
    return alternativeMarkup(r,a.source_record);
  }
  require(a.role==="primary","Primary renderer cannot render an alternative");
- if(mode==="point"){require(a.annotation?.kind==="point"&&e.marking_scheme.scheme_type==="point","Point annotation unavailable");return feedbackMarkup(r,a.annotation.config,{includeFeedback:includeFeedback===true&&e.question.origin_kind!=="original_teaching_question"});}
+ if(mode==="point"){require(a.annotation?.kind==="point"&&e.marking_scheme.scheme_type==="point","Point annotation unavailable");return feedbackMarkup(r,a.annotation.config,{includeFeedback:includeFeedback===true&&e.question.origin_kind==="rhs_practice"});}
  if(mode==="banded"){require(a.annotation?.kind==="banded"&&e.marking_scheme.scheme_type==="banded","Banded annotation unavailable");return bandedResponseMarkup(r,a.annotation.config);}
  if(mode==="unannotated"){require(e.marking_scheme.scheme_type==="unclassified","Unannotated route requires an unclassified scheme");return unannotatedModelMarkup(r);}
  if(mode==="student_pilot"){require(["prose","code","table","recursion-trace"].includes(format),"Explicit existing format required");return modelMarkup(selectModel(r,id,e.version.max_marks,approvedVisual),format);}
