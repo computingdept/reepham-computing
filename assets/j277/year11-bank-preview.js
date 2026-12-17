@@ -496,13 +496,31 @@
           fetch("/data/exam-questions/alternative-programming-solutions.json",{cache:"no-store"})
         ]);
         if(!response.ok)throw Error("Alternative answer database unavailable");
-        var raw=await response.json();
+        var altText=await response.text(),raw=JSON.parse(altText);
         var index=solutions.loadAnswerSolutions(bank,{[target.id]:raw[target.id]});
         var choices=solutions.answerChoices(record,index);
         if(index.rejected.length||choices.length<2)throw Error("Alternative answer requires review");
-        var models=choices.map(choice=>{
+        var centralChoices=null;
+        if(new URLSearchParams(location.search).get("central-question")==="1"){
+          var central=await import("/data/database/central-alternative-preview.mjs");
+          var candidate=await central.renderAlternativePreview(results[1],altText);
+          if(JSON.stringify(candidate.record)!==JSON.stringify(record)||candidate.choices.length!==choices.length)
+            throw Error("Central alternative preview differs from original");
+          centralChoices=candidate.choices;
+        }
+        var models=choices.map((choice,i)=>{
           var template=document.createElement("template");
-          template.innerHTML=choice.solution?alternatives.alternativeMarkup(record,choice.solution):target.studentModelMarkup;
+          var legacyMarkup=choice.solution?alternatives.alternativeMarkup(record,choice.solution):target.studentModelMarkup;
+          var chosenMarkup=legacyMarkup;
+          if(centralChoices){
+            var c=centralChoices[i];
+            if(!c||c.number!==choice.number||c.label!==choice.label||
+               (choice.solution?(c.answer_id!==choice.solution.solution_id||c.markup!==legacyMarkup):
+               (c.answer_id!==target.id+"-PRIMARY"||c.markup!==null)))
+              throw Error("Central alternative choice differs from original");
+            if(choice.solution)chosenMarkup=c.markup;
+          }
+          template.innerHTML=chosenMarkup;
           if(template.content.querySelectorAll(".rhs-award-tick").length!==target.marks)
             throw Error("Incorrect alternative mark count");
           template.content.querySelector(".rhs-feedback-total")?.remove();
