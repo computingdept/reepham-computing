@@ -2214,9 +2214,23 @@ advance.addEventListener('click',next);
 previous.addEventListener('click',previousAction);
 document.querySelectorAll('details.answers').forEach(d=>d.addEventListener('toggle',updateControl));
 document.addEventListener('keydown',e=>{
-  if(e.target.closest('button,a,input,textarea,select,summary')||e.altKey||e.ctrlKey||e.metaKey)return;
-  if(e.key==='ArrowRight'){e.preventDefault();next();}
-  if(e.key==='ArrowLeft'){e.preventDefault();previousAction();}
+  // J277/H446 classroom clickers share the existing lesson navigation.
+  const classroom=/^\/lessons\/(?:j277|h446)\/lesson-\d{3}(?:\/|\.html|$)/i.test(location.pathname);
+  if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(!classroom){
+    if(e.target.closest('button,a,input,textarea,select,summary'))return;
+    if(e.key==='ArrowRight'){e.preventDefault();next();}
+    if(e.key==='ArrowLeft'){e.preventDefault();previousAction();}
+    return;
+  }
+  if(e.isComposing||e.target.isContentEditable||e.target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="textbox"],[role="combobox"],[role="slider"],[role="spinbutton"],[role="listbox"],[role="tablist"],[role="menu"],[role="grid"],.monaco-editor,.CodeMirror,.cm-editor'))return;
+  const key=e.key.toLowerCase();
+  const direction=['arrowright','pagedown','n'].includes(key)?1:
+    ['arrowleft','pageup','p'].includes(key)?-1:0;
+  if(!direction||(e.shiftKey&&key!=='n'&&key!=='p'))return;
+  e.preventDefault();
+  if(e.repeat)return;
+  if(direction>0)next();else previousAction();
 });
 /* KS3 vocabulary introduction: reuse the existing teacher-authored
    definition-first retrieval deck as the ONE source of truth. Keep the original
