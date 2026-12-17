@@ -2,9 +2,9 @@
   "manifest": {
     "schema_version": 1,
     "counts": {
-      "challenges": 40,
-      "implementations": 40,
-      "tests": 132
+      "challenges": 48,
+      "implementations": 48,
+      "tests": 162
     },
     "state": "h446_isolated_pilot"
   },
@@ -208,6 +208,46 @@
       "id": "h446-pilot-040",
       "title": "Notification interface",
       "story": "A notification service accepts different alert objects through a shared interface. Simulate messages by returning text; no real email or SMS is sent."
+    },
+    {
+      "id": "h446-pilot-041",
+      "title": "Warehouse stock cube",
+      "story": "Each warehouse contains rows of shelves. A three-dimensional integer array stores item counts by warehouse, row and shelf. Find each warehouse total."
+    },
+    {
+      "id": "h446-pilot-042",
+      "title": "Robot coordinates",
+      "story": "Represent a robot's position as a tuple of integer coordinates. Each move is a tuple containing changes to x and y. Calculate the final position."
+    },
+    {
+      "id": "h446-pilot-043",
+      "title": "Factorial two ways",
+      "story": "For a supplied integer n from 0 to 10, calculate n! recursively and iteratively. Compare recursive calls with loop iterations; explain why recursion uses additional call-stack space."
+    },
+    {
+      "id": "h446-pilot-044",
+      "title": "Growth-rate laboratory",
+      "story": "For positive integer n from 1 to 12, count selected operations in five bounded examples of complexity. The examples model constant, logarithmic, linear, quadratic and exponential growth."
+    },
+    {
+      "id": "h446-pilot-045",
+      "title": "One-way route network",
+      "story": "Create a directed graph with adjacency lists and valid vertex indices. Add or remove individual one-way edges, then traverse the vertices reachable from a start vertex in breadth-first order."
+    },
+    {
+      "id": "h446-pilot-046",
+      "title": "Linked list editing",
+      "story": "Extend a singly linked list to insert a value after the first matching key, and remove the first matching key. Return false if the key is absent."
+    },
+    {
+      "id": "h446-pilot-047",
+      "title": "Delete a binary search tree node",
+      "story": "Implement deletion in a binary search tree of unique integers. For a node with two children, replace its value with the smallest value in its right subtree."
+    },
+    {
+      "id": "h446-pilot-048",
+      "title": "Hash table deletion markers",
+      "story": "Maintain unique non-negative integer keys in a five-slot hash table. Use linear probing and deletion markers (tombstones) so that deleting one key does not hide other colliding keys."
     }
   ],
   "implementations": [
@@ -5398,6 +5438,1165 @@
           {
             "requirement_index": 3,
             "guidance": "Use foreach and call Send with each reference."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-041-csharp",
+      "challenge_id": "h446-pilot-041",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Three-dimensional arrays",
+        "req": [
+          "Declare the supplied three-dimensional stock array.",
+          "Allocate a result array with one entry per warehouse.",
+          "Use three nested loops to visit each stock cell and add it to its warehouse total.",
+          "Return and display the warehouse totals."
+        ],
+        "hints": [
+          "Use int[,,] with a separate index for each dimension.",
+          "Use GetLength(0) to find the number of warehouses.",
+          "Use GetLength(1) and GetLength(2) for the inner loop bounds.",
+          "Use string.Join to display the result array."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Two warehouses: 2,1,3,4 and 5,0,1,2",
+            "expected": "10,8",
+            "execution": {
+              "stdin": "",
+              "stdout": "10,8"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "One cell containing 7",
+            "expected": "7",
+            "execution": {
+              "stdin": "",
+              "stdout": "7",
+              "main": "Console.WriteLine(string.Join(\",\",Totals(new int[,,] {{{7}}})));"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Two warehouses with zero rows",
+            "expected": "0,0",
+            "execution": {
+              "stdin": "",
+              "stdout": "0,0",
+              "main": "Console.WriteLine(string.Join(\",\",Totals(new int[2,0,3])));"
+            }
+          }
+        ],
+        "reference": "int[,,] stock = new int[2,2,2];\n// Access a value with stock[b,r,c]",
+        "starter": "using System;\nclass Program\n{\n    // Implement Totals(int[,,] stock)\n    static void Main()\n    {\n        int[,,] stock = {{{2,1},{3,4}},{{5,0},{1,2}}};\n        // Display totals\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static int[] Totals(int[,,] stock)\n    {\n        int[] totals = new int[stock.GetLength(0)];\n        for (int b = 0; b < stock.GetLength(0); b++)\n            for (int r = 0; r < stock.GetLength(1); r++)\n                for (int c = 0; c < stock.GetLength(2); c++)\n                    totals[b] += stock[b,r,c];\n        return totals;\n    }\n    static void Main()\n    {\n        int[,,] stock = {{{2,1},{3,4}},{{5,0},{1,2}}}; Console.WriteLine(string.Join(\",\",Totals(stock)));\n    }\n}",
+        "design": [
+          "Allocate totals",
+          "Loop through warehouses",
+          "Loop through rows and shelves",
+          "Add each value to its warehouse total",
+          "Return totals"
+        ],
+        "trace": {
+          "scenario": "Trace the supplied cube. After each addition record b, r, c and totals[b].",
+          "headers": [
+            "Step",
+            "b",
+            "r",
+            "c",
+            "totals[b]"
+          ],
+          "rows": [
+            [
+              "1",
+              "0",
+              "0",
+              "0",
+              "2"
+            ],
+            [
+              "2",
+              "0",
+              "0",
+              "1",
+              "3"
+            ],
+            [
+              "3",
+              "0",
+              "1",
+              "0",
+              "6"
+            ],
+            [
+              "4",
+              "0",
+              "1",
+              "1",
+              "10"
+            ],
+            [
+              "5",
+              "1",
+              "0",
+              "0",
+              "5"
+            ],
+            [
+              "6",
+              "1",
+              "0",
+              "1",
+              "5"
+            ],
+            [
+              "7",
+              "1",
+              "1",
+              "0",
+              "6"
+            ],
+            [
+              "8",
+              "1",
+              "1",
+              "1",
+              "8"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Three-dimensional arrays"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use int[,,] with a separate index for each dimension."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Use GetLength(0) to find the number of warehouses."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Use GetLength(1) and GetLength(2) for the inner loop bounds."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Use string.Join to display the result array."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-042-csharp",
+      "challenge_id": "h446-pilot-042",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Tuples",
+        "req": [
+          "Represent the position and each offset using two-element named tuples.",
+          "Write Move to return a new position tuple without changing its parameters.",
+          "Write Walk to apply an array of offsets in order.",
+          "Display the final x and y values separated by a comma."
+        ],
+        "hints": [
+          "Use (int x, int y) and (int dx, int dy).",
+          "Return (point.x + offset.dx, point.y + offset.dy).",
+          "Keep a position variable and replace it with each Move result.",
+          "Access the named fields rather than formatting the whole tuple."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Start 2,3; moves 1,-2; -3,4; 2,0",
+            "expected": "2,5",
+            "execution": {
+              "stdin": "",
+              "stdout": "2,5"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "Start -1,4; no moves",
+            "expected": "-1,4",
+            "execution": {
+              "stdin": "",
+              "stdout": "-1,4",
+              "main": "Show(Walk((-1,4),new (int dx,int dy)[0]));"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "Start 0,0; offset -2,-3",
+            "expected": "-2,-3",
+            "execution": {
+              "stdin": "",
+              "stdout": "-2,-3",
+              "main": "Show(Walk((0,0),new (int dx,int dy)[] {(-2,-3)}));"
+            }
+          }
+        ],
+        "reference": "(int x, int y) point = (2,3);\n(int dx, int dy) offset = (1,-2);",
+        "starter": "using System;\nclass Program\n{\n    // Implement Move, Walk and Show\n    static void Main()\n    {\n        // Walk from (2,3) with offsets (1,-2), (-3,4), (2,0)\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static (int x, int y) Move((int x, int y) point, (int dx, int dy) offset)\n    {\n        return (point.x + offset.dx, point.y + offset.dy);\n    }\n    static (int x, int y) Walk((int x, int y) start, (int dx, int dy)[] moves)\n    {\n        var position = start;\n        foreach (var move in moves) position = Move(position, move);\n        return position;\n    }\n    static void Show((int x, int y) point)\n    {\n        Console.WriteLine(point.x + \",\" + point.y);\n    }\n    static void Main()\n    {\n        Show(Walk((2,3),new (int dx,int dy)[] {(1,-2),(-3,4),(2,0)}));\n    }\n}",
+        "design": [
+          "Store initial position",
+          "Read next offset tuple",
+          "Return updated coordinate tuple",
+          "Repeat then display final position"
+        ],
+        "trace": {
+          "scenario": "Starting at (2,3), apply the model offsets in order. Record x and y after each move.",
+          "headers": [
+            "Stage",
+            "x",
+            "y"
+          ],
+          "rows": [
+            [
+              "Initial",
+              "2",
+              "3"
+            ],
+            [
+              "(1,-2)",
+              "3",
+              "1"
+            ],
+            [
+              "(-3,4)",
+              "0",
+              "5"
+            ],
+            [
+              "(2,0)",
+              "2",
+              "5"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Tuples"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use (int x, int y) and (int dx, int dy)."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Return (point.x + offset.dx, point.y + offset.dy)."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Keep a position variable and replace it with each Move result."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Access the named fields rather than formatting the whole tuple."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-043-csharp",
+      "challenge_id": "h446-pilot-043",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Recursion versus iteration",
+        "req": [
+          "Write Recursive with a base case n=0 returning 1; count every call including the base case.",
+          "Write Iterative with a running product, counting each loop iteration.",
+          "Display both results, followed by the recursive call count and iterative iteration count.",
+          "Explain the call-stack space difference: recursive O(n) versus iterative O(1) auxiliary space for these implementations."
+        ],
+        "hints": [
+          "Pass a counter by ref and increment before testing the base case.",
+          "Start the product at 1 and loop from 1 through n.",
+          "Call both functions with the same n and compare their returned values.",
+          "Each active recursive invocation needs its own call frame; the loop reuses local variables."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "n=4: recursive result, iterative result, calls, iterations",
+            "expected": "24; 24; 5; 4",
+            "execution": {
+              "stdin": "",
+              "stdout": "24\n24\n5\n4"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "n=0",
+            "expected": "1; 1; 1; 0",
+            "execution": {
+              "stdin": "",
+              "stdout": "1\n1\n1\n0",
+              "main": "Compare(0);"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "n=10",
+            "expected": "3628800; 3628800; 11; 10",
+            "execution": {
+              "stdin": "",
+              "stdout": "3628800\n3628800\n11\n10",
+              "main": "Compare(10);"
+            }
+          }
+        ],
+        "reference": "if (n == 0) return 1;\n// Recursive multiplication, or use a running product in a loop",
+        "starter": "using System;\nclass Program\n{\n    // Implement Recursive, Iterative and Compare\n    static void Main()\n    {\n        // Compare(4)\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static int Recursive(int n, ref int calls)\n    {\n        calls++;\n        if (n == 0) return 1;\n        return n * Recursive(n-1,ref calls);\n    }\n    static int Iterative(int n, out int iterations)\n    {\n        iterations = 0;\n        int result = 1;\n        for (int i = 1; i <= n; i++)\n        {\n            result *= i;\n            iterations++;\n        }\n        return result;\n    }\n    static void Compare(int n)\n    {\n        int calls = 0;\n        int a = Recursive(n,ref calls);\n        int b = Iterative(n,out int iterations);\n        Console.WriteLine(a);\n        Console.WriteLine(b);\n        Console.WriteLine(calls);\n        Console.WriteLine(iterations);\n    }\n    static void Main()\n    {\n        Compare(4);\n    }\n}",
+        "design": [
+          "Call recursive factorial and count invocations",
+          "Call iterative factorial and count iterations",
+          "Display both results and counts",
+          "Compare call-stack usage"
+        ],
+        "trace": {
+          "scenario": "For n=4, trace the iterative implementation. Record result and iterations before the loop and after each multiplication.",
+          "headers": [
+            "Stage",
+            "result",
+            "iterations"
+          ],
+          "rows": [
+            [
+              "Initial",
+              "1",
+              "0"
+            ],
+            [
+              "i=1",
+              "1",
+              "1"
+            ],
+            [
+              "i=2",
+              "2",
+              "2"
+            ],
+            [
+              "i=3",
+              "6",
+              "3"
+            ],
+            [
+              "i=4",
+              "24",
+              "4"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Recursion versus iteration"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Pass a counter by ref and increment before testing the base case."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Start the product at 1 and loop from 1 through n."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Call both functions with the same n and compare their returned values."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Each active recursive invocation needs its own call frame; the loop reuses local variables."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-044-csharp",
+      "challenge_id": "h446-pilot-044",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Big O operation counts",
+        "req": [
+          "Count one operation for the constant example and one per halving while k>1 for the logarithmic example.",
+          "Count iterations of a single n-step loop and of two nested n-step loops.",
+          "Count 2^n iterations using a bounded loop; display all five counts in the given order.",
+          "Identify the growth classes O(1), O(log n), O(n), O(n²) and O(2^n); explain why operation counts illustrate but do not alone prove a complexity class."
+        ],
+        "hints": [
+          "Start k at n and use integer division by two.",
+          "Increment one counter inside each relevant loop body.",
+          "For n up to 12, 1 << n equals 2^n without overflow.",
+          "Compare how the formulas change as n increases; quadratic is one example of polynomial growth."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "n=4",
+            "expected": "1,2,4,16,16",
+            "execution": {
+              "stdin": "",
+              "stdout": "1,2,4,16,16"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "n=1",
+            "expected": "1,0,1,1,2",
+            "execution": {
+              "stdin": "",
+              "stdout": "1,0,1,1,2",
+              "main": "Show(1);"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "n=8",
+            "expected": "1,3,8,64,256",
+            "execution": {
+              "stdin": "",
+              "stdout": "1,3,8,64,256",
+              "main": "Show(8);"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "n=12",
+            "expected": "1,3,12,144,4096",
+            "execution": {
+              "stdin": "",
+              "stdout": "1,3,12,144,4096",
+              "main": "Show(12);"
+            }
+          }
+        ],
+        "reference": "for (int k = n; k > 1; k /= 2)\n{\n    // Count one halving\n}",
+        "starter": "using System;\nclass Program\n{\n    // Implement Counts and Show\n    static void Main()\n    {\n        // Show(4)\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static int[] Counts(int n)\n    {\n        int constant = 1, logarithmic = 0, linear = 0;\n        int quadratic = 0, exponential = 0;\n        for (int k = n; k > 1; k /= 2) logarithmic++;\n        for (int i = 0; i < n; i++) linear++;\n        for (int i = 0; i < n; i++)\n            for (int j = 0; j < n; j++) quadratic++;\n        for (int i = 0; i < (1 << n); i++) exponential++;\n        return new int[] {constant,logarithmic,linear,quadratic,exponential};\n    }\n    static void Show(int n)\n    {\n        Console.WriteLine(string.Join(\",\",Counts(n)));\n    }\n    static void Main()\n    {\n        Show(4);\n    }\n}",
+        "design": [
+          "Count constant operation",
+          "Count halvings",
+          "Count single-loop steps",
+          "Count nested-loop steps",
+          "Count exponential loop steps",
+          "Display and compare growth classes"
+        ],
+        "trace": {
+          "scenario": "For each listed n, give the five counts produced by Counts(n). The logarithmic count uses integer halving until k is 1.",
+          "headers": [
+            "n",
+            "constant",
+            "logarithmic",
+            "linear",
+            "quadratic",
+            "exponential"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "0",
+              "1",
+              "1",
+              "2"
+            ],
+            [
+              "2",
+              "1",
+              "1",
+              "2",
+              "4",
+              "4"
+            ],
+            [
+              "4",
+              "1",
+              "2",
+              "4",
+              "16",
+              "16"
+            ],
+            [
+              "8",
+              "1",
+              "3",
+              "8",
+              "64",
+              "256"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Big O operation counts"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Start k at n and use integer division by two."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Increment one counter inside each relevant loop body."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "For n up to 12, 1 << n equals 2^n without overflow."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Compare how the formulas change as n increases; quadratic is one example of polynomial growth."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-045-csharp",
+      "challenge_id": "h446-pilot-045",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Directed graphs",
+        "req": [
+          "Create DirectedGraph with one private adjacency list per vertex.",
+          "Implement AddEdge without duplicates and RemoveEdge returning whether the edge existed.",
+          "Implement breadth-first Traverse using a queue and visited flags; follow only outgoing edges.",
+          "Mark a vertex when enqueued and display reachable vertices in discovery order."
+        ],
+        "hints": [
+          "Allocate and initialise an array of List<int>.",
+          "Update only edges[a], not edges[b].",
+          "Start from the given vertex and process outgoing neighbours in insertion order.",
+          "Mark before enqueuing to avoid revisiting cycles or adding duplicates."
+        ],
+        "tests": [
+          {
+            "type": "Cycle and deletion",
+            "input": "Model graph, traverse 0, remove 0->1, traverse again",
+            "expected": "0,1,2,3; True; 0,2,3",
+            "execution": {
+              "stdin": "",
+              "stdout": "0,1,2,3\nTrue\n0,2,3"
+            }
+          },
+          {
+            "type": "Direction",
+            "input": "Add 0->1, traverse 1",
+            "expected": "1",
+            "execution": {
+              "stdin": "",
+              "stdout": "1",
+              "main": "DirectedGraph g=new DirectedGraph(2); g.AddEdge(0,1); Console.WriteLine(g.Traverse(1));"
+            }
+          },
+          {
+            "type": "Missing edge",
+            "input": "Remove absent 0->1",
+            "expected": "False",
+            "execution": {
+              "stdin": "",
+              "stdout": "False",
+              "main": "DirectedGraph g=new DirectedGraph(2); Console.WriteLine(g.RemoveEdge(0,1));"
+            }
+          },
+          {
+            "type": "Duplicate",
+            "input": "Add 0->1 twice; remove once; traverse 0",
+            "expected": "True; 0",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\n0",
+              "main": "DirectedGraph g=new DirectedGraph(2); g.AddEdge(0,1); g.AddEdge(0,1); Console.WriteLine(g.RemoveEdge(0,1)); Console.WriteLine(g.Traverse(0));"
+            }
+          }
+        ],
+        "reference": "private List<int>[] edges;\n// A directed edge a -> b changes only edges[a].",
+        "starter": "using System;\nusing System.Collections.Generic;\nclass DirectedGraph { /* adjacency lists and operations */ }\nclass Program { static void Main() { /* test */ } }",
+        "code": "using System;\nusing System.Collections.Generic;\nclass DirectedGraph\n{\n    private List<int>[] edges;\n    public DirectedGraph(int n)\n    {\n        edges = new List<int>[n];\n        for (int i = 0; i < n; i++) edges[i] = new List<int>();\n    }\n    public void AddEdge(int a, int b)\n    {\n        if (!edges[a].Contains(b)) edges[a].Add(b);\n    }\n    public bool RemoveEdge(int a, int b) { return edges[a].Remove(b); }\n    public string Traverse(int start)\n    {\n        bool[] seen = new bool[edges.Length];\n        Queue<int> pending = new Queue<int>();\n        List<int> order = new List<int>();\n        seen[start] = true;\n        pending.Enqueue(start);\n        while (pending.Count > 0)\n        {\n            int u = pending.Dequeue();\n            order.Add(u);\n            foreach (int v in edges[u])\n                if (!seen[v]) { seen[v] = true; pending.Enqueue(v); }\n        }\n        return string.Join(\",\",order);\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        DirectedGraph g = new DirectedGraph(4);\n        g.AddEdge(0,1); g.AddEdge(0,2); g.AddEdge(1,3);\n        g.AddEdge(2,3); g.AddEdge(3,0);\n        Console.WriteLine(g.Traverse(0));\n        Console.WriteLine(g.RemoveEdge(0,1));\n        Console.WriteLine(g.Traverse(0));\n    }\n}",
+        "classes": [
+          {
+            "name": "DirectedGraph",
+            "fields": [
+              "− edges : List<int>[]"
+            ],
+            "methods": [
+              "+ DirectedGraph(n)",
+              "+ AddEdge(a,b) : void",
+              "+ RemoveEdge(a,b) : bool",
+              "+ Traverse(start) : string"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Trace the first Traverse(0) in Main, before removing any edge. After each vertex is processed, record the queue front-to-rear and the visited output order. Use commas without spaces and empty for an empty queue.",
+          "headers": [
+            "Vertex",
+            "Queue",
+            "Output"
+          ],
+          "rows": [
+            [
+              "0",
+              "1,2",
+              "0"
+            ],
+            [
+              "1",
+              "2,3",
+              "0,1"
+            ],
+            [
+              "2",
+              "3",
+              "0,1,2"
+            ],
+            [
+              "3",
+              "empty",
+              "0,1,2,3"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Directed graphs"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Allocate and initialise an array of List<int>."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Update only edges[a], not edges[b]."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Start from the given vertex and process outgoing neighbours in insertion order."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Mark before enqueuing to avoid revisiting cycles or adding duplicates."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-046-csharp",
+      "challenge_id": "h446-pilot-046",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Linked list insertion and deletion",
+        "req": [
+          "Create Node and IntList with a private head; implement AddFirst.",
+          "Implement InsertAfter, preserving the remainder of the list.",
+          "Implement Remove, correctly handling the head, middle and tail.",
+          "Return false for an absent key and implement Values to inspect list order."
+        ],
+        "hints": [
+          "Link a new first node to the previous head.",
+          "Locate the first key, link the new node to the old successor, then update the found node's Next.",
+          "Track the previous reference. Change head for a head deletion, otherwise bypass the removed node.",
+          "Traverse until null; stop after the first match."
+        ],
+        "tests": [
+          {
+            "type": "Middle",
+            "input": "Build 4,8; insert 6 after 4; remove 6",
+            "expected": "True; 4,6,8; True; 4,8",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\n4,6,8\nTrue\n4,8"
+            }
+          },
+          {
+            "type": "Head and tail",
+            "input": "Build 4,8; remove 4 then 8",
+            "expected": "True; 8; True; empty",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\n8\nTrue\nempty",
+              "main": "IntList l=new IntList(); l.AddFirst(8); l.AddFirst(4); Console.WriteLine(l.Remove(4)); Console.WriteLine(l.Values()); Console.WriteLine(l.Remove(8)); Console.WriteLine(l.Values());"
+            }
+          },
+          {
+            "type": "Absent",
+            "input": "Empty list: insert after 4 and remove 4",
+            "expected": "False; False; empty",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\nFalse\nempty",
+              "main": "IntList l=new IntList(); Console.WriteLine(l.InsertAfter(4,6)); Console.WriteLine(l.Remove(4)); Console.WriteLine(l.Values());"
+            }
+          },
+          {
+            "type": "Tail insertion",
+            "input": "Insert 9 after last node 8",
+            "expected": "True; 8,9",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\n8,9",
+              "main": "IntList l=new IntList(); l.AddFirst(8); Console.WriteLine(l.InsertAfter(8,9)); Console.WriteLine(l.Values());"
+            }
+          }
+        ],
+        "reference": "Node item = new Node(value);\nitem.Next = n.Next;\nn.Next = item;",
+        "starter": "using System;\nclass Node { /* value and Next */ }\nclass IntList { /* list operations */ }\nclass Program { static void Main() { /* test */ } }",
+        "code": "using System;\nclass Node\n{\n    public int Value;\n    public Node Next;\n    public Node(int value) { Value = value; }\n}\nclass IntList\n{\n    private Node head;\n    public void AddFirst(int value)\n    {\n        Node n = new Node(value); n.Next = head; head = n;\n    }\n    public bool InsertAfter(int key, int value)\n    {\n        for (Node n = head; n != null; n = n.Next)\n            if (n.Value == key)\n            {\n                Node item = new Node(value);\n                item.Next = n.Next;\n                n.Next = item;\n                return true;\n            }\n        return false;\n    }\n    public bool Remove(int key)\n    {\n        Node previous = null;\n        for (Node n = head; n != null; n = n.Next)\n        {\n            if (n.Value == key)\n            {\n                if (previous == null) head = n.Next;\n                else previous.Next = n.Next;\n                return true;\n            }\n            previous = n;\n        }\n        return false;\n    }\n    public string Values()\n    {\n        string result = \"\";\n        for (Node n = head; n != null; n = n.Next)\n            result += (result == \"\" ? \"\" : \",\") + n.Value;\n        return result == \"\" ? \"empty\" : result;\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        IntList l = new IntList();\n        l.AddFirst(8); l.AddFirst(4);\n        Console.WriteLine(l.InsertAfter(4,6));\n        Console.WriteLine(l.Values());\n        Console.WriteLine(l.Remove(6));\n        Console.WriteLine(l.Values());\n    }\n}",
+        "classes": [
+          {
+            "name": "Node",
+            "fields": [
+              "+ Value : int",
+              "+ Next : Node"
+            ],
+            "methods": [
+              "+ Node(value)"
+            ]
+          },
+          {
+            "name": "IntList",
+            "fields": [
+              "− head : Node"
+            ],
+            "methods": [
+              "+ AddFirst(value) : void",
+              "+ InsertAfter(key,value) : bool",
+              "+ Remove(key) : bool",
+              "+ Values() : string"
+            ],
+            "association": "Head and Next references link the list"
+          }
+        ],
+        "trace": {
+          "scenario": "Trace the list in Main after each listed operation. Record the head value, full list order with comma-separated values and the Boolean return where applicable.",
+          "headers": [
+            "Operation",
+            "Head",
+            "List",
+            "Return"
+          ],
+          "rows": [
+            [
+              "AddFirst(8)",
+              "8",
+              "8",
+              "—"
+            ],
+            [
+              "AddFirst(4)",
+              "4",
+              "4,8",
+              "—"
+            ],
+            [
+              "InsertAfter(4,6)",
+              "4",
+              "4,6,8",
+              "True"
+            ],
+            [
+              "Remove(6)",
+              "4",
+              "4,8",
+              "True"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Linked list insertion and deletion"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Link a new first node to the previous head."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Locate the first key, link the new node to the old successor, then update the found node's Next."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Track the previous reference. Change head for a head deletion, otherwise bypass the removed node."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Traverse until null; stop after the first match."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-047-csharp",
+      "challenge_id": "h446-pilot-047",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Binary search tree deletion",
+        "req": [
+          "Implement Node and a recursive Insert that returns the subtree root.",
+          "Write recursive Delete, following the correct branch and returning null for a missing subtree.",
+          "Handle deletion of a leaf or a node with one child by returning the surviving child or null.",
+          "For two children, copy the in-order successor and delete that successor from the right subtree.",
+          "Assign returned roots to their parent references; implement InOrder to verify the ordering."
+        ],
+        "hints": [
+          "Return the unchanged node after linking the recursively returned child.",
+          "Compare key with n.Value before handling the matching node.",
+          "If left is null return right, and vice versa.",
+          "Follow left links from n.Right until none remain, copy the value, and recursively remove it.",
+          "Update the actual root in the public method as well as child pointers in recursion."
+        ],
+        "tests": [
+          {
+            "type": "Two children",
+            "input": "Model tree; delete root 8",
+            "expected": "10; 3,10,11,12,14",
+            "execution": {
+              "stdin": "",
+              "stdout": "10\n3,10,11,12,14"
+            }
+          },
+          {
+            "type": "Leaf",
+            "input": "Insert 5,3,7; delete 3",
+            "expected": "5,7",
+            "execution": {
+              "stdin": "",
+              "stdout": "5,7",
+              "main": "Tree t=new Tree(); foreach(int v in new int[]{5,3,7}) t.Insert(v); t.Delete(3); Console.WriteLine(t.InOrder());"
+            }
+          },
+          {
+            "type": "One child",
+            "input": "Insert 5,3; delete 5",
+            "expected": "3; 3",
+            "execution": {
+              "stdin": "",
+              "stdout": "3\n3",
+              "main": "Tree t=new Tree(); t.Insert(5); t.Insert(3); t.Delete(5); Console.WriteLine(t.Root()); Console.WriteLine(t.InOrder());"
+            }
+          },
+          {
+            "type": "Missing key",
+            "input": "Insert 5; delete 9",
+            "expected": "5",
+            "execution": {
+              "stdin": "",
+              "stdout": "5",
+              "main": "Tree t=new Tree(); t.Insert(5); t.Delete(9); Console.WriteLine(t.InOrder());"
+            }
+          },
+          {
+            "type": "Empty root",
+            "input": "Insert 5 then delete 5",
+            "expected": "empty; empty",
+            "execution": {
+              "stdin": "",
+              "stdout": "empty\nempty",
+              "main": "Tree t=new Tree(); t.Insert(5); t.Delete(5); Console.WriteLine(t.Root()); Console.WriteLine(t.InOrder());"
+            }
+          }
+        ],
+        "reference": "if (n.Left == null) return n.Right;\nif (n.Right == null) return n.Left;\n// Otherwise find the in-order successor.",
+        "starter": "using System;\nusing System.Collections.Generic;\nclass Node { /* value and child references */ }\nclass Tree { /* Insert, Delete, InOrder and Root */ }\nclass Program { static void Main() { /* test */ } }",
+        "code": "using System;\nusing System.Collections.Generic;\nclass Node\n{\n    public int Value;\n    public Node Left, Right;\n    public Node(int value) { Value = value; }\n}\nclass Tree\n{\n    private Node root;\n    public void Insert(int key) { root = Insert(root,key); }\n    private Node Insert(Node n, int key)\n    {\n        if (n == null) return new Node(key);\n        if (key < n.Value) n.Left = Insert(n.Left,key);\n        else if (key > n.Value) n.Right = Insert(n.Right,key);\n        return n;\n    }\n    public void Delete(int key) { root = Delete(root,key); }\n    private Node Delete(Node n, int key)\n    {\n        if (n == null) return null;\n        if (key < n.Value) n.Left = Delete(n.Left,key);\n        else if (key > n.Value) n.Right = Delete(n.Right,key);\n        else\n        {\n            if (n.Left == null) return n.Right;\n            if (n.Right == null) return n.Left;\n            Node successor = n.Right;\n            while (successor.Left != null) successor = successor.Left;\n            n.Value = successor.Value;\n            n.Right = Delete(n.Right,successor.Value);\n        }\n        return n;\n    }\n    public string InOrder()\n    {\n        List<int> values = new List<int>();\n        Visit(root,values);\n        return values.Count == 0 ? \"empty\" : string.Join(\",\",values);\n    }\n    private void Visit(Node n, List<int> values)\n    {\n        if (n == null) return;\n        Visit(n.Left,values); values.Add(n.Value); Visit(n.Right,values);\n    }\n    public string Root() { return root == null ? \"empty\" : root.Value.ToString(); }\n}\nclass Program\n{\n    static void Main()\n    {\n        Tree t = new Tree();\n        foreach (int v in new int[] {8,3,12,10,14,11}) t.Insert(v);\n        t.Delete(8);\n        Console.WriteLine(t.Root());\n        Console.WriteLine(t.InOrder());\n    }\n}",
+        "classes": [
+          {
+            "name": "Node",
+            "fields": [
+              "+ Value : int",
+              "+ Left : Node",
+              "+ Right : Node"
+            ],
+            "methods": [
+              "+ Node(value)"
+            ]
+          },
+          {
+            "name": "Tree",
+            "fields": [
+              "− root : Node"
+            ],
+            "methods": [
+              "+ Insert(key) : void",
+              "+ Delete(key) : void",
+              "+ InOrder() : string",
+              "+ Root() : string"
+            ],
+            "association": "Tree references its root; nodes reference their children"
+          }
+        ],
+        "trace": {
+          "scenario": "Build the tree in Main, then delete 8. Record the root value and the in-order traversal only at the two complete states (before and after deletion). Use commas without spaces.",
+          "headers": [
+            "Stage",
+            "Root",
+            "In-order"
+          ],
+          "rows": [
+            [
+              "Before deletion",
+              "8",
+              "3,8,10,11,12,14"
+            ],
+            [
+              "After Delete(8)",
+              "10",
+              "3,10,11,12,14"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Binary search tree deletion"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Return the unchanged node after linking the recursively returned child."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Compare key with n.Value before handling the matching node."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "If left is null return right, and vice versa."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Follow left links from n.Right until none remain, copy the value, and recursively remove it."
+          },
+          {
+            "requirement_index": 4,
+            "guidance": "Update the actual root in the public method as well as child pointers in recursion."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-048-csharp",
+      "challenge_id": "h446-pilot-048",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Hash table deletion",
+        "req": [
+          "Store keys and slot states: 0 never used, 1 occupied, 2 deleted.",
+          "Implement Find with bounded linear probing; stop only at a never-used slot or after five probes.",
+          "Implement Add, rejecting duplicates before reusing the first available slot.",
+          "Implement Remove by finding the key and marking its slot deleted; return false if absent.",
+          "Test a collision chain, a deletion and reuse of a deleted slot."
+        ],
+        "hints": [
+          "A separate state array allows zero as a valid key.",
+          "Skip deleted markers during a search; use modulo to wrap around.",
+          "Search for an existing key before probing for an unused or deleted slot.",
+          "Do not reset deleted slots to never-used, because later keys may still need to be found.",
+          "Add 4, 9, 14; remove 9, find 14, add 19 and find 19."
+        ],
+        "tests": [
+          {
+            "type": "Collision chain",
+            "input": "Add 4,9,14; remove 9; find 14; add 19; find 19",
+            "expected": "True; 1; True; 0",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\n1\nTrue\n0"
+            }
+          },
+          {
+            "type": "Duplicate after tombstone",
+            "input": "Add 4,9; remove 4; add 9 again",
+            "expected": "False; 0",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\n0",
+              "main": "HashTable t=new HashTable(); t.Add(4); t.Add(9); t.Remove(4); Console.WriteLine(t.Add(9)); Console.WriteLine(t.Find(9));"
+            }
+          },
+          {
+            "type": "Full and reuse",
+            "input": "Fill 0..4; add 5; remove 2; add 5; find 5",
+            "expected": "False; True; True; 2",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\nTrue\nTrue\n2",
+              "main": "HashTable t=new HashTable(); for(int i=0;i<5;i++) t.Add(i); Console.WriteLine(t.Add(5)); Console.WriteLine(t.Remove(2)); Console.WriteLine(t.Add(5)); Console.WriteLine(t.Find(5));"
+            }
+          },
+          {
+            "type": "Missing",
+            "input": "Remove 7 from empty table; find 7",
+            "expected": "False; -1",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\n-1",
+              "main": "HashTable t=new HashTable(); Console.WriteLine(t.Remove(7)); Console.WriteLine(t.Find(7));"
+            }
+          }
+        ],
+        "reference": "// 0 = never used, 1 = occupied, 2 = deleted\nif (state[i] == 0) return -1;",
+        "starter": "using System;\nclass HashTable { /* key and state arrays, Find, Add, Remove */ }\nclass Program { static void Main() { /* test */ } }",
+        "code": "using System;\nclass HashTable\n{\n    private int[] keys = new int[5];\n    // 0 = never used, 1 = occupied, 2 = deleted\n    private int[] state = new int[5];\n    public int Find(int key)\n    {\n        int start = key % keys.Length;\n        for (int step = 0; step < keys.Length; step++)\n        {\n            int i = (start + step) % keys.Length;\n            if (state[i] == 0) return -1;\n            if (state[i] == 1 && keys[i] == key) return i;\n        }\n        return -1;\n    }\n    public bool Add(int key)\n    {\n        if (Find(key) != -1) return false;\n        int start = key % keys.Length;\n        for (int step = 0; step < keys.Length; step++)\n        {\n            int i = (start + step) % keys.Length;\n            if (state[i] != 1)\n            {\n                keys[i] = key; state[i] = 1; return true;\n            }\n        }\n        return false;\n    }\n    public bool Remove(int key)\n    {\n        int i = Find(key);\n        if (i == -1) return false;\n        state[i] = 2;\n        return true;\n    }\n    public string States() { return string.Join(\",\",state); }\n}\nclass Program\n{\n    static void Main()\n    {\n        HashTable t = new HashTable();\n        t.Add(4); t.Add(9); t.Add(14);\n        Console.WriteLine(t.Remove(9));\n        Console.WriteLine(t.Find(14));\n        Console.WriteLine(t.Add(19));\n        Console.WriteLine(t.Find(19));\n    }\n}",
+        "classes": [
+          {
+            "name": "HashTable",
+            "fields": [
+              "− keys : int[]",
+              "− state : int[]"
+            ],
+            "methods": [
+              "+ Find(key) : int",
+              "+ Add(key) : bool",
+              "+ Remove(key) : bool",
+              "+ States() : string"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Trace the model sequence. Record slot states in index order 0 to 4 as comma-separated integers without spaces and each operation's return value.",
+          "headers": [
+            "Operation",
+            "States",
+            "Return"
+          ],
+          "rows": [
+            [
+              "Add(4)",
+              "0,0,0,0,1",
+              "True"
+            ],
+            [
+              "Add(9)",
+              "1,0,0,0,1",
+              "True"
+            ],
+            [
+              "Add(14)",
+              "1,1,0,0,1",
+              "True"
+            ],
+            [
+              "Remove(9)",
+              "2,1,0,0,1",
+              "True"
+            ],
+            [
+              "Find(14)",
+              "2,1,0,0,1",
+              "1"
+            ],
+            [
+              "Add(19)",
+              "1,1,0,0,1",
+              "True"
+            ],
+            [
+              "Find(19)",
+              "1,1,0,0,1",
+              "0"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Hash table deletion"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "A separate state array allows zero as a valid key."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Skip deleted markers during a search; use modulo to wrap around."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Search for an existing key before probing for an unused or deleted slot."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Do not reset deleted slots to never-used, because later keys may still need to be found."
+          },
+          {
+            "requirement_index": 4,
+            "guidance": "Add 4, 9, 14; remove 9, find 14, add 19 and find 19."
           }
         ]
       }
