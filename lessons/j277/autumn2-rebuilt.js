@@ -3520,8 +3520,17 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
  function load(number,mode,dataVersion="20261025-exit-why-057"){
   const n=Number(number),from=String(number);
   fetch("../autumn2-"+from+".json?v="+encodeURIComponent(dataVersion),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Cannot load lesson data");return r.json()}).then(async all=>{
-   const data=all[String(number)];if(!data)throw Error("Missing lesson "+number);
+   let data=all[String(number)];if(!data)throw Error("Missing lesson "+number);
    await applyJ277Retrieval(data,number);
+   if(String(number)==="155"&&new URLSearchParams(location.search).get("central-delivery")==="1"){
+     const central=await import("/data/database/shared-curriculum-read-model.mjs");
+     const sources=Object.fromEntries(await Promise.all(Object.keys(central.curriculumFields).map(async name=>{
+       const response=await fetch("/data/database/"+name+".csv",{cache:"no-store"});
+       if(!response.ok)throw Error("Shared curriculum unavailable "+name);
+       return [name,await response.text()];
+     })));
+     data=central.applyPilotClassroom(data,central.resolvePilotDelivery(sources));
+   }
 
    if(!Array.isArray(data.r)||data.r.length!==4||!Array.isArray(data.v)||data.v.length<3||!Array.isArray(data.e)||data.e.length<(data.isAssessment?1:3))throw Error("Incomplete lesson "+number);
    if(interleaveY10[String(number)] && !data.isAssessment) data.k={...data.k,...interleaveY10[String(number)]};

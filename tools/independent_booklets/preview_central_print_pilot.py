@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 import fitz
-from preview_j277_shared_retrieval import ROOT, gold, connect, reconcile_learning
+from preview_j277_shared_retrieval import ROOT, gold, connect
 
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -32,31 +32,19 @@ def main():
     assert refs["lesson"]["course"]=="J277" and refs["lesson"]["lesson_id"]=="155"
     for p,h in source["sources"].items():
         assert digest(ROOT/p)==h,("Source changed since export",p)
-    # Reuse existing exact-match reconciliation, supplying its input from the
-    # shared selector's export instead of rereading/reselecting curriculum CSVs.
-    key="155"
-    register={key:{
-        "preview_objective_orders":";".join(refs["objectives"]["orders"]),
-        "preview_knowledge_orders":";".join(refs["knowledge"]["orders"]),
-        "preview_vocabulary_pool_orders":";".join(refs["vocabulary"]["orders"])
-    }}
-    tables={}
-    for filename,category,columns in [
-        ("objectives.csv","objectives",("objective_text",)),
-        ("new_learning.csv","knowledge",("stage_title","teaching_text")),
-        ("vocabulary.csv","vocabulary",("term","definition"))
-    ]:
-        orders=refs[category]["orders"]
-        values=shared[category]
-        assert len(orders)==len(values) and len(set(orders))==len(orders)
-        tables[filename]={(key,order):dict(zip(columns,[value] if len(columns)==1 else value))
-                          for order,value in zip(orders,values)}
     original=gold.source(n)
     baseline=copy.deepcopy(original)
     current=copy.deepcopy(original)
     used=connect(current,source,n)
     assert used==refs["retrieval"]["question_ids"]
-    report=reconcile_learning(current,source,n,(register,tables))
+    # Stable record relationships, not matching text. These are the selected
+    # database-owned values from the same resolver as Lesson and Learn.
+    for field,category in [("o","objectives"),("c","knowledge"),("v","vocabulary")]:
+        assert len(shared[category])==len(refs[category]["orders"])
+        current[field]=copy.deepcopy(shared[category])
+    report={"mode":"stable_reference_selection","objectives":len(current["o"]),
+            "knowledge":len(current["c"]),"vocabulary":len(current["v"]),
+            "dependencies":shared["dependencies"],"unconnected":shared["unconnected"]}
     permitted={"printDoNow","r","o","c","v"}
     assert {k:v for k,v in current.items() if k not in permitted}=={k:v for k,v in original.items() if k not in permitted}
     assert current["printDoNow"][3]==original["printDoNow"][3]
@@ -83,7 +71,7 @@ def main():
     result={"status":"review_only","id":"j277-155","shared_retrieval":used,
         "learning_reconciliation":report,"source_hashes":source["sources"],
         "preserved_legacy_sections":["Code First","worked examples","guided and independent practice","visuals","marking guidance","Q4"],
-        "existing_print_slot_limits":{"objectives":2,"knowledge":5,"vocabulary":4},
+        "existing_print_slot_limits":{"objectives":"all_selected_or_flag_overflow","knowledge":5,"vocabulary":4},
         "outputs":results,"visual_review_required":True}
     (out/"report.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(result,indent=2))
