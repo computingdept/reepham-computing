@@ -114,3 +114,25 @@ Public-source research only; no assumption about current internal financial posi
 - [DfE AI and data protection guidance](https://www.gov.uk/guidance/data-protection-in-schools/generative-artificial-intelligence-ai-and-data-protection-in-schools): use approved environments, permissions and source safeguards; pilot should avoid personal pupil data.
 
 Presentation implications: show a concrete improvement and continuity of provision, then explain the limited trial, its costs and safeguards. Distinguish time released for educational work from actual cash-releasing savings. No reduction in staffing, SEND entitlement, specialist teaching or PPA assumed. Compare against current departmental workflow and existing tools (including Oak); no speculative Trust-wide savings projection. Agree capped expenditure, staff capacity, ownership, measures of net time saved including review/import, resource quality, repeat use and pupil access; stop or simplify if value is not established. No implementation change authorized.
+
+## Presentation concept checkpoint — 18 December 2026
+
+Working theme welcomed for further development: **Synergy 2030 — A curriculum of many colours**. Use a subtle multicoloured coat metaphor: individual schools, subjects and teachers retain their identity while contributing to a shared ambition. Original visual treatment; avoid excessive theatrical parody or copyrighted artwork/lyrics.
+
+The national curriculum reform programme offers a potential reason to act now. Explore coordinated preparation for the proposed 2028 changes rather than independent duplicated effort. AI, the Responsive Curriculum, Synergy Assist and Arbor are enabling mechanisms, not separate competing strategic ambitions. Verify the DfE timetable and Oak digital national curriculum/data-model developments against official sources before finalising slides; do not duplicate emerging national infrastructure.
+
+Provisional ten-slide narrative:
+1. Any Dream Will Do? — from ambition to practical action.
+2. The national picture — reform, workload, inclusion and financial constraints.
+3. Countdown to 2028 — proposed national milestones, subject to confirmation.
+4. Many colours, one Trust — existing strengths and subject autonomy.
+5. Imagine if… — tested Responsive Curriculum wow moment.
+6. Better together — collaboration and reduced duplication.
+7. What about the cost? — distinguish cash savings from released capacity; evidence and costs required.
+8. Professional autonomy — retain PowerPoint and effective existing approaches.
+9. From dream to reality — bounded, low-disruption trial with willing teams.
+10. Synergy 2030 — permission to evaluate, ownership, capacity and success measures.
+
+Keep the previous wow-first approach: consider a brief live demonstration immediately after the opening slide, before the fuller national context. Timing must accommodate both AI and MIS and leave room for executive discussion. The ten slides are a candidate narrative, not a commitment to present every slide. Positive reputation and sharing good practice are possible consequences of demonstrated results, not claims of current impact.
+
+Key message: **Many schools. Many strengths. One Synergy.** Start small, prove value, scale what works. No change to pilot scope, live systems or agreed responsibilities; no presentation file created at this checkpoint.
