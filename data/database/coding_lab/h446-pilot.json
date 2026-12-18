@@ -2,9 +2,9 @@
   "manifest": {
     "schema_version": 1,
     "counts": {
-      "challenges": 96,
-      "implementations": 96,
-      "tests": 322
+      "challenges": 100,
+      "implementations": 100,
+      "tests": 334
     },
     "state": "h446_isolated_pilot"
   },
@@ -488,6 +488,26 @@
       "id": "h446-pilot-096",
       "title": "BST range query",
       "story": "Create a SearchTree class for unique integer keys, with Insert(int key) ignoring duplicates and Range(int low,int high) returning all keys between the inclusive bounds in ascending order as comma-separated values, or Empty if none or if low exceeds high. Use BST ordering to skip subtrees that cannot contain a match. Insert 8,3,12,1,6,10,14 and display Range(4,12)."
+    },
+    {
+      "id": "h446-pilot-097",
+      "title": "Adjacency matrix network",
+      "story": "A network of four vertices numbered 0 to 3 is represented by a Boolean adjacency matrix. Write AddEdge(bool[,] edges,int from,int to,bool directed), RemoveEdge(bool[,] edges,int from,int to,bool directed) and Neighbours(bool[,] edges,int vertex). Add and remove the specified edge, also changing the reverse edge if directed is false. Neighbours returns adjacent vertex numbers in ascending order separated by commas, or Empty. Assume valid vertex indices and no self-loops. Start with an empty matrix, add undirected 0–1 and directed 0→2, remove undirected 0–1, then display the neighbours of 0, 1 and 2 on separate lines."
+    },
+    {
+      "id": "h446-pilot-098",
+      "title": "Graph depth-first traversal",
+      "story": "Write DepthFirst(bool[,] edges,int start), returning the vertices reachable from start in recursive depth-first visit order, and TraverseAll(bool[,] edges), returning every vertex in depth-first order even when the graph is disconnected. The square Boolean adjacency matrix represents directed edges. Always consider neighbours in ascending vertex order; TraverseAll starts each new search at the lowest unvisited vertex. Use commas without spaces, or Empty for an empty graph in TraverseAll. Assume start is valid. Use five vertices with edges 0→1, 0→2, 1→2, 2→0 and 3→4. Display DepthFirst from 0, then TraverseAll."
+    },
+    {
+      "id": "h446-pilot-099",
+      "title": "Two-way network editor",
+      "story": "Create an UndirectedGraph class constructed with a positive vertex count. Store vertices numbered from 0 and use adjacency lists. AddEdge(int a,int b) adds a two-way connection and returns true, or false for an existing edge or self-loop. RemoveEdge(int a,int b) removes both directions and returns false if absent. Traverse(int start) returns breadth-first order as comma-separated vertices, examining neighbours in ascending numeric order. Assume all vertex indices are valid. In a four-vertex graph add 0–1, 0–2 and 1–3. Display Traverse(0), remove 0–1 and display Traverse(0) again."
+    },
+    {
+      "id": "h446-pilot-100",
+      "title": "Network components",
+      "story": "Create a Network class constructed with a non-negative number of vertices, numbered from 0. AddEdge(int a,int b) adds a two-way connection, ignoring repeated edges and self-loops. Components() returns every connected component, including isolated vertices. Within each component list vertex numbers in ascending order, separated by commas; separate components with semicolons, ordering them by smallest vertex. Return Empty if there are no vertices. Assume valid vertex indices. For seven vertices add 0–2, 2–1, 3–4 and 4–5; display Components()."
     }
   ],
   "implementations": [
@@ -12904,6 +12924,496 @@
           {
             "requirement_index": 2,
             "guidance": "Add the current key between the visits if it lies within both bounds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-097-csharp",
+      "challenge_id": "h446-pilot-097",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Directed and undirected adjacency matrices",
+        "req": [
+          "Create and use a two-dimensional Boolean matrix.",
+          "Implement addition and removal with optional symmetric updates.",
+          "Traverse a matrix row to return neighbours in ascending order."
+        ],
+        "hints": [
+          "Each cell represents whether a directed edge exists from its row to its column.",
+          "Update the reverse cell only when the edge is undirected.",
+          "Scan columns in ascending order and collect those that are true."
+        ],
+        "tests": [
+          {
+            "type": "Mixed edges",
+            "input": "Undirected 0–1; directed 0→2; remove 0–1; display 0,1,2",
+            "expected": "2\nEmpty\nEmpty",
+            "execution": {
+              "stdin": "",
+              "stdout": "2\nEmpty\nEmpty",
+              "main": "bool[,] e=new bool[4,4]; AddEdge(e,0,1,false); AddEdge(e,0,2,true); RemoveEdge(e,0,1,false); for(int i=0;i<3;i++) Console.WriteLine(Neighbours(e,i));"
+            }
+          },
+          {
+            "type": "Undirected order",
+            "input": "Add 0–3 then 0–1; display 0 and 3",
+            "expected": "1,3\n0",
+            "execution": {
+              "stdin": "",
+              "stdout": "1,3\n0",
+              "main": "bool[,] e=new bool[4,4]; AddEdge(e,0,3,false); AddEdge(e,0,1,false); Console.WriteLine(Neighbours(e,0)); Console.WriteLine(Neighbours(e,3));"
+            }
+          },
+          {
+            "type": "Directed removal",
+            "input": "Add 1→2 and 2→1; remove 1→2; display both",
+            "expected": "Empty\n1",
+            "execution": {
+              "stdin": "",
+              "stdout": "Empty\n1",
+              "main": "bool[,] e=new bool[4,4]; AddEdge(e,1,2,true); AddEdge(e,2,1,true); RemoveEdge(e,1,2,true); Console.WriteLine(Neighbours(e,1)); Console.WriteLine(Neighbours(e,2));"
+            }
+          }
+        ],
+        "reference": "bool[,] edges = new bool[4,4];\n// edges[from,to] represents the specified edge.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    // Implement the required graph operations\n\n    static void Main()\n    {\n        // Create the matrix and perform the specified edits\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    static void AddEdge(bool[,] edges,int from,int to,bool directed)\n    {\n        edges[from,to]=true;\n        if(!directed) edges[to,from]=true;\n    }\n    static void RemoveEdge(bool[,] edges,int from,int to,bool directed)\n    {\n        edges[from,to]=false;\n        if(!directed) edges[to,from]=false;\n    }\n    static string Neighbours(bool[,] edges,int vertex)\n    {\n        List<int> result=new List<int>();\n        for(int i=0;i<edges.GetLength(1);i++)\n            if(edges[vertex,i]) result.Add(i);\n        return result.Count==0?\"Empty\":string.Join(\",\",result);\n    }\n\n    static void Main()\n    {\n        bool[,] edges=new bool[4,4];\n        AddEdge(edges,0,1,false); AddEdge(edges,0,2,true);\n        RemoveEdge(edges,0,1,false);\n        for(int i=0;i<3;i++) Console.WriteLine(Neighbours(edges,i));\n    }\n}",
+        "design": [
+          "Allocate Boolean adjacency matrix",
+          "Set or clear the forward edge",
+          "Also update the reverse edge for undirected edits",
+          "Scan each requested row for neighbours"
+        ],
+        "trace": {
+          "scenario": "Perform the main edits. Record neighbours for vertices 0, 1 and 2 after each operation. Use commas without spaces.",
+          "headers": [
+            "Operation",
+            "Neighbours(0)",
+            "Neighbours(1)",
+            "Neighbours(2)"
+          ],
+          "rows": [
+            [
+              "Initial",
+              "Empty",
+              "Empty",
+              "Empty"
+            ],
+            [
+              "Add 0–1",
+              "1",
+              "0",
+              "Empty"
+            ],
+            [
+              "Add 0→2",
+              "1,2",
+              "0",
+              "Empty"
+            ],
+            [
+              "Remove 0–1",
+              "2",
+              "Empty",
+              "Empty"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Directed and undirected adjacency matrices"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Each cell represents whether a directed edge exists from its row to its column."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Update the reverse cell only when the edge is undirected."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Scan columns in ascending order and collect those that are true."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-098-csharp",
+      "challenge_id": "h446-pilot-098",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Recursive DFS and disconnected graphs",
+        "req": [
+          "Maintain a visited array shared between recursive calls.",
+          "Implement recursive depth-first traversal of reachable vertices in ascending neighbour order.",
+          "Implement a complete traversal that starts a new search at each unvisited vertex."
+        ],
+        "hints": [
+          "Mark a vertex visited before exploring its neighbours to avoid cycles.",
+          "Use one recursive helper and pass the visited array and output list.",
+          "For TraverseAll, scan every possible start vertex in ascending order."
+        ],
+        "tests": [
+          {
+            "type": "Cycle and disconnected",
+            "input": "Specified five-vertex graph",
+            "expected": "0,1,2\n0,1,2,3,4",
+            "execution": {
+              "stdin": "",
+              "stdout": "0,1,2\n0,1,2,3,4",
+              "main": "bool[,] e=new bool[5,5]; e[0,1]=e[0,2]=e[1,2]=e[2,0]=e[3,4]=true; Console.WriteLine(DepthFirst(e,0)); Console.WriteLine(TraverseAll(e));"
+            }
+          },
+          {
+            "type": "DFS order",
+            "input": "0→1,0→2,1→3",
+            "expected": "0,1,3,2\n0,1,3,2",
+            "execution": {
+              "stdin": "",
+              "stdout": "0,1,3,2\n0,1,3,2",
+              "main": "bool[,] e=new bool[4,4]; e[0,1]=e[0,2]=e[1,3]=true; Console.WriteLine(DepthFirst(e,0)); Console.WriteLine(TraverseAll(e));"
+            }
+          },
+          {
+            "type": "Isolated and empty",
+            "input": "Three isolated vertices then empty graph",
+            "expected": "1\n0,1,2\nEmpty",
+            "execution": {
+              "stdin": "",
+              "stdout": "1\n0,1,2\nEmpty",
+              "main": "bool[,] e=new bool[3,3]; Console.WriteLine(DepthFirst(e,1)); Console.WriteLine(TraverseAll(e)); Console.WriteLine(TraverseAll(new bool[0,0]));"
+            }
+          }
+        ],
+        "reference": "// Mark seen[vertex] before recursively visiting unseen neighbours.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    // Implement the required graph operations\n\n    static void Main()\n    {\n        // Build the supplied graph and display the two traversal orders\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    static void Visit(bool[,] edges,int vertex,bool[] seen,List<int> order)\n    {\n        seen[vertex]=true;\n        order.Add(vertex);\n        for(int i=0;i<seen.Length;i++)\n            if(edges[vertex,i] && !seen[i]) Visit(edges,i,seen,order);\n    }\n    static string DepthFirst(bool[,] edges,int start)\n    {\n        bool[] seen=new bool[edges.GetLength(0)];\n        List<int> order=new List<int>();\n        Visit(edges,start,seen,order);\n        return string.Join(\",\",order);\n    }\n    static string TraverseAll(bool[,] edges)\n    {\n        bool[] seen=new bool[edges.GetLength(0)];\n        List<int> order=new List<int>();\n        for(int i=0;i<seen.Length;i++)\n            if(!seen[i]) Visit(edges,i,seen,order);\n        return order.Count==0?\"Empty\":string.Join(\",\",order);\n    }\n\n    static void Main()\n    {\n        bool[,] e=new bool[5,5];\n        e[0,1]=e[0,2]=e[1,2]=e[2,0]=e[3,4]=true;\n        Console.WriteLine(DepthFirst(e,0));\n        Console.WriteLine(TraverseAll(e));\n    }\n}",
+        "design": [
+          "Allocate visited flags and output list",
+          "Visit vertex and mark it",
+          "Recursively visit each unseen adjacent vertex",
+          "Restart from remaining vertices for full traversal"
+        ],
+        "trace": {
+          "scenario": "Trace TraverseAll on the supplied five-vertex graph. Record the vertex, visited vertices in ascending order and output order immediately after each new visit.",
+          "headers": [
+            "Visit",
+            "Vertex",
+            "Visited",
+            "Output"
+          ],
+          "rows": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "2",
+              "1",
+              "0,1",
+              "0,1"
+            ],
+            [
+              "3",
+              "2",
+              "0,1,2",
+              "0,1,2"
+            ],
+            [
+              "4",
+              "3",
+              "0,1,2,3",
+              "0,1,2,3"
+            ],
+            [
+              "5",
+              "4",
+              "0,1,2,3,4",
+              "0,1,2,3,4"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Recursive DFS and disconnected graphs"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Mark a vertex visited before exploring its neighbours to avoid cycles."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Use one recursive helper and pass the visited array and output list."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "For TraverseAll, scan every possible start vertex in ascending order."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-099-csharp",
+      "challenge_id": "h446-pilot-099",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Undirected graph editing and BFS",
+        "req": [
+          "Store a list of neighbours for each vertex.",
+          "Add and remove both directions of each edge, preventing duplicates and self-loops.",
+          "Implement breadth-first traversal with ascending neighbour order and a visited array."
+        ],
+        "hints": [
+          "Initialise every adjacency list in the constructor.",
+          "Check whether the connection exists; update both lists together.",
+          "Use a queue, mark when enqueuing, and keep neighbours sorted."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Specified graph then remove 0–1",
+            "expected": "0,1,2,3\n0,2",
+            "execution": {
+              "stdin": "",
+              "stdout": "0,1,2,3\n0,2",
+              "main": "UndirectedGraph g=new UndirectedGraph(4); g.AddEdge(0,1); g.AddEdge(0,2); g.AddEdge(1,3); Console.WriteLine(g.Traverse(0)); g.RemoveEdge(0,1); Console.WriteLine(g.Traverse(0));"
+            }
+          },
+          {
+            "type": "Symmetric removal",
+            "input": "Add 0–1; remove 1–0; traverse from 0 and 1",
+            "expected": "True\n0\n1",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\n0\n1",
+              "main": "UndirectedGraph g=new UndirectedGraph(3); g.AddEdge(0,1); Console.WriteLine(g.RemoveEdge(1,0)); Console.WriteLine(g.Traverse(0)); Console.WriteLine(g.Traverse(1));"
+            }
+          },
+          {
+            "type": "Duplicate and absent",
+            "input": "Add 0–1 twice, self-loop, missing removal; traverse",
+            "expected": "True\nFalse\nFalse\nFalse\n1,0",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\nFalse\nFalse\nFalse\n1,0",
+              "main": "UndirectedGraph g=new UndirectedGraph(3); Console.WriteLine(g.AddEdge(0,1)); Console.WriteLine(g.AddEdge(1,0)); Console.WriteLine(g.AddEdge(2,2)); Console.WriteLine(g.RemoveEdge(0,2)); Console.WriteLine(g.Traverse(1));"
+            }
+          }
+        ],
+        "reference": "private List<int>[] edges;\n// Each undirected edge must be represented in both lists.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass UndirectedGraph\n{\n    private List<int>[] edges;\n    // Implement constructor, AddEdge, RemoveEdge and Traverse\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Build and edit the graph, displaying the traversal orders\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass UndirectedGraph\n{\n    private List<int>[] edges;\n    public UndirectedGraph(int n)\n    {\n        edges=new List<int>[n];\n        for(int i=0;i<n;i++) edges[i]=new List<int>();\n    }\n    public bool AddEdge(int a,int b)\n    {\n        if(a==b || edges[a].Contains(b)) return false;\n        edges[a].Add(b); edges[b].Add(a);\n        edges[a].Sort(); edges[b].Sort();\n        return true;\n    }\n    public bool RemoveEdge(int a,int b)\n    {\n        if(!edges[a].Remove(b)) return false;\n        edges[b].Remove(a);\n        return true;\n    }\n    public string Traverse(int start)\n    {\n        bool[] seen=new bool[edges.Length];\n        Queue<int> pending=new Queue<int>();\n        List<int> output=new List<int>();\n        seen[start]=true; pending.Enqueue(start);\n        while(pending.Count>0)\n        {\n            int v=pending.Dequeue(); output.Add(v);\n            foreach(int next in edges[v])\n                if(!seen[next]) { seen[next]=true; pending.Enqueue(next); }\n        }\n        return string.Join(\",\",output);\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        UndirectedGraph g=new UndirectedGraph(4);\n        g.AddEdge(0,1); g.AddEdge(0,2); g.AddEdge(1,3);\n        Console.WriteLine(g.Traverse(0));\n        g.RemoveEdge(0,1); Console.WriteLine(g.Traverse(0));\n    }\n}",
+        "classes": [
+          {
+            "name": "UndirectedGraph",
+            "fields": [
+              "− edges : List<int>[]"
+            ],
+            "methods": [
+              "+ UndirectedGraph(n)",
+              "+ AddEdge(a,b) : bool",
+              "+ RemoveEdge(a,b) : bool",
+              "+ Traverse(start) : string"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Trace the first Traverse(0) before removal. Record queue front to rear and output after processing each vertex.",
+          "headers": [
+            "Vertex",
+            "Queue",
+            "Output"
+          ],
+          "rows": [
+            [
+              "0",
+              "1,2",
+              "0"
+            ],
+            [
+              "1",
+              "2,3",
+              "0,1"
+            ],
+            [
+              "2",
+              "3",
+              "0,1,2"
+            ],
+            [
+              "3",
+              "Empty",
+              "0,1,2,3"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Undirected graph editing and BFS"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Initialise every adjacency list in the constructor."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Check whether the connection exists; update both lists together."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Use a queue, mark when enqueuing, and keep neighbours sorted."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-100-csharp",
+      "challenge_id": "h446-pilot-100",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Connected components in undirected graphs",
+        "req": [
+          "Represent an undirected graph and add symmetric connections.",
+          "Find each connected component using traversal with a shared visited array.",
+          "Include isolated vertices, sort each component and format the result deterministically."
+        ],
+        "hints": [
+          "A Boolean adjacency matrix prevents duplicate edges.",
+          "Start a new DFS or BFS from each lowest unvisited vertex.",
+          "Collect and sort component vertices before joining them; do not reset visited between components."
+        ],
+        "tests": [
+          {
+            "type": "Disconnected",
+            "input": "Seven vertices with specified edges",
+            "expected": "0,1,2;3,4,5;6",
+            "execution": {
+              "stdin": "",
+              "stdout": "0,1,2;3,4,5;6",
+              "main": "Network n=new Network(7); n.AddEdge(0,2); n.AddEdge(2,1); n.AddEdge(3,4); n.AddEdge(4,5); Console.WriteLine(n.Components());"
+            }
+          },
+          {
+            "type": "Join components",
+            "input": "Four vertices; connect 0–1 and 2–3; then join 1–2",
+            "expected": "0,1;2,3\n0,1,2,3",
+            "execution": {
+              "stdin": "",
+              "stdout": "0,1;2,3\n0,1,2,3",
+              "main": "Network n=new Network(4); n.AddEdge(0,1); n.AddEdge(2,3); Console.WriteLine(n.Components()); n.AddEdge(1,2); Console.WriteLine(n.Components());"
+            }
+          },
+          {
+            "type": "Isolated and empty",
+            "input": "Three isolated vertices, then zero vertices",
+            "expected": "0;1;2\nEmpty",
+            "execution": {
+              "stdin": "",
+              "stdout": "0;1;2\nEmpty",
+              "main": "Console.WriteLine(new Network(3).Components()); Console.WriteLine(new Network(0).Components());"
+            }
+          }
+        ],
+        "reference": "// For each unseen vertex, traverse all reachable vertices.\n// The collected vertices form one connected component.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Network\n{\n    private bool[,] edges;\n    // Implement constructor, AddEdge and Components\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Create the network and display connected components\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Network\n{\n    private bool[,] edges;\n    public Network(int n) { edges=new bool[n,n]; }\n    public void AddEdge(int a,int b)\n    {\n        if(a==b) return;\n        edges[a,b]=edges[b,a]=true;\n    }\n    private void Visit(int v,bool[] seen,List<int> group)\n    {\n        seen[v]=true; group.Add(v);\n        for(int i=0;i<seen.Length;i++)\n            if(edges[v,i] && !seen[i]) Visit(i,seen,group);\n    }\n    public string Components()\n    {\n        bool[] seen=new bool[edges.GetLength(0)];\n        List<string> output=new List<string>();\n        for(int v=0;v<seen.Length;v++)\n            if(!seen[v])\n            {\n                List<int> group=new List<int>();\n                Visit(v,seen,group); group.Sort();\n                output.Add(string.Join(\",\",group));\n            }\n        return output.Count==0?\"Empty\":string.Join(\";\",output);\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        Network n=new Network(7);\n        n.AddEdge(0,2); n.AddEdge(2,1); n.AddEdge(3,4); n.AddEdge(4,5);\n        Console.WriteLine(n.Components());\n    }\n}",
+        "classes": [
+          {
+            "name": "Network",
+            "fields": [
+              "− edges : bool[,]"
+            ],
+            "methods": [
+              "+ Network(n)",
+              "+ AddEdge(a,b) : void",
+              "+ Components() : string"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Trace Components() for the supplied network. Record each completed component and cumulative visited vertices in ascending order.",
+          "headers": [
+            "Start vertex",
+            "Component",
+            "Visited",
+            "Formatted output"
+          ],
+          "rows": [
+            [
+              "0",
+              "0,1,2",
+              "0,1,2",
+              "0,1,2"
+            ],
+            [
+              "3",
+              "3,4,5",
+              "0,1,2,3,4,5",
+              "0,1,2;3,4,5"
+            ],
+            [
+              "6",
+              "6",
+              "0,1,2,3,4,5,6",
+              "0,1,2;3,4,5;6"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Connected components in undirected graphs"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "A Boolean adjacency matrix prevents duplicate edges."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Start a new DFS or BFS from each lowest unvisited vertex."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Collect and sort component vertices before joining them; do not reset visited between components."
           }
         ]
       }
