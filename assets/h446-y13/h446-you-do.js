@@ -238,7 +238,7 @@
   async function previewPointMarkedAnswers(expected){
     const [bankReader,feedback,bankResponse,configResponse]=await Promise.all([
       import("/assets/rhs-youdo/student-answer-pilot.mjs?v=20261216-student-pilot2"),
-      import("/assets/rhs-youdo/exam-feedback-preview.mjs?v=20261216-feedback13"),
+      import("/assets/rhs-youdo/exam-feedback-preview.mjs?v=20261218-feedback-float1"),
       fetch("/data/exam-questions/h446-rhs-practice-drafts.csv",{cache:"no-store"}),
       fetch("/data/exam-questions/exam-feedback-pilot.json",{cache:"no-store"})
     ]);
@@ -270,7 +270,7 @@
       return {heading,answer,marking,model,details,marks,updatedRule:legacyRule?record.rhs_verified_marking_rule:null};
     });
     // Validate every planned answer and load its styles before replacing any.
-    const sheets=["unannotated-model-answer.css?v=20261216-model1","exam-feedback-preview.css?v=20261216-feedback13"].map(url=>{
+    const sheets=["unannotated-model-answer.css?v=20261216-model1","exam-feedback-preview.css?v=20261218-float1"].map(url=>{
       const sheet=document.createElement("link");
       sheet.rel="stylesheet";
       sheet.href="/assets/rhs-youdo/"+url;
@@ -386,9 +386,9 @@
   }
 
   // Original Year 12 lesson record; no invented exam-bank mapping.
-  if(year12&&pointPreviewLesson==="070"&&new URLSearchParams(location.search).get("exam-feedback")==="1"){
-    import("/assets/rhs-youdo/h446-lesson-prose-preview.mjs?v=20261217-a713ae4")
-      .then(module=>module.previewLessonProse(root))
+  if(year12&&["053","070"].includes(pointPreviewLesson)&&new URLSearchParams(location.search).get("exam-feedback")==="1"){
+    import("/assets/rhs-youdo/h446-lesson-prose-preview.mjs?v=20261218-float1")
+      .then(module=>module.previewLessonProse(root,pointPreviewLesson))
       .catch(error=>console.warn("H446 lesson prose preview: original answer retained",error));
   }
 
@@ -429,7 +429,7 @@
       if(!model?.matches(".rhs-banded-response")||
          !model.querySelector(".rhs-band-teaching-legend")||
          model.querySelector(".rhs-award-tick"))throw Error("Banded response presentation requires review");
-      const sheets=["unannotated-model-answer.css?v=20261216-model1","banded-response-preview.css?v=20261216-band2"].map(url=>{
+      const sheets=["unannotated-model-answer.css?v=20261216-model1","banded-response-preview.css?v=20261218-float1"].map(url=>{
         const sheet=document.createElement("link");
         sheet.rel="stylesheet";
         sheet.href="/assets/rhs-youdo/"+url;
