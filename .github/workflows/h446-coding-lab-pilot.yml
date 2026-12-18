@@ -1,7 +1,7 @@
 name: H446 Coding Lab pilot
 on:
   push:
-    branches: [main]
+    branches: [main, h446-expansion-049-051]
     paths:
       - 'exercise/h446/coding-lab/**'
       - 'data/database/coding_lab/h446-pilot.json'
@@ -14,7 +14,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,7 +24,7 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
-      - name: Compile and run all eight original C# model programs
+      - name: Compile all model programs and execute eight original examples
         run: |
           python3 - <<'PY'
           import json, pathlib, subprocess, tempfile
@@ -33,6 +33,10 @@ jobs:
           with tempfile.TemporaryDirectory() as d:
               p=pathlib.Path(d)
               subprocess.run(['dotnet','new','console','--framework','net8.0','--output',d],check=True)
+              for row in bank['implementations']:
+                  (p/'Program.cs').write_text(row['source_fields']['code'])
+                  subprocess.run(['dotnet','build','--no-restore','-v','quiet'],cwd=d,check=True)
+                  print(row['id'],'MODEL COMPILES')
               for row,(stdin,expected) in zip(bank['implementations'][:8],cases,strict=True):
                   (p/'Program.cs').write_text(row['source_fields']['code'])
                   subprocess.run(['dotnet','build','--no-restore','-v','quiet'],cwd=d,check=True)
