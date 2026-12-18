@@ -31,7 +31,7 @@ export async function validateController(source){
   const card={querySelector:s=>s===".youdo-question-prompt"?prompt:s===".youdo-solution"?sol:null};
   const untouched={querySelector:()=>{throw Error("Other lesson card touched");}};
   const root={dataset:{h446Y12Shared:"true"},querySelectorAll:()=>[card,untouched,untouched]};
-  const answer={matches:s=>s===".rhs-feedback-model",after:()=>{details++;}};
+  const answer={matches:s=>s===".rhs-feedback-model",querySelectorAll:s=>s===".rhs-award-tick"?Array(3).fill({}):[],after:()=>{details++;}};
   globalThis.location={search};
   globalThis.fetch=async()=>({ok:!badSource,text:async()=>source.text});
   globalThis.document={head:{append:s=>{loaded++;if(badStyle)s.onerror();else s.onload();}},createElement:tag=>{
