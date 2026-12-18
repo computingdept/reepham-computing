@@ -12,3 +12,9 @@ Preview branch only. Main and published classroom lessons unchanged.
 - No claim of full-site browser or navigation regression testing. Live site cannot be accessed from test container. Before any default rollout, test actual classroom pages, question/answer reveal, screen fit, handwriting font, zoom and alternate/specialist layouts. Keep existing preview and placement guardrails. Do not infer new assessment objectives or fabricate mappings.
 
 Branch commit before this audit: a1f9426a24e0b8f864cdffeea120646f9e5d6eaa.
+
+## Classroom controller checkpoint
+- Branch comparison against main: seven files changed, no CSV/JSON question or marking data changes, no change to the main lesson controller.
+- Executed the original h446ShowQuestionSheet and h446ShowSingleAnswer functions in a mocked DOM harness based on the four actual card records in each lesson (053 and 270). For each lesson: both two-question sheets hid all solutions; seven forward/back answer-index transitions showed exactly one answer and one card; returning to the question sheet hid every answer. Adaptive grouping returned 1+1+1+1, 2+2, 2+2 and 4 for maximum fitting group sizes 1, 2, 3 and 4 respectively.
+- These are controller-level tests, not a full browser integration run. The classroom controller, timed-assessment safeguards and reveal sequence are unchanged. Existing opt-in previews and original answer fallbacks remain active.
+- Container cannot resolve GitHub or retrieve the live site; a real classroom page/font/zoom regression remains outstanding. No default enablement, merge or deployment has been performed. 
