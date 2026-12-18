@@ -106,6 +106,8 @@ jobs:
         run: node tools/independent_booklets/export_catchup_source.cjs --out build/central-print-source --central-pilot
       - name: Generate and compare existing four-page review editions
         run: python tools/independent_booklets/preview_central_print_pilot.py --source build/central-print-source --out build/central-print-pilot
+      - name: Regenerate Print after a simulated objective change
+        run: python tools/independent_booklets/verify_central_print_cascade.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -113,6 +115,7 @@ jobs:
           path: |
             build/central-print-source/
             build/central-print-pilot/
+            build/central-print-cascade/
           if-no-files-found: warn
 
   delivery-cascade:
