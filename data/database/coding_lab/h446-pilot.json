@@ -2,9 +2,9 @@
   "manifest": {
     "schema_version": 1,
     "counts": {
-      "challenges": 51,
-      "implementations": 51,
-      "tests": 176
+      "challenges": 59,
+      "implementations": 59,
+      "tests": 202
     },
     "state": "h446_isolated_pilot"
   },
@@ -263,6 +263,46 @@
       "id": "h446-pilot-051",
       "title": "Grade band",
       "story": "A practice quiz gives a score from 0 to 100. Write a program that reads a whole-number score and displays one band: Distinction for 80–100, Merit for 60–79, Pass for 40–59 or Resit for 0–39. Assume a valid score is entered."
+    },
+    {
+      "id": "h446-pilot-052",
+      "title": "Divisibility report",
+      "story": "Write a program that reads a positive whole number. Display Both if it is divisible by both 3 and 5, Three if divisible only by 3, Five if divisible only by 5, or Neither otherwise."
+    },
+    {
+      "id": "h446-pilot-053",
+      "title": "Times table",
+      "story": "A pupil is practising multiplication. Write a program that reads a whole number from 1 to 12 and displays its first five multiples, one per line, starting with the number itself. Use count-controlled iteration."
+    },
+    {
+      "id": "h446-pilot-054",
+      "title": "Menu until exit",
+      "story": "A game starts with a score of zero. Write a program that repeatedly reads a menu choice: 1 adds 5 points, 2 subtracts 2 points, and 0 ends the game. A score may become negative. Read one choice per line until 0 is entered, then display the final score. Assume only 0, 1 and 2 are entered."
+    },
+    {
+      "id": "h446-pilot-055",
+      "title": "Retry code entry",
+      "story": "A practice keypad accepts the code OPEN. Write a program that reads one attempt per line until the correct code is entered or three attempts have been made. Codes are case-sensitive. Display Accepted if the correct code was entered, otherwise Locked. Use a post-condition loop."
+    },
+    {
+      "id": "h446-pilot-056",
+      "title": "Competition statistics",
+      "story": "Four competitors each receive a whole-number score from 0 to 100. Write a program that reads their four scores, one per line, then displays the number who scored at least 50 followed by the total of all four scores, one value per line."
+    },
+    {
+      "id": "h446-pilot-057",
+      "title": "Multi-round tournament",
+      "story": "Two teams each play three rounds. Write a program that reads six non-negative whole-number scores, one per line: all three scores for team 1, then all three for team 2. Display team 1's total, team 2's total and then Winner 1, Winner 2 or Draw, each on a separate line. Use nested loops."
+    },
+    {
+      "id": "h446-pilot-058",
+      "title": "Trip fare calculator",
+      "story": "A taxi company charges a fixed 250 pence plus 120 pence per whole kilometre. Create a TripFare class. Its constructor accepts a non-negative whole-number distance in kilometres; GetFare() returns the fare in pence. Create a trip of 4 km and display its fare."
+    },
+    {
+      "id": "h446-pilot-059",
+      "title": "Round score tracker",
+      "story": "A club tracks the total scores of two players over three rounds. Create a ScoreTracker class with an initial total of zero, AddScore(int score) to add a non-negative score, and GetTotal() to return the total. Create two trackers. In each round add the next score for each player: player A scores 2, 4, 6 and player B scores 1, 3, 5. Use a loop in the main program and display A's total then B's total on separate lines."
     }
   ],
   "implementations": [
@@ -7010,6 +7050,972 @@
           {
             "requirement_index": 2,
             "guidance": "Store or print the chosen band."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-052-csharp",
+      "challenge_id": "h446-pilot-052",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 1,
+        "topic": "Boolean conditions",
+        "req": [
+          "Read one integer.",
+          "Use remainder and Boolean conditions to classify the number.",
+          "Display exactly one of the four stated labels."
+        ],
+        "hints": [
+          "Use int.Parse to read the number.",
+          "A remainder of zero means the number is divisible; combine the two checks.",
+          "Test the combined case first."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "15 (one per line)",
+            "expected": "Both",
+            "execution": {
+              "stdin": "15\n",
+              "stdout": "Both"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "9 (one per line)",
+            "expected": "Three",
+            "execution": {
+              "stdin": "9\n",
+              "stdout": "Three"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "10 (one per line)",
+            "expected": "Five",
+            "execution": {
+              "stdin": "10\n",
+              "stdout": "Five"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "1 (one per line)",
+            "expected": "Neither",
+            "execution": {
+              "stdin": "1\n",
+              "stdout": "Neither"
+            }
+          }
+        ],
+        "reference": "bool multiple = value % divisor == 0;\nif (conditionA && conditionB)\n{\n    // Combined case\n}",
+        "starter": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int number = int.Parse(Console.ReadLine());\n        // Classify and display the number\n    }\n}",
+        "code": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int number = int.Parse(Console.ReadLine());\n        bool by3 = number % 3 == 0;\n        bool by5 = number % 5 == 0;\n        string result;\n        if (by3 && by5) result = \"Both\";\n        else if (by3) result = \"Three\";\n        else if (by5) result = \"Five\";\n        else result = \"Neither\";\n        Console.WriteLine(result);\n    }\n}",
+        "design": [
+          "Read number",
+          "Check divisibility by 3 and 5",
+          "Choose the matching label",
+          "Display label"
+        ],
+        "trace": {
+          "scenario": "Enter 15. Record the values after each labelled stage.",
+          "headers": [
+            "Stage",
+            "number",
+            "by3",
+            "by5",
+            "result"
+          ],
+          "rows": [
+            [
+              "Input",
+              "15",
+              "—",
+              "—",
+              "—"
+            ],
+            [
+              "Check 3",
+              "15",
+              "True",
+              "—",
+              "—"
+            ],
+            [
+              "Check 5",
+              "15",
+              "True",
+              "True",
+              "—"
+            ],
+            [
+              "Selection",
+              "15",
+              "True",
+              "True",
+              "Both"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Boolean conditions"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use int.Parse to read the number."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "A remainder of zero means the number is divisible; combine the two checks."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Test the combined case first."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-053-csharp",
+      "challenge_id": "h446-pilot-053",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 1,
+        "topic": "Count-controlled iteration",
+        "req": [
+          "Read the number.",
+          "Use a for loop for five multiplications.",
+          "Display each product on a separate line."
+        ],
+        "hints": [
+          "Store the number before the loop.",
+          "Use a counter that starts at 1 and ends at 5.",
+          "Multiply the number by the current counter."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "4 (one per line)",
+            "expected": "4\n8\n12\n16\n20",
+            "execution": {
+              "stdin": "4\n",
+              "stdout": "4\n8\n12\n16\n20"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "1 (one per line)",
+            "expected": "1\n2\n3\n4\n5",
+            "execution": {
+              "stdin": "1\n",
+              "stdout": "1\n2\n3\n4\n5"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "12 (one per line)",
+            "expected": "12\n24\n36\n48\n60",
+            "execution": {
+              "stdin": "12\n",
+              "stdout": "12\n24\n36\n48\n60"
+            }
+          }
+        ],
+        "reference": "for (int i = 1; i <= limit; i++)\n{\n    // Repeat\n}",
+        "starter": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int number = int.Parse(Console.ReadLine());\n        // Display five multiples\n    }\n}",
+        "code": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int number = int.Parse(Console.ReadLine());\n        for (int i = 1; i <= 5; i++)\n        {\n            int product = number * i;\n            Console.WriteLine(product);\n        }\n    }\n}",
+        "design": [
+          "Read number",
+          "Repeat for counters 1 to 5",
+          "Calculate and display product"
+        ],
+        "trace": {
+          "scenario": "Enter 4. Record the values and output after each iteration.",
+          "headers": [
+            "Iteration",
+            "number",
+            "i",
+            "product",
+            "Output"
+          ],
+          "rows": [
+            [
+              "1",
+              "4",
+              "1",
+              "4",
+              "4"
+            ],
+            [
+              "2",
+              "4",
+              "2",
+              "8",
+              "8"
+            ],
+            [
+              "3",
+              "4",
+              "3",
+              "12",
+              "12"
+            ],
+            [
+              "4",
+              "4",
+              "4",
+              "16",
+              "16"
+            ],
+            [
+              "5",
+              "4",
+              "5",
+              "20",
+              "20"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Count-controlled iteration"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Store the number before the loop."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Use a counter that starts at 1 and ends at 5."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Multiply the number by the current counter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-054-csharp",
+      "challenge_id": "h446-pilot-054",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Sentinel-controlled iteration",
+        "req": [
+          "Initialise the score to zero.",
+          "Repeat reading choices until the exit value is entered.",
+          "Apply the two score changes and display the final score only."
+        ],
+        "hints": [
+          "Declare the score outside the loop.",
+          "Read a choice before a while loop and again inside it.",
+          "Use selection to distinguish the two non-exit choices."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "1, 1, 2, 0 (one per line)",
+            "expected": "8",
+            "execution": {
+              "stdin": "1\n1\n2\n0\n",
+              "stdout": "8"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "0 (one per line)",
+            "expected": "0",
+            "execution": {
+              "stdin": "0\n",
+              "stdout": "0"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "2, 2, 0 (one per line)",
+            "expected": "-4",
+            "execution": {
+              "stdin": "2\n2\n0\n",
+              "stdout": "-4"
+            }
+          }
+        ],
+        "reference": "int choice = int.Parse(Console.ReadLine());\nwhile (choice != exitValue)\n{\n    // Process choice and read next choice\n}",
+        "starter": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int score = 0;\n        // Read and process menu choices\n    }\n}",
+        "code": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int score = 0;\n        int choice = int.Parse(Console.ReadLine());\n        while (choice != 0)\n        {\n            if (choice == 1) score += 5;\n            else score -= 2;\n            choice = int.Parse(Console.ReadLine());\n        }\n        Console.WriteLine(score);\n    }\n}",
+        "design": [
+          "Initialise score",
+          "Read choice",
+          "While not exit, update score and read next choice",
+          "Display score"
+        ],
+        "trace": {
+          "scenario": "Enter 1, 1, 2, 0. Record the current choice and score before each loop condition is checked.",
+          "headers": [
+            "Check",
+            "choice",
+            "score"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "0"
+            ],
+            [
+              "2",
+              "1",
+              "5"
+            ],
+            [
+              "3",
+              "2",
+              "10"
+            ],
+            [
+              "4",
+              "0",
+              "8"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Sentinel-controlled iteration"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Declare the score outside the loop."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Read a choice before a while loop and again inside it."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Use selection to distinguish the two non-exit choices."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-055-csharp",
+      "challenge_id": "h446-pilot-055",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Post-condition iteration",
+        "req": [
+          "Keep a count of attempts.",
+          "Use a do-while loop that stops on success or after three attempts.",
+          "Display the appropriate final message."
+        ],
+        "hints": [
+          "Start the count at zero.",
+          "Read a string and increment the counter inside the loop.",
+          "Continue only while the code is incorrect and attempts remain."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "OPEN (one per line)",
+            "expected": "Accepted",
+            "execution": {
+              "stdin": "OPEN\n",
+              "stdout": "Accepted"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "x, y, OPEN (one per line)",
+            "expected": "Accepted",
+            "execution": {
+              "stdin": "x\ny\nOPEN\n",
+              "stdout": "Accepted"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "x, y, z (one per line)",
+            "expected": "Locked",
+            "execution": {
+              "stdin": "x\ny\nz\n",
+              "stdout": "Locked"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "open, OPEN (one per line)",
+            "expected": "Accepted",
+            "execution": {
+              "stdin": "open\nOPEN\n",
+              "stdout": "Accepted"
+            }
+          }
+        ],
+        "reference": "do\n{\n    // Read an attempt\n} while (condition);",
+        "starter": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int attempts = 0;\n        // Read attempts and display result\n    }\n}",
+        "code": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int attempts = 0;\n        string code;\n        do\n        {\n            code = Console.ReadLine();\n            attempts++;\n        } while (code != \"OPEN\" && attempts < 3);\n        Console.WriteLine(code == \"OPEN\" ? \"Accepted\" : \"Locked\");\n    }\n}",
+        "design": [
+          "Initialise counter",
+          "Read code and increase counter",
+          "Repeat while incorrect and below limit",
+          "Display result"
+        ],
+        "trace": {
+          "scenario": "Enter x, y, OPEN. Record the state immediately after each attempt is counted.",
+          "headers": [
+            "Attempt",
+            "code",
+            "attempts"
+          ],
+          "rows": [
+            [
+              "1",
+              "x",
+              "1"
+            ],
+            [
+              "2",
+              "y",
+              "2"
+            ],
+            [
+              "3",
+              "OPEN",
+              "3"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Post-condition iteration"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Start the count at zero."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Read a string and increment the counter inside the loop."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Continue only while the code is incorrect and attempts remain."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-056-csharp",
+      "challenge_id": "h446-pilot-056",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Iteration and counters",
+        "req": [
+          "Read four scores using iteration.",
+          "Count scores of at least 50 and accumulate the total.",
+          "Display the count followed by the total."
+        ],
+        "hints": [
+          "Initialise two separate accumulators.",
+          "Update the count conditionally and the total for every score.",
+          "Print both values after the loop."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "30, 50, 80, 40 (one per line)",
+            "expected": "2\n200",
+            "execution": {
+              "stdin": "30\n50\n80\n40\n",
+              "stdout": "2\n200"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "0, 0, 0, 0 (one per line)",
+            "expected": "0\n0",
+            "execution": {
+              "stdin": "0\n0\n0\n0\n",
+              "stdout": "0\n0"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "50, 50, 100, 100 (one per line)",
+            "expected": "4\n300",
+            "execution": {
+              "stdin": "50\n50\n100\n100\n",
+              "stdout": "4\n300"
+            }
+          }
+        ],
+        "reference": "if (score >= threshold)\n{\n    count++;\n}",
+        "starter": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        // Read four scores and calculate statistics\n    }\n}",
+        "code": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int count = 0;\n        int total = 0;\n        for (int i = 0; i < 4; i++)\n        {\n            int score = int.Parse(Console.ReadLine());\n            if (score >= 50) count++;\n            total += score;\n        }\n        Console.WriteLine(count);\n        Console.WriteLine(total);\n    }\n}",
+        "design": [
+          "Initialise count and total",
+          "Read each of four scores",
+          "Update count and total",
+          "Display both statistics"
+        ],
+        "trace": {
+          "scenario": "Enter 30, 50, 80, 40. Record the state after each loop iteration.",
+          "headers": [
+            "Iteration",
+            "score",
+            "count",
+            "total"
+          ],
+          "rows": [
+            [
+              "1",
+              "30",
+              "0",
+              "30"
+            ],
+            [
+              "2",
+              "50",
+              "1",
+              "80"
+            ],
+            [
+              "3",
+              "80",
+              "2",
+              "160"
+            ],
+            [
+              "4",
+              "40",
+              "2",
+              "200"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Iteration and counters"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Initialise two separate accumulators."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Update the count conditionally and the total for every score."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Print both values after the loop."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-057-csharp",
+      "challenge_id": "h446-pilot-057",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Nested iteration",
+        "req": [
+          "Use an outer loop for the two teams and an inner loop for the three rounds.",
+          "Accumulate each team's score separately.",
+          "Display both totals and the correct result."
+        ],
+        "hints": [
+          "Reset the current team's total inside the outer loop.",
+          "Add the three scores inside the inner loop and store the completed team total.",
+          "Compare the two stored totals after both teams finish."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "1, 2, 3, 3, 4, 5 (one per line)",
+            "expected": "6\n12\nWinner 2",
+            "execution": {
+              "stdin": "1\n2\n3\n3\n4\n5\n",
+              "stdout": "6\n12\nWinner 2"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "5, 5, 5, 1, 1, 1 (one per line)",
+            "expected": "15\n3\nWinner 1",
+            "execution": {
+              "stdin": "5\n5\n5\n1\n1\n1\n",
+              "stdout": "15\n3\nWinner 1"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "0, 0, 0, 0, 0, 0 (one per line)",
+            "expected": "0\n0\nDraw",
+            "execution": {
+              "stdin": "0\n0\n0\n0\n0\n0\n",
+              "stdout": "0\n0\nDraw"
+            }
+          }
+        ],
+        "reference": "for (int team = 0; team < teams; team++)\n{\n    for (int round = 0; round < rounds; round++)\n    {\n        // Process a round\n    }\n}",
+        "starter": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int[] totals = new int[2];\n        // Read scores for each team and display result\n    }\n}",
+        "code": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int[] totals = new int[2];\n        for (int team = 0; team < 2; team++)\n        {\n            int total = 0;\n            for (int round = 0; round < 3; round++)\n            {\n                int score = int.Parse(Console.ReadLine());\n                total += score;\n            }\n            totals[team] = total;\n        }\n        Console.WriteLine(totals[0]);\n        Console.WriteLine(totals[1]);\n        if (totals[0] > totals[1]) Console.WriteLine(\"Winner 1\");\n        else if (totals[1] > totals[0]) Console.WriteLine(\"Winner 2\");\n        else Console.WriteLine(\"Draw\");\n    }\n}",
+        "design": [
+          "Create storage for two totals",
+          "For each team reset the current total",
+          "For each round read and add score",
+          "Store team total",
+          "Compare and display totals and result"
+        ],
+        "trace": {
+          "scenario": "Enter 1, 2, 3, 3, 4, 5. Record the local total immediately after each score is added, before the completed team total is stored.",
+          "headers": [
+            "team",
+            "round",
+            "score",
+            "total"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "1",
+              "1"
+            ],
+            [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            [
+              "0",
+              "2",
+              "3",
+              "6"
+            ],
+            [
+              "1",
+              "0",
+              "3",
+              "3"
+            ],
+            [
+              "1",
+              "1",
+              "4",
+              "7"
+            ],
+            [
+              "1",
+              "2",
+              "5",
+              "12"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Nested iteration"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Reset the current team's total inside the outer loop."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Add the three scores inside the inner loop and store the completed team total."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Compare the two stored totals after both teams finish."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-058-csharp",
+      "challenge_id": "h446-pilot-058",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 1,
+        "topic": "Object calculation methods",
+        "req": [
+          "Define TripFare with a private integer distance field and public constructor.",
+          "Implement GetFare() to return the fare in pence.",
+          "Create the specified object and display its fare."
+        ],
+        "hints": [
+          "Use a constructor parameter to initialise the private field.",
+          "Multiply distance by the rate and include the fixed charge.",
+          "Call GetFare on the created object."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "4 km",
+            "expected": "730",
+            "execution": {
+              "stdin": "",
+              "stdout": "730",
+              "main": "TripFare trip = new TripFare(4); Console.WriteLine(trip.GetFare());"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "0 km",
+            "expected": "250",
+            "execution": {
+              "stdin": "",
+              "stdout": "250",
+              "main": "TripFare trip = new TripFare(0); Console.WriteLine(trip.GetFare());"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "10 km",
+            "expected": "1450",
+            "execution": {
+              "stdin": "",
+              "stdout": "1450",
+              "main": "TripFare trip = new TripFare(10); Console.WriteLine(trip.GetFare());"
+            }
+          }
+        ],
+        "reference": "class TripFare\n{\n    private int distance;\n    // Constructor and calculation method\n}",
+        "starter": "using System;\n\nclass TripFare\n{\n    private int distance;\n    // Constructor and GetFare method\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Create and test a TripFare object\n    }\n}",
+        "code": "using System;\n\nclass TripFare\n{\n    private int distance;\n    public TripFare(int distance) { this.distance = distance; }\n    public int GetFare() { return 250 + 120 * distance; }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        TripFare trip = new TripFare(4);\n        Console.WriteLine(trip.GetFare());\n    }\n}",
+        "classes": [
+          {
+            "name": "TripFare",
+            "fields": [
+              "− distance : int"
+            ],
+            "methods": [
+              "+ TripFare(distance)",
+              "+ GetFare() : int"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Construct a TripFare for 4 km and call GetFare(). Record the field and returned value.",
+          "headers": [
+            "Operation",
+            "trip.distance",
+            "Return value"
+          ],
+          "rows": [
+            [
+              "Construct",
+              "4",
+              "—"
+            ],
+            [
+              "GetFare()",
+              "4",
+              "730"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Object calculation methods"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use a constructor parameter to initialise the private field."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Multiply distance by the rate and include the fixed charge."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Call GetFare on the created object."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-059-csharp",
+      "challenge_id": "h446-pilot-059",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 1,
+        "topic": "Object state and iteration",
+        "req": [
+          "Define ScoreTracker with private total and an initial value of zero.",
+          "Implement AddScore and GetTotal.",
+          "Create two independent objects and use iteration to add the scores before displaying both totals."
+        ],
+        "hints": [
+          "Use an instance field, not a static field.",
+          "Add the parameter to the field and return the field from the getter.",
+          "Store each player's scores in an array and loop over matching indices."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "A: 2,4,6; B: 1,3,5",
+            "expected": "12\n9",
+            "execution": {
+              "stdin": "",
+              "stdout": "12\n9",
+              "main": "ScoreTracker a = new ScoreTracker(); ScoreTracker b = new ScoreTracker(); int[] x = {2,4,6}; int[] y = {1,3,5}; for (int i = 0; i < 3; i++) { a.AddScore(x[i]); b.AddScore(y[i]); } Console.WriteLine(a.GetTotal()); Console.WriteLine(b.GetTotal());"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "No rounds yet",
+            "expected": "0\n0",
+            "execution": {
+              "stdin": "",
+              "stdout": "0\n0",
+              "main": "ScoreTracker a = new ScoreTracker(); ScoreTracker b = new ScoreTracker(); Console.WriteLine(a.GetTotal()); Console.WriteLine(b.GetTotal());"
+            }
+          },
+          {
+            "type": "Independence",
+            "input": "A: 7; B: 0",
+            "expected": "7\n0",
+            "execution": {
+              "stdin": "",
+              "stdout": "7\n0",
+              "main": "ScoreTracker a = new ScoreTracker(); ScoreTracker b = new ScoreTracker(); a.AddScore(7); b.AddScore(0); Console.WriteLine(a.GetTotal()); Console.WriteLine(b.GetTotal());"
+            }
+          }
+        ],
+        "reference": "class ScoreTracker\n{\n    private int total;\n    // Methods to update and return total\n}",
+        "starter": "using System;\n\nclass ScoreTracker\n{\n    private int total = 0;\n    // AddScore and GetTotal methods\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Create two trackers and process three rounds\n    }\n}",
+        "code": "using System;\n\nclass ScoreTracker\n{\n    private int total = 0;\n    public void AddScore(int score) { total += score; }\n    public int GetTotal() { return total; }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        ScoreTracker a = new ScoreTracker();\n        ScoreTracker b = new ScoreTracker();\n        int[] scoresA = { 2, 4, 6 };\n        int[] scoresB = { 1, 3, 5 };\n        for (int i = 0; i < 3; i++)\n        {\n            a.AddScore(scoresA[i]);\n            b.AddScore(scoresB[i]);\n        }\n        Console.WriteLine(a.GetTotal());\n        Console.WriteLine(b.GetTotal());\n    }\n}",
+        "classes": [
+          {
+            "name": "ScoreTracker",
+            "fields": [
+              "− total : int"
+            ],
+            "methods": [
+              "+ AddScore(score) : void",
+              "+ GetTotal() : int"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Construct two trackers and add the scores for each round as described. Record both totals after each full round.",
+          "headers": [
+            "Round",
+            "a.total",
+            "b.total"
+          ],
+          "rows": [
+            [
+              "Before",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "2",
+              "1"
+            ],
+            [
+              "2",
+              "6",
+              "4"
+            ],
+            [
+              "3",
+              "12",
+              "9"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Object state and iteration"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use an instance field, not a static field."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Add the parameter to the field and return the field from the getter."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Store each player's scores in an array and loop over matching indices."
           }
         ]
       }
