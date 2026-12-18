@@ -69,9 +69,10 @@
     const entries=await Promise.all(Object.entries(fields).map(async ([name,required])=>{
       const response=await fetch('../../../data/database/'+name+'.csv',{cache:'no-store'});
       if(!response.ok)throw Error('Shared curriculum source unavailable: '+name);
-      return [name,parseCurriculumCsv(await response.text(),required).filter(r=>r.course===course&&r.lesson_id===id)];
+      return [name,await response.text()];
     }));
-    const data=Object.fromEntries(entries);
+    const sourceTexts=Object.fromEntries(entries);
+    const data=Object.fromEntries(Object.entries(fields).map(([name,required])=>[name,parseCurriculumCsv(sourceTexts[name],required).filter(r=>r.course===course&&r.lesson_id===id)]));
     if(data.lessons.length!==1||data.lessons[0].route_status!=='mapped')throw Error('No standard curriculum lesson '+id);
     const ordered=(rows,key,required)=>{
       if(rows.some(r=>!Number.isInteger(Number(r[key]))||Number(r[key])<1||required.some(k=>!r[k]?.trim()))||new Set(rows.map(r=>Number(r[key]))).size!==rows.length)throw Error('Incomplete curriculum records '+id);
@@ -115,7 +116,18 @@
     };
     const authoredKnowledge=authoredMap(learningRow.authored_exact_knowledge_map,/^(1\.\d+)=(\d+)$/,conceptRows,'stage_order');
     const authoredVocabulary=authoredMap(learningRow.authored_exact_vocabulary_map,/^(1\.\d+\.\d+)=(\d+)$/,vocabularyRows,'term_order');
-    return {meta,objectives,concepts,vocab,retrieval,questionRefs,authoredKnowledge,authoredVocabulary};
+    const legacy={meta,objectives,concepts,vocab,retrieval,questionRefs,authoredKnowledge,authoredVocabulary};
+    // Isolated parity gate. Use the very same fetched source bytes for both paths.
+    // Existing protected routes and all ordinary Learn routes remain unchanged.
+    const centralRequested=typeof location!=="undefined"&&new URLSearchParams(location.search).get("central-question")==="1";
+    if(centralRequested&&((course==="H446"&&["053","070"].includes(id))||(course==="J277"&&id==="155"))){
+      const central=await import("/data/database/shared-curriculum-read-model.mjs");
+      const result=central.resolveCurriculumSources(sourceTexts,id,course);
+      if(JSON.stringify(central.curriculumProjection(result))!==JSON.stringify(central.curriculumProjection(legacy)))
+        throw Error("Shared curriculum selection differs from existing preview "+id);
+      return result;
+    }
+    return legacy;
   }
   // Published Q1/Q2 are native self-marking formats. Do not invent distractors,
   // flatten a worked challenge or silently drop visual dependencies.
