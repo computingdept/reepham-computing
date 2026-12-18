@@ -2,9 +2,9 @@
   "manifest": {
     "schema_version": 1,
     "counts": {
-      "challenges": 110,
-      "implementations": 110,
-      "tests": 369
+      "challenges": 114,
+      "implementations": 114,
+      "tests": 381
     },
     "state": "h446_isolated_pilot"
   },
@@ -558,6 +558,26 @@
       "id": "h446-pilot-110",
       "title": "Quicksort product catalogue",
       "story": "A ranking system stores records with an integer key and a name. Create Entry and Ranker classes. Implement Sort() using quicksort to arrange the records by ascending key, without using a built-in sorting method. Use the last record's key as pivot. Partition the range so keys less than or equal to the pivot come before it, then recursively sort the two remaining ranges. Equal keys need not retain their original order; use the stated pivot and partition rule for reproducible results. Display() returns the records as key:name separated by commas, or Empty for an empty array. Demonstrate with (4,A), (2,B), (4,C), (1,D)."
+    },
+    {
+      "id": "h446-pilot-111",
+      "title": "Backtracking puzzle solver",
+      "story": "A puzzle asks you to choose some of a sequence of positive whole numbers so that their total equals a non-negative target. Each number can be used once, in its original order. Create Puzzle with a constructor accepting an array and Solve(int target), returning the first successful selection as comma-separated values, Empty for a target of zero, or No solution. Use backtracking: try including the next number first, and if that choice cannot lead to a solution, undo it and try excluding it. Reset the selection for each call. Demonstrate with [4,3,2] and target 5."
+    },
+    {
+      "id": "h446-pilot-112",
+      "title": "Delivery route planner",
+      "story": "A delivery company represents a directed road network as a square matrix of whole-number travel costs. A positive cell is an edge; zero means no edge. Create DeliveryGraph with Route(int start,int goal), returning the cheapest route as comma-separated vertex numbers followed by a colon and its total cost, or No route. Use Dijkstra’s algorithm: repeatedly finalise the unvisited vertex with smallest known distance, then update its neighbours when a cheaper route is found. Choose the lowest vertex index on equal distances and keep the first predecessor on equal alternative costs. Assume valid vertices, at most 100 vertices and costs at most 10000. In a four-vertex network use edges 0→1 cost 4, 0→2 cost 1, 2→1 cost 2, 1→3 cost 1, 2→3 cost 7. Display Route(0,3)."
+    },
+    {
+      "id": "h446-pilot-113",
+      "title": "Heuristic grid route",
+      "story": "A robot moves through a rectangular grid, one square up, down, left or right per step. Zero means open and one means blocked. Number each square row by row starting at 0. Create Grid with Route(int start,int goal) returning the route as comma-separated square IDs followed by a colon and step count, or No route. Use A*: g is the cost already travelled, h is Manhattan distance (the sum of horizontal and vertical distances to the goal), and f=g+h estimates the total route cost. Expand the open square with lowest f, breaking ties by lowest ID; update only when g improves. All moves cost one, so this heuristic never overestimates the remaining distance. Assume valid square IDs. For a 3×3 grid with centre square blocked, display Route(0,8)."
+    },
+    {
+      "id": "h446-pilot-114",
+      "title": "Equipment hire system",
+      "story": "A hire shop rents bikes and cameras. Create an abstract Equipment class with a read-only integer ID and abstract Price(int days). Bike charges 500 pence per day; Camera charges 300 pence once plus 800 pence per day. Both inherit Equipment and override Price. Create HireShop containing a collection of Equipment objects and tracking which IDs are hired. Add(Equipment item) returns false for duplicate IDs. Hire(int id,int days) returns the calculated charge and marks the item hired, or -1 for unknown ID, already-hired item or non-positive days. Return(int id) returns true only for an item currently hired. Use polymorphism: calculate the price by calling the Equipment reference, without checking its concrete type. Add bike 1 and camera 2, hire each for two days and attempt to hire bike 1 again. Display the three results in pence."
     }
   ],
   "implementations": [
@@ -14772,6 +14792,566 @@
           {
             "requirement_index": 2,
             "guidance": "Traverse the sorted array and format each record."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-111-csharp",
+      "challenge_id": "h446-pilot-111",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Backtracking",
+        "req": [
+          "Store the choices and a selection as object state.",
+          "Implement recursive include/exclude search with base cases and undo unsuccessful choices.",
+          "Return the selected values or the appropriate failure message; reset state on each call."
+        ],
+        "hints": [
+          "Keep a List<int> of choices made so far.",
+          "Remove the last choice when the recursive include branch fails.",
+          "Clear the selection before solving a new target."
+        ],
+        "tests": [
+          {
+            "type": "Backtrack",
+            "input": "[4,3,2], target 5",
+            "expected": "3,2",
+            "execution": {
+              "stdin": "",
+              "stdout": "3,2",
+              "main": "Puzzle p=new Puzzle(new int[]{4,3,2}); Console.WriteLine(p.Solve(5));"
+            }
+          },
+          {
+            "type": "No solution and reuse",
+            "input": "[4,3,2], targets 1,6,0",
+            "expected": "No solution\n4,2\nEmpty",
+            "execution": {
+              "stdin": "",
+              "stdout": "No solution\n4,2\nEmpty",
+              "main": "Puzzle p=new Puzzle(new int[]{4,3,2}); Console.WriteLine(p.Solve(1)); Console.WriteLine(p.Solve(6)); Console.WriteLine(p.Solve(0));"
+            }
+          },
+          {
+            "type": "Empty choices",
+            "input": "[], target 1",
+            "expected": "No solution",
+            "execution": {
+              "stdin": "",
+              "stdout": "No solution",
+              "main": "Console.WriteLine(new Puzzle(new int[0]).Solve(1));"
+            }
+          }
+        ],
+        "reference": "// Backtracking: make a choice, recurse, undo the choice on failure.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Puzzle\n{\n    private int[] choices;\n    private List<int> selected=new List<int>();\n    public Puzzle(int[] choices){this.choices=choices;}\n    // Implement Solve and recursive search\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Create objects and demonstrate the specified example\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Puzzle\n{\n    private int[] choices;\n    private List<int> selected=new List<int>();\n    public Puzzle(int[] choices) { this.choices=choices; }\n    private bool Search(int index,int remaining)\n    {\n        if(remaining==0) return true;\n        if(index==choices.Length || remaining<0) return false;\n        selected.Add(choices[index]);\n        if(Search(index+1,remaining-choices[index])) return true;\n        selected.RemoveAt(selected.Count-1);\n        return Search(index+1,remaining);\n    }\n    public string Solve(int target)\n    {\n        selected.Clear();\n        if(!Search(0,target)) return \"No solution\";\n        return selected.Count==0?\"Empty\":string.Join(\",\",selected);\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        Puzzle p=new Puzzle(new int[]{4,3,2}); Console.WriteLine(p.Solve(5));\n    }\n}",
+        "classes": [
+          {
+            "name": "Puzzle",
+            "fields": [
+              "− choices : int[]",
+              "− selected : List<int>"
+            ],
+            "methods": [
+              "+ Puzzle(choices)",
+              "+ Solve(target) : string",
+              "− Search(index,remaining) : bool"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Record the selection after each indicated include or undo operation while solving target 5.",
+          "headers": [
+            "Operation",
+            "Selected",
+            "Remaining"
+          ],
+          "rows": [
+            [
+              "Include 4",
+              "4",
+              "1"
+            ],
+            [
+              "Include 3",
+              "4,3",
+              "-2"
+            ],
+            [
+              "Undo 3",
+              "4",
+              "1"
+            ],
+            [
+              "Include 2",
+              "4,2",
+              "-1"
+            ],
+            [
+              "Undo 2",
+              "4",
+              "1"
+            ],
+            [
+              "Undo 4",
+              "Empty",
+              "5"
+            ],
+            [
+              "Include 3",
+              "3",
+              "2"
+            ],
+            [
+              "Include 2",
+              "3,2",
+              "0"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Backtracking"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Keep a List<int> of choices made so far."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Remove the last choice when the recursive include branch fails."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Clear the selection before solving a new target."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-112-csharp",
+      "challenge_id": "h446-pilot-112",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Dijkstra’s algorithm",
+        "req": [
+          "Represent the weighted network and initialise distances, predecessor and visited arrays.",
+          "Use Dijkstra’s algorithm with the stated tie rule and update cheaper paths.",
+          "Reconstruct the route using predecessors and report the cost or No route."
+        ],
+        "hints": [
+          "Use a large sentinel for unknown distances, and zero for the start.",
+          "Ignore absent edges and finalised vertices; record predecessors only when improving a distance.",
+          "Follow predecessors backwards from goal and reverse the sequence."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Given network, 0 to 3",
+            "expected": "0,2,1,3:4",
+            "execution": {
+              "stdin": "",
+              "stdout": "0,2,1,3:4",
+              "main": "int[,] w={{0,4,1,0},{0,0,0,1},{0,2,0,7},{0,0,0,0}}; Console.WriteLine(new DeliveryGraph(w).Route(0,3));"
+            }
+          },
+          {
+            "type": "Unreachable and same vertex",
+            "input": "Two vertices, no edges",
+            "expected": "No route\n1:0",
+            "execution": {
+              "stdin": "",
+              "stdout": "No route\n1:0",
+              "main": "DeliveryGraph g=new DeliveryGraph(new int[2,2]); Console.WriteLine(g.Route(0,1)); Console.WriteLine(g.Route(1,1));"
+            }
+          },
+          {
+            "type": "Equal costs",
+            "input": "0→1 and 0→2 cost 1; both to 3 cost 1",
+            "expected": "0,1,3:2",
+            "execution": {
+              "stdin": "",
+              "stdout": "0,1,3:2",
+              "main": "int[,] w={{0,1,1,0},{0,0,0,1},{0,0,0,1},{0,0,0,0}}; Console.WriteLine(new DeliveryGraph(w).Route(0,3));"
+            }
+          }
+        ],
+        "reference": "// Candidate distance = current distance + edge cost.\n// Dijkstra finalises the smallest known unvisited distance.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass DeliveryGraph\n{\n    private int[,] weights;\n    public DeliveryGraph(int[,] weights){this.weights=weights;}\n    // Implement Route\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Create objects and demonstrate the specified example\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass DeliveryGraph\n{\n    private int[,] weights;\n    public DeliveryGraph(int[,] weights) { this.weights=weights; }\n    public string Route(int start,int goal)\n    {\n        int n=weights.GetLength(0);\n        int[] distance=new int[n], previous=new int[n];\n        bool[] done=new bool[n];\n        for(int i=0;i<n;i++) { distance[i]=int.MaxValue; previous[i]=-1; }\n        distance[start]=0;\n        for(int step=0;step<n;step++)\n        {\n            int u=-1;\n            for(int i=0;i<n;i++)\n                if(!done[i] && distance[i]!=int.MaxValue && (u==-1 || distance[i]<distance[u])) u=i;\n            if(u==-1) break;\n            done[u]=true;\n            if(u==goal) break;\n            for(int v=0;v<n;v++)\n                if(!done[v] && weights[u,v]>0)\n                {\n                    int candidate=distance[u]+weights[u,v];\n                    if(candidate<distance[v]) { distance[v]=candidate; previous[v]=u; }\n                }\n        }\n        if(distance[goal]==int.MaxValue) return \"No route\";\n        List<int> route=new List<int>();\n        for(int v=goal;v!=-1;v=previous[v]) route.Add(v);\n        route.Reverse();\n        return string.Join(\",\",route)+\":\"+distance[goal];\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        int[,] w={{0,4,1,0},{0,0,0,1},{0,2,0,7},{0,0,0,0}};\n        Console.WriteLine(new DeliveryGraph(w).Route(0,3));\n    }\n}",
+        "classes": [
+          {
+            "name": "DeliveryGraph",
+            "fields": [
+              "− weights : int[,]"
+            ],
+            "methods": [
+              "+ DeliveryGraph(weights)",
+              "+ Route(start,goal) : string"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Trace Route(0,3), recording distances to vertices 0–3 after finalising each vertex and updating its neighbours; INF means unknown.",
+          "headers": [
+            "Finalised",
+            "Distances",
+            "Predecessors"
+          ],
+          "rows": [
+            [
+              "0",
+              "0,4,1,INF",
+              "-,0,0,-"
+            ],
+            [
+              "2",
+              "0,3,1,8",
+              "-,2,0,2"
+            ],
+            [
+              "1",
+              "0,3,1,4",
+              "-,2,0,1"
+            ],
+            [
+              "3",
+              "0,3,1,4",
+              "-,2,0,1"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Dijkstra’s algorithm"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use a large sentinel for unknown distances, and zero for the start."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Ignore absent edges and finalised vertices; record predecessors only when improving a distance."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Follow predecessors backwards from goal and reverse the sequence."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-113-csharp",
+      "challenge_id": "h446-pilot-113",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "A* algorithm",
+        "req": [
+          "Represent the grid, identify valid neighbouring squares and calculate Manhattan distance.",
+          "Implement A* with g, h, f, visited state and deterministic ties.",
+          "Reconstruct the route and handle blocked or unreachable goals."
+        ],
+        "hints": [
+          "Convert between a square ID and row/column using division and remainder.",
+          "Choose the lowest g+h among discovered unclosed squares; update a neighbour only on a cheaper g.",
+          "Record predecessor IDs and reverse the path after reaching the goal."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "3×3 grid centre blocked, 0 to 8",
+            "expected": "0,1,2,5,8:4",
+            "execution": {
+              "stdin": "",
+              "stdout": "0,1,2,5,8:4",
+              "main": "int[,] c={{0,0,0},{0,1,0},{0,0,0}}; Console.WriteLine(new Grid(c).Route(0,8));"
+            }
+          },
+          {
+            "type": "Unreachable",
+            "input": "2×2 grid with both intermediate squares blocked",
+            "expected": "No route",
+            "execution": {
+              "stdin": "",
+              "stdout": "No route",
+              "main": "int[,] c={{0,1},{1,0}}; Console.WriteLine(new Grid(c).Route(0,3));"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Single open square; blocked destination",
+            "expected": "0:0\nNo route",
+            "execution": {
+              "stdin": "",
+              "stdout": "0:0\nNo route",
+              "main": "Console.WriteLine(new Grid(new int[1,1]).Route(0,0)); int[,] c={{0,1}}; Console.WriteLine(new Grid(c).Route(0,1));"
+            }
+          }
+        ],
+        "reference": "// h = absolute row difference + absolute column difference.\n// f = g + h.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Grid\n{\n    private int[,] cells;\n    public Grid(int[,] cells){this.cells=cells;}\n    // Implement Route and heuristic\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Create objects and demonstrate the specified example\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Grid\n{\n    private int[,] cells;\n    public Grid(int[,] cells) { this.cells=cells; }\n    private int H(int id,int goal,int width)\n    {\n        return Math.Abs(id/width-goal/width)+Math.Abs(id%width-goal%width);\n    }\n    public string Route(int start,int goal)\n    {\n        int height=cells.GetLength(0), width=cells.GetLength(1), n=height*width;\n        if(cells[start/width,start%width]!=0 || cells[goal/width,goal%width]!=0) return \"No route\";\n        int[] g=new int[n], previous=new int[n];\n        bool[] closed=new bool[n];\n        for(int i=0;i<n;i++) { g[i]=int.MaxValue; previous[i]=-1; }\n        g[start]=0;\n        int[] dr={-1,0,0,1}, dc={0,-1,1,0};\n        while(true)\n        {\n            int u=-1;\n            for(int i=0;i<n;i++)\n                if(!closed[i] && g[i]!=int.MaxValue && (u==-1 || g[i]+H(i,goal,width)<g[u]+H(u,goal,width))) u=i;\n            if(u==-1) return \"No route\";\n            if(u==goal)\n            {\n                List<int> path=new List<int>();\n                for(int i=goal;i!=-1;i=previous[i]) path.Add(i);\n                path.Reverse();\n                return string.Join(\",\",path)+\":\"+g[goal];\n            }\n            closed[u]=true;\n            for(int k=0;k<4;k++)\n            {\n                int row=u/width+dr[k], col=u%width+dc[k];\n                if(row<0 || row>=height || col<0 || col>=width || cells[row,col]!=0) continue;\n                int v=row*width+col;\n                if(!closed[v] && g[u]+1<g[v]) { g[v]=g[u]+1; previous[v]=u; }\n            }\n        }\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        int[,] cells={{0,0,0},{0,1,0},{0,0,0}};\n        Console.WriteLine(new Grid(cells).Route(0,8));\n    }\n}",
+        "classes": [
+          {
+            "name": "Grid",
+            "fields": [
+              "− cells : int[,]"
+            ],
+            "methods": [
+              "+ Grid(cells)",
+              "+ Route(start,goal) : string",
+              "− H(id,goal,width) : int"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Trace the example. Record each expanded square and its g, h and f values, including the goal when selected.",
+          "headers": [
+            "Square",
+            "g",
+            "h",
+            "f"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "4",
+              "4"
+            ],
+            [
+              "1",
+              "1",
+              "3",
+              "4"
+            ],
+            [
+              "2",
+              "2",
+              "2",
+              "4"
+            ],
+            [
+              "3",
+              "1",
+              "3",
+              "4"
+            ],
+            [
+              "5",
+              "3",
+              "1",
+              "4"
+            ],
+            [
+              "6",
+              "2",
+              "2",
+              "4"
+            ],
+            [
+              "7",
+              "3",
+              "1",
+              "4"
+            ],
+            [
+              "8",
+              "4",
+              "0",
+              "4"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "A* algorithm"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Convert between a square ID and row/column using division and remainder."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Choose the lowest g+h among discovered unclosed squares; update a neighbour only on a cheaper g."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Record predecessor IDs and reverse the path after reaching the goal."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-114-csharp",
+      "challenge_id": "h446-pilot-114",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Composition, inheritance and polymorphism",
+        "req": [
+          "Define the abstract Equipment class and two subclasses with overridden pricing.",
+          "Use composition in HireShop to store equipment and encapsulate hire state.",
+          "Implement Add, Hire and Return with validation and polymorphic Price calls."
+        ],
+        "hints": [
+          "Use an abstract method and override in each subclass.",
+          "Store Equipment references in a collection; keep hired IDs separately.",
+          "Validate before changing state and invoke Price on the found Equipment reference."
+        ],
+        "tests": [
+          {
+            "type": "Polymorphism",
+            "input": "Bike and camera for two days, then repeat bike",
+            "expected": "1000\n1900\n-1",
+            "execution": {
+              "stdin": "",
+              "stdout": "1000\n1900\n-1",
+              "main": "HireShop s=new HireShop(); s.Add(new Bike(1)); s.Add(new Camera(2)); Console.WriteLine(s.Hire(1,2)); Console.WriteLine(s.Hire(2,2)); Console.WriteLine(s.Hire(1,2));"
+            }
+          },
+          {
+            "type": "Return and rehire",
+            "input": "Hire camera for one day; return; rehire for three days",
+            "expected": "1100\nTrue\n2700",
+            "execution": {
+              "stdin": "",
+              "stdout": "1100\nTrue\n2700",
+              "main": "HireShop s=new HireShop(); s.Add(new Camera(2)); Console.WriteLine(s.Hire(2,1)); Console.WriteLine(s.Return(2)); Console.WriteLine(s.Hire(2,3));"
+            }
+          },
+          {
+            "type": "Invalid",
+            "input": "Duplicate ID, unknown ID, zero days, return not hired",
+            "expected": "False\n-1\n-1\nFalse",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\n-1\n-1\nFalse",
+              "main": "HireShop s=new HireShop(); s.Add(new Bike(1)); Console.WriteLine(s.Add(new Camera(1))); Console.WriteLine(s.Hire(9,1)); Console.WriteLine(s.Hire(1,0)); Console.WriteLine(s.Return(1));"
+            }
+          }
+        ],
+        "reference": "// abstract method in base class; override in subclasses.\n// A base-class reference can call the appropriate overridden method.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nabstract class Equipment\n{\n    // ID, constructor and abstract Price\n}\n// Implement Bike, Camera and HireShop\n\nclass Program\n{\n    static void Main()\n    {\n        // Create objects and demonstrate the specified example\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nabstract class Equipment\n{\n    private int id;\n    protected Equipment(int id) { this.id=id; }\n    public int Id { get { return id; } }\n    public abstract int Price(int days);\n}\nclass Bike : Equipment\n{\n    public Bike(int id) : base(id) { }\n    public override int Price(int days) { return days*500; }\n}\nclass Camera : Equipment\n{\n    public Camera(int id) : base(id) { }\n    public override int Price(int days) { return 300+days*800; }\n}\nclass HireShop\n{\n    private List<Equipment> items=new List<Equipment>();\n    private HashSet<int> hired=new HashSet<int>();\n    public bool Add(Equipment item)\n    {\n        foreach(Equipment e in items) if(e.Id==item.Id) return false;\n        items.Add(item); return true;\n    }\n    public int Hire(int id,int days)\n    {\n        if(days<=0 || hired.Contains(id)) return -1;\n        foreach(Equipment e in items)\n            if(e.Id==id) { hired.Add(id); return e.Price(days); }\n        return -1;\n    }\n    public bool Return(int id) { return hired.Remove(id); }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        HireShop s=new HireShop(); s.Add(new Bike(1)); s.Add(new Camera(2));\n        Console.WriteLine(s.Hire(1,2)); Console.WriteLine(s.Hire(2,2)); Console.WriteLine(s.Hire(1,2));\n    }\n}",
+        "classes": [
+          {
+            "name": "Equipment",
+            "fields": [
+              "− id : int",
+              "+ Id : int"
+            ],
+            "methods": [
+              "+ Price(days) : int (abstract)"
+            ]
+          },
+          {
+            "name": "Bike",
+            "fields": [],
+            "methods": [
+              "+ Price(days) : int"
+            ],
+            "association": "Inherits Equipment"
+          },
+          {
+            "name": "Camera",
+            "fields": [],
+            "methods": [
+              "+ Price(days) : int"
+            ],
+            "association": "Inherits Equipment"
+          },
+          {
+            "name": "HireShop",
+            "fields": [
+              "− items : List<Equipment>",
+              "− hired : HashSet<int>"
+            ],
+            "methods": [
+              "+ Add(item) : bool",
+              "+ Hire(id,days) : int",
+              "+ Return(id) : bool"
+            ],
+            "association": "Contains Equipment objects"
+          }
+        ],
+        "trace": {
+          "scenario": "Trace the three hire attempts after adding both items.",
+          "headers": [
+            "Operation",
+            "Return",
+            "Hired IDs"
+          ],
+          "rows": [
+            [
+              "Hire 1,2",
+              "1000",
+              "1"
+            ],
+            [
+              "Hire 2,2",
+              "1900",
+              "1,2"
+            ],
+            [
+              "Hire 1,2",
+              "-1",
+              "1,2"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Composition, inheritance and polymorphism"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use an abstract method and override in each subclass."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Store Equipment references in a collection; keep hired IDs separately."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Validate before changing state and invoke Price on the found Equipment reference."
           }
         ]
       }
