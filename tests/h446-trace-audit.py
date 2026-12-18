@@ -507,14 +507,66 @@ def instrument(number, code):
     elif number == 104:
         code = after(code, "private int count;", "public int AuditCount()=>count;")
         code = main(code,'GrowingHashTable t=new GrowingHashTable(); foreach(int key in new int[]{2,5,8,11}) { t.Add(key); '+emit("key","t.Capacity()","t.AuditCount()","t.Display()")+" }")
+    elif number == 105:
+        code = replace(code, "foreach(Entry e in records)\n            if(e.Key==key) return e.Name;", 'int auditIndex=0; foreach(Entry e in records) { '+emit("auditIndex","e.Key","e.Name",'e.Key==key?"Found":"Continue"')+' if(e.Key==key) return e.Name; auditIndex++; }')
+    elif number == 106:
+        code = after(code, "int mid=low+(high-low)/2;", emit("low","high","mid","records[mid].Key",'records[mid].Key==key?"Found":records[mid].Key<key?"Right":"Left"'))
+    elif number == 107:
+        code = after(code, "public void Sort()\n    {", row("Initial","Display()"))
+        code = replace(code, "records[i+1]=temp;\n                }\n        }", "records[i+1]=temp;\n                }\n            "+emit('"Pass "+(records.Length-end)',"Display()")+"\n        }")
+    elif number == 108:
+        code = after(code, "records[k+1]=item;", emit("i","Display()"))
+    elif number == 109:
+        code = after(code, "for(int k=0;k<merged.Count;k++) records[lo+k]=merged[k];", emit('lo+"–"+hi','string.Join(",",merged.ConvertAll(e=>e.Key+":"+e.Name))'))
+    elif number == 110:
+        code = after(code, "Swap(boundary,hi);", emit('lo+"–"+hi',"pivot","Display()"))
+    elif number == 111:
+        state = 'selected.Count==0?"Empty":string.Join(",",selected)'
+        code = after(code, "selected.Add(choices[index]);", emit('"Include "+choices[index]',state,"remaining-choices[index]"))
+        code = after(code, "selected.RemoveAt(selected.Count-1);", emit('"Undo "+choices[index]',state,"remaining"))
+    elif number == 112:
+        distances = 'string.Join(",",Array.ConvertAll(distance,d=>d==int.MaxValue?"INF":d.ToString()))'
+        predecessors = 'string.Join(",",Array.ConvertAll(previous,p=>p==-1?"-":p.ToString()))'
+        state = emit("u",distances,predecessors)
+        code = replace(code, "if(u==goal) break;", "if(u==goal) { "+state+" break; }")
+        code = replace(code, "if(candidate<distance[v]) { distance[v]=candidate; previous[v]=u; }\n                }\n        }", "if(candidate<distance[v]) { distance[v]=candidate; previous[v]=u; }\n                }\n            "+state+"\n        }")
+    elif number == 113:
+        code = after(code, 'if(u==-1) return "No route";', emit("u","g[u]","H(u,goal,width)","g[u]+H(u,goal,width)"))
+    elif number == 114:
+        code = after(code, "private HashSet<int> hired=new HashSet<int>();", 'public string AuditHired() { return string.Join(",",System.Linq.Enumerable.OrderBy(hired,i=>i)); }')
+        body = ["HireShop s=new HireShop(); s.Add(new Bike(1)); s.Add(new Camera(2));"]
+        for label,call in [("Hire 1,2","Hire(1,2)"),("Hire 2,2","Hire(2,2)"),("Hire 1,2","Hire(1,2)")]:
+            body.append(row(label,"s."+call,"s.AuditHired()"))
+        code = main(code,"\n".join(body))
+    elif number == 115:
+        code = after(code, "int food=sandwiches*250;", row("Food","food",literal("—"),literal("—")))
+        code = after(code, "int beverage=drinks*120;", row("Drink","food","beverage",literal("—")))
+        code = replace(code, "return food+beverage;", "int result=food+beverage; "+row("Return","food","beverage","result")+" return result;")
+    elif number == 116:
+        code = replace(code, "for(int i=0;i<marks.Length;i++) sum+=marks[i];", "for(int i=0;i<marks.Length;i++) { sum+=marks[i]; "+emit("i","marks[i]","sum")+" }")
+    elif number == 117:
+        code = after(code, "int comparisons=0,swaps=0;", "int auditPass=0;")
+        code = replace(code, "if(!swapped) break;", emit("++auditPass",'string.Join(",",values)',"comparisons","swaps")+" if(!swapped) break;")
+        code = main(code,"Console.WriteLine(Measure(new int[]{4,3,2,1}));")
+    elif number == 118:
+        code = replace(code, "calls++;\n        if(cache.ContainsKey(n)) return cache[n];", "calls++;\n        "+emit("n",'cache.ContainsKey(n)?"Yes":"No"',"calls")+"\n        if(cache.ContainsKey(n)) return cache[n];")
+    elif number == 119:
+        code = main(code,"\n".join(["Account a=new Account(500);",row("Construct a","a.Balance()",literal("—")),"Account b=new Account(200);",row("Construct b","a.Balance()","b.Balance()"),"a.Spend(100);",row("a.Spend(100)","a.Balance()","b.Balance()")]))
+    elif number == 120:
+        code = after(code, "private int[] values;", "private List<int> auditLinear=new List<int>(); private List<int> auditHash=new List<int>();")
+        code = replace(code, "probes++;\n            if(value==id) return true;", "probes++; auditLinear.Add(probes-1);\n            if(value==id) return true;")
+        code = replace(code, "probes++;\n            if(!used[index]) return false;", "probes++; auditHash.Add(index);\n            if(!used[index]) return false;")
+        audit = 'for(int i=0;i<auditLinear.Count && i<auditHash.Count;i++) { int a=auditLinear[i], b=auditHash[i]; if(!used[b] || values[a]!=keys[b]) throw new InvalidOperationException("Trace structures differ"); '+emit("i+1","a","b","keys[b]",'keys[b]==id?"Yes":"No"')+" }"
+        code = after(code, "bool hashed=Hashed(id,out int hash);", audit)
+        code = main(code,"LookupComparison c=new LookupComparison(new int[]{10,17,24,3}); Console.WriteLine(c.Compare(24));")
     else:
         raise ValueError(f"No independent instrumentation for {number}")
     return code, stdin
 
 def run():
     bank = json.loads(BANK.read_text())
-    audited = [v for v in bank["implementations"] if 1 <= int(v["challenge_id"].split("-")[-1]) <= 104]
-    assert len(audited) == 104
+    audited = [v for v in bank["implementations"] if 1 <= int(v["challenge_id"].split("-")[-1]) <= 120]
+    assert len(audited) == 120
     rows = cells = 0
     with tempfile.TemporaryDirectory() as directory:
         p = pathlib.Path(directory)
