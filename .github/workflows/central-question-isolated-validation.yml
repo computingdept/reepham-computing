@@ -87,3 +87,30 @@ jobs:
           name: central-catchup-regression
           path: qa-output/central-catchup/
           if-no-files-found: warn
+
+  print-pilot:
+    if: github.ref == 'refs/heads/central-question-reconciled-2026-12-18'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install existing PDF renderer
+        run: python -m pip install pymupdf==1.26.4
+      - name: Export shared Learn selection for J277 155
+        run: node tools/independent_booklets/export_catchup_source.cjs --out build/central-print-source --central-pilot
+      - name: Generate and compare existing four-page review editions
+        run: python tools/independent_booklets/preview_central_print_pilot.py --source build/central-print-source --out build/central-print-pilot
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: central-print-pilot-review-only
+          path: |
+            build/central-print-source/
+            build/central-print-pilot/
+          if-no-files-found: warn
