@@ -96,3 +96,66 @@ export function sharedCurriculumReferences(sources,id,course){
     legacy_worked_example:learning.preview_worked_example_legacy_ref||null
   }};
 }
+
+/* Pilot: existing composite keys are frozen identities for these relationships.
+ * Do not renumber a referenced row. No editable copy of content is created.
+ * Coverage is selected retrieval, objectives, knowledge and vocabulary only.
+ */
+export function resolvePilotDelivery(sources,id="155",course="J277"){
+  if(course!=="J277"||id!=="155")throw Error("Delivery pilot not approved for this lesson");
+  const shared=sharedCurriculumReferences(sources,id,course);
+  const {selected,references}=shared;
+  const routes={
+    lesson:"lessons/j277/lesson-155/index.html?central-delivery=1",
+    learn:"lessons/j277/lesson-155/learn.html?curriculum=1&central-question=1&central-delivery=1",
+    print:"build/central-print-pilot/J277_Lesson_155_central_REVIEW.pdf"
+  };
+  const records=[];
+  function add(table,key,value){
+    if(records.some(r=>r.table===table&&r.key===key))throw Error("Duplicate curriculum dependency "+key);
+    records.push({table,key,value,consumers:Object.keys(routes).map(route=>({route,path:routes[route],action:route==="print"?"regenerate_review":"render"}))});
+  }
+  for(const q of selected.retrieval.filter(q=>selected.questionRefs.includes(q.question_id))){
+    add("do_now.csv",q.question_id,{question:q.question,answer:q.answer,options_json:q.options_json,correct_option:q.correct_option,explanation:q.explanation,correction:q.correction,format:q.format,source_status:q.source_status});
+  }
+  for(const [category,table,values] of [["objectives","objectives.csv",selected.objectives],["knowledge","new_learning.csv",selected.concepts],["vocabulary","vocabulary.csv",selected.vocab]]){
+    const orders=references[category].orders;
+    if(orders.length!==values.length||new Set(orders).size!==orders.length)throw Error("Invalid selected identity "+category);
+    orders.forEach((order,i)=>add(table,course+":"+id+":"+order,values[i]));
+  }
+  return {...shared,records,routes,coverage:"selected_retrieval_objectives_knowledge_vocabulary",unconnected:["Q3/Q4 retained where unselected","worked examples","guided practice","independent assessment","marking guidance","visual asset ownership"]};
+}
+export function auditPilotDeliveryChange(before,after){
+  const a=resolvePilotDelivery(before),b=resolvePilotDelivery(after);
+  const old=new Map(a.records.map(r=>[r.table+"#"+r.key,r])),next=new Map(b.records.map(r=>[r.table+"#"+r.key,r]));
+  const changed=[];
+  for(const id of new Set([...old.keys(),...next.keys()])){
+    const prev=old.get(id),curr=next.get(id);
+    if(JSON.stringify(prev?.value)===JSON.stringify(curr?.value))continue;
+    changed.push({record:id,previous:prev?.value??null,current:curr?.value??null,consumers:(curr||prev).consumers,kind:!prev?"added":!curr?"removed":"changed"});
+  }
+  return {course:"J277",lesson_id:"155",changed,affected:[...new Set(changed.flatMap(r=>r.consumers.map(c=>c.route)))],scope:a.coverage,unconnected:a.unconnected};
+}
+export function applyPilotClassroom(data,pilot){
+  const {selected}=pilot;
+  if(!Array.isArray(data.c)||data.c.length!==selected.concepts.length||!Array.isArray(data.doNowItems)||data.doNowItems.length!==4)throw Error("Classroom layout/visual relationship requires review");
+  // Preserve visual associations by stage slot, including title-keyed assets.
+  const previous=data.c,visuals={...(data.teachingVisuals||{})};
+  for(let i=0;i<previous.length;i++){
+    const old=previous[i][0],next=selected.concepts[i][0];
+    if(old!==next&&Object.hasOwn(visuals,old)){
+      if(Object.hasOwn(visuals,next))throw Error("Ambiguous visual relationship");
+      visuals[next]=visuals[old];delete visuals[old];
+    }
+  }
+  const items=data.doNowItems.slice(),r=data.r.slice();
+  for(const row of selected.retrieval.filter(q=>selected.questionRefs.includes(q.question_id))){
+    const i=Number(row.question_number)-1;
+    if(i<0||i>1||row.source_status!=="published_bank"||row.question_code||row.question_resources_json||row.worked_answer_json)throw Error("Unapproved classroom retrieval "+row.question_id);
+    const options=i===1?JSON.parse(row.options_json):[];
+    if(i===0&&(row.format!=="true_false"||!/^(true|false)$/i.test(row.answer))||i===1&&(row.format!=="mcq"||options.length!==4||options["ABCD".indexOf(row.correct_option)]!==row.answer))throw Error("Invalid shared retrieval "+row.question_id);
+    items[i]={...items[i],question:row.question,answer:row.answer,explanation:row.explanation,options,correct_option:row.correct_option,question_id:row.question_id};
+    r[i]=[row.question+(options.length?"\n"+options.map((o,j)=>"ABCD"[j]+") "+o).join("\n"):""),row.explanation||row.answer];
+  }
+  return {...data,o:selected.objectives,c:selected.concepts,v:selected.vocab,teachingVisuals:visuals,doNowItems:items,r};
+}

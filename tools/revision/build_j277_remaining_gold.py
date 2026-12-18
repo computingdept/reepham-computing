@@ -126,7 +126,7 @@ def first(p,n,d,issues):
             rule(p,bottom-ans,1 if i==3 else 2,step=12)
     sec(p,"Today's objectives",426)
     G.card(p,45,445,501,51,PALE)
-    textblock(p," ".join(d.get("o",[])[:2]),54,458,482,31,8.1,7.2,False,issues,"objectives")
+    textblock(p," ".join(d.get("o",[])),54,458,482,31,8.1,7.2,False,issues,"objectives")
     sec(p,"Key vocabulary - Read, cover, recall",513)
     for i,pair in enumerate(d["v"][:4]):
         x=45+(i%2)*255;y=535+(i//2)*53
@@ -460,6 +460,11 @@ def validate(file,n,d,issues):
         def present(value, text):
             return re.sub(r"\s+", " ", normal(value)).strip() in re.sub(
                 r"\s+", " ", normal(text))
+        for i,objective in enumerate(d.get("o",[]),1):
+            if not present(objective,texts[0]):
+                issues.append({"type":"source-mismatch","stage":"objective","record":i})
+        if len(d["v"])>4:
+            issues.append({"type":"content-overflow","stage":"vocabulary slots","count":len(d["v"])-4})
         for i,item in enumerate(d["printDoNow"],1):
             if not present(item["question"],texts[0]):
                 issues.append({"type":"source-mismatch","stage":"do-now-question",

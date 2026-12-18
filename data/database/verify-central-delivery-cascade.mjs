@@ -1,0 +1,44 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import * as central from "./shared-curriculum-read-model.mjs";
+const read=p=>readFileSync(new URL("../../"+p,import.meta.url),"utf8");
+const sources=Object.fromEntries(Object.keys(central.curriculumFields).map(n=>[n,read("data/database/"+n+".csv")]));
+const pilot=central.resolvePilotDelivery(sources);
+assert.equal(pilot.records.length,13);
+assert.equal(pilot.records.filter(r=>r.table==="objectives.csv").length,3);
+assert.ok(pilot.records.every(r=>r.consumers.length===3));
+const data=JSON.parse(read("lessons/j277/autumn2-155.json"))["155"],bank=JSON.parse(read("lessons/j277/donow-bank-20261020.json")).lessons["155"];
+data.doNowItems=bank.questions;data.r=bank.questions.map(q=>[q.question,q.explanation]);data.c=[...data.c,...(bank.teachingAdditions||[])];data.teachingVisuals=bank.teachingVisuals||{};
+const raw=read("assets/j277-catchup-builder.js");
+const expr='await import("/data/database/shared-curriculum-read-model.mjs")';
+assert.ok(raw.includes(expr));
+async function build(input){
+ const window={},location={search:"?curriculum=1&central-question=1&central-delivery=1"};
+ const fetch=async url=>{
+  const file=new URL(url,"http://localhost/lessons/j277/lesson-155/learn.html").pathname.slice(1);
+  const content=file.startsWith("data/database/")?input[file.split("/").pop().replace(/\.csv$/,"")]:read(file);
+  return {ok:true,text:async()=>content,json:async()=>JSON.parse(content)};
+ };
+ new Function("window","location","fetch","URLSearchParams","centralModule",raw.replace(expr,"await centralModule()"))(window,location,fetch,URLSearchParams,async()=>central);
+ return window.J277CatchupBuilder.buildCurriculumPreview("155");
+}
+const before=await build(sources);
+const old='"J277","155","3","Apply relevant legislation and software licensing knowledge to scenarios."';
+const next='"J277","155","3","TEST ONLY: Apply legislation and software licensing to a scenario."';
+assert.ok(sources.objectives.includes(old));
+const changed={...sources,objectives:sources.objectives.replace(old,next)};
+const result=central.auditPilotDeliveryChange(sources,changed);
+assert.equal(result.changed.length,1);
+assert.equal(result.changed[0].record,"objectives.csv#J277:155:3");
+assert.deepEqual(result.affected,["lesson","learn","print"]);
+const resolved=central.resolvePilotDelivery(changed),classroom=central.applyPilotClassroom(data,resolved),learn=await build(changed);
+assert.deepEqual(classroom.o,resolved.selected.objectives);
+assert.deepEqual(learn.stages[1].blocks.find(b=>b.title==="Learning objectives").items,classroom.o);
+assert.equal(classroom.o[2],"TEST ONLY: Apply legislation and software licensing to a scenario.");
+assert.deepEqual(before.stages.map(s=>s.questions),learn.stages.map(s=>s.questions));
+assert.equal(learn.pass_percent,80);
+for(const k of ["m","w","e","k","visuals","requiredVisuals"])assert.deepEqual(classroom[k],data[k]);
+assert.deepEqual(classroom.doNowItems.slice(2),data.doNowItems.slice(2));
+assert.equal(central.auditPilotDeliveryChange(sources,sources).changed.length,0);
+assert.throws(()=>central.resolvePilotDelivery(sources,"154"),/not approved/);
+console.log(JSON.stringify({records:pilot.records.length,audit:result,mastery:learn.pass_percent,legacySectionsPreserved:true},null,2));
