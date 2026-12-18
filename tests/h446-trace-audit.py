@@ -230,14 +230,59 @@ def instrument(number, code):
             result = "result"+str(index)
             body += ["var "+result+" = t."+call+";",row(call,"t.States()",result)]
         code = main(code,"\n".join(body))
+    elif number == 49:
+        stdin = "2\n3\n500\n"
+        code = after(code, "int payment = int.Parse(Console.ReadLine());", row("After input","notebooks","pens","payment",literal("—"),literal("—")))
+        code = after(code, "int total = notebooks * 125 + pens * 75;", row("After total","notebooks","pens","payment","total",literal("—")))
+        code = after(code, "int change = payment - total;", row("After change","notebooks","pens","payment","total","change"))
+    elif number == 50:
+        stdin = "9\n45\n50\n"
+        code = after(code, "int duration = int.Parse(Console.ReadLine());", row("After input","hour","minute","duration",literal("—"),literal("—"),literal("—")))
+        code = after(code, "int arrival = (hour * 60 + minute + duration) % 1440;", row("After arrival","hour","minute","duration","arrival",literal("—"),literal("—")))
+        code = after(code, "int arrivalHour = arrival / 60;", row("After arrivalHour","hour","minute","duration","arrival","arrivalHour",literal("—")))
+        code = after(code, "int arrivalMinute = arrival % 60;", row("After arrivalMinute","hour","minute","duration","arrival","arrivalHour","arrivalMinute"))
+    elif number == 51:
+        stdin = "60\n"
+        code = after(code, "int score = int.Parse(Console.ReadLine());", row("After input","score",literal("—")))
+        code = replace(code, "Console.WriteLine(band);", row("After selection","score","band")+"\n        Console.WriteLine(band);")
+    elif number == 52:
+        stdin = "15\n"
+        code = after(code, "int number = int.Parse(Console.ReadLine());", row("Input","number",literal("—"),literal("—"),literal("—")))
+        code = after(code, "bool by3 = number % 3 == 0;", row("Check 3","number","by3",literal("—"),literal("—")))
+        code = after(code, "bool by5 = number % 5 == 0;", row("Check 5","number","by3","by5",literal("—")))
+        code = replace(code, "Console.WriteLine(result);", row("Selection","number","by3","by5","result")+"\n        Console.WriteLine(result);")
+    elif number == 53:
+        stdin = "4\n"
+        code = after(code, "Console.WriteLine(product);", emit("i","number","i","product","product"))
+    elif number == 54:
+        stdin = "1\n1\n2\n0\n"
+        code = after(code, "int score = 0;", "int check = 0;")
+        code = after(code, "int choice = int.Parse(Console.ReadLine());", emit("++check","choice","score"))
+        code = after(code, "            choice = int.Parse(Console.ReadLine());", emit("++check","choice","score"))
+    elif number == 55:
+        stdin = "x\ny\nOPEN\n"
+        code = after(code, "attempts++;", emit("attempts","code","attempts"))
+    elif number == 56:
+        stdin = "30\n50\n80\n40\n"
+        code = after(code, "total += score;", emit("i+1","score","count","total"))
+    elif number == 57:
+        stdin = "1\n2\n3\n3\n4\n5\n"
+        code = after(code, "total += score;", emit("team","round","score","total"))
+    elif number == 58:
+        code = after(code, "private int distance;", "public int AuditDistance() { return distance; }")
+        code = after(code, "TripFare trip = new TripFare(4);", row("Construct","trip.AuditDistance()",literal("—")))
+        code = replace(code, "Console.WriteLine(trip.GetFare());", row("GetFare()","trip.AuditDistance()","trip.GetFare()"))
+    elif number == 59:
+        code = after(code, "ScoreTracker b = new ScoreTracker();", row("Before","a.GetTotal()","b.GetTotal()"))
+        code = after(code, "b.AddScore(scoresB[i]);", emit("i+1","a.GetTotal()","b.GetTotal()"))
     else:
         raise ValueError(f"No independent instrumentation for {number}")
     return code, stdin
 
 def run():
     bank = json.loads(BANK.read_text())
-    audited = [v for v in bank["implementations"] if 1 <= int(v["challenge_id"].split("-")[-1]) <= 48]
-    assert len(audited) == 48
+    audited = [v for v in bank["implementations"] if 1 <= int(v["challenge_id"].split("-")[-1]) <= 59]
+    assert len(audited) == 59
     rows = cells = 0
     with tempfile.TemporaryDirectory() as directory:
         p = pathlib.Path(directory)
