@@ -11,6 +11,7 @@ const json=p=>JSON.parse(read(p));
 const pad=n=>String(n).padStart(3,'0');
 const protectedIds={j277:new Set(['018','035','050','094','113','120','143','156','157']),h446:new Set(['036','037'])};
 const scope={window:{}};
+const sourceTexts=new Map();
 const sourceHashes=new Map();
 scope.fetch=async url=>{
   const resolved=new URL(url,'http://localhost/lessons/j277/lesson-031/learn.html');
@@ -18,11 +19,11 @@ scope.fetch=async url=>{
   const filename=path.resolve(ROOT,p);
   if(!filename.startsWith(ROOT+path.sep))throw Error('Unsafe source path');
   const body=read(p);
+  sourceTexts.set(p,body);
   sourceHashes.set(p,crypto.createHash('sha256').update(body).digest('hex'));
   return {ok:true,json:async()=>JSON.parse(body),text:async()=>body};
 };
-vm.runInNewContext(read('assets/j277-catchup-builder.js'),scope,{filename:'assets/j277-catchup-builder.js'});
-const builder=scope.window.J277CatchupBuilder;
+let builder;
 const copy=x=>JSON.parse(JSON.stringify(x));
 function assert(ok,message){if(!ok)throw Error(message);}
 function sourceRecord(p){
@@ -64,15 +65,30 @@ function splitQuestion(q){
 }
 async function main(){
   const args=process.argv.slice(2);
-  assert(args.length===2&&args[0]==='--out','Usage: node tools/independent_booklets/export_catchup_source.cjs --out build/catchup-print-source');
+  const pilot=args.length===3&&args[2]==='--central-pilot';
+  assert((args.length===2||pilot)&&args[0]==='--out','Usage: node tools/independent_booklets/export_catchup_source.cjs --out build/catchup-print-source [--central-pilot]');
+  const builderPath='assets/j277-catchup-builder.js',modulePath='data/database/shared-curriculum-read-model.mjs';
+  let builderText=read(builderPath),central=null,centralCalls=0;
+  if(pilot){
+    central=await import('../../'+modulePath);
+    scope.location={search:'?curriculum=1&central-question=1'};
+    scope.URLSearchParams=URLSearchParams;
+    scope.centralModule=async()=>{centralCalls++;return central;};
+    const expression='await import("/data/database/shared-curriculum-read-model.mjs")';
+    assert(builderText.includes(expression),'Expected guarded central import');
+    builderText=builderText.replace(expression,'await centralModule()');
+  }
+  vm.runInNewContext(builderText,scope,{filename:builderPath});
+  builder=scope.window.J277CatchupBuilder;
   const out=path.resolve(ROOT,args[1]);
   assert(out.startsWith(path.join(ROOT,'build')+path.sep),'Review export must be under build/');
   fs.mkdirSync(out,{recursive:true});
-  const ids=[...Array.from({length:164},(_,i)=>['j277',i+1]),...Array.from({length:160},(_,i)=>['h446',i+1]),...Array.from({length:140},(_,i)=>['h446',i+181])];
+  const ids=pilot?[['j277',155]]:[...Array.from({length:164},(_,i)=>['j277',i+1]),...Array.from({length:160},(_,i)=>['h446',i+1]),...Array.from({length:140},(_,i)=>['h446',i+181])];
   const manifest={status:'review_only',reference_register:'data/database/catchup.csv',records:[],counts:{checked:0,exported:0,protected:0}};
   for(const [course,n] of ids){
     const id=pad(n),key=course+'-'+id;
-    sourceHashes.clear();
+    sourceHashes.clear();sourceTexts.clear();
+    if(pilot){for(const p of [builderPath,modulePath])sourceHashes.set(p,crypto.createHash('sha256').update(read(p)).digest('hex'));}
     const guarded=protectedIds[course].has(id);
     const cfg=await resolve(course,n);
     assert(cfg.id===key&&cfg.stages.length===5&&cfg.stages[0].questions.length===4&&Number(cfg.pass_percent)===80,'Invalid Learn config '+key);
@@ -105,12 +121,22 @@ async function main(){
       mastery:{percent:80,total,required:Math.ceil(total*.8),retrieval_separate:true,all_questions_attempted_and_checked:true},
       provenance:copy(cfg.curriculum_preview),sources:Object.fromEntries(sourceHashes),stages};
     assert(total>0&&total===cfg.curriculum_preview.objective_question_count,'Mastery count mismatch '+key);
+    if(pilot){
+      assert(centralCalls===1,'Central selector not called exactly once');
+      const sources=Object.fromEntries(Object.keys(central.curriculumFields).map(name=>[name,sourceTexts.get('data/database/'+name+'.csv')]));
+      const shared=central.sharedCurriculumReferences(sources,id,course.toUpperCase());
+      const selected=shared.selected;
+      assert(JSON.stringify(payload.objectives)===JSON.stringify(selected.objectives),'Shared objective parity');
+      assert(JSON.stringify(payload.stages[0].questions.filter((q,i)=>i<2||(i===2&&q.kind==='selfcheck')).map(q=>q.source_question_id))===JSON.stringify(selected.questionRefs),'Shared retrieval parity');
+      payload.shared_selection={references:shared.references,objectives:selected.objectives,knowledge:selected.concepts,vocabulary:selected.vocab};
+      assert(JSON.stringify(payload.stages[1].blocks.find(b=>b.title==='Essential knowledge').items)===JSON.stringify(selected.concepts.map(([t,v])=>String(t).replace(/\s+/g,' ').trim()+' — '+String(v).replace(/\s+/g,' ').trim())),'Shared knowledge parity');
+    }
     const filename=key+'.json';
     fs.writeFileSync(path.join(out,filename),JSON.stringify(payload,null,2)+'\n');
     manifest.records.push({id:key,status:'exported_review_only',file:filename,questions:questionIds.size,mastery_questions:total});
     manifest.counts.exported++;
   }
-  assert(manifest.counts.checked===464&&manifest.counts.exported===453&&manifest.counts.protected===11,'Unexpected full-course coverage');
+  assert(pilot?manifest.counts.checked===1&&manifest.counts.exported===1&&manifest.counts.protected===0:manifest.counts.checked===464&&manifest.counts.exported===453&&manifest.counts.protected===11,'Unexpected export coverage');
   fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
   console.log('PRINT_SOURCE_SUMMARY '+JSON.stringify(manifest.counts));
 }
