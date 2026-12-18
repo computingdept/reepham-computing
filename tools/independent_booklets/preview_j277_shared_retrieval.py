@@ -25,7 +25,7 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def connect(data, source, lesson):
+def connect(data, source, lesson, pilot_q3=False):
     original = copy.deepcopy(data)
     assert source["id"] == f"j277-{lesson:03d}"
     assert source["provenance"]["reference_register"] == "data/database/catchup.csv"
@@ -38,10 +38,10 @@ def connect(data, source, lesson):
         # Q4 and unregistered Q3 remain the classroom print task, rather than
         # replacing a richer written challenge with a digital fallback.
         expected = f"J277-L{lesson:03d}-Q{i+1}"
-        if i == 3 or (i == 2 and q["kind"] != "selfcheck"):
+        if i == 3 or (i == 2 and q["kind"] != "selfcheck" and not pilot_q3):
             continue
         assert ref == expected and q["id"] == a["id"]
-        assert q["kind"] == ("truefalse", "choice", "selfcheck")[i]
+        assert q["kind"] == ("choice" if i == 2 and pilot_q3 else ("truefalse", "choice", "selfcheck")[i])
         assert isinstance(a["answer"], str) and a["answer"].strip()
         record = dict(data["printDoNow"][i])
         record.update(question=q["prompt"], answer=a["answer"])

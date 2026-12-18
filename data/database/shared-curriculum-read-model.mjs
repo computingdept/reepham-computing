@@ -105,6 +105,12 @@ export function resolvePilotDelivery(sources,id="155",course="J277"){
   if(course!=="J277"||id!=="155")throw Error("Delivery pilot not approved for this lesson");
   const shared=sharedCurriculumReferences(sources,id,course);
   const {selected,references}=shared;
+  // Pilot-only Q3 relationship: exact authored fallback match, with the
+  // existing Learn choice interaction retained. Not a global register expansion.
+  const q3=selected.retrieval[2];
+  if(q3.question_id!=="J277-L155-Q3"||q3.format!=="authored_fallback"||q3.source_status!=="authored_snapshot_conditional"||q3.question_code||q3.question_resources_json||q3.worked_answer_json||!q3.answer.trim())throw Error("Unapproved pilot Q3 relationship");
+  selected.questionRefs=[...selected.questionRefs,q3.question_id];
+  references.retrieval.question_ids=selected.questionRefs;
   const routes={
     lesson:"lessons/j277/lesson-155/index.html?central-delivery=1",
     learn:"lessons/j277/lesson-155/learn.html?curriculum=1&central-question=1&central-delivery=1",
@@ -123,7 +129,7 @@ export function resolvePilotDelivery(sources,id="155",course="J277"){
     if(orders.length!==values.length||new Set(orders).size!==orders.length)throw Error("Invalid selected identity "+category);
     orders.forEach((order,i)=>add(table,course+":"+id+":"+order,values[i]));
   }
-  return {...shared,records,routes,coverage:"selected_retrieval_objectives_knowledge_vocabulary",unconnected:["Q3/Q4 retained where unselected","worked examples","guided practice","independent assessment","marking guidance","visual asset ownership"]};
+  return {...shared,records,routes,coverage:"selected_retrieval_objectives_knowledge_vocabulary",unconnected:["Q4: distinct worked-answer replacement requires reconciliation","worked examples","guided practice","independent assessment","marking guidance","visual asset ownership"]};
 }
 export function auditPilotDeliveryChange(before,after){
   const a=resolvePilotDelivery(before),b=resolvePilotDelivery(after);
@@ -151,6 +157,7 @@ export function applyPilotClassroom(data,pilot){
   const items=data.doNowItems.slice(),r=data.r.slice();
   for(const row of selected.retrieval.filter(q=>selected.questionRefs.includes(q.question_id))){
     const i=Number(row.question_number)-1;
+    if(i===2&&row.format==="authored_fallback"&&row.source_status==="authored_snapshot_conditional"){items[i]={...items[i],question:row.question,answer:row.answer,explanation:row.explanation,question_id:row.question_id};r[i]=[row.question,row.explanation||row.answer];continue;}
     if(i<0||i>1||row.source_status!=="published_bank"||row.question_code||row.question_resources_json||row.worked_answer_json)throw Error("Unapproved classroom retrieval "+row.question_id);
     const options=i===1?JSON.parse(row.options_json):[];
     if(i===0&&(row.format!=="true_false"||!/^(true|false)$/i.test(row.answer))||i===1&&(row.format!=="mcq"||options.length!==4||options["ABCD".indexOf(row.correct_option)]!==row.answer))throw Error("Invalid shared retrieval "+row.question_id);

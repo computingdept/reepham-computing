@@ -35,7 +35,7 @@ def main():
     original=gold.source(n)
     baseline=copy.deepcopy(original)
     current=copy.deepcopy(original)
-    used=connect(current,source,n)
+    used=connect(current,source,n,pilot_q3=True)
     assert used==refs["retrieval"]["question_ids"]
     # Stable record relationships, not matching text. These are the selected
     # database-owned values from the same resolver as Lesson and Learn.

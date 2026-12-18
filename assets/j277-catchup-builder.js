@@ -140,6 +140,14 @@
     const questions=stage.questions.map((old,i)=>{
       if(i===3)return old;
       const row=curriculum.retrieval[i];
+      if(i===2&&curriculum.pilotDelivery?.selected.questionRefs.includes(row.question_id)){
+        // Keep the existing choice interaction and distractors; only change the
+        // central prompt, correct answer and feedback. Reject ambiguous choices.
+        if(old.source_question_id!==row.question_id||old.kind!=="choice"||old.options.length!==4||old.options.filter(o=>o===old.answer).length!==1)throw Error("Unreconciled pilot Q3");
+        const answer=clean(row.answer),options=old.options.map(o=>o===old.answer?answer:o);
+        if(new Set(options).size!==4)throw Error("Ambiguous pilot Q3 choice");
+        return {...old,prompt:row.question,answer,options,feedback:row.explanation||row.answer};
+      }
       if(!curriculum.questionRefs.includes(row.question_id))return old;
       // Short, text-only Q3 can be recalled and self-checked without inventing
       // distractors. Keep media-dependent and authored fallback slots intact.
