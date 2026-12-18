@@ -2,9 +2,9 @@
   "manifest": {
     "schema_version": 1,
     "counts": {
-      "challenges": 91,
-      "implementations": 91,
-      "tests": 306
+      "challenges": 96,
+      "implementations": 96,
+      "tests": 322
     },
     "state": "h446_isolated_pilot"
   },
@@ -463,6 +463,31 @@
       "id": "h446-pilot-091",
       "title": "Doubly linked list editor",
       "story": "Create a DoublyList of integer Node objects linked in both directions, with AddLast(int value), InsertAfter(int key,int value), Remove(int key), Forward() and Backward(). Insert after or remove the first matching key, returning false if absent. Traversals return comma-separated values or Empty. Remove must correctly handle the head, tail, middle and sole node. Add 1,2,3,4 in order, remove 2, remove 1, remove 4, then display the forward and backward orders."
+    },
+    {
+      "id": "h446-pilot-092",
+      "title": "Array-based binary tree",
+      "story": "A binary tree is stored in three parallel arrays: value, left child index and right child index. Index -1 means no node. Write PreOrder and InOrder functions accepting the arrays and root index, returning comma-separated values in the appropriate traversal order, or Empty for an empty tree. Assume valid acyclic trees. For values [8,3,10,6], left [1,-1,-1,-1], right [2,3,-1,-1] and root 0, display preorder and inorder on separate lines."
+    },
+    {
+      "id": "h446-pilot-093",
+      "title": "Array-based tree search",
+      "story": "Implement a binary search tree using arrays of six slots for keys, left and right indices and used flags. Root and missing links are -1. Insert(int key) returns false for duplicates or full capacity, otherwise inserts in BST order using the lowest free slot. Contains(int key) searches using BST ordering. Delete(int key) returns false for an absent key; otherwise removes it, reusing freed slots. For a node with two children use the smallest key in its right subtree as successor. InOrder() returns comma-separated keys or Empty. Insert 8,3,12,10,14,11, delete 8, insert 9 and display the inorder result."
+    },
+    {
+      "id": "h446-pilot-094",
+      "title": "Tree preorder and inorder",
+      "story": "Create a Node class storing an integer value and left and right child references, and a BinaryTree class constructed from a root Node (or null). PreOrder() and InOrder() return comma-separated values or Empty. Use recursion. Construct a tree with root 5, left child 9, right child 2, and a left child 7 beneath node 2. Display preorder then inorder."
+    },
+    {
+      "id": "h446-pilot-095",
+      "title": "General tree editor",
+      "story": "A folder tree has a root named Root. Each node has a unique case-sensitive name and an ordered list of children. Create a GeneralTree class with AddChild(string parent,string name), which appends a new child and returns false if the parent is absent or name already exists; Remove(string name), which removes a named non-root node and all descendants, returning false for an absent name or Root; and PreOrder(), which returns comma-separated names in preorder. Add A and B under Root, C under A, D under C, then remove A and display the remaining preorder."
+    },
+    {
+      "id": "h446-pilot-096",
+      "title": "BST range query",
+      "story": "Create a SearchTree class for unique integer keys, with Insert(int key) ignoring duplicates and Range(int low,int high) returning all keys between the inclusive bounds in ascending order as comma-separated values, or Empty if none or if low exceeds high. Use BST ordering to skip subtrees that cannot contain a match. Insert 8,3,12,1,6,10,14 and display Range(4,12)."
     }
   ],
   "implementations": [
@@ -12199,6 +12224,686 @@
           {
             "requirement_index": 2,
             "guidance": "After removing the sole node, both ends must be null."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-092-csharp",
+      "challenge_id": "h446-pilot-092",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Indexed binary tree traversals",
+        "req": [
+          "Use parallel arrays and integer child indices.",
+          "Implement recursive preorder and inorder traversal with a base case for -1.",
+          "Return each order as comma-separated values or Empty."
+        ],
+        "hints": [
+          "Use a List<int> to collect visited values.",
+          "For preorder add before visiting children; for inorder add between visiting left and right.",
+          "Join collected values with commas after traversal."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Four-node tree",
+            "expected": "8,3,6,10\n3,6,8,10",
+            "execution": {
+              "stdin": "",
+              "stdout": "8,3,6,10\n3,6,8,10",
+              "main": "int[] v={8,3,10,6},l={1,-1,-1,-1},r={2,3,-1,-1}; Console.WriteLine(PreOrder(v,l,r,0)); Console.WriteLine(InOrder(v,l,r,0));"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "Root -1",
+            "expected": "Empty\nEmpty",
+            "execution": {
+              "stdin": "",
+              "stdout": "Empty\nEmpty",
+              "main": "int[] v=new int[0]; Console.WriteLine(PreOrder(v,v,v,-1)); Console.WriteLine(InOrder(v,v,v,-1));"
+            }
+          },
+          {
+            "type": "Non-BST",
+            "input": "Root 2, left 9, right 1",
+            "expected": "2,9,1\n9,2,1",
+            "execution": {
+              "stdin": "",
+              "stdout": "2,9,1\n9,2,1",
+              "main": "int[] v={9,1,2},l={-1,-1,0},r={-1,-1,1}; Console.WriteLine(PreOrder(v,l,r,2)); Console.WriteLine(InOrder(v,l,r,2));"
+            }
+          }
+        ],
+        "reference": "// At each node use left[index] and right[index].\n// Stop when index == -1.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    // Implement the required tree operations\n\n    static void Main()\n    {\n        // Create the supplied arrays and display both traversals\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    static void Visit(int[] value, int[] left, int[] right, int index, bool pre, List<int> output)\n    {\n        if (index == -1) return;\n        if (pre) output.Add(value[index]);\n        Visit(value,left,right,left[index],pre,output);\n        if (!pre) output.Add(value[index]);\n        Visit(value,left,right,right[index],pre,output);\n    }\n    static string Order(int[] value, int[] left, int[] right, int root, bool pre)\n    {\n        List<int> output = new List<int>();\n        Visit(value,left,right,root,pre,output);\n        return output.Count == 0 ? \"Empty\" : string.Join(\",\",output);\n    }\n    static string PreOrder(int[] value, int[] left, int[] right, int root)\n    {\n        return Order(value,left,right,root,true);\n    }\n    static string InOrder(int[] value, int[] left, int[] right, int root)\n    {\n        return Order(value,left,right,root,false);\n    }\n\n    static void Main()\n    {\n        int[] v = {8,3,10,6}, l = {1,-1,-1,-1}, r = {2,3,-1,-1};\n        Console.WriteLine(PreOrder(v,l,r,0));\n        Console.WriteLine(InOrder(v,l,r,0));\n    }\n}",
+        "design": [
+          "Store values and links",
+          "Recursively visit children using indices",
+          "Collect preorder or inorder sequence",
+          "Format the traversal"
+        ],
+        "trace": {
+          "scenario": "Trace the supplied tree in preorder and inorder. Record node indices and accumulated values at each visit in the respective traversal.",
+          "headers": [
+            "Visit",
+            "Preorder index",
+            "Preorder values",
+            "Inorder index",
+            "Inorder values"
+          ],
+          "rows": [
+            [
+              "1",
+              "0",
+              "8",
+              "1",
+              "3"
+            ],
+            [
+              "2",
+              "1",
+              "8,3",
+              "3",
+              "3,6"
+            ],
+            [
+              "3",
+              "3",
+              "8,3,6",
+              "0",
+              "3,6,8"
+            ],
+            [
+              "4",
+              "2",
+              "8,3,6,10",
+              "2",
+              "3,6,8,10"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Indexed binary tree traversals"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use a List<int> to collect visited values."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "For preorder add before visiting children; for inorder add between visiting left and right."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Join collected values with commas after traversal."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-093-csharp",
+      "challenge_id": "h446-pilot-093",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Indexed binary search tree operations",
+        "req": [
+          "Use arrays with reusable slots and BST links.",
+          "Implement insertion and ordered search, rejecting duplicates and full storage.",
+          "Implement deletion of leaf, one-child and two-child nodes; release the removed slot.",
+          "Traverse in order and demonstrate slot reuse."
+        ],
+        "hints": [
+          "Allocate the lowest free index; initialise its child links to -1.",
+          "Follow left or right indices based on key comparison.",
+          "Return the replacement subtree index from recursive deletion; copy the inorder successor for two children.",
+          "Collect inorder keys recursively."
+        ],
+        "tests": [
+          {
+            "type": "Two children and reuse",
+            "input": "Insert 8,3,12,10,14,11; delete 8; insert 9",
+            "expected": "True\n3,9,10,11,12,14",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\n3,9,10,11,12,14",
+              "main": "foreach(int k in new int[]{8,3,12,10,14,11}) Insert(k); Delete(8); Console.WriteLine(Insert(9)); Console.WriteLine(InOrder());"
+            }
+          },
+          {
+            "type": "Full and duplicate",
+            "input": "Fill with 1–6; try 7 and 3; check 6 and 7",
+            "expected": "False\nFalse\nTrue\nFalse",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\nFalse\nTrue\nFalse",
+              "main": "for(int k=1;k<=6;k++) Insert(k); Console.WriteLine(Insert(7)); Console.WriteLine(Insert(3)); Console.WriteLine(Contains(6)); Console.WriteLine(Contains(7));"
+            }
+          },
+          {
+            "type": "Empty and one child",
+            "input": "Insert 4,2; delete 4; delete 2; delete 2 again",
+            "expected": "2\nFalse\nEmpty",
+            "execution": {
+              "stdin": "",
+              "stdout": "2\nFalse\nEmpty",
+              "main": "Insert(4); Insert(2); Delete(4); Console.WriteLine(InOrder()); Delete(2); Console.WriteLine(Delete(2)); Console.WriteLine(InOrder());"
+            }
+          }
+        ],
+        "reference": "// A recursive subtree operation returns its new root index.\n// For two children copy the minimum key in the right subtree.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    // Implement the required tree operations\n\n    static void Main()\n    {\n        // Build the specified BST, delete 8, insert 9 and display\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    static int[] keys = new int[6], left = new int[6], right = new int[6];\n    static bool[] used = new bool[6];\n    static int root = -1;\n    static int Allocate(int key)\n    {\n        for (int i=0;i<used.Length;i++)\n            if (!used[i]) { used[i]=true; keys[i]=key; left[i]=right[i]=-1; return i; }\n        return -1;\n    }\n    static bool Contains(int key)\n    {\n        int i=root;\n        while (i!=-1)\n        {\n            if (keys[i]==key) return true;\n            i=key<keys[i]?left[i]:right[i];\n        }\n        return false;\n    }\n    static bool Insert(int key)\n    {\n        if (Contains(key)) return false;\n        int slot=Allocate(key);\n        if (slot==-1) return false;\n        if (root==-1) { root=slot; return true; }\n        int i=root;\n        while (true)\n        {\n            if (key<keys[i])\n            {\n                if (left[i]==-1) { left[i]=slot; return true; }\n                i=left[i];\n            }\n            else\n            {\n                if (right[i]==-1) { right[i]=slot; return true; }\n                i=right[i];\n            }\n        }\n    }\n    static int DeleteNode(int i,int key)\n    {\n        if (i==-1) return -1;\n        if (key<keys[i]) left[i]=DeleteNode(left[i],key);\n        else if (key>keys[i]) right[i]=DeleteNode(right[i],key);\n        else\n        {\n            if (left[i]==-1 || right[i]==-1)\n            {\n                int child=left[i]==-1?right[i]:left[i];\n                used[i]=false; left[i]=right[i]=-1;\n                return child;\n            }\n            int successor=right[i];\n            while (left[successor]!=-1) successor=left[successor];\n            keys[i]=keys[successor];\n            right[i]=DeleteNode(right[i],keys[i]);\n        }\n        return i;\n    }\n    static bool Delete(int key)\n    {\n        if (!Contains(key)) return false;\n        root=DeleteNode(root,key);\n        return true;\n    }\n    static void Visit(int i,List<int> output)\n    {\n        if (i==-1) return;\n        Visit(left[i],output); output.Add(keys[i]); Visit(right[i],output);\n    }\n    static string InOrder()\n    {\n        List<int> output=new List<int>(); Visit(root,output);\n        return output.Count==0?\"Empty\":string.Join(\",\",output);\n    }\n\n    static void Main()\n    {\n        foreach (int key in new int[]{8,3,12,10,14,11}) Insert(key);\n        Delete(8); Insert(9);\n        Console.WriteLine(InOrder());\n    }\n}",
+        "design": [
+          "Allocate and link indices in BST order",
+          "Search by comparing keys",
+          "Delete and reconnect replacement subtree",
+          "Release and reuse slots",
+          "Traverse in order"
+        ],
+        "trace": {
+          "scenario": "Use lowest-free-slot allocation. Record the root slot, root key, active physical slots and inorder keys at completed stages.",
+          "headers": [
+            "Stage",
+            "root",
+            "keys[root]",
+            "Used slots",
+            "Inorder"
+          ],
+          "rows": [
+            [
+              "After six inserts",
+              "0",
+              "8",
+              "0,1,2,3,4,5",
+              "3,8,10,11,12,14"
+            ],
+            [
+              "Delete 8",
+              "0",
+              "10",
+              "0,1,2,4,5",
+              "3,10,11,12,14"
+            ],
+            [
+              "Insert 9",
+              "0",
+              "10",
+              "0,1,2,3,4,5",
+              "3,9,10,11,12,14"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Indexed binary search tree operations"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Allocate the lowest free index; initialise its child links to -1."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Follow left or right indices based on key comparison."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Return the replacement subtree index from recursive deletion; copy the inorder successor for two children."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Collect inorder keys recursively."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-094-csharp",
+      "challenge_id": "h446-pilot-094",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Object-based binary tree traversals",
+        "req": [
+          "Represent a binary tree using Node references and a root.",
+          "Implement recursive preorder and inorder traversal with null base cases.",
+          "Return the formatted sequences and demonstrate both."
+        ],
+        "hints": [
+          "A node can have a left and right reference, initially null.",
+          "Visit the root before children for preorder; between children for inorder.",
+          "Collect values in a list and join with commas."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Root 5; left 9; right 2 with left 7",
+            "expected": "5,9,2,7\n9,5,7,2",
+            "execution": {
+              "stdin": "",
+              "stdout": "5,9,2,7\n9,5,7,2",
+              "main": "Node n=new Node(5); n.Left=new Node(9); n.Right=new Node(2); n.Right.Left=new Node(7); BinaryTree t=new BinaryTree(n); Console.WriteLine(t.PreOrder()); Console.WriteLine(t.InOrder());"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "Null root",
+            "expected": "Empty\nEmpty",
+            "execution": {
+              "stdin": "",
+              "stdout": "Empty\nEmpty",
+              "main": "BinaryTree t=new BinaryTree(null); Console.WriteLine(t.PreOrder()); Console.WriteLine(t.InOrder());"
+            }
+          },
+          {
+            "type": "Single",
+            "input": "Root 4",
+            "expected": "4\n4",
+            "execution": {
+              "stdin": "",
+              "stdout": "4\n4",
+              "main": "BinaryTree t=new BinaryTree(new Node(4)); Console.WriteLine(t.PreOrder()); Console.WriteLine(t.InOrder());"
+            }
+          }
+        ],
+        "reference": "// Recursion: return immediately for a null node.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Node { public int Value; public Node Left, Right; public Node(int value) { Value=value; } }\nclass BinaryTree\n{\n    private Node root;\n    public BinaryTree(Node root) { this.root=root; }\n    // Implement traversals\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Construct the given tree and display both traversals\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Node\n{\n    public int Value;\n    public Node Left, Right;\n    public Node(int value) { Value=value; }\n}\nclass BinaryTree\n{\n    private Node root;\n    public BinaryTree(Node root) { this.root=root; }\n    private void Visit(Node n,bool pre,List<int> output)\n    {\n        if(n==null) return;\n        if(pre) output.Add(n.Value);\n        Visit(n.Left,pre,output);\n        if(!pre) output.Add(n.Value);\n        Visit(n.Right,pre,output);\n    }\n    private string Order(bool pre)\n    {\n        List<int> output=new List<int>(); Visit(root,pre,output);\n        return output.Count==0?\"Empty\":string.Join(\",\",output);\n    }\n    public string PreOrder() { return Order(true); }\n    public string InOrder() { return Order(false); }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        Node root=new Node(5);\n        root.Left=new Node(9); root.Right=new Node(2); root.Right.Left=new Node(7);\n        BinaryTree t=new BinaryTree(root);\n        Console.WriteLine(t.PreOrder()); Console.WriteLine(t.InOrder());\n    }\n}",
+        "classes": [
+          {
+            "name": "Node",
+            "fields": [
+              "+ Value : int",
+              "+ Left : Node",
+              "+ Right : Node"
+            ],
+            "methods": [
+              "+ Node(value)"
+            ]
+          },
+          {
+            "name": "BinaryTree",
+            "fields": [
+              "− root : Node"
+            ],
+            "methods": [
+              "+ BinaryTree(root)",
+              "+ PreOrder() : string",
+              "+ InOrder() : string"
+            ],
+            "association": "BinaryTree holds linked Node objects"
+          }
+        ],
+        "trace": {
+          "scenario": "Record cumulative output after each node visit in both traversals of the specified tree.",
+          "headers": [
+            "Visit",
+            "Preorder",
+            "Inorder"
+          ],
+          "rows": [
+            [
+              "1",
+              "5",
+              "9"
+            ],
+            [
+              "2",
+              "5,9",
+              "9,5"
+            ],
+            [
+              "3",
+              "5,9,2",
+              "9,5,7"
+            ],
+            [
+              "4",
+              "5,9,2,7",
+              "9,5,7,2"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Object-based binary tree traversals"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "A node can have a left and right reference, initially null."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Visit the root before children for preorder; between children for inorder."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Collect values in a list and join with commas."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-095-csharp",
+      "challenge_id": "h446-pilot-095",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "General trees and subtree removal",
+        "req": [
+          "Use nodes with a name and ordered child list.",
+          "Implement recursive name search and child insertion with unique-name checks.",
+          "Implement removal of a named subtree while protecting the root.",
+          "Traverse the remaining tree in preorder."
+        ],
+        "hints": [
+          "Search recursively across each node's children.",
+          "Append a new node only after validating the parent and name.",
+          "Find the parent of the target and remove its child reference; descendants leave with the subtree.",
+          "Visit a node before recursively visiting its children in list order."
+        ],
+        "tests": [
+          {
+            "type": "Subtree",
+            "input": "Add Root:A, Root:B, A:C, C:D; remove A",
+            "expected": "True\nRoot,B",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\nRoot,B",
+              "main": "GeneralTree t=new GeneralTree(); t.AddChild(\"Root\",\"A\"); t.AddChild(\"Root\",\"B\"); t.AddChild(\"A\",\"C\"); t.AddChild(\"C\",\"D\"); Console.WriteLine(t.Remove(\"A\")); Console.WriteLine(t.PreOrder());"
+            }
+          },
+          {
+            "type": "Invalid",
+            "input": "Missing parent, duplicate, protected root, missing removal",
+            "expected": "False\nFalse\nFalse\nFalse\nRoot,A",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\nFalse\nFalse\nFalse\nRoot,A",
+              "main": "GeneralTree t=new GeneralTree(); Console.WriteLine(t.AddChild(\"X\",\"A\")); t.AddChild(\"Root\",\"A\"); Console.WriteLine(t.AddChild(\"Root\",\"A\")); Console.WriteLine(t.Remove(\"Root\")); Console.WriteLine(t.Remove(\"X\")); Console.WriteLine(t.PreOrder());"
+            }
+          },
+          {
+            "type": "Reuse name",
+            "input": "Remove A with child C; add C under Root",
+            "expected": "True\nRoot,C",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\nRoot,C",
+              "main": "GeneralTree t=new GeneralTree(); t.AddChild(\"Root\",\"A\"); t.AddChild(\"A\",\"C\"); t.Remove(\"A\"); Console.WriteLine(t.AddChild(\"Root\",\"C\")); Console.WriteLine(t.PreOrder());"
+            }
+          }
+        ],
+        "reference": "// Each node holds List<FolderNode> Children.\n// Removing a child removes its whole subtree.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass FolderNode { public string Name; public List<FolderNode> Children=new List<FolderNode>(); public FolderNode(string name){Name=name;} }\nclass GeneralTree\n{\n    private FolderNode root=new FolderNode(\"Root\");\n    // Implement AddChild, Remove and PreOrder\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Build and edit the folder tree\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass FolderNode\n{\n    public string Name;\n    public List<FolderNode> Children=new List<FolderNode>();\n    public FolderNode(string name) { Name=name; }\n}\nclass GeneralTree\n{\n    private FolderNode root=new FolderNode(\"Root\");\n    private FolderNode Find(FolderNode n,string name)\n    {\n        if(n.Name==name) return n;\n        foreach(FolderNode child in n.Children)\n        {\n            FolderNode found=Find(child,name);\n            if(found!=null) return found;\n        }\n        return null;\n    }\n    public bool AddChild(string parent,string name)\n    {\n        FolderNode p=Find(root,parent);\n        if(p==null || Find(root,name)!=null) return false;\n        p.Children.Add(new FolderNode(name)); return true;\n    }\n    private bool RemoveFrom(FolderNode n,string name)\n    {\n        for(int i=0;i<n.Children.Count;i++)\n        {\n            if(n.Children[i].Name==name) { n.Children.RemoveAt(i); return true; }\n            if(RemoveFrom(n.Children[i],name)) return true;\n        }\n        return false;\n    }\n    public bool Remove(string name)\n    {\n        return name!=\"Root\" && RemoveFrom(root,name);\n    }\n    private void Visit(FolderNode n,List<string> output)\n    {\n        output.Add(n.Name);\n        foreach(FolderNode child in n.Children) Visit(child,output);\n    }\n    public string PreOrder()\n    {\n        List<string> output=new List<string>(); Visit(root,output);\n        return string.Join(\",\",output);\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        GeneralTree t=new GeneralTree();\n        t.AddChild(\"Root\",\"A\"); t.AddChild(\"Root\",\"B\"); t.AddChild(\"A\",\"C\"); t.AddChild(\"C\",\"D\");\n        t.Remove(\"A\"); Console.WriteLine(t.PreOrder());\n    }\n}",
+        "classes": [
+          {
+            "name": "FolderNode",
+            "fields": [
+              "+ Name : string",
+              "+ Children : List<FolderNode>"
+            ],
+            "methods": [
+              "+ FolderNode(name)"
+            ]
+          },
+          {
+            "name": "GeneralTree",
+            "fields": [
+              "− root : FolderNode"
+            ],
+            "methods": [
+              "+ AddChild(parent, name) : bool",
+              "+ Remove(name) : bool",
+              "+ PreOrder() : string"
+            ],
+            "association": "FolderNode holds ordered child nodes"
+          }
+        ],
+        "trace": {
+          "scenario": "Record the preorder after each complete operation in Main.",
+          "headers": [
+            "Operation",
+            "Preorder"
+          ],
+          "rows": [
+            [
+              "Initial",
+              "Root"
+            ],
+            [
+              "Add A",
+              "Root,A"
+            ],
+            [
+              "Add B",
+              "Root,A,B"
+            ],
+            [
+              "Add C",
+              "Root,A,C,B"
+            ],
+            [
+              "Add D",
+              "Root,A,C,D,B"
+            ],
+            [
+              "Remove A",
+              "Root,B"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "General trees and subtree removal"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Search recursively across each node's children."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Append a new node only after validating the parent and name."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Find the parent of the target and remove its child reference; descendants leave with the subtree."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Visit a node before recursively visiting its children in list order."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-096-csharp",
+      "challenge_id": "h446-pilot-096",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Bounded BST traversal",
+        "req": [
+          "Represent a BST using linked nodes and ordered insertion.",
+          "Implement a recursive range traversal that prunes irrelevant left or right subtrees.",
+          "Return matching keys in ascending order and handle empty or reversed ranges."
+        ],
+        "hints": [
+          "Ignore equal keys during insertion.",
+          "Visit left only if the current key exceeds low; visit right only if it is less than high.",
+          "Add the current key between the visits if it lies within both bounds."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Keys 8,3,12,1,6,10,14; range 4–12",
+            "expected": "6,8,10,12",
+            "execution": {
+              "stdin": "",
+              "stdout": "6,8,10,12",
+              "main": "SearchTree t=new SearchTree(); foreach(int k in new int[]{8,3,12,1,6,10,14}) t.Insert(k); Console.WriteLine(t.Range(4,12));"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Duplicate 6; range 6–6",
+            "expected": "6",
+            "execution": {
+              "stdin": "",
+              "stdout": "6",
+              "main": "SearchTree t=new SearchTree(); t.Insert(6); t.Insert(6); Console.WriteLine(t.Range(6,6));"
+            }
+          },
+          {
+            "type": "No matches and reversed",
+            "input": "Keys 1,3; ranges 4–8 and 3–1",
+            "expected": "Empty\nEmpty",
+            "execution": {
+              "stdin": "",
+              "stdout": "Empty\nEmpty",
+              "main": "SearchTree t=new SearchTree(); t.Insert(1); t.Insert(3); Console.WriteLine(t.Range(4,8)); Console.WriteLine(t.Range(3,1));"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "Empty tree range 0–9",
+            "expected": "Empty",
+            "execution": {
+              "stdin": "",
+              "stdout": "Empty",
+              "main": "SearchTree t=new SearchTree(); Console.WriteLine(t.Range(0,9));"
+            }
+          }
+        ],
+        "reference": "// Only explore branches that could contain keys in [low, high].",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Node { public int Key; public Node Left,Right; public Node(int key){Key=key;} }\nclass SearchTree\n{\n    private Node root;\n    // Implement Insert and Range\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Insert supplied keys and display Range(4,12)\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Node\n{\n    public int Key;\n    public Node Left,Right;\n    public Node(int key) { Key=key; }\n}\nclass SearchTree\n{\n    private Node root;\n    private Node Add(Node n,int key)\n    {\n        if(n==null) return new Node(key);\n        if(key<n.Key) n.Left=Add(n.Left,key);\n        else if(key>n.Key) n.Right=Add(n.Right,key);\n        return n;\n    }\n    public void Insert(int key) { root=Add(root,key); }\n    private void Visit(Node n,int low,int high,List<int> output)\n    {\n        if(n==null) return;\n        if(n.Key>low) Visit(n.Left,low,high,output);\n        if(n.Key>=low && n.Key<=high) output.Add(n.Key);\n        if(n.Key<high) Visit(n.Right,low,high,output);\n    }\n    public string Range(int low,int high)\n    {\n        if(low>high) return \"Empty\";\n        List<int> output=new List<int>(); Visit(root,low,high,output);\n        return output.Count==0?\"Empty\":string.Join(\",\",output);\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        SearchTree t=new SearchTree();\n        foreach(int key in new int[]{8,3,12,1,6,10,14}) t.Insert(key);\n        Console.WriteLine(t.Range(4,12));\n    }\n}",
+        "classes": [
+          {
+            "name": "Node",
+            "fields": [
+              "+ Key : int",
+              "+ Left : Node",
+              "+ Right : Node"
+            ],
+            "methods": [
+              "+ Node(key)"
+            ]
+          },
+          {
+            "name": "SearchTree",
+            "fields": [
+              "− root : Node"
+            ],
+            "methods": [
+              "+ Insert(key) : void",
+              "+ Range(low, high) : string"
+            ],
+            "association": "SearchTree holds linked nodes"
+          }
+        ],
+        "trace": {
+          "scenario": "Trace the non-null calls in entry order for Range(4,12) on the specified tree. Record whether the key matches and which non-null child branches can be visited.",
+          "headers": [
+            "Call",
+            "Key",
+            "Matches",
+            "Eligible non-null children"
+          ],
+          "rows": [
+            [
+              "1",
+              "8",
+              "Yes",
+              "Left, Right"
+            ],
+            [
+              "2",
+              "3",
+              "No",
+              "Right"
+            ],
+            [
+              "3",
+              "6",
+              "Yes",
+              "None"
+            ],
+            [
+              "4",
+              "12",
+              "Yes",
+              "Left"
+            ],
+            [
+              "5",
+              "10",
+              "Yes",
+              "None"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Bounded BST traversal"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Ignore equal keys during insertion."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Visit left only if the current key exceeds low; visit right only if it is less than high."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Add the current key between the visits if it lies within both bounds."
           }
         ]
       }
