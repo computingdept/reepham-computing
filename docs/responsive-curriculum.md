@@ -73,3 +73,31 @@ Use existing central question model and presentation contracts where suitable. D
 - [Catch Up content reference register](../data/database/catchup.md)
 
 This is a living strategic discussion log and a source for a later presentation, not the presentation itself. Keep future decisions and changes dated. No implementation or release authorized.
+
+## Discussion checkpoint — 18 December 2026: demonstrate the destination first
+
+Presentation order revised: lead with the educational wow moment, then explain the low-disruption route towards it. The earlier storyline above remains useful for the adoption explanation, rather than the opening.
+
+- **Wow 1: Improve once, benefit everywhere.** Show a teacher improving one explanation or misconception in a lesson, then inspect actual connected resources: classroom, Catch Up, print, revision, cover, and where feasible homework/retrieval/accessibility. Direct references refresh; semantic dependencies require review. Show actual changed content, not only status indicators. No claim that all eight outputs are already implemented.
+- **Wow 2: Bring what you already have.** Demonstrate how an existing unit, scheme and presentation can be linked or imported without starting again. Show mapping and gaps, not an assumption that every teacher must replace their resources.
+- Explain potential benefits in terms of attendance, inclusion, workload, cover and continuity, not database internals.
+- Address minimal disruption and cost: reuse existing investment and tools where practical, no compulsory switch from PowerPoint, no mandated Trust-wide platform or immediate rollout. Real costs include development, hosting/API use, staff review, support and protected time; establish a bounded trial budget and compare net workload/benefit with current provision.
+- January ask remains permission to evaluate with willing subject/phase teams, agreed ownership, safeguards, capacity, costs and success criteria, not approval for deployment.
+
+### Devil's advocate: teachers want to do their own thing
+
+| Objection | Proposed response |
+| --- | --- |
+| Some teachers want their own lesson resources or methods. | Retain professional autonomy in teaching, explanations, examples, activities, presentation, pacing and adaptation, within agreed curriculum expectations. |
+| A teacher does not want to use the system. | No requirement to deliver through the system in the initial trial. Department-level agreed content can support shared provision, subject to ownership, access and review. |
+| Existing resources are better. | Retain or connect them; do not recreate effective resources solely to enforce a common platform. |
+| This creates another job. | Measure onboarding and ongoing review effort as well as potential savings. If net benefit is absent, simplify or stop. |
+| Why Trust-wide? | Explore shared infrastructure where it helps continuity, inclusion and access or reduces duplication; subject independence is not inherently a problem. |
+
+Proposed responsibility layers: Trust/school supports common infrastructure, accessibility and continuity; departments own curriculum intent, sequence, knowledge and assessment; teachers retain professional judgement over delivery and adaptation. Actual governance and participation arrangements require agreement. Make it easy for teachers to share successful improvements voluntarily; do not assume every classroom variation should become the departmental default.
+
+Presentation principle: **Curriculum consistency is not teaching conformity. Individual excellence can become collective improvement.** Consider a dedicated professional autonomy slide. These are discussion positions, not settled policy.
+
+Open design questions: What is the minimum shared curriculum entitlement without extra bureaucracy? How do individual improvements become proposed, reviewed departmental changes? How do teachers who do not participate still benefit without an obligation to duplicate authoring? What is the smallest compelling tested wow moment within Bronze, and what should remain a labelled future concept?
+
+No pilot specification, software, database, production release or expenditure authorised by this checkpoint.
