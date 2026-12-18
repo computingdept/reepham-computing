@@ -350,14 +350,112 @@ def instrument(number, code):
         code = replace(code, "if (inner == null) return 1;\n        return 1 + inner.CountBoxes();", 'int pos=Audit.Count; Audit.Add(""); int result=inner==null?1:1+inner.CountBoxes();\n        Audit[pos]=(pos+1)+"\\t"+AuditName+"\\t"+(inner==null?"null":inner.AuditName)+"\\t"+result; return result;')
         code = after(code, "Box outer = new Box(middle);", 'smallest.AuditName="smallest"; middle.AuditName="middle"; outer.AuditName="outer";')
         code = after(code, "Console.WriteLine(outer.CountBoxes());", 'foreach(string line in Box.Audit) Console.WriteLine("TRACE\\t"+line);')
+    elif number == 75:
+        stdin = "8\n2\n12\n5\n"
+        code = after(code, "int min = stock[0], max = stock[0];", emit("0","stock[0]","min","max"))
+        code = after(code, "if (stock[i] > max) max = stock[i];", emit("i","stock[i]","min","max"))
+    elif number in (76,77,78):
+        if number == 76:
+            item = "values[i]"
+            initial = "int[] values = new int[5]; values[0] = 10; values[1] = 20; values[2] = 30; int count = 3;"
+            insert = "Insert(values, ref count, 1, 15);"
+            remove = "Remove(values, ref count, 2);"
+        elif number == 77:
+            item = "values[1,i]"
+            initial = "int[,] values = new int[2, 5]; values[1, 0] = 11; values[1, 1] = 22; values[1, 2] = 33; int count = 3;"
+            insert = "Insert(values, 1, ref count, 1, 44);"
+            remove = "Remove(values, 1, ref count, 2);"
+        else:
+            item = "values[1,0,i]"
+            initial = "int[,,] values = new int[2, 2, 5]; values[1, 0, 0] = 101; values[1, 0, 1] = 202; values[1, 0, 2] = 303; int count = 3;"
+            insert = "Insert(values, 1, 0, ref count, 1, 404);"
+            remove = "Remove(values, 1, 0, ref count, 2);"
+        active = 'string.Join(", ", System.Linq.Enumerable.Select(System.Linq.Enumerable.Range(0,count),i=>'+item+'))'
+        for label, anchor in [("Initial",initial),("Insert",insert),("Remove",remove)]:
+            code = after(code, anchor, row(label,"count",active))
+    elif number == 79:
+        code = after(code, "private List<StudentRecord> students = new List<StudentRecord>();", 'public string AuditState() { return students.Count==0?"[]":string.Join(", ",students.ConvertAll(s=>s.Id+":"+s.Name)); }')
+        body = ["Register register=new Register();",row("Construct",literal("—"),"register.AuditState()")]
+        for label,call in [("Add 1:Ada",'Add(new StudentRecord { Id=1, Name="Ada" })'),("Add 2:Ben",'Add(new StudentRecord { Id=2, Name="Ben" })'),("Remove 1","Remove(1)")]:
+            body.append(row(label,"register."+call,"register.AuditState()"))
+        code = main(code,"\n".join(body))
+    elif number == 80:
+        code = after(code, "private List<string> items = new List<string>();", 'public string AuditState() { return string.Join(", ",items); }')
+        body = ["ShoppingList list=new ShoppingList();"]
+        for label,call in [("Insert 0 Milk",'Insert(0,"Milk")'),("Insert 1 Bread",'Insert(1,"Bread")'),("Insert 1 Eggs",'Insert(1,"Eggs")'),("Remove 0","RemoveAt(0)")]:
+            body.append(row(label,"list."+call,"list.AuditState()"))
+        code = main(code,"\n".join(body))
+    elif number == 81:
+        code = after(code, "private List<(int x, int y)> points = new List<(int x, int y)>();", 'public string AuditState() { return string.Join(", ",points.ConvertAll(p=>"("+p.x+","+p.y+")")); }')
+        body = ["CoordinateHistory history=new CoordinateHistory();"]
+        for label,call in [("Insert 0 (2,3)","Insert(0,2,3)"),("Insert 1 (4,5)","Insert(1,4,5)"),("Replace 0 (7,8)","Replace(0,7,8)"),("Insert 1 (0,1)","Insert(1,0,1)"),("Remove 2","RemoveAt(2)")]:
+            body.append(row(label,"history."+call,"history.AuditState()"))
+        code = main(code,"\n".join(body))
+    elif number == 82:
+        stdin = "([])\n"
+        code = replace(code, "            }\n        }\n        return openings.Count == 0;", "            }\n            "+emit("c",'openings.Count==0?"Empty":string.Join(" ",System.Linq.Enumerable.Reverse(openings))',"openings.Count")+"\n        }\n        return openings.Count == 0;")
+    elif number == 83:
+        active = 'count==0?"Empty":string.Join(" ",queue,0,count)'
+        # Use Take for the integer array; string.Join's indexed overload is string-only.
+        active = 'count==0?"Empty":string.Join(" ",System.Linq.Enumerable.Take(queue,count))'
+        body = [row("Initial","count",active,literal("—"))]
+        for value in [10,20,30]:
+            body += [f"bool result{value}=Enqueue({value});",row(f"Enqueue {value}","count",active,f"result{value}")]
+        body += ["int removed=Dequeue();",row("Dequeue","count",active,"removed")]
+        code = main(code,"\n".join(body))
+    elif number == 84:
+        code = after(code, "private Stack<int> actions = new Stack<int>();", 'public string AuditState() { return string.Join(" ",System.Linq.Enumerable.Reverse(actions)); }')
+        body = ["UndoHistory h=new UndoHistory();","h.Push(4);",row("Push 4","h.AuditState()",literal("—")),"h.Push(7);",row("Push 7","h.AuditState()",literal("—")),"int peek=h.Peek();",row("Peek","h.AuditState()","peek"),"int pop=h.Pop();",row("Pop","h.AuditState()","pop"),"h.Display();",row("Display","h.AuditState()",literal("—"))]
+        code = main(code,"\n".join(body))
+    elif number == 85:
+        code = after(code, "private Queue<int> customers = new Queue<int>();", 'public string AuditState() { return string.Join(" ",customers); }')
+        body = ["CustomerQueue q=new CustomerQueue();","q.Enqueue(11);",row("Enqueue 11","q.AuditState()",literal("—")),"q.Enqueue(22);",row("Enqueue 22","q.AuditState()",literal("—")),"int peek=q.Peek();",row("Peek","q.AuditState()","peek"),"int removed=q.Dequeue();",row("Dequeue","q.AuditState()","removed"),"q.Display();",row("Display","q.AuditState()",literal("—"))]
+        code = main(code,"\n".join(body))
+    elif number == 86:
+        code = after(code, 'private string current = "Home";', 'public string AuditBack() { return back.Count==0?"Empty":string.Join(", ",System.Linq.Enumerable.Reverse(back)); } public string AuditForward() { return forward.Count==0?"Empty":string.Join(", ",System.Linq.Enumerable.Reverse(forward)); }')
+        def state(label):
+            return row(label,"h.AuditBack()","h.Current()","h.AuditForward()")
+        body = ["BrowserHistory h=new BrowserHistory();",state("Initial")]
+        for label,call in [("Visit News",'Visit("News")'),("Visit Sport",'Visit("Sport")'),("Back","Back()"),("Forward","Forward()"),("Back","Back()"),("Visit Music",'Visit("Music")'),("Forward","Forward()")]:
+            body += ["h."+call+";",state(label)]
+        code = main(code,"\n".join(body))
+    elif number == 87:
+        code = after(code, "private int front, rear, count;", 'public int AuditFront()=>front; public int AuditRear()=>rear; public int AuditCount()=>count; public string AuditQueue() { var result=new List<int>(); for(int i=0;i<count;i++) result.Add(values[(front+i)%values.Length]); return count==0?"Empty":string.Join(" ",result); }')
+        def state(label):
+            return row(label,"q.AuditFront()","q.AuditRear()","q.AuditCount()","q.AuditQueue()")
+        body=["CircularQueue q=new CircularQueue();",state("Initial")]
+        for label,call in [("Enqueue 10","Enqueue(10)"),("Enqueue 20","Enqueue(20)"),("Enqueue 30","Enqueue(30)"),("Enqueue 40","Enqueue(40)"),("Dequeue","Dequeue()"),("Enqueue 50","Enqueue(50)")]:
+            body += ["q."+call+";",state(label)]
+        code = main(code,"\n".join(body))
+    elif number in (88,89):
+        def state(label):
+            return row(label,"head",'string.Join(",",next)',"Values()")
+        body = [state("Initial")] if number==88 else []
+        calls = [("AddFirst 10","AddFirst(10)"),("AddFirst 20","AddFirst(20)"),("AddFirst 30","AddFirst(30)")] if number==88 else [("AddFirst 8","AddFirst(8)"),("AddFirst 4","AddFirst(4)"),("InsertAfter 4,6","InsertAfter(4,6)"),("Remove 8","Remove(8)"),("InsertAfter 6,9","InsertAfter(6,9)")]
+        for label,call in calls:
+            body += [call+";",state(label)]
+        code = main(code,"\n".join(body))
+    elif number in (90,91):
+        code = after(code, "private Node head, tail;", "public int AuditHead()=>head.Value; public int AuditTail()=>tail.Value;")
+        def state(label):
+            return row(label,"list.AuditHead()","list.AuditTail()","list.Forward()","list.Backward()")
+        body = ["DoublyList list=new DoublyList();"]
+        if number == 90:
+            calls=[("AddLast 4","AddLast(4)"),("AddLast 8","AddLast(8)"),("InsertAfter 4,6","InsertAfter(4,6)")]
+        else:
+            body += ["list.AddLast(1); list.AddLast(2); list.AddLast(3); list.AddLast(4);",state("Initial")]
+            calls=[("Remove 2","Remove(2)"),("Remove 1","Remove(1)"),("Remove 4","Remove(4)")]
+        for label,call in calls:
+            body += ["list."+call+";",state(label)]
+        code = main(code,"\n".join(body))
     else:
         raise ValueError(f"No independent instrumentation for {number}")
     return code, stdin
 
 def run():
     bank = json.loads(BANK.read_text())
-    audited = [v for v in bank["implementations"] if 1 <= int(v["challenge_id"].split("-")[-1]) <= 74]
-    assert len(audited) == 74
+    audited = [v for v in bank["implementations"] if 1 <= int(v["challenge_id"].split("-")[-1]) <= 91]
+    assert len(audited) == 91
     rows = cells = 0
     with tempfile.TemporaryDirectory() as directory:
         p = pathlib.Path(directory)
