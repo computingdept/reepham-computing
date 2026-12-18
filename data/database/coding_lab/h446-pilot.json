@@ -2,9 +2,9 @@
   "manifest": {
     "schema_version": 1,
     "counts": {
-      "challenges": 100,
-      "implementations": 100,
-      "tests": 334
+      "challenges": 104,
+      "implementations": 104,
+      "tests": 346
     },
     "state": "h446_isolated_pilot"
   },
@@ -508,6 +508,26 @@
       "id": "h446-pilot-100",
       "title": "Network components",
       "story": "Create a Network class constructed with a non-negative number of vertices, numbered from 0. AddEdge(int a,int b) adds a two-way connection, ignoring repeated edges and self-loops. Components() returns every connected component, including isolated vertices. Within each component list vertex numbers in ascending order, separated by commas; separate components with semicolons, ordering them by smallest vertex. Return Empty if there are no vertices. Assume valid vertex indices. For seven vertices add 0–2, 2–1, 3–4 and 4–5; display Components()."
+    },
+    {
+      "id": "h446-pilot-101",
+      "title": "Hash tables – resolving collisions using linear probing",
+      "story": "A school stores unique non-negative student ID numbers in a hash table containing seven locations, numbered 0 to 6. A hash function calculates a starting location by finding the remainder when the ID is divided by seven. Sometimes different IDs produce the same location. This is called a collision. To resolve a collision, check successive locations until an empty one is found; continue from the beginning when reaching the end. This technique is called linear probing. Write Add(int key), which adds an ID and returns true or false for a duplicate or full table; Find(int key), which returns its location or -1 if absent; and Display(), which returns all seven locations in index order, using ? for unused locations and commas between entries. A search must follow the same sequence of locations as insertion. For example, 10, 17 and 24 all initially hash to 3, and occupy locations 3, 4 and 5. Demonstrate adding these three IDs, displaying the table, and displaying Find(24)."
+    },
+    {
+      "id": "h446-pilot-102",
+      "title": "Hash tables – removing data",
+      "story": "A seven-location hash table stores unique non-negative locker IDs. The hash function is the remainder after division by seven. When a collision occurs, linear probing checks successive locations, wrapping to index 0 after index 6. Removing an ID must not cause a later search for another ID to stop too soon. For example, IDs 6, 13 and 20 occupy locations 6, 0 and 1. If 13 is removed, 20 must remain findable. A deletion marker distinguishes a previously occupied location from one that has never been used. Searches continue past deletion markers; a later insertion can reuse the location, provided its ID does not already exist. Implement Add(int key), Find(int key), Remove(int key), and Display(). Add and Remove return true on success and false otherwise. Find returns the index or -1. Display returns all slots in index order separated by commas, using ? for never used and D for deleted. Demonstrate adding 6,13,20, removing 13, finding 20, adding 27 and displaying the table."
+    },
+    {
+      "id": "h446-pilot-103",
+      "title": "Hash tables – chaining",
+      "story": "A club needs to look up a member's name using a unique non-negative membership ID. Use a hash table with five locations. The hash function is ID modulo five. Different IDs can produce the same index, creating a collision. Instead of moving to the next location, each location can hold a linked list of all the entries that hash to it. This collision-handling method is called chaining. Create an Entry class for ID, name and a reference to the next entry, and a ChainedDictionary class. Add(int id,string name) appends to the appropriate chain and returns false if the ID exists, otherwise true. Find(int id) returns its name or Not found. Remove(int id) removes only the matching entry and returns true on success or false if absent. Display() lists IDs at each of the five locations in insertion order, joining IDs in a chain with ->, using ? for an empty location and commas between locations. Add (2,Ada), (7,Ben), (12,Cal), remove ID 7, display Find(12) and Display()."
+    },
+    {
+      "id": "h446-pilot-104",
+      "title": "Hash tables – resizing and rehashing (extension)",
+      "story": "Extension beyond the explicitly named OCR H446 content: a growing collection of unique non-negative IDs uses a hash table that begins with three locations. Linear probing resolves collisions by checking successive locations, wrapping at the end. When inserting a new ID would make the table more than half full, double the number of locations before insertion. The fraction occupied is sometimes called the load factor; this challenge uses a threshold of one half. Because the hash function uses the current table size, changing the size means recalculating where every existing ID belongs. This is called rehashing. Reinsert existing IDs in old physical index order using the new hash function before inserting the new ID. Create GrowingHashTable with Add(int key) returning false for duplicates or true on insertion, Find(int key) returning index or -1, Capacity() returning current size, and Display() returning comma-separated slots with ? for unused. Add 2,5,8,11, then display Capacity(), Display() and Find(11)."
     }
   ],
   "implementations": [
@@ -13414,6 +13434,519 @@
           {
             "requirement_index": 2,
             "guidance": "Collect and sort component vertices before joining them; do not reset visited between components."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-101-csharp",
+      "challenge_id": "h446-pilot-101",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Hash collisions and linear probing",
+        "req": [
+          "Create fixed storage and calculate each starting location using the hash function.",
+          "Implement insertion and searching with linear probing, wraparound, duplicate rejection and a bounded search.",
+          "Display the seven locations in order and demonstrate the required operations."
+        ],
+        "hints": [
+          "Use a Boolean array to distinguish unused locations from valid ID zero.",
+          "Check at most seven locations, using modulo for wraparound.",
+          "Traverse physical indices rather than sorting the IDs."
+        ],
+        "tests": [
+          {
+            "type": "Collision",
+            "input": "Add 10,17,24; display; find 24",
+            "expected": "?,?,?,10,17,24,?\n5",
+            "execution": {
+              "stdin": "",
+              "stdout": "?,?,?,10,17,24,?\n5",
+              "main": "Add(10); Add(17); Add(24); Console.WriteLine(Display()); Console.WriteLine(Find(24));"
+            }
+          },
+          {
+            "type": "Wraparound",
+            "input": "Add 6,13,20; find 13 and 99; display",
+            "expected": "0\n-1\n13,20,?,?,?,?,6",
+            "execution": {
+              "stdin": "",
+              "stdout": "0\n-1\n13,20,?,?,?,?,6",
+              "main": "Add(6); Add(13); Add(20); Console.WriteLine(Find(13)); Console.WriteLine(Find(99)); Console.WriteLine(Display());"
+            }
+          },
+          {
+            "type": "Full and duplicate",
+            "input": "Add 0–6; reject 3 and 7; find 7",
+            "expected": "False\nFalse\n-1",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\nFalse\n-1",
+              "main": "for(int i=0;i<7;i++) Add(i); Console.WriteLine(Add(3)); Console.WriteLine(Add(7)); Console.WriteLine(Find(7));"
+            }
+          }
+        ],
+        "reference": "// OCR H446/01 June 2019 Q5(d): linear probing is accepted collision handling.\n// Use modulo to wrap an index to the start.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    // Implement the required hash table operations\n\n    static void Main()\n    {\n        // Implement Add, Find and Display; demonstrate the specified IDs\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    static int[] keys = new int[7];\n    static bool[] used = new bool[7];\n    static int Find(int key)\n    {\n        int start = key % keys.Length;\n        for (int step = 0; step < keys.Length; step++)\n        {\n            int i = (start + step) % keys.Length;\n            if (!used[i]) return -1;\n            if (keys[i] == key) return i;\n        }\n        return -1;\n    }\n    static bool Add(int key)\n    {\n        if (Find(key) != -1) return false;\n        int start = key % keys.Length;\n        for (int step = 0; step < keys.Length; step++)\n        {\n            int i = (start + step) % keys.Length;\n            if (!used[i]) { keys[i] = key; used[i] = true; return true; }\n        }\n        return false;\n    }\n    static string Display()\n    {\n        string[] slots = new string[keys.Length];\n        for (int i=0; i<keys.Length; i++) slots[i] = used[i] ? keys[i].ToString() : \"?\";\n        return string.Join(\",\",slots);\n    }\n\n    static void Main()\n    {\n        Add(10); Add(17); Add(24);\n        Console.WriteLine(Display());\n        Console.WriteLine(Find(24));\n    }\n}",
+        "design": [
+          "Allocate seven locations",
+          "Calculate starting index",
+          "Check successive locations with wraparound",
+          "Reject duplicates/full table",
+          "Display and find IDs"
+        ],
+        "trace": {
+          "scenario": "Add 10, 17 and 24 to an empty table. Record initial hash index, final index and physical table after each insertion.",
+          "headers": [
+            "ID",
+            "Hash index",
+            "Final index",
+            "Table"
+          ],
+          "rows": [
+            [
+              "10",
+              "3",
+              "3",
+              "?,?,?,10,?,?,?"
+            ],
+            [
+              "17",
+              "3",
+              "4",
+              "?,?,?,10,17,?,?"
+            ],
+            [
+              "24",
+              "3",
+              "5",
+              "?,?,?,10,17,24,?"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Hash collisions and linear probing"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use a Boolean array to distinguish unused locations from valid ID zero."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Check at most seven locations, using modulo for wraparound."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Traverse physical indices rather than sorting the IDs."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-102-csharp",
+      "challenge_id": "h446-pilot-102",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Hash table deletion and collision handling",
+        "req": [
+          "Distinguish never-used, occupied and previously occupied locations.",
+          "Implement bounded linear probing for search, insertion and removal; ensure duplicate IDs are not inserted past a deleted location.",
+          "Display slot states and demonstrate a search across a deletion marker and reuse of a deleted slot."
+        ],
+        "hints": [
+          "Store a separate state for each location.",
+          "A search can stop at a never-used slot but not at a deletion marker; check for duplicates before reusing space.",
+          "Mark the removed slot rather than resetting it to never used."
+        ],
+        "tests": [
+          {
+            "type": "Deletion and reuse",
+            "input": "Add 6,13,20; remove 13; find 20; add 27; display",
+            "expected": "1\n27,20,?,?,?,?,6",
+            "execution": {
+              "stdin": "",
+              "stdout": "1\n27,20,?,?,?,?,6",
+              "main": "Add(6); Add(13); Add(20); Remove(13); Console.WriteLine(Find(20)); Add(27); Console.WriteLine(Display());"
+            }
+          },
+          {
+            "type": "Duplicate beyond marker",
+            "input": "Add 3,10,17; remove 10; try adding 17; display",
+            "expected": "False\n?,?,?,3,D,17,?",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\n?,?,?,3,D,17,?",
+              "main": "Add(3); Add(10); Add(17); Remove(10); Console.WriteLine(Add(17)); Console.WriteLine(Display());"
+            }
+          },
+          {
+            "type": "Full/deleted and absent",
+            "input": "Fill 0–6; remove 2; find 9; add 9; remove 99; display",
+            "expected": "-1\nTrue\nFalse\n0,1,9,3,4,5,6",
+            "execution": {
+              "stdin": "",
+              "stdout": "-1\nTrue\nFalse\n0,1,9,3,4,5,6",
+              "main": "for(int i=0;i<7;i++) Add(i); Remove(2); Console.WriteLine(Find(9)); Console.WriteLine(Add(9)); Console.WriteLine(Remove(99)); Console.WriteLine(Display());"
+            }
+          }
+        ],
+        "reference": "// A deletion marker preserves a search path after removal.\n// Never-used, occupied and deleted are distinct states.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    // Implement the required hash table operations\n\n    static void Main()\n    {\n        // Implement the four operations and demonstrate the deletion example\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    static int[] keys = new int[7];\n    static int[] state = new int[7]; // 0 never used, 1 occupied, 2 deleted\n    static int Find(int key)\n    {\n        int start = key % keys.Length;\n        for (int step=0;step<keys.Length;step++)\n        {\n            int i=(start+step)%keys.Length;\n            if(state[i]==0) return -1;\n            if(state[i]==1 && keys[i]==key) return i;\n        }\n        return -1;\n    }\n    static bool Add(int key)\n    {\n        if(Find(key)!=-1) return false;\n        int start=key%keys.Length;\n        for(int step=0;step<keys.Length;step++)\n        {\n            int i=(start+step)%keys.Length;\n            if(state[i]!=1) { keys[i]=key; state[i]=1; return true; }\n        }\n        return false;\n    }\n    static bool Remove(int key)\n    {\n        int i=Find(key);\n        if(i==-1) return false;\n        state[i]=2;\n        return true;\n    }\n    static string Display()\n    {\n        string[] slots=new string[keys.Length];\n        for(int i=0;i<keys.Length;i++) slots[i]=state[i]==0?\"?\":state[i]==2?\"D\":keys[i].ToString();\n        return string.Join(\",\",slots);\n    }\n\n    static void Main()\n    {\n        Add(6); Add(13); Add(20);\n        Remove(13); Console.WriteLine(Find(20));\n        Add(27); Console.WriteLine(Display());\n    }\n}",
+        "design": [
+          "Allocate storage and slot states",
+          "Search through occupied and deleted slots",
+          "Mark removal without breaking search paths",
+          "Reuse deleted slots after duplicate check",
+          "Display physical slots"
+        ],
+        "trace": {
+          "scenario": "Trace the main sequence, displaying the seven physical slots after each operation.",
+          "headers": [
+            "Operation",
+            "Return",
+            "Table"
+          ],
+          "rows": [
+            [
+              "Add 6",
+              "True",
+              "?,?,?,?,?,?,6"
+            ],
+            [
+              "Add 13",
+              "True",
+              "13,?,?,?,?,?,6"
+            ],
+            [
+              "Add 20",
+              "True",
+              "13,20,?,?,?,?,6"
+            ],
+            [
+              "Remove 13",
+              "True",
+              "D,20,?,?,?,?,6"
+            ],
+            [
+              "Find 20",
+              "1",
+              "D,20,?,?,?,?,6"
+            ],
+            [
+              "Add 27",
+              "True",
+              "27,20,?,?,?,?,6"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Hash table deletion and collision handling"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Store a separate state for each location."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "A search can stop at a never-used slot but not at a deletion marker; check for duplicates before reusing space."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Mark the removed slot rather than resetting it to never used."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-103-csharp",
+      "challenge_id": "h446-pilot-103",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Hash collisions and chaining",
+        "req": [
+          "Represent each hash location as the head of a linked list of member entries.",
+          "Implement insertion, lookup and removal by following the appropriate chain; reject duplicate IDs.",
+          "Display all chains and demonstrate removal without breaking the chain."
+        ],
+        "hints": [
+          "Use the remainder to choose the chain, not a new location.",
+          "Traverse Next references; keep a previous reference when deleting.",
+          "For head removal update the array entry; otherwise update the previous node's link."
+        ],
+        "tests": [
+          {
+            "type": "Middle deletion",
+            "input": "Add 2:Ada,7:Ben,12:Cal; remove 7; find 12; display",
+            "expected": "Cal\n?,?,2->12,?,?",
+            "execution": {
+              "stdin": "",
+              "stdout": "Cal\n?,?,2->12,?,?",
+              "main": "ChainedDictionary d=new ChainedDictionary(); d.Add(2,\"Ada\"); d.Add(7,\"Ben\"); d.Add(12,\"Cal\"); d.Remove(7); Console.WriteLine(d.Find(12)); Console.WriteLine(d.Display());"
+            }
+          },
+          {
+            "type": "Duplicate and head",
+            "input": "Add 0:A,5:B; reject duplicate 5; remove 0; find 5; display",
+            "expected": "False\nTrue\nB\n5,?,?,?,?",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\nTrue\nB\n5,?,?,?,?",
+              "main": "ChainedDictionary d=new ChainedDictionary(); d.Add(0,\"A\"); d.Add(5,\"B\"); Console.WriteLine(d.Add(5,\"X\")); Console.WriteLine(d.Remove(0)); Console.WriteLine(d.Find(5)); Console.WriteLine(d.Display());"
+            }
+          },
+          {
+            "type": "Empty and last removal",
+            "input": "Find missing; remove missing; add 4; remove 4; display",
+            "expected": "Not found\nFalse\nTrue\n?,?,?,?,?",
+            "execution": {
+              "stdin": "",
+              "stdout": "Not found\nFalse\nTrue\n?,?,?,?,?",
+              "main": "ChainedDictionary d=new ChainedDictionary(); Console.WriteLine(d.Find(9)); Console.WriteLine(d.Remove(9)); d.Add(4,\"D\"); Console.WriteLine(d.Remove(4)); Console.WriteLine(d.Display());"
+            }
+          }
+        ],
+        "reference": "// OCR H446/01 June 2019 Q5(d): chaining is an accepted collision-handling method.\n// Each bucket stores a reference to its first entry.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Entry { public int Id; public string Name; public Entry Next; public Entry(int id,string name){Id=id;Name=name;} }\nclass ChainedDictionary\n{\n    private Entry[] buckets=new Entry[5];\n    // Implement Add, Find, Remove and Display\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Demonstrate inserting three colliding IDs and removing the middle entry\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Entry\n{\n    public int Id;\n    public string Name;\n    public Entry Next;\n    public Entry(int id,string name) { Id=id; Name=name; }\n}\nclass ChainedDictionary\n{\n    private Entry[] buckets=new Entry[5];\n    public bool Add(int id,string name)\n    {\n        int index=id%buckets.Length;\n        Entry current=buckets[index], previous=null;\n        while(current!=null)\n        {\n            if(current.Id==id) return false;\n            previous=current; current=current.Next;\n        }\n        Entry entry=new Entry(id,name);\n        if(previous==null) buckets[index]=entry;\n        else previous.Next=entry;\n        return true;\n    }\n    public string Find(int id)\n    {\n        for(Entry e=buckets[id%buckets.Length];e!=null;e=e.Next)\n            if(e.Id==id) return e.Name;\n        return \"Not found\";\n    }\n    public bool Remove(int id)\n    {\n        int index=id%buckets.Length;\n        Entry previous=null;\n        for(Entry e=buckets[index];e!=null;e=e.Next)\n        {\n            if(e.Id==id)\n            {\n                if(previous==null) buckets[index]=e.Next;\n                else previous.Next=e.Next;\n                return true;\n            }\n            previous=e;\n        }\n        return false;\n    }\n    public string Display()\n    {\n        string[] result=new string[buckets.Length];\n        for(int i=0;i<buckets.Length;i++)\n        {\n            List<string> ids=new List<string>();\n            for(Entry e=buckets[i];e!=null;e=e.Next) ids.Add(e.Id.ToString());\n            result[i]=ids.Count==0?\"?\":string.Join(\"->\",ids);\n        }\n        return string.Join(\",\",result);\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        ChainedDictionary d=new ChainedDictionary();\n        d.Add(2,\"Ada\"); d.Add(7,\"Ben\"); d.Add(12,\"Cal\");\n        d.Remove(7); Console.WriteLine(d.Find(12)); Console.WriteLine(d.Display());\n    }\n}",
+        "classes": [
+          {
+            "name": "Entry",
+            "fields": [
+              "+ Id : int",
+              "+ Name : string",
+              "+ Next : Entry"
+            ],
+            "methods": [
+              "+ Entry(id,name)"
+            ]
+          },
+          {
+            "name": "ChainedDictionary",
+            "fields": [
+              "− buckets : Entry[]"
+            ],
+            "methods": [
+              "+ Add(id,name) : bool",
+              "+ Find(id) : string",
+              "+ Remove(id) : bool",
+              "+ Display() : string"
+            ],
+            "association": "Each bucket refers to a linked chain of Entry objects"
+          }
+        ],
+        "trace": {
+          "scenario": "Trace the example's chain at index 2 after each operation. Record IDs in linked order.",
+          "headers": [
+            "Operation",
+            "Return",
+            "Chain at 2"
+          ],
+          "rows": [
+            [
+              "Add 2",
+              "True",
+              "2"
+            ],
+            [
+              "Add 7",
+              "True",
+              "2->7"
+            ],
+            [
+              "Add 12",
+              "True",
+              "2->7->12"
+            ],
+            [
+              "Remove 7",
+              "True",
+              "2->12"
+            ],
+            [
+              "Find 12",
+              "Cal",
+              "2->12"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Hash collisions and chaining"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use the remainder to choose the chain, not a new location."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Traverse Next references; keep a previous reference when deleting."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "For head removal update the array entry; otherwise update the previous node's link."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-104-csharp",
+      "challenge_id": "h446-pilot-104",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Hash table resizing and rehashing – extension",
+        "req": [
+          "Implement a hash table with linear probing and a count of occupied slots.",
+          "Before a new insertion would exceed half capacity, double storage and reinsert existing IDs using the new size.",
+          "Reject duplicates before resizing; demonstrate that existing and new IDs remain searchable."
+        ],
+        "hints": [
+          "Use key modulo the current array length for each probe.",
+          "Keep the old arrays while rebuilding, and do not count old IDs a second time.",
+          "Check for an existing ID before the capacity check."
+        ],
+        "tests": [
+          {
+            "type": "Multiple resizing",
+            "input": "Add 2,5,8,11; capacity; display; find 11",
+            "expected": "12\n?,?,2,?,?,5,?,?,8,?,?,11\n11",
+            "execution": {
+              "stdin": "",
+              "stdout": "12\n?,?,2,?,?,5,?,?,8,?,?,11\n11",
+              "main": "GrowingHashTable t=new GrowingHashTable(); t.Add(2); t.Add(5); t.Add(8); t.Add(11); Console.WriteLine(t.Capacity()); Console.WriteLine(t.Display()); Console.WriteLine(t.Find(11));"
+            }
+          },
+          {
+            "type": "Duplicate",
+            "input": "Add 2 twice; capacity; find 2",
+            "expected": "False\n3\n2",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\n3\n2",
+              "main": "GrowingHashTable t=new GrowingHashTable(); t.Add(2); Console.WriteLine(t.Add(2)); Console.WriteLine(t.Capacity()); Console.WriteLine(t.Find(2));"
+            }
+          },
+          {
+            "type": "Empty and collision after growth",
+            "input": "Find 0 in empty; add 0,6; display; find 6",
+            "expected": "-1\n0,6,?,?,?,?\n1",
+            "execution": {
+              "stdin": "",
+              "stdout": "-1\n0,6,?,?,?,?\n1",
+              "main": "GrowingHashTable t=new GrowingHashTable(); Console.WriteLine(t.Find(0)); t.Add(0); t.Add(6); Console.WriteLine(t.Display()); Console.WriteLine(t.Find(6));"
+            }
+          }
+        ],
+        "reference": "// Extension: resizing requires recalculating hash locations.\n// Rebuild from old slots using the new array length.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass GrowingHashTable\n{\n    private int[] keys=new int[3];\n    private bool[] used=new bool[3];\n    private int count;\n    // Implement Add, Find, Capacity, Display and resizing\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Demonstrate four insertions and display the results\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass GrowingHashTable\n{\n    private int[] keys=new int[3];\n    private bool[] used=new bool[3];\n    private int count;\n    public int Find(int key)\n    {\n        int start=key%keys.Length;\n        for(int step=0;step<keys.Length;step++)\n        {\n            int i=(start+step)%keys.Length;\n            if(!used[i]) return -1;\n            if(keys[i]==key) return i;\n        }\n        return -1;\n    }\n    private void Place(int key)\n    {\n        int i=key%keys.Length;\n        while(used[i]) i=(i+1)%keys.Length;\n        keys[i]=key; used[i]=true;\n    }\n    private void Resize()\n    {\n        int[] oldKeys=keys;\n        bool[] oldUsed=used;\n        keys=new int[oldKeys.Length*2];\n        used=new bool[keys.Length];\n        for(int i=0;i<oldKeys.Length;i++)\n            if(oldUsed[i]) Place(oldKeys[i]);\n    }\n    public bool Add(int key)\n    {\n        if(Find(key)!=-1) return false;\n        if(count+1>keys.Length/2) Resize();\n        Place(key); count++;\n        return true;\n    }\n    public int Capacity() { return keys.Length; }\n    public string Display()\n    {\n        string[] result=new string[keys.Length];\n        for(int i=0;i<keys.Length;i++) result[i]=used[i]?keys[i].ToString():\"?\";\n        return string.Join(\",\",result);\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        GrowingHashTable t=new GrowingHashTable();\n        t.Add(2); t.Add(5); t.Add(8); t.Add(11);\n        Console.WriteLine(t.Capacity()); Console.WriteLine(t.Display()); Console.WriteLine(t.Find(11));\n    }\n}",
+        "classes": [
+          {
+            "name": "GrowingHashTable",
+            "fields": [
+              "− keys : int[]",
+              "− used : bool[]",
+              "− count : int"
+            ],
+            "methods": [
+              "+ Add(key) : bool",
+              "+ Find(key) : int",
+              "+ Capacity() : int",
+              "+ Display() : string",
+              "− Resize() : void",
+              "− Place(key) : void"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Add 2,5,8,11. Record capacity and table after each insertion, including rebuilds.",
+          "headers": [
+            "ID",
+            "Capacity",
+            "Count",
+            "Table"
+          ],
+          "rows": [
+            [
+              "2",
+              "3",
+              "1",
+              "?,?,2"
+            ],
+            [
+              "5",
+              "6",
+              "2",
+              "?,?,2,?,?,5"
+            ],
+            [
+              "8",
+              "6",
+              "3",
+              "?,?,2,8,?,5"
+            ],
+            [
+              "11",
+              "12",
+              "4",
+              "?,?,2,?,?,5,?,?,8,?,?,11"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Hash table resizing and rehashing – extension"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use key modulo the current array length for each probe."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Keep the old arrays while rebuilding, and do not count old IDs a second time."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Check for an existing ID before the capacity check."
           }
         ]
       }
