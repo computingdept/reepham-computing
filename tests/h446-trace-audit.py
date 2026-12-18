@@ -275,14 +275,89 @@ def instrument(number, code):
     elif number == 59:
         code = after(code, "ScoreTracker b = new ScoreTracker();", row("Before","a.GetTotal()","b.GetTotal()"))
         code = after(code, "b.AddScore(scoresB[i]);", emit("i+1","a.GetTotal()","b.GetTotal()"))
+    elif number == 60:
+        stdin = "abcdefgh\n"
+        code = after(code, "string password = Console.ReadLine();", row("Input","password",literal("—"),literal("—")))
+        code = after(code, "int length = password.Length;", row("Length","password","length",literal("—")))
+        code = after(code, "bool valid = length >= 8 && length <= 16;", row("Check","password","length","valid"))
+    elif number == 61:
+        stdin = "PENCIL\n0042\n"
+        code = after(code, "string batch = Console.ReadLine();", row("Input","name","batch",literal("—"),literal("—")))
+        code = after(code, "string prefix = name.Substring(0, 3);", row("Extract","name","batch","prefix",literal("—")))
+        code = after(code, 'string code = prefix + "-" + batch;', row("Join","name","batch","prefix","code"))
+    elif number == 62:
+        stdin = "abc\n0\n7\n4\n"
+        code = after(code, "bool valid;", "int attempt=0;")
+        code = after(code, "valid = int.TryParse(text, out size) && size >= 1 && size <= 6;", emit("++attempt","text","size","valid"))
+    elif number == 63:
+        contents = 'string.Join(", ",File.ReadAllLines(path))'
+        code = after(code, "File.WriteAllLines(path, existing);", row("After write",contents,literal("—")))
+        code = after(code, "File.AppendAllLines(path, new string[] { entry });", row("After append",contents,literal("—"))+" int auditRead=0;")
+        code = replace(code, "foreach (string line in File.ReadLines(path)) Console.WriteLine(line);", "foreach (string line in File.ReadLines(path)) { Console.WriteLine(line); "+emit('"Read "+(++auditRead)',contents,"line")+" }")
+    elif number == 64:
+        code = replace(code, "if (int.TryParse(line, out int mark) && mark >= 0 && mark <= 100)", "bool valid = int.TryParse(line, out int mark) && mark >= 0 && mark <= 100;\n                if (valid)")
+        code = after(code, "total += mark;\n                }", emit("line","valid","count","total"))
+    elif number == 65:
+        code = after(code, "Product p = new Product();", row("Construct",literal("—"),"p.GetName()"))
+        code = replace(code, 'Console.WriteLine(p.SetName("Pencil"));', 'bool first=p.SetName("Pencil"); '+row("SetName(Pencil)","first","p.GetName()"))
+        code = replace(code, 'Console.WriteLine(p.SetName(""));', 'bool second=p.SetName(""); '+row("SetName(empty)","second","p.GetName()"))
+    elif number == 66:
+        code = after(code, "string[] parts = record.Split(',');", row("After split","parts.Length","parts[0]","parts[1]",literal("—")))
+        code = replace(code, 'return parts[0] + " " + parts[1];', 'string result=parts[0]+" "+parts[1]; '+row("Return","parts.Length","parts[0]","parts[1]","result")+" return result;")
+    elif number == 67:
+        contents = 'string.Join(", ",File.ReadAllLines(path))'
+        first = 'string.Join(", ",first.GetTasks())'
+        second = '(second.GetTasks().Length==0?"[]":string.Join(", ",second.GetTasks()))'
+        code = after(code, 'File.WriteAllLines(path, new string[] { "Revise" });', row("Create file",contents,literal("—"),literal("—")))
+        code = after(code, "first.Load(path);", row("first.Load",contents,first,literal("—")))
+        code = after(code, 'first.Add("Practise");', row("first.Add",contents,first,literal("—")))
+        code = after(code, "first.Save(path);", row("first.Save",contents,first,literal("—")))
+        code = after(code, "TaskRegister second = new TaskRegister();", row("second constructed",contents,first,second))
+        code = after(code, "second.Load(path);", row("second.Load",contents,first,second))
+    elif number == 68:
+        stdin = "3\n4\n5\n6\n"
+        code = after(code, "static int Area(int length, int width)\n    {", "int result=length*width;")
+        code = after(code, "class Program\n{", "static int auditCall=0;")
+        code = replace(code, "return length * width;", emit("++auditCall","length","width","result")+" return result;")
+    elif number == 69:
+        stdin = "3\n7\n"
+        code = after(code, "int y = int.Parse(Console.ReadLine());", row("Input","x","y",literal("—")))
+        code = replace(code, "Console.WriteLine(Increase(x));", "int result=Increase(x); "+row("After Increase","x","y","result"))
+        code = after(code, "Swap(ref x, ref y);", row("After Swap","x","y",literal("—")))
+    elif number == 70:
+        stdin = "472\n"
+        code = after(code, "class Program\n{", "static int auditCall=0; static System.Collections.Generic.List<string> audit=new System.Collections.Generic.List<string>();")
+        code = replace(code, "if (number == 0) return 0;\n        return number % 10 + DigitSum(number / 10);", 'int call=++auditCall; int pos=audit.Count; audit.Add("");\n        if(number==0) { audit[pos]=call+"\\t"+number+"\\t—\\t0"; return 0; }\n        int digit=number%10; int result=digit+DigitSum(number/10);\n        audit[pos]=call+"\\t"+number+"\\t"+digit+"\\t"+result; return result;')
+        code = after(code, "Console.WriteLine(DigitSum(number));", 'foreach(string line in audit) Console.WriteLine("TRACE\\t"+line);')
+    elif number == 71:
+        stdin = "48\n18\n"
+        code = after(code, "static int GcdLoop(int a, int b)\n    {", "int check=0;")
+        code = after(code, "int remainder = a % b;", emit("++check","a","b","remainder"))
+        code = replace(code, "b = remainder;\n        }\n        return a;", "b = remainder;\n        }\n        "+emit("++check","a","b",literal("—"))+"\n        return a;")
+    elif number == 72:
+        code = after(code, "private int pricePerPage;", "public int AuditPrice() { return pricePerPage; }")
+        code = after(code, "PrintOrder order = new PrintOrder(8);", row("Construct","order.AuditPrice()",literal("—"),literal("—")))
+        code = replace(code, "Console.WriteLine(order.Cost(5));", row("Cost(5)","order.AuditPrice()","5","order.Cost(5)"))
+        code = replace(code, "Console.WriteLine(order.Cost(12));", row("Cost(12)","order.AuditPrice()","12","order.Cost(12)"))
+    elif number == 73:
+        code = after(code, "private static int nextNumber = 1;", "public static int AuditNext() { return nextNumber; }")
+        code = replace(code, "Ticket first = new Ticket();", row("Before","Ticket.AuditNext()",literal("—"),literal("—"),literal("—"))+"\n        Ticket first = new Ticket();")
+        code = after(code, "Ticket first = new Ticket();", row("Construct first","Ticket.AuditNext()","first.GetNumber()",literal("—"),literal("—")))
+        code = after(code, "Ticket second = new Ticket();", row("Construct second","Ticket.AuditNext()","first.GetNumber()","second.GetNumber()",literal("—")))
+        code = after(code, "Ticket third = new Ticket();", row("Construct third","Ticket.AuditNext()","first.GetNumber()","second.GetNumber()","third.GetNumber()"))
+    elif number == 74:
+        code = after(code, "private Box inner;", 'public string AuditName; public static System.Collections.Generic.List<string> Audit=new System.Collections.Generic.List<string>();')
+        code = replace(code, "if (inner == null) return 1;\n        return 1 + inner.CountBoxes();", 'int pos=Audit.Count; Audit.Add(""); int result=inner==null?1:1+inner.CountBoxes();\n        Audit[pos]=(pos+1)+"\\t"+AuditName+"\\t"+(inner==null?"null":inner.AuditName)+"\\t"+result; return result;')
+        code = after(code, "Box outer = new Box(middle);", 'smallest.AuditName="smallest"; middle.AuditName="middle"; outer.AuditName="outer";')
+        code = after(code, "Console.WriteLine(outer.CountBoxes());", 'foreach(string line in Box.Audit) Console.WriteLine("TRACE\\t"+line);')
     else:
         raise ValueError(f"No independent instrumentation for {number}")
     return code, stdin
 
 def run():
     bank = json.loads(BANK.read_text())
-    audited = [v for v in bank["implementations"] if 1 <= int(v["challenge_id"].split("-")[-1]) <= 59]
-    assert len(audited) == 59
+    audited = [v for v in bank["implementations"] if 1 <= int(v["challenge_id"].split("-")[-1]) <= 74]
+    assert len(audited) == 74
     rows = cells = 0
     with tempfile.TemporaryDirectory() as directory:
         p = pathlib.Path(directory)
