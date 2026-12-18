@@ -2,9 +2,9 @@
   "manifest": {
     "schema_version": 1,
     "counts": {
-      "challenges": 87,
-      "implementations": 87,
-      "tests": 294
+      "challenges": 91,
+      "implementations": 91,
+      "tests": 306
     },
     "state": "h446_isolated_pilot"
   },
@@ -443,6 +443,26 @@
       "id": "h446-pilot-087",
       "title": "Bounded circular queue class",
       "story": "Create a CircularQueue class with an integer array of capacity four, a front index, a rear index pointing to the next insertion position and a count. Enqueue(int id) adds a positive ID if space exists and returns true, or false when full. Dequeue() removes and returns the oldest ID or -1 when empty. Peek() returns the oldest ID without removing it or -1 when empty. Display() lists active IDs in FIFO order, one per line, or Empty, without changing the queue. Add 10,20,30,40, remove and display the oldest, add 50, display the queue."
+    },
+    {
+      "id": "h446-pilot-088",
+      "title": "Index-linked list",
+      "story": "A small system stores a singly linked list in parallel arrays of four slots: values, next indices and used flags. The head and each end-of-list link use -1 for no node. Implement AddFirst(int value), which uses the lowest available slot and returns false when full, and Values(), which returns the logical list as comma-separated integers or Empty. Add 10, then 20, then 30 at the front and display Values()."
+    },
+    {
+      "id": "h446-pilot-089",
+      "title": "Index-linked list editor",
+      "story": "Extend a four-slot array-based singly linked list with AddFirst(int value), InsertAfter(int key,int value), Remove(int key) and Values(). Insert after the first matching key; remove the first matching key. Return false for missing keys or a full list on insertion. Allocate the lowest free slot and reuse deleted slots. Use -1 for null links. Values returns comma-separated logical values or Empty. Add 8 then 4 at the front, insert 6 after 4, remove 8, insert 9 after 6, and display Values()."
+    },
+    {
+      "id": "h446-pilot-090",
+      "title": "Doubly linked list",
+      "story": "Create a doubly linked list of integers using Node objects with Previous and Next references. DoublyList must provide AddLast(int value), InsertAfter(int key,int value) which returns false if the key is absent, and Forward() and Backward() returning comma-separated values in the respective direction or Empty. Insert after the first matching key. Add 4 then 8 at the end, insert 6 after 4, and display both directions on separate lines."
+    },
+    {
+      "id": "h446-pilot-091",
+      "title": "Doubly linked list editor",
+      "story": "Create a DoublyList of integer Node objects linked in both directions, with AddLast(int value), InsertAfter(int key,int value), Remove(int key), Forward() and Backward(). Insert after or remove the first matching key, returning false if absent. Traversals return comma-separated values or Empty. Remove must correctly handle the head, tail, middle and sole node. Add 1,2,3,4 in order, remove 2, remove 1, remove 4, then display the forward and backward orders."
     }
   ],
   "implementations": [
@@ -11646,6 +11666,539 @@
           {
             "requirement_index": 2,
             "guidance": "For display, calculate each active index relative to front and use modulo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-088-csharp",
+      "challenge_id": "h446-pilot-088",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Array-based linked lists",
+        "req": [
+          "Use three parallel arrays and a head index; initialise links to -1.",
+          "Allocate the lowest free slot and link a new first node, rejecting insertion when full.",
+          "Traverse links from head rather than physical array order."
+        ],
+        "hints": [
+          "Use a Boolean flag per slot to distinguish free and occupied storage.",
+          "Store the previous head as the new node's next index before changing head.",
+          "Stop traversal when the current index is -1."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "AddFirst 10,20,30",
+            "expected": "30,20,10",
+            "execution": {
+              "stdin": "",
+              "stdout": "30,20,10",
+              "main": "AddFirst(10); AddFirst(20); AddFirst(30); Console.WriteLine(Values());"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "Empty list",
+            "expected": "Empty",
+            "execution": {
+              "stdin": "",
+              "stdout": "Empty",
+              "main": "Console.WriteLine(Values());"
+            }
+          },
+          {
+            "type": "Full",
+            "input": "Add 1,2,3,4 then try 5",
+            "expected": "False\n4,3,2,1",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\n4,3,2,1",
+              "main": "for(int i=1;i<=4;i++) AddFirst(i); Console.WriteLine(AddFirst(5)); Console.WriteLine(Values());"
+            }
+          }
+        ],
+        "reference": "int[] next = { -1, -1, -1, -1 };\nint head = -1;\n// Follow next indices until -1.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    // Implement the required linked-list operations\n\n    static void Main()\n    {\n        // Add the specified values and display the logical list\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    static int[] values = new int[4];\n    static int[] next = { -1, -1, -1, -1 };\n    static bool[] used = new bool[4];\n    static int head = -1;\n    static int Allocate(int value)\n    {\n        for (int i = 0; i < used.Length; i++)\n            if (!used[i]) { used[i] = true; values[i] = value; next[i] = -1; return i; }\n        return -1;\n    }\n    static bool AddFirst(int value)\n    {\n        int slot = Allocate(value);\n        if (slot == -1) return false;\n        next[slot] = head;\n        head = slot;\n        return true;\n    }\n    static string Values()\n    {\n        string result = \"\";\n        for (int i = head; i != -1; i = next[i])\n            result += (result == \"\" ? \"\" : \",\") + values[i];\n        return result == \"\" ? \"Empty\" : result;\n    }\n\n    static void Main()\n    {\n        AddFirst(10); AddFirst(20); AddFirst(30);\n        Console.WriteLine(Values());\n    }\n}",
+        "design": [
+          "Initialise parallel arrays and head",
+          "Find the lowest free slot",
+          "Link new slot before head",
+          "Traverse next indices to display list"
+        ],
+        "trace": {
+          "scenario": "Use the lowest free slot each time. Record head and the next indices in physical slot order after each addition.",
+          "headers": [
+            "Operation",
+            "head",
+            "next[0..3]",
+            "Logical values"
+          ],
+          "rows": [
+            [
+              "Initial",
+              "-1",
+              "-1,-1,-1,-1",
+              "Empty"
+            ],
+            [
+              "AddFirst 10",
+              "0",
+              "-1,-1,-1,-1",
+              "10"
+            ],
+            [
+              "AddFirst 20",
+              "1",
+              "-1,0,-1,-1",
+              "20,10"
+            ],
+            [
+              "AddFirst 30",
+              "2",
+              "-1,0,1,-1",
+              "30,20,10"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Array-based linked lists"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use a Boolean flag per slot to distinguish free and occupied storage."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Store the previous head as the new node's next index before changing head."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Stop traversal when the current index is -1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-089-csharp",
+      "challenge_id": "h446-pilot-089",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Linked list insertion and deletion",
+        "req": [
+          "Use parallel arrays, head and reusable slot flags.",
+          "Implement insertion after a matching node, maintaining links and rejecting full or missing-key cases.",
+          "Implement deletion including head deletion, free the slot and traverse logical order."
+        ],
+        "hints": [
+          "Allocate the lowest unused index and mark it occupied.",
+          "Set the new slot's next to the matching node's former next before updating that link.",
+          "Relink the predecessor or head, clear the deleted slot's link and mark it free."
+        ],
+        "tests": [
+          {
+            "type": "Reuse",
+            "input": "Add 8,4; insert 6 after 4; remove 8; insert 9 after 6",
+            "expected": "4,6,9",
+            "execution": {
+              "stdin": "",
+              "stdout": "4,6,9",
+              "main": "AddFirst(8); AddFirst(4); InsertAfter(4,6); Remove(8); InsertAfter(6,9); Console.WriteLine(Values());"
+            }
+          },
+          {
+            "type": "Missing and empty",
+            "input": "Insert after 7 and remove 7 on empty list",
+            "expected": "False\nFalse\nEmpty",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\nFalse\nEmpty",
+              "main": "Console.WriteLine(InsertAfter(7,9)); Console.WriteLine(Remove(7)); Console.WriteLine(Values());"
+            }
+          },
+          {
+            "type": "Full and head",
+            "input": "Fill 1–4; insert after 2; remove 4; add 5",
+            "expected": "False\nTrue\nTrue\n5,3,2,1",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\nTrue\nTrue\n5,3,2,1",
+              "main": "for(int i=1;i<=4;i++) AddFirst(i); Console.WriteLine(InsertAfter(2,8)); Console.WriteLine(Remove(4)); Console.WriteLine(AddFirst(5)); Console.WriteLine(Values());"
+            }
+          }
+        ],
+        "reference": "// For insertion, preserve the old link before replacing it.\n// For removal, link the predecessor to the deleted node's successor.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    // Implement the required linked-list operations\n\n    static void Main()\n    {\n        // Perform the specified insertions and deletion\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    static int[] values = new int[4];\n    static int[] next = { -1, -1, -1, -1 };\n    static bool[] used = new bool[4];\n    static int head = -1;\n    static int Allocate(int value)\n    {\n        for (int i = 0; i < used.Length; i++)\n            if (!used[i]) { used[i] = true; values[i] = value; next[i] = -1; return i; }\n        return -1;\n    }\n    static bool AddFirst(int value)\n    {\n        int slot = Allocate(value);\n        if (slot == -1) return false;\n        next[slot] = head;\n        head = slot;\n        return true;\n    }\n    static string Values()\n    {\n        string result = \"\";\n        for (int i = head; i != -1; i = next[i])\n            result += (result == \"\" ? \"\" : \",\") + values[i];\n        return result == \"\" ? \"Empty\" : result;\n    }\n    static bool InsertAfter(int key, int value)\n    {\n        for (int i = head; i != -1; i = next[i])\n            if (values[i] == key)\n            {\n                int slot = Allocate(value);\n                if (slot == -1) return false;\n                next[slot] = next[i];\n                next[i] = slot;\n                return true;\n            }\n        return false;\n    }\n    static bool Remove(int key)\n    {\n        int previous = -1;\n        for (int i = head; i != -1; i = next[i])\n        {\n            if (values[i] == key)\n            {\n                if (previous == -1) head = next[i];\n                else next[previous] = next[i];\n                used[i] = false;\n                next[i] = -1;\n                return true;\n            }\n            previous = i;\n        }\n        return false;\n    }\n\n    static void Main()\n    {\n        AddFirst(8); AddFirst(4);\n        InsertAfter(4,6); Remove(8); InsertAfter(6,9);\n        Console.WriteLine(Values());\n    }\n}",
+        "design": [
+          "Initialise arrays",
+          "Locate nodes by following links",
+          "Allocate and splice new slot",
+          "Unlink removed slot and mark free",
+          "Traverse from head"
+        ],
+        "trace": {
+          "scenario": "Follow the specified operations; allocate the lowest free slot. Record next indices in physical order, head and logical values.",
+          "headers": [
+            "Operation",
+            "head",
+            "next[0..3]",
+            "Logical values"
+          ],
+          "rows": [
+            [
+              "AddFirst 8",
+              "0",
+              "-1,-1,-1,-1",
+              "8"
+            ],
+            [
+              "AddFirst 4",
+              "1",
+              "-1,0,-1,-1",
+              "4,8"
+            ],
+            [
+              "InsertAfter 4,6",
+              "1",
+              "-1,2,0,-1",
+              "4,6,8"
+            ],
+            [
+              "Remove 8",
+              "1",
+              "-1,2,-1,-1",
+              "4,6"
+            ],
+            [
+              "InsertAfter 6,9",
+              "1",
+              "-1,2,0,-1",
+              "4,6,9"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Linked list insertion and deletion"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Allocate the lowest unused index and mark it occupied."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Set the new slot's next to the matching node's former next before updating that link."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Relink the predecessor or head, clear the deleted slot's link and mark it free."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-090-csharp",
+      "challenge_id": "h446-pilot-090",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Doubly linked list insertion and traversal",
+        "req": [
+          "Define Node with value and two references; store head and tail in DoublyList.",
+          "Implement append and insertion with both directions linked correctly, including tail updates.",
+          "Traverse from head and tail to return both orders."
+        ],
+        "hints": [
+          "Connect the new node's Previous to the old tail on append.",
+          "When inserting between nodes, repair the successor's Previous as well as the predecessor's Next.",
+          "Move through Next for forward and Previous for backward traversal."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Add 4,8; insert 6 after 4",
+            "expected": "4,6,8\n8,6,4",
+            "execution": {
+              "stdin": "",
+              "stdout": "4,6,8\n8,6,4",
+              "main": "DoublyList l=new DoublyList(); l.AddLast(4); l.AddLast(8); l.InsertAfter(4,6); Console.WriteLine(l.Forward()); Console.WriteLine(l.Backward());"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "Insert after absent key; traverse empty",
+            "expected": "False\nEmpty\nEmpty",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\nEmpty\nEmpty",
+              "main": "DoublyList l=new DoublyList(); Console.WriteLine(l.InsertAfter(4,6)); Console.WriteLine(l.Forward()); Console.WriteLine(l.Backward());"
+            }
+          },
+          {
+            "type": "Tail",
+            "input": "Add 4; insert 6 after 4; append 8",
+            "expected": "4,6,8\n8,6,4",
+            "execution": {
+              "stdin": "",
+              "stdout": "4,6,8\n8,6,4",
+              "main": "DoublyList l=new DoublyList(); l.AddLast(4); l.InsertAfter(4,6); l.AddLast(8); Console.WriteLine(l.Forward()); Console.WriteLine(l.Backward());"
+            }
+          }
+        ],
+        "reference": "class Node\n{\n    public int Value;\n    public Node Previous, Next;\n}",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Node\n{\n    public int Value;\n    public Node Previous, Next;\n    public Node(int value) { Value = value; }\n}\nclass DoublyList\n{\n    private Node head, tail;\n    // Implement AddLast, InsertAfter, Forward and Backward\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Demonstrate insertion and both traversals\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Node\n{\n    public int Value;\n    public Node Previous, Next;\n    public Node(int value) { Value = value; }\n}\nclass DoublyList\n{\n    private Node head, tail;\n    public void AddLast(int value)\n    {\n        Node item = new Node(value);\n        item.Previous = tail;\n        if (tail == null) head = item;\n        else tail.Next = item;\n        tail = item;\n    }\n    public bool InsertAfter(int key, int value)\n    {\n        for (Node n = head; n != null; n = n.Next)\n            if (n.Value == key)\n            {\n                Node item = new Node(value);\n                item.Previous = n;\n                item.Next = n.Next;\n                if (n.Next == null) tail = item;\n                else n.Next.Previous = item;\n                n.Next = item;\n                return true;\n            }\n        return false;\n    }\n    public string Forward()\n    {\n        string result = \"\";\n        for (Node n = head; n != null; n = n.Next)\n            result += (result == \"\" ? \"\" : \",\") + n.Value;\n        return result == \"\" ? \"Empty\" : result;\n    }\n    public string Backward()\n    {\n        string result = \"\";\n        for (Node n = tail; n != null; n = n.Previous)\n            result += (result == \"\" ? \"\" : \",\") + n.Value;\n        return result == \"\" ? \"Empty\" : result;\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        DoublyList list = new DoublyList();\n        list.AddLast(4); list.AddLast(8); list.InsertAfter(4,6);\n        Console.WriteLine(list.Forward());\n        Console.WriteLine(list.Backward());\n    }\n}",
+        "classes": [
+          {
+            "name": "Node",
+            "fields": [
+              "+ Value : int",
+              "+ Previous : Node",
+              "+ Next : Node"
+            ],
+            "methods": [
+              "+ Node(value)"
+            ]
+          },
+          {
+            "name": "DoublyList",
+            "fields": [
+              "− head : Node",
+              "− tail : Node"
+            ],
+            "methods": [
+              "+ AddLast(value) : void",
+              "+ InsertAfter(key, value) : bool",
+              "+ Forward() : string",
+              "+ Backward() : string"
+            ],
+            "association": "DoublyList links Node objects"
+          }
+        ],
+        "trace": {
+          "scenario": "Follow the main sequence; record both ends and traversal results.",
+          "headers": [
+            "Operation",
+            "head.Value",
+            "tail.Value",
+            "Forward",
+            "Backward"
+          ],
+          "rows": [
+            [
+              "AddLast 4",
+              "4",
+              "4",
+              "4",
+              "4"
+            ],
+            [
+              "AddLast 8",
+              "4",
+              "8",
+              "4,8",
+              "8,4"
+            ],
+            [
+              "InsertAfter 4,6",
+              "4",
+              "8",
+              "4,6,8",
+              "8,6,4"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Doubly linked list insertion and traversal"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Connect the new node's Previous to the old tail on append."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "When inserting between nodes, repair the successor's Previous as well as the predecessor's Next."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Move through Next for forward and Previous for backward traversal."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-091-csharp",
+      "challenge_id": "h446-pilot-091",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Doubly linked list deletion",
+        "req": [
+          "Maintain head, tail and both references for each node when adding or inserting.",
+          "Implement Remove with correct neighbour updates and head/tail cases, returning false if absent.",
+          "Implement traversal in both directions and demonstrate removal cases."
+        ],
+        "hints": [
+          "Use the same linking rules for append and insertion as a doubly linked list.",
+          "If either neighbour is null, update the corresponding end; otherwise update that neighbour's link.",
+          "After removing the sole node, both ends must be null."
+        ],
+        "tests": [
+          {
+            "type": "Middle, head, tail",
+            "input": "Add 1–4; remove 2,1,4",
+            "expected": "3\n3",
+            "execution": {
+              "stdin": "",
+              "stdout": "3\n3",
+              "main": "DoublyList l=new DoublyList(); for(int i=1;i<=4;i++) l.AddLast(i); l.Remove(2); l.Remove(1); l.Remove(4); Console.WriteLine(l.Forward()); Console.WriteLine(l.Backward());"
+            }
+          },
+          {
+            "type": "Sole node and missing",
+            "input": "Add 7; remove 7; remove 7 again",
+            "expected": "True\nFalse\nEmpty\nEmpty",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\nFalse\nEmpty\nEmpty",
+              "main": "DoublyList l=new DoublyList(); l.AddLast(7); Console.WriteLine(l.Remove(7)); Console.WriteLine(l.Remove(7)); Console.WriteLine(l.Forward()); Console.WriteLine(l.Backward());"
+            }
+          },
+          {
+            "type": "Reconnect",
+            "input": "Add 1,3; insert 2 after 1; remove 3; append 4",
+            "expected": "1,2,4\n4,2,1",
+            "execution": {
+              "stdin": "",
+              "stdout": "1,2,4\n4,2,1",
+              "main": "DoublyList l=new DoublyList(); l.AddLast(1); l.AddLast(3); l.InsertAfter(1,2); l.Remove(3); l.AddLast(4); Console.WriteLine(l.Forward()); Console.WriteLine(l.Backward());"
+            }
+          }
+        ],
+        "reference": "// When removing n, reconnect n.Previous and n.Next.\n// If either is null, update head or tail.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Node\n{\n    public int Value;\n    public Node Previous, Next;\n    public Node(int value) { Value = value; }\n}\nclass DoublyList\n{\n    private Node head, tail;\n    // Implement all five operations\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Add four nodes, remove middle/head/tail and show both directions\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Node\n{\n    public int Value;\n    public Node Previous, Next;\n    public Node(int value) { Value = value; }\n}\nclass DoublyList\n{\n    private Node head, tail;\n    public void AddLast(int value)\n    {\n        Node item = new Node(value);\n        item.Previous = tail;\n        if (tail == null) head = item;\n        else tail.Next = item;\n        tail = item;\n    }\n    public bool InsertAfter(int key, int value)\n    {\n        for (Node n = head; n != null; n = n.Next)\n            if (n.Value == key)\n            {\n                Node item = new Node(value);\n                item.Previous = n;\n                item.Next = n.Next;\n                if (n.Next == null) tail = item;\n                else n.Next.Previous = item;\n                n.Next = item;\n                return true;\n            }\n        return false;\n    }\n    public string Forward()\n    {\n        string result = \"\";\n        for (Node n = head; n != null; n = n.Next)\n            result += (result == \"\" ? \"\" : \",\") + n.Value;\n        return result == \"\" ? \"Empty\" : result;\n    }\n    public string Backward()\n    {\n        string result = \"\";\n        for (Node n = tail; n != null; n = n.Previous)\n            result += (result == \"\" ? \"\" : \",\") + n.Value;\n        return result == \"\" ? \"Empty\" : result;\n    }\n    public bool Remove(int key)\n    {\n        for (Node n = head; n != null; n = n.Next)\n            if (n.Value == key)\n            {\n                if (n.Previous == null) head = n.Next;\n                else n.Previous.Next = n.Next;\n                if (n.Next == null) tail = n.Previous;\n                else n.Next.Previous = n.Previous;\n                return true;\n            }\n        return false;\n    }}\n\nclass Program\n{\n    static void Main()\n    {\n        DoublyList list = new DoublyList();\n        list.AddLast(1); list.AddLast(2); list.AddLast(3); list.AddLast(4);\n        list.Remove(2); list.Remove(1); list.Remove(4);\n        Console.WriteLine(list.Forward());\n        Console.WriteLine(list.Backward());\n    }\n}",
+        "classes": [
+          {
+            "name": "Node",
+            "fields": [
+              "+ Value : int",
+              "+ Previous : Node",
+              "+ Next : Node"
+            ],
+            "methods": [
+              "+ Node(value)"
+            ]
+          },
+          {
+            "name": "DoublyList",
+            "fields": [
+              "− head : Node",
+              "− tail : Node"
+            ],
+            "methods": [
+              "+ AddLast(value) : void",
+              "+ InsertAfter(key, value) : bool",
+              "+ Remove(key) : bool",
+              "+ Forward() : string",
+              "+ Backward() : string"
+            ],
+            "association": "DoublyList links Node objects"
+          }
+        ],
+        "trace": {
+          "scenario": "Start after adding 1,2,3,4. Record both ends and traversal orders after each removal.",
+          "headers": [
+            "Operation",
+            "head.Value",
+            "tail.Value",
+            "Forward",
+            "Backward"
+          ],
+          "rows": [
+            [
+              "Initial",
+              "1",
+              "4",
+              "1,2,3,4",
+              "4,3,2,1"
+            ],
+            [
+              "Remove 2",
+              "1",
+              "4",
+              "1,3,4",
+              "4,3,1"
+            ],
+            [
+              "Remove 1",
+              "3",
+              "4",
+              "3,4",
+              "4,3"
+            ],
+            [
+              "Remove 4",
+              "3",
+              "3",
+              "3",
+              "3"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Doubly linked list deletion"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use the same linking rules for append and insertion as a doubly linked list."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "If either neighbour is null, update the corresponding end; otherwise update that neighbour's link."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "After removing the sole node, both ends must be null."
           }
         ]
       }
