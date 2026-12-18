@@ -353,6 +353,26 @@
     var studentPilot=["096","100","129"].includes(lessonId)&&new URLSearchParams(location.search).get("student-answer")==="1";
     var studentRenderer=studentPilot?await import("/assets/rhs-youdo/student-answer-pilot.mjs?v=20261216-student-pilot2"):null;
     var studentBank=studentRenderer?studentRenderer.parseBank(results[1]):null;
+    var centralStudent=null;
+    if(studentPilot&&new URLSearchParams(location.search).get("central-question")==="1"){
+      try{
+        var central=await import("/data/database/central-specialist-preview.mjs");
+        centralStudent=await central.openSpecialistPreview(results[1],"J277",lessonId);
+      }catch(error){console.warn("J277 central student preview: existing route retained",error);}
+    }
+    function studentOutput(slot,format){
+      var record=studentBank.get(slot.rhs_question_id);
+      var answer=studentRenderer.selectModel(record,slot.rhs_question_id,slot.marks);
+      var legacy=format==="working"?answer:studentRenderer.modelMarkup(answer,format);
+      if(centralStudent){
+        try{
+          var candidate=centralStudent(slot.rhs_question_id,slot.marks,format);
+          if(JSON.stringify(candidate.record)!==JSON.stringify(record)||candidate.output!==legacy)throw Error("Central student answer differs from original");
+          return candidate.output;
+        }catch(error){console.warn("J277 central student preview: existing answer retained",slot.rhs_question_id,error);}
+      }
+      return legacy;
+    }
     var records=parseCsv(results[1]);
     var bank=new Map(records.map(function(item){return [item.rhs_question_id,item];}));
     var ids=new Set();
@@ -372,8 +392,8 @@
         id:slot.rhs_question_id,marks:slot.marks,reference:src.ocr_reference,
         question:src.rhs_question_text,answer:src.rhs_verified_answer_points,
         rule:src.rhs_verified_marking_rule,workedAnswer:slot.worked_answer,
-        studentModelMarkup:studentRenderer&&slot.visual_decision==="no_visual_needed"&&!slot.worked_answer?studentRenderer.modelMarkup(studentRenderer.selectModel(studentBank.get(slot.rhs_question_id),slot.rhs_question_id,slot.marks),["RHS-J277-220","RHS-J277-221"].includes(slot.rhs_question_id)?"code":"prose"):"",
-        studentModelWorking:studentRenderer&&slot.rhs_question_id==="RHS-J277-002"&&slot.worked_answer?studentRenderer.selectModel(studentBank.get(slot.rhs_question_id),slot.rhs_question_id,slot.marks):"",
+        studentModelMarkup:studentRenderer&&slot.visual_decision==="no_visual_needed"&&!slot.worked_answer?studentOutput(slot,["RHS-J277-220","RHS-J277-221"].includes(slot.rhs_question_id)?"code":"prose"):"",
+        studentModelWorking:studentRenderer&&slot.rhs_question_id==="RHS-J277-002"&&slot.worked_answer?studentOutput(slot,"working"):"",
         // Question and worked-answer SVGs remain separate.
         // Internal review statuses never appear on lesson screens.
         figure:/^\/assets\/j277\/exam-figures\/[\w-]+\.svg$/.test(src.rhs_visual_question_svg||"")
@@ -392,7 +412,12 @@
           var feedback=await import("/assets/rhs-youdo/exam-feedback-preview.mjs?v=20261216-feedback13");
           var configResponse=await fetch("/data/exam-questions/exam-feedback-pilot.json",{cache:"no-store"});
           if(!configResponse.ok)throw Error("Feedback configuration unavailable");
-          var configs=await configResponse.json(),rendered=[];
+          var pointText=await configResponse.text(),configs=JSON.parse(pointText),rendered=[];
+          var centralPoint=null;
+          if(new URLSearchParams(location.search).get("central-question")==="1"){
+            var central=await import("/data/database/central-j277-preview.mjs");
+            centralPoint=await central.openJ277Preview(results[1],pointText,"point");
+          }
           for(var q of candidates){
             try{
               var src=bank.get(q.id);
@@ -402,7 +427,15 @@
               var template=document.createElement("template");
               // New annotations are local marking-rule checks only; do not display
               // unconfirmed OCR commentary on these additional classroom previews.
-              template.innerHTML=feedback.feedbackMarkup(src,configs[q.id],{includeFeedback:q.id==="RHS-J277-214"});
+              var legacyMarkup=feedback.feedbackMarkup(src,configs[q.id],{includeFeedback:q.id==="RHS-J277-214"});
+              var chosenMarkup=legacyMarkup;
+              if(centralPoint){
+                var candidate=centralPoint(q.id,q.marks);
+                if(JSON.stringify(candidate.record)!==JSON.stringify(src)||candidate.markup!==legacyMarkup)
+                  throw Error("Central point preview differs from original");
+                chosenMarkup=candidate.markup;
+              }
+              template.innerHTML=chosenMarkup;
               if(template.content.querySelectorAll(".rhs-award-tick").length!==q.marks)throw Error("Incorrect tick count");
               template.content.querySelector(".rhs-feedback-total")?.remove();
               rendered.push([q,template.innerHTML]);
@@ -428,7 +461,12 @@
           fetch("/data/exam-questions/banded-response-preview.json",{cache:"no-store"})
         ]);
         if(!bandResponse.ok)throw Error("Banded response configuration unavailable");
-        var bandConfigs=await bandResponse.json(),peePlans=[];
+        var bandText=await bandResponse.text(),bandConfigs=JSON.parse(bandText),peePlans=[];
+        var centralBand=null;
+        if(new URLSearchParams(location.search).get("central-question")==="1"){
+          var central=await import("/data/database/central-j277-preview.mjs");
+          centralBand=await central.openJ277Preview(results[1],bandText,"banded");
+        }
         for(var id of peeIds){
           try{
             var matches=mapped.filter(q=>q.id===id),target=matches[0],record=bank.get(id);
@@ -440,7 +478,14 @@
             if(bandConfig?.range_status!=="stored_guidance"||bandConfig?.teaching_annotations?.kind!=="PEE")
               throw Error("Banded response configuration requires review");
             var bandTemplate=document.createElement("template");
-            bandTemplate.innerHTML=banded.bandedResponseMarkup(record,bandConfig);
+            var legacyBandMarkup=banded.bandedResponseMarkup(record,bandConfig);
+            var chosenBandMarkup=legacyBandMarkup;
+            if(centralBand){
+              var candidate=centralBand(id,target.marks);
+              if(JSON.stringify(candidate.record)!==JSON.stringify(record)||candidate.markup!==legacyBandMarkup)throw Error("Central banded preview differs from original");
+              chosenBandMarkup=candidate.markup;
+            }
+            bandTemplate.innerHTML=chosenBandMarkup;
             if(!bandTemplate.content.querySelector(".rhs-banded-response")||
                !bandTemplate.content.querySelector(".rhs-band-teaching-legend")||
                bandTemplate.content.querySelectorAll(".rhs-band-teaching-target").length!==bandConfig.teaching_annotations.labels.length||
@@ -481,13 +526,31 @@
           fetch("/data/exam-questions/alternative-programming-solutions.json",{cache:"no-store"})
         ]);
         if(!response.ok)throw Error("Alternative answer database unavailable");
-        var raw=await response.json();
+        var altText=await response.text(),raw=JSON.parse(altText);
         var index=solutions.loadAnswerSolutions(bank,{[target.id]:raw[target.id]});
         var choices=solutions.answerChoices(record,index);
         if(index.rejected.length||choices.length<2)throw Error("Alternative answer requires review");
-        var models=choices.map(choice=>{
+        var centralChoices=null;
+        if(new URLSearchParams(location.search).get("central-question")==="1"){
+          var central=await import("/data/database/central-alternative-preview.mjs");
+          var candidate=await central.renderAlternativePreview(results[1],altText);
+          if(JSON.stringify(candidate.record)!==JSON.stringify(record)||candidate.choices.length!==choices.length)
+            throw Error("Central alternative preview differs from original");
+          centralChoices=candidate.choices;
+        }
+        var models=choices.map((choice,i)=>{
           var template=document.createElement("template");
-          template.innerHTML=choice.solution?alternatives.alternativeMarkup(record,choice.solution):target.studentModelMarkup;
+          var legacyMarkup=choice.solution?alternatives.alternativeMarkup(record,choice.solution):target.studentModelMarkup;
+          var chosenMarkup=legacyMarkup;
+          if(centralChoices){
+            var c=centralChoices[i];
+            if(!c||c.number!==choice.number||c.label!==choice.label||
+               (choice.solution?(c.answer_id!==choice.solution.solution_id||c.markup!==legacyMarkup):
+               (c.answer_id!==target.id+"-PRIMARY"||c.markup!==null)))
+              throw Error("Central alternative choice differs from original");
+            if(choice.solution)chosenMarkup=c.markup;
+          }
+          template.innerHTML=chosenMarkup;
           if(template.content.querySelectorAll(".rhs-award-tick").length!==target.marks)
             throw Error("Incorrect alternative mark count");
           template.content.querySelector(".rhs-feedback-total")?.remove();

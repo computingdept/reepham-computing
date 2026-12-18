@@ -202,7 +202,7 @@
           if(!window.J277CatchupBuilder?.previewAuthored){
             await new Promise((resolve,reject)=>{
               const script=document.createElement('script');
-              script.src='../../../assets/j277-catchup-builder.js?v=20261215-authored-preview2';
+              script.src='../../../assets/j277-catchup-builder.js?v=20261218-central-curriculum1';
               script.onload=resolve;
               script.onerror=()=>reject(Error('Curriculum preview adapter unavailable'));
               document.head.append(script);

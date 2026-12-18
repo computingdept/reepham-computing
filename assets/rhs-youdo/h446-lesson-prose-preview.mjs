@@ -96,6 +96,12 @@ const approved053=[
     ]
   }
 ];
+// Single explicit registry for both the existing renderer and canonical adapter.
+export function approvedOriginalQuestions(lesson){
+  const entries=lesson==="053"?approved053:lesson==="070"?[approved070]:null;
+  if(!entries)throw Error("Unapproved lesson preview");
+  return JSON.parse(JSON.stringify(entries));
+}
 export function selectLessonProse(csv,approved=approved070){
   const rows=parseLessonRows(csv).filter(row=>row.record_id===approved.id);
   if(rows.length!==1)throw Error("Missing or duplicate lesson record");
@@ -116,18 +122,22 @@ export function selectLessonProse(csv,approved=approved070){
   const config={format:"prose",fingerprint:approved.fingerprint,groups:parts.map((p,i)=>{const target=approved.targets?.[i]??p;return [approved.labels[i],p,target,p.indexOf(target)];})};
   const markup=feedbackMarkup(record,config,{includeFeedback:false});
   if((markup.match(/class="rhs-award-tick"/g)||[]).length!==marks)throw Error("Incorrect number of ticks");
-  return {record,parts,markup};
+  return {record,parts,markup,config};
 }
 
 export async function previewLessonProse(root,lesson="070"){
   if(root.dataset.h446Y12Shared!=="true"||root.dataset.h446Y12Legacy==="true")throw Error("Unsupported lesson format");
-  const approved=lesson==="053"?approved053:lesson==="070"?[approved070]:null;
-  if(!approved)throw Error("Unapproved lesson preview");
+  const approved=approvedOriginalQuestions(lesson);
   const cards=[...root.querySelectorAll(".youdo-question")];
   if(cards.length!==(lesson==="053"?4:3))throw Error("Unexpected lesson question count");
   const response=await fetch("/data/database/you_do.csv",{cache:"no-store"});
   if(!response.ok)throw Error("Lesson database unavailable");
   const csv=await response.text();
+  let centralOriginal=null;
+  if(new URLSearchParams(location.search).get("central-question")==="1"){
+    const central=await import("../../data/database/central-original-preview.mjs");
+    centralOriginal=await central.renderOriginalLessonPreview(csv,lesson);
+  }
   const plans=approved.map(entry=>{
     const card=cards[Number(entry.stage)-1],prompt=card.querySelector(".youdo-question-prompt"),solution=card.querySelector(".youdo-solution");
     const heading=solution?.querySelector(":scope > strong"),list=solution?.querySelector(":scope > ul.rhs-credited-points");
@@ -138,7 +148,15 @@ export async function previewLessonProse(root,lesson="070"){
        normalize([...prompt.children].map(n=>n.textContent).join(" "))!==normalize(record.rhs_question_text))throw Error("Question changed");
     if(normalize(heading.textContent)!=="WORKED ANSWER · "+entry.marks+" MARKS"||actual.length!==parts.length||
        actual.some((li,i)=>normalize(li.querySelector(".rhs-credited-text")?.textContent)!==normalize(parts[i])||normalize(li.querySelector(".rhs-credited-mark")?.textContent)!=="[1]"))throw Error("Original marking points changed");
-    const template=document.createElement("template");template.innerHTML=markup;
+    let chosenMarkup=markup;
+    // Every approved card must match the canonical output before any DOM replacement.
+    if(centralOriginal){
+      const candidate=centralOriginal.get(entry.id);
+      if(!candidate||JSON.stringify(candidate.record)!==JSON.stringify(record)||candidate.markup!==markup)
+        throw Error("Central preview differs from original");
+      chosenMarkup=candidate.markup;
+    }
+    const template=document.createElement("template");template.innerHTML=chosenMarkup;
     template.content.querySelector(".rhs-feedback-total")?.remove();
     const model=template.content.firstElementChild;
     if(!model?.matches(".rhs-feedback-model")||model.querySelectorAll(".rhs-award-tick").length!==entry.marks)throw Error("Model render missing");
