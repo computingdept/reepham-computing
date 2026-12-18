@@ -2,9 +2,9 @@
   "manifest": {
     "schema_version": 1,
     "counts": {
-      "challenges": 81,
-      "implementations": 81,
-      "tests": 273
+      "challenges": 87,
+      "implementations": 87,
+      "tests": 294
     },
     "state": "h446_isolated_pilot"
   },
@@ -413,6 +413,36 @@
       "id": "h446-pilot-081",
       "title": "Coordinate history",
       "story": "A drawing program records positions as pairs of whole-number coordinates. Create a CoordinateHistory class storing a List<(int x, int y)>. Insert(int index, int x, int y) inserts a coordinate pair at a valid zero-based position, including the end. Replace(int index, int x, int y) replaces an existing pair. RemoveAt(int index) removes an existing pair. Each operation returns true on success or false for an invalid index without changing the history. Display() prints each pair as x,y on its own line, or Empty. Demonstrate inserting (2,3) at 0 and (4,5) at 1, replacing position 0 with (7,8), inserting (0,1) at 1, removing position 2 and displaying the history."
+    },
+    {
+      "id": "h446-pilot-082",
+      "title": "Stack bracket checker",
+      "story": "A text editor checks whether round and square brackets are balanced. Write a program that reads a string containing only (, ), [ and ]. Use a stack to check that every closing bracket matches the most recent unmatched opening bracket, and that none remain at the end. Display Balanced or Unbalanced. An empty string is balanced."
+    },
+    {
+      "id": "h446-pilot-083",
+      "title": "Queue service simulation",
+      "story": "A help desk serves customers in arrival order. Use a five-slot integer array and a logical count to implement Enqueue(int id), Dequeue() and Show(). Customer IDs are positive. Enqueue returns false when full; Dequeue returns -1 when empty, otherwise removes and returns the first ID. Shift remaining entries left after removal. Show displays active IDs separated by spaces, or Empty. Add 10, 20 and 30, serve one customer and display the returned ID and remaining queue."
+    },
+    {
+      "id": "h446-pilot-084",
+      "title": "Undo history class",
+      "story": "A drawing program stores positive action IDs in an undo history. Create an UndoHistory class using a stack. Push(int id) adds an action; Pop() removes and returns the latest action or -1 when empty; Peek() returns the latest action without removing it or -1 when empty. Display() shows actions from newest to oldest, one per line, or Empty, without altering the stack. Push 4 and 7, display the peeked ID, display the popped ID, then display the remaining history."
+    },
+    {
+      "id": "h446-pilot-085",
+      "title": "Customer queue class",
+      "story": "A customer service desk stores positive customer IDs in arrival order. Create a CustomerQueue class using Queue<int>. Enqueue(int id) adds a customer, Dequeue() removes and returns the first ID or -1 if empty, and Peek() returns the first ID without removal or -1 if empty. Display() lists customers in service order, one per line, or Empty, without changing the queue. Add 11 and 22, display the peeked ID and the dequeued ID, then display the remaining queue."
+    },
+    {
+      "id": "h446-pilot-086",
+      "title": "Browser history",
+      "story": "Create a BrowserHistory class with a current page and two stacks for backward and forward navigation. Start with Home. Visit(string page) moves to a new page and clears forward history. Back() and Forward() return true if navigation succeeds, or false if their respective stack is empty. Current() returns the current page. Visit News, then Sport; go back, display the current page, go forward, display it, go back, visit Music, attempt Forward and display its return value and current page. Use one output per line."
+    },
+    {
+      "id": "h446-pilot-087",
+      "title": "Bounded circular queue class",
+      "story": "Create a CircularQueue class with an integer array of capacity four, a front index, a rear index pointing to the next insertion position and a count. Enqueue(int id) adds a positive ID if space exists and returns true, or false when full. Dequeue() removes and returns the oldest ID or -1 when empty. Peek() returns the oldest ID without removing it or -1 when empty. Display() lists active IDs in FIFO order, one per line, or Empty, without changing the queue. Add 10,20,30,40, remove and display the oldest, add 50, display the queue."
     }
   ],
   "implementations": [
@@ -10783,6 +10813,839 @@
           {
             "requirement_index": 2,
             "guidance": "Access tuple fields x and y when displaying."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-082-csharp",
+      "challenge_id": "h446-pilot-082",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Stack applications",
+        "req": [
+          "Use a stack of characters and traverse the input.",
+          "Push opening brackets; check and pop for closing brackets.",
+          "Reject unmatched or mismatched brackets and check the stack is empty at the end."
+        ],
+        "hints": [
+          "Use Stack<char> and foreach.",
+          "Check Count before calling Pop; compare the popped opening bracket with the current closing bracket.",
+          "Return false immediately on a mismatch and use Count at the end."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "([])",
+            "expected": "Balanced",
+            "execution": {
+              "stdin": "([])\n",
+              "stdout": "Balanced"
+            }
+          },
+          {
+            "type": "Mismatch",
+            "input": "([)]",
+            "expected": "Unbalanced",
+            "execution": {
+              "stdin": "([)]\n",
+              "stdout": "Unbalanced"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "",
+            "expected": "Balanced",
+            "execution": {
+              "stdin": "\n",
+              "stdout": "Balanced"
+            }
+          },
+          {
+            "type": "Unmatched closing",
+            "input": "]",
+            "expected": "Unbalanced",
+            "execution": {
+              "stdin": "]\n",
+              "stdout": "Unbalanced"
+            }
+          },
+          {
+            "type": "Unmatched opening",
+            "input": "((",
+            "expected": "Unbalanced",
+            "execution": {
+              "stdin": "((\n",
+              "stdout": "Unbalanced"
+            }
+          }
+        ],
+        "reference": "Stack<char> openings = new Stack<char>();\n// Push, Pop and Count are available.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    // Implement the required methods\n\n    static void Main()\n    {\n        // Read the bracket string and display the result\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    static bool Balanced(string text)\n    {\n        Stack<char> openings = new Stack<char>();\n        foreach (char c in text)\n        {\n            if (c == '(' || c == '[') openings.Push(c);\n            else\n            {\n                if (openings.Count == 0) return false;\n                char open = openings.Pop();\n                if ((c == ')' && open != '(') || (c == ']' && open != '[')) return false;\n            }\n        }\n        return openings.Count == 0;\n    }\n\n    static void Main()\n    {\n        string text = Console.ReadLine();\n        Console.WriteLine(Balanced(text) ? \"Balanced\" : \"Unbalanced\");\n    }\n}",
+        "design": [
+          "Create an empty stack",
+          "Traverse characters; push opening brackets",
+          "Check and pop matching opening brackets",
+          "Check no unmatched openings remain"
+        ],
+        "trace": {
+          "scenario": "Trace ([]). Show the stack bottom to top after each character.",
+          "headers": [
+            "Character",
+            "Stack (bottom to top)",
+            "Count"
+          ],
+          "rows": [
+            [
+              "(",
+              "(",
+              "1"
+            ],
+            [
+              "[",
+              "( [",
+              "2"
+            ],
+            [
+              "]",
+              "(",
+              "1"
+            ],
+            [
+              ")",
+              "Empty",
+              "0"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Stack applications"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use Stack<char> and foreach."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Check Count before calling Pop; compare the popped opening bracket with the current closing bracket."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Return false immediately on a mismatch and use Count at the end."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-083-csharp",
+      "challenge_id": "h446-pilot-083",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Array queues",
+        "req": [
+          "Use fixed array storage with a logical count.",
+          "Implement FIFO insertion and removal with full and empty checks.",
+          "Display the queue without changing it."
+        ],
+        "hints": [
+          "Add at count when space exists.",
+          "Save the first entry, shift active entries left and reduce count.",
+          "Traverse only the first count elements."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Add 10,20,30; remove first; show",
+            "expected": "10\n20 30",
+            "execution": {
+              "stdin": "",
+              "stdout": "10\n20 30",
+              "main": "Enqueue(10); Enqueue(20); Enqueue(30); Console.WriteLine(Dequeue()); Show();"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "Dequeue empty; show",
+            "expected": "-1\nEmpty",
+            "execution": {
+              "stdin": "",
+              "stdout": "-1\nEmpty",
+              "main": "Console.WriteLine(Dequeue()); Show();"
+            }
+          },
+          {
+            "type": "Full",
+            "input": "Fill five slots; try adding 6; remove first; show",
+            "expected": "False\n1\n2 3 4 5",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\n1\n2 3 4 5",
+              "main": "for(int i=1;i<=5;i++) Enqueue(i); Console.WriteLine(Enqueue(6)); Console.WriteLine(Dequeue()); Show();"
+            }
+          }
+        ],
+        "reference": "static int[] queue = new int[5];\nstatic int count = 0;",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    // Implement the required methods\n\n    static void Main()\n    {\n        // Demonstrate adding and serving customers\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    static int[] queue = new int[5];\n    static int count = 0;\n    static bool Enqueue(int id)\n    {\n        if (count == queue.Length) return false;\n        queue[count++] = id;\n        return true;\n    }\n    static int Dequeue()\n    {\n        if (count == 0) return -1;\n        int id = queue[0];\n        for (int i = 0; i < count - 1; i++) queue[i] = queue[i + 1];\n        count--;\n        return id;\n    }\n    static void Show()\n    {\n        if (count == 0) { Console.WriteLine(\"Empty\"); return; }\n        for (int i = 0; i < count; i++)\n        {\n            if (i > 0) Console.Write(\" \");\n            Console.Write(queue[i]);\n        }\n        Console.WriteLine();\n    }\n\n    static void Main()\n    {\n        Enqueue(10); Enqueue(20); Enqueue(30);\n        Console.WriteLine(Dequeue());\n        Show();\n    }\n}",
+        "design": [
+          "Initialise fixed array and count",
+          "Append arrivals if space remains",
+          "Remove the first customer and shift",
+          "Display remaining active IDs"
+        ],
+        "trace": {
+          "scenario": "From empty, add 10,20,30 and dequeue once.",
+          "headers": [
+            "Operation",
+            "count",
+            "Active entries",
+            "Return"
+          ],
+          "rows": [
+            [
+              "Initial",
+              "0",
+              "Empty",
+              "—"
+            ],
+            [
+              "Enqueue 10",
+              "1",
+              "10",
+              "True"
+            ],
+            [
+              "Enqueue 20",
+              "2",
+              "10 20",
+              "True"
+            ],
+            [
+              "Enqueue 30",
+              "3",
+              "10 20 30",
+              "True"
+            ],
+            [
+              "Dequeue",
+              "2",
+              "20 30",
+              "10"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Array queues"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Add at count when space exists."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Save the first entry, shift active entries left and reduce count."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Traverse only the first count elements."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-084-csharp",
+      "challenge_id": "h446-pilot-084",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Stack operations and traversal",
+        "req": [
+          "Create an UndoHistory class with a private Stack<int>.",
+          "Implement Push, Pop and Peek, handling empty state.",
+          "Display the stack from newest to oldest without removing entries."
+        ],
+        "hints": [
+          "Store the stack as an instance field.",
+          "Check Count before Pop or Peek.",
+          "Use foreach to enumerate the stack in LIFO order."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Push 4,7; peek; pop; display",
+            "expected": "7\n7\n4",
+            "execution": {
+              "stdin": "",
+              "stdout": "7\n7\n4",
+              "main": "UndoHistory h=new UndoHistory(); h.Push(4); h.Push(7); Console.WriteLine(h.Peek()); Console.WriteLine(h.Pop()); h.Display();"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "Peek, pop and display empty",
+            "expected": "-1\n-1\nEmpty",
+            "execution": {
+              "stdin": "",
+              "stdout": "-1\n-1\nEmpty",
+              "main": "UndoHistory h=new UndoHistory(); Console.WriteLine(h.Peek()); Console.WriteLine(h.Pop()); h.Display();"
+            }
+          },
+          {
+            "type": "Non-destructive",
+            "input": "Push 1,2; display; pop",
+            "expected": "2\n1\n2",
+            "execution": {
+              "stdin": "",
+              "stdout": "2\n1\n2",
+              "main": "UndoHistory h=new UndoHistory(); h.Push(1); h.Push(2); h.Display(); Console.WriteLine(h.Pop());"
+            }
+          }
+        ],
+        "reference": "private Stack<int> actions = new Stack<int>();\n// Check Count before removing an item.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass UndoHistory\n{\n    private Stack<int> actions = new Stack<int>();\n    // Implement Push, Pop, Peek and Display\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Demonstrate undo history\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass UndoHistory\n{\n    private Stack<int> actions = new Stack<int>();\n    public void Push(int id) { actions.Push(id); }\n    public int Pop() { return actions.Count == 0 ? -1 : actions.Pop(); }\n    public int Peek() { return actions.Count == 0 ? -1 : actions.Peek(); }\n    public void Display()\n    {\n        if (actions.Count == 0) Console.WriteLine(\"Empty\");\n        foreach (int id in actions) Console.WriteLine(id);\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        UndoHistory h = new UndoHistory();\n        h.Push(4); h.Push(7);\n        Console.WriteLine(h.Peek());\n        Console.WriteLine(h.Pop());\n        h.Display();\n    }\n}",
+        "classes": [
+          {
+            "name": "UndoHistory",
+            "fields": [
+              "− actions : Stack<int>"
+            ],
+            "methods": [
+              "+ Push(id) : void",
+              "+ Pop() : int",
+              "+ Peek() : int",
+              "+ Display() : void"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Push 4, push 7, peek, pop and display.",
+          "headers": [
+            "Operation",
+            "Stack (bottom to top)",
+            "Return"
+          ],
+          "rows": [
+            [
+              "Push 4",
+              "4",
+              "—"
+            ],
+            [
+              "Push 7",
+              "4 7",
+              "—"
+            ],
+            [
+              "Peek",
+              "4 7",
+              "7"
+            ],
+            [
+              "Pop",
+              "4",
+              "7"
+            ],
+            [
+              "Display",
+              "4",
+              "—"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Stack operations and traversal"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Store the stack as an instance field."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Check Count before Pop or Peek."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Use foreach to enumerate the stack in LIFO order."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-085-csharp",
+      "challenge_id": "h446-pilot-085",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Queue operations and traversal",
+        "req": [
+          "Create CustomerQueue with a private Queue<int>.",
+          "Implement Enqueue, Dequeue and Peek with empty checks.",
+          "Implement non-destructive FIFO display."
+        ],
+        "hints": [
+          "Keep the queue as an instance field.",
+          "Check Count before accessing the first element.",
+          "Use foreach to enumerate in arrival order."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Add 11,22; peek; dequeue; display",
+            "expected": "11\n11\n22",
+            "execution": {
+              "stdin": "",
+              "stdout": "11\n11\n22",
+              "main": "CustomerQueue q=new CustomerQueue(); q.Enqueue(11); q.Enqueue(22); Console.WriteLine(q.Peek()); Console.WriteLine(q.Dequeue()); q.Display();"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "Peek, dequeue and display empty",
+            "expected": "-1\n-1\nEmpty",
+            "execution": {
+              "stdin": "",
+              "stdout": "-1\n-1\nEmpty",
+              "main": "CustomerQueue q=new CustomerQueue(); Console.WriteLine(q.Peek()); Console.WriteLine(q.Dequeue()); q.Display();"
+            }
+          },
+          {
+            "type": "Non-destructive",
+            "input": "Add 1,2; display; dequeue",
+            "expected": "1\n2\n1",
+            "execution": {
+              "stdin": "",
+              "stdout": "1\n2\n1",
+              "main": "CustomerQueue q=new CustomerQueue(); q.Enqueue(1); q.Enqueue(2); q.Display(); Console.WriteLine(q.Dequeue());"
+            }
+          }
+        ],
+        "reference": "private Queue<int> customers = new Queue<int>();\n// Enqueue, Dequeue, Peek and Count are available.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass CustomerQueue\n{\n    private Queue<int> customers = new Queue<int>();\n    // Implement the four operations\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Demonstrate the customer queue\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass CustomerQueue\n{\n    private Queue<int> customers = new Queue<int>();\n    public void Enqueue(int id) { customers.Enqueue(id); }\n    public int Dequeue() { return customers.Count == 0 ? -1 : customers.Dequeue(); }\n    public int Peek() { return customers.Count == 0 ? -1 : customers.Peek(); }\n    public void Display()\n    {\n        if (customers.Count == 0) Console.WriteLine(\"Empty\");\n        foreach (int id in customers) Console.WriteLine(id);\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        CustomerQueue q = new CustomerQueue();\n        q.Enqueue(11); q.Enqueue(22);\n        Console.WriteLine(q.Peek());\n        Console.WriteLine(q.Dequeue());\n        q.Display();\n    }\n}",
+        "classes": [
+          {
+            "name": "CustomerQueue",
+            "fields": [
+              "− customers : Queue<int>"
+            ],
+            "methods": [
+              "+ Enqueue(id) : void",
+              "+ Dequeue() : int",
+              "+ Peek() : int",
+              "+ Display() : void"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Add 11 and 22, peek, dequeue and display.",
+          "headers": [
+            "Operation",
+            "Queue (front to rear)",
+            "Return"
+          ],
+          "rows": [
+            [
+              "Enqueue 11",
+              "11",
+              "—"
+            ],
+            [
+              "Enqueue 22",
+              "11 22",
+              "—"
+            ],
+            [
+              "Peek",
+              "11 22",
+              "11"
+            ],
+            [
+              "Dequeue",
+              "22",
+              "11"
+            ],
+            [
+              "Display",
+              "22",
+              "—"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Queue operations and traversal"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Keep the queue as an instance field."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Check Count before accessing the first element."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Use foreach to enumerate in arrival order."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-086-csharp",
+      "challenge_id": "h446-pilot-086",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Coordinated stacks",
+        "req": [
+          "Store the current page and two private stacks.",
+          "Implement Visit, Back and Forward, preserving the correct history and clearing forward history on a new visit.",
+          "Implement Current and demonstrate the navigation sequence."
+        ],
+        "hints": [
+          "Before a visit, push the current page onto the back stack and clear the forward stack.",
+          "Before going back or forward, check the source stack is not empty and push current onto the opposite stack.",
+          "Return current independently of the navigation result."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Visit News, Sport; back; forward; back; visit Music; forward",
+            "expected": "News\nSport\nFalse\nMusic",
+            "execution": {
+              "stdin": "",
+              "stdout": "News\nSport\nFalse\nMusic",
+              "main": "BrowserHistory h=new BrowserHistory(); h.Visit(\"News\"); h.Visit(\"Sport\"); h.Back(); Console.WriteLine(h.Current()); h.Forward(); Console.WriteLine(h.Current()); h.Back(); h.Visit(\"Music\"); Console.WriteLine(h.Forward()); Console.WriteLine(h.Current());"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "Back and forward at Home",
+            "expected": "False\nFalse\nHome",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\nFalse\nHome",
+              "main": "BrowserHistory h=new BrowserHistory(); Console.WriteLine(h.Back()); Console.WriteLine(h.Forward()); Console.WriteLine(h.Current());"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Visit A, go back twice, forward once",
+            "expected": "True\nFalse\nTrue\nA",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\nFalse\nTrue\nA",
+              "main": "BrowserHistory h=new BrowserHistory(); h.Visit(\"A\"); Console.WriteLine(h.Back()); Console.WriteLine(h.Back()); Console.WriteLine(h.Forward()); Console.WriteLine(h.Current());"
+            }
+          }
+        ],
+        "reference": "private Stack<string> back = new Stack<string>();\nprivate Stack<string> forward = new Stack<string>();\nprivate string current = \"Home\";",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass BrowserHistory\n{\n    private Stack<string> back = new Stack<string>();\n    private Stack<string> forward = new Stack<string>();\n    private string current = \"Home\";\n    // Implement Visit, Back, Forward and Current\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Perform the specified navigation sequence\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass BrowserHistory\n{\n    private Stack<string> back = new Stack<string>();\n    private Stack<string> forward = new Stack<string>();\n    private string current = \"Home\";\n    public void Visit(string page)\n    {\n        back.Push(current);\n        current = page;\n        forward.Clear();\n    }\n    public bool Back()\n    {\n        if (back.Count == 0) return false;\n        forward.Push(current);\n        current = back.Pop();\n        return true;\n    }\n    public bool Forward()\n    {\n        if (forward.Count == 0) return false;\n        back.Push(current);\n        current = forward.Pop();\n        return true;\n    }\n    public string Current() { return current; }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        BrowserHistory h = new BrowserHistory();\n        h.Visit(\"News\"); h.Visit(\"Sport\");\n        h.Back(); Console.WriteLine(h.Current());\n        h.Forward(); Console.WriteLine(h.Current());\n        h.Back(); h.Visit(\"Music\");\n        Console.WriteLine(h.Forward());\n        Console.WriteLine(h.Current());\n    }\n}",
+        "classes": [
+          {
+            "name": "BrowserHistory",
+            "fields": [
+              "− back : Stack<string>",
+              "− forward : Stack<string>",
+              "− current : string"
+            ],
+            "methods": [
+              "+ Visit(page) : void",
+              "+ Back() : bool",
+              "+ Forward() : bool",
+              "+ Current() : string"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Follow the main navigation. Stack contents are bottom to top.",
+          "headers": [
+            "Operation",
+            "Back stack",
+            "Current",
+            "Forward stack"
+          ],
+          "rows": [
+            [
+              "Initial",
+              "Empty",
+              "Home",
+              "Empty"
+            ],
+            [
+              "Visit News",
+              "Home",
+              "News",
+              "Empty"
+            ],
+            [
+              "Visit Sport",
+              "Home, News",
+              "Sport",
+              "Empty"
+            ],
+            [
+              "Back",
+              "Home",
+              "News",
+              "Sport"
+            ],
+            [
+              "Forward",
+              "Home, News",
+              "Sport",
+              "Empty"
+            ],
+            [
+              "Back",
+              "Home",
+              "News",
+              "Sport"
+            ],
+            [
+              "Visit Music",
+              "Home, News",
+              "Music",
+              "Empty"
+            ],
+            [
+              "Forward",
+              "Home, News",
+              "Music",
+              "Empty"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Coordinated stacks"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Before a visit, push the current page onto the back stack and clear the forward stack."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Before going back or forward, check the source stack is not empty and push current onto the opposite stack."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Return current independently of the navigation result."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-087-csharp",
+      "challenge_id": "h446-pilot-087",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Circular queues",
+        "req": [
+          "Use fixed circular array storage with front, rear and count.",
+          "Implement Enqueue, Dequeue and Peek with full and empty checks and wraparound.",
+          "Traverse active entries in FIFO order without changing state."
+        ],
+        "hints": [
+          "Initialise both indices and count to zero.",
+          "Use modulo capacity when advancing front or rear; update count only after success.",
+          "For display, calculate each active index relative to front and use modulo."
+        ],
+        "tests": [
+          {
+            "type": "Wraparound",
+            "input": "Add 10,20,30,40; dequeue; add 50; display",
+            "expected": "10\n20\n30\n40\n50",
+            "execution": {
+              "stdin": "",
+              "stdout": "10\n20\n30\n40\n50",
+              "main": "CircularQueue q=new CircularQueue(); q.Enqueue(10); q.Enqueue(20); q.Enqueue(30); q.Enqueue(40); Console.WriteLine(q.Dequeue()); q.Enqueue(50); q.Display();"
+            }
+          },
+          {
+            "type": "Full",
+            "input": "Add 1–4; attempt 5; peek",
+            "expected": "False\n1",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\n1",
+              "main": "CircularQueue q=new CircularQueue(); for(int i=1;i<=4;i++) q.Enqueue(i); Console.WriteLine(q.Enqueue(5)); Console.WriteLine(q.Peek());"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "Peek and dequeue empty; display",
+            "expected": "-1\n-1\nEmpty",
+            "execution": {
+              "stdin": "",
+              "stdout": "-1\n-1\nEmpty",
+              "main": "CircularQueue q=new CircularQueue(); Console.WriteLine(q.Peek()); Console.WriteLine(q.Dequeue()); q.Display();"
+            }
+          },
+          {
+            "type": "Reuse",
+            "input": "Fill, remove all, add 9, display and dequeue",
+            "expected": "9\n9\n-1",
+            "execution": {
+              "stdin": "",
+              "stdout": "9\n9\n-1",
+              "main": "CircularQueue q=new CircularQueue(); for(int i=1;i<=4;i++) q.Enqueue(i); for(int i=0;i<4;i++) q.Dequeue(); q.Enqueue(9); q.Display(); Console.WriteLine(q.Dequeue()); Console.WriteLine(q.Dequeue());"
+            }
+          }
+        ],
+        "reference": "private int[] values = new int[4];\nprivate int front, rear, count;\n// Advance an index using (index + 1) % values.Length.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass CircularQueue\n{\n    private int[] values = new int[4];\n    private int front, rear, count;\n    // Implement Enqueue, Dequeue, Peek and Display\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Fill queue, dequeue, enqueue again and display\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass CircularQueue\n{\n    private int[] values = new int[4];\n    private int front, rear, count;\n    public bool Enqueue(int id)\n    {\n        if (count == values.Length) return false;\n        values[rear] = id;\n        rear = (rear + 1) % values.Length;\n        count++;\n        return true;\n    }\n    public int Dequeue()\n    {\n        if (count == 0) return -1;\n        int result = values[front];\n        front = (front + 1) % values.Length;\n        count--;\n        return result;\n    }\n    public int Peek() { return count == 0 ? -1 : values[front]; }\n    public void Display()\n    {\n        if (count == 0) Console.WriteLine(\"Empty\");\n        for (int i = 0; i < count; i++) Console.WriteLine(values[(front + i) % values.Length]);\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        CircularQueue q = new CircularQueue();\n        q.Enqueue(10); q.Enqueue(20); q.Enqueue(30); q.Enqueue(40);\n        Console.WriteLine(q.Dequeue());\n        q.Enqueue(50);\n        q.Display();\n    }\n}",
+        "classes": [
+          {
+            "name": "CircularQueue",
+            "fields": [
+              "− values : int[]",
+              "− front : int",
+              "− rear : int",
+              "− count : int"
+            ],
+            "methods": [
+              "+ Enqueue(id) : bool",
+              "+ Dequeue() : int",
+              "+ Peek() : int",
+              "+ Display() : void"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Follow the main sequence. Record indices and count after each operation, with the logical queue in FIFO order.",
+          "headers": [
+            "Operation",
+            "front",
+            "rear",
+            "count",
+            "Active queue"
+          ],
+          "rows": [
+            [
+              "Initial",
+              "0",
+              "0",
+              "0",
+              "Empty"
+            ],
+            [
+              "Enqueue 10",
+              "0",
+              "1",
+              "1",
+              "10"
+            ],
+            [
+              "Enqueue 20",
+              "0",
+              "2",
+              "2",
+              "10 20"
+            ],
+            [
+              "Enqueue 30",
+              "0",
+              "3",
+              "3",
+              "10 20 30"
+            ],
+            [
+              "Enqueue 40",
+              "0",
+              "0",
+              "4",
+              "10 20 30 40"
+            ],
+            [
+              "Dequeue",
+              "1",
+              "0",
+              "3",
+              "20 30 40"
+            ],
+            [
+              "Enqueue 50",
+              "1",
+              "1",
+              "4",
+              "20 30 40 50"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Circular queues"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Initialise both indices and count to zero."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Use modulo capacity when advancing front or rear; update count only after success."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "For display, calculate each active index relative to front and use modulo."
           }
         ]
       }
