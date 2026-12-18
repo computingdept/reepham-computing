@@ -4,18 +4,18 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
-import {createQuestionReadModel,readOriginalLesson070} from "./central-question-read-model.mjs";
+import {createQuestionReadModel,readApprovedOriginals} from "./central-question-read-model.mjs";
 import {parseBank} from "../../assets/rhs-youdo/student-answer-pilot.mjs";
 import {fingerprint,groupModel} from "../../assets/rhs-youdo/exam-feedback-preview.mjs";
 
 export function validate(inputs) {
   const model=createQuestionReadModel(inputs);
   const all=model.listQuestions(), bank=all.filter(e=>e.question.origin_kind==="rhs_practice");
-  assert.equal(bank.length,635);assert.equal(all.length,636);
+  assert.equal(bank.length,635);assert.equal(all.length,640);
   assert.equal(model.listQuestions("J277").length,225);
-  assert.equal(model.listQuestions("H446").length,411);
-  assert.equal(new Set(all.map(e=>e.question.question_id)).size,636);
-  assert.equal(new Set(all.flatMap(e=>e.answers.map(a=>a.answer_id))).size,651);
+  assert.equal(model.listQuestions("H446").length,415);
+  assert.equal(new Set(all.map(e=>e.question.question_id)).size,640);
+  assert.equal(new Set(all.flatMap(e=>e.answers.map(a=>a.answer_id))).size,655);
   for (const source of inputs.banks) for(const [id,row] of parseBank(source.text)) {
     const e=model.getQuestion(id);
     assert.deepEqual(e.renderer_record,row);
@@ -68,7 +68,7 @@ export function validate(inputs) {
   const before=isolated.getQuestion(first).answers[0].annotation.config.fingerprint;
   copied.points.records[first].fingerprint="tampered";
   assert.equal(isolated.getQuestion(first).answers[0].annotation.config.fingerprint,before);
-  return {bankQuestions:635,originalQuestions:1,primaryAnswers:636,alternatives:15,
+  return {bankQuestions:635,originalQuestions:5,primaryAnswers:640,alternatives:15,
     pointBankQuestions:361,bandedBankQuestions:34,unclassifiedBankQuestions:240,
     eligibleExistingFeedback:446,negativeChecks:7,sourceMutationIsolation:true};
 }
@@ -84,5 +84,5 @@ const banks=[{...readSource(base+"j277-rhs-practice-drafts.csv"),course_id:"J277
   {...readSource(base+"h446-rhs-practice-drafts.csv"),course_id:"H446"}];
 const inputs={banks,points:linked(base+"exam-feedback-pilot.json"),bands:linked(base+"banded-response-preview.json"),
   alternatives:linked(base+"alternative-programming-solutions.json"),
-  originals:[readOriginalLesson070(readSource("data/database/you_do.csv"))]};
+  originals:readApprovedOriginals(readSource("data/database/you_do.csv"))};
 console.log(JSON.stringify(validate(inputs),null,2));

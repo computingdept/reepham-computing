@@ -5,7 +5,7 @@ import {parseBank} from "../../assets/rhs-youdo/student-answer-pilot.mjs";
 import {fingerprint,groupModel,selectFeedback} from "../../assets/rhs-youdo/exam-feedback-preview.mjs";
 import {selectBandedResponse,teachingAnnotationMarkup} from "../../assets/rhs-youdo/banded-response-preview.mjs";
 import {loadAnswerSolutions,solutionText} from "../exam-questions/answer-solutions-loader.mjs";
-import {selectLessonProse} from "../../assets/rhs-youdo/h446-lesson-prose-preview.mjs";
+import {selectLessonProse,approvedOriginalQuestions} from "../../assets/rhs-youdo/h446-lesson-prose-preview.mjs";
 
 const copy = value => JSON.parse(JSON.stringify(value));
 function freeze(value) {
@@ -31,16 +31,18 @@ function linkedData(input) {
 /** Explicit compatibility adapter for the already-validated local pilot.
  * It does not infer any links for other lesson inventory rows.
  */
-export function readOriginalLesson070(source) {
-  const capture = sourceRef(source);
-  const {record,parts} = selectLessonProse(source.text);
-  const labels = ["Heuristic","Benefit","Limitation"];
-  const annotation = {format:"prose",fingerprint:"57fabbbe",
-    groups:parts.map((part,i)=>[labels[i],part,part,0])};
-  groupModel(record,annotation);
-  return {course_id:"H446",record,owner_path:"lessons/h446/lesson-070/index.html",
-    capture,annotation,lesson_id:"070",source_status:"existing_local_teacher_preview"};
+export function readOriginalLesson(source,lesson) {
+  const capture=sourceRef(source);
+  if(capture.path!=="data/database/you_do.csv")throw Error("Unexpected original source");
+  return approvedOriginalQuestions(lesson).map(entry=>{
+    const {record,config:annotation}=selectLessonProse(source.text,entry);
+    groupModel(record,annotation);
+    return {course_id:"H446",record,owner_path:"lessons/h446/lesson-"+lesson+"/index.html",
+      capture,annotation,lesson_id:lesson,source_status:"existing_local_teacher_preview"};
+  });
 }
+export function readOriginalLesson070(source){return readOriginalLesson(source,"070")[0];}
+export function readApprovedOriginals(source){return ["070","053"].flatMap(lesson=>readOriginalLesson(source,lesson));}
 
 /** Build an immutable in-memory index from caller-supplied source snapshots.
  * No course-specific conditions in the core. Original lesson adapters supply

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
-import {createQuestionReadModel,readOriginalLesson070} from "./central-question-read-model.mjs";
+import {createQuestionReadModel,readApprovedOriginals} from "./central-question-read-model.mjs";
 import {extractExistingPlacements,createPlacementIndex} from "./central-question-placements.mjs";
 import {renderDetached,listAnswerChoices,prepareExistingPreview} from "./central-question-renderers.mjs";
 import {parseBank,selectModel,modelMarkup} from "../../assets/rhs-youdo/student-answer-pilot.mjs";
@@ -10,7 +10,7 @@ import {feedbackMarkup} from "../../assets/rhs-youdo/exam-feedback-preview.mjs";
 import {bandedResponseMarkup} from "../../assets/rhs-youdo/banded-response-preview.mjs";
 import {alternativeMarkup} from "../../assets/rhs-youdo/alternative-programming-preview.mjs";
 import {unannotatedModelMarkup} from "../../assets/rhs-youdo/unannotated-model-answer.mjs";
-import {selectLessonProse} from "../../assets/rhs-youdo/h446-lesson-prose-preview.mjs";
+import {selectLessonProse,approvedOriginalQuestions} from "../../assets/rhs-youdo/h446-lesson-prose-preview.mjs";
 export function validateRenderers(model,inputs){
  const raw=new Map(inputs.banks.flatMap(s=>[...parseBank(s.text)]));
  const counts={point:0,feedbackEnabled:0,banded:0,unannotated:0,alternative:0,original:0};
@@ -34,9 +34,11 @@ export function validateRenderers(model,inputs){
   }
   assert.equal(e.renderer_record.model_student_answer,r.model_student_answer);
  }
- const original=selectLessonProse(inputs.inventory.text);
- assert.equal(renderDetached(model,"H446-070-YD-01",{mode:"point",includeFeedback:true}),original.markup);counts.original++;
- for(const [k,n] of Object.entries({point:361,feedbackEnabled:361,banded:34,unannotated:240,alternative:15,original:1}))assert.equal(counts[k],n);
+ for(const lesson of ["070","053"])for(const entry of approvedOriginalQuestions(lesson)){
+  const original=selectLessonProse(inputs.inventory.text,entry);
+  assert.equal(renderDetached(model,entry.id,{mode:"point",includeFeedback:true}),original.markup);counts.original++;
+ }
+ for(const [k,n] of Object.entries({point:361,feedbackEnabled:361,banded:34,unannotated:240,alternative:15,original:5}))assert.equal(counts[k],n);
  assert.throws(()=>renderDetached(model,"unknown",{mode:"point"}),/snapshot/);
  assert.throws(()=>renderDetached(model,"RHS-J277-130",{mode:"point"}),/Point/);
  assert.throws(()=>renderDetached(model,"RHS-J277-214",{mode:"alternative",answer_id:"missing"}),/identity/);
@@ -63,13 +65,13 @@ export function validatePlacements(model,index){
   assert.throws(()=>prepareExistingPreview({...args,card:{...card,existingControllerChecksPassed:false}}),/evidence/);
   if(p.controller_eligibility.excludes_flag)assert.throws(()=>prepareExistingPreview({...args,flags:[...flags,p.controller_eligibility.excludes_flag]}),/precedence/);
  }
- assert.equal(previews,183);assert.equal(candidates,297);
+ assert.equal(previews,187);assert.equal(candidates,297);
  return {previews,candidatesBlocked:candidates};
 }
 function read(path){const b=readFileSync(new URL("../../"+path,import.meta.url));return {path,sha:createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),text:b.toString("utf8")};}
 function linked(path){const s=read(path);return {...s,records:JSON.parse(s.text)};}
 const base="data/exam-questions/",inventory=read("data/database/you_do.csv");
-const inputs={banks:[{...read(base+"j277-rhs-practice-drafts.csv"),course_id:"J277"},{...read(base+"h446-rhs-practice-drafts.csv"),course_id:"H446"}],points:linked(base+"exam-feedback-pilot.json"),bands:linked(base+"banded-response-preview.json"),alternatives:linked(base+"alternative-programming-solutions.json"),inventory,originals:[readOriginalLesson070(inventory)]};
+const inputs={banks:[{...read(base+"j277-rhs-practice-drafts.csv"),course_id:"J277"},{...read(base+"h446-rhs-practice-drafts.csv"),course_id:"H446"}],points:linked(base+"exam-feedback-pilot.json"),bands:linked(base+"banded-response-preview.json"),alternatives:linked(base+"alternative-programming-solutions.json"),inventory,originals:readApprovedOriginals(inventory)};
 const model=createQuestionReadModel(inputs);
 const sources={inventory,lessons:read("data/database/lessons.csv"),j277Map:read(base+"j277-youdo-lesson-map.json"),j277Controller:read("assets/j277/year11-bank-preview.js"),h446Controller:read("assets/h446-y13/h446-you-do.js")};
 const index=createPlacementIndex({model,...sources,...extractExistingPlacements(sources)});
