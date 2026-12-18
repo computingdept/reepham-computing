@@ -22,21 +22,22 @@ export function validateJ277(bank,points,bands,map,controller){
     assert.equal((m.markup.match(/class="rhs-award-tick"/g)||[]).length,slot.marks);
     placements++;lessons.add(l.lesson_id);unique.add(id);if(pc[id].format==="code")code++;
    }
-   if(l.lesson_id==="155"&&id==="RHS-J277-130"){
+   if((l.lesson_id==="155"&&id==="RHS-J277-130")||(l.lesson_id==="141"&&["RHS-J277-084","RHS-J277-178"].includes(id))){
     const m=band(id,slot.marks);assert.equal(m.markup,bandedResponseMarkup(r,bc[id]));
     assert.ok(m.markup.includes("rhs-band-teaching-legend")&&!m.markup.includes("rhs-award-tick"));banded++;
    }
   }
  }
- assert.equal(banded,1);assert.equal(unique.size,placements);
+ assert.equal(banded,3);assert.equal(unique.size,placements);
  const id=[...unique][0],marks=Number(raw.get(id).marks);
  assert.throws(()=>point(id,marks+1),/marks/);
  assert.throws(()=>point("RHS-H446-001",1),/mapping/);
  assert.throws(()=>band(id,marks),/configuration|mapping/);
+ assert.throws(()=>band("RHS-J277-015",8),/configuration/);
  const stale=prepareJ277Preview(bank,{...points,text:JSON.stringify({...pc,[id]:{...pc[id],fingerprint:"stale"}})},"point");
  assert.throws(()=>stale(id,marks),/changed/);
  const other=[...unique][1];assert.equal(stale(other,Number(raw.get(other).marks)).markup,point(other,Number(raw.get(other).marks)).markup);
- return {approvedIds:approved.size,eligiblePointPlacements:placements,unique:unique.size,lessons:lessons.size,code,banded,negativeChecks:4,perCardIsolation:true};
+ return {approvedIds:approved.size,eligiblePointPlacements:placements,unique:unique.size,lessons:lessons.size,code,banded,negativeChecks:5,perCardIsolation:true};
 }
 function read(path){const b=readFileSync(new URL("../../"+path,import.meta.url));return {path,sha:createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),text:b.toString("utf8")};}
 const bank=read("data/exam-questions/j277-rhs-practice-drafts.csv"),points=read("data/exam-questions/exam-feedback-pilot.json"),bands=read("data/exam-questions/banded-response-preview.json"),map=read("data/exam-questions/j277-youdo-lesson-map.json"),controller=read("assets/j277/year11-bank-preview.js");

@@ -44,7 +44,8 @@ export function extractExistingPlacements({j277Map,j277Controller,h446Controller
  const pilots=ht.match(/const expected=new Map\(tracePilot\?(\[.*?\]):tablePilot\?(\[.*?\]):(\[.*?\])\);/);
  check(pilots&&ht.includes('get("student-answer")==="1"'),"Student pilot changed");
  for(const [lesson,rows,format] of [["182",JSON.parse(pilots[1]),"recursion-trace"],["185",JSON.parse(pilots[2]),"table"],["181",JSON.parse(pilots[3]),"prose"]])for(const [id,marks] of rows)h(lesson,id,marks,"student_answer_preview",{controller_eligibility:{source:hc,query_flag:"student-answer=1",format}});
- check(ht.includes('pointPreviewLesson==="070"')&&ht.includes('module.previewLessonProse(root)'),"Original pilot changed");
+ check(ht.includes('["053","070"].includes(pointPreviewLesson)')&&ht.includes('module.previewLessonProse(root,pointPreviewLesson)'),"Original pilot changed");
+ // 053 is an existing source-verified local preview but not yet imported into this baseline index.
  h("070","H446-070-YD-01",3,"original_lesson_preview",{order:1,original_record_id:"H446-070-YD-01",capture_source:ic,controller_eligibility:{source:hc,query_flag:"exam-feedback=1",requires:"year12_shared"}});
  return {links,fallbacks,allowed,historical,protectedIds};
 }
