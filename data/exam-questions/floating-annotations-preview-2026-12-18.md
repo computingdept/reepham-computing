@@ -21,3 +21,8 @@ Branch commit before this audit: a1f9426a24e0b8f864cdffeea120646f9e5d6eaa.
 
 ## Approved main integration
 18 December 2026: user approved the preview and requested main integration and local links. Fast-forwarded main to 4a01163d81ceb503312c18b8d0b0a4661b596d90 without force. The earlier preview-only statements describe the pre-merge checkpoint. Existing exam-feedback=1 opt-in remains; normal lesson delivery, database content and global release flags are unchanged. Full classroom browser verification and broader J277/H446 rollout remain outstanding.
+
+## J277 PEE classroom integration
+- Correct mapped lesson IDs are 141 (RHS-J277-015, 084, 178) and 155 (130). Existing 015 wording hold preserved; 084, 178 and 130 connected to the shared banded renderer under the existing exam-feedback=1 preview flag. No new answers, annotations, tariff or source changes.
+- All four stored PEE models produced their existing 6, 6, 5 and 7 labels and no point ticks when the actual renderer was executed. The three classroom candidates provide 18 labels. JS syntax checks passed for changed scripts; actual classroom browser checks not executed.
+- J277 preview uses updated shared floating tick and banded CSS; generated script cache key refreshed. Main commits de0d573781ecbbf95f6eb271c8c0f9ebf53598a6 and 0afb413aad0572ffc5098459d4c2c684f4db66c6. No global default enablement. Other placement and visual review holds remain open.
