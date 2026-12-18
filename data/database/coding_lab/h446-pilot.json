@@ -2,9 +2,9 @@
   "manifest": {
     "schema_version": 1,
     "counts": {
-      "challenges": 114,
-      "implementations": 114,
-      "tests": 381
+      "challenges": 120,
+      "implementations": 120,
+      "tests": 399
     },
     "state": "h446_isolated_pilot"
   },
@@ -578,6 +578,36 @@
       "id": "h446-pilot-114",
       "title": "Equipment hire system",
       "story": "A hire shop rents bikes and cameras. Create an abstract Equipment class with a read-only integer ID and abstract Price(int days). Bike charges 500 pence per day; Camera charges 300 pence once plus 800 pence per day. Both inherit Equipment and override Price. Create HireShop containing a collection of Equipment objects and tracking which IDs are hired. Add(Equipment item) returns false for duplicate IDs. Hire(int id,int days) returns the calculated charge and marks the item hired, or -1 for unknown ID, already-hired item or non-positive days. Return(int id) returns true only for an item currently hired. Use polymorphism: calculate the price by calling the Equipment reference, without checking its concrete type. Add bike 1 and camera 2, hire each for two days and attempt to hire bike 1 again. Display the three results in pence."
+    },
+    {
+      "id": "h446-pilot-115",
+      "title": "Debug a bill calculator",
+      "story": "A café charges 250 pence per sandwich and 120 pence per drink. A bill must be the total cost of both quantities. The supplied starter contains a missing semicolon and an incorrect arithmetic operator. Correct Bill(int sandwiches,int drinks) so it returns the total in pence. Assume both quantities are whole numbers from 0 to 100. Display the bill for two sandwiches and three drinks. Test zero quantities as well."
+    },
+    {
+      "id": "h446-pilot-116",
+      "title": "Debug loop boundaries",
+      "story": "A teacher needs to total a set of non-negative marks. The supplied Total(int[] marks) starter starts at index 1 and continues while its index is less than or equal to the array length. It misses the first mark and can access a location outside the array, causing a runtime error. Correct the loop so every mark is included exactly once, including when the array is empty. Demonstrate with [4,7,2], and test empty and single-element arrays."
+    },
+    {
+      "id": "h446-pilot-117",
+      "title": "Compare sorting work",
+      "story": "Compare the work performed by bubble sort on different inputs. Write Measure(int[] values) using bubble sort with an early exit: after a complete pass with no swaps, stop. Shorten the unsorted range by one after each pass. Count only comparisons between adjacent data values, and count one swap each time two values exchange positions. Return comparisons:swaps as text. Do not count loop conditions as data comparisons. Demonstrate on [4,3,2,1], [1,2,3,4] and [2,1,3,4] using a fresh array for each. Explain why input order affects this algorithm’s performance."
+    },
+    {
+      "id": "h446-pilot-118",
+      "title": "Repeated calculation cache",
+      "story": "A program repeatedly calculates Fibonacci numbers, where F(0)=0, F(1)=1 and F(n)=F(n−1)+F(n−2). Compare a direct recursive function with a recursive function that stores previously calculated results in a dictionary (caching, also called memoisation). For each run, count every function call, including base cases and cache hits. Start with an empty dictionary and reset counters for each input. Write Compare(int n), for 0≤n≤20, returning result:direct calls:cached calls. Demonstrate for n=5 and explain why caching reduces repeated work but needs extra storage. Memoisation is an explained technique here, not an explicitly named OCR specification requirement."
+    },
+    {
+      "id": "h446-pilot-119",
+      "title": "Debug an account class",
+      "story": "Two prepaid accounts should each have their own balance in pence. The supplied Account class incorrectly declares balance as static, so all objects share it, and its Spend method accepts amounts that should be rejected. Correct the class. Account(int opening) receives a non-negative opening balance. Spend(int amount) must return false for amounts less than or equal to zero or greater than the balance; otherwise deduct the amount and return true. Balance() returns the current balance. Create accounts with 500 and 200 pence, spend 100 from the first and display both balances."
+    },
+    {
+      "id": "h446-pilot-120",
+      "title": "Compare data structure choices",
+      "story": "A system stores unique non-negative IDs. Compare linear search through an array with searching a fixed-size hash table using linear probing. Create LookupComparison from an array of at most seven distinct IDs; build a seven-slot hash table by inserting IDs in array order. The hash function is ID modulo seven. Resolve collisions by checking successive slots, wrapping at the end. Measure one probe for every array entry inspected during linear search and one probe for every hash-table slot inspected during hash search, including an unused slot that ends a failed search. Never inspect more than seven hash slots. Compare(int id) returns Found or Missing, followed by the linear and hash probe counts separated by colons. Demonstrate with [10,17,24,3] and queries 24 and 99. Explain why a hash table may use fewer probes but needs extra storage and can suffer collisions."
     }
   ],
   "implementations": [
@@ -15352,6 +15382,729 @@
           {
             "requirement_index": 2,
             "guidance": "Validate before changing state and invoke Price on the found Equipment reference."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-115-csharp",
+      "challenge_id": "h446-pilot-115",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 1,
+        "topic": "Syntax and logic errors",
+        "req": [
+          "Identify and correct the syntax error in the starter.",
+          "Correct the arithmetic so both item costs contribute to the bill.",
+          "Test normal and zero quantities and display the result."
+        ],
+        "hints": [
+          "Check the statement terminators.",
+          "Calculate each subtotal independently, then add them.",
+          "Zero items should contribute zero to the total."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "2 sandwiches, 3 drinks",
+            "expected": "860",
+            "execution": {
+              "stdin": "",
+              "stdout": "860",
+              "main": "Console.WriteLine(Bill(2,3));"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "No items",
+            "expected": "0",
+            "execution": {
+              "stdin": "",
+              "stdout": "0",
+              "main": "Console.WriteLine(Bill(0,0));"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "One drink only",
+            "expected": "120",
+            "execution": {
+              "stdin": "",
+              "stdout": "120",
+              "main": "Console.WriteLine(Bill(0,1));"
+            }
+          }
+        ],
+        "reference": "// Syntax errors prevent compilation; logic errors produce an incorrect result.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    static int Bill(int sandwiches,int drinks)\n    {\n        int food=sandwiches*250\n        int beverage=drinks*120;\n        return food-beverage;\n    }\n\n    static void Main()\n    {\n        Console.WriteLine(Bill(2,3));\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    static int Bill(int sandwiches,int drinks)\n    {\n        int food=sandwiches*250;\n        int beverage=drinks*120;\n        return food+beverage;\n    }\n\n    static void Main()\n    {\n        Console.WriteLine(Bill(2,3));\n    }\n}",
+        "design": [
+          "Calculate sandwich subtotal",
+          "Calculate drink subtotal",
+          "Add the subtotals",
+          "Display total"
+        ],
+        "trace": {
+          "scenario": "Trace corrected Bill(2,3).",
+          "headers": [
+            "Stage",
+            "food",
+            "beverage",
+            "Return"
+          ],
+          "rows": [
+            [
+              "Food",
+              "500",
+              "—",
+              "—"
+            ],
+            [
+              "Drink",
+              "500",
+              "360",
+              "—"
+            ],
+            [
+              "Return",
+              "500",
+              "360",
+              "860"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Syntax and logic errors"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Check the statement terminators."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Calculate each subtotal independently, then add them."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Zero items should contribute zero to the total."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-116-csharp",
+      "challenge_id": "h446-pilot-116",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Off-by-one and runtime errors",
+        "req": [
+          "Identify the incorrect starting and ending conditions.",
+          "Correct the loop to visit only valid indices and include every element.",
+          "Return the sum and test empty and single-element arrays."
+        ],
+        "hints": [
+          "The first array element has index zero.",
+          "The last valid index is one less than Length.",
+          "An empty array should execute no loop iterations."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "[4,7,2]",
+            "expected": "13",
+            "execution": {
+              "stdin": "",
+              "stdout": "13",
+              "main": "Console.WriteLine(Total(new int[]{4,7,2}));"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "[]",
+            "expected": "0",
+            "execution": {
+              "stdin": "",
+              "stdout": "0",
+              "main": "Console.WriteLine(Total(new int[0]));"
+            }
+          },
+          {
+            "type": "Single",
+            "input": "[9]",
+            "expected": "9",
+            "execution": {
+              "stdin": "",
+              "stdout": "9",
+              "main": "Console.WriteLine(Total(new int[]{9}));"
+            }
+          }
+        ],
+        "reference": "// An index outside the array bounds causes a runtime exception.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    static int Total(int[] marks)\n    {\n        int sum=0;\n        for(int i=1;i<=marks.Length;i++) sum+=marks[i];\n        return sum;\n    }\n\n    static void Main()\n    {\n        Console.WriteLine(Total(new int[]{4,7,2}));\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    static int Total(int[] marks)\n    {\n        int sum=0;\n        for(int i=0;i<marks.Length;i++) sum+=marks[i];\n        return sum;\n    }\n\n    static void Main()\n    {\n        Console.WriteLine(Total(new int[]{4,7,2}));\n    }\n}",
+        "design": [
+          "Initialise sum",
+          "Traverse each valid index",
+          "Accumulate marks",
+          "Return sum"
+        ],
+        "trace": {
+          "scenario": "Trace corrected Total([4,7,2]). Record total after each iteration.",
+          "headers": [
+            "Index",
+            "Mark",
+            "sum"
+          ],
+          "rows": [
+            [
+              "0",
+              "4",
+              "4"
+            ],
+            [
+              "1",
+              "7",
+              "11"
+            ],
+            [
+              "2",
+              "2",
+              "13"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Off-by-one and runtime errors"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "The first array element has index zero."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "The last valid index is one less than Length."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "An empty array should execute no loop iterations."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-117-csharp",
+      "challenge_id": "h446-pilot-117",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Algorithm performance and operation counts",
+        "req": [
+          "Implement bubble sort with shrinking passes and early exit.",
+          "Count adjacent-key comparisons and actual swaps separately.",
+          "Report counts for each example and compare the workload."
+        ],
+        "hints": [
+          "Increment comparisons immediately before comparing two values.",
+          "Set a swapped flag when a swap occurs; stop after a pass with none.",
+          "Use fresh arrays for fair comparison."
+        ],
+        "tests": [
+          {
+            "type": "Input order",
+            "input": "Reverse, sorted, nearly sorted",
+            "expected": "6:6\n3:0\n5:1",
+            "execution": {
+              "stdin": "",
+              "stdout": "6:6\n3:0\n5:1",
+              "main": "Console.WriteLine(Measure(new int[]{4,3,2,1})); Console.WriteLine(Measure(new int[]{1,2,3,4})); Console.WriteLine(Measure(new int[]{2,1,3,4}));"
+            }
+          },
+          {
+            "type": "Empty and single",
+            "input": "[], [7]",
+            "expected": "0:0\n0:0",
+            "execution": {
+              "stdin": "",
+              "stdout": "0:0\n0:0",
+              "main": "Console.WriteLine(Measure(new int[0])); Console.WriteLine(Measure(new int[]{7}));"
+            }
+          },
+          {
+            "type": "Equal values",
+            "input": "[2,2,2]",
+            "expected": "2:0",
+            "execution": {
+              "stdin": "",
+              "stdout": "2:0",
+              "main": "Console.WriteLine(Measure(new int[]{2,2,2}));"
+            }
+          }
+        ],
+        "reference": "// Count the data comparison, not the loop condition.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    // Implement the required methods\n\n    static void Main()\n    {\n        // Demonstrate the specified example\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    static string Measure(int[] values)\n    {\n        int comparisons=0,swaps=0;\n        for(int end=values.Length-1;end>0;end--)\n        {\n            bool swapped=false;\n            for(int i=0;i<end;i++)\n            {\n                comparisons++;\n                if(values[i]>values[i+1])\n                {\n                    int temp=values[i]; values[i]=values[i+1]; values[i+1]=temp;\n                    swaps++; swapped=true;\n                }\n            }\n            if(!swapped) break;\n        }\n        return comparisons+\":\"+swaps;\n    }\n\n    static void Main()\n    {\n        Console.WriteLine(Measure(new int[]{4,3,2,1}));\n        Console.WriteLine(Measure(new int[]{1,2,3,4}));\n        Console.WriteLine(Measure(new int[]{2,1,3,4}));\n    }\n}",
+        "design": [
+          "Initialise counters",
+          "Compare and exchange adjacent values",
+          "Stop after a pass with no swaps",
+          "Report comparison and swap counts"
+        ],
+        "trace": {
+          "scenario": "Trace the reverse-ordered example after each complete pass. Counts are cumulative.",
+          "headers": [
+            "Pass",
+            "Values",
+            "Comparisons",
+            "Swaps"
+          ],
+          "rows": [
+            [
+              "1",
+              "3,2,1,4",
+              "3",
+              "3"
+            ],
+            [
+              "2",
+              "2,1,3,4",
+              "5",
+              "5"
+            ],
+            [
+              "3",
+              "1,2,3,4",
+              "6",
+              "6"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Algorithm performance and operation counts"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Increment comparisons immediately before comparing two values."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Set a swapped flag when a swap occurs; stop after a pass with none."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Use fresh arrays for fair comparison."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-118-csharp",
+      "challenge_id": "h446-pilot-118",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Time and space trade-offs",
+        "req": [
+          "Implement the direct recursive calculation and count each call.",
+          "Implement cached recursion, storing computed results and counting every call including hits.",
+          "Reset state and report both call counts and the common result; explain the trade-off."
+        ],
+        "hints": [
+          "Use the two Fibonacci base cases.",
+          "Check the dictionary before recursing and store the result afterwards, including base cases.",
+          "Create a new dictionary for each comparison."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "n=5",
+            "expected": "5:15:9",
+            "execution": {
+              "stdin": "",
+              "stdout": "5:15:9",
+              "main": "Console.WriteLine(Compare(5));"
+            }
+          },
+          {
+            "type": "Base cases",
+            "input": "n=0 and n=1",
+            "expected": "0:1:1\n1:1:1",
+            "execution": {
+              "stdin": "",
+              "stdout": "0:1:1\n1:1:1",
+              "main": "Console.WriteLine(Compare(0)); Console.WriteLine(Compare(1));"
+            }
+          },
+          {
+            "type": "Repeated calculation",
+            "input": "n=6 twice",
+            "expected": "8:25:11\n8:25:11",
+            "execution": {
+              "stdin": "",
+              "stdout": "8:25:11\n8:25:11",
+              "main": "Console.WriteLine(Compare(6)); Console.WriteLine(Compare(6));"
+            }
+          }
+        ],
+        "reference": "// A cache stores results so a repeated subproblem need not be recalculated.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    // Implement the required methods\n\n    static void Main()\n    {\n        // Demonstrate the specified example\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Program\n{\n    static int Direct(int n,ref int calls)\n    {\n        calls++;\n        if(n<=1) return n;\n        return Direct(n-1,ref calls)+Direct(n-2,ref calls);\n    }\n    static int Cached(int n,Dictionary<int,int> cache,ref int calls)\n    {\n        calls++;\n        if(cache.ContainsKey(n)) return cache[n];\n        int result=n<=1?n:Cached(n-1,cache,ref calls)+Cached(n-2,cache,ref calls);\n        cache[n]=result;\n        return result;\n    }\n    static string Compare(int n)\n    {\n        int directCalls=0,cachedCalls=0;\n        int result=Direct(n,ref directCalls);\n        int cached=Cached(n,new Dictionary<int,int>(),ref cachedCalls);\n        if(result!=cached) throw new InvalidOperationException();\n        return result+\":\"+directCalls+\":\"+cachedCalls;\n    }\n\n    static void Main()\n    {\n        Console.WriteLine(Compare(5));\n    }\n}",
+        "design": [
+          "Reset counters and cache",
+          "Calculate direct recursion",
+          "Calculate cached recursion",
+          "Compare results and report call counts"
+        ],
+        "trace": {
+          "scenario": "Trace Cached(5) using left-first recursion. Record the order of calls, whether the result was already stored, and cumulative calls.",
+          "headers": [
+            "n",
+            "Cache hit",
+            "Calls"
+          ],
+          "rows": [
+            [
+              "5",
+              "No",
+              "1"
+            ],
+            [
+              "4",
+              "No",
+              "2"
+            ],
+            [
+              "3",
+              "No",
+              "3"
+            ],
+            [
+              "2",
+              "No",
+              "4"
+            ],
+            [
+              "1",
+              "No",
+              "5"
+            ],
+            [
+              "0",
+              "No",
+              "6"
+            ],
+            [
+              "1",
+              "Yes",
+              "7"
+            ],
+            [
+              "2",
+              "Yes",
+              "8"
+            ],
+            [
+              "3",
+              "Yes",
+              "9"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Time and space trade-offs"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use the two Fibonacci base cases."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Check the dictionary before recursing and store the result afterwards, including base cases."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Create a new dictionary for each comparison."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-119-csharp",
+      "challenge_id": "h446-pilot-119",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Object state and validation",
+        "req": [
+          "Correct the field so each Account owns independent state.",
+          "Validate the amount before changing the balance.",
+          "Demonstrate independent balances and rejected transactions."
+        ],
+        "hints": [
+          "An instance field is separate for each object; a static field is shared.",
+          "Check both the lower bound and available balance.",
+          "Print the balances of both objects after one is changed."
+        ],
+        "tests": [
+          {
+            "type": "Independence",
+            "input": "500 and 200; spend 100 from first",
+            "expected": "400\n200",
+            "execution": {
+              "stdin": "",
+              "stdout": "400\n200",
+              "main": "Account a=new Account(500), b=new Account(200); a.Spend(100); Console.WriteLine(a.Balance()); Console.WriteLine(b.Balance());"
+            }
+          },
+          {
+            "type": "Invalid",
+            "input": "Reject zero, negative and excessive spending",
+            "expected": "False\nFalse\nFalse\n200",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\nFalse\nFalse\n200",
+              "main": "Account a=new Account(200); Console.WriteLine(a.Spend(0)); Console.WriteLine(a.Spend(-1)); Console.WriteLine(a.Spend(201)); Console.WriteLine(a.Balance());"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Spend exact balance then attempt another",
+            "expected": "True\nFalse\n0",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\nFalse\n0",
+              "main": "Account a=new Account(200); Console.WriteLine(a.Spend(200)); Console.WriteLine(a.Spend(1)); Console.WriteLine(a.Balance());"
+            }
+          }
+        ],
+        "reference": "// Instance fields belong to individual objects; static fields belong to the class.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Account\n{\n    private static int balance;\n    public Account(int opening) { balance=opening; }\n    public bool Spend(int amount)\n    {\n        balance-=amount; return true;\n    }\n    public int Balance() { return balance; }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Demonstrate the specified example\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Account\n{\n    private int balance;\n    public Account(int opening) { balance=opening; }\n    public bool Spend(int amount)\n    {\n        if(amount<=0 || amount>balance) return false;\n        balance-=amount; return true;\n    }\n    public int Balance() { return balance; }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        Account a=new Account(500), b=new Account(200);\n        a.Spend(100); Console.WriteLine(a.Balance()); Console.WriteLine(b.Balance());\n    }\n}",
+        "classes": [
+          {
+            "name": "Account",
+            "fields": [
+              "− balance : int"
+            ],
+            "methods": [
+              "+ Account(opening)",
+              "+ Spend(amount) : bool",
+              "+ Balance() : int"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Trace the corrected example.",
+          "headers": [
+            "Operation",
+            "a.balance",
+            "b.balance"
+          ],
+          "rows": [
+            [
+              "Construct a",
+              "500",
+              "—"
+            ],
+            [
+              "Construct b",
+              "500",
+              "200"
+            ],
+            [
+              "a.Spend(100)",
+              "400",
+              "200"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Object state and validation"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "An instance field is separate for each object; a static field is shared."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Check both the lower bound and available balance."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Print the balances of both objects after one is changed."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-120-csharp",
+      "challenge_id": "h446-pilot-120",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Data structure efficiency",
+        "req": [
+          "Store the same unique IDs in an array and a seven-slot hash table.",
+          "Implement both search methods and count the inspected entries or slots precisely.",
+          "Return the shared search result and both counts; explain the trade-off."
+        ],
+        "hints": [
+          "Use a separate occupancy array so ID zero is valid.",
+          "Linear search scans the input order; hash search starts at the calculated index and wraps.",
+          "Count a slot before checking whether it is empty or matches."
+        ],
+        "tests": [
+          {
+            "type": "Collisions",
+            "input": "[10,17,24,3]; search 24 and 99",
+            "expected": "Found:3:3\nMissing:4:1",
+            "execution": {
+              "stdin": "",
+              "stdout": "Found:3:3\nMissing:4:1",
+              "main": "LookupComparison c=new LookupComparison(new int[]{10,17,24,3}); Console.WriteLine(c.Compare(24)); Console.WriteLine(c.Compare(99));"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "[]; search 0",
+            "expected": "Missing:0:1",
+            "execution": {
+              "stdin": "",
+              "stdout": "Missing:0:1",
+              "main": "Console.WriteLine(new LookupComparison(new int[0]).Compare(0));"
+            }
+          },
+          {
+            "type": "Full",
+            "input": "[0,1,2,3,4,5,6]; search 6 and 7",
+            "expected": "Found:7:1\nMissing:7:7",
+            "execution": {
+              "stdin": "",
+              "stdout": "Found:7:1\nMissing:7:7",
+              "main": "LookupComparison c=new LookupComparison(new int[]{0,1,2,3,4,5,6}); Console.WriteLine(c.Compare(6)); Console.WriteLine(c.Compare(7));"
+            }
+          }
+        ],
+        "reference": "// Probe counts measure inspected locations, not elapsed execution time.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass LookupComparison\n{\n    private int[] values;\n    private int[] keys=new int[7];\n    private bool[] used=new bool[7];\n    // Implement constructor and Compare with both search methods\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Demonstrate the specified example\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass LookupComparison\n{\n    private int[] values;\n    private int[] keys=new int[7];\n    private bool[] used=new bool[7];\n    public LookupComparison(int[] values)\n    {\n        this.values=values;\n        foreach(int id in values)\n        {\n            int index=id%keys.Length;\n            while(used[index]) index=(index+1)%keys.Length;\n            keys[index]=id; used[index]=true;\n        }\n    }\n    private bool Linear(int id,out int probes)\n    {\n        probes=0;\n        foreach(int value in values)\n        {\n            probes++;\n            if(value==id) return true;\n        }\n        return false;\n    }\n    private bool Hashed(int id,out int probes)\n    {\n        probes=0;\n        for(int step=0;step<keys.Length;step++)\n        {\n            int index=(id%keys.Length+step)%keys.Length;\n            probes++;\n            if(!used[index]) return false;\n            if(keys[index]==id) return true;\n        }\n        return false;\n    }\n    public string Compare(int id)\n    {\n        bool found=Linear(id,out int linear);\n        bool hashed=Hashed(id,out int hash);\n        if(found!=hashed) throw new InvalidOperationException();\n        return (found?\"Found\":\"Missing\")+\":\"+linear+\":\"+hash;\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        LookupComparison c=new LookupComparison(new int[]{10,17,24,3});\n        Console.WriteLine(c.Compare(24)); Console.WriteLine(c.Compare(99));\n    }\n}",
+        "classes": [
+          {
+            "name": "LookupComparison",
+            "fields": [
+              "− values : int[]",
+              "− keys : int[]",
+              "− used : bool[]"
+            ],
+            "methods": [
+              "+ LookupComparison(values)",
+              "+ Compare(id) : string",
+              "− Linear(id,probes) : bool",
+              "− Hashed(id,probes) : bool"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "For query 24, record the inspected location in each structure and whether it matches. The table contains 10,17,24,3 at indices 3,4,5,6.",
+          "headers": [
+            "Probe",
+            "Linear index",
+            "Hash index",
+            "Inspected ID",
+            "Found"
+          ],
+          "rows": [
+            [
+              "1",
+              "0",
+              "3",
+              "10",
+              "No"
+            ],
+            [
+              "2",
+              "1",
+              "4",
+              "17",
+              "No"
+            ],
+            [
+              "3",
+              "2",
+              "5",
+              "24",
+              "Yes"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Data structure efficiency"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use a separate occupancy array so ID zero is valid."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Linear search scans the input order; hash search starts at the calculated index and wraps."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Count a slot before checking whether it is empty or matches."
           }
         ]
       }
