@@ -2,9 +2,9 @@
   "manifest": {
     "schema_version": 1,
     "counts": {
-      "challenges": 104,
-      "implementations": 104,
-      "tests": 346
+      "challenges": 110,
+      "implementations": 110,
+      "tests": 369
     },
     "state": "h446_isolated_pilot"
   },
@@ -528,6 +528,36 @@
       "id": "h446-pilot-104",
       "title": "Hash tables – resizing and rehashing (extension)",
       "story": "Extension beyond the explicitly named OCR H446 content: a growing collection of unique non-negative IDs uses a hash table that begins with three locations. Linear probing resolves collisions by checking successive locations, wrapping at the end. When inserting a new ID would make the table more than half full, double the number of locations before insertion. The fraction occupied is sometimes called the load factor; this challenge uses a threshold of one half. Because the hash function uses the current table size, changing the size means recalculating where every existing ID belongs. This is called rehashing. Reinsert existing IDs in old physical index order using the new hash function before inserting the new ID. Create GrowingHashTable with Add(int key) returning false for duplicates or true on insertion, Find(int key) returning index or -1, Capacity() returning current size, and Display() returning comma-separated slots with ? for unused. Add 2,5,8,11, then display Capacity(), Display() and Find(11)."
+    },
+    {
+      "id": "h446-pilot-105",
+      "title": "Record finder",
+      "story": "A record collection contains integer keys and names in their original, unsorted order; keys may repeat. Create Entry and RecordFinder classes. FindFirst(int key) must use linear search, checking records from the beginning until the first matching key is found. Return its name, or Not found if absent. For records (4,A), (2,B), (4,C), display FindFirst(4). Handle empty arrays."
+    },
+    {
+      "id": "h446-pilot-106",
+      "title": "Sorted catalogue finder",
+      "story": "A catalogue holds product records, each with a unique integer key and a name. The array is already sorted by key in ascending order. Create Entry and Catalogue classes; Catalogue.Find(int key) must use binary search: compare with the middle record and repeatedly discard the half that cannot contain the key. Return the name or Not found if absent. For records (2,A), (5,B), (9,C), (12,D), display Find(9). Handle empty arrays."
+    },
+    {
+      "id": "h446-pilot-107",
+      "title": "Rank scores with bubble sort",
+      "story": "A ranking system stores records with an integer key and a name. Create Entry and Ranker classes. Implement Sort() using bubble sort to arrange the records by ascending key, without using a built-in sorting method. Compare adjacent records and swap only when the left key is greater. Repeat passes until all are ordered. Keep equal scores in their original order. Display() returns the records as key:name separated by commas, or Empty for an empty array. Demonstrate with (4,A), (2,B), (4,C), (1,D)."
+    },
+    {
+      "id": "h446-pilot-108",
+      "title": "Insert ranked entries",
+      "story": "A ranking system stores records with an integer key and a name. Create Entry and Ranker classes. Implement Sort() using insertion sort to arrange the records by ascending key, without using a built-in sorting method. Treat the beginning as sorted; take each next record and shift larger keys right before inserting it. Keep equal scores in their original order. Display() returns the records as key:name separated by commas, or Empty for an empty array. Demonstrate with (4,A), (2,B), (4,C), (1,D)."
+    },
+    {
+      "id": "h446-pilot-109",
+      "title": "Merge sorted orders",
+      "story": "A ranking system stores records with an integer key and a name. Create Entry and Ranker classes. Implement Sort() using merge sort to arrange the records by ascending key, without using a built-in sorting method. Recursively divide the array in half, then merge the two sorted halves. When keys are equal, choose the record from the left half first to retain the original order. Display() returns the records as key:name separated by commas, or Empty for an empty array. Demonstrate with (4,A), (2,B), (4,C), (1,D)."
+    },
+    {
+      "id": "h446-pilot-110",
+      "title": "Quicksort product catalogue",
+      "story": "A ranking system stores records with an integer key and a name. Create Entry and Ranker classes. Implement Sort() using quicksort to arrange the records by ascending key, without using a built-in sorting method. Use the last record's key as pivot. Partition the range so keys less than or equal to the pivot come before it, then recursively sort the two remaining ranges. Equal keys need not retain their original order; use the stated pivot and partition rule for reproducible results. Display() returns the records as key:name separated by commas, or Empty for an empty array. Demonstrate with (4,A), (2,B), (4,C), (1,D)."
     }
   ],
   "implementations": [
@@ -13947,6 +13977,801 @@
           {
             "requirement_index": 2,
             "guidance": "Check for an existing ID before the capacity check."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-105-csharp",
+      "challenge_id": "h446-pilot-105",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Linear search",
+        "req": [
+          "Represent each record using an Entry object and store an array in the search class.",
+          "Implement linear search in original order, stopping at the first match.",
+          "Return the matching name or Not found and demonstrate the example."
+        ],
+        "hints": [
+          "Store key and name in Entry fields.",
+          "Use foreach and return immediately when a key matches.",
+          "Return Not found after the search ends."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "[[4,\"A\"],[2,\"B\"],[4,\"C\"]]; key 4",
+            "expected": "A",
+            "execution": {
+              "stdin": "",
+              "stdout": "A",
+              "main": "RecordFinder f=new RecordFinder(new Entry[] {new Entry(4,\"A\"),new Entry(2,\"B\"),new Entry(4,\"C\")}); Console.WriteLine(f.FindFirst(4));"
+            }
+          },
+          {
+            "type": "Boundary or missing",
+            "input": "[[1,\"A\"],[2,\"B\"]]; key 9",
+            "expected": "Not found",
+            "execution": {
+              "stdin": "",
+              "stdout": "Not found",
+              "main": "RecordFinder f=new RecordFinder(new Entry[] {new Entry(1,\"A\"),new Entry(2,\"B\")}); Console.WriteLine(f.FindFirst(9));"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "[]; key 1",
+            "expected": "Not found",
+            "execution": {
+              "stdin": "",
+              "stdout": "Not found",
+              "main": "RecordFinder f=new RecordFinder(new Entry[] {}); Console.WriteLine(f.FindFirst(1));"
+            }
+          }
+        ],
+        "reference": "// Check records one at a time in the original order.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Entry\n{\n    public int Key;\n    public string Name;\n    public Entry(int key,string name) { Key=key; Name=name; }\n}\nclass RecordFinder\n{\n    private Entry[] records;\n    public RecordFinder(Entry[] records) { this.records=records; }\n    // Implement FindFirst\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Create the given records and call the search method\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Entry\n{\n    public int Key;\n    public string Name;\n    public Entry(int key,string name) { Key=key; Name=name; }\n}\nclass RecordFinder\n{\n    private Entry[] records;\n    public RecordFinder(Entry[] records) { this.records=records; }\n    public string FindFirst(int key)\n    {\n        foreach(Entry e in records)\n            if(e.Key==key) return e.Name;\n        return \"Not found\";\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        RecordFinder f=new RecordFinder(new Entry[] {new Entry(4,\"A\"),new Entry(2,\"B\"),new Entry(4,\"C\")}); Console.WriteLine(f.FindFirst(4));\n    }\n}",
+        "classes": [
+          {
+            "name": "Entry",
+            "fields": [
+              "+ Key : int",
+              "+ Name : string"
+            ],
+            "methods": [
+              "+ Entry(key,name)"
+            ]
+          },
+          {
+            "name": "RecordFinder",
+            "fields": [
+              "− records : Entry[]"
+            ],
+            "methods": [
+              "+ RecordFinder(records)",
+              "+ FindFirst(key) : string"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Search for key 4 in the example. Stop at the first matching record.",
+          "headers": [
+            "Index",
+            "Key",
+            "Name",
+            "Decision"
+          ],
+          "rows": [
+            [
+              "0",
+              "4",
+              "A",
+              "Found"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Linear search"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Store key and name in Entry fields."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Use foreach and return immediately when a key matches."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Return Not found after the search ends."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-106-csharp",
+      "challenge_id": "h446-pilot-106",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Binary search",
+        "req": [
+          "Represent each record using an Entry object and store an array in the search class.",
+          "Implement binary search using inclusive low and high bounds.",
+          "Return the matching name or Not found and demonstrate the example."
+        ],
+        "hints": [
+          "Store key and name in Entry fields.",
+          "Update the appropriate bound to exclude the midpoint after each unsuccessful comparison.",
+          "Return Not found after the search ends."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "[[2,\"A\"],[5,\"B\"],[9,\"C\"],[12,\"D\"]]; key 9",
+            "expected": "C",
+            "execution": {
+              "stdin": "",
+              "stdout": "C",
+              "main": "Catalogue f=new Catalogue(new Entry[] {new Entry(2,\"A\"),new Entry(5,\"B\"),new Entry(9,\"C\"),new Entry(12,\"D\")}); Console.WriteLine(f.Find(9));"
+            }
+          },
+          {
+            "type": "Boundary or missing",
+            "input": "[[2,\"A\"],[5,\"B\"],[9,\"C\"]]; key 6",
+            "expected": "Not found",
+            "execution": {
+              "stdin": "",
+              "stdout": "Not found",
+              "main": "Catalogue f=new Catalogue(new Entry[] {new Entry(2,\"A\"),new Entry(5,\"B\"),new Entry(9,\"C\")}); Console.WriteLine(f.Find(6));"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "[]; key 1",
+            "expected": "Not found",
+            "execution": {
+              "stdin": "",
+              "stdout": "Not found",
+              "main": "Catalogue f=new Catalogue(new Entry[] {}); Console.WriteLine(f.Find(1));"
+            }
+          },
+          {
+            "type": "Boundary or missing",
+            "input": "[[1,\"A\"]]; key 1",
+            "expected": "A",
+            "execution": {
+              "stdin": "",
+              "stdout": "A",
+              "main": "Catalogue f=new Catalogue(new Entry[] {new Entry(1,\"A\")}); Console.WriteLine(f.Find(1));"
+            }
+          }
+        ],
+        "reference": "// The records must already be sorted by key.\n// Search between inclusive low and high indices.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Entry\n{\n    public int Key;\n    public string Name;\n    public Entry(int key,string name) { Key=key; Name=name; }\n}\nclass Catalogue\n{\n    private Entry[] records;\n    public Catalogue(Entry[] records) { this.records=records; }\n    // Implement Find\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Create the given records and call the search method\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Entry\n{\n    public int Key;\n    public string Name;\n    public Entry(int key,string name) { Key=key; Name=name; }\n}\nclass Catalogue\n{\n    private Entry[] records;\n    public Catalogue(Entry[] records) { this.records=records; }\n    public string Find(int key)\n    {\n        int low=0, high=records.Length-1;\n        while(low<=high)\n        {\n            int mid=low+(high-low)/2;\n            if(records[mid].Key==key) return records[mid].Name;\n            if(records[mid].Key<key) low=mid+1;\n            else high=mid-1;\n        }\n        return \"Not found\";\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        Catalogue f=new Catalogue(new Entry[] {new Entry(2,\"A\"),new Entry(5,\"B\"),new Entry(9,\"C\"),new Entry(12,\"D\")}); Console.WriteLine(f.Find(9));\n    }\n}",
+        "classes": [
+          {
+            "name": "Entry",
+            "fields": [
+              "+ Key : int",
+              "+ Name : string"
+            ],
+            "methods": [
+              "+ Entry(key,name)"
+            ]
+          },
+          {
+            "name": "Catalogue",
+            "fields": [
+              "− records : Entry[]"
+            ],
+            "methods": [
+              "+ Catalogue(records)",
+              "+ Find(key) : string"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Search for 9 in the supplied sorted catalogue. Record bounds and middle key before each comparison.",
+          "headers": [
+            "low",
+            "high",
+            "mid",
+            "Key",
+            "Decision"
+          ],
+          "rows": [
+            [
+              "0",
+              "3",
+              "1",
+              "5",
+              "Right"
+            ],
+            [
+              "2",
+              "3",
+              "2",
+              "9",
+              "Found"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Binary search"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Store key and name in Entry fields."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Update the appropriate bound to exclude the midpoint after each unsuccessful comparison."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Return Not found after the search ends."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-107-csharp",
+      "challenge_id": "h446-pilot-107",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Bubble sort",
+        "req": [
+          "Store Entry objects with numeric keys and names.",
+          "Implement bubble sort with the specified comparisons and tie rule.",
+          "Return all sorted records in the required format."
+        ],
+        "hints": [
+          "Move whole Entry objects, not only the keys.",
+          "Compare adjacent records and swap only when the left key is greater. Repeat passes until all are ordered.",
+          "Traverse the sorted array and format each record."
+        ],
+        "tests": [
+          {
+            "type": "Normal and ties",
+            "input": "[[4,\"A\"],[2,\"B\"],[4,\"C\"],[1,\"D\"]]",
+            "expected": "1:D,2:B,4:A,4:C",
+            "execution": {
+              "stdin": "",
+              "stdout": "1:D,2:B,4:A,4:C",
+              "main": "Ranker r=new Ranker(new Entry[] {new Entry(4,\"A\"),new Entry(2,\"B\"),new Entry(4,\"C\"),new Entry(1,\"D\")}); r.Sort(); Console.WriteLine(r.Display());"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "[]",
+            "expected": "Empty",
+            "execution": {
+              "stdin": "",
+              "stdout": "Empty",
+              "main": "Ranker r=new Ranker(new Entry[] {}); r.Sort(); Console.WriteLine(r.Display());"
+            }
+          },
+          {
+            "type": "Single",
+            "input": "[[2,\"A\"]]",
+            "expected": "2:A",
+            "execution": {
+              "stdin": "",
+              "stdout": "2:A",
+              "main": "Ranker r=new Ranker(new Entry[] {new Entry(2,\"A\")}); r.Sort(); Console.WriteLine(r.Display());"
+            }
+          },
+          {
+            "type": "Duplicate keys",
+            "input": "[[3,\"A\"],[3,\"B\"],[1,\"C\"]]",
+            "expected": "1:C,3:A,3:B",
+            "execution": {
+              "stdin": "",
+              "stdout": "1:C,3:A,3:B",
+              "main": "Ranker r=new Ranker(new Entry[] {new Entry(3,\"A\"),new Entry(3,\"B\"),new Entry(1,\"C\")}); r.Sort(); Console.WriteLine(r.Display());"
+            }
+          }
+        ],
+        "reference": "// Bubble sort: Compare adjacent records and swap only when the left key is greater. Repeat passes until all are ordered.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Entry\n{\n    public int Key;\n    public string Name;\n    public Entry(int key,string name) { Key=key; Name=name; }\n}\nclass Ranker\n{\n    private Entry[] records;\n    public Ranker(Entry[] records) { this.records=records; }\n    // Implement Sort and Display\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Create the example and display the sorted records\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Entry\n{\n    public int Key;\n    public string Name;\n    public Entry(int key,string name) { Key=key; Name=name; }\n}\nclass Ranker\n{\n    private Entry[] records;\n    public Ranker(Entry[] records) { this.records=records; }\n    public void Sort()\n    {\n        for(int end=records.Length-1;end>0;end--)\n        {\n            for(int i=0;i<end;i++)\n                if(records[i].Key>records[i+1].Key)\n                {\n                    Entry temp=records[i]; records[i]=records[i+1]; records[i+1]=temp;\n                }\n        }\n    }\n\n    public string Display()\n    {\n        List<string> result=new List<string>();\n        foreach(Entry e in records) result.Add(e.Key+\":\"+e.Name);\n        return result.Count==0?\"Empty\":string.Join(\",\",result);\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        Ranker r=new Ranker(new Entry[] {new Entry(4,\"A\"),new Entry(2,\"B\"),new Entry(4,\"C\"),new Entry(1,\"D\")}); r.Sort(); Console.WriteLine(r.Display());\n    }\n}",
+        "classes": [
+          {
+            "name": "Entry",
+            "fields": [
+              "+ Key : int",
+              "+ Name : string"
+            ],
+            "methods": [
+              "+ Entry(key,name)"
+            ]
+          },
+          {
+            "name": "Ranker",
+            "fields": [
+              "− records : Entry[]"
+            ],
+            "methods": [
+              "+ Ranker(records)",
+              "+ Sort() : void",
+              "+ Display() : string"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Trace the complete passes for 4:A,2:B,4:C,1:D.",
+          "headers": [
+            "Stage",
+            "Records"
+          ],
+          "rows": [
+            [
+              "Initial",
+              "4:A,2:B,4:C,1:D"
+            ],
+            [
+              "Pass 1",
+              "2:B,4:A,1:D,4:C"
+            ],
+            [
+              "Pass 2",
+              "2:B,1:D,4:A,4:C"
+            ],
+            [
+              "Pass 3",
+              "1:D,2:B,4:A,4:C"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Bubble sort"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Move whole Entry objects, not only the keys."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Compare adjacent records and swap only when the left key is greater. Repeat passes until all are ordered."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Traverse the sorted array and format each record."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-108-csharp",
+      "challenge_id": "h446-pilot-108",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Insertion sort",
+        "req": [
+          "Store Entry objects with numeric keys and names.",
+          "Implement insertion sort with the specified comparisons and tie rule.",
+          "Return all sorted records in the required format."
+        ],
+        "hints": [
+          "Move whole Entry objects, not only the keys.",
+          "Treat the beginning as sorted; take each next record and shift larger keys right before inserting it.",
+          "Traverse the sorted array and format each record."
+        ],
+        "tests": [
+          {
+            "type": "Normal and ties",
+            "input": "[[4,\"A\"],[2,\"B\"],[4,\"C\"],[1,\"D\"]]",
+            "expected": "1:D,2:B,4:A,4:C",
+            "execution": {
+              "stdin": "",
+              "stdout": "1:D,2:B,4:A,4:C",
+              "main": "Ranker r=new Ranker(new Entry[] {new Entry(4,\"A\"),new Entry(2,\"B\"),new Entry(4,\"C\"),new Entry(1,\"D\")}); r.Sort(); Console.WriteLine(r.Display());"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "[]",
+            "expected": "Empty",
+            "execution": {
+              "stdin": "",
+              "stdout": "Empty",
+              "main": "Ranker r=new Ranker(new Entry[] {}); r.Sort(); Console.WriteLine(r.Display());"
+            }
+          },
+          {
+            "type": "Single",
+            "input": "[[2,\"A\"]]",
+            "expected": "2:A",
+            "execution": {
+              "stdin": "",
+              "stdout": "2:A",
+              "main": "Ranker r=new Ranker(new Entry[] {new Entry(2,\"A\")}); r.Sort(); Console.WriteLine(r.Display());"
+            }
+          },
+          {
+            "type": "Duplicate keys",
+            "input": "[[3,\"A\"],[3,\"B\"],[1,\"C\"]]",
+            "expected": "1:C,3:A,3:B",
+            "execution": {
+              "stdin": "",
+              "stdout": "1:C,3:A,3:B",
+              "main": "Ranker r=new Ranker(new Entry[] {new Entry(3,\"A\"),new Entry(3,\"B\"),new Entry(1,\"C\")}); r.Sort(); Console.WriteLine(r.Display());"
+            }
+          }
+        ],
+        "reference": "// Insertion sort: Treat the beginning as sorted; take each next record and shift larger keys right before inserting it.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Entry\n{\n    public int Key;\n    public string Name;\n    public Entry(int key,string name) { Key=key; Name=name; }\n}\nclass Ranker\n{\n    private Entry[] records;\n    public Ranker(Entry[] records) { this.records=records; }\n    // Implement Sort and Display\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Create the example and display the sorted records\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Entry\n{\n    public int Key;\n    public string Name;\n    public Entry(int key,string name) { Key=key; Name=name; }\n}\nclass Ranker\n{\n    private Entry[] records;\n    public Ranker(Entry[] records) { this.records=records; }\n    public void Sort()\n    {\n        for(int i=1;i<records.Length;i++)\n        {\n            Entry item=records[i]; int k=i-1;\n            while(k>=0 && records[k].Key>item.Key)\n            {\n                records[k+1]=records[k]; k--;\n            }\n            records[k+1]=item;\n        }\n    }\n\n    public string Display()\n    {\n        List<string> result=new List<string>();\n        foreach(Entry e in records) result.Add(e.Key+\":\"+e.Name);\n        return result.Count==0?\"Empty\":string.Join(\",\",result);\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        Ranker r=new Ranker(new Entry[] {new Entry(4,\"A\"),new Entry(2,\"B\"),new Entry(4,\"C\"),new Entry(1,\"D\")}); r.Sort(); Console.WriteLine(r.Display());\n    }\n}",
+        "classes": [
+          {
+            "name": "Entry",
+            "fields": [
+              "+ Key : int",
+              "+ Name : string"
+            ],
+            "methods": [
+              "+ Entry(key,name)"
+            ]
+          },
+          {
+            "name": "Ranker",
+            "fields": [
+              "− records : Entry[]"
+            ],
+            "methods": [
+              "+ Ranker(records)",
+              "+ Sort() : void",
+              "+ Display() : string"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Trace the sorted prefix after each insertion.",
+          "headers": [
+            "Index",
+            "Records"
+          ],
+          "rows": [
+            [
+              "1",
+              "2:B,4:A,4:C,1:D"
+            ],
+            [
+              "2",
+              "2:B,4:A,4:C,1:D"
+            ],
+            [
+              "3",
+              "1:D,2:B,4:A,4:C"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Insertion sort"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Move whole Entry objects, not only the keys."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Treat the beginning as sorted; take each next record and shift larger keys right before inserting it."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Traverse the sorted array and format each record."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-109-csharp",
+      "challenge_id": "h446-pilot-109",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Merge sort",
+        "req": [
+          "Store Entry objects with numeric keys and names.",
+          "Implement merge sort with the specified comparisons and tie rule.",
+          "Return all sorted records in the required format."
+        ],
+        "hints": [
+          "Move whole Entry objects, not only the keys.",
+          "Recursively divide the array in half, then merge the two sorted halves.",
+          "Traverse the sorted array and format each record."
+        ],
+        "tests": [
+          {
+            "type": "Normal and ties",
+            "input": "[[4,\"A\"],[2,\"B\"],[4,\"C\"],[1,\"D\"]]",
+            "expected": "1:D,2:B,4:A,4:C",
+            "execution": {
+              "stdin": "",
+              "stdout": "1:D,2:B,4:A,4:C",
+              "main": "Ranker r=new Ranker(new Entry[] {new Entry(4,\"A\"),new Entry(2,\"B\"),new Entry(4,\"C\"),new Entry(1,\"D\")}); r.Sort(); Console.WriteLine(r.Display());"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "[]",
+            "expected": "Empty",
+            "execution": {
+              "stdin": "",
+              "stdout": "Empty",
+              "main": "Ranker r=new Ranker(new Entry[] {}); r.Sort(); Console.WriteLine(r.Display());"
+            }
+          },
+          {
+            "type": "Single",
+            "input": "[[2,\"A\"]]",
+            "expected": "2:A",
+            "execution": {
+              "stdin": "",
+              "stdout": "2:A",
+              "main": "Ranker r=new Ranker(new Entry[] {new Entry(2,\"A\")}); r.Sort(); Console.WriteLine(r.Display());"
+            }
+          },
+          {
+            "type": "Duplicate keys",
+            "input": "[[3,\"A\"],[3,\"B\"],[1,\"C\"]]",
+            "expected": "1:C,3:A,3:B",
+            "execution": {
+              "stdin": "",
+              "stdout": "1:C,3:A,3:B",
+              "main": "Ranker r=new Ranker(new Entry[] {new Entry(3,\"A\"),new Entry(3,\"B\"),new Entry(1,\"C\")}); r.Sort(); Console.WriteLine(r.Display());"
+            }
+          }
+        ],
+        "reference": "// Merge sort: Recursively divide the array in half, then merge the two sorted halves.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Entry\n{\n    public int Key;\n    public string Name;\n    public Entry(int key,string name) { Key=key; Name=name; }\n}\nclass Ranker\n{\n    private Entry[] records;\n    public Ranker(Entry[] records) { this.records=records; }\n    // Implement Sort and Display\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Create the example and display the sorted records\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Entry\n{\n    public int Key;\n    public string Name;\n    public Entry(int key,string name) { Key=key; Name=name; }\n}\nclass Ranker\n{\n    private Entry[] records;\n    public Ranker(Entry[] records) { this.records=records; }\n    public void Sort()\n    {\n        SortRange(0,records.Length-1);\n    }\n    private void SortRange(int lo,int hi)\n    {\n        if(lo>=hi) return;\n        int mid=lo+(hi-lo)/2;\n        SortRange(lo,mid); SortRange(mid+1,hi);\n        List<Entry> merged=new List<Entry>();\n        int i=lo,j=mid+1;\n        while(i<=mid && j<=hi)\n            if(records[i].Key<=records[j].Key) merged.Add(records[i++]);\n            else merged.Add(records[j++]);\n        while(i<=mid) merged.Add(records[i++]);\n        while(j<=hi) merged.Add(records[j++]);\n        for(int k=0;k<merged.Count;k++) records[lo+k]=merged[k];\n    }\n    public string Display()\n    {\n        List<string> result=new List<string>();\n        foreach(Entry e in records) result.Add(e.Key+\":\"+e.Name);\n        return result.Count==0?\"Empty\":string.Join(\",\",result);\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        Ranker r=new Ranker(new Entry[] {new Entry(4,\"A\"),new Entry(2,\"B\"),new Entry(4,\"C\"),new Entry(1,\"D\")}); r.Sort(); Console.WriteLine(r.Display());\n    }\n}",
+        "classes": [
+          {
+            "name": "Entry",
+            "fields": [
+              "+ Key : int",
+              "+ Name : string"
+            ],
+            "methods": [
+              "+ Entry(key,name)"
+            ]
+          },
+          {
+            "name": "Ranker",
+            "fields": [
+              "− records : Entry[]"
+            ],
+            "methods": [
+              "+ Ranker(records)",
+              "+ Sort() : void",
+              "+ Display() : string"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Record the result of each completed merge, in execution order.",
+          "headers": [
+            "Merged range",
+            "Result"
+          ],
+          "rows": [
+            [
+              "0–1",
+              "2:B,4:A"
+            ],
+            [
+              "2–3",
+              "1:D,4:C"
+            ],
+            [
+              "0–3",
+              "1:D,2:B,4:A,4:C"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Merge sort"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Move whole Entry objects, not only the keys."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Recursively divide the array in half, then merge the two sorted halves."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Traverse the sorted array and format each record."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-110-csharp",
+      "challenge_id": "h446-pilot-110",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 4,
+        "topic": "Quicksort",
+        "req": [
+          "Store Entry objects with numeric keys and names.",
+          "Implement quicksort with the specified comparisons and tie rule.",
+          "Return all sorted records in the required format."
+        ],
+        "hints": [
+          "Move whole Entry objects, not only the keys.",
+          "Use the last record's key as pivot. Partition the range so keys less than or equal to the pivot come before it, then recursively sort the two remaining ranges.",
+          "Traverse the sorted array and format each record."
+        ],
+        "tests": [
+          {
+            "type": "Normal and ties",
+            "input": "[[4,\"A\"],[2,\"B\"],[4,\"C\"],[1,\"D\"]]",
+            "expected": "1:D,2:B,4:C,4:A",
+            "execution": {
+              "stdin": "",
+              "stdout": "1:D,2:B,4:C,4:A",
+              "main": "Ranker r=new Ranker(new Entry[] {new Entry(4,\"A\"),new Entry(2,\"B\"),new Entry(4,\"C\"),new Entry(1,\"D\")}); r.Sort(); Console.WriteLine(r.Display());"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "[]",
+            "expected": "Empty",
+            "execution": {
+              "stdin": "",
+              "stdout": "Empty",
+              "main": "Ranker r=new Ranker(new Entry[] {}); r.Sort(); Console.WriteLine(r.Display());"
+            }
+          },
+          {
+            "type": "Single",
+            "input": "[[2,\"A\"]]",
+            "expected": "2:A",
+            "execution": {
+              "stdin": "",
+              "stdout": "2:A",
+              "main": "Ranker r=new Ranker(new Entry[] {new Entry(2,\"A\")}); r.Sort(); Console.WriteLine(r.Display());"
+            }
+          },
+          {
+            "type": "Duplicate keys",
+            "input": "[[3,\"A\"],[3,\"B\"],[1,\"C\"]]",
+            "expected": "1:C,3:B,3:A",
+            "execution": {
+              "stdin": "",
+              "stdout": "1:C,3:B,3:A",
+              "main": "Ranker r=new Ranker(new Entry[] {new Entry(3,\"A\"),new Entry(3,\"B\"),new Entry(1,\"C\")}); r.Sort(); Console.WriteLine(r.Display());"
+            }
+          }
+        ],
+        "reference": "// Quicksort: Use the last record's key as pivot. Partition the range so keys less than or equal to the pivot come before it, then recursively sort the two remaining ranges.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass Entry\n{\n    public int Key;\n    public string Name;\n    public Entry(int key,string name) { Key=key; Name=name; }\n}\nclass Ranker\n{\n    private Entry[] records;\n    public Ranker(Entry[] records) { this.records=records; }\n    // Implement Sort and Display\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Create the example and display the sorted records\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass Entry\n{\n    public int Key;\n    public string Name;\n    public Entry(int key,string name) { Key=key; Name=name; }\n}\nclass Ranker\n{\n    private Entry[] records;\n    public Ranker(Entry[] records) { this.records=records; }\n    public void Sort()\n    {\n        Quick(0,records.Length-1);\n    }\n    private void Swap(int a,int b)\n    {\n        Entry temp=records[a]; records[a]=records[b]; records[b]=temp;\n    }\n    private void Quick(int lo,int hi)\n    {\n        if(lo>=hi) return;\n        int pivot=records[hi].Key, boundary=lo;\n        for(int i=lo;i<hi;i++)\n            if(records[i].Key<=pivot) { Swap(boundary,i); boundary++; }\n        Swap(boundary,hi);\n        Quick(lo,boundary-1); Quick(boundary+1,hi);\n    }\n    public string Display()\n    {\n        List<string> result=new List<string>();\n        foreach(Entry e in records) result.Add(e.Key+\":\"+e.Name);\n        return result.Count==0?\"Empty\":string.Join(\",\",result);\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        Ranker r=new Ranker(new Entry[] {new Entry(4,\"A\"),new Entry(2,\"B\"),new Entry(4,\"C\"),new Entry(1,\"D\")}); r.Sort(); Console.WriteLine(r.Display());\n    }\n}",
+        "classes": [
+          {
+            "name": "Entry",
+            "fields": [
+              "+ Key : int",
+              "+ Name : string"
+            ],
+            "methods": [
+              "+ Entry(key,name)"
+            ]
+          },
+          {
+            "name": "Ranker",
+            "fields": [
+              "− records : Entry[]"
+            ],
+            "methods": [
+              "+ Ranker(records)",
+              "+ Sort() : void",
+              "+ Display() : string"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Record the entire array after each completed partition of the example. Ignore base cases.",
+          "headers": [
+            "Range",
+            "Pivot key",
+            "Records"
+          ],
+          "rows": [
+            [
+              "0–3",
+              "1",
+              "1:D,2:B,4:C,4:A"
+            ],
+            [
+              "1–3",
+              "4",
+              "1:D,2:B,4:C,4:A"
+            ],
+            [
+              "1–2",
+              "4",
+              "1:D,2:B,4:C,4:A"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Quicksort"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Move whole Entry objects, not only the keys."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Use the last record's key as pivot. Partition the range so keys less than or equal to the pivot come before it, then recursively sort the two remaining ranges."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Traverse the sorted array and format each record."
           }
         ]
       }
