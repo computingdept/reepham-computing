@@ -120,7 +120,7 @@
     // Isolated parity gate. Use the very same fetched source bytes for both paths.
     // Existing protected routes and all ordinary Learn routes remain unchanged.
     const centralRequested=typeof location!=="undefined"&&new URLSearchParams(location.search).get("central-question")==="1";
-    if(centralRequested&&((course==="H446"&&["053","070"].includes(id))||(course==="J277"&&id==="155"))){
+    if(centralRequested){
       const central=await import("/data/database/shared-curriculum-read-model.mjs");
       const result=central.resolveCurriculumSources(sourceTexts,id,course);
       if(JSON.stringify(central.curriculumProjection(result))!==JSON.stringify(central.curriculumProjection(legacy)))

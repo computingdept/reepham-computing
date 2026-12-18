@@ -3,7 +3,7 @@ const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const {chromium}=require("playwright");
 const origin=process.env.QA_ORIGIN||"http://127.0.0.1:8765";
-const cases=[["h446","053"],["h446","070"],["j277","155"]];
+const cases=[["h446","053"],["h446","070"],["h446","243"],["j277","001"],["j277","056"],["j277","155"]];
 const views=[{width:1300,height:850,name:"desktop"},{width:390,height:844,name:"phone"}];
 const out="qa-output/central-catchup";fs.mkdirSync(out,{recursive:true});
 async function snapshot(page){

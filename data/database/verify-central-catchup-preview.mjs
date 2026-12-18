@@ -20,29 +20,45 @@ const fetch=async url=>{
 new Function("window","fetch","location","URLSearchParams","centralModule",script)(window,fetch,location,URLSearchParams,async()=>{moduleLoads.push(location.search);return central;});
 const builder=window.J277CatchupBuilder;
 const clone=v=>JSON.parse(JSON.stringify(v));
-const cases=[["H446","053"],["H446","070"],["J277","155"]];
+const pad=n=>String(n).padStart(3,"0");
+const cases=[
+ ...Array.from({length:164},(_,i)=>["J277",pad(i+1)]),
+ ...Array.from({length:160},(_,i)=>["H446",pad(i+1)]),
+ ...Array.from({length:140},(_,i)=>["H446",pad(i+181)])
+];
+const protectedIds={J277:new Set(["018","035","050","094","113","120","143","156","157"]),H446:new Set(["036","037"])};
+const j277MCQ=JSON.parse(read("data/catchup/j277-donow-mcq-20261030.json"));
 const report=[];
 for(const [course,id] of cases){
- const authored=course==="H446"?JSON.parse(read("data/catchup/h446-"+id+".json")):null;
+ const guarded=protectedIds[course].has(id);
+ const authored=course==="H446"||Number(id)<=30?JSON.parse(read("data/catchup/"+course.toLowerCase()+"-"+id+".json")):null;
+ if(authored&&course==="J277")authored.stages[0].questions=clone(j277MCQ.lessons[id]);
  const build=()=>authored?builder.previewAuthored(clone(authored)):builder.buildCurriculumPreview(id);
  location.search="?curriculum=1";
  const legacy=await build(),before=moduleLoads.length;
  location.search="?curriculum=1&central-question=1";
  const current=await build();
- assert.equal(moduleLoads.length,before+1,"Shared module not called");
- assert.deepEqual(current,legacy,"Central selection changes existing preview");
+ assert.equal(moduleLoads.length,before+(guarded?0:1),course+" "+id+" module eligibility changed");
+ assert.deepEqual(current,legacy,course+" "+id+" central selection changes existing preview");
+ if(guarded){
+  assert.equal(Boolean(current.curriculum_preview),false);
+  if(authored)assert.deepEqual(current,authored);
+  report.push({course,id,protected:true,parity:true});
+  continue;
+ }
+ assert.ok(current.curriculum_preview,course+" "+id+" missing provenance");
  assert.equal(current.pass_percent,80);
  assert.equal(current.stages.length,5);
  assert.equal(current.stages[0].questions.length,4);
  assert.deepEqual(current.stages[3].writing,legacy.stages[3].writing);
- if(authored){
+ if(course==="H446"){
   assert.deepEqual(current.stages.slice(1).map(s=>s.questions),authored.stages.slice(1).map(s=>s.questions));
   assert.deepEqual(current.stages.map(s=>s.blocks.length),authored.stages.map(s=>s.blocks.length));
  }
- const ref=central.sharedCurriculumReferences(sources,id,course).references;
- assert.ok(ref.retrieval.question_ids.length>=2);
- assert.ok(ref.objectives.orders.length);
- report.push({course,id,parity:true,mastery:current.stages.slice(1).flatMap(s=>s.questions).length,retrieval:ref.retrieval.question_ids.length,objectives:ref.objectives.orders.length,knowledge:ref.knowledge.orders.length+ref.knowledge.authored.length,vocabulary:ref.vocabulary.orders.length+ref.vocabulary.authored.length});
+ assert.ok(current.stages[0].questions[0].source_question_id===course+"-L"+id+"-Q1");
+ assert.ok(current.stages[0].questions[1].source_question_id===course+"-L"+id+"-Q2");
+ assert.ok(current.curriculum_preview.objectives.length);
+ report.push({course,id,parity:true,mastery:current.stages.slice(1).flatMap(s=>s.questions).length});
 }
 location.search="?curriculum=1&central-question=1";
 const protectedConfig=JSON.parse(read("data/catchup/h446-036.json"));
@@ -52,4 +68,8 @@ assert.equal(moduleLoads.length,before);
 assert.throws(()=>central.resolveCurriculumSources(sources,"036","H446"),/register|standard curriculum/);
 assert.throws(()=>central.resolveCurriculumSources({...sources,do_now:""},"053","H446"),/CSV/);
 assert.throws(()=>central.resolveCurriculumSources(sources,"999","H446"),/standard curriculum/);
-console.log(JSON.stringify({report,protectedRoutePreserved:true,negativeChecks:3},null,2));
+assert.equal(report.length,464);
+assert.equal(report.filter(r=>r.protected).length,11);
+assert.equal(report.filter(r=>!r.protected&&r.course==="J277").length,155);
+assert.equal(report.filter(r=>!r.protected&&r.course==="H446").length,298);
+console.log(JSON.stringify({routes:report.length,eligible:453,protected:11,allConfigurationParity:true,negativeChecks:3,report},null,2));
