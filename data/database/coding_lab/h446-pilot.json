@@ -2,9 +2,9 @@
   "manifest": {
     "schema_version": 1,
     "counts": {
-      "challenges": 48,
-      "implementations": 48,
-      "tests": 162
+      "challenges": 51,
+      "implementations": 51,
+      "tests": 176
     },
     "state": "h446_isolated_pilot"
   },
@@ -248,6 +248,21 @@
       "id": "h446-pilot-048",
       "title": "Hash table deletion markers",
       "story": "Write a five-slot hash table for unique non-negative whole numbers. Use linear probing and distinguish never-used, occupied and deleted slots. Add returns true for a new key or false if duplicate or full. Find returns a slot number or -1 if absent. Remove returns true if deleted or false if absent. Deletion must not prevent finding other keys, and deleted slots must be reusable. Add 4, 9 and 14, remove 9, find 14, add 19 and find 19. Display the results of the last four operations."
+    },
+    {
+      "id": "h446-pilot-049",
+      "title": "Shop receipt",
+      "story": "A shop sells notebooks at 125 pence each and pens at 75 pence each. Write a program that reads the number of notebooks, the number of pens and the payment in pence, in that order. Display the total cost and then the change in pence, each on a separate line. Assume the quantities are non-negative whole numbers and the payment covers the cost."
+    },
+    {
+      "id": "h446-pilot-050",
+      "title": "Journey time",
+      "story": "A bus leaves at a given hour and minute. Write a program that reads the departure hour (0–23), departure minute (0–59) and journey duration (0–1439 minutes), in that order. Display the arrival time using 24-hour HH:mm format. Journeys may finish after midnight."
+    },
+    {
+      "id": "h446-pilot-051",
+      "title": "Grade band",
+      "story": "A practice quiz gives a score from 0 to 100. Write a program that reads a whole-number score and displays one band: Distinction for 80–100, Merit for 60–79, Pass for 40–59 or Resit for 0–39. Assume a valid score is entered."
     }
   ],
   "implementations": [
@@ -6597,6 +6612,404 @@
           {
             "requirement_index": 4,
             "guidance": "Add 4, 9, 14; remove 9, find 14, add 19 and find 19."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-049-csharp",
+      "challenge_id": "h446-pilot-049",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 1,
+        "topic": "Sequence and arithmetic",
+        "req": [
+          "Read three whole numbers in the stated order.",
+          "Calculate the total cost in pence.",
+          "Calculate and display the total and change on separate lines."
+        ],
+        "hints": [
+          "Read each value as an integer.",
+          "Multiply each quantity by its unit price and add the costs.",
+          "Subtract the total from the payment."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "2, 3, 500 (one per line)",
+            "expected": "475\n25",
+            "execution": {
+              "stdin": "2\n3\n500\n",
+              "stdout": "475\n25"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "0, 0, 0 (one per line)",
+            "expected": "0\n0",
+            "execution": {
+              "stdin": "0\n0\n0\n",
+              "stdout": "0\n0"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "1, 1, 200 (one per line)",
+            "expected": "200\n0",
+            "execution": {
+              "stdin": "1\n1\n200\n",
+              "stdout": "200\n0"
+            }
+          }
+        ],
+        "reference": "int quantity = int.Parse(Console.ReadLine());\nint cost = quantity * unitPrice;",
+        "starter": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        // Read quantities and payment\n        // Calculate and display the receipt\n    }\n}",
+        "code": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int notebooks = int.Parse(Console.ReadLine());\n        int pens = int.Parse(Console.ReadLine());\n        int payment = int.Parse(Console.ReadLine());\n        int total = notebooks * 125 + pens * 75;\n        int change = payment - total;\n        Console.WriteLine(total);\n        Console.WriteLine(change);\n    }\n}",
+        "design": [
+          "Read quantities and payment",
+          "Calculate the total cost",
+          "Calculate change",
+          "Display total and change"
+        ],
+        "trace": {
+          "scenario": "Enter 2, 3 and 500. Record the values after each labelled stage.",
+          "headers": [
+            "Stage",
+            "notebooks",
+            "pens",
+            "payment",
+            "total",
+            "change"
+          ],
+          "rows": [
+            [
+              "After input",
+              "2",
+              "3",
+              "500",
+              "—",
+              "—"
+            ],
+            [
+              "After total",
+              "2",
+              "3",
+              "500",
+              "475",
+              "—"
+            ],
+            [
+              "After change",
+              "2",
+              "3",
+              "500",
+              "475",
+              "25"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Sequence and arithmetic"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Read each value as an integer."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Multiply each quantity by its unit price and add the costs."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Subtract the total from the payment."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-050-csharp",
+      "challenge_id": "h446-pilot-050",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 1,
+        "topic": "Integer arithmetic",
+        "req": [
+          "Read the departure hour, minute and journey duration as integers.",
+          "Calculate the arrival time, accounting for midnight.",
+          "Display the hour and minute as two digits separated by a colon."
+        ],
+        "hints": [
+          "Convert the departure to minutes since midnight.",
+          "Use integer division and remainder to convert minutes to hours and minutes.",
+          "Use D2 formatting to display leading zeroes."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "9, 45, 50 (one per line)",
+            "expected": "10:35",
+            "execution": {
+              "stdin": "9\n45\n50\n",
+              "stdout": "10:35"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "23, 59, 1 (one per line)",
+            "expected": "00:00",
+            "execution": {
+              "stdin": "23\n59\n1\n",
+              "stdout": "00:00"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "0, 5, 0 (one per line)",
+            "expected": "00:05",
+            "execution": {
+              "stdin": "0\n5\n0\n",
+              "stdout": "00:05"
+            }
+          }
+        ],
+        "reference": "int hours = minutes / 60;\nint remainder = minutes % 60;\nConsole.WriteLine($\"{hours:D2}:{remainder:D2}\");",
+        "starter": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        // Read departure time and duration\n        // Calculate and display arrival time\n    }\n}",
+        "code": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int hour = int.Parse(Console.ReadLine());\n        int minute = int.Parse(Console.ReadLine());\n        int duration = int.Parse(Console.ReadLine());\n        int arrival = (hour * 60 + minute + duration) % 1440;\n        int arrivalHour = arrival / 60;\n        int arrivalMinute = arrival % 60;\n        Console.WriteLine($\"{arrivalHour:D2}:{arrivalMinute:D2}\");\n    }\n}",
+        "design": [
+          "Read hour, minute and duration",
+          "Convert to minutes and account for midnight",
+          "Calculate arrival hour and minute",
+          "Format and display time"
+        ],
+        "trace": {
+          "scenario": "Enter 9, 45 and 50. Record the values after each labelled stage.",
+          "headers": [
+            "Stage",
+            "hour",
+            "minute",
+            "duration",
+            "arrival",
+            "arrivalHour",
+            "arrivalMinute"
+          ],
+          "rows": [
+            [
+              "After input",
+              "9",
+              "45",
+              "50",
+              "—",
+              "—",
+              "—"
+            ],
+            [
+              "After arrival",
+              "9",
+              "45",
+              "50",
+              "635",
+              "—",
+              "—"
+            ],
+            [
+              "After arrivalHour",
+              "9",
+              "45",
+              "50",
+              "635",
+              "10",
+              "—"
+            ],
+            [
+              "After arrivalMinute",
+              "9",
+              "45",
+              "50",
+              "635",
+              "10",
+              "35"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Integer arithmetic"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Convert the departure to minutes since midnight."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Use integer division and remainder to convert minutes to hours and minutes."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Use D2 formatting to display leading zeroes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-051-csharp",
+      "challenge_id": "h446-pilot-051",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 1,
+        "topic": "Selection",
+        "req": [
+          "Read the score as an integer.",
+          "Select exactly one band using the stated boundaries.",
+          "Display the band name exactly as given."
+        ],
+        "hints": [
+          "Use Console.ReadLine and int.Parse.",
+          "Check higher thresholds before lower thresholds in an if/else if chain.",
+          "Store or print the chosen band."
+        ],
+        "tests": [
+          {
+            "type": "Boundary",
+            "input": "0 (one per line)",
+            "expected": "Resit",
+            "execution": {
+              "stdin": "0\n",
+              "stdout": "Resit"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "39 (one per line)",
+            "expected": "Resit",
+            "execution": {
+              "stdin": "39\n",
+              "stdout": "Resit"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "40 (one per line)",
+            "expected": "Pass",
+            "execution": {
+              "stdin": "40\n",
+              "stdout": "Pass"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "59 (one per line)",
+            "expected": "Pass",
+            "execution": {
+              "stdin": "59\n",
+              "stdout": "Pass"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "60 (one per line)",
+            "expected": "Merit",
+            "execution": {
+              "stdin": "60\n",
+              "stdout": "Merit"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "79 (one per line)",
+            "expected": "Merit",
+            "execution": {
+              "stdin": "79\n",
+              "stdout": "Merit"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "80 (one per line)",
+            "expected": "Distinction",
+            "execution": {
+              "stdin": "80\n",
+              "stdout": "Distinction"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "100 (one per line)",
+            "expected": "Distinction",
+            "execution": {
+              "stdin": "100\n",
+              "stdout": "Distinction"
+            }
+          }
+        ],
+        "reference": "if (score >= threshold)\n{\n    // Choose the appropriate band\n}\nelse\n{\n    // Consider the remaining bands\n}",
+        "starter": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int score = int.Parse(Console.ReadLine());\n        // Select and display a band\n    }\n}",
+        "code": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int score = int.Parse(Console.ReadLine());\n        string band;\n        if (score >= 80)\n            band = \"Distinction\";\n        else if (score >= 60)\n            band = \"Merit\";\n        else if (score >= 40)\n            band = \"Pass\";\n        else\n            band = \"Resit\";\n        Console.WriteLine(band);\n    }\n}",
+        "design": [
+          "Read score",
+          "Compare against the grade boundaries",
+          "Choose one band",
+          "Display band"
+        ],
+        "trace": {
+          "scenario": "Enter 60. Record the values after each labelled stage.",
+          "headers": [
+            "Stage",
+            "score",
+            "band"
+          ],
+          "rows": [
+            [
+              "After input",
+              "60",
+              "—"
+            ],
+            [
+              "After selection",
+              "60",
+              "Merit"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Selection"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use Console.ReadLine and int.Parse."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Check higher thresholds before lower thresholds in an if/else if chain."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Store or print the chosen band."
           }
         ]
       }
