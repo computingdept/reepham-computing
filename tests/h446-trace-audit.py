@@ -448,14 +448,73 @@ def instrument(number, code):
         for label,call in calls:
             body += ["list."+call+";",state(label)]
         code = main(code,"\n".join(body))
+    elif number == 92:
+        code = after(code, "class Program\n{", "static List<string> preRows=new List<string>(), inRows=new List<string>();")
+        code = replace(code, "if (pre) output.Add(value[index]);", 'if (pre) { output.Add(value[index]); preRows.Add(index+"\\t"+string.Join(",",output)); }')
+        code = replace(code, "if (!pre) output.Add(value[index]);", 'if (!pre) { output.Add(value[index]); inRows.Add(index+"\\t"+string.Join(",",output)); }')
+        code = after(code, "Console.WriteLine(InOrder(v,l,r,0));", 'for(int i=0;i<preRows.Count;i++) Console.WriteLine("TRACE\\t"+(i+1)+"\\t"+preRows[i]+"\\t"+inRows[i]);')
+    elif number == 93:
+        slots = 'string.Join(",",System.Linq.Enumerable.Where(System.Linq.Enumerable.Range(0,used.Length),i=>used[i]))'
+        def state(label):
+            return row(label,"root","keys[root]",slots,"InOrder()")
+        code = after(code, "foreach (int key in new int[]{8,3,12,10,14,11}) Insert(key);", state("After six inserts"))
+        code = replace(code, "Delete(8); Insert(9);", "Delete(8); "+state("Delete 8")+"\n        Insert(9); "+state("Insert 9"))
+    elif number == 94:
+        code = after(code, "private Node root;", "public List<string> AuditPre=new List<string>(), AuditIn=new List<string>();")
+        code = replace(code, "if(pre) output.Add(n.Value);", 'if(pre) { output.Add(n.Value); AuditPre.Add(string.Join(",",output)); }')
+        code = replace(code, "if(!pre) output.Add(n.Value);", 'if(!pre) { output.Add(n.Value); AuditIn.Add(string.Join(",",output)); }')
+        code = after(code, "Console.WriteLine(t.PreOrder()); Console.WriteLine(t.InOrder());", 'for(int i=0;i<t.AuditPre.Count;i++) { '+emit("i+1","t.AuditPre[i]","t.AuditIn[i]")+" }")
+    elif number == 95:
+        body = ["GeneralTree t=new GeneralTree();",row("Initial","t.PreOrder()")]
+        for label,call in [("Add A",'AddChild("Root","A")'),("Add B",'AddChild("Root","B")'),("Add C",'AddChild("A","C")'),("Add D",'AddChild("C","D")'),("Remove A",'Remove("A")')]:
+            body += ["t."+call+";",row(label,"t.PreOrder()")]
+        code = main(code,"\n".join(body))
+    elif number == 96:
+        code = after(code, "private Node root;", "private int auditCall=0;")
+        audit = 'List<string> branches=new List<string>(); if(n.Key>low && n.Left!=null) branches.Add("Left"); if(n.Key<high && n.Right!=null) branches.Add("Right"); '
+        audit += emit("++auditCall","n.Key",'n.Key>=low && n.Key<=high?"Yes":"No"','branches.Count==0?"None":string.Join(", ",branches)')
+        code = after(code, "if(n==null) return;", audit)
+    elif number == 97:
+        def state(label):
+            return row(label,"Neighbours(edges,0)","Neighbours(edges,1)","Neighbours(edges,2)")
+        body = ["bool[,] edges=new bool[4,4];",state("Initial")]
+        for label,call in [("Add 0–1","AddEdge(edges,0,1,false)"),("Add 0→2","AddEdge(edges,0,2,true)"),("Remove 0–1","RemoveEdge(edges,0,1,false)")]:
+            body += [call+";",state(label)]
+        code = main(code,"\n".join(body))
+    elif number == 98:
+        seen = 'string.Join(",",System.Linq.Enumerable.Where(System.Linq.Enumerable.Range(0,seen.Length),i=>seen[i]))'
+        code = after(code, "order.Add(vertex);", emit("order.Count","vertex",seen,'string.Join(",",order)'))
+        code = replace(code, "Console.WriteLine(DepthFirst(e,0));","")
+    elif number == 99:
+        code = after(code, "if(!seen[next]) { seen[next]=true; pending.Enqueue(next); }", emit("v",'pending.Count==0?"Empty":string.Join(",",pending)','string.Join(",",output)'))
+        code = replace(code, "g.RemoveEdge(0,1); Console.WriteLine(g.Traverse(0));","")
+    elif number == 100:
+        seen = 'string.Join(",",System.Linq.Enumerable.Where(System.Linq.Enumerable.Range(0,seen.Length),i=>seen[i]))'
+        code = after(code, 'output.Add(string.Join(",",group));', emit("v",'string.Join(",",group)',seen,'string.Join(";",output)'))
+    elif number == 101:
+        code = main(code,'foreach(int key in new int[]{10,17,24}) { Add(key); '+emit("key","key%keys.Length","Find(key)","Display()")+" }")
+    elif number == 102:
+        body = []
+        for label,call in [("Add 6","Add(6)"),("Add 13","Add(13)"),("Add 20","Add(20)"),("Remove 13","Remove(13)"),("Find 20","Find(20)"),("Add 27","Add(27)")]:
+            body.append(row(label,call,"Display()"))
+        code = main(code,"\n".join(body))
+    elif number == 103:
+        code = after(code, "private Entry[] buckets=new Entry[5];", 'public string AuditChain() { List<int> ids=new List<int>(); for(Entry e=buckets[2];e!=null;e=e.Next) ids.Add(e.Id); return string.Join("->",ids); }')
+        body = ["ChainedDictionary d=new ChainedDictionary();"]
+        for label,call in [("Add 2",'Add(2,"Ada")'),("Add 7",'Add(7,"Ben")'),("Add 12",'Add(12,"Cal")'),("Remove 7","Remove(7)"),("Find 12","Find(12)")]:
+            body.append(row(label,"d."+call,"d.AuditChain()"))
+        code = main(code,"\n".join(body))
+    elif number == 104:
+        code = after(code, "private int count;", "public int AuditCount()=>count;")
+        code = main(code,'GrowingHashTable t=new GrowingHashTable(); foreach(int key in new int[]{2,5,8,11}) { t.Add(key); '+emit("key","t.Capacity()","t.AuditCount()","t.Display()")+" }")
     else:
         raise ValueError(f"No independent instrumentation for {number}")
     return code, stdin
 
 def run():
     bank = json.loads(BANK.read_text())
-    audited = [v for v in bank["implementations"] if 1 <= int(v["challenge_id"].split("-")[-1]) <= 91]
-    assert len(audited) == 91
+    audited = [v for v in bank["implementations"] if 1 <= int(v["challenge_id"].split("-")[-1]) <= 104]
+    assert len(audited) == 104
     rows = cells = 0
     with tempfile.TemporaryDirectory() as directory:
         p = pathlib.Path(directory)
