@@ -2,9 +2,9 @@
   "manifest": {
     "schema_version": 1,
     "counts": {
-      "challenges": 67,
-      "implementations": 67,
-      "tests": 232
+      "challenges": 74,
+      "implementations": 74,
+      "tests": 258
     },
     "state": "h446_isolated_pilot"
   },
@@ -343,6 +343,41 @@
       "id": "h446-pilot-067",
       "title": "File-backed task register",
       "story": "Write a TaskRegister class with a private list of task names, initially empty. Load(string path) must replace the current list with the lines in a text file; Add(string task) appends a task, and Save(string path) writes the current list to a file. Count() returns the number of tasks and TaskAt(int index) returns the name at a valid index. In Main, read n (0–3), n existing tasks and one new task, each on its own line. All task names are non-empty ASCII text. Create a temporary file containing the existing tasks, load it into a register, add the new task and save it. Create a second register and load the saved file into it. Display the second register's count followed by each task in order, one per line. Delete the temporary file after the test."
+    },
+    {
+      "id": "h446-pilot-068",
+      "title": "Reusable area function",
+      "story": "A decorator needs the areas of two rectangular walls. Write a function Area(int width, int height) that returns the area of a rectangle. Read four whole numbers from 1 to 100, one per line: width and height of wall 1, then width and height of wall 2. Call the same function for each wall. Display the two areas and their combined area on three separate lines."
+    },
+    {
+      "id": "h446-pilot-069",
+      "title": "Swap and calculate",
+      "story": "Read two whole numbers a and b from -1000 to 1000, one per line. Write SwapValue(int x, int y), which swaps its local parameters and displays the swapped pair as x,y. Write SwapReference(ref int x, ref int y), which swaps the caller's variables. First call SwapValue, then display the unchanged a,b. Next call SwapReference and display the new a,b. Finally display the difference a minus b on a fourth line. Do not use tuple assignment for the swaps."
+    },
+    {
+      "id": "h446-pilot-070",
+      "title": "Recursive digit sum",
+      "story": "A number puzzle asks for the sum of the decimal digits of a whole number. Write a recursive function DigitSum(int n) that returns the digit sum without using strings or loops. Read a whole number from 0 to 999999 and display its digit sum. For example, 407 has a digit sum of 11. The digit sum of 0 is 0."
+    },
+    {
+      "id": "h446-pilot-071",
+      "title": "Euclidean algorithm",
+      "story": "Two positive whole numbers from 1 to 10000 are entered on separate lines. Find their greatest common divisor (GCD) twice using Euclid's algorithm: a recursive function and an iterative function. Both must repeatedly use remainders until the second value is zero. Display the recursive GCD, iterative GCD, number of recursive calls (including the base call), and number of loop iterations, each on a separate line. In your notes explain why the recursive version needs extra call-stack space."
+    },
+    {
+      "id": "h446-pilot-072",
+      "title": "Method inputs and results",
+      "story": "A print shop charges a setup cost plus a price per page. Write a PrintJob class with a private pricePerPage field in whole pence, set by its constructor. A method Quote(int pages, int setup) returns pages multiplied by pricePerPage plus setup, without changing the stored price. Read five integers on separate lines: pricePerPage, the pages and setup for quote 1, and the pages and setup for quote 2. All are 0–1000. Create one PrintJob and call Quote twice, displaying each returned cost on its own line."
+    },
+    {
+      "id": "h446-pilot-073",
+      "title": "Shared ticket numbering",
+      "story": "Two ticket desks share a single sequence of ticket numbers, beginning at 1. Each desk also records how many tickets it has issued itself. Write a TicketDesk class with a shared static nextNumber field, a separate instance issued field and Issue() returning the next available number while updating both counts. GetIssued() returns that desk's own count. Read two integers from 0 to 5: the number of tickets desk A issues, then the number desk B issues. Create two desks and issue all A tickets before B tickets. Display each ticket number on its own line, then A's issued count and B's issued count on separate lines."
+    },
+    {
+      "id": "h446-pilot-074",
+      "title": "Recursive nested boxes",
+      "story": "A box may contain other boxes. Write a Box class with a private collection of child boxes, an Add(Box child) method and a recursive CountBoxes() method that returns the number of boxes including itself and all descendants. There are no cycles or shared children. In Main, read n (0–4), the number of boxes directly inside a root box. Then read n integers (0–4), each giving how many empty boxes are inside the corresponding child. Build this three-level hierarchy using distinct objects. Display the total number of boxes including the root. An empty root counts as one."
     }
   ],
   "implementations": [
@@ -9193,6 +9228,970 @@
           {
             "requirement_index": 4,
             "guidance": "Loop through the second register's tasks; use try/finally."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-068-csharp",
+      "challenge_id": "h446-pilot-068",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 1,
+        "topic": "Functions and return values",
+        "req": [
+          "Define Area with two integer parameters and an integer return value.",
+          "Read both pairs of dimensions.",
+          "Call Area twice and store both results.",
+          "Display both areas and their sum."
+        ],
+        "hints": [
+          "Use static int and return the product of the parameters.",
+          "Read four integers using Console.ReadLine.",
+          "Pass the appropriate pair to each call.",
+          "Use three Console.WriteLine calls."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "3, 4, 5, 2",
+            "expected": "12; 10; 22",
+            "execution": {
+              "stdin": "3\n4\n5\n2\n",
+              "stdout": "12\n10\n22"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "1, 1, 1, 1",
+            "expected": "1; 1; 2",
+            "execution": {
+              "stdin": "1\n1\n1\n1\n",
+              "stdout": "1\n1\n2"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "100, 100, 100, 100",
+            "expected": "10000; 10000; 20000",
+            "execution": {
+              "stdin": "100\n100\n100\n100\n",
+              "stdout": "10000\n10000\n20000"
+            }
+          }
+        ],
+        "reference": "static int Area(int width, int height)\n{\n    // Return the calculated area\n}",
+        "starter": "using System;\nclass Program\n{\n    // Define Area\n    static void Main()\n    {\n        // Read dimensions and call Area twice\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static int Area(int width, int height)\n    {\n        return width * height;\n    }\n    static void Main()\n    {\n        int w1 = int.Parse(Console.ReadLine());\n        int h1 = int.Parse(Console.ReadLine());\n        int w2 = int.Parse(Console.ReadLine());\n        int h2 = int.Parse(Console.ReadLine());\n        int a1 = Area(w1, h1);\n        int a2 = Area(w2, h2);\n        int total = a1 + a2;\n        Console.WriteLine(a1);\n        Console.WriteLine(a2);\n        Console.WriteLine(total);\n    }\n}",
+        "design": [
+          "Identify width and height as function inputs",
+          "Read two sets of dimensions",
+          "Calculate each area using a reusable function",
+          "Combine and display the results"
+        ],
+        "trace": {
+          "scenario": "Enter 3,4,5,2 on separate lines. Record variables in Main after each assignment shown.",
+          "headers": [
+            "Stage",
+            "a1",
+            "a2",
+            "total"
+          ],
+          "rows": [
+            [
+              "Dimensions read",
+              "—",
+              "—",
+              "—"
+            ],
+            [
+              "First Area returns",
+              "12",
+              "—",
+              "—"
+            ],
+            [
+              "Second Area returns",
+              "12",
+              "10",
+              "—"
+            ],
+            [
+              "Total",
+              "12",
+              "10",
+              "22"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Functions and return values"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use static int and return the product of the parameters."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Read four integers using Console.ReadLine."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Pass the appropriate pair to each call."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Use three Console.WriteLine calls."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-069-csharp",
+      "challenge_id": "h446-pilot-069",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Parameter passing by value and reference",
+        "req": [
+          "Read a and b.",
+          "Implement SwapValue with ordinary integer parameters and a temporary variable; display the local swapped pair.",
+          "Implement SwapReference with ref parameters and a temporary variable.",
+          "Call both methods in order and display the caller's pair after each call.",
+          "Display the final difference."
+        ],
+        "hints": [
+          "Store the two inputs in separate variables.",
+          "Save x before overwriting it; print the local pair inside the method.",
+          "Use ref in the declaration and at the call site.",
+          "Print a and b in Main after each method returns.",
+          "Subtract the final b from the final a."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "4, 9",
+            "expected": "9,4; 4,9; 9,4; 5",
+            "execution": {
+              "stdin": "4\n9\n",
+              "stdout": "9,4\n4,9\n9,4\n5"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "0, 0",
+            "expected": "0,0; 0,0; 0,0; 0",
+            "execution": {
+              "stdin": "0\n0\n",
+              "stdout": "0,0\n0,0\n0,0\n0"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "-3, 2",
+            "expected": "2,-3; -3,2; 2,-3; 5",
+            "execution": {
+              "stdin": "-3\n2\n",
+              "stdout": "2,-3\n-3,2\n2,-3\n5"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "9, 4",
+            "expected": "4,9; 9,4; 4,9; -5",
+            "execution": {
+              "stdin": "9\n4\n",
+              "stdout": "4,9\n9,4\n4,9\n-5"
+            }
+          }
+        ],
+        "reference": "static void SwapReference(ref int x, ref int y)\n{\n    // Use a temporary value\n}",
+        "starter": "using System;\nclass Program\n{\n    // Define SwapValue and SwapReference\n    static void Main()\n    {\n        // Read values, call methods and display results\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static void SwapValue(int x, int y)\n    {\n        int temp = x;\n        x = y;\n        y = temp;\n        Console.WriteLine(x + \",\" + y);\n    }\n    static void SwapReference(ref int x, ref int y)\n    {\n        int temp = x;\n        x = y;\n        y = temp;\n    }\n    static void Main()\n    {\n        int a = int.Parse(Console.ReadLine());\n        int b = int.Parse(Console.ReadLine());\n        SwapValue(a, b);\n        Console.WriteLine(a + \",\" + b);\n        SwapReference(ref a, ref b);\n        Console.WriteLine(a + \",\" + b);\n        Console.WriteLine(a - b);\n    }\n}",
+        "design": [
+          "Read two values",
+          "Swap copies and observe local result",
+          "Inspect unchanged caller variables",
+          "Swap caller variables through references",
+          "Calculate final difference"
+        ],
+        "trace": {
+          "scenario": "Enter 4 and 9. Trace only a and b in Main and the pair displayed at the labelled stages. Use a blank where no pair is displayed.",
+          "headers": [
+            "Stage",
+            "a",
+            "b",
+            "Displayed pair"
+          ],
+          "rows": [
+            [
+              "Input read",
+              "4",
+              "9",
+              "—"
+            ],
+            [
+              "SwapValue displays",
+              "4",
+              "9",
+              "9,4"
+            ],
+            [
+              "Main displays",
+              "4",
+              "9",
+              "4,9"
+            ],
+            [
+              "SwapReference returns",
+              "9",
+              "4",
+              "—"
+            ],
+            [
+              "Main displays",
+              "9",
+              "4",
+              "9,4"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Parameter passing by value and reference"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Store the two inputs in separate variables."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Save x before overwriting it; print the local pair inside the method."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Use ref in the declaration and at the call site."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Print a and b in Main after each method returns."
+          },
+          {
+            "requirement_index": 4,
+            "guidance": "Subtract the final b from the final a."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-070-csharp",
+      "challenge_id": "h446-pilot-070",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Recursion and integer arithmetic",
+        "req": [
+          "Read an integer in the stated range.",
+          "Write DigitSum with a base case for zero.",
+          "Use the final digit and the remaining digits to reduce the problem recursively.",
+          "Display the returned sum."
+        ],
+        "hints": [
+          "The input is guaranteed valid.",
+          "Return zero for the base case.",
+          "Use n % 10 for the final digit and n / 10 for the smaller integer.",
+          "Call the function once from Main."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "407",
+            "expected": "11",
+            "execution": {
+              "stdin": "407\n",
+              "stdout": "11"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "0",
+            "expected": "0",
+            "execution": {
+              "stdin": "0\n",
+              "stdout": "0"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "999999",
+            "expected": "54",
+            "execution": {
+              "stdin": "999999\n",
+              "stdout": "54"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "10000",
+            "expected": "1",
+            "execution": {
+              "stdin": "10000\n",
+              "stdout": "1"
+            }
+          }
+        ],
+        "reference": "if (n == 0) return 0;\n// Reduce n and combine with the recursive result",
+        "starter": "using System;\nclass Program\n{\n    // Implement DigitSum recursively\n    static void Main()\n    {\n        int n = int.Parse(Console.ReadLine());\n        // Display the digit sum\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static int DigitSum(int n)\n    {\n        if (n == 0)\n            return 0;\n        return n % 10 + DigitSum(n / 10);\n    }\n    static void Main()\n    {\n        int n = int.Parse(Console.ReadLine());\n        Console.WriteLine(DigitSum(n));\n    }\n}",
+        "design": [
+          "Identify the zero case",
+          "Separate the last digit",
+          "Recurse on the smaller number",
+          "Combine results while returning"
+        ],
+        "trace": {
+          "scenario": "Trace DigitSum(407) in return order, from the base case to the original call. Record the last digit and recursive result only for non-base calls.",
+          "headers": [
+            "Return order",
+            "n",
+            "Last digit",
+            "Recursive result",
+            "Return"
+          ],
+          "rows": [
+            [
+              "1",
+              "0",
+              "—",
+              "—",
+              "0"
+            ],
+            [
+              "2",
+              "4",
+              "4",
+              "0",
+              "4"
+            ],
+            [
+              "3",
+              "40",
+              "0",
+              "4",
+              "4"
+            ],
+            [
+              "4",
+              "407",
+              "7",
+              "4",
+              "11"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Recursion and integer arithmetic"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "The input is guaranteed valid."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Return zero for the base case."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Use n % 10 for the final digit and n / 10 for the smaller integer."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Call the function once from Main."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-071-csharp",
+      "challenge_id": "h446-pilot-071",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Recursive and iterative algorithms",
+        "req": [
+          "Implement recursive GCD and count every invocation.",
+          "Implement iterative GCD and count each loop iteration.",
+          "Read the two positive numbers and run both methods.",
+          "Display results and counts in the stated order.",
+          "Explain the extra recursive call-stack space."
+        ],
+        "hints": [
+          "Use a ref counter and return a when b is zero; otherwise recurse with b and a % b.",
+          "Use an out counter; preserve the remainder before updating the pair.",
+          "Pass the same original inputs to both methods.",
+          "Print the two results followed by both counters.",
+          "Each active recursive call has a separate frame; iteration reuses its local variables."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "48, 18",
+            "expected": "6; 6; 4; 3",
+            "execution": {
+              "stdin": "48\n18\n",
+              "stdout": "6\n6\n4\n3"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "1, 1",
+            "expected": "1; 1; 2; 1",
+            "execution": {
+              "stdin": "1\n1\n",
+              "stdout": "1\n1\n2\n1"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "7, 13",
+            "expected": "1; 1; 5; 4",
+            "execution": {
+              "stdin": "7\n13\n",
+              "stdout": "1\n1\n5\n4"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "10000, 1",
+            "expected": "1; 1; 2; 1",
+            "execution": {
+              "stdin": "10000\n1\n",
+              "stdout": "1\n1\n2\n1"
+            }
+          }
+        ],
+        "reference": "if (b == 0) return a;\n// The next pair is b and a % b.",
+        "starter": "using System;\nclass Program\n{\n    // Implement Recursive and Iterative\n    static void Main()\n    {\n        // Read inputs and compare the methods\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static int Recursive(int a, int b, ref int calls)\n    {\n        calls++;\n        if (b == 0)\n            return a;\n        return Recursive(b, a % b, ref calls);\n    }\n    static int Iterative(int a, int b, out int iterations)\n    {\n        iterations = 0;\n        while (b != 0)\n        {\n            int remainder = a % b;\n            a = b;\n            b = remainder;\n            iterations++;\n        }\n        return a;\n    }\n    static void Main()\n    {\n        int a = int.Parse(Console.ReadLine());\n        int b = int.Parse(Console.ReadLine());\n        int calls = 0;\n        int recursive = Recursive(a, b, ref calls);\n        int iterative = Iterative(a, b, out int iterations);\n        Console.WriteLine(recursive);\n        Console.WriteLine(iterative);\n        Console.WriteLine(calls);\n        Console.WriteLine(iterations);\n    }\n}",
+        "design": [
+          "Read a and b",
+          "Apply Euclid using recursive calls",
+          "Apply the same reduction using a loop",
+          "Compare results, operation counts and call-stack use"
+        ],
+        "trace": {
+          "scenario": "Trace Iterative(48,18). Record a, b and iterations before the loop and after each iteration.",
+          "headers": [
+            "Stage",
+            "a",
+            "b",
+            "iterations"
+          ],
+          "rows": [
+            [
+              "Initial",
+              "48",
+              "18",
+              "0"
+            ],
+            [
+              "Iteration 1",
+              "18",
+              "12",
+              "1"
+            ],
+            [
+              "Iteration 2",
+              "12",
+              "6",
+              "2"
+            ],
+            [
+              "Iteration 3",
+              "6",
+              "0",
+              "3"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Recursive and iterative algorithms"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use a ref counter and return a when b is zero; otherwise recurse with b and a % b."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Use an out counter; preserve the remainder before updating the pair."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Pass the same original inputs to both methods."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Print the two results followed by both counters."
+          },
+          {
+            "requirement_index": 4,
+            "guidance": "Each active recursive call has a separate frame; iteration reuses its local variables."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-072-csharp",
+      "challenge_id": "h446-pilot-072",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 1,
+        "topic": "Instance methods and return values",
+        "req": [
+          "Create PrintJob with a private pricePerPage field and constructor.",
+          "Write Quote with two integer parameters and an integer return value.",
+          "Read the price and two sets of quote inputs.",
+          "Create one object, call Quote twice and display both results."
+        ],
+        "hints": [
+          "Assign the constructor parameter to the instance field.",
+          "Calculate using the field and both method parameters; return the result.",
+          "Read all five numbers in the specified order.",
+          "Reuse the same object for both method calls."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "5, 10, 20, 30, 0",
+            "expected": "70; 150",
+            "execution": {
+              "stdin": "5\n10\n20\n30\n0\n",
+              "stdout": "70\n150"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "0, 10, 20, 0, 0",
+            "expected": "20; 0",
+            "execution": {
+              "stdin": "0\n10\n20\n0\n0\n",
+              "stdout": "20\n0"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "1000, 1000, 1000, 1, 0",
+            "expected": "1001000; 1000",
+            "execution": {
+              "stdin": "1000\n1000\n1000\n1\n0\n",
+              "stdout": "1001000\n1000"
+            }
+          }
+        ],
+        "reference": "public int Quote(int pages, int setup)\n{\n    // Use the instance field and both parameters\n}",
+        "starter": "using System;\nclass PrintJob\n{\n    private int pricePerPage;\n    // Constructor and Quote method\n}\nclass Program\n{\n    static void Main()\n    {\n        // Create an object and obtain two quotes\n    }\n}",
+        "code": "using System;\nclass PrintJob\n{\n    private int pricePerPage;\n    public PrintJob(int price) { pricePerPage = price; }\n    public int Quote(int pages, int setup)\n    {\n        return pages * pricePerPage + setup;\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        PrintJob job = new PrintJob(int.Parse(Console.ReadLine()));\n        int pages1 = int.Parse(Console.ReadLine());\n        int setup1 = int.Parse(Console.ReadLine());\n        int pages2 = int.Parse(Console.ReadLine());\n        int setup2 = int.Parse(Console.ReadLine());\n        Console.WriteLine(job.Quote(pages1, setup1));\n        Console.WriteLine(job.Quote(pages2, setup2));\n    }\n}",
+        "classes": [
+          {
+            "name": "PrintJob",
+            "fields": [
+              "− pricePerPage : int"
+            ],
+            "methods": [
+              "+ PrintJob(price)",
+              "+ Quote(pages, setup) : int"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Enter 5,10,20,30,0. Record the instance field, parameters and return value for each Quote call.",
+          "headers": [
+            "Call",
+            "pricePerPage",
+            "pages",
+            "setup",
+            "Return"
+          ],
+          "rows": [
+            [
+              "Quote 1",
+              "5",
+              "10",
+              "20",
+              "70"
+            ],
+            [
+              "Quote 2",
+              "5",
+              "30",
+              "0",
+              "150"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Instance methods and return values"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Assign the constructor parameter to the instance field."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Calculate using the field and both method parameters; return the result."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Read all five numbers in the specified order."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Reuse the same object for both method calls."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-073-csharp",
+      "challenge_id": "h446-pilot-073",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Static and instance state",
+        "req": [
+          "Declare a static nextNumber initially 1 and an instance issued initially 0.",
+          "Implement Issue to return the current ticket number, advance the shared number and increment the desk count.",
+          "Implement GetIssued.",
+          "Read the two counts, construct two desks and issue their tickets in order.",
+          "Display both desk counts."
+        ],
+        "hints": [
+          "Use static only for the shared sequence.",
+          "Save the current ticket number before incrementing; return the saved value.",
+          "Return the non-static field.",
+          "Use one loop per desk.",
+          "Call GetIssued on each object after both loops."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "2, 1",
+            "expected": "1; 2; 3; 2; 1",
+            "execution": {
+              "stdin": "2\n1\n",
+              "stdout": "1\n2\n3\n2\n1"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "0, 0",
+            "expected": "0; 0",
+            "execution": {
+              "stdin": "0\n0\n",
+              "stdout": "0\n0"
+            }
+          },
+          {
+            "type": "Independence",
+            "input": "0, 3",
+            "expected": "1; 2; 3; 0; 3",
+            "execution": {
+              "stdin": "0\n3\n",
+              "stdout": "1\n2\n3\n0\n3"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "1, 2",
+            "expected": "1; 2; 3; 1; 2",
+            "execution": {
+              "stdin": "1\n2\n",
+              "stdout": "1\n2\n3\n1\n2"
+            }
+          }
+        ],
+        "reference": "private static int nextNumber = 1;\nprivate int issued = 0;",
+        "starter": "using System;\nclass TicketDesk\n{\n    // Shared ticket number and independent desk count\n    // Issue and GetIssued\n}\nclass Program\n{\n    static void Main()\n    {\n        // Create two desks and issue tickets\n    }\n}",
+        "code": "using System;\nclass TicketDesk\n{\n    private static int nextNumber = 1;\n    private int issued = 0;\n    public int Issue()\n    {\n        int ticket = nextNumber;\n        nextNumber++;\n        issued++;\n        return ticket;\n    }\n    public int GetIssued() { return issued; }\n}\nclass Program\n{\n    static void Main()\n    {\n        int countA = int.Parse(Console.ReadLine());\n        int countB = int.Parse(Console.ReadLine());\n        TicketDesk a = new TicketDesk();\n        TicketDesk b = new TicketDesk();\n        for (int i = 0; i < countA; i++)\n            Console.WriteLine(a.Issue());\n        for (int i = 0; i < countB; i++)\n            Console.WriteLine(b.Issue());\n        Console.WriteLine(a.GetIssued());\n        Console.WriteLine(b.GetIssued());\n    }\n}",
+        "classes": [
+          {
+            "name": "TicketDesk",
+            "fields": [
+              "− nextNumber : int (static)",
+              "− issued : int"
+            ],
+            "methods": [
+              "+ Issue() : int",
+              "+ GetIssued() : int"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Enter 2 and 1. Record the shared nextNumber and both independent issued counts after creating the desks and each Issue call.",
+          "headers": [
+            "Stage",
+            "nextNumber",
+            "a.issued",
+            "b.issued",
+            "Returned ticket"
+          ],
+          "rows": [
+            [
+              "Create desks",
+              "1",
+              "0",
+              "0",
+              "—"
+            ],
+            [
+              "A first",
+              "2",
+              "1",
+              "0",
+              "1"
+            ],
+            [
+              "A second",
+              "3",
+              "2",
+              "0",
+              "2"
+            ],
+            [
+              "B first",
+              "4",
+              "2",
+              "1",
+              "3"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Static and instance state"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use static only for the shared sequence."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Save the current ticket number before incrementing; return the saved value."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Return the non-static field."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Use one loop per desk."
+          },
+          {
+            "requirement_index": 4,
+            "guidance": "Call GetIssued on each object after both loops."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-074-csharp",
+      "challenge_id": "h446-pilot-074",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Recursive object methods",
+        "req": [
+          "Create Box with a private collection and Add method.",
+          "Implement CountBoxes recursively, counting the current box and every child subtree.",
+          "Read n and build the described hierarchy with distinct objects.",
+          "Call CountBoxes on the root and display the result."
+        ],
+        "hints": [
+          "Use a List<Box> and append the child reference.",
+          "Start total at 1; recursively call CountBoxes for each child; an empty list naturally terminates recursion.",
+          "Create a root, loop over its children and create the requested number of empty grandchildren.",
+          "Print the value returned by root.CountBoxes()."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "2, 2, 1",
+            "expected": "6",
+            "execution": {
+              "stdin": "2\n2\n1\n",
+              "stdout": "6"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "0",
+            "expected": "1",
+            "execution": {
+              "stdin": "0\n",
+              "stdout": "1"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "4, 4, 4, 4, 4",
+            "expected": "21",
+            "execution": {
+              "stdin": "4\n4\n4\n4\n4\n",
+              "stdout": "21"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "2, 0, 0",
+            "expected": "3",
+            "execution": {
+              "stdin": "2\n0\n0\n",
+              "stdout": "3"
+            }
+          }
+        ],
+        "reference": "int total = 1;\nforeach (Box child in children)\n{\n    // Accumulate the child's recursive count\n}",
+        "starter": "using System;\nusing System.Collections.Generic;\nclass Box\n{\n    // Child collection, Add and CountBoxes\n}\nclass Program\n{\n    static void Main()\n    {\n        // Build the hierarchy and count boxes\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\nclass Box\n{\n    private List<Box> children = new List<Box>();\n    public void Add(Box child) { children.Add(child); }\n    public int CountBoxes()\n    {\n        int total = 1;\n        foreach (Box child in children)\n            total += child.CountBoxes();\n        return total;\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        int n = int.Parse(Console.ReadLine());\n        Box root = new Box();\n        for (int i = 0; i < n; i++)\n        {\n            Box child = new Box();\n            int count = int.Parse(Console.ReadLine());\n            for (int k = 0; k < count; k++)\n                child.Add(new Box());\n            root.Add(child);\n        }\n        Console.WriteLine(root.CountBoxes());\n    }\n}",
+        "classes": [
+          {
+            "name": "Box",
+            "fields": [
+              "− children : List<Box>"
+            ],
+            "methods": [
+              "+ Add(child) : void",
+              "+ CountBoxes() : int"
+            ],
+            "association": "A box contains zero or more child boxes"
+          }
+        ],
+        "trace": {
+          "scenario": "Input 2,2,1. Trace CountBoxes in return order. A and B are the root's first and second children. A1, A2 and B1 are their empty children.",
+          "headers": [
+            "Box",
+            "Own count",
+            "Combined child counts",
+            "Return"
+          ],
+          "rows": [
+            [
+              "A1",
+              "1",
+              "0",
+              "1"
+            ],
+            [
+              "A2",
+              "1",
+              "0",
+              "1"
+            ],
+            [
+              "A",
+              "1",
+              "2",
+              "3"
+            ],
+            [
+              "B1",
+              "1",
+              "0",
+              "1"
+            ],
+            [
+              "B",
+              "1",
+              "1",
+              "2"
+            ],
+            [
+              "root",
+              "1",
+              "5",
+              "6"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Recursive object methods"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use a List<Box> and append the child reference."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Start total at 1; recursively call CountBoxes for each child; an empty list naturally terminates recursion."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Create a root, loop over its children and create the requested number of empty grandchildren."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Print the value returned by root.CountBoxes()."
           }
         ]
       }
