@@ -138,8 +138,13 @@
   function mergeRetrieval(stage,curriculum){
     if(!stage||!Array.isArray(stage.questions)||stage.questions.length!==4)throw Error('Expected four Catch Up retrieval questions');
     const questions=stage.questions.map((old,i)=>{
-      if(i===3)return old;
       const row=curriculum.retrieval[i];
+      if(i===3){
+        const pilot=curriculum.pilotDelivery;
+        if(!pilot)return old;
+        const model=pilot.q4Model;
+        return {id:old.id,kind:"selfcheck",prompt:row.question,answer:model.code+"\n"+model.note,feedback:"",source_question_id:row.question_id,centralWorked:model};
+      }
       if(i===2&&curriculum.pilotDelivery?.selected.questionRefs.includes(row.question_id)){
         // Keep the existing choice interaction and distractors; only change the
         // central prompt, correct answer and feedback. Reject ambiguous choices.

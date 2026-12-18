@@ -25,7 +25,7 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def connect(data, source, lesson, pilot_q3=False):
+def connect(data, source, lesson, pilot_q3=False, pilot_q4=False):
     original = copy.deepcopy(data)
     assert source["id"] == f"j277-{lesson:03d}"
     assert source["provenance"]["reference_register"] == "data/database/catchup.csv"
@@ -38,10 +38,10 @@ def connect(data, source, lesson, pilot_q3=False):
         # Q4 and unregistered Q3 remain the classroom print task, rather than
         # replacing a richer written challenge with a digital fallback.
         expected = f"J277-L{lesson:03d}-Q{i+1}"
-        if i == 3 or (i == 2 and q["kind"] != "selfcheck" and not pilot_q3):
+        if (i == 3 and not pilot_q4) or (i == 2 and q["kind"] != "selfcheck" and not pilot_q3):
             continue
         assert ref == expected and q["id"] == a["id"]
-        assert q["kind"] == ("choice" if i == 2 and pilot_q3 else ("truefalse", "choice", "selfcheck")[i])
+        assert q["kind"] == ("choice" if i == 2 and pilot_q3 else ("truefalse", "choice", "selfcheck", "selfcheck")[i])
         assert isinstance(a["answer"], str) and a["answer"].strip()
         record = dict(data["printDoNow"][i])
         record.update(question=q["prompt"], answer=a["answer"])
@@ -50,11 +50,15 @@ def connect(data, source, lesson, pilot_q3=False):
             record["options"] = q["options"]
         else:
             record.pop("options", None)
+        if i == 3:
+            model = a["centralWorked"]
+            assert a["answer"] == model["code"]+"\n"+model["note"]
+            record["centralWorked"] = model
         data["printDoNow"][i] = record
         refs.append(ref)
     data["r"] = [(q["question"], q["answer"]) for q in data["printDoNow"]]
-    assert len(refs) in (2, 3)
-    assert data["printDoNow"][3] == original["printDoNow"][3]
+    assert len(refs) in ((4,) if pilot_q4 else (2, 3))
+    if not pilot_q4: assert data["printDoNow"][3] == original["printDoNow"][3]
     assert {k:v for k,v in data.items() if k not in ("printDoNow", "r")} == {
         k:v for k,v in original.items() if k not in ("printDoNow", "r")}
     return refs
