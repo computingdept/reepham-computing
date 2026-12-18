@@ -105,12 +105,13 @@ def first(p,n,d,issues):
         P.t(p,label,x,99,8,True);B.line(p,x+len(label)*5+6,99,x+w)
     sec(p,"Do Now - Four retrieval questions",124)
     P.t(p,"BLACK PEN: answer four questions before checking the answers.",45,144,8.0)
-    slots=[(160,205),(215,294),(308,348),(362,414)]
+    worked=bool(d['printDoNow'][3].get('centralWorked'))
+    slots=[(160,201),(211,289),(300,334),(340,418)] if worked else [(160,205),(215,294),(308,348),(362,414)]
     for i,q in enumerate(d["printDoNow"]):
         top,bottom=slots[i]
         area=bottom-top
         body=normal(q["question"])
-        ans=7 if i==3 else (11 if i==1 else 14)
+        ans=24 if i==3 and worked else (7 if i==3 else (11 if i==1 else 14))
         if i==1:
             textblock(p,str(i+1)+". "+body,45,top,490,27,8.2,7.5,False,issues,"do-now-q2")
             options=q.get("options",[])
@@ -123,7 +124,7 @@ def first(p,n,d,issues):
             rule(p,top+64,1)
         else:
             textblock(p,str(i+1)+". "+body,45,top,495,area-ans,8.15,7.1,False,issues,"do-now-q"+str(i+1))
-            rule(p,bottom-ans,1 if i==3 else 2,step=12)
+            rule(p,bottom-ans,3 if i==3 and worked else (1 if i==3 else 2),step=10 if i==3 and worked else 12)
     sec(p,"Today's objectives",426)
     G.card(p,45,445,501,51,PALE)
     textblock(p," ".join(d.get("o",[])),54,458,482,31,8.1,7.2,False,issues,"objectives")

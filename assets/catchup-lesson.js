@@ -329,14 +329,15 @@
     }
     function renderQuestion(q,index){
       const box=$('section','catchup-question');
-      box.append($('h3','',(index+1)+'. '+q.prompt));
+      const heading=$('h3','',(index+1)+'. '+q.prompt);if(q.centralWorked)heading.style.whiteSpace='pre-line';box.append(heading);
       const value=read(q,state);
       const answerMount=$('div','catchup-input');
       if(q.kind==='selfcheck'){
         answerMount.append($('p','catchup-hint','Recall the answer first. Say it aloud or write it down, then compare with the model.'));
         const details=$('details','catchup-model');
         details.open=!!state.checked[q.id];
-        details.append($('summary','','Reveal model answer'),$('p','',q.answer));
+        details.append($('summary','','Reveal model answer'));
+        if(q.centralWorked){for(const step of q.centralWorked.steps){details.append($('strong','',step.title));for(const block of step.blocks){const el=$((block.type==='code'?'pre':'p'),'',block.text);if(block.type==='code')el.style.whiteSpace='pre-wrap';details.append(el);}}details.append($('p','',q.centralWorked.note));}else details.append($('p','',q.answer));
         if(q.feedback)details.append($('p','',q.feedback));
         const judgments=$('div','catchup-actions');
         for(const [label,judgment] of [['I got it right','correct'],['I need to review','review']]){

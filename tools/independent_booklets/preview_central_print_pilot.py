@@ -35,7 +35,7 @@ def main():
     original=gold.source(n)
     baseline=copy.deepcopy(original)
     current=copy.deepcopy(original)
-    used=connect(current,source,n)
+    used=connect(current,source,n,pilot_q3=True,pilot_q4=True)
     assert used==refs["retrieval"]["question_ids"]
     # Stable record relationships, not matching text. These are the selected
     # database-owned values from the same resolver as Lesson and Learn.
@@ -47,7 +47,7 @@ def main():
             "dependencies":shared["dependencies"],"unconnected":shared["unconnected"]}
     permitted={"printDoNow","r","o","c","v"}
     assert {k:v for k,v in current.items() if k not in permitted}=={k:v for k,v in original.items() if k not in permitted}
-    assert current["printDoNow"][3]==original["printDoNow"][3]
+    assert current["printDoNow"][3]["centralWorked"]["code"] in current["printDoNow"][3]["answer"]
     # Four-page renderer is unchanged. Retain both versions and full source
     # mismatch/overflow reports rather than silently reduce content or font.
     results={}
@@ -70,7 +70,7 @@ def main():
         results[label]={"pdf":dest.name,"pages":4,"issues":issues}
     result={"status":"review_only","id":"j277-155","shared_retrieval":used,
         "learning_reconciliation":report,"source_hashes":source["sources"],
-        "preserved_legacy_sections":["Code First","worked examples","guided and independent practice","visuals","marking guidance","Q4"],
+        "preserved_legacy_sections":["Code First","worked examples","guided and independent practice","visuals","marking guidance"],
         "existing_print_slot_limits":{"objectives":"all_selected_or_flag_overflow","knowledge":5,"vocabulary":4},
         "outputs":results,"visual_review_required":True}
     (out/"report.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")

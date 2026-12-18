@@ -127,7 +127,7 @@ async function main(){
       const shared=central.resolvePilotDelivery(sources,id,course.toUpperCase());
       const selected=shared.selected;
       assert(JSON.stringify(payload.objectives)===JSON.stringify(selected.objectives),'Shared objective parity');
-      assert(JSON.stringify(payload.stages[0].questions.filter((q,i)=>i<2||(i===2&&q.kind==='selfcheck')).map(q=>q.source_question_id))===JSON.stringify(selected.questionRefs),'Shared retrieval parity');
+      assert(JSON.stringify(payload.stages[0].questions.filter(q=>selected.questionRefs.includes(q.source_question_id)).map(q=>q.source_question_id))===JSON.stringify(selected.questionRefs),'Shared retrieval parity');
       payload.shared_selection={references:shared.references,objectives:selected.objectives,knowledge:selected.concepts,vocabulary:selected.vocab,dependencies:shared.records.map(({table,key,consumers})=>({table,key,consumers})),unconnected:shared.unconnected};
       assert(JSON.stringify(payload.stages[1].blocks.find(b=>b.title==='Essential knowledge').items)===JSON.stringify(selected.concepts.map(([t,v])=>String(t).replace(/\s+/g,' ').trim()+' — '+String(v).replace(/\s+/g,' ').trim())),'Shared knowledge parity');
     }
