@@ -411,51 +411,59 @@
           if(rendered.length){
             var sheet=document.createElement("link");
             sheet.rel="stylesheet";
-            sheet.href="/assets/rhs-youdo/exam-feedback-preview.css?v=20261216-feedback13";
+            sheet.href="/assets/rhs-youdo/exam-feedback-preview.css?v=20261218-float1";
             await new Promise((resolve,reject)=>{sheet.onload=resolve;sheet.onerror=()=>{sheet.remove();reject(Error("Feedback stylesheet unavailable"));};document.head.append(sheet);});
             rendered.forEach(([q,html])=>q.studentModelMarkup=html);
           }
         }
       }catch(error){console.warn("J277 feedback pilot: existing answer retained",error);}
     }
-    // Teacher-only banded-response pilot: one previously reviewed PEE example.
-    if(lessonId==="155"&&new URLSearchParams(location.search).get("exam-feedback")==="1"){
+    // Teacher-only PEE preview: exact mapped IDs with stored band guidance.
+    // RHS-J277-015 remains held for its existing wording review.
+    var peeIds=lessonId==="141"?["RHS-J277-084","RHS-J277-178"]:lessonId==="155"?["RHS-J277-130"]:[];
+    if(peeIds.length&&new URLSearchParams(location.search).get("exam-feedback")==="1"){
       try{
-        var target=mapped.find(q=>q.id==="RHS-J277-130");
-        var record=bank.get("RHS-J277-130");
-        if(!target||!record||target.marks!==8||record.visual_status!=="not_required"||
-           target.figure||target.answerFigure||target.workedAnswer||target.visualPending||
-           target.question!==record.rhs_question_text||target.rule!==record.rhs_verified_marking_rule)
-          throw Error("Banded response mapping changed");
         var [banded,bandResponse]=await Promise.all([
-          import("/assets/rhs-youdo/banded-response-preview.mjs?v=20261216-band2"),
+          import("/assets/rhs-youdo/banded-response-preview.mjs?v=20261218-float1"),
           fetch("/data/exam-questions/banded-response-preview.json",{cache:"no-store"})
         ]);
         if(!bandResponse.ok)throw Error("Banded response configuration unavailable");
-        var bandConfigs=await bandResponse.json();
-        var bandConfig=bandConfigs[target.id];
-        if(bandConfig?.range_status!=="stored_guidance"||bandConfig?.teaching_annotations?.kind!=="PEE")
-          throw Error("Banded response configuration requires review");
-        var bandTemplate=document.createElement("template");
-        bandTemplate.innerHTML=banded.bandedResponseMarkup(record,bandConfig);
-        if(!bandTemplate.content.querySelector(".rhs-banded-response")||
-           !bandTemplate.content.querySelector(".rhs-band-teaching-legend")||
-           bandTemplate.content.querySelector(".rhs-award-tick"))
-          throw Error("Banded response presentation requires review");
-        var bandSheets=["unannotated-model-answer.css?v=20261216-model1","banded-response-preview.css?v=20261216-band2"].map(url=>{
-          var sheet=document.createElement("link");
-          sheet.rel="stylesheet";
-          sheet.href="/assets/rhs-youdo/"+url;
-          return sheet;
-        });
-        try{
-          await Promise.all(bandSheets.map(sheet=>new Promise((resolve,reject)=>{
-            sheet.onload=resolve;sheet.onerror=()=>reject(Error("Banded stylesheet unavailable"));
-            document.head.append(sheet);
-          })));
-        }catch(error){bandSheets.forEach(sheet=>sheet.remove());throw error;}
-        target.studentModelMarkup=bandTemplate.innerHTML;
-        target.bandedModel=true;
+        var bandConfigs=await bandResponse.json(),peePlans=[];
+        for(var id of peeIds){
+          try{
+            var matches=mapped.filter(q=>q.id===id),target=matches[0],record=bank.get(id);
+            if(matches.length!==1||!record||target.marks!==8||Number(record.marks)!==8||record.visual_status!=="not_required"||
+               target.figure||target.answerFigure||target.workedAnswer||target.visualPending||
+               target.question!==record.rhs_question_text||target.answer!==record.rhs_verified_answer_points||target.rule!==record.rhs_verified_marking_rule)
+              throw Error("Banded response mapping changed");
+            var bandConfig=bandConfigs[id];
+            if(bandConfig?.range_status!=="stored_guidance"||bandConfig?.teaching_annotations?.kind!=="PEE")
+              throw Error("Banded response configuration requires review");
+            var bandTemplate=document.createElement("template");
+            bandTemplate.innerHTML=banded.bandedResponseMarkup(record,bandConfig);
+            if(!bandTemplate.content.querySelector(".rhs-banded-response")||
+               !bandTemplate.content.querySelector(".rhs-band-teaching-legend")||
+               bandTemplate.content.querySelectorAll(".rhs-band-teaching-target").length!==bandConfig.teaching_annotations.labels.length||
+               bandTemplate.content.querySelector(".rhs-award-tick"))
+              throw Error("Banded response presentation requires review");
+            peePlans.push([target,bandTemplate.innerHTML]);
+          }catch(error){console.warn("J277 PEE preview: existing answer retained",id,error);}
+        }
+        if(peePlans.length){
+          var bandSheets=["unannotated-model-answer.css?v=20261216-model1","banded-response-preview.css?v=20261218-float1"].map(url=>{
+            var sheet=document.createElement("link");
+            sheet.rel="stylesheet";
+            sheet.href="/assets/rhs-youdo/"+url;
+            return sheet;
+          });
+          try{
+            await Promise.all(bandSheets.map(sheet=>new Promise((resolve,reject)=>{
+              sheet.onload=resolve;sheet.onerror=()=>reject(Error("Banded stylesheet unavailable"));
+              document.head.append(sheet);
+            })));
+          }catch(error){bandSheets.forEach(sheet=>sheet.remove());throw error;}
+          peePlans.forEach(([target,markup])=>{target.studentModelMarkup=markup;target.bandedModel=true;});
+        }
       }catch(error){console.warn("J277 banded feedback pilot: existing answer retained",error);}
     }
     // Teacher opt-in: one existing linked programming alternative, no new answers.
