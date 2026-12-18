@@ -2,9 +2,9 @@
   "manifest": {
     "schema_version": 1,
     "counts": {
-      "challenges": 74,
-      "implementations": 74,
-      "tests": 252
+      "challenges": 81,
+      "implementations": 81,
+      "tests": 273
     },
     "state": "h446_isolated_pilot"
   },
@@ -378,6 +378,41 @@
       "id": "h446-pilot-074",
       "title": "Recursive nested boxes",
       "story": "A storage box can contain one other box or no box. Create a Box class with a constructor Box(Box inner), where null represents no inner box. CountBoxes() must recursively return the number of boxes in the chain, including the current box. Assume chains are finite and contain no cycles. Construct a chain of three boxes and display the count."
+    },
+    {
+      "id": "h446-pilot-075",
+      "title": "Array inventory",
+      "story": "A shop counts the stock of four products. Write a program that reads four non-negative whole numbers, one per line, into an array. Traverse the array to find and display the smallest stock count followed by the largest, on separate lines."
+    },
+    {
+      "id": "h446-pilot-076",
+      "title": "Fixed-capacity ordered list",
+      "story": "A fixed-size array of five whole-number slots stores a list in its current order. Only the first count slots contain active entries. Write Insert and Remove functions to insert at a zero-based position (including the end) and remove an existing position. Shift entries to preserve order and update count by reference. Return false without changes for invalid positions or a full array on insertion. Display active entries separated by spaces, or Empty if none. Start with 10, 20, 30; insert 15 at position 1, remove position 2 and display."
+    },
+    {
+      "id": "h446-pilot-077",
+      "title": "Classroom seating editor",
+      "story": "A classroom stores pupil IDs in a two-dimensional array with two rows and five seats per row. In row 1, only the first count seats are occupied, with no gaps. Write Insert and Remove functions to edit a chosen row at a zero-based seat position; shift within that row and update its occupied count by reference. Return false for an invalid position, or insertion into a full row. Assume row index is valid. Display the active IDs in row 1 separated by spaces, or Empty. Start with 11, 22, 33 in row 1; insert ID 44 at position 1, remove position 2 and display the row."
+    },
+    {
+      "id": "h446-pilot-078",
+      "title": "Warehouse stock editor",
+      "story": "A warehouse stores item IDs in a three-dimensional array indexed by aisle, shelf and slot: two aisles, two shelves per aisle and five slots per shelf. For the selected shelf, only the first count slots are active. Write Insert and Remove functions to edit a shelf, shifting only within that shelf and updating count by reference. Return false for invalid positions or insertion when full. Assume aisle and shelf indices are valid. Display the active IDs separated by spaces, or Empty. On aisle 1, shelf 0, start with 101, 202, 303; insert 404 at position 1, remove position 2 and display."
+    },
+    {
+      "id": "h446-pilot-079",
+      "title": "Student record collection",
+      "story": "Create a StudentRecord struct containing a whole-number Id and a string Name. Create a Register class that stores student records in insertion order. Add(StudentRecord student) returns false for a duplicate ID, otherwise adds the record and returns true. Remove(int id) removes the matching record and returns true, or false if absent. Display() prints each remaining record as id:name, one per line, or Empty if there are none. Demonstrate adding 1:Ada and 2:Ben, removing ID 1, then displaying the register."
+    },
+    {
+      "id": "h446-pilot-080",
+      "title": "Editable shopping list",
+      "story": "Create a ShoppingList class with a list of item names. Insert(int index, string item) inserts at a zero-based position, including at the end, returning true if the index is valid or false otherwise. RemoveAt(int index) removes an existing position and returns true, or false if invalid. Display() prints all items in order, one per line, or Empty if there are none. Demonstrate inserting Milk at 0, Bread at 1, Eggs at 1, then removing position 0 and displaying the result."
+    },
+    {
+      "id": "h446-pilot-081",
+      "title": "Coordinate history",
+      "story": "A drawing program records positions as pairs of whole-number coordinates. Create a CoordinateHistory class storing a List<(int x, int y)>. Insert(int index, int x, int y) inserts a coordinate pair at a valid zero-based position, including the end. Replace(int index, int x, int y) replaces an existing pair. RemoveAt(int index) removes an existing pair. Each operation returns true on success or false for an invalid index without changing the history. Display() prints each pair as x,y on its own line, or Empty. Demonstrate inserting (2,3) at 0 and (4,5) at 1, replacing position 0 with (7,8), inserting (0,1) at 1, removing position 2 and displaying the history."
     }
   ],
   "implementations": [
@@ -9920,6 +9955,834 @@
           {
             "requirement_index": 2,
             "guidance": "Build the chain from the innermost box outwards."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-075-csharp",
+      "challenge_id": "h446-pilot-075",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 1,
+        "topic": "One-dimensional arrays",
+        "req": [
+          "Create an integer array and store four inputs.",
+          "Traverse the array to find its minimum and maximum.",
+          "Display minimum then maximum."
+        ],
+        "hints": [
+          "Use an array of length four and an input loop.",
+          "Initialise both extremes from the first element and compare the remaining elements.",
+          "Print the two results after traversal."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "8, 2, 12, 5 (one per line)",
+            "expected": "2\n12",
+            "execution": {
+              "stdin": "8\n2\n12\n5\n",
+              "stdout": "2\n12"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "0, 0, 0, 0 (one per line)",
+            "expected": "0\n0",
+            "execution": {
+              "stdin": "0\n0\n0\n0\n",
+              "stdout": "0\n0"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "9, 7, 7, 1 (one per line)",
+            "expected": "1\n9",
+            "execution": {
+              "stdin": "9\n7\n7\n1\n",
+              "stdout": "1\n9"
+            }
+          }
+        ],
+        "reference": "int[] values = new int[4];\nfor (int i = 0; i < values.Length; i++)\n{\n    // Access an element\n}",
+        "starter": "using System;\n\nclass Program\n{\n    // Implement required methods if needed\n\n    static void Main()\n    {\n        // Read four stock counts into an array, find extremes and display them\n    }\n}",
+        "code": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int[] stock = new int[4];\n        for (int i = 0; i < stock.Length; i++) stock[i] = int.Parse(Console.ReadLine());\n        int min = stock[0], max = stock[0];\n        for (int i = 1; i < stock.Length; i++)\n        {\n            if (stock[i] < min) min = stock[i];\n            if (stock[i] > max) max = stock[i];\n        }\n        Console.WriteLine(min);\n        Console.WriteLine(max);\n    }\n}",
+        "design": [
+          "Create and fill array",
+          "Initialise minimum and maximum",
+          "Traverse remaining elements and update extremes",
+          "Display minimum and maximum"
+        ],
+        "trace": {
+          "scenario": "For stock [8,2,12,5], record min and max after each element is considered.",
+          "headers": [
+            "Index",
+            "stock[i]",
+            "min",
+            "max"
+          ],
+          "rows": [
+            [
+              "0",
+              "8",
+              "8",
+              "8"
+            ],
+            [
+              "1",
+              "2",
+              "2",
+              "8"
+            ],
+            [
+              "2",
+              "12",
+              "2",
+              "12"
+            ],
+            [
+              "3",
+              "5",
+              "2",
+              "12"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "One-dimensional arrays"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use an array of length four and an input loop."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Initialise both extremes from the first element and compare the remaining elements."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Print the two results after traversal."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-076-csharp",
+      "challenge_id": "h446-pilot-076",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Logical array insertion and removal",
+        "req": [
+          "Use a one-dimensional array with a separate logical count.",
+          "Implement Insert and Remove with ref count, valid index checks and shifting within the selected list.",
+          "Display only the active entries in order and demonstrate the required edits."
+        ],
+        "hints": [
+          "Allocate fixed capacity and treat the first count positions as active.",
+          "Shift right from the end to insert and left from the removed position to delete. Change count only on success.",
+          "Traverse from zero to count minus one; ignore unused slots."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Start 10, 20, 30; insert 15 at 1; remove 2",
+            "expected": "10 15 30",
+            "execution": {
+              "stdin": "",
+              "stdout": "10 15 30",
+              "main": "int[] values = new int[5]; values[0] = 10; values[1] = 20; values[2] = 30; int count = 3; Insert(values, ref count, 1, 15); Remove(values, ref count, 2); Show(values, count);"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Empty storage; remove 0; insert 9 at 0",
+            "expected": "False\nTrue\n9",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\nTrue\n9",
+              "main": "int[] values = new int[5];  int count = 0; Console.WriteLine(Remove(values, ref count, 0)); Console.WriteLine(Insert(values, ref count, 0, 9)); Show(values, count);"
+            }
+          },
+          {
+            "type": "Full and invalid",
+            "input": "Full storage; insert at end; remove -1",
+            "expected": "False\nFalse\n1 2 3 4 5",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\nFalse\n1 2 3 4 5",
+              "main": "int[] values = new int[5]; values[0] = 1; values[1] = 2; values[2] = 3; values[3] = 4; values[4] = 5; int count = 5; Console.WriteLine(Insert(values, ref count, 5, 6)); Console.WriteLine(Remove(values, ref count, -1)); Show(values, count);"
+            }
+          }
+        ],
+        "reference": "static bool Insert(int[] values, ref int count, int index, int value)\n{\n    // Check capacity, shift and update count\n    return false;\n}",
+        "starter": "using System;\n\nclass Program\n{\n    // Implement required methods if needed\n\n    static void Main()\n    {\n        int[] values = new int[5]; values[0] = 10; values[1] = 20; values[2] = 30; int count = 3;\n        // Call Insert and Remove, then display active entries\n    }\n}",
+        "code": "using System;\n\nclass Program\n{\n    static bool Insert(int[] values, ref int count, int index, int value)\n    {\n        if (index < 0 || index > count || count == values.Length) return false;\n        for (int i = count; i > index; i--) values[i] = values[i - 1];\n        values[index] = value;\n        count++;\n        return true;\n    }\n    static bool Remove(int[] values, ref int count, int index)\n    {\n        if (index < 0 || index >= count) return false;\n        for (int i = index; i < count - 1; i++) values[i] = values[i + 1];\n        count--;\n        return true;\n    }\n    static void Show(int[] values, int count)\n    {\n        if (count == 0) { Console.WriteLine(\"Empty\"); return; }\n        for (int i = 0; i < count; i++)\n        {\n            if (i > 0) Console.Write(\" \");\n            Console.Write(values[i]);\n        }\n        Console.WriteLine();\n    }\n\n    static void Main()\n    {\n        int[] values = new int[5]; values[0] = 10; values[1] = 20; values[2] = 30; int count = 3;\n        Insert(values, ref count, 1, 15);\n        Remove(values, ref count, 2);\n        Show(values, count);\n    }\n}",
+        "design": [
+          "Initialise fixed storage and active count",
+          "Validate insertion; shift right and insert",
+          "Validate removal; shift left",
+          "Display only active entries"
+        ],
+        "trace": {
+          "scenario": "Trace the specified edits to the active entries. Record count and logical contents after each complete operation; unused physical slots are ignored.",
+          "headers": [
+            "Operation",
+            "count",
+            "Active entries"
+          ],
+          "rows": [
+            [
+              "Initial",
+              "3",
+              "10, 20, 30"
+            ],
+            [
+              "Insert",
+              "4",
+              "10, 15, 20, 30"
+            ],
+            [
+              "Remove",
+              "3",
+              "10, 15, 30"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Logical array insertion and removal"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Allocate fixed capacity and treat the first count positions as active."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Shift right from the end to insert and left from the removed position to delete. Change count only on success."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Traverse from zero to count minus one; ignore unused slots."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-077-csharp",
+      "challenge_id": "h446-pilot-077",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Two-dimensional arrays",
+        "req": [
+          "Use a two-dimensional array with a separate logical count.",
+          "Implement Insert and Remove with ref count, valid index checks and shifting within the selected row.",
+          "Display only the active entries in order and demonstrate the required edits."
+        ],
+        "hints": [
+          "Allocate fixed capacity and treat the first count positions as active.",
+          "Shift right from the end to insert and left from the removed position to delete. Change count only on success.",
+          "Traverse from zero to count minus one; ignore unused slots."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Start 11, 22, 33; insert 44 at 1; remove 2",
+            "expected": "11 44 33",
+            "execution": {
+              "stdin": "",
+              "stdout": "11 44 33",
+              "main": "int[,] values = new int[2, 5]; values[1, 0] = 11; values[1, 1] = 22; values[1, 2] = 33; int count = 3; Insert(values, 1, ref count, 1, 44); Remove(values, 1, ref count, 2); Show(values, 1, count);"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Empty storage; remove 0; insert 9 at 0",
+            "expected": "False\nTrue\n9",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\nTrue\n9",
+              "main": "int[,] values = new int[2, 5];  int count = 0; Console.WriteLine(Remove(values, 1, ref count, 0)); Console.WriteLine(Insert(values, 1, ref count, 0, 9)); Show(values, 1, count);"
+            }
+          },
+          {
+            "type": "Full and invalid",
+            "input": "Full storage; insert at end; remove -1",
+            "expected": "False\nFalse\n1 2 3 4 5",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\nFalse\n1 2 3 4 5",
+              "main": "int[,] values = new int[2, 5]; values[1, 0] = 1; values[1, 1] = 2; values[1, 2] = 3; values[1, 3] = 4; values[1, 4] = 5; int count = 5; Console.WriteLine(Insert(values, 1, ref count, 5, 6)); Console.WriteLine(Remove(values, 1, ref count, -1)); Show(values, 1, count);"
+            }
+          }
+        ],
+        "reference": "static bool Insert(int[,] values, int row, ref int count, int index, int value)\n{\n    // Check capacity, shift and update count\n    return false;\n}",
+        "starter": "using System;\n\nclass Program\n{\n    // Implement required methods if needed\n\n    static void Main()\n    {\n        int[,] values = new int[2, 5]; values[1, 0] = 11; values[1, 1] = 22; values[1, 2] = 33; int count = 3;\n        // Call Insert and Remove, then display active entries\n    }\n}",
+        "code": "using System;\n\nclass Program\n{\n    static bool Insert(int[,] values, int row, ref int count, int index, int value)\n    {\n        if (index < 0 || index > count || count == values.GetLength(1)) return false;\n        for (int i = count; i > index; i--) values[row, i] = values[row, i - 1];\n        values[row, index] = value;\n        count++;\n        return true;\n    }\n    static bool Remove(int[,] values, int row, ref int count, int index)\n    {\n        if (index < 0 || index >= count) return false;\n        for (int i = index; i < count - 1; i++) values[row, i] = values[row, i + 1];\n        count--;\n        return true;\n    }\n    static void Show(int[,] values, int row, int count)\n    {\n        if (count == 0) { Console.WriteLine(\"Empty\"); return; }\n        for (int i = 0; i < count; i++)\n        {\n            if (i > 0) Console.Write(\" \");\n            Console.Write(values[row, i]);\n        }\n        Console.WriteLine();\n    }\n\n    static void Main()\n    {\n        int[,] values = new int[2, 5]; values[1, 0] = 11; values[1, 1] = 22; values[1, 2] = 33; int count = 3;\n        Insert(values, 1, ref count, 1, 44);\n        Remove(values, 1, ref count, 2);\n        Show(values, 1, count);\n    }\n}",
+        "design": [
+          "Initialise fixed storage and active count",
+          "Validate insertion; shift right and insert",
+          "Validate removal; shift left",
+          "Display only active entries"
+        ],
+        "trace": {
+          "scenario": "Trace the specified edits to the active entries. Record count and logical contents after each complete operation; unused physical slots are ignored.",
+          "headers": [
+            "Operation",
+            "count",
+            "Active entries"
+          ],
+          "rows": [
+            [
+              "Initial",
+              "3",
+              "11, 22, 33"
+            ],
+            [
+              "Insert",
+              "4",
+              "11, 44, 22, 33"
+            ],
+            [
+              "Remove",
+              "3",
+              "11, 44, 33"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Two-dimensional arrays"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Allocate fixed capacity and treat the first count positions as active."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Shift right from the end to insert and left from the removed position to delete. Change count only on success."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Traverse from zero to count minus one; ignore unused slots."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-078-csharp",
+      "challenge_id": "h446-pilot-078",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Three-dimensional arrays",
+        "req": [
+          "Use a three-dimensional array with a separate logical count.",
+          "Implement Insert and Remove with ref count, valid index checks and shifting within the selected shelf.",
+          "Display only the active entries in order and demonstrate the required edits."
+        ],
+        "hints": [
+          "Allocate fixed capacity and treat the first count positions as active.",
+          "Shift right from the end to insert and left from the removed position to delete. Change count only on success.",
+          "Traverse from zero to count minus one; ignore unused slots."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Start 101, 202, 303; insert 404 at 1; remove 2",
+            "expected": "101 404 303",
+            "execution": {
+              "stdin": "",
+              "stdout": "101 404 303",
+              "main": "int[,,] values = new int[2, 2, 5]; values[1, 0, 0] = 101; values[1, 0, 1] = 202; values[1, 0, 2] = 303; int count = 3; Insert(values, 1, 0, ref count, 1, 404); Remove(values, 1, 0, ref count, 2); Show(values, 1, 0, count);"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Empty storage; remove 0; insert 9 at 0",
+            "expected": "False\nTrue\n9",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\nTrue\n9",
+              "main": "int[,,] values = new int[2, 2, 5];  int count = 0; Console.WriteLine(Remove(values, 1, 0, ref count, 0)); Console.WriteLine(Insert(values, 1, 0, ref count, 0, 9)); Show(values, 1, 0, count);"
+            }
+          },
+          {
+            "type": "Full and invalid",
+            "input": "Full storage; insert at end; remove -1",
+            "expected": "False\nFalse\n1 2 3 4 5",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\nFalse\n1 2 3 4 5",
+              "main": "int[,,] values = new int[2, 2, 5]; values[1, 0, 0] = 1; values[1, 0, 1] = 2; values[1, 0, 2] = 3; values[1, 0, 3] = 4; values[1, 0, 4] = 5; int count = 5; Console.WriteLine(Insert(values, 1, 0, ref count, 5, 6)); Console.WriteLine(Remove(values, 1, 0, ref count, -1)); Show(values, 1, 0, count);"
+            }
+          }
+        ],
+        "reference": "static bool Insert(int[,,] values, int aisle, int shelf, ref int count, int index, int value)\n{\n    // Check capacity, shift and update count\n    return false;\n}",
+        "starter": "using System;\n\nclass Program\n{\n    // Implement required methods if needed\n\n    static void Main()\n    {\n        int[,,] values = new int[2, 2, 5]; values[1, 0, 0] = 101; values[1, 0, 1] = 202; values[1, 0, 2] = 303; int count = 3;\n        // Call Insert and Remove, then display active entries\n    }\n}",
+        "code": "using System;\n\nclass Program\n{\n    static bool Insert(int[,,] values, int aisle, int shelf, ref int count, int index, int value)\n    {\n        if (index < 0 || index > count || count == values.GetLength(2)) return false;\n        for (int i = count; i > index; i--) values[aisle, shelf, i] = values[aisle, shelf, i - 1];\n        values[aisle, shelf, index] = value;\n        count++;\n        return true;\n    }\n    static bool Remove(int[,,] values, int aisle, int shelf, ref int count, int index)\n    {\n        if (index < 0 || index >= count) return false;\n        for (int i = index; i < count - 1; i++) values[aisle, shelf, i] = values[aisle, shelf, i + 1];\n        count--;\n        return true;\n    }\n    static void Show(int[,,] values, int aisle, int shelf, int count)\n    {\n        if (count == 0) { Console.WriteLine(\"Empty\"); return; }\n        for (int i = 0; i < count; i++)\n        {\n            if (i > 0) Console.Write(\" \");\n            Console.Write(values[aisle, shelf, i]);\n        }\n        Console.WriteLine();\n    }\n\n    static void Main()\n    {\n        int[,,] values = new int[2, 2, 5]; values[1, 0, 0] = 101; values[1, 0, 1] = 202; values[1, 0, 2] = 303; int count = 3;\n        Insert(values, 1, 0, ref count, 1, 404);\n        Remove(values, 1, 0, ref count, 2);\n        Show(values, 1, 0, count);\n    }\n}",
+        "design": [
+          "Initialise fixed storage and active count",
+          "Validate insertion; shift right and insert",
+          "Validate removal; shift left",
+          "Display only active entries"
+        ],
+        "trace": {
+          "scenario": "Trace the specified edits to the active entries. Record count and logical contents after each complete operation; unused physical slots are ignored.",
+          "headers": [
+            "Operation",
+            "count",
+            "Active entries"
+          ],
+          "rows": [
+            [
+              "Initial",
+              "3",
+              "101, 202, 303"
+            ],
+            [
+              "Insert",
+              "4",
+              "101, 404, 202, 303"
+            ],
+            [
+              "Remove",
+              "3",
+              "101, 404, 303"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Three-dimensional arrays"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Allocate fixed capacity and treat the first count positions as active."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Shift right from the end to insert and left from the removed position to delete. Change count only on success."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Traverse from zero to count minus one; ignore unused slots."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-079-csharp",
+      "challenge_id": "h446-pilot-079",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 1,
+        "topic": "Records and collections",
+        "req": [
+          "Define StudentRecord with Id and Name fields and a Register holding a List<StudentRecord>.",
+          "Implement Add and Remove with duplicate and missing-ID checks.",
+          "Implement Display and demonstrate the specified operations."
+        ],
+        "hints": [
+          "Use a struct to group the two fields and a typed list inside Register.",
+          "Traverse by ID; remove by index when a match is found.",
+          "Traverse remaining records in order and print one record per line."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Add 1:Ada, 2:Ben; remove 1; display",
+            "expected": "2:Ben",
+            "execution": {
+              "stdin": "",
+              "stdout": "2:Ben",
+              "main": "Register r = new Register(); r.Add(new StudentRecord { Id=1, Name=\"Ada\" }); r.Add(new StudentRecord { Id=2, Name=\"Ben\" }); r.Remove(1); r.Display();"
+            }
+          },
+          {
+            "type": "Duplicate and missing",
+            "input": "Add 1:Ada twice; remove 9; display",
+            "expected": "True\nFalse\nFalse\n1:Ada",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\nFalse\nFalse\n1:Ada",
+              "main": "Register r = new Register(); Console.WriteLine(r.Add(new StudentRecord { Id=1, Name=\"Ada\" })); Console.WriteLine(r.Add(new StudentRecord { Id=1, Name=\"Other\" })); Console.WriteLine(r.Remove(9)); r.Display();"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Display empty register",
+            "expected": "Empty",
+            "execution": {
+              "stdin": "",
+              "stdout": "Empty",
+              "main": "Register r = new Register(); r.Display();"
+            }
+          }
+        ],
+        "reference": "struct StudentRecord\n{\n    public int Id;\n    public string Name;\n}\n// Use a List<StudentRecord> to store records.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nstruct StudentRecord\n{\n    public int Id;\n    public string Name;\n}\nclass Register\n{\n    private List<StudentRecord> students = new List<StudentRecord>();\n    // Implement Add, Remove and Display\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Create register, add two records, remove one and display\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nstruct StudentRecord\n{\n    public int Id;\n    public string Name;\n}\nclass Register\n{\n    private List<StudentRecord> students = new List<StudentRecord>();\n    public bool Add(StudentRecord student)\n    {\n        foreach (StudentRecord current in students)\n            if (current.Id == student.Id) return false;\n        students.Add(student);\n        return true;\n    }\n    public bool Remove(int id)\n    {\n        for (int i = 0; i < students.Count; i++)\n            if (students[i].Id == id) { students.RemoveAt(i); return true; }\n        return false;\n    }\n    public void Display()\n    {\n        if (students.Count == 0) Console.WriteLine(\"Empty\");\n        foreach (StudentRecord student in students)\n            Console.WriteLine(student.Id + \":\" + student.Name);\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        Register register = new Register();\n        register.Add(new StudentRecord { Id = 1, Name = \"Ada\" });\n        register.Add(new StudentRecord { Id = 2, Name = \"Ben\" });\n        register.Remove(1);\n        register.Display();\n    }\n}",
+        "classes": [
+          {
+            "name": "StudentRecord",
+            "fields": [
+              "+ Id : int",
+              "+ Name : string"
+            ],
+            "methods": []
+          },
+          {
+            "name": "Register",
+            "fields": [
+              "− students : List<StudentRecord>"
+            ],
+            "methods": [
+              "+ Add(student) : bool",
+              "+ Remove(id) : bool",
+              "+ Display() : void"
+            ],
+            "association": "Register holds many StudentRecord values"
+          }
+        ],
+        "trace": {
+          "scenario": "Start with an empty register. Add Ada, add Ben, remove ID 1. Record return and stored records after each call.",
+          "headers": [
+            "Operation",
+            "Return",
+            "students"
+          ],
+          "rows": [
+            [
+              "Construct",
+              "—",
+              "[]"
+            ],
+            [
+              "Add 1:Ada",
+              "True",
+              "1:Ada"
+            ],
+            [
+              "Add 2:Ben",
+              "True",
+              "1:Ada, 2:Ben"
+            ],
+            [
+              "Remove 1",
+              "True",
+              "2:Ben"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Records and collections"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use a struct to group the two fields and a typed list inside Register."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Traverse by ID; remove by index when a match is found."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Traverse remaining records in order and print one record per line."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-080-csharp",
+      "challenge_id": "h446-pilot-080",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Indexed list insertion and removal",
+        "req": [
+          "Store items in a private List<string>.",
+          "Implement indexed insertion and removal, checking valid bounds before changing the list.",
+          "Display items in order and demonstrate the required edits."
+        ],
+        "hints": [
+          "Use Count to find the logical length.",
+          "Insertion permits index == Count; removal requires index < Count.",
+          "Use foreach to display the remaining items."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Milk, Bread; insert Eggs at 1; remove 0",
+            "expected": "Eggs\nBread",
+            "execution": {
+              "stdin": "",
+              "stdout": "Eggs\nBread",
+              "main": "ShoppingList s = new ShoppingList(); s.Insert(0,\"Milk\"); s.Insert(1,\"Bread\"); s.Insert(1,\"Eggs\"); s.RemoveAt(0); s.Display();"
+            }
+          },
+          {
+            "type": "Invalid",
+            "input": "Insert at 1 into empty list; remove 0; display",
+            "expected": "False\nFalse\nEmpty",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\nFalse\nEmpty",
+              "main": "ShoppingList s = new ShoppingList(); Console.WriteLine(s.Insert(1,\"Milk\")); Console.WriteLine(s.RemoveAt(0)); s.Display();"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Insert at 0 then remove 0",
+            "expected": "True\nTrue\nEmpty",
+            "execution": {
+              "stdin": "",
+              "stdout": "True\nTrue\nEmpty",
+              "main": "ShoppingList s = new ShoppingList(); Console.WriteLine(s.Insert(0,\"Milk\")); Console.WriteLine(s.RemoveAt(0)); s.Display();"
+            }
+          }
+        ],
+        "reference": "List<string> items = new List<string>();\n// List.Insert(index, value) inserts; List.RemoveAt(index) removes.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass ShoppingList\n{\n    private List<string> items = new List<string>();\n    // Implement Insert, RemoveAt and Display\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Perform the specified edits and display the list\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass ShoppingList\n{\n    private List<string> items = new List<string>();\n    public bool Insert(int index, string item)\n    {\n        if (index < 0 || index > items.Count) return false;\n        items.Insert(index, item);\n        return true;\n    }\n    public bool RemoveAt(int index)\n    {\n        if (index < 0 || index >= items.Count) return false;\n        items.RemoveAt(index);\n        return true;\n    }\n    public void Display()\n    {\n        if (items.Count == 0) Console.WriteLine(\"Empty\");\n        foreach (string item in items) Console.WriteLine(item);\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        ShoppingList list = new ShoppingList();\n        list.Insert(0, \"Milk\");\n        list.Insert(1, \"Bread\");\n        list.Insert(1, \"Eggs\");\n        list.RemoveAt(0);\n        list.Display();\n    }\n}",
+        "classes": [
+          {
+            "name": "ShoppingList",
+            "fields": [
+              "− items : List<string>"
+            ],
+            "methods": [
+              "+ Insert(index, item) : bool",
+              "+ RemoveAt(index) : bool",
+              "+ Display() : void"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Perform the specified edits. Record the return and list contents after each operation.",
+          "headers": [
+            "Operation",
+            "Return",
+            "items"
+          ],
+          "rows": [
+            [
+              "Insert 0 Milk",
+              "True",
+              "Milk"
+            ],
+            [
+              "Insert 1 Bread",
+              "True",
+              "Milk, Bread"
+            ],
+            [
+              "Insert 1 Eggs",
+              "True",
+              "Milk, Eggs, Bread"
+            ],
+            [
+              "Remove 0",
+              "True",
+              "Eggs, Bread"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Indexed list insertion and removal"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use Count to find the logical length."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Insertion permits index == Count; removal requires index < Count."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Use foreach to display the remaining items."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-081-csharp",
+      "challenge_id": "h446-pilot-081",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Lists of tuples",
+        "req": [
+          "Store coordinate pairs as tuples in a typed list.",
+          "Implement insertion, replacement and removal with the correct bounds.",
+          "Display the pairs in order and demonstrate the edits."
+        ],
+        "hints": [
+          "Each tuple has fixed arity: replace the whole pair rather than adding a field.",
+          "Use list insertion, indexed assignment and removal; check Count first.",
+          "Access tuple fields x and y when displaying."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Insert (2,3),(4,5); replace first; insert (0,1) at 1; remove 2",
+            "expected": "7,8\n0,1",
+            "execution": {
+              "stdin": "",
+              "stdout": "7,8\n0,1",
+              "main": "CoordinateHistory h = new CoordinateHistory(); h.Insert(0,2,3); h.Insert(1,4,5); h.Replace(0,7,8); h.Insert(1,0,1); h.RemoveAt(2); h.Display();"
+            }
+          },
+          {
+            "type": "Invalid",
+            "input": "Replace 0 and remove 0 when empty",
+            "expected": "False\nFalse\nEmpty",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\nFalse\nEmpty",
+              "main": "CoordinateHistory h = new CoordinateHistory(); Console.WriteLine(h.Replace(0,1,2)); Console.WriteLine(h.RemoveAt(0)); h.Display();"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Insert (-2,0), replace with (0,0); reject insertion at 2",
+            "expected": "False\n0,0",
+            "execution": {
+              "stdin": "",
+              "stdout": "False\n0,0",
+              "main": "CoordinateHistory h = new CoordinateHistory(); h.Insert(0,-2,0); h.Replace(0,0,0); Console.WriteLine(h.Insert(2,1,1)); h.Display();"
+            }
+          }
+        ],
+        "reference": "List<(int x, int y)> points = new List<(int x, int y)>();\n// A tuple value can be replaced by another pair.",
+        "starter": "using System;\nusing System.Collections.Generic;\n\nclass CoordinateHistory\n{\n    private List<(int x, int y)> points = new List<(int x, int y)>();\n    // Implement Insert, Replace, RemoveAt and Display\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Perform the specified edits and display the history\n    }\n}",
+        "code": "using System;\nusing System.Collections.Generic;\n\nclass CoordinateHistory\n{\n    private List<(int x, int y)> points = new List<(int x, int y)>();\n    public bool Insert(int index, int x, int y)\n    {\n        if (index < 0 || index > points.Count) return false;\n        points.Insert(index, (x, y));\n        return true;\n    }\n    public bool Replace(int index, int x, int y)\n    {\n        if (index < 0 || index >= points.Count) return false;\n        points[index] = (x, y);\n        return true;\n    }\n    public bool RemoveAt(int index)\n    {\n        if (index < 0 || index >= points.Count) return false;\n        points.RemoveAt(index);\n        return true;\n    }\n    public void Display()\n    {\n        if (points.Count == 0) Console.WriteLine(\"Empty\");\n        foreach (var point in points) Console.WriteLine(point.x + \",\" + point.y);\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        CoordinateHistory history = new CoordinateHistory();\n        history.Insert(0, 2, 3);\n        history.Insert(1, 4, 5);\n        history.Replace(0, 7, 8);\n        history.Insert(1, 0, 1);\n        history.RemoveAt(2);\n        history.Display();\n    }\n}",
+        "classes": [
+          {
+            "name": "CoordinateHistory",
+            "fields": [
+              "− points : List<(int x, int y)>"
+            ],
+            "methods": [
+              "+ Insert(index, x, y) : bool",
+              "+ Replace(index, x, y) : bool",
+              "+ RemoveAt(index) : bool",
+              "+ Display() : void"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Perform the five specified edits. Record the history immediately after each edit.",
+          "headers": [
+            "Operation",
+            "Return",
+            "points"
+          ],
+          "rows": [
+            [
+              "Insert 0 (2,3)",
+              "True",
+              "(2,3)"
+            ],
+            [
+              "Insert 1 (4,5)",
+              "True",
+              "(2,3), (4,5)"
+            ],
+            [
+              "Replace 0 (7,8)",
+              "True",
+              "(7,8), (4,5)"
+            ],
+            [
+              "Insert 1 (0,1)",
+              "True",
+              "(7,8), (0,1), (4,5)"
+            ],
+            [
+              "Remove 2",
+              "True",
+              "(7,8), (0,1)"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Lists of tuples"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Each tuple has fixed arity: replace the whole pair rather than adding a field."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Use list insertion, indexed assignment and removal; check Count first."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Access tuple fields x and y when displaying."
           }
         ]
       }
