@@ -2,9 +2,9 @@
   "manifest": {
     "schema_version": 1,
     "counts": {
-      "challenges": 59,
-      "implementations": 59,
-      "tests": 199
+      "challenges": 67,
+      "implementations": 67,
+      "tests": 232
     },
     "state": "h446_isolated_pilot"
   },
@@ -303,6 +303,46 @@
       "id": "h446-pilot-059",
       "title": "Round score tracker",
       "story": "Two teams play three rounds. Write a ScoreTracker class with a private total initially zero, AddScore(int score) and GetTotal(). Create two trackers in Main. Read six scores (integers 0–100), one per line, team A then team B for each round. Display team A's total then team B's total on separate lines."
+    },
+    {
+      "id": "h446-pilot-060",
+      "title": "Password length checker",
+      "story": "A practice sign-up form accepts a password only if it contains between 8 and 12 characters inclusive. Write a program that reads one line of text, including any spaces, and displays Valid if its length is allowed or Invalid otherwise. This task checks length only, not password strength. Use ordinary ASCII characters."
+    },
+    {
+      "id": "h446-pilot-061",
+      "title": "Product code formatter",
+      "story": "A warehouse uses six-character codes made from two ASCII letters followed by four digits. Read one valid code. Display its two-letter prefix in uppercase, a hyphen, and the last two digits, with any leading zero retained. For example, ab1207 becomes AB-07."
+    },
+    {
+      "id": "h446-pilot-062",
+      "title": "Repeat until valid",
+      "story": "A ticket machine asks for a whole-number quantity from 1 to 10 inclusive. Read one attempt per line until the first valid quantity is entered. Display that quantity, then the number of rejected attempts on the next line. Inputs are ASCII text; integer parsing may accept a sign and surrounding whitespace. The input always ends with a valid quantity."
+    },
+    {
+      "id": "h446-pilot-063",
+      "title": "Append and read diary entries",
+      "story": "A diary already contains two entries, supplied as the first two input lines. Read a whole number n (0–3) on the third line, followed by n additional entries, one per line. Write the two original entries to a temporary text file, append the new entries without overwriting the old ones, then read the file back. Display the number of stored entries followed by each entry on its own line in original order. Entries are non-empty ASCII text. Delete the temporary file after the test."
+    },
+    {
+      "id": "h446-pilot-064",
+      "title": "Clean a marks file",
+      "story": "A marks export contains one possible score per line. Read an integer n (0–20) followed by n text lines. Write these lines to a temporary source file. Read the source file and retain only lines that parse as whole-number scores from 0 to 100 inclusive. Write the valid scores as ordinary integers to a second temporary file, in original order. Display the valid count, invalid count, then each valid score from the cleaned file on separate lines. Invalid text, blank lines and out-of-range values are rejected. Delete both temporary files after the test."
+    },
+    {
+      "id": "h446-pilot-065",
+      "title": "Validated product name",
+      "story": "Write a Product class with a private name initially Unset. A method SetName(string text) must trim surrounding whitespace and accept the trimmed name only if its length is 1–12 characters inclusive. Return true on acceptance and update the name; return false on rejection and retain the old name. GetName() returns the stored name. Create one Product, read two proposed names (ASCII text) on separate lines, and after each attempt display the Boolean result as True or False and the stored name on the next line."
+    },
+    {
+      "id": "h446-pilot-066",
+      "title": "Contact record parser",
+      "story": "A contact line should contain a name, one comma, and a three-digit extension, for example Alex,007. Write a ContactRecord class with a constructor storing the raw line and a Format() method. Trim both fields, reject a missing or empty name, an extra or missing comma, or an extension that is not exactly three ASCII digits. Return Invalid for any rejected line; otherwise return the trimmed name followed by a colon and the extension, retaining leading zeros. Read one line, create a ContactRecord and display its Format() result."
+    },
+    {
+      "id": "h446-pilot-067",
+      "title": "File-backed task register",
+      "story": "Write a TaskRegister class with a private list of task names, initially empty. Load(string path) must replace the current list with the lines in a text file; Add(string task) appends a task, and Save(string path) writes the current list to a file. Count() returns the number of tasks and TaskAt(int index) returns the name at a valid index. In Main, read n (0–3), n existing tasks and one new task, each on its own line. All task names are non-empty ASCII text. Create a temporary file containing the existing tasks, load it into a register, add the new task and save it. Create a second register and load the saved file into it. Display the second register's count followed by each task in order, one per line. Delete the temporary file after the test."
     }
   ],
   "implementations": [
@@ -8047,6 +8087,1112 @@
           {
             "requirement_index": 3,
             "guidance": "Print both GetTotal results after the loop."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-060-csharp",
+      "challenge_id": "h446-pilot-060",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 1,
+        "topic": "String length and selection",
+        "req": [
+          "Read one complete line of text.",
+          "Find its length and check both inclusive limits.",
+          "Display Valid or Invalid."
+        ],
+        "hints": [
+          "Use Console.ReadLine without trimming.",
+          "Use the Length property and a combined Boolean condition.",
+          "Use if/else to choose the output."
+        ],
+        "tests": [
+          {
+            "type": "Boundary",
+            "input": "12345678",
+            "expected": "Valid",
+            "execution": {
+              "stdin": "12345678\n",
+              "stdout": "Valid"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "1234567",
+            "expected": "Invalid",
+            "execution": {
+              "stdin": "1234567\n",
+              "stdout": "Invalid"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "123456789012",
+            "expected": "Valid",
+            "execution": {
+              "stdin": "123456789012\n",
+              "stdout": "Valid"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "1234567890123",
+            "expected": "Invalid",
+            "execution": {
+              "stdin": "1234567890123\n",
+              "stdout": "Invalid"
+            }
+          },
+          {
+            "type": "Empty",
+            "input": "[empty line]",
+            "expected": "Invalid",
+            "execution": {
+              "stdin": "\n",
+              "stdout": "Invalid"
+            }
+          },
+          {
+            "type": "Spaces",
+            "input": "ab cd ef",
+            "expected": "Valid",
+            "execution": {
+              "stdin": "ab cd ef\n",
+              "stdout": "Valid"
+            }
+          }
+        ],
+        "reference": "int length = text.Length;\nif (length >= minimum && length <= maximum)\n{\n    // Accept\n}",
+        "starter": "using System;\nclass Program\n{\n    static void Main()\n    {\n        // Write your solution here\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static void Main()\n    {\n        string text = Console.ReadLine();\n        int length = text.Length;\n        bool valid = length >= 8 && length <= 12;\n        if (valid)\n            Console.WriteLine(\"Valid\");\n        else\n            Console.WriteLine(\"Invalid\");\n    }\n}",
+        "design": [
+          "Read text",
+          "Measure length",
+          "Check allowed range",
+          "Display result"
+        ],
+        "trace": {
+          "scenario": "Input ab cd ef. Record length and valid after the labelled stages.",
+          "headers": [
+            "Stage",
+            "length",
+            "valid"
+          ],
+          "rows": [
+            [
+              "Input read",
+              "—",
+              "—"
+            ],
+            [
+              "Length calculated",
+              "8",
+              "—"
+            ],
+            [
+              "Limits checked",
+              "8",
+              "True"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "String length and selection"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use Console.ReadLine without trimming."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Use the Length property and a combined Boolean condition."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Use if/else to choose the output."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-061-csharp",
+      "challenge_id": "h446-pilot-061",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 1,
+        "topic": "String extraction and concatenation",
+        "req": [
+          "Read the six-character code.",
+          "Extract the first two characters and convert them to uppercase.",
+          "Extract the last two characters.",
+          "Join prefix, hyphen and suffix and display."
+        ],
+        "hints": [
+          "Use Console.ReadLine.",
+          "Use Substring(0, 2) and ToUpperInvariant().",
+          "Use Substring starting at index 4 for two characters.",
+          "Join strings using +; do not convert the suffix to a number."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "ab1207",
+            "expected": "AB-07",
+            "execution": {
+              "stdin": "ab1207\n",
+              "stdout": "AB-07"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "ZZ0000",
+            "expected": "ZZ-00",
+            "execution": {
+              "stdin": "ZZ0000\n",
+              "stdout": "ZZ-00"
+            }
+          },
+          {
+            "type": "Normal",
+            "input": "xY9999",
+            "expected": "XY-99",
+            "execution": {
+              "stdin": "xY9999\n",
+              "stdout": "XY-99"
+            }
+          }
+        ],
+        "reference": "string part = text.Substring(start, length);",
+        "starter": "using System;\nclass Program\n{\n    static void Main()\n    {\n        // Write your solution here\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static void Main()\n    {\n        string code = Console.ReadLine();\n        string prefix = code.Substring(0, 2).ToUpperInvariant();\n        string suffix = code.Substring(4, 2);\n        string result = prefix + \"-\" + suffix;\n        Console.WriteLine(result);\n    }\n}",
+        "design": [
+          "Read code",
+          "Extract and uppercase prefix",
+          "Extract last two characters",
+          "Join and display"
+        ],
+        "trace": {
+          "scenario": "Input ab1207. Record each string as it is assigned.",
+          "headers": [
+            "Stage",
+            "code",
+            "prefix",
+            "suffix",
+            "result"
+          ],
+          "rows": [
+            [
+              "Read",
+              "ab1207",
+              "—",
+              "—",
+              "—"
+            ],
+            [
+              "Prefix",
+              "ab1207",
+              "AB",
+              "—",
+              "—"
+            ],
+            [
+              "Suffix",
+              "ab1207",
+              "AB",
+              "07",
+              "—"
+            ],
+            [
+              "Join",
+              "ab1207",
+              "AB",
+              "07",
+              "AB-07"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "String extraction and concatenation"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use Console.ReadLine."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Use Substring(0, 2) and ToUpperInvariant()."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Use Substring starting at index 4 for two characters."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Join strings using +; do not convert the suffix to a number."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-062-csharp",
+      "challenge_id": "h446-pilot-062",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Type and range validation",
+        "req": [
+          "Initialise a rejected-attempt counter.",
+          "Read and validate each attempt using int.TryParse and range checks.",
+          "Repeat until the first valid quantity; count only invalid attempts.",
+          "Display quantity and rejected count."
+        ],
+        "hints": [
+          "Set rejected to zero before the loop.",
+          "Store both parsing success and the range condition in a Boolean.",
+          "Use a do-while loop and increment rejected only on failure.",
+          "Print after leaving the loop."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "abc | 0 | 11 | 5",
+            "expected": "5; 3",
+            "execution": {
+              "stdin": "abc\n0\n11\n5\n",
+              "stdout": "5\n3"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "1",
+            "expected": "1; 0",
+            "execution": {
+              "stdin": "1\n",
+              "stdout": "1\n0"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "10",
+            "expected": "10; 0",
+            "execution": {
+              "stdin": "10\n",
+              "stdout": "10\n0"
+            }
+          },
+          {
+            "type": "Invalid",
+            "input": "2147483648 | -1 |  7 ",
+            "expected": "7; 2",
+            "execution": {
+              "stdin": "2147483648\n-1\n 7 \n",
+              "stdout": "7\n2"
+            }
+          }
+        ],
+        "reference": "bool parsed = int.TryParse(text, out int value);",
+        "starter": "using System;\nclass Program\n{\n    static void Main()\n    {\n        // Write your solution here\n    }\n}",
+        "code": "using System;\nclass Program\n{\n    static void Main()\n    {\n        int rejected = 0;\n        int quantity;\n        bool valid;\n        do\n        {\n            string text = Console.ReadLine();\n            valid = int.TryParse(text, out quantity) && quantity >= 1 && quantity <= 10;\n            if (!valid)\n                rejected++;\n        } while (!valid);\n        Console.WriteLine(quantity);\n        Console.WriteLine(rejected);\n    }\n}",
+        "design": [
+          "Set rejected to zero",
+          "Read and parse attempt",
+          "Check range; count invalid attempts",
+          "Repeat until valid",
+          "Display accepted quantity and count"
+        ],
+        "trace": {
+          "scenario": "Enter abc, 0, 11 and 5 on separate lines. Record state after each attempt. Failed integer parsing sets quantity to 0.",
+          "headers": [
+            "Attempt",
+            "text",
+            "quantity",
+            "valid",
+            "rejected"
+          ],
+          "rows": [
+            [
+              "1",
+              "abc",
+              "0",
+              "False",
+              "1"
+            ],
+            [
+              "2",
+              "0",
+              "0",
+              "False",
+              "2"
+            ],
+            [
+              "3",
+              "11",
+              "11",
+              "False",
+              "3"
+            ],
+            [
+              "4",
+              "5",
+              "5",
+              "True",
+              "3"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Type and range validation"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Set rejected to zero before the loop."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Store both parsing success and the range condition in a Boolean."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Use a do-while loop and increment rejected only on failure."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Print after leaving the loop."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-063-csharp",
+      "challenge_id": "h446-pilot-063",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Text file writing and appending",
+        "req": [
+          "Create a temporary file and write the first two entries.",
+          "Read n and append each additional entry.",
+          "Read all stored lines in their original order.",
+          "Display the count and lines; delete the temporary file in finally."
+        ],
+        "hints": [
+          "Use Path.GetTempFileName and File.WriteAllLines.",
+          "Use a for loop and File.AppendAllLines for one entry at a time.",
+          "Use File.ReadAllLines to obtain the stored lines.",
+          "Use try/finally for deletion."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "Walk | Read | 2 | Swim | Draw",
+            "expected": "4; Walk; Read; Swim; Draw",
+            "execution": {
+              "stdin": "Walk\nRead\n2\nSwim\nDraw\n",
+              "stdout": "4\nWalk\nRead\nSwim\nDraw"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "Walk | Read | 0",
+            "expected": "2; Walk; Read",
+            "execution": {
+              "stdin": "Walk\nRead\n0\n",
+              "stdout": "2\nWalk\nRead"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "A | B | 3 | C | D | E",
+            "expected": "5; A; B; C; D; E",
+            "execution": {
+              "stdin": "A\nB\n3\nC\nD\nE\n",
+              "stdout": "5\nA\nB\nC\nD\nE"
+            }
+          }
+        ],
+        "reference": "File.WriteAllLines(path, initial);\nFile.AppendAllLines(path, extra);\nstring[] stored = File.ReadAllLines(path);",
+        "starter": "using System;\nusing System.IO;\nclass Program\n{\n    static void Main()\n    {\n        // Write your solution here\n    }\n}",
+        "code": "using System;\nusing System.IO;\nclass Program\n{\n    static void Main()\n    {\n        string first = Console.ReadLine();\n        string second = Console.ReadLine();\n        int n = int.Parse(Console.ReadLine());\n        string path = Path.GetTempFileName();\n        try\n        {\n            File.WriteAllLines(path, new string[] { first, second });\n            for (int i = 0; i < n; i++)\n            {\n                string entry = Console.ReadLine();\n                File.AppendAllLines(path, new string[] { entry });\n            }\n            string[] stored = File.ReadAllLines(path);\n            Console.WriteLine(stored.Length);\n            foreach (string entry in stored)\n                Console.WriteLine(entry);\n        }\n        finally\n        {\n            File.Delete(path);\n        }\n    }\n}",
+        "design": [
+          "Create temporary file",
+          "Write two initial entries",
+          "Append n additional entries",
+          "Read all lines",
+          "Display count and entries",
+          "Delete temporary file"
+        ],
+        "trace": {
+          "scenario": "Input Walk, Read, 2, Swim, Draw. Record the file contents in order, using comma and space between entries, after each write or append; the stored array is assigned only after reading back.",
+          "headers": [
+            "Stage",
+            "File contents",
+            "stored.Length"
+          ],
+          "rows": [
+            [
+              "Initial write",
+              "Walk, Read",
+              "—"
+            ],
+            [
+              "Append Swim",
+              "Walk, Read, Swim",
+              "—"
+            ],
+            [
+              "Append Draw",
+              "Walk, Read, Swim, Draw",
+              "—"
+            ],
+            [
+              "Read all",
+              "Walk, Read, Swim, Draw",
+              "4"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Text file writing and appending"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use Path.GetTempFileName and File.WriteAllLines."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Use a for loop and File.AppendAllLines for one entry at a time."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Use File.ReadAllLines to obtain the stored lines."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Use try/finally for deletion."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-064-csharp",
+      "challenge_id": "h446-pilot-064",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "procedural",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "File processing and validation",
+        "req": [
+          "Read n source lines and store them in a temporary file.",
+          "Read the source file line by line; parse and range-check each score.",
+          "Write only valid scores to the cleaned file; count rejected lines.",
+          "Read the cleaned file and display valid count, invalid count and cleaned scores.",
+          "Delete both files in finally."
+        ],
+        "hints": [
+          "Allocate a string array of length n and use File.WriteAllLines.",
+          "Use File.ReadLines and int.TryParse plus a range check.",
+          "Keep invalid count; add valid scores to a List<string>.",
+          "Write the valid list, read all cleaned lines, and print counts and lines.",
+          "Use Path.GetTempFileName and try/finally; create the second path inside the protected block."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "5 | 80 | abc | 101 | 0 |  42 ",
+            "expected": "3; 2; 80; 0; 42",
+            "execution": {
+              "stdin": "5\n80\nabc\n101\n0\n 42 \n",
+              "stdout": "3\n2\n80\n0\n42"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "0",
+            "expected": "0; 0",
+            "execution": {
+              "stdin": "0\n",
+              "stdout": "0\n0"
+            }
+          },
+          {
+            "type": "Invalid",
+            "input": "3 | [empty line] | -1 | 2147483648",
+            "expected": "0; 3",
+            "execution": {
+              "stdin": "3\n\n-1\n2147483648\n",
+              "stdout": "0\n3"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "3 | 0 | 100 | 100",
+            "expected": "3; 0; 0; 100; 100",
+            "execution": {
+              "stdin": "3\n0\n100\n100\n",
+              "stdout": "3\n0\n0\n100\n100"
+            }
+          }
+        ],
+        "reference": "foreach (string line in File.ReadLines(source))\n{\n    bool valid = int.TryParse(line, out int score);\n    // Check the range too\n}",
+        "starter": "using System;\nusing System.IO;\nusing System.Collections.Generic;\nclass Program\n{\n    static void Main()\n    {\n        // Write your solution here\n    }\n}",
+        "code": "using System;\nusing System.IO;\nusing System.Collections.Generic;\nclass Program\n{\n    static void Main()\n    {\n        int n = int.Parse(Console.ReadLine());\n        string[] lines = new string[n];\n        for (int i = 0; i < n; i++)\n            lines[i] = Console.ReadLine();\n        string source = Path.GetTempFileName();\n        string cleaned = null;\n        try\n        {\n            cleaned = Path.GetTempFileName();\n            File.WriteAllLines(source, lines);\n            List<string> valid = new List<string>();\n            int invalid = 0;\n            foreach (string line in File.ReadLines(source))\n            {\n                if (int.TryParse(line, out int score) && score >= 0 && score <= 100)\n                    valid.Add(score.ToString());\n                else\n                    invalid++;\n            }\n            File.WriteAllLines(cleaned, valid);\n            string[] stored = File.ReadAllLines(cleaned);\n            Console.WriteLine(stored.Length);\n            Console.WriteLine(invalid);\n            foreach (string line in stored)\n                Console.WriteLine(line);\n        }\n        finally\n        {\n            if (cleaned != null)\n                File.Delete(cleaned);\n            File.Delete(source);\n        }\n    }\n}",
+        "design": [
+          "Read and write source lines",
+          "Validate each file line",
+          "Collect valid scores and count rejects",
+          "Write and read cleaned file",
+          "Display counts and scores",
+          "Delete temporary files"
+        ],
+        "trace": {
+          "scenario": "Input 5 followed by 80, abc, 101, 0 and 42 (surrounded by spaces). Record counts after each source line is processed.",
+          "headers": [
+            "Iteration",
+            "line (trimmed for display)",
+            "valid.Count",
+            "invalid"
+          ],
+          "rows": [
+            [
+              "1",
+              "80",
+              "1",
+              "0"
+            ],
+            [
+              "2",
+              "abc",
+              "1",
+              "1"
+            ],
+            [
+              "3",
+              "101",
+              "1",
+              "2"
+            ],
+            [
+              "4",
+              "0",
+              "2",
+              "2"
+            ],
+            [
+              "5",
+              "42",
+              "3",
+              "2"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "File processing and validation"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Allocate a string array of length n and use File.WriteAllLines."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Use File.ReadLines and int.TryParse plus a range check."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Keep invalid count; add valid scores to a List<string>."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Write the valid list, read all cleaned lines, and print counts and lines."
+          },
+          {
+            "requirement_index": 4,
+            "guidance": "Use Path.GetTempFileName and try/finally; create the second path inside the protected block."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-065-csharp",
+      "challenge_id": "h446-pilot-065",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 1,
+        "topic": "Object methods and string validation",
+        "req": [
+          "Create a Product class with a private name field initially Unset.",
+          "Implement SetName to trim, validate and update only on success.",
+          "Implement GetName.",
+          "Create a Product and test two input names, displaying outcome and current name after each."
+        ],
+        "hints": [
+          "Use a non-static string field.",
+          "Use Trim and Length; return false before changing the field when invalid.",
+          "Return the name field.",
+          "Call SetName and GetName in a two-iteration loop."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "  Pen   | [empty line]",
+            "expected": "True; Pen; False; Pen",
+            "execution": {
+              "stdin": "  Pen  \n\n",
+              "stdout": "True\nPen\nFalse\nPen"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "123456789012 | 1234567890123",
+            "expected": "True; 123456789012; False; 123456789012",
+            "execution": {
+              "stdin": "123456789012\n1234567890123\n",
+              "stdout": "True\n123456789012\nFalse\n123456789012"
+            }
+          },
+          {
+            "type": "Invalid",
+            "input": "    | Book",
+            "expected": "False; Unset; True; Book",
+            "execution": {
+              "stdin": "   \nBook\n",
+              "stdout": "False\nUnset\nTrue\nBook"
+            }
+          }
+        ],
+        "reference": "class Product\n{\n    private string name = \"Unset\";\n    // SetName and GetName\n}",
+        "starter": "using System;\nclass Product\n{\n    private string name = \"Unset\";\n    // Implement SetName and GetName\n}\nclass Program\n{\n    static void Main()\n    {\n        // Create a product and test two names\n    }\n}",
+        "code": "using System;\nclass Product\n{\n    private string name = \"Unset\";\n    public bool SetName(string text)\n    {\n        string candidate = text.Trim();\n        if (candidate.Length < 1 || candidate.Length > 12)\n            return false;\n        name = candidate;\n        return true;\n    }\n    public string GetName() { return name; }\n}\nclass Program\n{\n    static void Main()\n    {\n        Product product = new Product();\n        for (int i = 0; i < 2; i++)\n        {\n            bool accepted = product.SetName(Console.ReadLine());\n            Console.WriteLine(accepted);\n            Console.WriteLine(product.GetName());\n        }\n    }\n}",
+        "classes": [
+          {
+            "name": "Product",
+            "fields": [
+              "− name : string"
+            ],
+            "methods": [
+              "+ SetName(text) : bool",
+              "+ GetName() : string"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Enter '  Pen  ' then an empty line. Record the stored name and outcome after each method call.",
+          "headers": [
+            "Stage",
+            "name",
+            "accepted"
+          ],
+          "rows": [
+            [
+              "Create product",
+              "Unset",
+              "—"
+            ],
+            [
+              "First attempt",
+              "Pen",
+              "True"
+            ],
+            [
+              "Second attempt",
+              "Pen",
+              "False"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Object methods and string validation"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use a non-static string field."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Use Trim and Length; return false before changing the field when invalid."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Return the name field."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Call SetName and GetName in a two-iteration loop."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-066-csharp",
+      "challenge_id": "h446-pilot-066",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 2,
+        "topic": "Object methods and delimited strings",
+        "req": [
+          "Create ContactRecord with a private raw line and constructor.",
+          "Split the line at commas; reject if there are not exactly two fields.",
+          "Trim both fields and validate name and exactly three ASCII digits.",
+          "Return the formatted string or Invalid; create an object and display the result."
+        ],
+        "hints": [
+          "Store the supplied line in an instance field.",
+          "Use Split(',') and check array Length before indexing.",
+          "Use Trim, Length and a foreach loop to check characters between '0' and '9'.",
+          "Return name + \":\" + extension."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": " Alex , 007 ",
+            "expected": "Alex:007",
+            "execution": {
+              "stdin": " Alex , 007 \n",
+              "stdout": "Alex:007"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "A,000",
+            "expected": "A:000",
+            "execution": {
+              "stdin": "A,000\n",
+              "stdout": "A:000"
+            }
+          },
+          {
+            "type": "Invalid",
+            "input": "Alex,7",
+            "expected": "Invalid",
+            "execution": {
+              "stdin": "Alex,7\n",
+              "stdout": "Invalid"
+            }
+          },
+          {
+            "type": "Invalid",
+            "input": "Alex,0x7",
+            "expected": "Invalid",
+            "execution": {
+              "stdin": "Alex,0x7\n",
+              "stdout": "Invalid"
+            }
+          },
+          {
+            "type": "Invalid",
+            "input": ",123",
+            "expected": "Invalid",
+            "execution": {
+              "stdin": ",123\n",
+              "stdout": "Invalid"
+            }
+          },
+          {
+            "type": "Invalid",
+            "input": "Alex,123,456",
+            "expected": "Invalid",
+            "execution": {
+              "stdin": "Alex,123,456\n",
+              "stdout": "Invalid"
+            }
+          },
+          {
+            "type": "Invalid",
+            "input": "Alex123",
+            "expected": "Invalid",
+            "execution": {
+              "stdin": "Alex123\n",
+              "stdout": "Invalid"
+            }
+          }
+        ],
+        "reference": "string[] parts = raw.Split(',');\nforeach (char c in extension)\n{\n    // Validate digit\n}",
+        "starter": "using System;\nclass ContactRecord\n{\n    private string raw;\n    // Constructor and Format\n}\nclass Program\n{\n    static void Main()\n    {\n        // Read and format a contact\n    }\n}",
+        "code": "using System;\nclass ContactRecord\n{\n    private string raw;\n    public ContactRecord(string line) { raw = line; }\n    public string Format()\n    {\n        string[] parts = raw.Split(',');\n        if (parts.Length != 2)\n            return \"Invalid\";\n        string name = parts[0].Trim();\n        string extension = parts[1].Trim();\n        if (name.Length == 0 || extension.Length != 3)\n            return \"Invalid\";\n        foreach (char c in extension)\n            if (c < '0' || c > '9')\n                return \"Invalid\";\n        return name + \":\" + extension;\n    }\n}\nclass Program\n{\n    static void Main()\n    {\n        ContactRecord contact = new ContactRecord(Console.ReadLine());\n        Console.WriteLine(contact.Format());\n    }\n}",
+        "classes": [
+          {
+            "name": "ContactRecord",
+            "fields": [
+              "− raw : string"
+            ],
+            "methods": [
+              "+ ContactRecord(line)",
+              "+ Format() : string"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Input ' Alex , 007 '. Record the values after splitting, trimming and each digit check. Use the text — for an unassigned value.",
+          "headers": [
+            "Stage",
+            "parts.Length",
+            "name",
+            "extension",
+            "c"
+          ],
+          "rows": [
+            [
+              "Split",
+              "2",
+              "—",
+              "—",
+              "—"
+            ],
+            [
+              "Trim",
+              "2",
+              "Alex",
+              "007",
+              "—"
+            ],
+            [
+              "Digit 1",
+              "2",
+              "Alex",
+              "007",
+              "0"
+            ],
+            [
+              "Digit 2",
+              "2",
+              "Alex",
+              "007",
+              "0"
+            ],
+            [
+              "Digit 3",
+              "2",
+              "Alex",
+              "007",
+              "7"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Object methods and delimited strings"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Store the supplied line in an instance field."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Use Split(',') and check array Length before indexing."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Use Trim, Length and a foreach loop to check characters between '0' and '9'."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Return name + \":\" + extension."
+          }
+        ]
+      }
+    },
+    {
+      "id": "h446-pilot-067-csharp",
+      "challenge_id": "h446-pilot-067",
+      "language_id": "csharp",
+      "curriculum_ids": [
+        "h446"
+      ],
+      "paradigm": "oop",
+      "runtime": "dotnet-console",
+      "framework": null,
+      "source_fields": {
+        "level": 3,
+        "topic": "Object collections and file persistence",
+        "req": [
+          "Create TaskRegister with a private list of strings.",
+          "Implement Load to replace the contents from file and Save to write all tasks.",
+          "Implement Add, Count and TaskAt.",
+          "Create a temporary file; load, add, save and load again into a different register.",
+          "Display the reloaded contents and delete the file in finally."
+        ],
+        "hints": [
+          "Use List<string> as a non-static instance field.",
+          "Clear and AddRange using File.ReadAllLines; use File.WriteAllLines for saving.",
+          "Use list.Add, list.Count and indexing.",
+          "Use Path.GetTempFileName, read the initial tasks, then create two distinct register objects.",
+          "Loop through the second register's tasks; use try/finally."
+        ],
+        "tests": [
+          {
+            "type": "Normal",
+            "input": "2 | Read | Write | Test",
+            "expected": "3; Read; Write; Test",
+            "execution": {
+              "stdin": "2\nRead\nWrite\nTest\n",
+              "stdout": "3\nRead\nWrite\nTest"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "0 | Plan",
+            "expected": "1; Plan",
+            "execution": {
+              "stdin": "0\nPlan\n",
+              "stdout": "1\nPlan"
+            }
+          },
+          {
+            "type": "Boundary",
+            "input": "3 | A | B | C | D",
+            "expected": "4; A; B; C; D",
+            "execution": {
+              "stdin": "3\nA\nB\nC\nD\n",
+              "stdout": "4\nA\nB\nC\nD"
+            }
+          }
+        ],
+        "reference": "tasks.Clear();\ntasks.AddRange(File.ReadAllLines(path));",
+        "starter": "using System;\nusing System.IO;\nusing System.Collections.Generic;\nclass TaskRegister\n{\n    private List<string> tasks = new List<string>();\n    // Load, Save, Add, Count and TaskAt\n}\nclass Program\n{\n    static void Main()\n    {\n        // Create a temporary file, save and reload tasks\n    }\n}",
+        "code": "using System;\nusing System.IO;\nusing System.Collections.Generic;\nclass TaskRegister\n{\n    private List<string> tasks = new List<string>();\n    public void Load(string path)\n    {\n        tasks.Clear();\n        tasks.AddRange(File.ReadAllLines(path));\n    }\n    public void Add(string task) { tasks.Add(task); }\n    public void Save(string path) { File.WriteAllLines(path, tasks); }\n    public int Count() { return tasks.Count; }\n    public string TaskAt(int index) { return tasks[index]; }\n}\nclass Program\n{\n    static void Main()\n    {\n        int n = int.Parse(Console.ReadLine());\n        string[] initial = new string[n];\n        for (int i = 0; i < n; i++)\n            initial[i] = Console.ReadLine();\n        string extra = Console.ReadLine();\n        string path = Path.GetTempFileName();\n        try\n        {\n            File.WriteAllLines(path, initial);\n            TaskRegister first = new TaskRegister();\n            first.Load(path);\n            first.Add(extra);\n            first.Save(path);\n            TaskRegister second = new TaskRegister();\n            second.Load(path);\n            Console.WriteLine(second.Count());\n            for (int i = 0; i < second.Count(); i++)\n                Console.WriteLine(second.TaskAt(i));\n        }\n        finally\n        {\n            File.Delete(path);\n        }\n    }\n}",
+        "classes": [
+          {
+            "name": "TaskRegister",
+            "fields": [
+              "− tasks : List<string>"
+            ],
+            "methods": [
+              "+ Load(path) : void",
+              "+ Add(task) : void",
+              "+ Save(path) : void",
+              "+ Count() : int",
+              "+ TaskAt(index) : string"
+            ]
+          }
+        ],
+        "trace": {
+          "scenario": "Input 2, Read, Write, Test. Record both register counts and the file contents after each stage. Separate file entries with comma and space.",
+          "headers": [
+            "Stage",
+            "first.Count()",
+            "second.Count()",
+            "File contents"
+          ],
+          "rows": [
+            [
+              "Load first",
+              "2",
+              "—",
+              "Read, Write"
+            ],
+            [
+              "Add Test",
+              "3",
+              "—",
+              "Read, Write"
+            ],
+            [
+              "Save",
+              "3",
+              "—",
+              "Read, Write, Test"
+            ],
+            [
+              "Create second",
+              "3",
+              "0",
+              "Read, Write, Test"
+            ],
+            [
+              "Reload second",
+              "3",
+              "3",
+              "Read, Write, Test"
+            ]
+          ],
+          "mode": "state",
+          "blank": "—"
+        },
+        "topics": [
+          "Object collections and file persistence"
+        ],
+        "scaffold": [
+          {
+            "requirement_index": 0,
+            "guidance": "Use List<string> as a non-static instance field."
+          },
+          {
+            "requirement_index": 1,
+            "guidance": "Clear and AddRange using File.ReadAllLines; use File.WriteAllLines for saving."
+          },
+          {
+            "requirement_index": 2,
+            "guidance": "Use list.Add, list.Count and indexing."
+          },
+          {
+            "requirement_index": 3,
+            "guidance": "Use Path.GetTempFileName, read the initial tasks, then create two distinct register objects."
+          },
+          {
+            "requirement_index": 4,
+            "guidance": "Loop through the second register's tasks; use try/finally."
           }
         ]
       }
