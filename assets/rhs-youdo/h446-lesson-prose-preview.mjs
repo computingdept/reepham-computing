@@ -128,6 +128,11 @@ export async function previewLessonProse(root,lesson="070"){
   const response=await fetch("/data/database/you_do.csv",{cache:"no-store"});
   if(!response.ok)throw Error("Lesson database unavailable");
   const csv=await response.text();
+  let centralOriginal=null;
+  if(lesson==="070"&&new URLSearchParams(location.search).get("central-question")==="1"){
+    const central=await import("../../data/database/central-original-preview.mjs");
+    centralOriginal=await central.renderOriginalPreview(csv);
+  }
   const plans=approved.map(entry=>{
     const card=cards[Number(entry.stage)-1],prompt=card.querySelector(".youdo-question-prompt"),solution=card.querySelector(".youdo-solution");
     const heading=solution?.querySelector(":scope > strong"),list=solution?.querySelector(":scope > ul.rhs-credited-points");
@@ -138,7 +143,15 @@ export async function previewLessonProse(root,lesson="070"){
        normalize([...prompt.children].map(n=>n.textContent).join(" "))!==normalize(record.rhs_question_text))throw Error("Question changed");
     if(normalize(heading.textContent)!=="WORKED ANSWER · "+entry.marks+" MARKS"||actual.length!==parts.length||
        actual.some((li,i)=>normalize(li.querySelector(".rhs-credited-text")?.textContent)!==normalize(parts[i])||normalize(li.querySelector(".rhs-credited-mark")?.textContent)!=="[1]"))throw Error("Original marking points changed");
-    const template=document.createElement("template");template.innerHTML=markup;
+    let chosenMarkup=markup;
+    // Original 070 canonical route already verified; 053 retains its approved legacy preview.
+    if(lesson==="070"&&new URLSearchParams(location.search).get("central-question")==="1"){
+      // Awaited before the card plan is constructed below.
+      if(!centralOriginal||JSON.stringify(centralOriginal.record)!==JSON.stringify(record)||centralOriginal.markup!==markup)
+        throw Error("Central preview differs from original");
+      chosenMarkup=centralOriginal.markup;
+    }
+    const template=document.createElement("template");template.innerHTML=chosenMarkup;
     template.content.querySelector(".rhs-feedback-total")?.remove();
     const model=template.content.firstElementChild;
     if(!model?.matches(".rhs-feedback-model")||model.querySelectorAll(".rhs-award-tick").length!==entry.marks)throw Error("Model render missing");

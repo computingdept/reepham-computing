@@ -17,7 +17,7 @@ export function prepareJ277Preview(bank,configs,mode){
   const config=raw[id];
   if(typeof id!=="string"||!/^RHS-J277-\d+$/.test(id)||!Number.isInteger(marks)||marks<1||!config)throw Error("Invalid J277 preview mapping");
   if(mode==="point"&&!["prose","code"].includes(config.format))throw Error("Point configuration requires review");
-  if(mode==="banded"&&(id!=="RHS-J277-130"||marks!==8||config.range_status!=="stored_guidance"||config.teaching_annotations?.kind!=="PEE"))throw Error("Banded configuration requires review");
+  if(mode==="banded"&&(!["RHS-J277-084","RHS-J277-130","RHS-J277-178"].includes(id)||marks!==8||config.range_status!=="stored_guidance"||config.teaching_annotations?.kind!=="PEE"))throw Error("Banded configuration requires review");
   const model=createQuestionReadModel({banks:[{...bank,course_id:"J277"}],points:{...configs,records:mode==="point"?{[id]:config}:{}},bands:{...configs,records:mode==="banded"?{[id]:config}:{}},alternatives:{...configs,records:{}}});
   const e=model.getQuestion(id);
   if(!e||e.question.course_id!=="J277"||e.question.origin_kind!=="rhs_practice"||e.version.max_marks!==marks||e.renderer_record.visual_status!=="not_required"||e.marking_scheme.scheme_type!==mode)throw Error("J277 identity, marks or layout changed");
