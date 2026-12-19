@@ -6,6 +6,8 @@
 <style>
 :root{--ink:#1e302a;--green:#215846;--muted:#5b6963;--line:#d5dfd9;--soft:#f3f7f4}*{box-sizing:border-box}body{margin:0;background:white;color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:960px;margin:auto;padding:24px 28px 44px}a{color:var(--green);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}header a{font-size:13px}.course{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:650}h1,h2,h3,p{margin:0}h1{font-size:40px;letter-spacing:-1.6px;line-height:1.1}h2{font-size:29px;letter-spacing:-.8px;line-height:1.2}h3{font-size:15px}button,select,textarea{font:inherit;color:inherit;border:1px solid #cdd8d1;border-radius:8px;background:white;padding:8px 12px}button,select{min-height:40px}button{cursor:pointer;font-weight:600}button:hover{background:var(--soft)}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #80b59e;outline-offset:2px}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#193f33}.controls{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:start;padding:18px 0}.control{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:650;min-width:0}.control select{width:100%;font-size:14px}.controls button{align-self:center;margin-top:12px}.challenge{border:1px solid var(--line);border-radius:12px;padding:20px}.eyebrow{color:var(--green);font-size:12px;text-transform:uppercase;font-weight:700;letter-spacing:.08em;margin-bottom:4px}.story{margin:12px 0 16px}.task-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}.requirements-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.count,.muted{color:var(--muted);font-size:13px}.req{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.req input{accent-color:var(--green);margin-top:5px;width:17px;height:17px;flex:none}.req:has(input:checked) span{text-decoration:line-through;color:var(--muted)}.visual{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:15px;display:grid;gap:10px;align-content:start}.visual p{font-size:13px}.diagram-node{background:white;border:1px solid #8ba39a;border-radius:6px;padding:8px;text-align:center;font-size:13px}.diagram-arrow{text-align:center;line-height:1;color:var(--green)}.uml{background:white;border:1px solid #46655b;font:13px/1.5 Consolas,monospace;overflow-wrap:anywhere}.uml div{padding:7px 10px;border-top:1px solid #46655b}.uml strong{display:block;text-align:center;padding:8px;font-family:inherit}.relationship{text-align:center;font-size:12px;color:var(--muted)}.start{display:block;text-align:center;margin-top:12px;padding:11px;border-radius:8px}.support{display:grid;gap:8px;margin-top:18px}details{border:1px solid var(--line);border-radius:8px;padding:0 12px}summary{cursor:pointer;color:var(--green);font-weight:650;padding:10px 0}details>div{padding:0 0 12px}pre{background:#f5f7f6;border:1px solid var(--line);padding:12px;border-radius:6px;font:13px/1.5 Consolas,"Courier New",monospace;white-space:pre;overflow:auto;margin:8px 0}ol{padding-left:22px;margin:6px 0}li{padding:3px 0}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;border:1px solid var(--line);padding:7px;vertical-align:top}th{background:var(--soft)}.note{font-size:13px;color:var(--muted);margin:7px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.workspace .controls,.workspace .mast,.workspace .task-side,.workspace footer{display:none}.workspace .task-grid{display:block}.workspace main{margin:0;max-width:none;padding:18px 16px;min-width:0;overflow:auto;height:100dvh}.workspace{display:grid;grid-template-columns:minmax(0,var(--left,40%)) 7px minmax(0,1fr);height:100dvh}.workspace .challenge{border:0;padding:0}.workspace h2{font-size:25px}.workspace #editorPane{height:100dvh;display:flex;flex-direction:column;min-width:0}.editor-bar{padding:8px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}.editor-bar a{font-size:12px}.editor-bar button{font-size:12px;min-height:30px;padding:4px 8px}iframe{flex:1;width:100%;min-height:200px;border:0}.workspace #splitter{background:#d9e3dd;cursor:col-resize;touch-action:none}.workspace #splitter:hover{background:#a3bbae}footer{margin:20px 0;color:var(--muted);font-size:12px}[hidden]{display:none!important}.status{font-size:13px;color:var(--green);margin:5px 0}.workspace .notebook{width:100%;margin:10px 0}.checkcell{text-align:center}.checkcell input{accent-color:var(--green)}@media(max-width:850px){.controls{grid-template-columns:1fr 1fr}.task-grid{grid-template-columns:1fr}.workspace{display:block;height:auto}.workspace main{height:auto}.workspace #editorPane{height:75vh}.workspace #splitter{display:none}}@media print{#editorPane,#splitter,.controls,.actions,.notebook,.start,footer{display:none!important}}
 .review-phase{padding:0 12px;border-left:4px solid #215846}.review-phase>summary{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0}.phase-check{color:#16703d;font-weight:750}.scaffold-step{padding:8px 0;border-top:1px solid var(--line)}.scaffold-step p{margin:4px 0}.review-trace input{width:100%;min-width:65px;font:inherit;border:1px solid #cdd8d1;border-radius:4px;padding:7px;color:inherit;background:white;text-align:center}.review-test textarea{width:100%;min-width:100px;min-height:64px;padding:5px}.review-test select{width:100%;min-width:85px;padding:5px}.review-trace input[data-mark="correct"]{background:#e3f5e8;border-color:#26854d;color:#175b31}.review-trace input[data-mark="incorrect"]{background:#fce8e7;border-color:#c33b36;color:#8f2622}.review-code{overflow:auto;max-height:310px;border:1px solid var(--line);border-radius:6px;background:#f3f7f4;margin:8px 0}.review-code img{display:block;max-width:none}.review-journey .notebook:disabled{opacity:.5;cursor:not-allowed}.review-journey #copyStatus textarea{max-width:100%}.review-journey .support{margin-top:10px}.review-phase>div{padding-bottom:10px}.review-journey .review-test td,.review-journey .review-trace td{padding:4px}.review-phase .phase-name{display:flex;align-items:center;gap:8px}.review-phase .phase-icon{width:26px;height:26px;display:grid;place-items:center;border-radius:6px;background:#215846;color:white;font-size:13px}
+
+.workspace.evidence-capture{display:grid!important;grid-template-columns:minmax(0,1fr)!important;height:100dvh;overflow:hidden}.workspace.evidence-capture main,.workspace.evidence-capture #splitter{display:none!important}.workspace.evidence-capture #editorPane{height:100dvh;width:100%;min-width:0}.evidence-fallback{display:grid;gap:8px;margin:8px 0}.evidence-fallback img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px}.evidence-fallback .actions{margin:0}
 </style></head>
 <body>
 <main>
@@ -19,7 +21,7 @@
 <label class="control">3. Programming topic<select id="topic"></select></label>
 <button class="primary" id="generate">New challenge</button></div>
 <article class="challenge"><p class="eyebrow" id="number"></p><h2 id="title"></h2>
-<button class="primary notebook" id="notebook" hidden>Copy to OneNote</button><p id="copyStatus" class="status" role="status"></p>
+<button class="primary notebook" id="notebook" hidden>Copy to OneNote</button><p id="copyStatus" class="status" role="status"></p><div id="captureFallback" class="evidence-fallback" hidden><p class="note" id="captureNote"></p><img id="capturePreview" alt="Captured student editor evidence" hidden><div class="actions"><button type="button" id="copyCapturedImage" hidden>Copy image</button><button type="button" id="saveCapturedImage" hidden>Save image</button><button type="button" id="copyEvidenceText">Copy text instead</button></div></div>
 <div class="task-grid"><div><p class="story" id="story"></p><div class="requirements-head"><h3 id="heading">Your program must</h3><span class="count" id="count"></span></div><div id="requirements"></div></div>
 <div class="task-side"><div class="visual" id="visual"></div><a class="primary start" id="start" target="_blank" rel="noopener">Start challenge ↗</a></div></div>
 <section class="support" aria-label="Challenge resources">
@@ -69,7 +71,7 @@ function render(c){
  $("testTable").replaceChildren(table(["Type","Input / method calls","Expected result","Pass"],f.tests.map(t=>[t.type,t.input,t.expected]),true));
  $("traceTitle").textContent=isOop?"Object state trace":"Trace table";traceVisible=false;$("traceTable").replaceChildren(table(f.trace.headers,f.trace.rows.map(row=>row.map((v,i)=>i===0?v:""))));$("revealTrace").textContent="Reveal worked trace";
  document.querySelectorAll(".support details").forEach(d=>d.open=false);
- $("copyStatus").textContent="";$("start").href="?workspace=1&id="+encodeURIComponent(c.challenge_id)+(params.get("journey")==="review"?"&journey=review":"");
+ clearEvidenceImage();$("copyStatus").textContent="";$("start").href="?workspace=1&id="+encodeURIComponent(c.challenge_id)+(params.get("journey")==="review"?"&journey=review":"");
  if(workspace){$("heading").textContent="1. Write and test";$("notebook").hidden=false;$("tests").open=true;if(review)setupReview(c);}
 }
 function choose(){const items=selected().filter(c=>c.source_fields.topics.includes($("topic").value));if(items.length){const i=items.findIndex(c=>c===current);render(items[(i+1)%items.length]);}}
@@ -77,6 +79,87 @@ async function copy(text,label,source){
  try{await navigator.clipboard.writeText(text);$("copyStatus").textContent=label+" copied.";return;}
  catch(e){if(source){source.closest("details").open=true;const range=document.createRange();range.selectNodeContents(source);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);$("copyStatus").textContent="Selected. Press Ctrl+C or Cmd+C.";return;}const area=el("textarea");area.value=text;area.setAttribute("aria-label","OneNote text to copy");area.style.width="100%";$("copyStatus").replaceChildren(el("p","Automatic copy unavailable. Select and copy the text below."),area);area.select();}
 }
+
+let evidenceBusy=false,evidenceImage=null,evidenceUrl=null;
+const captureHandle=globalThis.crypto?.randomUUID?.()||String(Date.now())+"-"+Math.random();
+try{navigator.mediaDevices?.setCaptureHandleConfig?.({handle:captureHandle,exposeOrigin:true,permittedOrigins:[location.origin]});}catch{}
+function clearEvidenceImage(){
+ if(evidenceUrl)URL.revokeObjectURL(evidenceUrl);
+ evidenceUrl=null;evidenceImage=null;$("capturePreview").removeAttribute("src");$("capturePreview").hidden=true;$("copyCapturedImage").hidden=true;$("saveCapturedImage").hidden=true;$("captureFallback").hidden=true;
+}
+function evidenceFallback(message,blob=null){
+ $("captureFallback").hidden=false;$("captureNote").textContent=message;
+ if(blob){evidenceImage=blob;evidenceUrl=URL.createObjectURL(blob);$("capturePreview").src=evidenceUrl;$("capturePreview").hidden=false;$("copyCapturedImage").hidden=false;$("saveCapturedImage").hidden=false;}
+}
+function writeEvidenceImage(blob){
+ if(!navigator.clipboard?.write||typeof ClipboardItem==="undefined")throw Error("Image clipboard unavailable");
+ return navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);
+}
+function animationFrame(){return new Promise(resolve=>requestAnimationFrame(resolve));}
+function waitForVideo(video){
+ return new Promise((resolve,reject)=>{
+  let timer=setTimeout(()=>{cleanup();reject(Error("No captured video frame received"));},5000);
+  function cleanup(){clearTimeout(timer);video.removeEventListener("loadeddata",ready);}
+  function ready(){if(video.readyState>=2&&video.videoWidth>0){cleanup();resolve();}}
+  video.addEventListener("loadeddata",ready);ready();
+ });
+}
+function makeEvidencePng(video,rect,cropped){
+ const vw=video.videoWidth,vh=video.videoHeight;
+ const sx=vw/window.innerWidth,sy=vh/window.innerHeight;
+ if(!cropped&&(Math.abs(sx/sy-1)>.04||rect.left<0||rect.top<0||rect.right>window.innerWidth+.5||rect.bottom>window.innerHeight+.5))throw Error("Cannot safely crop this capture");
+ const x=cropped?0:Math.round(rect.left*sx),y=cropped?0:Math.round(rect.top*sy);
+ const w=cropped?vw:Math.min(vw-x,Math.round(rect.width*sx)),h=cropped?vh:Math.min(vh-y,Math.round(rect.height*sy));
+ if(w<100||h<100)throw Error("Editor area is too small");
+ const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+ const scale=Math.min(1,1800/w),outW=Math.round(w*scale),outH=Math.round(h*scale),pad=24,head=104;
+ canvas.width=outW+pad*2;canvas.height=outH+head+pad;
+ ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle="#215846";ctx.font="bold 18px Arial";ctx.fillText("H446 · C# Coding Lab · Challenge "+current.challenge_id.slice(-3),pad,30);
+ ctx.fillStyle="#1e302a";ctx.font="bold 23px Arial";ctx.fillText(current.title,pad,59,outW);
+ ctx.fillStyle="#5b6963";ctx.font="14px Arial";ctx.fillText("Student editor and visible output · "+new Date().toLocaleDateString("en-GB"),pad,85,outW);
+ ctx.drawImage(video,x,y,w,h,pad,head,outW,outH);
+ return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error("Could not create evidence image")),"image/png"));
+}
+async function captureEvidence(){
+ if(evidenceBusy)return;
+ clearEvidenceImage();
+ if(!navigator.mediaDevices?.getDisplayMedia){evidenceFallback("Screen capture is unavailable in this browser. You can copy the text template or manually capture your editor.");return;}
+ evidenceBusy=true;$("notebook").disabled=true;$("copyStatus").textContent="Choose this Coding Lab tab when Chrome asks what to share.";
+ let stream=null,video=null,blob=null,reason="";
+ try{
+  stream=await navigator.mediaDevices.getDisplayMedia({video:{displaySurface:"browser"},audio:false,preferCurrentTab:true,selfBrowserSurface:"include",surfaceSwitching:"exclude",monitorTypeSurfaces:"exclude"});
+  const track=stream.getVideoTracks()[0];
+  if(!track||track.getSettings().displaySurface!=="browser")throw Error("Select this browser tab, not a window or screen.");
+  const handle=track.getCaptureHandle?.();
+  if(!handle||handle.handle!==captureHandle||handle.origin!==location.origin)throw Error("Select this exact Coding Lab tab. If your browser cannot verify it, use the manual alternative.");
+  document.body.classList.add("evidence-capture");
+  await animationFrame();await animationFrame();
+  const iframe=$("fiddle"),rect=iframe.getBoundingClientRect();
+  let cropped=false;
+  if(globalThis.CropTarget?.fromElement&&typeof track.cropTo==="function"){
+   try{await track.cropTo(await CropTarget.fromElement(iframe));cropped=true;}catch{}
+  }
+  video=document.createElement("video");video.muted=true;video.playsInline=true;video.srcObject=stream;
+  await video.play();await waitForVideo(video);
+  await animationFrame();await animationFrame();
+  if(typeof video.requestVideoFrameCallback==="function")await new Promise(resolve=>{const timeout=setTimeout(resolve,400);video.requestVideoFrameCallback(()=>{clearTimeout(timeout);resolve();});});
+  if(track.readyState!=="live")throw Error("Screen sharing ended before capture");
+  blob=await makeEvidencePng(video,rect,cropped);
+ }catch(e){reason=e?.name==="NotAllowedError"?"Capture cancelled or blocked.":String(e?.message||"Capture unavailable.");}
+ finally{
+  stream?.getTracks().forEach(t=>t.stop());if(video){video.pause();video.srcObject=null;}
+  document.body.classList.remove("evidence-capture");evidenceBusy=false;$("notebook").disabled=false;
+ }
+ if(!blob){$("copyStatus").textContent=reason;evidenceFallback("No image was copied. Try again, or manually capture your editor and copy the text template.");return;}
+ try{await writeEvidenceImage(blob);$("copyStatus").textContent="Editor image copied. Paste into OneNote.";}
+ catch{$("copyStatus").textContent="Image captured. Use Copy image to copy it.";}
+ evidenceFallback("Only visible code and output are captured. Scroll and repeat if more evidence is needed.",blob);
+}
+$("copyCapturedImage").addEventListener("click",async()=>{if(!evidenceImage)return;try{await writeEvidenceImage(evidenceImage);$("copyStatus").textContent="Editor image copied. Paste into OneNote.";}catch{$("copyStatus").textContent="Image copying is blocked. Use Save image and insert it in OneNote.";}});
+$("saveCapturedImage").addEventListener("click",()=>{if(!evidenceUrl)return;const a=el("a");a.href=evidenceUrl;a.download="H446-"+current.challenge_id.slice(-3)+"-evidence.png";a.click();});
+$("copyEvidenceText").addEventListener("click",()=>copy(notebook(),"OneNote text template"));
+
 function notebook(){
  if(review)return reviewNotebook();
  const f=fields,req=[...document.querySelectorAll(".req input")],checks=[...document.querySelectorAll(".test-check")];
@@ -156,7 +239,7 @@ async function init(){
 }
 for(const id of ["level","paradigm"]){$(id).addEventListener("change",()=>{topics();choose()});}
 $("topic").addEventListener("change",choose);$("generate").addEventListener("click",choose);
-$("copyStarter").addEventListener("click",()=>copy(fields.starter,"Starter code",$("starterCode")));$("editorStarter").addEventListener("click",()=>copy(fields.starter,"Starter code",$("starterCode")));$("copyModel").addEventListener("click",()=>copy(fields.code,"Model code",$("modelCode")));$("copySimulation").addEventListener("click",()=>{if(fields.online_simulation)copy(fields.online_simulation.code,"Online simulation",$("simulationCode"));});$("notebook").addEventListener("click",()=>{if(!review||reviewReady())copy(notebook(),"OneNote evidence");});
+$("copyStarter").addEventListener("click",()=>copy(fields.starter,"Starter code",$("starterCode")));$("editorStarter").addEventListener("click",()=>copy(fields.starter,"Starter code",$("starterCode")));$("copyModel").addEventListener("click",()=>copy(fields.code,"Model code",$("modelCode")));$("copySimulation").addEventListener("click",()=>{if(fields.online_simulation)copy(fields.online_simulation.code,"Online simulation",$("simulationCode"));});$("notebook").addEventListener("click",()=>{if(review){if(reviewReady())copy(notebook(),"OneNote evidence");}else if(workspace)captureEvidence();else copy(notebook(),"OneNote evidence");});
 $("revealTrace").addEventListener("click",()=>{traceVisible=!traceVisible;$("traceTable").replaceChildren(table(fields.trace.headers,fields.trace.rows.map(row=>row.map((v,i)=>traceVisible||i===0?v:""))));$("revealTrace").textContent=traceVisible?"Hide worked trace":"Reveal worked trace";});
 $("splitter").addEventListener("pointerdown",e=>{$("splitter").setPointerCapture(e.pointerId);$("fiddle").style.pointerEvents="none";setSplit(e.clientX)});$("splitter").addEventListener("pointermove",e=>{if($("splitter").hasPointerCapture(e.pointerId))setSplit(e.clientX)});$("splitter").addEventListener("lostpointercapture",()=>{$("fiddle").style.pointerEvents=""});$("splitter").addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();setSplit(window.innerWidth*(Number($("splitter").getAttribute("aria-valuenow"))+(e.key==="ArrowLeft"?-2:2))/100)}});
 init();
