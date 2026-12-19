@@ -3528,13 +3528,13 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
  function load(number,mode,dataVersion="20261025-exit-why-057"){
   const n=Number(number),from=String(number);
   fetch("../autumn2-"+from+".json?v="+encodeURIComponent(dataVersion),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Cannot load lesson data");return r.json()}).then(async all=>{
-   let data=all[String(number)],centralSkillAnswer=null;if(!data)throw Error("Missing lesson "+number);
+   let data=all[String(number)],centralSkillAnswer=null,centralCoreConnected=false,centralSeparateGuidedConnected=false;if(!data)throw Error("Missing lesson "+number);
    await applyJ277Retrieval(data,number);
    if(new URLSearchParams(location.search).get("central-core")==="1"&&!(["032","155"].includes(String(number))&&new URLSearchParams(location.search).get("central-delivery")==="1")){
      const bulk=await import("/data/database/central-j277-bulk-core.mjs");
      const result=await bulk.loadRegisteredCore(String(number),data,fetch);
      data=result.data;
-     if(result.connected)document.documentElement.dataset.centralCore="true";
+     centralCoreConnected=result.connected;
    }
    if(new URLSearchParams(location.search).get("central-examples")==="1"&&!(["032","155"].includes(String(number))&&new URLSearchParams(location.search).get("central-delivery")==="1")){
      const bulk=await import("/data/database/central-j277-bulk-examples.mjs");
@@ -3549,7 +3549,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
      const guided=await import("/data/database/central-j277-separate-guided.mjs");
      const result=await guided.loadSeparateGuided(String(number),data,fetch);
      data=result.data;
-     if(result.connected)document.documentElement.dataset.centralSeparateGuided="true";
+     centralSeparateGuidedConnected=result.connected;
    }
    if(new URLSearchParams(location.search).get("central-final-code")==="1"){
      const finalCode=await import("/data/database/central-j277-final-code.mjs");
@@ -3597,6 +3597,10 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
    else {
      await ensureDetailedIdoRenderer(data);
      renderLesson(number,data,await rhsPreviousExamSource(number,data),centralSkillAnswer);
+     // renderLesson replaces the whole document. Mark the actual rendered
+     // document, not the temporary loader HTML that it discards.
+     if(centralCoreConnected)document.documentElement.dataset.centralCore="true";
+     if(centralSeparateGuidedConnected)document.documentElement.dataset.centralSeparateGuided="true";
    }
   }).catch(e=>{document.body.innerHTML='<p style="padding:24px;font:700 18px Arial,sans-serif">Lesson could not load: '+escape(e.message)+'</p>';});
  }

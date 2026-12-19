@@ -449,6 +449,18 @@ const next='"J277","155","3","'+replacement+'"';
   await separateStage.first().waitFor({state:"attached",timeout:30000});
   assert.deepEqual(await separateStage.allTextContents(),separateBefore);
   console.log("PASS: separate guided classroom check mutation, unchanged visuals and default route.");
+  // Real combined flags on the same registered owner, preserving all
+  // existing guided explanations, visuals and the original ordinary route.
+  await page.goto(separateUrl+"?central-core=1&central-examples=1&central-specialist-examples=1&central-separate-guided=1&central-expanded-code=1&central-final-code=1#we-do",{waitUntil:"load"});
+  await page.locator('html[data-central-core="true"][data-central-separate-guided="true"] #main').waitFor({state:"attached",timeout:30000});
+  await separateStage.first().waitFor({state:"attached",timeout:30000});
+  assert.deepEqual(await separateStage.allTextContents(),separateBefore);
+  assert.deepEqual(await separateVisual(),separateVisualBefore);
+  await page.goto(separateUrl+"#we-do",{waitUntil:"load"});
+  await separateStage.first().waitFor({state:"attached",timeout:30000});
+  assert.equal(await page.locator('html[data-central-core],html[data-central-separate-guided]').count(),0);
+  assert.deepEqual(await separateStage.allTextContents(),separateBefore);
+  console.log("PASS: combined central core, model, specialist, guided and code flags preserve existing lesson 048.");
   // Remaining construction and trailing-code renderers preserve code.
   for(const [id,table,phase,old,selector] of [
    ["056","i_do","i-do","The first true condition assigns the free price.",".nl-exec-status"],
