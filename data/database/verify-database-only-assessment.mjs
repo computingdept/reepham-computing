@@ -19,18 +19,20 @@ const bankIds=new Set(questions.filter(q=>q.origin_kind==="rhs_practice").map(q=
 const unplaced=[...bankIds].filter(id=>!placedIds.has(id));
 const retrieval=parseCurriculumCsv(read("data/database/do_now.csv").text,["course","lesson_id","question_id","question_number","format","source_refs_json","source_path","source_record_json","mapping_review_status","candidate_spec_points_json"]);
 const retrievalRefs=retrieval.map(r=>{
- const sourceRecord=JSON.parse(r.source_record_json);
+ const sourceField=r.source_record_json?"source_record_json":"legacy_record_json";
+ if(sourceField==="legacy_record_json")assert.ok(r.source_status==="protected_legacy_snapshot"&&r.format==="authored_fallback"&&r.legacy_record_json,"Unexpected missing current snapshot "+r.question_id);
+ const sourceRecord=JSON.parse(r[sourceField]);
  assert.ok(sourceRecord&&typeof sourceRecord==="object"&&!Array.isArray(sourceRecord),"Invalid source snapshot "+r.question_id);
  const refs=JSON.parse(r.source_refs_json||"[]"),spec=JSON.parse(r.candidate_spec_points_json||"[]");
  assert.ok(Array.isArray(refs)&&Array.isArray(spec),"Invalid source/spec refs "+r.question_id);
- return {id:r.question_id,course:r.course,lesson_id:r.lesson_id,format:r.format,source_path:r.source_path,source_record_field:"source_record_json",source_refs:refs,candidate_spec_points:spec,mapping_review_status:r.mapping_review_status,scope:"stored_source_relationship_not_semantic_approval"};
+ return {id:r.question_id,course:r.course,lesson_id:r.lesson_id,format:r.format,source_path:r.source_path,source_record_field:sourceField,source_refs:refs,candidate_spec_points:spec,mapping_review_status:r.mapping_review_status,scope:"stored_source_relationship_not_semantic_approval"};
 });
 const by=(a,field)=>a.reduce((n,r)=>(n[r[field]]=(n[r[field]]||0)+1,n),{});
 assert.equal(questions.length,640);assert.equal(bankIds.size,635);assert.equal(new Set(questions.flatMap(q=>q.answers.map(a=>a.answer_id))).size,655);
 assert.equal(retrievalRefs.length,1856);assert.equal(new Set(retrievalRefs.map(r=>r.id)).size,1856);
 assert.equal(occurrences.length,1847);assert.equal(placements.length,484);
 assert.equal(questions.filter(q=>q.origin_kind==="rhs_practice"&&q.scheme_type==="unclassified").length,240);
-const summary={retrievalRecords:retrievalRefs.length,retrievalFormats:by(retrievalRefs,"format"),bankQuestions:bankIds.size,originalQuestions:questions.length-bankIds.size,primaryAnswers:questions.length,alternatives:questions.flatMap(q=>q.answers).filter(a=>a.role==="alternative").length,schemes:by(questions.filter(q=>q.origin_kind==="rhs_practice"),"scheme_type"),placements:by(placements,"variant"),inventory:by(occurrences,"status"),unplacedInExtractedScope:unplaced.length,releaseChanged:false};
+const summary={protectedLegacySnapshots:retrievalRefs.filter(r=>r.source_record_field==="legacy_record_json").length,retrievalRecords:retrievalRefs.length,retrievalFormats:by(retrievalRefs,"format"),bankQuestions:bankIds.size,originalQuestions:questions.length-bankIds.size,primaryAnswers:questions.length,alternatives:questions.flatMap(q=>q.answers).filter(a=>a.role==="alternative").length,schemes:by(questions.filter(q=>q.origin_kind==="rhs_practice"),"scheme_type"),placements:by(placements,"variant"),inventory:by(occurrences,"status"),unplacedInExtractedScope:unplaced.length,releaseChanged:false};
 mkdirSync("qa-output/central-database-only",{recursive:true});
 writeFileSync("qa-output/central-database-only/assessment-owner-report.json",JSON.stringify({summary,questions,placements,occurrences,retrievalRefs,unplacedInExtractedScope:unplaced},null,2)+"\n");
 console.log("DATABASE_ONLY_ASSESSMENT "+JSON.stringify(summary));

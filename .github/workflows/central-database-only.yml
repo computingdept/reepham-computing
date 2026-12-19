@@ -7,7 +7,7 @@ permissions:
 jobs:
   database-only:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,6 +21,9 @@ jobs:
       - run: node data/database/verify-central-question-read-model.mjs
       - run: node data/database/verify-central-question-placements.mjs
       - run: node data/database/verify-database-only-assessment.mjs
+      - run: node data/database/verify-central-catchup-preview.mjs
+      - run: node tools/independent_booklets/export_catchup_source.cjs --out build/database-only-print-source
+      - run: node data/database/verify-database-only-learn-print.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
