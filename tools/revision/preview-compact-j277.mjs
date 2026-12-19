@@ -80,12 +80,18 @@ export function integrateRevisionVisuals(html,read,parse,manifest,visualSnapshot
   const svg=pointer.reduce((v,k)=>v?.[k],owners.get(path));
   if(typeof svg!=="string"||!svg.startsWith("<svg ")||!svg.endsWith("</svg>")||!svg.includes('aria-label="'+x.label+'"')||/<script\b|<foreignObject\b|\son[a-z]+\s*=|(?:href|src)\s*=\s*["'](?:https?:|javascript:|\/\/)/i.test(svg))throw Error("Owner markup changed: "+x.asset_id);
   const f=`<figure class="revision-visual" data-asset-id="${e(x.asset_id)}">${svg}<figcaption>${e(x.label)} <small class="ref">L${e(x.lesson_id)} · ${e(x.asset_id)}</small></figcaption></figure>`;
-  const key=x.section+":"+x.phase+":"+(x.phase==="new-learning"?"knowledge":x.lesson_id+":"+x.example_order);
+  const key=x.section+":"+x.phase+":"+(x.phase==="new-learning"?(x.knowledge_anchor?"anchor:"+x.knowledge_anchor:"knowledge"):x.lesson_id+":"+x.example_order);
   figs.set(key,[...(figs.get(key)||[]),f]);seen.add(x.asset_id);records.push({asset_id:x.asset_id,section:x.section,lesson_id:x.lesson_id,phase:x.phase,owner_ref:x.owner_ref,status:x.status});
  }
  let placed=0;
  const wrap=f=>`<div class="revision-visuals">${f.join("")}</div>`;
  html=html.replace(/<section id="S([^"]+)">[\s\S]*?<\/section>/g,(block,s)=>{
+  let anchored=0;
+  block=block.replace(/<p><b>[\s\S]*?<\/p>/g,paragraph=>{
+   const refs=[...paragraph.matchAll(/new_learning#J277:(\d+:\d+)<\/small>/g)].map(x=>x[1]);
+   const f=refs.flatMap(ref=>figs.get(s+":new-learning:anchor:"+ref)||[]);
+   anchored+=f.length;return paragraph+(f.length?wrap(f):"");
+  });placed+=anchored;
   const nl=figs.get(s+":new-learning:knowledge")||[];
   if(nl.length){const heading="<h3>Worked Examples</h3>";if(!block.includes(heading))throw Error("Missing knowledge placement");block=block.replace(heading,()=>wrap(nl)+heading);placed+=nl.length;}
   block=block.replace(/<article class="worked">[\s\S]*?<\/article>/g,(article)=>{
@@ -95,7 +101,7 @@ export function integrateRevisionVisuals(html,read,parse,manifest,visualSnapshot
    placed+=f.length;
    return article.replace("Conditional text preview only — original artwork not embedded; independent-use suitability pending.","Representative original artwork included; independent-use suitability pending.").replace("</article>",()=>wrap(f)+"</article>");
   });
-  if(nl.length)block=block.replace("Existing illustrations awaiting registered revision-use approval.","Selected original illustrations included for teacher review; remaining visuals awaiting review.");
+  if(nl.length||anchored)block=block.replace("Existing illustrations awaiting registered revision-use approval.","Selected original illustrations included for teacher review; remaining visuals awaiting review.");
   return block;
  });
  if(placed!==manifest.records.length)throw Error("Missing or duplicate visual placement: "+placed+" / "+manifest.records.length);
