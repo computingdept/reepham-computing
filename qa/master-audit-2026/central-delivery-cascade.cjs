@@ -389,6 +389,57 @@ const next='"J277","155","3","'+replacement+'"';
   await earlyAnswers.first().waitFor({state:"attached",timeout:30000});
   assert.deepEqual(await earlyAnswers.allTextContents(),originalAnswers);
   console.log("PASS: early shared model and guided answer mutation, visual and skill link retention, default isolation.");
+  // Static binary lessons: validate every captured stage and all individual
+  // mutations against their actual DOM, then intercept the two real CSVs.
+  let staticMutations=0;
+  for(const id of ["001","002"]){
+   const url=origin+"/lessons/j277/lesson-"+id+"/index.html";
+   await page.goto(url+"#i-do",{waitUntil:"load"});
+   const original=await page.evaluate(async id=>{
+    const {describeStaticStages}=await import("/data/database/central-j277-static-examples.mjs");
+    const {indexExampleTables}=await import("/data/database/central-j277-bulk-examples.mjs");
+    const sources=Object.fromEntries(await Promise.all(["i_do","we_do"].map(async n=>[n,await (await fetch("/data/database/"+n+".csv")).text()])));
+    const index=indexExampleTables(sources),plan=describeStaticStages(document,id,index);
+    for(const p of plan){
+     if(p.next!==p.original)throw Error("Static baseline differs "+p.key);
+     const changed={...index,[p.table]:new Map(index[p.table])};
+     changed[p.table].set(id,index[p.table].get(id).map(r=>r===p.row?{...r,stage_text:p.before+"TEST ONLY: "+p.original+p.after}:r));
+     const projected=describeStaticStages(document,id,changed);
+     if(projected.filter((q,i)=>q.next!==plan[i].next).length!==1||projected.find(q=>q.key===p.key).next!=="TEST ONLY: "+p.original)throw Error("Static isolated mutation "+p.key);
+    }
+    return plan.map(p=>({key:p.key,table:p.table,example:p.row.example_order,stage:p.row.stage_order,old:p.row.stage_text,changed:p.before+"TEST ONLY: "+p.original+p.after,original:p.original}));
+   },id);
+   assert.equal(original.length,id==="001"?16:11);staticMutations+=original.length;
+   const snapshot=()=>page.locator("#i-do svg,#we-do svg,#i-do pre,#we-do pre,#i-do .key-result,#we-do .key-result,#we-do .skill-wedo-launch").evaluateAll(nodes=>nodes.map(n=>[n.tagName,n.textContent,n.getAttribute("aria-label"),n.getAttribute("href")]));
+   const before=await snapshot();
+   for(const name of ["i_do","we_do"])await page.route("**/data/database/"+name+".csv",async route=>{
+    const response=await route.fetch(),body=await response.text();
+    const {parseCurriculumCsv}=await import("../../data/database/curriculum-csv.mjs");
+    const rows=parseCurriculumCsv(body,["course","lesson_id","example_order","stage_order","stage_text"]);
+    for(const p of original.filter(p=>p.table===name)){
+     const matches=rows.filter(r=>r.course==="J277"&&r.lesson_id===id&&r.example_order===p.example&&r.stage_order===p.stage);
+     assert.equal(matches.length,1);assert.equal(matches[0].stage_text,p.old);matches[0].stage_text=p.changed;
+    }
+    const keys=Object.keys(rows[0]),quote=s=>'"'+String(s).replaceAll('"','""')+'"';
+    await route.fulfill({response,body:[keys.map(quote).join(","),...rows.map(r=>keys.map(k=>quote(r[k])).join(","))].join("\n")+"\n"});
+   });
+   await page.goto(url+"?central-static-examples=1#i-do",{waitUntil:"load"});
+   await page.locator('html[data-central-static-examples="true"]').waitFor({state:"attached",timeout:30000});
+   const updated=await page.evaluate(async id=>{
+    const {describeStaticStages}=await import("/data/database/central-j277-static-examples.mjs");
+    const {indexExampleTables}=await import("/data/database/central-j277-bulk-examples.mjs");
+    const sources=Object.fromEntries(await Promise.all(["i_do","we_do"].map(async n=>[n,await (await fetch("/data/database/"+n+".csv")).text()])));
+    return describeStaticStages(document,id,indexExampleTables(sources)).map(p=>({key:p.key,text:p.original}));
+   },id);
+   assert.deepEqual(updated,original.map(p=>({key:p.key,text:"TEST ONLY: "+p.original})));
+   assert.deepEqual(await snapshot(),before,id+" existing calculations, diagrams or launch link changed");
+   for(const name of ["i_do","we_do"])await page.unroute("**/data/database/"+name+".csv");
+   await page.goto(url+"#i-do",{waitUntil:"load"});
+   assert.equal(await page.locator('html[data-central-static-examples]').count(),0);
+   assert.deepEqual(await snapshot(),before);
+  }
+  assert.equal(staticMutations,27);
+  console.log("PASS: 27 static binary prose-slot mutations, exact source parity, existing code/calculations/visuals and default isolation.");
   assert.deepEqual(errors,[]);
   console.log("PASS: one intercepted database record changes both real browser routes; source file untouched.");
  }finally{await browser.close();}
