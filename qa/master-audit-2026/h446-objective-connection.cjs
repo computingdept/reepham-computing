@@ -16,7 +16,8 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
  try{
   // Exact previously verified owners on every route, using the browser's DOM parser.
   const check=await browser.newPage();
-  await check.goto("http://127.0.0.1:8765/data/database/objectives.csv",{waitUntil:"domcontentloaded"});
+  await check.route("**/h446-audit-blank.html",route=>route.fulfill({status:200,contentType:"text/html",body:"<!doctype html><title>Isolated source audit</title>"}));
+  await check.goto("http://127.0.0.1:8765/h446-audit-blank.html",{waitUntil:"domcontentloaded"});
   const baseline=await check.evaluate(async ({ids,register,rows})=>{
    const batches=[];
    for(let i=0;i<ids.length;i+=12)await Promise.all(ids.slice(i,i+12).map(async id=>{
