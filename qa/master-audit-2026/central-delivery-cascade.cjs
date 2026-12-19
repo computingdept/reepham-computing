@@ -287,7 +287,17 @@ const next='"J277","155","3","'+replacement+'"';
   await summary.waitFor({state:"attached",timeout:30000});
   assert.equal(await summary.locator(".exit-summary-next").count(),0);
   await page.goto(origin+"/lessons/j277/lesson-113/index.html#exit",{waitUntil:"load"});
-  await page.locator("#exit").waitFor({state:"attached",timeout:30000});
+  // L113 is an entirely separate guided revision deck, not a standard
+  // lesson with #exit. Verify its existing navigation and last scene.
+  const deck=page.locator("#presentation");
+  await deck.waitFor({state:"attached",timeout:30000});
+  const scenes=deck.locator(".scene"),count=await scenes.count();
+  assert.ok(count>1);
+  assert.equal(await deck.locator(".scene:not([hidden])").count(),1);
+  const last=await scenes.last().getAttribute("id");
+  for(let i=1;i<count;i++)await page.locator("#next").click();
+  assert.equal(await deck.locator(".scene:not([hidden])").getAttribute("id"),last);
+  assert.equal(await page.locator("#next").isDisabled(),true);
   assert.equal(await summary.count(),0);
   console.log("PASS: existing Exit Summary objective and next-lesson cascade, final lesson and protected fallback.");
   assert.deepEqual(errors,[]);
