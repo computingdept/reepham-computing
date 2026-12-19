@@ -26,8 +26,11 @@ jobs:
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" || true' EXIT
           node qa/master-audit-2026/h446-core-isolated.cjs
+          node qa/master-audit-2026/h446-examples-isolated.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: h446-core-review
-          path: qa-output/h446-core/
+          path: |
+            qa-output/h446-core/
+            qa-output/h446-examples/
