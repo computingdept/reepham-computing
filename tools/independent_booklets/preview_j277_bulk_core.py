@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import fitz
-from preview_j277_shared_retrieval import ROOT, gold
+from preview_j277_shared_retrieval import ROOT, gold, connect
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -37,6 +37,9 @@ def main():
             data["c"]=core["new_learning"]+data["c"][len(owner["c"]):]
             data["v"]=core["vocabulary"]
             assert {k:v for k,v in data.items() if k not in ("o","c","v")}=={k:v for k,v in original.items() if k not in ("o","c","v")}
+            refs=connect(data,record["retrieval"],n)
+            assert refs==record["retrievalRefs"],("Retrieval identity mismatch",id)
+            assert data["printDoNow"][3]==original["printDoNow"][3]
             with fitz.open(gold.MASTER) as pdf:
                 assert len(pdf)==4
                 for i,page in enumerate(pdf):
@@ -46,7 +49,7 @@ def main():
                 pdf.save(dest,garbage=4,deflate=True)
             gold.validate(dest,n,data,issues)
             status="review_required" if issues else "automated_checks_passed_review_only"
-            records.append({"id":id,"status":status,"pdf":dest.name,"issues":issues})
+            records.append({"id":id,"status":status,"pdf":dest.name,"retrieval_refs":refs,"issues":issues})
         except Exception as e:
             dest.unlink(missing_ok=True)
             records.append({"id":id,"status":"generation_failed","error":str(e)})
@@ -55,6 +58,7 @@ def main():
         counts[r["status"]]=counts.get(r["status"],0)+1
     (out/"manifest.json").write_text(json.dumps({"status":"review_only","counts":counts,"records":records},indent=2)+"\n",encoding="utf-8")
     print("CORE_PRINT_SUMMARY "+json.dumps(counts,sort_keys=True))
+    print("CORE_PRINT_RETRIEVAL "+str(sum(len(r.get("retrieval_refs",[])) for r in records)))
     for r in records:
         if r["status"] in ("review_required","generation_failed"):
             print("CORE_PRINT_EXCEPTION "+json.dumps(r,ensure_ascii=False))

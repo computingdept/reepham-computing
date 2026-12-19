@@ -10,20 +10,33 @@ const json=p=>JSON.parse(read(p)),hash=s=>createHash("sha256").update(s).digest(
 const registerPath="data/database/j277-core-preview-register.json",registry=json(registerPath);
 const sources=Object.fromEntries(Object.keys(curriculumFields).map(n=>[n,read("data/database/"+n+".csv")]));
 const index=indexCoreTables(sources),records=[];
-let generatedLearn=0;
+let generatedLearn=0,printRetrieval=0;
 for(const id of Object.keys(registry.placements)){
  const placement=registeredCorePlacement(registry,id),ownerPath="lessons/j277/autumn2-"+id+".json",owner=json(ownerPath)[id];
  const selected=applyCorePlacement(index,owner,placement);
  assert.deepEqual(selected,owner);
  const core={objectives:selected.o,new_learning:selected.c,vocabulary:selected.v};
+ const learn=resolveCurriculumSources(sources,id,"J277");
  if(Number(id)>=31){
-  const learn=resolveCurriculumSources(sources,id,"J277");
   assert.deepEqual([learn.objectives,learn.concepts,learn.vocab],[selected.o,selected.c,selected.v],id+" Learn selection differs");
   generatedLearn++;
  }
- records.push({id,core,placement,ownerPath,ownerHash:hash(read(ownerPath)),printStatus:Number(id)<21?"earlier_renderer_pending":"review_only"});
+ const registered=learn.questionRefs,questions=[],answers=[];
+ for(const [i,row] of learn.retrieval.entries()){
+  const ref=registered.includes(row.question_id),kind=i===0?"truefalse":i===1?"choice":ref?"selfcheck":"choice";
+  const question={id:"dn"+(i+1),kind,prompt:row.question};
+  if(ref){
+   assert.ok(i<=1||i===2&&row.format==="constructed_response"&&!row.question_code&&!row.question_resources_json&&!row.worked_answer_json,id+" unsafe Print retrieval");
+   question.source_question_id=row.question_id;
+   if(i===1)question.options=JSON.parse(row.options_json);
+  }
+  questions.push(question);answers.push({id:question.id,answer:row.answer});
+ }
+ const retrieval={id:"j277-"+id,provenance:{reference_register:"data/database/catchup.csv"},stages:[{questions,answers}]};
+ if(Number(id)>=21)printRetrieval+=registered.length;
+ records.push({id,core,placement,retrieval,retrievalRefs:registered,ownerPath,ownerHash:hash(read(ownerPath)),printStatus:Number(id)<21?"earlier_renderer_pending":"review_only"});
 }
 assert.equal(records.length,139);assert.equal(generatedLearn,126);
 mkdirSync("build/j277-core-print-source",{recursive:true});
-writeFileSync("build/j277-core-print-source/register.json",JSON.stringify({status:"review_only",sourceHashes:{[registerPath]:hash(read(registerPath)),...Object.fromEntries(Object.keys(coreFields).map(n=>["data/database/"+n+".csv",hash(sources[n])]))},records},null,2)+"\n");
-console.log("CORE_SOURCE_SUMMARY "+JSON.stringify({classroom:records.length,generatedLearn,printEligible:records.filter(r=>r.printStatus==="review_only").length}));
+writeFileSync("build/j277-core-print-source/register.json",JSON.stringify({status:"review_only",sourceHashes:{[registerPath]:hash(read(registerPath)),...Object.fromEntries([...Object.keys(coreFields),"do_now","catchup"].map(n=>["data/database/"+n+".csv",hash(sources[n])]))},records},null,2)+"\n");
+console.log("CORE_SOURCE_SUMMARY "+JSON.stringify({classroom:records.length,generatedLearn,printRetrieval,printEligible:records.filter(r=>r.printStatus==="review_only").length}));
