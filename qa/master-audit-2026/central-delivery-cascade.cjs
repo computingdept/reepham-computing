@@ -163,6 +163,30 @@ const next='"J277","155","3","'+replacement+'"';
   assert.equal(await page.locator("#do-now").getByText("TEST ONLY:",{exact:false}).count(),0);
   await page.unroute("**/data/database/do_now.csv");
   console.log("PASS: bulk retrieval Q1/Q2/Q3/Q4 and ERL execution use central source; default routes retain existing content.");
+  // Registered model and guided example changes, preserving appended skills.
+  await page.unroute("**/data/database/i_do.csv");
+  await page.route("**/data/database/i_do.csv",async route=>{
+    const response=await route.fetch(),body=await response.text();
+    const old="Read the problemWrite place values";
+    assert.ok(body.includes(old));
+    await route.fulfill({response,body:body.replace(old,"Read the problemTEST ONLY: Write place values")});
+  });
+  await page.route("**/data/database/we_do.csv",async route=>{
+    const response=await route.fetch(),body=await response.text();
+    const old="Read the questionMark columns with 1.";
+    assert.ok(body.includes(old));
+    await route.fulfill({response,body:body.replace(old,"Read the questionTEST ONLY: Mark columns with 1.")});
+  });
+  await page.goto(origin+"/lessons/j277/lesson-100/index.html?central-examples=1#i-do",{waitUntil:"domcontentloaded"});
+  await page.locator("#i-do").getByText("TEST ONLY: Write place values",{exact:true}).waitFor({state:"attached",timeout:30000});
+  await page.locator("#we-do").getByText("TEST ONLY: Mark columns with 1.",{exact:true}).waitFor({state:"attached",timeout:30000});
+  await page.locator("#we-do").getByText("Conversion grid",{exact:true}).first().waitFor({state:"attached",timeout:30000});
+  await page.goto(origin+"/lessons/j277/lesson-100/index.html?examples-default-check=1#i-do",{waitUntil:"domcontentloaded"});
+  await page.locator("#i-do").getByText("Write place values",{exact:true}).waitFor({state:"attached",timeout:30000});
+  assert.equal(await page.locator("#i-do").getByText("TEST ONLY:",{exact:false}).count(),0);
+  await page.unroute("**/data/database/i_do.csv");
+  await page.unroute("**/data/database/we_do.csv");
+  console.log("PASS: registered model and guided stages mutate independently while appended skill and default route stay intact.");
   assert.deepEqual(errors,[]);
   console.log("PASS: one intercepted database record changes both real browser routes; source file untouched.");
  }finally{await browser.close();}

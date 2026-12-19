@@ -3535,6 +3535,10 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
      data=result.data;
      if(result.connected)document.documentElement.dataset.centralCore="true";
    }
+   if(new URLSearchParams(location.search).get("central-examples")==="1"&&!(["032","155"].includes(String(number))&&new URLSearchParams(location.search).get("central-delivery")==="1")){
+     const bulk=await import("/data/database/central-j277-bulk-examples.mjs");
+     data=(await bulk.loadRegisteredExamples(String(number),data,fetch)).data;
+   }
    if(String(number)==="032"&&new URLSearchParams(location.search).get("central-delivery")==="1"){
      const central=await import("/data/database/shared-curriculum-read-model.mjs");
      const adapter=await import("/data/database/central-l032-core.mjs");

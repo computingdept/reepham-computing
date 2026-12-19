@@ -86,3 +86,28 @@ export function applyExamplePlacements(index,data,record){
  }
  return next;
 }
+
+export function registeredExamples(registry,id,data){
+ require(registry?.course==="J277"&&registry.scope==="text_example_preview","Unknown example register");
+ if(!Object.hasOwn(registry.placements,id))return null;
+ const placements=registry.placements[id].map(p=>{
+  const model=p.table==="i_do",i=Number(p.example_order)-1;
+  const title=model?data.m?.title:data.wTitles?.[i];
+  const headings=model?data.m?.headings:data.wSteps?.[i]?.map(s=>s[0]);
+  require(["i_do","we_do"].includes(p.table)&&typeof title==="string"&&Array.isArray(headings)&&headings.length===p.stage_count,"Registered example layout changed");
+  return {table:p.table,example_order:p.example_order,stage_orders:Array.from({length:p.stage_count},(_,j)=>String(j+1)),kind:model?"model":"guided",status:"text_exact",owner_path:"lessons/j277/autumn2-"+id+".json",title,headings,prompt_stage:"1",final_stage:model?null:String(p.stage_count)};
+ });
+ return {lesson_id:id,protected:false,placements};
+}
+export async function loadRegisteredExamples(id,data,fetchSource){
+ const response=await fetchSource("/data/database/j277-example-preview-register.json",{cache:"no-store"});
+ require(response.ok,"Example register unavailable");
+ const record=registeredExamples(await response.json(),id,data);
+ if(!record)return {data,connected:false};
+ const sources=Object.fromEntries(await Promise.all(["i_do","we_do"].map(async name=>{
+  const r=await fetchSource("/data/database/"+name+".csv",{cache:"no-store"});
+  require(r.ok,"Example source unavailable "+name);
+  return [name,await r.text()];
+ })));
+ return {data:applyExamplePlacements(indexExampleTables(sources),data,record),connected:true};
+}
