@@ -19,6 +19,49 @@ const next='"J277","155","3","'+replacement+'"';
   await page.locator("#overview .objectives li").filter({hasText:replacement}).waitFor({state:"attached",timeout:30000});
   assert.equal(await page.locator("#overview .objectives li").count(),3);
   await page.screenshot({path:out+"/lesson.png"});
+  // Compare all 12 existing visual occurrences after one authored SVG edit.
+  const labels=[
+    ["new-learning","Operating-system services:"],
+    ["new-learning","Utility software performs"],
+    ["new-learning","Digital technology affects"],
+    ["new-learning","Choose the relevant legislation:"],
+    ["i-do","Off-site cloud backups support recovery."],
+    ["i-do","Access depends on internet"],
+    ["i-do","Student records require protected"],
+    ["i-do","Use secure tested backup procedures."],
+    ["we-do","Copyrighted media shared without permission"]
+  ];
+  async function captureVisuals(){
+    const out=[];
+    for(const [phase,label] of labels){
+      const locator=page.locator("#"+phase+" svg[aria-label^="+JSON.stringify(label)+"]");
+      await locator.first().waitFor({state:"attached"});
+      const markup=await locator.evaluateAll(nodes=>nodes.map(n=>n.outerHTML));
+      assert.equal(markup.length,phase==="we-do"?4:1);
+      out.push(...markup);
+    }
+    return out;
+  }
+  const prior=await captureVisuals();
+  let registerRequested=false;
+  await page.route("**/data/database/visual-placement-pilot.json",async route=>{
+    registerRequested=true;await route.continue();
+  });
+  await page.route("**/lessons/j277/autumn2-155.json*",async route=>{
+    const response=await route.fetch(),data=JSON.parse(await response.text());
+    const oldText="Recover after local data loss",nextText="TEST ONLY: Recover lost data";
+    assert.ok(data["155"].idoVisual.artworkStages[0].includes(oldText));
+    data["155"].idoVisual.artworkStages[0]=data["155"].idoVisual.artworkStages[0].replace(oldText,nextText);
+    await route.fulfill({response,body:JSON.stringify(data)});
+  });
+  await page.goto(origin+"/lessons/j277/lesson-155/index.html?central-delivery=1#i-do",{waitUntil:"domcontentloaded"});
+  const after=await captureVisuals();
+  assert.ok(registerRequested,"Visual relationship register was not used");
+  assert.equal(after.length,12);
+  assert.deepEqual(after.flatMap((v,i)=>v===prior[i]?[]:[i]),[4]);
+  assert.ok(after[4].includes("TEST ONLY: Recover lost data"));
+  await page.screenshot({path:out+"/visual-stage.png"});
+  console.log("PASS: only one linked SVG occurrence changes; other eleven retained.");
   await page.goto(origin+"/lessons/j277/lesson-155/learn.html?curriculum=1&central-question=1&central-delivery=1",{waitUntil:"domcontentloaded"});
   await page.getByRole("button",{name:/^Go to I Do:/}).click();
   await page.locator(".catchup-block").filter({has:page.getByRole("heading",{name:"Learning objectives",exact:true})}).getByText(replacement,{exact:true}).waitFor({state:"attached",timeout:30000});

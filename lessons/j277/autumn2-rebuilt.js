@@ -3535,6 +3535,14 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
        return [name,await response.text()];
      })));
      data=central.applyPilotClassroom(data,central.resolvePilotDelivery(sources));
+     const visual=await import("/data/database/central-visual-read-model.mjs");
+     const [inventoryResponse,placementResponse]=await Promise.all([
+       fetch("/data/database/visual_assets.csv",{cache:"no-store"}),
+       fetch("/data/database/visual-placement-pilot.json",{cache:"no-store"})
+     ]);
+     if(!inventoryResponse.ok||!placementResponse.ok)throw Error("Shared visual relationships unavailable");
+     const model=visual.resolvePilotVisuals({inventory:await inventoryResponse.text(),placements:await placementResponse.json(),owner:all});
+     data=visual.applyPilotVisuals(data,model);
    }
 
    if(!Array.isArray(data.r)||data.r.length!==4||!Array.isArray(data.v)||data.v.length<3||!Array.isArray(data.e)||data.e.length<(data.isAssessment?1:3))throw Error("Incomplete lesson "+number);
