@@ -297,20 +297,25 @@
       questions:questionPractice
     };
     const assessment=curriculum?.assessment;
-    const code=assessment?assessment.code.starter:lesson.k.code||'';
+    let independentAssessment=null;
+    if(curriculum&&!assessment&&typeof location!=="undefined"&&new URLSearchParams(location.search).get("central-assessment")==="1"){
+      const adapter=await import("/data/database/central-j277-assessment-consumers.mjs");
+      independentAssessment=adapter.projectExistingAssessment(n,lesson);
+    }
+    const code=assessment?assessment.code.starter:independentAssessment?independentAssessment.learn.code.starter:lesson.k.code||'';
     const applyQuestions=[
       makeConcept('a1',vocab[2],vocab,8+num),
       makeConcept('a2',concepts[1],concepts,9+num),
       makeConcept('a3',vocab[vocab.length-1],vocab,10+num)
     ];
-    const writingPair=lesson.e[0];
+    const writingPair=independentAssessment?independentAssessment.learn.written.pair:lesson.e[0];
     const stageYou={
       label:'You Do',minutes:5,lead:'Code First: predict the output before checking. Then complete independent exam-style practice.',
       sign:'YouDo_CodingIcon.png',
       blocks:[
-        {type:'prompt',title:'Code First · predict, write, test, improve',text:assessment?assessment.code.task:clean(lesson.k.q)},
+        {type:'prompt',title:'Code First · predict, write, test, improve',text:assessment?assessment.code.task:clean(independentAssessment?independentAssessment.learn.code.task:lesson.k.q)},
         {type:'code',title:'OCR exam reference language',lines:String(code).split('\n'),caption:'Predict what this code does before looking at the answer.'},
-        ...(assessment?[{type:'model',title:'Code First · model answer',text:assessment.code.model+'\n\nExpected result: '+assessment.code.expected,codeModel:true}]:[{type:'facts',title:'Try these steps',items:(lesson.k.p||[]).map(clean)},{type:'model',title:'Code First · check your prediction',text:clean(lesson.k.a)}])
+        ...(assessment?[{type:'model',title:'Code First · model answer',text:assessment.code.model+'\n\nExpected result: '+assessment.code.expected,codeModel:true}]:[{type:'facts',title:'Try these steps',items:(independentAssessment?independentAssessment.learn.code.steps:lesson.k.p||[]).map(clean)},{type:'model',title:'Code First · check your prediction',text:clean(independentAssessment?independentAssessment.learn.code.answer:lesson.k.a)}])
       ],
       questions:applyQuestions,
       writing:{prompt:assessment?assessment.questions[0].prompt:clean(writingPair[0]),model:assessment?assessment.questions[0].model:clean(writingPair[1]),...(assessment?{source_question_id:assessment.learnWrittenId,marks:assessment.questions[0].marks,marking:assessment.questions[0].rule,answerPoints:assessment.questions[0].points}:{}),checklist:['Answer every part of the question.','Use the correct Computing terminology.','Compare with the model, then improve your response.']}
@@ -324,7 +329,7 @@
     const config={
       schema_version:1,id:'j277-'+n,title:clean(curriculum?curriculum.meta.hub_title:lesson.t||entry.questions[0].lesson_title),
       year:curriculum?Number(curriculum.meta.year_group):lesson.year11?11:10,estimated_minutes:18,pass_percent:80,
-      ...(curriculum?{curriculum_preview:{shared:['lessons','objectives','new_learning','vocabulary','do_now_q1_q2'],legacy:['do_now_q3_fallbacks','do_now_q4','i_do','we_do','you_do','review'],status:'teacher_review_pending',objectives:curriculum.objectives,...(assessment?{assessment}: {})}}:{}),
+      ...(curriculum?{curriculum_preview:{shared:['lessons','objectives','new_learning','vocabulary','do_now_q1_q2'],legacy:['do_now_q3_fallbacks','do_now_q4','i_do','we_do','you_do','review'],status:'teacher_review_pending',objectives:curriculum.objectives,...(assessment?{assessment}: independentAssessment?{assessment_sources:{code:independentAssessment.learn.code.reference,written:independentAssessment.learn.written.reference,bankOverride:false}}:{})}}:{}),
       intro:'Independent Catch Up based on the classroom lesson. Check your understanding and improve your answers.',
       draft:true,
       stages:[curriculum?mergeRetrieval(stageDoNow,curriculum):stageDoNow,stageI,stageWe,stageYou,{

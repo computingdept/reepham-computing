@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {indexCoreTables,coreFields,registeredCorePlacement,applyCorePlacement} from "../../data/database/central-j277-bulk-core.mjs";
 import {indexExampleTables,registeredExamples,applyExamplePlacements} from "../../data/database/central-j277-bulk-examples.mjs";
+import {projectExistingAssessment} from "../../data/database/central-j277-assessment-consumers.mjs";
 import {resolveCurriculumSources,curriculumFields} from "../../data/database/shared-curriculum-read-model.mjs";
 const read=p=>readFileSync(new URL("../../"+p,import.meta.url),"utf8");
 const json=p=>JSON.parse(read(p)),hash=s=>createHash("sha256").update(s).digest("hex");
@@ -14,6 +15,7 @@ const index=indexCoreTables(sources),records=[];
 const exampleRegisterPath="data/database/j277-example-preview-register.json",exampleRegister=json(exampleRegisterPath);
 const exampleSources=Object.fromEntries(["i_do","we_do"].map(n=>[n,read("data/database/"+n+".csv")]));
 const exampleIndex=indexExampleTables(exampleSources);
+const masterPath="lessons/j277/code-first-master-20261021.json",master=json(masterPath).lessons;
 let generatedLearn=0,printRetrieval=0,printExampleStages=0,learnExamplePlacements=0;
 for(const id of Object.keys(registry.placements)){
  const placement=registeredCorePlacement(registry,id),ownerPath="lessons/j277/autumn2-"+id+".json",owner=json(ownerPath)[id];
@@ -24,6 +26,7 @@ for(const id of Object.keys(registry.placements)){
  const examples=examplePlacement?applyExamplePlacements(exampleIndex,selected,examplePlacement):selected;
  assert.deepEqual(examples,selected,id+" existing example parity");
  const exampleFields={m:examples.m,w:examples.w,wSteps:examples.wSteps};
+ const assessment=projectExistingAssessment(id,owner,master[id]);
  const placements=examplePlacement?.placements||[];
  // Print supports only the first five model steps and first three guided
  // questions/final answers. Learn uses model steps and first guided hint.
@@ -47,9 +50,9 @@ for(const id of Object.keys(registry.placements)){
  }
  const retrieval={id:"j277-"+id,provenance:{reference_register:"data/database/catchup.csv"},stages:[{questions,answers}]};
  if(Number(id)>=21)printRetrieval+=registered.length;
- records.push({id,core,placement,exampleFields,examplePlacements:placements,retrieval,retrievalRefs:registered,ownerPath,ownerHash:hash(read(ownerPath)),printStatus:Number(id)<21?"earlier_renderer_pending":"review_only"});
+ records.push({id,core,placement,assessment:assessment.print,exampleFields,examplePlacements:placements,retrieval,retrievalRefs:registered,ownerPath,ownerHash:hash(read(ownerPath)),printStatus:Number(id)<21?"earlier_renderer_pending":"review_only"});
 }
 assert.equal(records.length,139);assert.equal(generatedLearn,126);
 mkdirSync("build/j277-core-print-source",{recursive:true});
-writeFileSync("build/j277-core-print-source/register.json",JSON.stringify({status:"review_only",sourceHashes:{[registerPath]:hash(read(registerPath)),[exampleRegisterPath]:hash(read(exampleRegisterPath)),...Object.fromEntries(Object.entries(exampleSources).map(([n,v])=>["data/database/"+n+".csv",hash(v)])),...Object.fromEntries([...Object.keys(coreFields),"do_now","catchup"].map(n=>["data/database/"+n+".csv",hash(sources[n])]))},records},null,2)+"\n");
+writeFileSync("build/j277-core-print-source/register.json",JSON.stringify({status:"review_only",sourceHashes:{[registerPath]:hash(read(registerPath)),[exampleRegisterPath]:hash(read(exampleRegisterPath)),[masterPath]:hash(read(masterPath)),...Object.fromEntries(Object.entries(exampleSources).map(([n,v])=>["data/database/"+n+".csv",hash(v)])),...Object.fromEntries([...Object.keys(coreFields),"do_now","catchup"].map(n=>["data/database/"+n+".csv",hash(sources[n])]))},records},null,2)+"\n");
 console.log("CORE_SOURCE_SUMMARY "+JSON.stringify({classroom:records.length,generatedLearn,printRetrieval,printExampleStages,learnExamplePlacements,printEligible:records.filter(r=>r.printStatus==="review_only").length}));

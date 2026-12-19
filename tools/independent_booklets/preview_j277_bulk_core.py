@@ -50,6 +50,14 @@ def main():
                 data["w"][j]=copy.deepcopy(example_fields["w"][j])
                 if "wSteps" in data:
                     data["wSteps"][j]=copy.deepcopy(example_fields["wSteps"][j])
+            # Print retains the current Code First master and original exam
+            # pairs. Verify full equality before using the explicit projection.
+            assessment=record["assessment"]
+            print_code={k:v for k,v in assessment["code"].items() if k!="reference"}
+            assert data["printCode"]==print_code
+            assert data["e"][:3]==[item["pair"] for item in assessment["written"]]
+            data["printCode"]=copy.deepcopy(print_code)
+            data["e"][:len(assessment["written"])]=[copy.deepcopy(item["pair"]) for item in assessment["written"]]
             refs=connect(data,record["retrieval"],n)
             assert refs==record["retrievalRefs"],("Retrieval identity mismatch",id)
             assert data["printDoNow"][3]==original["printDoNow"][3]
