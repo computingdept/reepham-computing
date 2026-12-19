@@ -3,6 +3,7 @@
  * Existing authored markup is the guarded presentation owner. */
 import {indexH446Core,isProtectedH446,applyH446CorePlan,fields} from "./central-h446-core.mjs";
 import {indexH446Examples,applyH446ExamplePlan} from "./central-h446-examples.mjs";
+import {planH446StageListings,applyH446StageListings} from "./central-h446-stage-listings.mjs";
 const norm=s=>String(s??"").replace(/\s+/g," ").trim();
 const nodes=(root,selector)=>[...root.querySelectorAll(selector)];
 const need=(ok,msg)=>{if(!ok)throw Error(msg)};
@@ -59,8 +60,8 @@ export async function loadH446RegisteredDelivery(doc,id,fetchSource=fetch){
  const get=async p=>{const r=await fetchSource(p,{cache:"no-store"});need(r.ok,"Missing registered source "+p);return r;};
  const provenance=await(await get(provenancePath)).json();
  if(!Object.hasOwn(provenance.authoring_blob_sha,id))return {id,protected:true,connected:{},retained:[]};
- const [registerResponse,originalResponse,sourceEntries]=await Promise.all([
-  get(registerPath),get(path(id)),Promise.all([...Object.keys(fields),"i_do","we_do"].map(async n=>[n,await(await get(root+n+".csv")).text()]))]);
+ const [registerResponse,originalResponse,listingRegister,sourceEntries]=await Promise.all([
+  get(registerPath),get(path(id)),get(root+"h446-stage-listing-register.json").then(r=>r.json()),Promise.all([...Object.keys(fields),"i_do","we_do"].map(async n=>[n,await(await get(root+n+".csv")).text()]))]);
  const bytes=await originalResponse.arrayBuffer();
  need(await blobSha(bytes)===provenance.authoring_blob_sha[id],"Registered authored owner changed "+id);
  const register=JSON.parse(await new Response(registerResponse.body.pipeThrough(new DecompressionStream("deflate"))).text());
@@ -68,6 +69,7 @@ export async function loadH446RegisteredDelivery(doc,id,fetchSource=fetch){
  const original=new DOMParser().parseFromString(new TextDecoder().decode(bytes),"text/html"),sources=Object.fromEntries(sourceEntries),core=indexH446Core(sources),examples=indexH446Examples(sources);
  need(!isProtectedH446(core,id),"Protected route "+id);
  const plans=registeredPlans(original,core,examples,id,register[id]);
+ const listingPlan=planH446StageListings(original,examples,id,listingRegister.records[id]);
  // Preflight against the exact original DOM, with the current values. If
  // source identity changed, fail before touching the classroom.
  applyH446CorePlan(original,core,plans.core);
@@ -98,5 +100,6 @@ export async function loadH446RegisteredDelivery(doc,id,fetchSource=fetch){
   try{applyH446ExamplePlan(doc,examples,{id,placements:[p]});connected[p.table]++;}
   catch(e){retained.push({table:p.table,example:p.example_order,stage:p.stage_order,reason:String(e.message)});}
  }
- return {id,connected,retained};
+ const listings=applyH446StageListings(doc,listingPlan);
+ return {id,connected,retained,stageListings:{connected:listings.connected,retained:listings.retained}};
 }

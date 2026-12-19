@@ -38,6 +38,7 @@ jobs:
           node qa/master-audit-2026/h446-examples-isolated.cjs
           node qa/master-audit-2026/h446-youdo-isolated.cjs
           node qa/master-audit-2026/h446-registered-delivery.cjs
+          node qa/master-audit-2026/h446-stage-listings.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -48,6 +49,7 @@ jobs:
             qa-output/h446-youdo/
             qa-output/h446-catchup-print/
             qa-output/h446-registered/
+            qa-output/h446-stage-listings/
   runtime:
     if: github.ref == 'refs/heads/central-delivery-h446-rollout-2026-12-19'
     runs-on: ubuntu-24.04
