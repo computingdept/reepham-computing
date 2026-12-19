@@ -1867,7 +1867,9 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
   const labels=["LAST LESSON","EARLIER LEARNING · MCQ","EARLIER LEARNING","HIGH CHALLENGE"];
   const qs=arr(lesson.r,([q],i)=>`<article class="donow-question"><strong>${i+1} · ${labels[i]}${lesson.refs?" · "+escape(lesson.refs[i]):""}</strong>${j277Question(lesson,i)}</article>`);
   const answers=arr(lesson.r,([q,answer],i)=>`<div class="donow-stage" hidden><div class="donow-review"><article class="donow-review-question"><span class="review-number">QUESTION ${i+1} OF 4 · ${labels[i]}${lesson.refs?" · "+escape(lesson.refs[i]):""}</span><h2>Recall earlier learning</h2><div class="review-question">${j277Question(lesson,i)}</div></article><article class="donow-review-answer"><span class="review-label">ANSWER · EXPLAIN</span>${centralRetrievalAnswer(lesson.doNowItems?.[i],answer)}${lesson.doNowItems?.[i]?.correct_option?'<p>'+escape(lesson.doNowItems[i].explanation)+'</p>':""}</article></div></div>`);
-  return `<section id="do-now" class="page phase-donow" data-phase-time="Retrieval from earlier lessons"><div class="donow-deck"><div class="donow-stage"><div class="donow-questions">${qs}</div></div>${answers}</div></section>`;
+  const item=lesson.doNowItems?.[3],m=item?.centralWorked;
+  const centralQ4=m&&item.question_id==="J277-L155-Q4"?' data-central-q4="'+escape(JSON.stringify({sourceRefs:lesson.refs[3].split(', '),replacement:{question:item.question,worked:{presentation:"stepper",steps:m.steps,final:{label:m.finalLabel,value:m.final,note:m.note}}}}))+'"':"";
+  return `<section id="do-now" class="page phase-donow" data-phase-time="Retrieval from earlier lessons"${centralQ4}><div class="donow-deck"><div class="donow-stage"><div class="donow-questions">${qs}</div></div>${answers}</div></section>`;
  }
 
  // New Learning only: reusable ERL code, indexed data and output scene.
@@ -3534,7 +3536,18 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
        if(!response.ok)throw Error("Shared curriculum unavailable "+name);
        return [name,await response.text()];
      })));
-     data=central.applyPilotClassroom(data,central.resolvePilotDelivery(sources));
+     const delivery=central.resolvePilotDelivery(sources);
+     data=central.applyPilotClassroom(data,delivery);
+     const visual=await import("/data/database/central-visual-read-model.mjs");
+     const [inventoryResponse,placementResponse]=await Promise.all([
+       fetch("/data/database/visual_assets.csv",{cache:"no-store"}),
+       fetch("/data/database/visual-placement-pilot.json",{cache:"no-store"})
+     ]);
+     if(!inventoryResponse.ok||!placementResponse.ok)throw Error("Shared visual relationships unavailable");
+     const model=visual.resolvePilotVisuals({inventory:await inventoryResponse.text(),placements:await placementResponse.json(),owner:all,retrieval:delivery.selected.retrieval[3]});
+     data=visual.applyPilotVisuals(data,model);
+     const runtime=model.runtime[0],q=data.doNowItems[3];
+     if(q.question_id!==runtime.question_id||q.question!==runtime.question||JSON.stringify(q.centralWorked.steps)!==JSON.stringify(runtime.worked.steps)||q.centralWorked.final!==runtime.worked.final.value||q.centralWorked.note!==runtime.worked.final.note||q.centralWorked.finalLabel!==runtime.worked.final.label||data.refs[3]!==runtime.sourceRefs.join(", "))throw Error("Central runtime visual mismatch");
    }
 
    if(!Array.isArray(data.r)||data.r.length!==4||!Array.isArray(data.v)||data.v.length<3||!Array.isArray(data.e)||data.e.length<(data.isAssessment?1:3))throw Error("Incomplete lesson "+number);

@@ -279,7 +279,8 @@ function applyReviewedH446Q34Sources(course='h446'){
       // J277 reviewed Q4: L002–164 excluding protected slots.
       const j277Q4Pilot=number>=2&&number<=164&&![18,35,36,50,62,78,79,94,95,113,120,121,143,144,156,157].includes(number);
       for(const position of (course==='j277'&&!j277Q4Pilot?[2]:[2,3])){
-        const source=entry['q'+(position+1)];
+        const centralQ4=course==='j277'&&id==='155'&&position===3&&new URLSearchParams(location.search).get('central-delivery')==='1'&&section.dataset.centralQ4;
+        const source=centralQ4?JSON.parse(centralQ4):entry['q'+(position+1)];
         if(!source)continue;
         const refs=source.sourceRefs;
         const prior=source.priorStage==='GCSE';
