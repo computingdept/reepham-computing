@@ -103,3 +103,18 @@ jobs:
         with:
           name: h446-print-cascade
           path: qa-output/h446-print-cascade/
+  database-integrity:
+    if: github.ref == 'refs/heads/central-delivery-h446-rollout-2026-12-19'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node data/database/verify-h446-relational-integrity.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h446-database-integrity
+          path: qa-output/h446-database-integrity/
