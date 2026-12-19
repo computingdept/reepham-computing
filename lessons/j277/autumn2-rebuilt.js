@@ -1856,12 +1856,17 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
  function j277Question(lesson,i){
   const item=lesson.doNowItems?.[i];
   if(!item)return '<p>'+escape(lesson.r[i][0])+'</p>';
-  return '<p>'+escape(item.question)+'</p>'+(item.options.length?'<ol class="j277-mcq" type="A">'+item.options.map(o=>'<li>'+escape(o)+'</li>').join("")+'</ol>':"");
+  return '<p'+(item.centralWorked?' style="white-space:pre-line"':'')+'>'+escape(item.question)+'</p>'+(item.options.length?'<ol class="j277-mcq" type="A">'+item.options.map(o=>'<li>'+escape(o)+'</li>').join("")+'</ol>':"");
+ }
+ function centralRetrievalAnswer(item,answer){
+  if(!item?.centralWorked)return '<p class="review-answer">'+escape(item?.answer||answer)+'</p>';
+  const m=item.centralWorked;
+  return m.steps.map(step=>'<div><strong>'+escape(step.title)+'</strong>'+step.blocks.map(b=>b.type==="code"?'<pre style="white-space:pre-wrap">'+escape(b.text)+'</pre>':'<p>'+escape(b.text)+'</p>').join("")+'</div>').join("")+'<p class="review-answer">'+escape(m.note)+'</p>';
  }
  function doNow(lesson){
   const labels=["LAST LESSON","EARLIER LEARNING · MCQ","EARLIER LEARNING","HIGH CHALLENGE"];
   const qs=arr(lesson.r,([q],i)=>`<article class="donow-question"><strong>${i+1} · ${labels[i]}${lesson.refs?" · "+escape(lesson.refs[i]):""}</strong>${j277Question(lesson,i)}</article>`);
-  const answers=arr(lesson.r,([q,answer],i)=>`<div class="donow-stage" hidden><div class="donow-review"><article class="donow-review-question"><span class="review-number">QUESTION ${i+1} OF 4 · ${labels[i]}${lesson.refs?" · "+escape(lesson.refs[i]):""}</span><h2>Recall earlier learning</h2><div class="review-question">${j277Question(lesson,i)}</div></article><article class="donow-review-answer"><span class="review-label">ANSWER · EXPLAIN</span><p class="review-answer">${escape(lesson.doNowItems?.[i]?.answer||answer)}</p>${lesson.doNowItems?.[i]?.correct_option?'<p>'+escape(lesson.doNowItems[i].explanation)+'</p>':""}</article></div></div>`);
+  const answers=arr(lesson.r,([q,answer],i)=>`<div class="donow-stage" hidden><div class="donow-review"><article class="donow-review-question"><span class="review-number">QUESTION ${i+1} OF 4 · ${labels[i]}${lesson.refs?" · "+escape(lesson.refs[i]):""}</span><h2>Recall earlier learning</h2><div class="review-question">${j277Question(lesson,i)}</div></article><article class="donow-review-answer"><span class="review-label">ANSWER · EXPLAIN</span>${centralRetrievalAnswer(lesson.doNowItems?.[i],answer)}${lesson.doNowItems?.[i]?.correct_option?'<p>'+escape(lesson.doNowItems[i].explanation)+'</p>':""}</article></div></div>`);
   return `<section id="do-now" class="page phase-donow" data-phase-time="Retrieval from earlier lessons"><div class="donow-deck"><div class="donow-stage"><div class="donow-questions">${qs}</div></div>${answers}</div></section>`;
  }
 
@@ -3520,8 +3525,17 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
  function load(number,mode,dataVersion="20261025-exit-why-057"){
   const n=Number(number),from=String(number);
   fetch("../autumn2-"+from+".json?v="+encodeURIComponent(dataVersion),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Cannot load lesson data");return r.json()}).then(async all=>{
-   const data=all[String(number)];if(!data)throw Error("Missing lesson "+number);
+   let data=all[String(number)];if(!data)throw Error("Missing lesson "+number);
    await applyJ277Retrieval(data,number);
+   if(String(number)==="155"&&new URLSearchParams(location.search).get("central-delivery")==="1"){
+     const central=await import("/data/database/shared-curriculum-read-model.mjs");
+     const sources=Object.fromEntries(await Promise.all(Object.keys(central.curriculumFields).map(async name=>{
+       const response=await fetch("/data/database/"+name+".csv",{cache:"no-store"});
+       if(!response.ok)throw Error("Shared curriculum unavailable "+name);
+       return [name,await response.text()];
+     })));
+     data=central.applyPilotClassroom(data,central.resolvePilotDelivery(sources));
+   }
 
    if(!Array.isArray(data.r)||data.r.length!==4||!Array.isArray(data.v)||data.v.length<3||!Array.isArray(data.e)||data.e.length<(data.isAssessment?1:3))throw Error("Incomplete lesson "+number);
    if(interleaveY10[String(number)] && !data.isAssessment) data.k={...data.k,...interleaveY10[String(number)]};

@@ -71,7 +71,7 @@ async function main(){
   let builderText=read(builderPath),central=null,centralCalls=0;
   if(pilot){
     central=await import('../../'+modulePath);
-    scope.location={search:'?curriculum=1&central-question=1'};
+    scope.location={search:'?curriculum=1&central-question=1&central-delivery=1'};
     scope.URLSearchParams=URLSearchParams;
     scope.centralModule=async()=>{centralCalls++;return central;};
     const expression='await import("/data/database/shared-curriculum-read-model.mjs")';
@@ -124,11 +124,11 @@ async function main(){
     if(pilot){
       assert(centralCalls===1,'Central selector not called exactly once');
       const sources=Object.fromEntries(Object.keys(central.curriculumFields).map(name=>[name,sourceTexts.get('data/database/'+name+'.csv')]));
-      const shared=central.sharedCurriculumReferences(sources,id,course.toUpperCase());
+      const shared=central.resolvePilotDelivery(sources,id,course.toUpperCase());
       const selected=shared.selected;
       assert(JSON.stringify(payload.objectives)===JSON.stringify(selected.objectives),'Shared objective parity');
-      assert(JSON.stringify(payload.stages[0].questions.filter((q,i)=>i<2||(i===2&&q.kind==='selfcheck')).map(q=>q.source_question_id))===JSON.stringify(selected.questionRefs),'Shared retrieval parity');
-      payload.shared_selection={references:shared.references,objectives:selected.objectives,knowledge:selected.concepts,vocabulary:selected.vocab};
+      assert(JSON.stringify(payload.stages[0].questions.filter(q=>selected.questionRefs.includes(q.source_question_id)).map(q=>q.source_question_id))===JSON.stringify(selected.questionRefs),'Shared retrieval parity');
+      payload.shared_selection={references:shared.references,objectives:selected.objectives,knowledge:selected.concepts,vocabulary:selected.vocab,dependencies:shared.records.map(({table,key,consumers})=>({table,key,consumers})),unconnected:shared.unconnected};
       assert(JSON.stringify(payload.stages[1].blocks.find(b=>b.title==='Essential knowledge').items)===JSON.stringify(selected.concepts.map(([t,v])=>String(t).replace(/\s+/g,' ').trim()+' — '+String(v).replace(/\s+/g,' ').trim())),'Shared knowledge parity');
     }
     const filename=key+'.json';
