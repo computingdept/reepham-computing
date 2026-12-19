@@ -10,8 +10,8 @@ Scope: isolated branch `central-delivery-j277-rollout-2026-12-19`. All existing 
 | Objectives | 153 exact lesson owners; 139 shared classroom routes | 9 protected, 2 review, other renderer paths |
 | New Learning | 151 exact lesson owners; 139 shared classroom routes | 9 protected, 4 review, other renderer paths |
 | Vocabulary | 153 exact lesson owners; 139 shared classroom routes | 9 protected, 2 review, other renderer paths |
-| I Do | 429 text stages plus 99 code explanations validated | 72 separate renderer, 101 code-owner review, 34 protected |
-| We Do | 462 text stages, 118 code explanations, 86 appended skill answers validated | 44 separate renderer, 112 review, 32 code-owner review, 223 other skill stages, 59 protected |
+| I Do | 701/735 stages implemented and validated in isolated previews | 34 protected, preserve existing owner |
+| We Do | 1,077/1,136 stages implemented and validated in isolated previews | 59 protected, preserve existing owner |
 | Learn examples | 446 selected existing placements; L100 actual mutation passed | Other original independent activities intentionally retained |
 | Print examples | 516 selected existing supported placements | Page capacity, remaining exceptions and independent activities |
 | You Do | All 225 bank records and 297 candidate placements exact; 148 point, 4 banded, 73 unclassified; 12 alternatives | Existing approval/visual checks stay in place; original captures distinct, no bulk candidate promotion |
@@ -20,9 +20,9 @@ Scope: isolated branch `central-delivery-j277-rollout-2026-12-19`. All existing 
 
 ## Release gates
 
-- [ ] Latest five-job validation green, including native assessment consumers and exit ownership.
+- [x] Five-job validation green at commit 97566597561f28cf3032c8e55b784cc30780df0d (run 50493968101), including native assessment consumers and exit ownership. Repeat on reconciled candidate.
 - [ ] Review actual generated Learn/Print independent assessment source report and exact placement counts.
-- [ ] Review remaining 677 I Do/We Do records by owner group. Protected records are not missing content. Do not declare specialist records connected until exact relationship and renderer tests exist.
+- [x] All 1,778 non-protected I Do/We Do stage placements implemented and validated in isolated preview suites; 93 protected records remain unchanged. This certifies scoped teaching fields, not blanket authority over code, diagrams or all execution frames.
 - [ ] Resolve remaining core and older classroom renderer paths without overwriting authored pages.
 - [ ] Confirm 28 Print review-required issues individually; 108 automated passes are review-only, not publication approval. Three earlier bulk renderer paths plus earlier authored editions need separate handling.
 - [ ] Reconcile visual occurrence relationships and all retained specialist models; preserve original visuals and controls.
@@ -40,3 +40,16 @@ Run 50488389854: Print, Catch Up, classroom passed; protected guided deck test c
 Run 50488738779 all five jobs green: independent Learn/Print assessment source and protected Exit Summary checks validated. Added a preview adapter for 85 of the 133 code-owner-review stages (21 trace, 46 sizing, 18 suffix), awaiting validation; 48 still need specialist investigation. Protected records remain intentionally unchanged.
 
 Run 50489938913: all five jobs green. 1,279 example stages validated; 592 remain (including 223 skill runtime stages, 93 protected stages). Added full remaining Skills Builder runtime preflight and isolated mutation tests; pending results, no new connection claim.
+
+## Green teaching-stage checkpoint and Print triage — 19 December 2026
+Run 50493968101: all five jobs passed. Delivery-cascade log explicitly confirms all 27 bespoke binary prose-slot mutations, original code/calculations/visuals/default isolation; all final Skills Builder and code families passed. 1,778/1,871 stages connected (95.0% overall; 100% of non-protected stage placements). No release or main merge. Individual preview validation is not the combined-flag release gate.
+
+Print regeneration in the same green run: 136 Gold review PDFs (108 automated checks passed, 28 review-required), three earlier renderer paths pending. A successful Print job deliberately reports exceptions rather than granting publication approval. Review artifact 17312142581. The 28 affected lessons split into disjoint groups:
+
+| Group | Lessons | Count |
+| --- | --- | ---: |
+| Vocabulary capacity only | 024, 026, 028, 031, 036, 038, 040, 043, 053, 062, 070, 076, 077, 078, 079, 087, 095, 098, 099, 104, 142, 159 | 22 |
+| Model-step capacity (one also has vocabulary overflow) | 101, 111, 124, 126, 151 | 5 |
+| Exam question/answer overflow and source mismatch | 114 | 1 |
+
+Prioritize 114 source mismatch and handwriting space, then review shared vocabulary and model-step capacity against existing four-page format. Do not truncate content, shorten answers, shrink handwriting space or change page count merely to pass automation. Confirm actual generated pages and preserved intentional print-specific activities. Branch compare at green checkpoint: diverged, 32 ahead/53 behind main, 55 changed files. Reconcile on an isolated candidate, rerun combined flags/default and full regressions; teacher approval before release.

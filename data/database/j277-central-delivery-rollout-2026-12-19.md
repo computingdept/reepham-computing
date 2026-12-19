@@ -138,3 +138,16 @@ Four remaining configurations 017 (7), 061 (14), 076 (7), 077 (7) use indented c
 
 ### Regression correction — 19 December 2026
 Run 50493185384 native passed all 112 separate guided stages; browser case passed before static 001 failure. Run 50493582382 browser passed final code cases 056/074 before the same static failure. Run 50493718781 passed all four final Skills Builder browser mutations with unchanged original indentation; then earlier 010 link parity failed because original link capture was empty before asynchronous skill installation. Require both original and preview links attached before comparing; no weaker assertion or renderer change. Static source comparison now uses actual fetched authored HTML parsed inertly (the original prompt title is not a direct h2 in the runtime reference). Resolve each existing live prose leaf within its precise stage against the authored text; keep exact row prompt, stage and code checks, fail on ambiguous live identities, preserve markup, SVGs and calculation/code. Repeat 27 stage mutation and DOM parity checks. All latest native outcomes not yet complete at inspection. No live changes.
+
+## Green teaching-stage checkpoint and Print triage — 19 December 2026
+Run 50493968101: all five jobs passed. Delivery-cascade log explicitly confirms all 27 bespoke binary prose-slot mutations, original code/calculations/visuals/default isolation; all final Skills Builder and code families passed. 1,778/1,871 stages connected (95.0% overall; 100% of non-protected stage placements). No release or main merge. Individual preview validation is not the combined-flag release gate.
+
+Print regeneration in the same green run: 136 Gold review PDFs (108 automated checks passed, 28 review-required), three earlier renderer paths pending. A successful Print job deliberately reports exceptions rather than granting publication approval. Review artifact 17312142581. The 28 affected lessons split into disjoint groups:
+
+| Group | Lessons | Count |
+| --- | --- | ---: |
+| Vocabulary capacity only | 024, 026, 028, 031, 036, 038, 040, 043, 053, 062, 070, 076, 077, 078, 079, 087, 095, 098, 099, 104, 142, 159 | 22 |
+| Model-step capacity (one also has vocabulary overflow) | 101, 111, 124, 126, 151 | 5 |
+| Exam question/answer overflow and source mismatch | 114 | 1 |
+
+Prioritize 114 source mismatch and handwriting space, then review shared vocabulary and model-step capacity against existing four-page format. Do not truncate content, shorten answers, shrink handwriting space or change page count merely to pass automation. Confirm actual generated pages and preserved intentional print-specific activities. Branch compare at green checkpoint: diverged, 32 ahead/53 behind main, 55 changed files. Reconcile on an isolated candidate, rerun combined flags/default and full regressions; teacher approval before release.
