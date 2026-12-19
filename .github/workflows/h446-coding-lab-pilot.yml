@@ -70,6 +70,32 @@ jobs:
                       print(row['id'],case['input'],'PASS')
               assert count==bank['manifest']['counts']['tests']
           PY
+      - name: Compile and execute all online file simulation fixtures
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, subprocess, tempfile
+          bank=json.loads(pathlib.Path('data/database/coding_lab/h446-pilot.json').read_text())
+          count=0
+          with tempfile.TemporaryDirectory() as d:
+              p=pathlib.Path(d)
+              subprocess.run(['dotnet','new','console','--framework','net8.0','--output',d],check=True)
+              for row in bank['implementations']:
+                  f=row['source_fields']
+                  sim=f.get('online_simulation')
+                  if not sim: continue
+                  assert len(sim['main'])==len(f['tests'])
+                  marker='public static void Main()'
+                  assert sim['code'].count(marker)==1
+                  for case,body in zip(f['tests'],sim['main'],strict=True):
+                      code=sim['code'].split(marker)[0]+marker+'\n    {\n        '+body+'\n    }\n}\n'
+                      (p/'Program.cs').write_text(code)
+                      subprocess.run(['dotnet','build','--no-restore','-v','quiet'],cwd=d,check=True)
+                      result=subprocess.run(['dotnet','run','--no-build'],cwd=d,input=case['execution']['stdin'],text=True,capture_output=True,check=True,timeout=10)
+                      assert result.stdout.strip()==case['execution']['stdout'],(row['id'],case['input'],result.stdout)
+                      count+=1
+                      print(row['id'],case['input'],'SIMULATION PASS')
+          assert count==12
+          PY
       - name: Independently execute all 120 worked traces
         run: python3 tests/h446-trace-audit.py
       - name: Install browser
