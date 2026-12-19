@@ -76,8 +76,23 @@ export async function loadH446RegisteredDelivery(doc,id,fetchSource=fetch){
  // Individual placement transactions: transformed runtime layouts remain
  // intact rather than flattening highlighted, generated or moved elements.
  for(const p of plans.core.placements){
-  try{applyH446CorePlan(doc,core,{id,protected:false,placements:[p]});connected[p.table]++;}
-  catch(e){retained.push({table:p.table,order:p.order,reason:String(e.message)});}
+  try{
+   // The shared highlighter adds reversible marker spans to the otherwise
+   // plain authored objective. Verify only generated markers, never strip
+   // authored markup. If the text is unchanged, preserve the actual DOM.
+   if(p.table==="objectives"){
+    const t=p.targets[0],node=nodes(doc,t.selector)[t.index];
+    if(node?.children.length){
+     const generated=[...node.children].every(child=>child.matches('mark[data-rhsc-page-generated="true"].rhsc-shared-keyword')&&child.children.length===0);
+     const r=core.objectives.get(id)?.find(row=>row.objective_order===p.order);
+     need(generated&&r&&norm(node.textContent)===norm(p.expected)&&norm(r.objective_text),"Objective runtime formatting boundary "+id+":"+p.order);
+     // Only on an actual database edit: replace the text, allowing the
+     // existing highlighter's MutationObserver to apply its normal policy.
+     if(norm(node.textContent)!==norm(r.objective_text))node.textContent=r.objective_text;
+    }else applyH446CorePlan(doc,core,{id,protected:false,placements:[p]});
+   }else applyH446CorePlan(doc,core,{id,protected:false,placements:[p]});
+   connected[p.table]++;
+  }catch(e){retained.push({table:p.table,order:p.order,reason:String(e.message)});}
  }
  for(const p of plans.examples.placements){
   try{applyH446ExamplePlan(doc,examples,{id,placements:[p]});connected[p.table]++;}

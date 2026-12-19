@@ -51,6 +51,29 @@ fs.writeFileSync(out+"/readable-register.json",JSON.stringify(register,null,2)+"
   await page.goto(url+"#overview",{waitUntil:"networkidle"});
   assert.equal(await page.locator("#overview .objectives li").first().textContent(),old);
   await page.close();
+  // Test the real generated-marker path on a known registered route.
+  const markedPage=await browser.newPage({viewport:{width:1600,height:900}});
+  const markedId="013",markedUrl="http://127.0.0.1:8765/lessons/h446/lesson-"+markedId+"/index.html";
+  await markedPage.goto(markedUrl+"#overview",{waitUntil:"networkidle"});
+  const markerOrder=await markedPage.evaluate(()=>{
+   const list=[...document.querySelectorAll("#overview .objectives li,#overview ul.objectives > li")];
+   return list.findIndex(n=>n.children.length&&[...n.children].every(c=>c.matches('mark[data-rhsc-page-generated="true"].rhsc-shared-keyword')&&!c.children.length))+1;
+  });
+  assert.ok(markerOrder&&register[markedId][0].includes(markerOrder),"Expected registered generated objective marker");
+  const markedRows=parseCurriculumCsv(fs.readFileSync("data/database/objectives.csv","utf8"),["course","lesson_id","objective_order","objective_text"]);
+  const markedRow=markedRows.find(r=>r.course==="H446"&&r.lesson_id===markedId&&r.objective_order===String(markerOrder));
+  const unchanged=markedRow.objective_text;
+  markedRow.objective_text="TEST ONLY: "+unchanged;
+  const markedBody=[keys.map(q).join(","),...markedRows.map(r=>keys.map(k=>q(r[k])).join(","))].join("\n")+"\n";
+  await markedPage.route("**/data/database/objectives.csv",r=>r.fulfill({status:200,contentType:"text/csv",body:markedBody}));
+  await markedPage.goto(markedUrl+"?h446-central-delivery=1&mutation=marker#overview",{waitUntil:"networkidle"});
+  await markedPage.locator("html[data-h446-central-delivery]").waitFor({state:"attached"});
+  const markedTarget=markedPage.locator("#overview .objectives li,#overview ul.objectives > li").nth(markerOrder-1);
+  assert.equal(await markedTarget.textContent(),markedRow.objective_text);
+  await markedTarget.locator('mark[data-rhsc-page-generated="true"].rhsc-shared-keyword').first().waitFor({state:"attached"});
+  await markedPage.goto(markedUrl+"#overview",{waitUntil:"networkidle"});
+  assert.equal(await markedTarget.textContent(),unchanged);
+  await markedPage.close();
   console.log("H446_REGISTERED_PREVIEW "+JSON.stringify(results.map(r=>({id:r.id,connected:r.connected,retained:r.retained.length}))));
   console.log("PASS: 3524 source placements registered, six real browser comparisons and isolated objective cascade; retained runtime boundaries reported.");
  }finally{await browser.close();fs.writeFileSync(out+"/runtime-report.json",JSON.stringify(results,null,2)+"\n");}
