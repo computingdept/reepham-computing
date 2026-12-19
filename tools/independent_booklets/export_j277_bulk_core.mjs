@@ -19,6 +19,8 @@ let printVocabSlots=0,printVocabSelections=0;
 const exampleRegisterPath="data/database/j277-example-preview-register.json",exampleRegister=json(exampleRegisterPath);
 const exampleSources=Object.fromEntries(["i_do","we_do"].map(n=>[n,read("data/database/"+n+".csv")]));
 const exampleIndex=indexExampleTables(exampleSources);
+const printWorkedRegisterPath="data/database/j277-print-worked-selection-register.json",printWorkedRegister=json(printWorkedRegisterPath);
+assert.equal(printWorkedRegister.course,"J277");assert.equal(printWorkedRegister.scope,"existing_gold_print_worked_example_slots");
 const masterPath="lessons/j277/code-first-master-20261021.json",master=json(masterPath).lessons;
 let generatedLearn=0,printRetrieval=0,printExampleStages=0,learnExamplePlacements=0;
 for(const id of Object.keys(registry.placements)){
@@ -45,6 +47,19 @@ for(const id of Object.keys(registry.placements)){
  const examples=examplePlacement?applyExamplePlacements(exampleIndex,selected,examplePlacement):selected;
  assert.deepEqual(examples,selected,id+" existing example parity");
  const exampleFields={m:examples.m,w:examples.w,wSteps:examples.wSteps};
+ const worked=printWorkedRegister.placements[id];
+ let printWorked=null;
+ if(worked){
+  const orders=worked.model_orders;
+  const registeredModel=examplePlacement?.placements.find(p=>p.table==="i_do"&&p.example_order==="1");
+  assert.ok(registeredModel,id+" verified model source");
+  assert.ok(owner.m.st.length>5);assert.deepEqual(orders,registeredModel.stage_orders.slice(0,5));
+  const steps=orders.map(order=>examples.m.st[Number(order)-1]);
+  assert.deepEqual(steps,owner.m.st.slice(0,5));
+  const knowledge=worked.knowledge_orders?.map(order=>core.new_learning[Number(order)-1])||null;
+  if(knowledge)assert.deepEqual(knowledge,owner.c.slice(0,5));
+  printWorked={orders,steps,knowledgeOrders:worked.knowledge_orders||null,knowledge,review:worked.review};
+ }
  const assessment=projectExistingAssessment(id,owner,master[id]);
  const placements=examplePlacement?.placements||[];
  // Print supports only the first five model steps and first three guided
@@ -69,11 +84,11 @@ for(const id of Object.keys(registry.placements)){
  }
  const retrieval={id:"j277-"+id,provenance:{reference_register:"data/database/catchup.csv"},stages:[{questions,answers}]};
  if(Number(id)>=21)printRetrieval+=registered.length;
- records.push({id,core,placement,printVocabOrders,printVocabulary,assessment:assessment.print,exampleFields,examplePlacements:placements,retrieval,retrievalRefs:registered,ownerPath,ownerHash:hash(read(ownerPath)),printStatus:Number(id)<21?"earlier_renderer_pending":"review_only"});
+ records.push({id,core,placement,printVocabOrders,printVocabulary,printWorked,assessment:assessment.print,exampleFields,examplePlacements:placements,retrieval,retrievalRefs:registered,ownerPath,ownerHash:hash(read(ownerPath)),printStatus:Number(id)<21?"earlier_renderer_pending":"review_only"});
 }
 assert.equal(records.length,139);assert.equal(generatedLearn,126);
 mkdirSync("build/j277-core-print-source",{recursive:true});
-writeFileSync("build/j277-core-print-source/register.json",JSON.stringify({status:"review_only",sourceHashes:{[registerPath]:hash(read(registerPath)),[printVocabRegisterPath]:hash(read(printVocabRegisterPath)),[exampleRegisterPath]:hash(read(exampleRegisterPath)),[masterPath]:hash(read(masterPath)),...Object.fromEntries(Object.entries(exampleSources).map(([n,v])=>["data/database/"+n+".csv",hash(v)])),...Object.fromEntries([...Object.keys(coreFields),"do_now","catchup"].map(n=>["data/database/"+n+".csv",hash(sources[n])]))},records},null,2)+"\n");
+writeFileSync("build/j277-core-print-source/register.json",JSON.stringify({status:"review_only",sourceHashes:{[registerPath]:hash(read(registerPath)),[printVocabRegisterPath]:hash(read(printVocabRegisterPath)),[printWorkedRegisterPath]:hash(read(printWorkedRegisterPath)),[exampleRegisterPath]:hash(read(exampleRegisterPath)),[masterPath]:hash(read(masterPath)),...Object.fromEntries(Object.entries(exampleSources).map(([n,v])=>["data/database/"+n+".csv",hash(v)])),...Object.fromEntries([...Object.keys(coreFields),"do_now","catchup"].map(n=>["data/database/"+n+".csv",hash(sources[n])]))},records},null,2)+"\n");
 assert.equal(printVocabSelections,23);
 console.log("PRINT_VOCAB_SELECTION_SUMMARY "+JSON.stringify({lessons:Object.keys(printVocabRegister.placements).length,slots:printVocabSlots,capacitySelections:printVocabSelections}));
 console.log("CORE_SOURCE_SUMMARY "+JSON.stringify({classroom:records.length,generatedLearn,printRetrieval,printExampleStages,learnExamplePlacements,printEligible:records.filter(r=>r.printStatus==="review_only").length}));

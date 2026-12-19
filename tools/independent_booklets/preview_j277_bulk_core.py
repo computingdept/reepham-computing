@@ -69,9 +69,20 @@ def main():
             # Compare the actual unchanged renderer with full vocabulary vs
             # the explicitly selected rows. Existing first-page layout, text
             # and other three pages must be pixel-identical.
-            if len(core["vocabulary"])>4:
-                full=copy.deepcopy(data)
-                full["v"]=core["vocabulary"]
+            worked=record["printWorked"]
+            full=copy.deepcopy(data)
+            full["v"]=core["vocabulary"]
+            if worked:
+                assert worked["steps"]==data["m"]["st"][:5]
+                data["m"]["st"]=copy.deepcopy(worked["steps"])
+                if worked["knowledge"] is not None:
+                    assert worked["knowledge"]==data["c"][:5]
+                    data["c"]=copy.deepcopy(worked["knowledge"])
+                # Preserve the original selection; distinguish layout parity
+                # from whether a partial example answers the entire question.
+                if id!="126":
+                    issues.append({"type":"pedagogical-review","stage":"existing selected model is incomplete","detail":worked["review"]})
+            if len(core["vocabulary"])>4 or worked:
                 with fitz.open(gold.MASTER) as before, fitz.open(gold.MASTER) as after:
                     for i,(a,b) in enumerate(zip(before,after)):
                         render=(gold.first,gold.second,gold.third,gold.fourth)[i]
@@ -79,8 +90,8 @@ def main():
                         gold.header(b,n,data)
                         render(a,n,full,[])
                         render(b,n,data,[])
-                        assert a.get_text()==b.get_text(),(id,"Print vocabulary text parity",i)
-                        assert a.get_pixmap().samples==b.get_pixmap().samples,(id,"Print vocabulary pixel parity",i)
+                        assert a.get_text()==b.get_text(),(id,"Print selection text parity",i)
+                        assert a.get_pixmap().samples==b.get_pixmap().samples,(id,"Print selection pixel parity",i)
             with fitz.open(gold.MASTER) as pdf:
                 assert len(pdf)==4
                 for i,page in enumerate(pdf):
@@ -90,7 +101,7 @@ def main():
                 pdf.save(dest,garbage=4,deflate=True)
             gold.validate(dest,n,data,issues)
             status="review_required" if issues else "automated_checks_passed_review_only"
-            records.append({"id":id,"status":status,"pdf":dest.name,"retrieval_refs":refs,"print_vocabulary_orders":record["printVocabOrders"],"vocabulary_omitted_from_print_selection":len(core["vocabulary"])-len(data["v"]),"issues":issues})
+            records.append({"id":id,"status":status,"pdf":dest.name,"retrieval_refs":refs,"print_vocabulary_orders":record["printVocabOrders"],"vocabulary_omitted_from_print_selection":len(core["vocabulary"])-len(data["v"]),"print_worked_orders":worked["orders"] if worked else None,"print_knowledge_orders":worked["knowledgeOrders"] if worked else None,"issues":issues})
         except Exception as e:
             dest.unlink(missing_ok=True)
             records.append({"id":id,"status":"generation_failed","error":str(e)})
