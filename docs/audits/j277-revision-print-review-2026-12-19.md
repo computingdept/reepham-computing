@@ -1,0 +1,1 @@
+First full J277 print review: regenerate from registered source snapshots, preserve all 53 answers and all visual stages, A4 numbered pages. Chromium and PDF inventory checks; manual visual inspection and cascade testing remain required. PDF and sample pages are Actions artifacts only, not live publication. Local checkout unavailable in this session.

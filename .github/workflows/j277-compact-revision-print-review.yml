@@ -1,0 +1,78 @@
+name: J277 compact revision print review
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/j277-compact-revision-print-review.yml'
+      - 'tools/revision/print-compact-j277.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Clean build from registered central snapshots
+        run: |
+          mkdir -p qa-output/j277-compact-revision
+          TEACHING=$(node -p "require('./tools/revision/j277-compact-model-selection.json').source_commit")
+          VISUAL=$(node -p "require('./tools/revision/j277-central-visual-selection.json').source_commit")
+          git worktree add --detach "$RUNNER_TEMP/j277-teaching" "$TEACHING"
+          git worktree add --detach "$RUNNER_TEMP/j277-visual" "$VISUAL"
+          node tools/revision/preview-compact-j277.mjs "$RUNNER_TEMP/j277-teaching" docs/audits/j277-compact-print-build.html qa-output/j277-compact-revision/build-audit.json "$TEACHING" "$RUNNER_TEMP/j277-visual" "$VISUAL"
+          cp docs/audits/j277-compact-print-build.html qa-output/j277-compact-revision/clean-build.html
+      - name: Install Chromium and PDF inspection tools
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python -m pip install pymupdf==1.26.4
+      - name: Generate full PDF with all answers and visual stages
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/j277-print-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          node tools/revision/print-compact-j277.cjs
+      - name: Audit PDF and render representative pages
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import fitz
+          out=Path('qa-output/j277-compact-revision')
+          pdf=fitz.open(out/'J277_Complete_Revision_Guide_REVIEW.pdf')
+          assert len(pdf)>11
+          pages=[]
+          texts=[]
+          for i,p in enumerate(pdf):
+              s=p.get_text()
+              texts.append(s)
+              assert abs(p.rect.width-595.28)<3 and abs(p.rect.height-841.89)<3,(i+1,'not A4')
+              body=[b for b in p.get_text('blocks') if b[1]>35 and b[3]<805 and str(b[4]).strip()]
+              pages.append({'page':i+1,'text_chars':len(s),'body_blocks':len(body),'drawings':len(p.get_drawings()),'images':len(p.get_images())})
+          all_text='\n'.join(texts)
+          for key in ('Exam Overview','J277/01','J277/02','Exam Technique and Command Words','Systems architecture','Boolean logic','Programming languages and IDEs'):
+              assert key in all_text,key
+          assert all_text.count('illustrative model marks')==49,'missing point marked answer text'
+          for i in range(len(pdf)):
+              if i in (0,1,len(pdf)//2,len(pdf)-1) or any(k in texts[i] for k in ('Classify OS management tasks','Combined-logic truth table','FLOODLIGHT','Not enough tickets')):
+                  pdf[i].get_pixmap(matrix=fitz.Matrix(1.15,1.15),alpha=False).save(out/f'page-{i+1:03d}.png')
+          report={'pages':len(pdf),'a4':True,'pages_with_no_body_text':[p['page'] for p in pages if p['body_blocks']==0],'page_details':pages,'manual_visual_review_required':True}
+          (out/'pdf-audit.json').write_text(json.dumps(report,indent=2))
+          print('PDF PAGES',len(pdf),'POSSIBLE BLANK PAGES',report['pages_with_no_body_text'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: j277-complete-revision-guide-review
+          path: qa-output/j277-compact-revision/
+          if-no-files-found: warn
