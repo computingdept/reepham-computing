@@ -17,6 +17,7 @@ jobs:
           node-version: '22'
       - run: node data/database/verify-database-only-freeze.mjs
       - run: node data/database/verify-database-only-relationships.mjs
+      - run: node data/database/verify-database-only-example-owners.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
