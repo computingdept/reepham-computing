@@ -4,7 +4,7 @@ const {chromium}=require("playwright");
 const register=JSON.parse(zlib.inflateSync(fs.readFileSync("data/database/h446-exact-placement-register.deflate")));
 const provenance=JSON.parse(fs.readFileSync("data/database/h446-exact-placement-provenance.json"));
 const ids=Object.keys(register);
-assert.equal(ids.length,298);assert.deepEqual([0,1,2].map(i=>ids.reduce((n,id)=>n+register[id][i].length,0)),[879,1101,830]);
+assert.equal(ids.length,298);assert.deepEqual([0,1,2,3,4].map(i=>ids.reduce((n,id)=>n+register[id][i].length,0)),[879,1101,830,358,356]);
 for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446/lesson-"+id+"/index.html"],{encoding:"utf8"}).trim(),provenance.authoring_blob_sha[id]);
 (async()=>{
  const {parseCurriculumCsv}=await import("../../data/database/curriculum-csv.mjs");
@@ -73,7 +73,7 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
    await page.goto(url(id)+"#overview",{waitUntil:"networkidle"});const before=await snap(page);
    await page.goto(url(id)+"?h446-central-core=1#overview",{waitUntil:"networkidle"});
    const report=await getReport(page);assert.ok(!report.error,JSON.stringify(report));assert.ok(report.core);
-   for(const [i,table] of [[1,"vocabulary"],[2,"new_learning"]])assert.equal(report.core[table].connected.length+report.core[table].retained.length,register[id][i].length);
+   for(const [i,table] of [[1,"vocabulary"],[2,"new_learning"],[3,"i_do"],[4,"we_do"]])assert.equal(report.core[table].connected.length+report.core[table].retained.length,register[id][i].length);
    assert.equal(report.changed,0);assert.deepEqual(await snap(page),before,id+" core presentation changed");
    coreReports.push(report);await page.close();
   }
@@ -102,7 +102,42 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
   assert.equal(await corePage.locator("#overview .objective-vocab-stage [data-objective-vocab-definition] p").first().textContent(),v.before);
   assert.equal(await corePage.locator("#new-learning p").nth(register["001"][2].find(([o])=>o===3)[1]).textContent(),k.before);
   await corePage.close();
-  console.log("H446_CORE_CONNECTION "+JSON.stringify({registered:[879,1101,830],runtimeReports:coreReports,mutation:cr,defaultUnchanged:true}));
+  // Verify each stage connection independently, using an actually connected
+  // sample so special layouts are never treated as editable plain prose.
+  const stageMutations=[];
+  for(const [table,ri,phase,exampleSelector,stageSelector] of [["i_do",3,"#i-do",".ido-example",".ido-step"],["we_do",4,"#we-do",".wedo-example",".wedo-step"]]){
+   const sample=coreReports.find(r=>r.core[table].connected.length);
+   assert.ok(sample,"No runtime "+table+" connection in sample");
+   const id=sample.id,{example,stage}=sample.core[table].connected[0];
+   const rp=register[id][ri].find(([e,s])=>e===example&&s===stage);
+   assert.ok(rp);
+   const rs=parseCurriculumCsv(fs.readFileSync("data/database/"+table+".csv","utf8"),["course","lesson_id","example_order","stage_order","stage_text"]);
+   const r=rs.find(r=>r.course==="H446"&&r.lesson_id===id&&r.example_order===String(example)&&r.stage_order===String(stage));
+   const page=await browser.newPage({viewport:{width:1600,height:900}});
+   await page.goto(url(id)+"#overview",{waitUntil:"networkidle"});
+   const target=page.locator(phase+" "+exampleSelector).nth(example-1).locator(stageSelector).nth(stage-1);
+   const heading=(await target.locator(":scope > h2").textContent()).replace(/\s+/g," ").trim(),prefix=heading+(rp[2]?" ":""),bodyTarget=target.locator(":scope > p"),old=await bodyTarget.textContent();
+   assert.ok(r.stage_text.startsWith(prefix));
+   const before=await snap(page),changed="TEST ONLY: "+r.stage_text.slice(prefix.length);
+   r.stage_text=prefix+changed;
+   const keys=Object.keys(rs[0]),q=s=>'"'+String(s).replaceAll('"','""')+'"';
+   const body=[keys.map(q).join(","),...rs.map(r=>keys.map(k=>q(r[k])).join(","))].join("\n")+"\n";
+   await page.route("**/data/database/"+table+".csv",route=>route.fulfill({status:200,contentType:"text/csv",body}));
+   await page.goto(url(id)+"?h446-central-core=1&stage-mutation="+table+"#overview",{waitUntil:"networkidle"});
+   const report=await getReport(page);assert.ok(!report.error,JSON.stringify(report));
+   assert.equal(report.changed,1);assert.equal(report.core[table].changed,1);
+   assert.equal(await bodyTarget.textContent(),changed);
+   const after=await snap(page);
+   for(const key of Object.keys(before)){
+    assert.deepEqual(after[key].media,before[key].media,key+" visual/code media changed");
+    if("#"+key!==phase)assert.equal(after[key].text,before[key].text,key+" unrelated phase changed");
+   }
+   await page.goto(url(id)+"#overview",{waitUntil:"networkidle"});assert.equal(await bodyTarget.textContent(),old);
+   stageMutations.push({table,id,example,stage,changed:1,mediaUnchanged:true,defaultUnchanged:true});
+   await page.close();
+  }
+  console.log("H446_EXAMPLE_CONNECTION "+JSON.stringify({registered:[358,356],stageMutations,runtimeReports:coreReports.map(r=>({id:r.id,i_do:r.core.i_do,we_do:r.core.we_do}))}));
+  console.log("H446_CORE_CONNECTION "+JSON.stringify({registered:[879,1101,830,358,356],runtimeReports:coreReports,mutation:cr,defaultUnchanged:true}));
   reports.push(...coreReports);
   console.log("H446_OBJECTIVE_CONNECTION "+JSON.stringify({registeredRoutes:298,registeredObjectives:879,actualBrowserReports:reports,mutation,protectedPreserved:true,defaultUnchanged:true}));
  }finally{await browser.close();fs.mkdirSync("qa-output/h446-objective-connection",{recursive:true});fs.writeFileSync("qa-output/h446-objective-connection/report.json",JSON.stringify(reports,null,2)+"\n");}

@@ -80,6 +80,36 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
     extra.new_learning.connected.push(order);extra.new_learning.changed+=changes.length;edits.push(...changes);
    }catch(e){extra.new_learning.retained.push({order,reason:String(e.message)});}
   }
+  // Reuse the exact stage placements from the earlier authored audit.
+  // Only the registered prose body is replaceable. Heading, code, artwork,
+  // stage count and reference prompt remain in their original owner.
+  const definitions=[["i_do",3,"#i-do",".ido-example",".ido-step",".ido-reference","model"],["we_do",4,"#we-do",".wedo-example",".wedo-step",".wedo-reference","guided"]];
+  const stageSources=await Promise.all(definitions.map(async ([table])=>parseCurriculumCsv(await(await get(root+table+".csv")).text(),["course","lesson_id","example_order","stage_order","prompt","stage_text","stage_code","example_kind","status","authoring_source_paths"]).filter(r=>r.course==="H446"&&r.lesson_id===id)));
+  for(const [di,[table,ri,phase,exampleSelector,stageSelector,referenceSelector,kind]] of definitions.entries()){
+   const report=extra[table]={connected:[],retained:[],changed:0};
+   const source=stageSources[di],a=q(original,phase+" "+exampleSelector),b=q(doc,phase+" "+exampleSelector);
+   for(const [example,stage,space] of register[id][ri]){
+    const changes=[],key={example,stage};
+    try{
+     const hits=source.filter(r=>r.example_order===String(example)&&r.stage_order===String(stage));
+     const r=hits[0],ae=a[example-1],be=b[example-1];
+     need(hits.length===1&&r.example_kind===kind&&r.status==="rendered_review_pending"&&JSON.stringify(JSON.parse(r.authoring_source_paths))===JSON.stringify([path.slice(1)])&&JSON.parse(r.stage_code).length===0,"Specialist or changed source identity");
+     need(a.length===b.length&&ae&&be,"Example layout changed");
+     const ast=q(ae,stageSelector),bst=q(be,stageSelector),as=ast[stage-1],bs=bst[stage-1];
+     need(ast.length===bst.length&&as&&bs,"Stage layout changed");
+     const ref=ae.querySelector(referenceSelector);
+     need(ref,"Original example reference missing");
+     const parts=q(ref,":scope > h2,:scope > p,:scope > .focus-code").map(n=>norm(n.textContent));
+     need(parts.length&&[""," "].some(sep=>norm(parts.join(sep))===norm(r.prompt)),"Reference prompt identity changed");
+     const ah=q(as,":scope > h2"),bh=q(bs,":scope > h2"),ap=q(as,":scope > p"),bp=q(bs,":scope > p");
+     need(ah.length===1&&bh.length===1&&ap.length===1&&bp.length===1&&plain(ah[0])&&norm(ah[0].textContent)===norm(bh[0].textContent),"Stage heading or body layout changed");
+     const prefix=norm(ah[0].textContent)+(space?" ":"");
+     need(r.stage_text.startsWith(prefix)&&norm(r.stage_text.slice(prefix.length)),"Stage text boundary changed");
+     safeText(ap[0],bp[0],r.stage_text.slice(prefix.length),ap[0].textContent,changes);
+     report.connected.push(key);report.changed+=changes.length;edits.push(...changes);
+    }catch(e){report.retained.push({...key,reason:String(e.message)});}
+   }
+  }
  }
  edits.forEach(edit=>edit());
  return {id,protected:false,connected,retained,changed:edits.length,...(core?{core:extra}:{})};
