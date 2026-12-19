@@ -67,4 +67,39 @@ export function buildCompact(read,parse,snapshot,selection){
  const wrap=content=>`<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>J277 compact revision preview</title><style>${style}</style><main>${header}${content}</main></html>`;
  return {html:wrap(intro+body.join("")),sample:wrap(body[0]),meta};
 }
-const [root,html,audit,sha]=process.argv.slice(2);if(!root||!html||!audit||!sha)throw Error("Usage: PINNED_ROOT NEW_HTML NEW_AUDIT SOURCE_COMMIT");const selection=JSON.parse(readFileSync(new URL("./j277-compact-model-selection.json",import.meta.url),"utf8"));const result=buildCompact(p=>readFileSync(resolve(root,p),"utf8"),parseCurriculumCsv,sha,selection);writeFileSync(html,result.html,{flag:"wx"});writeFileSync(audit,JSON.stringify(result.meta,null,2)+"\n",{flag:"wx"});
+export function integrateRevisionVisuals(html,read,parse,manifest,visualSnapshot){
+ if(manifest.course!=="J277"||manifest.source_commit!==visualSnapshot||manifest.status!=="teacher_review_only")throw Error("Visual selection must be reviewed against pinned visual source");
+ const inv=parse(read("data/database/visual_assets.csv"),["course","asset_id","lesson_id","phase","example_order","stage_order","label","fingerprint"]).filter(r=>r.course==="J277"),byId=new Map(inv.map(r=>[r.asset_id,r]));
+ const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+ const seen=new Set(),owners=new Map(),figs=new Map(),records=[];
+ for(const x of manifest.records){
+  const r=byId.get(x.asset_id);
+  if(seen.has(x.asset_id)||!r||x.status!=="teacher_review_only"||x.proposed_consumer!=="revision"||!["new-learning","i-do","we-do"].includes(x.phase)||!/^([12]\.[1-6])$/.test(x.section)||["lesson_id","phase","example_order","stage_order","label"].some(k=>x[k]!==r[k])||r.fingerprint!==x.rendered_fingerprint)throw Error("Visual relationship changed: "+x.asset_id);
+  const {path,pointer}=x.owner_ref;if(!/^lessons\/j277\/[a-z0-9-]+\.json$/.test(path)||pointer[0]!==x.lesson_id)throw Error("Invalid owner reference");
+  if(!owners.has(path))owners.set(path,JSON.parse(read(path)));
+  const svg=pointer.reduce((v,k)=>v?.[k],owners.get(path));
+  if(typeof svg!=="string"||!svg.startsWith("<svg ")||!svg.endsWith("</svg>")||!svg.includes('aria-label="'+x.label+'"')||/<script\b|<foreignObject\b|\son[a-z]+\s*=|(?:href|src)\s*=\s*["'](?:https?:|javascript:|\/\/)/i.test(svg))throw Error("Owner markup changed: "+x.asset_id);
+  const f=`<figure class="revision-visual" data-asset-id="${e(x.asset_id)}">${svg}<figcaption>${e(x.label)} <small class="ref">L${e(x.lesson_id)} · ${e(x.asset_id)}</small></figcaption></figure>`;
+  const key=x.section+":"+x.phase+":"+(x.phase==="new-learning"?"knowledge":x.lesson_id+":"+x.example_order);
+  figs.set(key,[...(figs.get(key)||[]),f]);seen.add(x.asset_id);records.push({asset_id:x.asset_id,section:x.section,lesson_id:x.lesson_id,phase:x.phase,owner_ref:x.owner_ref,status:x.status});
+ }
+ let placed=0;
+ const wrap=f=>`<div class="revision-visuals">${f.join("")}</div>`;
+ html=html.replace(/<section id="S([^"]+)">[\s\S]*?<\/section>/g,(block,s)=>{
+  const nl=figs.get(s+":new-learning:knowledge")||[];
+  if(nl.length){const heading="<h3>Worked Examples</h3>";if(!block.includes(heading))throw Error("Missing knowledge placement");block=block.replace(heading,()=>wrap(nl)+heading);placed+=nl.length;}
+  block=block.replace(/<article class="worked">[\s\S]*?<\/article>/g,(article)=>{
+   const id=article.match(/Lesson (\d+)<\/a>/)?.[1],phase=article.includes(">I Do ·")?"i-do":"we-do";
+   const ref=article.match(/(?:i_do|we_do)#J277:\d+:(\d+):\d+/)?.[1];
+   const f=figs.get(s+":"+phase+":"+id+":"+ref)||[];if(!f.length)return article;
+   placed+=f.length;
+   return article.replace("Conditional text preview only — original artwork not embedded; independent-use suitability pending.","Representative original artwork included; independent-use suitability pending.").replace("</article>",()=>wrap(f)+"</article>");
+  });
+  if(nl.length)block=block.replace("Existing illustrations awaiting registered revision-use approval.","Selected original illustrations included for teacher review; remaining visuals awaiting review.");
+  return block;
+ });
+ if(placed!==manifest.records.length)throw Error("Missing or duplicate visual placement: "+placed+" / "+manifest.records.length);
+ html=html.replace("</style>",".revision-visuals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin:12px 0}.revision-visual{margin:0;padding:8px;border:1px solid #dce2e5;break-inside:avoid}.revision-visual svg{width:100%;height:auto;display:block;max-height:300px}.revision-visual figcaption{font-size:12px;line-height:1.35;color:#444;margin-top:4px}@media print{.revision-visuals{display:block}.revision-visual{max-width:155mm;margin:3mm auto}.revision-visual svg{max-height:65mm}}</style>");
+ return {html,records,visual_source_commit:visualSnapshot};
+}
+const [root,html,audit,sha,visualRoot,visualSha]=process.argv.slice(2);if(!root||!html||!audit||!sha||!visualRoot||!visualSha)throw Error("Usage: PINNED_TEACHING_ROOT NEW_HTML NEW_AUDIT TEACHING_COMMIT PINNED_VISUAL_ROOT VISUAL_COMMIT");const selection=JSON.parse(readFileSync(new URL("./j277-compact-model-selection.json",import.meta.url),"utf8"));const visualSelection=JSON.parse(readFileSync(new URL("./j277-central-visual-selection.json",import.meta.url),"utf8"));const result=buildCompact(p=>readFileSync(resolve(root,p),"utf8"),parseCurriculumCsv,sha,selection);const integrated=integrateRevisionVisuals(result.html,p=>readFileSync(resolve(visualRoot,p),"utf8"),parseCurriculumCsv,visualSelection,visualSha);result.meta.visual_inventory.revision_embedded=integrated.records.length;result.meta.visual_selection={source_commit:integrated.visual_source_commit,records:integrated.records};result.meta.holds=result.meta.holds.map(t=>t.startsWith("All artwork withheld")?"Only registered revision-use SVGs embedded for teacher review; remaining artwork held.":t);writeFileSync(html,integrated.html,{flag:"wx"});writeFileSync(audit,JSON.stringify(result.meta,null,2)+"\n",{flag:"wx"});
