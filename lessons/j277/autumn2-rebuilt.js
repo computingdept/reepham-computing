@@ -3529,13 +3529,15 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
   const n=Number(number),from=String(number);
   fetch("../autumn2-"+from+".json?v="+encodeURIComponent(dataVersion),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Cannot load lesson data");return r.json()}).then(async all=>{
    let data=all[String(number)],centralSkillAnswer=null,centralCoreConnected=false,centralSeparateGuidedConnected=false;if(!data)throw Error("Missing lesson "+number);
-   await applyJ277Retrieval(data,number);
+   // Match central core against the original owner before the retrieval
+   // bank appends its independently authored supplementary teaching stages.
    if(new URLSearchParams(location.search).get("central-core")==="1"&&!(["032","155"].includes(String(number))&&new URLSearchParams(location.search).get("central-delivery")==="1")){
      const bulk=await import("/data/database/central-j277-bulk-core.mjs");
      const result=await bulk.loadRegisteredCore(String(number),data,fetch);
      data=result.data;
      centralCoreConnected=result.connected;
    }
+   await applyJ277Retrieval(data,number);
    if(new URLSearchParams(location.search).get("central-examples")==="1"&&!(["032","155"].includes(String(number))&&new URLSearchParams(location.search).get("central-delivery")==="1")){
      const bulk=await import("/data/database/central-j277-bulk-examples.mjs");
      data=(await bulk.loadRegisteredExamples(String(number),data,fetch)).data;

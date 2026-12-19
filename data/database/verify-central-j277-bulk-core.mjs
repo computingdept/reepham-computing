@@ -52,3 +52,24 @@ assert.deepEqual(Object.keys(registry.placements).sort(),eligible.map(r=>r.lesso
 for(const r of eligible)assert.deepEqual(registeredCorePlacement(registry,r.lesson_id).components,r.components);
 for(const r of records.filter(r=>!eligible.some(e=>e.lesson_id===r.lesson_id)))assert.equal(registeredCorePlacement(registry,r.lesson_id),null);
 console.log("PASS: all 139 registered classroom placements exactly match audited source relationships.");
+// The runtime applies the core against its original JSON owner, then appends
+// the bank's independent teaching additions. Ensure none are silently lost.
+const bank=json("lessons/j277/donow-bank-20261020.json").lessons;
+const supplementary=[];
+for(const r of eligible){
+ const id=r.lesson_id,owner=owners.get(id),extra=bank[id].teachingAdditions||[];
+ const projected=applyCorePlacement(index,owner,registeredCorePlacement(registry,id));
+ const runtime={...projected,c:[...projected.c,...extra]};
+ assert.deepEqual(runtime.c,[...owner.c,...extra],id+" supplementary teaching parity");
+ if(extra.length){
+  supplementary.push(id);
+  const changed={...index,new_learning:new Map(index.new_learning)};
+  const rows=index.new_learning.get(id).map(x=>({...x}));
+  rows[0].teaching_text="TEST ONLY: "+rows[0].teaching_text;
+  changed.new_learning.set(id,rows);
+  const updated=applyCorePlacement(changed,owner,registeredCorePlacement(registry,id));
+  assert.deepEqual([...updated.c,...extra],[[owner.c[0][0],"TEST ONLY: "+owner.c[0][1]],...owner.c.slice(1),...extra],id+" one core mutation retains supplementary teaching");
+ }
+}
+assert.deepEqual(supplementary.sort(),["026","029","034","048","052","053","054","070","071"]);
+console.log("PASS: all 139 core selections retain independent bank teaching additions; nine affected lessons individually mutation-tested.");
