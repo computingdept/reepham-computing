@@ -78,3 +78,24 @@ jobs:
         with:
           name: h446-runtime-${{ matrix.shard }}
           path: qa-output/h446-runtime/
+  print-cascade:
+    if: github.ref == 'refs/heads/central-delivery-h446-rollout-2026-12-19'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install existing Print renderer dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-dejavu-core libcairo2 libpango-1.0-0 libgdk-pixbuf-2.0-0
+          python -m pip install 'CairoSVG==2.8.2' 'Pillow==11.3.0' 'numpy==2.3.2' 'beautifulsoup4==4.12.3' 'lxml==5.4.0' 'reportlab==4.2.5' 'PyMuPDF==1.26.4'
+      - name: Render actual existing eight-page draft and test one central change
+        run: python tools/independent_booklets/test_h446_registered_print_cascade.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h446-print-cascade
+          path: qa-output/h446-print-cascade/

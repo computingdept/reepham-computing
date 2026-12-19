@@ -183,8 +183,13 @@ SOLO_WE_DO = {
     },
 }
 
-def source_html(n):
-    return BeautifulSoup((HROOT/f"lesson-{n:03d}"/"index.html").read_text(encoding="utf-8"),"html.parser")
+def source_html(n, *, central_vocabulary=False, database_dir=None):
+    path=HROOT/f"lesson-{n:03d}"/"index.html"
+    soup=BeautifulSoup(path.read_text(encoding="utf-8"),"html.parser")
+    if central_vocabulary:
+        from h446_registered_print_source import apply_registered_vocabulary
+        apply_registered_vocabulary(n,soup,path,database_dir)
+    return soup
 
 def clean(s):
     return re.sub(r"\s+"," ",str(s or "")).strip()
