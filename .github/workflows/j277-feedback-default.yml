@@ -1,0 +1,35 @@
+name: J277 approved feedback activation
+on:
+  push:
+    branches: [j277-approved-feedback-default-2026-12-19]
+permissions:
+  contents: read
+jobs:
+  preview-parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify isolated change scope
+        run: |
+          git diff --name-only 28e29cdc07925502a297973edd11b9146f75ef17 HEAD
+          git diff --name-only 28e29cdc07925502a297973edd11b9146f75ef17 HEAD | grep -vE '^((assets/j277/year11-bank-preview|lessons/j277/autumn2-rebuilt)\.js|qa/master-audit-2026/j277-feedback-default\.cjs|\.github/workflows/j277-feedback-default\.yml)$' > /tmp/blocked || true
+          test ! -s /tmp/blocked
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Verify original annotated preview against default and opt-out
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/j277-feedback-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          node qa/master-audit-2026/j277-feedback-default.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: j277-feedback-default
+          path: qa-output/j277-feedback-default/

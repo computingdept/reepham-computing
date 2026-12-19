@@ -11,6 +11,8 @@
   if(!lessonId || allowlist.indexOf(lessonId)<0)return;
   var h446Preview=["096","100","109","110","118","137"].includes(lessonId)&&new URLSearchParams(location.search).get("youdo-style")==="h446"&&!!window.RHSYouDoLayout;
 
+  // Approved annotation records are active by default; explicit 0 retains plain answers.
+  var feedbackEnabled=new URLSearchParams(location.search).get("exam-feedback")!=="0";
   var sharedPresentation=!!window.RHSYouDoLayout;
   var specialistPaper=["106","107","115"].includes(lessonId)&&new URLSearchParams(location.search).get("paper-reference")==="1";
   // Explicit four-card comparison is limited to L096; normal adaptive grouping remains unchanged.
@@ -403,8 +405,8 @@
         visualPending:slot.visual_decision==="requires_source_figure_review"
       };
     });
-    // Teacher opt-in: only explicitly reviewed, mapped non-specialist answers.
-    if(new URLSearchParams(location.search).get("exam-feedback")==="1"){
+    // Only explicitly reviewed, mapped non-specialist answers; preserve all guards.
+    if(feedbackEnabled){
       try{
         var approved=new Set(["RHS-J277-118","RHS-J277-133","RHS-J277-135","RHS-J277-141","RHS-J277-142","RHS-J277-143","RHS-J277-026","RHS-J277-027","RHS-J277-028","RHS-J277-029","RHS-J277-077","RHS-J277-058","RHS-J277-059","RHS-J277-005","RHS-J277-061","RHS-J277-022","RHS-J277-023","RHS-J277-071","RHS-J277-019","RHS-J277-024","RHS-J277-214","RHS-J277-110","RHS-J277-114","RHS-J277-132","RHS-J277-148","RHS-J277-149","RHS-J277-150","RHS-J277-156","RHS-J277-160","RHS-J277-167","RHS-J277-168","RHS-J277-205","RHS-J277-207","RHS-J277-208","RHS-J277-025","RHS-J277-032","RHS-J277-037","RHS-J277-042","RHS-J277-041","RHS-J277-096","RHS-J277-097","RHS-J277-094","RHS-J277-095","RHS-J277-052","RHS-J277-053","RHS-J277-100","RHS-J277-103","RHS-J277-104","RHS-J277-113","RHS-J277-152","RHS-J277-159","RHS-J277-164","RHS-J277-209","RHS-J277-050","RHS-J277-043","RHS-J277-092","RHS-J277-093","RHS-J277-108","RHS-J277-137","RHS-J277-139","RHS-J277-140","RHS-J277-210","RHS-J277-220","RHS-J277-221","RHS-J277-224","RHS-J277-085","RHS-J277-046","RHS-J277-090","RHS-J277-031","RHS-J277-109","RHS-J277-111","RHS-J277-126","RHS-J277-127","RHS-J277-151","RHS-J277-179","RHS-J277-180","RHS-J277-185","RHS-J277-199","RHS-J277-200","RHS-J277-038","RHS-J277-064","RHS-J277-080","RHS-J277-081","RHS-J277-012","RHS-J277-011","RHS-J277-014","RHS-J277-063","RHS-J277-008","RHS-J277-009","RHS-J277-065","RHS-J277-066","RHS-J277-075","RHS-J277-013","RHS-J277-157","RHS-J277-158","RHS-J277-176","RHS-J277-177","RHS-J277-204","RHS-J277-016","RHS-J277-017","RHS-J277-045","RHS-J277-079","RHS-J277-119","RHS-J277-121","RHS-J277-122","RHS-J277-123","RHS-J277-124","RHS-J277-131","RHS-J277-134","RHS-J277-034","RHS-J277-035","RHS-J277-056","RHS-J277-070","RHS-J277-072","RHS-J277-073","RHS-J277-076","RHS-J277-082","RHS-J277-083","RHS-J277-087","RHS-J277-088","RHS-J277-089","RHS-J277-106","RHS-J277-146","RHS-J277-147","RHS-J277-170","RHS-J277-171","RHS-J277-173","RHS-J277-174","RHS-J277-181","RHS-J277-182","RHS-J277-184","RHS-J277-187","RHS-J277-188","RHS-J277-189","RHS-J277-192","RHS-J277-193","RHS-J277-195","RHS-J277-198","RHS-J277-202","RHS-J277-203","RHS-J277-215","RHS-J277-216","RHS-J277-223","RHS-J277-004","RHS-J277-006","RHS-J277-067"]);
         var candidates=mapped.filter(q=>approved.has(q.id)&&!q.figure&&!q.answerFigure&&!q.workedAnswer&&!q.visualPending);
@@ -451,10 +453,10 @@
         }
       }catch(error){console.warn("J277 feedback pilot: existing answer retained",error);}
     }
-    // Teacher-only PEE preview: exact mapped IDs with stored band guidance.
+    // PEE: exact mapped IDs with stored band guidance.
     // RHS-J277-015 remains held for its existing wording review.
     var peeIds=lessonId==="141"?["RHS-J277-084","RHS-J277-178"]:lessonId==="155"?["RHS-J277-130"]:[];
-    if(peeIds.length&&new URLSearchParams(location.search).get("exam-feedback")==="1"){
+    if(peeIds.length&&feedbackEnabled){
       try{
         var [banded,bandResponse]=await Promise.all([
           import("/assets/rhs-youdo/banded-response-preview.mjs?v=20261218-float1"),
@@ -512,7 +514,7 @@
       }catch(error){console.warn("J277 banded feedback pilot: existing answer retained",error);}
     }
     // Teacher opt-in: one existing linked programming alternative, no new answers.
-    if(lessonId==="162"&&new URLSearchParams(location.search).get("exam-feedback")==="1"){
+    if(lessonId==="162"&&feedbackEnabled){
       try{
         var target=mapped.find(q=>q.id==="RHS-J277-214");
         var record=bank.get("RHS-J277-214");
