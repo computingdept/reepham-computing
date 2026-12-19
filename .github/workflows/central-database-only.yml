@@ -27,6 +27,7 @@ jobs:
       - run: node data/database/verify-database-only-closeout.mjs
       - run: node data/database/verify-database-only-remaining-retrieval.mjs
       - run: node data/database/verify-database-only-assessment-candidates.mjs
+      - run: node data/database/verify-database-only-visual-owner-candidates.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
