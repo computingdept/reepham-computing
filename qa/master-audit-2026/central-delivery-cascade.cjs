@@ -415,6 +415,31 @@ const next='"J277","155","3","'+replacement+'"';
   await separateStage.first().waitFor({state:"attached",timeout:30000});
   assert.deepEqual(await separateStage.allTextContents(),separateBefore);
   console.log("PASS: separate guided classroom check mutation, unchanged visuals and default route.");
+  // Remaining construction and trailing-code renderers preserve code.
+  for(const [id,table,phase,old,selector] of [
+   ["056","i_do","i-do","The first true condition assigns the free price.",".nl-exec-status"],
+   ["074","we_do","we-do","The possible integers are 2, 3, 4 and 5.",".wedo-step p"]
+  ]){
+   const url=origin+"/lessons/j277/lesson-"+id+"/index.html";
+   await page.goto(url+"#"+phase,{waitUntil:"load"});
+   const stage=page.locator("#"+phase+" "+selector).filter({hasText:old}).first();
+   await stage.waitFor({state:"attached",timeout:30000});
+   const code=()=>page.locator("#"+phase+" pre code,#"+phase+" .nl-erl-code code").allTextContents();
+   const before=await code();assert.ok(before.length);
+   await page.route("**/data/database/"+table+".csv",async route=>{
+    const response=await route.fetch(),body=await response.text(),start=body.indexOf('"J277","'+id+'",'),end=body.indexOf('"J277","'+String(Number(id)+1).padStart(3,"0")+'",',start);
+    assert.ok(start>=0&&end>start);const block=body.slice(start,end);assert.ok(block.includes(old));
+    await route.fulfill({response,body:body.slice(0,start)+block.replace(old,"TEST ONLY: "+old)+body.slice(end)});
+   });
+   await page.goto(url+"?central-final-code=1#"+phase,{waitUntil:"load"});
+   await page.locator("#"+phase+" "+selector).filter({hasText:"TEST ONLY: "+old}).first().waitFor({state:"attached",timeout:30000});
+   assert.deepEqual(await code(),before);
+   await page.unroute("**/data/database/"+table+".csv");
+   await page.goto(url+"#"+phase,{waitUntil:"load"});
+   await stage.waitFor({state:"attached",timeout:30000});
+   assert.equal(await page.locator("#"+phase+" "+selector).filter({hasText:"TEST ONLY: "+old}).count(),0);
+  }
+  console.log("PASS: final construction and trailing-code explanation browser changes preserve ERL and ordinary routes.");
   // Static binary lessons: validate every captured stage and all individual
   // mutations against their actual DOM, then intercept the two real CSVs.
   let staticMutations=0;

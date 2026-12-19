@@ -3551,6 +3551,10 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
      data=result.data;
      if(result.connected)document.documentElement.dataset.centralSeparateGuided="true";
    }
+   if(new URLSearchParams(location.search).get("central-final-code")==="1"){
+     const finalCode=await import("/data/database/central-j277-final-code.mjs");
+     data=await finalCode.loadFinalCode(String(number),data,fetch);
+   }
    if(new URLSearchParams(location.search).get("central-expanded-code")==="1"){
      const expanded=await import("/data/database/central-j277-expanded-code.mjs");
      data=await expanded.loadExpandedCode(String(number),data,fetch);
