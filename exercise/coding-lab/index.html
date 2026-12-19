@@ -281,6 +281,8 @@ body:not(.workspace) footer{margin-top:24px;font-size:12px}
 .journey-pilot .journey-scaffold-step{padding:8px 0;border-bottom:1px solid var(--line)}
 .journey-pilot .journey-scaffold-step p{margin:4px 0}
 .journey-pilot #journeyScaffoldDone{width:100%;margin-top:8px}
+
+body.workspace.j277-evidence-capture{display:grid!important;grid-template-columns:minmax(0,1fr)!important;height:100dvh;overflow:hidden}body.workspace.j277-evidence-capture main,body.workspace.j277-evidence-capture #splitter{display:none!important}body.workspace.j277-evidence-capture #editorPane{height:100dvh;width:100%;min-width:0}
 </style></head><body><main>
 <header><a href="/exercise/paper2/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Paper 2 Skills</a><span class="course">RHS Computing · J277</span></header>
 <div class="mast"><h1>Coding Lab</h1><p>Homework booklets: <a href="homework/year-10-coding-homework.pdf">Year 10 (PDF)</a> · <a href="homework/year-11-coding-homework.pdf">Year 11 (PDF)</a></p></div>
@@ -424,7 +426,7 @@ $("addTest").addEventListener("click",()=>{testState().testRows.push({type:"",da
 $("revealTypes").addEventListener("click",()=>{const st=testState();st.revealTypes=!st.revealTypes;$("revealTypes").textContent=st.revealTypes?"Hide test data types":"Reveal test data types";renderTests()});
 $("refine").addEventListener("input",()=>testState().refinement=$("refine").value);
 const params=new URLSearchParams(location.search),workspace=params.get("workspace")==="1",journeyMode=params.get("journey"),legacyMode=journeyMode==="legacy",evidenceOnly=params.get("evidence")==="1"&&journeyMode!=="review"&&journeyMode!=="1",journeyPilot=workspace&&!legacyMode&&!evidenceOnly,evidencePilot=workspace&&!legacyMode&&(evidenceOnly||journeyPilot);
-function workspaceUrl(c,focus,construct){const q=new URLSearchParams({workspace:"1",id:c.id});if(legacyMode)q.set("journey","legacy");else if(journeyMode==="review"||journeyMode==="1")q.set("journey",journeyMode);else if(evidenceOnly)q.set("evidence","1");if(focus&&focus!=="all"&&matchesTopic(c,focus))q.set("focus",canonicalTopic(focus));if(construct&&construct!=="all"&&matchesConstruct(c,construct))q.set("construct",construct);return "?"+q.toString()}
+function workspaceUrl(c,focus,construct){const q=new URLSearchParams({workspace:"1",id:c.id});if(params.get("capture")==="1")q.set("capture","1");if(legacyMode)q.set("journey","legacy");else if(journeyMode==="review"||journeyMode==="1")q.set("journey",journeyMode);else if(evidenceOnly)q.set("evidence","1");if(focus&&focus!=="all"&&matchesTopic(c,focus))q.set("focus",canonicalTopic(focus));if(construct&&construct!=="all"&&matchesConstruct(c,construct))q.set("construct",construct);return "?"+q.toString()}
 function selectedFocus(){const f=params.get("focus");return f&&matchesTopic(current,f)?canonicalTopic(f):"Mixed skills"}
 // Pilot trace tables follow one existing terminal test, not a new test case.
 function notebookTrace(c){
@@ -434,13 +436,13 @@ function notebookTrace(c){
  if(c.id==="34")return {input:c.tests.find(t=>t[0]==="1, 2, 3, 4, 5")[0],scenario:"A football team records five daily goal counts. The program calculates the total.",question:"Complete the trace table for the inputs 1, 2, 3, 4, 5 in that order. Record values at the lines shown.",code:c.code.split("\n"),headers:["Line","i","value","total","Output"],execution:[1,...Array.from({length:5},()=>[2,3,4]).flat(),6],algorithm:"Set total to 0. Repeat five times: input a goal count and add it to total. Output total.",multipleInputs:true};
  return null;
 }
-function notebookDocument(c,focus,date,flowchartPng="",evidence=null){
+function notebookDocument(c,focus,date,flowchartPng="",evidence=null,editorPng=""){
  const e=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
  const p=(v,bold=false)=>'<p style="margin:0 0 7px;line-height:1.4;">'+(bold?'<strong>'+e(v)+'</strong>':e(v))+'</p>';
  const empty=()=>'<p style="margin:0 0 9px;">&nbsp;</p>';
- const copyInstructions=["Click inside the ERL editor.","Press Ctrl+A, then Ctrl+C.","Click in the space for your finished code and press Ctrl+V."];
- const pastePrompt="Paste your complete ERL code here as text.";
- const noScreenshots="Do not use the Snipping Tool or paste a screenshot.";
+ const copyInstructions=editorPng?["Captured from the student editor."]:["Click inside the ERL editor.","Press Ctrl+A, then Ctrl+C.","Click in the space for your finished code and press Ctrl+V."];
+ const pastePrompt=editorPng?"Screenshot of visible student code and output.":"Paste your complete ERL code here as text.";
+ const noScreenshots=editorPng?"Only visible code and output are captured.":"Do not use the Snipping Tool or paste a screenshot.";
  const copyWarning='<p style="color:#a32020;font-weight:bold;margin:0 0 8px;">'+e(noScreenshots)+'</p>';
  const givenInput=v=>'<strong style="color:#176b3a;font-weight:700;"><font color="#176b3a">'+e(v)+'</font></strong>';
  const testRows=sortedTests(c).map(({t,i})=>[t[2]||"Other",t[0],t[1],evidence?.tests[i]?.actual||"",evidence?.tests[i]?.result||""]);
@@ -459,15 +461,105 @@ function notebookDocument(c,focus,date,flowchartPng="",evidence=null){
   const intro=heading(c.title)+p("Coding Lab ID: "+c.id+" · "+levelNames[c.level]+" · "+date)+p(c.story)+c.req.map((v,i)=>p((i+1)+". "+v)).join("");
   const flow=flowchartPng?'<p><img src="'+e(flowchartPng)+'" width="'+(c.id==="30"?260:330)+'" alt="'+e(trace?.algorithm||"Algorithm flowchart")+'" /></p>':p(trace?.algorithm||"Flowchart not yet available for this challenge.");
   const iterative=p("Syntax errors",true)+p("Errors that break the grammatical rules of a programming language.")+p('Example: Missing a closing bracket in print("Hello".')+p("List any syntax errors you found:",true)+empty()+empty()+p("Logic errors",true)+p("Errors that cause a program to produce unexpected output.")+p("Example: Using + instead of * to calculate a total cost.")+p("List any logic errors you found:",true)+empty()+empty()+p('No errors? Write "None".');
-  const finished=p(pastePrompt,true)+copyWarning+empty()+empty()+empty()+empty()+empty();
+  const finished=editorPng?p(pastePrompt,true)+'<p><img src="'+e(editorPng)+'" width="530" style="max-width:100%;height:auto;" alt="Student ERL code and output" /></p>'+p(noScreenshots):p(pastePrompt,true)+copyWarning+empty()+empty()+empty()+empty()+empty();
   const tasks='<table border="1" cellpadding="8" cellspacing="0" width="740" style="border-collapse:collapse;width:740px;font-family:Calibri,Arial,sans-serif;font-size:12pt;"><tbody>'+task("1. Iterative testing","Identify and correct errors.",iterative)+task("2. Finished code",copyInstructions.join(" "),finished)+task("3. Final / terminal testing",evidence?"Recorded in Coding Lab. Blank entries are incomplete.":"Complete the test plan.",miniTable(headers,testRows,[16,24,26,22,12]))+task("4. Trace table",evidence?"Recorded in Coding Lab. A dash means no change or no value.":"Complete the trace table.",(trace?p(journeyPilot?"Trace the numbered program in Coding Lab.":"Study the following ERL code.")+traceCode+traceQuestion+miniTable(trace.headers,traceRows,traceWidths):p("Trace table not yet available for this challenge.")))+'</tbody></table>';
   const journeyLines=journeyPilot&&evidence?journeyEvidenceLines(evidence):[];
  const html='<html><body>'+intro+flow+tasks+journeyLines.map(v=>p(v)).join("")+heading("Teacher feedback")+empty()+'</body></html>';
   const lines=[c.title,"Coding Lab ID: "+c.id+" · "+levelNames[c.level]+" · "+date,c.story,...c.req.map((v,i)=>(i+1)+". "+v),"",trace?.algorithm||"Flowchart not yet available for this challenge.","","1. Iterative testing","Syntax errors","Errors that break the grammatical rules of a programming language.",'Example: Missing a closing bracket in print("Hello".',"List any syntax errors you found:","","","Logic errors","Errors that cause a program to produce unexpected output.","Example: Using + instead of * to calculate a total cost.","List any logic errors you found:","","",'No errors? Write "None".',"","2. Finished code",...copyInstructions,pastePrompt,noScreenshots,"","","","3. Final / terminal testing",headers.join(" | "),...testRows.map(row=>row.join(" | ")),"","4. Trace table",...(trace?[journeyPilot?"Trace the numbered program in Coding Lab.":"Study the following ERL code.",...(journeyPilot?[]:numbered),"",trace.question,trace.headers.join(" | "),...traceRows.map(row=>row.join(" | "))]:["Trace table not yet available for this challenge."]),"","Teacher feedback",""];
   return {html,plain:[...lines,...journeyLines].join("\n")};
 }
+
+const j277CapturePilot=workspace&&params.get("capture")==="1";
+let j277CaptureBusy=false,j277CapturedPng="",j277CapturedId="",j277CapturedBlob=null;
+const j277CaptureHandle=globalThis.crypto?.randomUUID?.()||String(Date.now())+"-"+Math.random();
+if(j277CapturePilot){try{navigator.mediaDevices?.setCaptureHandleConfig?.({handle:j277CaptureHandle,exposeOrigin:true,permittedOrigins:[location.origin]});}catch{}}
+function j277AnimationFrame(){return new Promise(resolve=>requestAnimationFrame(resolve));}
+function j277WaitForVideo(video){
+ return new Promise((resolve,reject)=>{
+  let timer=setTimeout(()=>{cleanup();reject(Error("No captured video frame received"));},5000);
+  function cleanup(){clearTimeout(timer);video.removeEventListener("loadeddata",ready);}
+  function ready(){if(video.readyState>=2&&video.videoWidth>0){cleanup();resolve();}}
+  video.addEventListener("loadeddata",ready);ready();
+ });
+}
+function j277MakeEvidencePng(video,rect,cropped){
+ const vw=video.videoWidth,vh=video.videoHeight;
+ const sx=vw/window.innerWidth,sy=vh/window.innerHeight;
+ if(!cropped&&(Math.abs(sx/sy-1)>.04||rect.left<0||rect.top<0||rect.right>window.innerWidth+.5||rect.bottom>window.innerHeight+.5))throw Error("Cannot safely crop this capture");
+ const x=cropped?0:Math.round(rect.left*sx),y=cropped?0:Math.round(rect.top*sy);
+ const w=cropped?vw:Math.min(vw-x,Math.round(rect.width*sx)),h=cropped?vh:Math.min(vh-y,Math.round(rect.height*sy));
+ if(w<100||h<100)throw Error("Editor area is too small");
+ const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+ const scale=Math.min(1,1800/w),outW=Math.round(w*scale),outH=Math.round(h*scale),pad=24,head=104;
+ canvas.width=outW+pad*2;canvas.height=outH+head+pad;
+ ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle="#215846";ctx.font="bold 18px Arial";ctx.fillText("J277 · ERL Coding Lab · Challenge "+current.id,pad,30);
+ ctx.fillStyle="#1e302a";ctx.font="bold 23px Arial";ctx.fillText(current.title,pad,59,outW);
+ ctx.fillStyle="#5b6963";ctx.font="14px Arial";ctx.fillText("Student editor and visible output · "+new Date().toLocaleDateString("en-GB"),pad,85,outW);
+ ctx.drawImage(video,x,y,w,h,pad,head,outW,outH);
+ return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error("Could not create evidence image")),"image/png"));
+}
+
+async function j277CaptureEditor(){
+ if(!navigator.mediaDevices?.getDisplayMedia)throw Error("Screen capture is unavailable in this browser.");
+ let stream=null,video=null;
+ try{
+  stream=await navigator.mediaDevices.getDisplayMedia({video:{displaySurface:"browser"},audio:false,preferCurrentTab:true,selfBrowserSurface:"include",surfaceSwitching:"exclude",monitorTypeSurfaces:"exclude"});
+  const track=stream.getVideoTracks()[0];
+  if(!track||track.getSettings().displaySurface!=="browser")throw Error("Select this browser tab, not a window or screen.");
+  const handle=track.getCaptureHandle?.();
+  if(!handle||handle.handle!==j277CaptureHandle||handle.origin!==location.origin)throw Error("Select this exact Coding Lab tab. If your browser cannot verify it, use the text alternative.");
+  document.body.classList.add("j277-evidence-capture");
+  await j277AnimationFrame();await j277AnimationFrame();
+  const iframe=$("erlFrame"),rect=iframe.getBoundingClientRect();
+  let cropped=false;
+  if(globalThis.CropTarget?.fromElement&&typeof track.cropTo==="function"){
+   try{await track.cropTo(await CropTarget.fromElement(iframe));cropped=true;}catch{}
+  }
+  video=document.createElement("video");video.muted=true;video.playsInline=true;video.srcObject=stream;
+  await video.play();await j277WaitForVideo(video);
+  await j277AnimationFrame();await j277AnimationFrame();
+  if(typeof video.requestVideoFrameCallback==="function")await new Promise(resolve=>{const timeout=setTimeout(resolve,400);video.requestVideoFrameCallback(()=>{clearTimeout(timeout);resolve();});});
+  if(track.readyState!=="live")throw Error("Screen sharing ended before capture");
+  return await j277MakeEvidencePng(video,rect,cropped);
+ }finally{
+  stream?.getTracks().forEach(t=>t.stop());if(video){video.pause();video.srcObject=null;}
+  document.body.classList.remove("j277-evidence-capture");
+ }
+}
+function j277ImageData(blob){
+ return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(Error("Could not read captured image"));reader.readAsDataURL(blob);});
+}
+async function j277CaptureNotebook(){
+ if(j277CaptureBusy)return;
+ if(journeyPilot&&!journeyReadyToExport())return;
+ if(evidencePilot&&!journeyPilot&&!confirmLabEvidence())return;
+ const status=$("notebookStatus"),button=$("copyNotebookEntry"),id=current.id;
+ j277CaptureBusy=true;button.disabled=true;j277CapturedPng="";j277CapturedId="";j277CapturedBlob=null;$("j277CopyScreenshot").hidden=true;
+ status.textContent="Choose this Coding Lab tab when Chrome asks what to share.";
+ try{
+  const blob=await j277CaptureEditor(),png=await j277ImageData(blob);
+  if(current.id!==id)throw Error("Challenge changed during capture.");
+  j277CapturedPng=png;j277CapturedId=id;j277CapturedBlob=blob;
+ }catch(e){
+  status.textContent=(e?.name==="NotAllowedError"?"Capture cancelled or blocked.":String(e?.message||"Capture unavailable."))+" No screenshot copied. Use Copy without screenshot or try again.";
+  $("j277CopyWithoutScreenshot").hidden=false;
+  return;
+ }finally{j277CaptureBusy=false;button.disabled=false;}
+ const doc=currentNotebookDocument();$("j277CopyWithoutScreenshot").hidden=true;
+ $("j277CopyScreenshot").hidden=false;
+ showFormattedNotebook(doc);
+ try{
+  if(!navigator.clipboard?.write||typeof ClipboardItem==="undefined")throw Error("Rich clipboard unavailable");
+  await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([doc.html],{type:"text/html"}),"text/plain":new Blob([doc.plain],{type:"text/plain"})})]);
+  hideNotebookPreview();status.textContent="Formatted page with screenshot copied. Paste into OneNote.";if(journeyPilot)recordJourneyCopy();
+ }catch{
+  $("labCopyFallback").hidden=false;selectNotebookPreview();status.textContent="Screenshot captured. Press Ctrl+C or Cmd+C to copy the selected formatted page. If OneNote omits the image, use Copy screenshot separately.";
+ }
+}
+
 function currentNotebookDocument(){
- return notebookDocument(current,selectedFocus(),new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),notebookFlowchartImages.get(current.id)||"",evidencePilot?labEvidence(current):null);
+ return notebookDocument(current,selectedFocus(),new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),notebookFlowchartImages.get(current.id)||"",evidencePilot?labEvidence(current):null,j277CapturedId===current.id?j277CapturedPng:"");
 }
 function selectNotebookPreview(){
  $("notebookPlain").hidden=true;$("notebookPreview").hidden=false;$("selectNotebookTable").hidden=false;
@@ -519,7 +611,14 @@ async function copyNotebookText(){
   area.focus();area.select();status.textContent="Press Ctrl+C or Cmd+C to copy the selected text, then paste into OneNote.";
  }
 }
-$("copyNotebookEntry").addEventListener("click",copyNotebook);
+$("copyNotebookEntry").addEventListener("click",()=>j277CapturePilot?j277CaptureNotebook():copyNotebook());
+if(j277CapturePilot){
+ const box=el("div",undefined,"notebook-copy-options"),imageButton=el("button","Copy screenshot separately"),textButton=el("button","Copy without screenshot");
+ imageButton.id="j277CopyScreenshot";textButton.id="j277CopyWithoutScreenshot";imageButton.type=textButton.type="button";imageButton.hidden=textButton.hidden=true;
+ box.append(imageButton,textButton);$("notebookStatus").after(box);
+ imageButton.addEventListener("click",async()=>{if(!j277CapturedBlob||j277CapturedId!==current.id)return;try{await navigator.clipboard.write([new ClipboardItem({"image/png":j277CapturedBlob})]);$("notebookStatus").textContent="Screenshot copied. Paste into OneNote.";}catch{$("notebookStatus").textContent="Image clipboard blocked. Use Show / select formatted page to copy the screenshot.";$("labCopyFallback").hidden=false;}});
+ textButton.addEventListener("click",()=>{j277CapturedPng="";j277CapturedId="";j277CapturedBlob=null;imageButton.hidden=true;copyNotebook();});
+}
 $("showNotebookPreview").addEventListener("click",()=>{showFormattedNotebook(currentNotebookDocument());$("notebookStatus").textContent="Formatted page selected. Press Ctrl+C or Cmd+C, then paste into OneNote."});
 $("copyNotebookText").addEventListener("click",copyNotebookText);
 $("selectNotebookTable").addEventListener("click",selectNotebookPreview);
@@ -1225,7 +1324,7 @@ function renderLabEvidence(c){
  if(c.level>=3)groups.push(build(evidence.own,-1,true));
  root.append(...groups);
  const old=$("workspaceTests").querySelector(".test-routine");if(old)old.hidden=true;
- const note=$("workspaceTests").querySelector(":scope > .notebook-note");if(note)note.textContent="Your recorded test results are included when you Copy to OneNote. Paste your finished ERL code into OneNote as text.";
+ const note=$("workspaceTests").querySelector(":scope > .notebook-note");if(note)note.textContent=j277CapturePilot?"Your recorded test results and visible editor screenshot are included when you Copy to OneNote.":"Your recorded test results are included when you Copy to OneNote. Paste your finished ERL code into OneNote as text.";
  const tr=notebookTrace(c),panel=$("labTrace"),body=panel.querySelector(".lab-trace-body");
  panel.hidden=!tr;
  if(tr){
@@ -1336,7 +1435,7 @@ function refreshJourney(){
  for(const [id,done] of [["planSolution",j.plan],["labWrite",scaffoldDone],["journeyYouDo",testsDone&&journeyTraceAttempted()&&j.checked]]){const mark=$(id).querySelector(".journey-phase-mark");mark.textContent=done?"✓":"";mark.setAttribute("aria-label",id!=="journeyYouDo"?(done?"Opened":"Not opened"):(done?"Completed":"Not completed"));}
  const check=$("journeyCheck");if(check)check.disabled=!journeyAnswer;
  const score=$("journeyScore");if(score&&!journeyAnswer)score.textContent="Trace marking unavailable. Reload to try again.";
- $("journeyCopyStatus").textContent=j.copied?"✓ Evidence copied. Paste into OneNote and add your finished code.":"";
+ $("journeyCopyStatus").textContent=j.copied?(j277CapturePilot&&j277CapturedId===current.id?"✓ Evidence copied. Paste into OneNote.":"✓ Evidence copied. Paste into OneNote and add your finished code."):"";
  $("completion").hidden=true;
 }
 const journeyPhaseIcons={"model":"<path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","together":"<circle cx=\"8\" cy=\"7\" r=\"3\"/><circle cx=\"17\" cy=\"8\" r=\"2.5\"/><path d=\"M2 21v-3a6 6 0 0 1 12 0v3M15 15a5 5 0 0 1 7 5v1\"/>","independent":"<path d=\"m4 20 4.5-1 11-11-3.5-3.5-11 11L4 20Z\"/><path d=\"M14.5 6.5 18 10\"/>"};
