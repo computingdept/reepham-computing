@@ -32,6 +32,10 @@ const next='"J277","155","3","'+replacement+'"';
     ["we-do","Copyrighted media shared without permission"]
   ];
   async function captureVisuals(){
+    // Wait for deferred zoom decoration before comparing the same SVG DOM.
+    await page.waitForLoadState("load");
+    await page.waitForFunction(()=>window.__rhscClassroomZoomInstalled===true);
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
     const out=[];
     for(const [phase,label] of labels){
       const locator=page.locator("#"+phase+" svg[aria-label^="+JSON.stringify(label)+"]");
@@ -58,7 +62,11 @@ const next='"J277","155","3","'+replacement+'"';
   const after=await captureVisuals();
   assert.ok(registerRequested,"Visual relationship register was not used");
   assert.equal(after.length,12);
-  assert.deepEqual(after.flatMap((v,i)=>v===prior[i]?[]:[i]),[4]);
+  const changedVisuals=after.flatMap((v,i)=>v===prior[i]?[]:[i]);
+  if(JSON.stringify(changedVisuals)!=="[4]"){
+    fs.writeFileSync(out+"/visual-differences.json",JSON.stringify(changedVisuals.map(i=>({index:i,before:prior[i],after:after[i]})),null,2));
+  }
+  assert.deepEqual(changedVisuals,[4]);
   assert.ok(after[4].includes("TEST ONLY: Recover lost data"));
   await page.screenshot({path:out+"/visual-stage.png"});
   console.log("PASS: only one linked SVG occurrence changes; other eleven retained.");
