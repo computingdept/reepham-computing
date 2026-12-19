@@ -126,8 +126,13 @@
       if(JSON.stringify(central.curriculumProjection(result))!==JSON.stringify(central.curriculumProjection(legacy)))
         throw Error("Shared curriculum selection differs from existing preview "+id);
       if(course==="J277"&&id==="155"&&new URLSearchParams(location.search).get("central-delivery")==="1"){
+        for(const name of ["i_do","we_do"]){
+          const response=await fetch('../../../data/database/'+name+'.csv',{cache:'no-store'});
+          if(!response.ok)throw Error("Missing pilot example source "+name);
+          sourceTexts[name]=await response.text();
+        }
         const pilot=central.resolvePilotDelivery(sourceTexts,id,course);
-        return {...result,pilotDelivery:pilot};
+        return {...result,pilotDelivery:pilot,applyPilotExamples:data=>central.applyPilotExamples(data,pilot.examples)};
       }
       return result;
     }
@@ -212,12 +217,13 @@
       fetch('../donow-bank-20261020.json',{cache:'no-store'})
     ]);
     if(!lessonResult.ok||!bankResult.ok)throw Error('Classroom material unavailable');
-    const lesson=(await lessonResult.json())[n];
+    let lesson=(await lessonResult.json())[n];
     const entry=(await bankResult.json()).lessons[n];
     if(!lesson||!entry||!Array.isArray(entry.questions)||entry.questions.length!==4)throw Error('Missing original lesson or Do Now');
     if(!Array.isArray(lesson.c)||lesson.c.length<3||!Array.isArray(lesson.v)||lesson.v.length<3||!lesson.m||!lesson.k||!lesson.e?.length)throw Error('Lesson does not meet the Catch Up source requirement');
     const previewRequested=options.curriculum===true||(options.curriculum!==false&&typeof location!=='undefined'&&new URLSearchParams(location.search).get('curriculum')==='1');
     const curriculum=previewRequested&&!protectedPreview.has(n)?await readCurriculum(n):null;
+    if(curriculum?.applyPilotExamples)lesson=curriculum.applyPilotExamples(lesson);
     const concepts=curriculum?curriculum.concepts:lesson.c, vocab=curriculum?curriculum.vocab:lesson.v;
     const pool=unique([...concepts.map(a=>a[1]),...vocab.map(a=>a[1])]);
     const pair=(a,b)=>[clean(a),clean(b)];
