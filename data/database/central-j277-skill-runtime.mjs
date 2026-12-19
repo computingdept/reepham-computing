@@ -179,7 +179,11 @@ export const skillRuntimeRegister=Object.freeze({
   "093": {
     "count": 6,
     "answer_order": "2"
-  }
+  },
+  "017":{"count":7,"answer_order":"2","collapseIndentation":true},
+  "061":{"count":14,"answer_order":"2","collapseIndentation":true},
+  "076":{"count":7,"answer_order":"2","collapseIndentation":true},
+  "077":{"count":7,"answer_order":"2","collapseIndentation":true}
 });
 const fields=["course","lesson_id","example_kind","example_order","stage_order","prompt","stage_text","status","reference_code","stage_code","reference_visuals","stage_visuals"];
 const require=(ok,msg)=>{if(!ok)throw Error(msg);};
@@ -187,13 +191,14 @@ export function projectRegisteredSkill(id,config,model,rows){
  const entry=skillRuntimeRegister[id];
  if(!entry)return null;
  require(rows.length===entry.count&&rows.every(r=>r.course==="J277"&&r.lesson_id===id&&r.example_kind==="skills_builder"),"Registered skill placement changed "+id);
- const placement=describeSkill(config,model,rows);
+ const options={collapseIndentation:entry.collapseIndentation===true};
+ const placement=describeSkill(config,model,rows,options);
  require(placement.answer.example_order===entry.answer_order&&placement.answer.stage_order==="1"&&placement.steps.length===entry.count-1,"Registered skill stage identity changed "+id);
  if(config.preserve){
   const expected=config.title+(config.practiceNote||"Open the Skill on your device. Choose the level your teacher sets, and practise the method independently.")+"Practise "+config.title+" →";
   require(placement.answer.prompt===expected,"Appended skill prompt changed "+id);
  }
- return projectSkill(config,model,rows,placement);
+ return projectSkill(config,model,rows,placement,options);
 }
 export async function loadRegisteredSkill(id,config,model,fetchSource){
  if(!Object.hasOwn(skillRuntimeRegister,id))return null;

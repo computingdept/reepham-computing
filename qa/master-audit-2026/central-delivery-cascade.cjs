@@ -348,9 +348,26 @@ const next='"J277","155","3","'+replacement+'"';
    await skill.first().waitFor({state:"attached"});
    assert.deepEqual(await skill.evaluateAll(nodes=>nodes.map(n=>n.textContent)),original,id+" default changed");
   }
-  await page.goto(origin+"/lessons/j277/lesson-017/index.html?central-skill-runtime=1#we-do",{waitUntil:"domcontentloaded"});
-  await page.locator('#we-do[data-central-skill-runtime="unregistered"]').waitFor({state:"attached",timeout:30000});
-  console.log("PASS: 001/004/073 registered runtime mutations and default isolation; 017 retained.");
+  // The remaining four references collapse leading code indentation only.
+  // Exercise the real installer and ensure the original indented code remains.
+  for(const [id,old] of [["017","The program calls the validation function."],["061","The procedure is called with limit = 4."],["076","Start with the call to a clearly named function."],["077","Begin with the call. The same function can be called with other test data."]]){
+   const url=origin+"/lessons/j277/lesson-"+id+"/index.html",skill=page.locator("#we-do .skill-wedo-example");
+   await page.goto(url+"#we-do",{waitUntil:"domcontentloaded"});
+   await skill.first().waitFor({state:"attached",timeout:30000});
+   const baseline=await skill.allTextContents(),code=()=>page.locator("#we-do .skill-wedo-code code").allTextContents(),before=await code();
+   assert.ok(before.some(s=>/^ {2,}/.test(s)),id+" original indentation absent");
+   await page.route("**/data/database/we_do.csv",async route=>{
+    const response=await route.fetch(),body=await response.text(),start=body.indexOf('"J277","'+id+'",'),end=body.indexOf('"J277","'+String(Number(id)+1).padStart(3,"0")+'",',start);
+    assert.ok(start>=0&&end>start);const block=body.slice(start,end);assert.ok(block.includes(old));
+    await route.fulfill({response,body:body.slice(0,start)+block.replace(old,"TEST ONLY: "+old)+body.slice(end)});
+   });
+   await page.goto(url+"?central-skill-runtime=1#we-do",{waitUntil:"domcontentloaded"});
+   await page.locator('#we-do[data-central-skill-runtime="true"]').waitFor({state:"attached",timeout:30000});
+   assert.deepEqual(await code(),before,id+" indentation changed");
+   assert.deepEqual(await skill.allTextContents(),baseline.map(s=>s.replace(old,"TEST ONLY: "+old)),id+" unexpected runtime change");
+   await page.unroute("**/data/database/we_do.csv");
+  }
+  console.log("PASS: 001/004/073 and 017/061/076/077 skill runtime mutations preserve existing indented code and other stage text.");
   // The early shared renderer has a different model and guided structure.
   const earlyUrl=origin+"/lessons/j277/lesson-004/index.html";
   await page.goto(earlyUrl+"#i-do",{waitUntil:"domcontentloaded"});

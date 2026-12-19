@@ -7,7 +7,7 @@ const practiceNote="Open the Skill on your device. Choose the level your teacher
 function plain(row){
  return ["reference_code","stage_code","reference_visuals","stage_visuals"].every(k=>JSON.parse(row[k]).length===0);
 }
-export function describeSkill(config,model,rows){
+export function describeSkill(config,model,rows,{collapseIndentation=false}={}){
  const sorted=rows.slice().sort((a,b)=>Number(a.example_order)-Number(b.example_order)||Number(a.stage_order)-Number(b.stage_order));
  require(sorted.length&&sorted.every(r=>r.example_kind==="skills_builder"&&r.status==="rendered_review_pending"&&plain(r)),"Nonstandard skill capture");
  if(config.preserve){
@@ -15,7 +15,7 @@ export function describeSkill(config,model,rows){
   return {mode:"append",answer:{example_order:sorted[0].example_order,stage_order:"1",prompt:sorted[0].prompt,expected:config.answer},steps:[]};
  }
  require(model?.steps?.length&&sorted.length===model.steps.length+1,"Replacement skill stage count changed");
- const prompt="Work it out together"+model.task+(model.lines?model.lines.map((line,i)=>String(i+1)+line).join(""):"")+model.predict;
+ const prompt="Work it out together"+model.task+(model.lines?model.lines.map((line,i)=>String(i+1)+(collapseIndentation?line.replace(/^ +/," "):line)).join(""):"")+model.predict;
  const steps=model.steps.map((s,i)=>{
   const row=sorted[i];
   require(row.example_order==="1"&&row.stage_order===String(i+1)&&row.prompt===prompt,"Guided skill reference changed");
@@ -27,8 +27,8 @@ export function describeSkill(config,model,rows){
  require(last.example_order==="2"&&last.stage_order==="1"&&last.prompt===answerPrompt,"Guided skill final check identity changed");
  return {mode:"replacement",steps,answer:{example_order:"2",stage_order:"1",prompt:answerPrompt,expected:model.answer}};
 }
-export function projectSkill(config,model,rows,placement){
- const current=describeSkill(config,model,rows);
+export function projectSkill(config,model,rows,placement,options={}){
+ const current=describeSkill(config,model,rows,options);
  require(JSON.stringify(current)===JSON.stringify(placement),"Skill layout or owner changed");
  function select(p){
   const matches=rows.filter(r=>r.example_order===p.example_order&&r.stage_order===p.stage_order);

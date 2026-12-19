@@ -26,10 +26,11 @@ for(const id of ids){
  if(Object.hasOwn(existing,id)){counts.connectedExisting+=stages.length;continue;}
  const runtime=c.preserve?null:context.J277WeDoSkills.prepare(c,context.RHSCPaper1GuidedDemo,context.J277SkillsGuidedExamples,context.J277Paper2Thinking,{"algorithm-repair":context.J277AlgorithmRepair,"validation-auth":context.J277ValidationAuth,sql:context.J277Paper2SQL,maintain:context.J277Maintain,"test-data":context.J277TestData,ides:context.J277Ides});
  const model=plain(runtime);
+ const options={collapseIndentation:skillRuntimeRegister[id]?.collapseIndentation===true};
  let placement,projected;
  try{
-  placement=describeSkill(c,model,stages);
-  projected=projectSkill(c,model,stages,placement);
+  placement=describeSkill(c,model,stages,options);
+  projected=projectSkill(c,model,stages,placement,options);
   assert.deepEqual(projected,{config:c,model});
  }catch(e){
   counts.review+=stages.length;records.push({id,config:c,stages:stages.length,status:"review_required",reason:e.message.slice(0,400)});continue;
@@ -41,7 +42,7 @@ for(const id of ids){
   const expected=structuredClone(projected);
   if(p===placement.answer){if(c.preserve)expected.config.answer="TEST ONLY: "+c.answer;else expected.model.answer="TEST ONLY: "+model.answer;}
   else expected.model.steps[Number(p.stage_order)-1].explanation="TEST ONLY: "+p.expected;
-  assert.deepEqual(projectSkill(c,model,altered,placement),expected,id+" isolated skill mutation");
+  assert.deepEqual(projectSkill(c,model,altered,placement,options),expected,id+" isolated skill mutation");
   assert.deepEqual(projectRegisteredSkill(id,c,model,altered),expected,id+" registered runtime mutation");
   counts.mutations++;
  }
@@ -49,7 +50,7 @@ for(const id of ids){
 }
 assert.equal(ids.length,134);assert.equal(rows.length,309);assert.equal(counts.connectedExisting,86);
 assert.equal(counts.exactNew+counts.review,223);assert.equal(counts.mutations,counts.exactNew);
-assert.equal(counts.exactNew,188);assert.equal(counts.review,35);
+assert.equal(counts.exactNew,223);assert.equal(counts.review,0);
 assert.deepEqual(Object.keys(skillRuntimeRegister).sort(),records.filter(r=>r.status==="exact").map(r=>r.id).sort());
 mkdirSync("qa-output/central-native",{recursive:true});
 writeFileSync("qa-output/central-native/j277-skill-runtime-report.json",JSON.stringify({counts,records,activation:false},null,2)+"\n");
