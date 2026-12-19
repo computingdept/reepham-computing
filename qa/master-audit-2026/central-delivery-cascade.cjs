@@ -266,6 +266,30 @@ const next='"J277","155","3","'+replacement+'"';
   for(const term of ["encryption","key","understood","defragmentation","consecutive","access"])assert.ok(answerText.toLowerCase().includes(term),term+" missing from existing answer");
   await page.unroute("**/data/exam-questions/j277-rhs-practice-drafts.csv*");
   console.log("PASS: full bank selection uses central question identity while retaining original code, ticks and banded marking.");
+  // The existing default summary is derived from the same objectives,
+  // not from the old proposed exit_tickets.csv snapshot.
+  await page.unroute("**/data/database/objectives.csv");
+  const exitOld="Explain how firewalls and anti-malware software protect systems.",exitNew="TEST ONLY: "+exitOld;
+  await page.route("**/data/database/objectives.csv",async route=>{
+    const response=await route.fetch(),body=await response.text(),prefix='"J277","032","1","';
+    assert.ok(body.includes(prefix+exitOld+'"'));
+    await route.fulfill({response,body:body.replace(prefix+exitOld+'"',prefix+exitNew+'"')});
+  });
+  await page.goto(origin+"/lessons/j277/lesson-032/index.html?central-core=1#exit",{waitUntil:"domcontentloaded"});
+  const summary=page.locator('#exit[data-exit-summary-database="true"]');
+  await summary.waitFor({state:"attached",timeout:30000});
+  assert.ok(await summary.locator(".exit-summary-objectives li").evaluateAll(nodes=>nodes.some(n=>n.textContent==="TEST ONLY: Explain how firewalls and anti-malware software protect systems.")));
+  await page.goto(origin+"/lessons/j277/lesson-031/index.html#exit",{waitUntil:"domcontentloaded"});
+  await summary.waitFor({state:"attached",timeout:30000});
+  assert.equal(await summary.locator(".exit-summary-next p").textContent(),exitNew);
+  await page.unroute("**/data/database/objectives.csv");
+  await page.goto(origin+"/lessons/j277/lesson-164/index.html#exit",{waitUntil:"domcontentloaded"});
+  await summary.waitFor({state:"attached",timeout:30000});
+  assert.equal(await summary.locator(".exit-summary-next").count(),0);
+  await page.goto(origin+"/lessons/j277/lesson-113/index.html#exit",{waitUntil:"load"});
+  await page.locator("#exit").waitFor({state:"attached",timeout:30000});
+  assert.equal(await summary.count(),0);
+  console.log("PASS: existing Exit Summary objective and next-lesson cascade, final lesson and protected fallback.");
   assert.deepEqual(errors,[]);
   console.log("PASS: one intercepted database record changes both real browser routes; source file untouched.");
  }finally{await browser.close();}

@@ -12,7 +12,7 @@ export function projectExistingAssessment(id,lesson,master=null){
   require(Array.isArray(pair)&&pair.length>=2&&pair.slice(0,2).every(v=>typeof v==="string"&&v.trim()),"Incomplete original exam pair "+id);
   return {reference:{path:owner,pointer:[id,"e",i]},pair:pair.slice()};
  });
- if(master)require(master.lesson===id&&master.language==="OCR ERL"&&["task","starter","model","expected"].every(k=>typeof master[k]==="string"&&master[k].trim()),"Invalid Code First master "+id);
+ if(master)require(master.lesson===id&&(master.language==="OCR ERL"||master.language==="SQL"&&["073","118","130"].includes(id))&&["task","starter","model","expected"].every(k=>typeof master[k]==="string"&&master[k].trim()),"Invalid Code First master "+id);
  return {
   lesson_id:id,status:"existing_sources_only",
   learn:{code:{reference:{path:owner,pointer:[id,"k"]},task:k.q,starter:k.code,steps:(k.p||[]).slice(),answer:k.a},

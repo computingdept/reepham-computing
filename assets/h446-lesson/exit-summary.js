@@ -8,7 +8,7 @@ function parseCsv(source,required){
  if(!head||required.some(k=>!head.includes(k))||new Set(head).size!==head.length||rows.some(r=>r.length!==head.length))throw Error("Invalid curriculum CSV schema");
  return rows.map(r=>Object.fromEntries(head.map((k,i)=>[k,r[i]])));
 }
-function buildDatabase(lessonCsv,objectiveCsv,vocabularyCsv){
+export function buildDatabase(lessonCsv,objectiveCsv,vocabularyCsv){
  const lessons=new Map(),objectives=new Map(),vocabulary=new Map();const key=r=>r.course+":"+r.lesson_id;
  for(const row of parseCsv(lessonCsv,["course","lesson_id","year_group","hub_title","route_status","source_path","previous_taught_lesson_id","next_taught_lesson_id"])){const k=key(row);if(lessons.has(k))throw Error("Duplicate lesson "+k);lessons.set(k,row);}
  function group(csv,order,field,into){
@@ -21,7 +21,7 @@ function buildDatabase(lessonCsv,objectiveCsv,vocabularyCsv){
  group(objectiveCsv,"objective_order","objective_text",objectives);group(vocabularyCsv,"term_order","term",vocabulary);return {lessons,objectives,vocabulary};
 }
 function sentence(value){const text=value.trim().replace(/[;.]+$/,"");return text?text[0].toUpperCase()+text.slice(1)+(/[?!]$/.test(text)?"":"."):"";}
-function summaryData(db,course,id){
+export function summaryData(db,course,id){
  const key=course+":"+id,current=db.lessons.get(key);if(!current||current.route_status!=="mapped")return null;
  const objectives=(db.objectives.get(key)||[]).map(r=>sentence(r.objective_text)).filter(Boolean);if(!objectives.length)return null;
  const vocabulary=(db.vocabulary.get(key)||[]).map(r=>r.term);
@@ -37,7 +37,7 @@ function keywordParts(text,terms,used){
  matches.sort((a,b)=>a.start-b.start);let at=0,out=[];for(const m of matches){if(m.start>at)out.push({text:text.slice(at,m.start),mark:false});out.push({text:text.slice(m.start,m.end),mark:true});at=m.end;}if(at<text.length)out.push({text:text.slice(at),mark:false});return out;
 }
 const protectedEndings={H446:new Set(["036","037","058","088","098","212","213","214","222","250","280","305","306","308"]),J277:new Set(["018","035","050","094","113","120","143","156","157"])};
-function eligibleLesson(course,id,doc){
+export function eligibleLesson(course,id,doc){
  if(protectedEndings[course]?.has(id))return false;
  const you=doc.getElementById('you-do');
  if(!you||you.dataset.assessmentMode==='true'||doc.body.classList.contains('j277-assessment-lesson'))return false;
