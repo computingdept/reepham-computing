@@ -1,6 +1,7 @@
 /* School-aligned compact revision projection, teacher review only. */
 import {readFileSync,writeFileSync} from "node:fs";
 import {resolve} from "node:path";
+import {runInNewContext} from "node:vm";
 import {parseCurriculumCsv} from "../../data/database/curriculum-csv.mjs";
 export function buildCompact(read,parse,snapshot,selection){
  const selectionMap=new Map(selection.records.map(r=>[r.requirement,r]));if(selection.source_commit!==snapshot||selection.status!=="teacher_review_only"||selectionMap.size!==selection.records.length)throw Error('Selection requires review against pinned source');
@@ -67,7 +68,21 @@ export function buildCompact(read,parse,snapshot,selection){
  const wrap=content=>`<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>J277 compact revision preview</title><style>${style}</style><main>${header}${content}</main></html>`;
  return {html:wrap(intro+body.join("")),sample:wrap(body[0]),meta};
 }
-export function integrateRevisionVisuals(html,read,parse,manifest,visualSnapshot){
+export function createOriginalDiagramReader(read,evaluate){
+ const p="lessons/j277/autumn2-rebuilt.js",source=read(p),anchor="window.J277Autumn2={render:load,renderErlPanel:newLearningErlPanel};";
+ if(typeof source!=="string"||source.split(anchor).length!==2)throw Error("Original diagram renderer export changed");
+ const window={};
+ evaluate(source.replace(anchor,"window.J277Autumn2={renderDiagram:diagram};"),window);
+ if(typeof window.J277Autumn2?.renderDiagram!=="function")throw Error("Original diagram renderer unavailable");
+ return spec=>{
+  if(typeof spec!=="string"||!/^nl-(character-codes|unicode|bitmap-grid|colour-depth|image-size|sound-sampling|sound-rate|sound-depth|sound-size|sound-compression)$/.test(spec))throw Error("Unregistered renderer component");
+  const html=window.J277Autumn2.renderDiagram(spec);
+  const svg=html?.match(/<svg\b[\s\S]*?<\/svg>/g);
+  if(svg?.length!==1)throw Error("Expected one original SVG "+spec);
+  return svg[0];
+ };
+}
+export function integrateRevisionVisuals(html,read,parse,manifest,visualSnapshot,renderDiagram){
  if(manifest.course!=="J277"||manifest.source_commit!==visualSnapshot||manifest.status!=="teacher_review_only")throw Error("Visual selection must be reviewed against pinned visual source");
  const inv=parse(read("data/database/visual_assets.csv"),["course","asset_id","lesson_id","phase","example_order","stage_order","label","fingerprint"]).filter(r=>r.course==="J277"),byId=new Map(inv.map(r=>[r.asset_id,r]));
  const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
@@ -90,8 +105,11 @@ export function integrateRevisionVisuals(html,read,parse,manifest,visualSnapshot
   if(seen.has(x.asset_id)||!r||x.status!=="teacher_review_only"||x.proposed_consumer!=="revision"||!["new-learning","i-do","we-do"].includes(x.phase)||!/^([12]\.[1-6])$/.test(x.section)||["lesson_id","phase","example_order","stage_order","label"].some(k=>x[k]!==r[k])||r.fingerprint!==x.rendered_fingerprint)throw Error("Visual relationship changed: "+x.asset_id);
   const {path,pointer}=x.owner_ref;if(!/^lessons\/j277\/[a-z0-9-]+\.json$/.test(path)||pointer[0]!==x.lesson_id)throw Error("Invalid owner reference");
   if(!owners.has(path))owners.set(path,JSON.parse(read(path)));
-  const svg=pointer.reduce((v,k)=>v?.[k],owners.get(path));
-  if(typeof svg!=="string"||!svg.startsWith("<svg ")||!svg.endsWith("</svg>")||!svg.includes('aria-label="'+x.label+'"')||/<script\b|<foreignObject\b|\son[a-z]+\s*=|(?:href|src)\s*=\s*["'](?:https?:|javascript:|\/\/)/i.test(svg))throw Error("Owner markup changed: "+x.asset_id);
+  const value=pointer.reduce((v,k)=>v?.[k],owners.get(path));
+  if(x.renderer_ref&&(x.renderer_ref.path!=="lessons/j277/autumn2-rebuilt.js"||value!==x.renderer_ref.component||typeof renderDiagram!=="function"))throw Error("Renderer relationship mismatch "+x.asset_id);
+  const svg=x.renderer_ref?renderDiagram(value):value;
+  const svgLabel=svg?.match(/aria-label="([^"]*)"/)?.[1]?.replace(/&(amp|lt|gt|quot|apos|#39);/g,(_,x)=>({amp:"&",lt:"<",gt:">",quot:'"',apos:"'","#39":"'"}[x]));
+  if(typeof svg!=="string"||!svg.startsWith("<svg ")||!svg.endsWith("</svg>")||svgLabel!==x.label||/<script\b|<foreignObject\b|\son[a-z]+\s*=|(?:href|src)\s*=\s*["'](?:https?:|javascript:|\/\/)/i.test(svg))throw Error("Owner markup changed: "+x.asset_id);
   const f=`<figure class="revision-visual" data-asset-id="${e(x.asset_id)}">${x.sequence_id?`<img src="data:image/svg+xml,${encodeURIComponent(svg)}" alt="${e(x.label)}">`:svg}<figcaption>${e(x.label)} <small class="ref">L${e(x.lesson_id)} · ${e(x.asset_id)}</small></figcaption></figure>`;
   const key=x.section+":"+x.phase+":"+(x.phase==="new-learning"?(x.knowledge_anchor?"anchor:"+x.knowledge_anchor:"knowledge"):x.lesson_id+":"+x.example_order);
   const target=x.sequence_id?key+":stage:"+x.stage_order:key;figs.set(target,[...(figs.get(target)||[]),f]);seen.add(x.asset_id);records.push({asset_id:x.asset_id,section:x.section,lesson_id:x.lesson_id,phase:x.phase,owner_ref:x.owner_ref,status:x.status});
@@ -104,7 +122,7 @@ export function integrateRevisionVisuals(html,read,parse,manifest,visualSnapshot
   if(!section)throw Error("Missing series topic "+group.series_id);
   for(const [index,id] of group.ordered_asset_ids.entries()){
    const record=manifest.records.find(x=>x.asset_id===id);
-   if(!record||record.section!==group.section||record.lesson_id!==group.lesson_id||record.phase!=="new-learning"||record.knowledge_anchor!==group.lesson_id+":"+(index+1)||record.owner_ref.path!==group.owner_path||record.owner_ref.pointer[2]!==index)throw Error("Incomplete knowledge series "+group.series_id);
+   if(!record||record.section!==group.section||record.lesson_id!==group.lesson_id||record.phase!=="new-learning"||record.knowledge_anchor!==(group.ordered_knowledge_anchors?.[index]??group.lesson_id+":"+(index+1))||record.owner_ref.path!==group.owner_path||record.owner_ref.pointer[2]!==index)throw Error("Incomplete knowledge series "+group.series_id);
    const position=section.indexOf("new_learning#J277:"+record.knowledge_anchor+"</small>");
    if(position<=previous)throw Error("Knowledge sequence order mismatch "+group.series_id);
    previous=position;
@@ -157,4 +175,4 @@ export function integrateRevisionVisuals(html,read,parse,manifest,visualSnapshot
  }
  return {html,records,visual_source_commit:visualSnapshot};
 }
-const [root,html,audit,sha,visualRoot,visualSha]=process.argv.slice(2);if(!root||!html||!audit||!sha||!visualRoot||!visualSha)throw Error("Usage: PINNED_TEACHING_ROOT NEW_HTML NEW_AUDIT TEACHING_COMMIT PINNED_VISUAL_ROOT VISUAL_COMMIT");const selection=JSON.parse(readFileSync(new URL("./j277-compact-model-selection.json",import.meta.url),"utf8"));const visualSelection=JSON.parse(readFileSync(new URL("./j277-central-visual-selection.json",import.meta.url),"utf8"));const result=buildCompact(p=>readFileSync(resolve(root,p),"utf8"),parseCurriculumCsv,sha,selection);const integrated=integrateRevisionVisuals(result.html,p=>readFileSync(resolve(visualRoot,p),"utf8"),parseCurriculumCsv,visualSelection,visualSha);result.meta.visual_inventory.revision_embedded=integrated.records.length;result.meta.visual_selection={source_commit:integrated.visual_source_commit,records:integrated.records};result.meta.holds=result.meta.holds.map(t=>t.startsWith("All artwork withheld")?"Only registered revision-use SVGs embedded for teacher review; remaining artwork held.":t);writeFileSync(html,integrated.html,{flag:"wx"});writeFileSync(audit,JSON.stringify(result.meta,null,2)+"\n",{flag:"wx"});
+const [root,html,audit,sha,visualRoot,visualSha]=process.argv.slice(2);if(!root||!html||!audit||!sha||!visualRoot||!visualSha)throw Error("Usage: PINNED_TEACHING_ROOT NEW_HTML NEW_AUDIT TEACHING_COMMIT PINNED_VISUAL_ROOT VISUAL_COMMIT");const selection=JSON.parse(readFileSync(new URL("./j277-compact-model-selection.json",import.meta.url),"utf8"));const visualSelection=JSON.parse(readFileSync(new URL("./j277-central-visual-selection.json",import.meta.url),"utf8"));const result=buildCompact(p=>readFileSync(resolve(root,p),"utf8"),parseCurriculumCsv,sha,selection);const visualRead=p=>readFileSync(resolve(visualRoot,p),"utf8");const originalRenderer=visualSelection.records.some(x=>x.renderer_ref)?createOriginalDiagramReader(visualRead,(source,window)=>runInNewContext(source,{window},{timeout:2000})):undefined;const integrated=integrateRevisionVisuals(result.html,visualRead,parseCurriculumCsv,visualSelection,visualSha,originalRenderer);result.meta.visual_inventory.revision_embedded=integrated.records.length;result.meta.visual_selection={source_commit:integrated.visual_source_commit,records:integrated.records};result.meta.holds=result.meta.holds.map(t=>t.startsWith("All artwork withheld")?"Only registered revision-use SVGs embedded for teacher review; remaining artwork held.":t);writeFileSync(html,integrated.html,{flag:"wx"});writeFileSync(audit,JSON.stringify(result.meta,null,2)+"\n",{flag:"wx"});
