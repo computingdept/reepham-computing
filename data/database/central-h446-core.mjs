@@ -28,8 +28,11 @@ function rows(index,id,table,order){
 const nodes=(doc,selector)=>[...doc.querySelectorAll(selector)];
 const leaf=node=>node&&node.children.length===0&&norm(node.textContent);
 const textMatch=(node,value)=>leaf(node)&&norm(node.textContent)===norm(value);
+export function isProtectedH446(index,id){
+ return Number(id)>=161&&Number(id)<=180||(index.catchup.get(id)||[]).some(r=>r.protected!=="no");
+}
 export function inspectH446Core(doc,index,id){
- const protectedRoute=Number(id)>=161&&Number(id)<=180||(index.catchup.get(id)||[]).some(r=>r.protected!=="no");
+ const protectedRoute=isProtectedH446(index,id);
  if(protectedRoute)return {id,protected:true,objectives:[],vocabulary:[],knowledge:[]};
  const os=rows(index,id,"objectives","objective_order"),vs=rows(index,id,"vocabulary","term_order"),ks=rows(index,id,"new_learning","stage_order");
  const objectiveNodes=nodes(doc,"#overview .objectives li,#overview ul.objectives > li");
@@ -54,7 +57,7 @@ export function inspectH446Core(doc,index,id){
    const parent=p.closest(".nl-stage")||p.closest("article");
    return parent&&nodes(parent,"h2").some(h=>norm(h.textContent)===norm(r.stage_title));
   });
-  return {order:r.stage_order,exact:candidates.length===1};
+  return {order:r.stage_order,exact:candidates.length===1,...(candidates.length===1?{paragraph_index:nodes(doc,"#new-learning p").indexOf(candidates[0])}:{})};
  });
  return {id,protected:false,objectives,vocabulary,knowledge};
 }
@@ -90,4 +93,64 @@ export async function loadH446CorePilot(doc,id,fetchSource){
  // All validation before any edits: a failed preview retains the owner.
  edits.forEach(edit=>edit());
  return {objectives:os.length,vocabulary:vs.length,knowledge:1};
+}
+
+/* Generate one exact source relationship plan per original HTML owner.
+ * Text in the plan is a baseline identity guard, not a delivery content bank.
+ * Only the central rows supply replacement values. Never use a match against
+ * changed source text to guess the destination. */
+export function planH446Core(doc,index,id){
+ const audit=inspectH446Core(doc,index,id);
+ if(audit.protected)return {id,protected:true,placements:[]};
+ const placements=[];
+ const os=rows(index,id,"objectives","objective_order"),vs=rows(index,id,"vocabulary","term_order"),ks=rows(index,id,"new_learning","stage_order");
+ for(const p of audit.objectives.filter(x=>x.exact)){
+  const r=os[Number(p.order)-1];
+  placements.push({table:"objectives",order:p.order,expected:r.objective_text,targets:[{selector:"#overview .objectives li,#overview ul.objectives > li",index:Number(p.order)-1,field:"objective_text"}]});
+ }
+ for(const p of audit.vocabulary.filter(x=>x.exact)){
+  const r=vs[Number(p.order)-1],i=Number(p.order)-1;
+  placements.push({table:"vocabulary",order:p.order,term:r.term,expected:r.definition,expectedRecall:r.retrieval_prompt,targets:[
+   {selector:"#overview .objective-vocab-stage [data-objective-vocab-definition] > p",index:i,field:"definition"},
+   {selector:"#overview .vocab-intro-list .vocab-tip",index:i,field:"definition",attribute:"data-definition"},
+   {selector:"#overview .vocab-intro-list .vocab-tip",index:i,field:"definition",attribute:"aria-label"},
+   {selector:"#vocabulary .vocab-stage .vocab-question",index:i,field:"retrieval_prompt"}]});
+ }
+ for(const p of audit.knowledge.filter(x=>x.exact)){
+  const r=ks[Number(p.order)-1];
+  placements.push({table:"new_learning",order:p.order,title:r.stage_title,expected:r.teaching_text,targets:[{selector:"#new-learning p",index:p.paragraph_index,field:"teaching_text"}]});
+ }
+ return {id,protected:false,placements};
+}
+export function applyH446CorePlan(doc,index,plan){
+ require(!plan.protected&&!isProtectedH446(index,plan.id),"Protected H446 route");
+ const rowOrders={objectives:"objective_order",vocabulary:"term_order",new_learning:"stage_order"};
+ const selected=Object.fromEntries(Object.entries(rowOrders).map(([table,key])=>[table,rows(index,plan.id,table,key)]));
+ const edits=[],keys=new Set();
+ for(const p of plan.placements){
+  require(Object.hasOwn(rowOrders,p.table)&&!keys.has(p.table+":"+p.order),"Duplicate H446 placement");keys.add(p.table+":"+p.order);
+  const r=selected[p.table].find(row=>row[rowOrders[p.table]]===p.order);
+  require(r&&(!p.term||r.term===p.term)&&(!p.title||r.stage_title===p.title),"H446 source identity changed "+plan.id);
+  for(const t of p.targets){
+   const node=nodes(doc,t.selector)[t.index];
+   require(node,"Missing H446 placement target "+plan.id);
+   const value=r[t.field];
+   const expected=t.field==="retrieval_prompt"?p.expectedRecall:p.expected;
+   if(t.attribute){
+    require(leaf(node)&&norm(node.textContent)===norm(p.term),"Vocabulary chip identity changed");
+    const label=t.attribute==="aria-label";
+    const before=label?p.term+": "+expected:expected,after=label?p.term+": "+value:value;
+    require(norm(node.getAttribute(t.attribute))===norm(before)&&norm(value),"Vocabulary attribute identity changed");
+    edits.push({node,attribute:t.attribute,before:node.getAttribute(t.attribute),after});
+   }else{
+    require(leaf(node)&&norm(node.textContent)===norm(expected)&&norm(value),"H446 text boundary changed "+plan.id+" "+p.table+":"+p.order);
+    edits.push({node,before:node.textContent,after:value});
+   }
+  }
+ }
+ for(const e of edits){
+  if(norm(e.before)===norm(e.after))continue;
+  if(e.attribute)e.node.setAttribute(e.attribute,e.after);else e.node.textContent=e.after;
+ }
+ return edits;
 }

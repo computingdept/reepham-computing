@@ -9,25 +9,57 @@ fs.mkdirSync(out,{recursive:true});
   const page=await browser.newPage({viewport:{width:1600,height:900}});
   await page.goto(origin+"/lessons/h446/lesson-001/index.html#overview",{waitUntil:"load"});
   const report=await page.evaluate(async()=>{
-   const {indexH446Core,inspectH446Core,fields}=await import("/data/database/central-h446-core.mjs");
+   const {indexH446Core,inspectH446Core,isProtectedH446,planH446Core,applyH446CorePlan,fields}=await import("/data/database/central-h446-core.mjs");
    const sources=Object.fromEntries(await Promise.all(Object.keys(fields).map(async n=>[n,await(await fetch("/data/database/"+n+".csv")).text()])));
-   const index=indexH446Core(sources),records=[];
+   const index=indexH446Core(sources),records=[],plans=[],mutationCounts={objectives:0,vocabulary:0,new_learning:0};
    // Batch read all original HTML, not generated/flattened lesson text.
    for(let start=1;start<=320;start+=16){
     const batch=Array.from({length:Math.min(16,321-start)},(_,i)=>String(start+i).padStart(3,"0"));
-    records.push(...await Promise.all(batch.map(async id=>{
+    const batchResults=await Promise.all(batch.map(async id=>{
+     if(isProtectedH446(index,id))return {record:inspectH446Core(null,index,id),plan:null};
      const r=await fetch("/lessons/h446/lesson-"+id+"/index.html");
      if(!r.ok)throw Error("Missing H446 route "+id);
-     return inspectH446Core(new DOMParser().parseFromString(await r.text(),"text/html"),index,id);
-    })));
+     const original=await r.text(),parse=()=>new DOMParser().parseFromString(original,"text/html");
+     const authored=parse(),record=inspectH446Core(authored,index,id),plan=planH446Core(authored,index,id);
+     const baseline=authored.documentElement.outerHTML;
+     applyH446CorePlan(authored,index,plan);
+     if(authored.documentElement.outerHTML!==baseline)throw Error("Baseline changed "+id);
+     // Mutate every safely mapped record, then verify the exact existing
+     // targets changed and reverse the edits to prove all other HTML is intact.
+     const orderKeys={objectives:"objective_order",vocabulary:"term_order",new_learning:"stage_order"};
+     const changed={...index};
+     for(const table of Object.keys(orderKeys)){
+      changed[table]=new Map(index[table]);
+      const mapped=new Set(plan.placements.filter(p=>p.table===table).map(p=>p.order));
+      changed[table].set(id,(index[table].get(id)||[]).map(row=>{
+       if(!mapped.has(row[orderKeys[table]]))return row;
+       mutationCounts[table]++;
+       const fields=table==="objectives"?["objective_text"]:table==="vocabulary"?["definition","retrieval_prompt"]:["teaching_text"];
+       return {...row,...Object.fromEntries(fields.map(k=>[k,"TEST ONLY: "+row[k]]))};
+      }));
+     }
+     const edits=applyH446CorePlan(authored,changed,plan);
+     for(const e of edits){
+      const actual=e.attribute?e.node.getAttribute(e.attribute):e.node.textContent;
+      if(actual!==e.after)throw Error("Mutation mismatch "+id);
+      if(e.attribute)e.node.setAttribute(e.attribute,e.before);else e.node.textContent=e.before;
+     }
+     if(authored.documentElement.outerHTML!==baseline)throw Error("Unrelated source markup changed "+id);
+     return {record,plan};
+    }));
+    for(const x of batchResults){records.push(x.record);if(x.plan)plans.push(x.plan);}
    }
-   return records;
+   return {records,plans,mutationCounts};
   });
-  assert.equal(report.length,320);
-  const summary=Object.fromEntries(["objectives","vocabulary","knowledge"].map(k=>[k,{exact:report.flatMap(r=>r[k]).filter(r=>r.exact).length,review:report.flatMap(r=>r[k]).filter(r=>!r.exact).length}]));
-  fs.writeFileSync(out+"/inventory.json",JSON.stringify({summary,records:report},null,2)+"\n");
-  console.log("H446_CORE_INVENTORY "+JSON.stringify({summary,protected:report.filter(r=>r.protected).map(r=>r.id)}));
-  const p=report.find(r=>r.id==="001");
+  const {records:inventory,plans,mutationCounts}=report;
+  assert.equal(inventory.length,320);
+  const summary=Object.fromEntries(["objectives","vocabulary","knowledge"].map(k=>[k,{exact:inventory.flatMap(r=>r[k]).filter(r=>r.exact).length,review:inventory.flatMap(r=>r[k]).filter(r=>!r.exact).length}]));
+  fs.writeFileSync(out+"/inventory.json",JSON.stringify({summary,records:inventory,mutationCounts},null,2)+"\n");
+  fs.writeFileSync(out+"/placement-plans.json",JSON.stringify({course:"H446",scope:"audited_exact_core_preview",plans},null,2)+"\n");
+  assert.equal(plans.length,298);
+  assert.deepEqual(mutationCounts,{objectives:summary.objectives.exact,vocabulary:summary.vocabulary.exact,new_learning:summary.knowledge.exact});
+  console.log("H446_CORE_INVENTORY "+JSON.stringify({summary,mutationCounts,protected:inventory.filter(r=>r.protected).map(r=>r.id)}));
+  const p=inventory.find(r=>r.id==="001");
   assert.ok(p.objectives.every(r=>r.exact)&&p.vocabulary.every(r=>r.exact)&&p.knowledge.some(r=>r.order==="3"&&r.exact),"Pilot source parity");
   const snapshot=()=>page.evaluate(()=>({
    objectives:[...document.querySelectorAll("#overview .objectives li")].map(n=>n.textContent),
