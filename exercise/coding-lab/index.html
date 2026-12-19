@@ -428,7 +428,7 @@ $("addTest").addEventListener("click",()=>{testState().testRows.push({type:"",da
 $("revealTypes").addEventListener("click",()=>{const st=testState();st.revealTypes=!st.revealTypes;$("revealTypes").textContent=st.revealTypes?"Hide test data types":"Reveal test data types";renderTests()});
 $("refine").addEventListener("input",()=>testState().refinement=$("refine").value);
 const params=new URLSearchParams(location.search),workspace=params.get("workspace")==="1",journeyMode=params.get("journey"),legacyMode=journeyMode==="legacy",evidenceOnly=params.get("evidence")==="1"&&journeyMode!=="review"&&journeyMode!=="1",journeyPilot=workspace&&!legacyMode&&!evidenceOnly,evidencePilot=workspace&&!legacyMode&&(evidenceOnly||journeyPilot);
-function workspaceUrl(c,focus,construct){const q=new URLSearchParams({workspace:"1",id:c.id});if(params.get("capture")==="1")q.set("capture","1");if(legacyMode)q.set("journey","legacy");else if(journeyMode==="review"||journeyMode==="1")q.set("journey",journeyMode);else if(evidenceOnly)q.set("evidence","1");if(focus&&focus!=="all"&&matchesTopic(c,focus))q.set("focus",canonicalTopic(focus));if(construct&&construct!=="all"&&matchesConstruct(c,construct))q.set("construct",construct);return "?"+q.toString()}
+function workspaceUrl(c,focus,construct){const q=new URLSearchParams({workspace:"1",id:c.id});if(["0","1"].includes(params.get("capture")))q.set("capture",params.get("capture"));if(legacyMode)q.set("journey","legacy");else if(journeyMode==="review"||journeyMode==="1")q.set("journey",journeyMode);else if(evidenceOnly)q.set("evidence","1");if(focus&&focus!=="all"&&matchesTopic(c,focus))q.set("focus",canonicalTopic(focus));if(construct&&construct!=="all"&&matchesConstruct(c,construct))q.set("construct",construct);return "?"+q.toString()}
 function selectedFocus(){const f=params.get("focus");return f&&matchesTopic(current,f)?canonicalTopic(f):"Mixed skills"}
 // Pilot trace tables follow one existing terminal test, not a new test case.
 function notebookTrace(c){
@@ -471,7 +471,7 @@ function notebookDocument(c,focus,date,flowchartPng="",evidence=null,editorPng="
   return {html,plain:[...lines,...journeyLines].join("\n")};
 }
 
-const j277CapturePilot=workspace&&params.get("capture")==="1";
+const j277CapturePilot=workspace&&!legacyMode&&(params.get("capture")==="1"||(journeyPilot&&params.get("capture")!=="0"));
 let j277CaptureBusy=false,j277CapturedPng="",j277CapturedId="",j277CapturedBlob=null,j277CompositeBlob=null;
 const j277CaptureHandle=globalThis.crypto?.randomUUID?.()||String(Date.now())+"-"+Math.random();
 if(j277CapturePilot){try{navigator.mediaDevices?.setCaptureHandleConfig?.({handle:j277CaptureHandle,exposeOrigin:true,permittedOrigins:[location.origin]});}catch{}}
@@ -692,8 +692,8 @@ async function copyNotebookText(){
 }
 $("copyNotebookEntry").addEventListener("click",()=>j277CapturePilot?j277CaptureNotebook():copyNotebook());
 if(j277CapturePilot){
- const pilotButton=$("copyNotebookEntry");pilotButton.append(document.createTextNode(" · complete image"));
- const pilotNotice=el("p","Complete evidence image pilot — choose this tab when Chrome requests permission.","notebook-note");pilotNotice.id="j277CapturePilotNotice";$("notebookStatus").before(pilotNotice);
+ const pilotButton=$("copyNotebookEntry");pilotButton.append(document.createTextNode(""));
+ const pilotNotice=el("p","Copies code, testing and trace evidence in one image. Choose this tab when asked.","notebook-note");pilotNotice.id="j277CapturePilotNotice";$("notebookStatus").before(pilotNotice);
  const box=el("div",undefined,"notebook-copy-options"),imageButton=el("button","Copy evidence image"),saveButton=el("button","Save evidence image"),textButton=el("button","Copy without screenshot");
  imageButton.id="j277CopyScreenshot";saveButton.id="j277SaveComposite";textButton.id="j277CopyWithoutScreenshot";imageButton.type=saveButton.type=textButton.type="button";imageButton.hidden=saveButton.hidden=textButton.hidden=true;
  box.append(imageButton,saveButton,textButton);$("notebookStatus").after(box);
