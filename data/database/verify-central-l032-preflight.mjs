@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {reconcileL032} from "./central-l032-preflight.mjs";
+import {curriculumFields} from "./shared-curriculum-read-model.mjs";
+import {validWorked} from "../../assets/h446-lesson/h446-do-now-q34.js";
+const read=p=>readFileSync(new URL("../../"+p,import.meta.url),"utf8"),json=p=>JSON.parse(read(p));
+const input={sources:Object.fromEntries([...Object.keys(curriculumFields),"i_do","we_do"].map(n=>[n,read("data/database/"+n+".csv")])),owner:json("lessons/j277/autumn2-032.json"),q34:json("data/do-now/j277-q34-sources.json"),assessment:json("data/exam-questions/j277-youdo-lesson-map.json"),codeMaster:json("lessons/j277/code-first-master-20261021.json"),skillsSource:read("assets/j277/we-do-skills.js"),lessonLoader:read("lessons/j277/autumn2-rebuilt.js"),visualInventory:read("data/database/visual_assets.csv"),youDoInventory:read("data/database/you_do.csv")};
+const m=reconcileL032(input);
+assert.equal(m.activation,false);
+assert.equal(m.iDo.stages,4);
+assert.equal(m.retrieval.length,2);
+for(const r of m.retrieval)assert.equal(validWorked({question:r.question,worked:r.worked}),true);
+assert.equal(m.visuals.occurrences,10);
+const wrong=structuredClone(input.owner);wrong["032"].m.st[0]+=" TEST ONLY";
+assert.throws(()=>reconcileL032({...input,owner:wrong}),/I Do capture/);
+console.log(JSON.stringify({lesson:m.lesson_id,core:"exact",iDo:m.iDo.stages,worked:m.retrieval.map(r=>r.id),weDo:m.weDo,assessment:m.assessment,visuals:m.visuals,activation:m.activation},null,2));

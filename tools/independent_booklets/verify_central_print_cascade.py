@@ -23,7 +23,7 @@ def normalized(text):
     return " ".join(text.split())
 def main():
     assert os.environ.get("GITHUB_ACTIONS") == "true"
-    assert os.environ.get("GITHUB_REF") == "refs/heads/central-delivery-visuals-2026-12-19"
+    assert os.environ.get("GITHUB_REF") == "refs/heads/central-delivery-j277-rollout-2026-12-19"
     before = OBJECTIVES.read_bytes()
     old = ('"J277","155","3","'+OLD+'"').encode()
     new = ('"J277","155","3","'+NEW+'"').encode()

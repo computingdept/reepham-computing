@@ -43,3 +43,14 @@ The per-lesson metadata register records exact authoring paths, I Do/We Do stage
 - validated_pilot: 1
 
 30 distinct Q4 structural signatures. First candidate IDs are inventory examples, not approval or proof of compatibility. Before selecting representative lessons, compare exact authored source fields and live renderer output. Reproducible native inventory verifier checks the register against the current source snapshot, without publication or changes to any curriculum records. L155 pilot merged in PR #185; this branch remains isolated.
+
+## L032 representative preflight — Firewalls and Network Security
+
+This candidate is not a clone of L155. Exact owner inspection:
+- Objectives (3), New Learning (4), vocabulary (4) match the current lesson JSON verbatim. I Do has one model with four stages; row prompt is the authored title + question and row stage text is the authored heading + explanation. Retain headings, marks and topic-specific generated visual.
+- Q3 is a two-step mesh illustration (simple-diagram reveal 1/2). Q4 is a DNS two-step worked answer (comparison-table, network-process, text). Both central records' question, worked structure and source references match the existing reviewed Q3/Q4 bank. Q3 final value is a shorter display label, not identical to the stored answer; preserve both. Reuse existing validWorked/replaceWorkedDoNow and navigation, not L155's code-only projection.
+- Classroom We Do is p1:security:firewalls in assets/j277/we-do-skills.js, installed by the lesson loader. The rendered we_do.csv capture includes the skills builder, not the three original guided examples in autumn2-032.json. Learn's first original guided example is intentionally different. Do not replace either with the other. Retain current skill variant and authored source, separately reference both when later reconciled.
+- Assessment map is unmapped, teacher_approved false. Code First master 032 is authoritative for the current classroom. Captured You Do J277-032-YD-02 is previous lesson retrieval (3 marks), YD-03/04/05 are authored exam questions (2/4/6 marks) in lesson JSON. Keep the existing source/marks; no new bank question identities or invented OCR provenance.
+- Ten visual occurrences: Q3 stepper with nested mesh SVG, Q4 stepper, four generated New Learning SVGs, one generated I Do SVG, two generated You Do SVGs. The authored data is diagram specifications, not inline SVG strings. Exact label and spec references required, including nested visual/widget relationship. Classroom only; no inferred Learn/Print visual consumption.
+- Exit ticket summary status proposed, not equivalent to the existing true/false prompt. Keep separate.
+- First adapter gate: exact read-only source/renderer preflight for core content, I Do and Q3/Q4. No classroom or Learn/Print activation until a representative browser/print check is designed and passed. Skill and assessment remain separately scoped.
