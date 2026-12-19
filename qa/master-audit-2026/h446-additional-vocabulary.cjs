@@ -25,7 +25,7 @@ const coreRegister=JSON.parse(zlib.inflateSync(fs.readFileSync("data/database/h4
      if(doc.documentElement.outerHTML!==before)throw Error("Baseline vocabulary markup changed "+id);
      const changed={...index,vocabulary:new Map(index.vocabulary)};
      const orders=new Set(plan.plan.map(p=>p.order));
-     changed.vocabulary.set(id,(index.vocabulary.get(id)||[]).map(r=>orders.has(r.term_order)?{...r,definition:"TEST ONLY: "+r.definition,retrieval_prompt:"TEST ONLY: "+r.retrieval_prompt}:r));
+     changed.vocabulary.set(id,(index.vocabulary.get(id)||[]).map(r=>orders.has(r.term_order)?{...r,definition:"TEST ONLY: "+r.definition,retrieval_prompt:r.retrieval_prompt?"TEST ONLY: "+r.retrieval_prompt:""}:r));
      const mutation=applyAdditionalVocabulary(doc,planAdditionalVocabulary(doc,changed,id,reg[id],coreRegister[id][1]));
      if(mutation.connected.length!==base.connected.length)throw Error("Vocabulary mutation selection changed "+id);
      for(const e of mutation.edits){

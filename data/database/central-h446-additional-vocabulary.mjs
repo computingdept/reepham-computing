@@ -21,6 +21,7 @@ export function planAdditionalVocabulary(doc,index,id,registered,existingOrders)
   if(!r||r.source_path!=="lessons/h446/lesson-"+id+"/index.html"){retained.push({order:p.order,reason:"source_identity"});continue;}
   for(const kind of ["chip","intro","recall"]){
    const baseline=kind==="recall"?p.recall:p.definition;
+   if(!baseline){retained.push({order:p.order,kind,reason:"no_stored_retrieval_prompt"});continue;}
    const matches=candidates.filter(c=>c.kind===kind&&norm(c.term)===norm(r.term)&&fp(c.term,c.value)===baseline);
    const current=kind==="recall"?r.retrieval_prompt:r.definition;
    if(matches.length!==1||!norm(current)){retained.push({order:p.order,kind,reason:"no_unique_exact_consumer"});continue;}

@@ -28,7 +28,7 @@ function detect(source, explicit=""){
   if(/^\s*(?:(?:const|let|var)\s+\w+\s*=|document\.(?:getElementById|querySelector)\s*\(|function\s+\w+\s*\(|[#.][\w-]+\s*\{[^}]*:[^}]*\})/m.test(plain))return "web";
   return "";
 }
-function tokenise(source,language){
+export function tokenise(source,language){
   const cs="abstract as base bool break byte case catch char checked class const continue decimal default delegate do double else enum event explicit extern false finally fixed float for foreach get goto if implicit in int interface internal is lock long namespace new null object operator out override params private protected public readonly ref return sbyte sealed set short sizeof stackalloc static string struct switch this throw true try typeof uint ulong unchecked unsafe ushort using var virtual void volatile while yield async await record init";
   const terms={csharp:cs,erl:"array if then elseif else endif while endwhile for to step next endfor function endfunction procedure endprocedure subroutine endsubroutine return print input output true false not and or xor mod div openread openwrite readline writeline endoffile close",sql:"select from where join inner left right outer on as order by asc desc group having insert into values update set delete drop create alter table primary foreign key references distinct count sum avg min max and or not in like is null begin transaction commit rollback",assembly:"inp out hlt dat lda sta add sub bra brz brp mov load store",python:"def return if elif else for while in range print input import from class true false none and or not break continue pass",web:"const let var function return if else for while true false null document getElementById querySelector addEventListener textContent color font-weight background display grid flex"};
   const words=new Set((terms[language]||cs).split(" "));
@@ -91,7 +91,7 @@ function prepareH446WedoCode(){
 
 /* Same established line-count and longest-line thresholds as H446 I Do.
    Keep this pure helper local to We Do; importing I Do has layout side effects. */
-function h446WedoCodeSize(sources){
+export function h446WedoCodeSize(sources){
   const lines=sources.map(source=>String(source).split('\n'));
   const rows=Math.max(0,...lines.map(program=>program.length));
   const width=Math.max(0,...lines.flatMap(program=>program.map(line=>line.replace(/\t/g,'    ').length)));
