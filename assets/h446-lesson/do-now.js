@@ -1,7 +1,7 @@
 // Explicit branch-only preview; ordinary published banks remain unchanged.
 function h446DatabasePreview(){
  const id=location.pathname.match(/\/lessons\/h446\/lesson-(\d{3})\/index\.html$/i)?.[1];
- return id&&!["036","037"].includes(id)&&!(Number(id)>=161&&Number(id)<=180)&&new URLSearchParams(location.search).get("h446-central-donow")==="1";
+ return id&&!["036","037"].includes(id)&&!(Number(id)>=161&&Number(id)<=180)&&(new URLSearchParams(location.search).get("h446-central-donow")==="1"||new URLSearchParams(location.search).get("h446-central-delivery")==="1");
 }
 function h446Bank(kind,url,cache,course="h446"){
  if(course==="h446"&&h446DatabasePreview())return import("/data/database/central-h446-do-now.mjs").then(m=>m.loadH446DoNowBank(kind));

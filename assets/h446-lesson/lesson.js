@@ -2875,3 +2875,18 @@ if(/^\/lessons\/h446\/lesson-001\/index\.html$/i.test(location.pathname)&&new UR
     document.documentElement.dataset.h446CentralCore="true";
   }).catch(error=>{document.documentElement.dataset.h446CentralCore="error";console.error("H446 core preview:",error);});
 }
+
+/* Whole-course registered H446 preview, not a default release switch. */
+{
+ const id=location.pathname.match(/^\/lessons\/h446\/lesson-(\d{3})\/index\.html$/i)?.[1];
+ if(id&&new URLSearchParams(location.search).get("h446-central-delivery")==="1"){
+  import("/data/database/central-h446-registered-delivery.mjs").then(async m=>{
+   const report=await m.loadH446RegisteredDelivery(document,id,fetch);
+   window.H446RegisteredDeliveryReport=report;
+   document.documentElement.dataset.h446CentralDelivery=report.protected?"protected":report.retained.length?"partial":"true";
+  }).catch(error=>{
+   document.documentElement.dataset.h446CentralDelivery="error";
+   console.error("H446 registered delivery retained authored owner:",error);
+  });
+ }
+}
