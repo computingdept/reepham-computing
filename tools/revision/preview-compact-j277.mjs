@@ -71,7 +71,20 @@ export function integrateRevisionVisuals(html,read,parse,manifest,visualSnapshot
  if(manifest.course!=="J277"||manifest.source_commit!==visualSnapshot||manifest.status!=="teacher_review_only")throw Error("Visual selection must be reviewed against pinned visual source");
  const inv=parse(read("data/database/visual_assets.csv"),["course","asset_id","lesson_id","phase","example_order","stage_order","label","fingerprint"]).filter(r=>r.course==="J277"),byId=new Map(inv.map(r=>[r.asset_id,r]));
  const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
- const seen=new Set(),owners=new Map(),figs=new Map(),records=[];
+ const seen=new Set(),owners=new Map(),figs=new Map(),records=[],sequences=new Map();
+ for(const x of manifest.records){
+  const r=byId.get(x.asset_id);
+  if(r?.asset_type==="staged_svg"){
+   const key=x.lesson_id+":"+x.phase+":"+x.example_order;
+   if(x.sequence_id!==key)throw Error("Staged SVG requires complete sequence: "+x.asset_id);
+   sequences.set(key,[...(sequences.get(key)||[]),x]);
+  }else if(x.sequence_id)throw Error("Nonstaged asset in sequence "+x.asset_id);
+  if(r?.asset_type==="animated_svg")throw Error("Animated asset requires dedicated animation and print handling "+x.asset_id);
+ }
+ for(const [key,items] of sequences){
+  const expected=inv.filter(r=>r.lesson_id+":"+r.phase+":"+r.example_order===key&&r.asset_type==="staged_svg").sort((a,b)=>Number(a.stage_order)-Number(b.stage_order));
+  if(expected.length!==items.length||expected.some((r,i)=>Number(r.stage_order)!==i+1||!items.some(x=>x.asset_id===r.asset_id)))throw Error("Incomplete staged sequence "+key);
+ }
  for(const x of manifest.records){
   const r=byId.get(x.asset_id);
   if(seen.has(x.asset_id)||!r||x.status!=="teacher_review_only"||x.proposed_consumer!=="revision"||!["new-learning","i-do","we-do"].includes(x.phase)||!/^([12]\.[1-6])$/.test(x.section)||["lesson_id","phase","example_order","stage_order","label"].some(k=>x[k]!==r[k])||r.fingerprint!==x.rendered_fingerprint)throw Error("Visual relationship changed: "+x.asset_id);
@@ -79,9 +92,9 @@ export function integrateRevisionVisuals(html,read,parse,manifest,visualSnapshot
   if(!owners.has(path))owners.set(path,JSON.parse(read(path)));
   const svg=pointer.reduce((v,k)=>v?.[k],owners.get(path));
   if(typeof svg!=="string"||!svg.startsWith("<svg ")||!svg.endsWith("</svg>")||!svg.includes('aria-label="'+x.label+'"')||/<script\b|<foreignObject\b|\son[a-z]+\s*=|(?:href|src)\s*=\s*["'](?:https?:|javascript:|\/\/)/i.test(svg))throw Error("Owner markup changed: "+x.asset_id);
-  const f=`<figure class="revision-visual" data-asset-id="${e(x.asset_id)}">${svg}<figcaption>${e(x.label)} <small class="ref">L${e(x.lesson_id)} · ${e(x.asset_id)}</small></figcaption></figure>`;
+  const f=`<figure class="revision-visual" data-asset-id="${e(x.asset_id)}">${x.sequence_id?`<img src="data:image/svg+xml,${encodeURIComponent(svg)}" alt="${e(x.label)}">`:svg}<figcaption>${e(x.label)} <small class="ref">L${e(x.lesson_id)} · ${e(x.asset_id)}</small></figcaption></figure>`;
   const key=x.section+":"+x.phase+":"+(x.phase==="new-learning"?(x.knowledge_anchor?"anchor:"+x.knowledge_anchor:"knowledge"):x.lesson_id+":"+x.example_order);
-  figs.set(key,[...(figs.get(key)||[]),f]);seen.add(x.asset_id);records.push({asset_id:x.asset_id,section:x.section,lesson_id:x.lesson_id,phase:x.phase,owner_ref:x.owner_ref,status:x.status});
+  const target=x.sequence_id?key+":stage:"+x.stage_order:key;figs.set(target,[...(figs.get(target)||[]),f]);seen.add(x.asset_id);records.push({asset_id:x.asset_id,section:x.section,lesson_id:x.lesson_id,phase:x.phase,owner_ref:x.owner_ref,status:x.status});
  }
  let placed=0;
  const wrap=f=>`<div class="revision-visuals">${f.join("")}</div>`;
@@ -97,6 +110,22 @@ export function integrateRevisionVisuals(html,read,parse,manifest,visualSnapshot
   block=block.replace(/<article class="worked">[\s\S]*?<\/article>/g,(article)=>{
    const id=article.match(/Lesson (\d+)<\/a>/)?.[1],phase=article.includes(">I Do ·")?"i-do":"we-do";
    const ref=article.match(/(?:i_do|we_do)#J277:\d+:(\d+):\d+/)?.[1];
+   const seq=sequences.get(id+":"+phase+":"+ref);
+   if(seq){
+    let count=0;
+    article=article.replace(/<ol>([\s\S]*?)<\/ol>/,(whole,inner)=>{
+     const steps=inner.replace(/<li>([\s\S]*?)<\/li>/g,(li,body)=>{
+      const stage=body.match(/(?:i_do|we_do)#J277:\d+:\d+:(\d+)<\/small>/)?.[1];
+      const f=figs.get(s+":"+phase+":"+id+":"+ref+":stage:"+stage)||[];
+      if(f.length!==1)throw Error("Unmatched worked stage "+id+":"+stage);
+      count+=f.length;return '<li class="revision-sequence-step">'+body+wrap(f)+'</li>';
+     });
+     return '<div class="revision-sequence"><ol>'+steps+'</ol><div class="revision-sequence-controls" hidden><button type="button" data-step="-1">Previous</button><span aria-live="polite"></span><button type="button" data-step="1">Next</button></div></div>';
+    });
+    if(count!==seq.length)throw Error("Sequence placement mismatch "+id);
+    placed+=count;
+    return article.replace("Conditional text preview only — original artwork not embedded; independent-use suitability pending.","Original staged artwork included; independent-use suitability pending.").replace("Representative original artwork included; independent-use suitability pending.","Original staged artwork included; independent-use suitability pending.");
+   }
    const f=figs.get(s+":"+phase+":"+id+":"+ref)||[];if(!f.length)return article;
    placed+=f.length;
    return article.replace("Conditional text preview only — original artwork not embedded; independent-use suitability pending.","Representative original artwork included; independent-use suitability pending.").replace("</article>",()=>wrap(f)+"</article>");
@@ -106,6 +135,12 @@ export function integrateRevisionVisuals(html,read,parse,manifest,visualSnapshot
  });
  if(placed!==manifest.records.length)throw Error("Missing or duplicate visual placement: "+placed+" / "+manifest.records.length);
  html=html.replace("</style>",".revision-visuals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin:12px 0}.revision-visual{margin:0;padding:8px;border:1px solid #dce2e5;break-inside:avoid}.revision-visual svg{width:100%;height:auto;display:block;max-height:300px}.revision-visual figcaption{font-size:12px;line-height:1.35;color:#444;margin-top:4px}@media print{.revision-visuals{display:block}.revision-visual{max-width:155mm;margin:3mm auto}.revision-visual svg{max-height:65mm}}</style>");
+ if(sequences.size){
+  html=html.replace("</style>",".revision-visual img{display:block;width:100%;height:auto;max-height:300px;object-fit:contain}.revision-sequence-controls:not([hidden]){display:flex;justify-content:space-between;align-items:center;gap:8px}.revision-sequence-step[hidden]{display:none}@media print{.revision-sequence-step[hidden]{display:list-item!important}.revision-sequence-controls{display:none!important}.revision-sequence-step{break-inside:avoid}.revision-visual img{max-height:65mm}}</style>");
+  html=html.replace("</body>","</body>");
+  const script='<script>document.querySelectorAll(".revision-sequence").forEach(function(seq){const steps=Array.from(seq.querySelectorAll(".revision-sequence-step")),controls=seq.querySelector(".revision-sequence-controls"),prev=controls.querySelectorAll("button")[0],next=controls.querySelectorAll("button")[1],status=controls.querySelector("span");let i=0;function show(){steps.forEach((step,j)=>{step.hidden=i!==j;step.value=j+1});prev.disabled=i===0;next.disabled=i===steps.length-1;status.textContent="Stage "+(i+1)+" of "+steps.length}prev.addEventListener("click",()=>{if(i>0)i--;show()});next.addEventListener("click",()=>{if(i<steps.length-1)i++;show()});controls.hidden=false;show()});<\/script>';
+  html=html.replace("</html>",()=>script+"</html>");
+ }
  return {html,records,visual_source_commit:visualSnapshot};
 }
 const [root,html,audit,sha,visualRoot,visualSha]=process.argv.slice(2);if(!root||!html||!audit||!sha||!visualRoot||!visualSha)throw Error("Usage: PINNED_TEACHING_ROOT NEW_HTML NEW_AUDIT TEACHING_COMMIT PINNED_VISUAL_ROOT VISUAL_COMMIT");const selection=JSON.parse(readFileSync(new URL("./j277-compact-model-selection.json",import.meta.url),"utf8"));const visualSelection=JSON.parse(readFileSync(new URL("./j277-central-visual-selection.json",import.meta.url),"utf8"));const result=buildCompact(p=>readFileSync(resolve(root,p),"utf8"),parseCurriculumCsv,sha,selection);const integrated=integrateRevisionVisuals(result.html,p=>readFileSync(resolve(visualRoot,p),"utf8"),parseCurriculumCsv,visualSelection,visualSha);result.meta.visual_inventory.revision_embedded=integrated.records.length;result.meta.visual_selection={source_commit:integrated.visual_source_commit,records:integrated.records};result.meta.holds=result.meta.holds.map(t=>t.startsWith("All artwork withheld")?"Only registered revision-use SVGs embedded for teacher review; remaining artwork held.":t);writeFileSync(html,integrated.html,{flag:"wx"});writeFileSync(audit,JSON.stringify(result.meta,null,2)+"\n",{flag:"wx"});
