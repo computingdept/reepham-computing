@@ -283,6 +283,8 @@ body:not(.workspace) footer{margin-top:24px;font-size:12px}
 .journey-pilot #journeyScaffoldDone{width:100%;margin-top:8px}
 
 body.workspace.j277-evidence-capture{display:grid!important;grid-template-columns:minmax(0,1fr)!important;height:100dvh;overflow:hidden}body.workspace.j277-evidence-capture main,body.workspace.j277-evidence-capture #splitter{display:none!important}body.workspace.j277-evidence-capture #editorPane{height:100dvh;width:100%;min-width:0}
+
+.workspace .j277-simple-test-scroll{overflow-x:auto}.workspace .j277-simple-tests{width:100%;min-width:390px;table-layout:fixed;border-collapse:collapse;font-size:13px}.workspace .j277-simple-tests th,.workspace .j277-simple-tests td{border:1px solid var(--line);padding:5px;vertical-align:top;overflow-wrap:anywhere;text-align:left}.workspace .j277-simple-tests th{background:#edf2ef;font-size:12px}.workspace .j277-simple-tests th:nth-child(1){width:19%}.workspace .j277-simple-tests th:nth-child(2){width:23%}.workspace .j277-simple-tests th:nth-child(3){width:27%}.workspace .j277-simple-tests th:nth-child(4){width:31%}.workspace .j277-simple-tests textarea{font:inherit;width:100%;min-width:0;padding:5px;border:1px solid #a9b9b0;border-radius:4px;resize:vertical;min-height:36px;color:var(--ink);background:#fff}.workspace .j277-simple-tests textarea[data-match="Pass"]{background:#e4f4e9;border-color:#26854d}.workspace .j277-simple-tests textarea[data-match="Fail"]{background:#fce8e7;border-color:#c33b36}.workspace .j277-simple-tests textarea[data-match="Review"]{background:#f4f6f5;border-color:#a9b9b0}.workspace .j277-test-type{font-weight:650;color:#215846}.workspace .j277-test-note{font-size:12px;color:var(--muted);margin:3px 0}
 </style></head><body><main>
 <header><a href="/exercise/paper2/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Paper 2 Skills</a><span class="course">RHS Computing · J277</span></header>
 <div class="mast"><h1>Coding Lab</h1><p>Homework booklets: <a href="homework/year-10-coding-homework.pdf">Year 10 (PDF)</a> · <a href="homework/year-11-coding-homework.pdf">Year 11 (PDF)</a></p></div>
@@ -558,7 +560,7 @@ async function j277CompositeEvidence(c,editorBlob){
    y+=rows.length*step+gap;
   }
   function section(title){y+=20;text(title,{font:"bold 30px Arial",color:green,step:38,gap:12});}
-  function table(headers,rows,weights){
+  function table(headers,rows,weights,marks=[]){
    const widths=weights.map(w=>usable*w/weights.reduce((a,b)=>a+b,0));let x=pad;
    const positions=widths.map(w=>{const left=x;x+=w;return left;});
    for(const [i,row] of [headers,...rows].entries()){
@@ -568,7 +570,7 @@ async function j277CompositeEvidence(c,editorBlob){
     ops.push(()=>{
      ctx.fillStyle=i===0?"#e8f0eb":i%2===0?"#f6f8f6":"#ffffff";ctx.fillRect(pad,top,usable,h);
      ctx.strokeStyle=line;ctx.lineWidth=1.5;
-     cells.forEach((cell,j)=>{ctx.strokeRect(positions[j],top,widths[j],h);ctx.font=font;ctx.fillStyle=ink;cell.forEach((v,k)=>ctx.fillText(v,positions[j]+14,top+12+k*lh));});
+     cells.forEach((cell,j)=>{if(i>0&&j===headers.length-1&&marks[i-1]){ctx.fillStyle=marks[i-1]==="Pass"?"#e4f4e9":marks[i-1]==="Fail"?"#fce8e7":"#f4f6f5";ctx.fillRect(positions[j],top,widths[j],h);}ctx.strokeRect(positions[j],top,widths[j],h);ctx.font=font;ctx.fillStyle=ink;cell.forEach((v,k)=>ctx.fillText(v,positions[j]+14,top+12+k*lh));});
     });
     y+=h;
    }
@@ -585,10 +587,10 @@ async function j277CompositeEvidence(c,editorBlob){
   text("Visible editor capture only; scroll and capture again if additional code is needed.",{font:"22px Arial",color:muted,step:30});
   const evidence=evidencePilot?labEvidence(c):null;
   section("2. Final / terminal testing");
-  text("Student-recorded results (self-assessed). Blank cells indicate missing entries.",{font:"22px Arial",color:muted,step:30});
+  text("Student-recorded actual output. Green = match; red = numeric mismatch; other wording needs review.",{font:"22px Arial",color:muted,step:30});
   const tests=sortedTests(c).map(({t,i})=>[t[2]||"Other",t[0],t[1],evidence?.tests[i]?.actual||"",evidence?.tests[i]?.result||""]);
   if(c.level>=3){const own=evidence?.own;tests.push(["My own test",own?.data||"",own?.expected||"",own?.actual||"",own?.result||""]);}
-  table(["Type","Input / action","Expected","Actual","Pass / Fail"],tests,[16,24,24,24,12]);
+  table(["Type","Input / action","Expected","Actual"],tests.map(row=>row.slice(0,4)),[17,25,29,29],tests.map(row=>row[4]));
   section("3. Trace table");
   const trace=notebookTrace(c);
   if(trace){
@@ -1340,7 +1342,7 @@ function labEvidence(c){
  try{
   const old=JSON.parse(sessionStorage.getItem("rhs-coding-lab-evidence-v1:"+c.id)||"null");
   if(old?.signature===signature){
-   const clean=x=>({actual:text(x?.actual),result:text(x?.actual).trim()&&["Pass","Fail"].includes(x?.result)?x.result:""});
+   const clean=x=>({actual:text(x?.actual),result:text(x?.actual).trim()&&(j277CapturePilot?["Pass","Fail","Review"]:["Pass","Fail"]).includes(x?.result)?x.result:""});
    fresh.tests=fresh.tests.map((_,i)=>clean(old.tests?.[i]));
    fresh.own={data:text(old.own?.data),expected:text(old.own?.expected),...clean(old.own)};
    fresh.trace=fresh.trace.map((row,i)=>row.map((_,j)=>text(old.trace?.[i]?.[j])));
@@ -1352,7 +1354,44 @@ function labEvidence(c){
 function saveLabEvidence(c){
  try{sessionStorage.setItem("rhs-coding-lab-evidence-v1:"+c.id,JSON.stringify(labEvidence(c)))}catch{}
 }
-function recordedTest(row){return !!row.actual.trim()&&["Pass","Fail"].includes(row.result)}
+
+function j277CompareTest(expected,actual){
+ const exp=String(expected??"").trim().replace(/\r\n/g,"\n"),act=String(actual??"").trim().replace(/\r\n/g,"\n");
+ if(!exp||!act)return "";
+ if(exp===act)return "Pass";
+ // Only mark a mismatch when both values are unambiguously numeric.
+ // Narrative expectations, prompts, currency labels and alternative valid wording require human judgement.
+ const numeric=/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/;
+ if(numeric.test(exp)&&numeric.test(act)&&Number.isFinite(Number(exp))&&Number.isFinite(Number(act))){
+  return Number(exp)===Number(act)?"Pass":"Fail";
+ }
+ return "Review";
+}
+function j277RenderSimpleTests(c,evidence,root){
+ const wrap=el("div",undefined,"j277-simple-test-scroll"),table=el("table",undefined,"j277-simple-tests"),head=el("thead"),hr=el("tr"),body=el("tbody");
+ for(const label of ["Test type","Input","Expected output","Actual output"]){const th=el("th",label);th.scope="col";hr.append(th);}head.append(hr);
+ function add(t,row,index,own=false){
+  const tr=el("tr"),type=el("td",own?"Own test":t[2]||"Other","j277-test-type"),input=el("td"),expected=el("td"),actual=el("td");
+  const field=(key,label,cell)=>{const box=document.createElement("textarea");box.rows=2;box.value=row[key]||"";box.setAttribute("aria-label",label);cell.append(box);return box;};
+  const expBox=own?field("expected","Expected output for own test",expected):null;
+  if(!own){input.textContent=t[0];expected.textContent=t[1];}
+  const inBox=own?field("data","Input for own test",input):null,actBox=field("actual",own?"Actual output for own test":"Actual output for test "+(index+1),actual);
+  const refresh=(edited=false)=>{
+   const ready=!!row.actual.trim()&&(!own||!!row.data.trim()&&!!row.expected.trim());
+   row.result=ready?j277CompareTest(own?row.expected:t[1],row.actual):"";
+   actBox.dataset.match=row.result;
+   actBox.title=row.result==="Pass"?"Matches expected output":row.result==="Fail"?"Numeric output differs":row.result==="Review"?"Compare with expected output; automatic check is not conclusive":"Enter actual output";
+   if(edited){if(journeyPilot)evidence.journey.copied=false;updateLabEvidence(c);}
+  };
+  for(const [box,key] of [[inBox,"data"],[expBox,"expected"],[actBox,"actual"]])if(box)box.addEventListener("input",()=>{row[key]=box.value;refresh(true);});
+  refresh();tr.append(type,input,expected,actual);body.append(tr);
+ }
+ for(const {t,i} of sortedTests(c))add(t,evidence.tests[i],i);
+ if(c.level>=3)add(null,evidence.own,-1,true);
+ table.append(head,body);wrap.append(table);root.append(wrap,el("p","Green: matches expected. Red: numeric mismatch. Uncoloured: compare the wording yourself. Enter the real output, even when it is wrong.","j277-test-note"));
+}
+
+function recordedTest(row){return !!row.actual.trim()&&(j277CapturePilot?["Pass","Fail","Review"]:["Pass","Fail"]).includes(row.result)}
 function labEvidenceCounts(c){
  const e=labEvidence(c),ownTotal=c.level>=3?1:0;
  return {testsDone:e.tests.filter(recordedTest).length,traceDone:e.trace.flat().filter(v=>v.trim()).length,traceTotal:e.trace.flat().length,ownTotal,ownDone:ownTotal&&e.own.data.trim()&&e.own.expected.trim()&&recordedTest(e.own)?1:0};
@@ -1378,7 +1417,8 @@ function evidenceText(label,row,key,onInput,placeholder){
 }
 function renderLabEvidence(c){
  const evidence=labEvidence(c),root=$("workspaceTestList"),summary=el("p","","evidence-progress");summary.id="labEvidenceTestProgress";summary.setAttribute("aria-live","polite");
- root.replaceChildren(el("p","Run each test. Enter exactly what your program displays, even when the result is wrong. Then choose Pass or Fail. Every test needs evidence.","notebook-note"),summary);
+ root.replaceChildren(el("p",j277CapturePilot?"Run each test and enter the actual output. Notice the different test data types.":"Run each test. Enter exactly what your program displays, even when the result is wrong. Then choose Pass or Fail. Every test needs evidence.","notebook-note"),summary);
+ if(j277CapturePilot){j277RenderSimpleTests(c,evidence,root);}else{
  const groups=[];let prev=null;
  const build=(row,index,own=false)=>{
   const wrap=el("div",undefined,"evidence-test"),buttons=el("div",undefined,"evidence-result"),status=el("p","","evidence-status");
@@ -1402,7 +1442,7 @@ function renderLabEvidence(c){
  };
  for(const {t,i} of sortedTests(c)){const type=t[2]||"Other";if(type!==prev){groups.push(el("h4",({Boundary:"B",Invalid:"I",Normal:"N",Erroneous:"E"}[type]||"")+" · "+type,"test-group"));prev=type}groups.push(build(evidence.tests[i],i))}
  if(c.level>=3)groups.push(build(evidence.own,-1,true));
- root.append(...groups);
+ root.append(...groups);}
  const old=$("workspaceTests").querySelector(".test-routine");if(old)old.hidden=true;
  const note=$("workspaceTests").querySelector(":scope > .notebook-note");if(note)note.textContent=j277CapturePilot?"Your recorded test results and visible editor screenshot are included when you Copy to OneNote.":"Your recorded test results are included when you Copy to OneNote. Paste your finished ERL code into OneNote as text.";
  const tr=notebookTrace(c),panel=$("labTrace"),body=panel.querySelector(".lab-trace-body");
