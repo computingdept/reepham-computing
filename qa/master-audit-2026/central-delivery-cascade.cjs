@@ -351,6 +351,44 @@ const next='"J277","155","3","'+replacement+'"';
   await page.goto(origin+"/lessons/j277/lesson-017/index.html?central-skill-runtime=1#we-do",{waitUntil:"domcontentloaded"});
   await page.locator('#we-do[data-central-skill-runtime="unregistered"]').waitFor({state:"attached",timeout:30000});
   console.log("PASS: 001/004/073 registered runtime mutations and default isolation; 017 retained.");
+  // The early shared renderer has a different model and guided structure.
+  const earlyUrl=origin+"/lessons/j277/lesson-004/index.html";
+  await page.goto(earlyUrl+"#i-do",{waitUntil:"domcontentloaded"});
+  const earlyModel=page.locator("#i-do .ido-method .ido-step h2");
+  await earlyModel.first().waitFor({state:"attached",timeout:30000});
+  const beforeEarly=await earlyModel.allTextContents(),oldEarly=beforeEarly[0];
+  const earlyVisual=await page.locator("#i-do .ido-reference svg").evaluateAll(nodes=>nodes.map(n=>n.textContent));
+  await page.route("**/data/database/i_do.csv",async route=>{
+   const response=await route.fetch(),body=await response.text(),start=body.indexOf('"J277","004",'),end=body.indexOf('"J277","005",',start);
+   assert.ok(start>=0&&end>start);const block=body.slice(start,end);assert.ok(block.includes(oldEarly));
+   await route.fulfill({response,body:body.slice(0,start)+block.replace(oldEarly,"TEST ONLY: "+oldEarly)+body.slice(end)});
+  });
+  await page.goto(earlyUrl+"?central-early-examples=1#i-do",{waitUntil:"domcontentloaded"});
+  await earlyModel.first().waitFor({state:"attached",timeout:30000});
+  assert.deepEqual(await earlyModel.allTextContents(),beforeEarly.map((s,i)=>i?s:"TEST ONLY: "+s));
+  assert.deepEqual(await page.locator("#i-do .ido-reference svg").evaluateAll(nodes=>nodes.map(n=>n.textContent)),earlyVisual);
+  await page.unroute("**/data/database/i_do.csv");
+  const guidedUrl=origin+"/lessons/j277/lesson-010/index.html";
+  await page.goto(guidedUrl+"#we-do",{waitUntil:"domcontentloaded"});
+  const earlyAnswers=page.locator("#we-do .wedo-example:not(.skill-wedo-example) .wedo-step:nth-child(2) h2");
+  await earlyAnswers.first().waitFor({state:"attached",timeout:30000});
+  const originalAnswers=await earlyAnswers.allTextContents(),firstAnswer=originalAnswers[0];
+  const originalLinks=await page.locator("#we-do .skill-wedo-launch").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("href")));
+  await page.route("**/data/database/we_do.csv",async route=>{
+   const response=await route.fetch(),body=await response.text(),start=body.indexOf('"J277","010",'),end=body.indexOf('"J277","011",',start);
+   assert.ok(start>=0&&end>start);const block=body.slice(start,end);
+   const needle='"'+firstAnswer.replaceAll('"','""')+'"';assert.ok(block.includes(needle));
+   await route.fulfill({response,body:body.slice(0,start)+block.replace(needle,'"TEST ONLY: '+needle.slice(1))+body.slice(end)});
+  });
+  await page.goto(guidedUrl+"?central-early-examples=1#we-do",{waitUntil:"domcontentloaded"});
+  await earlyAnswers.first().waitFor({state:"attached",timeout:30000});
+  assert.deepEqual(await earlyAnswers.allTextContents(),originalAnswers.map((s,i)=>i?s:"TEST ONLY: "+s));
+  assert.deepEqual(await page.locator("#we-do .skill-wedo-launch").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("href"))),originalLinks);
+  await page.unroute("**/data/database/we_do.csv");
+  await page.goto(guidedUrl+"#we-do",{waitUntil:"domcontentloaded"});
+  await earlyAnswers.first().waitFor({state:"attached",timeout:30000});
+  assert.deepEqual(await earlyAnswers.allTextContents(),originalAnswers);
+  console.log("PASS: early shared model and guided answer mutation, visual and skill link retention, default isolation.");
   assert.deepEqual(errors,[]);
   console.log("PASS: one intercepted database record changes both real browser routes; source file untouched.");
  }finally{await browser.close();}

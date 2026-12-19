@@ -352,8 +352,8 @@
   const steps=arr(lesson.m.st,(step,i)=>`<div class="ido-step"${i?' hidden':''}><span class="ido-step-label">STEP ${i+1} OF ${lesson.m.st.length}</span><h2>${escape(step)}</h2></div>`);
   return `<section id="i-do" class="page phase-ido" data-phase-time="Teacher models"><div class="ido-focus-deck"><article class="ido-example"><div class="ido-reference"><span class="phase-tag">I DO · ONE COMPLETE MODEL</span><h2>${escape(lesson.m.q)}</h2>${diagram(lesson.vis,"model")}</div><div class="ido-method">${steps}</div></article></div></section>`;
  }
- function weDo(lesson){
-  const cases=arr(lesson.w,([q,answer],i)=>`<article class="wedo-example"${i?' hidden':''}><div class="wedo-reference"><span class="phase-tag">WE DO ${i+1} OF ${lesson.w.length} · MINI-WHITEBOARDS</span><h2>Work it out together</h2><p>${escape(q)}</p>${i===0?diagram(lesson.vis,"guided"):`<p class="a1-we-hint">Use the same method as the I Do. Explain your first step before revealing.</p>`}</div><div class="wedo-practice"><div class="wedo-step"><span class="wedo-step-label">YOUR TURN · THINK AND WRITE</span><h2>Explain your method</h2><p>Work on your mini-whiteboard. Be ready to justify your answer.</p></div><div class="wedo-step" hidden><span class="wedo-step-label">CHECK · MODEL ANSWER</span><h2>${escape(answer)}</h2></div></div></article>`);
+ function weDo(lesson,centralInstructions=null){
+  const cases=arr(lesson.w,([q,answer],i)=>`<article class="wedo-example"${i?' hidden':''}><div class="wedo-reference"><span class="phase-tag">WE DO ${i+1} OF ${lesson.w.length} · MINI-WHITEBOARDS</span><h2>Work it out together</h2><p>${escape(q)}</p>${i===0?diagram(lesson.vis,"guided"):`<p class="a1-we-hint">Use the same method as the I Do. Explain your first step before revealing.</p>`}</div><div class="wedo-practice"><div class="wedo-step"><span class="wedo-step-label">YOUR TURN · THINK AND WRITE</span><h2>Explain your method</h2><p>${escape(centralInstructions?.[i]??"Work on your mini-whiteboard. Be ready to justify your answer.")}</p></div><div class="wedo-step" hidden><span class="wedo-step-label">CHECK · MODEL ANSWER</span><h2>${escape(answer)}</h2></div></div></article>`);
   return `<section id="we-do" class="page phase-wedo" data-phase-time="Guided practice"><div class="wedo-focus-deck">${cases}</div></section>`;
  }
  function youDo(lesson,number){
@@ -401,10 +401,10 @@
  <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-classroom.css?v=20261215-exam-paper4">
  <link rel="stylesheet" href="../../../assets/h446-lesson/lesson-print.css?v=20260929-1815">
  <link rel="stylesheet" href="../../../assets/j277/code-first.css?v=20261013-logo1"><link rel="stylesheet" href="../../../assets/j277/classroom-polish.css?v=20261214-modelled-question11">${lessonStyles}<link rel="stylesheet" href="../../../assets/classroom-visual-zoom.css?v=20261213-dockedzoom1"></head>`;
- function renderLesson(number,lesson,rhsExistingPriorExam=null){
+ function renderLesson(number,lesson,rhsExistingPriorExam=null,centralInstructions=null){
   const nav=["do-now","overview","new-learning","i-do","we-do","you-do","vocabulary","exit"];
   const names=["Do Now","Objectives","New Learning","I Do","We Do","You Do","Key Vocabulary","Exit Ticket"];
-  const parts=[doNow(lesson),objectives(lesson),newLearning(lesson),iDo(lesson),weDo(lesson),youDo(lesson,number),vocabulary(lesson),exit(lesson)];
+  const parts=[doNow(lesson),objectives(lesson),newLearning(lesson),iDo(lesson),weDo(lesson,centralInstructions),youDo(lesson,number),vocabulary(lesson),exit(lesson)];
   // Existing Year 10 lesson prompts only: three exam questions plus one
   // authentic question from an earlier source lesson. No RHS draft override.
   const rhsSharedYouDoEnabled=String(number)!=="018" && !lesson.isAssessment &&
@@ -491,12 +491,17 @@
  function load(number,mode){
   const n=Number(number),from=n<=8?"004-008":n<=13?"009-013":"014-018";
   fetch("../autumn1-"+from+".json?v=20261014-donow1",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Cannot load lesson data");return r.json()}).then(async all=>{
-   const data=all[String(number)];if(!data)throw Error("Missing lesson "+number);
+   let data=all[String(number)],centralInstructions=null;if(!data)throw Error("Missing lesson "+number);
    await applyJ277Retrieval(data,number);
    await applyCodeFirstMaster(data,number);
    if(!Array.isArray(data.r)||data.r.length!==4||!Array.isArray(data.v)||data.v.length<3||!Array.isArray(data.e)||data.e.length<3)throw Error("Incomplete lesson "+number);
+   if(mode!=="answers"&&new URLSearchParams(location.search).get("central-early-examples")==="1"){
+    const adapter=await import("/data/database/central-j277-early-examples.mjs");
+    const projected=await adapter.loadEarlyExamples(String(number),data,fetch);
+    data=projected.data;centralInstructions=projected.instructions;
+   }
    if(mode==="answers")renderAnswers(number,data);
-   else renderLesson(number,data,Number(number)===18?null:await rhsAutumn1Previous(number,data,all));
+   else renderLesson(number,data,Number(number)===18?null:await rhsAutumn1Previous(number,data,all),centralInstructions);
   }).catch(e=>{document.body.innerHTML='<p style="padding:24px;font:700 18px Arial,sans-serif">Lesson could not load: '+escape(e.message)+'</p>';});
  }
  window.J277Autumn1={render:load};
