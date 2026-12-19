@@ -88,7 +88,7 @@ async function main(){
   for(const [course,n] of ids){
     const id=pad(n),key=course+'-'+id;
     sourceHashes.clear();sourceTexts.clear();
-    if(pilot){for(const p of [builderPath,modulePath,'data/database/central-example-read-model.mjs'])sourceHashes.set(p,crypto.createHash('sha256').update(read(p)).digest('hex'));}
+    if(pilot){for(const p of [builderPath,modulePath,'data/database/central-example-read-model.mjs','data/database/curriculum-csv.mjs'])sourceHashes.set(p,crypto.createHash('sha256').update(read(p)).digest('hex'));}
     const guarded=protectedIds[course].has(id);
     const cfg=await resolve(course,n);
     assert(cfg.id===key&&cfg.stages.length===5&&cfg.stages[0].questions.length===4&&Number(cfg.pass_percent)===80,'Invalid Learn config '+key);

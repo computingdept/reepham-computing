@@ -1,4 +1,4 @@
-import {parseCurriculumCsv} from "./shared-curriculum-read-model.mjs";
+import {parseCurriculumCsv} from "./curriculum-csv.mjs";
 
 // Scoped read model for the existing rendered L155 snapshot records.
 // First stage owns the prompt. Other rows own their stage text only.

@@ -1,3 +1,5 @@
+import {parseCurriculumCsv} from "./curriculum-csv.mjs";
+export {parseCurriculumCsv};
 import {exampleFields,resolvePilotExamples,applyPilotExamples} from "./central-example-read-model.mjs";
 export {applyPilotExamples};
 /* Read-only, shared curriculum selection contract for Learn and future Print.
@@ -14,21 +16,6 @@ export const curriculumFields={
       new_learning:['course','lesson_id','stage_order','stage_title','teaching_text'],
       do_now:['course','lesson_id','question_id','question_number','format','question','answer','options_json','correct_option','source_status','question_resources_json','question_code','worked_answer_json','explanation','correction']
     };
-export function parseCurriculumCsv(source,required){
-    const text=source.replace(/^\uFEFF/,'');let rows=[],row=[],field='',quoted=false;
-    for(let i=0;i<text.length;i++){
-      const c=text[i];
-      if(c==='"'){if(quoted&&text[i+1]==='"'){field+='"';i++;}else quoted=!quoted;}
-      else if(!quoted&&(c===','||c==='\n')){row.push(field);field='';if(c==='\n'){rows.push(row);row=[];}}
-      else if(c!=='\r'||quoted)field+=c;
-    }
-    if(quoted)throw Error('Unclosed curriculum CSV field');
-    if(row.length||field)rows.push([...row,field]);
-    const head=rows.shift();
-    if(!head||new Set(head).size!==head.length||required.some(k=>!head.includes(k))||rows.some(r=>r.length!==head.length))throw Error('Invalid curriculum CSV');
-    return rows.map(r=>Object.fromEntries(head.map((k,i)=>[k,r[i]])));
-  }
-
 export function resolveCurriculumSources(sources,id,course){
   if(!["J277","H446"].includes(course)||!/^\d{3}$/.test(id))throw Error("Invalid curriculum lesson");
   const data=Object.fromEntries(Object.entries(curriculumFields).map(([name,required])=>{

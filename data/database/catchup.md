@@ -70,3 +70,6 @@ Runs 50386439923 and 50387002958 both passed all five jobs. PR #178 merged the o
 
 ### Modelled and guided delivery connection — 19 December 2026
 Isolated read-model validation run 50388550501 passed all five jobs. Connected the existing I Do and We Do text to opt-in Lesson, Learn and review-only Print through the reconciled example model; no existing stage layout, question scoring, diagram or published PDF changed. Ten field-level dependencies added (two prompts and eight stage bodies); We Do stages 2/3 are classroom-only, stage 1 also Learn, stage 4 also Print. Native changed-record tests check exact affected consumers and preserved assets/mastery. Added actual I Do PDF regeneration gate requiring only page 2 to change and source restoration. Integration validation pending; no main merge.
+
+### Example integration regression — 19 December 2026
+Run 50462432521 passed classroom, Learn, Print and delivery-cascade jobs; native failed only when importing the example model directly because the shared selector imported its schema back before initialization. Extract the existing CSV parser unchanged into curriculum-csv.mjs, with its existing export preserved for compatibility and the new module included in Print source hashes. No data, layout, marking, or visual changes. Re-run all isolated tests before merge.
