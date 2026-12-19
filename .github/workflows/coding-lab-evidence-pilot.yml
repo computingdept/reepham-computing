@@ -33,7 +33,7 @@ jobs:
             const p=await browser.newPage({viewport:{width:1440,height:900}});
             const errors=[];p.on('pageerror',e=>errors.push(e.message));
             await p.route('https://www.examreferencelanguage.co.uk/**',r=>r.fulfill({body:'Editor stub',contentType:'text/html'}));
-            const url='http://127.0.0.1:8765/exercise/coding-lab/?workspace=1&id=34';
+            const url='http://127.0.0.1:8765/exercise/coding-lab/?workspace=1&id=34&capture=0';
             await p.goto(url+'&evidence=1');
             await p.locator('#labTerminal summary').click();
             const first=p.locator('.evidence-test').first();
@@ -153,7 +153,7 @@ jobs:
             assert.ok(journeyDoc.plain.includes('Plan opened'));
             for(const id of ['30','32','51','470']){
               await p.evaluate(()=>sessionStorage.clear());
-              await p.goto('http://127.0.0.1:8765/exercise/coding-lab/?workspace=1&id='+id);
+              await p.goto('http://127.0.0.1:8765/exercise/coding-lab/?workspace=1&id='+id+'&capture=0');
               await p.locator('#journeyYouDo > summary').waitFor({state:'visible'});
               assert.equal(await p.evaluate(()=>!!journeyAnswer),true);
               await p.locator('#planSolution > summary').click();
@@ -185,6 +185,91 @@ jobs:
             await p.goto('http://127.0.0.1:8765/exercise/coding-lab/?workspace=1&id=31&journey=1');
             await p.locator('#journeyYouDo > summary').waitFor({state:'visible'});
             assert.equal(await p.evaluate(()=>!!journeyAnswer),true);
+            assert.deepEqual(errors,[]);
+          }finally{await browser.close()}
+          JS
+
+      - name: Verify default compact testing and composite evidence
+        run: |
+          python3 -m http.server 8767 --bind 127.0.0.1 >/tmp/compact-evidence-server.log 2>&1 &
+          for attempt in $(seq 1 20); do curl -fsS http://127.0.0.1:8767/exercise/coding-lab/ >/dev/null && break; sleep 1; done
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          const browser=await chromium.launch();
+          try{
+            const p=await browser.newPage({viewport:{width:1440,height:900}});
+            const errors=[];p.on('pageerror',e=>errors.push(e.message));
+            await p.route('https://www.examreferencelanguage.co.uk/**',r=>r.fulfill({body:'Editor stub',contentType:'text/html'}));
+            await p.addInitScript(()=>{
+              let handle='',mode='same',tracks=[],writes=0,width=0,height=0;
+              window.captureQA={setMode:v=>mode=v,get writes(){return writes},get width(){return width},get height(){return height},get stopped(){return tracks.every(t=>t.readyState==='ended')}};
+              Object.defineProperty(navigator.mediaDevices,'setCaptureHandleConfig',{value:cfg=>{handle=cfg.handle}});
+              Object.defineProperty(navigator.mediaDevices,'getDisplayMedia',{value:async()=>{
+                if(mode==='cancel')throw new DOMException('Cancelled','NotAllowedError');
+                const canvas=document.createElement('canvas');canvas.width=innerWidth;canvas.height=innerHeight;
+                const ctx=canvas.getContext('2d');let frame=0;
+                const draw=()=>{ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#215846';ctx.fillRect(0,60,canvas.width,canvas.height-60);ctx.fillStyle='#fff';ctx.fillText('Simulated ERL editor '+frame++,90,160);};
+                draw();const stream=canvas.captureStream(30),track=stream.getVideoTracks()[0];tracks.push(track);
+                Object.defineProperty(track,'getSettings',{value:()=>({displaySurface:'browser'})});
+                Object.defineProperty(track,'getCaptureHandle',{value:()=>({origin:location.origin,handle:mode==='wrong'?'other-tab':handle})});
+                const timer=setInterval(()=>{if(track.readyState==='ended')clearInterval(timer);else draw();},40);
+                return stream;
+              }});
+              Object.defineProperty(navigator.clipboard,'write',{value:async items=>{
+                if(mode==='clipboard-denied')throw Error('Clipboard denied');
+                const blob=await items[0].getType('image/png'),image=await createImageBitmap(blob);width=image.width;height=image.height;image.close();writes++;
+              }});
+            });
+            const base='http://127.0.0.1:8767/exercise/coding-lab/?workspace=1&id=';
+            for(const id of ['30','32','51','470']){
+              await p.goto(base+id);
+              await p.locator('#journeyYouDo > summary').waitFor({state:'visible'});
+              assert.equal(await p.evaluate(()=>j277CapturePilot),true);
+              await p.locator('#planSolution > summary').click();
+              await p.waitForFunction(()=>labEvidence(current).journey.plan);
+              await p.locator('#labWrite > summary').click();
+              await p.waitForFunction(()=>labEvidence(current).journey.step===current.req.length);
+              await p.locator('#journeyYouDo > summary').click();
+              await p.locator('#labTerminal > summary').click();
+              assert.deepEqual(await p.locator('.j277-simple-tests th').allTextContents(),['Test type','Input','Actual output']);
+              assert.equal(await p.locator('#workspaceTestList .evidence-result button').count(),0);
+              for(const field of await p.locator('.j277-simple-tests textarea').all())await field.fill('Recorded output');
+              assert.equal(await p.evaluate(()=>labEvidenceCounts(current).testsDone===current.tests.length&&labEvidenceCounts(current).ownDone===labEvidenceCounts(current).ownTotal),true);
+              await p.locator('#labTrace > summary').click();
+              await p.waitForFunction(()=>!!journeyAnswer);
+              await p.evaluate(()=>{const state=labEvidence(current);for(const cell of document.querySelectorAll('.trace-entry')){const i=+cell.dataset.row,j=+cell.dataset.col,v=journeyAnswer[i][j];cell.value=state.trace[i][j]=v==='–'?'':v;}});
+              await p.locator('#journeyCheck').click();
+              await p.waitForFunction(()=>!document.querySelector('#copyNotebookEntry').matches(':disabled'));
+              if(id==='30'){
+                assert.equal(await p.evaluate(()=>j277CompareTest('16','16.0')),'Pass');
+                assert.equal(await p.evaluate(()=>j277CompareTest('16','15')),'Fail');
+                assert.equal(await p.evaluate(()=>j277CompareTest('Reject','Invalid input')),'Review');
+                await p.locator('#copyNotebookEntry').click();
+                await p.waitForFunction(()=>document.querySelector('#notebookStatus').textContent.includes('Complete evidence image copied'));
+                assert.equal(await p.evaluate(()=>captureQA.width),800);
+                assert.ok(await p.evaluate(()=>captureQA.height>800));
+                assert.equal(await p.evaluate(()=>captureQA.stopped),true);
+                assert.equal(await p.locator('body').evaluate(e=>e.classList.contains('j277-evidence-capture')),false);
+                await p.evaluate(()=>captureQA.setMode('wrong'));
+                await p.locator('#copyNotebookEntry').click();
+                await p.waitForFunction(()=>document.querySelector('#notebookStatus').textContent.includes('exact Coding Lab tab'));
+                assert.equal(await p.evaluate(()=>captureQA.writes),1);
+                await p.evaluate(()=>captureQA.setMode('cancel'));
+                await p.locator('#copyNotebookEntry').click();
+                await p.waitForFunction(()=>document.querySelector('#notebookStatus').textContent.includes('cancelled'));
+                assert.equal(await p.locator('#j277CopyWithoutScreenshot').isVisible(),true);
+                await p.evaluate(()=>captureQA.setMode('clipboard-denied'));
+                await p.locator('#copyNotebookEntry').click();
+                await p.waitForFunction(()=>document.querySelector('#notebookStatus').textContent.includes('Complete evidence image ready'));
+                assert.equal(await p.locator('#j277SaveComposite').isVisible(),true);
+                assert.equal(await p.evaluate(()=>captureQA.stopped),true);
+              }
+            }
+            await p.goto(base+'30&capture=0');
+            assert.equal(await p.evaluate(()=>j277CapturePilot),false);
+            await p.goto(base+'30&journey=legacy');
+            assert.equal(await p.evaluate(()=>j277CapturePilot),false);
             assert.deepEqual(errors,[]);
           }finally{await browser.close()}
           JS
