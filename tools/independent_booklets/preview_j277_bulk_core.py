@@ -108,11 +108,17 @@ def main():
     # Inspect the actual existing editions before deciding whether a review
     # exception requires a new booklet. Never replace an existing live PDF.
     retained=[]
+    exceptions=json.loads((ROOT/"data/database/j277-print-retained-editions.json").read_text(encoding="utf-8"))
+    assert exceptions["course"]=="J277" and exceptions["scope"]=="retain_existing_print_editions_no_automatic_replacement"
+    assert set(exceptions["placements"])=={r["id"] for r in records if r["status"]=="review_required"}
     for record in records:
         if record["status"]!="review_required":
             continue
         id=record["id"]
-        existing=ROOT/f"offline/booklets/j277/J277_Lesson_{id}_Gold_Standard_4_Page.pdf"
+        entry=exceptions["placements"][id]
+        assert entry["lesson_id"]==id and entry["database_regeneration"]=="not_approved"
+        existing=ROOT/entry["path"]
+        assert existing.is_file() and digest(existing)==entry["sha256"],(id,"retained edition changed; review explicitly")
         if not existing.is_file():
             retained.append({"id":id,"status":"existing_master_missing"})
             continue
@@ -129,6 +135,7 @@ def main():
                                "answer_present":norm(answer) in norm(pages[3]),
                                "question_lines_present":[norm(line) in norm(pages[2]) for line in q.splitlines() if line.strip()],
                                "answer_lines_present":[norm(line) in norm(pages[3]) for line in answer.splitlines() if line.strip()]})
+            assert all(c["question_present"] and c["answer_present"] for c in checks)==(entry["classroom_exam_parity"]=="all_three_questions_and_answers_exact"),(id,"retained source relationship changed")
             model_checks=[{"stage":j,"text":step,"present":norm(step) in norm(pages[1])}
                           for j,step in enumerate(original["m"]["st"],1)]
             # Record the actual teaching and assessment pages, including
@@ -139,7 +146,9 @@ def main():
                   "sha256":digest(existing),"pages":4,"exam_checks":checks,
                   "model_checks":model_checks,"existing_page_text":pages[1:]}
             retained.append(item)
-            record["existing_master_disposition"]="retain_existing_pending_source_review"
+            record["existing_master_disposition"]="retain_original_print_specific_edition"
+            record["replacement_blocked"]=True
+            record["retention_reason"]=entry["reason"]
             print("PRINT_EXISTING_MASTER "+json.dumps({k:v for k,v in item.items() if k!="existing_page_text"},ensure_ascii=False))
             if id=="114":
                 print("PRINT_114_EXISTING_EXAM_PAGES "+json.dumps(pages[2:],ensure_ascii=False))
