@@ -584,6 +584,8 @@ def run():
             rows += len(observed)
             cells += sum(len(row)-1 for row in observed)
             print(v["id"], "PASS", len(observed), "rows")
+    # Pin the release baseline so missing worked rows cannot silently reduce coverage.
+    assert (rows, cells) == (477, 1250), (rows, cells)
     print(f"Independent trace audit: {len(audited)} challenges, {rows} rows, {cells} answer cells")
 
 if __name__ == "__main__":
