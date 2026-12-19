@@ -1,0 +1,9 @@
+# Central database-only rollout — 19 December 2026
+
+Baseline: d4e5c7b1eac12aa0f06bddd9e76acc4ca739ef19 (latest main at restart). Keep J277 experimental branch 9e3ce8cefdad43231a1042f3efedc972cb2f0ae4 and H446 experimental branch 061f8d02c406b7e8cf96f8e50989b2ca307084e4 intact for evidence; do not merge their renderers. Fixed baseline path allowlist detects changes outside database/audit files, not a server-side push lock. No CSS, lesson HTML, classroom JavaScript, existing delivery or Print renderer changes. Main not modified.
+
+## Batch 1: bulk identity and relationship reconciliation
+
+Use 13 existing curriculum CSV tables and both banks directly. Report stable IDs and source references only; no duplicated teaching text. Direct evaluation before protected-row classification: 24,709 lesson foreign keys, 1,944 retrieval lesson edges, 4,343 Catch Up edges, 1,802 visual-stage coordinate candidates, 3,034 phase-only visual associations, 895 literal objective-term mentions, 1,997 unique exact dictionary term/alias candidates. Nine ambiguous dictionary matches, 90 unmatched terms. Six blank objective/vocabulary order fields belong to protected guided sessions; classify separately, never fill in invented content. 129 stored vocabulary rows lack a retrieval prompt. 240 assessment questions have neither a point-mark nor band configuration; defer moderation including RHS-J277-129. Candidate lexical and coordinate links do not establish approved teaching requirements or verified visual authoring owners. All other structural checks had no defects in the direct evaluation. The revised CI audit and freeze gate await validation.
+
+Next bulk batch: explicit authoring owners for I Do/We Do, code masters and visuals, using existing evidence; then assessment placements and Learn/Print/Revision relationships. No rendering changes without separate approval.
