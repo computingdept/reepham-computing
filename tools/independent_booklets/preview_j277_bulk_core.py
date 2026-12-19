@@ -37,6 +37,19 @@ def main():
             data["c"]=core["new_learning"]+data["c"][len(owner["c"]):]
             data["v"]=core["vocabulary"]
             assert {k:v for k,v in data.items() if k not in ("o","c","v")}=={k:v for k,v in original.items() if k not in ("o","c","v")}
+            # Only existing model/guided placements are updated. Preserve
+            # all other source tasks, visual assets and page layout.
+            example_fields=record["exampleFields"]
+            if any(p["table"]=="i_do" for p in record["examplePlacements"]):
+                assert data["m"]==owner["m"]
+                data["m"]=copy.deepcopy(example_fields["m"])
+            for p in record["examplePlacements"]:
+                if p["table"]!="we_do": continue
+                j=int(p["example_order"])-1
+                assert data["w"][j]==owner["w"][j]
+                data["w"][j]=copy.deepcopy(example_fields["w"][j])
+                if "wSteps" in data:
+                    data["wSteps"][j]=copy.deepcopy(example_fields["wSteps"][j])
             refs=connect(data,record["retrieval"],n)
             assert refs==record["retrievalRefs"],("Retrieval identity mismatch",id)
             assert data["printDoNow"][3]==original["printDoNow"][3]

@@ -4,18 +4,31 @@ import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {indexCoreTables,coreFields,registeredCorePlacement,applyCorePlacement} from "../../data/database/central-j277-bulk-core.mjs";
+import {indexExampleTables,registeredExamples,applyExamplePlacements} from "../../data/database/central-j277-bulk-examples.mjs";
 import {resolveCurriculumSources,curriculumFields} from "../../data/database/shared-curriculum-read-model.mjs";
 const read=p=>readFileSync(new URL("../../"+p,import.meta.url),"utf8");
 const json=p=>JSON.parse(read(p)),hash=s=>createHash("sha256").update(s).digest("hex");
 const registerPath="data/database/j277-core-preview-register.json",registry=json(registerPath);
 const sources=Object.fromEntries(Object.keys(curriculumFields).map(n=>[n,read("data/database/"+n+".csv")]));
 const index=indexCoreTables(sources),records=[];
-let generatedLearn=0,printRetrieval=0;
+const exampleRegisterPath="data/database/j277-example-preview-register.json",exampleRegister=json(exampleRegisterPath);
+const exampleSources=Object.fromEntries(["i_do","we_do"].map(n=>[n,read("data/database/"+n+".csv")]));
+const exampleIndex=indexExampleTables(exampleSources);
+let generatedLearn=0,printRetrieval=0,printExampleStages=0,learnExamplePlacements=0;
 for(const id of Object.keys(registry.placements)){
  const placement=registeredCorePlacement(registry,id),ownerPath="lessons/j277/autumn2-"+id+".json",owner=json(ownerPath)[id];
  const selected=applyCorePlacement(index,owner,placement);
  assert.deepEqual(selected,owner);
  const core={objectives:selected.o,new_learning:selected.c,vocabulary:selected.v};
+ const examplePlacement=registeredExamples(exampleRegister,id,selected);
+ const examples=examplePlacement?applyExamplePlacements(exampleIndex,selected,examplePlacement):selected;
+ assert.deepEqual(examples,selected,id+" existing example parity");
+ const exampleFields={m:examples.m,w:examples.w,wSteps:examples.wSteps};
+ const placements=examplePlacement?.placements||[];
+ // Print supports only the first five model steps and first three guided
+ // questions/final answers. Learn uses model steps and first guided hint.
+ if(Number(id)>=21)printExampleStages+=placements.reduce((sum,p)=>sum+(p.table==="i_do"?Math.min(p.stage_orders.length,5):Number(p.example_order)<=3?1:0),0);
+ if(Number(id)>=31)learnExamplePlacements+=placements.reduce((sum,p)=>sum+(p.table==="i_do"?p.stage_orders.length:p.example_order==="1"?1:0),0);
  const learn=resolveCurriculumSources(sources,id,"J277");
  if(Number(id)>=31){
   assert.deepEqual([learn.objectives,learn.concepts,learn.vocab],[selected.o,selected.c,selected.v],id+" Learn selection differs");
@@ -34,9 +47,9 @@ for(const id of Object.keys(registry.placements)){
  }
  const retrieval={id:"j277-"+id,provenance:{reference_register:"data/database/catchup.csv"},stages:[{questions,answers}]};
  if(Number(id)>=21)printRetrieval+=registered.length;
- records.push({id,core,placement,retrieval,retrievalRefs:registered,ownerPath,ownerHash:hash(read(ownerPath)),printStatus:Number(id)<21?"earlier_renderer_pending":"review_only"});
+ records.push({id,core,placement,exampleFields,examplePlacements:placements,retrieval,retrievalRefs:registered,ownerPath,ownerHash:hash(read(ownerPath)),printStatus:Number(id)<21?"earlier_renderer_pending":"review_only"});
 }
 assert.equal(records.length,139);assert.equal(generatedLearn,126);
 mkdirSync("build/j277-core-print-source",{recursive:true});
-writeFileSync("build/j277-core-print-source/register.json",JSON.stringify({status:"review_only",sourceHashes:{[registerPath]:hash(read(registerPath)),...Object.fromEntries([...Object.keys(coreFields),"do_now","catchup"].map(n=>["data/database/"+n+".csv",hash(sources[n])]))},records},null,2)+"\n");
-console.log("CORE_SOURCE_SUMMARY "+JSON.stringify({classroom:records.length,generatedLearn,printRetrieval,printEligible:records.filter(r=>r.printStatus==="review_only").length}));
+writeFileSync("build/j277-core-print-source/register.json",JSON.stringify({status:"review_only",sourceHashes:{[registerPath]:hash(read(registerPath)),[exampleRegisterPath]:hash(read(exampleRegisterPath)),...Object.fromEntries(Object.entries(exampleSources).map(([n,v])=>["data/database/"+n+".csv",hash(v)])),...Object.fromEntries([...Object.keys(coreFields),"do_now","catchup"].map(n=>["data/database/"+n+".csv",hash(sources[n])]))},records},null,2)+"\n");
+console.log("CORE_SOURCE_SUMMARY "+JSON.stringify({classroom:records.length,generatedLearn,printRetrieval,printExampleStages,learnExamplePlacements,printEligible:records.filter(r=>r.printStatus==="review_only").length}));

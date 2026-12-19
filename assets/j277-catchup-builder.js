@@ -246,6 +246,13 @@
     const previewRequested=options.curriculum===true||(options.curriculum!==false&&typeof location!=='undefined'&&new URLSearchParams(location.search).get('curriculum')==='1');
     const curriculum=previewRequested&&!protectedPreview.has(n)?await readCurriculum(n):null;
     if(curriculum?.applyPilotExamples)lesson=curriculum.applyPilotExamples(lesson);
+    // Generated Learn retains its original model/hint placements and mastery.
+    // Only registered text examples are shared; do not substitute specialist
+    // coding or Skills Builder activities for the independent-learning tasks.
+    if(curriculum&&!curriculum.pilotDelivery&&typeof location!=="undefined"&&new URLSearchParams(location.search).get("central-examples")==="1"&&!(n==="032"&&new URLSearchParams(location.search).get("central-delivery")==="1")){
+      const examples=await import("/data/database/central-j277-bulk-examples.mjs");
+      lesson=(await examples.loadRegisteredExamples(n,lesson,fetch)).data;
+    }
     const concepts=curriculum?curriculum.concepts:lesson.c, vocab=curriculum?curriculum.vocab:lesson.v;
     const pool=unique([...concepts.map(a=>a[1]),...vocab.map(a=>a[1])]);
     const pair=(a,b)=>[clean(a),clean(b)];

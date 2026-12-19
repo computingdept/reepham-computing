@@ -189,6 +189,12 @@ const next='"J277","155","3","'+replacement+'"';
   await page.locator("#i-do").getByText("TEST ONLY: Write place values",{exact:true}).waitFor({state:"attached",timeout:30000});
   await page.locator("#we-do").getByText("TEST ONLY: Mark columns with 1.",{exact:true}).waitFor({state:"attached",timeout:30000});
   await page.locator("#we-do").getByText("Conversion grid",{exact:true}).first().waitFor({state:"attached",timeout:30000});
+  await page.goto(origin+"/lessons/j277/lesson-100/learn.html?curriculum=1&central-question=1&central-examples=1",{waitUntil:"domcontentloaded"});
+  await page.getByRole("button",{name:/^Go to I Do:/}).click();
+  await page.getByText("TEST ONLY: Write place values",{exact:true}).waitFor({state:"attached",timeout:30000});
+  await page.getByRole("button",{name:/^Go to We Do:/}).click();
+  await page.getByText("TEST ONLY: Mark columns with 1.",{exact:true}).waitFor({state:"attached",timeout:30000});
+  assert.match(await page.locator(".catchup-threshold").innerText(),/80% mastery/);
   await page.goto(origin+"/lessons/j277/lesson-100/index.html?examples-default-check=1#i-do",{waitUntil:"domcontentloaded"});
   await page.locator("#i-do").getByText("Write place values",{exact:true}).waitFor({state:"attached",timeout:30000});
   assert.equal(await page.locator("#i-do").getByText("TEST ONLY:",{exact:false}).count(),0);
@@ -206,11 +212,12 @@ const next='"J277","155","3","'+replacement+'"';
     const expected="TEST ONLY: First obtain the club name, then display it. The input instruction must run before the output.";
     await page.waitForFunction(()=>document.querySelector("#i-do")||document.body.textContent.includes("Lesson could not load:"),{},{timeout:30000});
     assert.ok(await page.locator("#i-do").count(),await page.locator("body").innerText());
-    // Fixed-code layouts contain invisible measuring copies of every
-    // explanation. Check the actual stage paragraph, not those copies.
-    await page.locator("#i-do .ido-step p").filter({hasText:expected}).first().waitFor({state:"attached",timeout:10000});
-    assert.equal(await page.locator("#i-do .ido-step p").filter({hasText:expected}).first().textContent(),expected);
-    assert.ok((await page.locator("#i-do .j277-model-result code").first().textContent()).includes("// Input comes before output"));
+    // L019 uses the existing construction stepper (verified in captured HTML).
+    const stage=page.locator("#i-do .ido-step.j277-guided-build").first();
+    const status=stage.locator(".nl-exec-status");
+    await status.waitFor({state:"attached",timeout:10000});
+    assert.equal(await status.evaluate(n=>Array.from(n.childNodes).filter(x=>x.nodeType===3).map(x=>x.textContent).join("").trim()),expected);
+    assert.ok((await stage.locator(".nl-erl-code code").textContent()).includes("// Input comes before output"));
   }catch(error){
     fs.writeFileSync(out+"/specialist-019.html",await page.content());
     await page.screenshot({path:out+"/specialist-019-failure.png"});
