@@ -1,0 +1,16 @@
+# H446 central delivery — 19 December 2026
+
+## Scope
+Begin independently from current main (28e29cdc07925502a297973edd11b9146f75ef17). Do not activate central preview flags, publish booklets, rewrite lesson content, alter C# execution, or change J277. J277's last regression remains a separate release gate. Reuse shared readers only after checking H446 owner identity and renderer parity; H446 is not a renamed J277. Keep this branch isolated until reviewed. Reconcile shared changes with the eventual J277 release before any merge.
+
+## Existing database baseline
+320 mapped routes; 903 objectives, 1,378 new learning records, 1,401 vocabulary records, 1,200 retrieval records, 1,043 I Do stages, 1,066 We Do stages, 1,500 Catch Up placements, 410 exam questions, 2,368 visual occurrences and 2,560 visual phase coverage records. Counts are inventory, not evidence of connected delivery. See h446-central-delivery-baseline-2026-12-19.json for exact coverage and owner groups. Objectives, vocabulary, Do Now and Catch Up cover 300 routes; excluded routes: 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180. Check intended NEA protection, do not invent missing content.
+
+## Implementation order
+1. Core and retrieval: confirm exact existing placements and owner families; preserve existing C# and diagrams. Validate representative authored HTML and shared renderer owners before applying broad changes.
+2. I Do / We Do: reuse exact owner adapters where compatible, leave protected and specialist layouts intact; retain authored code, traces and independent answers. No captured text flattening.
+3. You Do: preserve the 410 bank records, selected questions, ticks, AO/PEE, level-of-response and original practice. Validate current source relationships, not a new question bank.
+4. Catch Up Learn and existing Print (eight-page H446 editions): explicit resource selections and original layout; no replacement of bespoke or stale editions without review. No generic four-page J277 renderer.
+5. Combined real-browser regression and reconcile with main. Keep revision-guide work separate until shared source selection is ready.
+
+Only report connected coverage after exact source and rendered checks. Preserve existing published content where no safe relationship is demonstrated, with explicit exceptions. No feature development or redesign.
