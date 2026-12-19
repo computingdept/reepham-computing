@@ -88,7 +88,7 @@ async function main(){
   for(const [course,n] of ids){
     const id=pad(n),key=course+'-'+id;
     sourceHashes.clear();sourceTexts.clear();
-    if(pilot){for(const p of [builderPath,modulePath])sourceHashes.set(p,crypto.createHash('sha256').update(read(p)).digest('hex'));}
+    if(pilot){for(const p of [builderPath,modulePath,'data/database/central-example-read-model.mjs','data/database/curriculum-csv.mjs'])sourceHashes.set(p,crypto.createHash('sha256').update(read(p)).digest('hex'));}
     const guarded=protectedIds[course].has(id);
     const cfg=await resolve(course,n);
     assert(cfg.id===key&&cfg.stages.length===5&&cfg.stages[0].questions.length===4&&Number(cfg.pass_percent)===80,'Invalid Learn config '+key);
@@ -123,12 +123,15 @@ async function main(){
     assert(total>0&&total===cfg.curriculum_preview.objective_question_count,'Mastery count mismatch '+key);
     if(pilot){
       assert(centralCalls===1,'Central selector not called exactly once');
-      const sources=Object.fromEntries(Object.keys(central.curriculumFields).map(name=>[name,sourceTexts.get('data/database/'+name+'.csv')]));
+      const sources=Object.fromEntries(Object.keys(central.pilotCurriculumFields).map(name=>[name,sourceTexts.get('data/database/'+name+'.csv')]));
       const shared=central.resolvePilotDelivery(sources,id,course.toUpperCase());
       const selected=shared.selected;
       assert(JSON.stringify(payload.objectives)===JSON.stringify(selected.objectives),'Shared objective parity');
       assert(JSON.stringify(payload.stages[0].questions.filter(q=>selected.questionRefs.includes(q.source_question_id)).map(q=>q.source_question_id))===JSON.stringify(selected.questionRefs),'Shared retrieval parity');
-      payload.shared_selection={references:shared.references,objectives:selected.objectives,knowledge:selected.concepts,vocabulary:selected.vocab,dependencies:shared.records.map(({table,key,consumers})=>({table,key,consumers})),unconnected:shared.unconnected};
+      payload.shared_selection={references:shared.references,objectives:selected.objectives,knowledge:selected.concepts,vocabulary:selected.vocab,examples:shared.examples,dependencies:shared.records.map(({table,key,consumers})=>({table,key,consumers})),unconnected:shared.unconnected};
+      assert(payload.stages[1].blocks.find(b=>b.type==='prompt').text===shared.examples.i_do.prompt,'I Do prompt parity');
+      assert(payload.stages[2].blocks.find(b=>b.type==='prompt').text===shared.examples.we_do.prompt,'We Do prompt parity');
+      assert(payload.stages[2].blocks.find(b=>b.type==='hint').text===shared.examples.we_do.steps[0].text,'We Do hint parity');
       assert(JSON.stringify(payload.stages[1].blocks.find(b=>b.title==='Essential knowledge').items)===JSON.stringify(selected.concepts.map(([t,v])=>String(t).replace(/\s+/g,' ').trim()+' — '+String(v).replace(/\s+/g,' ').trim())),'Shared knowledge parity');
     }
     const filename=key+'.json';
