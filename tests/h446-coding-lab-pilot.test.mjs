@@ -7,14 +7,14 @@ const read=async name=>JSON.parse(await readFile(new URL(name,root),"utf8"));
 test("isolated H446 bank uses existing registry and covers every level and paradigm",async()=>{
  const [bundle,languages,curricula,j277]=await Promise.all(["h446-pilot.json","languages.json","curricula.json","manifest.json"].map(read));
  const db=validateCodingLab(bundle.manifest,{challenges:bundle.challenges,implementations:bundle.implementations,languages,curricula});
- assert.equal(db.implementations.size,48);
- assert.equal(bundle.manifest.counts.tests,162);
+ assert.equal(db.implementations.size,120);
+ assert.equal(bundle.manifest.counts.tests,399);
  assert.equal(j277.counts.challenges,515);
  assert.equal(j277.counts.implementations,515);
  assert.ok(!j277.tables.implementations.some(p=>p.includes("h446-pilot")));
  for(const paradigm of ["procedural","oop"]){
   const rows=bundle.implementations.filter(v=>v.paradigm===paradigm);
-  assert.equal(rows.length,24);
+  assert.equal(rows.length,60);
   assert.deepEqual([...new Set(rows.map(v=>v.source_fields.level))].sort(),[1,2,3,4]);
   for(const v of rows){
    const f=v.source_fields;
@@ -49,4 +49,18 @@ test("each pilot requirement has guidance, each trace has a scenario, and each p
   }
  }
  assert.equal(count,bundle.manifest.counts.tests);
+});
+
+test("all H446 models and starter templates expose the public .NET Fiddle entry point",async()=>{
+ const bundle=await read("h446-pilot.json");
+ let checked=0;
+ for(const v of bundle.implementations){
+  for(const key of ["starter","code"]){
+   const s=v.source_fields[key];
+   assert.match(s,/\bpublic\s+class\s+Program\b/,v.id+" "+key+" public class");
+   assert.match(s,/\bpublic\s+static\s+void\s+Main\s*\(\s*\)/,v.id+" "+key+" public Main");
+   checked++;
+  }
+ }
+ assert.equal(checked,240);
 });

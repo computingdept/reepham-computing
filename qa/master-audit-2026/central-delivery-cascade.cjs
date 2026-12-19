@@ -416,17 +416,32 @@ const next='"J277","155","3","'+replacement+'"';
   const separateBefore=await separateStage.allTextContents();
   const separateVisual=()=>page.locator("#we-do svg").evaluateAll(nodes=>nodes.map(n=>n.textContent));
   const separateVisualBefore=await separateVisual();
+  // Build the same one-record mutation from the exact checked-out CSV
+  // before navigation. Avoid an extra route.fetch() round-trip to the test
+  // HTTP server inside the intercepted request; assert the route was used.
+  const {readFileSync:readGuidedCsv}=require("node:fs");
+  const guidedCsv=readGuidedCsv(require("node:path").resolve(__dirname,"../../data/database/we_do.csv"),"utf8");
+  const {parseCurriculumCsv}=await import("../../data/database/curriculum-csv.mjs");
+  const guidedRows=parseCurriculumCsv(guidedCsv,["course","lesson_id","example_order","stage_order","stage_text"]);
+  const guidedRow=guidedRows.find(r=>r.course==="J277"&&r.lesson_id==="048"&&r.example_order==="1"&&r.stage_order==="4");
+  assert.ok(guidedRow&&guidedRow.stage_text.startsWith("Check the marks"));guidedRow.stage_text=guidedRow.stage_text.replace("Check the marks","Check the marksTEST ONLY: ");
+  const guidedKeys=Object.keys(guidedRows[0]),guidedQuote=s=>'"'+String(s).replaceAll('"','""')+'"';
+  const guidedBody=[guidedKeys.map(guidedQuote).join(","),...guidedRows.map(r=>guidedKeys.map(k=>guidedQuote(r[k])).join(","))].join("\n")+"\n";
+  let guidedRequests=0;const guidedErrors=[];
+  const guidedConsole=msg=>{if(msg.type()==="error")guidedErrors.push(msg.text());};
+  const guidedFailure=req=>guidedErrors.push(req.url()+": "+req.failure()?.errorText);
+  page.on("console",guidedConsole);page.on("requestfailed",guidedFailure);
   await page.route("**/data/database/we_do.csv",async route=>{
-   const response=await route.fetch(),body=await response.text();
-   const {parseCurriculumCsv}=await import("../../data/database/curriculum-csv.mjs");
-   const rows=parseCurriculumCsv(body,["course","lesson_id","example_order","stage_order","stage_text"]);
-   const row=rows.find(r=>r.course==="J277"&&r.lesson_id==="048"&&r.example_order==="1"&&r.stage_order==="4");
-   assert.ok(row&&row.stage_text.startsWith("Check the marks"));row.stage_text=row.stage_text.replace("Check the marks","Check the marksTEST ONLY: ");
-   const keys=Object.keys(rows[0]),quote=s=>'"'+String(s).replaceAll('"','""')+'"';
-   await route.fulfill({response,body:[keys.map(quote).join(","),...rows.map(r=>keys.map(k=>quote(r[k])).join(","))].join("\n")+"\n"});
+   guidedRequests++;
+   await route.fulfill({status:200,contentType:"text/csv; charset=utf-8",body:guidedBody});
   });
-  await page.goto(separateUrl+"?central-separate-guided=1#we-do",{waitUntil:"load"});
-  await page.locator('html[data-central-separate-guided="true"]').waitFor({state:"attached",timeout:30000});
+  try{
+   await page.goto(separateUrl+"?central-separate-guided=1#we-do",{waitUntil:"load"});
+   await page.locator('html[data-central-separate-guided="true"]').waitFor({state:"attached",timeout:30000});
+   await separateStage.first().waitFor({state:"attached",timeout:30000});
+   assert.ok(guidedRequests>0,"Guided preview did not request database CSV");
+  }catch(error){console.error("048 guided diagnostics",JSON.stringify({guidedRequests,guidedErrors}));throw error;}
+  finally{page.off("console",guidedConsole);page.off("requestfailed",guidedFailure);}
   assert.deepEqual(await separateStage.allTextContents(),separateBefore.map((s,i)=>i===3?"TEST ONLY: "+s:s));
   assert.deepEqual(await separateVisual(),separateVisualBefore);
   await page.unroute("**/data/database/we_do.csv");
