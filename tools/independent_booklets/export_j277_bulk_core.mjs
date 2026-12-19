@@ -12,6 +12,10 @@ const json=p=>JSON.parse(read(p)),hash=s=>createHash("sha256").update(s).digest(
 const registerPath="data/database/j277-core-preview-register.json",registry=json(registerPath);
 const sources=Object.fromEntries(Object.keys(curriculumFields).map(n=>[n,read("data/database/"+n+".csv")]));
 const index=indexCoreTables(sources),records=[];
+const printVocabRegisterPath="data/database/j277-print-vocabulary-register.json",printVocabRegister=json(printVocabRegisterPath);
+assert.equal(printVocabRegister.course,"J277");assert.equal(printVocabRegister.scope,"existing_gold_print_vocabulary_slots");
+assert.deepEqual(Object.keys(printVocabRegister.placements).sort(),Object.keys(registry.placements).filter(id=>Number(id)>=21).sort());
+let printVocabSlots=0,printVocabSelections=0;
 const exampleRegisterPath="data/database/j277-example-preview-register.json",exampleRegister=json(exampleRegisterPath);
 const exampleSources=Object.fromEntries(["i_do","we_do"].map(n=>[n,read("data/database/"+n+".csv")]));
 const exampleIndex=indexExampleTables(exampleSources);
@@ -22,6 +26,21 @@ for(const id of Object.keys(registry.placements)){
  const selected=applyCorePlacement(index,owner,placement);
  assert.deepEqual(selected,owner);
  const core={objectives:selected.o,new_learning:selected.c,vocabulary:selected.v};
+ const printVocabOrders=printVocabRegister.placements[id]||[];
+ // Existing approved Gold template renders the first four term placements.
+ // Record their identities independently of the full classroom vocabulary.
+ const vocabRows=index.vocabulary.get(id)||[];
+ const printVocabulary=printVocabOrders.map(order=>{
+  const matches=vocabRows.filter(r=>r.term_order===order);
+  assert.equal(matches.length,1,id+" unique Print vocabulary row");
+  return [matches[0].term,matches[0].definition];
+ });
+ if(Number(id)>=21){
+  assert.equal(new Set(printVocabOrders).size,printVocabOrders.length);
+  assert.deepEqual(printVocabulary,owner.v.slice(0,4),id+" existing Print vocabulary selection");
+  printVocabSlots+=printVocabulary.length;
+  if(owner.v.length>4)printVocabSelections++;
+ }
  const examplePlacement=registeredExamples(exampleRegister,id,selected);
  const examples=examplePlacement?applyExamplePlacements(exampleIndex,selected,examplePlacement):selected;
  assert.deepEqual(examples,selected,id+" existing example parity");
@@ -50,9 +69,11 @@ for(const id of Object.keys(registry.placements)){
  }
  const retrieval={id:"j277-"+id,provenance:{reference_register:"data/database/catchup.csv"},stages:[{questions,answers}]};
  if(Number(id)>=21)printRetrieval+=registered.length;
- records.push({id,core,placement,assessment:assessment.print,exampleFields,examplePlacements:placements,retrieval,retrievalRefs:registered,ownerPath,ownerHash:hash(read(ownerPath)),printStatus:Number(id)<21?"earlier_renderer_pending":"review_only"});
+ records.push({id,core,placement,printVocabOrders,printVocabulary,assessment:assessment.print,exampleFields,examplePlacements:placements,retrieval,retrievalRefs:registered,ownerPath,ownerHash:hash(read(ownerPath)),printStatus:Number(id)<21?"earlier_renderer_pending":"review_only"});
 }
 assert.equal(records.length,139);assert.equal(generatedLearn,126);
 mkdirSync("build/j277-core-print-source",{recursive:true});
-writeFileSync("build/j277-core-print-source/register.json",JSON.stringify({status:"review_only",sourceHashes:{[registerPath]:hash(read(registerPath)),[exampleRegisterPath]:hash(read(exampleRegisterPath)),[masterPath]:hash(read(masterPath)),...Object.fromEntries(Object.entries(exampleSources).map(([n,v])=>["data/database/"+n+".csv",hash(v)])),...Object.fromEntries([...Object.keys(coreFields),"do_now","catchup"].map(n=>["data/database/"+n+".csv",hash(sources[n])]))},records},null,2)+"\n");
+writeFileSync("build/j277-core-print-source/register.json",JSON.stringify({status:"review_only",sourceHashes:{[registerPath]:hash(read(registerPath)),[printVocabRegisterPath]:hash(read(printVocabRegisterPath)),[exampleRegisterPath]:hash(read(exampleRegisterPath)),[masterPath]:hash(read(masterPath)),...Object.fromEntries(Object.entries(exampleSources).map(([n,v])=>["data/database/"+n+".csv",hash(v)])),...Object.fromEntries([...Object.keys(coreFields),"do_now","catchup"].map(n=>["data/database/"+n+".csv",hash(sources[n])]))},records},null,2)+"\n");
+assert.equal(printVocabSelections,23);
+console.log("PRINT_VOCAB_SELECTION_SUMMARY "+JSON.stringify({lessons:Object.keys(printVocabRegister.placements).length,slots:printVocabSlots,capacitySelections:printVocabSelections}));
 console.log("CORE_SOURCE_SUMMARY "+JSON.stringify({classroom:records.length,generatedLearn,printRetrieval,printExampleStages,learnExamplePlacements,printEligible:records.filter(r=>r.printStatus==="review_only").length}));

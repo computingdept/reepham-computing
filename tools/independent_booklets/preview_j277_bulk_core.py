@@ -35,7 +35,12 @@ def main():
             core=record["core"]
             data["o"]=core["objectives"]
             data["c"]=core["new_learning"]+data["c"][len(owner["c"]):]
-            data["v"]=core["vocabulary"]
+            assert len(set(record["printVocabOrders"]))==len(record["printVocabOrders"])
+            assert record["printVocabulary"]==original["v"][:4]
+            data["v"]=copy.deepcopy(record["printVocabulary"])
+            # Verify the selected rows are the same original positions and
+            # content, not a new set chosen to fit the template.
+            assert data["v"]==[core["vocabulary"][int(i)-1] for i in record["printVocabOrders"]]
             assert {k:v for k,v in data.items() if k not in ("o","c","v")}=={k:v for k,v in original.items() if k not in ("o","c","v")}
             # Only existing model/guided placements are updated. Preserve
             # all other source tasks, visual assets and page layout.
@@ -61,6 +66,21 @@ def main():
             refs=connect(data,record["retrieval"],n)
             assert refs==record["retrievalRefs"],("Retrieval identity mismatch",id)
             assert data["printDoNow"][3]==original["printDoNow"][3]
+            # Compare the actual unchanged renderer with full vocabulary vs
+            # the explicitly selected rows. Existing first-page layout, text
+            # and other three pages must be pixel-identical.
+            if len(core["vocabulary"])>4:
+                full=copy.deepcopy(data)
+                full["v"]=core["vocabulary"]
+                with fitz.open(gold.MASTER) as before, fitz.open(gold.MASTER) as after:
+                    for i,(a,b) in enumerate(zip(before,after)):
+                        render=(gold.first,gold.second,gold.third,gold.fourth)[i]
+                        gold.header(a,n,full)
+                        gold.header(b,n,data)
+                        render(a,n,full,[])
+                        render(b,n,data,[])
+                        assert a.get_text()==b.get_text(),(id,"Print vocabulary text parity",i)
+                        assert a.get_pixmap().samples==b.get_pixmap().samples,(id,"Print vocabulary pixel parity",i)
             with fitz.open(gold.MASTER) as pdf:
                 assert len(pdf)==4
                 for i,page in enumerate(pdf):
@@ -70,7 +90,7 @@ def main():
                 pdf.save(dest,garbage=4,deflate=True)
             gold.validate(dest,n,data,issues)
             status="review_required" if issues else "automated_checks_passed_review_only"
-            records.append({"id":id,"status":status,"pdf":dest.name,"retrieval_refs":refs,"issues":issues})
+            records.append({"id":id,"status":status,"pdf":dest.name,"retrieval_refs":refs,"print_vocabulary_orders":record["printVocabOrders"],"vocabulary_omitted_from_print_selection":len(core["vocabulary"])-len(data["v"]),"issues":issues})
         except Exception as e:
             dest.unlink(missing_ok=True)
             records.append({"id":id,"status":"generation_failed","error":str(e)})
