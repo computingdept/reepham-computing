@@ -300,6 +300,19 @@ const next='"J277","155","3","'+replacement+'"';
   assert.equal(await page.locator("#next").isDisabled(),true);
   assert.equal(await summary.count(),0);
   console.log("PASS: existing Exit Summary objective and next-lesson cascade, final lesson and protected fallback.");
+  // A trace-table example has a distinct captured prose boundary.
+  await page.route("**/data/database/i_do.csv",async route=>{
+    const response=await route.fetch(),body=await response.text(),old="Initial valueLine 1 stores 4 in points.Trace table";
+    assert.ok(body.includes(old));
+    await route.fulfill({response,body:body.replace(old,"Initial valueTEST ONLY: Line 1 stores 4 in points.Trace table")});
+  });
+  await page.goto(origin+"/lessons/j277/lesson-059/index.html?central-expanded-code=1#i-do",{waitUntil:"domcontentloaded"});
+  const traceStage=page.locator("#i-do .ido-step").filter({hasText:"TEST ONLY: Line 1 stores 4 in points."});
+  await traceStage.first().waitFor({state:"attached",timeout:30000});
+  assert.ok((await traceStage.first().textContent()).includes("Trace table"));
+  assert.equal(await traceStage.first().locator("table").count(),1);
+  await page.unroute("**/data/database/i_do.csv");
+  console.log("PASS: expanded trace explanation uses central source without replacing its table.");
   assert.deepEqual(errors,[]);
   console.log("PASS: one intercepted database record changes both real browser routes; source file untouched.");
  }finally{await browser.close();}

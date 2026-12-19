@@ -35,3 +35,6 @@ Scope: isolated branch `central-delivery-j277-rollout-2026-12-19`. All existing 
 Run 50486419437: all five jobs green for examples.
 Run 50487343445: all five jobs green for assessment selection.
 Run 50488389854: Print, Catch Up, classroom passed; protected guided deck test corrected on next commit. Native result pending when recorded.
+
+## Subsequent progress
+Run 50488738779 all five jobs green: independent Learn/Print assessment source and protected Exit Summary checks validated. Added a preview adapter for 85 of the 133 code-owner-review stages (21 trace, 46 sizing, 18 suffix), awaiting validation; 48 still need specialist investigation. Protected records remain intentionally unchanged.

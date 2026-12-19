@@ -3545,6 +3545,10 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
      const result=await specialist.loadSpecialistExamples(String(number),data,fetch);
      data=result.data;centralSkillAnswer=result.skillAnswer;
    }
+   if(new URLSearchParams(location.search).get("central-expanded-code")==="1"){
+     const expanded=await import("/data/database/central-j277-expanded-code.mjs");
+     data=await expanded.loadExpandedCode(String(number),data,fetch);
+   }
    if(String(number)==="032"&&new URLSearchParams(location.search).get("central-delivery")==="1"){
      const central=await import("/data/database/shared-curriculum-read-model.mjs");
      const adapter=await import("/data/database/central-l032-core.mjs");
