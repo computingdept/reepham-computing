@@ -613,6 +613,8 @@ async function copyNotebookText(){
 }
 $("copyNotebookEntry").addEventListener("click",()=>j277CapturePilot?j277CaptureNotebook():copyNotebook());
 if(j277CapturePilot){
+ const pilotButton=$("copyNotebookEntry");pilotButton.append(document.createTextNode(" + screenshot"));
+ const pilotNotice=el("p","Screenshot pilot active — choose this tab when Chrome requests permission.","notebook-note");pilotNotice.id="j277CapturePilotNotice";$("notebookStatus").before(pilotNotice);
  const box=el("div",undefined,"notebook-copy-options"),imageButton=el("button","Copy screenshot separately"),textButton=el("button","Copy without screenshot");
  imageButton.id="j277CopyScreenshot";textButton.id="j277CopyWithoutScreenshot";imageButton.type=textButton.type="button";imageButton.hidden=textButton.hidden=true;
  box.append(imageButton,textButton);$("notebookStatus").after(box);
