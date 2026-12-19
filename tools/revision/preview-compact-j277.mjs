@@ -73,10 +73,11 @@ export function createOriginalDiagramReader(read,evaluate){
  if(typeof source!=="string"||source.split(anchor).length!==2)throw Error("Original diagram renderer export changed");
  const window={};
  evaluate(read("lessons/j277/year11-diagrams.js"),window);
- evaluate(source.replace(anchor,"window.J277Autumn2={renderDiagram:diagram};"),window);
+ evaluate(source.replace(anchor,"window.J277Autumn2={renderDiagram:diagram,upgradeVisuals:j277UpgradeVisuals};"),window);
  if(typeof window.J277Autumn2?.renderDiagram!=="function")throw Error("Original diagram renderer unavailable");
- return spec=>{
-  if(!(typeof spec==="string"&&/^nl-(character-codes|unicode|bitmap-grid|colour-depth|image-size|sound-sampling|sound-rate|sound-depth|sound-size|sound-compression)$/.test(spec))&&!(spec&&typeof spec==="object"&&["binary","hex"].includes(spec.y11)&&Number.isInteger(spec.focus)&&spec.focus>=0&&spec.focus<=3))throw Error("Unregistered renderer component");
+ return (spec,context)=>{
+  if(context?.upgrade){if(context.lessonId!=="086"||!Number.isInteger(context.index)||context.index<0||context.index>1)throw Error("Unregistered upgrade context");const lesson=JSON.parse(read("lessons/j277/autumn2-086.json"))["086"];if(JSON.stringify(lesson.visuals[context.index])!==JSON.stringify(spec))throw Error("Original descriptor mismatch");spec=window.J277Autumn2.upgradeVisuals(lesson,"086").visuals[context.index];}
+  if(!(typeof spec==="string"&&/^nl-(character-codes|unicode|bitmap-grid|colour-depth|image-size|sound-sampling|sound-rate|sound-depth|sound-size|sound-compression|shift-left|shift-right|shift-round-down|binary-overflow)$/.test(spec))&&!(spec&&typeof spec==="object"&&["binary","hex","addition"].includes(spec.y11)&&Number.isInteger(spec.focus)&&spec.focus>=0&&spec.focus<=3)&&!(context?.upgrade&&spec?.rich?.phase==="learning"&&["array","merge"].includes(spec.rich.family)))throw Error("Unregistered renderer component");
   const html=window.J277Autumn2.renderDiagram(spec);
   const svg=html?.match(/<svg\b[\s\S]*?<\/svg>/g);
   if(svg?.length!==1)throw Error("Expected one original SVG "+spec);
@@ -108,12 +109,23 @@ export function integrateRevisionVisuals(html,read,parse,manifest,visualSnapshot
   if(!owners.has(path))owners.set(path,JSON.parse(read(path)));
   const value=pointer.reduce((v,k)=>v?.[k],owners.get(path));
   if(x.renderer_ref&&(x.renderer_ref.path!=="lessons/j277/autumn2-rebuilt.js"||JSON.stringify(value)!==JSON.stringify(x.renderer_ref.component)||typeof renderDiagram!=="function"))throw Error("Renderer relationship mismatch "+x.asset_id);
-  const svg=x.renderer_ref?renderDiagram(value):value;
+  const svg=x.renderer_ref?renderDiagram(value,x.renderer_ref.upgrade?{upgrade:true,lessonId:x.lesson_id,index:pointer[2]}:undefined):value;
   const svgLabel=svg?.match(/aria-label="([^"]*)"/)?.[1]?.replace(/&(amp|lt|gt|quot|apos|#39);/g,(_,x)=>({amp:"&",lt:"<",gt:">",quot:'"',apos:"'","#39":"'"}[x]));
   if(typeof svg!=="string"||!svg.startsWith("<svg ")||!svg.endsWith("</svg>")||svgLabel!==x.label||/<script\b|<foreignObject\b|\son[a-z]+\s*=|(?:href|src)\s*=\s*["'](?:https?:|javascript:|\/\/)/i.test(svg))throw Error("Owner markup changed: "+x.asset_id);
   const f=`<figure class="revision-visual" data-asset-id="${e(x.asset_id)}">${x.sequence_id?`<img src="data:image/svg+xml,${encodeURIComponent(svg)}" alt="${e(x.label)}">`:svg}<figcaption>${e(x.label)} <small class="ref">L${e(x.lesson_id)} · ${e(x.asset_id)}</small></figcaption></figure>`;
   const key=x.section+":"+x.phase+":"+(x.phase==="new-learning"?(x.knowledge_anchor?"anchor:"+x.knowledge_anchor:"knowledge"):x.lesson_id+":"+x.example_order);
   const target=x.sequence_id?key+":stage:"+x.stage_order:key;figs.set(target,[...(figs.get(target)||[]),f]);seen.add(x.asset_id);records.push({asset_id:x.asset_id,section:x.section,lesson_id:x.lesson_id,phase:x.phase,owner_ref:x.owner_ref,status:x.status});
+ }
+ for(const group of manifest.knowledge_series||[]){
+  if(!group.insert_after)continue;
+  const cov=parse(read("data/database/j277_specification_coverage.csv"),["course","specification_ref","planned_retrieval_lesson_ids"]).filter(r=>r.course==="J277"&&r.specification_ref.startsWith(group.section+"."));
+  if(!cov.some(r=>r.planned_retrieval_lesson_ids.split(";").includes(group.lesson_id)))throw Error("Unverified retrieval relationship "+group.series_id);
+  const rows=parse(read("data/database/new_learning.csv"),["course","lesson_id","stage_order","stage_title","teaching_text","worked_text_example"]).filter(r=>r.course==="J277"&&r.lesson_id===group.lesson_id).sort((a,b)=>Number(a.stage_order)-Number(b.stage_order));
+  if(rows.length!==group.ordered_asset_ids.length||rows.some((r,i)=>Number(r.stage_order)!==i+1||!r.stage_title||!r.teaching_text))throw Error("Incomplete central recap "+group.series_id);
+  const recap='<div class="revision-knowledge-recap"><h4>Visual recap</h4>'+rows.map(r=>'<p><b>'+e(r.stage_title)+'</b> — '+e(r.teaching_text)+(r.worked_text_example?' '+e(r.worked_text_example):'')+' <small class="ref">new_learning#J277:'+e(r.lesson_id)+':'+e(r.stage_order)+'</small></p>').join("")+'</div>';
+  let count=0;
+  html=html.replace(/<section id="S([^"]+)">[\s\S]*?<\/section>/g,(block,s)=>s!==group.section?block:block.replace(/<p><b>[\s\S]*?<\/p>/g,p=>{if(!p.includes("new_learning#J277:"+group.insert_after+"</small>"))return p;count++;return p+recap;}));
+  if(count!==1)throw Error("Recap placement mismatch "+group.series_id);
  }
  for(const group of manifest.knowledge_series||[]){
   const owner=owners.get(group.owner_path)?.[group.lesson_id];
