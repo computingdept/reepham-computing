@@ -451,7 +451,14 @@ const next='"J277","155","3","'+replacement+'"';
   console.log("PASS: separate guided classroom check mutation, unchanged visuals and default route.");
   // Real combined flags on the same registered owner, preserving all
   // existing guided explanations, visuals, bank teaching additions and the original ordinary route.
-  const combinedConcepts=()=>page.locator("#new-learning .nl-stage").allTextContents();
+  // The shared phase controller removes redundant .nl-stage-count nodes
+  // asynchronously. Compare actual stage heading, full text and teaching
+  // visuals, not the transient duplicate display counter.
+  const combinedConcepts=()=>page.locator("#new-learning .nl-stage").evaluateAll(nodes=>nodes.map(node=>{
+   const copy=node.cloneNode(true);
+   copy.querySelectorAll(".nl-stage-count").forEach(counter=>counter.remove());
+   return copy.textContent;
+  }));
   const combinedConceptsBefore=await combinedConcepts();
   assert.equal(combinedConceptsBefore.length,5);
   assert.match(combinedConceptsBefore.at(-1),/Structure diagrams/);
