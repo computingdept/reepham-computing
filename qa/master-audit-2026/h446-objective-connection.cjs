@@ -53,8 +53,18 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
   assert.equal(await target.textContent(),r.objective_text);
   await page.goto(url(id)+"#overview",{waitUntil:"networkidle"});
   assert.equal(await target.textContent(),old);
-  await page.goto(url("036")+"?h446-central-objectives=1#overview",{waitUntil:"networkidle"});
-  assert.equal((await getReport(page)).protected,true);
+  // Guided 036 redirects to a specialist page with no normal lesson engine.
+  const protectedRequests=[];
+  page.on("request",r=>{if(r.url().includes("/central-h446-objective-connection.mjs"))protectedRequests.push(r.url());});
+  await page.goto(url("036")+"?h446-central-objectives=1#overview",{waitUntil:"domcontentloaded"});
+  await page.waitForURL("**/lesson-036/guided.html*");
+  await page.waitForLoadState("networkidle");
+  assert.equal(protectedRequests.length,0,"Protected guided route requested normal source connection");
+  assert.equal(await page.evaluate(()=>window.H446CentralObjectiveReport),undefined);
+  // Independently exercise the protected ID guard of the module itself.
+  const protectedResult=await page.evaluate(async()=>{const m=await import("/data/database/central-h446-objective-connection.mjs");return m.connectH446Objectives(document,"036",fetch);});
+  assert.equal(protectedResult.protected,true);
+  assert.deepEqual(protectedResult.connected,[]);
   await page.close();
   // Same unchanged presentation with the additional source connection enabled.
   const coreReports=[];

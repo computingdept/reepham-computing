@@ -9,3 +9,6 @@ Extend the same guarded source selector with a separate opt-in `?h446-central-co
 
 ## Browser test setup correction
 Runs 50532852025 and 50533059805 stopped before lesson runtime validation because navigating directly to a CSV triggered a Chromium download. The original authoring hash and register count assertions preceding navigation passed. Replace the audit navigation with an intercepted blank HTML document on the same local origin, allowing the existing read-only fetch and DOMParser audit to run. No change to production source selector, no relaxed assertions, no lesson or presentation edits. Defer I Do and We Do activation until these core browser checks have run. Next run pending.
+
+## Guided route validation correction
+Run 50534388926 reached line 57 after passing the original 298-route objective audit, all six objective runtime comparisons and intercepted objective mutation/default isolation. The test incorrectly waited for the ordinary lesson report on protected L036, whose index explicitly redirects to guided.html and does not load that engine. Verify the real redirect, no source-connection request, no report, and exercise the module's protected-ID guard separately. No production changes. Combined core browser checks still outstanding. CI pending.
