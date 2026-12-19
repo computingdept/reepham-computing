@@ -66,12 +66,13 @@ function splitQuestion(q){
 async function main(){
   const args=process.argv.slice(2);
   const pilot=args.length===3&&args[2]==='--central-pilot';
-  assert((args.length===2||pilot)&&args[0]==='--out','Usage: node tools/independent_booklets/export_catchup_source.cjs --out build/catchup-print-source [--central-pilot]');
+  const h446Central=args.length===3&&args[2]==='--h446-central';
+  assert((args.length===2||pilot||h446Central)&&args[0]==='--out','Usage: node tools/independent_booklets/export_catchup_source.cjs --out build/catchup-print-source [--central-pilot|--h446-central]');
   const builderPath='assets/j277-catchup-builder.js',modulePath='data/database/shared-curriculum-read-model.mjs';
   let builderText=read(builderPath),central=null,centralCalls=0;
-  if(pilot){
+  if(pilot||h446Central){
     central=await import('../../'+modulePath);
-    scope.location={search:'?curriculum=1&central-question=1&central-delivery=1'};
+    scope.location={search:pilot?'?curriculum=1&central-question=1&central-delivery=1':'?curriculum=1'};
     scope.URLSearchParams=URLSearchParams;
     scope.centralModule=async()=>{centralCalls++;return central;};
     const expression='await import("/data/database/shared-curriculum-read-model.mjs")';
@@ -83,14 +84,16 @@ async function main(){
   const out=path.resolve(ROOT,args[1]);
   assert(out.startsWith(path.join(ROOT,'build')+path.sep),'Review export must be under build/');
   fs.mkdirSync(out,{recursive:true});
-  const ids=pilot?[['j277',155]]:[...Array.from({length:164},(_,i)=>['j277',i+1]),...Array.from({length:160},(_,i)=>['h446',i+1]),...Array.from({length:140},(_,i)=>['h446',i+181])];
+  const ids=pilot?[['j277',155]]:[...(h446Central?[]:Array.from({length:164},(_,i)=>['j277',i+1])),...Array.from({length:160},(_,i)=>['h446',i+1]),...Array.from({length:140},(_,i)=>['h446',i+181])];
   const manifest={status:'review_only',reference_register:'data/database/catchup.csv',records:[],counts:{checked:0,exported:0,protected:0}};
   for(const [course,n] of ids){
     const id=pad(n),key=course+'-'+id;
     sourceHashes.clear();sourceTexts.clear();
-    if(pilot){for(const p of [builderPath,modulePath,'data/database/central-example-read-model.mjs','data/database/curriculum-csv.mjs','data/database/central-assessment-delivery.mjs','data/database/central-question-read-model.mjs','data/database/central-question-renderers.mjs'])sourceHashes.set(p,crypto.createHash('sha256').update(read(p)).digest('hex'));}
+    if(pilot||h446Central){for(const p of [builderPath,modulePath,'data/database/central-example-read-model.mjs','data/database/curriculum-csv.mjs','data/database/central-assessment-delivery.mjs','data/database/central-question-read-model.mjs','data/database/central-question-renderers.mjs'])sourceHashes.set(p,crypto.createHash('sha256').update(read(p)).digest('hex'));}
     const guarded=protectedIds[course].has(id);
+    const beforeCalls=centralCalls;
     const cfg=await resolve(course,n);
+    if(h446Central)assert(centralCalls===beforeCalls+(guarded?0:1),'H446 shared resolver eligibility '+key);
     assert(cfg.id===key&&cfg.stages.length===5&&cfg.stages[0].questions.length===4&&Number(cfg.pass_percent)===80,'Invalid Learn config '+key);
     assert(Boolean(cfg.curriculum_preview)===!guarded,'Incorrect protection '+key);
     manifest.counts.checked++;
@@ -143,7 +146,8 @@ async function main(){
     manifest.records.push({id:key,status:'exported_review_only',file:filename,questions:questionIds.size,mastery_questions:total});
     manifest.counts.exported++;
   }
-  assert(pilot?manifest.counts.checked===1&&manifest.counts.exported===1&&manifest.counts.protected===0:manifest.counts.checked===464&&manifest.counts.exported===453&&manifest.counts.protected===11,'Unexpected export coverage');
+  assert(pilot?manifest.counts.checked===1&&manifest.counts.exported===1&&manifest.counts.protected===0:h446Central?manifest.counts.checked===300&&manifest.counts.exported===298&&manifest.counts.protected===2:manifest.counts.checked===464&&manifest.counts.exported===453&&manifest.counts.protected===11,'Unexpected export coverage');
+  if(h446Central)assert(centralCalls===298,'Expected shared resolver for all eligible H446 exports');
   fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
   console.log('PRINT_SOURCE_SUMMARY '+JSON.stringify(manifest.counts));
 }

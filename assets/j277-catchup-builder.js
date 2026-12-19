@@ -119,7 +119,8 @@
     const legacy={meta,objectives,concepts,vocab,retrieval,questionRefs,authoredKnowledge,authoredVocabulary};
     // Isolated parity gate. Use the very same fetched source bytes for both paths.
     // Existing protected routes and all ordinary Learn routes remain unchanged.
-    const centralRequested=typeof location!=="undefined"&&new URLSearchParams(location.search).get("central-question")==="1";
+    const query=typeof location!=="undefined"?new URLSearchParams(location.search):null;
+    const centralRequested=query&&(query.get("central-question")==="1"||(course==="H446"&&query.get("curriculum")==="1"&&query.get("central-question")!=="0"));
     if(centralRequested){
       const central=await import("/data/database/shared-curriculum-read-model.mjs");
       const result=central.resolveCurriculumSources(sourceTexts,id,course);

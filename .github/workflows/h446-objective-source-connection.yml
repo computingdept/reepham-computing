@@ -19,7 +19,7 @@ jobs:
       - name: Strict change boundary
         run: |
           git diff --name-only 7987cc23669f84d5be55bc53e679ae292e18b1c5 HEAD | sort > /tmp/actual
-          printf '%s\n' '.github/workflows/h446-objective-source-connection.yml' 'assets/h446-lesson/lesson.js' 'assets/h446-y13/h446-you-do.js' 'assets/rhs-youdo/h446-lesson-prose-preview.mjs' 'qa/master-audit-2026/h446-youdo-connection.cjs' 'assets/h446-lesson/do-now.js' 'data/database/central-h446-donow-connection.mjs' 'qa/master-audit-2026/h446-donow-connection.cjs' 'data/database/central-h446-objective-connection.mjs' 'data/database/h446-exact-placement-provenance.json' 'data/database/h446-exact-placement-register.deflate' 'data/database/h446-source-connection-2026-12-19.md' 'qa/master-audit-2026/h446-objective-connection.cjs' | sort > /tmp/allowed
+          printf '%s\n' '.github/workflows/h446-objective-source-connection.yml' 'assets/h446-lesson/lesson.js' 'assets/j277-catchup-builder.js' 'tools/independent_booklets/export_catchup_source.cjs' 'data/database/verify-central-catchup-preview.mjs' 'qa/master-audit-2026/central-catchup-classroom.cjs' 'qa/master-audit-2026/h446-learn-print-source.cjs' 'assets/h446-y13/h446-you-do.js' 'assets/rhs-youdo/h446-lesson-prose-preview.mjs' 'qa/master-audit-2026/h446-youdo-connection.cjs' 'assets/h446-lesson/do-now.js' 'data/database/central-h446-donow-connection.mjs' 'qa/master-audit-2026/h446-donow-connection.cjs' 'data/database/central-h446-objective-connection.mjs' 'data/database/h446-exact-placement-provenance.json' 'data/database/h446-exact-placement-register.deflate' 'data/database/h446-source-connection-2026-12-19.md' 'qa/master-audit-2026/h446-objective-connection.cjs' | sort > /tmp/allowed
           diff /tmp/allowed /tmp/actual
       - name: Existing question model and placement parity
         run: |
@@ -46,3 +46,31 @@ jobs:
           path: |
             qa-output/h446-objective-connection/
             qa-output/h446-youdo-connection/
+
+  learn-print-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Complete curriculum selection parity
+        run: node data/database/verify-central-catchup-preview.mjs
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Learn and Print source verification
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/h446-learn-print.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          node qa/master-audit-2026/central-catchup-classroom.cjs
+          node qa/master-audit-2026/h446-learn-print-source.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h446-learn-print-source-review
+          path: |
+            qa-output/central-catchup/
+            build/h446-central-print-source/
