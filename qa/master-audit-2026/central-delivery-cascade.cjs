@@ -128,6 +128,41 @@ const next='"J277","155","3","'+replacement+'"';
     await page.unroute("**/data/database/objectives.csv");
   }
   console.log("PASS: representative bulk classroom previews consume the central objective; ordinary routes remain unchanged.");
+  // Mutate central fields without touching the legacy question banks.
+  await page.unroute("**/data/database/do_now.csv");
+  await page.route("**/data/database/do_now.csv",async route=>{
+    const response=await route.fetch();let body=await response.text();
+    const edit=(id,nextId,old,next)=>{
+      const start=body.indexOf('"'+id+'"'),end=body.indexOf('"'+nextId+'"',start);
+      assert.ok(start>=0&&end>start&&body.slice(start,end).includes(old));
+      body=body.slice(0,start)+body.slice(start,end).replace(old,next)+body.slice(end);
+    };
+    edit("J277-L032-Q1","J277-L032-Q2","A brute-force password attack tries","TEST ONLY: A brute-force password attack tries");
+    edit("J277-L032-Q2","J277-L032-Q3","Which transmission medium carries","TEST ONLY: Which transmission medium carries");
+    edit("J277-L032-Q3","J277-L032-Q4","Identify the links in a mesh","TEST ONLY: Identify the links in a mesh");
+    edit("J277-L032-Q4","J277-L033-Q1","Request the address","TEST ONLY: Request the address");
+    edit("J277-L129-Q4","J277-L130-Q1","// Main program","// TEST ONLY main program");
+    await route.fulfill({response,body});
+  });
+  await page.goto(origin+"/lessons/j277/lesson-032/index.html?central-do-now=1#do-now",{waitUntil:"domcontentloaded"});
+  await page.locator("#do-now .donow-question").filter({hasText:"TEST ONLY: A brute-force password attack tries"}).waitFor({state:"attached",timeout:30000});
+  await page.locator("#do-now .donow-question").filter({hasText:"TEST ONLY: Which transmission medium carries"}).waitFor({state:"attached",timeout:30000});
+  const q3=page.locator("#do-now .donow-review-answer").nth(2).locator(".lesson-stepper");
+  const q4=page.locator("#do-now .donow-review-answer").nth(3).locator(".lesson-stepper");
+  await q3.getByText("TEST ONLY: Identify the links in a mesh",{exact:true}).waitFor({state:"attached",timeout:30000});
+  await q4.getByText("TEST ONLY: Request the address",{exact:true}).waitFor({state:"attached",timeout:30000});
+  assert.ok(await q3.evaluate(n=>n.lessonStepper.step(1)));
+  assert.ok(await q4.evaluate(n=>n.lessonStepper.step(1)));
+  await page.goto(origin+"/lessons/j277/lesson-129/index.html?central-do-now=1#do-now",{waitUntil:"domcontentloaded"});
+  const erl=page.locator("#do-now .donow-review-answer").nth(3).locator('[data-stepper-type="j277-erl-stepper"]');
+  await erl.waitFor({state:"attached",timeout:30000});
+  assert.ok((await erl.textContent()).includes("TEST ONLY main program"));
+  assert.ok(await erl.evaluate(n=>n.lessonStepper.step(1)));
+  await page.goto(origin+"/lessons/j277/lesson-032/index.html?default-retrieval-check=1#do-now",{waitUntil:"domcontentloaded"});
+  await page.locator("#do-now .donow-question").filter({hasText:"A brute-force password attack tries"}).waitFor({state:"attached",timeout:30000});
+  assert.equal(await page.locator("#do-now").getByText("TEST ONLY:",{exact:false}).count(),0);
+  await page.unroute("**/data/database/do_now.csv");
+  console.log("PASS: bulk retrieval Q1/Q2/Q3/Q4 and ERL execution use central source; default routes retain existing content.");
   assert.deepEqual(errors,[]);
   console.log("PASS: one intercepted database record changes both real browser routes; source file untouched.");
  }finally{await browser.close();}

@@ -1,6 +1,15 @@
 /* Shared Do Now question sources and published-bank rendering for J277 and H446.
    Preserve authored fallback content, validation, fetch policies and initialization order. */
 
+// Existing renderers consume the same bank shape; opt-in only, no H446 changes.
+async function loadRetrievalBank(url,options,course,kind){
+  if(course==='j277'&&new URLSearchParams(location.search).get('central-do-now')==='1'){
+    const central=await import("/data/database/central-j277-retrieval.mjs");
+    return central.centralJ277BankResponse(kind,fetch);
+  }
+  return fetch(url,options);
+}
+
 /* J277 Year 10: each question and answer names the lesson in which
    its underlying knowledge was previously taught, with KS3 for L001. */
 function prepareJ277DoNowSourceLabels(){
@@ -176,7 +185,7 @@ function applyPublishedH446Q2(course='h446'){
   const reviewQuestion=review?.querySelector('.review-question')
     ||review?.querySelector(':scope > p');
   if(!cardQuestion||!reviewQuestion||!answerPanel)return;
-  fetch('../../../data/do-now/q2-published/'+course+'.json',{cache:'no-store'})
+  loadRetrievalBank('../../../data/do-now/q2-published/'+course+'.json',{cache:'no-store'},course,'q2')
     .then(response=>{
       if(!response.ok)throw Error('Published H446 Q2 bank unavailable');
       return response.json();
@@ -267,7 +276,7 @@ function applyReviewedH446Q34Sources(course='h446'){
   if(cards.length!==4||reviews.length!==4)return;
   const answerCards=[...(section.querySelectorAll('.donow-review-answer')||[])];
   if(answerCards.length!==4)return;
-  fetch('../../../data/do-now/'+course+'-q34-sources.json',{cache:'no-store'})
+  loadRetrievalBank('../../../data/do-now/'+course+'-q34-sources.json',{cache:'no-store'},course,'q34')
     .then(response=>{
       if(!response.ok)throw Error('H446 Q3/Q4 source bank unavailable');
       return response.json();
@@ -340,7 +349,7 @@ function applyPublishedJ277Q1(){
     ||review?.querySelector('.donow-review-question p');
   const reviewAnswer=review?.querySelector('.donow-review-answer');
   if(!prompt||!reviewPrompt||!reviewAnswer)return;
-  fetch('../../../data/do-now/q1-published/j277.json',{cache:'force-cache'})
+  loadRetrievalBank('../../../data/do-now/q1-published/j277.json',{cache:'force-cache'},'j277','q1')
     .then(response=>{
       if(!response.ok)throw Error('Published Q1 bank unavailable');
       return response.json();

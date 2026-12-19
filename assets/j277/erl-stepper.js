@@ -95,7 +95,9 @@ export async function installDoNowErlStepper(renderPanel){
   const match=location.pathname.match(/\/lessons\/j277\/lesson-(\d{3})(?:\/|\.html|$)/i);
   const section=document.getElementById('do-now');
   if(!match||!section)return;
-  const response=await fetch('../../../data/do-now/j277-q34-sources.json',{cache:'no-store'});
+  const response=new URLSearchParams(location.search).get('central-do-now')==='1'
+    ?await (await import("/data/database/central-j277-retrieval.mjs")).centralJ277BankResponse("q34",fetch)
+    :await fetch('../../../data/do-now/j277-q34-sources.json',{cache:'no-store'});
   if(!response.ok)return;
   const bank=await response.json();
   if(bank.course!=='j277'||bank.status!=='reviewed')return;
