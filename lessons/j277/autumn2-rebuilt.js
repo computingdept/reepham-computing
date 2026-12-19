@@ -3545,6 +3545,12 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
      const result=await specialist.loadSpecialistExamples(String(number),data,fetch);
      data=result.data;centralSkillAnswer=result.skillAnswer;
    }
+   if(new URLSearchParams(location.search).get("central-separate-guided")==="1"){
+     const guided=await import("/data/database/central-j277-separate-guided.mjs");
+     const result=await guided.loadSeparateGuided(String(number),data,fetch);
+     data=result.data;
+     if(result.connected)document.documentElement.dataset.centralSeparateGuided="true";
+   }
    if(new URLSearchParams(location.search).get("central-expanded-code")==="1"){
      const expanded=await import("/data/database/central-j277-expanded-code.mjs");
      data=await expanded.loadExpandedCode(String(number),data,fetch);

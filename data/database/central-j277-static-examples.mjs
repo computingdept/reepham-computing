@@ -26,7 +26,7 @@ export function describeStaticStages(doc,id,index){
     require(matches.length===1,"Static stage identity changed");
     const row=matches[0];
     const key=table+":"+row.example_order+":"+row.stage_order;
-    require(row.status==="rendered_review_pending"&&row.example_kind===(model?"model":"guided")&&row.prompt===prompt&&JSON.stringify(JSON.parse(row.authoring_source_paths))===JSON.stringify(["lessons/j277/lesson-"+id+"/index.html"]),"Static source or prompt changed "+key);
+    require(row.status==="rendered_review_pending"&&row.example_kind===(model?"model":"guided")&&row.prompt===prompt&&JSON.stringify(JSON.parse(row.authoring_source_paths))===JSON.stringify(["lessons/j277/lesson-"+id+"/index.html"]),"Static source or prompt changed "+id+" "+key+" "+JSON.stringify({captured:row.prompt,rendered:prompt,kind:row.example_kind,status:row.status,source:row.authoring_source_paths}));
     const nodes=parts(stage,"h2,p,pre,.key-result");
     const code=nodes.filter(n=>n.matches("pre")).map(n=>n.textContent.trim());
     require(JSON.stringify(JSON.parse(row.stage_code))===JSON.stringify(code)&&row.reference_code==="[]","Static calculation changed "+key);

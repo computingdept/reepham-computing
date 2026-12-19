@@ -389,6 +389,32 @@ const next='"J277","155","3","'+replacement+'"';
   await earlyAnswers.first().waitFor({state:"attached",timeout:30000});
   assert.deepEqual(await earlyAnswers.allTextContents(),originalAnswers);
   console.log("PASS: early shared model and guided answer mutation, visual and skill link retention, default isolation.");
+  // Guided classroom stage is distinct from the independent answer.
+  const separateUrl=origin+"/lessons/j277/lesson-048/index.html";
+  await page.goto(separateUrl+"#we-do",{waitUntil:"load"});
+  const separateStage=page.locator("#we-do .wedo-example:not(.skill-wedo-example) .j277-cpu-guided-step p");
+  await separateStage.first().waitFor({state:"attached",timeout:30000});
+  const separateBefore=await separateStage.allTextContents();
+  const separateVisual=()=>page.locator("#we-do svg").evaluateAll(nodes=>nodes.map(n=>n.textContent));
+  const separateVisualBefore=await separateVisual();
+  await page.route("**/data/database/we_do.csv",async route=>{
+   const response=await route.fetch(),body=await response.text();
+   const {parseCurriculumCsv}=await import("../../data/database/curriculum-csv.mjs");
+   const rows=parseCurriculumCsv(body,["course","lesson_id","example_order","stage_order","stage_text"]);
+   const row=rows.find(r=>r.course==="J277"&&r.lesson_id==="048"&&r.example_order==="1"&&r.stage_order==="4");
+   assert.ok(row&&row.stage_text.startsWith("Check the marks"));row.stage_text=row.stage_text.replace("Check the marks","Check the marksTEST ONLY: ");
+   const keys=Object.keys(rows[0]),quote=s=>'"'+String(s).replaceAll('"','""')+'"';
+   await route.fulfill({response,body:[keys.map(quote).join(","),...rows.map(r=>keys.map(k=>quote(r[k])).join(","))].join("\n")+"\n"});
+  });
+  await page.goto(separateUrl+"?central-separate-guided=1#we-do",{waitUntil:"load"});
+  await page.locator('html[data-central-separate-guided="true"]').waitFor({state:"attached",timeout:30000});
+  assert.deepEqual(await separateStage.allTextContents(),separateBefore.map((s,i)=>i===3?"TEST ONLY: "+s:s));
+  assert.deepEqual(await separateVisual(),separateVisualBefore);
+  await page.unroute("**/data/database/we_do.csv");
+  await page.goto(separateUrl+"#we-do",{waitUntil:"load"});
+  await separateStage.first().waitFor({state:"attached",timeout:30000});
+  assert.deepEqual(await separateStage.allTextContents(),separateBefore);
+  console.log("PASS: separate guided classroom check mutation, unchanged visuals and default route.");
   // Static binary lessons: validate every captured stage and all individual
   // mutations against their actual DOM, then intercept the two real CSVs.
   let staticMutations=0;
