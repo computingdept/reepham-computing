@@ -60,3 +60,23 @@ export function applyCorePlacement(index,lesson,placement){
  }
  return next;
 }
+
+export function registeredCorePlacement(registry,id){
+ require(registry?.course==="J277"&&registry.scope==="core_classroom_preview_only","Unknown core register");
+ if(!Object.hasOwn(registry.placements,id))return null;
+ const counts=registry.placements[id];
+ require(Array.isArray(counts)&&counts.length===3&&counts.every(n=>Number.isInteger(n)&&n>0),"Invalid registered core shape");
+ return {lesson_id:id,protected:false,renderer_family:"autumn2",components:Object.fromEntries(Object.entries(coreFields).map(([name,spec],i)=>[name,{status:"exact_match",owner_path:"lessons/j277/autumn2-"+id+".json",target:spec.target,orders:Array.from({length:counts[i]},(_,j)=>String(j+1))}]))};
+}
+export async function loadRegisteredCore(id,data,fetchSource){
+ const response=await fetchSource("/data/database/j277-core-preview-register.json",{cache:"no-store"});
+ if(!response.ok)throw Error("Core placement register unavailable");
+ const placement=registeredCorePlacement(await response.json(),id);
+ if(!placement)return {data,connected:false};
+ const sources=Object.fromEntries(await Promise.all(Object.keys(coreFields).map(async name=>{
+  const r=await fetchSource("/data/database/"+name+".csv",{cache:"no-store"});
+  if(!r.ok)throw Error("Core source unavailable "+name);
+  return [name,await r.text()];
+ })));
+ return {data:applyCorePlacement(indexCoreTables(sources),data,placement),connected:true};
+}

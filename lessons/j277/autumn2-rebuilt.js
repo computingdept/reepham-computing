@@ -3529,6 +3529,12 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
   fetch("../autumn2-"+from+".json?v="+encodeURIComponent(dataVersion),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Cannot load lesson data");return r.json()}).then(async all=>{
    let data=all[String(number)];if(!data)throw Error("Missing lesson "+number);
    await applyJ277Retrieval(data,number);
+   if(new URLSearchParams(location.search).get("central-core")==="1"&&!(["032","155"].includes(String(number))&&new URLSearchParams(location.search).get("central-delivery")==="1")){
+     const bulk=await import("/data/database/central-j277-bulk-core.mjs");
+     const result=await bulk.loadRegisteredCore(String(number),data,fetch);
+     data=result.data;
+     if(result.connected)document.documentElement.dataset.centralCore="true";
+   }
    if(String(number)==="032"&&new URLSearchParams(location.search).get("central-delivery")==="1"){
      const central=await import("/data/database/shared-curriculum-read-model.mjs");
      const adapter=await import("/data/database/central-l032-core.mjs");

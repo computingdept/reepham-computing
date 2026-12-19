@@ -100,6 +100,28 @@ const next='"J277","155","3","'+replacement+'"';
   assert.match(await page.locator(".catchup-threshold").innerText(),/80% mastery/);
   await page.screenshot({path:out+"/l032-learn.png"});
   console.log("PASS: L032 central modelled stage changes Lesson and Learn while specialist We Do remains.");
+  // Real browser mutations for representatives of the registered bulk route.
+  // The entire 139-entry register is checked by native exact parity tests.
+  await page.unroute("**/data/database/objectives.csv");
+  for(const id of ["003","031","100","164"]){
+    const original=fs.readFileSync("data/database/objectives.csv","utf8");
+    const prefix='"J277","'+id+'","1","',start=original.indexOf(prefix)+prefix.length;
+    assert.ok(start>=prefix.length);
+    const end=original.indexOf('"',start),text=original.slice(start,end);
+    assert.ok(text&&!text.includes("\n"));
+    const mutation="TEST ONLY: "+text;
+    await page.route("**/data/database/objectives.csv",async route=>{
+      const response=await route.fetch(),body=await response.text();
+      await route.fulfill({response,body:body.replace(prefix+text,prefix+mutation)});
+    });
+    await page.goto(origin+"/lessons/j277/lesson-"+id+"/index.html?central-core=1#overview",{waitUntil:"domcontentloaded"});
+    await page.locator("#overview .objectives li").filter({hasText:mutation}).waitFor({state:"attached",timeout:30000});
+    await page.goto(origin+"/lessons/j277/lesson-"+id+"/index.html?core-default-check=1#overview",{waitUntil:"domcontentloaded"});
+    await page.locator("#overview .objectives li").filter({hasText:text}).waitFor({state:"attached",timeout:30000});
+    assert.equal(await page.locator("#overview .objectives li").filter({hasText:mutation}).count(),0);
+    await page.unroute("**/data/database/objectives.csv");
+  }
+  console.log("PASS: representative bulk classroom previews consume the central objective; ordinary routes remain unchanged.");
   assert.deepEqual(errors,[]);
   console.log("PASS: one intercepted database record changes both real browser routes; source file untouched.");
  }finally{await browser.close();}

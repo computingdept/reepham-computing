@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
-import {indexCoreTables,inspectCorePlacement,applyCorePlacement,coreFields} from "./central-j277-bulk-core.mjs";
+import {indexCoreTables,inspectCorePlacement,applyCorePlacement,coreFields,registeredCorePlacement} from "./central-j277-bulk-core.mjs";
 const read=p=>readFileSync(new URL("../../"+p,import.meta.url),"utf8"),json=p=>JSON.parse(read(p));
 const inventory=json("data/database/j277-rollout-classification-2026-12-19.json");
 const sources=Object.fromEntries(Object.keys(coreFields).map(n=>[n,read("data/database/"+n+".csv")]));
@@ -46,3 +46,9 @@ const report={scope:"read_only_bulk_core_reconciliation",lessons:164,summary,all
 mkdirSync("qa-output/central-native",{recursive:true});
 writeFileSync("qa-output/central-native/j277-core-bulk-report.json",JSON.stringify(report,null,2)+"\n");
 console.log(JSON.stringify({lessons:164,summary,allCoreExact:allCore.length,allCoreAutumn2Eligible:eligible.length,mutationTests:mutations,activation:false},null,2));
+
+const registry=json("data/database/j277-core-preview-register.json");
+assert.deepEqual(Object.keys(registry.placements).sort(),eligible.map(r=>r.lesson_id).sort());
+for(const r of eligible)assert.deepEqual(registeredCorePlacement(registry,r.lesson_id).components,r.components);
+for(const r of records.filter(r=>!eligible.some(e=>e.lesson_id===r.lesson_id)))assert.equal(registeredCorePlacement(registry,r.lesson_id),null);
+console.log("PASS: all 139 registered classroom placements exactly match audited source relationships.");
