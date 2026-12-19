@@ -96,6 +96,20 @@ export function integrateRevisionVisuals(html,read,parse,manifest,visualSnapshot
   const key=x.section+":"+x.phase+":"+(x.phase==="new-learning"?(x.knowledge_anchor?"anchor:"+x.knowledge_anchor:"knowledge"):x.lesson_id+":"+x.example_order);
   const target=x.sequence_id?key+":stage:"+x.stage_order:key;figs.set(target,[...(figs.get(target)||[]),f]);seen.add(x.asset_id);records.push({asset_id:x.asset_id,section:x.section,lesson_id:x.lesson_id,phase:x.phase,owner_ref:x.owner_ref,status:x.status});
  }
+ for(const group of manifest.knowledge_series||[]){
+  const owner=owners.get(group.owner_path)?.[group.lesson_id];
+  if(!owner||!Array.isArray(owner.visuals)||owner.visuals.length!==group.ordered_asset_ids.length||new Set(group.ordered_asset_ids).size!==group.ordered_asset_ids.length)throw Error("Invalid knowledge series "+group.series_id);
+  let previous=-1;
+  const section=html.match(new RegExp('<section id="S'+group.section.replace(".","\\.")+'">([\\s\\S]*?)<\\/section>'))?.[1];
+  if(!section)throw Error("Missing series topic "+group.series_id);
+  for(const [index,id] of group.ordered_asset_ids.entries()){
+   const record=manifest.records.find(x=>x.asset_id===id);
+   if(!record||record.section!==group.section||record.lesson_id!==group.lesson_id||record.phase!=="new-learning"||record.knowledge_anchor!==group.lesson_id+":"+(index+1)||record.owner_ref.path!==group.owner_path||record.owner_ref.pointer[2]!==index)throw Error("Incomplete knowledge series "+group.series_id);
+   const position=section.indexOf("new_learning#J277:"+record.knowledge_anchor+"</small>");
+   if(position<=previous)throw Error("Knowledge sequence order mismatch "+group.series_id);
+   previous=position;
+  }
+ }
  let placed=0;
  const wrap=f=>`<div class="revision-visuals">${f.join("")}</div>`;
  html=html.replace(/<section id="S([^"]+)">[\s\S]*?<\/section>/g,(block,s)=>{
