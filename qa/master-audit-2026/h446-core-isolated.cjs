@@ -104,5 +104,45 @@ fs.mkdirSync(out,{recursive:true});
   await page.goto(url+"#overview",{waitUntil:"load"});await ready();
   assert.equal(await page.locator("html[data-h446-central-core]").count(),0);assert.deepEqual(await snapshot(),before);
   console.log("PASS: 001 exact core preview, three source changes, original markup/code/visuals and ordinary route preserved.");
+  // Exercise the existing published-bank renderer with canonical CSV
+  // inputs. Do not invent new markup or alter existing source labels.
+  for(const id of ["001","010","181","270"]){
+   const lessonUrl=origin+"/lessons/h446/lesson-"+id+"/index.html";
+   const section=page.locator("#do-now");
+   const readDoNow=()=>section.evaluate(n=>({
+    cards:[...n.querySelectorAll(".donow-questions .donow-question")].map(x=>x.textContent),
+    reviews:[...n.querySelectorAll(".donow-review-question,.donow-review-answer")].map(x=>x.textContent),
+    media:[...n.querySelectorAll("svg,pre,table")].map(x=>[x.tagName,x.textContent,x.getAttribute("aria-label")])
+   }));
+   const settled=async()=>{
+    await page.locator('#do-now[data-h446-q2-published="true"][data-h446-q34-reviewed="true"]').waitFor({state:"attached"});
+    await page.locator("#do-now .donow-questions .donow-question").first().locator("p").first().waitFor({state:"attached"});
+    await page.waitForLoadState("networkidle");
+   };
+   await page.goto(lessonUrl+"#do-now",{waitUntil:"load"});await settled();
+   const before=await readDoNow();
+   await page.goto(lessonUrl+"?h446-central-donow=1#do-now",{waitUntil:"load"});await settled();
+   assert.deepEqual(await readDoNow(),before,id+" Do Now preview parity");
+   if(id==="001"){
+    const rows=parseCurriculumCsv(fs.readFileSync("data/database/do_now.csv","utf8"),["course","lesson_id","question_number","question"]);
+    const q1=rows.find(r=>r.course==="H446"&&r.lesson_id===id&&r.question_number==="1");
+    q1.question=q1.question.replace("True or false? ","True or false? TEST ONLY: ");
+    const keys=Object.keys(rows[0]),q=s=>'"'+String(s).replaceAll('"','""')+'"';
+    const body=[keys.map(q).join(","),...rows.map(r=>keys.map(k=>q(r[k])).join(","))].join("\n")+"\n";
+    let requests=0;
+    await page.route("**/data/database/do_now.csv",route=>{requests++;return route.fulfill({status:200,contentType:"text/csv; charset=utf-8",body});});
+    await page.goto(lessonUrl+"?h446-central-donow=1&mutation=1#do-now",{waitUntil:"load"});await settled();
+    await page.locator("#do-now .donow-questions .donow-question").first().filter({hasText:"TEST ONLY:"}).waitFor({state:"attached"});
+    assert.ok(requests);
+    const after=await readDoNow(),expected=structuredClone(before);
+    expected.cards[0]=expected.cards[0].replace("True or false? ","True or false? TEST ONLY: ");
+    expected.reviews[0]=expected.reviews[0].replace("True or false? ","True or false? TEST ONLY: ");
+    assert.deepEqual(after,expected);
+    await page.unroute("**/data/database/do_now.csv");
+   }
+   await page.goto(lessonUrl+"#do-now",{waitUntil:"load"});await settled();
+   assert.deepEqual(await readDoNow(),before,id+" ordinary route preserved");
+  }
+  console.log("PASS: four H446 browser Do Now routes retain published question/answer text, C# working, diagrams, expected-results tables and ordinary delivery; isolated Q1 change.");
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

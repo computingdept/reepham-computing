@@ -13,4 +13,9 @@ const mutated=projectH446DoNow(csv.replace('True or false? '+old,'True or false?
 assert.equal(mutated.q1.lessons["001"].statement,next);
 const expected=structuredClone(banks);expected.q1.lessons["001"].statement=next;
 assert.deepEqual(mutated,expected);
-console.log("PASS: all 1200 H446 retrieval source relationships match existing banks; isolated Q1 mutation, 51 authored Q3 fallbacks retained.");
+const worked=Object.values(banks.q34.lessons).flatMap(x=>[x.q3,x.q4]).filter(x=>x?.replacement?.worked).map(x=>x.replacement.worked);
+assert.equal(worked.length,309);
+assert.equal(worked.filter(w=>w.final.tests).length,73);
+assert.equal(worked.filter(w=>!Object.hasOwn(w.final,"note")).length,187);
+assert.equal(Object.values(banks.q34.lessons).filter(x=>!x.q3?.replacement).length,51);
+console.log("PASS: all 1200 H446 retrieval source relationships match existing banks; 73 expected-results tables, 187 optional notes absent, 51 authored Q3 fallbacks retained.");

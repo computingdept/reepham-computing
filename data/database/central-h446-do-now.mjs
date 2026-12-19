@@ -30,7 +30,13 @@ export function projectH446DoNow(csv){
     const replacement={...source.replacement,question:r.question};
     if(r.format==="worked_answer"){
      const worked=JSON.parse(r.worked_answer_json);
-     need(worked.final?.value===r.answer&&worked.final?.note===r.explanation,"Worked final mismatch "+key);
+     // Both final-answer shapes are already authored: a scalar answer
+     // or expected-results table. Optional note/value fields are absent
+     // in JSON but represented by empty CSV fields.
+     const final=worked.final;
+     need(final&&typeof final.label==="string"&&
+       (typeof final.value==="string"||Array.isArray(final.tests?.columns)&&Array.isArray(final.tests?.rows))&&
+       (final.value??"")===r.answer&&(final.note??"")===r.explanation,"Worked final mismatch "+key);
      replacement.worked=worked;
     }else{
      need(r.format==="constructed_response","Unrecognized retrieval format "+key);
@@ -39,8 +45,14 @@ export function projectH446DoNow(csv){
     }
     // Code and question resources are represented in the same canonical row.
     // Keep exact structured source metadata; do not infer missing media.
-    if(source.replacement.questionCode)need(r.question_code,"Missing code "+key);
-    if(source.replacement.questionResources)need(r.question_resources_json,"Missing resources "+key);
+    if(source.replacement.questionCode||r.question_code){
+     need(r.question_code&&source.replacement.questionCode,"Missing code identity "+key);
+     replacement.questionCode=r.question_code;
+    }
+    if(source.replacement.questionResources||r.question_resources_json){
+     need(r.question_resources_json&&source.replacement.questionResources,"Missing resource identity "+key);
+     replacement.questionResources=JSON.parse(r.question_resources_json);
+    }
     projected={...source,replacement};
    }
    banks.q34.lessons[id]["q"+n]=projected;
