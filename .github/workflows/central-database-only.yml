@@ -29,3 +29,23 @@ jobs:
         with:
           name: database-only-relationship-report
           path: qa-output/central-database-only/
+  source-cascade:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node data/database/verify-database-only-freeze.mjs
+      - name: Existing scoped Lesson 155 delivery cascade
+        run: node data/database/verify-central-delivery-cascade.mjs
+      - name: Cross-course Learn and Print source isolation
+        run: node data/database/verify-database-only-cascade.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: database-only-cascade-report
+          path: qa-output/central-database-only-cascade/
