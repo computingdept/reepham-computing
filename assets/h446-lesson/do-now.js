@@ -1,3 +1,12 @@
+// Explicit branch-only preview; ordinary published banks remain unchanged.
+function h446DatabasePreview(){
+ const id=location.pathname.match(/\/lessons\/h446\/lesson-(\d{3})\/index\.html$/i)?.[1];
+ return id&&!["036","037"].includes(id)&&!(Number(id)>=161&&Number(id)<=180)&&new URLSearchParams(location.search).get("h446-central-donow")==="1";
+}
+function h446Bank(kind,url,cache,course="h446"){
+ if(course==="h446"&&h446DatabasePreview())return import("/data/database/central-h446-do-now.mjs").then(m=>m.loadH446DoNowBank(kind));
+ return fetch(url,{cache}).then(r=>{if(!r.ok)throw Error("Published retrieval bank unavailable");return r.json();});
+}
 /* Shared Do Now question sources and published-bank rendering for J277 and H446.
    Preserve authored fallback content, validation, fetch policies and initialization order. */
 
@@ -112,11 +121,7 @@ function applyPublishedH446Q1(){
   const prompt=first?.querySelector('p');
   const answerPrompt=review?.querySelector('.review-question')||review?.querySelector('p');
   if(!prompt||!answerPrompt||!answerPanel)return;
-  fetch('../../../data/do-now/q1-published/h446.json',{cache:'force-cache'})
-    .then(response=>{
-      if(!response.ok)throw Error('Published H446 Q1 bank unavailable');
-      return response.json();
-    }).then(bank=>{
+  h446Bank("q1",'../../../data/do-now/q1-published/h446.json','force-cache').then(bank=>{
       if(bank.status!=='published'||bank.course!=='h446')return;
       const entry=bank.lessons?.[id];
       if(!entry||typeof entry.statement!=='string'||typeof entry.correct!=='boolean'
@@ -176,11 +181,7 @@ function applyPublishedH446Q2(course='h446'){
   const reviewQuestion=review?.querySelector('.review-question')
     ||review?.querySelector(':scope > p');
   if(!cardQuestion||!reviewQuestion||!answerPanel)return;
-  fetch('../../../data/do-now/q2-published/'+course+'.json',{cache:'no-store'})
-    .then(response=>{
-      if(!response.ok)throw Error('Published H446 Q2 bank unavailable');
-      return response.json();
-    }).then(bank=>{
+  h446Bank("q2",'../../../data/do-now/q2-published/'+course+'.json','no-store',course).then(bank=>{
       if(bank.course!==course||bank.status!=='published')return;
       const entry=bank.lessons?.[id];
       if(!entry||typeof entry.question!=='string'||!entry.explanation
@@ -267,11 +268,7 @@ function applyReviewedH446Q34Sources(course='h446'){
   if(cards.length!==4||reviews.length!==4)return;
   const answerCards=[...(section.querySelectorAll('.donow-review-answer')||[])];
   if(answerCards.length!==4)return;
-  fetch('../../../data/do-now/'+course+'-q34-sources.json',{cache:'no-store'})
-    .then(response=>{
-      if(!response.ok)throw Error('H446 Q3/Q4 source bank unavailable');
-      return response.json();
-    }).then(async bank=>{
+  h446Bank("q34",'../../../data/do-now/'+course+'-q34-sources.json','no-store',course).then(async bank=>{
       if(bank.course!==course||bank.status!=='reviewed')return;
       const entry=bank.lessons?.[id];
       if(!entry)return;

@@ -91,7 +91,8 @@ fs.mkdirSync(out,{recursive:true});
    const body=[keys.map(q).join(","),...rows.map(r=>keys.map(k=>q(r[k])).join(","))].join("\n")+"\n";
    await page.route("**/data/database/"+table+".csv",route=>route.fulfill({status:200,contentType:"text/csv; charset=utf-8",body}));
   }
-  await page.goto(url+"?h446-central-core=1#overview",{waitUntil:"load"});
+  // Navigate to a different query URL, not the same document/fragment.
+  await page.goto(url+"?h446-central-core=1&mutation=1#overview",{waitUntil:"load"});
   await page.locator('html[data-h446-central-core="true"]').waitFor({state:"attached"});await ready();
   const expected=structuredClone(before);
   expected.objectives[0]="TEST ONLY: "+expected.objectives[0];
