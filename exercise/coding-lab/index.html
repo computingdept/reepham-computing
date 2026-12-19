@@ -536,7 +536,7 @@ function j277ImageData(blob){
 async function j277CompositeEvidence(c,editorBlob){
  const image=await createImageBitmap(editorBlob);
  try{
-  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),W=1440,pad=48,usable=W-pad*2;
+  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),W=800,pad=24,usable=W-pad*2;
   const ops=[];let y=pad;
   const ink="#20322b",muted="#52645a",green="#215846",line="#cbd8d0";
   const wrap=(value,width,font)=>{
@@ -554,40 +554,40 @@ async function j277CompositeEvidence(c,editorBlob){
    }
    return lines.length?lines:[""];
   };
-  function text(value,{font="26px Arial",color=ink,step=35,gap=12}={}){
+  function text(value,{font="17px Arial",color=ink,step=23,gap=7}={}){
    const rows=wrap(value,usable,font),top=y;
    ops.push(()=>{ctx.font=font;ctx.fillStyle=color;rows.forEach((v,i)=>ctx.fillText(v,pad,top+i*step));});
    y+=rows.length*step+gap;
   }
-  function section(title){y+=20;text(title,{font:"bold 30px Arial",color:green,step:38,gap:12});}
+  function section(title){y+=12;text(title,{font:"bold 21px Arial",color:green,step:27,gap:8});}
   function table(headers,rows,weights,marks=[]){
    const widths=weights.map(w=>usable*w/weights.reduce((a,b)=>a+b,0));let x=pad;
    const positions=widths.map(w=>{const left=x;x+=w;return left;});
    for(const [i,row] of [headers,...rows].entries()){
-    const font=i===0?"bold 23px Arial":"23px Arial",lh=31;
-    const cells=row.map((v,j)=>wrap(v,widths[j]-28,font));
-    const h=Math.max(49,...cells.map(a=>a.length*lh+22)),top=y;
+    const font=i===0?"bold 15px Arial":"15px Arial",lh=20;
+    const cells=row.map((v,j)=>wrap(v,Math.max(10,widths[j]-12),font));
+    const h=Math.max(32,...cells.map(a=>a.length*lh+12)),top=y;
     ops.push(()=>{
      ctx.fillStyle=i===0?"#e8f0eb":i%2===0?"#f6f8f6":"#ffffff";ctx.fillRect(pad,top,usable,h);
-     ctx.strokeStyle=line;ctx.lineWidth=1.5;
-     cells.forEach((cell,j)=>{if(i>0&&j===headers.length-1&&marks[i-1]){ctx.fillStyle=marks[i-1]==="Pass"?"#e4f4e9":marks[i-1]==="Fail"?"#fce8e7":"#f4f6f5";ctx.fillRect(positions[j],top,widths[j],h);}ctx.strokeRect(positions[j],top,widths[j],h);ctx.font=font;ctx.fillStyle=ink;cell.forEach((v,k)=>ctx.fillText(v,positions[j]+14,top+12+k*lh));});
+     ctx.strokeStyle=line;ctx.lineWidth=1;
+     cells.forEach((cell,j)=>{if(i>0&&j===headers.length-1&&marks[i-1]){ctx.fillStyle=marks[i-1]==="Pass"?"#e4f4e9":marks[i-1]==="Fail"?"#fce8e7":"#f4f6f5";ctx.fillRect(positions[j],top,widths[j],h);}ctx.strokeRect(positions[j],top,widths[j],h);ctx.font=font;ctx.fillStyle=ink;cell.forEach((v,k)=>ctx.fillText(v,positions[j]+6,top+6+k*lh));});
     });
     y+=h;
    }
-   y+=24;
+   y+=14;
   }
-  text("J277 · ERL CODING LAB",{font:"bold 24px Arial",color:green,step:32});
-  text(c.title,{font:"bold 43px Arial",step:54,gap:8});
-  text("Challenge "+c.id+" · "+levelNames[c.level]+" · "+new Date().toLocaleDateString("en-GB"),{font:"24px Arial",color:muted,step:32,gap:22});
+  text("J277 · ERL CODING LAB",{font:"bold 16px Arial",color:green,step:22});
+  text(c.title,{font:"bold 28px Arial",step:35,gap:5});
+  text("Challenge "+c.id+" · "+levelNames[c.level]+" · "+new Date().toLocaleDateString("en-GB"),{font:"16px Arial",color:muted,step:22,gap:12});
   text(c.story);
-  c.req.forEach((v,i)=>text((i+1)+". "+v,{font:"24px Arial",step:32,gap:5}));
+  c.req.forEach((v,i)=>text((i+1)+". "+v,{font:"16px Arial",step:22,gap:3}));
   section("1. Student code and output");
   const iw=Math.min(usable,image.width),ih=Math.round(image.height*iw/image.width),imageTop=y;
-  ops.push(()=>{ctx.drawImage(image,pad,imageTop,iw,ih);ctx.strokeStyle=line;ctx.strokeRect(pad,imageTop,iw,ih);});y+=ih+24;
-  text("Visible editor capture only; scroll and capture again if additional code is needed.",{font:"22px Arial",color:muted,step:30});
+  ops.push(()=>{ctx.drawImage(image,pad,imageTop,iw,ih);ctx.strokeStyle=line;ctx.strokeRect(pad,imageTop,iw,ih);});y+=ih+12;
+  text("Visible code and output only.",{font:"14px Arial",color:muted,step:19});
   const evidence=evidencePilot?labEvidence(c):null;
   section("2. Final / terminal testing");
-  text("Student-recorded actual output. Green = match; red = numeric mismatch; other wording needs review.",{font:"22px Arial",color:muted,step:30});
+  text("Green = match; red = numeric mismatch; neutral = review.",{font:"14px Arial",color:muted,step:19});
   const tests=sortedTests(c).map(({t,i})=>[t[2]||"Other",t[0],t[1],evidence?.tests[i]?.actual||"",evidence?.tests[i]?.result||""]);
   if(c.level>=3){const own=evidence?.own;tests.push(["My own test",own?.data||"","Not pre-set",own?.actual||"",own?.result||""]);}
   table(["Type","Input / action","Expected","Actual"],tests.map(row=>row.slice(0,4)),[17,25,29,29],tests.map(row=>row[4]));
@@ -597,10 +597,10 @@ async function j277CompositeEvidence(c,editorBlob){
    text(trace.question||"Trace the numbered program in Coding Lab.");
    const rows=trace.execution.map((n,i)=>[String(n),...trace.headers.slice(1).map((_,j)=>evidence?.trace[i]?.[j]||"")]);
    table(trace.headers,rows,trace.headers.map((_,i)=>i===0?0.6:1));
-   text("Blank entries are preserved; no model answers are substituted.",{font:"22px Arial",color:muted,step:30});
+   text("Blank entries are preserved; no model answers are substituted.",{font:"14px Arial",color:muted,step:19});
   }else text("No trace table available for this challenge.");
-  if(journeyPilot&&evidence){section("Learning journey");journeyEvidenceLines(evidence).slice(1).forEach(v=>text(v,{font:"24px Arial",step:32,gap:4}));}
-  section("Teacher feedback");y+=80;
+  if(journeyPilot&&evidence){section("Learning journey");journeyEvidenceLines(evidence).slice(1).forEach(v=>text(v,{font:"16px Arial",step:22,gap:3}));}
+  section("Teacher feedback");y+=48;
   const H=Math.ceil(y+pad);
   if(H>28000||W*H>40000000)throw Error("Evidence is too long for one image. Use the formatted text fallback.");
   canvas.width=W;canvas.height=H;ctx.textBaseline="top";ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);ops.forEach(draw=>draw());
