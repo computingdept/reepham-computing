@@ -29,3 +29,17 @@ Rollout gates:
 5. Validate J277 before H446 rollout; log unresolved relationships and teacher approvals.
 
 L155 is the only full central-delivery pilot at this point; broader existing Learn previews do not constitute full rollout. Assessment placement and exit ticket source reconciliation remain explicit work items.
+
+## Delivery-family classification
+
+The per-lesson metadata register records exact authoring paths, I Do/We Do stage and example counts, code presence, existing Q4 renderer signature, visual occurrence categories and assessment candidate IDs/approval/visual decisions. It contains no duplicated teaching prompts, answers or artwork. Classification groups (mutually exclusive; protected routes take precedence):
+
+- authored_learn: 29
+- generated_erl_execution: 50
+- generated_fallback_q4: 7
+- generated_specialist_widget: 10
+- generated_worked_stepper: 58
+- protected: 9
+- validated_pilot: 1
+
+30 distinct Q4 structural signatures. First candidate IDs are inventory examples, not approval or proof of compatibility. Before selecting representative lessons, compare exact authored source fields and live renderer output. Reproducible native inventory verifier checks the register against the current source snapshot, without publication or changes to any curriculum records. L155 pilot merged in PR #185; this branch remains isolated.
