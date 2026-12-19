@@ -24,6 +24,9 @@ async function build(input){
  return window.J277CatchupBuilder.buildCurriculumPreview("155");
 }
 const before=await build(sources);
+assert.equal(before.stages[3].writing.source_question_id,'RHS-J277-082');
+assert.equal(before.curriculum_preview.assessment.questions.length,3);
+assert.ok(before.stages[3].blocks.find(b=>b.codeModel).text.includes('if hasPurpose then'));
 const old='"J277","155","3","Apply relevant legislation and software licensing knowledge to scenarios."';
 const next='"J277","155","3","TEST ONLY: Apply legislation and software licensing to a scenario."';
 assert.ok(sources.objectives.includes(old));

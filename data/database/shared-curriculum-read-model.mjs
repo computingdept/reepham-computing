@@ -1,3 +1,4 @@
+export {loadPilotAssessment,projectAssessment} from "./central-assessment-delivery.mjs";
 import {parseCurriculumCsv} from "./curriculum-csv.mjs";
 export {parseCurriculumCsv};
 import {exampleFields,resolvePilotExamples,applyPilotExamples} from "./central-example-read-model.mjs";

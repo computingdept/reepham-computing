@@ -336,22 +336,26 @@ def third_required(p,n,d,issues):
 def third(p,n,d,issues):
     if required_visual(d):
         return third_required(p,n,d,issues)
-    P.t(p,"Think and write",45,76,15.2,True)
+    central=bool(d.get("centralAssessmentSchemes"))
+    P.t(p,"Think and write",45,76,13.2 if central else 15.2,True)
     sec(p,"Code First - Predict > Write > Test > Improve",101)
-    G.card(p,45,129,501,166,WHITE)
+    G.card(p,45,129,501,126 if central else 166,WHITE)
     k=d["printCode"]
     textblock(p,"YOUR TASK: "+k["q"],54,147,483,31,8.15,7.05,True,issues,"code-task")
-    textblock(p,k["code"],55,182,479,104,7.7,6.85,False,issues,"code-first")
-    P.t(p,"BLACK PEN: predict or complete the code; test, then improve.",45,298,8.0)
-    rule(p,320,2,step=16)
-    P.t(p,"For extended answers, continue on lined paper if needed.",45,352,7.6)
-    sec(p,"You Do - Independent exam questions",364)
+    textblock(p,k["code"],55,182,479,64 if central else 104,7.7,6.85,False,issues,"code-first")
+    P.t(p,"BLACK PEN: predict or complete the code; test, then improve.",45,260 if central else 298,8.0)
+    rule(p,278 if central else 320,2,step=16)
+    P.t(p,"For extended answers, continue on lined paper if needed.",45,306 if central else 352,7.6)
+    sec(p,"You Do - Independent exam questions",320 if central else 364)
     # Preserve the actual three lesson exam questions.  Reserve at least four
     # ruled lines for a six-marker rather than treating two lines as a pass.
     # Reflow the first two shorter tasks to free an expanded Q4 slot.
-    slots=[(385,448),(459,537),(548,663)] if any(
-        re.search(r"\[6\s+marks?\]",item[0],re.I) for item in d["e"][:3]
-    ) else [(385,461),(474,568),(582,656)]
+    if central:
+        slots=[(340,435),(445,525),(535,663)]
+    elif any(re.search(r"\[6\s+marks?\]",item[0],re.I) for item in d["e"][:3]):
+        slots=[(385,448),(459,537),(548,663)]
+    else:
+        slots=[(385,461),(474,568),(582,656)]
     for i,item in enumerate(d["e"][:3]):
         q=item[0].split("\n\nSource:")[0].strip()
         top,bottom=slots[i]
@@ -422,7 +426,7 @@ def fourth(p,n,d,issues):
         y=518+i*44
         P.t(p,"Q"+str(i+2),48,y,8.0,True)
         textblock(p,item[1],78,y,456,41,7.6,6.7,False,issues,"exam-answer-"+str(i+2))
-        P.tick(p,535,y-8)
+        if not d.get("centralAssessmentSchemes") or d["centralAssessmentSchemes"][i]!="banded":P.tick(p,535,y-8)
     sec(p,"Try the question again",657)
     P.t(p,"1. Copy the FULL question you found most difficult:",45,674,7.9,True)
     rule(p,688,2,step=14)
