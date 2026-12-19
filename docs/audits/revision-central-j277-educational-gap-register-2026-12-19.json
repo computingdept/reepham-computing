@@ -1,0 +1,336 @@
+{
+  "source_commit": "9e3ce8cefdad43231a1042f3efedc972cb2f0ae4",
+  "scope": "Bulk selected-concept screen and targeted educational review; not exhaustive semantic moderation",
+  "reference_library": {
+    "paper1": {
+      "file": "J277_Paper_1_Print_V4_REVIEW.pdf",
+      "pages": 291
+    },
+    "paper2": {
+      "file": "J277_Paper_2_Revision_Guide_V3.pdf",
+      "pages": 193
+    }
+  },
+  "screen": {
+    "total": 92,
+    "topic_evidence": 90,
+    "absent_terms": [
+      "real-time",
+      "TIER"
+    ],
+    "by_section": [
+      {
+        "section": "1.1",
+        "concepts": 6,
+        "topic_matches": 5
+      },
+      {
+        "section": "1.2",
+        "concepts": 10,
+        "topic_matches": 10
+      },
+      {
+        "section": "1.3",
+        "concepts": 14,
+        "topic_matches": 14
+      },
+      {
+        "section": "1.4",
+        "concepts": 8,
+        "topic_matches": 8
+      },
+      {
+        "section": "1.5",
+        "concepts": 6,
+        "topic_matches": 6
+      },
+      {
+        "section": "1.6",
+        "concepts": 8,
+        "topic_matches": 7
+      },
+      {
+        "section": "2.1",
+        "concepts": 7,
+        "topic_matches": 7
+      },
+      {
+        "section": "2.2",
+        "concepts": 14,
+        "topic_matches": 14
+      },
+      {
+        "section": "2.3",
+        "concepts": 9,
+        "topic_matches": 9
+      },
+      {
+        "section": "2.4",
+        "concepts": 2,
+        "topic_matches": 2
+      },
+      {
+        "section": "2.5",
+        "concepts": 8,
+        "topic_matches": 8
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "id": "G01",
+      "priority": "medium",
+      "spec": "1.1.3",
+      "reference": {
+        "paper": 1,
+        "pages": [
+          34,
+          35,
+          38
+        ]
+      },
+      "decision": "optional_enrichment_review",
+      "finding": "The reference explicitly explains dedicated input-process-output appliance examples, conditional real-time deadlines and avoiding absolute claims about interface, RAM or ROM. Real-time term absent from the five central teaching tables screened. Existing L127:4 defines the dedicated system; sensor example is already in guided practice. Retain existing content; consider a single additional contextual explanation, not mandatory new specification vocabulary.",
+      "central_evidence": [
+        {
+          "lesson": "008",
+          "order": "3",
+          "text": "Read Only Memory is non-volatile and commonly stores firmware or start-up instructions."
+        },
+        {
+          "lesson": "047",
+          "order": "2",
+          "text": "Inputs are supplied values such as length and width, a sensor reading or a selected option. Name exact values, rather than saying 'some data'."
+        },
+        {
+          "lesson": "096",
+          "order": "2",
+          "text": "ROM is non-volatile and typically stores essential firmware or startup instructions."
+        },
+        {
+          "lesson": "096",
+          "order": "4",
+          "text": "RAM is general working memory; ROM retains firmware; cache reduces repeated slower memory accesses."
+        },
+        {
+          "lesson": "127",
+          "order": "4",
+          "text": "A dedicated computer designed into another device for a limited/specific purpose."
+        },
+        {
+          "lesson": "152",
+          "order": "2",
+          "text": "RAM is volatile working memory; ROM non-volatile firmware; cache accelerates access."
+        }
+      ],
+      "proposed_action": "Review whether adding a short example and the deadline/variable device requirements caveat to an existing central record is proportionate. Do not present real-time as universal or compulsory."
+    },
+    {
+      "id": "G02",
+      "priority": "low",
+      "spec": "1.6.1",
+      "reference": {
+        "paper": 1,
+        "pages": [
+          234,
+          235,
+          236,
+          239
+        ]
+      },
+      "decision": "do_not_import_separate_framework_by_default",
+      "finding": "TIER is an older writing mnemonic, not missing subject knowledge. Central L141:4 already teaches balanced evaluation of stakeholders and L155:3 benefit/risk. Avoid competing with the existing marking/presentation conventions.",
+      "central_evidence": [
+        {
+          "lesson": "141",
+          "order": "4",
+          "text": "A balanced evaluation considers benefits, harms and who experiences each effect."
+        },
+        {
+          "lesson": "155",
+          "order": "3",
+          "text": "Evaluate benefit and risk for identified stakeholders."
+        }
+      ],
+      "proposed_action": "Retain existing extended-response conventions; compare model responses and marking coverage, not mnemonic names."
+    },
+    {
+      "id": "G03",
+      "priority": "medium",
+      "spec": "2.5.1",
+      "reference": {
+        "paper": 2,
+        "pages": [
+          151,
+          152
+        ]
+      },
+      "decision": "existing_content_core_projection_review",
+      "finding": "Assembler appears in a central guided stage, but not in core knowledge/vocabulary under that term. This is a projection/enrichment question rather than a confirmed specification gap.",
+      "central_evidence": [
+        {
+          "lesson": "091",
+          "order": "4",
+          "example": "1",
+          "text": "Trace the current lineStagePurposeTranslateMachine codeAn assembler translates assembly mnemonics; high-level source also requires translation."
+        }
+      ],
+      "proposed_action": "Check whether the existing guided explanation is sufficient; if necessary approve a central revision-eligible explanation without making assembler a mandatory OCR requirement."
+    },
+    {
+      "id": "G04",
+      "priority": "medium",
+      "spec": "2.5.2",
+      "reference": {
+        "paper": 2,
+        "pages": [
+          160,
+          161,
+          162
+        ]
+      },
+      "decision": "existing_content_consolidate",
+      "finding": "The reference names debugging tools and explains their uses. Central L093 and L148 cover the IDE, diagnostics, runtime, breakpoints and completion; some explicit tool names occur in examples. No independent rewrite needed.",
+      "central_evidence": [
+        {
+          "lesson": "148",
+          "order": "1",
+          "example": "1",
+          "text": "Set a breakpointSet a breakpointRun to the breakpointStep over the calculationLocate the logic errorCorrect and retestPause before line 3 so you can inspect the values before the calculation runs.Pause before line 3 so you can inspect the values before the calculation runs.The debugger pauses at line 3. The watch window should show subtotal = 6 and postage = 4.After line 3, total = 9. The inputs are correct, so the error must be in this calculation.Subtracting 1 reduces the correct sum of 10 to 9. Remove the subtraction.Run the corrected progra"
+        },
+        {
+          "lesson": "148",
+          "order": "2",
+          "example": "1",
+          "text": "Run to the breakpointSet a breakpointRun to the breakpointStep over the calculationLocate the logic errorCorrect and retestThe debugger pauses at line 3. The watch window should show subtotal = 6 and postage = 4.Pause before line 3 so you can inspect the values before the calculation runs.The debugger pauses at line 3. The watch window should show subtotal = 6 and postage = 4.After line 3, total = 9. The inputs are correct, so the error must be in this calculation.Subtracting 1 reduces the correct sum of 10 to 9. Remove the subtraction.Run the "
+        },
+        {
+          "lesson": "148",
+          "order": "3",
+          "example": "1",
+          "text": "Step over the calculationSet a breakpointRun to the breakpointStep over the calculationLocate the logic errorCorrect and retestAfter line 3, total = 9. The inputs are correct, so the error must be in this calculation.Pause before line 3 so you can inspect the values before the calculation runs.The debugger pauses at line 3. The watch window should show subtotal = 6 and postage = 4.After line 3, total = 9. The inputs are correct, so the error must be in this calculation.Subtracting 1 reduces the correct sum of 10 to 9. Remove the subtraction.Run"
+        },
+        {
+          "lesson": "148",
+          "order": "4",
+          "example": "1",
+          "text": "Locate the logic errorSet a breakpointRun to the breakpointStep over the calculationLocate the logic errorCorrect and retestSubtracting 1 reduces the correct sum of 10 to 9. Remove the subtraction.Pause before line 3 so you can inspect the values before the calculation runs.The debugger pauses at line 3. The watch window should show subtotal = 6 and postage = 4.After line 3, total = 9. The inputs are correct, so the error must be in this calculation.Subtracting 1 reduces the correct sum of 10 to 9. Remove the subtraction.Run the corrected progr"
+        },
+        {
+          "lesson": "148",
+          "order": "5",
+          "example": "1",
+          "text": "Correct and retestSet a breakpointRun to the breakpointStep over the calculationLocate the logic errorCorrect and retestRun the corrected program with the same inputs. The output is now 10.Pause before line 3 so you can inspect the values before the calculation runs.The debugger pauses at line 3. The watch window should show subtotal = 6 and postage = 4.After line 3, total = 9. The inputs are correct, so the error must be in this calculation.Subtracting 1 reduces the correct sum of 10 to 9. Remove the subtraction.Run the corrected program with "
+        },
+        {
+          "lesson": "093",
+          "order": "1",
+          "example": "1",
+          "text": "Trace the current lineIDE toolEvidenceEditorSyntax highlightingColours distinguish identifiers and literals while editing.Predict next: How can auto-completion help?"
+        },
+        {
+          "lesson": "093",
+          "order": "2",
+          "example": "1",
+          "text": "Trace the current lineIDE toolEvidenceAuto-completionSuggest quantitySuggestions can reduce typing mistakes.Predict next: Where should we pause execution?"
+        },
+        {
+          "lesson": "093",
+          "order": "4",
+          "example": "1",
+          "text": "Trace the current lineIDE toolEvidenceVariable watchprice = 6, quantity = 3Compare actual values with the expected calculation.Predict next: Why is the output wrong?"
+        },
+        {
+          "lesson": "093",
+          "order": "1",
+          "example": "2",
+          "text": "A breakpoint pauses execution. A variable watch shows current values so they can be compared with expected values."
+        },
+        {
+          "lesson": "148",
+          "order": "1",
+          "example": "2",
+          "text": "A breakpoint pauses execution at a chosen point. A variable watch displays values so they can be compared with expected values."
+        }
+      ],
+      "proposed_action": "Review glossary/skill selection for debugger, breakpoint, variable inspection and completion; reuse existing central examples where appropriate."
+    },
+    {
+      "id": "G05",
+      "priority": "low",
+      "spec": "2.3.1",
+      "reference": {
+        "paper": 2,
+        "pages": [
+          114,
+          116
+        ]
+      },
+      "decision": "already_covered",
+      "finding": "Sanitisation, validation and misuse prevention are already separately explained centrally; do not duplicate legacy material.",
+      "central_evidence": [
+        {
+          "lesson": "123",
+          "order": "2",
+          "text": "Input sanitisation Sanitisation means removing or safely handling unwanted characters when appropriate. For example, remove accidental spaces around a username if the rules allow it."
+        }
+      ],
+      "proposed_action": "Retain central content; ensure both explanations are selected for topic revision."
+    },
+    {
+      "id": "G06",
+      "priority": "low",
+      "spec": "1.6.1",
+      "reference": {
+        "paper": 1,
+        "pages": [
+          239,
+          241
+        ]
+      },
+      "decision": "already_covered_with_precision_review",
+      "finding": "The reference clarifies consent is not the sole lawful basis. Central legal teaching already states a lawful basis is required. Check whether a narrowly worded consent clarification adds value; do not treat the legacy guide as current legal authority.",
+      "central_evidence": [
+        {
+          "lesson": "041",
+          "order": "1",
+          "text": "Why data protection law exists The UK Data Protection Act 2018 sits alongside the UK GDPR framework and protects individuals when organisations handle personal data. Organisations must have a lawful basis for processing."
+        }
+      ],
+      "proposed_action": "No law changes or additions without current source verification and teacher review."
+    },
+    {
+      "id": "G07",
+      "priority": "high",
+      "spec": "all",
+      "reference": {
+        "paper": 1,
+        "pages": [
+          5,
+          8,
+          9,
+          21,
+          34,
+          235,
+          236
+        ]
+      },
+      "decision": "visual_relationship_blocker",
+      "finding": "Reference illustrations and analogies may aid independent revision. The current generator embeds zero visuals because registered revision consumer permissions are absent. This is not evidence that the source artwork is missing.",
+      "central_evidence": {
+        "prior_revision_qa": "docs/audits/revision-central-j277-consolidation-qa.json",
+        "relevant_occurrences": 1145,
+        "owner_verified": 8,
+        "approved_for_revision": 0
+      },
+      "proposed_action": "Bulk reconcile source owner and revision consumer permissions; no legacy image copying or manual visual duplication."
+    }
+  ],
+  "limitations": [
+    "92 selected reference concepts are not a complete specification checklist; term presence does not prove educational equivalence.",
+    "Local Paper 2 copy differs from published repository size, exact reference-version parity not established.",
+    "No comprehensive exam-question-type or illustration-equivalence moderation was performed.",
+    "No external material inserted in revision generator or central records.",
+    "No new specification requirement inferred from optional legacy terminology."
+  ]
+}
