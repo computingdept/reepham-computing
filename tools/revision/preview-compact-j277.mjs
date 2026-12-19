@@ -220,4 +220,42 @@ export function consolidateRevisionKnowledge(html,manifest,visual,snapshot){
  html=html.replace("</style>",".revision-crossref{font-size:14px;border-left:3px solid #85b9c5;padding-left:8px}@media print{.revision-crossref{font-size:9pt;break-inside:avoid}}</style>");
  return {html,audit};
 }
-const [root,html,audit,sha,visualRoot,visualSha]=process.argv.slice(2);if(!root||!html||!audit||!sha||!visualRoot||!visualSha)throw Error("Usage: PINNED_TEACHING_ROOT NEW_HTML NEW_AUDIT TEACHING_COMMIT PINNED_VISUAL_ROOT VISUAL_COMMIT");const selection=JSON.parse(readFileSync(new URL("./j277-compact-model-selection.json",import.meta.url),"utf8"));const visualSelection=JSON.parse(readFileSync(new URL("./j277-central-visual-selection.json",import.meta.url),"utf8"));const result=buildCompact(p=>readFileSync(resolve(root,p),"utf8"),parseCurriculumCsv,sha,selection);const visualRead=p=>readFileSync(resolve(visualRoot,p),"utf8");const originalRenderer=visualSelection.records.some(x=>x.renderer_ref)?createOriginalDiagramReader(visualRead,(source,window)=>runInNewContext(source,{window},{timeout:2000})):undefined;const integrated=integrateRevisionVisuals(result.html,visualRead,parseCurriculumCsv,visualSelection,visualSha,originalRenderer);result.meta.visual_inventory.revision_embedded=integrated.records.length;result.meta.visual_selection={source_commit:integrated.visual_source_commit,records:integrated.records};result.meta.holds=result.meta.holds.map(t=>t.startsWith("All artwork withheld")?"Only registered revision-use SVGs embedded for teacher review; remaining artwork held.":t);const consolidation=JSON.parse(readFileSync(new URL("./j277-knowledge-consolidation.json",import.meta.url),"utf8"));const compact=consolidateRevisionKnowledge(integrated.html,consolidation,visualSelection,sha);result.meta.knowledge_consolidation=compact.audit;writeFileSync(html,compact.html,{flag:"wx"});writeFileSync(audit,JSON.stringify(result.meta,null,2)+"\n",{flag:"wx"});
+export function addCompactCodeExamples(html,read,parse,manifest,snapshot){
+ if(manifest.course!=="J277"||manifest.source_commit!==snapshot||manifest.status!=="teacher_review_only")throw Error("Supplemental selection requires pinned source");
+ const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+ const rows=parse(read("data/database/i_do.csv"),["course","lesson_id","example_order","stage_order","prompt","stage_text","stage_code","reference_code","reference_visuals","stage_visuals"]).filter(r=>r.course==="J277");
+ const coverage=parse(read("data/database/j277_specification_coverage.csv"),["course","specification_ref","planned_teaching_lesson_ids"]).filter(r=>r.course==="J277");
+ const protectedIds=new Set(JSON.parse(read("data/database/j277-rollout-classification-2026-12-19.json")).records.filter(r=>r.protected).map(r=>r.lesson_id));
+ const audit=[],seen=new Set(),blocks=new Map();
+ for(const item of manifest.records){
+  const match=item.model.match(/^i_do:(\d{3}):(\d+)$/);if(!match||seen.has(item.model)||item.presentation!=="final_code_with_source_step_explanations")throw Error("Invalid supplemental model");
+  const [,id,example]=match;
+  if(protectedIds.has(id)||!coverage.some(r=>r.specification_ref.startsWith(item.section+".")&&r.planned_teaching_lesson_ids.split(";").includes(id)))throw Error("Unverified model relationship "+id);
+  const stages=rows.filter(r=>r.lesson_id===id&&r.example_order===example).sort((a,b)=>Number(a.stage_order)-Number(b.stage_order));
+  if(stages.length!==4||stages.some((r,i)=>Number(r.stage_order)!==i+1||r.prompt!==stages[0].prompt||!r.prompt||JSON.parse(r.reference_visuals||"[]").length||JSON.parse(r.stage_visuals||"[]").length||JSON.parse(r.reference_code||"[]").length||JSON.parse(r.stage_code||"[]").length!==1))throw Error("Incomplete or visual-dependent model "+id);
+  const final=JSON.parse(stages.at(-1).stage_code)[0];
+  const flat=s=>s.replace(/\s+/g,"");
+  const explanations=stages.map((r,i)=>{
+   const fragment=JSON.parse(r.stage_code)[0];
+   if(!final.startsWith(fragment))throw Error("Noncumulative code "+id);
+   const pos=r.stage_text.indexOf("CONSTRUCT "+(i+1)+" OF "+stages.length+" · ");
+   if(pos<0||flat(r.stage_text.slice(0,pos))!==flat("OCR ERL"+fragment))throw Error("Unresolved source text prefix "+id+":"+i);
+   const text=r.stage_text.slice(pos).replace(/^CONSTRUCT \d+ OF \d+ · /,"");
+   if(!text.trim())throw Error("Missing explanation");
+   return '<li>'+e(text)+' <small class="ref">i_do#J277:'+id+':'+example+':'+r.stage_order+'</small></li>';
+  });
+  const htmlBlock='<article class="worked revision-code-example" data-model="'+item.model+'"><p class="note">I Do · <a href="https://rhsccs.org/lessons/j277/lesson-'+id+'/index.html">Lesson '+id+'</a></p><b>'+e(stages[0].prompt)+'</b><pre>'+e(final)+'</pre><ol>'+explanations.join("")+'</ol></article>';
+  blocks.set(item.section,[...(blocks.get(item.section)||[]),htmlBlock]);seen.add(item.model);audit.push({section:item.section,model:item.model,stages:stages.map(r=>r.stage_order),code_source:"final stage",status:"teacher_review_only"});
+ }
+ let placed=0;
+ html=html.replace(/<section id="S([^"]+)">[\s\S]*?<\/section>/g,(block,s)=>{
+  const b=blocks.get(s)||[];if(!b.length)return block;
+  if(!block.includes("<h3>Common Misconceptions</h3>"))throw Error("Missing example placement");
+  for(const item of manifest.records.filter(x=>x.section===s)){const [,id,ex]=item.model.split(":");if(block.includes("i_do#J277:"+id+":"+ex+":"))throw Error("Duplicate selected model");}
+  placed+=b.length;
+  return block.replace("<h3>Common Misconceptions</h3>",()=>b.join("")+"<h3>Common Misconceptions</h3>");
+ });
+ if(placed!==manifest.records.length)throw Error("Missing examples");
+ return {html,audit};
+}
+const [root,html,audit,sha,visualRoot,visualSha]=process.argv.slice(2);if(!root||!html||!audit||!sha||!visualRoot||!visualSha)throw Error("Usage: PINNED_TEACHING_ROOT NEW_HTML NEW_AUDIT TEACHING_COMMIT PINNED_VISUAL_ROOT VISUAL_COMMIT");const selection=JSON.parse(readFileSync(new URL("./j277-compact-model-selection.json",import.meta.url),"utf8"));const visualSelection=JSON.parse(readFileSync(new URL("./j277-central-visual-selection.json",import.meta.url),"utf8"));const result=buildCompact(p=>readFileSync(resolve(root,p),"utf8"),parseCurriculumCsv,sha,selection);const visualRead=p=>readFileSync(resolve(visualRoot,p),"utf8");const originalRenderer=visualSelection.records.some(x=>x.renderer_ref)?createOriginalDiagramReader(visualRead,(source,window)=>runInNewContext(source,{window},{timeout:2000})):undefined;const integrated=integrateRevisionVisuals(result.html,visualRead,parseCurriculumCsv,visualSelection,visualSha,originalRenderer);result.meta.visual_inventory.revision_embedded=integrated.records.length;result.meta.visual_selection={source_commit:integrated.visual_source_commit,records:integrated.records};result.meta.holds=result.meta.holds.map(t=>t.startsWith("All artwork withheld")?"Only registered revision-use SVGs embedded for teacher review; remaining artwork held.":t);const consolidation=JSON.parse(readFileSync(new URL("./j277-knowledge-consolidation.json",import.meta.url),"utf8"));const compact=consolidateRevisionKnowledge(integrated.html,consolidation,visualSelection,sha);result.meta.knowledge_consolidation=compact.audit;const extra=JSON.parse(readFileSync(new URL("./j277-supplemental-code-models.json",import.meta.url),"utf8"));const expanded=addCompactCodeExamples(compact.html,p=>readFileSync(resolve(root,p),"utf8"),parseCurriculumCsv,extra,sha);result.meta.supplemental_models=expanded.audit;writeFileSync(html,expanded.html,{flag:"wx"});writeFileSync(audit,JSON.stringify(result.meta,null,2)+"\n",{flag:"wx"});
