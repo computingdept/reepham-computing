@@ -202,16 +202,31 @@ const next='"J277","155","3","'+replacement+'"';
     assert.ok(body.includes(old));await route.fulfill({response,body:body.replace(old,"TEST ONLY: "+old)});
   });
   await page.goto(origin+"/lessons/j277/lesson-019/index.html?central-specialist-examples=1#i-do",{waitUntil:"domcontentloaded"});
-  await page.locator("#i-do").getByText("TEST ONLY: First obtain the club name, then display it. The input instruction must run before the output.",{exact:true}).waitFor({state:"attached",timeout:30000});
-  await page.locator("#i-do").getByText("// Input comes before output",{exact:true}).waitFor({state:"attached",timeout:30000});
+  try{
+    const expected="TEST ONLY: First obtain the club name, then display it. The input instruction must run before the output.";
+    await page.waitForFunction(()=>document.querySelector("#i-do")||document.body.textContent.includes("Lesson could not load:"),{},{timeout:30000});
+    assert.ok(await page.locator("#i-do").count(),await page.locator("body").innerText());
+    // Fixed-code layouts contain invisible measuring copies of every
+    // explanation. Check the actual stage paragraph, not those copies.
+    await page.locator("#i-do .ido-step p").filter({hasText:expected}).first().waitFor({state:"attached",timeout:10000});
+    assert.equal(await page.locator("#i-do .ido-step p").filter({hasText:expected}).first().textContent(),expected);
+    assert.ok((await page.locator("#i-do .j277-model-result code").first().textContent()).includes("// Input comes before output"));
+  }catch(error){
+    fs.writeFileSync(out+"/specialist-019.html",await page.content());
+    await page.screenshot({path:out+"/specialist-019-failure.png"});
+    throw error;
+  }
   await page.unroute("**/data/database/i_do.csv");
   await page.route("**/data/database/we_do.csv",async route=>{
     const response=await route.fetch(),body=await response.text();
-    const old="32 + 8 + 4 + 1 = 45.";
-    assert.ok(body.includes(old));await route.fulfill({response,body:body.replace(old,"TEST ONLY: "+old)});
+    const old="32 + 8 + 4 + 1 = 45.",start=body.indexOf('"J277","100","4","1",'),end=body.indexOf('"J277","101"',start);
+    assert.ok(start>=0&&end>start);
+    const record=body.slice(start,end);
+    assert.ok(record.includes('"'+old+'"'));
+    await route.fulfill({response,body:body.slice(0,start)+record.replace('"'+old+'"','"TEST ONLY: '+old+'"')+body.slice(end)});
   });
   await page.goto(origin+"/lessons/j277/lesson-100/index.html?central-specialist-examples=1#we-do",{waitUntil:"domcontentloaded"});
-  await page.locator("#we-do .skill-wedo-result").getByText("TEST ONLY: 32 + 8 + 4 + 1 = 45.",{exact:true}).waitFor({state:"attached",timeout:30000});
+  await page.locator("#we-do .skill-wedo-result").filter({hasText:"TEST ONLY: 32 + 8 + 4 + 1 = 45."}).waitFor({state:"attached",timeout:30000});
   await page.locator("#we-do").getByRole("link",{name:"Practise Conversion grid →"}).waitFor({state:"attached",timeout:30000});
   await page.unroute("**/data/database/we_do.csv");
   console.log("PASS: specialist explanation and appended skill answer changes retain executable ERL and skill link.");
