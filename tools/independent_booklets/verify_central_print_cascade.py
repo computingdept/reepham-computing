@@ -58,5 +58,29 @@ def main():
     result["source_sha256"]=hashlib.sha256(before).hexdigest()
     (OUT/"cascade-report.json").write_text(json.dumps(result,indent=2)+"\n")
     print(json.dumps(result,indent=2))
+    verify_example()
+def verify_example():
+    source=ROOT/"data/database/i_do.csv"
+    before=source.read_bytes()
+    old=b"Understand the problemOff-site backups can support data recovery."
+    new=b"Understand the problemTEST ONLY: Off-site backups support recovery."
+    rows=before.splitlines(keepends=True)
+    matches=[r for r in rows if r.startswith(b'"J277","155","1","1",') and old in r]
+    assert len(matches)==1
+    try:
+        source.write_bytes(before.replace(matches[0],matches[0].replace(old,new),1))
+        run("node","tools/independent_booklets/export_catchup_source.cjs","--out","build/central-print-cascade/example-source","--central-pilot")
+        run(sys.executable,"tools/independent_booklets/preview_central_print_pilot.py","--source","build/central-print-cascade/example-source","--out","build/central-print-cascade/example-render")
+        report=json.loads((OUT/"example-render/report.json").read_text())
+        assert not report["outputs"]["central"]["issues"],report["outputs"]["central"]["issues"]
+        with fitz.open(ORIGINAL) as prior,fitz.open(OUT/"example-render/J277_Lesson_155_central_REVIEW.pdf") as changed:
+            assert len(prior)==len(changed)==4
+            assert "TEST ONLY: Off-site backups support recovery." in normalized(changed[1].get_text())
+            differences=[i+1 for i in range(4) if prior[i].get_pixmap(alpha=False).samples!=changed[i].get_pixmap(alpha=False).samples]
+            assert differences==[2],differences
+    finally:
+        source.write_bytes(before)
+    assert source.read_bytes()==before
+    (OUT/"example-cascade-report.json").write_text(json.dumps({"record":"i_do.csv#J277:155:1:1:stage_text","pdf_changed_pages":differences,"source_restored":True},indent=2)+"\n")
 if __name__=="__main__":
     main()

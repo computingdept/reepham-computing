@@ -73,6 +73,30 @@ const q4Class=central.applyPilotClassroom(data,central.resolvePilotDelivery(q4Ch
 assert.equal(q4Class.doNowItems[3].question,q4Learn.stages[0].questions[3].prompt);
 assert.ok(q4Class.doNowItems[3].question.startsWith("TEST ONLY:"));
 assert.deepEqual(q4Learn.stages[0].questions.slice(0,3),before.stages[0].questions.slice(0,3));
+function editStage(name,stage,old,next){
+ const prefix='"J277","155","1","'+stage+'",';
+ const rows=sources[name].split("\n"),match=rows.filter(r=>r.startsWith(prefix)&&r.includes(old));
+ assert.equal(match.length,1);
+ return {...sources,[name]:sources[name].replace(match[0],match[0].replace(old,next))};
+}
+const iChanged=editStage("i_do",1,"Understand the problemOff-site backups can support data recovery.","Understand the problemTEST ONLY: Off-site backups support recovery.");
+const iAudit=central.auditPilotDeliveryChange(sources,iChanged);
+assert.deepEqual(iAudit.changed.map(r=>r.record),["i_do.csv#J277:155:1:1:stage_text"]);
+assert.deepEqual(iAudit.affected,["lesson","learn","print"]);
+const iClass=central.applyPilotClassroom(data,central.resolvePilotDelivery(iChanged)),iLearn=await build(iChanged);
+assert.equal(iClass.m.st[0],"TEST ONLY: Off-site backups support recovery.");
+assert.equal(iLearn.stages[1].blocks.find(b=>b.title==="Understand the problem").text,iClass.m.st[0]);
+assert.deepEqual(iClass.idoVisual,data.idoVisual);
+const wChanged=editStage("we_do",1,"Read the dataRecognise original media may be protected.","Read the dataTEST ONLY: Original media may be protected.");
+const wAudit=central.auditPilotDeliveryChange(sources,wChanged);
+assert.deepEqual(wAudit.changed.map(r=>r.record),["we_do.csv#J277:155:1:1:stage_text"]);
+assert.deepEqual(wAudit.affected,["lesson","learn"]);
+const wClass=central.applyPilotClassroom(data,central.resolvePilotDelivery(wChanged)),wLearn=await build(wChanged);
+assert.equal(wClass.wSteps[0][0][1],"TEST ONLY: Original media may be protected.");
+assert.equal(wLearn.stages[2].blocks.find(b=>b.type==="hint").text,wClass.wSteps[0][0][1]);
+assert.deepEqual(wClass.wVisuals,data.wVisuals);
+assert.deepEqual(iLearn.stages.map(s=>s.questions),before.stages.map(s=>s.questions));
+assert.deepEqual(wLearn.stages.map(s=>s.questions),before.stages.map(s=>s.questions));
 assert.equal(central.auditPilotDeliveryChange(sources,sources).changed.length,0);
 assert.throws(()=>central.resolvePilotDelivery(sources,"154"),/not approved/);
 console.log(JSON.stringify({records:pilot.records.length,audit:result,mastery:learn.pass_percent,legacySectionsPreserved:true},null,2));
