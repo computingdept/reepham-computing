@@ -1867,7 +1867,9 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
   const labels=["LAST LESSON","EARLIER LEARNING · MCQ","EARLIER LEARNING","HIGH CHALLENGE"];
   const qs=arr(lesson.r,([q],i)=>`<article class="donow-question"><strong>${i+1} · ${labels[i]}${lesson.refs?" · "+escape(lesson.refs[i]):""}</strong>${j277Question(lesson,i)}</article>`);
   const answers=arr(lesson.r,([q,answer],i)=>`<div class="donow-stage" hidden><div class="donow-review"><article class="donow-review-question"><span class="review-number">QUESTION ${i+1} OF 4 · ${labels[i]}${lesson.refs?" · "+escape(lesson.refs[i]):""}</span><h2>Recall earlier learning</h2><div class="review-question">${j277Question(lesson,i)}</div></article><article class="donow-review-answer"><span class="review-label">ANSWER · EXPLAIN</span>${centralRetrievalAnswer(lesson.doNowItems?.[i],answer)}${lesson.doNowItems?.[i]?.correct_option?'<p>'+escape(lesson.doNowItems[i].explanation)+'</p>':""}</article></div></div>`);
-  return `<section id="do-now" class="page phase-donow" data-phase-time="Retrieval from earlier lessons"><div class="donow-deck"><div class="donow-stage"><div class="donow-questions">${qs}</div></div>${answers}</div></section>`;
+  const item=lesson.doNowItems?.[3],m=item?.centralWorked;
+  const centralQ4=m&&item.question_id==="J277-L155-Q4"?' data-central-q4="'+escape(JSON.stringify({sourceRefs:lesson.refs[3].split(', '),replacement:{question:item.question,worked:{presentation:"stepper",steps:m.steps,final:{label:m.finalLabel,value:m.final,note:m.note}}}}))+'"':"";
+  return `<section id="do-now" class="page phase-donow" data-phase-time="Retrieval from earlier lessons"${centralQ4}><div class="donow-deck"><div class="donow-stage"><div class="donow-questions">${qs}</div></div>${answers}</div></section>`;
  }
 
  // New Learning only: reusable ERL code, indexed data and output scene.

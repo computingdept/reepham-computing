@@ -105,7 +105,7 @@ export function resolvePilotDelivery(sources,id="155",course="J277"){
   if(q4.question_id!=="J277-L155-Q4"||q4.format!=="worked_answer"||q4.source_status!=="reviewed_replacement_conditional"||q4.question_code||q4.question_resources_json)throw Error("Unapproved pilot Q4 relationship");
   const worked=JSON.parse(q4.worked_answer_json);
   if(worked.presentation!=="stepper"||worked.steps.length!==2||worked.steps[0].blocks.length!==1||worked.steps[0].blocks[0].type!=="text"||worked.steps[1].blocks.length!==1||worked.steps[1].blocks[0].type!=="code"||!worked.final?.note||worked.final.value!==q4.answer)throw Error("Unreconciled pilot Q4 worked structure");
-  const q4Model={steps:worked.steps,code:worked.steps[1].blocks[0].text,note:worked.final.note,final:worked.final.value};
+  const q4Model={steps:worked.steps,code:worked.steps[1].blocks[0].text,note:worked.final.note,final:worked.final.value,finalLabel:worked.final.label};
   if(!q4Model.code.trim()||q4Model.code.split("\n").length!==2||q4Model.note!==q4.explanation)throw Error("Invalid Q4 model");
   selected.questionRefs=[...selected.questionRefs,q3.question_id,q4.question_id];
   references.retrieval.question_ids=selected.questionRefs;
