@@ -234,7 +234,14 @@ const next='"J277","155","3","'+replacement+'"';
   });
   await page.goto(origin+"/lessons/j277/lesson-100/index.html?central-specialist-examples=1#we-do",{waitUntil:"domcontentloaded"});
   await page.locator("#we-do .skill-wedo-result").filter({hasText:"TEST ONLY: 32 + 8 + 4 + 1 = 45."}).waitFor({state:"attached",timeout:30000});
-  await page.locator("#we-do").getByRole("link",{name:"Practise Conversion grid →"}).waitFor({state:"attached",timeout:30000});
+  // The final practice slide is deliberately hidden until its turn.
+  // Assert the actual existing launch link, not its accessibility-tree visibility.
+  const skillLink=page.locator("#we-do .skill-wedo-launch");
+  await skillLink.waitFor({state:"attached",timeout:10000});
+  assert.equal(await skillLink.count(),1);
+  assert.equal(await skillLink.textContent(),"Practise Conversion grid →");
+  assert.equal(await skillLink.getAttribute("href"),"/exercise/paper1/?skill=convert");
+  assert.equal(await skillLink.getAttribute("target"),"_blank");
   await page.unroute("**/data/database/we_do.csv");
   console.log("PASS: specialist explanation and appended skill answer changes retain executable ERL and skill link.");
   assert.deepEqual(errors,[]);
