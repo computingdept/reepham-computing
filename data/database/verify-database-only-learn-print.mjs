@@ -35,14 +35,20 @@ for(const m of manifest.records){
   assert.equal(cfg.provenance.reference_register,"data/database/catchup.csv");
   const selected=rows.find(r=>r.stage==="do_now").preview_question_refs.split(";").filter(Boolean);
   const actual=cfg.stages[0].questions.map(q=>q.source_question_id).filter(Boolean);
-  assert.deepEqual(actual,selected,"Print export retrieval selection mismatch "+m.id);
+  // Legacy question slots may already carry source IDs without being selected
+  // by the central register. Check all explicit selections, retain other IDs
+  // as existing legacy provenance, not as proof of central consumption.
+  assert.deepEqual(actual.filter(q=>selected.includes(q)),selected,"Print export registered retrieval selection mismatch "+m.id);
+  assert.equal(new Set(actual).size,actual.length,"Duplicate retrieval source IDs "+m.id);
+  assert.ok(actual.every(q=>new RegExp("^"+course.toUpperCase()+"-L"+id+"-Q[1-4]$").test(q)),"Unexpected cross-lesson retrieval ID "+m.id);
+  const legacyRefs=actual.filter(q=>!selected.includes(q));
   assert.equal(cfg.mastery.total,cfg.stages.slice(1).reduce((n,s)=>n+s.questions.length,0));
   for(const s of cfg.stages){assert.equal(s.questions.length,s.answers.length);assert.deepEqual(s.questions.map(q=>q.id),s.answers.map(a=>a.id));}
-  record.review_export={source_file:m.file,retrieval_refs:actual,question_count:m.questions,mastery_questions:cfg.mastery.total,source_paths:Object.keys(cfg.sources)};
+  record.review_export={source_file:m.file,retrieval_refs:selected,retained_legacy_retrieval_refs:legacyRefs,question_count:m.questions,mastery_questions:cfg.mastery.total,source_paths:Object.keys(cfg.sources)};
  }
  records.push(record);
 }
-const counts={routes:records.length,protected:records.filter(r=>r.protected).length,reviewExport:records.filter(r=>r.review_export).length,catalogueEntries:records.filter(r=>r.print_catalogue).length,catalogueWithoutEntry:records.filter(r=>!r.print_catalogue).length,trackedEditionPaths:records.flatMap(r=>Object.values(r.print_catalogue?.editions||{})).filter(p=>p.tracked).length,untrackedEditionPaths:records.flatMap(r=>Object.values(r.print_catalogue?.editions||{})).filter(p=>!p.tracked).length,exceptions:exceptions.reduce((a,r)=>(a[r.kind]=(a[r.kind]||0)+1,a),{}),publishedPdfParityVerified:false,releaseChanged:false};
+const counts={routes:records.length,protected:records.filter(r=>r.protected).length,reviewExport:records.filter(r=>r.review_export).length,catalogueEntries:records.filter(r=>r.print_catalogue).length,catalogueWithoutEntry:records.filter(r=>!r.print_catalogue).length,registeredRetrievalRefs:records.reduce((n,r)=>n+(r.review_export?.retrieval_refs.length||0),0),retainedLegacyRetrievalRefs:records.reduce((n,r)=>n+(r.review_export?.retained_legacy_retrieval_refs.length||0),0),trackedEditionPaths:records.flatMap(r=>Object.values(r.print_catalogue?.editions||{})).filter(p=>p.tracked).length,untrackedEditionPaths:records.flatMap(r=>Object.values(r.print_catalogue?.editions||{})).filter(p=>!p.tracked).length,exceptions:exceptions.reduce((a,r)=>(a[r.kind]=(a[r.kind]||0)+1,a),{}),publishedPdfParityVerified:false,releaseChanged:false};
 mkdirSync("qa-output/central-database-only",{recursive:true});
 writeFileSync("qa-output/central-database-only/learn-print-source-report.json",JSON.stringify({counts,records,exceptions},null,2)+"\n");
 console.log("DATABASE_ONLY_LEARN_PRINT "+JSON.stringify(counts));
