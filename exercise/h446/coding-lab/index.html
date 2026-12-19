@@ -29,7 +29,7 @@
 <details id="hints"><summary>Hints</summary><div><ol id="hintList"></ol></div></details>
 <details id="tests"><summary>Test plan</summary><div><p class="note">Run your code, compare the results, and tick successful tests. For method tests, write the calls in Main.</p><div class="table-wrap" id="testTable"></div></div></details>
 <details id="trace"><summary id="traceTitle">Trace table</summary><div><p class="note">Predict each state before revealing the example.</p><button id="revealTrace">Reveal worked trace</button><div class="table-wrap" id="traceTable"></div></div></details>
-<details id="solution"><summary>Model solution</summary><div><p class="note">Attempt the challenge first. The model contains an example test sequence; adapt Main to run the other tests.</p><pre id="modelCode"></pre><button id="copyModel">Copy model code</button></div></details>
+<details id="solution"><summary>Model solution</summary><div><p class="note">Attempt the challenge first. The model contains an example test sequence; adapt Main to run the other tests.</p><pre id="modelCode"></pre><button id="copyModel">Copy model code</button><div id="onlineSimulation" hidden><h3>Online file simulation — no disk access</h3><p class="note" id="simulationNote"></p><pre id="simulationCode"></pre><button id="copySimulation" type="button">Copy online simulation</button></div></div></details>
 </section>
 <p class="note" id="pilotNote">Pilot: choose a paradigm, level and programming topic. C# is executed by .NET Fiddle; test results are self-checked.</p>
 </article><footer>Build your skills at your own pace. Self-checked practice.</footer>
@@ -64,7 +64,7 @@ function render(c){
  $("requirements").replaceChildren(...f.req.map((r,i)=>{const label=el("label",undefined,"req"),check=el("input");check.type="checkbox";check.addEventListener("change",updateCount);label.append(check,el("span",r));return label;}));updateCount();
  $("visual").replaceChildren(el("h3",isOop?"Class design":"Algorithm plan"),diagram(f));
  $("designTitle").textContent=isOop?"Class diagram":"Design guide";$("designBody").replaceChildren(diagram(f));
- $("referenceCode").textContent=f.reference;$("starterCode").textContent=f.starter;$("modelCode").textContent=f.code;
+ $("referenceCode").textContent=f.reference;$("starterCode").textContent=f.starter;$("modelCode").textContent=f.code;$("onlineSimulation").hidden=!f.online_simulation;$("simulationNote").textContent=f.online_simulation?.note||"";$("simulationCode").textContent=f.online_simulation?.code||"";
  $("hintList").replaceChildren(...f.hints.map(h=>el("li",h)));
  $("testTable").replaceChildren(table(["Type","Input / method calls","Expected result","Pass"],f.tests.map(t=>[t.type,t.input,t.expected]),true));
  $("traceTitle").textContent=isOop?"Object state trace":"Trace table";traceVisible=false;$("traceTable").replaceChildren(table(f.trace.headers,f.trace.rows.map(row=>row.map((v,i)=>i===0?v:""))));$("revealTrace").textContent="Reveal worked trace";
@@ -128,7 +128,7 @@ function setupReview(c){
  const traceWrap=$("traceTable"),traceTable=table(f.trace.headers,f.trace.rows.map(row=>row.map((v,j)=>j===0?v:"")));traceTable.className="review-trace";
  [...traceTable.tBodies[0].rows].forEach((row,i)=>{for(let j=1;j<row.cells.length;j++){const input=el("input");input.type="text";input.setAttribute("aria-label","Trace row "+(i+1)+", "+f.trace.headers[j]);input.value=reviewState.trace[i][j-1];input.addEventListener("input",()=>{reviewState.trace[i][j-1]=input.value;reviewState.checked=false;refreshReview();});row.cells[j].append(input);reviewCells.push({input,i,j:j-1,expected:f.trace.rows[i][j]});}});
  reviewCheck=el("button","Check my trace","primary");reviewCheck.type="button";reviewCheck.id="reviewCheck";reviewStatus=el("p","","status");reviewStatus.id="reviewScore";reviewStatus.setAttribute("aria-live","polite");reviewCheck.addEventListener("click",()=>{reviewState.checked=true;refreshReview();});traceWrap.replaceChildren(reviewCodeImage(f.code),traceTable,reviewCheck,reviewStatus);
- independentBody.append(testPanel,tracePanel);independent.append(independentBody);
+ if(f.online_simulation){const simulation=el("details");simulation.append(el("summary","Online file simulation — no disk access"));const body=el("div");body.append(el("p",f.online_simulation.note,"note"),el("p","Build your own in-memory version using the scaffold. This is not evidence of file access.","note"));simulation.append(body);independentBody.append(simulation);}independentBody.append(testPanel,tracePanel);independent.append(independentBody);
  $("requirements").hidden=true;$("heading").parentElement.hidden=true;$("pilotNote").hidden=true;
  const exportButton=$("notebook"),status=$("copyStatus");support.replaceChildren(plan,scaffold,independent,exportButton,status);
  for(const [panel,key] of [[plan,"plan"],[scaffold,"scaffold"]])panel.addEventListener("toggle",()=>{if(panel.open){reviewState[key]=true;refreshReview();}});
@@ -156,7 +156,7 @@ async function init(){
 }
 for(const id of ["level","paradigm"]){$(id).addEventListener("change",()=>{topics();choose()});}
 $("topic").addEventListener("change",choose);$("generate").addEventListener("click",choose);
-$("copyStarter").addEventListener("click",()=>copy(fields.starter,"Starter code",$("starterCode")));$("editorStarter").addEventListener("click",()=>copy(fields.starter,"Starter code",$("starterCode")));$("copyModel").addEventListener("click",()=>copy(fields.code,"Model code",$("modelCode")));$("notebook").addEventListener("click",()=>{if(!review||reviewReady())copy(notebook(),"OneNote evidence");});
+$("copyStarter").addEventListener("click",()=>copy(fields.starter,"Starter code",$("starterCode")));$("editorStarter").addEventListener("click",()=>copy(fields.starter,"Starter code",$("starterCode")));$("copyModel").addEventListener("click",()=>copy(fields.code,"Model code",$("modelCode")));$("copySimulation").addEventListener("click",()=>{if(fields.online_simulation)copy(fields.online_simulation.code,"Online simulation",$("simulationCode"));});$("notebook").addEventListener("click",()=>{if(!review||reviewReady())copy(notebook(),"OneNote evidence");});
 $("revealTrace").addEventListener("click",()=>{traceVisible=!traceVisible;$("traceTable").replaceChildren(table(fields.trace.headers,fields.trace.rows.map(row=>row.map((v,i)=>traceVisible||i===0?v:""))));$("revealTrace").textContent=traceVisible?"Hide worked trace":"Reveal worked trace";});
 $("splitter").addEventListener("pointerdown",e=>{$("splitter").setPointerCapture(e.pointerId);$("fiddle").style.pointerEvents="none";setSplit(e.clientX)});$("splitter").addEventListener("pointermove",e=>{if($("splitter").hasPointerCapture(e.pointerId))setSplit(e.clientX)});$("splitter").addEventListener("lostpointercapture",()=>{$("fiddle").style.pointerEvents=""});$("splitter").addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();setSplit(window.innerWidth*(Number($("splitter").getAttribute("aria-valuenow"))+(e.key==="ArrowLeft"?-2:2))/100)}});
 init();
