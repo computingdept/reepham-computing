@@ -125,6 +125,13 @@
       const result=central.resolveCurriculumSources(sourceTexts,id,course);
       if(JSON.stringify(central.curriculumProjection(result))!==JSON.stringify(central.curriculumProjection(legacy)))
         throw Error("Shared curriculum selection differs from existing preview "+id);
+      if(course==="J277"&&id==="032"&&new URLSearchParams(location.search).get("central-delivery")==="1"){
+        const adapter=await import("/data/database/central-l032-core.mjs");
+        const response=await fetch("/data/database/i_do.csv",{cache:"no-store"});
+        if(!response.ok)throw Error("Missing pilot model source");
+        sourceTexts.i_do=await response.text();
+        return {...result,coreDelivery:true,applyPilotExamples:data=>adapter.applyL032Core(data,adapter.resolveL032Core(sourceTexts,data))};
+      }
       if(course==="J277"&&id==="155"&&new URLSearchParams(location.search).get("central-delivery")==="1"){
         for(const name of ["i_do","we_do"]){
           const response=await fetch('../../../data/database/'+name+'.csv',{cache:'no-store'});
@@ -241,7 +248,7 @@
       label:'I Do',minutes:4,lead:curriculum?'Read the essential knowledge, then follow the worked example.':'Read the new knowledge and follow the same worked model as the classroom lesson.',
       sign:'IDo_CodingIcon.png',
       blocks:[
-        ...(curriculum?.pilotDelivery?[{type:'facts',title:'Learning objectives',items:curriculum.pilotDelivery.selected.objectives}]:[]),
+        ...((curriculum?.pilotDelivery||curriculum?.coreDelivery)?[{type:'facts',title:'Learning objectives',items:curriculum.objectives}]:[]),
         ...(curriculum?[{type:'facts',title:'Essential knowledge',items:concepts.map(([term,meaning])=>clean(term)+' — '+clean(meaning))}]
           :concepts.slice(0,4).map(([term,meaning])=>({type:'paragraph',title:clean(term),text:clean(meaning)}))),
         {type:'prompt',title:'I Do · '+clean(lesson.m.title||'Worked example'),text:clean(lesson.m.q)},

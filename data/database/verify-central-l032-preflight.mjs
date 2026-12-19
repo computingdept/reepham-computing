@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {reconcileL032} from "./central-l032-preflight.mjs";
+import {resolveL032Core,applyL032Core} from "./central-l032-core.mjs";
 import {curriculumFields} from "./shared-curriculum-read-model.mjs";
 import {validWorked} from "../../assets/h446-lesson/h446-do-now-q34.js";
 const read=p=>readFileSync(new URL("../../"+p,import.meta.url),"utf8"),json=p=>JSON.parse(read(p));
@@ -14,3 +15,10 @@ assert.equal(m.visuals.occurrences,10);
 const wrong=structuredClone(input.owner);wrong["032"].m.st[0]+=" TEST ONLY";
 assert.throws(()=>reconcileL032({...input,owner:wrong}),/I Do capture/);
 console.log(JSON.stringify({lesson:m.lesson_id,core:"exact",iDo:m.iDo.stages,worked:m.retrieval.map(r=>r.id),weDo:m.weDo,assessment:m.assessment,visuals:m.visuals,activation:m.activation},null,2));
+
+const core=resolveL032Core(input.sources,input.owner["032"]);assert.deepEqual(applyL032Core(input.owner["032"],core),input.owner["032"]);
+const old="Choose two controlsThe file server faces network traffic and has confidential resources.",next="Choose two controlsTEST ONLY: The file server faces network traffic and has confidential resources.";
+assert.equal(input.sources.i_do.split(old).length,2);
+const updated=applyL032Core(input.owner["032"],resolveL032Core({...input.sources,i_do:input.sources.i_do.replace(old,next)},input.owner["032"]));
+assert.equal(updated.m.st[0],"TEST ONLY: The file server faces network traffic and has confidential resources.");
+assert.deepEqual({...updated,m:input.owner["032"].m},input.owner["032"]);console.log("PASS: L032 core parity and isolated I Do mutation");

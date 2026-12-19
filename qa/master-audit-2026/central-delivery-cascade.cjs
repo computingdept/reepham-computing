@@ -84,6 +84,22 @@ const next='"J277","155","3","'+replacement+'"';
   await page.locator(".catchup-block").filter({has:page.getByRole("heading",{name:"Learning objectives",exact:true})}).getByText(replacement,{exact:true}).waitFor({state:"attached",timeout:30000});
   assert.match(await page.locator(".catchup-threshold").innerText(),/80% mastery/);
   await page.screenshot({path:out+"/learn.png"});
+  const stageOld="Choose two controlsThe file server faces network traffic and has confidential resources.",stageNew="Choose two controlsTEST ONLY: The file server faces network traffic and has confidential resources.";
+  await page.route("**/data/database/i_do.csv",async route=>{
+    const response=await route.fetch(),body=await response.text();
+    assert.equal(body.split(stageOld).length,2);
+    await route.fulfill({response,body:body.replace(stageOld,stageNew)});
+  });
+  await page.goto(origin+"/lessons/j277/lesson-032/index.html?central-delivery=1#i-do",{waitUntil:"domcontentloaded"});
+  await page.locator("#i-do").getByText("TEST ONLY: The file server faces network traffic and has confidential resources.",{exact:true}).waitFor({state:"attached",timeout:30000});
+  await page.locator("#we-do").getByText("Cybersecurity Investigator",{exact:false}).first().waitFor({state:"attached",timeout:30000});
+  await page.screenshot({path:out+"/l032-lesson.png"});
+  await page.goto(origin+"/lessons/j277/lesson-032/learn.html?curriculum=1&central-question=1&central-delivery=1",{waitUntil:"domcontentloaded"});
+  await page.getByRole("button",{name:/^Go to I Do:/}).click();
+  await page.getByText("TEST ONLY: The file server faces network traffic and has confidential resources.",{exact:true}).waitFor({state:"attached",timeout:30000});
+  assert.match(await page.locator(".catchup-threshold").innerText(),/80% mastery/);
+  await page.screenshot({path:out+"/l032-learn.png"});
+  console.log("PASS: L032 central modelled stage changes Lesson and Learn while specialist We Do remains.");
   assert.deepEqual(errors,[]);
   console.log("PASS: one intercepted database record changes both real browser routes; source file untouched.");
  }finally{await browser.close();}

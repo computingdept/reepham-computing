@@ -3529,6 +3529,16 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
   fetch("../autumn2-"+from+".json?v="+encodeURIComponent(dataVersion),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Cannot load lesson data");return r.json()}).then(async all=>{
    let data=all[String(number)];if(!data)throw Error("Missing lesson "+number);
    await applyJ277Retrieval(data,number);
+   if(String(number)==="032"&&new URLSearchParams(location.search).get("central-delivery")==="1"){
+     const central=await import("/data/database/shared-curriculum-read-model.mjs");
+     const adapter=await import("/data/database/central-l032-core.mjs");
+     const sources=Object.fromEntries(await Promise.all([...Object.keys(central.curriculumFields),"i_do"].map(async name=>{
+       const response=await fetch("/data/database/"+name+".csv",{cache:"no-store"});
+       if(!response.ok)throw Error("Shared curriculum unavailable "+name);
+       return [name,await response.text()];
+     })));
+     data=adapter.applyL032Core(data,adapter.resolveL032Core(sources,data));
+   }
    if(String(number)==="155"&&new URLSearchParams(location.search).get("central-delivery")==="1"){
      const central=await import("/data/database/shared-curriculum-read-model.mjs");
      const sources=Object.fromEntries(await Promise.all(Object.keys(central.pilotCurriculumFields).map(async name=>{
