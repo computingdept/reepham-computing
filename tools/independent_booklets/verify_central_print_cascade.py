@@ -23,7 +23,7 @@ def normalized(text):
     return " ".join(text.split())
 def main():
     assert os.environ.get("GITHUB_ACTIONS") == "true"
-    assert os.environ.get("GITHUB_REF") == "refs/heads/central-delivery-examples-2026-12-18"
+    assert os.environ.get("GITHUB_REF") == "refs/heads/central-delivery-youdo-2026-12-19"
     before = OBJECTIVES.read_bytes()
     old = ('"J277","155","3","'+OLD+'"').encode()
     new = ('"J277","155","3","'+NEW+'"').encode()
@@ -59,6 +59,7 @@ def main():
     (OUT/"cascade-report.json").write_text(json.dumps(result,indent=2)+"\n")
     print(json.dumps(result,indent=2))
     verify_example()
+    verify_code_first()
 def verify_example():
     source=ROOT/"data/database/i_do.csv"
     before=source.read_bytes()
@@ -82,5 +83,26 @@ def verify_example():
         source.write_bytes(before)
     assert source.read_bytes()==before
     (OUT/"example-cascade-report.json").write_text(json.dumps({"record":"i_do.csv#J277:155:1:1:stage_text","pdf_changed_pages":differences,"source_restored":True},indent=2)+"\n")
+def verify_code_first():
+    source=ROOT/"lessons/j277/code-first-master-20261021.json"
+    before=source.read_bytes()
+    data=json.loads(before)
+    new="TEST ONLY: "+data["lessons"]["155"]["task"]
+    data["lessons"]["155"]["task"]=new
+    try:
+        source.write_text(json.dumps(data,ensure_ascii=False),encoding="utf-8")
+        run("node","tools/independent_booklets/export_catchup_source.cjs","--out","build/central-print-cascade/assessment-source","--central-pilot")
+        run(sys.executable,"tools/independent_booklets/preview_central_print_pilot.py","--source","build/central-print-cascade/assessment-source","--out","build/central-print-cascade/assessment-render")
+        report=json.loads((OUT/"assessment-render/report.json").read_text())
+        assert not report["outputs"]["central"]["issues"],report["outputs"]["central"]["issues"]
+        with fitz.open(ORIGINAL) as prior,fitz.open(OUT/"assessment-render/J277_Lesson_155_central_REVIEW.pdf") as changed:
+            assert len(prior)==len(changed)==4
+            assert new in normalized(changed[2].get_text())
+            differences=[i+1 for i in range(4) if prior[i].get_pixmap(alpha=False).samples!=changed[i].get_pixmap(alpha=False).samples]
+            assert differences==[3],differences
+    finally:
+        source.write_bytes(before)
+    assert source.read_bytes()==before
+    (OUT/"assessment-cascade-report.json").write_text(json.dumps({"record":"code-first-master#155:task","pdf_changed_pages":differences,"source_restored":True},indent=2)+"\n")
 if __name__=="__main__":
     main()

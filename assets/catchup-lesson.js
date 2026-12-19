@@ -80,7 +80,7 @@
     }else if(block.type==='model'){
       const details=$('details','catchup-model');
       details.append($('summary','',block.title||'Reveal model answer'));
-      details.append($('p','',block.text));
+      details.append(block.codeModel?$('pre','catchup-code',block.text):$('p','',block.text));
       section.append(details);
     }else if(block.type==='facts'){
       const list=$('ul','catchup-facts');
@@ -479,6 +479,7 @@
       details.append($('summary','','Compare with the model answer'));
       const inside=$('div','');
       inside.append($('p','',writing.model));
+      if(writing.marking){inside.append($('strong','','How to award marks'),$('p','',writing.marking),$('strong','','Acceptable answer points'),$('p','',writing.answerPoints));}
       const list=$('ul','checklist');
       writing.checklist.forEach(item=>list.append($('li','',item)));
       details.append(inside,list);section.append(details);
