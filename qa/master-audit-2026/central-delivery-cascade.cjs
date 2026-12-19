@@ -195,6 +195,26 @@ const next='"J277","155","3","'+replacement+'"';
   await page.unroute("**/data/database/i_do.csv");
   await page.unroute("**/data/database/we_do.csv");
   console.log("PASS: registered model and guided stages mutate independently while appended skill and default route stay intact.");
+  // Specialist preview mutates explanation and appended answer only.
+  await page.route("**/data/database/i_do.csv",async route=>{
+    const response=await route.fetch(),body=await response.text();
+    const old="First obtain the club name, then display it. The input instruction must run before the output.";
+    assert.ok(body.includes(old));await route.fulfill({response,body:body.replace(old,"TEST ONLY: "+old)});
+  });
+  await page.goto(origin+"/lessons/j277/lesson-019/index.html?central-specialist-examples=1#i-do",{waitUntil:"domcontentloaded"});
+  await page.locator("#i-do").getByText("TEST ONLY: First obtain the club name, then display it. The input instruction must run before the output.",{exact:true}).waitFor({state:"attached",timeout:30000});
+  await page.locator("#i-do").getByText("// Input comes before output",{exact:true}).waitFor({state:"attached",timeout:30000});
+  await page.unroute("**/data/database/i_do.csv");
+  await page.route("**/data/database/we_do.csv",async route=>{
+    const response=await route.fetch(),body=await response.text();
+    const old="32 + 8 + 4 + 1 = 45.";
+    assert.ok(body.includes(old));await route.fulfill({response,body:body.replace(old,"TEST ONLY: "+old)});
+  });
+  await page.goto(origin+"/lessons/j277/lesson-100/index.html?central-specialist-examples=1#we-do",{waitUntil:"domcontentloaded"});
+  await page.locator("#we-do .skill-wedo-result").getByText("TEST ONLY: 32 + 8 + 4 + 1 = 45.",{exact:true}).waitFor({state:"attached",timeout:30000});
+  await page.locator("#we-do").getByRole("link",{name:"Practise Conversion grid →"}).waitFor({state:"attached",timeout:30000});
+  await page.unroute("**/data/database/we_do.csv");
+  console.log("PASS: specialist explanation and appended skill answer changes retain executable ERL and skill link.");
   assert.deepEqual(errors,[]);
   console.log("PASS: one intercepted database record changes both real browser routes; source file untouched.");
  }finally{await browser.close();}
