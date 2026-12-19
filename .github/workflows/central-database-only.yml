@@ -18,6 +18,9 @@ jobs:
       - run: node data/database/verify-database-only-freeze.mjs
       - run: node data/database/verify-database-only-relationships.mjs
       - run: node data/database/verify-database-only-example-owners.mjs
+      - run: node data/database/verify-central-question-read-model.mjs
+      - run: node data/database/verify-central-question-placements.mjs
+      - run: node data/database/verify-database-only-assessment.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
