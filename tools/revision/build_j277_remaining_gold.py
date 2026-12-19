@@ -336,9 +336,9 @@ def third_required(p,n,d,issues):
 def third(p,n,d,issues):
     if required_visual(d):
         return third_required(p,n,d,issues)
-    P.t(p,"Think and write",45,76,15.2,True)
-    sec(p,"Code First - Predict > Write > Test > Improve",101)
     central=bool(d.get("centralAssessmentSchemes"))
+    P.t(p,"Think and write",45,76,13.2 if central else 15.2,True)
+    sec(p,"Code First - Predict > Write > Test > Improve",101)
     G.card(p,45,129,501,126 if central else 166,WHITE)
     k=d["printCode"]
     textblock(p,"YOUR TASK: "+k["q"],54,147,483,31,8.15,7.05,True,issues,"code-task")
@@ -350,9 +350,12 @@ def third(p,n,d,issues):
     # Preserve the actual three lesson exam questions.  Reserve at least four
     # ruled lines for a six-marker rather than treating two lines as a pass.
     # Reflow the first two shorter tasks to free an expanded Q4 slot.
-    slots=[(340,435),(445,525),(535,663)] if central else ([(385,448),(459,537),(548,663)] if any(
-        re.search(r"\[6\s+marks?\]",item[0],re.I) for item in d["e"][:3]
-    ) else [(385,461),(474,568),(582,656)]
+    if central:
+        slots=[(340,435),(445,525),(535,663)]
+    elif any(re.search(r"\[6\s+marks?\]",item[0],re.I) for item in d["e"][:3]):
+        slots=[(385,448),(459,537),(548,663)]
+    else:
+        slots=[(385,461),(474,568),(582,656)]
     for i,item in enumerate(d["e"][:3]):
         q=item[0].split("\n\nSource:")[0].strip()
         top,bottom=slots[i]
