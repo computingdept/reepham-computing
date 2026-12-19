@@ -3529,7 +3529,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
    await applyJ277Retrieval(data,number);
    if(String(number)==="155"&&new URLSearchParams(location.search).get("central-delivery")==="1"){
      const central=await import("/data/database/shared-curriculum-read-model.mjs");
-     const sources=Object.fromEntries(await Promise.all(Object.keys(central.curriculumFields).map(async name=>{
+     const sources=Object.fromEntries(await Promise.all(Object.keys(central.pilotCurriculumFields).map(async name=>{
        const response=await fetch("/data/database/"+name+".csv",{cache:"no-store"});
        if(!response.ok)throw Error("Shared curriculum unavailable "+name);
        return [name,await response.text()];

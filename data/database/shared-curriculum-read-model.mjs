@@ -1,3 +1,7 @@
+import {parseCurriculumCsv} from "./curriculum-csv.mjs";
+export {parseCurriculumCsv};
+import {exampleFields,resolvePilotExamples,applyPilotExamples} from "./central-example-read-model.mjs";
+export {applyPilotExamples};
 /* Read-only, shared curriculum selection contract for Learn and future Print.
  * Existing curriculum tables and catchup.csv remain the only data owners.
  * No generated question, automatic scoring, DOM or publication behavior.
@@ -12,21 +16,6 @@ export const curriculumFields={
       new_learning:['course','lesson_id','stage_order','stage_title','teaching_text'],
       do_now:['course','lesson_id','question_id','question_number','format','question','answer','options_json','correct_option','source_status','question_resources_json','question_code','worked_answer_json','explanation','correction']
     };
-export function parseCurriculumCsv(source,required){
-    const text=source.replace(/^\uFEFF/,'');let rows=[],row=[],field='',quoted=false;
-    for(let i=0;i<text.length;i++){
-      const c=text[i];
-      if(c==='"'){if(quoted&&text[i+1]==='"'){field+='"';i++;}else quoted=!quoted;}
-      else if(!quoted&&(c===','||c==='\n')){row.push(field);field='';if(c==='\n'){rows.push(row);row=[];}}
-      else if(c!=='\r'||quoted)field+=c;
-    }
-    if(quoted)throw Error('Unclosed curriculum CSV field');
-    if(row.length||field)rows.push([...row,field]);
-    const head=rows.shift();
-    if(!head||new Set(head).size!==head.length||required.some(k=>!head.includes(k))||rows.some(r=>r.length!==head.length))throw Error('Invalid curriculum CSV');
-    return rows.map(r=>Object.fromEntries(head.map((k,i)=>[k,r[i]])));
-  }
-
 export function resolveCurriculumSources(sources,id,course){
   if(!["J277","H446"].includes(course)||!/^\d{3}$/.test(id))throw Error("Invalid curriculum lesson");
   const data=Object.fromEntries(Object.entries(curriculumFields).map(([name,required])=>{
@@ -101,10 +90,12 @@ export function sharedCurriculumReferences(sources,id,course){
  * Do not renumber a referenced row. No editable copy of content is created.
  * Coverage is selected retrieval, objectives, knowledge and vocabulary only.
  */
+export const pilotCurriculumFields={...curriculumFields,i_do:exampleFields,we_do:exampleFields};
 export function resolvePilotDelivery(sources,id="155",course="J277"){
   if(course!=="J277"||id!=="155")throw Error("Delivery pilot not approved for this lesson");
   const shared=sharedCurriculumReferences(sources,id,course);
   const {selected,references}=shared;
+  const examples=resolvePilotExamples(sources,id,course);
   // Pilot-only Q3 relationship: exact authored fallback match, with the
   // existing Learn choice interaction retained. Not a global register expansion.
   const q3=selected.retrieval[2];
@@ -123,9 +114,9 @@ export function resolvePilotDelivery(sources,id="155",course="J277"){
     print:"build/central-print-pilot/J277_Lesson_155_central_REVIEW.pdf"
   };
   const records=[];
-  function add(table,key,value){
+  function add(table,key,value,targets=Object.keys(routes)){
     if(records.some(r=>r.table===table&&r.key===key))throw Error("Duplicate curriculum dependency "+key);
-    records.push({table,key,value,consumers:Object.keys(routes).map(route=>({route,path:routes[route],action:route==="print"?"regenerate_review":"render"}))});
+    records.push({table,key,value,consumers:targets.map(route=>({route,path:routes[route],action:route==="print"?"regenerate_review":"render"}))});
   }
   for(const q of selected.retrieval.filter(q=>selected.questionRefs.includes(q.question_id))){
     add("do_now.csv",q.question_id,{question:q.question,answer:q.answer,options_json:q.options_json,correct_option:q.correct_option,explanation:q.explanation,correction:q.correction,format:q.format,source_status:q.source_status,worked_answer_json:q.worked_answer_json,source_refs_json:q.source_refs_json});
@@ -135,7 +126,13 @@ export function resolvePilotDelivery(sources,id="155",course="J277"){
     if(orders.length!==values.length||new Set(orders).size!==orders.length)throw Error("Invalid selected identity "+category);
     orders.forEach((order,i)=>add(table,course+":"+id+":"+order,values[i]));
   }
-  return {...shared,q4Model,records,routes,coverage:"all_four_retrieval_objectives_knowledge_vocabulary",unconnected:["worked examples","guided practice","independent assessment","marking guidance","visual asset ownership"]};
+  for(const [name,model] of Object.entries(examples)){
+    const key=ref=>[ref.course,ref.lesson_id,ref.example_order,ref.stage_order,ref.field].join(":");
+    add(model.promptReference.table,key(model.promptReference),model.prompt,model.promptConsumers);
+    for(const step of model.steps)add(step.reference.table,key(step.reference),step.text,step.consumers);
+    references[name]={prompt:model.promptReference,stages:model.steps.map(s=>s.reference),visuals:model.visuals};
+  }
+  return {...shared,examples,q4Model,records,routes,coverage:"retrieval_knowledge_vocabulary_modelled_guided_text",unconnected:["independent assessment","marking guidance","visual asset ownership"]};
 }
 export function auditPilotDeliveryChange(before,after){
   const a=resolvePilotDelivery(before),b=resolvePilotDelivery(after);
@@ -172,5 +169,5 @@ export function applyPilotClassroom(data,pilot){
     r[i]=[row.question+(options.length?"\n"+options.map((o,j)=>"ABCD"[j]+") "+o).join("\n"):""),row.explanation||row.answer];
   }
   const refs=data.refs?.slice();if(refs)refs[3]=JSON.parse(selected.retrieval[3].source_refs_json).join(', ');
-  return {...data,...(refs?{refs}:{}),o:selected.objectives,c:selected.concepts,v:selected.vocab,teachingVisuals:visuals,doNowItems:items,r};
+  return {...applyPilotExamples(data,pilot.examples),...(refs?{refs}:{}),o:selected.objectives,c:selected.concepts,v:selected.vocab,teachingVisuals:visuals,doNowItems:items,r};
 }
