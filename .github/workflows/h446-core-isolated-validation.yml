@@ -22,6 +22,11 @@ jobs:
         run: |
           node data/database/verify-central-question-read-model.mjs
           node data/database/verify-central-question-placements.mjs
+      - name: Existing Catch Up central selection and H446 Print source export
+        run: |
+          node data/database/verify-central-catchup-preview.mjs
+          node tools/independent_booklets/export_catchup_source.cjs --out build/h446-central-print-source --h446-central-review
+          node data/database/verify-h446-catchup-print.mjs
       - name: Whole-course retrieval bank parity
         run: node data/database/verify-h446-do-now.mjs
       - name: All authored core placements and isolated real browser pilot
@@ -40,3 +45,4 @@ jobs:
             qa-output/h446-core/
             qa-output/h446-examples/
             qa-output/h446-youdo/
+            qa-output/h446-catchup-print/

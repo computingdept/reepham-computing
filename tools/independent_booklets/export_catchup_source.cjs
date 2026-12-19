@@ -66,12 +66,13 @@ function splitQuestion(q){
 async function main(){
   const args=process.argv.slice(2);
   const pilot=args.length===3&&args[2]==='--central-pilot';
-  assert((args.length===2||pilot)&&args[0]==='--out','Usage: node tools/independent_booklets/export_catchup_source.cjs --out build/catchup-print-source [--central-pilot]');
+  const h446Review=args.length===3&&args[2]==='--h446-central-review';
+  assert((args.length===2||pilot||h446Review)&&args[0]==='--out','Usage: node tools/independent_booklets/export_catchup_source.cjs --out build/catchup-print-source [--central-pilot|--h446-central-review]');
   const builderPath='assets/j277-catchup-builder.js',modulePath='data/database/shared-curriculum-read-model.mjs';
   let builderText=read(builderPath),central=null,centralCalls=0;
-  if(pilot){
+  if(pilot||h446Review){
     central=await import('../../'+modulePath);
-    scope.location={search:'?curriculum=1&central-question=1&central-delivery=1'};
+    scope.location={search:pilot?'?curriculum=1&central-question=1&central-delivery=1':'?curriculum=1&central-question=1'};
     scope.URLSearchParams=URLSearchParams;
     scope.centralModule=async()=>{centralCalls++;return central;};
     const expression='await import("/data/database/shared-curriculum-read-model.mjs")';
@@ -83,14 +84,17 @@ async function main(){
   const out=path.resolve(ROOT,args[1]);
   assert(out.startsWith(path.join(ROOT,'build')+path.sep),'Review export must be under build/');
   fs.mkdirSync(out,{recursive:true});
-  const ids=pilot?[['j277',155]]:[...Array.from({length:164},(_,i)=>['j277',i+1]),...Array.from({length:160},(_,i)=>['h446',i+1]),...Array.from({length:140},(_,i)=>['h446',i+181])];
+  const h446Ids=[...Array.from({length:160},(_,i)=>['h446',i+1]),...Array.from({length:140},(_,i)=>['h446',i+181])];
+  const ids=pilot?[['j277',155]]:h446Review?h446Ids:[...Array.from({length:164},(_,i)=>['j277',i+1]),...h446Ids];
   const manifest={status:'review_only',reference_register:'data/database/catchup.csv',records:[],counts:{checked:0,exported:0,protected:0}};
   for(const [course,n] of ids){
     const id=pad(n),key=course+'-'+id;
     sourceHashes.clear();sourceTexts.clear();
     if(pilot){for(const p of [builderPath,modulePath,'data/database/central-example-read-model.mjs','data/database/curriculum-csv.mjs','data/database/central-assessment-delivery.mjs','data/database/central-question-read-model.mjs','data/database/central-question-renderers.mjs'])sourceHashes.set(p,crypto.createHash('sha256').update(read(p)).digest('hex'));}
     const guarded=protectedIds[course].has(id);
+    const callsBefore=centralCalls;
     const cfg=await resolve(course,n);
+    if(h446Review)assert(centralCalls===callsBefore+(guarded?0:1),'H446 shared selector eligibility '+key);
     assert(cfg.id===key&&cfg.stages.length===5&&cfg.stages[0].questions.length===4&&Number(cfg.pass_percent)===80,'Invalid Learn config '+key);
     assert(Boolean(cfg.curriculum_preview)===!guarded,'Incorrect protection '+key);
     manifest.counts.checked++;
@@ -121,6 +125,13 @@ async function main(){
       mastery:{percent:80,total,required:Math.ceil(total*.8),retrieval_separate:true,all_questions_attempted_and_checked:true},
       provenance:copy(cfg.curriculum_preview),sources:Object.fromEntries(sourceHashes),stages};
     assert(total>0&&total===cfg.curriculum_preview.objective_question_count,'Mastery count mismatch '+key);
+    if(h446Review){
+      const sources=Object.fromEntries(Object.keys(central.curriculumFields).map(name=>[name,sourceTexts.get('data/database/'+name+'.csv')]));
+      const selected=central.sharedCurriculumReferences(sources,id,'H446');
+      assert(JSON.stringify(payload.objectives)===JSON.stringify(selected.selected.objectives),'H446 shared objective parity '+key);
+      assert(selected.selected.questionRefs.slice(0,2).every(ref=>payload.stages[0].questions.some(q=>q.source_question_id===ref)),'H446 shared retrieval parity '+key);
+      payload.shared_selection={references:selected.references,objectives:selected.selected.objectives,knowledge:selected.selected.concepts,vocabulary:selected.selected.vocab,status:'source_export_only',unconnected:['eight-page PDF rendering','authored independent examples and assessment selections']};
+    }
     if(pilot){
       assert(centralCalls===1,'Central selector not called exactly once');
       const sources=Object.fromEntries(Object.keys(central.pilotCurriculumFields).map(name=>[name,sourceTexts.get('data/database/'+name+'.csv')]));
@@ -143,7 +154,7 @@ async function main(){
     manifest.records.push({id:key,status:'exported_review_only',file:filename,questions:questionIds.size,mastery_questions:total});
     manifest.counts.exported++;
   }
-  assert(pilot?manifest.counts.checked===1&&manifest.counts.exported===1&&manifest.counts.protected===0:manifest.counts.checked===464&&manifest.counts.exported===453&&manifest.counts.protected===11,'Unexpected export coverage');
+  assert(pilot?manifest.counts.checked===1&&manifest.counts.exported===1&&manifest.counts.protected===0:h446Review?manifest.counts.checked===300&&manifest.counts.exported===298&&manifest.counts.protected===2:manifest.counts.checked===464&&manifest.counts.exported===453&&manifest.counts.protected===11,'Unexpected export coverage');
   fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
   console.log('PRINT_SOURCE_SUMMARY '+JSON.stringify(manifest.counts));
 }
