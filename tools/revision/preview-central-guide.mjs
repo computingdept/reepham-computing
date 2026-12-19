@@ -1,0 +1,42 @@
+/* Review-only J277 CPU revision prototype. No production writes or legacy guide inputs. */
+import {readFileSync,writeFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {parseCurriculumCsv} from '../../data/database/curriculum-csv.mjs';
+export function buildPreview(read,parse,year="all"){
+  if(!["all","10","11"].includes(year))throw Error("Unsupported year");
+  const course="J277",spec="1.1.1",db="data/database/",exam="data/exam-questions/";
+  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  const csv=(path,cols)=>parse(read(path),cols);
+  const lessons=csv(db+"lessons.csv",["course","lesson_id","year_group","hub_spec_ref","route_status","hub_title"]).filter(r=>r.course===course&&r.hub_spec_ref===spec&&(year==="all"||r.year_group===year));
+  if(!lessons.length||lessons.some(r=>r.route_status!=="mapped")||new Set(lessons.map(r=>r.lesson_id)).size!==lessons.length)throw Error("Unresolved lesson scope");
+  const ids=new Set(lessons.map(r=>r.lesson_id));
+  const select=(file,cols,keys)=>{const p=db+file+".csv",rows=csv(p,["course","lesson_id",...cols]).filter(r=>r.course===course&&ids.has(r.lesson_id));if(!rows.length||new Set(rows.map(r=>[r.lesson_id,...keys.map(k=>r[k])].join(":"))).size!==rows.length||lessons.some(l=>!rows.some(r=>r.lesson_id===l.lesson_id)))throw Error("Incomplete or duplicate "+file);return rows;};
+  const objectives=select("objectives",["objective_order","objective_text","status"],["objective_order"]);
+  const knowledge=select("new_learning",["stage_order","stage_title","teaching_text","status"],["stage_order"]);
+  const vocabulary=select("vocabulary",["term_order","term","definition","status"],["term_order"]);
+  const worked=select("i_do",["example_order","stage_order","prompt","stage_text","status"],["example_order","stage_order"]);
+  const visual=select("visual_assets",["asset_id","phase","label","qa_status"],["asset_id"]).filter(r=>["new-learning","i-do"].includes(r.phase));
+  const map=JSON.parse(read(exam+"j277-youdo-lesson-map.json"));
+  const placements=map.lessons.filter(r=>ids.has(r.lesson_id));
+  if(placements.length!==ids.size||placements.some(r=>r.teacher_approved!==false||r.published_bank_override_enabled!==false))throw Error("Placement approval changed; review required");
+  const qids=[...new Set(placements.flatMap(r=>[...(r.exam_questions??[]),...(r.additional_exam_practice??[])].map(q=>q.rhs_question_id)))];
+  const bank=csv(exam+"j277-rhs-practice-drafts.csv",["rhs_question_id","spec_point","marks","rhs_question_text","model_student_answer","rhs_verified_marking_rule","visual_status","rhs_visual_layout_status","draft_status"]);
+  const questions=qids.map(id=>{const matches=bank.filter(r=>r.rhs_question_id===id);if(matches.length!==1||matches[0].spec_point!==spec||!matches[0].model_student_answer.trim()||!matches[0].rhs_verified_marking_rule.trim()||!/^[1-9]\d*$/.test(matches[0].marks))throw Error("Invalid question "+id);return matches[0]});
+  const textOnly=questions.filter(r=>r.visual_status==="not_required"&&r.rhs_visual_layout_status==="not_required"), withheld=questions.filter(r=>!textOnly.includes(r));
+  const uniqV=[...new Map(vocabulary.map(r=>[JSON.stringify([r.term,r.definition]),r])).values()];
+  const groups=arr=>lessons.map(l=>({lesson:l,rows:arr.filter(r=>r.lesson_id===l.lesson_id)}));
+  const badge=r=>`<small class="ref">L${esc(r.lesson_id)} · ${esc(r.status)}</small>`;
+  const sections=groups(objectives).map(({lesson,rows})=>`<h3>Year ${esc(lesson.year_group)} · Lesson ${esc(lesson.lesson_id)}</h3><ul>${rows.map(r=>`<li>${esc(r.objective_text)} ${badge(r)}</li>`).join("")}</ul>`).join("");
+  const theory=groups(knowledge).map(({lesson,rows})=>`<h3>Year ${esc(lesson.year_group)} · Lesson ${esc(lesson.lesson_id)}</h3>${rows.map(r=>`<p><b>${esc(r.stage_title)}</b> — ${esc(r.teaching_text)} ${badge(r)}</p>`).join("")}`).join("");
+  const examples=groups(worked).map(({lesson,rows})=>`<h3>Year ${esc(lesson.year_group)} · Lesson ${esc(lesson.lesson_id)}</h3>${[...new Set(rows.map(r=>r.example_order))].map(n=>{let e=rows.filter(r=>r.example_order===n).sort((a,b)=>Number(a.stage_order)-Number(b.stage_order));return `<p><b>${esc(e[0].prompt)}</b></p><ol>${e.map(r=>`<li>${esc(r.stage_text)} ${badge(r)}</li>`).join("")}</ol>`}).join("")}`).join("");
+  const questionHTML=textOnly.map((q,i)=>`<article><p class="ref">${esc(q.rhs_question_id)} · ${esc(q.draft_status)}</p><p><b>${i+1}.</b> ${esc(q.rhs_question_text)}</p><div class="lines"></div><p>${esc(q.marks)} marks</p></article>`).join("");
+  const answerHTML=textOnly.map((q,i)=>`<article><p><b>${i+1}. ${esc(q.rhs_question_id)}</b> · ${esc(q.marks)} marks</p><p>${esc(q.model_student_answer)}</p><p><b>Marking rule:</b> ${esc(q.rhs_verified_marking_rule)}</p></article>`).join("");
+  const summary={scope:lessons.map(l=>l.lesson_id),objectives:objectives.length,knowledge:knowledge.length,vocabularyRows:vocabulary.length,uniqueVocabulary:uniqV.length,workedStages:worked.length,visualReferences:visual.length,questionCandidates:questions.length,displayedQuestions:textOnly.length,withheldQuestions:withheld.length,marks:textOnly.reduce((n,r)=>n+Number(r.marks),0)};
+  const html=`<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>J277 1.1.1 | Central revision prototype</title><style>body{font:16px/1.55 system-ui,sans-serif;color:#17202a;max-width:850px;margin:36px auto;padding:0 24px}h1{font-size:2rem;line-height:1.15}h2{border-top:2px solid #23354b;padding-top:12px;margin-top:32px}h3{font-size:1.05rem}li{margin-bottom:8px}p{white-space:pre-line}.ref{font-size:.72rem;color:#59616d}.notice{background:#f4f5f6;border-left:4px solid #23354b;padding:12px}table{border-collapse:collapse;width:100%}td,th{padding:7px;text-align:left;border-bottom:1px solid #ccc;vertical-align:top}.lines{height:72px;background:repeating-linear-gradient(white 0 23px,#bbb 24px,white 25px)}@media print{body{margin:0;max-width:none;padding:0;font-size:11pt}h2,h3{break-after:avoid}article,tr{break-inside:avoid}.answers{break-before:page}}</style><main><p class="ref">OCR J277 · 1.1.1 · Teacher-review prototype</p><h1>Architecture of the CPU</h1><p class="notice"><b>Not for student publication.</b> Generated from central source records. Topic selection is not proof of actual teaching dates. Review-pending content is labelled; visual artwork and three visual-dependent question candidates are not included in this text prototype${withheld.length!==3?" (see QA below)":""}.</p><p>Scope: ${lessons.map(l=>`Year ${esc(l.year_group)} / L${esc(l.lesson_id)}`).join("; ")}</p><h2>1. What you need to know</h2>${sections}<h2>2. Essential knowledge</h2>${theory}<h2>3. Key vocabulary</h2><table><thead><tr><th>Term</th><th>Definition</th></tr></thead><tbody>${uniqV.map(r=>`<tr><td><b>${esc(r.term)}</b></td><td>${esc(r.definition)} ${badge(r)}</td></tr>`).join("")}</tbody></table><h2>4. Worked examples</h2>${examples}<h2>5. Exam practice — review only</h2>${questionHTML||"<p>No text-only question candidates.</p>"}<section class="answers"><h2>6. Answers and marking guidance — review only</h2>${answerHTML}</section><h2>QA and provenance</h2><p>${visual.length} New Learning/I Do visual occurrences are indexed, not resolved into artwork. Withheld question IDs: ${withheld.map(r=>esc(r.rhs_question_id)).join(", ")||"none"}. The visual read model and question approval gates are not bypassed. Exact duplicate vocabulary pairs are removed; other wording is retained. No content from the old guides is used.</p><p class="ref">Sources: lessons.csv, objectives.csv, new_learning.csv, vocabulary.csv, i_do.csv, visual_assets.csv, j277-youdo-lesson-map.json, j277-rhs-practice-drafts.csv.</p></main></html>`;
+  return {html,summary};
+}
+const [root='.',output,year='all']=process.argv.slice(2);
+if(!output)throw Error('Usage: node tools/revision/preview-central-guide.mjs REPO_ROOT OUTPUT_HTML [all|10|11]');
+const result=buildPreview(p=>readFileSync(resolve(root,p),'utf8'),parseCurriculumCsv,year);
+writeFileSync(resolve(output),result.html,{flag:'wx'});
+console.log(JSON.stringify(result.summary,null,2));
