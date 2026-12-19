@@ -4,6 +4,7 @@ import vm from "node:vm";
 import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
 import {parseCurriculumCsv} from "./curriculum-csv.mjs";
 import {describeSkill,projectSkill} from "./central-j277-skill-projection.mjs";
+import {skillRuntimeRegister,projectRegisteredSkill} from "./central-j277-skill-runtime.mjs";
 const read=p=>readFileSync(new URL("../../"+p,import.meta.url),"utf8");
 const json=p=>JSON.parse(read(p));
 const context=vm.createContext({});
@@ -33,6 +34,7 @@ for(const id of ids){
  }catch(e){
   counts.review+=stages.length;records.push({id,config:c,stages:stages.length,status:"review_required",reason:e.message.slice(0,400)});continue;
  }
+ assert.deepEqual(projectRegisteredSkill(id,c,model,stages),projected,id+" registered runtime parity");
  counts.exactNew+=stages.length;
  for(const p of [...placement.steps,placement.answer]){
   const altered=stages.map(r=>r.example_order===p.example_order&&r.stage_order===p.stage_order?{...r,stage_text:(p.prefix||"")+"TEST ONLY: "+p.expected+(p.suffix||"")}:r);
@@ -40,12 +42,15 @@ for(const id of ids){
   if(p===placement.answer){if(c.preserve)expected.config.answer="TEST ONLY: "+c.answer;else expected.model.answer="TEST ONLY: "+model.answer;}
   else expected.model.steps[Number(p.stage_order)-1].explanation="TEST ONLY: "+p.expected;
   assert.deepEqual(projectSkill(c,model,altered,placement),expected,id+" isolated skill mutation");
+  assert.deepEqual(projectRegisteredSkill(id,c,model,altered),expected,id+" registered runtime mutation");
   counts.mutations++;
  }
  records.push({id,config:c,stages:stages.length,status:"exact",placement});
 }
 assert.equal(ids.length,134);assert.equal(rows.length,309);assert.equal(counts.connectedExisting,86);
 assert.equal(counts.exactNew+counts.review,223);assert.equal(counts.mutations,counts.exactNew);
+assert.equal(counts.exactNew,188);assert.equal(counts.review,35);
+assert.deepEqual(Object.keys(skillRuntimeRegister).sort(),records.filter(r=>r.status==="exact").map(r=>r.id).sort());
 mkdirSync("qa-output/central-native",{recursive:true});
 writeFileSync("qa-output/central-native/j277-skill-runtime-report.json",JSON.stringify({counts,records,activation:false},null,2)+"\n");
 console.log("J277_SKILL_RUNTIME_SUMMARY "+JSON.stringify({counts,activation:false}));

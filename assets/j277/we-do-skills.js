@@ -103,8 +103,31 @@ function appendPractice(config,doc){
  const check=el('div','wedo-step skill-wedo-step');check.hidden=true;check.append(el('span','wedo-step-label','MODEL ANSWER'),el('p','skill-wedo-result',config.answer));practice.append(check);
  a.append(reference,practice);deck.append(a);page.dataset.skillPilot='true';return true;
 }
+// Opt-in only. Keep the existing synchronous installer and navigation; update
+// exactly its explanation/final-answer nodes after an all-or-nothing projection.
+// Never recreate a deck or change its hidden state, traces, code or links.
+function centralizeSkill(config,model,page,explanations,answer,win){
+ if(!win.location||new URLSearchParams(win.location.search).get("central-skill-runtime")!=="1")return;
+ const id=win.location.pathname.match(/\/lesson-(\d{3})\//)?.[1];if(!id)return;
+ page.dataset.centralSkillRuntime="pending";
+ import("/data/database/central-j277-skill-runtime.mjs").then(async adapter=>{
+  const result=await adapter.loadRegisteredSkill(id,config,model,win.fetch.bind(win));
+  if(!result){page.dataset.centralSkillRuntime="unregistered";return;}
+  if(!answer?.isConnected||explanations.some(n=>!n.isConnected)||explanations.length!==(result.model?.steps.length||0))throw Error("Skill preview nodes changed");
+  const nextAnswer=result.model?.answer??result.config.answer;
+  if(typeof nextAnswer!=="string"||!nextAnswer.trim())throw Error("Empty skill answer");
+  const texts=result.model?.steps.map(s=>s.explanation)||[];
+  if(texts.some(t=>typeof t!=="string"||!t.trim()))throw Error("Empty skill explanation");
+  explanations.forEach((node,i)=>{node.textContent=texts[i];});
+  answer.textContent=nextAnswer;page.dataset.centralSkillRuntime="true";
+ }).catch(error=>{page.dataset.centralSkillRuntime="error";console.error("Central skill preview:",error);});
+}
 function install(config,doc=document,win=window){
- if(config.preserve)return appendPractice(config,doc);
+ if(config.preserve){
+  const installed=appendPractice(config,doc);
+  if(installed){const page=doc.getElementById("we-do");centralizeSkill(config,null,page,[],page.querySelector(".skill-wedo-example .skill-wedo-result"),win);}
+  return installed;
+ }
  const page=doc.getElementById('we-do');if(!page||page.dataset.skillPilot==='true')return false;
  let model;try{model=prepare(config,win.RHSCPaper1GuidedDemo,win.J277SkillsGuidedExamples,win.J277Paper2Thinking,{'algorithm-repair':win.J277AlgorithmRepair,strings:win.J277Paper2Strings,'validation-auth':win.J277ValidationAuth,functions:win.J277Paper2Functions,files:win.J277Paper2Files,sql:win.J277Paper2SQL,random:win.J277Paper2Random,maintain:win.J277Maintain,'test-data':win.J277TestData,ides:win.J277Ides});}catch(e){return false;}
  if(!model?.steps?.length)return false;
@@ -122,7 +145,7 @@ function install(config,doc=document,win=window){
  first.reference.append(el('p','skill-wedo-predict',model.predict));
  const prompt=el('div','skill-wedo-before');
  prompt.append(el('span','wedo-step-label','PREDICT · MINI-WHITEBOARDS'),el('h2','','Your prediction'),el('p','',model.steps[0].question));first.practice.append(prompt);
- const steps=[];
+ const steps=[],explanations=[];
  model.steps.forEach((s,i)=>{
   const step=el('div','wedo-step skill-wedo-step');step.hidden=true;
   step.append(el('span','wedo-step-label','STEP '+(i+1)+' OF '+model.steps.length));
@@ -131,7 +154,7 @@ function install(config,doc=document,win=window){
    const table=el('table','skill-wedo-trace'),head=el('tr'),body=el('tr');
    model.columns.forEach(c=>head.append(el('th','',c)));body.append(el('td','',s.value),el('td','',s.result));table.append(head,body);step.append(table);
   }else{step.append(el('h2','',s.title),el('div','skill-wedo-result',s.value));}
-  step.append(el('p','',s.explanation));
+  const explanation=el('p','',s.explanation);step.append(explanation);explanations.push(explanation);
   if(i<model.steps.length-1)step.append(el('p','skill-wedo-next-prediction','Predict next: '+model.steps[i+1].question));
   first.practice.append(step);steps.push(step);
  });
@@ -145,6 +168,7 @@ function install(config,doc=document,win=window){
  deck.replaceChildren(first.a,yourTurn.a);page.dataset.skillPilot='true';page.dataset.guidedSteps='true';page.classList.remove('j277-code-model-phase');
  function sync(){const active=steps.findIndex(s=>!s.hidden);prompt.hidden=active>=0;codeLines.forEach((r,i)=>r.classList.toggle('active',active>=0&&model.steps[active].line===i+1));}
  const obs=new win.MutationObserver(sync);steps.forEach(s=>obs.observe(s,{attributes:true,attributeFilter:['hidden']}));sync();
+ centralizeSkill(config,model,page,explanations,check.querySelector('.skill-wedo-result'),win);
  return true;
 }
 return {prepare,install};

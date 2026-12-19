@@ -313,6 +313,44 @@ const next='"J277","155","3","'+replacement+'"';
   assert.equal(await traceStage.first().locator("table").count(),1);
   await page.unroute("**/data/database/i_do.csv");
   console.log("PASS: expanded trace explanation uses central source without replacing its table.");
+  // Same runtime adapter for static, early and shared renderer families.
+  // Compare all existing skill text/markup after replacing only one target text.
+  for(const [id,old,selector] of [
+   ["001","The 8 and 2 columns contain 1, so 8 + 2 = 10.",".skill-wedo-result"],
+   ["004","A has denary ASCII code 65.",".skill-wedo-step > p"],
+   ["073","Choose the two columns to show, separated by a comma.",".skill-wedo-step > p"]
+  ]){
+   const url=origin+"/lessons/j277/lesson-"+id+"/index.html";
+   await page.goto(url+"#we-do",{waitUntil:"domcontentloaded"});
+   const skill=page.locator("#we-do .skill-wedo-example");
+   await skill.first().waitFor({state:"attached",timeout:30000});
+   const original=await skill.evaluateAll(nodes=>nodes.map(n=>n.textContent));
+   assert.ok(original.some(t=>t.includes(old)),id+" original stage absent");
+   const protectedMarkup=()=>page.locator("#we-do .skill-wedo-code, #we-do .skill-wedo-trace, #we-do .skill-wedo-next-prediction, #we-do .skill-wedo-launch, #we-do .skill-wedo-original").evaluateAll(nodes=>nodes.map(n=>[n.tagName,n.textContent,n.getAttribute("href"),n.getAttribute("target")]));
+   const protectedBefore=await protectedMarkup();
+   await page.route("**/data/database/we_do.csv",async route=>{
+    const response=await route.fetch(),body=await response.text(),start=body.indexOf('"J277","'+id+'",');
+    assert.ok(start>=0);const nextId=String(Number(id)+1).padStart(3,"0"),end=body.indexOf('"J277","'+nextId+'",',start);
+    const block=body.slice(start,end<0?undefined:end),needle=old;
+    assert.ok(block.includes(needle),id+" missing captured source");
+    await route.fulfill({response,body:body.slice(0,start)+block.replace(needle,"TEST ONLY: "+needle)+(end<0?"":body.slice(end))});
+   });
+   await page.goto(url+"?central-skill-runtime=1#we-do",{waitUntil:"domcontentloaded"});
+   await page.locator('#we-do[data-central-skill-runtime="true"]').waitFor({state:"attached",timeout:30000});
+   const changed=page.locator("#we-do "+selector).filter({hasText:"TEST ONLY: "+old});
+   await changed.first().waitFor({state:"attached"});
+   assert.equal(await changed.count(),1);
+   assert.deepEqual(await protectedMarkup(),protectedBefore,id+" protected markup changed");
+   const expected=original.map(t=>t.replace(old,"TEST ONLY: "+old));
+   assert.deepEqual(await skill.evaluateAll(nodes=>nodes.map(n=>n.textContent)),expected,id+" unexpected skill text change");
+   await page.unroute("**/data/database/we_do.csv");
+   await page.goto(url+"#we-do",{waitUntil:"domcontentloaded"});
+   await skill.first().waitFor({state:"attached"});
+   assert.deepEqual(await skill.evaluateAll(nodes=>nodes.map(n=>n.textContent)),original,id+" default changed");
+  }
+  await page.goto(origin+"/lessons/j277/lesson-017/index.html?central-skill-runtime=1#we-do",{waitUntil:"domcontentloaded"});
+  await page.locator('#we-do[data-central-skill-runtime="unregistered"]').waitFor({state:"attached",timeout:30000});
+  console.log("PASS: 001/004/073 registered runtime mutations and default isolation; 017 retained.");
   assert.deepEqual(errors,[]);
   console.log("PASS: one intercepted database record changes both real browser routes; source file untouched.");
  }finally{await browser.close();}
