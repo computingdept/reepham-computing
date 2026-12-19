@@ -390,6 +390,7 @@ const next='"J277","155","3","'+replacement+'"';
   const earlyAnswers=page.locator("#we-do .wedo-example:not(.skill-wedo-example) .wedo-step:nth-child(2) h2");
   await earlyAnswers.first().waitFor({state:"attached",timeout:30000});
   const originalAnswers=await earlyAnswers.allTextContents(),firstAnswer=originalAnswers[0];
+  await page.locator("#we-do .skill-wedo-launch").waitFor({state:"attached",timeout:30000});
   const originalLinks=await page.locator("#we-do .skill-wedo-launch").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("href")));
   await page.route("**/data/database/we_do.csv",async route=>{
    const response=await route.fetch(),body=await response.text(),start=body.indexOf('"J277","010",'),end=body.indexOf('"J277","011",',start);
@@ -400,6 +401,7 @@ const next='"J277","155","3","'+replacement+'"';
   await page.goto(guidedUrl+"?central-early-examples=1#we-do",{waitUntil:"domcontentloaded"});
   await earlyAnswers.first().waitFor({state:"attached",timeout:30000});
   assert.deepEqual(await earlyAnswers.allTextContents(),originalAnswers.map((s,i)=>i?s:"TEST ONLY: "+s));
+  await page.locator("#we-do .skill-wedo-launch").waitFor({state:"attached",timeout:30000});
   assert.deepEqual(await page.locator("#we-do .skill-wedo-launch").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("href"))),originalLinks);
   await page.unroute("**/data/database/we_do.csv");
   await page.goto(guidedUrl+"#we-do",{waitUntil:"domcontentloaded"});
@@ -464,15 +466,16 @@ const next='"J277","155","3","'+replacement+'"';
    const url=origin+"/lessons/j277/lesson-"+id+"/index.html";
    await page.goto(url+"#i-do",{waitUntil:"load"});
    const original=await page.evaluate(async id=>{
-    const {describeStaticStages}=await import("/data/database/central-j277-static-examples.mjs");
+    const {describeStaticStages,readStaticOwner}=await import("/data/database/central-j277-static-examples.mjs");
+    const authored=await readStaticOwner(document,id,fetch);
     const {indexExampleTables}=await import("/data/database/central-j277-bulk-examples.mjs");
     const sources=Object.fromEntries(await Promise.all(["i_do","we_do"].map(async n=>[n,await (await fetch("/data/database/"+n+".csv")).text()])));
-    const index=indexExampleTables(sources),plan=describeStaticStages(document,id,index);
+    const index=indexExampleTables(sources),plan=describeStaticStages(document,id,index,authored);
     for(const p of plan){
      if(p.next!==p.original)throw Error("Static baseline differs "+p.key);
      const changed={...index,[p.table]:new Map(index[p.table])};
      changed[p.table].set(id,index[p.table].get(id).map(r=>r===p.row?{...r,stage_text:p.before+"TEST ONLY: "+p.original+p.after}:r));
-     const projected=describeStaticStages(document,id,changed);
+     const projected=describeStaticStages(document,id,changed,authored);
      if(projected.filter((q,i)=>q.next!==plan[i].next).length!==1||projected.find(q=>q.key===p.key).next!=="TEST ONLY: "+p.original)throw Error("Static isolated mutation "+p.key);
     }
     return plan.map(p=>({key:p.key,table:p.table,example:p.row.example_order,stage:p.row.stage_order,old:p.row.stage_text,changed:p.before+"TEST ONLY: "+p.original+p.after,original:p.original}));
@@ -494,10 +497,11 @@ const next='"J277","155","3","'+replacement+'"';
    await page.goto(url+"?central-static-examples=1#i-do",{waitUntil:"load"});
    await page.locator('html[data-central-static-examples="true"]').waitFor({state:"attached",timeout:30000});
    const updated=await page.evaluate(async id=>{
-    const {describeStaticStages}=await import("/data/database/central-j277-static-examples.mjs");
+    const {describeStaticStages,readStaticOwner}=await import("/data/database/central-j277-static-examples.mjs");
+    const authored=await readStaticOwner(document,id,fetch);
     const {indexExampleTables}=await import("/data/database/central-j277-bulk-examples.mjs");
     const sources=Object.fromEntries(await Promise.all(["i_do","we_do"].map(async n=>[n,await (await fetch("/data/database/"+n+".csv")).text()])));
-    return describeStaticStages(document,id,indexExampleTables(sources)).map(p=>({key:p.key,text:p.original}));
+    return describeStaticStages(document,id,indexExampleTables(sources),authored).map(p=>({key:p.key,text:p.target.textContent}));
    },id);
    assert.deepEqual(updated,original.map(p=>({key:p.key,text:"TEST ONLY: "+p.original})));
    assert.deepEqual(await snapshot(),before,id+" existing calculations, diagrams or launch link changed");
