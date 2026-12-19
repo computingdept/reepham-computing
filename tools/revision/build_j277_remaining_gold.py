@@ -350,7 +350,7 @@ def third(p,n,d,issues):
     # ruled lines for a six-marker rather than treating two lines as a pass.
     # Reflow the first two shorter tasks to free an expanded Q4 slot.
     slots=[(385,448),(459,537),(548,663)] if any(
-        re.search(r"\[6\s+marks?\]",item[0],re.I) for item in d["e"][:3]
+        re.search(r"\[(?:6|8)\s+marks?\]",item[0],re.I) for item in d["e"][:3]
     ) else [(385,461),(474,568),(582,656)]
     for i,item in enumerate(d["e"][:3]):
         q=item[0].split("\n\nSource:")[0].strip()
@@ -422,7 +422,7 @@ def fourth(p,n,d,issues):
         y=518+i*44
         P.t(p,"Q"+str(i+2),48,y,8.0,True)
         textblock(p,item[1],78,y,456,41,7.6,6.7,False,issues,"exam-answer-"+str(i+2))
-        P.tick(p,535,y-8)
+        if not d.get("centralAssessmentSchemes") or d["centralAssessmentSchemes"][i]!="banded":P.tick(p,535,y-8)
     sec(p,"Try the question again",657)
     P.t(p,"1. Copy the FULL question you found most difficult:",45,674,7.9,True)
     rule(p,688,2,step=14)

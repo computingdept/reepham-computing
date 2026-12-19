@@ -38,3 +38,18 @@ export function resolvePilotAssessment(sources,id="155",course="J277"){
  required(code?.lesson===id&&code.language==="OCR ERL"&&["task","starter","model","expected"].every(k=>typeof code[k]==="string"&&code[k].trim()),"Invalid Code First record");
  return {course,lesson_id:id,status:"review_only",codeFirst:{owner:{path:sources.code.path,sha:sources.code.sha,record_id:id},record:code},questions,totalMarks:questions.reduce((sum,q)=>sum+q.version.max_marks,0),unconnected:["Learn and Print assessment placement adapters","visual classroom review","release approval"]};
 }
+
+// Fetch the same authoritative snapshots for the opt-in consumer and export.
+export async function loadPilotAssessment(fetchSource){
+ const entries=await Promise.all(Object.entries(assessmentPaths).map(async ([key,path])=>{
+  const response=await fetchSource("/"+path,{cache:"no-store"});
+  if(!response.ok)throw Error("Assessment source unavailable "+key);
+  return [key,await assessmentSnapshot(path,await response.text())];
+ }));
+ return resolvePilotAssessment(Object.fromEntries(entries));
+}
+export function projectAssessment(pilot){
+ const code=pilot.codeFirst.record;
+ const questions=pilot.questions.map(q=>({id:q.id,prompt:q.version.prompt,marks:q.version.max_marks,model:q.answer.content,points:q.answerPoints,rule:q.marking.rule,scheme:q.marking.scheme_type,annotation:q.marking.annotation.config,reference:q.provenance[0].citation}));
+ return {code:{task:code.task,starter:code.starter,model:code.model,expected:code.expected},questions,learnWrittenId:questions[0].id,status:"review_only"};
+}

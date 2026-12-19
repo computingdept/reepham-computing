@@ -50,7 +50,12 @@ def main():
     current["m"]["q"]=i["prompt"]
     current["m"]["st"]=[step["text"] for step in i["steps"]]
     current["w"]=[[w["prompt"],w["steps"][3]["text"]]]
-    permitted={"printDoNow","r","o","c","v","m","w"}
+    assessment=shared["assessment"]
+    code=assessment["code"]
+    current["printCode"]={"q":code["task"],"code":code["starter"],"model":code["model"],"expected":code["expected"]}
+    current["e"]=[[q["prompt"].removesuffix(" ["+str(q["marks"])+"]")+" ["+str(q["marks"])+" marks]",q["points"]+"\n"+q["rule"]] for q in assessment["questions"]]
+    current["centralAssessmentSchemes"]=[q["scheme"] for q in assessment["questions"]]
+    permitted={"printDoNow","r","o","c","v","m","w","printCode","e","centralAssessmentSchemes"}
     assert {k:v for k,v in current.items() if k not in permitted}=={k:v for k,v in original.items() if k not in permitted}
     assert current["printDoNow"][3]["centralWorked"]["code"] in current["printDoNow"][3]["answer"]
     # Four-page renderer is unchanged. Retain both versions and full source
@@ -75,7 +80,7 @@ def main():
         results[label]={"pdf":dest.name,"pages":4,"issues":issues}
     result={"status":"review_only","id":"j277-155","shared_retrieval":used,
         "learning_reconciliation":report,"source_hashes":source["sources"],
-        "preserved_legacy_sections":["Code First","independent practice","visuals","marking guidance"],
+        "preserved_legacy_sections":["visuals"],"assessment":{"question_ids":[q["id"] for q in assessment["questions"]],"print_answer_format":"stored answer points and marking rules; full models remain in Lesson","learn_written_id":assessment["learnWrittenId"]},
         "existing_print_slot_limits":{"objectives":"all_selected_or_flag_overflow","knowledge":5,"vocabulary":4},
         "outputs":results,"visual_review_required":True}
     (out/"report.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")

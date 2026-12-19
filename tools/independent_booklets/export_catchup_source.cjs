@@ -88,7 +88,7 @@ async function main(){
   for(const [course,n] of ids){
     const id=pad(n),key=course+'-'+id;
     sourceHashes.clear();sourceTexts.clear();
-    if(pilot){for(const p of [builderPath,modulePath,'data/database/central-example-read-model.mjs','data/database/curriculum-csv.mjs'])sourceHashes.set(p,crypto.createHash('sha256').update(read(p)).digest('hex'));}
+    if(pilot){for(const p of [builderPath,modulePath,'data/database/central-example-read-model.mjs','data/database/curriculum-csv.mjs','data/database/central-assessment-delivery.mjs','data/database/central-question-read-model.mjs','data/database/central-question-renderers.mjs'])sourceHashes.set(p,crypto.createHash('sha256').update(read(p)).digest('hex'));}
     const guarded=protectedIds[course].has(id);
     const cfg=await resolve(course,n);
     assert(cfg.id===key&&cfg.stages.length===5&&cfg.stages[0].questions.length===4&&Number(cfg.pass_percent)===80,'Invalid Learn config '+key);
@@ -129,6 +129,10 @@ async function main(){
       assert(JSON.stringify(payload.objectives)===JSON.stringify(selected.objectives),'Shared objective parity');
       assert(JSON.stringify(payload.stages[0].questions.filter(q=>selected.questionRefs.includes(q.source_question_id)).map(q=>q.source_question_id))===JSON.stringify(selected.questionRefs),'Shared retrieval parity');
       payload.shared_selection={references:shared.references,objectives:selected.objectives,knowledge:selected.concepts,vocabulary:selected.vocab,examples:shared.examples,dependencies:shared.records.map(({table,key,consumers})=>({table,key,consumers})),unconnected:shared.unconnected};
+      const assessment=cfg.curriculum_preview.assessment;
+      assert(assessment?.questions.length===3&&payload.stages[3].writing.source_question_id===assessment.learnWrittenId,'Assessment identity parity');
+      assert(payload.stages[3].writing.model===assessment.questions[0].model,'Assessment answer parity');
+      payload.shared_selection.assessment=copy(assessment);
       assert(payload.stages[1].blocks.find(b=>b.type==='prompt').text===shared.examples.i_do.prompt,'I Do prompt parity');
       assert(payload.stages[2].blocks.find(b=>b.type==='prompt').text===shared.examples.we_do.prompt,'We Do prompt parity');
       assert(payload.stages[2].blocks.find(b=>b.type==='hint').text===shared.examples.we_do.steps[0].text,'We Do hint parity');
