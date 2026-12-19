@@ -470,7 +470,7 @@ function notebookDocument(c,focus,date,flowchartPng="",evidence=null,editorPng="
 }
 
 const j277CapturePilot=workspace&&params.get("capture")==="1";
-let j277CaptureBusy=false,j277CapturedPng="",j277CapturedId="",j277CapturedBlob=null;
+let j277CaptureBusy=false,j277CapturedPng="",j277CapturedId="",j277CapturedBlob=null,j277CompositeBlob=null;
 const j277CaptureHandle=globalThis.crypto?.randomUUID?.()||String(Date.now())+"-"+Math.random();
 if(j277CapturePilot){try{navigator.mediaDevices?.setCaptureHandleConfig?.({handle:j277CaptureHandle,exposeOrigin:true,permittedOrigins:[location.origin]});}catch{}}
 function j277AnimationFrame(){return new Promise(resolve=>requestAnimationFrame(resolve));}
@@ -530,32 +530,109 @@ async function j277CaptureEditor(){
 function j277ImageData(blob){
  return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(Error("Could not read captured image"));reader.readAsDataURL(blob);});
 }
+
+async function j277CompositeEvidence(c,editorBlob){
+ const image=await createImageBitmap(editorBlob);
+ try{
+  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),W=1440,pad=48,usable=W-pad*2;
+  const ops=[];let y=pad;
+  const ink="#20322b",muted="#52645a",green="#215846",line="#cbd8d0";
+  const wrap=(value,width,font)=>{
+   ctx.font=font;const lines=[];
+   for(const paragraph of String(value??"").split(/\r?\n/)){
+    let row="";
+    for(const word of paragraph.split(/\s+/)){
+     if(!word)continue;
+     if(row&&ctx.measureText(row+" "+word).width>width){lines.push(row);row="";}
+     if(ctx.measureText(word).width<=width){row+=(row?" ":"")+word;continue;}
+     if(row){lines.push(row);row="";}
+     for(const ch of word){if(row&&ctx.measureText(row+ch).width>width){lines.push(row);row="";}row+=ch;}
+    }
+    lines.push(row);
+   }
+   return lines.length?lines:[""];
+  };
+  function text(value,{font="26px Arial",color=ink,step=35,gap=12}={}){
+   const rows=wrap(value,usable,font),top=y;
+   ops.push(()=>{ctx.font=font;ctx.fillStyle=color;rows.forEach((v,i)=>ctx.fillText(v,pad,top+i*step));});
+   y+=rows.length*step+gap;
+  }
+  function section(title){y+=20;text(title,{font:"bold 30px Arial",color:green,step:38,gap:12});}
+  function table(headers,rows,weights){
+   const widths=weights.map(w=>usable*w/weights.reduce((a,b)=>a+b,0));let x=pad;
+   const positions=widths.map(w=>{const left=x;x+=w;return left;});
+   for(const [i,row] of [headers,...rows].entries()){
+    const font=i===0?"bold 23px Arial":"23px Arial",lh=31;
+    const cells=row.map((v,j)=>wrap(v,widths[j]-28,font));
+    const h=Math.max(49,...cells.map(a=>a.length*lh+22)),top=y;
+    ops.push(()=>{
+     ctx.fillStyle=i===0?"#e8f0eb":i%2===0?"#f6f8f6":"#ffffff";ctx.fillRect(pad,top,usable,h);
+     ctx.strokeStyle=line;ctx.lineWidth=1.5;
+     cells.forEach((cell,j)=>{ctx.strokeRect(positions[j],top,widths[j],h);ctx.font=font;ctx.fillStyle=ink;cell.forEach((v,k)=>ctx.fillText(v,positions[j]+14,top+12+k*lh));});
+    });
+    y+=h;
+   }
+   y+=24;
+  }
+  text("J277 · ERL CODING LAB",{font:"bold 24px Arial",color:green,step:32});
+  text(c.title,{font:"bold 43px Arial",step:54,gap:8});
+  text("Challenge "+c.id+" · "+levelNames[c.level]+" · "+new Date().toLocaleDateString("en-GB"),{font:"24px Arial",color:muted,step:32,gap:22});
+  text(c.story);
+  c.req.forEach((v,i)=>text((i+1)+". "+v,{font:"24px Arial",step:32,gap:5}));
+  section("1. Student code and output");
+  const iw=Math.min(usable,image.width),ih=Math.round(image.height*iw/image.width),imageTop=y;
+  ops.push(()=>{ctx.drawImage(image,pad,imageTop,iw,ih);ctx.strokeStyle=line;ctx.strokeRect(pad,imageTop,iw,ih);});y+=ih+24;
+  text("Visible editor capture only; scroll and capture again if additional code is needed.",{font:"22px Arial",color:muted,step:30});
+  const evidence=evidencePilot?labEvidence(c):null;
+  section("2. Final / terminal testing");
+  text("Student-recorded results (self-assessed). Blank cells indicate missing entries.",{font:"22px Arial",color:muted,step:30});
+  const tests=sortedTests(c).map(({t,i})=>[t[2]||"Other",t[0],t[1],evidence?.tests[i]?.actual||"",evidence?.tests[i]?.result||""]);
+  if(c.level>=3){const own=evidence?.own;tests.push(["My own test",own?.data||"",own?.expected||"",own?.actual||"",own?.result||""]);}
+  table(["Type","Input / action","Expected","Actual","Pass / Fail"],tests,[16,24,24,24,12]);
+  section("3. Trace table");
+  const trace=notebookTrace(c);
+  if(trace){
+   text(trace.question||"Trace the numbered program in Coding Lab.");
+   const rows=trace.execution.map((n,i)=>[String(n),...trace.headers.slice(1).map((_,j)=>evidence?.trace[i]?.[j]||"")]);
+   table(trace.headers,rows,trace.headers.map((_,i)=>i===0?0.6:1));
+   text("Blank entries are preserved; no model answers are substituted.",{font:"22px Arial",color:muted,step:30});
+  }else text("No trace table available for this challenge.");
+  if(journeyPilot&&evidence){section("Learning journey");journeyEvidenceLines(evidence).slice(1).forEach(v=>text(v,{font:"24px Arial",step:32,gap:4}));}
+  section("Teacher feedback");y+=80;
+  const H=Math.ceil(y+pad);
+  if(H>28000||W*H>40000000)throw Error("Evidence is too long for one image. Use the formatted text fallback.");
+  canvas.width=W;canvas.height=H;ctx.textBaseline="top";ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);ops.forEach(draw=>draw());
+  return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error("Could not create evidence image")),"image/png"));
+ }finally{image.close();}
+}
+async function j277WriteComposite(){
+ if(!j277CompositeBlob||j277CapturedId!==current.id)throw Error("No current evidence image");
+ if(!navigator.clipboard?.write||typeof ClipboardItem==="undefined")throw Error("Image clipboard unavailable");
+ await navigator.clipboard.write([new ClipboardItem({"image/png":j277CompositeBlob})]);
+ $("notebookStatus").textContent="Complete evidence image copied. Paste once into OneNote.";
+ if(journeyPilot)recordJourneyCopy();
+}
+
 async function j277CaptureNotebook(){
  if(j277CaptureBusy)return;
  if(journeyPilot&&!journeyReadyToExport())return;
  if(evidencePilot&&!journeyPilot&&!confirmLabEvidence())return;
  const status=$("notebookStatus"),button=$("copyNotebookEntry"),id=current.id;
- j277CaptureBusy=true;button.disabled=true;j277CapturedPng="";j277CapturedId="";j277CapturedBlob=null;$("j277CopyScreenshot").hidden=true;
+ j277CaptureBusy=true;button.disabled=true;j277CapturedPng="";j277CapturedId="";j277CapturedBlob=null;j277CompositeBlob=null;$("j277CopyScreenshot").hidden=true;$("j277SaveComposite").hidden=true;
  status.textContent="Choose this Coding Lab tab when Chrome asks what to share.";
  try{
-  const blob=await j277CaptureEditor(),png=await j277ImageData(blob);
+  const blob=await j277CaptureEditor();
   if(current.id!==id)throw Error("Challenge changed during capture.");
-  j277CapturedPng=png;j277CapturedId=id;j277CapturedBlob=blob;
+  j277CapturedBlob=blob;j277CapturedId=id;
+  j277CompositeBlob=await j277CompositeEvidence(current,blob);
+  $("j277CopyWithoutScreenshot").hidden=true;
+  $("j277CopyScreenshot").hidden=false;$("j277SaveComposite").hidden=false;
+  try{await j277WriteComposite();hideNotebookPreview();}
+  catch{status.textContent="Complete evidence image ready. Click Copy evidence image again, or Save evidence image.";}
  }catch(e){
-  status.textContent=(e?.name==="NotAllowedError"?"Capture cancelled or blocked.":String(e?.message||"Capture unavailable."))+" No screenshot copied. Use Copy without screenshot or try again.";
+  status.textContent=(e?.name==="NotAllowedError"?"Capture cancelled or blocked.":String(e?.message||"Capture unavailable."))+" No complete image copied. Use Copy without screenshot or try again.";
   $("j277CopyWithoutScreenshot").hidden=false;
-  return;
  }finally{j277CaptureBusy=false;button.disabled=false;}
- const doc=currentNotebookDocument();$("j277CopyWithoutScreenshot").hidden=true;
- $("j277CopyScreenshot").hidden=false;
- showFormattedNotebook(doc);
- try{
-  if(!navigator.clipboard?.write||typeof ClipboardItem==="undefined")throw Error("Rich clipboard unavailable");
-  await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([doc.html],{type:"text/html"}),"text/plain":new Blob([doc.plain],{type:"text/plain"})})]);
-  hideNotebookPreview();status.textContent="Formatted page with screenshot copied. Paste into OneNote.";if(journeyPilot)recordJourneyCopy();
- }catch{
-  $("labCopyFallback").hidden=false;selectNotebookPreview();status.textContent="Screenshot captured. Press Ctrl+C or Cmd+C to copy the selected formatted page. If OneNote omits the image, use Copy screenshot separately.";
- }
 }
 
 function currentNotebookDocument(){
@@ -613,13 +690,14 @@ async function copyNotebookText(){
 }
 $("copyNotebookEntry").addEventListener("click",()=>j277CapturePilot?j277CaptureNotebook():copyNotebook());
 if(j277CapturePilot){
- const pilotButton=$("copyNotebookEntry");pilotButton.append(document.createTextNode(" + screenshot"));
- const pilotNotice=el("p","Screenshot pilot active — choose this tab when Chrome requests permission.","notebook-note");pilotNotice.id="j277CapturePilotNotice";$("notebookStatus").before(pilotNotice);
- const box=el("div",undefined,"notebook-copy-options"),imageButton=el("button","Copy screenshot separately"),textButton=el("button","Copy without screenshot");
- imageButton.id="j277CopyScreenshot";textButton.id="j277CopyWithoutScreenshot";imageButton.type=textButton.type="button";imageButton.hidden=textButton.hidden=true;
- box.append(imageButton,textButton);$("notebookStatus").after(box);
- imageButton.addEventListener("click",async()=>{if(!j277CapturedBlob||j277CapturedId!==current.id)return;try{await navigator.clipboard.write([new ClipboardItem({"image/png":j277CapturedBlob})]);$("notebookStatus").textContent="Screenshot copied. Paste into OneNote.";}catch{$("notebookStatus").textContent="Image clipboard blocked. Use Show / select formatted page to copy the screenshot.";$("labCopyFallback").hidden=false;}});
- textButton.addEventListener("click",()=>{j277CapturedPng="";j277CapturedId="";j277CapturedBlob=null;imageButton.hidden=true;copyNotebook();});
+ const pilotButton=$("copyNotebookEntry");pilotButton.append(document.createTextNode(" · complete image"));
+ const pilotNotice=el("p","Complete evidence image pilot — choose this tab when Chrome requests permission.","notebook-note");pilotNotice.id="j277CapturePilotNotice";$("notebookStatus").before(pilotNotice);
+ const box=el("div",undefined,"notebook-copy-options"),imageButton=el("button","Copy evidence image"),saveButton=el("button","Save evidence image"),textButton=el("button","Copy without screenshot");
+ imageButton.id="j277CopyScreenshot";saveButton.id="j277SaveComposite";textButton.id="j277CopyWithoutScreenshot";imageButton.type=saveButton.type=textButton.type="button";imageButton.hidden=saveButton.hidden=textButton.hidden=true;
+ box.append(imageButton,saveButton,textButton);$("notebookStatus").after(box);
+ imageButton.addEventListener("click",async()=>{try{await j277WriteComposite();}catch{$("notebookStatus").textContent="Image clipboard blocked. Use Save evidence image and insert it in OneNote.";}});
+ saveButton.addEventListener("click",()=>{if(!j277CompositeBlob||j277CapturedId!==current.id)return;const url=URL.createObjectURL(j277CompositeBlob),a=el("a");a.href=url;a.download="J277-"+current.id+"-evidence.png";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+ textButton.addEventListener("click",()=>{j277CapturedPng="";j277CapturedId="";j277CapturedBlob=null;j277CompositeBlob=null;imageButton.hidden=saveButton.hidden=true;copyNotebook();});
 }
 $("showNotebookPreview").addEventListener("click",()=>{showFormattedNotebook(currentNotebookDocument());$("notebookStatus").textContent="Formatted page selected. Press Ctrl+C or Cmd+C, then paste into OneNote."});
 $("copyNotebookText").addEventListener("click",copyNotebookText);
