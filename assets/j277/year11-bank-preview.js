@@ -572,8 +572,8 @@
         target.answerChoices=models;
       }catch(error){console.warn("J277 alternative pilot: primary retained",error);}
     }
-    if(!fourQuestionReview)if(centralAssessmentUsed)host.dataset.centralAssessmentSource="true";
-    return mapped;
+    if(centralAssessmentUsed)host.dataset.centralAssessmentSource="true";
+    if(!fourQuestionReview)return mapped;
     var review=row.four_question_review;
     if(!review||review.status!=="teacher_review_pending"||review.questions.length!==2||
       JSON.stringify(review.retain_bank_ids)!==JSON.stringify(mapped.map(function(q){return q.id;})))
