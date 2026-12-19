@@ -18,6 +18,10 @@ jobs:
       - run: |
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium
+      - name: Existing shared assessment data model regression
+        run: |
+          node data/database/verify-central-question-read-model.mjs
+          node data/database/verify-central-question-placements.mjs
       - name: Whole-course retrieval bank parity
         run: node data/database/verify-h446-do-now.mjs
       - name: All authored core placements and isolated real browser pilot
@@ -27,6 +31,7 @@ jobs:
           trap 'kill "$SERVER_PID" || true' EXIT
           node qa/master-audit-2026/h446-core-isolated.cjs
           node qa/master-audit-2026/h446-examples-isolated.cjs
+          node qa/master-audit-2026/h446-youdo-isolated.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -34,3 +39,4 @@ jobs:
           path: |
             qa-output/h446-core/
             qa-output/h446-examples/
+            qa-output/h446-youdo/
