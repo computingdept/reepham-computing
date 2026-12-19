@@ -244,6 +244,27 @@ const next='"J277","155","3","'+replacement+'"';
   assert.equal(await skillLink.getAttribute("target"),"_blank");
   await page.unroute("**/data/database/we_do.csv");
   console.log("PASS: specialist explanation and appended skill answer changes retain executable ERL and skill link.");
+  // Existing teacher preview: the central bank selects all mapped question
+  // records; original Code First, point ticks and banded PEE remain intact.
+  await page.goto(origin+"/lessons/j277/lesson-155/index.html?central-assessment=1&central-question=1&exam-feedback=1#you-do",{waitUntil:"domcontentloaded"});
+  const centralHost=page.locator('#you-do[data-rhs-bank-preview="true"][data-central-assessment-source="true"]');
+  await centralHost.waitFor({state:"attached",timeout:30000});
+  assert.equal(await centralHost.locator(".rhs-y-code-first").count(),1);
+  assert.equal(await centralHost.locator(".rhs-y-code-check").count(),1);
+  assert.equal(await centralHost.locator(".rhs-award-tick").count(),6);
+  assert.equal(await centralHost.locator(".rhs-banded-response .rhs-award-tick").count(),0);
+  assert.equal(await centralHost.locator(".rhs-band-teaching-legend").count(),1);
+  await page.route("**/data/exam-questions/j277-rhs-practice-drafts.csv*",async route=>{
+    const response=await route.fetch(),body=await response.text(),old="A business uses encryption and disk defragmentation utilities.";
+    assert.ok(body.includes(old));await route.fulfill({response,body:body.replace(old,"TEST ONLY: "+old)});
+  });
+  await page.goto(origin+"/lessons/j277/lesson-140/index.html?central-assessment=1#you-do",{waitUntil:"domcontentloaded"});
+  await centralHost.waitFor({state:"attached",timeout:30000});
+  const changed=centralHost.locator(".rhs-bank-review-stage").filter({hasText:"TEST ONLY: A business uses encryption and disk defragmentation utilities."});
+  await changed.waitFor({state:"attached",timeout:30000});
+  assert.match(await changed.textContent(),/Encryption; key; understood; defragmentation; consecutive; access\./i);
+  await page.unroute("**/data/exam-questions/j277-rhs-practice-drafts.csv*");
+  console.log("PASS: full bank selection uses central question identity while retaining original code, ticks and banded marking.");
   assert.deepEqual(errors,[]);
   console.log("PASS: one intercepted database record changes both real browser routes; source file untouched.");
  }finally{await browser.close();}

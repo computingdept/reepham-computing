@@ -375,6 +375,19 @@
     }
     var records=parseCsv(results[1]);
     var bank=new Map(records.map(function(item){return [item.rhs_question_id,item];}));
+    var centralAssessmentUsed=false;
+    if(new URLSearchParams(location.search).get("central-assessment")==="1"){
+      try{
+        var adapter=await import("/data/database/central-j277-bulk-assessment.mjs");
+        var centralAssessment=await adapter.openBulkJ277Assessment(results[1],results[0]);
+        var selected=centralAssessment.select(lessonId),centralRecords=centralAssessment.rendererRecords();
+        if(JSON.stringify(selected.map(s=>s.question_id))!==JSON.stringify(assignment.map(s=>s.rhs_question_id))||
+           centralRecords.size!==bank.size||Array.from(bank).some(([id,r])=>JSON.stringify(centralRecords.get(id))!==JSON.stringify(r)))
+          throw Error("Central assessment selection differs from existing bank");
+        bank=centralRecords;
+        centralAssessmentUsed=true;
+      }catch(error){console.warn("Central assessment selection: original bank retained",error);}
+    }
     var ids=new Set();
     var mapped=assignment.map(function(slot){
       var src=bank.get(slot.rhs_question_id);
@@ -559,7 +572,8 @@
         target.answerChoices=models;
       }catch(error){console.warn("J277 alternative pilot: primary retained",error);}
     }
-    if(!fourQuestionReview)return mapped;
+    if(!fourQuestionReview)if(centralAssessmentUsed)host.dataset.centralAssessmentSource="true";
+    return mapped;
     var review=row.four_question_review;
     if(!review||review.status!=="teacher_review_pending"||review.questions.length!==2||
       JSON.stringify(review.retain_bank_ids)!==JSON.stringify(mapped.map(function(q){return q.id;})))
@@ -717,6 +731,7 @@
     delete host.dataset.rhsBankPreview;
     delete host.dataset.rhsH446Preview;
     delete host.dataset.rhsBankShared;
+    delete host.dataset.centralAssessmentSource;
     console.error("J277 bank loading failed; original You Do retained:",err);
   });
 })();
