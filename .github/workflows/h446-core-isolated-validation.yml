@@ -118,3 +118,15 @@ jobs:
         with:
           name: h446-database-integrity
           path: qa-output/h446-database-integrity/
+  presentation-freeze:
+    if: github.ref == 'refs/heads/central-delivery-h446-rollout-2026-12-19'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node data/database/verify-h446-presentation-freeze.mjs
