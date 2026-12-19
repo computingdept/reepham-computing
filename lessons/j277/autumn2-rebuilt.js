@@ -3536,15 +3536,18 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
        if(!response.ok)throw Error("Shared curriculum unavailable "+name);
        return [name,await response.text()];
      })));
-     data=central.applyPilotClassroom(data,central.resolvePilotDelivery(sources));
+     const delivery=central.resolvePilotDelivery(sources);
+     data=central.applyPilotClassroom(data,delivery);
      const visual=await import("/data/database/central-visual-read-model.mjs");
      const [inventoryResponse,placementResponse]=await Promise.all([
        fetch("/data/database/visual_assets.csv",{cache:"no-store"}),
        fetch("/data/database/visual-placement-pilot.json",{cache:"no-store"})
      ]);
      if(!inventoryResponse.ok||!placementResponse.ok)throw Error("Shared visual relationships unavailable");
-     const model=visual.resolvePilotVisuals({inventory:await inventoryResponse.text(),placements:await placementResponse.json(),owner:all});
+     const model=visual.resolvePilotVisuals({inventory:await inventoryResponse.text(),placements:await placementResponse.json(),owner:all,retrieval:delivery.selected.retrieval[3]});
      data=visual.applyPilotVisuals(data,model);
+     const runtime=model.runtime[0],q=data.doNowItems[3];
+     if(q.question_id!==runtime.question_id||q.question!==runtime.question||JSON.stringify(q.centralWorked.steps)!==JSON.stringify(runtime.worked.steps)||q.centralWorked.final!==runtime.worked.final.value||q.centralWorked.note!==runtime.worked.final.note||q.centralWorked.finalLabel!==runtime.worked.final.label||data.refs[3]!==runtime.sourceRefs.join(", "))throw Error("Central runtime visual mismatch");
    }
 
    if(!Array.isArray(data.r)||data.r.length!==4||!Array.isArray(data.v)||data.v.length<3||!Array.isArray(data.e)||data.e.length<(data.isAssessment?1:3))throw Error("Incomplete lesson "+number);
