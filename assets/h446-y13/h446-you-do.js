@@ -181,6 +181,8 @@
     });
   }
 
+  // Existing teacher opt-in previews now read the central question model by default.
+  // central-question=0 is an isolated comparison path; normal routes are unchanged.
   // Deliberately restricted to the verified preview cards in lessons 181, 182 and 185.
   // Match the complete prompt, ID and marks before touching either answer.
   // Normal classroom delivery and specialist layouts are unchanged.
@@ -192,7 +194,7 @@
       if(!response.ok)throw Error("Student answer bank unavailable");
       const bankText=await response.text(),bank=renderer.parseBank(bankText);
       let centralStudent=null;
-      if(new URLSearchParams(location.search).get("central-question")==="1"){
+      if(new URLSearchParams(location.search).get("central-question")!=="0"){
         const central=await import("/data/database/central-specialist-preview.mjs");
         const lesson=location.pathname.match(/lesson-(181|182|185)\//)[1];
         centralStudent=await central.openSpecialistPreview(bankText,"H446",lesson);
@@ -260,7 +262,7 @@
     const [bankText,pointText]=await Promise.all([bankResponse.text(),configResponse.text()]);
     const bank=bankReader.parseBank(bankText),configs=JSON.parse(pointText);
     let centralModels=null;
-    if(new URLSearchParams(location.search).get("central-question")==="1"){
+    if(new URLSearchParams(location.search).get("central-question")!=="0"){
       const central=await import("/data/database/central-point-preview.mjs");
       centralModels=await central.renderPointPreview(bankText,pointText,expected);
     }
@@ -455,7 +457,7 @@
       const template=document.createElement("template");
       const legacyMarkup=banded.bandedResponseMarkup(record,config);
       let chosenMarkup=legacyMarkup;
-      if(new URLSearchParams(location.search).get("central-question")==="1"){
+      if(new URLSearchParams(location.search).get("central-question")!=="0"){
         const central=await import("/data/database/central-banded-preview.mjs");
         const candidate=await central.renderBandedPreview(bankText,bandsText);
         if(JSON.stringify(candidate.record)!==JSON.stringify(record)||candidate.markup!==legacyMarkup)

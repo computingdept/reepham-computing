@@ -19,8 +19,16 @@ jobs:
       - name: Strict change boundary
         run: |
           git diff --name-only 7987cc23669f84d5be55bc53e679ae292e18b1c5 HEAD | sort > /tmp/actual
-          printf '%s\n' '.github/workflows/h446-objective-source-connection.yml' 'assets/h446-lesson/lesson.js' 'assets/h446-lesson/do-now.js' 'data/database/central-h446-donow-connection.mjs' 'qa/master-audit-2026/h446-donow-connection.cjs' 'data/database/central-h446-objective-connection.mjs' 'data/database/h446-exact-placement-provenance.json' 'data/database/h446-exact-placement-register.deflate' 'data/database/h446-source-connection-2026-12-19.md' 'qa/master-audit-2026/h446-objective-connection.cjs' | sort > /tmp/allowed
+          printf '%s\n' '.github/workflows/h446-objective-source-connection.yml' 'assets/h446-lesson/lesson.js' 'assets/h446-y13/h446-you-do.js' 'assets/rhs-youdo/h446-lesson-prose-preview.mjs' 'qa/master-audit-2026/h446-youdo-connection.cjs' 'assets/h446-lesson/do-now.js' 'data/database/central-h446-donow-connection.mjs' 'qa/master-audit-2026/h446-donow-connection.cjs' 'data/database/central-h446-objective-connection.mjs' 'data/database/h446-exact-placement-provenance.json' 'data/database/h446-exact-placement-register.deflate' 'data/database/h446-source-connection-2026-12-19.md' 'qa/master-audit-2026/h446-objective-connection.cjs' | sort > /tmp/allowed
           diff /tmp/allowed /tmp/actual
+      - name: Existing question model and placement parity
+        run: |
+          node data/database/verify-central-question-read-model.mjs
+          node data/database/verify-central-question-placements.mjs
+          node data/database/verify-central-point-preview.mjs
+          node data/database/verify-central-banded-preview.mjs
+          node data/database/verify-central-specialist-preview.mjs
+          node data/database/verify-central-original-preview.mjs
       - run: |
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium
@@ -30,8 +38,11 @@ jobs:
           trap 'kill "$SERVER_PID" || true' EXIT
           node qa/master-audit-2026/h446-objective-connection.cjs
           node qa/master-audit-2026/h446-donow-connection.cjs
+          node qa/master-audit-2026/h446-youdo-connection.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: h446-objective-connection
-          path: qa-output/h446-objective-connection/
+          path: |
+            qa-output/h446-objective-connection/
+            qa-output/h446-youdo-connection/
