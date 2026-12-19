@@ -50,3 +50,17 @@ test("each pilot requirement has guidance, each trace has a scenario, and each p
  }
  assert.equal(count,bundle.manifest.counts.tests);
 });
+
+test("all H446 models and starter templates expose the public .NET Fiddle entry point",async()=>{
+ const bundle=await read("h446-pilot.json");
+ let checked=0;
+ for(const v of bundle.implementations){
+  for(const key of ["starter","code"]){
+   const s=v.source_fields[key];
+   assert.match(s,/\bpublic\s+class\s+Program\b/,v.id+" "+key+" public class");
+   assert.match(s,/\bpublic\s+static\s+void\s+Main\s*\(\s*\)/,v.id+" "+key+" public Main");
+   checked++;
+  }
+ }
+ assert.equal(checked,240);
+});
