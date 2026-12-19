@@ -105,6 +105,45 @@ def main():
         except Exception as e:
             dest.unlink(missing_ok=True)
             records.append({"id":id,"status":"generation_failed","error":str(e)})
+    # Inspect the actual existing editions before deciding whether a review
+    # exception requires a new booklet. Never replace an existing live PDF.
+    retained=[]
+    for record in records:
+        if record["status"]!="review_required":
+            continue
+        id=record["id"]
+        existing=ROOT/f"offline/booklets/j277/J277_Lesson_{id}_Gold_Standard_4_Page.pdf"
+        if not existing.is_file():
+            retained.append({"id":id,"status":"existing_master_missing"})
+            continue
+        original=gold.source(int(id))
+        def norm(value):
+            return " ".join(gold.normal(value).split())
+        with fitz.open(existing) as master:
+            assert len(master)==4,(id,"existing master not four pages")
+            pages=[page.get_text() for page in master]
+            checks=[]
+            for j,(question,answer) in enumerate(original["e"][:3],2):
+                q=question.split("\n\nSource:")[0].strip()
+                checks.append({"question":j,"question_present":norm(q) in norm(pages[2]),
+                               "answer_present":norm(answer) in norm(pages[3]),
+                               "question_lines_present":[norm(line) in norm(pages[2]) for line in q.splitlines() if line.strip()],
+                               "answer_lines_present":[norm(line) in norm(pages[3]) for line in answer.splitlines() if line.strip()]})
+            model_checks=[{"stage":j,"text":step,"present":norm(step) in norm(pages[1])}
+                          for j,step in enumerate(original["m"]["st"],1)]
+            # Record the actual teaching and assessment pages, including
+            # their layout, for review; no modification to the original.
+            for i in (1,2,3):
+                master[i].get_pixmap(matrix=fitz.Matrix(1.5,1.5)).save(out/f"existing_{id}_page_{i+1}.png")
+            item={"id":id,"status":"existing_master_retained_review_only",
+                  "sha256":digest(existing),"pages":4,"exam_checks":checks,
+                  "model_checks":model_checks,"existing_page_text":pages[1:]}
+            retained.append(item)
+            record["existing_master_disposition"]="retain_existing_pending_source_review"
+            print("PRINT_EXISTING_MASTER "+json.dumps({k:v for k,v in item.items() if k!="existing_page_text"},ensure_ascii=False))
+            if id=="114":
+                print("PRINT_114_EXISTING_EXAM_PAGES "+json.dumps(pages[2:],ensure_ascii=False))
+    (out/"existing-master-review.json").write_text(json.dumps(retained,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     counts={}
     for r in records:
         counts[r["status"]]=counts.get(r["status"],0)+1
