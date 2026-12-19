@@ -142,6 +142,20 @@
         const assessment=central.projectAssessment(await central.loadPilotAssessment(fetch));
         return {...result,pilotDelivery:pilot,assessment,applyPilotExamples:data=>central.applyPilotExamples(data,pilot.examples)};
       }
+      if(course==="J277"&&Number(id)>=31&&new URLSearchParams(location.search).get("central-core")==="1"){
+        const bulk=await import("/data/database/central-j277-bulk-core.mjs");
+        const response=await fetch("/data/database/j277-core-preview-register.json",{cache:"no-store"});
+        if(!response.ok)throw Error("Core placement register unavailable");
+        const placement=bulk.registeredCorePlacement(await response.json(),id);
+        if(placement){
+          const index=bulk.indexCoreTables(sourceTexts);
+          return {...result,coreDelivery:true,applyPilotExamples:data=>{
+            const next=bulk.applyCorePlacement(index,data,placement);
+            if(JSON.stringify([next.o,next.c,next.v])!==JSON.stringify([result.objectives,result.concepts,result.vocab]))throw Error("Learn and classroom core selections differ "+id);
+            return next;
+          }};
+        }
+      }
       return result;
     }
     return legacy;

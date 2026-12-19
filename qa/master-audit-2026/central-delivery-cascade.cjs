@@ -119,6 +119,12 @@ const next='"J277","155","3","'+replacement+'"';
     await page.goto(origin+"/lessons/j277/lesson-"+id+"/index.html?core-default-check=1#overview",{waitUntil:"domcontentloaded"});
     await page.locator("#overview .objectives li").filter({hasText:text}).waitFor({state:"attached",timeout:30000});
     assert.equal(await page.locator("#overview .objectives li").filter({hasText:mutation}).count(),0);
+    if(Number(id)>=31){
+      await page.goto(origin+"/lessons/j277/lesson-"+id+"/learn.html?curriculum=1&central-question=1&central-core=1",{waitUntil:"domcontentloaded"});
+      await page.getByRole("button",{name:/^Go to I Do:/}).click();
+      await page.getByText(mutation,{exact:true}).waitFor({state:"attached",timeout:30000});
+      assert.match(await page.locator(".catchup-threshold").innerText(),/80% mastery/);
+    }
     await page.unroute("**/data/database/objectives.csv");
   }
   console.log("PASS: representative bulk classroom previews consume the central objective; ordinary routes remain unchanged.");

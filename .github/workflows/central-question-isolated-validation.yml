@@ -108,6 +108,10 @@ jobs:
         run: python tools/independent_booklets/preview_central_print_pilot.py --source build/central-print-source --out build/central-print-pilot
       - name: Regenerate Print after a simulated objective change
         run: python tools/independent_booklets/verify_central_print_cascade.py
+      - name: Export registered bulk core sources and compare Learn selection
+        run: node tools/independent_booklets/export_j277_bulk_core.mjs
+      - name: Generate existing Gold Print review editions in bulk
+        run: python tools/independent_booklets/preview_j277_bulk_core.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -116,6 +120,8 @@ jobs:
             build/central-print-source/
             build/central-print-pilot/
             build/central-print-cascade/
+            build/j277-core-print-source/
+            build/j277-core-print-review/
           if-no-files-found: warn
 
   delivery-cascade:

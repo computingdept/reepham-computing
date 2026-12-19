@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Batch review-only core Print projection. Preserve existing tasks and layout."""
+import copy
+import hashlib
+import json
+from pathlib import Path
+import fitz
+from preview_j277_shared_retrieval import ROOT, gold
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def main():
+    source=json.loads((ROOT/"build/j277-core-print-source/register.json").read_text(encoding="utf-8"))
+    assert source["status"]=="review_only"
+    for p,h in source["sourceHashes"].items():
+        assert digest(ROOT/p)==h,("Stale core source",p)
+    out=ROOT/"build/j277-core-print-review"
+    out.mkdir(parents=True,exist_ok=True)
+    records=[]
+    for record in source["records"]:
+        id=record["id"];n=int(id)
+        if record["printStatus"]!="review_only":
+            records.append({"id":id,"status":"earlier_renderer_pending"})
+            continue
+        dest=out/f"J277_Lesson_{id}_CORE_REVIEW.pdf"
+        issues=[]
+        try:
+            assert digest(ROOT/record["ownerPath"])==record["ownerHash"]
+            data=gold.source(n)
+            original=copy.deepcopy(data)
+            owner=json.loads((ROOT/record["ownerPath"]).read_text(encoding="utf-8"))[id]
+            assert data["o"]==owner["o"] and data["v"]==owner["v"]
+            assert data["c"][:len(owner["c"])]==owner["c"]
+            core=record["core"]
+            data["o"]=core["objectives"]
+            data["c"]=core["new_learning"]+data["c"][len(owner["c"]):]
+            data["v"]=core["vocabulary"]
+            assert {k:v for k,v in data.items() if k not in ("o","c","v")}=={k:v for k,v in original.items() if k not in ("o","c","v")}
+            with fitz.open(gold.MASTER) as pdf:
+                assert len(pdf)==4
+                for i,page in enumerate(pdf):
+                    gold.header(page,n,data)
+                    (gold.first,gold.second,gold.third,gold.fourth)[i](page,n,data,issues)
+                pdf.set_metadata({"title":f"J277 Lesson {id} - {data['t']}","subject":"REVIEW ONLY: bulk core content"})
+                pdf.save(dest,garbage=4,deflate=True)
+            gold.validate(dest,n,data,issues)
+            status="review_required" if issues else "automated_checks_passed_review_only"
+            records.append({"id":id,"status":status,"pdf":dest.name,"issues":issues})
+        except Exception as e:
+            dest.unlink(missing_ok=True)
+            records.append({"id":id,"status":"generation_failed","error":str(e)})
+    counts={}
+    for r in records:
+        counts[r["status"]]=counts.get(r["status"],0)+1
+    (out/"manifest.json").write_text(json.dumps({"status":"review_only","counts":counts,"records":records},indent=2)+"\n",encoding="utf-8")
+    print("CORE_PRINT_SUMMARY "+json.dumps(counts,sort_keys=True))
+    for r in records:
+        if r["status"] in ("review_required","generation_failed"):
+            print("CORE_PRINT_EXCEPTION "+json.dumps(r,ensure_ascii=False))
+    assert len(records)==139 and counts.get("earlier_renderer_pending")==3
+    assert not counts.get("generation_failed"),"Print generation failures require review"
+if __name__=="__main__":
+    main()
