@@ -2404,9 +2404,10 @@ prepareVocabulary();
    Existing authored markup, styling and normal navigation remain authoritative. */
 {
  const match=location.pathname.match(/^\/lessons\/h446\/lesson-(\d{3})\/index\.html$/i);
- if(match&&new URLSearchParams(location.search).get("h446-central-objectives")==="1"){
+ const flags=new URLSearchParams(location.search),core=flags.get("h446-central-core")==="1";
+ if(match&&(core||flags.get("h446-central-objectives")==="1")){
   import("/data/database/central-h446-objective-connection.mjs")
-   .then(m=>m.connectH446Objectives(document,match[1],fetch))
+   .then(m=>m.connectH446Objectives(document,match[1],fetch,{core}))
    .then(report=>{window.H446CentralObjectiveReport=report;})
    .catch(error=>{window.H446CentralObjectiveReport={error:String(error.message)};console.warn("H446 objective source connection retained original content:",error);});
  }

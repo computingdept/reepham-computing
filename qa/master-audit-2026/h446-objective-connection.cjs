@@ -4,7 +4,7 @@ const {chromium}=require("playwright");
 const register=JSON.parse(zlib.inflateSync(fs.readFileSync("data/database/h446-exact-placement-register.deflate")));
 const provenance=JSON.parse(fs.readFileSync("data/database/h446-exact-placement-provenance.json"));
 const ids=Object.keys(register);
-assert.equal(ids.length,298);assert.equal(ids.reduce((n,id)=>n+register[id][0].length,0),879);
+assert.equal(ids.length,298);assert.deepEqual([0,1,2].map(i=>ids.reduce((n,id)=>n+register[id][i].length,0)),[879,1101,830]);
 for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446/lesson-"+id+"/index.html"],{encoding:"utf8"}).trim(),provenance.authoring_blob_sha[id]);
 (async()=>{
  const {parseCurriculumCsv}=await import("../../data/database/curriculum-csv.mjs");
@@ -55,6 +55,44 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
   await page.goto(url("036")+"?h446-central-objectives=1#overview",{waitUntil:"networkidle"});
   assert.equal((await getReport(page)).protected,true);
   await page.close();
+  // Same unchanged presentation with the additional source connection enabled.
+  const coreReports=[];
+  for(const id of ["001","013","034","053","181","270"]){
+   const page=await browser.newPage({viewport:{width:1600,height:900}});
+   await page.goto(url(id)+"#overview",{waitUntil:"networkidle"});const before=await snap(page);
+   await page.goto(url(id)+"?h446-central-core=1#overview",{waitUntil:"networkidle"});
+   const report=await getReport(page);assert.ok(!report.error,JSON.stringify(report));assert.ok(report.core);
+   for(const [i,table] of [[1,"vocabulary"],[2,"new_learning"]])assert.equal(report.core[table].connected.length+report.core[table].retained.length,register[id][i].length);
+   assert.equal(report.changed,0);assert.deepEqual(await snap(page),before,id+" core presentation changed");
+   coreReports.push(report);await page.close();
+  }
+  assert.ok(coreReports.some(r=>r.core.vocabulary.connected.length>0),"No runtime vocabulary connection");
+  assert.ok(coreReports.some(r=>r.core.new_learning.connected.length>0),"No runtime knowledge connection");
+  // Intercept only CSV data: no repository edit or default route change.
+  const corePage=await browser.newPage({viewport:{width:1600,height:900}});
+  const mutate=async(table,key,order,field)=>{
+   const rs=parseCurriculumCsv(fs.readFileSync("data/database/"+table+".csv","utf8"),["course","lesson_id",key,field]);
+   const row=rs.find(r=>r.course==="H446"&&r.lesson_id==="001"&&r[key]===String(order));
+   assert.ok(row);
+   const before=row[field];row[field]="TEST ONLY: "+before;
+   const keys=Object.keys(rs[0]),q=s=>'"'+String(s).replaceAll('"','""')+'"';
+   const body=[keys.map(q).join(","),...rs.map(r=>keys.map(k=>q(r[k])).join(","))].join("\n")+"\n";
+   await corePage.route("**/data/database/"+table+".csv",route=>route.fulfill({status:200,contentType:"text/csv",body}));
+   return {before,after:row[field]};
+  };
+  assert.ok(register["001"][1].includes(1));assert.ok(register["001"][2].some(([o])=>o===3));
+  const v=await mutate("vocabulary","term_order",1,"definition"),k=await mutate("new_learning","stage_order",3,"teaching_text");
+  await corePage.goto(url("001")+"?h446-central-core=1&mutation=1#overview",{waitUntil:"networkidle"});
+  const cr=await getReport(corePage);assert.ok(!cr.error,JSON.stringify(cr));
+  assert.ok(cr.core.vocabulary.connected.includes(1),JSON.stringify(cr.core.vocabulary));assert.ok(cr.core.new_learning.connected.includes(3),JSON.stringify(cr.core.new_learning));
+  assert.equal(await corePage.locator("#overview .objective-vocab-stage [data-objective-vocab-definition] p").first().textContent(),v.after);
+  assert.equal(await corePage.locator("#new-learning p").nth(register["001"][2].find(([o])=>o===3)[1]).textContent(),k.after);
+  await corePage.goto(url("001")+"#overview",{waitUntil:"networkidle"});
+  assert.equal(await corePage.locator("#overview .objective-vocab-stage [data-objective-vocab-definition] p").first().textContent(),v.before);
+  assert.equal(await corePage.locator("#new-learning p").nth(register["001"][2].find(([o])=>o===3)[1]).textContent(),k.before);
+  await corePage.close();
+  console.log("H446_CORE_CONNECTION "+JSON.stringify({registered:[879,1101,830],runtimeReports:coreReports,mutation:cr,defaultUnchanged:true}));
+  reports.push(...coreReports);
   console.log("H446_OBJECTIVE_CONNECTION "+JSON.stringify({registeredRoutes:298,registeredObjectives:879,actualBrowserReports:reports,mutation,protectedPreserved:true,defaultUnchanged:true}));
  }finally{await browser.close();fs.mkdirSync("qa-output/h446-objective-connection",{recursive:true});fs.writeFileSync("qa-output/h446-objective-connection/report.json",JSON.stringify(reports,null,2)+"\n");}
 })().catch(e=>{console.error(e);process.exitCode=1;});
