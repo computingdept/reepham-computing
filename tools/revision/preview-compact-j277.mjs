@@ -72,10 +72,11 @@ export function createOriginalDiagramReader(read,evaluate){
  const p="lessons/j277/autumn2-rebuilt.js",source=read(p),anchor="window.J277Autumn2={render:load,renderErlPanel:newLearningErlPanel};";
  if(typeof source!=="string"||source.split(anchor).length!==2)throw Error("Original diagram renderer export changed");
  const window={};
+ evaluate(read("lessons/j277/year11-diagrams.js"),window);
  evaluate(source.replace(anchor,"window.J277Autumn2={renderDiagram:diagram};"),window);
  if(typeof window.J277Autumn2?.renderDiagram!=="function")throw Error("Original diagram renderer unavailable");
  return spec=>{
-  if(typeof spec!=="string"||!/^nl-(character-codes|unicode|bitmap-grid|colour-depth|image-size|sound-sampling|sound-rate|sound-depth|sound-size|sound-compression)$/.test(spec))throw Error("Unregistered renderer component");
+  if(!(typeof spec==="string"&&/^nl-(character-codes|unicode|bitmap-grid|colour-depth|image-size|sound-sampling|sound-rate|sound-depth|sound-size|sound-compression)$/.test(spec))&&!(spec&&typeof spec==="object"&&["binary","hex"].includes(spec.y11)&&Number.isInteger(spec.focus)&&spec.focus>=0&&spec.focus<=3))throw Error("Unregistered renderer component");
   const html=window.J277Autumn2.renderDiagram(spec);
   const svg=html?.match(/<svg\b[\s\S]*?<\/svg>/g);
   if(svg?.length!==1)throw Error("Expected one original SVG "+spec);
@@ -106,7 +107,7 @@ export function integrateRevisionVisuals(html,read,parse,manifest,visualSnapshot
   const {path,pointer}=x.owner_ref;if(!/^lessons\/j277\/[a-z0-9-]+\.json$/.test(path)||pointer[0]!==x.lesson_id)throw Error("Invalid owner reference");
   if(!owners.has(path))owners.set(path,JSON.parse(read(path)));
   const value=pointer.reduce((v,k)=>v?.[k],owners.get(path));
-  if(x.renderer_ref&&(x.renderer_ref.path!=="lessons/j277/autumn2-rebuilt.js"||value!==x.renderer_ref.component||typeof renderDiagram!=="function"))throw Error("Renderer relationship mismatch "+x.asset_id);
+  if(x.renderer_ref&&(x.renderer_ref.path!=="lessons/j277/autumn2-rebuilt.js"||JSON.stringify(value)!==JSON.stringify(x.renderer_ref.component)||typeof renderDiagram!=="function"))throw Error("Renderer relationship mismatch "+x.asset_id);
   const svg=x.renderer_ref?renderDiagram(value):value;
   const svgLabel=svg?.match(/aria-label="([^"]*)"/)?.[1]?.replace(/&(amp|lt|gt|quot|apos|#39);/g,(_,x)=>({amp:"&",lt:"<",gt:">",quot:'"',apos:"'","#39":"'"}[x]));
   if(typeof svg!=="string"||!svg.startsWith("<svg ")||!svg.endsWith("</svg>")||svgLabel!==x.label||/<script\b|<foreignObject\b|\son[a-z]+\s*=|(?:href|src)\s*=\s*["'](?:https?:|javascript:|\/\/)/i.test(svg))throw Error("Owner markup changed: "+x.asset_id);
