@@ -14,3 +14,6 @@ Begin independently from current main (28e29cdc07925502a297973edd11b9146f75ef17)
 5. Combined real-browser regression and reconcile with main. Keep revision-guide work separate until shared source selection is ready.
 
 Only report connected coverage after exact source and rendered checks. Preserve existing published content where no safe relationship is demonstrated, with explicit exceptions. No feature development or redesign.
+
+## First implementation batch
+All 320 actual authored HTML routes classified in browser DOM (protected NEA and protected Catch Up routes excluded from edits). Check objective identity, all three vocabulary positions, and unique full-record plain New Learning paragraphs. Rich/aggregate records retain existing authored layout. Lesson 001 only: opt-in query `?h446-central-core=1`; validate three objectives, six vocabulary records and exact New Learning stage 3, retain code/visuals; test source mutations and default-route parity. No bulk activation or live changes. J277 final run 50503255017 passed all five suites. H446 workflow pending; use actual inventory results to scope larger batches rather than guess coverage.

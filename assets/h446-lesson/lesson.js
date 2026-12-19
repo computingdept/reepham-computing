@@ -2867,3 +2867,11 @@ if(/^\/lessons\/(?:h446|j277|year[789])\/lesson-\d{3}\//i.test(location.pathname
   desktop.addEventListener('change',schedule);
   schedule();
 })();
+
+/* Isolated H446 core pilot; no ordinary route or J277 content changes. */
+if(/^\/lessons\/h446\/lesson-001\/index\.html$/i.test(location.pathname)&&new URLSearchParams(location.search).get("h446-central-core")==="1"){
+  import("/data/database/central-h446-core.mjs").then(async ({loadH446CorePilot})=>{
+    await loadH446CorePilot(document,"001",fetch);
+    document.documentElement.dataset.h446CentralCore="true";
+  }).catch(error=>{document.documentElement.dataset.h446CentralCore="error";console.error("H446 core preview:",error);});
+}
