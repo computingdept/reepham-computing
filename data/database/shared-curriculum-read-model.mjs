@@ -172,3 +172,63 @@ export function applyPilotClassroom(data,pilot){
   const refs=data.refs?.slice();if(refs)refs[3]=JSON.parse(selected.retrieval[3].source_refs_json).join(', ');
   return {...applyPilotExamples(data,pilot.examples),...(refs?{refs}:{}),o:selected.objectives,c:selected.concepts,v:selected.vocab,teachingVisuals:visuals,doNowItems:items,r};
 }
+
+
+/* Complete lesson access over the same CSV owners, independent of delivery.
+ * Existing Catch Up selections and presentation contracts are unchanged.
+ * Keys identify captured records; they do not assert visual or assessment
+ * equivalence, semantic approval, or permission to replace authored markup.
+ */
+export const lessonRecordKeys=Object.freeze(Object.fromEntries(Object.entries({
+  lessons:[],objectives:["objective_order"],vocabulary:["term_order"],
+  new_learning:["stage_order"],do_now:["question_id"],
+  i_do:["example_order","stage_order"],we_do:["example_order","stage_order"],
+  you_do:["record_id"],exit_tickets:[],visual_assets:["asset_id"],catchup:["stage_order"]
+}).map(([table,keys])=>[table,Object.freeze(keys)])));
+export function createLessonRecordIndex(sources,course){
+  if(!/^[A-Z0-9]+$/.test(course||""))throw Error("Invalid curriculum course");
+  const tables=new Map(),byLesson=new Map(),all=new Map();
+  const identity=(table,id,keys)=>JSON.stringify([course,table,id,...keys]);
+  for(const [table,keys] of Object.entries(lessonRecordKeys)){
+    if(typeof sources[table]!=="string")throw Error("Missing curriculum source "+table);
+    const records=parseCurriculumCsv(sources[table],["course","lesson_id",...keys]).filter(r=>r.course===course);
+    const index=new Map();
+    for(const r of records){
+      if(!/^\d{3}$/.test(r.lesson_id))throw Error("Invalid lesson identity "+table);
+      if(table==="lessons"){
+        if(byLesson.has(r.lesson_id)||!r.route_status||!r.source_path)throw Error("Invalid lesson owner "+r.lesson_id);
+        byLesson.set(r.lesson_id,new Map());
+      }
+      const lesson=byLesson.get(r.lesson_id);
+      if(!lesson)throw Error("Orphan curriculum record "+table+" "+r.lesson_id);
+      const parts=keys.map(k=>r[k]);
+      if(parts.some(v=>!v)&&!(r.status==="protected_guided"&&["objectives","vocabulary"].includes(table)&&parts.every(v=>!v)))throw Error("Missing record identity "+table+" "+r.lesson_id);
+      const key=identity(table,r.lesson_id,parts);
+      if(all.has(key))throw Error("Duplicate curriculum record "+key);
+      const entry=Object.freeze({key,table,source:"data/database/"+table+".csv",record:Object.freeze({...r})});
+      all.set(key,entry);index.set(key,entry);
+      if(!lesson.has(table))lesson.set(table,[]);
+      lesson.get(table).push(entry);
+    }
+    tables.set(table,index);
+  }
+  const lessons=new Map();
+  for(const [id,groups] of byLesson){
+    const records=Object.freeze(Object.fromEntries(Object.keys(lessonRecordKeys).map(t=>[t,Object.freeze((groups.get(t)||[]).slice())])));
+    const meta=records.lessons[0].record;
+    lessons.set(id,Object.freeze({course,lesson_id:id,meta,records,
+      delivery_state:meta.route_status==="mapped"?"existing_renderer_required":"protected_or_specialist_route"}));
+  }
+  const getRecord=(table,id,...keys)=>{
+    if(!Object.hasOwn(lessonRecordKeys,table)||keys.length!==lessonRecordKeys[table].length)return null;
+    return tables.get(table).get(identity(table,id,keys.map(String)))??null;
+  };
+  return Object.freeze({
+    course,getLesson:id=>lessons.get(id)??null,
+    listLessons:()=>Object.freeze([...lessons.values()]),
+    getRecord,
+    listRecords:table=>Object.freeze([...(tables.get(table)?.values()||[])]),
+    // Only a read contract: no new content store or renderer is introduced.
+    recordCount:all.size
+  });
+}
