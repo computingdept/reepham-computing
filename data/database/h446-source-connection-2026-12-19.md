@@ -83,3 +83,9 @@ Twenty-one new fingerprinted point configurations have been added in three batch
 | RHS-H446-399 | Stem supplies pointer names and roles. |
 
 The 137 specialist-layout records require their original rendering context. No generic tick placement or source rewrite has been authorised.
+
+## Streamlined completion boundary — 20 December 2026
+
+Separate database-access readiness from classroom presentation and publication. Extend the existing shared curriculum read model, not a new store or parallel renderer, to expose each lesson's complete source records across lessons, objectives, vocabulary, New Learning, Do Now, I Do, We Do, You Do, Exit Tickets, visuals and Catch Up. Use existing composite keys and preserve all original fields, status, ordering and specialist references. Coverage target: 12,551 records across 320 inventory lessons (300 taught, 20 protected NEA). Validate lossless source parity, unique identities, lesson ownership, and isolated single-record mutation. The protected guided routes remain protected. No existing data table or authored page has been changed in this pass. Pending CI.
+
+Presentation holds are separate: non-specialist marking review (9), specialist configurations (137), richer markup/visual connections, visual review and release parity. These must not block a validated read-access handoff. They remain genuine delivery or approval constraints; database access is not permission to flatten protected layouts, approve proposed content, or publish. No new tick batches are required for read-access readiness. Keep existing live renderers, the actual Print release gate, Main and Revision Guide unchanged.
