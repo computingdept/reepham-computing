@@ -303,6 +303,56 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
   assert.equal(assessmentMutation.actual,assessmentMutation.expected);
   assert.equal(assessmentMutation.mediaUnchanged,true);
   console.log("H446_ASSESSMENT_OBJECTIVE_CONNECTION "+JSON.stringify(assessmentMutation));
+  // Existing Exit Summary is already database-driven. Test the actual
+  // module's selection functions using a test-only export, not another engine.
+  const exitModule=fs.readFileSync("assets/h446-lesson/exit-summary.js","utf8");
+  await codeAuditPage.route("**/assets/h446-lesson/exit-summary.js?audit=1",route=>route.fulfill({status:200,contentType:"text/javascript",body:exitModule+"\nexport {buildDatabase,summaryData,eligibleLesson};"}));
+  const exitAudit=await codeAuditPage.evaluate(async ids=>{
+   const {buildDatabase,summaryData,eligibleLesson}=await import("/assets/h446-lesson/exit-summary.js?audit=1");
+   const {parseCurriculumCsv}=await import("/data/database/curriculum-csv.mjs");
+   const [lessons,objectives,vocabulary,exits]=await Promise.all(["lessons","objectives","vocabulary","exit_tickets"].map(async n=>(await fetch("/data/database/"+n+".csv")).text()));
+   const db=buildDatabase(lessons,objectives,vocabulary);
+   const exitRows=parseCurriculumCsv(exits,["course","lesson_id","status"]).filter(r=>r.course==="H446");
+   const lessonRows=parseCurriculumCsv(lessons,["course","lesson_id","route_status","next_taught_lesson_id"]).filter(r=>r.course==="H446");
+   const objectiveRows=parseCurriculumCsv(objectives,["course","lesson_id","objective_order","objective_text"]).filter(r=>r.course==="H446");
+   const normalize=t=>{t=t.trim().replace(/[;.]+$/,"");return t?t[0].toUpperCase()+t.slice(1)+(/[?!]$/.test(t)?"":"."):"";};
+   const results=[];
+   for(let i=0;i<ids.length;i+=12)await Promise.all(ids.slice(i,i+12).map(async id=>{
+    const html=await(await fetch("/lessons/h446/lesson-"+id+"/index.html")).text(),doc=new DOMParser().parseFromString(html,"text/html");
+    const state=exitRows.find(r=>r.lesson_id===id).status,eligible=eligibleLesson("H446",id,doc),data=summaryData(db,"H446",id);
+    const expected=objectiveRows.filter(r=>r.lesson_id===id).sort((a,b)=>Number(a.objective_order)-Number(b.objective_order)).map(r=>normalize(r.objective_text)).filter(Boolean);
+    const lesson=lessonRows.find(r=>r.lesson_id===id),next=lessonRows.find(r=>r.lesson_id===lesson.next_taught_lesson_id);
+    results.push({id,state,eligible,hasExit:!!doc.getElementById("exit"),recapMatches:!!data&&JSON.stringify(data.objectives)===JSON.stringify(expected),nextMatches:!data?.preview||data.preview.title===next?.hub_title.trim(),protectedByInventory:state.startsWith("protected")});
+   }));
+   return results;
+  },ids);
+  assert.equal(exitAudit.length,298);
+  assert.deepEqual(exitAudit.filter(r=>r.eligible&&(!r.hasExit||!r.recapMatches||!r.nextMatches)),[]);
+  assert.deepEqual(exitAudit.filter(r=>r.eligible&&r.protectedByInventory),[],"Protected ending must not be replaced");
+  const exitTotals={eligible:exitAudit.filter(r=>r.eligible).length,protected:exitAudit.filter(r=>!r.eligible).length,eligibleProposedAlternatives:exitAudit.filter(r=>r.eligible&&r.state==="proposed").length,eligibleRetainedAlternatives:exitAudit.filter(r=>r.eligible&&r.state==="retained").length};
+  const exitPage=await browser.newPage({viewport:{width:1600,height:900}});
+  const exitRequests=[];exitPage.on("request",r=>{if(r.url().includes("/data/database/exit_tickets.csv"))exitRequests.push(r.url());});
+  await exitPage.goto(url("001")+"#exit",{waitUntil:"networkidle"});
+  await exitPage.waitForSelector("#exit[data-exit-summary-database=true] .exit-summary-objectives li",{state:"attached"});
+  const beforeExit=await exitPage.locator("#exit .exit-summary-objectives li").allTextContents();
+  const exitSource=parseCurriculumCsv(fs.readFileSync("data/database/objectives.csv","utf8"),["course","lesson_id","objective_order","objective_text"]);
+  const exitRow=exitSource.find(r=>r.course==="H446"&&r.lesson_id==="001"&&r.objective_order==="1");
+  exitRow.objective_text="TEST ONLY: "+exitRow.objective_text;
+  const exitKeys=Object.keys(exitSource[0]),exitQuote=s=>'"'+String(s).replaceAll('"','""')+'"';
+  const exitBody=[exitKeys.map(exitQuote).join(","),...exitSource.map(r=>exitKeys.map(k=>exitQuote(r[k])).join(","))].join("\n")+"\n";
+  await exitPage.route("**/data/database/objectives.csv",route=>route.fulfill({status:200,contentType:"text/csv",body:exitBody}));
+  await exitPage.goto(url("001")+"?exit-mutation=1#exit",{waitUntil:"networkidle"});
+  await exitPage.waitForSelector("#exit[data-exit-summary-database=true] .exit-summary-objectives li",{state:"attached"});
+  const afterExit=await exitPage.locator("#exit .exit-summary-objectives li").allTextContents();
+  assert.equal(afterExit[0],"TEST ONLY: "+beforeExit[0][0].toLowerCase()+beforeExit[0].slice(1));
+  assert.deepEqual(afterExit.slice(1),beforeExit.slice(1));
+  await exitPage.unroute("**/data/database/objectives.csv");
+  await exitPage.goto(url("214")+"#exit",{waitUntil:"networkidle"});
+  assert.equal(await exitPage.locator("#exit[data-exit-summary-database=true]").count(),0);
+  assert.deepEqual(exitRequests,[],"Alternative exit summaries must not become a competing source");
+  await exitPage.close();
+  fs.writeFileSync("qa-output/h446-objective-connection/exit-summary.json",JSON.stringify({exitTotals,exitAudit,beforeExit,afterExit},null,2)+"\n");
+  console.log("H446_EXISTING_EXIT_SUMMARY_CONNECTION "+JSON.stringify({routes:exitAudit.length,exitTotals,protectedIds:exitAudit.filter(r=>!r.eligible).map(r=>r.id),mutation:true,protectedRuntimePreserved:true,alternativeTableNotConsumed:true}));
   await codeAuditPage.close();
   console.log("H446_EXAMPLE_CONNECTION "+JSON.stringify({registered:[358,356],stageMutations,runtimeReports:coreReports.map(r=>({id:r.id,i_do:r.core.i_do,we_do:r.core.we_do}))}));
   console.log("H446_CORE_CONNECTION "+JSON.stringify({registered:[879,1101,830,358,356],runtimeReports:coreReports,mutation:cr,defaultUnchanged:true}));
