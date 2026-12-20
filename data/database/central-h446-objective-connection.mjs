@@ -9,7 +9,7 @@ const assessmentOverviewSelectors=Object.freeze({
  "250":"#overview .h13-grid > .h13-pane:first-child > strong + ul > li",
  "280":"#overview .h13-grid > .h13-pane:first-child > strong + ul > li"
 });
-const nodes=(doc,id)=>[...doc.querySelectorAll(assessmentOverviewSelectors[id]||selector)];
+const nodes=(doc,id)=>[...doc.querySelectorAll(assessmentOverviewSelectors[id]&&doc.getElementById("overview")?.dataset.legacyObjectivesShared!=="true"?assessmentOverviewSelectors[id]:selector)];
 async function blobSha(bytes){
  const prefix=new TextEncoder().encode("blob "+bytes.byteLength+"\0"),input=new Uint8Array(prefix.length+bytes.byteLength);
  input.set(prefix);input.set(new Uint8Array(bytes),prefix.length);
@@ -80,6 +80,43 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
     }
     extra.vocabulary.connected.push(order);extra.vocabulary.changed+=changes.length;edits.push(...changes);
    }catch(e){extra.vocabulary.retained.push({order,reason:String(e.message)});}
+  }
+
+  // Legacy vocabulary uses a term/definition card in authored HTML. The
+  // shared lesson engine can turn it into a generated recall card and
+  // introduction. Connect those exact existing nodes without rebuilding them.
+  const legacyReport=extra.vocabulary_legacy={connected:[],retained:[],changed:0};
+  for(const r of tables.vocabulary.filter(r=>r.status==="extracted"&&!r.retrieval_prompt&&!register[id][1].includes(Number(r.term_order)))){
+   const changes=[],order=Number(r.term_order);
+   try{
+    const term=norm(r.term),value=r.definition;
+    need(r.source_path===path.slice(1)&&Number.isInteger(order)&&order>0&&term&&norm(value),"Legacy vocabulary identity");
+    const unique=(nodes,predicate)=>{const hits=nodes.filter(predicate);need(hits.length===1,"Legacy vocabulary term not unique");return hits[0];};
+    const oldCard=unique(a.review,n=>norm(n.querySelector(":scope > h2")?.textContent)===term);
+    const def=oldCard.querySelector(":scope > p");
+    const oldChip=unique(a.chips,n=>norm(n.textContent)===term);
+    need(plain(def)&&norm(oldChip.getAttribute("data-definition"))===norm(def.textContent),"Legacy authored definition mismatch");
+    const expected=norm(def.textContent);
+    const target=unique(b.review,n=>norm(n.querySelector(".vocab-answer-value,:scope > h2")?.textContent)===term);
+    const recall=target.querySelector(".vocab-question,:scope > p");
+    safeText(def,recall,value,expected,changes);
+    const chip=unique(b.chips,n=>norm(n.textContent)===term);
+    need(norm(chip.getAttribute("data-definition"))===expected,"Legacy runtime chip mismatch");
+    if(norm(value)!==expected){
+     changes.push(()=>chip.setAttribute("data-definition",value));
+     if(chip.hasAttribute("aria-label")){
+      need(norm(chip.getAttribute("aria-label"))===term+": "+expected,"Legacy aria definition mismatch");
+      changes.push(()=>chip.setAttribute("aria-label",term+": "+value));
+     }
+    }
+    // Some assessment routes intentionally retain the two-pane screen.
+    // Only update the generated introduction if it already exists.
+    if(b.intro.length){
+     const intro=unique(b.intro,n=>norm(n.querySelector("h2")?.textContent)===term);
+     safeText(def,intro.querySelector("[data-objective-vocab-definition] p"),value,expected,changes);
+    }
+    legacyReport.connected.push(order);legacyReport.changed+=changes.length;edits.push(...changes);
+   }catch(e){legacyReport.retained.push({order,reason:String(e.message)});}
   }
   const ap=q(original,"#new-learning p"),bp=q(doc,"#new-learning p");
   for(const [order,i] of register[id][2]){
