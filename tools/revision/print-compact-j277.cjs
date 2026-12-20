@@ -1,12 +1,12 @@
 /* Review-only projection of the freshly generated central HTML. */
 const {chromium}=require("playwright"),fs=require("node:fs"),path=require("node:path");
 (async()=>{
- const out=path.resolve("qa-output/j277-compact-revision"),audit=JSON.parse(fs.readFileSync(path.join(out,"build-audit.json"),"utf8"));
+ const out=path.resolve(process.env.J277_REVIEW_OUT||"qa-output/j277-compact-revision"),audit=JSON.parse(fs.readFileSync(path.join(out,"build-audit.json"),"utf8"));
  const browser=await chromium.launch({headless:true});
  try{
   const page=await browser.newPage({viewport:{width:1280,height:960}}),errors=[];
   page.on("pageerror",e=>errors.push(e.message));
-  await page.goto("http://127.0.0.1:8765/docs/audits/j277-compact-print-build.html",{waitUntil:"networkidle"});
+  await page.goto("http://127.0.0.1:8765/"+(process.env.J277_REVIEW_HTML||"docs/audits/j277-compact-print-build.html"),{waitUntil:"networkidle"});
   await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));});
   const inventory=await page.evaluate(()=>{
    const a=[...document.querySelectorAll("details.answer")],s=[...document.querySelectorAll(".revision-sequence-step")];

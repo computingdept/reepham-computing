@@ -8,6 +8,7 @@ on:
       - 'tools/revision/preview-compact-j277.mjs'
       - 'tools/revision/j277-*.json'
       - 'tools/revision/verify-compact-j277-cascade.py'
+      - 'tools/revision/verify-compact-j277-dependencies.py'
       - 'assets/revision/j277-animation-stages.js'
       - 'assets/rhs-youdo/**'
       - 'data/database/lessons.csv'
@@ -63,6 +64,7 @@ jobs:
           node tools/revision/preview-compact-j277.mjs "$RUNNER_TEMP/j277-current" docs/audits/j277-compact-print-build.html qa-output/j277-compact-revision/build-audit.json "$CURRENT" "$RUNNER_TEMP/j277-current" "$CURRENT" --refresh-reviewed-selection "$RUNNER_TEMP/j277-review-controls.json"
           cp docs/audits/j277-compact-print-build.html qa-output/j277-compact-revision/clean-build.html
           python tools/revision/verify-compact-j277-cascade.py "$RUNNER_TEMP/j277-current" "$RUNNER_TEMP/j277-current" "$CURRENT" "$CURRENT" --refresh-reviewed-selection "$RUNNER_TEMP/j277-review-controls.json"
+          python tools/revision/verify-compact-j277-dependencies.py "$RUNNER_TEMP/j277-current" "$CURRENT" "$RUNNER_TEMP/j277-review-controls.json"
       - name: Install Chromium and PDF inspection tools
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
@@ -74,6 +76,27 @@ jobs:
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" || true' EXIT
           node tools/revision/print-compact-j277.cjs
+          # Candidate is never published; same browser/PDF renderer and inventory checks.
+          cp qa-output/j277-compact-revision/dependency-test/candidate.html docs/audits/j277-compact-dependency-test.html
+          J277_REVIEW_OUT=qa-output/j277-compact-revision/dependency-test J277_REVIEW_HTML=docs/audits/j277-compact-dependency-test.html node tools/revision/print-compact-j277.cjs
+          python - <<'PY'
+          import fitz,json,shutil
+          from pathlib import Path
+          out=Path('qa-output/j277-compact-revision')
+          p=out/'dependency-audit.json'
+          report=json.loads(p.read_text())
+          with fitz.open(out/'dependency-test/J277_Complete_Revision_Guide_REVIEW.pdf') as pdf:
+              text=' '.join(page.get_text() for page in pdf)
+              for check in report['checks']:
+                  if 'marker' in check:
+                      assert check['marker'] in text,check['check']
+                      check['status']='propagated_to_html_and_pdf'
+          report['pdf_validation_pending']=False
+          p.write_text(json.dumps(report,indent=2))
+          shutil.rmtree(out/'dependency-test')
+          Path('docs/audits/j277-compact-dependency-test.html').unlink()
+          print('PASS: all seven markers visible in regenerated PDF; test resources discarded')
+          PY
       - name: Audit PDF and render representative pages
         run: |
           python - <<'PY'
@@ -106,5 +129,7 @@ jobs:
         if: always()
         with:
           name: j277-complete-revision-guide-review
-          path: qa-output/j277-compact-revision/
+          path: |
+            qa-output/j277-compact-revision/
+            !qa-output/j277-compact-revision/dependency-test/**
           if-no-files-found: warn
