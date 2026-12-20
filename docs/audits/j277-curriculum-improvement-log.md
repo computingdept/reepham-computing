@@ -88,3 +88,16 @@ Lesson 126: all seven registered I Do SVG stages restored in source order with e
 1.1: teacher approved comic-strip presentation but requested removal of the illustrative detailed register trace from GCSE revision. Removed revision selection only; simpler fetch–decode–execute teaching and SVG retained. Original lesson and seven-stage artwork untouched.
 
 1.2: complete original visual sequences paired with every written stage for lessons 097, 098, 099, 100, 101, 102, 104. 33 panels, including all nine addition stages. Static worked-example visuals for lessons 004, 007 and 103 remain for review; no staged sequence recorded for those lessons. Reuse existing source artwork and renderer; no new visuals or questions.
+
+## 2.1 Algorithms
+
+Guide: [2.1 preview](j277-spec-led-2.1.html) · Draft committed; local teacher review pending.
+
+39 original visual stages retained across six worked examples: flowcharts (4), linear search (4), binary search (4), bubble sort (5), insertion sort (18), merge sort (4). Existing marking annotations retained for all 16 selected exam questions.
+
+| Spec point | Finding | Suggested improvement | Priority | Status |
+| --- | --- | --- | --- | --- |
+| 2.1.1 | Computational-thinking worked example retained as text; registered visual sequence needs separate runtime-source review. | Review existing diagrams for abstraction, decomposition and structure diagrams after the course is drafted. | Low | Open |
+| 2.1.2 | Existing trace and IPO worked examples retained as text; visual exam questions are held for source figure review. | Review complete original trace-table and IPO visual sequences and eligible flowchart/trace question figures. | Review | Open |
+| 2.1.3 | All five search/sort worked sequences included; insertion sort uses 18 original stages and two arrays. | Review print space and whether a shorter existing in-place example is desirable; do not drop stages of the selected example. | Low | Open |
+| 2.1.3 | Some sorting/searching questions require source figure review. | Review existing question figures and marking after completing the course. | Review | Open |
