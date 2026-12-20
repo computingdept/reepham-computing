@@ -157,7 +157,7 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
     const before=media();
     try{
      const report=await connectH446Objectives(doc,id,get,{core:true});
-     reports.push({id,objectives:report.connected,objectiveRetained:report.retained,legacyVocabulary:report.core.vocabulary_legacy,code:report.core.structured_code,mediaUnchanged:JSON.stringify(before)===JSON.stringify(media())});
+     reports.push({id,objectives:report.connected,objectiveRetained:report.retained,legacyVocabulary:report.core.vocabulary_legacy,vocabulary_standard:report.core.vocabulary_standard,new_learning_standard:report.core.new_learning_standard,code:report.core.structured_code,mediaUnchanged:JSON.stringify(before)===JSON.stringify(media())});
     }catch(e){
      // The original connector intentionally fails closed on objective layout
      // mismatch. Record these routes; never count them as connected.
@@ -224,6 +224,47 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
   assert.deepEqual(await snap(legacyPage),legacyBefore,"Normal route changed by preview mutation");
   await legacyPage.close();
   console.log("H446_LEGACY_VOCABULARY_CONNECTION "+JSON.stringify({routes:testedRoutes.length,...legacyVocabulary,liveMutation:{id:legacyId,order:legacyOrder,expected:legacyRow.definition,actual:legacyRendered},defaultUnchanged:true}));
+  const expanded={};
+  for(const table of ["vocabulary_standard","new_learning_standard"]){
+   const connected=testedRoutes.flatMap(r=>r[table].connected.map(order=>({id:r.id,order})));
+   const retained=testedRoutes.flatMap(r=>r[table].retained.map(s=>({id:r.id,...s})));
+   const changed=testedRoutes.filter(r=>r[table].changed).map(r=>({id:r.id,changed:r[table].changed}));
+   expanded[table]={connected:connected.length,retained:retained.length,changed,retainedReasons:Object.fromEntries([...new Set(retained.map(r=>r.reason))].map(reason=>[reason,retained.filter(r=>r.reason===reason).length])),sample:connected[0]||null};
+  }
+  console.log("H446_EXPANDED_CORE_CONNECTION "+JSON.stringify(expanded));
+  assert.deepEqual(Object.values(expanded).flatMap(r=>r.changed),[],"Expanded connections changed existing teaching content");
+  for(const [kind,config] of Object.entries(expanded)){
+   if(!config.sample)continue;
+   const result=await codeAuditPage.evaluate(async({kind,id,order})=>{
+    const {connectH446Objectives}=await import("/data/database/central-h446-objective-connection.mjs");
+    const {parseCurriculumCsv}=await import("/data/database/curriculum-csv.mjs");
+    const table=kind==="vocabulary_standard"?"vocabulary":"new_learning",key=table==="vocabulary"?"term_order":"stage_order",field=table==="vocabulary"?"definition":"teaching_text";
+    const html=await(await fetch("/lessons/h446/lesson-"+id+"/index.html")).text(),doc=new DOMParser().parseFromString(html,"text/html");
+    const rs=parseCurriculumCsv(await(await fetch("/data/database/"+table+".csv")).text(),["course","lesson_id",key,field]);
+    const row=rs.find(r=>r.course==="H446"&&r.lesson_id===id&&r[key]===String(order));
+    const after="TEST ONLY: "+row[field];row[field]=after;
+    const headers=Object.keys(rs[0]),quote=s=>'"'+String(s).replaceAll('"','""')+'"';
+    const body=[headers.map(quote).join(","),...rs.map(r=>headers.map(k=>quote(r[k])).join(","))].join("\n")+"\n";
+    const beforeMedia=[...doc.querySelectorAll("svg,pre,table")].map(n=>n.outerHTML);
+    const report=await connectH446Objectives(doc,id,(p,o)=>p==="/data/database/"+table+".csv"?Promise.resolve(new Response(body)):fetch(p,o),{core:true});
+    const norm=s=>String(s??"").replace(/\s+/g," ").trim();
+    let actual;
+    if(table==="vocabulary"){
+     const chip=[...doc.querySelectorAll("#overview .vocab-tip")].find(n=>norm(n.textContent)===norm(row.term));
+     const intro=[...doc.querySelectorAll("#overview .objective-vocab-stage")].find(n=>norm(n.querySelector("h2")?.textContent)===norm(row.term));
+     actual=[chip?.dataset.definition,intro?.querySelector("[data-objective-vocab-definition] p")?.textContent];
+    }else{
+     const h=[...doc.querySelectorAll("#new-learning h2")].find(n=>norm(n.textContent)===norm(row.stage_title));
+     const p=(h?.closest(".nl-stage")||h?.closest("article"))?.querySelector("p");
+     actual=[p?.textContent];
+    }
+    return {id,order,after,actual,connected:report.core[kind].connected.includes(order),mediaUnchanged:JSON.stringify(beforeMedia)===JSON.stringify([...doc.querySelectorAll("svg,pre,table")].map(n=>n.outerHTML))};
+   },{kind,...config.sample});
+   assert.ok(result.connected,JSON.stringify(result));
+   assert.ok(result.actual.every(v=>v===result.after),JSON.stringify(result));
+   assert.ok(result.mediaUnchanged,"Expanded source mutation changed media");
+   console.log("H446_EXPANDED_CORE_MUTATION "+JSON.stringify({kind,...result}));
+  }
   const codeMutation=await codeAuditPage.evaluate(async()=>{
    const {connectH446Objectives}=await import("/data/database/central-h446-objective-connection.mjs");
    const {parseCurriculumCsv}=await import("/data/database/curriculum-csv.mjs");
