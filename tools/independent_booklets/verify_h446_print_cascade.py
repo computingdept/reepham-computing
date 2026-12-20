@@ -32,7 +32,9 @@ def export(label):
     return json.loads((ROOT/rel/"h446-053.json").read_text())
 def load_source():
     raw=HTML.read_bytes()
-    assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()=="9ec8d48dca38110c24dfd4fea00a7750ec7d49bb","Authored lesson identity changed"
+    provenance=json.loads((ROOT/"data/database/h446-exact-placement-provenance.json").read_text())
+    expected=provenance["authoring_blob_sha"][ID]
+    assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==expected,"Authored lesson identity changed"
     return BeautifulSoup(raw,"html.parser")
 def connect(soup,payload):
     assert payload["id"]=="h446-053" and payload["status"]=="review_only"
