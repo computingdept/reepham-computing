@@ -109,6 +109,45 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
      report.connected.push(key);report.changed+=changes.length;edits.push(...changes);
     }catch(e){report.retained.push({...key,reason:String(e.message)});}
    }
+   // A separate connection for exact, single-pre stages. Never flatten syntax
+   // markup, result panels, grids, tables, multiple code blocks or widgets.
+   // stage_text is the captured composite evidence; stage_code is the delivery
+   // field. The exact original heading/code composite guards unregistered keys.
+   const codeReport=(extra.structured_code??={})[table]={connected:[],retained:[],changed:0};
+   for(const r of source){
+    let codes;
+    try{codes=JSON.parse(r.stage_code);}catch{continue;}
+    if(!Array.isArray(codes)||!codes.length)continue;
+    const example=Number(r.example_order),stage=Number(r.stage_order),key={example,stage};
+    const changes=[];
+    try{
+     need(Number.isSafeInteger(example)&&example>0&&Number.isSafeInteger(stage)&&stage>0,"Invalid code stage identity");
+     need(source.filter(x=>x.example_order===r.example_order&&x.stage_order===r.stage_order).length===1,"Duplicate stage identity");
+     need(r.example_kind===kind&&r.status==="rendered_review_pending"&&r.source_path===path.slice(1)&&JSON.stringify(JSON.parse(r.authoring_source_paths))===JSON.stringify([path.slice(1)]),"Specialist source retained");
+     need(codes.length===1&&typeof codes[0]==="string"&&codes[0].trim()&&JSON.parse(r.stage_visuals||"[]").length===0,"Complex code/visual stage retained");
+     const ae=a[example-1],be=b[example-1];
+     need(a.length===b.length&&ae&&be,"Example layout changed");
+     const ast=q(ae,stageSelector),bst=q(be,stageSelector),as=ast[stage-1],bs=bst[stage-1];
+     need(ast.length===bst.length&&as&&bs,"Stage layout changed");
+     const ref=ae.querySelector(referenceSelector),liveRef=be.querySelector(referenceSelector);
+     need(ref&&liveRef,"Reference missing");
+     const parts=n=>q(n,":scope > h2,:scope > p,:scope > .focus-code").map(x=>norm(x.textContent));
+     const originalParts=parts(ref);
+     need(originalParts.length&&JSON.stringify(originalParts)===JSON.stringify(parts(liveRef))&&[""," "].some(sep=>norm(originalParts.join(sep))===norm(r.prompt)),"Reference identity changed");
+     const ah=q(as,":scope > h2"),bh=q(bs,":scope > h2"),ap=q(as,":scope > pre"),bp=q(bs,":scope > pre");
+     const childrenOk=n=>[...n.children].every(c=>c.matches("h2,pre,.ido-step-label,.wedo-step-label"));
+     need(ah.length===1&&bh.length===1&&ap.length===1&&bp.length===1&&childrenOk(as)&&childrenOk(bs)&&plain(ah[0])&&norm(ah[0].textContent)===norm(bh[0].textContent),"Complex stage layout retained");
+     const originalCode=ap[0].textContent,target=bp[0];
+     need(!ap[0].children.length&&!target.children.length&&target.textContent===originalCode&&target.className===ap[0].className,"Code markup or runtime identity changed");
+     const heading=norm(ah[0].textContent);
+     need([""," "].some(sep=>norm(heading+sep+originalCode)===norm(r.stage_text)),"Captured stage composite not exact");
+     // A whitespace-only mismatch is not silently rewritten: exact pre text
+     // is significant, and the existing capture may have trimmed outer lines.
+     need(codes[0]===originalCode||codes[0]===originalCode.trim()||codes[0].trim()!==originalCode.trim(),"Non-identical code whitespace retained");
+     if(codes[0]!==originalCode&&codes[0]!==originalCode.trim())changes.push(()=>{target.textContent=codes[0];});
+     codeReport.connected.push(key);codeReport.changed+=changes.length;edits.push(...changes);
+    }catch(e){codeReport.retained.push({...key,reason:String(e.message)});}
+   }
   }
  }
  edits.forEach(edit=>edit());
