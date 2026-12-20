@@ -182,6 +182,27 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
     standardReport.connected.push(order);standardReport.changed+=changes.length;edits.push(...changes);
    }catch(e){standardReport.retained.push({order,reason:String(e.message)});}
   }
+
+  // Some later terminology is present in recall but not in the older
+  // overview. Do not infer an equivalent term or insert a new card.
+  // Connect the independently verified recall field and explicitly retain
+  // the missing overview relationship for teacher reconciliation.
+  const recallReport=extra.vocabulary_recall_only={connected:[],retained:[],changed:0};
+  for(const r of tables.vocabulary.filter(r=>r.retrieval_prompt&&!register[id][1].includes(Number(r.term_order))&&!standardReport.connected.includes(Number(r.term_order)))){
+   const order=Number(r.term_order),changes=[];
+   try{
+    need(!["024","035"].includes(id),"Review lesson vocabulary retained");
+    const term=norm(r.term);
+    need(r.source_path===path.slice(1)&&term&&Number.isInteger(order)&&order>0&&tables.vocabulary.filter(x=>norm(x.term)===term).length===1,"Recall source identity");
+    const match=n=>norm(n.querySelector(".vocab-answer-value")?.textContent)===term;
+    const old=uniqueMatch(a.review,match,"Original recall term not unique"),target=uniqueMatch(b.review,match,"Runtime recall term not unique");
+    const oldPrompt=old.querySelector(".vocab-question"),prompt=target.querySelector(".vocab-question");
+    need(provenance.capture_evidence?.vocabulary_recall?.[id+":"+order]===captureFingerprint([r.source_path,r.source_blob_sha,term,norm(oldPrompt?.textContent)]),"Frozen recall wording differs");
+    preserveText(oldPrompt,prompt,r.retrieval_prompt,changes);
+    recallReport.connected.push({order,overview_state:"unresolved",reason:standardReport.retained.find(x=>x.order===order)?.reason||"Overview relationship unverified"});
+    recallReport.changed+=changes.length;edits.push(...changes);
+   }catch(e){recallReport.retained.push({order,reason:String(e.message)});}
+  }
   const ap=q(original,"#new-learning p"),bp=q(doc,"#new-learning p");
   for(const [order,i] of register[id][2]){
    const changes=[];
