@@ -179,7 +179,7 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
   for(const id of ["214","215","250","280"])assert.deepEqual(codeAudit.find(r=>r.id===id)?.objectives,[1,2,3],id+" assessment objective coverage");
   const totals={};
   for(const table of ["i_do","we_do"])totals[table]={connected:testedRoutes.reduce((n,r)=>n+r.code[table].connected.length,0),retained:testedRoutes.reduce((n,r)=>n+r.code[table].retained.length,0)};
-  assert.ok(totals.i_do.connected>0,"No authored code stage connected");
+  assert.ok(totals.i_do.connected>=45&&totals.we_do.connected>=90,"Previously verified code connections must not regress");
   const codeMutation=await codeAuditPage.evaluate(async()=>{
    const {connectH446Objectives}=await import("/data/database/central-h446-objective-connection.mjs");
    const {parseCurriculumCsv}=await import("/data/database/curriculum-csv.mjs");
@@ -199,6 +199,30 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
   console.log("H446_STRUCTURED_CODE_CONNECTION "+JSON.stringify({routes:codeAudit.length,testedRoutes:testedRoutes.length,blockedRoutes,totals,mutation:codeMutation,baselineMediaUnchanged:true}));
   fs.mkdirSync("qa-output/h446-objective-connection",{recursive:true});
   fs.writeFileSync("qa-output/h446-objective-connection/structured-code.json",JSON.stringify({totals,blockedRoutes,codeAudit,codeMutation},null,2)+"\n");
+  const mixedMutation=await codeAuditPage.evaluate(async()=>{
+   const {connectH446Objectives}=await import("/data/database/central-h446-objective-connection.mjs");
+   const {parseCurriculumCsv}=await import("/data/database/curriculum-csv.mjs");
+   const id="001",html=await(await fetch("/lessons/h446/lesson-001/index.html")).text(),doc=new DOMParser().parseFromString(html,"text/html");
+   const stage=doc.querySelectorAll("#i-do .ido-example .ido-step")[2];
+   const target=stage.querySelector("pre"),before=target.textContent;
+   const result=stage.querySelector(".key-result"),resultBefore=result.outerHTML;
+   const rs=parseCurriculumCsv(await(await fetch("/data/database/i_do.csv")).text(),["course","lesson_id","example_order","stage_order","stage_code"]);
+   const row=rs.find(r=>r.course==="H446"&&r.lesson_id===id&&r.example_order==="1"&&r.stage_order==="3");
+   const after=before+"\nTEST ONLY";row.stage_code=JSON.stringify([after]);
+   const keys=Object.keys(rs[0]),q=s=>'"'+String(s).replaceAll('"','""')+'"';
+   const body=[keys.map(q).join(","),...rs.map(r=>keys.map(k=>q(r[k])).join(","))].join("\n")+"\n";
+   const otherMedia=()=>[...doc.querySelectorAll("svg,pre,table")].filter(n=>n!==target).map(n=>n.outerHTML);
+   const mediaBefore=JSON.stringify(otherMedia()),hiddenBefore=stage.hidden;
+   const report=await connectH446Objectives(doc,id,(p,o)=>p==="/data/database/i_do.csv"?Promise.resolve(new Response(body)):fetch(p,o),{core:true});
+   return {expected:after,actual:target.textContent,resultPreserved:result.outerHTML===resultBefore,hiddenPreserved:stage.hidden===hiddenBefore,otherMediaPreserved:JSON.stringify(otherMedia())===mediaBefore,code:report.core.structured_code};
+  });
+  assert.equal(mixedMutation.actual,mixedMutation.expected);
+  assert.equal(mixedMutation.code.i_do.changed,1);
+  assert.equal(mixedMutation.code.we_do.changed,0);
+  assert.equal(mixedMutation.resultPreserved,true);
+  assert.equal(mixedMutation.hiddenPreserved,true);
+  assert.equal(mixedMutation.otherMediaPreserved,true);
+  console.log("H446_MIXED_CODE_CONNECTION "+JSON.stringify(mixedMutation));
   const assessmentMutation=await codeAuditPage.evaluate(async()=>{
    const {connectH446Objectives}=await import("/data/database/central-h446-objective-connection.mjs");
    const {parseCurriculumCsv}=await import("/data/database/curriculum-csv.mjs");
