@@ -19,8 +19,12 @@ export function createRevisionPracticeIndex({retrievalCsv,examCsv,coverageCsv,ex
  function add(kind,id,refs,record,review,flags){
   if(!id||seen.has(id))throw Error("Duplicate or missing question ID "+id);
   seen.add(id);
-  const unknown=refs.filter(s=>!valid.has(s));
-  const mapped=[...new Set(refs.filter(s=>valid.has(s)).map(unitOf))];
+  // Known legacy subdivisions are descriptive labels of the same OCR clause.
+  // Preserve original references and report normalization; do not approve mappings.
+  const normalized=refs.map(s=>kind==="recall"&&/^1\.2\.4 (Numbers|Characters|Images|Sound)$/.test(s)?"1.2.4":s);
+  const unknown=normalized.filter(s=>!valid.has(s));
+  const mapped=[...new Set(normalized.filter(s=>valid.has(s)).map(unitOf))];
+  if(normalized.some((s,i)=>s!==refs[i]))flags.push("legacy_subdivision_normalized");
   const item={id,kind,specificationRefs:refs,units:mapped,review,flags:[...flags,...(unknown.length?["unknown_specification_reference"]:[])],record};
   if(!mapped.length||unknown.length){unmapped.push(item);return;}
   for(const u of mapped)byUnit[u][kind].push(item);
