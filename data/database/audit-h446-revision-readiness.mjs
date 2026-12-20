@@ -25,7 +25,7 @@ const defects=[];
 for(const [t,rs] of Object.entries(tables))for(const r of rs)if(!ids.has(r.lesson_id))defects.push({table:t,id:r.lesson_id,issue:"orphan_lesson"});
 for(const [id,sha] of Object.entries(prov.authoring_blob_sha))if(src("lessons/h446/lesson-"+id+"/index.html").sha!==sha)defects.push({lesson:id,issue:"authoring_identity_changed"});
 const inventory=src(db+"you_do.csv");
-const model=createQuestionReadModel({banks:[{...src(base+"j277-rhs-practice-drafts.csv"),course_id:"J277"},{...src(base+"h446-rhs-practice-drafts.csv"),course_id:"H446"}],points:linked(base+"exam-feedback-pilot.json"),bands:linked(base+"banded-response-preview.json"),alternatives:linked(base+"alternative-programming-solutions.json"),originals:readApprovedOriginals(inventory)});
+const model=createQuestionReadModel({banks:[{...src(base+"j277-rhs-practice-drafts.csv"),course_id:"J277"},{...src(base+"h446-rhs-practice-drafts.csv"),course_id:"H446"}],points:linked(base+"exam-feedback-pilot.json"),bands:linked(base+"banded-response-preview.json"),alternatives:linked(base+"alternative-programming-solutions.json"),originals:readApprovedOriginals(inventory),capturedInventory:{...inventory,records:tables.you_do}});
 const sources={inventory,lessons:src(db+"lessons.csv"),j277Map:src(base+"j277-youdo-lesson-map.json"),j277Controller:src("assets/j277/year11-bank-preview.js"),h446Controller:src("assets/h446-y13/h446-you-do.js")};
 const idx=createPlacementIndex({model,...sources,...extractExistingPlacements(sources)});
 const bank=model.listQuestions("H446").filter(e=>e.question.origin_kind==="rhs_practice");
@@ -116,7 +116,27 @@ assert.equal(questionRows.length,bank.length);
 assert.equal(new Set(questionRows.map(r=>r.question_id)).size,bank.length);
 assert.equal(occurrenceRows.length,occurrences.length);
 assert.equal(new Set(occurrenceRows.map(r=>r.record_id)).size,occurrences.length);
-const assessmentRelationships={bank:count(questionRows,"presentation_state"),preview_placements:count(placementRows,"variant"),occurrences:count(occurrenceRows,"state"),taught_occurrences:count(occurrenceRows.filter(r=>r.scope==="taught"),"state"),captured_exam_answers:occurrenceRows.filter(r=>r.record_type==="exam_question"&&r.has_captured_answer).length,captured_exam_without_answer:occurrenceRows.filter(r=>r.record_type==="exam_question"&&!r.has_captured_answer).length,issues:assessmentIssues,policy:"Existing links only; prompt and provenance candidates are review evidence, never automatic equivalence. Unclassified schemes retain stored marking rules with no invented ticks. No publication or source mutations."};
+// The existing model exposes captured records separately from authoritative
+// bank questions. Validate lossless access, scope and no implied equivalence.
+const capturedAccess=model.listCapturedOccurrences(),capturedAccessIssues=[];
+for(const r of tables.you_do.filter(r=>r.record_type==="exam_question")){
+ const c=model.getCapturedOccurrence(r.record_id);
+ const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ if(!c||c.lesson_id!==r.lesson_id||c.owner.path!==r.source_path||c.owner.answer_path!==r.answer_source||
+ c.prompt.text!==r.question_text||c.answer.text!==r.answer_text||c.marks_label!==r.marks_label||c.exam_reference!==r.exam_reference||
+ !eq(c.prompt.code,JSON.parse(r.question_code))||!eq(c.prompt.visuals,JSON.parse(r.question_visuals))||
+ !eq(c.answer.code,JSON.parse(r.answer_code))||!eq(c.answer.visuals,JSON.parse(r.answer_visuals))||
+ c.marking_status!==r.marking_status||c.release_state!=="captured_not_semantically_verified"||
+ (c.explicit_question_id!==null&&c.explicit_question_id!==r.record_id)||
+ !Object.isFrozen(c)||!Object.isFrozen(c.answer))capturedAccessIssues.push(r.record_id);
+}
+const capturedAccessSummary={records:capturedAccess.length,explicit_existing_question_links:capturedAccess.filter(r=>r.explicit_question_id!==null).length,original_capture_only:capturedAccess.filter(r=>r.explicit_question_id===null).length,bank_questions:bank.length,lessons:new Set(capturedAccess.map(r=>r.lesson_id)).size,issues:capturedAccessIssues,policy:"Separate captured occurrence lookup; no bank insertion, rendering, mark allocation, publication, or semantic approval."};
+assert.equal(capturedAccess.length,959);
+assert.equal(capturedAccessSummary.explicit_existing_question_links,5);
+assert.equal(capturedAccessSummary.original_capture_only,954);
+assert.deepEqual(capturedAccessIssues,[]);
+assert.equal(model.listCapturedOccurrences("001").length,tables.you_do.filter(r=>r.lesson_id==="001"&&r.record_type==="exam_question").length);
+const assessmentRelationships={captured_access:capturedAccessSummary,bank:count(questionRows,"presentation_state"),preview_placements:count(placementRows,"variant"),occurrences:count(occurrenceRows,"state"),taught_occurrences:count(occurrenceRows.filter(r=>r.scope==="taught"),"state"),captured_exam_answers:occurrenceRows.filter(r=>r.record_type==="exam_question"&&r.has_captured_answer).length,captured_exam_without_answer:occurrenceRows.filter(r=>r.record_type==="exam_question"&&!r.has_captured_answer).length,issues:assessmentIssues,policy:"Existing links only; prompt and provenance candidates are review evidence, never automatic equivalence. Unclassified schemes retain stored marking rules with no invented ticks. No publication or source mutations."};
 
 // Visual relationships preserve each occurrence independently of repeated fingerprints.
 // Captured locators are historical evidence, not proof of current browser parity.
@@ -224,6 +244,7 @@ writeFileSync("qa-output/h446-revision-readiness/core-relationships.json",JSON.s
 writeFileSync("qa-output/h446-revision-readiness/assessment-relationships.json",JSON.stringify({questions:questionRows,placements:placementRows,occurrences:occurrenceRows,summary:assessmentRelationships},null,2)+"\n");
 writeFileSync("qa-output/h446-revision-readiness/visual-relationships.json",JSON.stringify({records:visualRows,repeated_fingerprints:[...fingerprintGroups.entries()].filter(([,ids])=>ids.length>1).map(([fingerprint,asset_ids])=>({fingerprint,asset_ids})),summary:visualRelationships},null,2)+"\n");
 writeFileSync("qa-output/h446-revision-readiness/whole-course-validation.json",JSON.stringify({lessons:wholeRows,sources:snapshotSources,summary:wholeCourse},null,2)+"\n");
+console.log("H446_CAPTURED_ASSESSMENT_ACCESS "+JSON.stringify(capturedAccessSummary));
 console.log("H446_DATABASE_COVERAGE "+JSON.stringify(summary));
 assert.equal(defects.length,0);
 assert.deepEqual(assessmentIssues,[]);
