@@ -1,3 +1,46 @@
+/* Cross-reference identical vocabulary definitions without changing source records. */
+function consolidateH446(result){
+ const groups=new Map(),rows=[];
+ const sectionPattern=/<section id="S([^"]+)">[\s\S]*?<\/section>/g;
+ const tablePattern=/<h3>Key Vocabulary<\/h3><table>[\s\S]*?<\/table>/;
+ const rowPattern=/<tr><td><mark>([\s\S]*?)<\/mark><\/td><td>([\s\S]*?)<\/td><\/tr>/g;
+ const refPattern=/<small class="ref">vocabulary#H446:(\d+:\d+)<\/small>/g;
+ for(const section of result.html.matchAll(sectionPattern)){
+  const table=section[0].match(tablePattern);if(!table)throw Error("Missing vocabulary table "+section[1]);
+  for(const row of table[0].matchAll(rowPattern)){
+   const refs=[...row[2].matchAll(refPattern)].map(m=>m[1]);
+   if(!refs.length)throw Error("Missing vocabulary sources");
+   const definition=row[2].replace(refPattern,"").trim();
+   const key=JSON.stringify([row[1],definition]);
+   const item={section:section[1],term:row[1],refs,definition};
+   rows.push(item);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item);
+  }
+ }
+ if(rows.length!==result.meta.sections.reduce((s,x)=>s+x.vocabulary.length,0))throw Error("Vocabulary inventory mismatch");
+ const decisions=new Map(),audit=[];
+ for(const items of groups.values()){
+  if(items.length<2)continue;
+  const first=items[0],id="vocab-"+first.refs[0].replace(":","-");
+  for(const item of items)decisions.set(item.section+":"+item.refs[0],{id,primary:item===first,section:first.section});
+  audit.push({term:first.term,primary_section:first.section,primary_refs:first.refs,cross_references:items.slice(1).map(x=>({section:x.section,refs:x.refs}))});
+ }
+ let count=0,primaryCount=0;
+ result.html=result.html.replace(sectionPattern,(block,section)=>block.replace(tablePattern,table=>table.replace(rowPattern,(row,term,cell)=>{
+  const refs=[...cell.matchAll(refPattern)].map(m=>m[1]),d=decisions.get(section+":"+refs[0]);
+  if(!d)return row;
+  if(d.primary){primaryCount++;return row.replace("<tr>",'<tr id="'+d.id+'">');}
+  const sourceRefs=[...cell.matchAll(refPattern)].map(m=>m[0]).join(" ");
+  count++;
+  return '<tr><td><mark>'+term+'</mark></td><td><a href="#'+d.id+'">See '+d.section+' for definition</a> '+sourceRefs+'</td></tr>';
+ })));
+ if(count!==audit.reduce((sum,x)=>sum+x.cross_references.length,0)||primaryCount!==audit.length)throw Error("Vocabulary cross-reference placement mismatch");
+ const expectedRefs=rows.flatMap(x=>x.refs).sort();
+ const actualRefs=[...result.html.matchAll(refPattern)].map(x=>x[1]).sort();
+ if(JSON.stringify(actualRefs)!==JSON.stringify(expectedRefs))throw Error("Vocabulary source refs lost");
+ result.meta.consolidation={vocabulary:{full_definitions:rows.length-count,cross_references:count,records:audit},knowledge:{retained:result.meta.sections.reduce((s,x)=>s+x.knowledge.length,0),reason:"Distinct stages retained; no exact duplicate stage groups beyond base deduplication. Recap overlap requires subject and visual review."}};
+ return result;
+}
+
 /* H446 teacher-review guide: projections of existing central records only. */
 export function buildH446Draft(read,parse,buildRevisionBase,snapshot){
  const course="H446",db="data/database/",bankPath="data/exam-questions/h446-rhs-practice-drafts.csv";
@@ -38,6 +81,7 @@ export function buildH446Draft(read,parse,buildRevisionBase,snapshot){
  result.html=result.html.replaceAll("Specification Requirements","Mapped Specification Topics").replaceAll(virtualCoverage+".csv","lessons.csv · hub_spec_ref");
  result.meta.h446_projection={source:"data/database/lessons.csv",protected_source:"data/database/h446_objectives_vocabulary_plan.json",exact_mapped_lessons:exact.length,protected_lessons:[...protectedIds],mixed_lessons:lessons.filter(l=>!protectedIds.has(l.lesson_id)&&l.hub_spec_ref==="mixed").map(l=>({id:l.lesson_id,title:l.hub_title})),specification_points:refs,question_candidates:bank.length,visual_question_holds:bank.filter(q=>q.visual_status!=="not_required").length,exam_overview:"held until central H446 component metadata exists",marking:"stored central answers and marking rules shown; graphical marking presentation pending",visuals:"original SVG placement pending review",coverage_status:"exact existing topic associations only; not semantic specification certification"};
  result.meta.scope="H446 theory first-pass review, based on existing hub mappings; excludes NEA and protected assessment slots";
+ consolidateH446(result);
  const nav=read("assets/revision/revision-navigation.js");
  if(nav.includes("</script>")||result.html.split("</html>").length!==2)throw Error("Invalid navigation");
  result.html=result.html.replace("</html>",()=>'<script data-revision-navigation="true">'+nav+'</script></html>');
