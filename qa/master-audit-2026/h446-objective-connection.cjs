@@ -157,7 +157,7 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
     const before=media();
     try{
      const report=await connectH446Objectives(doc,id,get,{core:true});
-     reports.push({id,objectives:report.connected,objectiveRetained:report.retained,legacyVocabulary:report.core.vocabulary_legacy,vocabulary_standard:report.core.vocabulary_standard,vocabulary_recall_only:report.core.vocabulary_recall_only,new_learning_standard:report.core.new_learning_standard,new_learning_composite:report.core.new_learning_composite,code:report.core.structured_code,exampleProse:report.core.example_prose,mediaUnchanged:JSON.stringify(before)===JSON.stringify(media())});
+     reports.push({id,objectives:report.connected,additionalObjectives:report.additionalObjectives,objectiveRetained:report.retained,legacyVocabulary:report.core.vocabulary_legacy,vocabulary_standard:report.core.vocabulary_standard,vocabulary_recall_only:report.core.vocabulary_recall_only,new_learning_standard:report.core.new_learning_standard,new_learning_composite:report.core.new_learning_composite,code:report.core.structured_code,exampleProse:report.core.example_prose,mediaUnchanged:JSON.stringify(before)===JSON.stringify(media())});
     }catch(e){
      // The original connector intentionally fails closed on objective layout
      // mismatch. Record these routes; never count them as connected.
@@ -346,6 +346,32 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
    console.log("H446_ADDITIONAL_EXAMPLE_PROSE_MUTATION "+JSON.stringify({table,...result}));
   }
   console.log("H446_ADDITIONAL_EXAMPLE_PROSE "+JSON.stringify(additionalProse));
+  const objectiveExtra={connected:testedRoutes.flatMap(r=>r.additionalObjectives.connected.map(order=>({id:r.id,order}))),retained:testedRoutes.flatMap(r=>r.additionalObjectives.retained.map(s=>({id:r.id,...s}))),changed:testedRoutes.filter(r=>r.additionalObjectives.changed).map(r=>r.id)};
+  assert.deepEqual(objectiveExtra.changed,[],"Additional objectives must preserve baseline");
+  const objectiveTotals={existing:testedRoutes.reduce((n,r)=>n+r.objectives.length,0),additional:objectiveExtra.connected.length,retained:objectiveExtra.retained,protected:2};
+  console.log("H446_ADDITIONAL_OBJECTIVES "+JSON.stringify(objectiveTotals));
+  if(objectiveExtra.connected.length){
+   const result=await codeAuditPage.evaluate(async({id,order})=>{
+    const {connectH446Objectives}=await import("/data/database/central-h446-objective-connection.mjs");
+    const {parseCurriculumCsv}=await import("/data/database/curriculum-csv.mjs");
+    const html=await(await fetch("/lessons/h446/lesson-"+id+"/index.html")).text(),doc=new DOMParser().parseFromString(html,"text/html");
+    const nodes=[...doc.querySelectorAll("#overview .objectives li,#overview ul.objectives > li")];
+    const target=nodes[order-1],before=target.textContent;
+    const rows=parseCurriculumCsv(await(await fetch("/data/database/objectives.csv")).text(),["course","lesson_id","objective_order","objective_text"]);
+    const row=rows.find(r=>r.course==="H446"&&r.lesson_id===id&&r.objective_order===String(order));
+    row.objective_text="TEST ONLY: "+row.objective_text;
+    const fields=Object.keys(rows[0]),quote=s=>'"'+String(s).replaceAll('"','""')+'"';
+    const body=[fields.map(quote).join(","),...rows.map(r=>fields.map(k=>quote(r[k])).join(","))].join("\n")+"\n";
+    const markup=()=>[...target.querySelectorAll("*")].map(n=>[n.tagName,[...n.attributes].map(a=>[a.name,a.value])]);
+    const structure=markup();
+    const report=await connectH446Objectives(doc,id,(p,o)=>p==="/data/database/objectives.csv"?Promise.resolve(new Response(body)):fetch(p,o),{core:true});
+    return {id,order,before,actual:target.textContent,expected:row.objective_text,connected:report.additionalObjectives.connected.includes(order),structureUnchanged:JSON.stringify(structure)===JSON.stringify(markup())};
+   },objectiveExtra.connected[0]);
+   assert.ok(result.connected,JSON.stringify(result));
+   assert.equal(result.actual.replace(/\s+/g," ").trim(),result.expected.replace(/\s+/g," ").trim());
+   assert.ok(result.structureUnchanged);
+   console.log("H446_ADDITIONAL_OBJECTIVES_MUTATION "+JSON.stringify(result));
+  }
   const codeMutation=await codeAuditPage.evaluate(async()=>{
    const {connectH446Objectives}=await import("/data/database/central-h446-objective-connection.mjs");
    const {parseCurriculumCsv}=await import("/data/database/curriculum-csv.mjs");
