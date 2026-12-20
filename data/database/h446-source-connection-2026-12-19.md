@@ -43,3 +43,25 @@ Run 50594829061: Lesson and Catch Up source checks passed; review-only selection
 
 ## Core relationship register and scope correction
 Run 50596033374 coverage job passed with zero structural defects, 410/410 bank answers, 213 point/30 banded/167 unclassified, 187 existing H446 preview refs, 954 unresolved exam occurrences. However the report's taught filter incorrectly used lesson number <=300, including protected NEA 161–180 and excluding taught 301–320. Correct using lessons.csv route_status and assert exact NEA range and two guided exceptions. Thus previous taught-only counts and per-lesson worklist are superseded, not whole-course totals. Add row-key-based core relationship register (objective, vocabulary, knowledge, I/We stage); explicit existing preview vs retained authored/specialist/protected classifications, verify registered keys/owners, identify exit summary status (proposed is not approved), record unresolved identities as issues. Read-only worklist and summary; no source rewriting, no revision generation, no promotion. The known historical Print parity hold is deferred by user agreement: actual-print-pilot runs on explicit workflow_dispatch only, with its unchanged hard gate, instead of rerunning on every database audit push. Other checks unchanged. No release approval or main merge. Pending corrected audit.
+
+
+## H446 structural baseline freeze — 20 December 2026
+
+Freeze scope: read-only source inventory and relationship baseline for subsequent H446 Revision Guide development, not full database-driven renderer completion, content approval, or release approval. The immutable source reference is commit `7b4c93394ccb0f39e31e1493165e5f052cd71446` on `central-h446-source-connection-2026-12-19`. The development branch was verified identical to that commit immediately before this documentation-only freeze. Main and all authored records remain unchanged.
+
+Validation evidence:
+- Core relationship audit: run 50596867095, 5,731 taught core rows; zero relationship issues.
+- Assessment audit: run 50598075319, 410 bank questions and primary answers; 187 existing preview placements; all 959 captured exam occurrences have answers; zero relationship issues.
+- Visual audit: run 50600771586, 2,368 unique asset identities and lesson locators; all five linked targets exist; zero relationship issues.
+- Whole-course audit: run 50601462264, database job 156137138278 passed; 300 taught lessons (160 Year 12, 140 Year 13), 20 protected NEA routes excluded, 1,200 retrieval questions, 1,500 Catch Up stages, 321 source files fingerprinted; zero detected structural defects, core/assessment/visual issues, or whole-course issues. Objective regression job passed. Learn/Print-source job was still running when checked; actual Print pilot intentionally skipped.
+- Evidence artifact: h446-revision-readiness, ID 17356320202, SHA-256 archive digest 905b0ce570bb065e9e621d91338dd5429a746ed492a5029b82888125b2ad0708; GitHub expiry 2027-03-20. Recreate evidence at any time by checking out the immutable source commit and running `node data/database/audit-h446-revision-readiness.mjs`. The manifest covers the enumerated 321 source inputs, not every transitive runtime dependency; pin the entire commit for reproducibility.
+
+Explicit review holds, not defects resolved by this freeze:
+- 2,207 core rows retained from authored sources (including protected guided material), rather than registered preview placements.
+- 954 captured exam occurrences retained with original ownership and captured answers; no verified bank identity inferred.
+- 167 bank questions with stored marking rule but no classified annotation configuration; do not fabricate ticks or infer point/level classification.
+- 114 proposed Exit Ticket summaries not approved.
+- All 2,368 visual capture records still marked review_pending; relationship audit is not browser/animation parity, and 787 stage-key matches remain candidates only.
+- Two guided routes retain their specialist handling; historical Print release gate remains deferred and unchanged.
+
+Handoff rule: use only authoritative existing IDs, approved content and explicit relationships; preserve original content when no supported relationship exists, or exclude/flag it from database-only generation. Do not present held material as newly approved, silently fall back to an invented link, duplicate the bank, generate new marking allocations, or merge this branch to main as a side effect. This freeze permits controlled development against a stable baseline, not unrestricted database-only generation or publication. Any source corrections after the baseline must be separately audited, revalidated and recorded with a new pinned commit. No permanent write lock or branch protection is asserted by this documentation.
