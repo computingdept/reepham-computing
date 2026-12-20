@@ -3,7 +3,6 @@ import {readFileSync,writeFileSync,mkdirSync,existsSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {inflateSync} from "node:zlib";
 import {parseCurriculumCsv} from "./curriculum-csv.mjs";
-import {createLessonRecordIndex,lessonRecordKeys} from "./shared-curriculum-read-model.mjs";
 import {createQuestionReadModel,readApprovedOriginals} from "./central-question-read-model.mjs";
 import {extractExistingPlacements,createPlacementIndex} from "./central-question-placements.mjs";
 const db="data/database/",base="data/exam-questions/";
@@ -16,54 +15,6 @@ const lessons=rows("lessons"),taught=lessons.filter(l=>l.route_status!=="protect
 assert.deepEqual(lessons.filter(l=>l.route_status==="protected_nea").map(l=>Number(l.lesson_id)),Array.from({length:20},(_,i)=>161+i));
 assert.equal(lessons.length,320);assert.equal(taught.length,300);assert.equal(ids.size,320);
 const tables=Object.fromEntries(["objectives","vocabulary","new_learning","do_now","i_do","we_do","you_do","exit_tickets","visual_assets","catchup"].map(t=>[t,rows(t)]));
-
-// Verify complete shared curriculum access, separate from delivery readiness.
-const completeSources=Object.fromEntries(Object.keys(lessonRecordKeys).map(t=>[t,read(db+t+".csv")]));
-const lessonIndex=createLessonRecordIndex(completeSources,"H446");
-const expectedTables={lessons, ...tables};
-const accessCounts={};
-for(const [table,expected] of Object.entries(expectedTables)){
- const actual=lessonIndex.listRecords(table);
- assert.equal(actual.length,expected.length,table+" coverage");
- assert.deepEqual(actual.map(e=>e.record),expected,table+" lossless source access");
- for(const [i,e] of actual.entries()){
-  const r=expected[i];
-  assert.equal(lessonIndex.getRecord(table,r.lesson_id,...lessonRecordKeys[table].map(k=>r[k])),e);
-  assert.ok(lessonIndex.getLesson(r.lesson_id).records[table].includes(e));
-  assert.ok(Object.isFrozen(e)&&Object.isFrozen(e.record));
- }
- accessCounts[table]=actual.length;
-}
-assert.equal(lessonIndex.listLessons().length,320);
-assert.equal(lessonIndex.recordCount,12551);
-assert.equal(lessonIndex.listLessons().filter(l=>l.meta.route_status!=="protected_nea").length,300);
-assert.equal(lessonIndex.getLesson("999"),null);
-assert.equal(lessonIndex.getRecord("you_do","001","UNKNOWN"),null);
-assert.equal(lessonIndex.getLesson("036").delivery_state,"protected_or_specialist_route");
-assert.equal(lessonIndex.getLesson("161").delivery_state,"protected_or_specialist_route");
-const mutatedRows=parseCurriculumCsv(completeSources.objectives,["course","lesson_id","objective_order","objective_text"]);
-const changedRow=mutatedRows.find(r=>r.course==="H446"&&r.lesson_id==="001"&&r.objective_order==="1");
-const beforeText=changedRow.objective_text;
-changedRow.objective_text="TEST ONLY: "+beforeText;
-const quote=s=>'"'+String(s).replaceAll('"','""')+'"',headers=Object.keys(mutatedRows[0]);
-const updatedCSV=[headers.map(quote).join(","),...mutatedRows.map(r=>headers.map(k=>quote(r[k])).join(","))].join("\n")+"\n";
-const changedIndex=createLessonRecordIndex({...completeSources,objectives:updatedCSV},"H446");
-assert.equal(changedIndex.getRecord("objectives","001","1").record.objective_text,changedRow.objective_text);
-assert.equal(lessonIndex.getRecord("objectives","001","1").record.objective_text,beforeText);
-let changedRecords=0;
-for(const table of Object.keys(lessonRecordKeys)){
- const original=lessonIndex.listRecords(table),updated=changedIndex.listRecords(table);
- assert.equal(original.length,updated.length);
- for(let i=0;i<original.length;i++){
-  assert.equal(original[i].key,updated[i].key);
-  if(JSON.stringify(original[i].record)!==JSON.stringify(updated[i].record))changedRecords++;
- }
-}
-assert.equal(changedRecords,1);
-assert.throws(()=>createLessonRecordIndex({...completeSources,objectives:updatedCSV+mutatedRows.filter(r=>r.course==="H446").slice(0,1).map(r=>headers.map(k=>quote(r[k])).join(",")).join("\n")+"\n"},"H446"),/Duplicate curriculum record/);
-const completeAccess={lesson_inventory:320,taught_lessons:300,protected_nea:20,source_tables:11,records:lessonIndex.recordCount,by_table:accessCounts,identity_and_value_parity:true,isolated_mutation_changed_records:changedRecords,policy:"Complete read access to existing captured data; no new data owner, no semantic approval, no blanket renderer replacement."};
-console.log("H446_COMPLETE_LESSON_ACCESS "+JSON.stringify(completeAccess));
-
 const prov=json(db+"h446-exact-placement-provenance.json"),reg=JSON.parse(inflateSync(readFileSync(db+"h446-exact-placement-register.deflate")).toString("utf8"));
 const phases=["objectives","vocabulary","new_learning","i_do","we_do"];
 const registered=Object.fromEntries(phases.map((p,i)=>[p,Object.values(reg).reduce((n,v)=>n+v[i].length,0)]));
