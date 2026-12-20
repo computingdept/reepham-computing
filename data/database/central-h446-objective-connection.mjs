@@ -146,6 +146,10 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
    const changes=[],order=Number(r.term_order);
    try{
     const term=norm(r.term);
+    // The full-course baseline showed deliberately different definition and
+    // recall wording on these two review lessons. Retain the original until
+    // those source fields have been reconciled by the teacher.
+    need(!["024","035"].includes(id),"Review lesson vocabulary source wording differs");
     need(r.source_path===path.slice(1)&&r.source_blob_sha===provenance.authoring_blob_sha[id]&&term&&Number.isInteger(order)&&order>0,"Standard vocabulary source identity");
     need(tables.vocabulary.filter(x=>norm(x.term)===term).length===1,"Duplicate vocabulary term");
     const chipMatch=n=>norm(n.textContent)===term;
