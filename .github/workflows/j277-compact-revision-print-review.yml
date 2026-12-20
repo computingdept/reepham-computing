@@ -79,6 +79,7 @@ jobs:
           cmp qa-output/j277-compact-revision/legacy.html qa-output/j277-compact-revision/clean-build.html
           cmp qa-output/j277-compact-revision/legacy.json qa-output/j277-compact-revision/build-audit.json
           node tools/revision/shared/verify-revision-base.mjs
+          node tools/revision/shared/verify-revision-assessment.mjs
           echo "PASS: shared base produces byte-identical J277 HTML and audit against verified implementation"
       - name: Install Chromium and PDF inspection tools
         run: |

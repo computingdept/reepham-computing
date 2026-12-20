@@ -1,0 +1,24 @@
+/* Synthetic H446 identifiers; no actual H446 teaching data. */
+import assert from "node:assert/strict";
+import {applyRevisionMarking,applyRevisionExamOverview} from "./revision-assessment.mjs";
+import {feedbackMarkup,fingerprint} from "../../../assets/rhs-youdo/exam-feedback-preview.mjs";
+const sha="a".repeat(40),id="RHS-H446-999";
+const config={course:"H446",questionIdPattern:/^RHS-H446-\d+$/,fontPath:"../../../assets/h446-lesson/fonts/Kalam-Regular.ttf",assessmentComponentCount:1,specificationLabel:"Fixture specification"};
+const bank=[{rhs_question_id:id,marks:"1",rhs_question_text:"Fixture question",model_student_answer:"Fixture answer",rhs_verified_marking_rule:"Fixture rule"}];
+const points={[id]:{format:"prose",groups:[["Fixture mark","Fixture answer","answer",8]],fingerprint:fingerprint(bank[0])}};
+const manifest={course:"H446",status:"teacher_review_only",teaching_source_commit:sha,records:[{id,mode:"point"}]};
+const html='<style></style><details class="answer"><summary>1 mark</summary><p>Fixture answer</p><p>Fixture rule</p><small class="ref">'+id+'</small></details>';
+const apply=(h=html,b=bank,m=manifest)=>applyRevisionMarking(h,b,m,points,{}, {feedbackMarkup},[],sha,{},undefined,config);
+const marked=apply();
+assert.equal(marked.audit[0].ticks,1);
+assert.ok(marked.html.includes("rhs-award-tick"));
+assert.throws(()=>apply(html.replace(id,"RHS-J277-999")),/Unregistered marking answer/);
+assert.throws(()=>apply(html,bank,{...manifest,course:"J277"}),/Marking source mismatch/);
+assert.throws(()=>apply(html.replace("Fixture answer","Changed answer"),[{...bank[0],model_student_answer:"Changed answer"}]),/review annotations/);
+const row={course:"H446",component_id:"FIXTURE",title:"Synthetic paper",marks:"10",duration_minutes:"15",weighting_percent:"100",calculator_allowed:"false",all_questions_compulsory:"true",section_a_marks:"",section_b_marks:"",extended_response_marks:"",topic_range:"Fixture topic",assessment_note:"Fixture only",source_url:"https://www.ocr.org.uk/fixture",source_version:"fixture"};
+const shell='<p class="hold">Verified central paper metadata not established in this build.</p>',meta={holds:["Exam overview: verified central paper metadata not established."]};
+const parse=()=>[row,{...row,course:"J277",title:"Wrong course"}];
+const result=applyRevisionExamOverview(shell,meta,"fixture",parse,config);
+assert.ok(result.includes("Synthetic paper")&&result.includes("Fixture specification")&&!result.includes("Wrong course"));
+assert.deepEqual(meta.exam_overview.records,["FIXTURE"]);
+console.log("PASS shared assessment fixture: course isolation, point marking, stale fingerprint, metadata");
