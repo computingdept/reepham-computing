@@ -17,7 +17,7 @@ No confirmed curriculum gaps identified in this draft; full specification covera
 
 ## 1.2 Memory and storage
 
-Guide: [1.2 preview](j277-spec-led-1.2.html) · Draft committed; local teacher review pending.
+Guide: [1.2 preview](j277-spec-led-1.2.html) · Local teacher review approved.
 
 | Spec point | Finding | Suggested improvement | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -34,3 +34,14 @@ Existing shared You Do marking renderer and handwriting styles reused in revisio
 | Spec point | Finding | Suggested improvement | Priority | Status |
 | --- | --- | --- | --- | --- |
 | 1.2.4 | RHS-J277-003 and RHS-J277-191 have no existing point or band annotation. | Retain student-style model answers without ticks; review marking configuration at final moderation if required. | Review | Open |
+
+## 1.3 Computer networks, connections and protocols
+
+Guide: [1.3 preview](j277-spec-led-1.3.html) · Draft committed; local teacher review pending.
+
+| Spec point | Finding | Suggested improvement | Priority | Status |
+| --- | --- | --- | --- | --- |
+| 1.3.1 | Network hardware and transmission media are described in text; no registered revision-use hardware SVG selected. | Review existing hardware diagram availability at final moderation. | Low | Open |
+| 1.3.1 | Cloud examples cover remote computing and storage, but selected teaching text does not explicitly compare file server and web server roles. | Review existing lesson records for clear hosting examples before any source changes. | Review | Open |
+| 1.3.2 | Layering explanation does not explicitly state two benefits of dividing protocol functions into layers. | Review existing explanations against the selected question RHS-J277-063; do not add new teaching content in this build. | Review | Open |
+| 1.3.2 | No registered revision-use SVG selected for wired/wireless or protocol layers. | Review existing registered artwork for suitability; retain text and worked models for now. | Low | Open |
