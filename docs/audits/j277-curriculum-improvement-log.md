@@ -26,3 +26,11 @@ Guide: [1.2 preview](j277-spec-led-1.2.html) · Draft committed; local teacher r
 | 1.2.4 | Explicit denary-to-hex and hex-to-binary methods not selected; image quality versus resolution not explicit in selected text. | Check existing examples and quality explanations before any source amendments. | Review | Open |
 | 1.2.4 | Existing binary conversion, addition and shift visuals not selected in this draft. | Consider adding registered examples in final presentation review. | Low | Open |
 | 1.2.4 | Unicode visual shows code points, not encoded byte sequences. | Retain distinction; avoid requiring encoding internals. | Low | Open |
+
+### 1.1–1.2 exam-answer presentation follow-up
+
+Existing shared You Do marking renderer and handwriting styles reused in revision only. No question bank or marking configuration changes.
+
+| Spec point | Finding | Suggested improvement | Priority | Status |
+| --- | --- | --- | --- | --- |
+| 1.2.4 | RHS-J277-003 and RHS-J277-191 have no existing point or band annotation. | Retain student-style model answers without ticks; review marking configuration at final moderation if required. | Review | Open |
