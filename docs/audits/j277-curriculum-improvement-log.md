@@ -82,3 +82,9 @@ Guide: [1.6 preview](j277-spec-led-1.6.html) · Draft committed; local teacher r
 ### Visual sequence review — 1.1
 
 Lesson 126: all seven registered I Do SVG stages restored in source order with existing text. Comic-strip layout awaits local approval. Lesson 011 has a single static I Do diagram, not a staged sequence; possible reuse remains for review. No source changes.
+
+### Visual sequence review — 1.1 and 1.2
+
+1.1: teacher approved comic-strip presentation but requested removal of the illustrative detailed register trace from GCSE revision. Removed revision selection only; simpler fetch–decode–execute teaching and SVG retained. Original lesson and seven-stage artwork untouched.
+
+1.2: complete original visual sequences paired with every written stage for lessons 097, 098, 099, 100, 101, 102, 104. 33 panels, including all nine addition stages. Static worked-example visuals for lessons 004, 007 and 103 remain for review; no staged sequence recorded for those lessons. Reuse existing source artwork and renderer; no new visuals or questions.

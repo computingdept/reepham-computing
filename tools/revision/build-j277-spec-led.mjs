@@ -77,18 +77,18 @@ function revisionKeywordBrush(html,sourceCss){
  }
  return pieces.join("").replace("</style>",()=>"\n/* RHSC revision keyword brush start */\n"+markerCss+"\n/* RHSC revision keyword brush end */\n</style>");
 }
-function revisionComicStrip(html,read,parse,m){
+function revisionComicStrip(html,read,parse,m,evaluate){
  const models=m.topics.flatMap(t=>[t.model,...t.knowledge.map(g=>g.model)].filter(x=>x?.visualSequence));
  if(!models.length)return html;
  const registry=parse(read("data/database/visual_assets.csv"),["asset_id","course","lesson_id","phase","example_order","stage_order","label"]);
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  for(const x of models){
   const seq=x.visualSequence;
-  let svgs=JSON.parse(read(seq.ownerPath));for(const p of seq.pointer)svgs=svgs[p];
+  let visual=JSON.parse(read(seq.ownerPath));for(const p of seq.pointer)visual=visual[p];let svgs;if(Array.isArray(visual))svgs=visual;else if(Array.isArray(visual.artworkStages))svgs=visual.artworkStages;else {if(!["storage","binary","addition","hex","sound"].includes(visual.y11))throw Error("Unreviewed source renderer "+x.lesson);const window={};evaluate(read("lessons/j277/year11-diagrams.js"),window);svgs=seq.assetIds.map((_,i)=>{const matches=window.J277Y11Diagram({...visual,focus:i}).match(/<svg\b[\s\S]*?<\/svg>/g);if(matches?.length!==1)throw Error("Expected one source SVG");return matches[0]});}
   const expected=registry.filter(r=>r.course===m.course&&r.lesson_id===x.lesson&&r.phase==="i-do"&&r.example_order===x.example&&Number(r.stage_order)>0).sort((a,b)=>Number(a.stage_order)-Number(b.stage_order));
   if(!Array.isArray(svgs)||expected.length!==seq.assetIds.length||svgs.length!==expected.length||expected.some((r,i)=>r.asset_id!==seq.assetIds[i]||Number(r.stage_order)!==i+1))throw Error("Incomplete sequence "+x.lesson);
   let found=0;
-  html=html.replace(/<div class="stepper"><ol>([\s\S]*?)<\/ol><div class="controls" hidden>[\s\S]*?<\/div><\/div>/g,(block,body)=>{
+  html=html.replace(/(?:<div class="stepper"><ol>([\s\S]*?)<\/ol><div class="controls" hidden>[\s\S]*?<\/div><\/div>|<details><summary>Reveal worked solution<\/summary><ol>([\s\S]*?)<\/ol><\/details>)/g,(block,stepperBody,solutionBody)=>{const body=stepperBody||solutionBody;
    if(!body.includes("Lesson "+x.lesson+"</a> · i_do:"+x.example+":1</small>"))return block;
    found++;
    const li=[...body.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(v=>v[1]);
@@ -109,4 +109,4 @@ const unit=process.argv[2]||"1.1";
 if(!/^[12]\.\d$/.test(unit))throw Error("Invalid unit");
 const read=p=>readFileSync(p,"utf8");
 const manifest=JSON.parse(read("tools/revision/j277-spec-led-"+unit+".json"));
-writeFileSync("docs/audits/j277-spec-led-"+unit+".html",revisionComicStrip(revisionKeywordBrush(render(read,parseCurriculumCsv,manifest,unit==="1.1"?undefined:originalReader(read,(s,window)=>runInNewContext(s,{window}))),read("assets/h446-lesson/keyword-highlighter.css")),read,parseCurriculumCsv,manifest));
+writeFileSync("docs/audits/j277-spec-led-"+unit+".html",revisionComicStrip(revisionKeywordBrush(render(read,parseCurriculumCsv,manifest,unit==="1.1"?undefined:originalReader(read,(s,window)=>runInNewContext(s,{window}))),read("assets/h446-lesson/keyword-highlighter.css")),read,parseCurriculumCsv,manifest,(source,window)=>runInNewContext(source,{window})));
