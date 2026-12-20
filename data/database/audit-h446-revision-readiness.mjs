@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
+import {readFileSync,writeFileSync,mkdirSync,existsSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {inflateSync} from "node:zlib";
 import {parseCurriculumCsv} from "./curriculum-csv.mjs";
@@ -118,6 +118,38 @@ assert.equal(occurrenceRows.length,occurrences.length);
 assert.equal(new Set(occurrenceRows.map(r=>r.record_id)).size,occurrences.length);
 const assessmentRelationships={bank:count(questionRows,"presentation_state"),preview_placements:count(placementRows,"variant"),occurrences:count(occurrenceRows,"state"),taught_occurrences:count(occurrenceRows.filter(r=>r.scope==="taught"),"state"),captured_exam_answers:occurrenceRows.filter(r=>r.record_type==="exam_question"&&r.has_captured_answer).length,captured_exam_without_answer:occurrenceRows.filter(r=>r.record_type==="exam_question"&&!r.has_captured_answer).length,issues:assessmentIssues,policy:"Existing links only; prompt and provenance candidates are review evidence, never automatic equivalence. Unclassified schemes retain stored marking rules with no invented ticks. No publication or source mutations."};
 
+// Visual relationships preserve each occurrence independently of repeated fingerprints.
+// Captured locators are historical evidence, not proof of current browser parity.
+const visualIssues=[], visualRows=[], visualIds=new Set(), visualLocators=new Set();
+const phaseTables={"new-learning":"new_learning","i-do":"i_do","we-do":"we_do","do-now":"do_now","you-do":"you_do"};
+const visualTypes=new Set(["static_svg","staged_svg","animated_svg","interactive_stepper","embedded_interactive","image","trace_table"]);
+const fingerprintGroups=new Map();
+for(const v of tables.visual_assets){
+ const id=v.asset_id, lesson=lessonsById.get(v.lesson_id), table=phaseTables[v.phase];
+ const locKey=JSON.stringify([v.lesson_id,v.locator]);
+ const validId=/^[a-f0-9]{24}$/.test(id), validFingerprint=/^[a-f0-9]{64}$/.test(v.fingerprint);
+ if(!validId||visualIds.has(id))visualIssues.push({id,issue:"invalid_or_duplicate_asset_id"});
+ if(!v.locator||visualLocators.has(locKey))visualIssues.push({id,issue:"missing_or_duplicate_capture_locator"});
+ visualIds.add(id);visualLocators.add(locKey);
+ if(!lesson||!taughtIds.has(v.lesson_id)||v.source_path!==lesson.source_path||!existsSync(v.source_path))visualIssues.push({id,issue:"invalid_lesson_owner"});
+ if(!table||!visualTypes.has(v.asset_type)||!validFingerprint||!/^[a-f0-9]{40}$/.test(v.source_commit))visualIssues.push({id,issue:"invalid_capture_metadata"});
+ const linkedAsset=v.source_kind==="linked_asset";
+ if((linkedAsset&&(!v.linked_asset||v.fingerprint_type!=="linked_path"))||(!linkedAsset&&(v.source_kind!=="rendered_inline_or_runtime"||v.linked_asset||v.fingerprint_type!=="rendered_markup")))visualIssues.push({id,issue:"invalid_source_kind"});
+ const localTarget=linkedAsset?v.linked_asset.split(/[?#]/)[0]:null;
+ const linkedTargetExists=localTarget?(!/^(?:\/|[a-z]+:)/i.test(localTarget)&&!localTarget.split("/").includes("..")&&existsSync(localTarget)):null;
+ if(linkedAsset&&!linkedTargetExists)visualIssues.push({id,issue:"missing_or_unverified_linked_target",target:localTarget});
+ const related=(tables[table]||[]).filter(r=>r.lesson_id===v.lesson_id);
+ const positiveStage=/^[1-9]\d*$/.test(v.stage_order);
+ const positiveExample=/^[1-9]\d*$/.test(v.example_order);
+ const stageCandidates=positiveStage&&["new_learning","i_do","we_do"].includes(table)?related.filter(r=>r.stage_order===v.stage_order&&(table==="new_learning"||r.example_order===v.example_order)):[];
+ const state=stageCandidates.length===1?"captured_stage_key_candidate":stageCandidates.length>1?"ambiguous_stage_key_candidate":positiveStage?"retained_stage_locator_review":positiveExample?"retained_example_locator":"retained_phase_locator";
+ const group=fingerprintGroups.get(v.fingerprint)||[];group.push(id);fingerprintGroups.set(v.fingerprint,group);
+ const behaviour=v.asset_type==="embedded_interactive"?"retain_embedded_interaction":v.asset_type==="interactive_stepper"||v.animation_mechanism==="interactive_parent"?"retain_widget_context":v.asset_type==="animated_svg"?"retain_animation":v.asset_type==="staged_svg"||v.animation_mechanism==="authored_stage_reveal"?"retain_stage_sequence":"retain_original_visual";
+ visualRows.push({asset_id:id,lesson_id:v.lesson_id,phase:v.phase,example_order:v.example_order,stage_order:v.stage_order,stage_locator:v.stage_locator,locator:v.locator,parent_widget:v.parent_widget,asset_type:v.asset_type,label:v.label,owner:v.source_path,source_commit:v.source_commit,source_kind:v.source_kind,linked_asset:v.linked_asset,linked_target_exists:linkedTargetExists,fingerprint:v.fingerprint,fingerprint_type:v.fingerprint_type,animation_mechanism:v.animation_mechanism,behaviour,relationship_state:state,stage_key_candidates:stageCandidates.map(r=>({lesson_id:r.lesson_id,table,example_order:r.example_order??null,stage_order:r.stage_order,owner:r.source_path})),capture_qa_status:v.qa_status,release_state:"not_assessed_by_audit"});
+}
+assert.equal(visualRows.length,tables.visual_assets.length);
+const visualRelationships={records:visualRows.length,unique_ids:visualIds.size,unique_lesson_locators:visualLocators.size,phases:count(visualRows,"phase"),relationship_states:count(visualRows,"relationship_state"),preservation_behaviour:count(visualRows,"behaviour"),capture_qa_states:count(visualRows,"capture_qa_status"),linked_targets:visualRows.filter(r=>r.linked_target_exists===true).length,distinct_fingerprints:fingerprintGroups.size,repeated_fingerprint_groups:[...fingerprintGroups.values()].filter(g=>g.length>1).length,issues:visualIssues,policy:"Each original occurrence retains its lesson, phase, example/stage locator and behaviour. Stage keys are candidates only; repeated fingerprints are not automatic deduplication. Browser parity, animation playback and publication not certified."};
+
 const summary={
  scope:{inventory_lessons:lessons.length,taught_lessons:taught.length,registered_ordinary_routes:Object.keys(reg).length,other_routes:lessons.length-taught.length},
  stored:Object.fromEntries(Object.entries(tables).map(([t,rs])=>[t,{records:rs.length,taught_records:rs.filter(r=>taughtIds.has(r.lesson_id)).length,lessons:new Set(rs.map(r=>r.lesson_id)).size}])),
@@ -131,6 +163,7 @@ const summary={
  issue_counts:count(worklist.flatMap(r=>r.issues.map(issue=>({issue}))),"issue"),
  core_relationships:{rows:core.length,by_table:Object.fromEntries(phases.map(p=>[p,count(core.filter(r=>r.table===p),"state")])),exit_states:count(exitRows,"state"),issues:coreIssues},
  assessment_relationships:assessmentRelationships,
+ visual_relationships:visualRelationships,
  defects,
  release_note:"Read-only inventory audit. Registered placements are not whole-course browser parity; original authored content remains. No automatic publication, no revision guide generation, no assertion of semantic equivalence."
 };
@@ -139,6 +172,8 @@ writeFileSync("qa-output/h446-revision-readiness/summary.json",JSON.stringify(su
 writeFileSync("qa-output/h446-revision-readiness/worklist.json",JSON.stringify(worklist,null,2)+"\n");
 writeFileSync("qa-output/h446-revision-readiness/core-relationships.json",JSON.stringify({records:core,exit_tickets:exitRows,issues:coreIssues},null,2)+"\n");
 writeFileSync("qa-output/h446-revision-readiness/assessment-relationships.json",JSON.stringify({questions:questionRows,placements:placementRows,occurrences:occurrenceRows,summary:assessmentRelationships},null,2)+"\n");
+writeFileSync("qa-output/h446-revision-readiness/visual-relationships.json",JSON.stringify({records:visualRows,repeated_fingerprints:[...fingerprintGroups.entries()].filter(([,ids])=>ids.length>1).map(([fingerprint,asset_ids])=>({fingerprint,asset_ids})),summary:visualRelationships},null,2)+"\n");
 console.log("H446_DATABASE_COVERAGE "+JSON.stringify(summary));
 assert.equal(defects.length,0);
 assert.deepEqual(assessmentIssues,[]);
+assert.deepEqual(visualIssues,[]);
