@@ -145,10 +145,14 @@ Four worked examples with all 16 selected written stages, four original comic-st
 
 Guide: [2.5 preview](j277-spec-led-2.5.html) · Draft committed; local teacher review pending.
 
-Two specification sections, five worked examples with all 21 selected written stages (five stored code stages, four original comic-strip stages), nine registered teaching figures, four existing exam questions and 14 existing marking ticks. No curriculum database edits.
+Two specification sections, five worked examples with all 21 selected written stages (five stored code stages), nine registered teaching figures, four existing exam questions and 14 existing marking ticks. Revised after teacher feedback: paired comparisons for language levels and translators; one translation overview instead of four repetitive storyboard panels. No curriculum database edits.
 
 | Spec point | Finding | Suggested improvement | Priority | Status |
 | --- | --- | --- | --- | --- |
 | 2.5.1 | Question RHS-J277-086 requires source figure review. High-/low-level languages and compiler/interpreter comparisons are included. | Review existing question figure and answer annotation at final moderation. | Review | Open |
 | 2.5.2 | Question RHS-J277-102 requires source figure review. IDE facilities and the five-stage debugger code model are included. | Review existing question figure and answer annotation; inspect debugger stage readability. | Review | Open |
 | 2.5.1–2.5.2 | Single-image worked examples for lessons 091, 092 and 093 have complete written stages, but are not presented as generated comic sequences. | Review whether the existing single illustrations improve the worked examples and printable layout. | Low | Open |
+
+### Revision presentation principle — teacher review, 20 December 2026
+
+Use a storyboard only for genuinely sequential changes (e.g. sorting, processor cycles). Use comparisons for contrasting concepts, annotated diagrams for structures, and code stages for programming/debugging. Keep source records and assessment feedback unchanged; select presentation in the revision manifest and renderer. The 2.5 pilot preserves all written worked-example stages in collapsible solutions, uses two paired comparisons and one translation diagram, and retains the five debugger code stages. The other ten J277 drafts have not been regenerated. Apply the agreed principle to H446 after reviewing the pilot; revisit existing J277 storyboards during final moderation. Local browser and print checks remain outstanding.
