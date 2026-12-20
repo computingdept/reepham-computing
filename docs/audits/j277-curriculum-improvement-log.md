@@ -4,7 +4,7 @@ Purpose: record possible gaps, excess depth and unclear or incomplete presentati
 
 ## 1.1 Systems architecture
 
-Guide: [1.1 preview](j277-spec-led-1.1.html) · Draft committed; local teacher review pending.
+Guide: [1.1 preview](j277-spec-led-1.1.html) · Local teacher review approved.
 
 | Spec point | Finding | Suggested improvement | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -14,3 +14,15 @@ Guide: [1.1 preview](j277-spec-led-1.1.html) · Draft committed; local teacher r
 | 1.1.3 | Limited standalone vocabulary. | Review whether additional terminology is necessary at final moderation. | Review | Open |
 
 No confirmed curriculum gaps identified in this draft; full specification coverage has not yet been certified.
+
+## 1.2 Memory and storage
+
+Guide: [1.2 preview](j277-spec-led-1.2.html) · Draft committed; local teacher review pending.
+
+| Spec point | Finding | Suggested improvement | Priority | Status |
+| --- | --- | --- | --- | --- |
+| 1.2.1 | Virtual memory example refers to inactive pages and swapping. | Keep as illustration; paging and segmentation not required. | Low | Open |
+| 1.2.2 | All six comparison criteria named; no single comparative table selected. | Review existing comparisons for all three technologies. | Review | Open |
+| 1.2.4 | Explicit denary-to-hex and hex-to-binary methods not selected; image quality versus resolution not explicit in selected text. | Check existing examples and quality explanations before any source amendments. | Review | Open |
+| 1.2.4 | Existing binary conversion, addition and shift visuals not selected in this draft. | Consider adding registered examples in final presentation review. | Low | Open |
+| 1.2.4 | Unicode visual shows code points, not encoded byte sequences. | Retain distinction; avoid requiring encoding internals. | Low | Open |
