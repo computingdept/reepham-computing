@@ -112,8 +112,63 @@ function revisionComicStrip(html,read,parse,m,evaluate){
  const modal='<dialog class="revision-comic-dialog" aria-label="Enlarged worked example"><button type="button">Close ×</button><img alt=""></dialog><script>(function(){const d=document.querySelector(".revision-comic-dialog"),img=d.querySelector("img");d.querySelector("button").onclick=()=>d.close();document.querySelectorAll(".revision-comic-zoom").forEach(b=>{b.onclick=()=>{img.alt=b.getAttribute("aria-label");img.src="data:image/svg+xml,"+encodeURIComponent(b.querySelector("svg").outerHTML);d.showModal()}})})();</script>';
  return html.replace("</style>",()=>css+"</style>").replace("</body>",()=>modal+"</body>");
 }
+
+function revisionPresentation(html,m){
+ const rules=m.presentation;
+ if(!rules)return html;
+ const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const teach=/<p>([\s\S]*?<small class="source"><a [^>]+>Lesson \d+<\/a> · new_learning:\d+<\/small>)<\/p>/g;
+ function group(name,change){
+  const heading='<h4>'+e(name)+'</h4>',start=html.indexOf(heading);
+  if(start<0||html.indexOf(heading,start+heading.length)>=0)throw Error("Presentation heading mismatch "+name);
+  const tail=html.slice(start+heading.length),end=tail.search(/<h[234]>|<\/section>/);
+  if(end<0)throw Error("Missing group end "+name);
+  html=html.slice(0,start+heading.length)+change(tail.slice(0,end))+tail.slice(end);
+ }
+ for(const rule of rules.tables||[])group(rule.heading,body=>{
+  const rows=[...body.matchAll(teach)];
+  if(rows.length!==rule.labels.length)throw Error("Presentation record count "+rule.heading);
+  const table='<table class="revision-knowledge-table"><thead><tr><th scope="col">'+e(rule.column||"Feature")+'</th><th scope="col">What you need to know</th></tr></thead><tbody>'+rows.map((r,i)=>'<tr><th scope="row">'+e(rule.labels[i])+'</th><td>'+r[1]+'</td></tr>').join("")+'</tbody></table>';
+  return body.replace(teach,(_,v,offset)=>offset===rows[0].index?table:"");
+ });
+ for(const rule of rules.pairs||[])group(rule.heading,body=>{
+  const rows=[...body.matchAll(teach)],figs=[...body.matchAll(/<figure data-asset-id="[^"]+">[\s\S]*?<\/figure>/g)];
+  if(rows.length!==rule.labels.length*2||figs.length!==2)throw Error("Comparison source count "+rule.heading);
+  const cards='<div class="revision-paired">'+rule.labels.map((label,i)=>'<div class="revision-paired-item"><h5>'+e(label)+'</h5>'+figs[i][0]+'<p>'+rows[i][1]+'</p><p>'+rows[i+2][1]+'</p></div>').join("")+'</div>';
+  const stripped=body.replace(/<figure data-asset-id="[^"]+">[\s\S]*?<\/figure>/g,"");let n=0;
+  return stripped.replace(teach,()=>n++===0?cards:"");
+ });
+ for(const rule of rules.sequences||[]){
+  let found=0;
+  html=html.replace(/<ol class="revision-comic"[^>]*>[\s\S]*?<\/ol>/g,block=>{
+   if(!block.includes('Lesson '+rule.lesson+'</a> · i_do:1:1</small>'))return block;
+   found++;
+   const panels=[...block.matchAll(/<li class="revision-comic-panel" data-stage="(\d+)" data-asset-id="([^"]+)">[\s\S]*?<button[^>]*>(<svg\b[\s\S]*?<\/svg>)<\/button><div class="revision-comic-text">([\s\S]*?)<\/div><\/li>/g)];
+   if(!panels.length||panels.some((p,i)=>Number(p[1])!==i+1||!p[4].includes('i_do:1:'+(i+1)+'</small>')))throw Error("Incomplete presentation sequence "+rule.lesson);
+   const selected=rule.overview===undefined?null:panels[rule.overview-1];
+   if(rule.overview!==undefined&&!selected)throw Error("Missing overview "+rule.lesson);
+   const overview=selected?'<figure class="revision-sequence-overview" data-source-asset-id="'+selected[2]+'">'+selected[3]+'<figcaption>'+e(rule.caption||"Worked example overview")+'</figcaption></figure>':"";
+   if(rule.mode==="sequence")return overview+'<details class="revision-sequence-detail"><summary>Show full worked sequence ('+panels.length+' stages)</summary>'+block+'</details>';
+   if(rule.mode!=="solution")throw Error("Invalid sequence mode");
+   return overview+'<details><summary>Reveal worked solution</summary><ol>'+panels.map((p,i)=>'<li>'+p[4].replace(/^<b>[^<]+<\/b>/,rule.titles?.[i]?'<b>'+e(rule.titles[i])+'</b>':"")+'</li>').join("")+'</ol></details>';
+  });
+  if(found!==1)throw Error("Sequence not found "+rule.lesson);
+ }
+ if(rules.factorTable){
+  const start=html.indexOf('<h4>Clock speed</h4>'),end=html.indexOf('<h3>Worked Example</h3>',start);
+  if(start<0||end<0)throw Error("Missing CPU factors");
+  const body=html.slice(start,end),parts=[...body.matchAll(/<h4>([^<]+)<\/h4>([\s\S]*?)(?=<h4>|$)/g)];
+  if(parts.length!==3)throw Error("CPU factor count");
+  const figures=[...body.matchAll(/<figure data-asset-id="[^"]+">[\s\S]*?<\/figure>/g)].map(x=>x[0]);
+  const table='<h4>Factors affecting CPU performance</h4><table class="revision-knowledge-table"><thead><tr><th scope="col">Factor</th><th scope="col">Effect on performance</th></tr></thead><tbody>'+parts.map(p=>'<tr><th scope="row">'+p[1]+'</th><td>'+p[2].replace(/<figure data-asset-id="[^"]+">[\s\S]*?<\/figure>/g,"")+'</td></tr>').join("")+'</tbody></table>';
+  html=html.slice(0,start)+table+figures.join("")+html.slice(end);
+ }
+ const css='.revision-knowledge-table tbody th{width:28%}.revision-knowledge-table td p:first-child{margin-top:0}.revision-paired{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.revision-paired-item{min-width:0;border:1px solid #c9cdd0;border-radius:5px;padding:10px;break-inside:avoid}.revision-paired-item h5{font-size:1rem;margin:0 0 8px;color:#245868}.revision-paired-item figure{margin:0 0 8px}.revision-paired-item figcaption{font-size:.8rem}.revision-sequence-overview{margin:12px 0}.revision-sequence-detail .revision-comic{grid-template-columns:repeat(2,minmax(0,1fr))}@media screen and (max-width:620px){.revision-paired,.revision-sequence-detail .revision-comic{grid-template-columns:1fr}}@media print{.revision-paired{break-inside:avoid;gap:6pt}.revision-paired-item{padding:6pt}}';
+ return html.replace("</style>",()=>css+"</style>");
+}
+
 const unit=process.argv[2]||"1.1";
 if(!/^[12]\.\d$/.test(unit))throw Error("Invalid unit");
 const read=p=>readFileSync(p,"utf8");
 const manifest=JSON.parse(read("tools/revision/j277-spec-led-"+unit+".json"));
-writeFileSync("docs/audits/j277-spec-led-"+unit+".html",revisionComicStrip(revisionKeywordBrush(render(read,parseCurriculumCsv,manifest,unit==="1.1"?undefined:originalReader(read,(s,window)=>runInNewContext(s,{window}))),read("assets/h446-lesson/keyword-highlighter.css")),read,parseCurriculumCsv,manifest,(source,window)=>runInNewContext(source,{window})));
+writeFileSync("docs/audits/j277-spec-led-"+unit+".html",revisionPresentation(revisionComicStrip(revisionKeywordBrush(render(read,parseCurriculumCsv,manifest,unit==="1.1"?undefined:originalReader(read,(s,window)=>runInNewContext(s,{window}))),read("assets/h446-lesson/keyword-highlighter.css")),read,parseCurriculumCsv,manifest,(source,window)=>runInNewContext(source,{window})),manifest));
