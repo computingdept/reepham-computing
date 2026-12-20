@@ -157,7 +157,7 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
     const before=media();
     try{
      const report=await connectH446Objectives(doc,id,get,{core:true});
-     reports.push({id,objectives:report.connected,objectiveRetained:report.retained,legacyVocabulary:report.core.vocabulary_legacy,vocabulary_standard:report.core.vocabulary_standard,new_learning_standard:report.core.new_learning_standard,new_learning_composite:report.core.new_learning_composite,code:report.core.structured_code,mediaUnchanged:JSON.stringify(before)===JSON.stringify(media())});
+     reports.push({id,objectives:report.connected,objectiveRetained:report.retained,legacyVocabulary:report.core.vocabulary_legacy,vocabulary_standard:report.core.vocabulary_standard,vocabulary_recall_only:report.core.vocabulary_recall_only,new_learning_standard:report.core.new_learning_standard,new_learning_composite:report.core.new_learning_composite,code:report.core.structured_code,mediaUnchanged:JSON.stringify(before)===JSON.stringify(media())});
     }catch(e){
      // The original connector intentionally fails closed on objective layout
      // mismatch. Record these routes; never count them as connected.
@@ -292,6 +292,29 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
    assert.ok(result.mediaUnchanged&&result.nodeCountUnchanged);
    console.log("H446_COMPOSITE_KNOWLEDGE_MUTATION "+JSON.stringify(result));
   }
+  const recallOnly={connected:testedRoutes.flatMap(r=>r.vocabulary_recall_only.connected.map(x=>({id:r.id,...x}))),retained:testedRoutes.flatMap(r=>r.vocabulary_recall_only.retained.map(x=>({id:r.id,...x}))),changed:testedRoutes.filter(r=>r.vocabulary_recall_only.changed)};
+  console.log("H446_RECALL_ONLY_CONNECTION "+JSON.stringify({connected:recallOnly.connected.length,retained:recallOnly.retained.length,changed:recallOnly.changed,overviewUnresolved:recallOnly.connected.length}));
+  assert.deepEqual(recallOnly.changed,[],"Recall-only baseline changed");
+  assert.ok(recallOnly.connected.some(r=>r.id==="106"&&r.order===5),"Memory management recall card not connected");
+  const recallPage=await browser.newPage({viewport:{width:1600,height:900}});
+  await recallPage.goto(url("106")+"#vocabulary",{waitUntil:"networkidle"});
+  const recallBefore=await snap(recallPage);
+  const recallRows=parseCurriculumCsv(fs.readFileSync("data/database/vocabulary.csv","utf8"),["course","lesson_id","term_order","retrieval_prompt"]);
+  const recallRow=recallRows.find(r=>r.course==="H446"&&r.lesson_id==="106"&&r.term_order==="5");
+  assert.equal(recallRow.term,"Memory management");
+  recallRow.retrieval_prompt="TEST ONLY: "+recallRow.retrieval_prompt;
+  const recallFields=Object.keys(recallRows[0]),recallQuote=s=>'"'+String(s).replaceAll('"','""')+'"';
+  const recallBody=[recallFields.map(recallQuote).join(","),...recallRows.map(r=>recallFields.map(k=>recallQuote(r[k])).join(","))].join("\n")+"\n";
+  await recallPage.route("**/data/database/vocabulary.csv",route=>route.fulfill({status:200,contentType:"text/csv",body:recallBody}));
+  await recallPage.goto(url("106")+"?h446-central-core=1#vocabulary",{waitUntil:"networkidle"});
+  const recallMutation=await getReport(recallPage);
+  assert.ok(recallMutation.core?.vocabulary_recall_only.connected.some(r=>r.order===5),JSON.stringify(recallMutation));
+  const recallAfter=await snap(recallPage);
+  assert.equal(await recallPage.locator("#vocabulary .vocab-stage").nth(4).locator(".vocab-question").textContent(),recallRow.retrieval_prompt);
+  assert.deepEqual(recallAfter.overview,recallBefore.overview,"Recall-only mutation changed overview");
+  for(const k of Object.keys(recallBefore))assert.deepEqual(recallAfter[k].media,recallBefore[k].media);
+  await recallPage.close();
+  console.log("H446_RECALL_ONLY_LIVE_MUTATION "+JSON.stringify({id:"106",order:5,overviewUnchanged:true,mediaUnchanged:true}));
   const codeMutation=await codeAuditPage.evaluate(async()=>{
    const {connectH446Objectives}=await import("/data/database/central-h446-objective-connection.mjs");
    const {parseCurriculumCsv}=await import("/data/database/curriculum-csv.mjs");
