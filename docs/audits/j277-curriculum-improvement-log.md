@@ -59,7 +59,7 @@ Guide: [1.4 preview](j277-spec-led-1.4.html) · Local teacher review approved.
 
 ## 1.5 Systems software
 
-Guide: [1.5 preview](j277-spec-led-1.5.html) · Draft committed; local teacher review pending.
+Guide: [1.5 preview](j277-spec-led-1.5.html) · Local teacher review approved; recorded issues deferred.
 
 | Spec point | Finding | Suggested improvement | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -67,3 +67,14 @@ Guide: [1.5 preview](j277-spec-led-1.5.html) · Draft committed; local teacher r
 | 1.5.1 | GUI and CLI are explained in teaching text but do not have separate terms in the selected vocabulary records. | Review whether separate vocabulary entries are useful at final moderation. | Low | Open |
 | 1.5.2 | No registered revision-use utility diagram selected; defragmentation is explained using existing text and worked model. | Review availability of existing registered utility SVGs. | Low | Open |
 | 1.5.2 | RHS-J277-129 has no existing point or band marking annotation. | Retain student-style answer without ticks; review existing annotation eligibility later. | Review | Open |
+
+## 1.6 Ethical, legal, cultural and environmental impacts of digital technology
+
+Guide: [1.6 preview](j277-spec-led-1.6.html) · Draft committed; local teacher review pending.
+
+| Spec point | Finding | Suggested improvement | Priority | Status |
+| --- | --- | --- | --- | --- |
+| 1.6.1 | Digital divide and e-waste are used in the selected knowledge records but have no standalone terms in the selected vocabulary records. | Review whether explicit vocabulary entries are useful at final moderation. | Low | Open |
+| 1.6.1 | Licensing teaching text describes licence conditions and vendor support but does not explicitly compare all benefits and limitations for creators and users in one place. | Review the existing teaching and model examples before considering source improvements. | Review | Open |
+| 1.6.1 | RHS-J277-018 requires source figure review. | Retain outside the guide until its eligibility is reviewed; do not change the question or figure. | Review | Open |
+| 1.6.1 | Only the existing digital inclusion worked-model visual sequence is selected. | Review availability of registered legislation, licensing and environmental illustrations at final moderation. | Low | Open |
