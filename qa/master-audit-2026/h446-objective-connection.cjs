@@ -157,7 +157,7 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
     const before=media();
     try{
      const report=await connectH446Objectives(doc,id,get,{core:true});
-     reports.push({id,code:report.core.structured_code,mediaUnchanged:JSON.stringify(before)===JSON.stringify(media())});
+     reports.push({id,objectives:report.connected,objectiveRetained:report.retained,code:report.core.structured_code,mediaUnchanged:JSON.stringify(before)===JSON.stringify(media())});
     }catch(e){
      // The original connector intentionally fails closed on objective layout
      // mismatch. Record these routes; never count them as connected.
@@ -175,6 +175,8 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
   fs.writeFileSync("qa-output/h446-objective-connection/structured-code.json",JSON.stringify({blockedRoutes,regressions,codeAudit},null,2)+"\n");
   console.log("H446_STRUCTURED_CODE_GUARDS "+JSON.stringify({attempted:codeAudit.length,tested:testedRoutes.length,blockedRoutes,regressions}));
   assert.deepEqual(regressions,[],"Baseline code or visual markup changed");
+  assert.deepEqual(blockedRoutes,[],"All previously guarded assessment routes must now pass");
+  for(const id of ["214","215","250","280"])assert.deepEqual(codeAudit.find(r=>r.id===id)?.objectives,[1,2,3],id+" assessment objective coverage");
   const totals={};
   for(const table of ["i_do","we_do"])totals[table]={connected:testedRoutes.reduce((n,r)=>n+r.code[table].connected.length,0),retained:testedRoutes.reduce((n,r)=>n+r.code[table].retained.length,0)};
   assert.ok(totals.i_do.connected>0,"No authored code stage connected");
@@ -197,6 +199,25 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
   console.log("H446_STRUCTURED_CODE_CONNECTION "+JSON.stringify({routes:codeAudit.length,testedRoutes:testedRoutes.length,blockedRoutes,totals,mutation:codeMutation,baselineMediaUnchanged:true}));
   fs.mkdirSync("qa-output/h446-objective-connection",{recursive:true});
   fs.writeFileSync("qa-output/h446-objective-connection/structured-code.json",JSON.stringify({totals,blockedRoutes,codeAudit,codeMutation},null,2)+"\n");
+  const assessmentMutation=await codeAuditPage.evaluate(async()=>{
+   const {connectH446Objectives}=await import("/data/database/central-h446-objective-connection.mjs");
+   const {parseCurriculumCsv}=await import("/data/database/curriculum-csv.mjs");
+   const id="214",html=await(await fetch("/lessons/h446/lesson-"+id+"/index.html")).text(),doc=new DOMParser().parseFromString(html,"text/html");
+   const target=doc.querySelector("#overview .lesson-pane13:first-child > strong + ul > li"),before=target.textContent;
+   const rs=parseCurriculumCsv(await(await fetch("/data/database/objectives.csv")).text(),["course","lesson_id","objective_order","objective_text"]);
+   const row=rs.find(r=>r.course==="H446"&&r.lesson_id===id&&r.objective_order==="1");row.objective_text="TEST ONLY: "+before;
+   const keys=Object.keys(rs[0]),q=s=>'"'+String(s).replaceAll('"','""')+'"';
+   const body=[keys.map(q).join(","),...rs.map(r=>keys.map(k=>q(r[k])).join(","))].join("\n")+"\n";
+   const media=()=>[...doc.querySelectorAll("svg,pre,table")].map(n=>n.outerHTML);
+   const baseline=JSON.stringify(media());
+   const report=await connectH446Objectives(doc,id,(p,o)=>p==="/data/database/objectives.csv"?Promise.resolve(new Response(body)):fetch(p,o));
+   return {connected:report.connected,changed:report.changed,expected:row.objective_text,actual:target.textContent,mediaUnchanged:baseline===JSON.stringify(media())};
+  });
+  assert.deepEqual(assessmentMutation.connected,[1,2,3]);
+  assert.equal(assessmentMutation.changed,1);
+  assert.equal(assessmentMutation.actual,assessmentMutation.expected);
+  assert.equal(assessmentMutation.mediaUnchanged,true);
+  console.log("H446_ASSESSMENT_OBJECTIVE_CONNECTION "+JSON.stringify(assessmentMutation));
   await codeAuditPage.close();
   console.log("H446_EXAMPLE_CONNECTION "+JSON.stringify({registered:[358,356],stageMutations,runtimeReports:coreReports.map(r=>({id:r.id,i_do:r.core.i_do,we_do:r.core.we_do}))}));
   console.log("H446_CORE_CONNECTION "+JSON.stringify({registered:[879,1101,830,358,356],runtimeReports:coreReports,mutation:cr,defaultUnchanged:true}));
