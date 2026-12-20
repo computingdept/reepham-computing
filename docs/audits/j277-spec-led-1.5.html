@@ -1,0 +1,269 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>J277 1.5 Systems software</title><style> *{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#222;font:16px/1.55 system-ui,sans-serif}main{background:#fff;max-width:800px;margin:auto;padding:20px 28px}h1{font-size:1.7rem}h2{font-size:1.4rem;color:#245868;border-bottom:2px solid #85b9c5;padding-bottom:8px}h3{font-size:1.1rem;color:#245868;margin-top:24px}h4{font-size:1rem;margin-bottom:6px}p{margin:8px 0}section{margin:32px 0}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{border:1px solid #c9cdd0;padding:8px;vertical-align:top;text-align:left;overflow-wrap:anywhere}thead th{background:#edf5f7}tbody th{width:32%;font-weight:600}figure{margin:16px 0}figure svg{display:block;width:100%;height:auto}figcaption{font-size:.85rem;color:#4a5559}nav{display:flex;flex-wrap:wrap;gap:8px 16px}a{color:#245868}button,summary{cursor:pointer;font:inherit}button{padding:8px 12px;background:#fff;border:1px solid #bac9cd;border-radius:5px}details{border:1px solid #c9cdd0;padding:10px;margin:8px 0;border-radius:5px}summary{font-weight:600;color:#245868}.source{display:none;font-size:.75rem;color:#555}.show-sources .source{display:block}.notice{padding:10px;background:#edf5f7}.preserve{white-space:pre-wrap}.marking{font-size:.85rem;color:#555}.stepper li{padding:8px}.controls:not([hidden]){display:flex;justify-content:space-between;align-items:center;gap:8px}.question{margin-bottom:16px}@media(max-width:520px){main{padding:14px}th,td{padding:7px;font-size:.92rem}h1{font-size:1.45rem}}@media print{body{background:#fff;font-size:10pt}main{padding:0}button,nav,.controls,.source{display:none!important}details>*{display:block!important}.stepper li[hidden]{display:list-item!important}tr,figure{break-inside:avoid}h2,h3,h4{break-after:avoid}}.rhs-feedback-model{font-family:Arial,sans-serif;color:#111;background:#fff;padding:1rem}.rhs-feedback-answer{white-space:pre-wrap;overflow-wrap:anywhere;font-family:Kalam,'Segoe Print','Bradley Hand',cursive;font-size:clamp(20px,2.1vw,28px);line-height:1.65}.rhs-feedback-code{font-family:monospace;font-size:clamp(18px,1.7vw,25px);tab-size:4}.rhs-award-tick{color:#176b37;font-family:Arial,sans-serif;font-weight:700;white-space:nowrap}.rhs-feedback-total{font-size:.9rem;font-weight:600}.rhs-feedback-notes{border-top:1px solid #bbb;padding-top:.6rem;font-size:1rem}.rhs-feedback-notes summary{cursor:pointer;font-weight:600}.rhs-feedback-alternatives{font-size:.85rem;color:#444}
+/* Floating marks: allow normal wrapping, keep the original answer type size. */
+.rhs-feedback-answer{line-height:1.85;padding-top:.35em}.rhs-feedback-code{line-height:1.85}.rhs-feedback-code-line{display:block;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.85em}.rhs-mark-target{position:relative;display:inline;white-space:inherit}.rhs-mark-target>.rhs-award-tick{position:absolute;left:0;top:-.55em;font-size:.72em;line-height:1;user-select:none;pointer-events:none}
+
+/* Banded response only: reuse established student handwriting without point ticks. */
+.rhs-banded-response{color:#111;background:#fff;padding:1rem}
+.rhs-band-assessment{font-family:Arial,sans-serif;font-size:1rem;line-height:1.45;border-top:1px solid #ccc;margin-top:1rem;padding-top:.75rem}
+.rhs-band-assessment h3,.rhs-band-assessment h4{margin:.5rem 0;font-size:1rem}
+.rhs-band-caption{font-size:.9rem;color:#555;margin:.35rem 0}
+.rhs-band-ranges{border-top:1px solid #ccc;max-width:30rem;margin:.75rem 0}
+.rhs-band-row{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid #ccc;padding:.4rem .5rem}
+.rhs-band-guidance{white-space:pre-wrap;overflow-wrap:anywhere;margin:.4rem 0}
+.rhs-band-hold{font-weight:600}
+
+/* Optional teaching labels; isolated from point-marked answer styling. */
+.rhs-band-teaching-legend{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;font:14px/1.4 Arial,sans-serif;margin-bottom:.65rem;color:#333}
+.rhs-band-teaching-legend>span:first-child{font-weight:600}
+.rhs-band-tone-point{--rhs-band-label:#1d4ed8}
+.rhs-band-tone-example{--rhs-band-label:#166534}
+.rhs-band-tone-explain{--rhs-band-label:#7e22ce}
+.rhs-band-teaching-legend strong{color:var(--rhs-band-label,#111)}
+.rhs-banded-response .rhs-band-teaching-ink{line-height:1.85;padding-top:.35em}
+.rhs-band-teaching-target{position:relative;display:inline;text-decoration:underline;text-decoration-color:var(--rhs-band-label);text-underline-offset:.13em;text-decoration-thickness:1px}
+.rhs-band-teaching-target::before{content:attr(data-label);position:absolute;top:-.66em;left:0;color:var(--rhs-band-label);font:700 .57em/1 Arial,sans-serif;white-space:nowrap;pointer-events:none}
+
+@font-face{font-family:Kalam;src:url('../../../assets/h446-lesson/fonts/Kalam-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+.rhs-unannotated-model{color:#111;background:#fff;padding:1rem}.rhs-unannotated-ink{font-family:Kalam,'Segoe Print','Bradley Hand',cursive;font-size:clamp(20px,2.1vw,28px);font-weight:400;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.rhs-unannotated-code{margin:0;font-family:monospace;font-size:clamp(18px,1.7vw,25px);font-weight:400;line-height:1.5;white-space:pre;tab-size:4;overflow-x:auto}.rhs-unannotated-code code{font:inherit}
+
+.rhs-feedback-model,.rhs-banded-response,.rhs-unannotated-model{padding:8px 0}.rhs-feedback-answer,.rhs-unannotated-ink{font-size:20px;color:#111}.rhs-feedback-code,.rhs-unannotated-code{font-size:16px}.rhs-mark-target{background:linear-gradient(transparent 42%,#fff0a6 42%,#fff0a6 86%,transparent 86%)}@media print{.rhs-feedback-answer,.rhs-unannotated-ink{font-size:11pt}.rhs-feedback-code,.rhs-unannotated-code{font-size:9pt}.rhs-award-tick,.rhs-mark-target,.rhs-band-teaching-target{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* RHSC revision keyword brush start */
+/* RHSC translucent hand-drawn yellow markers, selectable text.
+   Do not override the authored Lesson 002 keyword styling. */
+:root{
+  --rhsc-central-ink-a:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%2056'%20preserveAspectRatio='none'%3E%3Cpath%20d='M3%2014%20Q55%2010%20103%2013%20T200%2011%20Q255%2013%20309%2011%20T397%2013%20L399%2043%20Q339%2047%20274%2044%20Q208%2047%20138%2045%20T3%2046Z'%20fill='%23FFF44F'%20fill-opacity='.86'/%3E%3C/svg%3E");
+  --rhsc-central-ink-b:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%2056'%20preserveAspectRatio='none'%3E%3Cpath%20d='M0%2016%20Q66%2011%20121%2014%20Q173%2010%20230%2013%20T397%2010%20L399%2046%20Q336%2043%20280%2047%20T140%2045%20Q70%2048%202%2044Z'%20fill='%23FFF557'%20fill-opacity='.87'/%3E%3C/svg%3E");
+  --rhsc-central-ink-c:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%2056'%20preserveAspectRatio='none'%3E%3Cpath%20d='M3%2012%20Q76%2014%20133%2010%20T262%2013%20Q333%209%20396%2014%20L397%2044%20Q333%2048%20262%2044%20T126%2046%20Q55%2043%202%2046Z'%20fill='%23FFF14B'%20fill-opacity='.82'/%3E%3C/svg%3E");
+}
+mark.rhsc-shared-keyword,mark.rhsc-shared-command,body #you-do mark.j277-sm-command,body[data-ks3-vocab-ready] mark.keyword{
+  background-color:transparent!important; /* Never a rectangular yellow fill */
+  background-image:var(--rhsc-central-ink-a);
+  background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+  color:#24241a;font-weight:850;padding:.02em .15em;
+  border:0;border-radius:0;box-shadow:none;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+/* Use the exact hand-painted yellow brush from J277 Code First's WRITE cue.
+   One shared marker rule covers both Procedures and Functions skills. */
+.rhsc-skills-activity mark.rhsc-skill-start{
+  display:inline-block;position:relative;isolation:isolate;z-index:0;
+  flex:none;align-self:center;vertical-align:middle;
+  margin-left:.65em;padding:0 .2em;
+  background-color:transparent!important;background-image:none!important;
+  border:0;border-radius:0;box-shadow:none;
+  color:#243d30;font:850 clamp(13px,.8em,16px)/1.25 system-ui,sans-serif;
+  letter-spacing:.025em;white-space:nowrap;
+  user-select:none;-webkit-user-select:none;
+}
+.rhsc-skills-activity mark.rhsc-skill-start::before{
+  content:'';position:absolute;z-index:-1;pointer-events:none;
+  left:-.23em;right:-.27em;top:-.19em;bottom:-.13em;
+  transform:rotate(-2.4deg);
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%2090%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M12%2027%20Q42%2014%2077%2022%20Q112%2012%20144%2017%20Q193%207%20235%2018%20Q274%208%20316%2016%20Q380%209%20424%2018%20L468%2017%20L459%2030%20Q476%2038%20467%2049%20L477%2061%20Q449%2070%20415%2066%20Q374%2078%20344%2070%20Q301%2082%20266%2075%20Q213%2084%20179%2077%20Q127%2089%2089%2079%20Q42%2087%2010%2075%20L18%2060%20L3%2053%20L14%2039%20Z%22%20fill%3D%22%23FFE84A%22%20fill-opacity%3D%22.96%22%2F%3E%3Cpath%20d%3D%22M27%2026%20Q86%2016%20139%2020%20T259%2019%20Q349%2015%20452%2023%22%20fill%3D%22none%22%20stroke%3D%22%23FFF77B%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.62%22%2F%3E%3Cpath%20d%3D%22M32%2072%20Q112%2078%20181%2073%20T340%2071%20Q405%2068%20459%2062%22%20fill%3D%22none%22%20stroke%3D%22%23EAC72E%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.32%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+}
+@media(prefers-contrast:more){
+  .rhsc-skills-activity mark.rhsc-skill-start{
+    text-decoration:underline;text-decoration-color:#8c7000;
+    text-decoration-thickness:.16em;text-underline-offset:.07em;
+  }
+  .rhsc-skills-activity mark.rhsc-skill-start::before{display:none}
+}
+#new-learning mark.rhsc-shared-keyword:nth-of-type(3n + 2),
+#i-do mark.rhsc-shared-keyword:nth-of-type(3n + 2),
+#we-do mark.rhsc-shared-keyword:nth-of-type(3n + 2){background-image:var(--rhsc-central-ink-b)}
+#new-learning mark.rhsc-shared-keyword:nth-of-type(3n),
+#i-do mark.rhsc-shared-keyword:nth-of-type(3n),
+#we-do mark.rhsc-shared-keyword:nth-of-type(3n){background-image:var(--rhsc-central-ink-c)}
+/* Highlight vocabulary preview chips on desktop and phones.
+   Lesson 002 already has its own carefully tuned manual CSS. */
+#overview:not(:has(mark.rhsc-keyword)) .rhsc-preview-term{
+  display:inline-block;background-color:transparent!important;
+  background-image:var(--rhsc-central-ink-a);
+  background-position:center;background-size:100% 100%;background-repeat:no-repeat;
+  color:#24241a;font-weight:850;padding:.12em .28em;
+  border:0;border-radius:0;box-shadow:none;
+}
+#overview:not(:has(mark.rhsc-keyword)) .rhsc-preview-term:nth-child(3n + 2){background-image:var(--rhsc-central-ink-b)}
+#overview:not(:has(mark.rhsc-keyword)) .rhsc-preview-term:nth-child(3n){background-image:var(--rhsc-central-ink-c)}
+@media(max-width:700px){
+  /* Same translucent pen stroke on phones; do not draw a solid colour block. */
+  mark.rhsc-shared-keyword,mark.rhsc-shared-command,body #you-do mark.j277-sm-command,body[data-ks3-vocab-ready] mark.keyword,
+  #overview:not(:has(mark.rhsc-keyword)) .rhsc-preview-term{background-color:transparent!important}
+}
+@media(prefers-contrast:more){
+  mark.rhsc-shared-keyword,mark.rhsc-shared-command,body #you-do mark.j277-sm-command,body[data-ks3-vocab-ready] mark.keyword,
+  #overview:not(:has(mark.rhsc-keyword)) .rhsc-preview-term{
+    background-color:transparent!important;background-image:none;outline:none;
+    text-decoration:underline;text-decoration-color:#937800;text-decoration-thickness:.15em;text-underline-offset:.06em;
+  }
+}
+/* H446 OBJECTIVES KEYWORD READABILITY · shared single source.
+   Large, responsive terms in the dedicated Objectives keyword panel.
+   Preserve the existing site font and yellow pen-stroke highlighting.
+   Staged Objectives (data-objectives-vocab), J277, and KS3 keep their
+   independently sized layouts. No answer/reveal or lesson content changes. */
+body:has(.course-back[href*="h446-hub"])
+  #overview:not([data-objectives-vocab="true"])
+  .lesson-grid13 .lesson-pane13 > .vocab-intro-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));
+  gap:clamp(10px,1.1vw,16px);
+  margin-top:clamp(12px,1.1vw,18px);
+  align-items:stretch;
+}
+body:has(.course-back[href*="h446-hub"])
+  #overview:not([data-objectives-vocab="true"])
+  .lesson-grid13 .lesson-pane13 > .vocab-intro-list > .rhsc-preview-term{
+  display:flex;
+  align-items:center;
+  justify-self:start;
+  width:max-content;
+  max-width:100%;
+  min-width:0;
+  min-height:48px;
+  padding:.22em .3em;
+  font-size:clamp(24px,2.15vw,32px);
+  line-height:1.2;
+  letter-spacing:normal;
+  white-space:normal;
+  overflow-wrap:break-word;
+  background-size:100% 76%;
+}
+/* An unpaired final term can use the full line rather than wrapping
+   awkwardly in a half-width cell. */
+body:has(.course-back[href*="h446-hub"])
+  #overview:not([data-objectives-vocab="true"])
+  .lesson-grid13 .lesson-pane13 > .vocab-intro-list > .rhsc-preview-term:last-child:nth-child(odd){
+  grid-column:1 / -1;
+}
+@media(max-width:700px){
+  body:has(.course-back[href*="h446-hub"])
+    #overview:not([data-objectives-vocab="true"])
+    .lesson-grid13 .lesson-pane13 > .vocab-intro-list{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+  body:has(.course-back[href*="h446-hub"])
+    #overview:not([data-objectives-vocab="true"])
+    .lesson-grid13 .lesson-pane13 > .vocab-intro-list > .rhsc-preview-term{
+    font-size:clamp(19px,5vw,24px);
+    min-height:46px;
+    padding:.32em .28em;
+  }
+}
+
+/* Consistent across authored Lesson 002 and shared J277/H446 rendering.
+   Preserve the original pen-stroke SVG, never the rectangular mobile fallback. */
+body #overview mark.rhsc-keyword,
+body #new-learning mark.rhsc-keyword,
+body #i-do mark.rhsc-keyword,
+body #we-do mark.rhsc-keyword,
+body #vocabulary mark.rhsc-keyword,
+body #you-do mark.j277-sm-command,
+body #overview .vocab-intro-list .vocab-tip,
+body #overview .rhsc-preview-term{
+  background-color:transparent!important;
+}
+
+/* J277 + H446 Key Vocabulary: match the large yellow Objectives term.
+   Only style the revealed answer; the existing stage/teacher controls retain
+   full ownership of when it becomes visible. Leave KS3 out of this rollout. */
+body:has(.course-back[href*="j277-hub"]) #vocabulary .vocab-answer-value,
+body:has(.course-back[href*="h446-hub"]) #vocabulary .vocab-answer-value{
+  display:block;
+  width:fit-content;
+  max-width:100%;
+  padding:.02em .14em;
+  background-color:transparent;
+  background-image:var(--rhsc-central-ink-a);
+  background-repeat:no-repeat;
+  background-position:center 68%;
+  background-size:100% 80%;
+  color:#24241a;
+  font-size:clamp(44px,4.3vw,72px);
+  font-weight:700;
+  letter-spacing:-.02em;
+  line-height:1.05;
+  overflow-wrap:anywhere;
+}
+@media(max-width:700px){
+  body:has(.course-back[href*="j277-hub"]) #vocabulary .vocab-answer-value,
+  body:has(.course-back[href*="h446-hub"]) #vocabulary .vocab-answer-value{
+    font-size:clamp(34px,7vw,48px);
+  }
+}
+@media(prefers-contrast:more){
+  body:has(.course-back[href*="j277-hub"]) #vocabulary .vocab-answer-value,
+  body:has(.course-back[href*="h446-hub"]) #vocabulary .vocab-answer-value{
+    background-image:none;
+    text-decoration:underline;
+    text-decoration-color:#937800;
+    text-decoration-thickness:.12em;
+    text-underline-offset:.07em;
+  }
+}
+@media(max-width:700px){
+  /* Keep the mobile keyword strip compact but unboxed. */
+  body #overview[data-objectives-vocab="true"] .objectives:has(mark.rhsc-keyword){
+    background:transparent!important;
+  }
+}
+
+/* Numbered courses only: identical pen stroke, blue for exam commands. */
+@media screen{
+  html[data-rhsc-page-markers] {--rhsc-command-ink:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%2056'%20preserveAspectRatio='none'%3E%3Cpath%20d='M3%2014%20Q55%2010%20103%2013%20T200%2011%20Q255%2013%20309%2011%20T397%2013%20L399%2043%20Q339%2047%20274%2044%20Q208%2047%20138%2045%20T3%2046Z'%20fill='%2399CEF5'%20fill-opacity='.86'/%3E%3C/svg%3E");}
+  html[data-rhsc-page-markers] body mark:is(.rhsc-shared-command,.j277-sm-command,.h446-youdo-command,.rhs-j277-command){
+    background-color:transparent!important;background-image:var(--rhsc-command-ink)!important;
+    background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+    color:inherit;box-shadow:none;border:0;border-radius:0;
+  }
+  html[data-rhsc-page-markers] body :is(mark,.rhsc-preview-term,.vocab-answer-value).rhsc-page-repeat{
+    background-color:transparent!important;background-image:none!important;text-decoration:none!important;
+  }
+  html[data-rhsc-page-markers] body mark.rhsc-page-repeat{font-weight:inherit!important;padding:0!important;color:inherit!important;}
+}
+@media screen and (prefers-contrast:more){
+  html[data-rhsc-page-markers] body mark:is(.rhsc-shared-command,.j277-sm-command,.h446-youdo-command,.rhs-j277-command):not(.rhsc-page-repeat){
+    background-image:none!important;text-decoration:underline;text-decoration-color:#245a91;
+  }
+}
+
+/* Shared brush fallback for older authored lesson HTML, not SVG question artwork. */
+@media screen{
+  html[data-rhsc-page-markers] body mark:is(.rhsc-keyword,.rhsc-shared-keyword):not(.rhsc-page-repeat){
+    background-color:transparent!important;background-image:var(--rhsc-central-ink-a)!important;
+    background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+    border:0;border-radius:0;box-shadow:none;box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  }
+  html[data-rhsc-page-markers] body mark.rhsc-keyword.rhsc-stroke-b:not(.rhsc-page-repeat){background-image:var(--rhsc-central-ink-b)!important}
+  html[data-rhsc-page-markers] body mark.rhsc-keyword.rhsc-stroke-c:not(.rhsc-page-repeat){background-image:var(--rhsc-central-ink-c)!important}
+}
+@media screen and (prefers-contrast:more){
+  html[data-rhsc-page-markers] body mark:is(.rhsc-keyword,.rhsc-shared-keyword):not(.rhsc-page-repeat){background-image:none!important;text-decoration:underline;text-decoration-color:#937800}
+}
+
+/* Numbered-course phase policy: plain retrieval/exit; blue only in independent exam practice. */
+@media screen{
+  html[data-rhsc-page-markers] body :is(#do-now,#exit) mark,
+  html[data-rhsc-page-markers] body #you-do mark:is(.rhsc-keyword,.rhsc-shared-keyword):not(.rhsc-policy-command),
+  html[data-rhsc-page-markers] body :is(#overview,#new-learning,#vocabulary) mark:is(.rhsc-shared-command,.j277-sm-command,.h446-youdo-command,.rhs-j277-command){background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;font-weight:inherit!important;color:inherit!important;text-decoration:none!important;}
+  html[data-rhsc-page-markers] body :is(#i-do,#we-do,#you-do) mark.rhsc-policy-command:not(.rhsc-page-repeat){background-color:transparent!important;background-image:var(--rhsc-command-ink)!important;background-repeat:no-repeat;background-position:center;background-size:100% 100%;box-shadow:none;border:0;border-radius:0;}
+}
+@media screen and (prefers-contrast:more){html[data-rhsc-page-markers] body :is(#i-do,#we-do,#you-do) mark.rhsc-policy-command:not(.rhsc-page-repeat){background-image:none!important;text-decoration:underline;text-decoration-color:#245a91}}
+
+/* Revision-only use of the existing RHSC pen stroke. */
+main mark.rhsc-shared-keyword{color:inherit}main .rhs-mark-target{background-color:transparent;background-image:var(--rhsc-central-ink-a);background-repeat:no-repeat;background-position:center;background-size:100% 100%;box-decoration-break:clone;-webkit-box-decoration-break:clone} @media print{main mark.rhsc-shared-keyword,main .rhs-mark-target{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* RHSC revision keyword brush end */
+</style></head><body><main><p>OCR J277 · Revision · Teacher review</p><h1>1.5 Systems software</h1><nav><a href="#spec-1.5.1">1.5.1 Operating systems</a><a href="#spec-1.5.2">1.5.2 Utility software</a></nav><p><button id="sources">Show source references</button></p><section id="spec-1.5.1"><h2>1.5.1 Operating systems</h2><h3>Essential Knowledge</h3><h4>Purpose of an operating system and user interfaces</h4><table><thead><tr><th scope="col">Keyword</th><th scope="col">Definition</th></tr></thead><tbody><tr><th scope="row"><mark class="rhsc-shared-keyword">Operating system</mark></th><td>System software that manages hardware and provides services to applications and users.<small class="source"><a href="../../../lessons/j277/lesson-037/index.html">Lesson 037</a> · vocabulary:Operating system</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">User interface</mark></th><td>Means by which a user interacts with a computer.<small class="source"><a href="../../../lessons/j277/lesson-037/index.html">Lesson 037</a> · vocabulary:User interface</small></td></tr></tbody></table><p>System software coordinates hardware and applications, and provides services such as a <mark class="rhsc-shared-keyword">user interface</mark>, <mark class="rhsc-shared-keyword">memory management</mark> and security. Without it, applications would have to manage many hardware details.<small class="source"><a href="../../../lessons/j277/lesson-037/index.html">Lesson 037</a> · new_learning:1</small></p><p>A GUI lets users select icons, windows and menus, making common tasks approachable. A CLI accepts typed commands, which can be efficient for an experienced user and automation.<small class="source"><a href="../../../lessons/j277/lesson-037/index.html">Lesson 037</a> · new_learning:2</small></p><h4>Memory management and multitasking</h4><table><thead><tr><th scope="col">Keyword</th><th scope="col">Definition</th></tr></thead><tbody><tr><th scope="row"><mark class="rhsc-shared-keyword">Memory management</mark></th><td>Allocation and transfer of memory for programs and data.<small class="source"><a href="../../../lessons/j277/lesson-037/index.html">Lesson 037</a> · vocabulary:Memory management</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">Multitasking</mark></th><td>Managing multiple running tasks so they can make progress.<small class="source"><a href="../../../lessons/j277/lesson-037/index.html">Lesson 037</a> · vocabulary:Multitasking</small></td></tr></tbody></table><p>The OS allocates available RAM to applications, manages which data is kept in RAM and moves data as needed. Paging and segmentation are not required for this specification.<small class="source"><a href="../../../lessons/j277/lesson-037/index.html">Lesson 037</a> · new_learning:3</small></p><p>The OS manages running applications and shares processor time; it allocates memory and handles resources so users can switch between tasks. Switching does not mean one CPU core necessarily runs every task at exactly the same instant.<small class="source"><a href="../../../lessons/j277/lesson-037/index.html">Lesson 037</a> · new_learning:4</small></p><figure data-asset-id="0a4308ed45895574e9e00469"><svg viewBox="0 0 560 270" role="img" aria-label="Three open applications: browser, music app and editor." xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="554" height="264" rx="14" fill="#f7fbf8" stroke="#bfd5c7" stroke-width="2"/><text x="280" y="30" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="23" fill="#254a3a">Three open applications</text><rect x="27" y="46" width="146" height="64" rx="6" fill="#dce8f1" stroke="#526779" stroke-width="2"/><rect x="33" y="52" width="134" height="52" rx="6" fill="#fff" stroke="#526779" stroke-width="2"/><path d="M100 110 v12 m-18 0 h36" fill="none" stroke="#526779" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="37" y="56" width="126" height="44" rx="6" fill="#dce8f1" stroke="#526779" stroke-width="2"/><text x="100" y="86" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#254a3a">B</text><text x="100" y="143" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#254a3a">Browser</text><rect x="207" y="46" width="146" height="64" rx="6" fill="#dce8f1" stroke="#526779" stroke-width="2"/><rect x="213" y="52" width="134" height="52" rx="6" fill="#fff" stroke="#526779" stroke-width="2"/><path d="M280 110 v12 m-18 0 h36" fill="none" stroke="#526779" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="217" y="56" width="126" height="44" rx="6" fill="#faebcc" stroke="#526779" stroke-width="2"/><text x="280" y="86" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#254a3a">♪</text><text x="280" y="143" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#254a3a">Music</text><rect x="387" y="46" width="146" height="64" rx="6" fill="#dce8f1" stroke="#526779" stroke-width="2"/><rect x="393" y="52" width="134" height="52" rx="6" fill="#fff" stroke="#526779" stroke-width="2"/><path d="M460 110 v12 m-18 0 h36" fill="none" stroke="#526779" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="397" y="56" width="126" height="44" rx="6" fill="#e4f2e9" stroke="#526779" stroke-width="2"/><text x="460" y="86" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#254a3a">E</text><text x="460" y="143" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#254a3a">Editor</text><rect x="128" y="171" width="304" height="44" rx="6" fill="#fff" stroke="#8ca99a" stroke-width="2"/><text x="280" y="199" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#254a3a">Operating system</text><text x="280" y="251" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#254a3a">What resources do these apps need?</text></svg><figcaption>Three open applications: browser, music app and editor.<small class="source"><a href="../../../lessons/j277/lesson-037/index.html">Lesson 037</a> · 0a4308ed45895574e9e00469</small></figcaption></figure><figure data-asset-id="b1c6c2079337e897fa785803"><svg viewBox="0 0 560 270" role="img" aria-label="The OS allocates RAM to the three applications." xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="554" height="264" rx="14" fill="#f7fbf8" stroke="#bfd5c7" stroke-width="2"/><text x="280" y="30" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="23" fill="#254a3a">Allocate working memory</text><rect x="27" y="46" width="146" height="64" rx="6" fill="#dce8f1" stroke="#526779" stroke-width="2"/><rect x="33" y="52" width="134" height="52" rx="6" fill="#fff" stroke="#526779" stroke-width="2"/><path d="M100 110 v12 m-18 0 h36" fill="none" stroke="#526779" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="37" y="56" width="126" height="44" rx="6" fill="#dce8f1" stroke="#526779" stroke-width="2"/><text x="100" y="86" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#254a3a">B</text><text x="100" y="143" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#254a3a">Browser</text><rect x="207" y="46" width="146" height="64" rx="6" fill="#dce8f1" stroke="#526779" stroke-width="2"/><rect x="213" y="52" width="134" height="52" rx="6" fill="#fff" stroke="#526779" stroke-width="2"/><path d="M280 110 v12 m-18 0 h36" fill="none" stroke="#526779" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="217" y="56" width="126" height="44" rx="6" fill="#faebcc" stroke="#526779" stroke-width="2"/><text x="280" y="86" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#254a3a">♪</text><text x="280" y="143" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#254a3a">Music</text><rect x="387" y="46" width="146" height="64" rx="6" fill="#dce8f1" stroke="#526779" stroke-width="2"/><rect x="393" y="52" width="134" height="52" rx="6" fill="#fff" stroke="#526779" stroke-width="2"/><path d="M460 110 v12 m-18 0 h36" fill="none" stroke="#526779" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="397" y="56" width="126" height="44" rx="6" fill="#e4f2e9" stroke="#526779" stroke-width="2"/><text x="460" y="86" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#254a3a">E</text><text x="460" y="143" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#254a3a">Editor</text><text x="280" y="167" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#254a3a">RAM allocated by the OS</text><rect x="35" y="180" width="160" height="37" rx="6" fill="#dce8f1" stroke="#526779" stroke-width="2"/><text x="115" y="204" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#254a3a">Browser</text><rect x="199" y="180" width="160" height="37" rx="6" fill="#faebcc" stroke="#526779" stroke-width="2"/><text x="279" y="204" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#254a3a">Music</text><rect x="363" y="180" width="160" height="37" rx="6" fill="#e4f2e9" stroke="#526779" stroke-width="2"/><text x="443" y="204" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#254a3a">Editor</text><text x="280" y="251" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#254a3a">Each app keeps its required data in RAM</text></svg><figcaption>The OS allocates RAM to the three applications.<small class="source"><a href="../../../lessons/j277/lesson-037/index.html">Lesson 037</a> · b1c6c2079337e897fa785803</small></figcaption></figure><figure data-asset-id="19cb926d5de532d1cea24202"><svg viewBox="0 0 560 270" role="img" aria-label="The OS schedules CPU time among browser, music and editor." xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="554" height="264" rx="14" fill="#f7fbf8" stroke="#bfd5c7" stroke-width="2"/><text x="280" y="30" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="23" fill="#254a3a">Share CPU time</text><rect x="27" y="46" width="146" height="64" rx="6" fill="#dce8f1" stroke="#526779" stroke-width="2"/><rect x="33" y="52" width="134" height="52" rx="6" fill="#fff" stroke="#526779" stroke-width="2"/><path d="M100 110 v12 m-18 0 h36" fill="none" stroke="#526779" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="37" y="56" width="126" height="44" rx="6" fill="#dce8f1" stroke="#526779" stroke-width="2"/><text x="100" y="86" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#254a3a">B</text><text x="100" y="143" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#254a3a">Browser</text><rect x="207" y="46" width="146" height="64" rx="6" fill="#dce8f1" stroke="#526779" stroke-width="2"/><rect x="213" y="52" width="134" height="52" rx="6" fill="#fff" stroke="#526779" stroke-width="2"/><path d="M280 110 v12 m-18 0 h36" fill="none" stroke="#526779" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="217" y="56" width="126" height="44" rx="6" fill="#faebcc" stroke="#526779" stroke-width="2"/><text x="280" y="86" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#254a3a">♪</text><text x="280" y="143" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#254a3a">Music</text><rect x="387" y="46" width="146" height="64" rx="6" fill="#dce8f1" stroke="#526779" stroke-width="2"/><rect x="393" y="52" width="134" height="52" rx="6" fill="#fff" stroke="#526779" stroke-width="2"/><path d="M460 110 v12 m-18 0 h36" fill="none" stroke="#526779" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="397" y="56" width="126" height="44" rx="6" fill="#e4f2e9" stroke="#526779" stroke-width="2"/><text x="460" y="86" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#254a3a">E</text><text x="460" y="143" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#254a3a">Editor</text><text x="280" y="167" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="19" fill="#254a3a">CPU time slices</text><rect x="34" y="180" width="78" height="37" rx="6" fill="#dce8f1" stroke="#526779" stroke-width="2"/><text x="73" y="204" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#254a3a">B</text><rect x="116" y="180" width="78" height="37" rx="6" fill="#faebcc" stroke="#526779" stroke-width="2"/><text x="155" y="204" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#254a3a">♪</text><rect x="198" y="180" width="78" height="37" rx="6" fill="#e4f2e9" stroke="#526779" stroke-width="2"/><text x="237" y="204" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#254a3a">E</text><rect x="280" y="180" width="78" height="37" rx="6" fill="#dce8f1" stroke="#526779" stroke-width="2"/><text x="319" y="204" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#254a3a">B</text><rect x="362" y="180" width="78" height="37" rx="6" fill="#faebcc" stroke="#526779" stroke-width="2"/><text x="401" y="204" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#254a3a">♪</text><rect x="444" y="180" width="78" height="37" rx="6" fill="#e4f2e9" stroke="#526779" stroke-width="2"/><text x="483" y="204" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#254a3a">E</text><text x="280" y="251" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#254a3a">The OS schedules processor time</text></svg><figcaption>The OS schedules CPU time among browser, music and editor.<small class="source"><a href="../../../lessons/j277/lesson-037/index.html">Lesson 037</a> · 19cb926d5de532d1cea24202</small></figcaption></figure><figure data-asset-id="5eac1e57aa4b58953503928c"><svg viewBox="0 0 560 270" role="img" aria-label="Memory allocation and CPU time allow active applications to make progress." xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="554" height="264" rx="14" fill="#f7fbf8" stroke="#bfd5c7" stroke-width="2"/><text x="280" y="30" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="23" fill="#254a3a">Memory and multitasking</text><rect x="27" y="46" width="146" height="64" rx="6" fill="#dce8f1" stroke="#526779" stroke-width="2"/><rect x="33" y="52" width="134" height="52" rx="6" fill="#fff" stroke="#526779" stroke-width="2"/><path d="M100 110 v12 m-18 0 h36" fill="none" stroke="#526779" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="37" y="56" width="126" height="44" rx="6" fill="#dce8f1" stroke="#526779" stroke-width="2"/><text x="100" y="86" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#254a3a">B</text><text x="100" y="143" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#254a3a">Browser</text><rect x="207" y="46" width="146" height="64" rx="6" fill="#dce8f1" stroke="#526779" stroke-width="2"/><rect x="213" y="52" width="134" height="52" rx="6" fill="#fff" stroke="#526779" stroke-width="2"/><path d="M280 110 v12 m-18 0 h36" fill="none" stroke="#526779" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="217" y="56" width="126" height="44" rx="6" fill="#faebcc" stroke="#526779" stroke-width="2"/><text x="280" y="86" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#254a3a">♪</text><text x="280" y="143" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#254a3a">Music</text><rect x="387" y="46" width="146" height="64" rx="6" fill="#dce8f1" stroke="#526779" stroke-width="2"/><rect x="393" y="52" width="134" height="52" rx="6" fill="#fff" stroke="#526779" stroke-width="2"/><path d="M460 110 v12 m-18 0 h36" fill="none" stroke="#526779" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="397" y="56" width="126" height="44" rx="6" fill="#e4f2e9" stroke="#526779" stroke-width="2"/><text x="460" y="86" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#254a3a">E</text><text x="460" y="143" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#254a3a">Editor</text><rect x="33" y="166" width="239" height="55" rx="6" fill="#e0eef9" stroke="#526779" stroke-width="2"/><rect x="288" y="166" width="239" height="55" rx="6" fill="#e4f2e9" stroke="#526779" stroke-width="2"/><text x="153" y="190" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#254a3a">RAM</text><text x="153" y="211" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="17" fill="#254a3a">Working data</text><text x="407" y="190" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#254a3a">CPU time</text><text x="407" y="211" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="17" fill="#254a3a">Scheduled tasks</text><text x="280" y="251" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#254a3a">Applications can remain active together</text></svg><figcaption>Memory allocation and CPU time allow active applications to make progress.<small class="source"><a href="../../../lessons/j277/lesson-037/index.html">Lesson 037</a> · 5eac1e57aa4b58953503928c</small></figcaption></figure><h4>Worked example</h4><p>OS manages several applicationsA student has a browser, music app and editor open. Explain how the OS manages their memory and allows multitasking. [4 marks]</p><details><summary>Reveal worked solution</summary><ol><li><b>Step 1</b><p>Read the evidenceIdentify the three applications competing for resources.</p><small class="source"><a href="../../../lessons/j277/lesson-037/index.html">Lesson 037</a> · i_do:1:1</small></li><li><b>Step 2</b><p>Step 1 · identifyThe OS allocates space in RAM to applications [1], keeping their required data available [1].</p><small class="source"><a href="../../../lessons/j277/lesson-037/index.html">Lesson 037</a> · i_do:1:2</small></li><li><b>Step 3</b><p>Step 2 · explainThe OS manages CPU time among tasks [1], so the student can switch between or use different applications [1].</p><small class="source"><a href="../../../lessons/j277/lesson-037/index.html">Lesson 037</a> · i_do:1:3</small></li><li><b>Step 4</b><p>Check the marksFour linked marks: memory allocation, purpose, processor time, multitasking.</p><small class="source"><a href="../../../lessons/j277/lesson-037/index.html">Lesson 037</a> · i_do:1:4</small></li></ol></details><h4>Peripheral management and device drivers</h4><table><thead><tr><th scope="col">Keyword</th><th scope="col">Definition</th></tr></thead><tbody><tr><th scope="row"><mark class="rhsc-shared-keyword">Peripheral</mark></th><td>Device connected to a computer to provide additional functions.<small class="source"><a href="../../../lessons/j277/lesson-038/index.html">Lesson 038</a> · vocabulary:Peripheral</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">Device driver</mark></th><td>Software enabling an operating system to communicate with hardware.<small class="source"><a href="../../../lessons/j277/lesson-038/index.html">Lesson 038</a> · vocabulary:Device driver</small></td></tr></tbody></table><p>The OS manages communication between the CPU and peripherals such as printers. A <mark class="rhsc-shared-keyword">device driver</mark> provides software instructions that allow the OS to communicate with the specific hardware.<small class="source"><a href="../../../lessons/j277/lesson-038/index.html">Lesson 038</a> · new_learning:1</small></p><h4>Worked example</h4><p>Print through a device driverA school printer is installed and students can print from a PC. Explain the role of the operating system and a device driver. [4 marks]</p><details><summary>Reveal worked solution</summary><ol><li><b>Step 1</b><p>Read the evidenceRead the sequence: application → operating system → driver → printer.</p><small class="source"><a href="../../../lessons/j277/lesson-038/index.html">Lesson 038</a> · i_do:1:1</small></li><li><b>Step 2</b><p>Step 1 · identifyThe OS manages communication with peripherals [1] and processes a print request [1].</p><small class="source"><a href="../../../lessons/j277/lesson-038/index.html">Lesson 038</a> · i_do:1:2</small></li><li><b>Step 3</b><p>Step 2 · explainA printer driver provides device-specific instructions [1], allowing the computer to communicate correctly with the printer [1].</p><small class="source"><a href="../../../lessons/j277/lesson-038/index.html">Lesson 038</a> · i_do:1:3</small></li><li><b>Step 4</b><p>Check the marksOS manages peripherals; driver enables communication with particular hardware.</p><small class="source"><a href="../../../lessons/j277/lesson-038/index.html">Lesson 038</a> · i_do:1:4</small></li></ol></details><h4>User and file management</h4><table><thead><tr><th scope="col">Keyword</th><th scope="col">Definition</th></tr></thead><tbody><tr><th scope="row"><mark class="rhsc-shared-keyword">User management</mark></th><td>Managing user accounts, permissions and security.<small class="source"><a href="../../../lessons/j277/lesson-038/index.html">Lesson 038</a> · vocabulary:User management</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">File management</mark></th><td>Organising, storing, naming and moving files and folders.<small class="source"><a href="../../../lessons/j277/lesson-038/index.html">Lesson 038</a> · vocabulary:File management</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">Access rights</mark></th><td>Permissions that determine what a user may do.<small class="source"><a href="../../../lessons/j277/lesson-038/index.html">Lesson 038</a> · vocabulary:Access rights</small></td></tr></tbody></table><p>The OS creates and manages accounts, passwords and permissions; staff and students may be allocated different <mark class="rhsc-shared-keyword">access rights</mark>.<small class="source"><a href="../../../lessons/j277/lesson-038/index.html">Lesson 038</a> · new_learning:2</small></p><p><mark class="rhsc-shared-keyword">File management</mark> means naming, saving, copying, moving, renaming, deleting and organising files within folders/directories.<small class="source"><a href="../../../lessons/j277/lesson-038/index.html">Lesson 038</a> · new_learning:3</small></p><h3>Exam Focus</h3><p>Device not responding? Consider its driver. A pupil cannot access staff data? Check account rights. Lost a saved document? Locate folders and file paths rather than blaming memory allocation.<small class="source"><a href="../../../lessons/j277/lesson-038/index.html">Lesson 038</a> · new_learning:4</small></p><h3>Exam Practice</h3></section><section id="spec-1.5.2"><h2>1.5.2 Utility software</h2><h3>Essential Knowledge</h3><h4>Purpose of utility software</h4><table><thead><tr><th scope="col">Keyword</th><th scope="col">Definition</th></tr></thead><tbody><tr><th scope="row"><mark class="rhsc-shared-keyword">Utility software</mark></th><td>Software that performs maintenance or other supporting tasks.<small class="source"><a href="../../../lessons/j277/lesson-039/index.html">Lesson 039</a> · vocabulary:Utility software</small></td></tr></tbody></table><p><mark class="rhsc-shared-keyword">Utility software</mark> performs additional housekeeping, maintenance and protection tasks which might not be performed directly by the operating system.<small class="source"><a href="../../../lessons/j277/lesson-039/index.html">Lesson 039</a> · new_learning:1</small></p><h4>Encryption</h4><table><thead><tr><th scope="col">Keyword</th><th scope="col">Definition</th></tr></thead><tbody><tr><th scope="row"><mark class="rhsc-shared-keyword">Encryption</mark></th><td>Transforms readable data into a form that requires the correct key to read.<small class="source"><a href="../../../lessons/j277/lesson-039/index.html">Lesson 039</a> · vocabulary:Encryption</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">Decryption</mark></th><td>Changing encrypted data back into readable form using the appropriate key.<small class="source"><a href="../../../lessons/j277/lesson-140/index.html">Lesson 140</a> · vocabulary:Decryption</small></td></tr></tbody></table><p><mark class="rhsc-shared-keyword">Encryption</mark> changes readable plaintext into ciphertext using an algorithm/key, protecting data if it is accessed without authorisation. A suitable key is needed to decrypt it.<small class="source"><a href="../../../lessons/j277/lesson-039/index.html">Lesson 039</a> · new_learning:2</small></p><h4>Compression</h4><table><thead><tr><th scope="col">Keyword</th><th scope="col">Definition</th></tr></thead><tbody><tr><th scope="row"><mark class="rhsc-shared-keyword">Compression</mark></th><td>Reducing the amount of data needed to store a file.<small class="source"><a href="../../../lessons/j277/lesson-140/index.html">Lesson 140</a> · vocabulary:Compression</small></td></tr></tbody></table><p><mark class="rhsc-shared-keyword">Compression</mark> reduces the storage space needed for data. Lossless allows exact reconstruction; lossy removes information and is unsuitable when exact recovery is needed.<small class="source"><a href="../../../lessons/j277/lesson-039/index.html">Lesson 039</a> · new_learning:3</small></p><h4>Defragmentation</h4><table><thead><tr><th scope="col">Keyword</th><th scope="col">Definition</th></tr></thead><tbody><tr><th scope="row"><mark class="rhsc-shared-keyword">Defragmentation</mark></th><td>Reorganising fragmented data on a magnetic disk so file parts are stored together.<small class="source"><a href="../../../lessons/j277/lesson-039/index.html">Lesson 039</a> · vocabulary:Defragmentation</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">Fragmentation</mark></th><td>Parts of a file stored in separate locations on a disk.<small class="source"><a href="../../../lessons/j277/lesson-039/index.html">Lesson 039</a> · vocabulary:Fragmentation</small></td></tr></tbody></table><p>On a magnetic hard disk, fragments of a file may be scattered. <mark class="rhsc-shared-keyword">Defragmentation</mark> puts file parts together so the read head needs fewer movements. SSDs should not be routinely defragmented for this purpose.<small class="source"><a href="../../../lessons/j277/lesson-039/index.html">Lesson 039</a> · new_learning:4</small></p><h4>Worked example</h4><p>Explain magnetic disk defragmentationA school library&#39;s magnetic hard disk has become fragmented. Explain how defragmentation can improve file access. [4 marks]</p><details><summary>Reveal worked solution</summary><ol><li><b>Step 1</b><p>Read the evidenceIdentify the storage medium: a magnetic hard disk.</p><small class="source"><a href="../../../lessons/j277/lesson-039/index.html">Lesson 039</a> · i_do:1:1</small></li><li><b>Step 2</b><p>Step 1 · identifyParts of files may be scattered in separate locations on disk [1].</p><small class="source"><a href="../../../lessons/j277/lesson-039/index.html">Lesson 039</a> · i_do:1:2</small></li><li><b>Step 3</b><p>Step 2 · explainDefragmentation rearranges these parts into adjacent blocks [1], reducing movement of the disk read/write head [1].</p><small class="source"><a href="../../../lessons/j277/lesson-039/index.html">Lesson 039</a> · i_do:1:3</small></li><li><b>Step 4</b><p>Check the marksLess movement can reduce time accessing the file [1]. Do not suggest this improves SSD read-head movement.</p><small class="source"><a href="../../../lessons/j277/lesson-039/index.html">Lesson 039</a> · i_do:1:4</small></li></ol></details><h3>Exam Practice</h3><article class="question"><p class="preserve">A photography studio installs disk-maintenance and security utilities.
+
+State why a computer uses utility software. [1]</p><details><summary>Reveal model answer</summary><div class="rhs-feedback-model"><div class="rhs-feedback-answer ">To <span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="Maintenance, one mark" title="Maintenance">✓</span>maintain the computer</span> and keep it running well.</div><p class="rhs-feedback-total">1/1 illustrative model marks · not automated grading</p></div><p class="marking">General utility purpose; example alone insufficient.</p></details><small class="source">RHS-J277-079</small></article><article class="question"><p class="preserve">A business uses encryption and disk defragmentation utilities.
+
+Complete six missing terms in descriptions of these utilities: (a) the utility that transforms readable data; (b) a value used to transform it; (c) why intercepted encrypted data cannot readily be ___; (d) the utility that reorganises fragmented files; (e) the placement of parts together in ___ locations; (f) the disk-access property improved by moving related data closer together. [6]</p><details><summary>Reveal model answer</summary><div class="rhs-unannotated-model"><div class="rhs-unannotated-ink">(a) Encryption
+(b) Key
+(c) Understood
+(d) Defragmentation
+(e) Consecutive
+(f) Access</div></div><p class="marking">One per correct technical completion; mark first response in each gap. Prompt (f) currently ambiguous; clarify access speed in coordinated wording revision.</p></details><small class="source">RHS-J277-129</small></article><article class="question"><p class="preserve">A hospital encrypts personal data stored on its computers.
+
+Explain what encryption software does and how it helps protect data. [3]</p><details><summary>Reveal model answer</summary><div class="rhs-feedback-model"><div class="rhs-feedback-answer ">Encryption uses an <span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="Algorithm and key, one mark" title="Algorithm and key">✓</span>algorithm and a key</span> to turn readable patient data into <span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="Ciphertext transformation, one mark" title="Ciphertext transformation">✓</span>ciphertext</span>. The correct key is needed to decrypt it. If someone steals the data, they <span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="Meaning protected, one mark" title="Meaning protected">✓</span>cannot understand</span> the patient information without the key.</div><p class="rhs-feedback-total">3/3 illustrative model marks · not automated grading</p></div><p class="marking">Three separate credits: transformation into ciphertext, algorithm/key, unusable meaning without decryption. Interception or opening a file is still possible.</p></details><small class="source">RHS-J277-177</small></article></section><p class="notice">Existing lesson records and registered visuals only. Teacher review draft.</p></main><script>document.getElementById("sources").onclick=function(){const on=document.body.classList.toggle("show-sources");this.textContent=on?"Hide source references":"Show source references"};document.querySelectorAll(".stepper").forEach(el=>{const items=[...el.querySelectorAll("li")],controls=el.querySelector(".controls"),prev=controls.querySelector("[data-prev]"),next=controls.querySelector("[data-next]"),status=controls.querySelector("span");let i=0;function update(){items.forEach((x,j)=>x.hidden=j!==i);prev.disabled=i===0;next.disabled=i===items.length-1;status.textContent=(i+1)+" / "+items.length}prev.onclick=()=>{i=Math.max(0,i-1);update()};next.onclick=()=>{i=Math.min(items.length-1,i+1);update()};controls.hidden=false;update()});</script></body></html>

@@ -48,7 +48,7 @@ Guide: [1.3 preview](j277-spec-led-1.3.html) · Local teacher review approved.
 
 ## 1.4 Network security
 
-Guide: [1.4 preview](j277-spec-led-1.4.html) · Draft committed; local teacher review pending.
+Guide: [1.4 preview](j277-spec-led-1.4.html) · Local teacher review approved.
 
 | Spec point | Finding | Suggested improvement | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -56,3 +56,14 @@ Guide: [1.4 preview](j277-spec-led-1.4.html) · Draft committed; local teacher r
 | 1.4.1 | Only the existing threat-identification overview SVG is selected; no separate registered revision-use diagrams for the individual attacks. | Consider reuse of existing registered threat illustrations at final review. | Low | Open |
 | 1.4.2 | All seven prevention methods are represented; physical security and access levels share one source record. | Consider clearer separation and scenario-specific explanations in the source at final moderation. | Low | Open |
 | 1.4.1–1.4.2 | Only three eligible non-visual questions are available in the selected source bank for this unit. | Review existing question coverage and visual question eligibility at final moderation; no new questions created. | Review | Open |
+
+## 1.5 Systems software
+
+Guide: [1.5 preview](j277-spec-led-1.5.html) · Draft committed; local teacher review pending.
+
+| Spec point | Finding | Suggested improvement | Priority | Status |
+| --- | --- | --- | --- | --- |
+| 1.5.1 | No non-visual exam questions with the exact 1.5.1 specification reference were found in the source bank. | Review exam-bank mapping and eligibility later; use existing worked models in this guide. | Review | Open |
+| 1.5.1 | GUI and CLI are explained in teaching text but do not have separate terms in the selected vocabulary records. | Review whether separate vocabulary entries are useful at final moderation. | Low | Open |
+| 1.5.2 | No registered revision-use utility diagram selected; defragmentation is explained using existing text and worked model. | Review availability of existing registered utility SVGs. | Low | Open |
+| 1.5.2 | RHS-J277-129 has no existing point or band marking annotation. | Retain student-style answer without ticks; review existing annotation eligibility later. | Review | Open |
