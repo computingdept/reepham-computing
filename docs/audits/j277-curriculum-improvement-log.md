@@ -78,3 +78,7 @@ Guide: [1.6 preview](j277-spec-led-1.6.html) · Draft committed; local teacher r
 | 1.6.1 | Licensing teaching text describes licence conditions and vendor support but does not explicitly compare all benefits and limitations for creators and users in one place. | Review the existing teaching and model examples before considering source improvements. | Review | Open |
 | 1.6.1 | RHS-J277-018 requires source figure review. | Retain outside the guide until its eligibility is reviewed; do not change the question or figure. | Review | Open |
 | 1.6.1 | Only the existing digital inclusion worked-model visual sequence is selected. | Review availability of registered legislation, licensing and environmental illustrations at final moderation. | Low | Open |
+
+### Visual sequence review — 1.1
+
+Lesson 126: all seven registered I Do SVG stages restored in source order with existing text. Comic-strip layout awaits local approval. Lesson 011 has a single static I Do diagram, not a staged sequence; possible reuse remains for review. No source changes.

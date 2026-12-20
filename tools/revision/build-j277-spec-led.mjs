@@ -77,8 +77,36 @@ function revisionKeywordBrush(html,sourceCss){
  }
  return pieces.join("").replace("</style>",()=>"\n/* RHSC revision keyword brush start */\n"+markerCss+"\n/* RHSC revision keyword brush end */\n</style>");
 }
+function revisionComicStrip(html,read,parse,m){
+ const models=m.topics.flatMap(t=>[t.model,...t.knowledge.map(g=>g.model)].filter(x=>x?.visualSequence));
+ if(!models.length)return html;
+ const registry=parse(read("data/database/visual_assets.csv"),["asset_id","course","lesson_id","phase","example_order","stage_order","label"]);
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ for(const x of models){
+  const seq=x.visualSequence;
+  let svgs=JSON.parse(read(seq.ownerPath));for(const p of seq.pointer)svgs=svgs[p];
+  const expected=registry.filter(r=>r.course===m.course&&r.lesson_id===x.lesson&&r.phase==="i-do"&&r.example_order===x.example&&Number(r.stage_order)>0).sort((a,b)=>Number(a.stage_order)-Number(b.stage_order));
+  if(!Array.isArray(svgs)||expected.length!==seq.assetIds.length||svgs.length!==expected.length||expected.some((r,i)=>r.asset_id!==seq.assetIds[i]||Number(r.stage_order)!==i+1))throw Error("Incomplete sequence "+x.lesson);
+  let found=0;
+  html=html.replace(/<div class="stepper"><ol>([\s\S]*?)<\/ol><div class="controls" hidden>[\s\S]*?<\/div><\/div>/g,(block,body)=>{
+   if(!body.includes("Lesson "+x.lesson+"</a> · i_do:"+x.example+":1</small>"))return block;
+   found++;
+   const li=[...body.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(v=>v[1]);
+   if(li.length!==svgs.length)throw Error("Stage count mismatch");
+   return '<ol class="revision-comic" aria-label="Complete worked example visual sequence">'+svgs.map((svg,i)=>{
+    const r=expected[i];
+    if(typeof svg!=="string"||!/^<svg\b/.test(svg)||!/<\/svg>$/.test(svg)||!svg.includes('aria-label="'+esc(r.label)+'"')||/<(?:script|foreignObject)\b|\bon\w+\s*=/i.test(svg)||!li[i].includes("i_do:"+x.example+":"+(i+1)+"</small>"))throw Error("Stage source mismatch "+r.asset_id);
+    return '<li class="revision-comic-panel" data-stage="'+(i+1)+'" data-asset-id="'+r.asset_id+'"><span class="revision-comic-number">Stage '+(i+1)+'</span><button type="button" class="revision-comic-zoom" aria-label="Enlarge stage '+(i+1)+'">'+svg+'</button><div class="revision-comic-text">'+li[i]+'</div></li>';
+   }).join("")+'</ol>';
+  });
+  if(found!==1)throw Error("Missing worked sequence "+x.lesson);
+ }
+ const css=".revision-comic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:16px 0}.revision-comic-panel{min-width:0;border:1px solid #c9cdd0;border-radius:6px;padding:9px;break-inside:avoid}.revision-comic-number{display:block;color:#245868;font-weight:700;font-size:.85rem;margin-bottom:5px}.revision-comic-zoom{display:block;width:100%;background:transparent;border:0;padding:0;cursor:zoom-in}.revision-comic-zoom svg{width:100%;height:auto;display:block}.revision-comic-text{font-size:.88rem;line-height:1.45;margin-top:7px}.revision-comic-dialog{width:min(96vw,1000px);max-width:96vw;max-height:94vh;border:1px solid #aab9be;border-radius:8px;padding:16px}.revision-comic-dialog::backdrop{background:#0009}.revision-comic-dialog img{display:block;width:100%;max-height:77vh;object-fit:contain;margin-top:10px}@media(max-width:760px){.revision-comic{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.revision-comic{grid-template-columns:1fr}}@media print{.revision-comic{grid-template-columns:repeat(2,minmax(0,1fr))}.revision-comic-zoom{display:block!important;padding:0;border:0}.revision-comic-dialog{display:none!important}}";
+ const modal='<dialog class="revision-comic-dialog" aria-label="Enlarged worked example"><button type="button">Close ×</button><img alt=""></dialog><script>(function(){const d=document.querySelector(".revision-comic-dialog"),img=d.querySelector("img");d.querySelector("button").onclick=()=>d.close();document.querySelectorAll(".revision-comic-zoom").forEach(b=>{b.onclick=()=>{img.alt=b.getAttribute("aria-label");img.src="data:image/svg+xml,"+encodeURIComponent(b.querySelector("svg").outerHTML);d.showModal()}})})();</script>';
+ return html.replace("</style>",()=>css+"</style>").replace("</body>",()=>modal+"</body>");
+}
 const unit=process.argv[2]||"1.1";
 if(!/^[12]\.\d$/.test(unit))throw Error("Invalid unit");
 const read=p=>readFileSync(p,"utf8");
 const manifest=JSON.parse(read("tools/revision/j277-spec-led-"+unit+".json"));
-writeFileSync("docs/audits/j277-spec-led-"+unit+".html",revisionKeywordBrush(render(read,parseCurriculumCsv,manifest,unit==="1.1"?undefined:originalReader(read,(s,window)=>runInNewContext(s,{window}))),read("assets/h446-lesson/keyword-highlighter.css")));
+writeFileSync("docs/audits/j277-spec-led-"+unit+".html",revisionComicStrip(revisionKeywordBrush(render(read,parseCurriculumCsv,manifest,unit==="1.1"?undefined:originalReader(read,(s,window)=>runInNewContext(s,{window}))),read("assets/h446-lesson/keyword-highlighter.css")),read,parseCurriculumCsv,manifest));
