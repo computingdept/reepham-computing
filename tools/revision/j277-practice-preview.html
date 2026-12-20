@@ -18,6 +18,11 @@ select,button,input,textarea{font:inherit}select,button{border:1px solid #aabbb2
 <body>
 <header><h1>J277 Revision</h1><p class="muted">Guide and practice · local teacher review</p></header>
 <p class="notice" id="notice">Teacher review only. Candidate mappings and exam questions retain their approval status. No student data is recorded.</p>
+<section class="guide-tools" id="guideSetup" hidden aria-labelledby="setupHeading">
+<h2 id="setupHeading">Load the new database-derived compact guide</h2>
+<label for="compact">Current generated J277 compact revision guide HTML</label><input id="compact" type="file" accept=".html,.htm,text/html">
+<p id="guideStatus" role="status" class="muted">Required: select the current generated guide. No legacy guide is used.</p>
+</section>
 <main id="app" hidden>
 <div class="toolbar">
 <label for="unit">Specification unit</label><select id="unit"></select>
@@ -26,11 +31,7 @@ select,button,input,textarea{font:inherit}select,button{border:1px solid #aabbb2
 </div>
 <div class="workspace" id="workspace">
 <section class="pane" id="guidePane" aria-labelledby="guideHeading">
-<div class="pane-head"><h2 id="guideHeading">Revision guide</h2><a id="openGuide" target="_blank" rel="noopener">Open separately</a></div>
-<div class="guide-tools">
-<label for="compact">Use current compact guide HTML (optional)</label><input id="compact" type="file" accept=".html,.htm,text/html">
-<p id="guideStatus" class="muted">Existing published unit PDF shown until the current compact guide is selected.</p>
-</div>
+<div class="pane-head"><h2 id="guideHeading">Revision guide</h2><span id="guideUnit" class="muted"></span></div>
 <iframe id="guide" title="Revision guide for selected unit" sandbox="allow-scripts allow-downloads"></iframe>
 </section>
 <section class="pane" aria-labelledby="practiceHeading">
@@ -46,11 +47,12 @@ select,button,input,textarea{font:inherit}select,button{border:1px solid #aabbb2
 </div></section></div></main>
 <script type="module">
 import {createRevisionPracticeIndex} from "./j277-practice-read-model.mjs";
+import {j277RevisionConfig} from "./j277-revision-config.mjs";
 const $=id=>document.getElementById(id);
 const local=["localhost","127.0.0.1","[::1]"].includes(location.hostname);
 const path=p=>new URL("../../"+p,import.meta.url).href;
 const get=async p=>{const r=await fetch(path(p),{cache:"no-store"});if(!r.ok)throw Error(p+" ("+r.status+")");return r.text();};
-const state={unit:"1.1",mode:"recall",position:0,guideUrl:null,guideUnits:new Set(),model:null,guides:null,items:[],independent:false};
+const state={unit:"1.1",mode:"recall",position:0,guideUrl:null,guideUnits:new Set(),model:null,items:[],independent:false};
 const setText=(id,s)=>{$(id).textContent=s;};
 const hasData=s=>{if(!s?.trim())return false;try{const v=JSON.parse(s);return Array.isArray(v)?v.length>0:!!v;}catch{return true;}};
 function optionsFor(r){if(r.format==="true_false")return /^(true|false)$/i.test(r.answer)?["True","False"]:null;if(r.format!=="mcq")return null;try{const a=JSON.parse(r.options_json);return Array.isArray(a)&&a.length>=2&&a.every(x=>typeof x==="string")&&a.some(x=>x===r.answer)?a:null;}catch{return null;}}
@@ -62,12 +64,9 @@ function eligible(item){
  return r.format==="constructed_response"&&!r.question_code;
 }
 function guide(){
- const unit=state.guides.units[state.unit];
- const usingCompact=state.guideUrl&&state.guideUnits.has(state.unit);
- const url=usingCompact?state.guideUrl+"#S"+state.unit:path("revision/j277/guides/"+unit.file);
- if(usingCompact){$("guide").setAttribute("sandbox","allow-scripts allow-downloads");$("openGuide").removeAttribute("href");$("openGuide").hidden=true;}else{$("guide").removeAttribute("sandbox");$("openGuide").href=url;$("openGuide").hidden=false;}
- $("guide").src=url;
- setText("guideStatus",usingCompact?"Current compact HTML selected · unit "+state.unit:"Published unit PDF (fallback) · "+unit.edition);
+ if(!state.guideUrl||!state.guideUnits.has(state.unit))throw Error("Current compact guide unit unavailable");
+ $("guide").src=state.guideUrl+"#S"+state.unit;
+ setText("guideUnit",state.unit+" · "+j277RevisionConfig.sections.find(s=>s.id===state.unit).title);
 }
 function switchUnit(){state.unit=$("unit").value;state.position=0;guide();show();}
 function show(){
@@ -105,24 +104,27 @@ async function compactFile(){
  const file=$("compact").files[0];if(!file)return;
  try{
  const raw=await file.text();const doc=new DOMParser().parseFromString(raw,"text/html");
- const units=new Set(Object.keys(state.guides.units).filter(u=>doc.getElementById("S"+u)));
- if(units.size!==11)throw Error("Expected all eleven compact guide unit sections.");
+ const expected=j277RevisionConfig.sections.map(s=>s.id);
+ const units=new Set(expected.filter(u=>doc.getElementById("S"+u)?.tagName==="SECTION"));
+ const source=doc.querySelector("main > p.note")?.textContent||"";
+ if(units.size!==expected.length||!/^OCR J277 · Teacher review only · Source snapshot [0-9a-f]{40}$/.test(source.trim()))throw Error("Expected the database-derived J277 compact guide with all eleven units and a source snapshot.");
+ for(const u of units){const section=doc.getElementById("S"+u);if(!section.querySelector(".ref")||!Array.from(section.querySelectorAll("h3")).some(h=>h.textContent==="Essential Knowledge"))throw Error("Missing central content references in unit "+u);}
  const base=doc.createElement("base");base.href=new URL("./",import.meta.url).href;doc.head.prepend(base);
  const url=URL.createObjectURL(new Blob(["<!doctype html>"+doc.documentElement.outerHTML],{type:"text/html"}));
- if(state.guideUrl)URL.revokeObjectURL(state.guideUrl);state.guideUrl=url;state.guideUnits=units;guide();
+ if(state.guideUrl)URL.revokeObjectURL(state.guideUrl);state.guideUrl=url;state.guideUnits=units;guide();show();$("guideSetup").hidden=true;$("app").hidden=false;
  }catch(err){setText("guideStatus","Guide not loaded: "+err.message);}
 }
 async function init(){
  if(!local){setText("notice","This review page runs only from a local repository server. The student revision pages are unchanged.");return;}
  try{
- const [retrievalCsv,examCsv,coverageCsv,selection,guides]=await Promise.all([
- get("data/database/do_now.csv"),get("data/exam-questions/j277-rhs-practice-drafts.csv"),get("data/database/j277_specification_coverage.csv"),get("tools/revision/j277-exam-selection.json"),get("revision/j277/guides/unit-pdfs.json")]);
- state.model=createRevisionPracticeIndex({retrievalCsv,examCsv,coverageCsv,examSelection:JSON.parse(selection)});state.guides=JSON.parse(guides);
- for(const [u,v] of Object.entries(state.guides.units)){if(!state.model.byUnit[u])throw Error("Unknown guide unit "+u);$("unit").add(new Option(u+" – "+v.title,u));}
+ const [retrievalCsv,examCsv,coverageCsv,selection]=await Promise.all([
+ get("data/database/do_now.csv"),get("data/exam-questions/j277-rhs-practice-drafts.csv"),get("data/database/j277_specification_coverage.csv"),get("tools/revision/j277-exam-selection.json")]);
+ state.model=createRevisionPracticeIndex({retrievalCsv,examCsv,coverageCsv,examSelection:JSON.parse(selection)});
+ for(const {id,title} of j277RevisionConfig.sections){if(!state.model.byUnit[id])throw Error("Unknown guide unit "+id);$("unit").add(new Option(id+" – "+title,id));}
  $("unit").value=state.unit;$("unit").addEventListener("change",switchUnit);$("recall").onclick=()=>mode("recall");$("exam").onclick=()=>mode("exam");$("attempt").addEventListener("submit",answer);
  $("previous").onclick=()=>{state.position--;show();};$("next").onclick=()=>{state.position++;show();};$("compact").addEventListener("change",compactFile);
  $("guideToggle").onclick=()=>{state.independent=!state.independent;$("guidePane").hidden=state.independent;$("workspace").classList.toggle("independent",state.independent);$("guideToggle").textContent=state.independent?"Show guide":"Hide guide";$("guideToggle").setAttribute("aria-pressed",String(state.independent));};
- setText("state","Central source records loaded · local preview");guide();show();$("app").hidden=false;
+ setText("state","Central source records loaded · local preview");$("guideSetup").hidden=false;
  }catch(err){setText("notice","Unable to load central revision sources: "+err.message);}
 }
 init();
