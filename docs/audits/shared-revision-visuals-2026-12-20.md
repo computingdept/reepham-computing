@@ -1,0 +1,2 @@
+# Shared revision SVG presentation
+The existing visual placement and sequence styling now accept course-specific configuration. Source relationships, fingerprints, owner pointers, completeness checks and review status remain enforced. Original lesson animation rendering and projection remain J277-specific until a real H446 asset requires adaptation. Synthetic H446 fixture and existing whole-guide regression are required. No educational content, original SVG or H446 database changes. Validation pending.

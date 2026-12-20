@@ -1,0 +1,88 @@
+name: H446 compact revision print review
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/h446-compact-revision-print-review.yml'
+      - 'tools/revision/preview-compact-h446.mjs'
+      - 'tools/revision/print-compact-h446.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Regenerate guide from current central records
+        run: |
+          mkdir -p qa-output/h446-compact-revision
+          node tools/revision/preview-compact-h446.mjs . docs/audits/h446-compact-print-build.html qa-output/h446-compact-revision/build-audit.json "$(git rev-parse HEAD)"
+          cp docs/audits/h446-compact-print-build.html qa-output/h446-compact-revision/guide.html
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          out=Path('qa-output/h446-compact-revision')
+          audit=json.loads((out/'build-audit.json').read_text())
+          previous=json.loads(Path('docs/audits/h446-compact-central-preview-audit.json').read_text())
+          live=Path('docs/audits/h446-compact-central-preview.html').read_text()
+          fresh=(out/'guide.html').read_text()
+          assert len(audit['sections'])==8
+          assert len(audit['marking_presentation'])==46
+          assert audit['marking_presentation']==previous['marking_presentation']
+          assert audit['consolidation']==previous['consolidation']
+          assert audit['sections']==previous['sections']
+          assert fresh.replace(audit['source_commit'],previous['source_commit'])==live, 'Fresh guide differs from online review snapshot'
+          print('PASS: fresh database-generated H446 HTML matches online review except source commit')
+          PY
+      - name: Install print renderer
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python -m pip install pymupdf==1.26.4
+      - name: Generate printable guide
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/h446-print-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          node tools/revision/print-compact-h446.cjs
+      - name: Check A4 pagination and model answers
+        run: |
+          python - <<'PY'
+          import fitz,json,re
+          from pathlib import Path
+          out=Path('qa-output/h446-compact-revision')
+          with fitz.open(out/'H446_Revision_Guide_REVIEW.pdf') as pdf:
+              texts=[]
+              blanks=[]
+              for i,p in enumerate(pdf):
+                  assert abs(p.rect.width-595.28)<3 and abs(p.rect.height-841.89)<3,(i+1,'not A4')
+                  text=p.get_text(clip=fitz.Rect(0,40,p.rect.width,p.rect.height-40))
+                  texts.append(text)
+                  if not text.strip() and not p.get_images() and not p.get_drawings():
+                      blanks.append(i+1)
+                  if i in (0,1,len(pdf)//2,len(pdf)-1) or ('Levels of response' in text and i<20):
+                      p.get_pixmap(matrix=fitz.Matrix(1.2,1.2),alpha=False).save(out/f'page-{i+1:03d}.png')
+              body=' '.join(' '.join(texts).split())
+              assert body.count('illustrative model marks')==29,'Missing point-marked model'
+              assert body.count('Levels of response')==14,'Missing banded response'
+              for title in ['Exam Overview','Key Vocabulary','Essential Knowledge','Worked Examples','Exam Practice','Model Answers and Marking Guidance']:
+                  assert title in body,title
+              report={'pages':len(pdf),'a4':True,'possible_blank_pages':blanks,'point_marked_answers':29,'banded_answers':14,'manual_visual_review_required':True}
+              (out/'pdf-audit.json').write_text(json.dumps(report,indent=2))
+              print('H446 PDF AUDIT',json.dumps(report))
+              assert not blanks,'Possible blank PDF page'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h446-revision-guide-review
+          path: qa-output/h446-compact-revision/
+          if-no-files-found: warn

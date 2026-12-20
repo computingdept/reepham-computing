@@ -1,0 +1,187 @@
+name: J277 compact revision print review
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/j277-compact-revision-print-review.yml'
+      - 'tools/revision/print-compact-j277.cjs'
+      - 'tools/revision/preview-compact-j277.mjs'
+      - 'tools/revision/shared/**'
+      - 'tools/revision/j277-revision-config.mjs'
+      - 'tools/revision/j277-*.json'
+      - 'tools/revision/verify-compact-j277-cascade.py'
+      - 'tools/revision/verify-compact-j277-dependencies.py'
+      - 'assets/revision/j277-animation-stages.js'
+      - 'assets/revision/revision-navigation.js'
+      - 'assets/rhs-youdo/**'
+      - 'data/database/lessons.csv'
+      - 'data/database/j277_specification_coverage.csv'
+      - 'data/database/objectives.csv'
+      - 'data/database/new_learning.csv'
+      - 'data/database/vocabulary.csv'
+      - 'data/database/i_do.csv'
+      - 'data/database/we_do.csv'
+      - 'data/database/command_words.csv'
+      - 'data/database/visual_assets.csv'
+      - 'data/database/assessment_components.csv'
+      - 'data/exam-questions/j277-rhs-practice-drafts.csv'
+      - 'data/exam-questions/exam-feedback-pilot.json'
+      - 'data/exam-questions/banded-response-preview.json'
+      - 'data/exam-questions/visual-marking-config.json'
+      - 'assets/j277/exam-figures/**'
+      - 'lessons/j277/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Clean build from current main with reviewed selection controls
+        run: |
+          mkdir -p qa-output/j277-compact-revision
+          CURRENT=$(git rev-parse HEAD)
+          TEACHING_REVIEW=$(node -p "require('./tools/revision/j277-compact-model-selection.json').source_commit")
+          VISUAL_REVIEW=$(node -p "require('./tools/revision/j277-central-visual-selection.json').source_commit")
+          echo "Current source: $CURRENT"
+          for REVIEW in "$TEACHING_REVIEW" "$VISUAL_REVIEW"; do
+            git cat-file -e "$REVIEW^{commit}"
+            if git merge-base --is-ancestor "$REVIEW" "$CURRENT"; then
+              echo "Reviewed source $REVIEW is an ancestor"
+            else
+              echo "Reviewed source $REVIEW is from a separate review branch; validating registered relationships against current main"
+            fi
+          done
+          git show "$TEACHING_REVIEW:data/database/j277-rollout-classification-2026-12-19.json" > "$RUNNER_TEMP/j277-review-controls.json"
+          git worktree add --detach "$RUNNER_TEMP/j277-current" "$CURRENT"
+          node tools/revision/preview-compact-j277.mjs "$RUNNER_TEMP/j277-current" docs/audits/j277-compact-print-build.html qa-output/j277-compact-revision/build-audit.json "$CURRENT" "$RUNNER_TEMP/j277-current" "$CURRENT" --refresh-reviewed-selection "$RUNNER_TEMP/j277-review-controls.json"
+          cp docs/audits/j277-compact-print-build.html qa-output/j277-compact-revision/clean-build.html
+          python tools/revision/verify-compact-j277-cascade.py "$RUNNER_TEMP/j277-current" "$RUNNER_TEMP/j277-current" "$CURRENT" "$CURRENT" --refresh-reviewed-selection "$RUNNER_TEMP/j277-review-controls.json"
+          python tools/revision/verify-compact-j277-dependencies.py "$RUNNER_TEMP/j277-current" "$CURRENT" "$RUNNER_TEMP/j277-review-controls.json"
+      - name: Shared base regression against last verified J277 generator
+        run: |
+          set -eu
+          CURRENT=$(git rev-parse HEAD)
+          OLD="44eab7d1f85c30257da36082c0e007a049953beb"
+          LEGACY=tools/revision/.revision-legacy-regression.mjs
+          trap 'rm -f "$LEGACY" qa-output/j277-compact-revision/legacy.html qa-output/j277-compact-revision/legacy.json' EXIT
+          git show "$OLD:tools/revision/preview-compact-j277.mjs" > "$LEGACY"
+          node "$LEGACY" "$RUNNER_TEMP/j277-current" qa-output/j277-compact-revision/legacy.html qa-output/j277-compact-revision/legacy.json "$CURRENT" "$RUNNER_TEMP/j277-current" "$CURRENT" --refresh-reviewed-selection "$RUNNER_TEMP/j277-review-controls.json"
+          python - <<'PY'
+          from pathlib import Path
+          out=Path('qa-output/j277-compact-revision')
+          new=(out/'clean-build.html').read_text()
+          navigation='<script data-revision-navigation="true">'+Path('assets/revision/revision-navigation.js').read_text()+'</script>'
+          assert new.count(navigation)==1
+          assert new.replace(navigation,'')==(out/'legacy.html').read_text(),'Teaching output changed beyond navigation'
+          PY
+          cmp qa-output/j277-compact-revision/legacy.json qa-output/j277-compact-revision/build-audit.json
+          node tools/revision/shared/verify-revision-base.mjs
+          node tools/revision/shared/verify-revision-assessment.mjs
+          node tools/revision/shared/verify-revision-visuals.mjs
+          echo "PASS: J277 HTML unchanged apart from navigation; audit byte-identical"
+      - name: Install Chromium and PDF inspection tools
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python -m pip install pymupdf==1.26.4
+      - name: Generate full PDF with all answers and visual stages
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/j277-print-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          # Compare old and new layouts on the identical current HTML, without changing source data.
+          BASELINE=qa-output/j277-compact-revision/layout-baseline
+          mkdir -p "$BASELINE"
+          cp qa-output/j277-compact-revision/build-audit.json "$BASELINE/build-audit.json"
+          git show 7230906394217f36414eb86a229be0d1274525d8:tools/revision/shared/revision-print.cjs > tools/revision/shared/.layout-baseline.cjs
+          sed 's@./shared/revision-print.cjs@./shared/.layout-baseline.cjs@' tools/revision/print-compact-j277.cjs > tools/revision/.layout-baseline.cjs
+          J277_REVIEW_OUT="$BASELINE" node tools/revision/.layout-baseline.cjs
+          rm tools/revision/.layout-baseline.cjs tools/revision/shared/.layout-baseline.cjs
+          node tools/revision/print-compact-j277.cjs
+          python - <<'PY'
+          import fitz,json,collections,unicodedata
+          from pathlib import Path
+          out=Path('qa-output/j277-compact-revision')
+          name='J277_Complete_Revision_Guide_REVIEW.pdf'
+          def inventory(file):
+              with fitz.open(file) as pdf:
+                  text=''.join(p.get_text(clip=fitz.Rect(0,40,p.rect.width,p.rect.height-40)) for p in pdf)
+                  chars=collections.Counter(c for c in unicodedata.normalize('NFKC',text) if not c.isspace())
+                  return len(pdf),chars
+          old,old_text=inventory(out/'layout-baseline'/name)
+          new,new_text=inventory(out/name)
+          assert new<=old,(old,new,'page count increased')
+          assert new_text==old_text,('PDF character inventory differs',dict(old_text-new_text),dict(new_text-old_text))
+          report={'baseline_pages':old,'refined_pages':new,'pages_saved':old-new,'body_character_inventory_identical':True,'same_current_html':True,'manual_visual_review_required':True}
+          (out/'layout-audit.json').write_text(json.dumps(report,indent=2))
+          print('LAYOUT AUDIT',json.dumps(report))
+          PY
+          # Candidate is never published; same browser/PDF renderer and inventory checks.
+          cp qa-output/j277-compact-revision/dependency-test/candidate.html docs/audits/j277-compact-dependency-test.html
+          J277_REVIEW_OUT=qa-output/j277-compact-revision/dependency-test J277_REVIEW_HTML=docs/audits/j277-compact-dependency-test.html node tools/revision/print-compact-j277.cjs
+          python - <<'PY'
+          import fitz,json,shutil
+          from pathlib import Path
+          out=Path('qa-output/j277-compact-revision')
+          p=out/'dependency-audit.json'
+          report=json.loads(p.read_text())
+          with fitz.open(out/'dependency-test/J277_Complete_Revision_Guide_REVIEW.pdf') as pdf:
+              text=' '.join(page.get_text() for page in pdf)
+              for check in report['checks']:
+                  if 'marker' in check:
+                      assert check['marker'] in text,check['check']
+                      check['status']='propagated_to_html_and_pdf'
+          report['pdf_validation_pending']=False
+          p.write_text(json.dumps(report,indent=2))
+          shutil.rmtree(out/'dependency-test')
+          Path('docs/audits/j277-compact-dependency-test.html').unlink()
+          print('PASS: all seven markers visible in regenerated PDF; test resources discarded')
+          PY
+      - name: Audit PDF and render representative pages
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import fitz
+          out=Path('qa-output/j277-compact-revision')
+          pdf=fitz.open(out/'J277_Complete_Revision_Guide_REVIEW.pdf')
+          assert len(pdf)>11
+          pages=[]
+          texts=[]
+          for i,p in enumerate(pdf):
+              s=p.get_text()
+              texts.append(s)
+              assert abs(p.rect.width-595.28)<3 and abs(p.rect.height-841.89)<3,(i+1,'not A4')
+              body=[b for b in p.get_text('blocks') if b[1]>35 and b[3]<805 and str(b[4]).strip()]
+              pages.append({'page':i+1,'text_chars':len(s),'body_blocks':len(body),'drawings':len(p.get_drawings()),'images':len(p.get_images())})
+          all_text='\n'.join(texts)
+          for key in ('Exam Overview','J277/01','J277/02','Exam Technique and Command Words','Systems architecture','Boolean logic','Programming languages and IDEs'):
+              assert key in all_text,key
+          assert all_text.count('illustrative model marks')==49,'missing point marked answer text'
+          for i in range(len(pdf)):
+              if i in (0,1,len(pdf)//2,len(pdf)-1) or any(k in texts[i] for k in ('Classify OS management tasks','Combined-logic truth table','FLOODLIGHT','Not enough tickets')):
+                  pdf[i].get_pixmap(matrix=fitz.Matrix(1.15,1.15),alpha=False).save(out/f'page-{i+1:03d}.png')
+          report={'pages':len(pdf),'a4':True,'pages_with_no_body_text':[p['page'] for p in pages if p['body_blocks']==0],'page_details':pages,'manual_visual_review_required':True}
+          (out/'pdf-audit.json').write_text(json.dumps(report,indent=2))
+          print('PDF PAGES',len(pdf),'POSSIBLE BLANK PAGES',report['pages_with_no_body_text'])
+          assert not report['pages_with_no_body_text'],'Possible blank PDF page'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: j277-complete-revision-guide-review
+          path: |
+            qa-output/j277-compact-revision/
+            !qa-output/j277-compact-revision/dependency-test/**
+          if-no-files-found: warn
