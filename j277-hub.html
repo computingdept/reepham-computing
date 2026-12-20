@@ -206,7 +206,8 @@ body.course-hub .course-nav .j277-skills-nav:focus-visible{
   <div id="j277RevisionPilot" class="rhsc-practice-group" hidden>
     <h3>Paper 1<span>Computer Systems</span></h3>
     <div class="rhsc-practice-grid">
-      <a class="rhsc-practice-tile" href="tools/revision/j277-practice-preview.html" aria-label="Open 1.1 Systems Architecture revision pilot"><span class="rhsc-practice-label"><span class="rhsc-practice-name">1.1 Systems Architecture</span><span class="rhsc-practice-code">Guide and practice · teacher pilot</span></span><span class="rhsc-practice-arrow" aria-hidden="true">›</span></a>
+      <a class="rhsc-practice-tile" href="tools/revision/j277-practice-preview.html?unit=1.1" aria-label="Open 1.1 Systems Architecture revision pilot"><span class="rhsc-practice-label"><span class="rhsc-practice-name">1.1 Systems Architecture</span><span class="rhsc-practice-code">Guide and practice · teacher pilot</span></span><span class="rhsc-practice-arrow" aria-hidden="true">›</span></a>
+      <a class="rhsc-practice-tile" href="tools/revision/j277-practice-preview.html?unit=1.2" aria-label="Open 1.2 Memory and Storage revision pilot"><span class="rhsc-practice-label"><span class="rhsc-practice-name">1.2 Memory and Storage</span><span class="rhsc-practice-code">Guide and practice · teacher pilot</span></span><span class="rhsc-practice-arrow" aria-hidden="true">›</span></a>
     </div>
   </div>
 </section>
@@ -529,7 +530,7 @@ if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
   fetch('docs/audits/j277-compact-print-build.html',{method:'HEAD',cache:'no-store'}).then(response=>{
     if(!response.ok)return;
     document.getElementById('j277RevisionPilot').hidden=false;
-    document.getElementById('j277RevisionStatus').textContent='Review the new combined revision workspace for unit 1.1.';
+    document.getElementById('j277RevisionStatus').textContent='Review the new combined revision workspace for units 1.1 and 1.2.';
   }).catch(()=>{});
 }
 </script>
