@@ -217,6 +217,60 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
     knowledgeReport.connected.push(order);knowledgeReport.changed+=changes.length;edits.push(...changes);
    }catch(e){knowledgeReport.retained.push({order,reason:String(e.message)});}
   }
+
+  // A composite teaching_text field is a flattened capture, not a markup
+  // template. Resolve its original stage once and permit a change within
+  // exactly one prose text node, preserving the other nodes and visuals.
+  // Multi-node rewrites require an explicit structured source and stay held.
+  const compositeReport=extra.new_learning_composite={connected:[],retained:[],changed:0};
+  const omitText="h1,h2,h3,.phase-tag,.nl-stage-label,.nl-stage-count,svg,pre,table,img,iframe,canvas,button,input,script,style,video,audio,object,embed";
+  const stageChunks=stage=>{
+   const walker=stage.ownerDocument.createTreeWalker(stage,4),chunks=[];
+   for(let n=walker.nextNode();n;n=walker.nextNode()){
+    if(!norm(n.textContent)||n.parentElement.closest(omitText))continue;
+    const editable=!n.parentElement.closest("code,a,[contenteditable],[role=button],[tabindex],[onclick],[onkeydown]");
+    chunks.push({node:n,value:norm(n.textContent),editable,tag:n.parentElement.tagName});
+   }
+   return chunks;
+  };
+  for(const r of tables.new_learning.filter(r=>!register[id][2].some(([o])=>o===Number(r.stage_order))&&!knowledgeReport.connected.includes(Number(r.stage_order)))){
+   const order=Number(r.stage_order),changes=[];
+   try{
+    const title=norm(r.stage_title);
+    need(r.source_path===path.slice(1)&&r.source_blob_sha===provenance.authoring_blob_sha[id]&&title&&norm(r.teaching_text)&&r.source_kind==="static_html"&&r.status==="source_extracted_audit_pending","Specialist or stale knowledge source");
+    need(tables.new_learning.filter(x=>norm(x.stage_title)===title).length===1,"Duplicate knowledge heading");
+    const stageOf=d=>{
+     const hs=q(d,"#new-learning h2").filter(n=>norm(n.textContent)===title);
+     need(hs.length===1,"Knowledge heading identity changed");
+     const h=hs[0],stage=h.closest(".nl-stage")||h.closest("article")||h.closest(".lesson-pane13,.h13-pane,.model-card,.nl-reference,.nl-explanation");
+     need(stage&&q(stage,"h2").length===1&&!stage.querySelector("iframe,canvas,button,input,[contenteditable]"),"Specialist stage boundary retained");
+     return stage;
+    };
+    const before=stageOf(original),after=stageOf(doc);
+    need(!register[id][2].some(([,i])=>ap[i]&&before.contains(ap[i])),"Already registered paragraph");
+    const a=stageChunks(before),b=stageChunks(after);
+    need(a.length>=2&&a.length===b.length&&a.every((x,i)=>x.value===b[i].value&&x.tag===b[i].tag&&x.editable===b[i].editable),"Composite runtime text identity changed");
+    const base=a.map(x=>x.value).join(" "),value=norm(r.teaching_text);
+    // Capture joins stripped text nodes with spaces, including inline
+    // formatting. Do not guess other serialization formats.
+    if(base!==value){
+     const matches=[];
+     for(let i=0;i<a.length;i++){
+      if(!a[i].editable)continue;
+      const prefix=a.slice(0,i).map(x=>x.value).join(" ")+(i?" ":""),suffix=(i<a.length-1?" ":"")+a.slice(i+1).map(x=>x.value).join(" ");
+      if(!value.startsWith(prefix)||!value.endsWith(suffix)||value.length<=prefix.length+suffix.length)continue;
+      const replacement=value.slice(prefix.length,value.length-suffix.length);
+      if(replacement!==a[i].value&&norm(replacement)===replacement)matches.push({i,replacement});
+     }
+     need(matches.length===1,"Multi-node or ambiguous composite edit retained");
+     const {i,replacement}=matches[0],target=b[i].node;
+     const leading=target.textContent.match(/^\s*/)[0],trailing=target.textContent.match(/\s*$/)[0];
+     changes.push(()=>{target.textContent=leading+replacement+trailing;});
+    }
+    need(a[0].editable,"Composite starts with non-editable content");
+    compositeReport.connected.push(order);compositeReport.changed+=changes.length;edits.push(...changes);
+   }catch(e){compositeReport.retained.push({order,reason:String(e.message)});}
+  }
   // Reuse the exact stage placements from the earlier authored audit.
   // Only the registered prose body is replaceable. Heading, code, artwork,
   // stage count and reference prompt remain in their original owner.
