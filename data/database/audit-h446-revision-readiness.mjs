@@ -150,6 +150,55 @@ for(const v of tables.visual_assets){
 assert.equal(visualRows.length,tables.visual_assets.length);
 const visualRelationships={records:visualRows.length,unique_ids:visualIds.size,unique_lesson_locators:visualLocators.size,phases:count(visualRows,"phase"),relationship_states:count(visualRows,"relationship_state"),preservation_behaviour:count(visualRows,"behaviour"),capture_qa_states:count(visualRows,"capture_qa_status"),linked_targets:visualRows.filter(r=>r.linked_target_exists===true).length,distinct_fingerprints:fingerprintGroups.size,repeated_fingerprint_groups:[...fingerprintGroups.values()].filter(g=>g.length>1).length,issues:visualIssues,policy:"Each original occurrence retains its lesson, phase, example/stage locator and behaviour. Stage keys are candidates only; repeated fingerprints are not automatic deduplication. Browser parity, animation playback and publication not certified."};
 
+// Whole-course validation: reconcile all taught routes and cross-table references.
+// This is a structural source snapshot, not approval of retained or proposed material.
+const wholeIssues=[], wholeRows=[];
+const retrievalById=new Map();
+for(const r of tables.do_now){
+ if(!r.question_id||retrievalById.has(r.question_id))wholeIssues.push({lesson:r.lesson_id,issue:"duplicate_retrieval_id",id:r.question_id});
+ retrievalById.set(r.question_id,r);
+ try{const payload=JSON.parse(r.source_record_json);if(!payload||typeof payload!=="object"||Array.isArray(payload))throw Error("invalid payload");}
+ catch{wholeIssues.push({lesson:r.lesson_id,issue:"invalid_retrieval_payload",id:r.question_id});}
+}
+const sequenceByYear=new Map();
+for(const l of taught){const a=sequenceByYear.get(l.year_group)||[];a.push(l);sequenceByYear.set(l.year_group,a);}
+for(const [year,sequence] of sequenceByYear){
+ sequence.sort((a,b)=>Number(a.year_sequence)-Number(b.year_sequence));
+ for(const [i,l] of sequence.entries()){
+  if(Number(l.year_sequence)!==i+1||l.previous_taught_lesson_id!==(sequence[i-1]?.lesson_id||"")||l.next_taught_lesson_id!==(sequence[i+1]?.lesson_id||""))wholeIssues.push({lesson:l.lesson_id,year,issue:"invalid_taught_sequence"});
+ }
+}
+const expectedCatchup=["do_now","i_do","we_do","you_do","review"];
+const splitRefs=s=>String(s||"").split(";").map(x=>x.trim()).filter(Boolean);
+for(const l of taught){
+ const id=l.lesson_id, w=worklist.find(r=>r.lesson_id===id);
+ const retrieval=tables.do_now.filter(r=>r.lesson_id===id);
+ const catchup=tables.catchup.filter(r=>r.lesson_id===id).sort((a,b)=>Number(a.stage_order)-Number(b.stage_order));
+ const exit=exitRows.filter(r=>r.lesson_id===id);
+ const check=(ok,issue,extra={})=>{if(!ok)wholeIssues.push({lesson:id,issue,...extra});};
+ check(!!l.source_path&&existsSync(l.source_path),"missing_lesson_source");
+ check(retrieval.map(r=>r.question_number).sort().join(",")==="1,2,3,4","retrieval_slots");
+ check(catchup.map(r=>r.stage).join(",")===expectedCatchup.join(",")&&catchup.map(r=>r.stage_order).join(",")==="1,2,3,4,5","catchup_slots");
+ check(exit.length===1,"exit_ticket_identity");
+ for(const p of phases)check(w.counts[p]>0,"missing_core_phase",{phase:p});
+ check(w.counts.you_do>0,"missing_independent_practice");
+ for(const c of catchup){
+  for(const ref of splitRefs(c.preview_question_refs))check(retrievalById.get(ref)?.lesson_id===id,"invalid_catchup_retrieval_reference",{ref});
+  for(const [field,table,key] of [["preview_objective_orders","objectives","objective_order"],["preview_knowledge_orders","new_learning","stage_order"],["preview_vocabulary_pool_orders","vocabulary","term_order"]]){
+   for(const ref of splitRefs(c[field]))check(tables[table].filter(r=>r.lesson_id===id&&r[key]===ref).length===1,"invalid_catchup_core_reference",{field,ref});
+  }
+ }
+ const ownedCore=core.filter(r=>r.lesson_id===id);
+ const captured=occurrenceRows.filter(r=>r.lesson_id===id&&r.record_type==="exam_question");
+ const visuals=visualRows.filter(r=>r.lesson_id===id);
+ wholeRows.push({lesson_id:id,year_group:l.year_group,route:l.route_status,source:l.source_path,counts:w.counts,core_states:count(ownedCore,"state"),retrieval_ids:retrieval.map(r=>r.question_id),catchup_stages:catchup.map(c=>({stage:c.stage,review_status:c.review_status,protected:c.protected})),exit_state:exit[0]?.state??null,assessment_states:count(captured,"state"),visual_states:count(visuals,"relationship_state"),review_holds:{retained_core:ownedCore.filter(r=>r.state!=="registered_preview").length,unresolved_exam_occurrences:captured.filter(r=>r.state==="retained_authored_unresolved").length,visual_capture_review_pending:visuals.filter(r=>r.capture_qa_status==="review_pending").length,proposed_exit:exit[0]?.state==="proposed_summary_review"}});
+}
+assert.equal(wholeRows.length,300);
+assert.equal(new Set(wholeRows.map(r=>r.lesson_id)).size,300);
+const snapshotPaths=[db+"lessons.csv",...Object.keys(tables).map(t=>db+t+".csv"),db+"h446-exact-placement-provenance.json",db+"h446-exact-placement-register.deflate",base+"h446-rhs-practice-drafts.csv",base+"exam-feedback-pilot.json",base+"banded-response-preview.json",base+"alternative-programming-solutions.json",sources.h446Controller.path,...taught.map(l=>l.source_path),...visualRows.filter(r=>r.linked_target_exists).map(r=>r.linked_asset.split(/[?#]/)[0])];
+const snapshotSources=[...new Set(snapshotPaths)].sort().map(path=>({path,sha256:createHash("sha256").update(readFileSync(path)).digest("hex")}));
+const wholeCourse={lessons:wholeRows.length,year_groups:count(wholeRows,"year_group"),route_types:count(wholeRows,"route"),retrieval_records:retrievalById.size,catchup_stages:tables.catchup.length,lessons_with_visuals:wholeRows.filter(r=>r.counts.visual_assets>0).length,source_snapshot_files:snapshotSources.length,issues:wholeIssues,review_holds:{retained_core:wholeRows.reduce((n,r)=>n+r.review_holds.retained_core,0),unresolved_exam_occurrences:wholeRows.reduce((n,r)=>n+r.review_holds.unresolved_exam_occurrences,0),visual_capture_review_pending:wholeRows.reduce((n,r)=>n+r.review_holds.visual_capture_review_pending,0),proposed_exit:wholeRows.filter(r=>r.review_holds.proposed_exit).length,unclassified_bank_marking:questionRows.filter(r=>r.scheme_type==="unclassified").length},policy:"Structural baseline only. Review holds are explicit and must not be silently treated as approved. Source snapshot is evidence for a subsequent freeze decision; not a release or a browser-wide parity certification."};
+
 const summary={
  scope:{inventory_lessons:lessons.length,taught_lessons:taught.length,registered_ordinary_routes:Object.keys(reg).length,other_routes:lessons.length-taught.length},
  stored:Object.fromEntries(Object.entries(tables).map(([t,rs])=>[t,{records:rs.length,taught_records:rs.filter(r=>taughtIds.has(r.lesson_id)).length,lessons:new Set(rs.map(r=>r.lesson_id)).size}])),
@@ -164,6 +213,7 @@ const summary={
  core_relationships:{rows:core.length,by_table:Object.fromEntries(phases.map(p=>[p,count(core.filter(r=>r.table===p),"state")])),exit_states:count(exitRows,"state"),issues:coreIssues},
  assessment_relationships:assessmentRelationships,
  visual_relationships:visualRelationships,
+ whole_course:wholeCourse,
  defects,
  release_note:"Read-only inventory audit. Registered placements are not whole-course browser parity; original authored content remains. No automatic publication, no revision guide generation, no assertion of semantic equivalence."
 };
@@ -173,7 +223,10 @@ writeFileSync("qa-output/h446-revision-readiness/worklist.json",JSON.stringify(w
 writeFileSync("qa-output/h446-revision-readiness/core-relationships.json",JSON.stringify({records:core,exit_tickets:exitRows,issues:coreIssues},null,2)+"\n");
 writeFileSync("qa-output/h446-revision-readiness/assessment-relationships.json",JSON.stringify({questions:questionRows,placements:placementRows,occurrences:occurrenceRows,summary:assessmentRelationships},null,2)+"\n");
 writeFileSync("qa-output/h446-revision-readiness/visual-relationships.json",JSON.stringify({records:visualRows,repeated_fingerprints:[...fingerprintGroups.entries()].filter(([,ids])=>ids.length>1).map(([fingerprint,asset_ids])=>({fingerprint,asset_ids})),summary:visualRelationships},null,2)+"\n");
+writeFileSync("qa-output/h446-revision-readiness/whole-course-validation.json",JSON.stringify({lessons:wholeRows,sources:snapshotSources,summary:wholeCourse},null,2)+"\n");
 console.log("H446_DATABASE_COVERAGE "+JSON.stringify(summary));
 assert.equal(defects.length,0);
 assert.deepEqual(assessmentIssues,[]);
 assert.deepEqual(visualIssues,[]);
+assert.deepEqual(coreIssues,[]);
+assert.deepEqual(wholeIssues,[]);
