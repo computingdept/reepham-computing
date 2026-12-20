@@ -31,6 +31,7 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/j277-visual" "$VISUAL"
           node tools/revision/preview-compact-j277.mjs "$RUNNER_TEMP/j277-teaching" docs/audits/j277-compact-print-build.html qa-output/j277-compact-revision/build-audit.json "$TEACHING" "$RUNNER_TEMP/j277-visual" "$VISUAL"
           cp docs/audits/j277-compact-print-build.html qa-output/j277-compact-revision/clean-build.html
+          python tools/revision/verify-compact-j277-cascade.py "$RUNNER_TEMP/j277-teaching" "$RUNNER_TEMP/j277-visual" "$TEACHING" "$VISUAL"
       - name: Install Chromium and PDF inspection tools
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
