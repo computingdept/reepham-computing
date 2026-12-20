@@ -65,7 +65,8 @@ function guide(){
  const unit=state.guides.units[state.unit];
  const usingCompact=state.guideUrl&&state.guideUnits.has(state.unit);
  const url=usingCompact?state.guideUrl+"#S"+state.unit:path("revision/j277/guides/"+unit.file);
- $("guide").src=url;$("openGuide").href=url;
+ if(usingCompact){$("guide").setAttribute("sandbox","allow-scripts allow-downloads");$("openGuide").removeAttribute("href");$("openGuide").hidden=true;}else{$("guide").removeAttribute("sandbox");$("openGuide").href=url;$("openGuide").hidden=false;}
+ $("guide").src=url;
  setText("guideStatus",usingCompact?"Current compact HTML selected · unit "+state.unit:"Published unit PDF (fallback) · "+unit.edition);
 }
 function switchUnit(){state.unit=$("unit").value;state.position=0;guide();show();}
