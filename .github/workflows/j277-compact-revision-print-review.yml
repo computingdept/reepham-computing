@@ -64,6 +64,9 @@ jobs:
           done
           git show "$TEACHING_REVIEW:data/database/j277-rollout-classification-2026-12-19.json" > "$RUNNER_TEMP/j277-review-controls.json"
           git worktree add --detach "$RUNNER_TEMP/j277-current" "$CURRENT"
+          # The canonical generated HTML is now tracked for local revision testing.
+          # Remove it in the disposable CI checkout before the existing exclusive-write build.
+          rm -f docs/audits/j277-compact-print-build.html
           node tools/revision/preview-compact-j277.mjs "$RUNNER_TEMP/j277-current" docs/audits/j277-compact-print-build.html qa-output/j277-compact-revision/build-audit.json "$CURRENT" "$RUNNER_TEMP/j277-current" "$CURRENT" --refresh-reviewed-selection "$RUNNER_TEMP/j277-review-controls.json"
           cp docs/audits/j277-compact-print-build.html qa-output/j277-compact-revision/clean-build.html
           python tools/revision/verify-compact-j277-cascade.py "$RUNNER_TEMP/j277-current" "$RUNNER_TEMP/j277-current" "$CURRENT" "$CURRENT" --refresh-reviewed-selection "$RUNNER_TEMP/j277-review-controls.json"
