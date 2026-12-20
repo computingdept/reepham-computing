@@ -140,3 +140,15 @@ Four worked examples with all 16 selected written stages, four original comic-st
 | 2.4.1 | Seven of nine exact-spec exam-bank questions require source figure review (033, 098, 099, 153, 154, 211, 212). Only the two non-visual questions were selected. | Review the existing gate drawing and truth table answer artwork and marking annotations before approving them for revision. | Review | Open |
 | 2.4.1 | Existing AND alarm artwork is retained in full. The other selected worked examples have all written stages; their standalone runtime artwork does not match the registered visual labels or complete worked method. | Review original lesson runtime before including additional comic strips. | Low | Open |
 | 2.4.1 | NOT symbol rendered from registered lesson 145 original renderer, with NOT truth table explained in lesson 089 text; AND/OR truth tables and complete combined truth table are existing SVGs. | Review whether the existing two-row NOT table can be included visually. | Low | Open |
+
+## 2.5 Languages and IDEs
+
+Guide: [2.5 preview](j277-spec-led-2.5.html) · Draft committed; local teacher review pending.
+
+Two specification sections, five worked examples with all 21 selected written stages (five stored code stages, four original comic-strip stages), nine registered teaching figures, four existing exam questions and 14 existing marking ticks. No curriculum database edits.
+
+| Spec point | Finding | Suggested improvement | Priority | Status |
+| --- | --- | --- | --- | --- |
+| 2.5.1 | Question RHS-J277-086 requires source figure review. High-/low-level languages and compiler/interpreter comparisons are included. | Review existing question figure and answer annotation at final moderation. | Review | Open |
+| 2.5.2 | Question RHS-J277-102 requires source figure review. IDE facilities and the five-stage debugger code model are included. | Review existing question figure and answer annotation; inspect debugger stage readability. | Review | Open |
+| 2.5.1–2.5.2 | Single-image worked examples for lessons 091, 092 and 093 have complete written stages, but are not presented as generated comic sequences. | Review whether the existing single illustrations improve the worked examples and printable layout. | Low | Open |
