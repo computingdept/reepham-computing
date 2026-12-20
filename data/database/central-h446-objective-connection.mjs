@@ -149,7 +149,17 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
      need(ref&&liveRef,"Reference missing");
      const parts=n=>q(n,":scope > h2,:scope > p,:scope > .focus-code").map(x=>norm(x.textContent));
      const originalParts=parts(ref);
-     need(originalParts.length&&JSON.stringify(originalParts)===JSON.stringify(parts(liveRef))&&[""," "].some(sep=>norm(originalParts.join(sep))===norm(r.prompt)),"Reference identity changed");
+     const directReference=originalParts.length&&JSON.stringify(originalParts)===JSON.stringify(parts(liveRef))&&[""," "].some(sep=>norm(originalParts.join(sep))===norm(r.prompt));
+     // Older references contain multiple paragraphs or a passive table. The
+     // capture concatenates their text nodes rather than adding spaces.
+     // Never change these reference nodes or guess their relationship.
+     const referenceText=n=>{
+      const clone=n.cloneNode(true);
+      clone.querySelectorAll(".phase-tag,.ido-example-count,.wedo-example-count").forEach(c=>c.remove());
+      return norm(clone.textContent);
+     };
+     const compositeReference=!ref.querySelector("iframe,button,input,script,canvas,video,audio,[contenteditable]")&&ref.outerHTML===liveRef.outerHTML&&referenceText(ref)===norm(r.prompt);
+     need(directReference||compositeReference,"Reference identity changed");
      const ah=q(as,":scope > h2"),bh=q(bs,":scope > h2"),ap=q(as,"pre"),bp=q(bs,"pre");
      const labelSelector=".ido-step-label,.wedo-step-label";
      const excluded="svg,table,iframe,button,input,select,textarea,script,canvas,video,audio,img,object,embed,a,[contenteditable],[role=button],[tabindex],[onclick],[onkeydown],[data-classroom-zoom],.practice-grid,.answer-grid,.trace-table";
@@ -173,7 +183,7 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
       need(value===originalCode||value===originalCode.trim()||value.trim()!==originalCode.trim(),"Non-identical code whitespace retained");
       if(value!==originalCode&&value!==originalCode.trim())changes.push(()=>{target.textContent=value;});
      }
-     codeReport.connected.push({...key,layout:ap.every(n=>n.parentElement===as)?"direct":"nested_passive"});codeReport.changed+=changes.length;edits.push(...changes);
+     codeReport.connected.push({...key,layout:ap.every(n=>n.parentElement===as)?"direct":"nested_passive",reference:directReference?"direct":"exact_composite"});codeReport.changed+=changes.length;edits.push(...changes);
     }catch(e){codeReport.retained.push({...key,reason:String(e.message)});}
    }
   }
