@@ -168,3 +168,22 @@ Proposed 30-minute meeting narrative (including MIS):
 - Discussion and decisions (10 minutes): request permission to evaluate, named sponsorship, agreed protected capacity, willing teams, access, reviewers, costs and success measures; no rollout request.
 
 Primary presentation promise: teachers continue teaching; the development service connects and improves the curriculum behind the scenes, returning useful reviewed resources. No new routine teacher administration; not a promise of zero total workload or cost. Be transparent about net capacity versus cash-releasing savings and avoid unverified claims about impact. Keep detailed architecture and longer roadmap in backup material. Use tested demonstration outputs only or visibly identify illustrations. No slide deck or implementation change made by this checkpoint.
+
+## Discussion checkpoint — 20 December 2026: revision as curriculum quality assurance
+
+**The lesson is the driver. The revision guide is a lens on curriculum quality.** A specification-led revision guide should select, consolidate and present existing lesson knowledge, vocabulary, registered SVGs, worked examples and assessment in a form pupils can use independently, rather than become a separately maintained curriculum.
+
+Computing example: the initial H446 generated guide passed structural and print checks (136 A4 pages, 46 selected model answers, no reported blank pages or broken images), but teacher review found the lesson-by-lesson extraction difficult to revise from. A chat-only prototype of specification subpoint 1.1.1(a) then selected existing database definitions, registered original SVGs from Lessons 090 and 092, the Lesson 096 assembly example and question RHS-H446-001. The teacher preferred the resulting concise, specification-led presentation with school-standard vocabulary tables and mobile-first layout. This is an illustrative reviewed prototype, not a published replacement guide, evidence of pupil attainment or a completed whole-course audit.
+
+The proposed feedback loop:
+1. Teacher-led lessons establish the curriculum knowledge and source assets.
+2. A specification-led revision view selects existing records and exposes their relationships.
+3. Subject review distinguishes missing or inaccurate knowledge and unclear modelling from presentation-only issues such as repetition, organisation or excessive length.
+4. Verified curriculum weaknesses are proposed for correction in the original lesson-linked central records, with subject approval and version history.
+5. Directly connected outputs refresh from the approved source; semantic dependencies are flagged for review rather than silently changed.
+
+A weak revision guide is not proof of weak teaching. It can reveal potential curriculum gaps, but it can also reveal a poor selection or presentation process. Classroom effectiveness and pupil learning require separate evidence.
+
+**January CEO discussion:** use this as an educational rationale alongside the existing “improve once, benefit everywhere” demonstration. The opportunity is a continuous subject-led improvement cycle, not just faster resource production: one useful pupil resource can help expose a weakness, and an approved improvement at source can benefit multiple connected resources. Curriculum leadership retains ownership of intent and quality; technology supports review and implementation. Evaluate actual coverage, resource usability, teacher review effort and pupil benefit before claiming impact or workload savings.
+
+Keep the existing 30-minute meeting scope and permission-to-evaluate ask. No new software work, database migration, lesson changes, live assessment changes or additional pilot commitments are authorized by this checkpoint.
