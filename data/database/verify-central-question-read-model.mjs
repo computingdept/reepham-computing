@@ -34,13 +34,13 @@ export function validate(inputs) {
     if(e.answers[0].annotation)assert.ok(Object.isFrozen(e.answers[0].annotation.config));
   }
   const count=kind=>bank.filter(e=>e.marking_scheme.scheme_type===kind).length;
-  assert.equal(count("point"),370);assert.equal(count("banded"),34);
-  assert.equal(count("unclassified"),231);
+  assert.equal(count("point"),378);assert.equal(count("banded"),34);
+  assert.equal(count("unclassified"),223);
   assert.equal(bank.filter(e=>e.feedback).length,446);
 
-  // The nine added H446 preview configurations are tied to unchanged answer
+  // The seventeen added H446 preview configurations are tied to unchanged answer
   // fingerprints and unique mark anchors. No bank wording or tariff changes.
-  for(const id of ["011","102","186","187","194","273","347","351","359"].map(n=>"RHS-H446-"+n)){
+  for(const id of ["011","102","186","187","194","273","347","351","359","019","023","079","101","103","104","272","349"].map(n=>"RHS-H446-"+n)){
     const e=model.getQuestion(id);
     assert.equal(e.marking_scheme.scheme_type,"point");
     assert.equal(e.renderer_record.visual_status,"not_required");
@@ -80,7 +80,7 @@ export function validate(inputs) {
   copied.points.records[first].fingerprint="tampered";
   assert.equal(isolated.getQuestion(first).answers[0].annotation.config.fingerprint,before);
   return {bankQuestions:635,originalQuestions:5,primaryAnswers:640,alternatives:15,
-    pointBankQuestions:370,bandedBankQuestions:34,unclassifiedBankQuestions:231,
+    pointBankQuestions:378,bandedBankQuestions:34,unclassifiedBankQuestions:223,
     eligibleExistingFeedback:446,negativeChecks:7,sourceMutationIsolation:true};
 }
 
