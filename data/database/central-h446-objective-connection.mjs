@@ -150,15 +150,17 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
      const parts=n=>q(n,":scope > h2,:scope > p,:scope > .focus-code").map(x=>norm(x.textContent));
      const originalParts=parts(ref);
      need(originalParts.length&&JSON.stringify(originalParts)===JSON.stringify(parts(liveRef))&&[""," "].some(sep=>norm(originalParts.join(sep))===norm(r.prompt)),"Reference identity changed");
-     const ah=q(as,":scope > h2"),bh=q(bs,":scope > h2"),ap=q(as,":scope > pre"),bp=q(bs,":scope > pre");
+     const ah=q(as,":scope > h2"),bh=q(bs,":scope > h2"),ap=q(as,"pre"),bp=q(bs,"pre");
      const labelSelector=".ido-step-label,.wedo-step-label";
-     const childrenOk=n=>[...n.children].every(c=>c.matches("h2,pre,p,.key-result,.ido-step-label,.wedo-step-label")&&!c.querySelector("svg,table,iframe,button,input,script,canvas,video,audio,[contenteditable]"));
-     need(ah.length===1&&bh.length===1&&ap.length===codes.length&&bp.length===ap.length&&childrenOk(as)&&childrenOk(bs)&&plain(ah[0])&&norm(ah[0].textContent)===norm(bh[0].textContent),"Complex stage layout retained");
+     const excluded="svg,table,iframe,button,input,select,textarea,script,canvas,video,audio,img,object,embed,a,[contenteditable],[role=button],[tabindex],[onclick],[onkeydown],[data-classroom-zoom],.practice-grid,.answer-grid,.trace-table";
+     const passive=n=>!n.querySelector(excluded)&&[...n.querySelectorAll("*")].every(c=>c.matches("div,section,h2,h3,h4,p,pre,code,span,strong,b,em,i,small,ul,ol,li,br,samp,kbd,sub,sup,mark"));
+     need(ah.length===1&&bh.length===1&&ap.length===codes.length&&bp.length===ap.length&&passive(as)&&passive(bs)&&plain(ah[0])&&norm(ah[0].textContent)===norm(bh[0].textContent),"Complex stage layout retained");
      const blockParts=n=>[...n.children].filter(c=>!c.matches(labelSelector));
      const originalParts2=blockParts(as),liveParts=blockParts(bs);
      need(originalParts2.length===liveParts.length&&originalParts2.every((n,i)=>n.outerHTML===liveParts[i].outerHTML),"Mixed stage runtime markup changed");
      const texts=originalParts2.map(n=>norm(n.textContent));
-     need([""," "].some(sep=>norm(texts.join(sep))===norm(r.stage_text)),"Captured stage composite not exact");
+     const clone=as.cloneNode(true);clone.querySelectorAll(labelSelector).forEach(n=>n.remove());
+     need([""," "].some(sep=>norm(texts.join(sep))===norm(r.stage_text))||norm(clone.textContent)===norm(r.stage_text),"Captured stage composite not exact");
      const leaf=n=>{
       if(!n.children.length)return n;
       const code=n.firstElementChild;
@@ -171,7 +173,7 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
       need(value===originalCode||value===originalCode.trim()||value.trim()!==originalCode.trim(),"Non-identical code whitespace retained");
       if(value!==originalCode&&value!==originalCode.trim())changes.push(()=>{target.textContent=value;});
      }
-     codeReport.connected.push(key);codeReport.changed+=changes.length;edits.push(...changes);
+     codeReport.connected.push({...key,layout:ap.every(n=>n.parentElement===as)?"direct":"nested_passive"});codeReport.changed+=changes.length;edits.push(...changes);
     }catch(e){codeReport.retained.push({...key,reason:String(e.message)});}
    }
   }
