@@ -17,11 +17,11 @@ try:
         writer=csv.DictWriter(fp,fieldnames=list(rows[0]))
         writer.writeheader();writer.writerows(rows)
     changed=out/"cascade-test.html"
-    subprocess.run(["node","tools/revision/preview-compact-j277.mjs",str(root),str(changed),str(out/"cascade-test-build.json"),teaching_sha,str(visual),visual_sha],check=True)
+    subprocess.run(["node","tools/revision/preview-compact-j277.mjs",str(root),str(changed),str(out/"cascade-test-build.json"),teaching_sha,str(visual),visual_sha,*sys.argv[5:]],check=True)
     actual=changed.read_text(encoding="utf8")
     assert actual.count(marker)==1,"Central update not rendered exactly once"
     assert actual.replace(" "+marker,"")==baseline,"Unrelated HTML changed"
-    (out/"cascade-audit.json").write_text(json.dumps({"status":"pass","source":"data/database/command_words.csv","record":record["command_id"],"changed_fields":["definition"],"marker_occurrences":1,"unrelated_html_unchanged":True,"scope":"disposable pinned teaching snapshot, not automatic main updates"},indent=2))
+    (out/"cascade-audit.json").write_text(json.dumps({"status":"pass","source":"data/database/command_words.csv","record":record["command_id"],"changed_fields":["definition"],"marker_occurrences":1,"unrelated_html_unchanged":True,"scope":"disposable current main worktree" if len(sys.argv)>5 else "disposable historical teaching snapshot"},indent=2))
 finally:
     source.write_bytes(original)
 assert source.read_bytes()==original

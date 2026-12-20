@@ -5,6 +5,27 @@ on:
     paths:
       - '.github/workflows/j277-compact-revision-print-review.yml'
       - 'tools/revision/print-compact-j277.cjs'
+      - 'tools/revision/preview-compact-j277.mjs'
+      - 'tools/revision/j277-*.json'
+      - 'tools/revision/verify-compact-j277-cascade.py'
+      - 'assets/revision/j277-animation-stages.js'
+      - 'assets/rhs-youdo/**'
+      - 'data/database/lessons.csv'
+      - 'data/database/j277_specification_coverage.csv'
+      - 'data/database/objectives.csv'
+      - 'data/database/new_learning.csv'
+      - 'data/database/vocabulary.csv'
+      - 'data/database/i_do.csv'
+      - 'data/database/we_do.csv'
+      - 'data/database/command_words.csv'
+      - 'data/database/visual_assets.csv'
+      - 'data/database/assessment_components.csv'
+      - 'data/exam-questions/j277-rhs-practice-drafts.csv'
+      - 'data/exam-questions/exam-feedback-pilot.json'
+      - 'data/exam-questions/banded-response-preview.json'
+      - 'data/exam-questions/visual-marking-config.json'
+      - 'assets/j277/exam-figures/**'
+      - 'lessons/j277/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,16 +43,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Clean build from registered central snapshots
+      - name: Clean build from current main with reviewed selection controls
         run: |
           mkdir -p qa-output/j277-compact-revision
-          TEACHING=$(node -p "require('./tools/revision/j277-compact-model-selection.json').source_commit")
-          VISUAL=$(node -p "require('./tools/revision/j277-central-visual-selection.json').source_commit")
-          git worktree add --detach "$RUNNER_TEMP/j277-teaching" "$TEACHING"
-          git worktree add --detach "$RUNNER_TEMP/j277-visual" "$VISUAL"
-          node tools/revision/preview-compact-j277.mjs "$RUNNER_TEMP/j277-teaching" docs/audits/j277-compact-print-build.html qa-output/j277-compact-revision/build-audit.json "$TEACHING" "$RUNNER_TEMP/j277-visual" "$VISUAL"
+          CURRENT=$(git rev-parse HEAD)
+          TEACHING_REVIEW=$(node -p "require('./tools/revision/j277-compact-model-selection.json').source_commit")
+          VISUAL_REVIEW=$(node -p "require('./tools/revision/j277-central-visual-selection.json').source_commit")
+          git merge-base --is-ancestor "$TEACHING_REVIEW" "$CURRENT"
+          git merge-base --is-ancestor "$VISUAL_REVIEW" "$CURRENT"
+          git show "$TEACHING_REVIEW:data/database/j277-rollout-classification-2026-12-19.json" > "$RUNNER_TEMP/j277-review-controls.json"
+          git worktree add --detach "$RUNNER_TEMP/j277-current" "$CURRENT"
+          node tools/revision/preview-compact-j277.mjs "$RUNNER_TEMP/j277-current" docs/audits/j277-compact-print-build.html qa-output/j277-compact-revision/build-audit.json "$CURRENT" "$RUNNER_TEMP/j277-current" "$CURRENT" --refresh-reviewed-selection "$RUNNER_TEMP/j277-review-controls.json"
           cp docs/audits/j277-compact-print-build.html qa-output/j277-compact-revision/clean-build.html
-          python tools/revision/verify-compact-j277-cascade.py "$RUNNER_TEMP/j277-teaching" "$RUNNER_TEMP/j277-visual" "$TEACHING" "$VISUAL"
+          python tools/revision/verify-compact-j277-cascade.py "$RUNNER_TEMP/j277-current" "$RUNNER_TEMP/j277-current" "$CURRENT" "$CURRENT" --refresh-reviewed-selection "$RUNNER_TEMP/j277-review-controls.json"
       - name: Install Chromium and PDF inspection tools
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
