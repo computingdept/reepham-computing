@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>J277 revision workspace — local teacher preview</title>
+<title>J277 1.1 Systems Architecture — local teacher preview</title>
 <style>
 :root{font:16px/1.5 system-ui,sans-serif;color:#18221e;background:#f5f7f6;--green:#006347}
 *{box-sizing:border-box}body{margin:0}header{background:#fff;border-bottom:1px solid #d6dfda;padding:16px 24px}h1,h2,p{margin:0}h1{font-size:1.45rem}h2{font-size:1.1rem}.muted{font-size:.88rem;color:#52615a}.notice{padding:10px 24px;background:#fff4d8;border-bottom:1px solid #e8d6a8}
@@ -16,7 +16,7 @@ select,button,input,textarea{font:inherit}select,button{border:1px solid #aabbb2
 </style>
 </head>
 <body>
-<header><h1>J277 Revision</h1><p class="muted">Guide and practice · local teacher review</p></header>
+<header><h1>1.1 Systems Architecture</h1><p class="muted">J277 Revision · single-unit teacher pilot</p></header>
 <p class="notice" id="notice">Teacher review only. Candidate mappings and exam questions retain their approval status. No student data is recorded.</p>
 <section class="guide-tools" id="guideSetup" hidden aria-labelledby="setupHeading">
 <h2 id="setupHeading">Load the new database-derived compact guide</h2>
@@ -25,7 +25,7 @@ select,button,input,textarea{font:inherit}select,button{border:1px solid #aabbb2
 </section>
 <main id="app" hidden>
 <div class="toolbar">
-<label for="unit">Specification unit</label><select id="unit"></select>
+<strong>J277 · 1.1 Systems Architecture</strong>
 <button id="guideToggle" aria-pressed="false" type="button">Hide guide</button>
 <span id="state" role="status" class="muted">Loading source records…</span>
 </div>
@@ -52,7 +52,8 @@ const $=id=>document.getElementById(id);
 const local=["localhost","127.0.0.1","[::1]"].includes(location.hostname);
 const path=p=>new URL("../../"+p,import.meta.url).href;
 const get=async p=>{const r=await fetch(path(p),{cache:"no-store"});if(!r.ok)throw Error(p+" ("+r.status+")");return r.text();};
-const state={unit:"1.1",mode:"recall",position:0,guideUrl:null,guideUnits:new Set(),model:null,items:[],independent:false};
+const PILOT_UNIT="1.1";
+const state={unit:PILOT_UNIT,mode:"recall",position:0,guideUrl:null,guideUnits:new Set(),model:null,items:[],independent:false};
 const setText=(id,s)=>{$(id).textContent=s;};
 const hasData=s=>{if(!s?.trim())return false;try{const v=JSON.parse(s);return Array.isArray(v)?v.length>0:!!v;}catch{return true;}};
 function optionsFor(r){if(r.format==="true_false")return /^(true|false)$/i.test(r.answer)?["True","False"]:null;if(r.format!=="mcq")return null;try{const a=JSON.parse(r.options_json);return Array.isArray(a)&&a.length>=2&&a.every(x=>typeof x==="string")&&a.some(x=>x===r.answer)?a:null;}catch{return null;}}
@@ -68,7 +69,6 @@ function guide(){
  $("guide").src=state.guideUrl+"#S"+state.unit;
  setText("guideUnit",state.unit+" · "+j277RevisionConfig.sections.find(s=>s.id===state.unit).title);
 }
-function switchUnit(){state.unit=$("unit").value;state.position=0;guide();show();}
 function show(){
  const candidates=state.model.byUnit[state.unit][state.mode];
  state.items=candidates.filter(eligible);
@@ -104,11 +104,18 @@ async function compactFile(){
  const file=$("compact").files[0];if(!file)return;
  try{
  const raw=await file.text();const doc=new DOMParser().parseFromString(raw,"text/html");
- const expected=j277RevisionConfig.sections.map(s=>s.id);
- const units=new Set(expected.filter(u=>doc.getElementById("S"+u)?.tagName==="SECTION"));
+ const section=doc.getElementById("S"+PILOT_UNIT);
  const source=doc.querySelector("main > p.note")?.textContent||"";
- if(units.size!==expected.length||!/^OCR J277 · Teacher review only · Source snapshot [0-9a-f]{40}$/.test(source.trim()))throw Error("Expected the database-derived J277 compact guide with all eleven units and a source snapshot.");
- for(const u of units){const section=doc.getElementById("S"+u);if(!section.querySelector(".ref")||!Array.from(section.querySelectorAll("h3")).some(h=>h.textContent==="Essential Knowledge"))throw Error("Missing central content references in unit "+u);}
+ if(section?.tagName!=="SECTION"||!/^OCR J277 · Teacher review only · Source snapshot [0-9a-f]{40}$/.test(source.trim()))throw Error("Expected the current database-derived J277 compact guide with unit 1.1 and a source snapshot.");
+ if(!section.querySelector(".ref")||!Array.from(section.querySelectorAll("h3")).some(h=>h.textContent==="Essential Knowledge"))throw Error("Missing central content references in unit 1.1");
+ const units=new Set([PILOT_UNIT]);
+ // Project only the selected unit from the current guide, preserving its content and scripts.
+ // The original guide file is not changed.
+ const main=doc.querySelector("main");
+ if(section.parentElement!==main)throw Error("Unexpected guide section layout");
+ for(const child of [...main.children])if(child!==section)child.remove();
+ for(const other of [...doc.querySelectorAll("section[id^='S']")])if(other!==section&&!section.contains(other))other.remove();
+ const style=doc.createElement("style");style.textContent="main{padding-top:12px}main>section{margin-top:0}";doc.head.append(style);
  const base=doc.createElement("base");base.href=new URL("./",import.meta.url).href;doc.head.prepend(base);
  const url=URL.createObjectURL(new Blob(["<!doctype html>"+doc.documentElement.outerHTML],{type:"text/html"}));
  if(state.guideUrl)URL.revokeObjectURL(state.guideUrl);state.guideUrl=url;state.guideUnits=units;guide();show();$("guideSetup").hidden=true;$("app").hidden=false;
@@ -120,8 +127,8 @@ async function init(){
  const [retrievalCsv,examCsv,coverageCsv,selection]=await Promise.all([
  get("data/database/do_now.csv"),get("data/exam-questions/j277-rhs-practice-drafts.csv"),get("data/database/j277_specification_coverage.csv"),get("tools/revision/j277-exam-selection.json")]);
  state.model=createRevisionPracticeIndex({retrievalCsv,examCsv,coverageCsv,examSelection:JSON.parse(selection)});
- for(const {id,title} of j277RevisionConfig.sections){if(!state.model.byUnit[id])throw Error("Unknown guide unit "+id);$("unit").add(new Option(id+" – "+title,id));}
- $("unit").value=state.unit;$("unit").addEventListener("change",switchUnit);$("recall").onclick=()=>mode("recall");$("exam").onclick=()=>mode("exam");$("attempt").addEventListener("submit",answer);
+ if(!state.model.byUnit[PILOT_UNIT])throw Error("Missing pilot unit 1.1");
+ $("recall").onclick=()=>mode("recall");$("exam").onclick=()=>mode("exam");$("attempt").addEventListener("submit",answer);
  $("previous").onclick=()=>{state.position--;show();};$("next").onclick=()=>{state.position++;show();};$("compact").addEventListener("change",compactFile);
  $("guideToggle").onclick=()=>{state.independent=!state.independent;$("guidePane").hidden=state.independent;$("workspace").classList.toggle("independent",state.independent);$("guideToggle").textContent=state.independent?"Show guide":"Hide guide";$("guideToggle").setAttribute("aria-pressed",String(state.independent));};
  setText("state","Central source records loaded · local preview");$("guideSetup").hidden=false;
