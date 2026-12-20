@@ -136,6 +136,54 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
    stageMutations.push({table,id,example,stage,changed:1,mediaUnchanged:true,defaultUnchanged:true});
    await page.close();
   }
+  // Structured code: test every authored route in the same DOM parser and
+  // explicitly verify that a baseline load never edits any code block.
+  const codeAuditPage=await browser.newPage();
+  await codeAuditPage.route("**/h446-audit-blank.html",route=>route.fulfill({status:200,contentType:"text/html",body:"<!doctype html><title>Structured code source audit</title>"}));
+  await codeAuditPage.goto("http://127.0.0.1:8765/h446-audit-blank.html",{waitUntil:"domcontentloaded"});
+  const codeAudit=await codeAuditPage.evaluate(async ids=>{
+   const {connectH446Objectives}=await import("/data/database/central-h446-objective-connection.mjs");
+   const cache=new Map();
+   const get=async (p,options)=>{
+    if(!p.startsWith("/data/database/"))return fetch(p,options);
+    if(!cache.has(p))cache.set(p,fetch(p,options).then(async r=>({bytes:await r.arrayBuffer(),status:r.status,headers:[...r.headers]})));
+    const r=await cache.get(p);return new Response(r.bytes.slice(0),{status:r.status,headers:r.headers});
+   };
+   const reports=[];
+   for(let i=0;i<ids.length;i+=6)await Promise.all(ids.slice(i,i+6).map(async id=>{
+    const html=await(await fetch("/lessons/h446/lesson-"+id+"/index.html")).text();
+    const doc=new DOMParser().parseFromString(html,"text/html");
+    const media=()=>[...doc.querySelectorAll("#i-do pre,#we-do pre,#i-do svg,#we-do svg,#i-do table,#we-do table")].map(n=>n.outerHTML);
+    const before=media(),report=await connectH446Objectives(doc,id,get,{core:true});
+    reports.push({id,code:report.core.structured_code,mediaUnchanged:JSON.stringify(before)===JSON.stringify(media())});
+   }));
+   return reports;
+  },ids);
+  assert.equal(codeAudit.length,298);
+  assert.deepEqual(codeAudit.filter(r=>!r.mediaUnchanged||Object.values(r.code).some(t=>t.changed)),[],"Baseline code or visual markup changed");
+  const totals={};
+  for(const table of ["i_do","we_do"])totals[table]={connected:codeAudit.reduce((n,r)=>n+r.code[table].connected.length,0),retained:codeAudit.reduce((n,r)=>n+r.code[table].retained.length,0)};
+  assert.ok(totals.i_do.connected>0,"No authored code stage connected");
+  const codeMutation=await codeAuditPage.evaluate(async()=>{
+   const {connectH446Objectives}=await import("/data/database/central-h446-objective-connection.mjs");
+   const {parseCurriculumCsv}=await import("/data/database/curriculum-csv.mjs");
+   const id="001",html=await(await fetch("/lessons/h446/lesson-001/index.html")).text(),doc=new DOMParser().parseFromString(html,"text/html");
+   const target=doc.querySelector("#i-do .ido-example .ido-step pre"),before=target.textContent;
+   const rs=parseCurriculumCsv(await(await fetch("/data/database/i_do.csv")).text(),["course","lesson_id","example_order","stage_order","stage_code"]);
+   const r=rs.find(x=>x.course==="H446"&&x.lesson_id===id&&x.example_order==="1"&&x.stage_order==="1");
+   const after=before+"\nTEST ONLY";r.stage_code=JSON.stringify([after]);
+   const keys=Object.keys(rs[0]),q=s=>'"'+String(s).replaceAll('"','""')+'"';
+   const body=[keys.map(q).join(","),...rs.map(r=>keys.map(k=>q(r[k])).join(","))].join("\n")+"\n";
+   const report=await connectH446Objectives(doc,id,(p,o)=>p==="/data/database/i_do.csv"?Promise.resolve(new Response(body)):fetch(p,o),{core:true});
+   return {before,after,actual:target.textContent,code:report.core.structured_code};
+  });
+  assert.equal(codeMutation.actual,codeMutation.after);
+  assert.equal(codeMutation.code.i_do.changed,1);
+  assert.equal(codeMutation.code.we_do.changed,0);
+  console.log("H446_STRUCTURED_CODE_CONNECTION "+JSON.stringify({routes:codeAudit.length,totals,mutation:codeMutation,baselineMediaUnchanged:true}));
+  fs.mkdirSync("qa-output/h446-objective-connection",{recursive:true});
+  fs.writeFileSync("qa-output/h446-objective-connection/structured-code.json",JSON.stringify({totals,codeAudit,codeMutation},null,2)+"\n");
+  await codeAuditPage.close();
   console.log("H446_EXAMPLE_CONNECTION "+JSON.stringify({registered:[358,356],stageMutations,runtimeReports:coreReports.map(r=>({id:r.id,i_do:r.core.i_do,we_do:r.core.we_do}))}));
   console.log("H446_CORE_CONNECTION "+JSON.stringify({registered:[879,1101,830,358,356],runtimeReports:coreReports,mutation:cr,defaultUnchanged:true}));
   reports.push(...coreReports);
