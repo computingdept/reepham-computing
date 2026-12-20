@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>J277 1.1 Systems Architecture — local teacher preview</title>
+<title>J277 Revision — local teacher preview</title>
 <style>
 :root{font:16px/1.5 system-ui,sans-serif;color:#18221e;background:#f5f7f6;--green:#006347}
 *{box-sizing:border-box}body{margin:0}header{background:#fff;border-bottom:1px solid #d6dfda;padding:16px 24px}h1,h2,p{margin:0}h1{font-size:1.45rem}h2{font-size:1.1rem}.muted{font-size:.88rem;color:#52615a}.notice{padding:10px 24px;background:#fff4d8;border-bottom:1px solid #e8d6a8}
@@ -15,14 +15,15 @@ select,button,input,textarea{font:inherit}select,button{border:1px solid #aabbb2
 @media(max-width:850px){.workspace{grid-template-columns:1fr;padding:12px}.toolbar,header,.notice{padding-left:12px;padding-right:12px}iframe{height:65vh;min-height:300px}}
 .practice-figure{display:block;width:100%;height:auto;max-height:430px;object-fit:contain}.worked-table{width:100%;border-collapse:collapse;white-space:normal}.worked-table th,.worked-table td{border:1px solid #b4c6bc;padding:7px;text-align:left;vertical-align:top}.worked-step{display:grid;gap:8px}.answer .rhs-feedback-model{white-space:normal}.answer .rhs-feedback-total{display:none}.answer .rhs-feedback-answer{font-size:clamp(19px,2vw,24px)}@font-face{font-family:Kalam;src:url('../../assets/h446-lesson/fonts/Kalam-Regular.ttf') format('truetype');font-display:swap}
 </style><link rel="stylesheet" href="../../assets/rhs-youdo/exam-feedback-preview.css"><link rel="stylesheet" href="../../assets/rhs-youdo/unannotated-model-answer.css">
+<link rel="stylesheet" href="../../assets/h446-lesson/do-now-worked-answers.css">
 </head>
 <body>
-<header><h1>1.1 Systems Architecture</h1><p class="muted">J277 Revision · single-unit teacher pilot</p></header>
+<header><h1 id="unitTitle">J277 Revision</h1><p class="muted">J277 Revision · teacher pilot</p></header>
 <p class="notice" id="notice" role="status">Loading the current generated revision guide and central question records…</p>
 
 <main id="app" hidden>
 <div class="toolbar">
-<strong>J277 · 1.1 Systems Architecture</strong>
+<label for="unit">Specification unit</label><select id="unit"></select>
 <button id="guideToggle" aria-pressed="false" type="button">Hide guide</button>
 <span id="state" role="status" class="muted">Loading source records…</span>
 </div>
@@ -47,11 +48,14 @@ import {createRevisionPracticeIndex} from "./j277-practice-read-model.mjs";
 import {j277RevisionConfig} from "./j277-revision-config.mjs";
 import {groupModel,feedbackMarkup} from "../../assets/rhs-youdo/exam-feedback-preview.mjs";
 import {unannotatedModelMarkup} from "../../assets/rhs-youdo/unannotated-model-answer.mjs";
+import {validWorked,replaceWorkedDoNow} from "../../assets/h446-lesson/h446-do-now-q34.js";
 const $=id=>document.getElementById(id);
 const local=["localhost","127.0.0.1","[::1]"].includes(location.hostname);
 const path=p=>new URL("../../"+p,import.meta.url).href;
 const get=async p=>{const r=await fetch(path(p),{cache:"no-store"});if(!r.ok)throw Error(p+" ("+r.status+")");return r.text();};
-const PILOT_UNIT="1.1";
+const PILOT_UNITS=["1.1","1.2"];
+const requestedUnit=new URLSearchParams(location.search).get("unit");
+const PILOT_UNIT=PILOT_UNITS.includes(requestedUnit)?requestedUnit:PILOT_UNITS[0];
 // Canonical generated output of the existing compact revision build; not a second guide.
 const GUIDE_PATH="docs/audits/j277-compact-print-build.html";
 const state={unit:PILOT_UNIT,mode:"recall",position:0,guideUrl:null,guideUnits:new Set(),model:null,pointConfigs:null,items:[],independent:false};
@@ -61,12 +65,8 @@ function optionsFor(r){if(r.format==="true_false")return /^(true|false)$/i.test(
 function figurePath(s){return /^\/assets\/j277\/exam-figures\/[a-z0-9-]+\.svg$/.test(s||"");}
 function workedModel(r){
  try{
- const m=JSON.parse(r.worked_answer_json);
- if(m.presentation!=="stepper"||!Array.isArray(m.steps)||!m.steps.length||m.final?.value!==r.answer)return null;
- const text=s=>typeof s==="string"&&!!s.trim();
- if(!m.steps.every(s=>text(s.title)&&Array.isArray(s.blocks)&&s.blocks.length&&s.blocks.every(b=>
- b.type==="text"?text(b.text):b.type==="comparison-table"&&Array.isArray(b.columns)&&b.columns.length&&b.columns.every(text)&&Array.isArray(b.rows)&&b.rows.length&&b.rows.every(row=>Array.isArray(row)&&row.length===b.columns.length&&row.every(text)))))return null;
- return m;
+  const replacement={question:r.question,worked:JSON.parse(r.worked_answer_json)};
+  return validWorked(replacement)?replacement:null;
  }catch{return null;}
 }
 function eligible(item){
@@ -92,23 +92,13 @@ function addFigure(parent,asset,alt){
  parent.append(img);
 }
 function appendText(parent,tag,content){const node=document.createElement(tag);node.textContent=content;parent.append(node);return node;}
-function renderWorked(parent,m){
- let step=0;const area=document.createElement("div");area.className="worked-step";
- const nav=document.createElement("div");nav.className="actions";
- const back=appendText(nav,"button","← Previous step"),next=appendText(nav,"button","Next step →");back.type=next.type="button";
- const render=()=>{
-  area.replaceChildren();
-  if(step===m.steps.length){appendText(area,"h3",m.final.label||"Final answer");appendText(area,"p",m.final.value);if(m.final.note)appendText(area,"p",m.final.note);}
-  else{
-   const s=m.steps[step];appendText(area,"h3",(step+1)+" / "+m.steps.length+" · "+s.title);
-   for(const b of s.blocks){
-    if(b.type==="text")appendText(area,"p",b.text);
-    else{const table=document.createElement("table");table.className="worked-table";const head=table.createTHead().insertRow();for(const c of b.columns){const th=appendText(head,"th",c);th.scope="col";}const body=table.createTBody();for(const row of b.rows){const tr=body.insertRow();for(const value of row)appendText(tr,"td",value);}area.append(table);}
-   }
-  }
-  back.disabled=step===0;next.disabled=step===m.steps.length;next.textContent=step===m.steps.length-1?"Final answer →":"Next step →";
- };
- back.onclick=()=>{if(step>0){step--;render();}};next.onclick=()=>{if(step<m.steps.length){step++;render();}};parent.append(area,nav);render();
+function renderWorked(parent,replacement){
+ const card=document.createElement("div");card.append(document.createElement("strong"));
+ const review=document.createElement("div"),prompt=document.createElement("div");
+ prompt.className="review-question";review.append(prompt);
+ const answerPanel=document.createElement("div");answerPanel.className="donow-review-answer";
+ if(!replaceWorkedDoNow(card,review,answerPanel,replacement,"CHALLENGE"))throw Error("Central worked-answer rendering failed");
+ parent.append(answerPanel);
 }
 function guide(){
  if(!state.guideUrl||!state.guideUnits.has(state.unit))throw Error("Current compact guide unit unavailable");
@@ -158,11 +148,11 @@ function answer(e){
 function mode(m){state.mode=m;state.position=0;$("recall").setAttribute("aria-pressed",String(m==="recall"));$("exam").setAttribute("aria-pressed",String(m==="exam"));show();}
 function connectGuide(raw){
  const doc=new DOMParser().parseFromString(raw,"text/html");
- const section=doc.getElementById("S"+PILOT_UNIT);
+ const section=doc.getElementById("S"+state.unit);
  const source=doc.querySelector("main > p.note")?.textContent||"";
- if(section?.tagName!=="SECTION"||!/^OCR J277 · Teacher review only · Source snapshot [0-9a-f]{40}$/.test(source.trim()))throw Error("Expected the current database-derived J277 compact guide with unit 1.1 and a source snapshot.");
- if(!section.querySelector(".ref")||!Array.from(section.querySelectorAll("h3")).some(h=>h.textContent==="Essential Knowledge"))throw Error("Missing central content references in unit 1.1");
- const units=new Set([PILOT_UNIT]);
+ if(section?.tagName!=="SECTION"||!/^OCR J277 · Teacher review only · Source snapshot [0-9a-f]{40}$/.test(source.trim()))throw Error("Expected the current database-derived J277 compact guide with unit "+state.unit+" and a source snapshot.");
+ if(!section.querySelector(".ref")||!Array.from(section.querySelectorAll("h3")).some(h=>h.textContent==="Essential Knowledge"))throw Error("Missing central content references in unit "+state.unit);
+ const units=new Set([state.unit]);
  // Project only the selected unit from the current guide, preserving its content and scripts.
  // The original guide file is not changed.
  const main=doc.querySelector("main");
@@ -176,7 +166,7 @@ function connectGuide(raw){
  }
  for(const other of [...doc.querySelectorAll("section[id^='S']")])if(other!==section&&!section.contains(other))other.remove();
  // The full-guide animation inventory is not valid in a one-unit projection.
- // Unit 1.1 has no data-nl-animation SVGs; remove only that full-guide initializer.
+ // 1.1 has none; 1.2 retains all six original animation sources.
  if(!section.querySelector('.revision-visual svg[data-nl-animation]')){
   for(const script of [...doc.scripts])if(script.textContent.includes('Unexpected animation inventory:')&&script.textContent.includes('J277RevisionAnimations'))script.remove();
  }
@@ -192,11 +182,13 @@ async function init(){
  get("data/database/do_now.csv"),get("data/exam-questions/j277-rhs-practice-drafts.csv"),get("data/database/j277_specification_coverage.csv"),get("tools/revision/j277-exam-selection.json"),get("data/exam-questions/exam-feedback-pilot.json"),get(GUIDE_PATH)]);
  state.pointConfigs=JSON.parse(points);
  state.model=createRevisionPracticeIndex({retrievalCsv,examCsv,coverageCsv,examSelection:JSON.parse(selection)});
- if(!state.model.byUnit[PILOT_UNIT])throw Error("Missing pilot unit 1.1");
+ for(const u of PILOT_UNITS){if(!state.model.byUnit[u])throw Error("Missing pilot unit "+u);const entry=j277RevisionConfig.sections.find(s=>s.id===u);$("unit").add(new Option(u+" – "+entry.title,u));}
+ const selectUnit=()=>{const entry=j277RevisionConfig.sections.find(s=>s.id===state.unit);setText("unitTitle",state.unit+" "+entry.title);$("unit").value=state.unit;connectGuide(guideHtml);show();};
+ $("unit").onchange=()=>{if(!PILOT_UNITS.includes($("unit").value))return;state.unit=$("unit").value;state.position=0;selectUnit();const url=new URL(location.href);url.searchParams.set("unit",state.unit);history.replaceState(null,"",url);};
  $("recall").onclick=()=>mode("recall");$("exam").onclick=()=>mode("exam");$("attempt").addEventListener("submit",answer);
  $("previous").onclick=()=>{state.position--;show();};$("next").onclick=()=>{state.position++;show();};
  $("guideToggle").onclick=()=>{state.independent=!state.independent;$("guidePane").hidden=state.independent;$("workspace").classList.toggle("independent",state.independent);$("guideToggle").textContent=state.independent?"Show guide":"Hide guide";$("guideToggle").setAttribute("aria-pressed",String(state.independent));};
- connectGuide(guideHtml);show();$("app").hidden=false;
+ selectUnit();$("app").hidden=false;
  setText("state","Central source records loaded · local preview");setText("notice","Teacher review only. Candidate mappings and exam questions retain their approval status. No student data is recorded.");
  }catch(err){setText("notice","Unable to load current central revision sources: "+err.message+". The generated compact guide must be present at "+GUIDE_PATH+". No legacy fallback is used.");}
 }
