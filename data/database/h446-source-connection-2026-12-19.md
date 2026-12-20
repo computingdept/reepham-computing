@@ -65,3 +65,21 @@ Explicit review holds, not defects resolved by this freeze:
 - Two guided routes retain their specialist handling; historical Print release gate remains deferred and unchanged.
 
 Handoff rule: use only authoritative existing IDs, approved content and explicit relationships; preserve original content when no supported relationship exists, or exclude/flag it from database-only generation. Do not present held material as newly approved, silently fall back to an invented link, duplicate the bank, generate new marking allocations, or merge this branch to main as a side effect. This freeze permits controlled development against a stable baseline, not unrestricted database-only generation or publication. Any source corrections after the baseline must be separately audited, revalidated and recorded with a new pinned commit. No permanent write lock or branch protection is asserted by this documentation.
+
+### Non-specialist marking preview checkpoint (2026-12-20)
+
+Twenty-one new fingerprinted point configurations have been added in three batches (9 + 8 + 4). Existing questions, model answers, tariffs and marking rules are unchanged. The last four use stored local marking rules, not claims of OCR equivalence. Pending regression validation; no release approval. Nine non-specialist records deliberately retain their stored rule without ticks:
+
+| Question ID | Review hold |
+| --- | --- |
+| RHS-H446-037 | Four requested distinct flat-file limitations; last model point may overlap the inconsistency point. Confirm distinction. |
+| RHS-H446-178 | RHS two differences diverge from original matched distinction. |
+| RHS-H446-195 | Stored rule explicitly requires legal currency check before deployment. |
+| RHS-H446-318 | Prompt needs revision to target calculation time. |
+| RHS-H446-322 | Type and dimensions extend original criteria; source alignment pending. |
+| RHS-H446-348 | Prompt provides the preceding normalisation answer; flagged. |
+| RHS-H446-374 | Adapted comparison differs from source efficiency question. |
+| RHS-H446-376 | Adapted class criteria differ from source; original correction needed. |
+| RHS-H446-399 | Stem supplies pointer names and roles. |
+
+The 137 specialist-layout records require their original rendering context. No generic tick placement or source rewrite has been authorised.
