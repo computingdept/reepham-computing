@@ -34,9 +34,9 @@ for(const [course,id] of cases){
  const authored=course==="H446"||Number(id)<=30?JSON.parse(read("data/catchup/"+course.toLowerCase()+"-"+id+".json")):null;
  if(authored&&course==="J277")authored.stages[0].questions=clone(j277MCQ.lessons[id]);
  const build=()=>authored?builder.previewAuthored(clone(authored)):builder.buildCurriculumPreview(id);
- location.search="?curriculum=1";
+ location.search=course==="H446"?"?curriculum=1&central-question=0":"?curriculum=1";
  const legacy=await build(),before=moduleLoads.length;
- location.search="?curriculum=1&central-question=1";
+ location.search=course==="H446"?"?curriculum=1":"?curriculum=1&central-question=1";
  const current=await build();
  assert.equal(moduleLoads.length,before+(guarded?0:1),course+" "+id+" module eligibility changed");
  assert.deepEqual(current,legacy,course+" "+id+" central selection changes existing preview");

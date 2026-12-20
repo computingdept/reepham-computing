@@ -133,8 +133,10 @@ export async function previewLessonProse(root,lesson="070"){
   const response=await fetch("/data/database/you_do.csv",{cache:"no-store"});
   if(!response.ok)throw Error("Lesson database unavailable");
   const csv=await response.text();
+  // This function is already restricted to the existing teacher preview.
+  // Use the central model unless explicitly comparing the original source path.
   let centralOriginal=null;
-  if(new URLSearchParams(location.search).get("central-question")==="1"){
+  if(new URLSearchParams(location.search).get("central-question")!=="0"){
     const central=await import("../../data/database/central-original-preview.mjs");
     centralOriginal=await central.renderOriginalLessonPreview(csv,lesson);
   }

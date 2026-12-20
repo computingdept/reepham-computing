@@ -29,10 +29,10 @@ async function snapshot(page){
    await page.goto(url+"?central-question=1",{waitUntil:"domcontentloaded"});
    await page.locator("#catchup-stage-title").waitFor({state:"visible",timeout:30000});
    assert.equal(responses.length,0,"Central flag alone loaded curriculum adapter");
-   await page.goto(url+"?curriculum=1",{waitUntil:"domcontentloaded"});const legacy=await snapshot(page);
+   await page.goto(url+(course==="h446"?"?curriculum=1&central-question=0":"?curriculum=1"),{waitUntil:"domcontentloaded"});const legacy=await snapshot(page);
    assert.equal(responses.length,0,"Legacy preview loaded central module");
    errors.length=0;
-   await page.goto(url+"?curriculum=1&central-question=1",{waitUntil:"domcontentloaded"});const current=await snapshot(page);
+   await page.goto(url+(course==="h446"?"?curriculum=1":"?curriculum=1&central-question=1"),{waitUntil:"domcontentloaded"});const current=await snapshot(page);
    assert.deepEqual(current,legacy,"Learning phase content changed");
    assert.ok(responses.some(s=>s>=200&&s<400),"Actual shared module did not load");
    assert.match(current.mastery,/80% mastery/);
