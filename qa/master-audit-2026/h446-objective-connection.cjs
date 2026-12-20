@@ -157,7 +157,7 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
     const before=media();
     try{
      const report=await connectH446Objectives(doc,id,get,{core:true});
-     reports.push({id,objectives:report.connected,objectiveRetained:report.retained,legacyVocabulary:report.core.vocabulary_legacy,vocabulary_standard:report.core.vocabulary_standard,new_learning_standard:report.core.new_learning_standard,code:report.core.structured_code,mediaUnchanged:JSON.stringify(before)===JSON.stringify(media())});
+     reports.push({id,objectives:report.connected,objectiveRetained:report.retained,legacyVocabulary:report.core.vocabulary_legacy,vocabulary_standard:report.core.vocabulary_standard,new_learning_standard:report.core.new_learning_standard,new_learning_composite:report.core.new_learning_composite,code:report.core.structured_code,mediaUnchanged:JSON.stringify(before)===JSON.stringify(media())});
     }catch(e){
      // The original connector intentionally fails closed on objective layout
      // mismatch. Record these routes; never count them as connected.
@@ -264,6 +264,33 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
    assert.ok(result.actual.every(v=>v===result.after),JSON.stringify(result));
    assert.ok(result.mediaUnchanged,"Expanded source mutation changed media");
    console.log("H446_EXPANDED_CORE_MUTATION "+JSON.stringify({kind,...result}));
+  }
+  const compositeCoverage={connected:testedRoutes.flatMap(r=>r.new_learning_composite.connected.map(order=>({id:r.id,order}))),retained:testedRoutes.flatMap(r=>r.new_learning_composite.retained.map(s=>({id:r.id,...s}))),changed:testedRoutes.filter(r=>r.new_learning_composite.changed).map(r=>({id:r.id,changed:r.new_learning_composite.changed}))};
+  console.log("H446_COMPOSITE_KNOWLEDGE "+JSON.stringify({connected:compositeCoverage.connected.length,retained:compositeCoverage.retained.length,changed:compositeCoverage.changed,sample:compositeCoverage.connected[0]||null,retainedReasons:Object.fromEntries([...new Set(compositeCoverage.retained.map(r=>r.reason))].map(reason=>[reason,compositeCoverage.retained.filter(r=>r.reason===reason).length]))}));
+  assert.deepEqual(compositeCoverage.changed,[],"Composite knowledge baseline must not change");
+  if(compositeCoverage.connected.length){
+   const result=await codeAuditPage.evaluate(async({id,order})=>{
+    const {connectH446Objectives}=await import("/data/database/central-h446-objective-connection.mjs");
+    const {parseCurriculumCsv}=await import("/data/database/curriculum-csv.mjs");
+    const html=await(await fetch("/lessons/h446/lesson-"+id+"/index.html")).text(),doc=new DOMParser().parseFromString(html,"text/html");
+    const rows=parseCurriculumCsv(await(await fetch("/data/database/new_learning.csv")).text(),["course","lesson_id","stage_order","teaching_text"]);
+    const row=rows.find(r=>r.course==="H446"&&r.lesson_id===id&&r.stage_order===String(order));
+    row.teaching_text="TEST ONLY: "+row.teaching_text;
+    const fields=Object.keys(rows[0]),quote=s=>'"'+String(s).replaceAll('"','""')+'"';
+    const body=[fields.map(quote).join(","),...rows.map(r=>fields.map(k=>quote(r[k])).join(","))].join("\n")+"\n";
+    const markup=()=>[...doc.querySelectorAll("svg,pre,table")].map(n=>n.outerHTML);
+    const textNodes=()=>{const w=doc.createTreeWalker(doc.getElementById("new-learning"),4),out=[];for(let n=w.nextNode();n;n=w.nextNode())out.push(n.textContent);return out;};
+    const beforeMedia=markup(),before=textNodes();
+    const report=await connectH446Objectives(doc,id,(p,o)=>p==="/data/database/new_learning.csv"?Promise.resolve(new Response(body)):fetch(p,o),{core:true});
+    const after=textNodes(),changes=after.map((v,i)=>({old:before[i],now:v})).filter(v=>v.old!==v.now);
+    return {id,order,connected:report.core.new_learning_composite.connected.includes(order),changes,mediaUnchanged:JSON.stringify(beforeMedia)===JSON.stringify(markup()),nodeCountUnchanged:before.length===after.length};
+   },compositeCoverage.connected[0]);
+   assert.ok(result.connected,JSON.stringify(result));
+   assert.equal(result.changes.length,1);
+   assert.ok(result.changes[0].now.includes("TEST ONLY: "));
+   assert.equal(result.changes[0].now.replace("TEST ONLY: ",""),result.changes[0].old);
+   assert.ok(result.mediaUnchanged&&result.nodeCountUnchanged);
+   console.log("H446_COMPOSITE_KNOWLEDGE_MUTATION "+JSON.stringify(result));
   }
   const codeMutation=await codeAuditPage.evaluate(async()=>{
    const {connectH446Objectives}=await import("/data/database/central-h446-objective-connection.mjs");
