@@ -1,3 +1,80 @@
+/* Original H446 lesson figures and worked examples; central occurrence and example references retained. */
+function integrateH446Examples(result,read,parse,snapshot){
+ const plan=[["1.1","091"],["1.2","109"],["1.3","136"],["1.4","001"],["1.5","157"],["2.1","060"],["2.2","181"],["2.3","188"]];
+ const models=[["1.1","091"],["1.3","136"],["2.2","181"],["2.3","188"]];
+ const inventory=parse(read("data/database/visual_assets.csv"),["course","asset_id","lesson_id","phase","label","fingerprint"]).filter(r=>r.course==="H446");
+ const bank=parse(read("data/database/i_do.csv"),["course","lesson_id","example_order","stage_order","prompt","stage_text"]).filter(r=>r.course==="H446");
+ const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+ const decode=s=>s.replace(/&(amp|lt|gt|quot|apos|#39|nbsp);/g,(_,x)=>({amp:"&",lt:"<",gt:">",quot:'"',apos:"'","#39":"'","nbsp":" "}[x]));
+ const norm=s=>decode(s).trim().replace(/\s+/g," ").replace(/^Enlarge\s+/i,"");
+ const plain=s=>decode(s.replace(/<[^>]*>/g,"")).replace(/\s+/g,"");
+ const svgList=s=>[...s.matchAll(/<svg\b[^>]*>[\s\S]*?<\/svg>/g)].map(x=>x[0]);
+ const label=s=>norm(s.match(/aria-label="([^"]*)"/)?.[1]||"");
+ const path=id=>"lessons/h446/lesson-"+id+"/index.html";
+ const phase=(id,name)=>{const h=read(path(id)),p=h.match(new RegExp('<section\\b[^>]*\\bid="'+name+'"[\\s\\S]*?<\\/section>'))?.[0];if(!p)throw Error("Missing phase "+id+":"+name);return p;};
+ const figure=(svg,alt,ref)=>{
+  if(/<script\b|<foreignObject\b|\son[a-z]+\s*=|(?:href|src)\s*=\s*["'](?:https?:|javascript:|\/\/)/i.test(svg))throw Error("Unsupported SVG "+ref);
+  if(!/\bxmlns=/.test(svg.split(">")[0]))svg=svg.replace("<svg ","<svg xmlns=\"http://www.w3.org/2000/svg\" ");
+  return '<figure class="revision-visual"><img src="data:image/svg+xml,'+encodeURIComponent(svg)+'" alt="'+e(alt)+'"><figcaption>'+e(alt)+' <small class="ref">'+e(ref)+'</small></figcaption></figure>';
+ };
+ const visuals=[],worked=[];
+ const addToSection=(section,fn)=>{let count=0;result.html=result.html.replace(/<section id="S([^"]+)">[\s\S]*?<\/section>/g,(block,id)=>{if(id!==section)return block;count++;return fn(block)});if(count!==1)throw Error("Section placement mismatch "+section)};
+ for(const [section,id] of plan){
+  const meta=result.meta.sections.find(x=>x.section===section);
+  if(!meta?.selected_lessons.includes(id))throw Error("Unmapped visual source "+id);
+  const svgs=svgList(phase(id,"new-learning")),rows=inventory.filter(r=>r.lesson_id===id&&r.phase==="new-learning"&&["staged_svg","static_svg"].includes(r.asset_type));
+  if(!svgs.length)throw Error("No authored SVG "+id);
+  const used=new Set(),figures=[];
+  for(const svg of svgs){
+   const name=label(svg),matches=rows.filter(r=>norm(r.label)===name&&!used.has(r.asset_id));
+   if(!name||matches.length!==1)throw Error("Ambiguous registered SVG "+id+": "+name);
+   const r=matches[0];used.add(r.asset_id);
+   figures.push(figure(svg,name,"visual_assets#"+r.asset_id));
+   visuals.push({section,lesson_id:id,asset_id:r.asset_id,label:r.label,source_path:r.source_path,registered_capture_commit:r.source_commit,registered_fingerprint:r.fingerprint,authoring_source_commit:snapshot,relationship:"unique original phase SVG label matched registered occurrence; rendered fingerprint not re-captured",status:"teacher_review_only"});
+  }
+  if(used.size!==rows.length)throw Error("Incomplete selected SVG sequence "+id);
+  addToSection(section,block=>{const marker="<h3>Worked Examples</h3>";if(block.split(marker).length!==2)throw Error("Visual anchor changed");return block.replace(marker,'<div class="revision-visual-series"><h4>Visual recap · <a href="https://rhsccs.org/'+path(id)+'">Lesson '+id+'</a></h4><div class="revision-visuals">'+figures.join("")+'</div></div>'+marker)});
+ }
+ for(const [section,id] of models){
+  const meta=result.meta.sections.find(x=>x.section===section),rows=bank.filter(r=>r.lesson_id===id&&r.example_order==="1").sort((a,b)=>Number(a.stage_order)-Number(b.stage_order));
+  if(!meta?.selected_lessons.includes(id)||!rows.length||rows.some((r,i)=>r.prompt!==rows[0].prompt||Number(r.stage_order)!==i+1||!r.stage_text.trim()))throw Error("Incomplete worked model "+id);
+  const original=phase(id,"i-do"),svgs=svgList(original),tables=[...original.matchAll(/<table\b[^>]*>[\s\S]*?<\/table>/g)].map(x=>x[0]);
+  const projection=(text,descriptors,ref)=>{
+   const fragments=[];
+   for(const d of JSON.parse(descriptors||"[]")){
+    if(d.animation)throw Error("Animated worked asset needs review "+ref);
+    if(d.type==="table"){
+     const matches=tables.filter(t=>plain(t)===plain(d.text));
+     if(!matches.length)throw Error("Table source mismatch "+ref);
+     const t=matches[0];
+     if(/<script\b|<iframe\b|\son[a-z]+\s*=/i.test(t))throw Error("Unsupported table "+ref);
+     fragments.push(t.replace(/<(\/?)(table|thead|tbody|tfoot|tr|th|td)\b[^>]*>/gi,(tag,slash,name)=>"<"+slash+name+">"));
+     text=text.replace(d.text,"");
+    }else if(d.type==="svg"){
+     const matches=svgs.filter(s=>label(s)===norm(d.label));
+     if(matches.length!==1)throw Error("SVG model source mismatch "+ref);
+     fragments.push(figure(matches[0],norm(d.label),ref));
+    }else throw Error("Unsupported worked asset "+d.type);
+   }
+   return {text,markup:fragments.join("")};
+  };
+  const code=s=>JSON.parse(s||"[]").map(t=>"<pre>"+e(t)+"</pre>").join("");
+  const ref=r=>"i_do#H446:"+id+":"+r.example_order+":"+r.stage_order;
+  const intro=projection(rows[0].prompt,rows[0].reference_visuals,ref(rows[0]));
+  const article='<article class="worked"><p class="note">I Do · <a href="https://rhsccs.org/'+path(id)+'">Lesson '+id+'</a></p><b>'+e(intro.text)+'</b>'+code(rows[0].reference_code)+intro.markup+'<ol>'+rows.map(r=>{const p=projection(r.stage_text,r.stage_visuals,ref(r));return "<li>"+e(p.text)+code(r.stage_code)+p.markup+' <small class="ref">'+e(ref(r))+'</small></li>'}).join("")+"</ol></article>";
+  addToSection(section,block=>{const marker="<h3>Worked Examples</h3>";if(block.split(marker).length!==2)throw Error("Worked placement changed");return block.replace(marker,marker+article).replace(article+'<p class="hold">No eligible record in this first-pass selection. Review required.</p>',article)});
+  const records=rows.map(r=>id+":"+r.example_order+":"+r.stage_order);
+  meta.examples.push({table:"i_do",disposition:"original_source_visual_model_teacher_review",records});
+  worked.push({section,lesson_id:id,records,source_path:path(id),source_commit:snapshot,status:"teacher_review_only"});
+ }
+ result.html=result.html.replace("</style>",".revision-visuals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px}.revision-visual{margin:4px 0;padding:6px;border:1px solid #dce2e5;break-inside:avoid}.revision-visual img{display:block;width:100%;height:auto;max-height:300px;object-fit:contain}.revision-visual figcaption{font-size:12px;color:#444}.worked table{margin:6px 0}.worked th{border:1px solid #c9cdd0;padding:5px 8px;text-align:left}@media print{.revision-visuals{display:block}.revision-visual{max-width:155mm;margin:2mm auto}.revision-visual img{max-height:65mm}}</style>");
+ result.meta.visual_inventory.revision_embedded=visuals.length;
+ result.meta.h446_projection.visuals="Representative original diagram sequences in all eight sections; remaining registered assets held for relevance and visual review";
+ result.meta.h446_original_examples={visuals,worked,source_commit:snapshot,review_status:"teacher_review_only"};
+ result.meta.holds=result.meta.holds.map(t=>t.startsWith("All artwork withheld")?"Selected original diagram sequences and worked models included for teacher review; remaining artwork held.":t);
+ return result;
+}
+
 /* Cross-reference identical vocabulary definitions without changing source records. */
 function consolidateH446(result){
  const groups=new Map(),rows=[];
@@ -82,6 +159,7 @@ export function buildH446Draft(read,parse,buildRevisionBase,snapshot){
  result.meta.h446_projection={source:"data/database/lessons.csv",protected_source:"data/database/h446_objectives_vocabulary_plan.json",exact_mapped_lessons:exact.length,protected_lessons:[...protectedIds],mixed_lessons:lessons.filter(l=>!protectedIds.has(l.lesson_id)&&l.hub_spec_ref==="mixed").map(l=>({id:l.lesson_id,title:l.hub_title})),specification_points:refs,question_candidates:bank.length,visual_question_holds:bank.filter(q=>q.visual_status!=="not_required").length,exam_overview:"held until central H446 component metadata exists",marking:"stored central answers and marking rules shown; graphical marking presentation pending",visuals:"original SVG placement pending review",coverage_status:"exact existing topic associations only; not semantic specification certification"};
  result.meta.scope="H446 theory first-pass review, based on existing hub mappings; excludes NEA and protected assessment slots";
  consolidateH446(result);
+ integrateH446Examples(result,read,parse,snapshot);
  const nav=read("assets/revision/revision-navigation.js");
  if(nav.includes("</script>")||result.html.split("</html>").length!==2)throw Error("Invalid navigation");
  result.html=result.html.replace("</html>",()=>'<script data-revision-navigation="true">'+nav+'</script></html>');
