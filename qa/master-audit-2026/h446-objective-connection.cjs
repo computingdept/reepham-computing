@@ -157,7 +157,7 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
     const before=media();
     try{
      const report=await connectH446Objectives(doc,id,get,{core:true});
-     reports.push({id,objectives:report.connected,objectiveRetained:report.retained,code:report.core.structured_code,mediaUnchanged:JSON.stringify(before)===JSON.stringify(media())});
+     reports.push({id,objectives:report.connected,objectiveRetained:report.retained,legacyVocabulary:report.core.vocabulary_legacy,code:report.core.structured_code,mediaUnchanged:JSON.stringify(before)===JSON.stringify(media())});
     }catch(e){
      // The original connector intentionally fails closed on objective layout
      // mismatch. Record these routes; never count them as connected.
@@ -186,6 +186,44 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
    for(const s of report.retained){const k=table+":"+s.reason;retainedReasons[k]=(retainedReasons[k]||0)+1;}
   }
   console.log("H446_CODE_LAYOUT_COVERAGE "+JSON.stringify({totals,layoutTotals,referenceTotals,retainedReasons}));
+  const legacyVocabulary={connected:testedRoutes.reduce((n,r)=>n+r.legacyVocabulary.connected.length,0),retained:testedRoutes.flatMap(r=>r.legacyVocabulary.retained.map(s=>({id:r.id,...s}))),changed:testedRoutes.reduce((n,r)=>n+r.legacyVocabulary.changed,0)};
+  assert.equal(legacyVocabulary.changed,0,"Legacy vocabulary baseline wording changed");
+  assert.ok(legacyVocabulary.connected>0,"No verified legacy vocabulary connection");
+  const legacyId="214",legacyOrder=1;
+  assert.ok(testedRoutes.find(r=>r.id===legacyId)?.legacyVocabulary.connected.includes(legacyOrder),"Expected legacy sample not connected");
+  const legacyPage=await browser.newPage({viewport:{width:1600,height:900}});
+  await legacyPage.goto(url(legacyId)+"#vocabulary",{waitUntil:"networkidle"});
+  const legacyBefore=await snap(legacyPage);
+  await legacyPage.goto(url(legacyId)+"?h446-central-core=1#vocabulary",{waitUntil:"networkidle"});
+  const legacyBaseline=await getReport(legacyPage);
+  assert.ok(!legacyBaseline.error,JSON.stringify(legacyBaseline));
+  assert.ok(legacyBaseline.core.vocabulary_legacy.connected.includes(legacyOrder));
+  assert.equal(legacyBaseline.core.vocabulary_legacy.changed,0);
+  assert.deepEqual(await snap(legacyPage),legacyBefore,"Legacy vocabulary baseline presentation changed");
+  const legacyRows=parseCurriculumCsv(fs.readFileSync("data/database/vocabulary.csv","utf8"),["course","lesson_id","term_order","definition"]);
+  const legacyRow=legacyRows.find(r=>r.course==="H446"&&r.lesson_id===legacyId&&r.term_order===String(legacyOrder)),legacyOriginal=legacyRow.definition;
+  legacyRow.definition="TEST ONLY: "+legacyOriginal;
+  const legacyKeys=Object.keys(legacyRows[0]),legacyQuote=s=>'"'+String(s).replaceAll('"','""')+'"';
+  const legacyBody=[legacyKeys.map(legacyQuote).join(","),...legacyRows.map(r=>legacyKeys.map(k=>legacyQuote(r[k])).join(","))].join("\n")+"\n";
+  await legacyPage.route("**/data/database/vocabulary.csv",route=>route.fulfill({status:200,contentType:"text/csv",body:legacyBody}));
+  await legacyPage.goto(url(legacyId)+"?h446-central-core=1&legacy-mutation=1#vocabulary",{waitUntil:"networkidle"});
+  const legacyMutation=await getReport(legacyPage);
+  assert.ok(!legacyMutation.error,JSON.stringify(legacyMutation));
+  assert.ok(legacyMutation.core.vocabulary_legacy.connected.includes(legacyOrder));
+  const legacyRendered=await legacyPage.evaluate(term=>{
+   const norm=s=>String(s??"").replace(/\s+/g," ").trim();
+   const chip=[...document.querySelectorAll("#overview .vocab-tip")].find(n=>norm(n.textContent)===term);
+   const card=[...document.querySelectorAll("#vocabulary .vocab-stage")].find(n=>norm(n.querySelector(".vocab-answer-value,:scope > h2")?.textContent)===term);
+   const intro=[...document.querySelectorAll("#overview .objective-vocab-stage")].find(n=>norm(n.querySelector("h2")?.textContent)===term);
+   return {chip:chip?.dataset.definition,recall:card?.querySelector(".vocab-question,:scope > p")?.textContent,intro:intro?.querySelector("[data-objective-vocab-definition] p")?.textContent??null};
+  },legacyRow.term);
+  assert.equal(legacyRendered.chip,legacyRow.definition);
+  assert.equal(legacyRendered.recall,legacyRow.definition);
+  if(legacyRendered.intro!==null)assert.equal(legacyRendered.intro,legacyRow.definition);
+  await legacyPage.goto(url(legacyId)+"#vocabulary",{waitUntil:"networkidle"});
+  assert.deepEqual(await snap(legacyPage),legacyBefore,"Normal route changed by preview mutation");
+  await legacyPage.close();
+  console.log("H446_LEGACY_VOCABULARY_CONNECTION "+JSON.stringify({routes:testedRoutes.length,...legacyVocabulary,liveMutation:{id:legacyId,order:legacyOrder,expected:legacyRow.definition,actual:legacyRendered},defaultUnchanged:true}));
   const codeMutation=await codeAuditPage.evaluate(async()=>{
    const {connectH446Objectives}=await import("/data/database/central-h446-objective-connection.mjs");
    const {parseCurriculumCsv}=await import("/data/database/curriculum-csv.mjs");
