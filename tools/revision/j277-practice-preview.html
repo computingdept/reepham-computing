@@ -18,12 +18,8 @@ select,button,input,textarea{font:inherit}select,button{border:1px solid #aabbb2
 </head>
 <body>
 <header><h1>1.1 Systems Architecture</h1><p class="muted">J277 Revision · single-unit teacher pilot</p></header>
-<p class="notice" id="notice">Teacher review only. Candidate mappings and exam questions retain their approval status. No student data is recorded.</p>
-<section class="guide-tools" id="guideSetup" hidden aria-labelledby="setupHeading">
-<h2 id="setupHeading">Load the new database-derived compact guide</h2>
-<label for="compact">Current generated J277 compact revision guide HTML</label><input id="compact" type="file" accept=".html,.htm,text/html">
-<p id="guideStatus" role="status" class="muted">Required: select the current generated guide. No legacy guide is used.</p>
-</section>
+<p class="notice" id="notice" role="status">Loading the current generated revision guide and central question records…</p>
+
 <main id="app" hidden>
 <div class="toolbar">
 <strong>J277 · 1.1 Systems Architecture</strong>
@@ -56,6 +52,8 @@ const local=["localhost","127.0.0.1","[::1]"].includes(location.hostname);
 const path=p=>new URL("../../"+p,import.meta.url).href;
 const get=async p=>{const r=await fetch(path(p),{cache:"no-store"});if(!r.ok)throw Error(p+" ("+r.status+")");return r.text();};
 const PILOT_UNIT="1.1";
+// Canonical generated output of the existing compact revision build; not a second guide.
+const GUIDE_PATH="docs/audits/j277-compact-print-build.html";
 const state={unit:PILOT_UNIT,mode:"recall",position:0,guideUrl:null,guideUnits:new Set(),model:null,pointConfigs:null,items:[],independent:false};
 const setText=(id,s)=>{$(id).textContent=s;};
 const hasData=s=>{if(!s?.trim())return false;try{const v=JSON.parse(s);return Array.isArray(v)?v.length>0:!!v;}catch{return true;}};
@@ -158,10 +156,8 @@ function answer(e){
  $("answer").hidden=false;$("reveal").disabled=true;
 }
 function mode(m){state.mode=m;state.position=0;$("recall").setAttribute("aria-pressed",String(m==="recall"));$("exam").setAttribute("aria-pressed",String(m==="exam"));show();}
-async function compactFile(){
- const file=$("compact").files[0];if(!file)return;
- try{
- const raw=await file.text();const doc=new DOMParser().parseFromString(raw,"text/html");
+function connectGuide(raw){
+ const doc=new DOMParser().parseFromString(raw,"text/html");
  const section=doc.getElementById("S"+PILOT_UNIT);
  const source=doc.querySelector("main > p.note")?.textContent||"";
  if(section?.tagName!=="SECTION"||!/^OCR J277 · Teacher review only · Source snapshot [0-9a-f]{40}$/.test(source.trim()))throw Error("Expected the current database-derived J277 compact guide with unit 1.1 and a source snapshot.");
@@ -185,24 +181,24 @@ async function compactFile(){
   for(const script of [...doc.scripts])if(script.textContent.includes('Unexpected animation inventory:')&&script.textContent.includes('J277RevisionAnimations'))script.remove();
  }
  const style=doc.createElement("style");style.textContent="main{padding-top:12px}main>section{margin-top:0}";doc.head.append(style);
- const base=doc.createElement("base");base.href=new URL("./",import.meta.url).href;doc.head.prepend(base);
+ const base=doc.createElement("base");base.href=path(GUIDE_PATH);doc.head.prepend(base);
  const url=URL.createObjectURL(new Blob(["<!doctype html>"+doc.documentElement.outerHTML],{type:"text/html"}));
- if(state.guideUrl)URL.revokeObjectURL(state.guideUrl);state.guideUrl=url;state.guideUnits=units;guide();show();$("guideSetup").hidden=true;$("app").hidden=false;
- }catch(err){setText("guideStatus","Guide not loaded: "+err.message);}
+ if(state.guideUrl)URL.revokeObjectURL(state.guideUrl);state.guideUrl=url;state.guideUnits=units;guide();
 }
 async function init(){
  if(!local){setText("notice","This review page runs only from a local repository server. The student revision pages are unchanged.");return;}
  try{
- const [retrievalCsv,examCsv,coverageCsv,selection,points]=await Promise.all([
- get("data/database/do_now.csv"),get("data/exam-questions/j277-rhs-practice-drafts.csv"),get("data/database/j277_specification_coverage.csv"),get("tools/revision/j277-exam-selection.json"),get("data/exam-questions/exam-feedback-pilot.json")]);
+ const [retrievalCsv,examCsv,coverageCsv,selection,points,guideHtml]=await Promise.all([
+ get("data/database/do_now.csv"),get("data/exam-questions/j277-rhs-practice-drafts.csv"),get("data/database/j277_specification_coverage.csv"),get("tools/revision/j277-exam-selection.json"),get("data/exam-questions/exam-feedback-pilot.json"),get(GUIDE_PATH)]);
  state.pointConfigs=JSON.parse(points);
  state.model=createRevisionPracticeIndex({retrievalCsv,examCsv,coverageCsv,examSelection:JSON.parse(selection)});
  if(!state.model.byUnit[PILOT_UNIT])throw Error("Missing pilot unit 1.1");
  $("recall").onclick=()=>mode("recall");$("exam").onclick=()=>mode("exam");$("attempt").addEventListener("submit",answer);
- $("previous").onclick=()=>{state.position--;show();};$("next").onclick=()=>{state.position++;show();};$("compact").addEventListener("change",compactFile);
+ $("previous").onclick=()=>{state.position--;show();};$("next").onclick=()=>{state.position++;show();};
  $("guideToggle").onclick=()=>{state.independent=!state.independent;$("guidePane").hidden=state.independent;$("workspace").classList.toggle("independent",state.independent);$("guideToggle").textContent=state.independent?"Show guide":"Hide guide";$("guideToggle").setAttribute("aria-pressed",String(state.independent));};
- setText("state","Central source records loaded · local preview");$("guideSetup").hidden=false;
- }catch(err){setText("notice","Unable to load central revision sources: "+err.message);}
+ connectGuide(guideHtml);show();$("app").hidden=false;
+ setText("state","Central source records loaded · local preview");setText("notice","Teacher review only. Candidate mappings and exam questions retain their approval status. No student data is recorded.");
+ }catch(err){setText("notice","Unable to load current central revision sources: "+err.message+". The generated compact guide must be present at "+GUIDE_PATH+". No legacy fallback is used.");}
 }
 init();
 </script>
