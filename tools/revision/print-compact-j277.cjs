@@ -19,12 +19,41 @@ const {chromium}=require("playwright"),fs=require("node:fs"),path=require("node:
   const shiftAudit=await page.evaluate(()=>{
     const animations=[...document.querySelectorAll('.revision-visual svg[data-nl-animation]')];
     const expected={"shift-left":[6,12],"shift-right":[6,3],"shift-round-down":[7,3,1,2,4]};
-    if(animations.length!==3)throw Error("Unexpected animation inventory");
+    if(animations.length!==6)throw Error("Unexpected animation inventory: "+animations.map(s=>s.getAttribute("data-nl-animation")).join(", "));
     const counts={};
     for(const svg of animations){
       const kind=svg.getAttribute("data-nl-animation"),states=expected[kind];
-      if(!states||counts[kind])throw Error("Unknown or repeated animation "+kind);
-      const groups=[...svg.children].filter(g=>g.matches("[data-shift-before],[data-shift-after],[data-shift-sequence-step]"));
+      if(counts[kind])throw Error("Repeated animation "+kind);
+      // These are also original lesson animations: isolate their complete source states.
+      if(kind==="overflow"){
+        if(svg.querySelectorAll("[data-nl-result]").length!==1)throw Error("Overflow result source changed");
+        svg.removeAttribute("data-nl-animation");
+        svg.querySelector("[data-nl-result]").removeAttribute("data-nl-result");
+        counts[kind]=[{complete:true}];
+        continue;
+      }
+      if(kind==="colour-depth"||kind==="sound-rate"){
+        const selector="[data-nl-sequence-step],[data-nl-sequence-final]";
+        const groups=[...svg.children].filter(g=>g.matches(selector));
+        const required=kind==="colour-depth"?3:2;
+        if(groups.length!==required||!groups[required-1].hasAttribute("data-nl-sequence-final"))throw Error("Sequence state source changed "+kind);
+        const container=document.createElement("div");container.className="revision-print-visual-sequence";
+        counts[kind]=[];
+        groups.forEach((group,i)=>{
+          const frame=svg.cloneNode(true);frame.removeAttribute("data-nl-animation");frame.removeAttribute("style");
+          [...frame.children].filter(g=>g.matches(selector)).forEach((g,j)=>{
+            if(j!==i)g.remove();
+            else{g.removeAttribute("data-nl-sequence-step");g.removeAttribute("data-nl-sequence-final");g.removeAttribute("style");}
+          });
+          if(frame.querySelectorAll(selector).length)throw Error("Unresolved animation state");
+          const label=document.createElement("div");label.className="revision-print-stage-label";label.textContent="Stage "+(i+1)+" of "+required;
+          const wrapper=document.createElement("div");wrapper.className="revision-print-static-stage";wrapper.append(label,frame);container.append(wrapper);
+          counts[kind].push({stage:i+1,sourceText:group.textContent.trim()});
+        });
+        svg.replaceWith(container);continue;
+      }
+      if(!states)throw Error("Unknown animation "+kind);
+      const groups=[...svg.children].filter(g=>g.matches("[data-shift-before],[data-shift-after],[data-shift-sequence-step],[data-shift-sequence-final]"));
       const cells=[...svg.children].filter(g=>g.matches("rect.nl-bit-cell"));
       const places=[...svg.children].filter(g=>g.matches("text.nl-bit-place"));
       if(groups.length!==states.length||cells.length!==8||places.length!==8)throw Error("Animation state source changed "+kind);
@@ -47,6 +76,7 @@ const {chromium}=require("playwright"),fs=require("node:fs"),path=require("node:
       });
       svg.replaceWith(container);
     }
+    if(document.querySelectorAll(".revision-visual svg[data-nl-animation]").length||Object.keys(counts).length!==6)throw Error("Unresolved animation inventory");
     return counts;
   });
   await page.addStyleTag({content:`@page{size:A4} @media print{
@@ -57,6 +87,11 @@ const {chromium}=require("playwright"),fs=require("node:fs"),path=require("node:
    main>nav a{font-size:10pt;text-decoration:none}
    .revision-print-shift{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
    .revision-print-shift svg{width:100%;max-height:none!important;break-inside:avoid}
+   .revision-print-visual-sequence{display:grid;grid-template-columns:1fr;gap:2mm}
+   .revision-print-static-stage{break-inside:avoid}
+   .revision-print-static-stage svg{max-height:65mm!important;display:block}
+   .revision-print-stage-label{font-size:9pt;font-weight:600;color:#245868}
+   .revision-visual:has(.revision-print-visual-sequence){break-inside:auto}
    details.answer .ref{display:none!important}
    details.answer{margin:3px 0;padding:4px 6px}
    details.answer .rhs-feedback-total{margin:4px 0}
@@ -71,8 +106,8 @@ const {chromium}=require("playwright"),fs=require("node:fs"),path=require("node:
    .revision-exam-figure img{max-width:100%!important;max-height:125mm!important;object-fit:contain}
   }`});
   await page.emulateMedia({media:"print"});
-  const print=await page.evaluate(()=>{const s=[...document.querySelectorAll(".revision-sequence-step")];return {open:document.querySelectorAll("details.answer[open]").length,steps:s.length,visible:s.filter(e=>e.getClientRects().length>0).length};});
-  if(print.open!==53||print.steps!==print.visible||errors.length)throw Error("Incomplete print projection");
+  const print=await page.evaluate(()=>{const s=[...document.querySelectorAll(".revision-sequence-step")];return {open:document.querySelectorAll("details.answer[open]").length,steps:s.length,visible:s.filter(e=>e.getClientRects().length>0).length,contents:[...document.querySelectorAll("main>nav a")].filter(e=>e.getClientRects().length>0).length,unresolvedAnimations:document.querySelectorAll(".revision-visual svg[data-nl-animation]").length};});
+  if(print.open!==53||print.steps!==print.visible||print.contents!==11||print.unresolvedAnimations||errors.length)throw Error("Incomplete print projection");
   await page.pdf({path:path.join(out,"J277_Complete_Revision_Guide_REVIEW.pdf"),format:"A4",printBackground:true,preferCSSPageSize:true,displayHeaderFooter:true,headerTemplate:'<div style="font-size:8px;width:100%;padding:0 12mm;color:#555">OCR J277 · Computer Science · Teacher review</div>',footerTemplate:'<div style="font-size:8px;width:100%;text-align:center;color:#555">Page <span class="pageNumber"></span> of <span class="totalPages"></span></div>',margin:{top:"15mm",bottom:"15mm",left:"13mm",right:"13mm"}});
   fs.writeFileSync(path.join(out,"browser-audit.json"),JSON.stringify({inventory,print,shiftAudit,errors},null,2));console.log(JSON.stringify({inventory,print,shiftAudit,errors}));
  }finally{await browser.close()}
