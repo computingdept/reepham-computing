@@ -335,6 +335,49 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
      report.connected.push(key);report.changed+=changes.length;edits.push(...changes);
     }catch(e){report.retained.push({...key,reason:String(e.message)});}
    }
+
+   // Additional prose in older two-pane and structured example layouts.
+   // Verify the frozen full-stage capture and the original prompt before
+   // projecting a single direct paragraph; never replace a table, diagram,
+   // code block, label, reveal control or practice-grid answer.
+   const proseReport=(extra.example_prose??={})[table]={connected:[],retained:[],changed:0};
+   for(const r of source.filter(r=>r.stage_code==="[]"&&!register[id][ri].some(([e,s])=>e===Number(r.example_order)&&s===Number(r.stage_order)))){
+    const example=Number(r.example_order),stage=Number(r.stage_order),key={example,stage},changes=[];
+    try{
+     need(r.example_kind===kind&&r.status==="rendered_review_pending"&&r.source_path===path.slice(1)&&JSON.stringify(JSON.parse(r.authoring_source_paths))===JSON.stringify([path.slice(1)])&&Number.isInteger(example)&&example>0&&Number.isInteger(stage)&&stage>0,"Specialist example retained");
+     need(source.filter(x=>x.example_order===r.example_order&&x.stage_order===r.stage_order).length===1,"Duplicate example identity");
+     const ae=a[example-1],be=b[example-1];
+     need(a.length===b.length&&ae&&be&&!ae.matches(".skill-wedo-example")&&!be.matches(".skill-wedo-example"),"Example identity changed");
+     const ast=q(ae,stageSelector),bst=q(be,stageSelector),as=ast[stage-1],bs=bst[stage-1];
+     need(ast.length===bst.length&&as&&bs&&!as.querySelector("iframe,canvas,button,input,[contenteditable]"),"Specialist stage retained");
+     const refOf=n=>n.querySelector(referenceSelector)||n.querySelector(".h13-grid > .h13-pane:first-child,.lesson-grid13 > .lesson-pane13:first-child");
+     const ref=refOf(ae),liveRef=refOf(be);
+     need(ref&&liveRef&&!ref.contains(as)&&!liveRef.contains(bs),"Example reference boundary not verified");
+     const serializations=(node,labels)=>{
+      const clone=node.cloneNode(true);
+      clone.querySelectorAll(labels+",svg,img").forEach(n=>n.remove());
+      return [...new Set([norm(clone.textContent),norm([...clone.children].map(n=>norm(n.textContent)).join(" "))])];
+     };
+     const refLabels=".phase-tag,.ido-example-count,.wedo-example-count";
+     const refs=serializations(ref,refLabels),liveRefs=serializations(liveRef,refLabels);
+     need(JSON.stringify(refs)===JSON.stringify(liveRefs)&&refs.includes(norm(r.prompt)),"Example prompt capture differs");
+     const ap=q(as,":scope > p"),bp=q(bs,":scope > p"),ah=q(as,":scope > h2"),bh=q(bs,":scope > h2");
+     need(ap.length===1&&bp.length===1&&ah.length===1&&bh.length===1&&plain(ap[0])&&norm(ah[0].textContent)===norm(bh[0].textContent),"Example prose boundary not unique");
+     const labels=".ido-step-label,.wedo-step-label";
+     const captures=serializations(as,labels),liveCaptures=serializations(bs,labels);
+     need(JSON.stringify(captures)===JSON.stringify(liveCaptures),"Example runtime stage changed");
+     const proof=provenance.capture_evidence?.examples?.[[table,id,example,stage].join(":")];
+     const matched=captures.filter(s=>proof===captureFingerprint([r.source_path,r.source_commit,norm(r.prompt),s]));
+     need(matched.length===1,"Frozen example capture differs");
+     const originalText=matched[0],old=norm(ap[0].textContent),value=norm(r.stage_text),start=originalText.indexOf(old);
+     need(old&&start>=0&&originalText.indexOf(old,start+old.length)===-1,"Prose segment not unique");
+     const prefix=originalText.slice(0,start),suffix=originalText.slice(start+old.length);
+     need(value.startsWith(prefix)&&value.endsWith(suffix)&&value.length>prefix.length+suffix.length,"Non-prose example change retained");
+     const replacement=value.slice(prefix.length,value.length-suffix.length);
+     safeText(ap[0],bp[0],replacement,old,changes);
+     proseReport.connected.push(key);proseReport.changed+=changes.length;edits.push(...changes);
+    }catch(e){proseReport.retained.push({...key,reason:String(e.message)});}
+   }
    // Exact direct code blocks, including mixed prose/result stages. Preserve
    // all adjacent content, reveal controls, and nested code wrappers. Grids,
    // tables, diagrams, widgets and syntax-highlighted spans stay authored.
