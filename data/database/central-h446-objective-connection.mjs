@@ -10,6 +10,17 @@ const assessmentOverviewSelectors=Object.freeze({
  "280":"#overview .h13-grid > .h13-pane:first-child > strong + ul > li"
 });
 const nodes=(doc,id)=>[...doc.querySelectorAll(assessmentOverviewSelectors[id]&&doc.getElementById("overview")?.dataset.legacyObjectivesShared!=="true"?assessmentOverviewSelectors[id]:selector)];
+
+// Match unchanged authoring evidence to the immutable captured baseline.
+// This permits later database edits without requiring the capture-era HTML
+// blob to be the current authoring blob. The current HTML SHA remains checked.
+const captureFingerprint=values=>{
+ let h=14695981039346656037n;
+ for(const ch of JSON.stringify(values)){
+  h^=BigInt(ch.codePointAt(0));h=BigInt.asUintN(64,h*1099511628211n);
+ }
+ return h.toString(16).padStart(16,"0");
+};
 async function blobSha(bytes){
  const prefix=new TextEncoder().encode("blob "+bytes.byteLength+"\0"),input=new Uint8Array(prefix.length+bytes.byteLength);
  input.set(prefix);input.set(new Uint8Array(bytes),prefix.length);
@@ -150,7 +161,7 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
     // recall wording on these two review lessons. Retain the original until
     // those source fields have been reconciled by the teacher.
     need(!["024","035"].includes(id),"Review lesson vocabulary source wording differs");
-    need(r.source_path===path.slice(1)&&r.source_blob_sha===provenance.authoring_blob_sha[id]&&term&&Number.isInteger(order)&&order>0,"Standard vocabulary source identity");
+    need(r.source_path===path.slice(1)&&/^[a-f0-9]{40}$/.test(r.source_blob_sha||"")&&term&&Number.isInteger(order)&&order>0,"Standard vocabulary source identity");
     need(tables.vocabulary.filter(x=>norm(x.term)===term).length===1,"Duplicate vocabulary term");
     const chipMatch=n=>norm(n.textContent)===term;
     const introMatch=n=>norm(n.querySelector("h2")?.textContent)===term;
@@ -160,6 +171,7 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
     const oldRecall=uniqueMatch(a.review,recallMatch,"Original recall not unique"),recall=uniqueMatch(b.review,recallMatch,"Runtime recall not unique");
     const definition=oldIntro.querySelector("[data-objective-vocab-definition] p"),expected=norm(definition?.textContent);
     need(expected&&norm(oldChip.getAttribute("data-definition"))===expected&&norm(chip.getAttribute("data-definition"))===expected,"Definition attribute identity changed");
+    need(provenance.capture_evidence?.vocabulary?.[id+":"+order]===captureFingerprint([r.source_path,r.source_blob_sha,term,expected,norm(oldRecall.querySelector(".vocab-question")?.textContent)]),"Frozen vocabulary capture differs from authored wording");
     preserveText(definition,intro.querySelector("[data-objective-vocab-definition] p"),r.definition,changes);
     preserveText(oldRecall.querySelector(".vocab-question"),recall.querySelector(".vocab-question"),r.retrieval_prompt,changes);
     for(const [attr,old,value] of [["data-definition",expected,r.definition],["aria-label",term+": "+expected,term+": "+r.definition]]){
@@ -192,7 +204,7 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
    const changes=[],order=Number(r.stage_order);
    try{
     const title=norm(r.stage_title);
-    need(r.source_path===path.slice(1)&&r.source_blob_sha===provenance.authoring_blob_sha[id]&&title&&norm(r.teaching_text)&&r.source_kind==="static_html"&&r.status==="source_extracted_audit_pending","Specialist or empty knowledge source");
+    need(r.source_path===path.slice(1)&&/^[a-f0-9]{40}$/.test(r.source_blob_sha||"")&&title&&norm(r.teaching_text)&&r.source_kind==="static_html"&&r.status==="source_extracted_audit_pending","Specialist or empty knowledge source");
     need(tables.new_learning.filter(x=>norm(x.stage_title)===title).length===1,"Duplicate knowledge stage title");
     const stageOf=d=>{
      const headings=q(d,"#new-learning h2").filter(n=>norm(n.textContent)===title);
@@ -213,6 +225,7 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
     };
     need(!residue(a.stage)&&!residue(b.stage),"Additional teaching text retained");
     need(!register[id][2].some(([,i])=>ap[i]===a.p),"Knowledge paragraph already registered");
+    need(provenance.capture_evidence?.knowledge?.[id+":"+order]===captureFingerprint([r.source_path,r.source_blob_sha,title,norm(a.p.textContent)]),"Frozen knowledge capture differs from authored wording");
     preserveText(a.p,b.p,r.teaching_text,changes);
     knowledgeReport.connected.push(order);knowledgeReport.changed+=changes.length;edits.push(...changes);
    }catch(e){knowledgeReport.retained.push({order,reason:String(e.message)});}
@@ -237,7 +250,7 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
    const order=Number(r.stage_order),changes=[];
    try{
     const title=norm(r.stage_title);
-    need(r.source_path===path.slice(1)&&r.source_blob_sha===provenance.authoring_blob_sha[id]&&title&&norm(r.teaching_text)&&r.source_kind==="static_html"&&r.status==="source_extracted_audit_pending","Specialist or stale knowledge source");
+    need(r.source_path===path.slice(1)&&/^[a-f0-9]{40}$/.test(r.source_blob_sha||"")&&title&&norm(r.teaching_text)&&r.source_kind==="static_html"&&r.status==="source_extracted_audit_pending","Specialist or stale knowledge source");
     need(tables.new_learning.filter(x=>norm(x.stage_title)===title).length===1,"Duplicate knowledge heading");
     const stageOf=d=>{
      const hs=q(d,"#new-learning h2").filter(n=>norm(n.textContent)===title);
@@ -251,6 +264,7 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
     const a=stageChunks(before),b=stageChunks(after);
     need(a.length>=2&&a.length===b.length&&a.every((x,i)=>x.value===b[i].value&&x.tag===b[i].tag&&x.editable===b[i].editable),"Composite runtime text identity changed");
     const base=a.map(x=>x.value).join(" "),value=norm(r.teaching_text);
+    need(provenance.capture_evidence?.knowledge?.[id+":"+order]===captureFingerprint([r.source_path,r.source_blob_sha,title,base]),"Frozen composite capture differs from authored wording");
     // Capture joins stripped text nodes with spaces, including inline
     // formatting. Do not guess other serialization formats.
     if(base!==value){
