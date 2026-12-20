@@ -86,31 +86,46 @@ def main():
     baseline,baseline_a3=build("baseline",before)
     assert compare(legacy,baseline)==[], "Central input changed original rendering"
     assert compare(legacy_a3,baseline_a3)==[]
+    report={"lesson":ID,"record":"objectives.csv#H446:053:1","renderer":"existing WEDO_ALTERNATE","review_only":True,
+        "catalogue_pages":entry["a4_pages"],"legacy_central_baseline_parity":True,
+        "original":OLD,"test_value":NEW}
+    def page_info(path):
+        with fitz.open(path) as pdf:
+            return [{"page":i+1,"text_start":norm(p.get_text())[:240],
+                     "objective_old":OLD in norm(p.get_text()),"objective_new":NEW in norm(p.get_text()),
+                     "images":len(p.get_images(full=True))} for i,p in enumerate(pdf)]
     try:
         SOURCE.write_bytes(original.replace(key,replacement,1))
         after=export("changed-source")
         assert after["objectives"]==[NEW,*before["objectives"][1:]]
         updated,updated_a3=build("changed",after)
-        with fitz.open(baseline) as a,fitz.open(updated) as b:
-            assert len(a)==len(b)==entry["a4_pages"]
-            pages=[i+1 for i,p in enumerate(a) if OLD in norm(p.get_text())]
-            assert len(pages)==1
-            page=pages[0]
-            assert NEW in norm(b[page-1].get_text()) and OLD not in norm(b[page-1].get_text())
-            changes=compare(baseline,updated)
-            assert changes==pages,(changes,pages)
-            for name,doc in (("before",a),("after",b)):
-                doc[page-1].get_pixmap(matrix=fitz.Matrix(2,2),alpha=False).save(OUT/(name+"-objective-page.png"))
-        a3changes=compare(baseline_a3,updated_a3)
-        assert len(a3changes)==1
+        published=ROOT/entry["print_bw"]
+        report["page_inventory"]={name:page_info(path) for name,path in
+             (("published",published),("legacy_regenerated",legacy),("central_baseline",baseline),("central_changed",updated))}
+        counts={k:len(v) for k,v in report["page_inventory"].items()}
+        report["page_counts"]=counts
+        report["published_count_matches_regeneration"]=counts["published"]==counts["central_baseline"]==entry["a4_pages"]
+        report["published_pixel_parity"]=counts["published"]==counts["central_baseline"] and compare(published,baseline)==[]
+        print("H446_PRINT_PAGE_DIAGNOSTICS "+json.dumps({"counts":counts,"catalogue":entry["a4_pages"],"published_pixel_parity":report["published_pixel_parity"],"pages":{k:[x["text_start"][:100] for x in v] for k,v in report["page_inventory"].items()}}),flush=True)
+        pages=[x["page"] for x in report["page_inventory"]["central_baseline"] if x["objective_old"]]
+        new_pages=[x["page"] for x in report["page_inventory"]["central_changed"] if x["objective_new"]]
+        report["changed_a4_pages"]=compare(baseline,updated) if counts["central_baseline"]==counts["central_changed"] else None
+        with fitz.open(baseline_a3) as x,fitz.open(updated_a3) as y:
+            report["changed_a3_sides"]=compare(baseline_a3,updated_a3) if len(x)==len(y) else None
+        report["isolated_objective_cascade"]=(len(pages)==1 and pages==new_pages==report["changed_a4_pages"] and not any(x["objective_old"] for x in report["page_inventory"]["central_changed"]) and len(report["changed_a3_sides"] or [])==1)
+        if len(pages)==1 and pages==new_pages:
+            for name,path in (("before",baseline),("after",updated)):
+                with fitz.open(path) as pdf:
+                    pdf[pages[0]-1].get_pixmap(matrix=fitz.Matrix(2,2),alpha=False).save(OUT/(name+"-objective-page.png"))
     finally:
         SOURCE.write_bytes(original)
     assert SOURCE.read_bytes()==original
     assert {str(p):digest(p) for p in tracked}==hashes
-    report={"lesson":ID,"record":"objectives.csv#H446:053:1","renderer":"existing WEDO_ALTERNATE","review_only":True,
-        "pages":entry["a4_pages"],"baseline_parity":True,"changed_a4_pages":changes,"changed_a3_sides":a3changes,
-        "published_files_unchanged":True,"source_restored":True,"original":OLD,"test_value":NEW}
+    report.update({"published_files_unchanged":True,"source_restored":True,
+        "release_gate":"held_pending_historical_edition_comparison" if not report["published_pixel_parity"] else "historical_edition_matches"})
     (OUT/"report.json").write_text(json.dumps(report,indent=2)+"\n")
-    print("H446_ACTUAL_PDF_CASCADE "+json.dumps(report))
+    print("H446_ACTUAL_PDF_CASCADE "+json.dumps({k:v for k,v in report.items() if k!="page_inventory"}),flush=True)
+    assert report["isolated_objective_cascade"],"One-record PDF cascade failed"
+    assert report["published_count_matches_regeneration"] and report["published_pixel_parity"],"Historical linked Print differs from regeneration; release held"
 if __name__=="__main__":
     main()
