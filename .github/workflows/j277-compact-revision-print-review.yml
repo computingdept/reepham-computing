@@ -12,6 +12,7 @@ on:
       - 'tools/revision/verify-compact-j277-cascade.py'
       - 'tools/revision/verify-compact-j277-dependencies.py'
       - 'assets/revision/j277-animation-stages.js'
+      - 'assets/revision/revision-navigation.js'
       - 'assets/rhs-youdo/**'
       - 'data/database/lessons.csv'
       - 'data/database/j277_specification_coverage.csv'
@@ -76,12 +77,19 @@ jobs:
           trap 'rm -f "$LEGACY" qa-output/j277-compact-revision/legacy.html qa-output/j277-compact-revision/legacy.json' EXIT
           git show "$OLD:tools/revision/preview-compact-j277.mjs" > "$LEGACY"
           node "$LEGACY" "$RUNNER_TEMP/j277-current" qa-output/j277-compact-revision/legacy.html qa-output/j277-compact-revision/legacy.json "$CURRENT" "$RUNNER_TEMP/j277-current" "$CURRENT" --refresh-reviewed-selection "$RUNNER_TEMP/j277-review-controls.json"
-          cmp qa-output/j277-compact-revision/legacy.html qa-output/j277-compact-revision/clean-build.html
+          python - <<'PY'
+          from pathlib import Path
+          out=Path('qa-output/j277-compact-revision')
+          new=(out/'clean-build.html').read_text()
+          navigation='<script data-revision-navigation="true">'+Path('assets/revision/revision-navigation.js').read_text()+'</script>'
+          assert new.count(navigation)==1
+          assert new.replace(navigation,'')==(out/'legacy.html').read_text(),'Teaching output changed beyond navigation'
+          PY
           cmp qa-output/j277-compact-revision/legacy.json qa-output/j277-compact-revision/build-audit.json
           node tools/revision/shared/verify-revision-base.mjs
           node tools/revision/shared/verify-revision-assessment.mjs
           node tools/revision/shared/verify-revision-visuals.mjs
-          echo "PASS: shared base produces byte-identical J277 HTML and audit against verified implementation"
+          echo "PASS: J277 HTML unchanged apart from navigation; audit byte-identical"
       - name: Install Chromium and PDF inspection tools
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
