@@ -76,6 +76,48 @@ const exitRows=tables.exit_tickets.map(r=>{
  if(r.next_lesson_id&&!taughtIds.has(r.next_lesson_id))coreIssues.push({table:"exit_tickets",lesson:r.lesson_id,issue:"invalid_next_lesson"});
  return {lesson_id:r.lesson_id,owner:r.source_path,state,source_status:r.status,complete_summary:complete,next_lesson_id:r.next_lesson_id};
 });
+// Assessment reconciliation: preserve authoritative owners and exact existing preview identities.
+const assessmentIssues=[], questionRows=[], occurrenceRows=[], placementRows=[];
+const byId=new Map(bank.map(e=>[e.question.question_id,e]));
+const capturedById=new Map(tables.you_do.map(r=>[r.record_id,r]));
+const lessonsById=new Map(lessons.map(l=>[l.lesson_id,l]));
+const placementByLesson=new Map(taught.map(l=>[l.lesson_id,placement.filter(p=>p.lesson_id===l.lesson_id)]));
+const norm=s=>String(s||"").replace(/\r\n/g,"\n").trim();
+const referenceKey=s=>norm(s).replace(/\s+/g," ").toLowerCase();
+const promptKey=s=>norm(s).replace(/\s*\[\d+\]\s*$/,"").trim();
+const tariff=s=>{const m=norm(s).match(/^(\d+)\s*MARKS?$/i);return m?Number(m[1]):null;};
+for(const e of bank){
+ const id=e.question.question_id, primary=e.answers.filter(a=>a.role==="primary");
+ const type=e.marking_scheme.scheme_type;
+ const state=type==="point"?"existing_point_configuration":type==="banded"?"existing_level_configuration":"stored_rule_only_no_tick_configuration";
+ if(primary.length!==1||!norm(primary[0]?.content)||!norm(e.marking_scheme.rule)||e.marking_scheme.max_marks!==e.version.max_marks||e.marking_scheme.version_id!==e.version.version_id||e.answers.some(a=>a.version_id!==e.version.version_id))assessmentIssues.push({id,issue:"invalid_question_answer_scheme_relationship"});
+ if(type==="unclassified"&&e.marking_scheme.annotation!==null)assessmentIssues.push({id,issue:"unexpected_annotation"});
+ questionRows.push({question_id:id,version_id:e.version.version_id,owner:e.question.owner_ref,scheme_id:e.marking_scheme.scheme_id,scheme_type:type,presentation_state:state,marks:e.version.max_marks,primary_answer_id:primary[0]?.answer_id,alternative_answer_ids:e.answers.filter(a=>a.role==="alternative").map(a=>a.answer_id),source_status:e.marking_scheme.source_status,visual_status:e.renderer_record.visual_status,provenance:e.source_references,preview_placement_ids:placement.filter(p=>p.question_id===id).map(p=>p.placement_id)});
+}
+for(const p of placement){
+ const e=model.getQuestion(p.question_id);
+ if(!e||!taughtIds.has(p.lesson_id)||e.version.version_id!==p.version_id||e.version.max_marks!==p.marks)assessmentIssues.push({id:p.placement_id,issue:"invalid_preview_identity"});
+ placementRows.push({placement_id:p.placement_id,lesson_id:p.lesson_id,question_id:p.question_id,version_id:p.version_id,marks:p.marks,variant:p.variant,state:p.state,source:p.source,original_record_id:p.original_record_id??null,release_state:p.release_state});
+}
+for(const o of occurrences){
+ const r=capturedById.get(o.record_id), lesson=lessonsById.get(o.lesson_id);
+ if(!r||!lesson){assessmentIssues.push({id:o.record_id,issue:"missing_capture_or_owner"});continue;}
+ const marks=tariff(r.marks_label), prompt=promptKey(r.question_text), ref=referenceKey(r.exam_reference);
+ const exam=o.record_type==="exam_question";
+ const samePrompt=exam&&prompt?bank.filter(e=>promptKey(e.version.prompt)===prompt):[];
+ const exact=samePrompt.filter(e=>marks!==null&&e.version.max_marks===marks);
+ const provenance=exam&&ref?bank.filter(e=>referenceKey(e.renderer_record.ocr_reference)===ref):[];
+ const original=o.status==="explicit_original_link"?model.getQuestion(o.record_id):null;
+ const state=!exam?"outside_exam_scope":original?"explicit_original_link":exact.length===1?"unique_prompt_and_tariff_candidate":exact.length>1?"ambiguous_prompt_and_tariff_candidates":samePrompt.length?"prompt_match_tariff_unverified_or_different":provenance.length?"provenance_only_not_identity":"retained_authored_unresolved";
+ if(o.status==="explicit_original_link"&&(!original||original.original_lesson_id!==o.lesson_id))assessmentIssues.push({id:o.record_id,issue:"original_identity_mismatch"});
+ occurrenceRows.push({record_id:o.record_id,lesson_id:o.lesson_id,record_type:o.record_type,granularity:r.granularity,owner:r.source_path,answer_owner:r.answer_source,capture_source:o.source,scope:taughtIds.has(o.lesson_id)?"taught":"protected_nea",capture_status:o.status,state,marks_label:r.marks_label,parsed_marks:marks,mapping_status:r.mapping_status,marking_status:r.marking_status,has_captured_answer:!!norm(r.answer_text)||!["","[]"].includes(norm(r.answer_code))||!["","[]"].includes(norm(r.answer_visuals)),explicit_question_id:original?.question.question_id??null,prompt_candidate_ids:samePrompt.map(e=>e.question.question_id),exact_candidate_ids:exact.map(e=>e.question.question_id),provenance_candidate_ids:provenance.map(e=>e.question.question_id),existing_lesson_preview_ids:(placementByLesson.get(o.lesson_id)||[]).map(p=>p.question_id)});
+}
+assert.equal(questionRows.length,bank.length);
+assert.equal(new Set(questionRows.map(r=>r.question_id)).size,bank.length);
+assert.equal(occurrenceRows.length,occurrences.length);
+assert.equal(new Set(occurrenceRows.map(r=>r.record_id)).size,occurrences.length);
+const assessmentRelationships={bank:count(questionRows,"presentation_state"),preview_placements:count(placementRows,"variant"),occurrences:count(occurrenceRows,"state"),taught_occurrences:count(occurrenceRows.filter(r=>r.scope==="taught"),"state"),captured_exam_answers:occurrenceRows.filter(r=>r.record_type==="exam_question"&&r.has_captured_answer).length,captured_exam_without_answer:occurrenceRows.filter(r=>r.record_type==="exam_question"&&!r.has_captured_answer).length,issues:assessmentIssues,policy:"Existing links only; prompt and provenance candidates are review evidence, never automatic equivalence. Unclassified schemes retain stored marking rules with no invented ticks. No publication or source mutations."};
+
 const summary={
  scope:{inventory_lessons:lessons.length,taught_lessons:taught.length,registered_ordinary_routes:Object.keys(reg).length,other_routes:lessons.length-taught.length},
  stored:Object.fromEntries(Object.entries(tables).map(([t,rs])=>[t,{records:rs.length,taught_records:rs.filter(r=>taughtIds.has(r.lesson_id)).length,lessons:new Set(rs.map(r=>r.lesson_id)).size}])),
@@ -88,6 +130,7 @@ const summary={
  exit_tickets:{records:tables.exit_tickets.length,status:count(tables.exit_tickets,"status"),complete_summary:tables.exit_tickets.filter(r=>r.summary_1&&r.summary_2&&r.summary_3).length},
  issue_counts:count(worklist.flatMap(r=>r.issues.map(issue=>({issue}))),"issue"),
  core_relationships:{rows:core.length,by_table:Object.fromEntries(phases.map(p=>[p,count(core.filter(r=>r.table===p),"state")])),exit_states:count(exitRows,"state"),issues:coreIssues},
+ assessment_relationships:assessmentRelationships,
  defects,
  release_note:"Read-only inventory audit. Registered placements are not whole-course browser parity; original authored content remains. No automatic publication, no revision guide generation, no assertion of semantic equivalence."
 };
@@ -95,5 +138,7 @@ mkdirSync("qa-output/h446-revision-readiness",{recursive:true});
 writeFileSync("qa-output/h446-revision-readiness/summary.json",JSON.stringify(summary,null,2)+"\n");
 writeFileSync("qa-output/h446-revision-readiness/worklist.json",JSON.stringify(worklist,null,2)+"\n");
 writeFileSync("qa-output/h446-revision-readiness/core-relationships.json",JSON.stringify({records:core,exit_tickets:exitRows,issues:coreIssues},null,2)+"\n");
+writeFileSync("qa-output/h446-revision-readiness/assessment-relationships.json",JSON.stringify({questions:questionRows,placements:placementRows,occurrences:occurrenceRows,summary:assessmentRelationships},null,2)+"\n");
 console.log("H446_DATABASE_COVERAGE "+JSON.stringify(summary));
 assert.equal(defects.length,0);
+assert.deepEqual(assessmentIssues,[]);
