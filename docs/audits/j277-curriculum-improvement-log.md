@@ -115,3 +115,16 @@ Guide: [2.2 preview](j277-spec-led-2.2.html) · Draft committed; local teacher r
 | 2.2.3 | Selected string text covers concatenation, slicing, length and case; full ERL command coverage including ASC/CHR and array return examples is not established. | Review existing curriculum records against the ERL register. | Review | Open |
 | 2.2.3 | SQL uses four registered teaching diagrams and full text worked stages; runtime I Do SVG sequence and visual exam questions were not selected. | Review original runtime sequence and eligible question figures; retain complete sequences when approved. | Low | Open |
 | 2.2.1–2.2.3 | Code stages use separately stored source code with original stage order; runtime code-panel/trace styling has not been browser-reviewed. | Review local display, trace panels and print length during final presentation pass. | Low | Open |
+
+## 2.3 Producing robust programs
+
+Guide: [2.3 preview](j277-spec-led-2.3.html) · Draft committed; local teacher review pending.
+
+Two specification sections, five worked examples with all 25 selected source stages retained (10 stored OCR ERL code stages, four original comic-strip stages), three registered teaching figures, 11 existing exam questions and 37 existing marking ticks. No curriculum database edits.
+
+| Spec point | Finding | Suggested improvement | Priority | Status |
+| --- | --- | --- | --- | --- |
+| 2.3.1 | The selected range-check code assumes integer input; type validation is explained separately. Authentication and anticipating misuse are covered in teaching text. | Review existing type-check and authentication code models and the distinction between checking inputs and checking identity. | Review | Open |
+| 2.3.2 | Lesson 124 has seven written test-plan stages, but its standalone year11 diagram renderer produced only four distinct SVG states when passed seven focus indices. All seven original written stages are retained. | Review the full lesson runtime renderer and restore the original test-plan sequence where verified. | Review | Open |
+| 2.3.2 | Test-data questions RHS-J277-051, 165 and 197, debugging question 054 and testing question 101 require source figure review and were not selected. | Review the existing figures and answer annotations at final moderation. | Review | Open |
+| 2.3.2 | Existing error and test-data teaching figures are included; additional I Do runtime visuals are not selected. | Review complete original debugging and test-plan visual sequences and print length. | Low | Open |
