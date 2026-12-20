@@ -101,3 +101,17 @@ Guide: [2.1 preview](j277-spec-led-2.1.html) · Draft committed; local teacher r
 | 2.1.2 | Existing trace and IPO worked examples retained as text; visual exam questions are held for source figure review. | Review complete original trace-table and IPO visual sequences and eligible flowchart/trace question figures. | Review | Open |
 | 2.1.3 | All five search/sort worked sequences included; insertion sort uses 18 original stages and two arrays. | Review print space and whether a shorter existing in-place example is desirable; do not drop stages of the selected example. | Low | Open |
 | 2.1.3 | Some sorting/searching questions require source figure review. | Review existing question figures and marking after completing the course. | Review | Open |
+
+## 2.2 Programming fundamentals
+
+Guide: [2.2 preview](j277-spec-led-2.2.html) · Draft committed; local teacher review pending.
+
+16 worked examples, 51 stored code stages with indentation, 12 complete original comic-strip SVG stages, six registered teaching figures, 21 existing exam questions and 62 marking ticks. Existing shared marking renderer; no curriculum database edits.
+
+| Spec point | Finding | Suggested improvement | Priority | Status |
+| --- | --- | --- | --- | --- |
+| 2.2.1 | Selected teaching records demonstrate FOR, WHILE and IF/ELSEIF/ELSE; DO UNTIL, SWITCH and the complete operator list are not explicit throughout the selected examples. | Review the ERL register and existing teaching before approving any source additions. | Review | Open |
+| 2.2.2 | Selected casting example uses int(); other conversions have limited worked coverage. | Review existing casting examples and question coverage at final moderation. | Low | Open |
+| 2.2.3 | Selected string text covers concatenation, slicing, length and case; full ERL command coverage including ASC/CHR and array return examples is not established. | Review existing curriculum records against the ERL register. | Review | Open |
+| 2.2.3 | SQL uses four registered teaching diagrams and full text worked stages; runtime I Do SVG sequence and visual exam questions were not selected. | Review original runtime sequence and eligible question figures; retain complete sequences when approved. | Low | Open |
+| 2.2.1–2.2.3 | Code stages use separately stored source code with original stage order; runtime code-panel/trace styling has not been browser-reviewed. | Review local display, trace panels and print length during final presentation pass. | Low | Open |
