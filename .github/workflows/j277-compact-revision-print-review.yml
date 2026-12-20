@@ -6,6 +6,8 @@ on:
       - '.github/workflows/j277-compact-revision-print-review.yml'
       - 'tools/revision/print-compact-j277.cjs'
       - 'tools/revision/preview-compact-j277.mjs'
+      - 'tools/revision/shared/**'
+      - 'tools/revision/j277-revision-config.mjs'
       - 'tools/revision/j277-*.json'
       - 'tools/revision/verify-compact-j277-cascade.py'
       - 'tools/revision/verify-compact-j277-dependencies.py'
@@ -65,6 +67,19 @@ jobs:
           cp docs/audits/j277-compact-print-build.html qa-output/j277-compact-revision/clean-build.html
           python tools/revision/verify-compact-j277-cascade.py "$RUNNER_TEMP/j277-current" "$RUNNER_TEMP/j277-current" "$CURRENT" "$CURRENT" --refresh-reviewed-selection "$RUNNER_TEMP/j277-review-controls.json"
           python tools/revision/verify-compact-j277-dependencies.py "$RUNNER_TEMP/j277-current" "$CURRENT" "$RUNNER_TEMP/j277-review-controls.json"
+      - name: Shared base regression against last verified J277 generator
+        run: |
+          set -eu
+          CURRENT=$(git rev-parse HEAD)
+          OLD="44eab7d1f85c30257da36082c0e007a049953beb"
+          LEGACY=tools/revision/.revision-legacy-regression.mjs
+          trap 'rm -f "$LEGACY" qa-output/j277-compact-revision/legacy.html qa-output/j277-compact-revision/legacy.json' EXIT
+          git show "$OLD:tools/revision/preview-compact-j277.mjs" > "$LEGACY"
+          node "$LEGACY" "$RUNNER_TEMP/j277-current" qa-output/j277-compact-revision/legacy.html qa-output/j277-compact-revision/legacy.json "$CURRENT" "$RUNNER_TEMP/j277-current" "$CURRENT" --refresh-reviewed-selection "$RUNNER_TEMP/j277-review-controls.json"
+          cmp qa-output/j277-compact-revision/legacy.html qa-output/j277-compact-revision/clean-build.html
+          cmp qa-output/j277-compact-revision/legacy.json qa-output/j277-compact-revision/build-audit.json
+          node tools/revision/shared/verify-revision-base.mjs
+          echo "PASS: shared base produces byte-identical J277 HTML and audit against verified implementation"
       - name: Install Chromium and PDF inspection tools
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
