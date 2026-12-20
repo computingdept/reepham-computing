@@ -24,10 +24,10 @@ const {chromium}=require("playwright"),fs=require("node:fs"),path=require("node:
     for(const container of stages){
       const controls=container.nextElementSibling,frames=[...container.children];
       const prev=controls?.querySelector("button:first-child"),next=controls?.querySelector("button:last-child");
-      if(!prev||!next||frames.filter(f=>!f.hidden).length!==1||!prev.disabled)throw Error("Online initial stage invalid");
-      for(let i=1;i<frames.length;i++){next.click();if(frames.filter(f=>!f.hidden).length!==1||frames[i].hidden)throw Error("Online next stage invalid");}
+      if(!prev||!next||frames.filter(f=>!f.hasAttribute("hidden")).length!==1||!prev.disabled)throw Error("Online initial stage invalid");
+      for(let i=1;i<frames.length;i++){next.click();if(frames.filter(f=>!f.hasAttribute("hidden")).length!==1||frames[i].hasAttribute("hidden"))throw Error("Online next stage invalid");}
       if(!next.disabled)throw Error("Online last stage invalid");
-      for(let i=frames.length-2;i>=0;i--){prev.click();if(frames[i].hidden||frames.filter(f=>!f.hidden).length!==1)throw Error("Online previous stage invalid");}
+      for(let i=frames.length-2;i>=0;i--){prev.click();if(frames[i].hasAttribute("hidden")||frames.filter(f=>!f.hasAttribute("hidden")).length!==1)throw Error("Online previous stage invalid");}
     }
     shared.showAll();
     if(document.querySelectorAll("[data-revision-animation-stage]").length!==14||document.querySelectorAll("[data-revision-animation-stage][hidden]").length)throw Error("Print stages missing");

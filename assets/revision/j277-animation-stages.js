@@ -73,8 +73,8 @@ for(const container of document.querySelectorAll(selectors)){
  prev.type=next.type="button";prev.textContent="Previous";next.textContent="Next";status.setAttribute("aria-live","polite");
  controls.append(prev,status,next);container.after(controls);
  let index=0;
- function show(){frames.forEach((frame,i)=>{frame.hidden=i!==index;frame.setAttribute("data-revision-animation-stage",String(i+1));});prev.disabled=index===0;next.disabled=index===frames.length-1;status.textContent="Stage "+(index+1)+" of "+frames.length;}
+ function show(){frames.forEach((frame,i)=>{frame.toggleAttribute("hidden",i!==index);frame.setAttribute("data-revision-animation-stage",String(i+1));});prev.disabled=index===0;next.disabled=index===frames.length-1;status.textContent="Stage "+(index+1)+" of "+frames.length;}
  prev.addEventListener("click",()=>{if(index>0)index--;show()});next.addEventListener("click",()=>{if(index<frames.length-1)index++;show()});show();
 }
-window.J277RevisionAnimations={report,showAll(){document.querySelectorAll("[data-revision-animation-stage]").forEach(el=>el.hidden=false);}};
+window.J277RevisionAnimations={report,showAll(){document.querySelectorAll("[data-revision-animation-stage]").forEach(el=>el.removeAttribute("hidden"));}};
 })();
