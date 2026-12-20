@@ -58,6 +58,45 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
   connected.push(order);
   if(norm(source.objective_text)!==norm(target.textContent))edits.push(()=>{target.textContent=source.objective_text;});
  }
+
+ // Connect the remaining objective slots only when their independently
+ // frozen source text matches the authored list and current presentation.
+ // Inline formatting remains untouched except a single matched text node.
+ const additionalObjectives={connected:[],retained:[],changed:0};
+ for(const source of rows.filter(r=>!objectiveOrders.includes(Number(r.objective_order)))){
+  const order=Number(source.objective_order),authored=baseline[order-1],target=live[order-1],changes=[];
+  try{
+   need(Number.isInteger(order)&&order>0&&source.source_path===path.slice(1)&&authored&&target&&norm(source.objective_text),"Objective owner not verified");
+   const originalText=norm(authored.textContent);
+   need(originalText&&originalText===norm(target.textContent),"Objective runtime identity changed");
+   need(provenance.capture_evidence?.objectives?.[id+":"+order]===captureFingerprint([source.source_path,source.source_blob_sha,originalText]),"Frozen objective capture differs");
+   const passive=n=>[...n.querySelectorAll("*")].every(c=>c.matches("strong,b,em,i,span,mark,small,code")&&[...c.attributes].every(a=>!/^on|^role$|^tabindex$|^contenteditable$/i.test(a.name)));
+   need(passive(authored)&&passive(target),"Specialist objective markup retained");
+   const chunks=n=>{const w=n.ownerDocument.createTreeWalker(n,4),out=[];for(let x=w.nextNode();x;x=w.nextNode())if(norm(x.textContent))out.push(x);return out;};
+   const a=chunks(authored),b=chunks(target);
+   need(a.length===b.length&&a.length&&a.every((n,i)=>n.textContent===b[i].textContent),"Objective inline text identity changed");
+   const value=norm(source.objective_text);
+   if(value!==originalText){
+    if(a.length===1){
+     need(!b[0].parentElement.closest("code"),"Code objective retained");
+     changes.push(()=>{b[0].textContent=source.objective_text;});
+    }else{
+     const full=a.map(n=>n.textContent).join(""),matches=[];
+     for(let i=0;i<a.length;i++){
+      if(a[i].parentElement.closest("code"))continue;
+      const prefix=a.slice(0,i).map(n=>n.textContent).join(""),suffix=a.slice(i+1).map(n=>n.textContent).join("");
+      if(value.startsWith(prefix)&&value.endsWith(suffix)&&value.length>prefix.length+suffix.length){
+       const replacement=value.slice(prefix.length,value.length-suffix.length);
+       if(replacement!==a[i].textContent)matches.push({i,replacement});
+      }
+     }
+     need(norm(full)===originalText&&matches.length===1,"Multi-node objective rewrite retained");
+     const {i,replacement}=matches[0];changes.push(()=>{b[i].textContent=replacement;});
+    }
+   }
+   additionalObjectives.connected.push(order);additionalObjectives.changed+=changes.length;edits.push(...changes);
+  }catch(e){additionalObjectives.retained.push({order,reason:String(e.message)});}
+ }
  const extra={vocabulary:{connected:[],retained:[],changed:0},new_learning:{connected:[],retained:[],changed:0}};
  if(core){
   const [v,k]=await Promise.all([get(root+"vocabulary.csv"),get(root+"new_learning.csv")]);
@@ -443,5 +482,5 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
   }
  }
  edits.forEach(edit=>edit());
- return {id,protected:false,connected,retained,changed:edits.length,...(core?{core:extra}:{})};
+ return {id,protected:false,connected,retained,additionalObjectives,changed:edits.length,...(core?{core:extra}:{})};
 }
