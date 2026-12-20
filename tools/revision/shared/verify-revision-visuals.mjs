@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {integrateRevisionVisuals} from "./revision-visuals.mjs";
+const sha="a".repeat(40),course="H446",label="Synthetic diagram",id="fixture";
+const svg='<svg xmlns="http://www.w3.org/2000/svg" aria-label="Synthetic diagram"><text>Fixture</text></svg>';
+const owner="lessons/h446/fixture.json";
+const row={course,asset_id:id,lesson_id:"001",phase:"new-learning",example_order:"0",stage_order:"0",label,fingerprint:"fixture",asset_type:"static_svg"};
+const record={...row,section:"1.1",status:"teacher_review_only",proposed_consumer:"revision",rendered_fingerprint:"fixture",owner_ref:{path:owner,pointer:["001","visuals",0]}};
+const html='<style></style><section id="S1.1"><h3>Worked Examples</h3></section></html>';
+const read=p=>p===owner?JSON.stringify({"001":{visuals:[svg]}}):[row];
+const manifest={course,source_commit:sha,status:"teacher_review_only",records:[record]};
+const config={course,sectionPattern:/^1\.1$/,coverageTable:"fixture",ownerPathPattern:/^lessons\/h446\/[a-z0-9-]+\.json$/};
+const run=(m=manifest)=>integrateRevisionVisuals(html,read,x=>x,m,sha,undefined,config);
+assert.ok(run().html.includes(svg));assert.equal(run().records.length,1);
+assert.throws(()=>run({...manifest,course:"J277"}),/Visual selection/);
+assert.throws(()=>run({...manifest,records:[{...record,rendered_fingerprint:"stale"}]}),/Visual relationship changed/);
+console.log("PASS shared visual fixture: original SVG, course isolation, stale relationship");
