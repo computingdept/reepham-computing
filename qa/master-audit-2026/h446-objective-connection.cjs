@@ -157,7 +157,7 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
     const before=media();
     try{
      const report=await connectH446Objectives(doc,id,get,{core:true});
-     reports.push({id,objectives:report.connected,objectiveRetained:report.retained,legacyVocabulary:report.core.vocabulary_legacy,vocabulary_standard:report.core.vocabulary_standard,vocabulary_recall_only:report.core.vocabulary_recall_only,new_learning_standard:report.core.new_learning_standard,new_learning_composite:report.core.new_learning_composite,code:report.core.structured_code,mediaUnchanged:JSON.stringify(before)===JSON.stringify(media())});
+     reports.push({id,objectives:report.connected,objectiveRetained:report.retained,legacyVocabulary:report.core.vocabulary_legacy,vocabulary_standard:report.core.vocabulary_standard,vocabulary_recall_only:report.core.vocabulary_recall_only,new_learning_standard:report.core.new_learning_standard,new_learning_composite:report.core.new_learning_composite,code:report.core.structured_code,exampleProse:report.core.example_prose,mediaUnchanged:JSON.stringify(before)===JSON.stringify(media())});
     }catch(e){
      // The original connector intentionally fails closed on objective layout
      // mismatch. Record these routes; never count them as connected.
@@ -315,6 +315,37 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
   for(const k of Object.keys(recallBefore))assert.deepEqual(recallAfter[k].media,recallBefore[k].media);
   await recallPage.close();
   console.log("H446_RECALL_ONLY_LIVE_MUTATION "+JSON.stringify({id:"106",order:5,overviewUnchanged:true,mediaUnchanged:true}));
+  const additionalProse={};
+  for(const table of ["i_do","we_do"]){
+   const connected=testedRoutes.flatMap(r=>r.exampleProse[table].connected.map(s=>({id:r.id,...s})));
+   const retained=testedRoutes.flatMap(r=>r.exampleProse[table].retained.map(s=>({id:r.id,...s})));
+   const changed=testedRoutes.filter(r=>r.exampleProse[table].changed);
+   additionalProse[table]={connected:connected.length,retained:retained.length,changed:changed.length,retainedReasons:Object.fromEntries([...new Set(retained.map(r=>r.reason))].map(reason=>[reason,retained.filter(r=>r.reason===reason).length]))};
+   assert.equal(changed.length,0,"Additional example prose must preserve baseline");
+   if(!connected.length)continue;
+   const sample=connected.find(r=>r.id==="100")||connected[0];
+   const result=await codeAuditPage.evaluate(async({table,id,example,stage})=>{
+    const {connectH446Objectives}=await import("/data/database/central-h446-objective-connection.mjs");
+    const {parseCurriculumCsv}=await import("/data/database/curriculum-csv.mjs");
+    const html=await(await fetch("/lessons/h446/lesson-"+id+"/index.html")).text(),doc=new DOMParser().parseFromString(html,"text/html");
+    const selector=table==="i_do"?["#i-do .ido-example",".ido-step"]:["#we-do .wedo-example",".wedo-step"];
+    const target=doc.querySelectorAll(selector[0])[example-1].querySelectorAll(selector[1])[stage-1].querySelector(":scope > p"),old=target.textContent;
+    const rows=parseCurriculumCsv(await(await fetch("/data/database/"+table+".csv")).text(),["course","lesson_id","example_order","stage_order","stage_text"]);
+    const row=rows.find(r=>r.course==="H446"&&r.lesson_id===id&&r.example_order===String(example)&&r.stage_order===String(stage));
+    const norm=s=>String(s).replace(/\s+/g," ").trim();
+    row.stage_text=norm(row.stage_text).replace(norm(old),"TEST ONLY: "+norm(old));
+    const fields=Object.keys(rows[0]),quote=s=>'"'+String(s).replaceAll('"','""')+'"';
+    const body=[fields.map(quote).join(","),...rows.map(r=>fields.map(k=>quote(r[k])).join(","))].join("\n")+"\n";
+    const media=()=>[...doc.querySelectorAll("svg,pre,table")].map(n=>n.outerHTML),before=media();
+    const report=await connectH446Objectives(doc,id,(p,o)=>p==="/data/database/"+table+".csv"?Promise.resolve(new Response(body)):fetch(p,o),{core:true});
+    return {id,example,stage,expected:"TEST ONLY: "+norm(old),actual:target.textContent,connected:report.core.example_prose[table].connected.some(s=>s.example===example&&s.stage===stage),mediaUnchanged:JSON.stringify(before)===JSON.stringify(media())};
+   },{table,...sample});
+   assert.ok(result.connected,JSON.stringify(result));
+   assert.equal(result.actual,result.expected);
+   assert.ok(result.mediaUnchanged);
+   console.log("H446_ADDITIONAL_EXAMPLE_PROSE_MUTATION "+JSON.stringify({table,...result}));
+  }
+  console.log("H446_ADDITIONAL_EXAMPLE_PROSE "+JSON.stringify(additionalProse));
   const codeMutation=await codeAuditPage.evaluate(async()=>{
    const {connectH446Objectives}=await import("/data/database/central-h446-objective-connection.mjs");
    const {parseCurriculumCsv}=await import("/data/database/curriculum-csv.mjs");
