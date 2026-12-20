@@ -13,7 +13,8 @@ select,button,input,textarea{font:inherit}select,button{border:1px solid #aabbb2
 .workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:16px 24px;max-width:1800px;margin:auto}.workspace.independent{grid-template-columns:minmax(0,760px);justify-content:center}.pane{background:#fff;border:1px solid #d6dfda;border-radius:10px;min-width:0;overflow:hidden}.pane-head{padding:14px 16px;border-bottom:1px solid #d6dfda;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.guide-tools{padding:12px 16px;display:grid;gap:6px;border-bottom:1px solid #d6dfda}.guide-tools input{max-width:100%}iframe{display:block;border:0;width:100%;height:calc(100vh - 285px);min-height:440px;background:white}
 .practice{padding:18px;display:grid;gap:16px}.modes,.actions{display:flex;flex-wrap:wrap;gap:8px}.question{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600}.question-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.options{display:grid;gap:8px}.options label{display:flex;align-items:flex-start;gap:10px;border:1px solid #c6d2cc;border-radius:6px;padding:10px;white-space:pre-wrap}.options input{margin-top:5px}textarea{width:100%;min-height:115px;padding:10px;border:1px solid #aabbb2;border-radius:6px;resize:vertical}.answer{background:#f0f7f3;border-left:4px solid var(--green);padding:14px;display:grid;gap:10px;white-space:pre-wrap;overflow-wrap:anywhere}.answer h3{font-size:1rem;margin:0}.source{font-size:.8rem;color:#52615a;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f5f4;padding:10px} [hidden]{display:none!important}
 @media(max-width:850px){.workspace{grid-template-columns:1fr;padding:12px}.toolbar,header,.notice{padding-left:12px;padding-right:12px}iframe{height:65vh;min-height:300px}}
-</style>
+.practice-figure{display:block;width:100%;height:auto;max-height:430px;object-fit:contain}.worked-table{width:100%;border-collapse:collapse;white-space:normal}.worked-table th,.worked-table td{border:1px solid #b4c6bc;padding:7px;text-align:left;vertical-align:top}.worked-step{display:grid;gap:8px}.answer .rhs-feedback-model{white-space:normal}.answer .rhs-feedback-total{display:none}.answer .rhs-feedback-answer{font-size:clamp(19px,2vw,24px)}@font-face{font-family:Kalam;src:url('../../assets/h446-lesson/fonts/Kalam-Regular.ttf') format('truetype');font-display:swap}
+</style><link rel="stylesheet" href="../../assets/rhs-youdo/exam-feedback-preview.css"><link rel="stylesheet" href="../../assets/rhs-youdo/unannotated-model-answer.css">
 </head>
 <body>
 <header><h1>1.1 Systems Architecture</h1><p class="muted">J277 Revision · single-unit teacher pilot</p></header>
@@ -38,7 +39,7 @@ select,button,input,textarea{font:inherit}select,button{border:1px solid #aabbb2
 <div class="pane-head"><h2 id="practiceHeading">Practice</h2><div class="modes"><button id="recall" aria-pressed="true" type="button">Quick Recall</button><button id="exam" aria-pressed="false" type="button">Exam Practice</button></div></div>
 <div class="practice">
 <div class="question-meta muted"><span id="position"></span><span id="marks"></span></div>
-<div class="question" id="question"></div><pre id="code" hidden></pre>
+<div class="question" id="question"></div><div id="questionFigure" hidden></div><pre id="code" hidden></pre>
 <form id="attempt"><div id="options" class="options"></div><div id="written"><label for="response" class="muted">Your answer (optional)</label><textarea id="response" placeholder="Try answering before revealing the model answer."></textarea></div>
 <div class="actions" style="margin-top:12px"><button class="primary" id="reveal" type="submit">Reveal answer</button></div></form>
 <div id="answer" class="answer" aria-live="polite" hidden></div>
@@ -48,21 +49,68 @@ select,button,input,textarea{font:inherit}select,button{border:1px solid #aabbb2
 <script type="module">
 import {createRevisionPracticeIndex} from "./j277-practice-read-model.mjs";
 import {j277RevisionConfig} from "./j277-revision-config.mjs";
+import {groupModel,feedbackMarkup} from "../../assets/rhs-youdo/exam-feedback-preview.mjs";
+import {unannotatedModelMarkup} from "../../assets/rhs-youdo/unannotated-model-answer.mjs";
 const $=id=>document.getElementById(id);
 const local=["localhost","127.0.0.1","[::1]"].includes(location.hostname);
 const path=p=>new URL("../../"+p,import.meta.url).href;
 const get=async p=>{const r=await fetch(path(p),{cache:"no-store"});if(!r.ok)throw Error(p+" ("+r.status+")");return r.text();};
 const PILOT_UNIT="1.1";
-const state={unit:PILOT_UNIT,mode:"recall",position:0,guideUrl:null,guideUnits:new Set(),model:null,items:[],independent:false};
+const state={unit:PILOT_UNIT,mode:"recall",position:0,guideUrl:null,guideUnits:new Set(),model:null,pointConfigs:null,items:[],independent:false};
 const setText=(id,s)=>{$(id).textContent=s;};
 const hasData=s=>{if(!s?.trim())return false;try{const v=JSON.parse(s);return Array.isArray(v)?v.length>0:!!v;}catch{return true;}};
 function optionsFor(r){if(r.format==="true_false")return /^(true|false)$/i.test(r.answer)?["True","False"]:null;if(r.format!=="mcq")return null;try{const a=JSON.parse(r.options_json);return Array.isArray(a)&&a.length>=2&&a.every(x=>typeof x==="string")&&a.some(x=>x===r.answer)?a:null;}catch{return null;}}
+function figurePath(s){return /^\/assets\/j277\/exam-figures\/[a-z0-9-]+\.svg$/.test(s||"");}
+function workedModel(r){
+ try{
+ const m=JSON.parse(r.worked_answer_json);
+ if(m.presentation!=="stepper"||!Array.isArray(m.steps)||!m.steps.length||m.final?.value!==r.answer)return null;
+ const text=s=>typeof s==="string"&&!!s.trim();
+ if(!m.steps.every(s=>text(s.title)&&Array.isArray(s.blocks)&&s.blocks.length&&s.blocks.every(b=>
+ b.type==="text"?text(b.text):b.type==="comparison-table"&&Array.isArray(b.columns)&&b.columns.length&&b.columns.every(text)&&Array.isArray(b.rows)&&b.rows.length&&b.rows.every(row=>Array.isArray(row)&&row.length===b.columns.length&&row.every(text)))))return null;
+ return m;
+ }catch{return null;}
+}
 function eligible(item){
  const r=item.record;if(item.flags.some(f=>["incomplete_question_or_answer","protected_legacy","revision_hold","declared_candidate_disagreement"].includes(f)))return false;
- if(item.kind==="exam")return r.visual_status==="not_required"&&r.rhs_visual_layout_status==="not_required"&&!r.rhs_visual_question_svg&&!r.rhs_visual_answer_svg&&/^[1-9]\d*$/.test(r.marks);
- if(hasData(r.question_resources_json)||hasData(r.worked_answer_json))return false;
+ if(item.kind==="exam"){
+  if(!/^[1-9]\d*$/.test(r.marks))return false;
+  const fig=r.visual_status==="not_required"&&r.rhs_visual_layout_status==="not_required"&&!r.rhs_visual_question_svg&&!r.rhs_visual_answer_svg||
+  r.visual_status==="requires_source_figure_review"&&r.rhs_visual_layout_status==="svg_created_qa_pending"&&figurePath(r.rhs_visual_question_svg)&&figurePath(r.rhs_visual_answer_svg);
+  if(!fig)return false;
+  if(state.pointConfigs?.[item.id])try{groupModel(r,state.pointConfigs[item.id]);}catch{return false;}
+  return true;
+ }
+ if(hasData(r.question_resources_json)||r.question_code)return false;
+ if(r.format==="worked_answer")return !!workedModel(r);
+ if(hasData(r.worked_answer_json))return false;
  if(["true_false","mcq"].includes(r.format))return !!optionsFor(r);
- return r.format==="constructed_response"&&!r.question_code;
+ return ["constructed_response","authored_fallback"].includes(r.format);
+}
+function addFigure(parent,asset,alt){
+ if(!figurePath(asset))throw Error("Invalid central exam figure");
+ const img=document.createElement("img");img.className="practice-figure";img.src=path(asset.slice(1));img.alt=alt;
+ img.addEventListener("error",()=>{const msg=document.createElement("p");msg.textContent="Central figure unavailable; review required.";img.replaceWith(msg);});
+ parent.append(img);
+}
+function appendText(parent,tag,content){const node=document.createElement(tag);node.textContent=content;parent.append(node);return node;}
+function renderWorked(parent,m){
+ let step=0;const area=document.createElement("div");area.className="worked-step";
+ const nav=document.createElement("div");nav.className="actions";
+ const back=appendText(nav,"button","← Previous step"),next=appendText(nav,"button","Next step →");back.type=next.type="button";
+ const render=()=>{
+  area.replaceChildren();
+  if(step===m.steps.length){appendText(area,"h3",m.final.label||"Final answer");appendText(area,"p",m.final.value);if(m.final.note)appendText(area,"p",m.final.note);}
+  else{
+   const s=m.steps[step];appendText(area,"h3",(step+1)+" / "+m.steps.length+" · "+s.title);
+   for(const b of s.blocks){
+    if(b.type==="text")appendText(area,"p",b.text);
+    else{const table=document.createElement("table");table.className="worked-table";const head=table.createTHead().insertRow();for(const c of b.columns){const th=appendText(head,"th",c);th.scope="col";}const body=table.createTBody();for(const row of b.rows){const tr=body.insertRow();for(const value of row)appendText(tr,"td",value);}area.append(table);}
+   }
+  }
+  back.disabled=step===0;next.disabled=step===m.steps.length;next.textContent=step===m.steps.length-1?"Final answer →":"Next step →";
+ };
+ back.onclick=()=>{if(step>0){step--;render();}};next.onclick=()=>{if(step<m.steps.length){step++;render();}};parent.append(area,nav);render();
 }
 function guide(){
  if(!state.guideUrl||!state.guideUnits.has(state.unit))throw Error("Current compact guide unit unavailable");
@@ -74,7 +122,7 @@ function show(){
  state.items=candidates.filter(eligible);
  state.position=Math.min(state.position,Math.max(0,state.items.length-1));
  const item=state.items[state.position],r=item?.record;
- $("answer").hidden=true;$("answer").replaceChildren();$("response").value="";$("options").replaceChildren();$("code").hidden=true;
+ $("answer").hidden=true;$("answer").replaceChildren();$("response").value="";$("options").replaceChildren();$("code").hidden=true;$("questionFigure").replaceChildren();$("questionFigure").hidden=true;
  $("attempt").hidden=!item;$("previous").disabled=state.position===0;$("next").disabled=state.position>=state.items.length-1;
  setText("position",item?"Question "+(state.position+1)+" of "+state.items.length:"No supported questions");
  setText("marks",item&&item.kind==="exam"?r.marks+" marks":"");
@@ -82,6 +130,7 @@ function show(){
  setText("source",item?item.id+" · "+item.specificationRefs.join(", ")+" · "+item.review:"");
  setText("question",item?(item.kind==="exam"?r.rhs_question_text:r.question):"No question available in this local preview for the current selection.");
  if(!item)return;
+ if(item.kind==="exam"&&r.rhs_visual_question_svg){addFigure($("questionFigure"),r.rhs_visual_question_svg,"Question figure for "+item.id);$("questionFigure").hidden=false;}
  const options=item.kind==="recall"?optionsFor(r):null;
  $("written").hidden=!!options;
  if(options){for(const [i,choice] of options.entries()){const label=document.createElement("label"),input=document.createElement("input");input.type="radio";input.name="choice";input.value=String(i);label.append(input,document.createTextNode(choice));$("options").append(label);}}
@@ -92,8 +141,17 @@ function answer(e){
  const opts=item.kind==="recall"?optionsFor(r):null;
  const choice=$("options").querySelector("input:checked");
  const heading=document.createElement("h3");heading.textContent="Model answer";
- const body=document.createElement("div");body.textContent=item.kind==="exam"?r.model_student_answer:r.answer;
- $("answer").replaceChildren(heading,body);
+ $("answer").replaceChildren(heading);
+ if(item.kind==="exam"){
+  const model=document.createElement("div");
+  const config=state.pointConfigs[item.id];
+  model.innerHTML=config?feedbackMarkup(r,config):unannotatedModelMarkup(r);
+  $("answer").append(model);
+  if(r.rhs_visual_answer_svg)addFigure($("answer"),r.rhs_visual_answer_svg,"Worked answer figure for "+item.id);
+ }else if(r.format==="worked_answer"){
+  renderWorked($("answer"),workedModel(r));
+  $("answer").hidden=false;$("reveal").disabled=true;return;
+ }else appendText($("answer"),"div",r.answer);
  if(opts&&choice){const result=document.createElement("p");result.textContent=opts[Number(choice.value)].toLowerCase()===r.answer.toLowerCase()?"Correct.":"Not quite. Revisit the model answer."; $("answer").prepend(result);}
  const explanation=item.kind==="exam"?r.rhs_verified_marking_rule:[r.explanation,r.correction].filter(Boolean).join("\n");
  if(explanation){const h=document.createElement("h3");h.textContent=item.kind==="exam"?"Marking guidance":"Explanation";const p=document.createElement("p");p.textContent=explanation;$("answer").append(h,p);}
@@ -114,6 +172,12 @@ async function compactFile(){
  const main=doc.querySelector("main");
  if(section.parentElement!==main)throw Error("Unexpected guide section layout");
  for(const child of [...main.children])if(child!==section)child.remove();
+ // Practice and marking answers belong on the RHS; do not expose them in the guide.
+ let omit=false;
+ for(const child of [...section.children]){
+  if(child.tagName==="H3")omit=["Exam Practice","Model Answers and Marking Guidance"].includes(child.textContent.trim());
+  if(omit)child.remove();
+ }
  for(const other of [...doc.querySelectorAll("section[id^='S']")])if(other!==section&&!section.contains(other))other.remove();
  const style=doc.createElement("style");style.textContent="main{padding-top:12px}main>section{margin-top:0}";doc.head.append(style);
  const base=doc.createElement("base");base.href=new URL("./",import.meta.url).href;doc.head.prepend(base);
@@ -124,8 +188,9 @@ async function compactFile(){
 async function init(){
  if(!local){setText("notice","This review page runs only from a local repository server. The student revision pages are unchanged.");return;}
  try{
- const [retrievalCsv,examCsv,coverageCsv,selection]=await Promise.all([
- get("data/database/do_now.csv"),get("data/exam-questions/j277-rhs-practice-drafts.csv"),get("data/database/j277_specification_coverage.csv"),get("tools/revision/j277-exam-selection.json")]);
+ const [retrievalCsv,examCsv,coverageCsv,selection,points]=await Promise.all([
+ get("data/database/do_now.csv"),get("data/exam-questions/j277-rhs-practice-drafts.csv"),get("data/database/j277_specification_coverage.csv"),get("tools/revision/j277-exam-selection.json"),get("data/exam-questions/exam-feedback-pilot.json")]);
+ state.pointConfigs=JSON.parse(points);
  state.model=createRevisionPracticeIndex({retrievalCsv,examCsv,coverageCsv,examSelection:JSON.parse(selection)});
  if(!state.model.byUnit[PILOT_UNIT])throw Error("Missing pilot unit 1.1");
  $("recall").onclick=()=>mode("recall");$("exam").onclick=()=>mode("exam");$("attempt").addEventListener("submit",answer);
