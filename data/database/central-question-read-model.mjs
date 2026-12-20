@@ -48,7 +48,7 @@ export function readApprovedOriginals(source){return ["070","053"].flatMap(lesso
  * No course-specific conditions in the core. Original lesson adapters supply
  * explicit owner and identity evidence. All links fail closed on invalid data.
  */
-export function createQuestionReadModel({banks,points,bands,alternatives,originals=[]}) {
+export function createQuestionReadModel({banks,points,bands,alternatives,originals=[],capturedInventory=null}) {
   if (!Array.isArray(banks) || !Array.isArray(originals) || (!banks.length && !originals.length)) throw Error("Expected source banks");
   const bank = new Map(), entries = new Map(), byVersion = new Map(), metadata = new Map();
   const pointData=linkedData(points), bandData=linkedData(bands), altData=linkedData(alternatives);
@@ -139,7 +139,37 @@ export function createQuestionReadModel({banks,points,bands,alternatives,origina
     }));
     entries.set(id,aggregate);byVersion.set(version_id,aggregate);
   }
+  // Captured occurrences are not additional bank questions. Their own IDs,
+  // layout data and provenance stay intact; no tariff or annotation is inferred.
+  const captured=new Map();
+  if(capturedInventory){
+    const capture=sourceRef(capturedInventory);
+    if(capture.path!=="data/database/you_do.csv"||!Array.isArray(capturedInventory.records))throw Error("Invalid captured inventory source");
+    const array=(r,k)=>{const v=JSON.parse(r[k]);if(!Array.isArray(v))throw Error("Invalid captured array "+r.record_id+" "+k);return v;};
+    for(const r of capturedInventory.records){
+      if(r.course!=="H446"||r.record_type!=="exam_question")continue;
+      if(!nonblank(r.record_id)||captured.has(r.record_id)||!nonblank(r.lesson_id)||!nonblank(r.question_text)||!nonblank(r.source_path)||r.granularity!=="individual_question")throw Error("Invalid captured occurrence "+r.record_id);
+      const questionCode=array(r,"question_code"),questionVisuals=array(r,"question_visuals"),answerCode=array(r,"answer_code"),answerVisuals=array(r,"answer_visuals");
+      if(!nonblank(r.answer_text)&&!answerCode.length&&!answerVisuals.length)throw Error("Missing captured answer "+r.record_id);
+      const existing=entries.get(r.record_id);
+      if(existing&&(existing.question.origin_kind!=="original_teaching_question"||existing.original_lesson_id!==r.lesson_id||existing.version.prompt!==r.question_text))throw Error("Conflicting captured identity "+r.record_id);
+      captured.set(r.record_id,freeze(copy({
+        record_id:r.record_id,course_id:r.course,lesson_id:r.lesson_id,granularity:r.granularity,
+        prompt:{text:r.question_text,code:questionCode,visuals:questionVisuals,stage:r.question_stage},
+        answer:{text:r.answer_text,code:answerCode,visuals:answerVisuals,stage:r.answer_stage},
+        marks_label:r.marks_label,exam_reference:r.exam_reference,
+        source:{...capture,record_id:r.record_id},owner:{path:r.source_path,answer_path:r.answer_source},
+        evidence:{path:r.evidence_path,commit:r.evidence_commit,capture:r.source_capture},
+        mapping_status:r.mapping_status,marking_status:r.marking_status,
+        explicit_question_id:existing?.question.question_id??null,
+        release_state:"captured_not_semantically_verified"
+      })));
+    }
+  }
+
   return Object.freeze({
+    getCapturedOccurrence:id=>captured.get(id)??null,
+    listCapturedOccurrences:lesson_id=>Object.freeze([...captured.values()].filter(r=>lesson_id===undefined||r.lesson_id===lesson_id)),
     getQuestion:id=>entries.get(id)??null,
     getVersion:id=>byVersion.get(id)??null,
     listQuestions:course_id=>Object.freeze([...entries.values()].filter(e=>course_id===undefined||e.question.course_id===course_id)),
