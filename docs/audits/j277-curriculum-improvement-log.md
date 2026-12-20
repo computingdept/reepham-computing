@@ -128,3 +128,15 @@ Two specification sections, five worked examples with all 25 selected source sta
 | 2.3.2 | Lesson 124 has seven written test-plan stages, but its standalone year11 diagram renderer produced only four distinct SVG states when passed seven focus indices. All seven original written stages are retained. | Review the full lesson runtime renderer and restore the original test-plan sequence where verified. | Review | Open |
 | 2.3.2 | Test-data questions RHS-J277-051, 165 and 197, debugging question 054 and testing question 101 require source figure review and were not selected. | Review the existing figures and answer annotations at final moderation. | Review | Open |
 | 2.3.2 | Existing error and test-data teaching figures are included; additional I Do runtime visuals are not selected. | Review complete original debugging and test-plan visual sequences and print length. | Low | Open |
+
+## 2.4 Boolean logic
+
+Guide: [2.4 preview](j277-spec-led-2.4.html) · Draft committed; local teacher review pending.
+
+Four worked examples with all 16 selected written stages, four original comic-strip SVG stages, seven registered teaching figures (including AND, OR and NOT symbols, combined circuit and complete eight-row table), two existing exam questions with three marking ticks. No curriculum database edits.
+
+| Spec point | Finding | Suggested improvement | Priority | Status |
+| --- | --- | --- | --- | --- |
+| 2.4.1 | Seven of nine exact-spec exam-bank questions require source figure review (033, 098, 099, 153, 154, 211, 212). Only the two non-visual questions were selected. | Review the existing gate drawing and truth table answer artwork and marking annotations before approving them for revision. | Review | Open |
+| 2.4.1 | Existing AND alarm artwork is retained in full. The other selected worked examples have all written stages; their standalone runtime artwork does not match the registered visual labels or complete worked method. | Review original lesson runtime before including additional comic strips. | Low | Open |
+| 2.4.1 | NOT symbol rendered from registered lesson 145 original renderer, with NOT truth table explained in lesson 089 text; AND/OR truth tables and complete combined truth table are existing SVGs. | Review whether the existing two-row NOT table can be included visually. | Low | Open |
