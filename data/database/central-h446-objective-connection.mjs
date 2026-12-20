@@ -118,6 +118,54 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
     legacyReport.connected.push(order);legacyReport.changed+=changes.length;edits.push(...changes);
    }catch(e){legacyReport.retained.push({order,reason:String(e.message)});}
   }
+
+  // Match remaining standard vocabulary cards by unique term rather than
+  // requiring every card to be in the historical positional register.
+  // A definition may be wrapped by passive inline markup; update its sole
+  // text leaf rather than replacing the wrapper. Never split rich phrases.
+  const singleLeaf=n=>{
+   if(!n)return null;
+   let leaf=n;
+   while(leaf.children.length){
+    if(leaf.children.length!==1||[...leaf.childNodes].some(x=>x.nodeType===3&&x.textContent.trim()))return null;
+    leaf=leaf.firstElementChild;
+    if(!leaf.matches("strong,b,em,i,span,mark,small")||[...leaf.attributes].some(a=>/^on|^role$|^tabindex$|^contenteditable$/i.test(a.name)))return null;
+   }
+   return leaf.childNodes.length===1&&leaf.firstChild.nodeType===3?leaf.firstChild:null;
+  };
+  const preserveText=(old,target,value,changes)=>{
+   need(old&&target&&norm(value)&&norm(old.textContent)===norm(target.textContent),"Existing text identity changed");
+   if(!old.children.length)return safeText(old,target,value,old.textContent,changes);
+   const a=singleLeaf(old),b=singleLeaf(target);
+   need(a&&b&&a.parentElement.tagName===b.parentElement.tagName,"Rich text spans require review");
+   if(norm(value)!==norm(old.textContent))changes.push(()=>{b.textContent=value;});
+  };
+  const uniqueMatch=(nodes,predicate,message)=>{const hits=nodes.filter(predicate);need(hits.length===1,message);return hits[0];};
+  const standardReport=extra.vocabulary_standard={connected:[],retained:[],changed:0};
+  for(const r of tables.vocabulary.filter(r=>r.retrieval_prompt&&!register[id][1].includes(Number(r.term_order)))){
+   const changes=[],order=Number(r.term_order);
+   try{
+    const term=norm(r.term);
+    need(r.source_path===path.slice(1)&&r.source_blob_sha===provenance.authoring_blob_sha[id]&&term&&Number.isInteger(order)&&order>0,"Standard vocabulary source identity");
+    need(tables.vocabulary.filter(x=>norm(x.term)===term).length===1,"Duplicate vocabulary term");
+    const chipMatch=n=>norm(n.textContent)===term;
+    const introMatch=n=>norm(n.querySelector("h2")?.textContent)===term;
+    const recallMatch=n=>norm(n.querySelector(".vocab-answer-value")?.textContent)===term;
+    const oldChip=uniqueMatch(a.chips,chipMatch,"Original chip not unique"),chip=uniqueMatch(b.chips,chipMatch,"Runtime chip not unique");
+    const oldIntro=uniqueMatch(a.intro,introMatch,"Original introduction not unique"),intro=uniqueMatch(b.intro,introMatch,"Runtime introduction not unique");
+    const oldRecall=uniqueMatch(a.review,recallMatch,"Original recall not unique"),recall=uniqueMatch(b.review,recallMatch,"Runtime recall not unique");
+    const definition=oldIntro.querySelector("[data-objective-vocab-definition] p"),expected=norm(definition?.textContent);
+    need(expected&&norm(oldChip.getAttribute("data-definition"))===expected&&norm(chip.getAttribute("data-definition"))===expected,"Definition attribute identity changed");
+    preserveText(definition,intro.querySelector("[data-objective-vocab-definition] p"),r.definition,changes);
+    preserveText(oldRecall.querySelector(".vocab-question"),recall.querySelector(".vocab-question"),r.retrieval_prompt,changes);
+    for(const [attr,old,value] of [["data-definition",expected,r.definition],["aria-label",term+": "+expected,term+": "+r.definition]]){
+     if(attr==="aria-label"&&!oldChip.hasAttribute(attr)&&!chip.hasAttribute(attr))continue;
+     need(norm(oldChip.getAttribute(attr))===old&&norm(chip.getAttribute(attr))===old,"Vocabulary attribute identity changed");
+     if(norm(value)!==old)changes.push(()=>chip.setAttribute(attr,value));
+    }
+    standardReport.connected.push(order);standardReport.changed+=changes.length;edits.push(...changes);
+   }catch(e){standardReport.retained.push({order,reason:String(e.message)});}
+  }
   const ap=q(original,"#new-learning p"),bp=q(doc,"#new-learning p");
   for(const [order,i] of register[id][2]){
    const changes=[];
@@ -131,6 +179,39 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
     safeText(n,target,r.teaching_text,n?.textContent,changes);
     extra.new_learning.connected.push(order);extra.new_learning.changed+=changes.length;edits.push(...changes);
    }catch(e){extra.new_learning.retained.push({order,reason:String(e.message)});}
+  }
+
+  // Additional knowledge stages with one uniquely identifiable prose block.
+  // Keep multi-part/code/visual-only explanations in their authored format.
+  const knowledgeReport=extra.new_learning_standard={connected:[],retained:[],changed:0};
+  for(const r of tables.new_learning.filter(r=>!register[id][2].some(([order])=>order===Number(r.stage_order)))){
+   const changes=[],order=Number(r.stage_order);
+   try{
+    const title=norm(r.stage_title);
+    need(r.source_path===path.slice(1)&&r.source_blob_sha===provenance.authoring_blob_sha[id]&&title&&norm(r.teaching_text)&&r.source_kind==="static_html"&&r.status==="source_extracted_audit_pending","Specialist or empty knowledge source");
+    need(tables.new_learning.filter(x=>norm(x.stage_title)===title).length===1,"Duplicate knowledge stage title");
+    const stageOf=d=>{
+     const headings=q(d,"#new-learning h2").filter(n=>norm(n.textContent)===title);
+     need(headings.length===1,"Knowledge stage heading not unique");
+     const h=headings[0],stage=h.closest(".nl-stage")||h.closest("article");
+     need(stage&&q(stage,"h2").length===1,"Knowledge stage boundary uncertain");
+     const ps=q(stage,"p");
+     need(ps.length===1&&!ps[0].closest("svg,table,pre,code")&&!stage.querySelector("pre,table,iframe,canvas,button,input,.nl-key,.nl-reference-note"),"Composite knowledge stage retained");
+     return {stage,p:ps[0]};
+    };
+    const a=stageOf(original),b=stageOf(doc);
+    // Reject stage content outside the one prose block except the fixed
+    // heading, navigation labels and visual nodes. Those stay untouched.
+    const residue=n=>{
+     const copy=n.cloneNode(true);
+     copy.querySelectorAll("h2,p,.phase-tag,.nl-stage-label,.nl-stage-count,svg,img").forEach(c=>c.remove());
+     return norm(copy.textContent);
+    };
+    need(!residue(a.stage)&&!residue(b.stage),"Additional teaching text retained");
+    need(!register[id][2].some(([,i])=>ap[i]===a.p),"Knowledge paragraph already registered");
+    preserveText(a.p,b.p,r.teaching_text,changes);
+    knowledgeReport.connected.push(order);knowledgeReport.changed+=changes.length;edits.push(...changes);
+   }catch(e){knowledgeReport.retained.push({order,reason:String(e.message)});}
   }
   // Reuse the exact stage placements from the earlier authored audit.
   // Only the registered prose body is replaceable. Heading, code, artwork,
