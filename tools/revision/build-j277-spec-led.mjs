@@ -8,7 +8,8 @@ function originalReader(read,evaluate){
  evaluate(read("lessons/j277/year11-diagrams.js"),window);
  evaluate(source.replace(anchor,"window.J277Autumn2={renderDiagram:diagram};"),window);
  return spec=>{
-  if(typeof spec!=="string"||!/^nl-(character-codes|unicode|bitmap-grid|colour-depth|image-size|sound-sampling|sound-rate|sound-depth|sound-size|sound-compression|shift-left|shift-right|shift-round-down|binary-overflow)$/.test(spec))throw Error("Unregistered original renderer component");
+  const registeredNot=spec&&typeof spec==="object"&&spec.title==="NOT GATE · INVERT"&&spec.layout==="logic-not"&&JSON.stringify(spec.boxes)===JSON.stringify(["A","NOT A"])&&spec.foot==="One input only";
+  if(!registeredNot&&(typeof spec!=="string"||!/^nl-(character-codes|unicode|bitmap-grid|colour-depth|image-size|sound-sampling|sound-rate|sound-depth|sound-size|sound-compression|shift-left|shift-right|shift-round-down|binary-overflow)$/.test(spec)))throw Error("Unregistered original renderer component");
   const svgs=window.J277Autumn2.renderDiagram(spec)?.match(/<svg\b[\s\S]*?<\/svg>/g);
   if(svgs?.length!==1)throw Error("Expected one source SVG");
   return svgs[0];
@@ -41,7 +42,7 @@ function render(read,parse,m,renderOriginal){
  const visuals=get(base+"visual_assets.csv",["course","asset_id","lesson_id","label"]).filter(x=>x.course===m.course);
  const coverage=get(base+"j277_specification_coverage.csv",["course","specification_ref","planned_teaching_lesson_ids","planned_retrieval_lesson_ids"]);
  const bank=get("data/exam-questions/j277-rhs-practice-drafts.csv",["rhs_question_id","rhs_question_text","model_student_answer","rhs_verified_marking_rule","spec_point","visual_status"]);
- const selections=JSON.parse(read("tools/revision/j277-central-visual-selection.json")).records;
+ const selections=[...JSON.parse(read("tools/revision/j277-central-visual-selection.json")).records,...(m.visualSelection||[])];
  const points=JSON.parse(read("data/exam-questions/exam-feedback-pilot.json")),bands=JSON.parse(read("data/exam-questions/banded-response-preview.json"));
  const answer=r=>revisionAnswer(r,points,bands,{feedbackMarkup,bandedResponseMarkup,unannotatedModelMarkup});
  const one=(rows,pred,label)=>{const x=rows.filter(pred);if(x.length!==1)throw Error("Unresolved "+label+" ("+x.length+")");return x[0]};
