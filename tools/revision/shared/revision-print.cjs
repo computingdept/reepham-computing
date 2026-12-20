@@ -19,8 +19,12 @@ async function printRevision(config){
   await page.addStyleTag({content:`@page{size:A4} @media print{
    html,body{background:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
    main{width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
-   section[id^="S"]{break-before:auto;margin:18px 0} h1,h2,h3,summary{break-after:avoid}
-   main>nav{display:grid!important;grid-template-columns:1fr 1fr;gap:3mm 5mm;margin-bottom:5mm}
+   section[id^="S"]{break-before:auto;margin:10px 0} h1,h2,h3,summary{break-after:avoid}
+   h2{margin:14px 0 6px;padding-bottom:5px} h3{margin:12px 0 5px}
+   p{margin:4px 0} article{margin-bottom:6px} li{margin:2px 0}
+   ul,ol{margin-block:5px} pre{margin:5px 0;padding:6px}
+   table{margin-block:4px} td{padding:4px 7px}
+   main>nav{display:grid!important;grid-template-columns:1fr 1fr;gap:2mm 5mm;margin-bottom:3mm}
    main>nav a{font-size:10pt;text-decoration:none}
    .revision-print-shift{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
    .revision-print-shift svg{width:100%;max-height:none!important;break-inside:avoid}
@@ -32,7 +36,9 @@ async function printRevision(config){
    details.answer .ref{display:none!important}
    details.answer{margin:3px 0;padding:4px 6px}
    details.answer .rhs-feedback-total{margin:4px 0}
-   .revision-visual{margin:2mm auto!important;padding:5px}
+   .revision-visual{margin:1.5mm auto!important;padding:4px}
+   .revision-visual svg,.revision-visual img{object-fit:contain;margin-inline:auto}
+   .revision-exam-figure{margin:5px 0}
    .revision-visual figcaption{font-size:9pt}
    .revision-exam-figure,.revision-visual,pre,tr{break-inside:avoid}
    details.answer[open]{break-inside:auto}

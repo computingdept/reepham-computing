@@ -12,6 +12,13 @@ css.textContent=`@media screen{
 .revision-topic-bar select{min-width:0;flex:1;font:inherit;color:inherit;background:#fff;padding:8px;border:1px solid #b9c8cc;border-radius:4px}
 .revision-topic-bar :focus-visible{outline:2px solid #245868;outline-offset:2px}
 main>section[id],#revision-contents{scroll-margin-top:68px}
+main>section{margin-block:24px}
+main>section h3{margin:15px 0 6px}
+main>section p{margin-block:6px}
+.revision-visuals{gap:8px!important;margin:8px 0!important;align-items:start}
+.revision-visual{padding:6px!important}
+.revision-visual svg,.revision-visual img{object-fit:contain;margin-inline:auto}
+.revision-exam-figure{margin:6px 0!important}
 @media(max-width:600px){main{padding:16px 14px;border-left-width:4px}h1{font-size:27px}h2{font-size:21px}pre{overflow-wrap:anywhere}main>nav{display:grid;gap:6px}}
 }@media print{.revision-topic-bar{display:none!important}}`;
 document.head.append(css);

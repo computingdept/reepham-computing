@@ -100,7 +100,33 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/j277-print-server.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" || true' EXIT
+          # Compare old and new layouts on the identical current HTML, without changing source data.
+          BASELINE=qa-output/j277-compact-revision/layout-baseline
+          mkdir -p "$BASELINE"
+          cp qa-output/j277-compact-revision/build-audit.json "$BASELINE/build-audit.json"
+          git show 7230906394217f36414eb86a229be0d1274525d8:tools/revision/shared/revision-print.cjs > tools/revision/shared/.layout-baseline.cjs
+          sed 's@./shared/revision-print.cjs@./shared/.layout-baseline.cjs@' tools/revision/print-compact-j277.cjs > tools/revision/.layout-baseline.cjs
+          J277_REVIEW_OUT="$BASELINE" node tools/revision/.layout-baseline.cjs
+          rm tools/revision/.layout-baseline.cjs tools/revision/shared/.layout-baseline.cjs
           node tools/revision/print-compact-j277.cjs
+          python - <<'PY'
+          import fitz,json,collections,unicodedata
+          from pathlib import Path
+          out=Path('qa-output/j277-compact-revision')
+          name='J277_Complete_Revision_Guide_REVIEW.pdf'
+          def inventory(file):
+              with fitz.open(file) as pdf:
+                  text=''.join(p.get_text(clip=fitz.Rect(0,40,p.rect.width,p.rect.height-40)) for p in pdf)
+                  chars=collections.Counter(c for c in unicodedata.normalize('NFKC',text) if not c.isspace())
+                  return len(pdf),chars
+          old,old_text=inventory(out/'layout-baseline'/name)
+          new,new_text=inventory(out/name)
+          assert new<=old,(old,new,'page count increased')
+          assert new_text==old_text,('PDF character inventory differs',dict(old_text-new_text),dict(new_text-old_text))
+          report={'baseline_pages':old,'refined_pages':new,'pages_saved':old-new,'body_character_inventory_identical':True,'same_current_html':True,'manual_visual_review_required':True}
+          (out/'layout-audit.json').write_text(json.dumps(report,indent=2))
+          print('LAYOUT AUDIT',json.dumps(report))
+          PY
           # Candidate is never published; same browser/PDF renderer and inventory checks.
           cp qa-output/j277-compact-revision/dependency-test/candidate.html docs/audits/j277-compact-dependency-test.html
           J277_REVIEW_OUT=qa-output/j277-compact-revision/dependency-test J277_REVIEW_HTML=docs/audits/j277-compact-dependency-test.html node tools/revision/print-compact-j277.cjs
@@ -149,6 +175,7 @@ jobs:
           report={'pages':len(pdf),'a4':True,'pages_with_no_body_text':[p['page'] for p in pages if p['body_blocks']==0],'page_details':pages,'manual_visual_review_required':True}
           (out/'pdf-audit.json').write_text(json.dumps(report,indent=2))
           print('PDF PAGES',len(pdf),'POSSIBLE BLANK PAGES',report['pages_with_no_body_text'])
+          assert not report['pages_with_no_body_text'],'Possible blank PDF page'
           PY
       - uses: actions/upload-artifact@v4
         if: always()
