@@ -1,3 +1,21 @@
+/* Use central marking configurations and the existing shared presentation. */
+function applyH446Marking(result,read,parse,snapshot,sharedMarking,render){
+ const bank=parse(read("data/exam-questions/h446-rhs-practice-drafts.csv"),["rhs_question_id","marks","model_student_answer","rhs_verified_marking_rule"]);
+ const points=JSON.parse(read("data/exam-questions/exam-feedback-pilot.json")),bands=JSON.parse(read("data/exam-questions/banded-response-preview.json")),visuals=JSON.parse(read("data/exam-questions/visual-marking-config.json"));
+ const ids=result.meta.sections.flatMap(s=>s.questions),records=ids.map(id=>{
+  if(Number(!!points[id])+Number(!!bands[id])+Number(!!visuals[id])>1||visuals[id])throw Error("Unresolved visual or conflicting marking "+id);
+  return {id,mode:points[id]?"point":bands[id]?"banded":"unannotated"};
+ });
+ const manifest={course:"H446",status:"teacher_review_only",teaching_source_commit:snapshot,records};
+ const styles=["assets/rhs-youdo/exam-feedback-preview.css","assets/rhs-youdo/banded-response-preview.css","assets/rhs-youdo/unannotated-model-answer.css"].map(read);
+ const marked=sharedMarking(result.html,bank,manifest,points,bands,render,styles,snapshot,visuals,undefined,{course:"H446",questionIdPattern:/^RHS-H446-\d{3}$/,fontPath:"/assets/h446-lesson/fonts/Kalam-Regular.ttf"});
+ result.html=marked.html;
+ result.meta.marking_presentation=marked.audit;
+ result.meta.marking_source_commit=snapshot;
+ result.meta.h446_projection.marking="Shared point, banded and unannotated model presentation using existing central configurations only; no new mark awards";
+ return result;
+}
+
 /* Original H446 lesson figures and worked examples; central occurrence and example references retained. */
 function integrateH446Examples(result,read,parse,snapshot){
  const plan=[["1.1","091"],["1.2","109"],["1.3","136"],["1.4","001"],["1.5","157"],["2.1","060"],["2.2","181"],["2.3","188"]];
@@ -160,12 +178,17 @@ export function buildH446Draft(read,parse,buildRevisionBase,snapshot){
  result.meta.scope="H446 theory first-pass review, based on existing hub mappings; excludes NEA and protected assessment slots";
  consolidateH446(result);
  integrateH446Examples(result,read,parse,snapshot);
+ applyH446Marking(result,read,parse,snapshot,sharedMarking,{feedbackMarkup,selectBandedResponse,teachingAnnotationMarkup,bandedResponseMarkup,unannotatedModelMarkup});
  const nav=read("assets/revision/revision-navigation.js");
  if(nav.includes("</script>")||result.html.split("</html>").length!==2)throw Error("Invalid navigation");
  result.html=result.html.replace("</html>",()=>'<script data-revision-navigation="true">'+nav+'</script></html>');
  return result;
 }
 
+import {applyRevisionMarking as sharedMarking} from "./shared/revision-assessment.mjs";
+import {feedbackMarkup} from "../../assets/rhs-youdo/exam-feedback-preview.mjs";
+import {selectBandedResponse,teachingAnnotationMarkup,bandedResponseMarkup} from "../../assets/rhs-youdo/banded-response-preview.mjs";
+import {unannotatedModelMarkup} from "../../assets/rhs-youdo/unannotated-model-answer.mjs";
 import {readFileSync,writeFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {parseCurriculumCsv} from "../../data/database/curriculum-csv.mjs";
