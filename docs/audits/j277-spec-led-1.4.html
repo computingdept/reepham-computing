@@ -1,0 +1,266 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>J277 1.4 Network security</title><style> *{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#222;font:16px/1.55 system-ui,sans-serif}main{background:#fff;max-width:800px;margin:auto;padding:20px 28px}h1{font-size:1.7rem}h2{font-size:1.4rem;color:#245868;border-bottom:2px solid #85b9c5;padding-bottom:8px}h3{font-size:1.1rem;color:#245868;margin-top:24px}h4{font-size:1rem;margin-bottom:6px}p{margin:8px 0}section{margin:32px 0}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{border:1px solid #c9cdd0;padding:8px;vertical-align:top;text-align:left;overflow-wrap:anywhere}thead th{background:#edf5f7}tbody th{width:32%;font-weight:600}figure{margin:16px 0}figure svg{display:block;width:100%;height:auto}figcaption{font-size:.85rem;color:#4a5559}nav{display:flex;flex-wrap:wrap;gap:8px 16px}a{color:#245868}button,summary{cursor:pointer;font:inherit}button{padding:8px 12px;background:#fff;border:1px solid #bac9cd;border-radius:5px}details{border:1px solid #c9cdd0;padding:10px;margin:8px 0;border-radius:5px}summary{font-weight:600;color:#245868}.source{display:none;font-size:.75rem;color:#555}.show-sources .source{display:block}.notice{padding:10px;background:#edf5f7}.preserve{white-space:pre-wrap}.marking{font-size:.85rem;color:#555}.stepper li{padding:8px}.controls:not([hidden]){display:flex;justify-content:space-between;align-items:center;gap:8px}.question{margin-bottom:16px}@media(max-width:520px){main{padding:14px}th,td{padding:7px;font-size:.92rem}h1{font-size:1.45rem}}@media print{body{background:#fff;font-size:10pt}main{padding:0}button,nav,.controls,.source{display:none!important}details>*{display:block!important}.stepper li[hidden]{display:list-item!important}tr,figure{break-inside:avoid}h2,h3,h4{break-after:avoid}}.rhs-feedback-model{font-family:Arial,sans-serif;color:#111;background:#fff;padding:1rem}.rhs-feedback-answer{white-space:pre-wrap;overflow-wrap:anywhere;font-family:Kalam,'Segoe Print','Bradley Hand',cursive;font-size:clamp(20px,2.1vw,28px);line-height:1.65}.rhs-feedback-code{font-family:monospace;font-size:clamp(18px,1.7vw,25px);tab-size:4}.rhs-award-tick{color:#176b37;font-family:Arial,sans-serif;font-weight:700;white-space:nowrap}.rhs-feedback-total{font-size:.9rem;font-weight:600}.rhs-feedback-notes{border-top:1px solid #bbb;padding-top:.6rem;font-size:1rem}.rhs-feedback-notes summary{cursor:pointer;font-weight:600}.rhs-feedback-alternatives{font-size:.85rem;color:#444}
+/* Floating marks: allow normal wrapping, keep the original answer type size. */
+.rhs-feedback-answer{line-height:1.85;padding-top:.35em}.rhs-feedback-code{line-height:1.85}.rhs-feedback-code-line{display:block;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.85em}.rhs-mark-target{position:relative;display:inline;white-space:inherit}.rhs-mark-target>.rhs-award-tick{position:absolute;left:0;top:-.55em;font-size:.72em;line-height:1;user-select:none;pointer-events:none}
+
+/* Banded response only: reuse established student handwriting without point ticks. */
+.rhs-banded-response{color:#111;background:#fff;padding:1rem}
+.rhs-band-assessment{font-family:Arial,sans-serif;font-size:1rem;line-height:1.45;border-top:1px solid #ccc;margin-top:1rem;padding-top:.75rem}
+.rhs-band-assessment h3,.rhs-band-assessment h4{margin:.5rem 0;font-size:1rem}
+.rhs-band-caption{font-size:.9rem;color:#555;margin:.35rem 0}
+.rhs-band-ranges{border-top:1px solid #ccc;max-width:30rem;margin:.75rem 0}
+.rhs-band-row{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid #ccc;padding:.4rem .5rem}
+.rhs-band-guidance{white-space:pre-wrap;overflow-wrap:anywhere;margin:.4rem 0}
+.rhs-band-hold{font-weight:600}
+
+/* Optional teaching labels; isolated from point-marked answer styling. */
+.rhs-band-teaching-legend{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;font:14px/1.4 Arial,sans-serif;margin-bottom:.65rem;color:#333}
+.rhs-band-teaching-legend>span:first-child{font-weight:600}
+.rhs-band-tone-point{--rhs-band-label:#1d4ed8}
+.rhs-band-tone-example{--rhs-band-label:#166534}
+.rhs-band-tone-explain{--rhs-band-label:#7e22ce}
+.rhs-band-teaching-legend strong{color:var(--rhs-band-label,#111)}
+.rhs-banded-response .rhs-band-teaching-ink{line-height:1.85;padding-top:.35em}
+.rhs-band-teaching-target{position:relative;display:inline;text-decoration:underline;text-decoration-color:var(--rhs-band-label);text-underline-offset:.13em;text-decoration-thickness:1px}
+.rhs-band-teaching-target::before{content:attr(data-label);position:absolute;top:-.66em;left:0;color:var(--rhs-band-label);font:700 .57em/1 Arial,sans-serif;white-space:nowrap;pointer-events:none}
+
+@font-face{font-family:Kalam;src:url('../../../assets/h446-lesson/fonts/Kalam-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+.rhs-unannotated-model{color:#111;background:#fff;padding:1rem}.rhs-unannotated-ink{font-family:Kalam,'Segoe Print','Bradley Hand',cursive;font-size:clamp(20px,2.1vw,28px);font-weight:400;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.rhs-unannotated-code{margin:0;font-family:monospace;font-size:clamp(18px,1.7vw,25px);font-weight:400;line-height:1.5;white-space:pre;tab-size:4;overflow-x:auto}.rhs-unannotated-code code{font:inherit}
+
+.rhs-feedback-model,.rhs-banded-response,.rhs-unannotated-model{padding:8px 0}.rhs-feedback-answer,.rhs-unannotated-ink{font-size:20px;color:#111}.rhs-feedback-code,.rhs-unannotated-code{font-size:16px}.rhs-mark-target{background:linear-gradient(transparent 42%,#fff0a6 42%,#fff0a6 86%,transparent 86%)}@media print{.rhs-feedback-answer,.rhs-unannotated-ink{font-size:11pt}.rhs-feedback-code,.rhs-unannotated-code{font-size:9pt}.rhs-award-tick,.rhs-mark-target,.rhs-band-teaching-target{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* RHSC revision keyword brush start */
+/* RHSC translucent hand-drawn yellow markers, selectable text.
+   Do not override the authored Lesson 002 keyword styling. */
+:root{
+  --rhsc-central-ink-a:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%2056'%20preserveAspectRatio='none'%3E%3Cpath%20d='M3%2014%20Q55%2010%20103%2013%20T200%2011%20Q255%2013%20309%2011%20T397%2013%20L399%2043%20Q339%2047%20274%2044%20Q208%2047%20138%2045%20T3%2046Z'%20fill='%23FFF44F'%20fill-opacity='.86'/%3E%3C/svg%3E");
+  --rhsc-central-ink-b:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%2056'%20preserveAspectRatio='none'%3E%3Cpath%20d='M0%2016%20Q66%2011%20121%2014%20Q173%2010%20230%2013%20T397%2010%20L399%2046%20Q336%2043%20280%2047%20T140%2045%20Q70%2048%202%2044Z'%20fill='%23FFF557'%20fill-opacity='.87'/%3E%3C/svg%3E");
+  --rhsc-central-ink-c:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%2056'%20preserveAspectRatio='none'%3E%3Cpath%20d='M3%2012%20Q76%2014%20133%2010%20T262%2013%20Q333%209%20396%2014%20L397%2044%20Q333%2048%20262%2044%20T126%2046%20Q55%2043%202%2046Z'%20fill='%23FFF14B'%20fill-opacity='.82'/%3E%3C/svg%3E");
+}
+mark.rhsc-shared-keyword,mark.rhsc-shared-command,body #you-do mark.j277-sm-command,body[data-ks3-vocab-ready] mark.keyword{
+  background-color:transparent!important; /* Never a rectangular yellow fill */
+  background-image:var(--rhsc-central-ink-a);
+  background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+  color:#24241a;font-weight:850;padding:.02em .15em;
+  border:0;border-radius:0;box-shadow:none;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+/* Use the exact hand-painted yellow brush from J277 Code First's WRITE cue.
+   One shared marker rule covers both Procedures and Functions skills. */
+.rhsc-skills-activity mark.rhsc-skill-start{
+  display:inline-block;position:relative;isolation:isolate;z-index:0;
+  flex:none;align-self:center;vertical-align:middle;
+  margin-left:.65em;padding:0 .2em;
+  background-color:transparent!important;background-image:none!important;
+  border:0;border-radius:0;box-shadow:none;
+  color:#243d30;font:850 clamp(13px,.8em,16px)/1.25 system-ui,sans-serif;
+  letter-spacing:.025em;white-space:nowrap;
+  user-select:none;-webkit-user-select:none;
+}
+.rhsc-skills-activity mark.rhsc-skill-start::before{
+  content:'';position:absolute;z-index:-1;pointer-events:none;
+  left:-.23em;right:-.27em;top:-.19em;bottom:-.13em;
+  transform:rotate(-2.4deg);
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%2090%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M12%2027%20Q42%2014%2077%2022%20Q112%2012%20144%2017%20Q193%207%20235%2018%20Q274%208%20316%2016%20Q380%209%20424%2018%20L468%2017%20L459%2030%20Q476%2038%20467%2049%20L477%2061%20Q449%2070%20415%2066%20Q374%2078%20344%2070%20Q301%2082%20266%2075%20Q213%2084%20179%2077%20Q127%2089%2089%2079%20Q42%2087%2010%2075%20L18%2060%20L3%2053%20L14%2039%20Z%22%20fill%3D%22%23FFE84A%22%20fill-opacity%3D%22.96%22%2F%3E%3Cpath%20d%3D%22M27%2026%20Q86%2016%20139%2020%20T259%2019%20Q349%2015%20452%2023%22%20fill%3D%22none%22%20stroke%3D%22%23FFF77B%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.62%22%2F%3E%3Cpath%20d%3D%22M32%2072%20Q112%2078%20181%2073%20T340%2071%20Q405%2068%20459%2062%22%20fill%3D%22none%22%20stroke%3D%22%23EAC72E%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.32%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+}
+@media(prefers-contrast:more){
+  .rhsc-skills-activity mark.rhsc-skill-start{
+    text-decoration:underline;text-decoration-color:#8c7000;
+    text-decoration-thickness:.16em;text-underline-offset:.07em;
+  }
+  .rhsc-skills-activity mark.rhsc-skill-start::before{display:none}
+}
+#new-learning mark.rhsc-shared-keyword:nth-of-type(3n + 2),
+#i-do mark.rhsc-shared-keyword:nth-of-type(3n + 2),
+#we-do mark.rhsc-shared-keyword:nth-of-type(3n + 2){background-image:var(--rhsc-central-ink-b)}
+#new-learning mark.rhsc-shared-keyword:nth-of-type(3n),
+#i-do mark.rhsc-shared-keyword:nth-of-type(3n),
+#we-do mark.rhsc-shared-keyword:nth-of-type(3n){background-image:var(--rhsc-central-ink-c)}
+/* Highlight vocabulary preview chips on desktop and phones.
+   Lesson 002 already has its own carefully tuned manual CSS. */
+#overview:not(:has(mark.rhsc-keyword)) .rhsc-preview-term{
+  display:inline-block;background-color:transparent!important;
+  background-image:var(--rhsc-central-ink-a);
+  background-position:center;background-size:100% 100%;background-repeat:no-repeat;
+  color:#24241a;font-weight:850;padding:.12em .28em;
+  border:0;border-radius:0;box-shadow:none;
+}
+#overview:not(:has(mark.rhsc-keyword)) .rhsc-preview-term:nth-child(3n + 2){background-image:var(--rhsc-central-ink-b)}
+#overview:not(:has(mark.rhsc-keyword)) .rhsc-preview-term:nth-child(3n){background-image:var(--rhsc-central-ink-c)}
+@media(max-width:700px){
+  /* Same translucent pen stroke on phones; do not draw a solid colour block. */
+  mark.rhsc-shared-keyword,mark.rhsc-shared-command,body #you-do mark.j277-sm-command,body[data-ks3-vocab-ready] mark.keyword,
+  #overview:not(:has(mark.rhsc-keyword)) .rhsc-preview-term{background-color:transparent!important}
+}
+@media(prefers-contrast:more){
+  mark.rhsc-shared-keyword,mark.rhsc-shared-command,body #you-do mark.j277-sm-command,body[data-ks3-vocab-ready] mark.keyword,
+  #overview:not(:has(mark.rhsc-keyword)) .rhsc-preview-term{
+    background-color:transparent!important;background-image:none;outline:none;
+    text-decoration:underline;text-decoration-color:#937800;text-decoration-thickness:.15em;text-underline-offset:.06em;
+  }
+}
+/* H446 OBJECTIVES KEYWORD READABILITY · shared single source.
+   Large, responsive terms in the dedicated Objectives keyword panel.
+   Preserve the existing site font and yellow pen-stroke highlighting.
+   Staged Objectives (data-objectives-vocab), J277, and KS3 keep their
+   independently sized layouts. No answer/reveal or lesson content changes. */
+body:has(.course-back[href*="h446-hub"])
+  #overview:not([data-objectives-vocab="true"])
+  .lesson-grid13 .lesson-pane13 > .vocab-intro-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));
+  gap:clamp(10px,1.1vw,16px);
+  margin-top:clamp(12px,1.1vw,18px);
+  align-items:stretch;
+}
+body:has(.course-back[href*="h446-hub"])
+  #overview:not([data-objectives-vocab="true"])
+  .lesson-grid13 .lesson-pane13 > .vocab-intro-list > .rhsc-preview-term{
+  display:flex;
+  align-items:center;
+  justify-self:start;
+  width:max-content;
+  max-width:100%;
+  min-width:0;
+  min-height:48px;
+  padding:.22em .3em;
+  font-size:clamp(24px,2.15vw,32px);
+  line-height:1.2;
+  letter-spacing:normal;
+  white-space:normal;
+  overflow-wrap:break-word;
+  background-size:100% 76%;
+}
+/* An unpaired final term can use the full line rather than wrapping
+   awkwardly in a half-width cell. */
+body:has(.course-back[href*="h446-hub"])
+  #overview:not([data-objectives-vocab="true"])
+  .lesson-grid13 .lesson-pane13 > .vocab-intro-list > .rhsc-preview-term:last-child:nth-child(odd){
+  grid-column:1 / -1;
+}
+@media(max-width:700px){
+  body:has(.course-back[href*="h446-hub"])
+    #overview:not([data-objectives-vocab="true"])
+    .lesson-grid13 .lesson-pane13 > .vocab-intro-list{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+  body:has(.course-back[href*="h446-hub"])
+    #overview:not([data-objectives-vocab="true"])
+    .lesson-grid13 .lesson-pane13 > .vocab-intro-list > .rhsc-preview-term{
+    font-size:clamp(19px,5vw,24px);
+    min-height:46px;
+    padding:.32em .28em;
+  }
+}
+
+/* Consistent across authored Lesson 002 and shared J277/H446 rendering.
+   Preserve the original pen-stroke SVG, never the rectangular mobile fallback. */
+body #overview mark.rhsc-keyword,
+body #new-learning mark.rhsc-keyword,
+body #i-do mark.rhsc-keyword,
+body #we-do mark.rhsc-keyword,
+body #vocabulary mark.rhsc-keyword,
+body #you-do mark.j277-sm-command,
+body #overview .vocab-intro-list .vocab-tip,
+body #overview .rhsc-preview-term{
+  background-color:transparent!important;
+}
+
+/* J277 + H446 Key Vocabulary: match the large yellow Objectives term.
+   Only style the revealed answer; the existing stage/teacher controls retain
+   full ownership of when it becomes visible. Leave KS3 out of this rollout. */
+body:has(.course-back[href*="j277-hub"]) #vocabulary .vocab-answer-value,
+body:has(.course-back[href*="h446-hub"]) #vocabulary .vocab-answer-value{
+  display:block;
+  width:fit-content;
+  max-width:100%;
+  padding:.02em .14em;
+  background-color:transparent;
+  background-image:var(--rhsc-central-ink-a);
+  background-repeat:no-repeat;
+  background-position:center 68%;
+  background-size:100% 80%;
+  color:#24241a;
+  font-size:clamp(44px,4.3vw,72px);
+  font-weight:700;
+  letter-spacing:-.02em;
+  line-height:1.05;
+  overflow-wrap:anywhere;
+}
+@media(max-width:700px){
+  body:has(.course-back[href*="j277-hub"]) #vocabulary .vocab-answer-value,
+  body:has(.course-back[href*="h446-hub"]) #vocabulary .vocab-answer-value{
+    font-size:clamp(34px,7vw,48px);
+  }
+}
+@media(prefers-contrast:more){
+  body:has(.course-back[href*="j277-hub"]) #vocabulary .vocab-answer-value,
+  body:has(.course-back[href*="h446-hub"]) #vocabulary .vocab-answer-value{
+    background-image:none;
+    text-decoration:underline;
+    text-decoration-color:#937800;
+    text-decoration-thickness:.12em;
+    text-underline-offset:.07em;
+  }
+}
+@media(max-width:700px){
+  /* Keep the mobile keyword strip compact but unboxed. */
+  body #overview[data-objectives-vocab="true"] .objectives:has(mark.rhsc-keyword){
+    background:transparent!important;
+  }
+}
+
+/* Numbered courses only: identical pen stroke, blue for exam commands. */
+@media screen{
+  html[data-rhsc-page-markers] {--rhsc-command-ink:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%2056'%20preserveAspectRatio='none'%3E%3Cpath%20d='M3%2014%20Q55%2010%20103%2013%20T200%2011%20Q255%2013%20309%2011%20T397%2013%20L399%2043%20Q339%2047%20274%2044%20Q208%2047%20138%2045%20T3%2046Z'%20fill='%2399CEF5'%20fill-opacity='.86'/%3E%3C/svg%3E");}
+  html[data-rhsc-page-markers] body mark:is(.rhsc-shared-command,.j277-sm-command,.h446-youdo-command,.rhs-j277-command){
+    background-color:transparent!important;background-image:var(--rhsc-command-ink)!important;
+    background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+    color:inherit;box-shadow:none;border:0;border-radius:0;
+  }
+  html[data-rhsc-page-markers] body :is(mark,.rhsc-preview-term,.vocab-answer-value).rhsc-page-repeat{
+    background-color:transparent!important;background-image:none!important;text-decoration:none!important;
+  }
+  html[data-rhsc-page-markers] body mark.rhsc-page-repeat{font-weight:inherit!important;padding:0!important;color:inherit!important;}
+}
+@media screen and (prefers-contrast:more){
+  html[data-rhsc-page-markers] body mark:is(.rhsc-shared-command,.j277-sm-command,.h446-youdo-command,.rhs-j277-command):not(.rhsc-page-repeat){
+    background-image:none!important;text-decoration:underline;text-decoration-color:#245a91;
+  }
+}
+
+/* Shared brush fallback for older authored lesson HTML, not SVG question artwork. */
+@media screen{
+  html[data-rhsc-page-markers] body mark:is(.rhsc-keyword,.rhsc-shared-keyword):not(.rhsc-page-repeat){
+    background-color:transparent!important;background-image:var(--rhsc-central-ink-a)!important;
+    background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+    border:0;border-radius:0;box-shadow:none;box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  }
+  html[data-rhsc-page-markers] body mark.rhsc-keyword.rhsc-stroke-b:not(.rhsc-page-repeat){background-image:var(--rhsc-central-ink-b)!important}
+  html[data-rhsc-page-markers] body mark.rhsc-keyword.rhsc-stroke-c:not(.rhsc-page-repeat){background-image:var(--rhsc-central-ink-c)!important}
+}
+@media screen and (prefers-contrast:more){
+  html[data-rhsc-page-markers] body mark:is(.rhsc-keyword,.rhsc-shared-keyword):not(.rhsc-page-repeat){background-image:none!important;text-decoration:underline;text-decoration-color:#937800}
+}
+
+/* Numbered-course phase policy: plain retrieval/exit; blue only in independent exam practice. */
+@media screen{
+  html[data-rhsc-page-markers] body :is(#do-now,#exit) mark,
+  html[data-rhsc-page-markers] body #you-do mark:is(.rhsc-keyword,.rhsc-shared-keyword):not(.rhsc-policy-command),
+  html[data-rhsc-page-markers] body :is(#overview,#new-learning,#vocabulary) mark:is(.rhsc-shared-command,.j277-sm-command,.h446-youdo-command,.rhs-j277-command){background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;font-weight:inherit!important;color:inherit!important;text-decoration:none!important;}
+  html[data-rhsc-page-markers] body :is(#i-do,#we-do,#you-do) mark.rhsc-policy-command:not(.rhsc-page-repeat){background-color:transparent!important;background-image:var(--rhsc-command-ink)!important;background-repeat:no-repeat;background-position:center;background-size:100% 100%;box-shadow:none;border:0;border-radius:0;}
+}
+@media screen and (prefers-contrast:more){html[data-rhsc-page-markers] body :is(#i-do,#we-do,#you-do) mark.rhsc-policy-command:not(.rhsc-page-repeat){background-image:none!important;text-decoration:underline;text-decoration-color:#245a91}}
+
+/* Revision-only use of the existing RHSC pen stroke. */
+main mark.rhsc-shared-keyword{color:inherit}main .rhs-mark-target{background-color:transparent;background-image:var(--rhsc-central-ink-a);background-repeat:no-repeat;background-position:center;background-size:100% 100%;box-decoration-break:clone;-webkit-box-decoration-break:clone} @media print{main mark.rhsc-shared-keyword,main .rhs-mark-target{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* RHSC revision keyword brush end */
+</style></head><body><main><p>OCR J277 · Revision · Teacher review</p><h1>1.4 Network security</h1><nav><a href="#spec-1.4.1">1.4.1 Threats to computer systems and networks</a><a href="#spec-1.4.2">1.4.2 Identifying and preventing vulnerabilities</a></nav><p><button id="sources">Show source references</button></p><section id="spec-1.4.1"><h2>1.4.1 Threats to computer systems and networks</h2><h3>Essential Knowledge</h3><h4>Malware</h4><table><thead><tr><th scope="col">Keyword</th><th scope="col">Definition</th></tr></thead><tbody><tr><th scope="row"><mark class="rhsc-shared-keyword">Malware</mark></th><td>Software designed to harm or misuse computer systems or data.<small class="source"><a href="../../../lessons/j277/lesson-030/index.html">Lesson 030</a> · vocabulary:Malware</small></td></tr></tbody></table><p><mark class="rhsc-shared-keyword">Malware</mark> is software designed to harm, disrupt or gain unauthorised access to systems. Different malware types have different behaviours.<small class="source"><a href="../../../lessons/j277/lesson-030/index.html">Lesson 030</a> · new_learning:1</small></p><p>A trojan disguises itself as legitimate software; worms replicate to spread; ransomware may encrypt files and demand payment.<small class="source"><a href="../../../lessons/j277/lesson-030/index.html">Lesson 030</a> · new_learning:2</small></p><p>Malicious software such as ransomware, spyware or viruses.<small class="source"><a href="../../../lessons/j277/lesson-137/index.html">Lesson 137</a> · new_learning:1</small></p><h4>Social engineering and phishing</h4><table><thead><tr><th scope="col">Keyword</th><th scope="col">Definition</th></tr></thead><tbody><tr><th scope="row"><mark class="rhsc-shared-keyword">Social engineering</mark></th><td>Manipulating people into revealing information or taking unsafe actions.<small class="source"><a href="../../../lessons/j277/lesson-030/index.html">Lesson 030</a> · vocabulary:Social engineering</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">Phishing</mark></th><td>Fraudulent messages designed to trick people into revealing information or taking an unsafe action.<small class="source"><a href="../../../lessons/j277/lesson-030/index.html">Lesson 030</a> · vocabulary:Phishing</small></td></tr></tbody></table><p>Attackers deceive people into sharing information or taking an unsafe action. A <mark class="rhsc-shared-keyword">phishing</mark> message impersonates a trusted organisation.<small class="source"><a href="../../../lessons/j277/lesson-030/index.html">Lesson 030</a> · new_learning:3</small></p><p>Unexpected links, urgency and requests for account details are warning signs. Know the threat and explain why sharing credentials is dangerous.<small class="source"><a href="../../../lessons/j277/lesson-030/index.html">Lesson 030</a> · new_learning:4</small></p><h4>Worked example</h4><p>Suspicious school emailA pupil receives a message pretending to be school IT and asking for login details via a link. Explain the threat and TWO possible consequences. [4 marks]</p><details><summary>Reveal worked solution</summary><ol><li><b>Step 1</b><p>Identify the deceptionThe sender pretends to be a trusted school service.</p><small class="source"><a href="../../../lessons/j277/lesson-030/index.html">Lesson 030</a> · i_do:1:1</small></li><li><b>Step 2</b><p>Explain phishingThis is phishing/social engineering [1]: the pupil is directed to a fake page or asked for details [1].</p><small class="source"><a href="../../../lessons/j277/lesson-030/index.html">Lesson 030</a> · i_do:1:2</small></li><li><b>Step 3</b><p>Explain credential riskThe attacker may capture login credentials [1] and gain unauthorised access to the pupil&#39;s account [1].</p><small class="source"><a href="../../../lessons/j277/lesson-030/index.html">Lesson 030</a> · i_do:1:3</small></li><li><b>Step 4</b><p>Check four pointsName the threat, describe the deception and link data theft to access.</p><small class="source"><a href="../../../lessons/j277/lesson-030/index.html">Lesson 030</a> · i_do:1:4</small></li></ol></details><h4>Brute-force attacks and denial of service</h4><table><thead><tr><th scope="col">Keyword</th><th scope="col">Definition</th></tr></thead><tbody><tr><th scope="row"><mark class="rhsc-shared-keyword">Brute-force attack</mark></th><td>Attempting many possible passwords or keys until one succeeds.<small class="source"><a href="../../../lessons/j277/lesson-031/index.html">Lesson 031</a> · vocabulary:Brute-force attack</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">Denial of service</mark></th><td>Attack intended to make a service unavailable to legitimate users.<small class="source"><a href="../../../lessons/j277/lesson-031/index.html">Lesson 031</a> · vocabulary:Denial of service</small></td></tr></tbody></table><p>An attacker systematically tries many possible passwords in an attempt to gain access to an account.<small class="source"><a href="../../../lessons/j277/lesson-031/index.html">Lesson 031</a> · new_learning:1</small></p><p>A DoS attack overwhelms a service with traffic or requests so legitimate users cannot access it. A DDoS attack originates from multiple systems.<small class="source"><a href="../../../lessons/j277/lesson-031/index.html">Lesson 031</a> · new_learning:2</small></p><h4>Worked example</h4><p>Unavailable online resourceA school&#39;s web service receives overwhelming requests and genuine users cannot log in. Explain the likely attack and its effect. [4 marks]</p><details><summary>Reveal worked solution</summary><ol><li><b>Step 1</b><p>Recognise the symptomThe service is overloaded and genuine users cannot access it.</p><small class="source"><a href="../../../lessons/j277/lesson-031/index.html">Lesson 031</a> · i_do:1:1</small></li><li><b>Step 2</b><p>Name the attackA denial-of-service (DoS) attack targets service availability [1].</p><small class="source"><a href="../../../lessons/j277/lesson-031/index.html">Lesson 031</a> · i_do:1:2</small></li><li><b>Step 3</b><p>Explain overloadExcess traffic or requests [1] overload server resources [1].</p><small class="source"><a href="../../../lessons/j277/lesson-031/index.html">Lesson 031</a> · i_do:1:3</small></li><li><b>Step 4</b><p>Explain impactLegitimate pupils and staff are prevented from accessing the website [1].</p><small class="source"><a href="../../../lessons/j277/lesson-031/index.html">Lesson 031</a> · i_do:1:4</small></li></ol></details><h4>Data interception, theft and SQL injection</h4><table><thead><tr><th scope="col">Keyword</th><th scope="col">Definition</th></tr></thead><tbody><tr><th scope="row"><mark class="rhsc-shared-keyword">Data interception</mark></th><td>Capturing data while it is being transmitted.<small class="source"><a href="../../../lessons/j277/lesson-031/index.html">Lesson 031</a> · vocabulary:Data interception</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">Data theft</mark></th><td>Taking data without permission.<small class="source"><a href="../../../lessons/j277/lesson-031/index.html">Lesson 031</a> · vocabulary:Data theft</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">SQL injection</mark></th><td>Attack using unintended SQL in a program&#39;s input to interfere with database operations.<small class="source"><a href="../../../lessons/j277/lesson-031/index.html">Lesson 031</a> · vocabulary:SQL injection</small></td></tr></tbody></table><p><mark class="rhsc-shared-keyword">Data interception</mark> occurs when data is captured during transmission. <mark class="rhsc-shared-keyword">Data theft</mark> is the unauthorised taking of data; intercepted confidential information may be stolen.<small class="source"><a href="../../../lessons/j277/lesson-031/index.html">Lesson 031</a> · new_learning:3</small></p><p>A malicious input may be interpreted as part of a database query, causing unauthorised viewing or alteration of data if the application handles input insecurely.<small class="source"><a href="../../../lessons/j277/lesson-031/index.html">Lesson 031</a> · new_learning:4</small></p><h4>Recognising threats</h4><p>Read the scenario and identify what is being targeted: confidentiality, integrity or availability.<small class="source"><a href="../../../lessons/j277/lesson-034/index.html">Lesson 034</a> · new_learning:1</small></p><p>Use exact J277 terminology: phishing, malware, brute-force, interception, DoS or <mark class="rhsc-shared-keyword">SQL injection</mark>.<small class="source"><a href="../../../lessons/j277/lesson-034/index.html">Lesson 034</a> · new_learning:2</small></p><figure data-asset-id="f25947a2530522bb7384294c"><svg viewBox="0 0 560 300" role="img" aria-label="Evidence identifies a specific threat and its impact. Suspicious email suggests phishing; locked files may indicate malware; traffic flood suggests denial of service." xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="554" height="294" rx="14" fill="#f7fbf8" stroke="#bfd5c7" stroke-width="2"/><text x="280" y="34" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#254a3a">Match the evidence to a threat</text><rect x="35" y="68" width="80" height="53" rx="7" fill="#e0eef9" stroke="#526779" stroke-width="2"/><path d="M38 71 L75 97 L112 71" fill="none" stroke="#527598" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="75" y="142" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#254a3a">Fake email</text><path d="M126 94 L211 94 M202 99 L211 94 L202 89" fill="none" stroke="#43856b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="280" y="89" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#254a3a">Phishing</text><text x="280" y="112" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#254a3a">Steals details</text><path d="M56 207 v-12 a20 20 0 0 1 40 0 v12" fill="none" stroke="#526779" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="44" y="205" width="64" height="48" rx="7" fill="#faebcc" stroke="#526779" stroke-width="2"/><circle cx="76" cy="225" r="4" fill="#526779" stroke="#526779" stroke-width="2"/><path d="M76 229 v9" fill="none" stroke="#526779" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="76" y="272" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#254a3a">Locked files</text><path d="M126 211 L211 211 M202 216 L211 211 L202 206" fill="none" stroke="#43856b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="280" y="205" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#254a3a">Malware</text><text x="280" y="228" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#254a3a">Disrupts access</text><path d="M365 52 V278" fill="none" stroke="#bfd5c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M383 73 L453 110 M443 111 L453 110 L448 101" fill="none" stroke="#43856b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M383 89 L453 110 M443 113 L453 110 L446 103" fill="none" stroke="#43856b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M383 105 L453 110 M444 115 L453 110 L445 104" fill="none" stroke="#43856b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M383 121 L453 110 M445 116 L453 110 L444 106" fill="none" stroke="#43856b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="453" y="76" width="75" height="68" rx="7" fill="#dce8f1" stroke="#526779" stroke-width="2"/><rect x="460" y="83" width="61" height="54" rx="7" fill="#fff" stroke="#526779" stroke-width="2"/><path d="M490.5 144 v13 m-22 0 h44" fill="none" stroke="#526779" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="491" cy="159" r="15" fill="#b65353" stroke="#b65353" stroke-width="2"/><path d="M485 153 l12 12 m0 -12 l-12 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="455" y="204" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#254a3a">DoS</text><text x="455" y="231" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#254a3a">Traffic flood</text><text x="455" y="255" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#254a3a">Service unavailable</text></svg><figcaption>Evidence identifies a specific threat and its impact. Suspicious email suggests phishing; locked files may indicate malware; traffic flood suggests denial of service.<small class="source"><a href="../../../lessons/j277/lesson-034/index.html">Lesson 034</a> · f25947a2530522bb7384294c</small></figcaption></figure><h3>Exam Practice</h3><article class="question"><p class="preserve">An online retailer has already considered spyware, brute-force attacks, intercepted messages and SQL injection.
+
+Name another threat to its systems and describe how it works. [3]</p><details><summary>Reveal model answer</summary><div class="rhs-feedback-model"><div class="rhs-feedback-answer "><span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="Identifies phishing, one mark" title="Identifies phishing">✓</span>Phishing</span>. An attacker sends an email pretending to be a <span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="Impersonates trusted sender, one mark" title="Impersonates trusted sender">✓</span>trusted organisation</span>. The email tricks a member of staff into entering their login details on a <span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="Obtains login details via deception, one mark" title="Obtains login details via deception">✓</span>fake website</span>.</div><p class="rhs-feedback-total">3/3 illustrative model marks · not automated grading</p></div><p class="marking">One valid additional threat and up to two relevant description points; do not follow through from clearly incorrect threat. Distinguish new threat from subtype of listed spyware. Description of prevention does not answer task.</p></details><small class="source">RHS-J277-075</small></article></section><section id="spec-1.4.2"><h2>1.4.2 Identifying and preventing vulnerabilities</h2><h3>Essential Knowledge</h3><h4>Vulnerabilities and penetration testing</h4><table><thead><tr><th scope="col">Keyword</th><th scope="col">Definition</th></tr></thead><tbody><tr><th scope="row"><mark class="rhsc-shared-keyword">Vulnerability</mark></th><td>Weakness that could be exploited to compromise a system.<small class="source"><a href="../../../lessons/j277/lesson-033/index.html">Lesson 033</a> · vocabulary:Vulnerability</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">Penetration testing</mark></th><td>Authorised testing to identify security weaknesses.<small class="source"><a href="../../../lessons/j277/lesson-033/index.html">Lesson 033</a> · vocabulary:Penetration testing</small></td></tr></tbody></table><p>A <mark class="rhsc-shared-keyword">vulnerability</mark> is a weakness that an attacker might exploit. Using multiple security measures reduces risk.<small class="source"><a href="../../../lessons/j277/lesson-032/index.html">Lesson 032</a> · new_learning:1</small></p><p>An authorised test looks for weaknesses so they can be fixed before attackers exploit them. It must be carried out with explicit permission and an agreed scope.<small class="source"><a href="../../../lessons/j277/lesson-033/index.html">Lesson 033</a> · new_learning:4</small></p><h4>Firewalls, anti-malware, user access levels and physical security</h4><table><thead><tr><th scope="col">Keyword</th><th scope="col">Definition</th></tr></thead><tbody><tr><th scope="row"><mark class="rhsc-shared-keyword">Firewall</mark></th><td>Monitors and controls network traffic according to rules.<small class="source"><a href="../../../lessons/j277/lesson-032/index.html">Lesson 032</a> · vocabulary:Firewall</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">Anti-malware software</mark></th><td>Software that detects, blocks or removes malicious software.<small class="source"><a href="../../../lessons/j277/lesson-032/index.html">Lesson 032</a> · vocabulary:Anti-malware software</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">User access levels</mark></th><td>Permissions controlling what a user can access or change.<small class="source"><a href="../../../lessons/j277/lesson-032/index.html">Lesson 032</a> · vocabulary:User access levels</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">Physical security</mark></th><td>Measures that prevent unauthorised physical access to devices or data.<small class="source"><a href="../../../lessons/j277/lesson-032/index.html">Lesson 032</a> · vocabulary:Physical security</small></td></tr></tbody></table><p>A <mark class="rhsc-shared-keyword">firewall</mark> monitors/filters network traffic using rules, blocking or allowing connections according to security policy.<small class="source"><a href="../../../lessons/j277/lesson-032/index.html">Lesson 032</a> · new_learning:2</small></p><p><mark class="rhsc-shared-keyword">Anti-malware software</mark> detects and may remove malicious software. Software updates can fix known security weaknesses.<small class="source"><a href="../../../lessons/j277/lesson-032/index.html">Lesson 032</a> · new_learning:3</small></p><p><mark class="rhsc-shared-keyword">User access levels</mark> restrict what users can view or change, reducing the damage possible if an account is compromised. <mark class="rhsc-shared-keyword">Physical security</mark>, such as locked rooms, prevents unauthorised access to equipment.<small class="source"><a href="../../../lessons/j277/lesson-032/index.html">Lesson 032</a> · new_learning:4</small></p><h4>Worked example</h4><p>Protect a school file serverExplain how a firewall and user access levels help protect a school file server. [4 marks]</p><details><summary>Reveal worked solution</summary><ol><li><b>Step 1</b><p>Choose two controlsThe file server faces network traffic and has confidential resources.</p><small class="source"><a href="../../../lessons/j277/lesson-032/index.html">Lesson 032</a> · i_do:1:1</small></li><li><b>Step 2</b><p>Explain firewallA firewall filters incoming/outgoing network traffic [1], blocking connections that violate security rules [1].</p><small class="source"><a href="../../../lessons/j277/lesson-032/index.html">Lesson 032</a> · i_do:1:2</small></li><li><b>Step 3</b><p>Explain access levelsUser access levels limit permissions [1], preventing ordinary users from editing or viewing protected files [1].</p><small class="source"><a href="../../../lessons/j277/lesson-032/index.html">Lesson 032</a> · i_do:1:3</small></li><li><b>Step 4</b><p>Check four marksTwo distinct defences with their actions and security benefits.</p><small class="source"><a href="../../../lessons/j277/lesson-032/index.html">Lesson 032</a> · i_do:1:4</small></li></ol></details><h4>Passwords and encryption</h4><table><thead><tr><th scope="col">Keyword</th><th scope="col">Definition</th></tr></thead><tbody><tr><th scope="row"><mark class="rhsc-shared-keyword">Password</mark></th><td>Secret value used to help verify a user&#39;s identity.<small class="source"><a href="../../../lessons/j277/lesson-033/index.html">Lesson 033</a> · vocabulary:Password</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">Encryption</mark></th><td>Transforms readable data into a form that requires the correct key to read.<small class="source"><a href="../../../lessons/j277/lesson-033/index.html">Lesson 033</a> · vocabulary:Encryption</small></td></tr></tbody></table><p>Long, unique passwords make guessing harder. Multi-factor or two-step authentication adds a separate proof of identity.<small class="source"><a href="../../../lessons/j277/lesson-033/index.html">Lesson 033</a> · new_learning:1</small></p><p>Limiting repeated incorrect login attempts reduces opportunities for brute-force guessing.<small class="source"><a href="../../../lessons/j277/lesson-033/index.html">Lesson 033</a> · new_learning:2</small></p><p><mark class="rhsc-shared-keyword">Encryption</mark> converts readable plaintext into ciphertext using an algorithm and key. Captured data is not readily understandable without the correct key.<small class="source"><a href="../../../lessons/j277/lesson-033/index.html">Lesson 033</a> · new_learning:3</small></p><h4>Worked example</h4><p>Protect a school accountA school wants to reduce the chance of attackers signing in with guessed passwords. Explain how strong passwords and account lockout help. [4 marks]</p><details><summary>Reveal worked solution</summary><ol><li><b>Step 1</b><p>Recognise the threatThe risk is many attempted password guesses.</p><small class="source"><a href="../../../lessons/j277/lesson-033/index.html">Lesson 033</a> · i_do:1:1</small></li><li><b>Step 2</b><p>Explain strong passwordsLong unique passwords increase the number of possibilities [1], making guessing the correct password harder [1].</p><small class="source"><a href="../../../lessons/j277/lesson-033/index.html">Lesson 033</a> · i_do:1:2</small></li><li><b>Step 3</b><p>Explain lockoutA lockout policy blocks further attempts after repeated failures [1], reducing how many guesses an attacker can try [1].</p><small class="source"><a href="../../../lessons/j277/lesson-033/index.html">Lesson 033</a> · i_do:1:3</small></li><li><b>Step 4</b><p>Check effectsTwo protections, each explained with how the attacker is limited.</p><small class="source"><a href="../../../lessons/j277/lesson-033/index.html">Lesson 033</a> · i_do:1:4</small></li></ol></details><h4>Matching defences to threats</h4><p>Choose a measure that counters the threat: education, updates, anti-malware, access rights, encryption, authentication, lockout or firewall.<small class="source"><a href="../../../lessons/j277/lesson-034/index.html">Lesson 034</a> · new_learning:3</small></p><p>An exam-quality answer says what a control does and why that interrupts the particular attack. Avoid simply listing security products.<small class="source"><a href="../../../lessons/j277/lesson-034/index.html">Lesson 034</a> · new_learning:4</small></p><figure data-asset-id="87d5b79f4912f22ecd6c1c89"><svg viewBox="0 0 560 300" role="img" aria-label="Match the defence to the risk: firewall filters traffic; anti-malware detects malicious software; access permissions restrict access." xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="554" height="294" rx="14" fill="#f7fbf8" stroke="#bfd5c7" stroke-width="2"/><text x="280" y="34" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#254a3a">Choose a defence that fits the risk</text><rect x="20" y="53" width="520" height="67" rx="7" fill="#fff" stroke="#a6bdb0" stroke-width="2"/><rect x="34" y="63" width="65" height="46" rx="7" fill="#faebcc" stroke="#526779" stroke-width="2"/><path d="M34 78 h65 m-65 15 h65 M56 63 v15 M77 78 v15 M56 93 v16" fill="none" stroke="#a87b38" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="185" y="80" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#254a3a">Firewall</text><text x="352" y="103" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#254a3a">Filters network traffic</text><rect x="20" y="129" width="520" height="67" rx="7" fill="#fff" stroke="#a6bdb0" stroke-width="2"/><path d="M34 151 l35 -12 35 12 v33 q0 22 -35 37 q-35 -15 -35 -37 Z" fill="#e4f2e9" stroke="#43856b" stroke-width="3"/><circle cx="69" cy="179" r="15" fill="#43856b" stroke="#43856b" stroke-width="2"/><path d="M62 179 l5 6 9 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="185" y="156" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#254a3a">Anti-malware</text><text x="352" y="179" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#254a3a">Detects malicious software</text><rect x="20" y="205" width="520" height="67" rx="7" fill="#fff" stroke="#a6bdb0" stroke-width="2"/><path d="M46 236 v-12 a20 20 0 0 1 40 0 v12" fill="none" stroke="#526779" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="234" width="64" height="48" rx="7" fill="#faebcc" stroke="#526779" stroke-width="2"/><circle cx="66" cy="254" r="4" fill="#526779" stroke="#526779" stroke-width="2"/><path d="M66 258 v9" fill="none" stroke="#526779" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="185" y="232" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#254a3a">Permissions</text><text x="352" y="255" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#254a3a">Restrict access to resources</text></svg><figcaption>Match the defence to the risk: firewall filters traffic; anti-malware detects malicious software; access permissions restrict access.<small class="source"><a href="../../../lessons/j277/lesson-034/index.html">Lesson 034</a> · 87d5b79f4912f22ecd6c1c89</small></figcaption></figure><h4>Worked example</h4><p>Fake staff account alertA pupil receives a fraudulent email asking them to sign into a fake school portal. Explain the threat and TWO ways to reduce the risk. [4 marks]</p><details><summary>Reveal worked solution</summary><ol><li><b>Step 1</b><p>Recognise the trickThe email pretends to be trusted and asks for login credentials.</p><small class="source"><a href="../../../lessons/j277/lesson-034/index.html">Lesson 034</a> · i_do:1:1</small></li><li><b>Step 2</b><p>Name the threatPhishing is a deceptive message intended to steal account details [1].</p><small class="source"><a href="../../../lessons/j277/lesson-034/index.html">Lesson 034</a> · i_do:1:2</small></li><li><b>Step 3</b><p>Choose preventionTraining users to spot false links and unusual requests [1] can reduce unsafe clicks [1].</p><small class="source"><a href="../../../lessons/j277/lesson-034/index.html">Lesson 034</a> · i_do:1:3</small></li><li><b>Step 4</b><p>Link to protectionTwo-factor authentication adds another check [1] so a stolen password alone may not allow access. Four teacher marking points are distributed across the explanation.</p><small class="source"><a href="../../../lessons/j277/lesson-034/index.html">Lesson 034</a> · i_do:1:4</small></li></ol></details><h3>Exam Practice</h3><article class="question"><p class="preserve">A small museum is improving access to its computers.
+
+Identify two physical security measures it could introduce. [2]</p><details><summary>Reveal model answer</summary><div class="rhs-feedback-model"><div class="rhs-feedback-answer ">Fit <span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="Door locks, one mark" title="Door locks">✓</span>locks</span> to the doors of rooms containing computers.
+Install <span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="CCTV, one mark" title="CCTV">✓</span>CCTV</span> to monitor access to those rooms.</div><p class="rhs-feedback-total">2/2 illustrative model marks · not automated grading</p></div><p class="marking">Two separate physical measures. Door access passcodes count; computer login passwords do not.</p></details><small class="source">RHS-J277-016</small></article><article class="question"><p class="preserve">An office wants to protect its computers and files against unauthorised access.
+
+Identify and describe two different software-based security methods that the office could implement. [6]</p><details><summary>Reveal model answer</summary><div class="rhs-feedback-model"><div class="rhs-feedback-answer "><span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="Firewall, one mark" title="Firewall">✓</span>Firewall</span>: checks network traffic against a <span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="Rule-based traffic check, one mark" title="Rule-based traffic check">✓</span>set of rules</span>. It <span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="Blocks disallowed traffic, one mark" title="Blocks disallowed traffic">✓</span>blocks traffic</span> that is not allowed by those rules.
+<span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="Access levels, one mark" title="Access levels">✓</span>User access levels</span>: <span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="Restricts file access, one mark" title="Restricts file access">✓</span>limit which files</span> each member of staff can access. For example, some staff can read a file but <span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="Different permissions, one mark" title="Different permissions">✓</span>only authorised staff can edit</span> it.</div><p class="rhs-feedback-total">6/6 illustrative model marks · not automated grading</p></div><p class="marking">Each distinct method: one identification plus up to two matching operational details. If clearly invalid method, its explanation earns nothing; repeated method caps entire response at three.</p></details><small class="source">RHS-J277-017</small></article></section><p class="notice">Existing lesson records and registered visuals only. Teacher review draft.</p></main><script>document.getElementById("sources").onclick=function(){const on=document.body.classList.toggle("show-sources");this.textContent=on?"Hide source references":"Show source references"};document.querySelectorAll(".stepper").forEach(el=>{const items=[...el.querySelectorAll("li")],controls=el.querySelector(".controls"),prev=controls.querySelector("[data-prev]"),next=controls.querySelector("[data-next]"),status=controls.querySelector("span");let i=0;function update(){items.forEach((x,j)=>x.hidden=j!==i);prev.disabled=i===0;next.disabled=i===items.length-1;status.textContent=(i+1)+" / "+items.length}prev.onclick=()=>{i=Math.max(0,i-1);update()};next.onclick=()=>{i=Math.min(items.length-1,i+1);update()};controls.hidden=false;update()});</script></body></html>

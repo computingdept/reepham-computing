@@ -37,7 +37,7 @@ Existing shared You Do marking renderer and handwriting styles reused in revisio
 
 ## 1.3 Computer networks, connections and protocols
 
-Guide: [1.3 preview](j277-spec-led-1.3.html) · Draft committed; local teacher review pending.
+Guide: [1.3 preview](j277-spec-led-1.3.html) · Local teacher review approved.
 
 | Spec point | Finding | Suggested improvement | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -45,3 +45,14 @@ Guide: [1.3 preview](j277-spec-led-1.3.html) · Draft committed; local teacher r
 | 1.3.1 | Cloud examples cover remote computing and storage, but selected teaching text does not explicitly compare file server and web server roles. | Review existing lesson records for clear hosting examples before any source changes. | Review | Open |
 | 1.3.2 | Layering explanation does not explicitly state two benefits of dividing protocol functions into layers. | Review existing explanations against the selected question RHS-J277-063; do not add new teaching content in this build. | Review | Open |
 | 1.3.2 | No registered revision-use SVG selected for wired/wireless or protocol layers. | Review existing registered artwork for suitability; retain text and worked models for now. | Low | Open |
+
+## 1.4 Network security
+
+Guide: [1.4 preview](j277-spec-led-1.4.html) · Draft committed; local teacher review pending.
+
+| Spec point | Finding | Suggested improvement | Priority | Status |
+| --- | --- | --- | --- | --- |
+| 1.4.1 | Selected malware teaching text names trojans, worms and ransomware; retrieval text also names spyware and viruses without explaining their individual behaviour. | Review existing malware explanations for spyware and viruses; check whether more detail is useful at final moderation. | Review | Open |
+| 1.4.1 | Only the existing threat-identification overview SVG is selected; no separate registered revision-use diagrams for the individual attacks. | Consider reuse of existing registered threat illustrations at final review. | Low | Open |
+| 1.4.2 | All seven prevention methods are represented; physical security and access levels share one source record. | Consider clearer separation and scenario-specific explanations in the source at final moderation. | Low | Open |
+| 1.4.1–1.4.2 | Only three eligible non-visual questions are available in the selected source bank for this unit. | Review existing question coverage and visual question eligibility at final moderation; no new questions created. | Review | Open |
