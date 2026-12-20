@@ -179,6 +179,11 @@ async function compactFile(){
   if(omit)child.remove();
  }
  for(const other of [...doc.querySelectorAll("section[id^='S']")])if(other!==section&&!section.contains(other))other.remove();
+ // The full-guide animation inventory is not valid in a one-unit projection.
+ // Unit 1.1 has no data-nl-animation SVGs; remove only that full-guide initializer.
+ if(!section.querySelector('.revision-visual svg[data-nl-animation]')){
+  for(const script of [...doc.scripts])if(script.textContent.includes('Unexpected animation inventory:')&&script.textContent.includes('J277RevisionAnimations'))script.remove();
+ }
  const style=doc.createElement("style");style.textContent="main{padding-top:12px}main>section{margin-top:0}";doc.head.append(style);
  const base=doc.createElement("base");base.href=new URL("./",import.meta.url).href;doc.head.prepend(base);
  const url=URL.createObjectURL(new Blob(["<!doctype html>"+doc.documentElement.outerHTML],{type:"text/html"}));
