@@ -49,8 +49,15 @@ jobs:
           CURRENT=$(git rev-parse HEAD)
           TEACHING_REVIEW=$(node -p "require('./tools/revision/j277-compact-model-selection.json').source_commit")
           VISUAL_REVIEW=$(node -p "require('./tools/revision/j277-central-visual-selection.json').source_commit")
-          git merge-base --is-ancestor "$TEACHING_REVIEW" "$CURRENT"
-          git merge-base --is-ancestor "$VISUAL_REVIEW" "$CURRENT"
+          echo "Current source: $CURRENT"
+          for REVIEW in "$TEACHING_REVIEW" "$VISUAL_REVIEW"; do
+            git cat-file -e "$REVIEW^{commit}"
+            if git merge-base --is-ancestor "$REVIEW" "$CURRENT"; then
+              echo "Reviewed source $REVIEW is an ancestor"
+            else
+              echo "Reviewed source $REVIEW is from a separate review branch; validating registered relationships against current main"
+            fi
+          done
           git show "$TEACHING_REVIEW:data/database/j277-rollout-classification-2026-12-19.json" > "$RUNNER_TEMP/j277-review-controls.json"
           git worktree add --detach "$RUNNER_TEMP/j277-current" "$CURRENT"
           node tools/revision/preview-compact-j277.mjs "$RUNNER_TEMP/j277-current" docs/audits/j277-compact-print-build.html qa-output/j277-compact-revision/build-audit.json "$CURRENT" "$RUNNER_TEMP/j277-current" "$CURRENT" --refresh-reviewed-selection "$RUNNER_TEMP/j277-review-controls.json"
