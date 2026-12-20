@@ -34,8 +34,8 @@ export function validate(inputs) {
     if(e.answers[0].annotation)assert.ok(Object.isFrozen(e.answers[0].annotation.config));
   }
   const count=kind=>bank.filter(e=>e.marking_scheme.scheme_type===kind).length;
-  assert.equal(count("point"),382);assert.equal(count("banded"),34);
-  assert.equal(count("unclassified"),219);
+  assert.equal(count("point"),386);assert.equal(count("banded"),34);
+  assert.equal(count("unclassified"),215);
   assert.equal(bank.filter(e=>e.feedback).length,446);
 
   // The twenty-one added H446 preview configurations are tied to unchanged answer
@@ -80,7 +80,7 @@ export function validate(inputs) {
   copied.points.records[first].fingerprint="tampered";
   assert.equal(isolated.getQuestion(first).answers[0].annotation.config.fingerprint,before);
   return {bankQuestions:635,originalQuestions:5,primaryAnswers:640,alternatives:15,
-    pointBankQuestions:382,bandedBankQuestions:34,unclassifiedBankQuestions:219,
+    pointBankQuestions:386,bandedBankQuestions:34,unclassifiedBankQuestions:215,
     eligibleExistingFeedback:446,negativeChecks:7,sourceMutationIsolation:true};
 }
 
