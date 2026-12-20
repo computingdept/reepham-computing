@@ -2,7 +2,14 @@
 import {parseCurriculumCsv} from "./curriculum-csv.mjs";
 const root="/data/database/",selector="#overview .objectives li,#overview ul.objectives > li";
 const norm=s=>String(s??"").replace(/\s+/g," ").trim(),need=(ok,msg)=>{if(!ok)throw Error(msg);};
-const nodes=doc=>[...doc.querySelectorAll(selector)];
+// Four verified assessment-specific overview layouts use an unclassed list.
+const assessmentOverviewSelectors=Object.freeze({
+ "214":"#overview .lesson-grid13 > .lesson-pane13:first-child > strong + ul > li",
+ "215":"#overview .lesson-grid13 > .lesson-pane13:first-child > strong + ul > li",
+ "250":"#overview .h13-grid > .h13-pane:first-child > strong + ul > li",
+ "280":"#overview .h13-grid > .h13-pane:first-child > strong + ul > li"
+});
+const nodes=(doc,id)=>[...doc.querySelectorAll(assessmentOverviewSelectors[id]||selector)];
 async function blobSha(bytes){
  const prefix=new TextEncoder().encode("blob "+bytes.byteLength+"\0"),input=new Uint8Array(prefix.length+bytes.byteLength);
  input.set(prefix);input.set(new Uint8Array(bytes),prefix.length);
@@ -19,12 +26,20 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
  need(await blobSha(bytes)===provenance.authoring_blob_sha[id],"Authored lesson changed");
  const register=JSON.parse(await new Response(registerResponse.body.pipeThrough(new DecompressionStream("deflate"))).text());
  need(Array.isArray(register[id]?.[0]),"Missing objective register");
- const original=new DOMParser().parseFromString(new TextDecoder().decode(bytes),"text/html"),baseline=nodes(original),live=nodes(doc);
+ const original=new DOMParser().parseFromString(new TextDecoder().decode(bytes),"text/html"),baseline=nodes(original,id),live=nodes(doc,id);
  const rows=parseCurriculumCsv(await csvResponse.text(),["course","lesson_id","objective_order","objective_text","source_path"]).filter(r=>r.course==="H446"&&r.lesson_id===id);
  need(new Set(rows.map(r=>r.objective_order)).size===rows.length,"Duplicate objective identity");
  need(rows.length===baseline.length&&live.length===baseline.length,"Objective layout changed");
  const connected=[],retained=[],edits=[];
- for(const order of register[id][0]){
+ const assessmentOverview=Object.hasOwn(assessmentOverviewSelectors,id);
+ // Preserve exact list identity and protect any changed runtime assessment.
+ // These additional slots are not added to the historical compressed register.
+ if(assessmentOverview){
+  need(register[id][0].length===0&&rows.length===3&&baseline.length===3&&live.length===3,"Assessment objective layout changed");
+  need(baseline.every((n,i)=>!n.children.length&&norm(n.textContent)&&rows.some(r=>r.objective_order===String(i+1)&&r.source_path===path.slice(1)))&&live.every((n,i)=>norm(n.textContent)===norm(baseline[i].textContent)),"Assessment objective identity changed");
+ }
+ const objectiveOrders=assessmentOverview?[1,2,3]:register[id][0];
+ for(const order of objectiveOrders){
   const source=rows.find(r=>r.objective_order===String(order)),authored=baseline[order-1],target=live[order-1];
   need(source&&source.source_path===path.slice(1)&&norm(source.objective_text)&&authored&&target&&authored.children.length===0,"Invalid registered objective "+order);
   const generated=[...target.children].every(c=>c.matches('mark[data-rhsc-page-generated="true"].rhsc-shared-keyword')&&!c.children.length);
