@@ -7606,5 +7606,233 @@
       ]
     ],
     "fingerprint": "729ffbb5"
+  },
+  "RHS-H446-019": {
+    "format": "code",
+    "groups": [
+      [
+        "Both exponent values",
+        "0011 = +3; 0010 = +2.",
+        "0010 = +2",
+        11
+      ],
+      [
+        "Both shifted mantissas",
+        "0110.10 and 010.010",
+        "010.010",
+        12
+      ],
+      [
+        "Alignment",
+        "  0110.100\n- 0010.010",
+        "0010.010",
+        13
+      ],
+      [
+        "Correct binary subtraction",
+        "  0100.010",
+        "0100.010",
+        2
+      ],
+      [
+        "Final mantissa",
+        "Mantissa: 010001",
+        "010001",
+        10
+      ],
+      [
+        "Final exponent",
+        "Exponent: 0011",
+        "0011",
+        10
+      ]
+    ],
+    "fingerprint": "ca99c032"
+  },
+  "RHS-H446-023": {
+    "format": "code",
+    "groups": [
+      [
+        "Input and storage",
+        "INP\nSTA FIRST\nINP\nSTA SECOND",
+        "STA SECOND",
+        18
+      ],
+      [
+        "Compare by subtraction",
+        "LDA FIRST\nSUB SECOND",
+        "SUB SECOND",
+        10
+      ],
+      [
+        "Correct conditional branch",
+        "BRP FIRSTWINS",
+        "BRP FIRSTWINS",
+        0
+      ],
+      [
+        "Output larger on either path",
+        "LDA SECOND\nOUT\nHLT\nFIRSTWINS LDA FIRST\nOUT\nHLT",
+        "FIRSTWINS LDA FIRST",
+        19
+      ]
+    ],
+    "fingerprint": "3fd86c2e"
+  },
+  "RHS-H446-079": {
+    "format": "prose",
+    "groups": [
+      [
+        "PC address transferred",
+        "The address stored in the PC is copied to the MAR",
+        "copied to the MAR",
+        32
+      ],
+      [
+        "Address bus",
+        "and carried on the address bus.",
+        "address bus",
+        19
+      ],
+      [
+        "Memory read signal",
+        "The control unit issues a memory read signal.",
+        "memory read signal",
+        26
+      ],
+      [
+        "Instruction transferred to MDR",
+        "The instruction travels along the data bus and is stored in the MDR",
+        "MDR",
+        64
+      ]
+    ],
+    "fingerprint": "79b72a18"
+  },
+  "RHS-H446-101": {
+    "format": "prose",
+    "groups": [
+      [
+        "Correct leading digits",
+        "298 = 12A",
+        "12",
+        6
+      ],
+      [
+        "Final hex digit A",
+        "10 = A in hexadecimal",
+        "A",
+        5
+      ]
+    ],
+    "fingerprint": "0652e7b0"
+  },
+  "RHS-H446-103": {
+    "format": "prose",
+    "groups": [
+      [
+        "Mantissa starts 01011",
+        "→ 01011000",
+        "01011",
+        2
+      ],
+      [
+        "Reduced exponent",
+        "7 − 3 = 4",
+        "7 − 3 = 4",
+        0
+      ],
+      [
+        "Complete eight-bit mantissa",
+        "Final: 01011000",
+        "01011000",
+        7
+      ],
+      [
+        "Four-bit exponent",
+        "= 0100.",
+        "0100",
+        2
+      ]
+    ],
+    "fingerprint": "0814a3e6"
+  },
+  "RHS-H446-104": {
+    "format": "code",
+    "groups": [
+      [
+        "All six carries",
+        "Carry in | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 0",
+        "0 | 1 | 1 | 1 | 1 | 1 | 1 | 0",
+        11
+      ],
+      [
+        "Correct eight-bit sum",
+        "Final answer: 11010000",
+        "11010000",
+        14
+      ]
+    ],
+    "fingerprint": "1165f978"
+  },
+  "RHS-H446-272": {
+    "format": "code",
+    "groups": [
+      [
+        "Valid binary subtraction method",
+        "Invert: 11001011\nAdd 1: 11001100",
+        "11001100",
+        24
+      ],
+      [
+        "High nibble",
+        "Result: 0011",
+        "0011",
+        8
+      ],
+      [
+        "Low nibble",
+        "1 00111001",
+        "1001",
+        6
+      ]
+    ],
+    "fingerprint": "f65ec956"
+  },
+  "RHS-H446-349": {
+    "format": "code",
+    "groups": [
+      [
+        "Exponent difference",
+        "Exponent 0110 = +6; exponent 0100 = +4.\nAlign both to +6 by shifting the second mantissa right twice:",
+        "right twice",
+        89
+      ],
+      [
+        "Correct shift",
+        "010100 → 000101.",
+        "000101",
+        9
+      ],
+      [
+        "Both aligned operands",
+        "  0.11000\n+ 0.00101",
+        "0.00101",
+        12
+      ],
+      [
+        "Correct addition",
+        "  0.11101",
+        "0.11101",
+        2
+      ],
+      [
+        "Final normalised fields",
+        "Final: 011101 0110",
+        "011101 0110",
+        7
+      ]
+    ],
+    "fingerprint": "5420ea1f"
   }
 }
