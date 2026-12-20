@@ -179,13 +179,13 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
   for(const id of ["214","215","250","280"])assert.deepEqual(codeAudit.find(r=>r.id===id)?.objectives,[1,2,3],id+" assessment objective coverage");
   const totals={};
   for(const table of ["i_do","we_do"])totals[table]={connected:testedRoutes.reduce((n,r)=>n+r.code[table].connected.length,0),retained:testedRoutes.reduce((n,r)=>n+r.code[table].retained.length,0)};
-  assert.ok(totals.i_do.connected>=157&&totals.we_do.connected>=120,"Previously verified code connections must not regress");
-  const layoutTotals={},retainedReasons={};
+  assert.ok(totals.i_do.connected>=164&&totals.we_do.connected>=122,"Previously verified code connections must not regress");
+  const layoutTotals={},referenceTotals={},retainedReasons={};
   for(const r of testedRoutes)for(const [table,report] of Object.entries(r.code)){
-   for(const s of report.connected){const k=table+":"+s.layout;layoutTotals[k]=(layoutTotals[k]||0)+1;}
+   for(const s of report.connected){const k=table+":"+s.layout;layoutTotals[k]=(layoutTotals[k]||0)+1;const ref=table+":"+s.reference;referenceTotals[ref]=(referenceTotals[ref]||0)+1;}
    for(const s of report.retained){const k=table+":"+s.reason;retainedReasons[k]=(retainedReasons[k]||0)+1;}
   }
-  console.log("H446_CODE_LAYOUT_COVERAGE "+JSON.stringify({totals,layoutTotals,retainedReasons}));
+  console.log("H446_CODE_LAYOUT_COVERAGE "+JSON.stringify({totals,layoutTotals,referenceTotals,retainedReasons}));
   const codeMutation=await codeAuditPage.evaluate(async()=>{
    const {connectH446Objectives}=await import("/data/database/central-h446-objective-connection.mjs");
    const {parseCurriculumCsv}=await import("/data/database/curriculum-csv.mjs");
@@ -258,6 +258,32 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
    assert.equal(nestedMutation.hiddenPreserved,true);
    console.log("H446_NESTED_CODE_CONNECTION "+JSON.stringify(nestedMutation));
   }else console.log("H446_NESTED_CODE_CONNECTION "+JSON.stringify({status:"no_verified_candidate"}));
+  const compositeCandidate=testedRoutes.flatMap(r=>Object.entries(r.code).flatMap(([table,report])=>report.connected.filter(s=>s.reference==="exact_composite").map(s=>({id:r.id,table,...s}))))[0];
+  if(compositeCandidate){
+   const compositeMutation=await codeAuditPage.evaluate(async candidate=>{
+    const {connectH446Objectives}=await import("/data/database/central-h446-objective-connection.mjs");
+    const {parseCurriculumCsv}=await import("/data/database/curriculum-csv.mjs");
+    const {id,table,example,stage}=candidate;
+    const html=await(await fetch("/lessons/h446/lesson-"+id+"/index.html")).text(),doc=new DOMParser().parseFromString(html,"text/html");
+    const prefix=table==="i_do"?"ido":"wedo";
+    const ex=doc.querySelectorAll("#"+table.replace("_","-")+" ."+prefix+"-example")[example-1];
+    const owner=ex.querySelectorAll("."+prefix+"-step")[stage-1];
+    const reference=ex.querySelector("."+prefix+"-reference"),beforeReference=reference.outerHTML;
+    const pre=owner.querySelector("pre"),target=pre.children.length?pre.firstElementChild:pre;
+    const after=target.textContent+"\nTEST ONLY";
+    const rs=parseCurriculumCsv(await(await fetch("/data/database/"+table+".csv")).text(),["course","lesson_id","example_order","stage_order","stage_code"]);
+    const row=rs.find(r=>r.course==="H446"&&r.lesson_id===id&&r.example_order===String(example)&&r.stage_order===String(stage));
+    const codes=JSON.parse(row.stage_code);codes[0]=after;row.stage_code=JSON.stringify(codes);
+    const keys=Object.keys(rs[0]),q=s=>'"'+String(s).replaceAll('"','""')+'"';
+    const body=[keys.map(q).join(","),...rs.map(r=>keys.map(k=>q(r[k])).join(","))].join("\n")+"\n";
+    const report=await connectH446Objectives(doc,id,(p,o)=>p==="/data/database/"+table+".csv"?Promise.resolve(new Response(body)):fetch(p,o),{core:true});
+    return {candidate,expected:after,actual:target.textContent,referencePreserved:reference.outerHTML===beforeReference,changed:report.core.structured_code[table].changed};
+   },compositeCandidate);
+   assert.equal(compositeMutation.actual,compositeMutation.expected);
+   assert.equal(compositeMutation.changed,1);
+   assert.equal(compositeMutation.referencePreserved,true);
+   console.log("H446_COMPOSITE_REFERENCE_CONNECTION "+JSON.stringify(compositeMutation));
+  }else console.log("H446_COMPOSITE_REFERENCE_CONNECTION "+JSON.stringify({status:"no_verified_candidate"}));
   const assessmentMutation=await codeAuditPage.evaluate(async()=>{
    const {connectH446Objectives}=await import("/data/database/central-h446-objective-connection.mjs");
    const {parseCurriculumCsv}=await import("/data/database/curriculum-csv.mjs");
