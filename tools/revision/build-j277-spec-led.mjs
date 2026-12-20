@@ -138,6 +138,15 @@ function revisionPresentation(html,m){
   const stripped=body.replace(/<figure data-asset-id="[^"]+">[\s\S]*?<\/figure>/g,"");let n=0;
   return stripped.replace(teach,()=>n++===0?cards:"");
  });
+ for(const rule of rules.figureFocus||[])group(rule.heading,body=>{
+  const pattern=/<figure data-asset-id="([^"]+)">[\s\S]*?<\/figure>/g;
+  const figures=[...body.matchAll(pattern)];
+  if(figures.length<2||!rule.visible.length||new Set(rule.visible).size!==rule.visible.length||rule.visible.some(id=>!figures.some(f=>f[1]===id)))throw Error("Missing overview figures "+rule.heading);
+  const main=rule.visible.map(id=>figures.find(f=>f[1]===id)[0]).join("");
+  const supplementary=figures.filter(f=>!rule.visible.includes(f[1])).map(f=>f[0]).join("");
+  let n=0;
+  return body.replace(pattern,()=>n++===0?(rule.visible.length===2?'<div class="revision-figure-pair">'+main+'</div>':main)+(supplementary?'<details class="revision-supplementary"><summary>'+e(rule.summary||"Show supporting diagrams")+'</summary>'+supplementary+'</details>':''):"");
+ });
  for(const rule of rules.sequences||[]){
   let found=0;
   html=html.replace(/<ol class="revision-comic"[^>]*>[\s\S]*?<\/ol>/g,block=>{
@@ -163,7 +172,7 @@ function revisionPresentation(html,m){
   const table='<h4>Factors affecting CPU performance</h4><table class="revision-knowledge-table"><thead><tr><th scope="col">Factor</th><th scope="col">Effect on performance</th></tr></thead><tbody>'+parts.map(p=>'<tr><th scope="row">'+p[1]+'</th><td>'+p[2].replace(/<figure data-asset-id="[^"]+">[\s\S]*?<\/figure>/g,"")+'</td></tr>').join("")+'</tbody></table>';
   html=html.slice(0,start)+table+figures.join("")+html.slice(end);
  }
- const css='.revision-knowledge-table tbody th{width:28%}.revision-knowledge-table td p:first-child{margin-top:0}.revision-paired{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.revision-paired-item{min-width:0;border:1px solid #c9cdd0;border-radius:5px;padding:10px;break-inside:avoid}.revision-paired-item h5{font-size:1rem;margin:0 0 8px;color:#245868}.revision-paired-item figure{margin:0 0 8px}.revision-paired-item figcaption{font-size:.8rem}.revision-sequence-overview{margin:12px 0}.revision-sequence-detail .revision-comic{grid-template-columns:repeat(2,minmax(0,1fr))}@media screen and (max-width:620px){.revision-paired,.revision-sequence-detail .revision-comic{grid-template-columns:1fr}}@media print{.revision-paired{break-inside:avoid;gap:6pt}.revision-paired-item{padding:6pt}}';
+ const css='.revision-figure-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.revision-figure-pair figure{margin:0;min-width:0}.revision-supplementary{margin:12px 0}@media screen and (max-width:620px){.revision-figure-pair{grid-template-columns:1fr}}@media print{.revision-figure-pair{break-inside:avoid}.revision-supplementary{display:none!important}}.revision-knowledge-table tbody th{width:28%}.revision-knowledge-table td p:first-child{margin-top:0}.revision-paired{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.revision-paired-item{min-width:0;border:1px solid #c9cdd0;border-radius:5px;padding:10px;break-inside:avoid}.revision-paired-item h5{font-size:1rem;margin:0 0 8px;color:#245868}.revision-paired-item figure{margin:0 0 8px}.revision-paired-item figcaption{font-size:.8rem}.revision-sequence-overview{margin:12px 0}.revision-sequence-detail .revision-comic{grid-template-columns:repeat(2,minmax(0,1fr))}@media screen and (max-width:620px){.revision-paired,.revision-sequence-detail .revision-comic{grid-template-columns:1fr}}@media print{.revision-paired{break-inside:avoid;gap:6pt}.revision-paired-item{padding:6pt}}';
  return html.replace("</style>",()=>css+"</style>");
 }
 
