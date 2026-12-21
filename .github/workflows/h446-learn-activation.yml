@@ -18,7 +18,7 @@ jobs:
       - name: Strict change boundary
         run: |
           git diff --name-only eb3f6c7bf1f607aa8164c02dbd02817edfff6f76 HEAD | sort > /tmp/actual
-          printf '%s\n' 'assets/catchup-lesson.js' 'assets/j277-catchup-builder.js' 'qa/master-audit-2026/central-catchup-classroom.cjs' 'qa/master-audit-2026/h446-learn-print-source.cjs' 'data/database/verify-central-catchup-preview.mjs' 'data/database/h446-source-connection-2026-12-19.md' '.github/workflows/h446-learn-activation.yml' | sort > /tmp/allowed
+          printf '%s\n' 'assets/catchup-lesson.js' 'assets/j277-catchup-builder.js' 'qa/master-audit-2026/central-catchup-classroom.cjs' 'qa/master-audit-2026/h446-learn-print-source.cjs' 'data/database/verify-central-catchup-preview.mjs' 'data/database/h446-source-connection-2026-12-19.md' '.github/workflows/h446-learn-activation.yml' 'tools/independent_booklets/export_catchup_source.cjs' | sort > /tmp/allowed
           diff /tmp/allowed /tmp/actual
       - name: Complete source selection parity
         run: node data/database/verify-central-catchup-preview.mjs

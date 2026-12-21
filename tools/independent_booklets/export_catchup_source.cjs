@@ -78,6 +78,14 @@ async function main(){
     const expression='await import("/data/database/shared-curriculum-read-model.mjs")';
     assert(builderText.includes(expression),'Expected guarded central import');
     builderText=builderText.replace(expression,'await centralModule()');
+    // Reuse the new H446 retrieval validation inside the existing isolated
+    // source-export VM, without granting arbitrary dynamic imports.
+    const donowExpression='await import("/data/database/central-h446-donow-connection.mjs")';
+    if(builderText.includes(donowExpression)){
+      const donowModule=await import('../../data/database/central-h446-donow-connection.mjs');
+      scope.donowModule=async()=>donowModule;
+      builderText=builderText.replace(donowExpression,'await donowModule()');
+    }
   }
   vm.runInNewContext(builderText,scope,{filename:builderPath});
   builder=scope.window.J277CatchupBuilder;
@@ -90,6 +98,7 @@ async function main(){
     const id=pad(n),key=course+'-'+id;
     sourceHashes.clear();sourceTexts.clear();
     if(pilot||h446Central){for(const p of [builderPath,modulePath,'data/database/central-example-read-model.mjs','data/database/curriculum-csv.mjs','data/database/central-assessment-delivery.mjs','data/database/central-question-read-model.mjs','data/database/central-question-renderers.mjs'])sourceHashes.set(p,crypto.createHash('sha256').update(read(p)).digest('hex'));}
+    if(h446Central)sourceHashes.set('data/database/central-h446-donow-connection.mjs',crypto.createHash('sha256').update(read('data/database/central-h446-donow-connection.mjs')).digest('hex'));
     const guarded=protectedIds[course].has(id);
     const beforeCalls=centralCalls;
     const cfg=await resolve(course,n);
