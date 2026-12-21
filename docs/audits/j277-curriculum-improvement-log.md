@@ -104,6 +104,20 @@ Guide: [1.4 preview](j277-spec-led-1.4.html) · Local teacher review approved.
 | 1.4.2 | All seven prevention methods are represented; physical security and access levels share one source record. | Consider clearer separation and scenario-specific explanations in the source at final moderation. | Low | Open |
 | 1.4.1–1.4.2 | Only three eligible non-visual questions are available in the selected source bank for this unit. | Review existing question coverage and visual question eligibility at final moderation; no new questions created. | Review | Open |
 
+### 21 December 2026 — cross-resource review checkpoint (1.4)
+
+OCR J277 v3.1 May 2026, printed p.12 ([specification](https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf#page=14)). Reviewed New Learning and vocabulary for 030–034, 137–138; sampled I Do, We Do, Do Now and You Do; inspected existing Cybersecurity Investigator activity source (assets/j277-systems-skill.js), Skills Hub mappings, revision manifest and exam bank entries 016/017/074/075. Official specification checked; official mark-scheme moderation not repeated in this checkpoint.
+
+| Issue | Evidence | Disposition |
+| --- | --- | --- |
+| Attack categories | 030/031 and 137 cover all six specification attack categories, including conceptual SQL injection. 034 teaches matching threats to scenarios and justified responses. | Retain; no additional attack mechanics needed. |
+| Individual malware types | 030 NL2 explains trojans, worms and ransomware; 137 NL1 names spyware and viruses without distinct behaviours. Sampled vocabulary, guided practice and skills source did not establish separate explanations. 137 You Do mentions spyware; 138 You Do asks for a matching prevention method. | Medium priority source-review candidate: distinguish spyware (covert collection of information) and viruses (infect host files/programs and spread when executed), at GCSE depth. Individual types are examples of malware, not separately listed compulsory categories. Check remaining source visuals before editing. |
+| Prevention | 032/033/138 cover all seven prescribed methods; guided examples connect controls to risks. | Retain. 032/138 anti-malware depth review: existing vocabulary includes detection/blocking/removal and 032 We Do already mentions quarantine. Reuse these explanations rather than duplicate teaching. |
+| Exam practice | Three selected non-visual questions (016/017/075); 074 is held for figure review. Existing question and answer records retained. | Revisit figure eligibility and moderation separately; do not manufacture questions or change protected OCR material. |
+| Existing Skills Lab | Cybersecurity Investigator covers threat identification, choice of control and justification; ransomware example located in activity source. | Reuse existing lab; no new activity or visual redesign. Browser execution not checked. |
+
+No lesson, database, question bank, manifest or generator changes. Sampled coverage review only, not full examination or browser certification. Next: 1.5 Systems software.
+
 ## 1.5 Systems software
 
 Guide: [1.5 preview](j277-spec-led-1.5.html) · Local teacher review approved; recorded issues deferred.
