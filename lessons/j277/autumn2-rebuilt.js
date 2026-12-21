@@ -3558,7 +3558,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
    if(mode==="answers")renderAnswers(number,data);
    else {
      const codeFlags=new URLSearchParams(location.search);
-     if(["059","061","074","080","107","116","119","125","130","131","162"].includes(String(number))&&codeFlags.get("j277-central-worked-code")!=="0"&&codeFlags.get("central-delivery")!=="1"&&!data.isAssessment){
+     if(["019","020","051","052","053","054","055","057","058","059","060","061","063","064","065","066","067","068","069","070","072","074","075","080","107","114","116","117","119","122","125","128","130","131","150","160","162"].includes(String(number))&&codeFlags.get("j277-central-worked-code")!=="0"&&codeFlags.get("central-delivery")!=="1"&&!data.isAssessment){
        try{
          const m=await import("/data/database/central-j277-worked-code.mjs");
          const fetched=await Promise.all(["i_do.csv","we_do.csv","j277-worked-code-preview-register.json"].map(p=>fetch("/data/database/"+p,{cache:"no-store"})));
