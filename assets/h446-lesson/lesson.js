@@ -2418,6 +2418,18 @@ prepareVocabulary();
  }
 }
 
+/* J277-only earlier classroom formats: guarded existing text slots. */
+{
+ const route=location.pathname.match(/^\/lessons\/j277\/lesson-(\d{3})\/(?:index\.html)?$/i);
+ const flags=new URLSearchParams(location.search);
+ if(route&&Number(route[1])>=1&&Number(route[1])<=30&&route[1]!=="018"&&flags.get("j277-central-core")==="1"){
+  import("/data/database/central-j277-early-core.mjs")
+   .then(m=>m.connectEarlyCore(document,route[1],fetch))
+   .then(report=>{window.J277EarlyCoreReport=report;})
+   .catch(error=>{window.J277EarlyCoreReport={error:String(error.message)};console.warn("J277 early core retained authored content",error);});
+ }
+}
+
 /* H446-only: publication status belongs in source and the staff workflow,
    not in the student-facing Classroom TV heading, footer or browser tab. */
 function hideH446PublicationStatus(){
