@@ -129,6 +129,21 @@ Guide: [1.5 preview](j277-spec-led-1.5.html) · Local teacher review approved; r
 | 1.5.2 | No registered revision-use utility diagram selected; defragmentation is explained using existing text and worked model. | Review availability of existing registered utility SVGs. | Low | Open |
 | 1.5.2 | RHS-J277-129 has no existing point or band marking annotation. | Retain student-style answer without ticks; review existing annotation eligibility later. | Review | Open |
 
+### 21 December 2026 — cross-resource review checkpoint (1.5)
+
+Checked OCR J277 v3.1 (2026), printed p.13 ([specification](https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf#page=15)); reviewed New Learning, vocabulary, I Do and We Do records for 037–039 and 139–140, existing Skills Hub mapping audit, revision manifest and question bank.
+
+| Issue | Evidence | Disposition |
+| --- | --- | --- |
+| Operating system functions | 037–038 explain all five required function categories. Existing models cover allocating RAM, sharing CPU time, printer driver communication, permissions and file organisation. 139 revisits these. | Retain; no new lesson or replacement Skills Lab. |
+| Memory transfer | 037 NL3 says data is moved as needed; 097 NL2–3 explicitly explains transfers between RAM and secondary storage. OCR June 2024 Q3(a) asks about this transfer. | Candidate for explicit connection in 037/139 or selection of existing 097 material; no paging/segmentation depth. |
+| GUI/CLI vocabulary | 037 NL2 and 139 NL1 and We Do distinguish features and usage; standalone vocabulary entries not present in sampled records. | Optional terminology enhancement, not a teaching omission. |
+| Utility software | 039 and 140 explain encryption, compression and defragmentation; worked models explain HDD head movement and distinguish SSDs. | Retain. Check explicit misconceptions: encryption does not prevent interception; defragmentation does not increase storage capacity (OCR June 2024 Q3(b)). |
+| Skills practice | Existing OS and Utility Software activities mapped to 037–039 and 139–140 in the prior source-checked Skills Hub register. | Reuse; no fresh browser validation. |
+| Exam coverage | 128 and 175 are exact 1.5.1 bank entries marked requires_source_figure_review. 079, 129, 176 and 177 are 1.5.2 entries; three selected. | Review existing question figures and marking eligibility separately; absence in revision is not absence from bank. |
+
+No teaching, database, manifest, generator or assessment changes. Source audit only; full official mark-scheme moderation and browser testing remain outstanding. Next 1.6.
+
 ## 1.6 Ethical, legal, cultural and environmental impacts of digital technology
 
 Guide: [1.6 preview](j277-spec-led-1.6.html) · Draft committed; local teacher review pending.
