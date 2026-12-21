@@ -2430,6 +2430,19 @@ prepareVocabulary();
  }
 }
 
+/* J277-only vocabulary source connection; retain all existing reveals and marks. */
+{
+ const route=location.pathname.match(/^\/lessons\/j277\/lesson-(\d{3})\/(?:index\.html)?$/i);
+ const flags=new URLSearchParams(location.search);
+ const protectedLessons=new Set(["018","035","050","094","113","120","143","156","157"]);
+ if(route&&Number(route[1])>=1&&Number(route[1])<=164&&!protectedLessons.has(route[1])&&flags.get("j277-central-vocabulary")!=="0"&&flags.get("central-delivery")!=="1"){
+  import("/data/database/central-j277-vocabulary.mjs")
+   .then(m=>m.connectVocabulary(document,route[1],fetch))
+   .then(report=>{window.J277CentralVocabularyReport=report;})
+   .catch(error=>{window.J277CentralVocabularyReport={error:String(error.message)};console.warn("J277 vocabulary retained authored content",error);});
+ }
+}
+
 /* H446-only: publication status belongs in source and the staff workflow,
    not in the student-facing Classroom TV heading, footer or browser tab. */
 function hideH446PublicationStatus(){
