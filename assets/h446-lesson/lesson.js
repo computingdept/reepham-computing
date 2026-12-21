@@ -2435,7 +2435,7 @@ prepareVocabulary();
  const route=location.pathname.match(/^\/lessons\/j277\/lesson-(\d{3})\/(?:index\.html)?$/i);
  const flags=new URLSearchParams(location.search);
  const protectedLessons=new Set(["018","035","050","094","113","120","143","156","157"]);
- if(route&&Number(route[1])>=1&&Number(route[1])<=164&&!protectedLessons.has(route[1])&&flags.get("j277-central-vocabulary")==="1"&&flags.get("central-delivery")!=="1"){
+ if(route&&Number(route[1])>=1&&Number(route[1])<=164&&!protectedLessons.has(route[1])&&flags.get("j277-central-vocabulary")!=="0"&&flags.get("central-delivery")!=="1"){
   import("/data/database/central-j277-vocabulary.mjs")
    .then(m=>m.connectVocabulary(document,route[1],fetch))
    .then(report=>{window.J277CentralVocabularyReport=report;})

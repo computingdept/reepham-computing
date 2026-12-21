@@ -48,7 +48,7 @@ const url=(id,flags)=>origin+"/lessons/j277/lesson-"+id+"/index.html"+flags+"#ov
   await Promise.all(Array.from({length:5},worker));
   const sorted=Object.fromEntries(ids.map(id=>[id,lessons[id]]));
   const register={course:"J277",baseline:"bbfde58a86d2b7d9367ba6d0e9a54cc63f8ea382",lessons:sorted};
-  fs.writeFileSync("data/database/j277-vocabulary-placement-register.json",JSON.stringify(register,null,2)+"\n");
+  assert.deepEqual(JSON.parse(fs.readFileSync("data/database/j277-vocabulary-placement-register.json","utf8")),register,"Frozen placement register differs");
   fs.writeFileSync(out+"/placement-register.json",JSON.stringify(register,null,2)+"\n");
   fs.writeFileSync(out+"/held.json",JSON.stringify(holds,null,2)+"\n");
   console.log("J277_VOCAB_CANDIDATE "+JSON.stringify({routes:ids.length,linked:Object.values(lessons).reduce((s,x)=>s+x.length,0),held:holds.length,holds}));
@@ -57,13 +57,13 @@ const url=(id,flags)=>origin+"/lessons/j277/lesson-"+id+"/index.html"+flags+"#ov
    const page=await browser.newPage({viewport:{width:1600,height:900}});
    const capture=async(flags)=>{
     await open(page,id,flags);
-    if(flags.includes("vocabulary=1"))await page.waitForFunction(()=>window.J277CentralVocabularyReport!==undefined,{timeout:30000});
+    if(!flags.includes("vocabulary=0"))await page.waitForFunction(()=>window.J277CentralVocabularyReport!==undefined,{timeout:30000});
     return page.evaluate(async()=>{
      const m=await import("/data/database/central-j277-vocabulary.mjs");
      return {v:m.vocabularySnapshot(document),media:[...document.querySelectorAll("#new-learning svg,#i-do svg,#we-do svg,#i-do pre,#we-do pre")].map(el=>el.outerHTML),report:window.J277CentralVocabularyReport||null};
     });
    };
-   const a=await capture("?j277-central-vocabulary=0"),b=await capture("?j277-central-vocabulary=1");
+   const a=await capture("?j277-central-vocabulary=0"),b=await capture("");
    assert.deepEqual(a.v,b.v);assert.deepEqual(a.media,b.media);assert.ok(!b.report.error);
    const p=lessons[id][0];assert.ok(p,id+" sample not linked");
    const pattern="**/data/database/vocabulary.csv";
@@ -72,16 +72,20 @@ const url=(id,flags)=>origin+"/lessons/j277/lesson-"+id+"/index.html"+flags+"#ov
     r.definition+=" [TEST ONLY]";
     await route.fulfill({response,body:[head,...rows.map(r=>head.map(k=>r[k]))].map(row=>row.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\n")+"\n"});
    });
-   const changed=await capture("?j277-central-vocabulary=1&test=1"),expected=structuredClone(b.v);
+   const changed=await capture("?test=1"),expected=structuredClone(b.v);
    for(const k of Object.keys(expected))expected[k][p.positions[k]][1]+=" [TEST ONLY]";
    assert.deepEqual(changed.v,expected);assert.deepEqual(changed.media,b.media);
    await page.screenshot({path:out+"/"+id+"-overview.png"});
-   await page.goto(url(id,"?j277-central-vocabulary=1&test=1").replace("#overview","#vocabulary"));
+   await page.goto(url(id,"?test=1").replace("#overview","#vocabulary"));
    await page.screenshot({path:out+"/"+id+"-vocabulary.png"});
    await page.unroute(pattern);
-   const restored=await capture("?j277-central-vocabulary=1&restore=1");assert.deepEqual(restored.v,a.v);
+   const restored=await capture("?restore=1");assert.deepEqual(restored.v,a.v);
+   await page.route("**/data/database/vocabulary.csv",route=>route.fulfill({status:503,body:"unavailable"}));
+   const fallback=await capture("?fallback=1");
+   assert.deepEqual(fallback.v,a.v);assert.deepEqual(fallback.media,a.media);assert.ok(fallback.report.error);
+   await page.unroute("**/data/database/vocabulary.csv");
    await page.close();
   }
-  console.log("J277_VOCAB_BROWSER "+JSON.stringify({samples:["001","004","019","116","155"],threeSurfaces:true,mediaPreserved:true,restored:true}));
+  console.log("J277_VOCAB_BROWSER "+JSON.stringify({samples:["001","004","019","116","155"],threeSurfaces:true,mediaPreserved:true,restored:true,fallback:true}));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
