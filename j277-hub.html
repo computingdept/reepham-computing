@@ -527,8 +527,8 @@ window.addEventListener('offline-booklets-loaded',renderLessons);
 applyYearTheme();updateYearNavigation();showSpecLegend();const requestedSection=(window.RHSCInitialHubSection||location.hash).slice(1);const requestedTab=requestedSection==='revisionhub'?'revisionhub':'lessons';openTab(requestedTab);renderLessons();
 // The new workspace is still a local teacher pilot, not a published student resource.
 if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
-  fetch('docs/audits/j277-compact-print-build.html',{method:'HEAD',cache:'no-store'}).then(response=>{
-    if(!response.ok)return;
+  Promise.all(['1.1','1.2'].map(unit=>fetch('docs/audits/j277-spec-led-'+unit+'.html',{method:'HEAD',cache:'no-store'}))).then(responses=>{
+    if(!responses.every(response=>response.ok))return;
     document.getElementById('j277RevisionPilot').hidden=false;
     document.getElementById('j277RevisionStatus').textContent='Review the new combined revision workspace for units 1.1 and 1.2.';
   }).catch(()=>{});
