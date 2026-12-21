@@ -2422,7 +2422,7 @@ prepareVocabulary();
 {
  const route=location.pathname.match(/^\/lessons\/j277\/lesson-(\d{3})\/(?:index\.html)?$/i);
  const flags=new URLSearchParams(location.search);
- if(route&&Number(route[1])>=1&&Number(route[1])<=30&&route[1]!=="018"&&flags.get("j277-central-core")==="1"){
+ if(route&&Number(route[1])>=1&&Number(route[1])<=30&&route[1]!=="018"&&flags.get("j277-central-core")!=="0"){
   import("/data/database/central-j277-early-core.mjs")
    .then(m=>m.connectEarlyCore(document,route[1],fetch))
    .then(report=>{window.J277EarlyCoreReport=report;})

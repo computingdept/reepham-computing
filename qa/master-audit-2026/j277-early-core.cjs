@@ -45,7 +45,7 @@ const url=(id,flags)=>origin+"/lessons/j277/lesson-"+id+"/index.html"+flags+"#ov
    await page.close();
   }
   const register={course:"J277",baseline:"43fb3f6d1ead9a998abe618cdebee1b7148ae82d",lessons};
-  fs.writeFileSync("data/database/j277-early-core-placement-register.json",JSON.stringify(register,null,2)+"\n");
+  assert.deepEqual(JSON.parse(fs.readFileSync("data/database/j277-early-core-placement-register.json","utf8")),register,"Frozen placement register differs");
   fs.writeFileSync(out+"/placement-register.json",JSON.stringify(register,null,2)+"\n");
   console.log("J277_EARLY_CANDIDATE "+JSON.stringify({routes:ids.length,counts,holds,perLesson:Object.fromEntries(Object.entries(lessons).map(([id,p])=>[id,[(p.objectives||[]).length,(p.new_learning||[]).length]]))}));
   for(const id of ["001","004","019"]){
@@ -53,10 +53,10 @@ const url=(id,flags)=>origin+"/lessons/j277/lesson-"+id+"/index.html"+flags+"#ov
    const capture=async(flags)=>{
     await page.goto(url(id,flags),{waitUntil:"networkidle",timeout:60000});
     await page.locator("#overview").waitFor({state:"attached"});
-    if(flags.includes("core=1"))await page.waitForFunction(()=>window.J277EarlyCoreReport!==undefined,{timeout:30000});
+    if(!flags.includes("core=0"))await page.waitForFunction(()=>window.J277EarlyCoreReport!==undefined,{timeout:30000});
     return {o:(await page.locator("#overview .objectives li").allTextContents()).map(norm),c:(await page.locator("#new-learning .nl-stage > p").allTextContents()).map(norm),media:await page.locator("#new-learning svg,#i-do svg,#we-do svg,#i-do pre,#we-do pre").evaluateAll(ns=>ns.map(n=>n.outerHTML)),report:await page.evaluate(()=>window.J277EarlyCoreReport||null)};
    };
-   const a=await capture("?j277-central-core=0"),b=await capture("?j277-central-core=1");
+   const a=await capture("?j277-central-core=0"),b=await capture("");
    assert.deepEqual(b.o,a.o);assert.deepEqual(b.c,a.c);assert.deepEqual(b.media,a.media);assert.ok(!b.report.error);
    for(const table of ["objectives","new_learning"]){
     const p=lessons[id][table]?.[0];if(!p)continue;
@@ -70,16 +70,20 @@ const url=(id,flags)=>origin+"/lessons/j277/lesson-"+id+"/index.html"+flags+"#ov
      })({body,id,key,field,order:p.order});
      await route.fulfill({response,body:changed});
     });
-    const changed=await capture("?j277-central-core=1&test="+table),eo=b.o.slice(),ec=b.c.slice();
+    const changed=await capture("?test="+table),eo=b.o.slice(),ec=b.c.slice();
     (table==="objectives"?eo:ec)[p.order-1]+=" [TEST ONLY]";
     assert.deepEqual(changed.o,eo);assert.deepEqual(changed.c,ec);assert.deepEqual(changed.media,b.media);
     await page.screenshot({path:out+"/"+id+"-"+table+".png"});
     await page.unroute(pattern);
    }
-   const restored=await capture("?j277-central-core=1&restore=1");
+   const restored=await capture("?restore=1");
    assert.deepEqual(restored.o,a.o);assert.deepEqual(restored.c,a.c);
+   await page.route("**/data/database/objectives.csv",route=>route.fulfill({status:503,body:"unavailable"}));
+   const fallback=await capture("?fallback=1");
+   assert.deepEqual(fallback.o,a.o);assert.deepEqual(fallback.c,a.c);assert.ok(fallback.report.error);
+   await page.unroute("**/data/database/objectives.csv");
    await page.close();
   }
-  console.log("J277_EARLY_BROWSER "+JSON.stringify({samples:["001","004","019"],baselineParity:true,individualChanges:true,mediaPreserved:true,restored:true}));
+  console.log("J277_EARLY_BROWSER "+JSON.stringify({samples:["001","004","019"],baselineParity:true,individualChanges:true,mediaPreserved:true,restored:true,fallback:true}));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
