@@ -303,6 +303,40 @@ Two specification sections, five worked examples with all 21 selected written st
 | 2.5.2 | Question RHS-J277-102 requires source figure review. IDE facilities and the five-stage debugger code model are included. | Review existing question figure and answer annotation; inspect debugger stage readability. | Review | Open |
 | 2.5.1–2.5.2 | Single-image worked examples for lessons 091, 092 and 093 have complete written stages, but are not presented as generated comic sequences. | Review whether the existing single illustrations improve the worked examples and printable layout. | Low | Open |
 
+
+### 21 December 2026 — cross-resource review checkpoint (2.5)
+
+Checked OCR J277 v3.1 May 2026, printed p.21 ([specification](https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf#page=23)), central New Learning, I Do and We Do records for 091–093 and 147–148, revision manifest, Skills Hub mapping and actual ides.js activity source.
+
+| Issue | Evidence | Disposition |
+| --- | --- | --- |
+| Language levels and translation | 091/147 cover readability, portability, processor dependency and hardware control; 092 explains translation. | Retain. Assemblers are explicitly outside required depth; illustrative references only. |
+| Compiler/interpreter comparison | 092 NL2–4 and We Do explain translation timing, executable reuse, error feedback and development context. 147 We Do avoids oversimplified universal claims. | Retain; check explicit benefits and drawbacks of both against existing assessment records before adding content. |
+| IDE facilities | 093 NL1–4 explains all four specified facilities; 093/148 models editing, diagnostics, running, breakpoints and watches. ides.js has corresponding recognition/application questions and guided examples. | Retain; verify evidence of actual pupil use of a range of facilities in at least one IDE separately, as OCR requires practical experience. Source inspection does not establish learner experience. |
+| Assessment eligibility | 086 and 102 held for figure review in earlier log. | Separate exam-figure and marking review; no replacement assessment. |
+
+No teaching, database, question bank, manifest, generator or lab changes. Initial 2.5 review complete.
+
+## Whole-course initial curriculum review — 21 December 2026
+
+All eleven units now have cross-resource review checkpoints. This is sampled content and source coverage review, not full curriculum certification. The initial review supports retaining the existing course structure and prioritising targeted improvements before revisiting presentation or adding resources. The following is a proposed order for teacher approval; candidates require remaining-source checks before implementation.
+
+| Priority | Area | Candidate action | Source/location |
+| --- | --- | --- | --- |
+| 1 | 2.2.3 Returning arrays | Verify other examples and ERL runtime support, then address whole-array return if absent. | 071/116, Coding Lab |
+| 2 | 1.3.2 Protocol layering | Explicit independent development/change and developer specialisation benefits. | 029/135 |
+| 3 | 1.2.4 Images | Check resolution/detail and metadata explanations, then fill actual omissions. | 005/103 |
+| 4 | 2.1.3 Merge sort | Extend existing independent practice beyond final merge if remaining tasks do not already assess full split/merge. | 086/112, Merge Sort Lab |
+| 5 | 2.3.1 Defensive design | Verify ERL-supported safe wrong-type handling; improve practical example without introducing unsupported syntax. | 075/122 |
+| 6 | 1.6.1 Licensing | Strengthen balanced creator/user benefits and limitations using existing assessment examples. | 043/142 |
+| 7 | 2.2.1/2.2.3 ERL coverage | Review SWITCH and ASC/CHR examples; reuse existing DO UNTIL and casting challenges. | 056/114, Coding Lab |
+| 8 | 2.4.1 Logic diagrams and 2.1.2 structure diagrams | Check existing independent construction/editing practice before expanding labs. | 088–090/145–146, 045/105 |
+| 9 | 2.1.2/2.3.2 Syntax errors | Check existing independent repair tasks before extending Algorithm Repair. | 061/081/125 |
+| 10 | Smaller teaching and selection candidates | Review malware examples, explicit OS memory transfer, cache, storage reliability, server roles and other logged items; reuse existing records first. | Earlier unit checkpoints |
+
+Separate tracks: held assessment figures and answer annotations; source extraction quality; visual/print QA; actual IDE experience; complete runtime/Coding Lab coverage. Do not expand the scope of teaching edits to these tracks without agreement. Validate central source changes and regenerated outputs individually, preserving the approved presentation. No new curriculum or resource edits authorised by this summary.
+
+
 ### Revision presentation principle — teacher review, 20 December 2026
 
 Use a storyboard only for genuinely sequential changes (e.g. sorting, processor cycles). Use comparisons for contrasting concepts, annotated diagrams for structures, and code stages for programming/debugging. Keep source records and assessment feedback unchanged; select presentation in the revision manifest and renderer. The 2.5 pilot preserves all written worked-example stages in collapsible solutions, uses two paired comparisons and one translation diagram, and retains the five debugger code stages. The other ten J277 drafts have not been regenerated. Apply the agreed principle to H446 after reviewing the pilot; revisit existing J277 storyboards during final moderation. Local browser and print checks remain outstanding.
