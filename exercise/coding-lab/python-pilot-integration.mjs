@@ -18,7 +18,8 @@ const neutralFlows={
  "37":{kind:"iteration",steps:[["process","Store five scores in order"],["process","Set i = 0"]],decision:"i < number of scores?",loop:[["io","Output score at index i"],["process","Increase i by 1"]]},
  "40":{kind:"sequence",steps:[["call","Call showMenu: output both menu lines"],["call","Call showMenu again: output both menu lines"]]}
 };
-export const pilotIds=Array.from({length:15},(_,i)=>String(i+28));
+const batch03Ids=["46","47","48","49","50","51","54","56","62","63"];
+export const pilotIds=[...Array.from({length:15},(_,i)=>String(i+28)),...batch03Ids];
 const family=id=>Number(id)<=30?"30":Number(id)<=33?"32":Number(id)<=36?"34":Number(id)<=39?"37":"40";
 function batchTrace(c){
  const k=family(c.id),v=c.visual, n=Number(c.trace.input);
@@ -29,15 +30,15 @@ function batchTrace(c){
  return {execution:[1,5,2,3,6,2,3],rows:[row(null),row(null),row(v.lines[0]),row(v.lines[1]),row(null),row(v.lines[0]),row(v.lines[1])]};
 }
 export async function loadVariant(c){
- const file=traceData[c.id]?"./python-pilot-implementations.json":"./python-pilot-batch-02.json";
+ const file=traceData[c.id]?"./python-pilot-implementations.json":batch03Ids.includes(c.id)?"./python-pilot-batch-03.json":"./python-pilot-batch-02.json";
  const res=await fetch(new URL(file,import.meta.url),{cache:"no-cache"});
  if(!res.ok)throw Error("Python variants unavailable");
  const variants=await res.json(),v=variants.find(x=>x.challenge_id==="j277-"+c.id&&x.language_id==="python");
  if(!v||!c.trace||typeof v.code!=="string"||typeof v.starter!=="string"||!Array.isArray(v.hints)||v.hints.length!==c.req.length)throw Error("Python variant does not match the existing challenge");
- const t=traceData[c.id]||batchTrace(c),lines=v.code.split("\n");
+ const t=v.trace||traceData[c.id]||batchTrace(c),lines=v.code.split("\n");
  if(!t||t.execution.length!==t.rows.length||t.execution.some(n=>n<1||n>lines.length)||t.rows.some(r=>r.length!==c.trace.headers.length-1))throw Error("Python trace does not match code");
- const checks=c.developmentChecks.map((x,i)=>family(c.id)==="40"&&i===0?"Check the def line, colon and indented body. Run the program: are there any errors?":x);
- return {...c,language_id:"python",code:v.code,starter:v.starter,hints:v.hints,inlineHints:v.hints,developmentChecks:checks,trace:{...c.trace,execution:t.execution},pythonTraceAnswer:t.rows,pythonReferences:references[family(c.id)].map(([syntax,meaning])=>({syntax,meaning})),flow:family(c.id)==="40"?{kind:"sequence",steps:[["call","Call "+v.code.match(/^def (\w+)/)[1]+": output both menu lines"],["call","Repeat the procedure call"]]}:family(c.id)==="37"?{...neutralFlows["37"],steps:[["process","Store "+c.visual.values.length+" scores in order"],["process","Set i = 0"]]}:c.flow};
+ const checks=v.developmentChecks||c.developmentChecks.map((x,i)=>family(c.id)==="40"&&i===0?"Check the def line, colon and indented body. Run the program: are there any errors?":x);
+ return {...c,language_id:"python",code:v.code,starter:v.starter,hints:v.hints,inlineHints:v.hints,developmentChecks:checks,trace:{...c.trace,execution:t.execution},pythonTraceAnswer:t.rows,pythonReferences:v.references||references[family(c.id)].map(([syntax,meaning])=>({syntax,meaning})),flow:batch03Ids.includes(c.id)?c.flow:family(c.id)==="40"?{kind:"sequence",steps:[["call","Call "+v.code.match(/^def (\w+)/)[1]+": output both menu lines"],["call","Repeat the procedure call"]]}:family(c.id)==="37"?{...neutralFlows["37"],steps:[["process","Store "+c.visual.values.length+" scores in order"],["process","Set i = 0"]]}:c.flow};
 }
 export function addLanguageToggle({python,bar}){
  const label=document.createElement("label");label.textContent="Language ";

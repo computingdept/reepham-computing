@@ -1,0 +1,606 @@
+[
+  {
+    "challenge_id": "j277-46",
+    "language_id": "python",
+    "code": "name = input(\"Name\")\nsize = len(name)\nprint(size)",
+    "starter": "# Input the person's name.\n\n# Find and display the number of characters in the name, including spaces.\n",
+    "hints": [
+      "Use input() to read a string.",
+      "Use len(name) to count every character, including spaces, then print the result."
+    ],
+    "developmentChecks": [
+      "Run the program. Can you enter a name?",
+      "Enter Ada. Does the program display 3?"
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3
+      ],
+      "rows": [
+        [
+          "Ada",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "3"
+        ]
+      ]
+    },
+    "references": [
+      {
+        "syntax": "len(text)",
+        "meaning": "Count characters in a string"
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-47",
+    "language_id": "python",
+    "code": "reference = input(\"Reference\")\nfirst = reference[0:1]\nif first == \"F\":\n    print(\"Fiction\")\nelse:\n    print(\"Other\")",
+    "starter": "# Ask for a library reference.\n\n# Extract its first character.\n\n# Display Fiction if it is F; otherwise display Other.\n",
+    "hints": [
+      "Read the library reference as text.",
+      "Use reference[0:1] to extract the first character. The end index is excluded.",
+      "Use if and else with colons and indented print statements."
+    ],
+    "developmentChecks": [
+      "Enter F12. Is the reference accepted?",
+      "Temporarily print the extracted character. For F12 it should be F.",
+      "Remove the temporary print. Try F12 and N7. Check both messages."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "rows": [
+        [
+          "N7",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "N",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Other"
+        ]
+      ]
+    },
+    "references": [
+      {
+        "syntax": "text[0:1]",
+        "meaning": "Extract one character using a slice"
+      },
+      {
+        "syntax": "if letter == \"A\":\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Selection"
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-48",
+    "language_id": "python",
+    "code": "word = input(\"Word\")\nfor i in range(len(word)):\n    letter = word[i]\n    print(letter)",
+    "starter": "# Ask for a word.\n\n# Use count-controlled iteration to visit each character in order.\n\n# Display each character on a separate line.\n",
+    "hints": [
+      "Read the word using input().",
+      "Use range(len(word)) for indices from 0 to length minus 1.",
+      "Extract word[i] and display it inside the loop."
+    ],
+    "developmentChecks": [
+      "Run the program and enter CAT.",
+      "Temporarily print i. For CAT the indices should be 0, 1, 2.",
+      "Remove the temporary print. Check that C, A and T appear separately."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          "CAT",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "C",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "C"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "A",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "A"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "T",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "T"
+        ]
+      ]
+    },
+    "references": [
+      {
+        "syntax": "for i in range(len(text)):\n    print(text[i])",
+        "meaning": "Visit each character; the stop value is excluded"
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-49",
+    "language_id": "python",
+    "code": "password = input(\"Training password\")\nif password == \"code7\":\n    print(\"Access granted\")\nelse:\n    print(\"Access denied\")",
+    "starter": "# Ask for the training password.\n\n# Compare the input with code7. Display Access granted if it matches exactly; otherwise display Access denied.\n",
+    "hints": [
+      "Read the training password as a string.",
+      "Use == to compare strings exactly. Python comparisons are case-sensitive."
+    ],
+    "developmentChecks": [
+      "Run the program. Is the password prompt displayed?",
+      "Try code7 and wrong. Check the two different messages."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        5
+      ],
+      "rows": [
+        [
+          "Code7",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Access denied"
+        ]
+      ]
+    },
+    "references": [
+      {
+        "syntax": "if answer == \"yes\":\n    print(\"OK\")",
+        "meaning": "Compare text exactly"
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-50",
+    "language_id": "python",
+    "code": "scores = [12, 25, 18]\nindex = int(input(\"Index\"))\nscore = scores[index]\nprint(score)",
+    "starter": "# Store the three scores in a 1D array.\n\n# Ask for an index from 0 to 2.\n\n# Display the score at that index.\n",
+    "hints": [
+      "Create a Python list containing the three scores.",
+      "Use int(input(...)) to read an integer index.",
+      "Use scores[index] to retrieve the chosen value, then print it."
+    ],
+    "developmentChecks": [
+      "Temporarily display scores[0]. Check it is 12.",
+      "Enter 1 and temporarily print the index to check it.",
+      "Remove temporary prints. Enter 1. The score should be 25."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "25",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "25"
+        ]
+      ]
+    },
+    "references": [
+      {
+        "syntax": "items = [4, 8, 2]\nprint(items[1])",
+        "meaning": "Read an element by its zero-based index"
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-51",
+    "language_id": "python",
+    "code": "seats = [[\"A1\", \"A2\"], [\"B1\", \"B2\"]]\nrow = int(input(\"Row\"))\ncol = int(input(\"Column\"))\nseat = seats[row][col]\nprint(seat)",
+    "starter": "# Create a 2D array with two rows and two columns. Store the four seat labels.\n\n# Ask for the row index and column index (each is 0 or 1).\n\n# Display the selected seat label.\n",
+    "hints": [
+      "Represent a 2D array using a list of lists.",
+      "Read the row and column separately as integers.",
+      "Use seats[row][col] to select the cell and print it."
+    ],
+    "developmentChecks": [
+      "Temporarily display seats[1][0]. Check it is B1.",
+      "Enter row 0 and column 1. Temporarily display the indices.",
+      "Remove temporary prints. Enter 0 then 1. Check it displays A2."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "0",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "A2",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "A2"
+        ]
+      ]
+    },
+    "references": [
+      {
+        "syntax": "grid = [[1, 2], [3, 4]]\nprint(grid[1][0])",
+        "meaning": "Read a cell from a list of lists"
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-54",
+    "language_id": "python",
+    "code": "member = input(\"Record\")\nmemberID = member[0:3]\ninitials = member[3:6]\nprint(memberID)\nprint(initials)",
+    "starter": "# Ask for the six-character record.\n\n# Extract the three-character ID and the three-character initials into separate variables.\n\n# Display the ID, then the initials on separate lines.\n",
+    "hints": [
+      "Read the six-character record as text, preserving leading zeros.",
+      "Slice the first three and next three characters; the end index is excluded.",
+      "Print each field on a separate line."
+    ],
+    "developmentChecks": [
+      "Enter 123ABC. Check the record is accepted.",
+      "Temporarily display the two extracted fields. Check 123 and ABC.",
+      "Run with 456XYZ. Check the two lines are 456 and XYZ."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rows": [
+        [
+          "007JTK",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "007",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "JTK",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "007"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "JTK"
+        ]
+      ]
+    },
+    "references": [
+      {
+        "syntax": "text[2:5]",
+        "meaning": "Extract characters at indices 2, 3 and 4"
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-56",
+    "language_id": "python",
+    "code": "quantity = int(input(\"Quantity\"))\ntotal = quantity * 2\nif total <= 10:\n    print(\"Affordable\")\nelse:\n    print(\"Too expensive\")",
+    "starter": "# Ask for the number of pens.\n\n# Calculate the total cost.\n\n# Display Affordable if the total is £10 or less; otherwise display Too expensive.\n",
+    "hints": [
+      "Read the quantity as an integer.",
+      "Multiply by the unit price to get total.",
+      "Use if total <= 10: and else: with indented output."
+    ],
+    "developmentChecks": [
+      "Enter 3. Check that the quantity is stored.",
+      "Temporarily display the total. Three pens cost 6.",
+      "Remove the temporary print. Test 5 and 6 pens."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "rows": [
+        [
+          "6",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "12",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Too expensive"
+        ]
+      ]
+    },
+    "references": [
+      {
+        "syntax": "cost = number * 3",
+        "meaning": "Multiply values"
+      },
+      {
+        "syntax": "if cost <= limit:\n    print(\"Within budget\")",
+        "meaning": "Compare values"
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-62",
+    "language_id": "python",
+    "code": "member = input(\"Record\")\nstatus = member[3:4]\nif status == \"A\":\n    print(\"Active member\")\nelse:\n    print(\"Expired member\")",
+    "starter": "# Ask for the membership record.\n\n# Extract its status field (the final character).\n\n# Display Active member if the status is A; otherwise display Expired member.\n",
+    "hints": [
+      "Read the membership record as text.",
+      "Extract the character at index 3 using member[3:4].",
+      "Use if and else to compare the status and display the correct message."
+    ],
+    "developmentChecks": [
+      "Enter 123A and check the record is stored.",
+      "Temporarily display the status. Check A.",
+      "Remove the temporary print. Test 123A and 123E."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "rows": [
+        [
+          "123E",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "E",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Expired member"
+        ]
+      ]
+    },
+    "references": [
+      {
+        "syntax": "text[3:4]",
+        "meaning": "Extract the fourth character"
+      },
+      {
+        "syntax": "if status == \"Y\":\n    print(\"Yes\")",
+        "meaning": "Compare a status field"
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-63",
+    "language_id": "python",
+    "code": "code = input(\"Registration code\")\nsize = len(code)\nif size == 4:\n    print(\"Valid\")\nelse:\n    print(\"Invalid\")",
+    "starter": "# Ask for a registration code as text.\n\n# Perform a length check: exactly four characters.\n\n# Display Valid if the length is correct; otherwise display Invalid.\n",
+    "hints": [
+      "Use input() to read the code as text.",
+      "Use len(code) to count characters.",
+      "Use if size == 4: and else: to output the validation result."
+    ],
+    "developmentChecks": [
+      "Enter ABCD. Check the input is stored.",
+      "Temporarily display the length. Check 4.",
+      "Remove the temporary print. Test three, four and five characters."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "rows": [
+        [
+          "ABC",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Invalid"
+        ]
+      ]
+    },
+    "references": [
+      {
+        "syntax": "len(text)",
+        "meaning": "Find string length"
+      },
+      {
+        "syntax": "if len(text) == 3:\n    print(\"Correct length\")",
+        "meaning": "Perform a length check"
+      }
+    ]
+  }
+]
