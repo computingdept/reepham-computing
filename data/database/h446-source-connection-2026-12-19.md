@@ -155,16 +155,32 @@ Pending = no specific evidence reviewed against this acceptance criterion yet; n
 
 | Component | Extracted | Connected | Activated | Verified | Evidence / blocker |
 | --- | --- | --- | --- | --- | --- |
-| Do Now | Pending | Pending | Pending | Pending | L116 evidence to establish |
-| Objectives | Pending | Pending | Pending | Pending | L116 evidence to establish |
-| New Learning | Pending | Pending | Pending | Pending | L116 evidence to establish |
-| I Do | Pending | Pending | Pending | Pending | L116 evidence to establish |
-| We Do | Pending | Pending | Pending | Pending | L116 evidence to establish |
-| You Do | Pending | Pending | Pending | Pending | L116 evidence to establish |
-| Vocabulary | Pending | Pending | Pending | Pending | L116 evidence to establish |
-| Exit Ticket | Pending | Pending | Pending | Pending | L116 evidence to establish |
-| Learn | Pending | Pending | Pending | Pending | L116 evidence to establish |
-| Print | Pending | Pending | Pending | Pending | L116 evidence to establish |
-| Revision | Pending | Pending | Pending | Pending | L116 evidence to establish |
+| Do Now | Pass | Partial | Partial | Pending | Four structured records H446-L116-Q1–Q4; default classroom adapter exists; Learn selects Q1–Q3 only, retains different authored Q4. |
+| Objectives | Pass | Partial | Partial | Pending | Three records, exact authored hash verified. Default core path exists; Learn carries objective metadata. Actual L116 runtime/cascade untested. |
+| New Learning | Partial | Partial | Partial | Pending | Orders 2–4 have text; order 1 reference visual metadata only. Learn exact map 1.3=4; other blocks authored. |
+| I Do | Partial | Pending | Pending | Pending | One example-stage record 1:1 including SVG metadata; exact runtime slot and media dependency not proven. |
+| We Do | Partial | Pending | Pending | Pending | Three example-stage records 1:1–3 with visual metadata; actual runtime placement not proven. |
+| You Do | Pass | Pending | Pending | Pending | Three paired inline captured Q/A records H446-116-YD-01–03; bank/render relationship unproven. Learn Q2 wording differs. |
+| Vocabulary | Pass | Partial | Partial | Pending | Four terms and recall prompts captured. Learn maps only orders 2 and 3 to existing glossary items. |
+| Exit Ticket | Partial | Partial | Partial | Pending | Proposed exit_tickets record exists; ordinary summary uses lessons/objectives/vocabulary rather than this table. Original T/F and answer ownership to verify. |
+| Learn | Partial | Partial | Partial | Pending | Five register stages; Q1–Q3, objective metadata, one knowledge block and two glossary items selected; Q4, examples, mastery questions and review remain authored. |
+| Print | Partial | Partial | Pending | Pending | Review-only source export available; normal linked 18-page WEDO_VISUAL_DISCUSS PDF and 10 A3 sides, not teacher approved. L116 actual PDF connection not proven. |
+| Revision | Pending | Pending | Pending | Pending | Normal hub links existing unit 1.2 PDF and separate practice; exact L116 guide source/consumer and mutation not established. |
 
 **Next action:** read the exact current L116 source and existing records, and establish the baseline using prior evidence where applicable. Start only with this lesson; do not resume standalone Print rollout or other curriculum work. No sign-off until the four criteria are evidenced for the relevant resource and scope.
+
+### L116 baseline checkpoint — 21 December 2026
+
+Inspected Main at `6fc1189ef0352853133aa0a72b8de00230621d36`. Lesson 116 is **Linkers, Loaders and Program Libraries**, spec 1.2.2. The current authored HTML blob `1af83ca7a8f1c59b0a66f8fb474ceb8f9b94110c` exactly matches the placement provenance register; all eight classroom sections are present. Learn HTML blob `f0184bb6ab4f77ba024f4a87cd5bc034e04b8600`; original Learn config blob `f5c514c1a8e9d365edc352952762c5d349aeda50`. The existing Print catalogue identifies four WEDO_VISUAL_DISCUSS editions (18 A4 pages / 10 A3 sides), not approved. This is a source baseline, not yet a rendered appearance or deployment comparison. No new runtime tests, data edits, or curriculum improvements carried out.
+
+Exact records inspected (paths under data/database):
+- objectives.csv: H446:116 orders 1–3, all matching authored objective text. Order 3 is “Loader maps executable and needed libraries into memory, then begins execution.”
+- vocabulary.csv: H446:116 orders 1–4, Linker, Loader, Library, Dynamic linking; all include definition and retrieval prompt. Existing capture fingerprints available.
+- new_learning.csv: H446:116 orders 1–4; order 1 reference visual with blank teaching_text; orders 2 Compile modules, 3 Link dependencies (includes source note), 4 Load and run. Note separate objective and New Learning records with similar text: do not assume the two have a shared identity or rewrite either automatically.
+- i_do.csv: example 1 stage 1; we_do.csv: example 1 stages 1–3. Captured prompt, prose and visual metadata do not themselves prove connection.
+- you_do.csv: H446-116-YD-01, -02, -03, paired inline question/answer, tariffs 6/6/8, not semantically verified. Existing authored Learn Q2 uses differing wording. Do not invent bank mapping.
+- do_now.csv: H446-L116-Q1–Q4. Q1 lexical analysis; Q2 insertion sort; Q3 zero-indexed array; Q4 set bits 6 and 1 in hexadecimal 9D (OR 01000010 → DF). Existing Learn Q4 asks about a full adder instead. catchup.csv stage 1 explicitly selects Q1–Q3 only: Q4 is a demonstrated source-selection gap. Preserve structured worked answer; do not flatten or invent a replacement.
+- catchup.csv: stage 2 selects objective orders 1;2;3; knowledge map 1.3=4; vocabulary map 1.0.1=2;1.0.2=3. Stages 3–5 retain authored sources. The source equality guards remain a known blocker for later wording changes.
+- exit_tickets.csv: proposed summary/next lesson 117; ordinary exit-summary.js consumes objectives/vocabulary/lessons CSV. Establish separately which source owns original exit T/F and its answer.
+
+Next: one isolated L116 objective-3 mutation using normal classroom route, ordinary Learn consumer (verify whether metadata is actually displayed), actual Print output, and exact relevant Revision consumer where available. Use existing test infrastructure; identify unresolved routes as held rather than declaring success. Compare baseline and mutated output, restore exact test inputs, log results. No standalone Print rollout, teaching rewrite, or general course audit. The source-selection gap for Q4 and the other retained records are queued for the same L116 acceptance, not prematurely fixed or marked complete.
