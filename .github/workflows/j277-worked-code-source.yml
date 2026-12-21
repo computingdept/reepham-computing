@@ -1,0 +1,42 @@
+name: J277 whole-course worked code source audit
+on:
+  push:
+    branches: [j277-worked-code-audit-2026-12-21]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover exact held records from previous audits
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50832162771 --repo "$GITHUB_REPOSITORY" --name j277-worked-text-wide --dir /tmp/j277-code-wide
+          gh run download 50840060105 --repo "$GITHUB_REPOSITORY" --name j277-worked-text-early --dir /tmp/j277-code-early
+          echo "3698ed39c4e3c06e8428830fc96a70434d83857db02b9274be0c8015943ba32d  /tmp/j277-code-wide/held-register.json" | sha256sum -c -
+          echo "6dbadc9813e8df252085931648e5b34b1a722072f22ea5f6a3b2b4276f10ee20  /tmp/j277-code-early/held-register.json" | sha256sum -c -
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Reconcile all 456 code and model records
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/j277-code-audit.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          node --check qa/master-audit-2026/j277-worked-code-source.cjs
+          node qa/master-audit-2026/j277-worked-code-source.cjs
+      - name: Verify no tracked content changes
+        if: always()
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: j277-worked-code-source
+          path: qa-output/j277-worked-code/
