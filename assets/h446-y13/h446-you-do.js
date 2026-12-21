@@ -410,13 +410,19 @@
     "200":[["RHS-H446-312",1],["RHS-H446-313",1],["RHS-H446-126",4]]
   };
   const pointPreviewLesson=location.pathname.match(/^\/lessons\/h446\/lesson-(\d{3})\/(?:index\.html)?$/)?.[1];
-  if(pointPreviewMappings[pointPreviewLesson]&&new URLSearchParams(location.search).get("exam-feedback")==="1"&&!(pointPreviewLesson==="181"&&new URLSearchParams(location.search).get("student-answer")==="1")){
+  // Only existing, guarded model mappings are eligible. The separate specialist
+  // student-answer flag and unrelated question-specific feedback remain opt-in.
+  const explicitPointPreview=new URLSearchParams(location.search).get("exam-feedback")==="1";
+  const pointFlags=new URLSearchParams(location.search);
+  const defaultMappedAnswers=pointFlags.get("h446-central-youdo")!=="0"&&pointFlags.get("exam-feedback")!=="0"&&pointFlags.get("central-question")!=="0";
+  const mappedAnswersEnabled=explicitPointPreview||defaultMappedAnswers;
+  if(pointPreviewMappings[pointPreviewLesson]&&mappedAnswersEnabled&&!(pointPreviewLesson==="181"&&new URLSearchParams(location.search).get("student-answer")==="1")){
     previewPointMarkedAnswers(pointPreviewMappings[pointPreviewLesson])
       .catch(error=>console.warn("H446 student model preview: original answers retained",error));
   }
 
   // Original Year 12 lesson record; no invented exam-bank mapping.
-  if(year12&&["053","070"].includes(pointPreviewLesson)&&new URLSearchParams(location.search).get("exam-feedback")==="1"){
+  if(year12&&["053","070"].includes(pointPreviewLesson)&&mappedAnswersEnabled){
     import("/assets/rhs-youdo/h446-lesson-prose-preview.mjs?v=20261218-float1")
       .then(module=>module.previewLessonProse(root,pointPreviewLesson))
       .catch(error=>console.warn("H446 lesson prose preview: original answer retained",error));
@@ -424,7 +430,7 @@
 
   // Teacher opt-in: one source-matched nine-mark AO teaching example.
   if(/^\/lessons\/h446\/lesson-270\/(?:index\.html)?$/.test(location.pathname)&&
-     new URLSearchParams(location.search).get("exam-feedback")==="1"){
+     mappedAnswersEnabled){
     (async()=>{
       const id="RHS-H446-014",marks=9;
       const [renderer,banded,bankResponse,configResponse]=await Promise.all([
