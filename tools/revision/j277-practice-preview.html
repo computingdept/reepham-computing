@@ -56,8 +56,8 @@ const get=async p=>{const r=await fetch(path(p),{cache:"no-store"});if(!r.ok)thr
 const PILOT_UNITS=["1.1","1.2"];
 const requestedUnit=new URLSearchParams(location.search).get("unit");
 const PILOT_UNIT=PILOT_UNITS.includes(requestedUnit)?requestedUnit:PILOT_UNITS[0];
-// Canonical generated output of the existing compact revision build; not a second guide.
-const GUIDE_PATH="docs/audits/j277-compact-print-build.html";
+// Use the approved specification-led output, without a separate content copy.
+const guidePath=unit=>"docs/audits/j277-spec-led-"+unit+".html";
 const state={unit:PILOT_UNIT,mode:"recall",position:0,guideUrl:null,guideUnits:new Set(),model:null,pointConfigs:null,items:[],independent:false};
 const setText=(id,s)=>{$(id).textContent=s;};
 const hasData=s=>{if(!s?.trim())return false;try{const v=JSON.parse(s);return Array.isArray(v)?v.length>0:!!v;}catch{return true;}};
@@ -101,8 +101,8 @@ function renderWorked(parent,replacement){
  parent.append(answerPanel);
 }
 function guide(){
- if(!state.guideUrl||!state.guideUnits.has(state.unit))throw Error("Current compact guide unit unavailable");
- $("guide").src=state.guideUrl+"#S"+state.unit;
+ if(!state.guideUrl||!state.guideUnits.has(state.unit))throw Error("Current specification-led guide unit unavailable");
+ $("guide").src=state.guideUrl;
  setText("guideUnit",state.unit+" · "+j277RevisionConfig.sections.find(s=>s.id===state.unit).title);
 }
 function show(){
@@ -148,49 +148,37 @@ function answer(e){
 function mode(m){state.mode=m;state.position=0;$("recall").setAttribute("aria-pressed",String(m==="recall"));$("exam").setAttribute("aria-pressed",String(m==="exam"));show();}
 function connectGuide(raw){
  const doc=new DOMParser().parseFromString(raw,"text/html");
- const section=doc.getElementById("S"+state.unit);
- const source=doc.querySelector("main > p.note")?.textContent||"";
- if(section?.tagName!=="SECTION"||!/^OCR J277 · Teacher review only · Source snapshot [0-9a-f]{40}$/.test(source.trim()))throw Error("Expected the current database-derived J277 compact guide with unit "+state.unit+" and a source snapshot.");
- if(!section.querySelector(".ref")||!Array.from(section.querySelectorAll("h3")).some(h=>h.textContent==="Essential Knowledge"))throw Error("Missing central content references in unit "+state.unit);
- const units=new Set([state.unit]);
- // Project only the selected unit from the current guide, preserving its content and scripts.
- // The original guide file is not changed.
  const main=doc.querySelector("main");
- if(section.parentElement!==main)throw Error("Unexpected guide section layout");
- for(const child of [...main.children])if(child!==section)child.remove();
- // Practice and marking answers belong on the RHS; do not expose them in the guide.
- let omit=false;
- for(const child of [...section.children]){
-  if(child.tagName==="H3")omit=["Exam Practice","Model Answers and Marking Guidance"].includes(child.textContent.trim());
-  if(omit)child.remove();
+ const sections=[...(main?.querySelectorAll(":scope > section[id^='spec-']")||[])];
+ if(!main||!sections.length||!sections.every(section=>section.id.startsWith("spec-"+state.unit+".")&&section.querySelector(".source")&&[...section.querySelectorAll("h3")].some(h=>h.textContent==="Essential Knowledge")))throw Error("Missing specification-led source records for "+state.unit);
+ // The guide panel retains the approved teaching and worked examples; exam practice stays on the RHS.
+ for(const section of sections){
+  let omit=false;
+  for(const child of [...section.children]){
+   if(child.tagName==="H3")omit=child.textContent.trim()==="Exam Practice";
+   if(omit)child.remove();
+  }
  }
- for(const other of [...doc.querySelectorAll("section[id^='S']")])if(other!==section&&!section.contains(other))other.remove();
- // The full-guide animation inventory is not valid in a one-unit projection.
- // 1.1 has none; 1.2 retains all six original animation sources.
- if(!section.querySelector('.revision-visual svg[data-nl-animation]')){
-  for(const script of [...doc.scripts])if(script.textContent.includes('Unexpected animation inventory:')&&script.textContent.includes('J277RevisionAnimations'))script.remove();
- }
- const style=doc.createElement("style");style.textContent="main{padding-top:12px}main>section{margin-top:0}";doc.head.append(style);
- const base=doc.createElement("base");base.href=path(GUIDE_PATH);doc.head.prepend(base);
+ const base=doc.createElement("base");base.href=path(guidePath(state.unit));doc.head.prepend(base);
  const url=URL.createObjectURL(new Blob(["<!doctype html>"+doc.documentElement.outerHTML],{type:"text/html"}));
- if(state.guideUrl)URL.revokeObjectURL(state.guideUrl);state.guideUrl=url;state.guideUnits=units;guide();
+ if(state.guideUrl)URL.revokeObjectURL(state.guideUrl);state.guideUrl=url;state.guideUnits=new Set([state.unit]);guide();
 }
 async function init(){
  if(!local){setText("notice","This review page runs only from a local repository server. The student revision pages are unchanged.");return;}
  try{
  const [retrievalCsv,examCsv,coverageCsv,selection,points,guideHtml]=await Promise.all([
- get("data/database/do_now.csv"),get("data/exam-questions/j277-rhs-practice-drafts.csv"),get("data/database/j277_specification_coverage.csv"),get("tools/revision/j277-exam-selection.json"),get("data/exam-questions/exam-feedback-pilot.json"),get(GUIDE_PATH)]);
+ get("data/database/do_now.csv"),get("data/exam-questions/j277-rhs-practice-drafts.csv"),get("data/database/j277_specification_coverage.csv"),get("tools/revision/j277-exam-selection.json"),get("data/exam-questions/exam-feedback-pilot.json"),Promise.all(PILOT_UNITS.map(u=>get(guidePath(u))))]);
  state.pointConfigs=JSON.parse(points);
  state.model=createRevisionPracticeIndex({retrievalCsv,examCsv,coverageCsv,examSelection:JSON.parse(selection)});
  for(const u of PILOT_UNITS){if(!state.model.byUnit[u])throw Error("Missing pilot unit "+u);const entry=j277RevisionConfig.sections.find(s=>s.id===u);$("unit").add(new Option(u+" – "+entry.title,u));}
- const selectUnit=()=>{const entry=j277RevisionConfig.sections.find(s=>s.id===state.unit);setText("unitTitle",state.unit+" "+entry.title);$("unit").value=state.unit;connectGuide(guideHtml);show();};
+ const selectUnit=()=>{const entry=j277RevisionConfig.sections.find(s=>s.id===state.unit);setText("unitTitle",state.unit+" "+entry.title);$("unit").value=state.unit;connectGuide(guideHtml[PILOT_UNITS.indexOf(state.unit)]);show();};
  $("unit").onchange=()=>{if(!PILOT_UNITS.includes($("unit").value))return;state.unit=$("unit").value;state.position=0;selectUnit();const url=new URL(location.href);url.searchParams.set("unit",state.unit);history.replaceState(null,"",url);};
  $("recall").onclick=()=>mode("recall");$("exam").onclick=()=>mode("exam");$("attempt").addEventListener("submit",answer);
  $("previous").onclick=()=>{state.position--;show();};$("next").onclick=()=>{state.position++;show();};
  $("guideToggle").onclick=()=>{state.independent=!state.independent;$("guidePane").hidden=state.independent;$("workspace").classList.toggle("independent",state.independent);$("guideToggle").textContent=state.independent?"Show guide":"Hide guide";$("guideToggle").setAttribute("aria-pressed",String(state.independent));};
  selectUnit();$("app").hidden=false;
  setText("state","Central source records loaded · local preview");setText("notice","Teacher review only. Candidate mappings and exam questions retain their approval status. No student data is recorded.");
- }catch(err){setText("notice","Unable to load current central revision sources: "+err.message+". The generated compact guide must be present at "+GUIDE_PATH+". No legacy fallback is used.");}
+ }catch(err){setText("notice","Unable to load current central revision sources: "+err.message+". The approved specification-led guide must be present at "+guidePath(state.unit)+". No legacy fallback is used.");}
 }
 init();
 </script>
