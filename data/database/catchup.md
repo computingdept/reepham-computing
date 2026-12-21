@@ -106,7 +106,7 @@ Baseline Main `ae932cd92dfc415f7130dbe2bd8d2a7593e521ac`. Direct CSV inventory c
 
 | Component | In database | Linked | In use | Cascade works |
 | --- | --- | --- | --- | --- |
-| Do Now | 656 rows | 569/620 eligible; 51 authored fallback; 36 protected | 569/620 enabled on Main | 569 individual source tests and representative normal-route browser cascade passed |
+| Do Now | 656 rows | 620/620 eligible (569 enabled; 51 validated preview); 36 protected | 569/620 enabled on Main | 569 structured source tests and 102 authored field tests passed; representative browser cascade passed |
 | Objectives | 490 rows | 465/465 eligible; 25 protected | 465/465 enabled on Main | 465 individual source tests and representative normal-route browser cascade passed |
 | New Learning | 664 rows | 631/631 eligible; 33 protected | 631/631 enabled on Main | 631 individual source tests and representative normal-route browser cascade passed |
 | I Do | 735 rows | L155 4 stages in preview | L155 central path not default; course count unknown | L155 preview passed |
@@ -172,3 +172,7 @@ Run 50795752763, job 156757112597 passed: 569 structured question mutations, exa
 ### J277 Do Now — authored fallback placement candidate
 
 All 51 eligible authored question/answer/explanation rows agree with their existing legacy snapshots (43 Q3 and eight Q4). Candidate 151cff28320f56f470403768bbf6346e5ee7c479 on isolated j277-donow-authored-2026-12-21 connects these only where both question placements and the single model answer text exactly match the immutable original snapshot and the existing simple constructed-response markup. The canonical editable question/answer fields retain matching explanation; source metadata and legacy snapshots stay unchanged. Existing reviewed/structured rendering, source headings, CSS, media, navigation, nine protected lessons, H446 and Print are unchanged. Test all eligible authored routes, isolated question and answer edits, unchanged baseline DOM, representative live previews 001/012/019/036/155 and restoration. Workflow 50799519791 (in_progress). No extra activation or coverage credit until actual validation passes; existing 569/620 structured connections remain in use on Main. Next I Do/We Do once Do Now complete.
+
+### J277 Do Now — authored preview passed
+
+Run 50799519791, job 156769767753 passed all 47 eligible authored routes, 51 exact placements, 102 isolated question/answer mutations and representative browser previews 001/012/019/036/155 with media parity and restoration. Zero holds. Combined 620/620 eligible Do Now questions linked; 36 protected. Default activation candidate 560cf9d5bd04efc50b1de2c830023ba0bc948f2b adds normal-route checks, requires all 51/102 tests and source-failure fallback, retains explicit rollback. Workflow 50801532730 (in_progress). Main usage remains 569/620 pending successful activation. No curriculum, CSS, images, H446 behavior or Print changes.
