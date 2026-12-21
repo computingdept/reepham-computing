@@ -1,0 +1,41 @@
+name: J277 code batch 2 normal route validation
+on:
+  push:
+    branches: [j277-worked-code-batch2-activation-2026-12-21]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover successful 222-record artifact and combine with existing 62
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50865914171 --repo "$GITHUB_REPOSITORY" --name j277-worked-code-batch2-preview --dir /tmp/code-batch2
+          echo "8dfd473c82b8cdf379ebb43ac4bbef180d51b8392e8badb2348641c682c361f5  /tmp/code-batch2/j277-worked-code-preview-register.json" | sha256sum -c -
+          node qa/master-audit-2026/j277-worked-code-batch2-combine.cjs
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Check all 37 normal routes and representative source changes
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/code-batch2-normal.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          node --check lessons/j277/autumn2-rebuilt.js
+          node qa/master-audit-2026/j277-worked-code-batch2-normal.cjs
+          git diff --exit-code -- . ':!data/database/j277-worked-code-preview-register.json'
+      - name: Persist only verified combined register
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/database/j277-worked-code-preview-register.json
+          git commit -m "Persist verified 284-record combined code register"
+          git push origin HEAD:j277-worked-code-batch2-activation-2026-12-21
