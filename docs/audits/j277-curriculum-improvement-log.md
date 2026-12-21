@@ -252,6 +252,20 @@ Two specification sections, five worked examples with all 25 selected source sta
 | 2.3.2 | Test-data questions RHS-J277-051, 165 and 197, debugging question 054 and testing question 101 require source figure review and were not selected. | Review the existing figures and answer annotations at final moderation. | Review | Open |
 | 2.3.2 | Existing error and test-data teaching figures are included; additional I Do runtime visuals are not selected. | Review complete original debugging and test-plan visual sequences and print length. | Low | Open |
 
+### 21 December 2026 — cross-resource review checkpoint (2.3)
+
+Checked OCR J277 v3.1 May 2026, printed p.19 ([specification](https://www.ocr.org.uk/Images/558027-specification-gcse-computer-science-j277.pdf#page=21)), central New Learning for 017, 064, 075–077, 080–081, 122–125 and 151, sampled I Do/We Do, revision manifest, Skills Hub mapping, actual Test Data generator and Coding Lab implementations 001–006. Source review only.
+
+| Issue | Evidence | Disposition |
+| --- | --- | --- |
+| Defensive design/authentication | 075/122 guided code checks both fictional credentials; 123 I Do models attempt limit and non-revealing error messages. 076 covers naming, indentation, comments and subprograms. | Retain existing teaching and practice. |
+| Validation and erroneous input | 122 NL3 describes type/presence checks, but 075/122 range-check I Do explicitly assumes integer input and casts immediately. Coding Lab 004–006 also cast before checking ranges. 077/124 and test-data.js explicitly distinguish wrong-type input. | Priority candidate: reuse existing teaching distinction and investigate supported ERL input/type-handling semantics before proposing a runnable model. Do not imply unsupported exception handling or type-check APIs. |
+| Test categories and plans | 077/124 model normal, valid edge, invalid correct-type and erroneous wrong-type data; test-data.js independently checks four categories and iterative/final testing. Coding Lab 001–006 sample includes normal, boundary and invalid cases. | Retain OCR-aligned distinctions. Review actual/expected results and wrong-type cases where appropriate; no blanket requirement to add erroneous input tests to every challenge. Full test-case inventory not audited. |
+| Errors/refinement | 081/125 cover syntax vs logic errors, tracing, correction and retesting. Prior Algorithm Repair audit indicates independent syntax-error practice not established. | Carry forward 2.1 review candidate; reuse rather than duplicate. |
+| Visual/exam eligibility | 124 seven written stages retained; existing visual renderer has four distinct states as previously logged. Held exam questions 051/054/101/165/197 require figure review. | Separate presentation/assessment review; no speculative artwork or question replacement. |
+
+Initial 2.3 review complete. No teaching, database, generator, manifest, question bank or lab changes. Validation activity mapping checked but its implementation and full Coding Lab test coverage not re-audited; no browser testing or full mark-scheme moderation. Next 2.4 Boolean logic.
+
 ## 2.4 Boolean logic
 
 Guide: [2.4 preview](j277-spec-led-2.4.html) · Draft committed; local teacher review pending.
