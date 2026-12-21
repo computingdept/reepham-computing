@@ -67,7 +67,8 @@ const assert=require("node:assert/strict"),fs=require("node:fs"),{chromium}=requ
   assert.deepEqual(await snapshot(mobile),originalMobile);
   await mobile.unroute("**/data/database/do_now.csv");
   await mobile.route("**/data/database/do_now.csv",r=>r.fulfill({status:200,contentType:"text/csv",body:serialize(broken)}));
-  await mobile.goto(folder+"#do-now",{waitUntil:"networkidle"});await ready(mobile);
+  // Force a fresh document and shared question promise after the previous failure scenario.
+  await mobile.goto(folder+"?qa-projection-failure=1#do-now",{waitUntil:"networkidle"});await ready(mobile);
   assert.match((await mobile.evaluate(()=>window.H446CentralDoNowReport)).error,/Stale Do Now projection/);
   assert.deepEqual(await snapshot(mobile),originalMobile);
   await mobile.unroute("**/data/database/do_now.csv");
