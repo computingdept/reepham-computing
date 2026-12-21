@@ -22,6 +22,8 @@ jobs:
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" || true' EXIT
           node qa/master-audit-2026/j277-worked-text.cjs
+          cmp data/database/j277-worked-text-placement-register.json qa-output/j277-worked-text/worked-text-placement-register.json
+          node qa/master-audit-2026/j277-worked-text-preview.cjs
       - name: Ensure tracked content unchanged
         if: always()
         run: git diff --exit-code
