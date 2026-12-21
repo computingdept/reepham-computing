@@ -118,11 +118,18 @@
     const authoredVocabulary=authoredMap(learningRow.authored_exact_vocabulary_map,/^(1\.\d+\.\d+)=(\d+)$/,vocabularyRows,'term_order');
     const legacy={meta,objectives,concepts,vocab,retrieval,questionRefs,authoredKnowledge,authoredVocabulary};
     // Isolated parity gate. Use the very same fetched source bytes for both paths.
-    // Existing protected routes and all ordinary Learn routes remain unchanged.
+    // Preserve J277 preview eligibility and use the same H446 shared source
+    // for ordinary Learn, explicit preview and the existing rollback comparator.
     const query=typeof location!=="undefined"?new URLSearchParams(location.search):null;
-    const centralRequested=query&&(query.get("central-question")==="1"||(course==="H446"&&query.get("curriculum")==="1"&&query.get("central-question")!=="0"));
+    const centralRequested=query&&(query.get("central-question")==="1"||(course==="H446"&&query.get("central-question")!=="0"&&query.get("curriculum")!=="0"&&query.get("h446-central-learn")!=="0"));
     if(centralRequested){
       const central=await import("/data/database/shared-curriculum-read-model.mjs");
+      // H446 classroom delivery and Learn must reject the same stale retrieval
+      // projection; no separate editable answer field is authoritative.
+      if(course==="H446"){
+        const {h446DoNowBanks}=await import("/data/database/central-h446-donow-connection.mjs");
+        h446DoNowBanks(sourceTexts.do_now,id);
+      }
       const result=central.resolveCurriculumSources(sourceTexts,id,course);
       if(JSON.stringify(central.curriculumProjection(result))!==JSON.stringify(central.curriculumProjection(legacy)))
         throw Error("Shared curriculum selection differs from existing preview "+id);

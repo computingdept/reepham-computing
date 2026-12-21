@@ -30,14 +30,15 @@ const content=({sources,...rest})=>rest;
   assert.ok(await page.locator("#overview .objectives").first().textContent().then(t=>t.includes(changed)));
   // Learn does not necessarily visibly present objectives; test its actual
   // preview configuration using the same loaded browser builder.
-  await page.goto(base+"learn.html?curriculum=1",{waitUntil:"networkidle"});
+  await page.goto(base+"learn.html",{waitUntil:"networkidle"});
   await page.waitForFunction(()=>window.J277CatchupBuilder?.previewAuthored&&document.querySelector("#catchup-stage-title"));
-  const result=await page.evaluate(async()=>window.J277CatchupBuilder.previewAuthored(await(await fetch("/data/catchup/h446-053.json")).json()));
-  assert.equal(result.curriculum_preview.objectives[0],changed);
+  const result=await page.evaluate(()=>window.H446CentralLearnReport);
+  assert.ok(result?.active,JSON.stringify(result));
+  assert.equal(result.objectives[0],changed);
   await page.close();
   // Mutate only disposable CI checkout, always restore exact original bytes.
   assert.equal(process.env.GITHUB_ACTIONS,"true");
-  assert.ok(["refs/heads/central-h446-source-connection-2026-12-19","refs/heads/h446-controlled-activation-2026-12-21"].includes(process.env.GITHUB_REF),"Print mutation is restricted to isolated CI branches");
+  assert.ok(["refs/heads/central-h446-source-connection-2026-12-19","refs/heads/h446-controlled-activation-2026-12-21","refs/heads/h446-learn-activation-2026-12-21"].includes(process.env.GITHUB_REF),"Print mutation is restricted to isolated CI branches");
   try{
    fs.writeFileSync(path,csv());run("build/h446-central-print-mutated","--h446-central");
    for(const item of exported){
