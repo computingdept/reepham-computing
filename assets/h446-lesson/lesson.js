@@ -2437,8 +2437,9 @@ prepareVocabulary();
  const wideRoutes=new Set(["021","022","023","024","025","026","027","028","029","030","031","032","033","034","036","037","038","039","040","041","042","043","044","045","046","047","048","049","062","071","073","076","077","078","079","081","082","083","084","085","086","087","088","089","090","091","092","093","095","096","097","098","099","100","101","102","103","104","105","106","108","109","110","111","112","115","118","121","124","126","127","132","133","134","135","136","137","138","139","140","141","142","144","145","146","147","149","151","152","153","154","155","158","159","161","163","164"]);
  const early=route&&Number(route[1])>=4&&Number(route[1])<=17;
  const wide=route&&wideRoutes.has(route[1]);
- if((early||wide)&&flags.get("j277-central-worked-text")!=="0"&&flags.get("central-delivery")!=="1"){
-  Promise.all([import("/data/database/central-j277-worked-text.mjs"),...["i_do.csv","we_do.csv",wide?"j277-worked-text-wide-placement-register.json":"j277-worked-text-placement-register.json"].map(path=>fetch("/data/database/"+path,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(path+" unavailable");return path.endsWith(".json")?r.json():r.text();}))])
+ const first=route&&["001","002","003"].includes(route[1]);
+ if((first||early||wide)&&flags.get("j277-central-worked-text")!=="0"&&flags.get("central-delivery")!=="1"){
+  Promise.all([import("/data/database/central-j277-worked-text.mjs"),...["i_do.csv","we_do.csv",first?"j277-worked-text-early-placement-register.json":wide?"j277-worked-text-wide-placement-register.json":"j277-worked-text-placement-register.json"].map(path=>fetch("/data/database/"+path,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(path+" unavailable");return path.endsWith(".json")?r.json():r.text();}))])
    .then(([m,i_do,we_do,register])=>m.applyWorkedText(document,route[1],{i_do,we_do},register.proof[route[1]]))
    .then(report=>{window.J277WorkedTextReport=report;})
    .catch(error=>{window.J277WorkedTextReport={error:String(error.message)};console.warn("J277 worked text retained authored content",error);});
