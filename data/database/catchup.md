@@ -107,8 +107,8 @@ Baseline Main `ae932cd92dfc415f7130dbe2bd8d2a7593e521ac`. Direct CSV inventory c
 | Component | In database | Linked | In use | Cascade works |
 | --- | --- | --- | --- | --- |
 | Do Now | 656 records | L155 four questions in preview; other routes to confirm | L155 central path not default; existing banks retained | L155 preview passed |
-| Objectives | 490 rows | 465/465 eligible (378 enabled + 87 validated preview); 25 protected | 378/465 enabled on Main | 465 source tests passed; sampled browser cascade (normal generated, earlier preview) passed |
-| New Learning | 664 rows | 631/631 eligible (508 enabled + 123 validated preview); 33 protected | 508/631 enabled on Main | 631 source tests passed; sampled browser cascade (normal generated, earlier preview) passed |
+| Objectives | 490 rows | 465/465 eligible; 25 protected | 465/465 enabled on Main | 465 individual source tests and representative normal-route browser cascade passed |
+| New Learning | 664 rows | 631/631 eligible; 33 protected | 631/631 enabled on Main | 631 individual source tests and representative normal-route browser cascade passed |
 | I Do | 735 rows | L155 4 stages in preview | L155 central path not default; course count unknown | L155 preview passed |
 | We Do | 1,136 rows | L155 4 stages in preview | L155 central path not default; course count unknown | L155 preview passed |
 | You Do | 775 captured rows | L155 Code First + mapped bank assessment pilot; existing bank routes separately | Existing bank delivery; unified central pilot not default | L155 scoped preview tests passed |
@@ -140,3 +140,7 @@ Earlier 001–030 contain 90 objective and 127 New Learning rows (including prot
 ### J277 earlier classroom batch — preview passed
 
 Run 50781002759, job 156707077539 passed: all 29 earlier eligible routes, 87 objective and 123 New Learning rows; no unmatched earlier eligible records. Actual preview sample mutations and original media parity on 001, 004 and 019 passed. Combined eligible classroom scope is 155 lessons, 465 objectives and 631 New Learning rows. Nine protected lessons retain 25 objective and 33 New Learning rows; these are deliberately excluded, not failed links. Frozen placement register independently verified byte-for-byte against CI artifact 17429027199 (SHA-256 136f6657cc8306c7648acf00b723338e25a7b6d656c63ea76d2bcff7aedbb052). Normal-route activation candidate 49d7ca07f381e11d87f3a258568c39d8d1083110 adds exact frozen register, normal route tests and source-failure fallback; existing rollback flag retained. Workflow 50782916437 (in_progress). Main classroom counts remain 378 and 508 until release validation. No CSS, artwork, teaching content or H446 behavior changes; Print deferred.
+
+### J277 earlier classroom batch — in use on Main
+
+Run 50782916437, job 156713595096 passed: 29 earlier eligible routes, 87 objective and 123 New Learning source tests; normal classroom sample 001/004/019 mutation, media parity, restoration and source failure fallback passed. PR #192 merged at bbd730d30a136eefdd321c7aa8b3a42b46076b8a; post-merge exact five-file comparison passed. Combined 155 eligible routes now have 465/465 objectives and 631/631 New Learning text connections enabled by default, with nine assessment/specialist lessons protected. No teaching records, CSS, artwork, Print or H446 behavior changed. Deployment not independently checked. Vocabulary next: 698 rows, 658 eligible and 40 protected under the same nine-lesson scope. Existing vocabulary rendering already shares each term and definition across overview chips, staged definitions and retrieval; preserve these and existing highlighting. No vocabulary activation claimed yet.
