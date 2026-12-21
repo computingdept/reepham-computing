@@ -15,6 +15,20 @@ Guide: [1.1 preview](j277-spec-led-1.1.html) · Local teacher review approved.
 
 No confirmed curriculum gaps identified in this draft; full specification coverage has not yet been certified.
 
+### 21 December 2026 — cross-resource review checkpoint (1.1)
+
+Specification: [OCR J277 v3.1 May 2026, printed p.6](https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf#page=8). Source review of objectives, vocabulary, New Learning, I Do and We Do for lessons 008, 010, 011, 126, 127 (We Do sampled 010/011/126/127); checked existing Skills Hub mapping and CPU skills question source `assets/j277-systems-skill.js`. No content or presentation changes approved here. The existing OCR-derived practice entries 085, 137, 139 and 140 are mapped to 1.1.1–1.1.3; full official mark-scheme comparison and browser execution remain outstanding.
+
+| Issue | Evidence | Disposition |
+| --- | --- | --- |
+| Excess register-transfer detail | OCR does not require register-to-register transfer sequences. Lessons 010/126 I Do and CPU simulator retain illustrative practice; detailed 126 sequence already removed from revision. | No new material or source removal proposed; distinguish optional illustration from exam requirements. |
+| Cache in 1.1.1 | Lesson 008 vocabulary Cache and New Learning stage 4 define fast storage of frequently used data/instructions; 010 stage 4 and 011 stage 2 repeat purpose. | Candidate for existing-record selection in revision 1.1.1; do not create new teaching content. |
+| CPU performance | Lesson 011 stages 1–4 and I Do/We Do cover speed, cache, cores and workload-dependent comparisons; 127 revisits. | Retain existing teaching. |
+| Embedded characteristics/examples | Lesson 127 NL4 and vocabulary define dedicated systems; We Do washing-machine controller explains specific control role. CPU Skills Lab includes washing machine, microwave, traffic light, thermostat and tailored power/memory characteristics. | No confirmed course-wide omission in sampled content; consider projecting existing examples/characteristics using supported central references. Do not add speculative vocabulary. |
+| Extra SVGs | Existing improvement log notes alternatives. | Defer optional presentation changes; approved layout remains locked. |
+
+This is a cross-resource evidence checkpoint, not whole-unit certification. No source lesson, Skills Lab, question bank, generator, manifest or database changes. Next review 1.2 against existing conversion/storage/image/sound skills and central lesson records.
+
 ## 1.2 Memory and storage
 
 Guide: [1.2 preview](j277-spec-led-1.2.html) · Local teacher review approved.
