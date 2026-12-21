@@ -196,9 +196,16 @@
         if(!questions||questions.length!==4)throw Error('Incomplete lesson-matched Do Now');
         cfg.stages[0].questions=questions;
       }
-      // Authored J277 and H446 curriculum previews are opt-in; default routes
-      // never request the adapter or change their authored learning activities.
-      if(configUrl!=='auto'&&/^(j277|h446)-/.test(cfg.id)&&new URLSearchParams(location.search).get('curriculum')==='1'){
+      // Release only the validated ordinary H446 Learn source path. Explicit
+      // preview routes retain their existing semantics; J277 remains opt-in.
+      const flags=new URLSearchParams(location.search);
+      const h446Match=/^h446-(\d{3})$/.exec(cfg.id);
+      const number=h446Match?Number(h446Match[1]):0;
+      const ordinaryH446=h446Match&&number>=1&&number<=320&&number!==36&&number!==37&&!(number>=161&&number<=180);
+      const defaultH446=ordinaryH446&&flags.get('curriculum')!=='0'&&flags.get('h446-central-learn')!=='0'&&flags.get('central-question')!=='0'&&flags.get('curriculum')!=='1';
+      if(configUrl!=='auto'&&/^(j277|h446)-/.test(cfg.id)&&(flags.get('curriculum')==='1'||defaultH446)){
+        const authored=cfg;
+        try{
           if(!window.J277CatchupBuilder?.previewAuthored){
             await new Promise((resolve,reject)=>{
               const script=document.createElement('script');
@@ -209,6 +216,15 @@
             });
           }
           cfg=await window.J277CatchupBuilder.previewAuthored(cfg);
+          if(defaultH446&&!cfg.curriculum_preview)throw Error('Missing H446 shared curriculum configuration');
+          if(defaultH446)cfg={...cfg,curriculum_preview:{...cfg.curriculum_preview,delivery_status:'validated_default'}};
+          if(defaultH446)window.H446CentralLearnReport={id:cfg.id,active:true,objectives:cfg.curriculum_preview.objectives,exactKnowledgeMatches:cfg.curriculum_preview.exactKnowledgeMatches,exactVocabularyMatches:cfg.curriculum_preview.exactVocabularyMatches};
+        }catch(error){
+          if(!defaultH446)throw error;
+          cfg=authored;
+          window.H446CentralLearnReport={id:cfg.id,error:String(error.message)};
+          console.warn('H446 Learn retained authored configuration:',error);
+        }
       }
       ['Do Now','I Do','We Do','You Do','Review & Improve'].forEach((name,i)=>cfg.stages[i].label=name);
       const ids=cfg.stages.flatMap(s=>s.questions.map(q=>q.id));
@@ -518,7 +534,7 @@
         finish.type='button';
         finish.addEventListener('click',()=>{
           // Preview attempts must not replace the student's published mastery record.
-          if(!cfg.curriculum_preview)saveCompletedSummary(cfg.id,{...aggregate(),total:all.length},state.reviewed);
+          if(!cfg.curriculum_preview||cfg.curriculum_preview.delivery_status==='validated_default')saveCompletedSummary(cfg.id,{...aggregate(),total:all.length},state.reviewed);
           window.location.assign('../../../'+(cfg.course==='ks3'?'ks3-computing.html':(cfg.course==='h446'?'h446-hub.html':'j277-hub.html'))+'?year='+cfg.year+'#lessons');
         });
         panel.append(finish);

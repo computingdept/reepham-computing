@@ -10,14 +10,15 @@ const builderPath="assets/j277-catchup-builder.js";
 const raw=read(builderPath);
 const importExpression='await import("/data/database/shared-curriculum-read-model.mjs")';
 assert.ok(raw.includes(importExpression));
-const script=raw.replace(importExpression,"await centralModule()");
+const script=raw.replace(importExpression,"await centralModule()").replace('await import("/data/database/central-h446-donow-connection.mjs")',"await donowModule()");
 const window={},location={search:""},moduleLoads=[];
 const fetch=async url=>{
  const p=new URL(url,"http://localhost/lessons/j277/lesson-155/learn.html").pathname.slice(1);
  const content=p.startsWith("data/database/")?sources[p.split("/").pop().replace(/\.csv$/,"")]:read(p);
  return {ok:typeof content==="string",text:async()=>content,json:async()=>JSON.parse(content)};
 };
-new Function("window","fetch","location","URLSearchParams","centralModule",script)(window,fetch,location,URLSearchParams,async()=>{moduleLoads.push(location.search);return central;});
+const donow=await import("./central-h446-donow-connection.mjs");
+new Function("window","fetch","location","URLSearchParams","centralModule","donowModule",script)(window,fetch,location,URLSearchParams,async()=>{moduleLoads.push(location.search);return central;},async()=>donow);
 const builder=window.J277CatchupBuilder;
 const clone=v=>JSON.parse(JSON.stringify(v));
 const pad=n=>String(n).padStart(3,"0");
@@ -36,7 +37,7 @@ for(const [course,id] of cases){
  const build=()=>authored?builder.previewAuthored(clone(authored)):builder.buildCurriculumPreview(id);
  location.search=course==="H446"?"?curriculum=1&central-question=0":"?curriculum=1";
  const legacy=await build(),before=moduleLoads.length;
- location.search=course==="H446"?"?curriculum=1":"?curriculum=1&central-question=1";
+ location.search=course==="H446"?"":"?curriculum=1&central-question=1";
  const current=await build();
  assert.equal(moduleLoads.length,before+(guarded?0:1),course+" "+id+" module eligibility changed");
  assert.deepEqual(current,legacy,course+" "+id+" central selection changes existing preview");

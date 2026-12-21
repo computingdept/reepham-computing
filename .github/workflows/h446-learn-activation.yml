@@ -1,0 +1,48 @@
+name: H446 controlled Learn activation
+on:
+  push:
+    branches: [h446-learn-activation-2026-12-21]
+permissions:
+  contents: read
+jobs:
+  learn-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Strict change boundary
+        run: |
+          git diff --name-only eb3f6c7bf1f607aa8164c02dbd02817edfff6f76 HEAD | sort > /tmp/actual
+          printf '%s\n' 'assets/catchup-lesson.js' 'assets/j277-catchup-builder.js' 'qa/master-audit-2026/central-catchup-classroom.cjs' 'qa/master-audit-2026/h446-learn-print-source.cjs' 'data/database/verify-central-catchup-preview.mjs' 'data/database/h446-source-connection-2026-12-19.md' '.github/workflows/h446-learn-activation.yml' | sort > /tmp/allowed
+          diff /tmp/allowed /tmp/actual
+      - name: Complete source selection parity
+        run: node data/database/verify-central-catchup-preview.mjs
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Validate ordinary Learn and source cascade
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/h446-learn.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          node qa/master-audit-2026/central-catchup-classroom.cjs
+          node qa/master-audit-2026/h446-learn-print-source.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h446-learn-default-review
+          path: qa-output/central-catchup/
+  h446-database-coverage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node data/database/audit-h446-revision-readiness.mjs
