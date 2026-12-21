@@ -3526,9 +3526,26 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
  }
  function load(number,mode,dataVersion="20261025-exit-why-057"){
   const n=Number(number),from=String(number);
-  fetch("../autumn2-"+from+".json?v="+encodeURIComponent(dataVersion),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Cannot load lesson data");return r.json()}).then(async all=>{
+  fetch("../autumn2-"+from+".json?v="+encodeURIComponent(dataVersion),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Cannot load lesson data");return r.text()}).then(async sourceText=>{
+   const all=JSON.parse(sourceText);
    let data=all[String(number)];if(!data)throw Error("Missing lesson "+number);
+   const authoredCore={o:data.o,c:data.c};
    await applyJ277Retrieval(data,number);
+   // Preserve the full L155 explicit pilot and keep answers and specialist routes untouched.
+   const coreFlags=new URLSearchParams(location.search);
+   if(mode!=="answers"&&!data.isAssessment&&coreFlags.get("j277-central-core")!=="0"&&coreFlags.get("central-delivery")!=="1"){
+     try{
+       const central=await import("/data/database/central-j277-classroom-core.mjs");
+       const sources=Object.fromEntries(await Promise.all(Object.keys(central.coreFields).map(async name=>{
+         const response=await fetch("/data/database/"+name+".csv",{cache:"no-store"});
+         if(!response.ok)throw Error("Central source unavailable "+name);
+         return [name,await response.text()];
+       })));
+       const result=await central.connectGeneratedCore(sources,String(number),sourceText,authoredCore,data);
+       data=result.data;
+       window.J277CentralCoreReport=result.report;
+     }catch(error){window.J277CentralCoreReport={id:String(number),error:String(error.message)};console.warn("J277 classroom retained authored core:",error);}
+   }
    if(String(number)==="155"&&new URLSearchParams(location.search).get("central-delivery")==="1"){
      const central=await import("/data/database/shared-curriculum-read-model.mjs");
      const sources=Object.fromEntries(await Promise.all(Object.keys(central.pilotCurriculumFields).map(async name=>{
