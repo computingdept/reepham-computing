@@ -3557,6 +3557,17 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
    await applyCodeFirstMaster(data,number);
    if(mode==="answers")renderAnswers(number,data);
    else {
+     const codeFlags=new URLSearchParams(location.search);
+     if(codeFlags.get("j277-central-worked-code")==="1"&&codeFlags.get("central-delivery")!=="1"&&!data.isAssessment){
+       try{
+         const m=await import("/data/database/central-j277-worked-code.mjs");
+         const fetched=await Promise.all(["i_do.csv","we_do.csv","j277-worked-code-preview-register.json"].map(p=>fetch("/data/database/"+p,{cache:"no-store"})));
+         if(fetched.some(r=>!r.ok))throw Error("Central code source unavailable");
+         const [i_do,we_do,register]=await Promise.all([fetched[0].text(),fetched[1].text(),fetched[2].json()]);
+         const result=await m.projectWorkedCode(data,String(number),{i_do,we_do},register.proof[String(number)]||[]);
+         data=result.lesson;window.J277WorkedCodeReport=result.report;
+       }catch(e){window.J277WorkedCodeReport={error:String(e.message)};console.warn("J277 code retained authored content",e);}
+     }
      await ensureDetailedIdoRenderer(data);
      let coreProjection=null,coreApply=null;
      const flags=new URLSearchParams(location.search);
