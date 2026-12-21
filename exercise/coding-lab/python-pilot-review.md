@@ -7,3 +7,6 @@ Ten additional Level 1 variants (28, 29, 31, 33, 35, 36, 38, 39, 41, 42). Centra
 
 ## Batch 03
 Ten additional Level 1 variants: 46, 47, 48, 49, 50, 51, 54, 56, 62, 63. Python slices exclude the stop index; 2D indexing uses two pairs of brackets. 31 standalone CPython output/error checks passed using equivalent model code and original test data, with input prompts suppressed. The 51 out-of-range case correctly raises IndexError. Trace dimensions and line ranges checked; browser and clipboard review still outstanding. No database or H446 edits.
+
+## Batch 04
+15 additional variants: 55, 57, 58, 59, 64, 65, 66, 69, 70, 71, 72, 73, 74, 75, 76. 44/44 standalone CPython output tests passed on the corresponding model solutions using supplied inputs and suppressed prompts. Python Boolean outputs are rendered with True/False capitalization in the Python view only. Constant names use Python uppercase convention, with matching trace column names. Trace row dimensions and line ranges checked; interactive trace accuracy and browser/clipboard behavior still require review. No central database, H446 or shared CSS edits.
