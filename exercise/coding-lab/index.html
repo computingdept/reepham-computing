@@ -1652,7 +1652,7 @@ async function initialiseCodingLab(){
  try{
  refreshConstructs();
  let requested=bank.find(c=>c.id===params.get("id"));
- if(requested&&journeyPilot&&params.get("python-pilot")==="1"&&["30","32","34","37","40"].includes(requested.id)&&document.documentElement.dataset.codingLabSource==="database"){
+ if(requested&&journeyPilot&&params.get("python-pilot")==="1"&&/^(2[89]|3[0-9]|4[0-2])$/.test(requested.id)&&document.documentElement.dataset.codingLabSource==="database"){
   try{pythonPilotModule=await import("./python-pilot-integration.mjs");if(params.get("lang")==="python")requested=await pythonPilotModule.loadVariant(requested);}
   catch(error){pythonPilotModule=null;const warning=el("p","Python preview unavailable: "+error.message+". Showing OCR ERL.","notebook-note");$("story").before(warning);}
  }
