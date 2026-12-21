@@ -1,0 +1,27 @@
+name: J277 authored Do Now source connections
+on:
+  push:
+    branches: [j277-donow-authored-2026-12-21]
+permissions:
+  contents: read
+jobs:
+  donow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Validate authored fallback placements and unchanged classroom presentation
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/j277-authored.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          node qa/master-audit-2026/j277-donow-authored.cjs
+      - name: Preserve tracked sources
+        if: always()
+        run: git diff --exit-code
