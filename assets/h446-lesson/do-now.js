@@ -341,7 +341,16 @@ function applyReviewedH446Q34Sources(course='h446'){
       if(course==='h446'){
         section.dataset.h446Q34Reviewed='true';
         window.H446OptionalBridge?.refresh?.();
-      }else section.dataset.j277Q34Reviewed='true';
+      }else {
+        const flags=new URLSearchParams(location.search);
+        if(flags.get("j277-central-donow")!=="0"&&flags.get("j277-authored-donow")!=="0"&&flags.get("central-delivery")!=="1"){
+          try{
+            const m=await import("/data/database/central-j277-donow-authored.mjs");
+            window.J277AuthoredDoNowReport=await m.connectAuthoredDoNow(document,id,fetch);
+          }catch(error){window.J277AuthoredDoNowReport={error:String(error.message)};console.warn("J277 authored Do Now retained original content",error);}
+        }
+        section.dataset.j277Q34Reviewed='true';
+      }
     }).catch(error=>console.warn('H446 Q3/Q4 authored headings retained:',error));
 }
 
