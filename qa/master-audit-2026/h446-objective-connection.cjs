@@ -34,7 +34,7 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
   await check.close();
   for(const id of ["001","013","034","053","181","270"]){
    const page=await browser.newPage({viewport:{width:1600,height:900}});
-   await page.goto(url(id)+"#overview",{waitUntil:"networkidle"});const before=await snap(page);
+   await page.goto(url(id)+"?h446-central-core=0#overview",{waitUntil:"networkidle"});const before=await snap(page);
    await page.goto(url(id)+"?h446-central-objectives=1#overview",{waitUntil:"networkidle"});
    const report=await getReport(page);
    assert.ok(!report.error,JSON.stringify(report));assert.ok(report.connected.length>0,id+" no connected objectives");assert.equal(report.changed,0);
@@ -51,7 +51,7 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
   const mutation=await getReport(page);assert.ok(!mutation.error,JSON.stringify(mutation));assert.equal(mutation.changed,1);
   const target=page.locator("#overview .objectives li,#overview ul.objectives > li").nth(order-1);
   assert.equal(await target.textContent(),r.objective_text);
-  await page.goto(url(id)+"#overview",{waitUntil:"networkidle"});
+  await page.goto(url(id)+"?h446-central-core=0#overview",{waitUntil:"networkidle"});
   assert.equal(await target.textContent(),old);
   // Guided 036 redirects to a specialist page with no normal lesson engine.
   const protectedRequests=[];
@@ -70,8 +70,8 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
   const coreReports=[];
   for(const id of ["001","013","034","053","181","270"]){
    const page=await browser.newPage({viewport:{width:1600,height:900}});
-   await page.goto(url(id)+"#overview",{waitUntil:"networkidle"});const before=await snap(page);
-   await page.goto(url(id)+"?h446-central-core=1#overview",{waitUntil:"networkidle"});
+   await page.goto(url(id)+"?h446-central-core=0#overview",{waitUntil:"networkidle"});const before=await snap(page);
+   await page.goto(url(id)+"#overview",{waitUntil:"networkidle"});
    const report=await getReport(page);assert.ok(!report.error,JSON.stringify(report));assert.ok(report.core);
    for(const [i,table] of [[1,"vocabulary"],[2,"new_learning"],[3,"i_do"],[4,"we_do"]])assert.equal(report.core[table].connected.length+report.core[table].retained.length,register[id][i].length);
    assert.equal(report.changed,0);assert.deepEqual(await snap(page),before,id+" core presentation changed");
@@ -79,7 +79,28 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
   }
   assert.ok(coreReports.some(r=>r.core.vocabulary.connected.length>0),"No runtime vocabulary connection");
   assert.ok(coreReports.some(r=>r.core.new_learning.connected.length>0),"No runtime knowledge connection");
-  // Intercept only CSV data: no repository edit or default route change.
+  // Validate the folder URL on mobile, explicit preview, isolation and source failure.
+  const releasePage=await browser.newPage({viewport:{width:390,height:844}});
+  const folder=url("001").replace("index.html","");
+  await releasePage.goto(folder+"?h446-central-core=0#overview",{waitUntil:"networkidle"});
+  assert.equal(await releasePage.evaluate(()=>window.H446CentralObjectiveReport),undefined);
+  const mobileBefore=await snap(releasePage);
+  await releasePage.goto(folder+"#overview",{waitUntil:"networkidle"});
+  const mobileReport=await getReport(releasePage);
+  assert.ok(mobileReport.core&&!mobileReport.error,JSON.stringify(mobileReport));
+  assert.deepEqual(await snap(releasePage),mobileBefore,"Mobile default changed baseline presentation");
+  await releasePage.goto(folder+"?h446-central-core=1#overview",{waitUntil:"networkidle"});
+  assert.deepEqual(await getReport(releasePage),mobileReport,"Explicit preview differs from default");
+  await releasePage.route("**/data/database/h446-exact-placement-provenance.json",r=>r.fulfill({status:503,body:"Unavailable"}));
+  await releasePage.goto(folder+"#overview",{waitUntil:"networkidle"});
+  assert.ok((await getReport(releasePage)).error,"Unavailable database did not report fallback");
+  assert.deepEqual(await snap(releasePage),mobileBefore,"Unavailable database changed authored presentation");
+  await releasePage.unroute("**/data/database/h446-exact-placement-provenance.json");
+  await releasePage.goto("http://127.0.0.1:8765/lessons/j277/lesson-001/index.html#overview",{waitUntil:"networkidle"});
+  assert.equal(await releasePage.evaluate(()=>window.H446CentralObjectiveReport),undefined,"J277 activated H446 source");
+  await releasePage.close();
+  console.log("H446_CORE_DEFAULT_RELEASE "+JSON.stringify({desktopSamples:coreReports.length,mobileFolder:true,explicitPreviewParity:true,rollback:true,sourceFailurePreserved:true,j277Isolated:true}));
+  // Intercept only CSV data: no repository edit; test normal classroom delivery and explicit rollback.
   const corePage=await browser.newPage({viewport:{width:1600,height:900}});
   const mutate=async(table,key,order,field)=>{
    const rs=parseCurriculumCsv(fs.readFileSync("data/database/"+table+".csv","utf8"),["course","lesson_id",key,field]);
@@ -93,12 +114,12 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
   };
   assert.ok(register["001"][1].includes(1));assert.ok(register["001"][2].some(([o])=>o===3));
   const v=await mutate("vocabulary","term_order",1,"definition"),k=await mutate("new_learning","stage_order",3,"teaching_text");
-  await corePage.goto(url("001")+"?h446-central-core=1&mutation=1#overview",{waitUntil:"networkidle"});
+  await corePage.goto(url("001")+"?mutation=1#overview",{waitUntil:"networkidle"});
   const cr=await getReport(corePage);assert.ok(!cr.error,JSON.stringify(cr));
   assert.ok(cr.core.vocabulary.connected.includes(1),JSON.stringify(cr.core.vocabulary));assert.ok(cr.core.new_learning.connected.includes(3),JSON.stringify(cr.core.new_learning));
   assert.equal(await corePage.locator("#overview .objective-vocab-stage [data-objective-vocab-definition] p").first().textContent(),v.after);
   assert.equal(await corePage.locator("#new-learning p").nth(register["001"][2].find(([o])=>o===3)[1]).textContent(),k.after);
-  await corePage.goto(url("001")+"#overview",{waitUntil:"networkidle"});
+  await corePage.goto(url("001")+"?h446-central-core=0#overview",{waitUntil:"networkidle"});
   assert.equal(await corePage.locator("#overview .objective-vocab-stage [data-objective-vocab-definition] p").first().textContent(),v.before);
   assert.equal(await corePage.locator("#new-learning p").nth(register["001"][2].find(([o])=>o===3)[1]).textContent(),k.before);
   await corePage.close();
@@ -114,7 +135,7 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
    const rs=parseCurriculumCsv(fs.readFileSync("data/database/"+table+".csv","utf8"),["course","lesson_id","example_order","stage_order","stage_text"]);
    const r=rs.find(r=>r.course==="H446"&&r.lesson_id===id&&r.example_order===String(example)&&r.stage_order===String(stage));
    const page=await browser.newPage({viewport:{width:1600,height:900}});
-   await page.goto(url(id)+"#overview",{waitUntil:"networkidle"});
+   await page.goto(url(id)+"?h446-central-core=0#overview",{waitUntil:"networkidle"});
    const target=page.locator(phase+" "+exampleSelector).nth(example-1).locator(stageSelector).nth(stage-1);
    const heading=(await target.locator(":scope > h2").textContent()).replace(/\s+/g," ").trim(),prefix=heading+(rp[2]?" ":""),bodyTarget=target.locator(":scope > p"),old=await bodyTarget.textContent();
    assert.ok(r.stage_text.startsWith(prefix));
@@ -132,8 +153,8 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
     assert.deepEqual(after[key].media,before[key].media,key+" visual/code media changed");
     if("#"+key!==phase)assert.equal(after[key].text,before[key].text,key+" unrelated phase changed");
    }
-   await page.goto(url(id)+"#overview",{waitUntil:"networkidle"});assert.equal(await bodyTarget.textContent(),old);
-   stageMutations.push({table,id,example,stage,changed:1,mediaUnchanged:true,defaultUnchanged:true});
+   await page.goto(url(id)+"?h446-central-core=0#overview",{waitUntil:"networkidle"});assert.equal(await bodyTarget.textContent(),old);
+   stageMutations.push({table,id,example,stage,changed:1,mediaUnchanged:true,rollbackUnchanged:true});
    await page.close();
   }
   // Structured code: test every authored route in the same DOM parser and
@@ -192,7 +213,7 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
   const legacyId="214",legacyOrder=1;
   assert.ok(testedRoutes.find(r=>r.id===legacyId)?.legacyVocabulary.connected.includes(legacyOrder),"Expected legacy sample not connected");
   const legacyPage=await browser.newPage({viewport:{width:1600,height:900}});
-  await legacyPage.goto(url(legacyId)+"#vocabulary",{waitUntil:"networkidle"});
+  await legacyPage.goto(url(legacyId)+"?h446-central-core=0#vocabulary",{waitUntil:"networkidle"});
   const legacyBefore=await snap(legacyPage);
   await legacyPage.goto(url(legacyId)+"?h446-central-core=1#vocabulary",{waitUntil:"networkidle"});
   const legacyBaseline=await getReport(legacyPage);
@@ -220,10 +241,10 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
   assert.equal(legacyRendered.chip,legacyRow.definition);
   assert.equal(legacyRendered.recall,legacyRow.definition);
   if(legacyRendered.intro!==null)assert.equal(legacyRendered.intro,legacyRow.definition);
-  await legacyPage.goto(url(legacyId)+"#vocabulary",{waitUntil:"networkidle"});
-  assert.deepEqual(await snap(legacyPage),legacyBefore,"Normal route changed by preview mutation");
+  await legacyPage.goto(url(legacyId)+"?h446-central-core=0#vocabulary",{waitUntil:"networkidle"});
+  assert.deepEqual(await snap(legacyPage),legacyBefore,"Rollback route changed by preview mutation");
   await legacyPage.close();
-  console.log("H446_LEGACY_VOCABULARY_CONNECTION "+JSON.stringify({routes:testedRoutes.length,...legacyVocabulary,liveMutation:{id:legacyId,order:legacyOrder,expected:legacyRow.definition,actual:legacyRendered},defaultUnchanged:true}));
+  console.log("H446_LEGACY_VOCABULARY_CONNECTION "+JSON.stringify({routes:testedRoutes.length,...legacyVocabulary,liveMutation:{id:legacyId,order:legacyOrder,expected:legacyRow.definition,actual:legacyRendered},rollbackUnchanged:true}));
   const expanded={};
   for(const table of ["vocabulary_standard","new_learning_standard"]){
    const connected=testedRoutes.flatMap(r=>r[table].connected.map(order=>({id:r.id,order})));
@@ -297,7 +318,7 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
   assert.deepEqual(recallOnly.changed,[],"Recall-only baseline changed");
   assert.ok(recallOnly.connected.some(r=>r.id==="106"&&r.order===5),"Memory management recall card not connected");
   const recallPage=await browser.newPage({viewport:{width:1600,height:900}});
-  await recallPage.goto(url("106")+"#vocabulary",{waitUntil:"networkidle"});
+  await recallPage.goto(url("106")+"?h446-central-core=0#vocabulary",{waitUntil:"networkidle"});
   const recallBefore=await snap(recallPage);
   const recallRows=parseCurriculumCsv(fs.readFileSync("data/database/vocabulary.csv","utf8"),["course","lesson_id","term_order","retrieval_prompt"]);
   const recallRow=recallRows.find(r=>r.course==="H446"&&r.lesson_id==="106"&&r.term_order==="5");
@@ -541,8 +562,8 @@ for(const id of ids)assert.equal(execFileSync("git",["hash-object","lessons/h446
   console.log("H446_EXISTING_EXIT_SUMMARY_CONNECTION "+JSON.stringify({routes:exitAudit.length,exitTotals,protectedIds:exitAudit.filter(r=>!r.eligible).map(r=>r.id),mutation:true,protectedRuntimePreserved:true,alternativeTableNotConsumed:true}));
   await codeAuditPage.close();
   console.log("H446_EXAMPLE_CONNECTION "+JSON.stringify({registered:[358,356],stageMutations,runtimeReports:coreReports.map(r=>({id:r.id,i_do:r.core.i_do,we_do:r.core.we_do}))}));
-  console.log("H446_CORE_CONNECTION "+JSON.stringify({registered:[879,1101,830,358,356],runtimeReports:coreReports,mutation:cr,defaultUnchanged:true}));
+  console.log("H446_CORE_CONNECTION "+JSON.stringify({registered:[879,1101,830,358,356],runtimeReports:coreReports,mutation:cr,rollbackUnchanged:true}));
   reports.push(...coreReports);
-  console.log("H446_OBJECTIVE_CONNECTION "+JSON.stringify({registeredRoutes:298,registeredObjectives:879,actualBrowserReports:reports,mutation,protectedPreserved:true,defaultUnchanged:true}));
+  console.log("H446_OBJECTIVE_CONNECTION "+JSON.stringify({registeredRoutes:298,registeredObjectives:879,actualBrowserReports:reports,mutation,protectedPreserved:true,rollbackUnchanged:true}));
  }finally{await browser.close();fs.mkdirSync("qa-output/h446-objective-connection",{recursive:true});fs.writeFileSync("qa-output/h446-objective-connection/report.json",JSON.stringify(reports,null,2)+"\n");}
 })().catch(e=>{console.error(e);process.exitCode=1;});

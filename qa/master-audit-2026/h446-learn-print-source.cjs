@@ -25,7 +25,7 @@ const content=({sources,...rest})=>rest;
   const page=await browser.newPage({viewport:{width:1600,height:900}});
   await page.route("**/data/database/objectives.csv",route=>route.fulfill({status:200,contentType:"text/csv",body:csv()}));
   const base="http://127.0.0.1:8765/lessons/h446/lesson-053/";
-  await page.goto(base+"index.html?h446-central-core=1#overview",{waitUntil:"networkidle"});
+  await page.goto(base+"index.html#overview",{waitUntil:"networkidle"});
   await page.waitForFunction(()=>window.H446CentralObjectiveReport!==undefined);
   assert.ok(await page.locator("#overview .objectives").first().textContent().then(t=>t.includes(changed)));
   // Learn does not necessarily visibly present objectives; test its actual
@@ -37,7 +37,7 @@ const content=({sources,...rest})=>rest;
   await page.close();
   // Mutate only disposable CI checkout, always restore exact original bytes.
   assert.equal(process.env.GITHUB_ACTIONS,"true");
-  assert.equal(process.env.GITHUB_REF,"refs/heads/central-h446-source-connection-2026-12-19");
+  assert.ok(["refs/heads/central-h446-source-connection-2026-12-19","refs/heads/h446-controlled-activation-2026-12-21"].includes(process.env.GITHUB_REF),"Print mutation is restricted to isolated CI branches");
   try{
    fs.writeFileSync(path,csv());run("build/h446-central-print-mutated","--h446-central");
    for(const item of exported){

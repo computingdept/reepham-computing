@@ -2400,12 +2400,17 @@ if(objectivesVocabularyMode==='focus'||(
 }
 prepareObjectiveVocabularySupport();
 prepareVocabulary();
-/* H446 database source connection: opt-in objective text only.
-   Existing authored markup, styling and normal navigation remain authoritative. */
+/* H446 guarded classroom source connections. Ordinary taught routes use
+   the validated core by default; existing source and layout guards remain.
+   h446-central-core=0 restores authored content; objectives=1 is still a
+   separate objectives-only comparison. Guided and NEA routes stay protected. */
 {
- const match=location.pathname.match(/^\/lessons\/h446\/lesson-(\d{3})\/index\.html$/i);
- const flags=new URLSearchParams(location.search),core=flags.get("h446-central-core")==="1";
- if(match&&(core||flags.get("h446-central-objectives")==="1")){
+ const match=location.pathname.match(/^\/lessons\/h446\/lesson-(\d{3})\/(?:index\.html)?$/i);
+ const flags=new URLSearchParams(location.search);
+ const core=flags.get("h446-central-core")==="1"||(!flags.has("h446-central-core")&&!flags.has("h446-central-objectives"));
+ const number=match?Number(match[1]):0;
+ const eligible=match&&number>=1&&number<=320&&number!==36&&number!==37&&!(number>=161&&number<=180);
+ if(eligible&&(core||flags.get("h446-central-objectives")==="1")){
   import("/data/database/central-h446-objective-connection.mjs")
    .then(m=>m.connectH446Objectives(document,match[1],fetch,{core}))
    .then(report=>{window.H446CentralObjectiveReport=report;})

@@ -1,0 +1,91 @@
+name: H446 controlled core activation
+on:
+  push:
+    branches: [h446-controlled-activation-2026-12-21]
+permissions:
+  contents: read
+jobs:
+  objectives:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Strict change boundary
+        run: |
+          git diff --name-only 07902244b0990968e57d719c23948c70ee36ce70 HEAD | sort > /tmp/actual
+          printf '%s\n' 'assets/h446-lesson/lesson.js' 'qa/master-audit-2026/h446-objective-connection.cjs' 'qa/master-audit-2026/h446-learn-print-source.cjs' '.github/workflows/h446-core-activation.yml' | sort > /tmp/allowed
+          diff /tmp/allowed /tmp/actual
+      - name: Existing question model and placement parity
+        run: |
+          node data/database/verify-central-question-read-model.mjs
+          node data/database/verify-central-question-placements.mjs
+          node data/database/verify-central-point-preview.mjs
+          node data/database/verify-central-banded-preview.mjs
+          node data/database/verify-central-specialist-preview.mjs
+          node data/database/verify-central-original-preview.mjs
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/h446-objectives.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          node qa/master-audit-2026/h446-objective-connection.cjs
+          node qa/master-audit-2026/h446-donow-connection.cjs
+          node qa/master-audit-2026/h446-youdo-connection.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h446-objective-connection
+          path: |
+            qa-output/h446-objective-connection/
+            qa-output/h446-youdo-connection/
+
+  learn-print-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Complete curriculum selection parity
+        run: node data/database/verify-central-catchup-preview.mjs
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Learn and Print source verification
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/h446-learn-print.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          node qa/master-audit-2026/central-catchup-classroom.cjs
+          node qa/master-audit-2026/h446-learn-print-source.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h446-learn-print-source-review
+          path: |
+            qa-output/central-catchup/
+            build/h446-central-print-source/
+
+  h446-database-coverage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read-only H446 database coverage and readiness worklist
+        run: node data/database/audit-h446-revision-readiness.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h446-revision-readiness
+          path: qa-output/h446-revision-readiness/
