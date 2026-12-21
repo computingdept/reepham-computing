@@ -106,7 +106,7 @@ Baseline Main `ae932cd92dfc415f7130dbe2bd8d2a7593e521ac`. Direct CSV inventory c
 
 | Component | In database | Linked | In use | Cascade works |
 | --- | --- | --- | --- | --- |
-| Do Now | 656 rows | 620/620 eligible (569 enabled; 51 validated preview); 36 protected | 569/620 enabled on Main | 569 structured source tests and 102 authored field tests passed; representative browser cascade passed |
+| Do Now | 656 rows | 620/620 eligible; 36 protected | 620/620 enabled on Main | 569 structured source tests, 102 authored field tests and representative normal-route browser cascade passed |
 | Objectives | 490 rows | 465/465 eligible; 25 protected | 465/465 enabled on Main | 465 individual source tests and representative normal-route browser cascade passed |
 | New Learning | 664 rows | 631/631 eligible; 33 protected | 631/631 enabled on Main | 631 individual source tests and representative normal-route browser cascade passed |
 | I Do | 735 rows | L155 4 stages in preview | L155 central path not default; course count unknown | L155 preview passed |
@@ -176,3 +176,7 @@ All 51 eligible authored question/answer/explanation rows agree with their exist
 ### J277 Do Now — authored preview passed
 
 Run 50799519791, job 156769767753 passed all 47 eligible authored routes, 51 exact placements, 102 isolated question/answer mutations and representative browser previews 001/012/019/036/155 with media parity and restoration. Zero holds. Combined 620/620 eligible Do Now questions linked; 36 protected. Default activation candidate 560cf9d5bd04efc50b1de2c830023ba0bc948f2b adds normal-route checks, requires all 51/102 tests and source-failure fallback, retains explicit rollback. Workflow 50801532730 (in_progress). Main usage remains 569/620 pending successful activation. No curriculum, CSS, images, H446 behavior or Print changes.
+
+### J277 Do Now — all eligible questions in use on Main
+
+Run 50801532730, job 156776616306 passed all 47 authored routes, 51 records, 102 individual field tests, zero holds; representative normal routes 001/012/019/036/155 passed parity, mutation, restoration and failure fallback. PR #195 merged at 21e847dbedb66194f67436c79e739af6cedc05d3; exact four-file post-merge comparison passed. Combined 620/620 eligible Do Now records now enabled by default on Main. 36 protected records retained. Deployment not independently checked. No authored curriculum, CSS, H446 behavior, artwork or Print changes. Next I Do/We Do: 735/1136 captured rows, 701/1077 within eligible scope. These are composite rendered captures, not yet proven independent authoring fields. First audit exact original source and rendered stage identities; preserve code, visuals, stepper structure and existing interactions. Do not treat a flattened capture as a new source of truth.
