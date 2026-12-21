@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>J277 Coding Lab | Python pilot</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#19251f;background:#f4f6f5}header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:white;border-bottom:1px solid #d4ddd7;padding:12px 20px}h1{font-size:20px;margin:0}h2{font-size:20px;margin:0 0 10px}h3{font-size:15px;margin:0}label{font-weight:600}button,select{font:inherit;border:1px solid #a8b5ac;background:white;padding:7px 12px;border-radius:6px;color:inherit}button{cursor:pointer}button[aria-pressed=true]{background:#214a36;color:white}button:disabled{opacity:.5;cursor:not-allowed}main{display:grid;grid-template-columns:minmax(300px,40%) minmax(0,1fr);gap:12px;padding:12px;min-height:85vh}.panel{background:white;border:1px solid #d4ddd7;border-radius:8px;padding:15px;min-width:0}.editor{display:flex;flex-direction:column;gap:8px}iframe{border:1px solid #d4ddd7;width:100%;height:74vh;min-height:450px}details{margin:10px 0;border:1px solid #d4ddd7;border-radius:7px;padding:10px}summary{cursor:pointer;font-weight:650}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f4f2;padding:10px;border-radius:4px;font-size:14px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:5px;border-bottom:1px solid #ddd}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.status{font-size:14px;color:#34473b}.spacer{flex:1}[hidden]{display:none!important}a{color:#214a36}@media(max-width:800px){main{grid-template-columns:1fr}iframe{height:65vh}}
+</style></head><body>
+<header><h1>J277 Coding Lab</h1><span class="status">Isolated development preview</span><div class="spacer"></div><label for="challenge">Challenge</label><select id="challenge" disabled></select><div role="group" aria-label="Programming language"><button id="erl" aria-pressed="true">OCR ERL</button> <button id="python" aria-pressed="false">Python</button></div></header>
+<main><section class="panel"><p id="load" role="status">Loading central challenge database…</p><article id="task" hidden><h2 id="title"></h2><p id="story"></p><h3>Requirements</h3><ol id="requirements"></ol>
+<details><summary>I Do – Plan</summary><p id="plan"></p></details>
+<details><summary>We Do – Scaffolded code</summary><ol id="hints"></ol><pre id="starter" hidden></pre><button id="send" hidden disabled>Load Python starter into editor</button></details>
+<details><summary>You Do – Independent practice</summary><p>Write your own program in the editor and test it using the data below.</p><table><thead><tr><th>Test data</th><th>Expected</th><th>Type</th></tr></thead><tbody id="tests"></tbody></table><details><summary>Reveal model solution</summary><pre id="solution"></pre></details></details>
+<p id="extra"></p></article></section><section class="panel editor"><div class="row"><strong id="editorTitle">OCR ERL IDE</strong><span class="spacer"></span><a id="openEditor" target="_blank" rel="noopener noreferrer">Open separately ↗</a></div><p id="editorStatus" class="status" role="status">Editor loading. Switch languages without clearing the other editor.</p><iframe id="erlFrame" title="OCR ERL IDE" referrerpolicy="strict-origin-when-cross-origin" src="https://www.examreferencelanguage.co.uk/"></iframe><iframe id="pythonFrame" title="WebEduPy Python IDE" allow="clipboard-write" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe></section></main>
+<script type="module">
+import {loadCodingLab,createCodingLabReader} from "../../data/database/coding_lab/loader.mjs";
+const $=id=>document.getElementById(id), pythonOrigin="https://webedupy.ethz.ch", erlURL="https://www.examreferencelanguage.co.uk/";
+const pythonURL=pythonOrigin+"/#?lang=en&layout="+encodeURIComponent(JSON.stringify(["Editor","Console"]));
+let language="ocr-erl",ready=false,db,variants=[],active=null;
+const list=(id,items)=>$(id).replaceChildren(...items.map(value=>{const li=document.createElement("li");li.textContent=value;return li;}));
+const enableSend=()=>{$("send").disabled=!(ready&&active&&language==="python");};
+function render(){
+ if(!db)return;
+ active=variants.find(v=>v.challenge_id===$("challenge").value);if(!active)return;
+ const problem=db.challenges.get(active.challenge_id), original=db.implementations.get(active.challenge_id+"-ocr-erl"), f=original.source_fields, py=language==="python";
+ $("title").textContent=problem.title;$("story").textContent=problem.story;list("requirements",f.req);$("plan").textContent=f.trace?.algorithm||"Plan the steps before coding.";
+ list("hints",py?active.hints:f.hints);$("starter").textContent=py?active.starter:"";$("starter").hidden=!py;$("send").hidden=!py;$("solution").textContent=py?active.code:f.code;
+ $("tests").replaceChildren(...f.tests.map(row=>{const tr=document.createElement("tr");for(const value of row){const td=document.createElement("td");td.textContent=value??"—";tr.append(td);}return tr;}));
+ $("extra").textContent=f.extra?"Extension: "+f.extra:"";$("task").querySelectorAll("details").forEach(d=>d.open=false);enableSend();
+}
+function switchLanguage(next){language=next;const py=next==="python";
+ $("erl").setAttribute("aria-pressed",String(!py));$("python").setAttribute("aria-pressed",String(py));
+ $("erlFrame").hidden=py;$("pythonFrame").hidden=!py;$("editorTitle").textContent=py?"Python IDE · WebEduPy":"OCR ERL IDE";$("openEditor").href=py?pythonURL:erlURL;
+ if(py&&!$("pythonFrame").hasAttribute("src"))$("pythonFrame").src=pythonURL;
+ $("editorStatus").textContent=py?(ready?"Python ready. Load a starter only if you want to replace your editor files.":"Waiting for Python to initialise. If blocked, use Open separately."):"OCR ERL editor. Existing editor service.";
+ render();
+}
+window.addEventListener("message",e=>{if(e.origin!==pythonOrigin||e.source!==$("pythonFrame").contentWindow||!e.data||typeof e.data!=="object")return;
+ if(e.data.type==="pythonReady"){ready=true;enableSend();if(language==="python")$("editorStatus").textContent="Python ready. Starter loading is optional.";}
+ if(e.data.type==="postMessage_error")$("editorStatus").textContent="The Python editor reported an integration error.";
+ if(e.data.type==="ready"&&e.data.data==="files")$("editorStatus").textContent="Python editor responded to the starter-file request.";
+});
+$("send").addEventListener("click",()=>{if(!ready||!active||language!=="python")return;if(!confirm("Replace the Python editor workspace with this challenge starter? Save any existing code first."))return;
+ $("pythonFrame").contentWindow.postMessage({type:"files",data:[{name:"main.py",data:active.starter}]},pythonOrigin);
+});
+$("erl").onclick=()=>switchLanguage("ocr-erl");$("python").onclick=()=>switchLanguage("python");$("challenge").onchange=render;
+$("openEditor").href=erlURL;
+try{
+ const base=new URL("../../data/database/coding_lab/",document.baseURI);
+ const [database,response]=await Promise.all([loadCodingLab(createCodingLabReader(base.href)),fetch("python-pilot-implementations.json")]);if(!response.ok)throw new Error("Cannot read pilot implementations");
+ db=database;variants=await response.json();
+ if(variants.length!==5||new Set(variants.map(v=>v.challenge_id)).size!==5||variants.some(v=>!db.challenges.has(v.challenge_id)||!db.implementations.has(v.challenge_id+"-ocr-erl")||v.language_id!=="python"))throw new Error("Invalid pilot references");
+ for(const v of variants){const o=document.createElement("option");o.value=v.challenge_id;o.textContent=v.challenge_id.slice(5).padStart(3,"0")+" · "+db.challenges.get(v.challenge_id).title;$("challenge").append(o);}
+ const requested=new URLSearchParams(location.search).get("id");if(requested&&variants.some(v=>v.challenge_id==="j277-"+String(Number(requested))))$("challenge").value="j277-"+String(Number(requested));
+ $("challenge").disabled=false;$("load").textContent="Source: central Coding Lab database · 5 pilot challenges";$("task").hidden=false;render();
+}catch(e){$("load").textContent="Unable to load central challenge database: "+e.message;}
+</script></body></html>
