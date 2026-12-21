@@ -18,7 +18,7 @@ jobs:
       - run: |
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Validate actual classroom preview
+      - name: Validate normal classroom routes and source failure fallback
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/j277-donow.log 2>&1 &
           SERVER_PID=$!

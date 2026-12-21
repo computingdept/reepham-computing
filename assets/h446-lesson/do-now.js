@@ -115,7 +115,7 @@ async function h446DoNowBank(path,options,id,kind,course="h446"){
    return result.banks[kind];
   }catch(error){window.H446CentralDoNowReport={id,error:String(error.message)};console.warn("H446 Do Now database retained published source:",error);}
  }
- if(course==="j277"&&new URLSearchParams(location.search).get("j277-central-donow")==="1"&&new URLSearchParams(location.search).get("central-delivery")!=="1"){
+ if(course==="j277"&&new URLSearchParams(location.search).get("j277-central-donow")!=="0"&&new URLSearchParams(location.search).get("central-delivery")!=="1"){
   try{
    const m=await import("/data/database/central-j277-donow-connection.mjs");
    if(m.eligibleJ277DoNow(id)){
