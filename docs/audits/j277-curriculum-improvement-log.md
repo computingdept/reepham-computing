@@ -155,6 +155,22 @@ Guide: [1.6 preview](j277-spec-led-1.6.html) · Draft committed; local teacher r
 | 1.6.1 | RHS-J277-018 requires source figure review. | Retain outside the guide until its eligibility is reviewed; do not change the question or figure. | Review | Open |
 | 1.6.1 | Only the existing digital inclusion worked-model visual sequence is selected. | Review availability of registered legislation, licensing and environmental illustrations at final moderation. | Low | Open |
 
+
+### 21 December 2026 — cross-resource review checkpoint (1.6)
+
+Reviewed OCR J277 v3.1 May 2026, printed p.14 ([specification](https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf#page=16)), and official [June 2024 Q4 mark scheme](https://www.ocr.org.uk/Images/727652-mark-scheme-computer-systems.pdf#page=15), pp.14–15. Checked New Learning, vocabulary, sampled I Do/We Do for 040–044 and 141–142, revision manifest, Skills Hub mapping, actual legislation and impact activity source and existing 1.6.1 question bank entries.
+
+| Issue | Evidence | Disposition |
+| --- | --- | --- |
+| Societal impacts | 040 NL1–4 covers ethical, legal, cultural, environmental and privacy issues; 044 and 141 model contextual evaluation and balanced judgements; 044 We Do compares repair/replacement and energy/manufacturing trade-offs. | Retain existing teaching; no new lesson or lab. |
+| Digital divide / e-waste vocabulary | 040 NL2–3 explicitly teaches both concepts, but sampled vocabulary lacks separate entries. | Optional terminology enhancement, not missing teaching. |
+| Legislation | 041–043 and 142 cover the three prescribed Acts, permissions, prohibited actions and application; existing Legislation and Licences scenarios. | Retain sampled explanations; no new law content proposed. Full legal/assessment moderation remains separate. |
+| Licensing depth | 043 NL2–4 and We Do explain licence terms, code access, changes and redistribution; I Do recommends open source for a club. Existing lab notes support costs/vendor support. Exam entries 082/083/130 already address creator/customer benefits and balanced recommendation. Official 2024 Q4 high band requires contextual discussion of both licence types, legal/ethical implications, pros/cons and justified choice. | Priority teaching-depth candidate: make creator and user trade-offs explicit in 043/142, reusing existing assessment explanations and scenario models; distinguish potential commercial benefits from guarantees. Both licensing types retain copyright; open source need not be free of charge. No new assessment or lab. |
+| Exam eligibility and artwork | 018 held for source figure review; existing non-visual extended answers include 015/084/130/178. | Revisit existing selection and visual eligibility separately; retain approved layout. |
+
+Paper 1 initial cross-resource review is now 6/6 units (1.1–1.6). This is a sampled content/source audit, not full specification certification, browser validation or complete mark-scheme moderation. No teaching, database, manifest, generator, Skills Lab or question bank edits. Continue with Paper 2 unit 2.1; retain all proposed changes for teacher approval before implementation.
+
+
 ### Visual sequence review — 1.1
 
 Lesson 126: all seven registered I Do SVG stages restored in source order with existing text. Comic-strip layout awaits local approval. Lesson 011 has a single static I Do diagram, not a staged sequence; possible reuse remains for review. No source changes.
