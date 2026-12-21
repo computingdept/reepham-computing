@@ -1,0 +1,36 @@
+name: Read-only Lesson 001 mobile rendering timing audit
+on:
+  push:
+    branches: [j277-mobile-code-first-timing-audit-2026-12-21]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ae932cd92dfc415f7130dbe2bd8d2a7593e521ac
+          path: baseline-checkout
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Test both existing Code First renderers in controlled response orders
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory baseline-checkout >/tmp/mobile-before.log 2>&1 &
+          BEFORE=$!
+          python3 -m http.server 8766 --bind 127.0.0.1 >/tmp/mobile-after.log 2>&1 &
+          AFTER=$!
+          trap 'kill "$BEFORE" "$AFTER" || true' EXIT
+          node qa/master-audit-2026/j277-mobile-code-first-timing.cjs
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-code-first-timing
+          path: qa-output/mobile-timing/
