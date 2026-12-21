@@ -1,0 +1,2139 @@
+[
+  {
+    "challenge_id": "j277-43",
+    "language_id": "python",
+    "code": "def canEnter(value):\n    return value >= 12\n\ncount = 0\nfor i in range(1, 6):\n    value = int(input(\"age\"))\n    if canEnter(value):\n        print(\"Accepted\")\n        count = count + 1\n    else:\n        print(\"Rejected\")\nprint(count)",
+    "starter": "# 1. Create a Boolean function canEnter(value). Return true if value is 12 or more. Otherwise return false.\n\n# 2. In the main program, use a loop to ask for five whole numbers. Call your function for each one.\n\n# 3. Show Accepted or Rejected for each number. Count and show how many are accepted.\n",
+    "hints": [
+      "Use def canEnter(value): and return the comparison value >= 12. Python Boolean values are True and False.",
+      "Use range(1, 6) to read five integers; pass each to the function.",
+      "Use the returned Boolean to select the message; increment count only for Accepted and print the final count outside the loop."
+    ],
+    "developmentChecks": [
+      "Call your function with 11 and 12. Do you get False, then True?",
+      "Run the loop. Check that the function is called for all five numbers.",
+      "Try a mixture of accepted and rejected numbers. Does the final count match yours?"
+    ],
+    "trace": {
+      "execution": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        2,
+        11,
+        5,
+        6,
+        7,
+        2,
+        8,
+        9,
+        5,
+        6,
+        7,
+        2,
+        8,
+        9,
+        5,
+        6,
+        7,
+        2,
+        11,
+        5,
+        6,
+        7,
+        2,
+        8,
+        9,
+        12
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "0",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "11",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Rejected"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "12",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Accepted"
+        ],
+        [
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "13",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Accepted"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "4",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Rejected"
+        ],
+        [
+          "–",
+          "5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "12",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Accepted"
+        ],
+        [
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "3"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "count",
+        "i",
+        "value",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "def meetsLimit(value):\n    return value >= 10",
+        "meaning": "Return a Boolean from a function"
+      }
+    ],
+    "flow": {
+      "kind": "iteration",
+      "steps": [
+        [
+          "process",
+          "Set accepted count = 0"
+        ],
+        [
+          "process",
+          "Set counter = 1"
+        ]
+      ],
+      "decision": "Counter ≤ 5?",
+      "loop": [
+        [
+          "io",
+          "Input value"
+        ],
+        {
+          "kind": "selection",
+          "decision": "Call canEnter(value): result True?",
+          "yes": [
+            [
+              "io",
+              "Output Accepted"
+            ],
+            [
+              "process",
+              "Increase accepted count"
+            ]
+          ],
+          "no": [
+            [
+              "io",
+              "Output Rejected"
+            ]
+          ]
+        },
+        [
+          "process",
+          "Increase counter by 1"
+        ]
+      ],
+      "after": [
+        [
+          "io",
+          "Output accepted count"
+        ]
+      ]
+    },
+    "traceNote": "The def statement runs once. Each call evaluates the return statement on line 2. The parameter has the same name and value as the input; no separate column is needed."
+  },
+  {
+    "challenge_id": "j277-44",
+    "language_id": "python",
+    "code": "def hasPassed(value):\n    return value >= 7\n\ncount = 0\nfor i in range(1, 6):\n    value = int(input(\"score\"))\n    if hasPassed(value):\n        print(\"Accepted\")\n        count = count + 1\n    else:\n        print(\"Rejected\")\nprint(count)",
+    "starter": "# 1. Create a Boolean function hasPassed(value). Return true if value is 7 or more. Otherwise return false.\n\n# 2. In the main program, use a loop to ask for five whole numbers. Call your function for each one.\n\n# 3. Show Accepted or Rejected for each number. Count and show how many are accepted.\n",
+    "hints": [
+      "Use def hasPassed(value): and return the comparison value >= 7. Python Boolean values are True and False.",
+      "Use range(1, 6) to read five integers; pass each to the function.",
+      "Use the returned Boolean to select the message; increment count only for Accepted and print the final count outside the loop."
+    ],
+    "developmentChecks": [
+      "Call your function with 6 and 7. Do you get False, then True?",
+      "Run the loop. Check that the function is called for all five numbers.",
+      "Try a mixture of accepted and rejected numbers. Does the final count match yours?"
+    ],
+    "trace": {
+      "execution": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        2,
+        11,
+        5,
+        6,
+        7,
+        2,
+        8,
+        9,
+        5,
+        6,
+        7,
+        2,
+        8,
+        9,
+        5,
+        6,
+        7,
+        2,
+        11,
+        5,
+        6,
+        7,
+        2,
+        8,
+        9,
+        12
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "0",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "6",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Rejected"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "7",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Accepted"
+        ],
+        [
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "8",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Accepted"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "4",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Rejected"
+        ],
+        [
+          "–",
+          "5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "7",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Accepted"
+        ],
+        [
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "3"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "count",
+        "i",
+        "value",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "def meetsLimit(value):\n    return value >= 10",
+        "meaning": "Return a Boolean from a function"
+      }
+    ],
+    "flow": {
+      "kind": "iteration",
+      "steps": [
+        [
+          "process",
+          "Set accepted count = 0"
+        ],
+        [
+          "process",
+          "Set counter = 1"
+        ]
+      ],
+      "decision": "Counter ≤ 5?",
+      "loop": [
+        [
+          "io",
+          "Input value"
+        ],
+        {
+          "kind": "selection",
+          "decision": "Call hasPassed(value): result True?",
+          "yes": [
+            [
+              "io",
+              "Output Accepted"
+            ],
+            [
+              "process",
+              "Increase accepted count"
+            ]
+          ],
+          "no": [
+            [
+              "io",
+              "Output Rejected"
+            ]
+          ]
+        },
+        [
+          "process",
+          "Increase counter by 1"
+        ]
+      ],
+      "after": [
+        [
+          "io",
+          "Output accepted count"
+        ]
+      ]
+    },
+    "traceNote": "The def statement runs once. Each call evaluates the return statement on line 2. The parameter has the same name and value as the input; no separate column is needed."
+  },
+  {
+    "challenge_id": "j277-45",
+    "language_id": "python",
+    "code": "def qualifies(value):\n    return value >= 15\n\ncount = 0\nfor i in range(1, 6):\n    value = int(input(\"score\"))\n    if qualifies(value):\n        print(\"Accepted\")\n        count = count + 1\n    else:\n        print(\"Rejected\")\nprint(count)",
+    "starter": "# 1. Create a Boolean function qualifies(value). Return true if value is 15 or more. Otherwise return false.\n\n# 2. In the main program, use a loop to ask for five whole numbers. Call your function for each one.\n\n# 3. Show Accepted or Rejected for each number. Count and show how many are accepted.\n",
+    "hints": [
+      "Use def qualifies(value): and return the comparison value >= 15. Python Boolean values are True and False.",
+      "Use range(1, 6) to read five integers; pass each to the function.",
+      "Use the returned Boolean to select the message; increment count only for Accepted and print the final count outside the loop."
+    ],
+    "developmentChecks": [
+      "Call your function with 14 and 15. Do you get False, then True?",
+      "Run the loop. Check that the function is called for all five numbers.",
+      "Try a mixture of accepted and rejected numbers. Does the final count match yours?"
+    ],
+    "trace": {
+      "execution": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        2,
+        11,
+        5,
+        6,
+        7,
+        2,
+        8,
+        9,
+        5,
+        6,
+        7,
+        2,
+        8,
+        9,
+        5,
+        6,
+        7,
+        2,
+        11,
+        5,
+        6,
+        7,
+        2,
+        8,
+        9,
+        12
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "0",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "14",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Rejected"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "15",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Accepted"
+        ],
+        [
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "16",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Accepted"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "4",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Rejected"
+        ],
+        [
+          "–",
+          "5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "15",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Accepted"
+        ],
+        [
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "3"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "count",
+        "i",
+        "value",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "def meetsLimit(value):\n    return value >= 10",
+        "meaning": "Return a Boolean from a function"
+      }
+    ],
+    "flow": {
+      "kind": "iteration",
+      "steps": [
+        [
+          "process",
+          "Set accepted count = 0"
+        ],
+        [
+          "process",
+          "Set counter = 1"
+        ]
+      ],
+      "decision": "Counter ≤ 5?",
+      "loop": [
+        [
+          "io",
+          "Input value"
+        ],
+        {
+          "kind": "selection",
+          "decision": "Call qualifies(value): result True?",
+          "yes": [
+            [
+              "io",
+              "Output Accepted"
+            ],
+            [
+              "process",
+              "Increase accepted count"
+            ]
+          ],
+          "no": [
+            [
+              "io",
+              "Output Rejected"
+            ]
+          ]
+        },
+        [
+          "process",
+          "Increase counter by 1"
+        ]
+      ],
+      "after": [
+        [
+          "io",
+          "Output accepted count"
+        ]
+      ]
+    },
+    "traceNote": "The def statement runs once. Each call evaluates the return statement on line 2. The parameter has the same name and value as the input; no separate column is needed."
+  },
+  {
+    "challenge_id": "j277-77",
+    "language_id": "python",
+    "code": "morningTemperature = int(input(\"Morning\"))\nafternoonTemperature = int(input(\"Afternoon\"))\nif morningTemperature >= afternoonTemperature:\n    print(morningTemperature)\nelse:\n    print(afternoonTemperature)",
+    "starter": "# 1. Ask for the morning temperature and afternoon temperature. Choose meaningful identifiers.\n\n# 2. Compare the two readings using selection.\n\n# 3. Display the larger value, or either value if they match.\n",
+    "hints": [
+      "Read both readings as integers.",
+      "Compare using if morningTemperature >= afternoonTemperature:",
+      "Print the larger value in the correct indented branch."
+    ],
+    "developmentChecks": [
+      "Enter 8 and 12. Check both inputs are stored.",
+      "Try 15 and 10. Check that the comparison selects the morning reading.",
+      "Try 8,12 and 7,7. Check 12 and 7."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "rows": [
+        [
+          "8",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "12",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "12"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "morningTemperature",
+        "afternoonTemperature",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "if a >= b:\n    print(a)\nelse:\n    print(b)",
+        "meaning": "Select the larger value"
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-78",
+    "language_id": "python",
+    "code": "for labelNumber in range(1, 4):\n    memberName = input(\"Member name\")\n    print(memberName)",
+    "starter": "# 1. Use a count-controlled loop to repeat three times.\n\n# 2. Within the loop ask for a member's name and display it. Choose a meaningful variable name.\n",
+    "hints": [
+      "Use range(1, 4) to repeat exactly three times; 4 is excluded.",
+      "Read and display the name inside the loop."
+    ],
+    "developmentChecks": [
+      "Temporarily print the loop counter and check 1, 2, 3.",
+      "Remove the temporary print. Enter Ada, Ben and Jo. Check each name is displayed in turn."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3
+      ],
+      "rows": [
+        [
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "Ada",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Ada"
+        ],
+        [
+          "2",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "Ben",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Ben"
+        ],
+        [
+          "3",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "Jo",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Jo"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "labelNumber",
+        "memberName",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "for i in range(1, 4):\n    print(i)",
+        "meaning": "Repeat three times"
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-79",
+    "language_id": "python",
+    "code": "secondsLeft = int(input(\"Starting seconds\"))\nwhile secondsLeft > 0:\n    print(secondsLeft)\n    secondsLeft = secondsLeft - 1\nprint(\"Go\")",
+    "starter": "# 1. Ask for a starting countdown value. Choose a meaningful identifier.\n\n# 2. Use a while loop to display the current number while it is above zero, reducing it by one each time.\n\n# 3. Display Go after the loop ends.\n",
+    "hints": [
+      "Read the starting number as an integer.",
+      "Use while secondsLeft > 0: and print then subtract one inside the loop.",
+      "Print Go outside the loop."
+    ],
+    "developmentChecks": [
+      "Enter 3 and check the starting number.",
+      "Check that 3, 2 and 1 appear in that order and the loop ends.",
+      "Check Go appears once after the numbers."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4,
+        2,
+        5
+      ],
+      "rows": [
+        [
+          "3",
+          "–"
+        ],
+        [
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3"
+        ],
+        [
+          "2",
+          "–"
+        ],
+        [
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2"
+        ],
+        [
+          "1",
+          "–"
+        ],
+        [
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1"
+        ],
+        [
+          "0",
+          "–"
+        ],
+        [
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "Go"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "secondsLeft",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "while count > 0:\n    count = count - 1",
+        "meaning": "Update a condition-controlled loop"
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-80",
+    "language_id": "python",
+    "code": "WEEKLY_SAVING = 2\ntotalSavings = int(input(\"Initial savings\"))\nfor weekNumber in range(1, 4):\n    totalSavings = totalSavings + WEEKLY_SAVING\n    print(totalSavings)",
+    "starter": "# 1. Declare a meaningful constant for the weekly saving of £2.\n\n# 2. Ask for the initial savings in whole pounds.\n\n# 3. Use a for loop for three weeks. Add the weekly saving to the total and display the updated total each time.\n",
+    "hints": [
+      "Use WEEKLY_SAVING = 2; uppercase names identify constants by convention.",
+      "Read initial savings as an integer.",
+      "Use range(1, 4) and update and display the total inside the loop."
+    ],
+    "developmentChecks": [
+      "Temporarily print the constant. Check 2.",
+      "Enter 5. Check the initial amount is stored.",
+      "Remove temporary prints. Check the three updated totals are 7, 9, 11."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        3,
+        4,
+        5,
+        3,
+        4,
+        5
+      ],
+      "rows": [
+        [
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "1",
+          "–"
+        ],
+        [
+          "–",
+          "7",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "7"
+        ],
+        [
+          "–",
+          "–",
+          "2",
+          "–"
+        ],
+        [
+          "–",
+          "9",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "9"
+        ],
+        [
+          "–",
+          "–",
+          "3",
+          "–"
+        ],
+        [
+          "–",
+          "11",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "11"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "WEEKLY_SAVING",
+        "totalSavings",
+        "weekNumber",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "for i in range(1, 4):\n    total = total + AMOUNT",
+        "meaning": "Accumulate a total three times"
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-81",
+    "language_id": "python",
+    "code": "TICKET_PRICE = 4\nticketQuantity = int(input(\"Tickets\"))\ncashPaid = int(input(\"Cash paid\"))\nticketCost = ticketQuantity * TICKET_PRICE\nchangeDue = cashPaid - ticketCost\nprint(ticketCost)\nprint(changeDue)",
+    "starter": "# 1. Declare a constant for the ticket price. Ask for the ticket quantity and cash paid.\n\n# 2. Calculate the ticket cost, then the change. Choose meaningful names for both results.\n\n# 3. Display the ticket cost followed by the change on separate lines.\n",
+    "hints": [
+      "Set TICKET_PRICE using the uppercase constant convention and read both integer inputs.",
+      "Multiply quantity by price, then subtract cost from cash paid.",
+      "Print cost and change on separate lines."
+    ],
+    "developmentChecks": [
+      "Enter 2 and 10. Check the two inputs.",
+      "Temporarily display both calculated values. Check 8 and 2.",
+      "Run all supplied tests and record the results."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rows": [
+        [
+          "4",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "10",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "8",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "2",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "8"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "2"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "TICKET_PRICE",
+        "ticketQuantity",
+        "cashPaid",
+        "ticketCost",
+        "changeDue",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "cost = quantity * PRICE\nchange = paid - cost",
+        "meaning": "Calculate cost and change"
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-82",
+    "language_id": "python",
+    "code": "participantName = input(\"Participant name\")\nplayerNumber = int(input(\"Player number\"))\nbadgeText = participantName + \" - Player \" + str(playerNumber)\nprint(badgeText)",
+    "starter": "# 1. Ask for the participant's name and player number. Use appropriate data types.\n\n# 2. Construct one badge string in the form shown, using the two values.\n\n# 3. Display the completed badge.\n",
+    "hints": [
+      "Read the name as text and cast the player number to int.",
+      "Use str(playerNumber) before concatenating and preserve spaces.",
+      "Print the completed badge."
+    ],
+    "developmentChecks": [
+      "Enter Alex and 7. Check the stored values.",
+      "Temporarily display the badge and check the spaces and hyphen.",
+      "Run with a different name and number."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          "Alex",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "7",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Alex - Player 7",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Alex - Player 7"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "participantName",
+        "playerNumber",
+        "badgeText",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "label = \"Number \" + str(number)",
+        "meaning": "Convert an integer to text"
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-83",
+    "language_id": "python",
+    "code": "stockA = int(input(\"Stock A\"))\nstockB = int(input(\"Stock B\"))\ntransferQuantity = int(input(\"Transfer\"))\nstockA = stockA - transferQuantity\nstockB = stockB + transferQuantity\nprint(stockA)\nprint(stockB)",
+    "starter": "# 1. Input the two stock counts and the transfer quantity using meaningful identifiers.\n\n# 2. Update both stock counts to reflect the transfer.\n\n# 3. Display the new stock in A, then the new stock in B, on separate lines.\n",
+    "hints": [
+      "Read all three quantities as integers.",
+      "Subtract the transfer from A and add it to B.",
+      "Print both updated counts separately."
+    ],
+    "developmentChecks": [
+      "Enter 12, 5 and 3. Check all inputs.",
+      "Check that the new counts are 9 and 8.",
+      "Test a transfer of zero and a transfer of all stock."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rows": [
+        [
+          "12",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "3",
+          "–"
+        ],
+        [
+          "9",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "8",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "9"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "8"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "stockA",
+        "stockB",
+        "transferQuantity",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "stock = stock - quantity",
+        "meaning": "Update a variable"
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-84",
+    "language_id": "python",
+    "code": "availableCount = int(input(\"Available\"))\nrequestedCount = int(input(\"Requested\"))\nif availableCount >= requestedCount:\n    print(availableCount - requestedCount)\nelse:\n    print(\"Unavailable\")",
+    "starter": "# 1. Ask how many items are available and how many are requested.\n\n# 2. Use selection to check whether the request can be met.\n\n# 3. If it can, calculate and display the remaining quantity; otherwise display Unavailable.\n",
+    "hints": [
+      "Read available and requested counts as integers.",
+      "Use >= in the if condition to include an exact match.",
+      "Print the difference if sufficient, otherwise Unavailable."
+    ],
+    "developmentChecks": [
+      "Enter 8 and 3. Check both inputs.",
+      "Test an exact match, such as 4 and 4.",
+      "Check 8 and 3 gives 5, while 2 and 3 gives Unavailable."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          "8",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "5"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "availableCount",
+        "requestedCount",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "if available >= wanted:\n    print(available - wanted)",
+        "meaning": "Include equality in a comparison"
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-85",
+    "language_id": "python",
+    "code": "FREE_DELIVERY_THRESHOLD = 20\nDELIVERY_CHARGE = 3\norderCost = int(input(\"Order cost\"))\nif orderCost >= FREE_DELIVERY_THRESHOLD:\n    print(orderCost)\nelse:\n    print(orderCost + DELIVERY_CHARGE)",
+    "starter": "# 1. Declare constants for the free-delivery threshold and standard charge.\n\n# 2. Input the order cost.\n\n# 3. Use selection to output the order cost if delivery is free, or the order cost plus the charge otherwise.\n",
+    "hints": [
+      "Use uppercase names for the fixed threshold and charge.",
+      "Read order cost as an integer.",
+      "Use if and else, including the threshold in the free-delivery branch."
+    ],
+    "developmentChecks": [
+      "Check the constants are 20 and 3.",
+      "Enter 19 and check it is stored.",
+      "Test the values immediately below, at and above the threshold."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "rows": [
+        [
+          "20",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "19",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "22"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "FREE_DELIVERY_THRESHOLD",
+        "DELIVERY_CHARGE",
+        "orderCost",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "LIMIT = 10\nif cost >= LIMIT:\n    print(cost)",
+        "meaning": "Use a constant in a comparison"
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-86",
+    "language_id": "python",
+    "code": "MINIMUM_TOTAL = 10\nfirstScore = int(input(\"First score\"))\nsecondScore = int(input(\"Second score\"))\nattendedFinal = input(\"Attended final? Y/N\")\ntotalScore = firstScore + secondScore\nif (totalScore >= MINIMUM_TOTAL) and (attendedFinal == \"Y\"):\n    print(\"Award\")\nelse:\n    print(\"No award\")",
+    "starter": "# 1. Declare a constant for the minimum total score.\n\n# 2. Input both match scores and the attendance response, then calculate the total score.\n\n# 3. Use selection to display Award only when both conditions are met; otherwise display No award.\n",
+    "hints": [
+      "Use uppercase MINIMUM_TOTAL for the threshold.",
+      "Read the two scores and attendance, then add the scores.",
+      "Combine both conditions with lowercase and before selecting the output."
+    ],
+    "developmentChecks": [
+      "Check the minimum is 10.",
+      "Enter 6, 4 and Y. Check the total is 10.",
+      "Test each condition failing separately."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rows": [
+        [
+          "10",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "6",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "4",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Y",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "10",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "Award"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "MINIMUM_TOTAL",
+        "firstScore",
+        "secondScore",
+        "attendedFinal",
+        "totalScore",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "if (score >= LIMIT) and (reply == \"Y\"):\n    print(\"Yes\")",
+        "meaning": "Both conditions must be true"
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-87",
+    "language_id": "python",
+    "code": "dayCount = int(input(\"Days\"))\ntotalTakings = 0\nfor dayNumber in range(1, dayCount + 1):\n    dailyTakings = int(input(\"Takings\"))\n    totalTakings = totalTakings + dailyTakings\nprint(totalTakings)",
+    "starter": "# 1. Ask how many days will be recorded.\n\n# 2. Initialise a variable to store the total.\n\n# 3. Use count-controlled iteration to input and add each day's takings. Display the final total after the loop.\n",
+    "hints": [
+      "Read the number of days as an integer.",
+      "Initialise totalTakings to zero.",
+      "Use range(1, dayCount + 1) to process exactly dayCount entries; print outside the loop."
+    ],
+    "developmentChecks": [
+      "Enter 2 and check the day count.",
+      "Check the initial total is zero.",
+      "Enter 2, 5, 7 and check the final total is 12."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rows": [
+        [
+          "2",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "5",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "7",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "12",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "12"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "dayCount",
+        "dayNumber",
+        "dailyTakings",
+        "totalTakings",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "for i in range(1, count + 1):\n    total = total + int(input())",
+        "meaning": "Repeat count times"
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-88",
+    "language_id": "python",
+    "code": "STOP_VALUE = -1\ntotalDonated = 0\ndonationCount = 0\ndonation = int(input(\"Donation\"))\nwhile donation != STOP_VALUE:\n    totalDonated = totalDonated + donation\n    donationCount = donationCount + 1\n    donation = int(input(\"Donation\"))\nprint(totalDonated)\nprint(donationCount)",
+    "starter": "# 1. Declare a constant for the stopping value of -1. Initialise the total and donation counter.\n\n# 2. Read the first donation and use a condition-controlled loop to process donations until -1 is entered.\n\n# 3. Display the total donated, then the number of donations, on separate lines.\n",
+    "hints": [
+      "Set STOP_VALUE = -1 and initialise total and count to zero.",
+      "Read the first donation before a while donation != STOP_VALUE: loop, then read the next donation inside it.",
+      "Print both results outside the loop; never count the sentinel."
+    ],
+    "developmentChecks": [
+      "Check both variables start at zero.",
+      "Enter 4, 6, -1. Check the stopping value is not counted or added.",
+      "Test entering -1 immediately; both outputs should be zero."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        5,
+        6,
+        7,
+        8,
+        5,
+        9,
+        10
+      ],
+      "rows": [
+        [
+          "-1",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "–",
+          "4",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "4",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "1",
+          "–"
+        ],
+        [
+          "–",
+          "6",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "10",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "2",
+          "–"
+        ],
+        [
+          "–",
+          "-1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "10"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "2"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "STOP_VALUE",
+        "donation",
+        "totalDonated",
+        "donationCount",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "value = int(input())\nwhile value != -1:\n    total = total + value\n    value = int(input())",
+        "meaning": "Process until a sentinel is entered"
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-89",
+    "language_id": "python",
+    "code": "TARGET_VOLUME = 10\nREFILL_AMOUNT = 3\ncurrentVolume = int(input(\"Starting volume\"))\nrefillCount = 0\nwhile currentVolume < TARGET_VOLUME:\n    currentVolume = currentVolume + REFILL_AMOUNT\n    refillCount = refillCount + 1\nprint(refillCount)\nprint(currentVolume)",
+    "starter": "# 1. Declare constants for the target volume and refill amount.\n\n# 2. Input the initial volume and initialize a refill counter.\n\n# 3. Use a condition-controlled loop to add water and count refills until the target is reached. Display the number of refills, then the final volume.\n",
+    "hints": [
+      "Use uppercase constant names for target and refill amount.",
+      "Read starting volume and initialise the count.",
+      "While volume is below target, add the refill amount and increment count; print both outside the loop."
+    ],
+    "developmentChecks": [
+      "Check the two constants are 10 and 3.",
+      "Enter 5 and check the volume and counter.",
+      "Check that 5 gives two refills and 11 litres. Try starting at 10."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        5,
+        6,
+        7,
+        5,
+        8,
+        9
+      ],
+      "rows": [
+        [
+          "10",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "8",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "1",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "11",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "2",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "2"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "11"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "TARGET_VOLUME",
+        "REFILL_AMOUNT",
+        "currentVolume",
+        "refillCount",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "while total < TARGET:\n    total = total + STEP",
+        "meaning": "Repeat until a target is reached"
+      }
+    ]
+  }
+]

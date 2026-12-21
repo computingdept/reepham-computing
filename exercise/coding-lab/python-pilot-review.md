@@ -13,3 +13,6 @@ Ten additional Level 1 variants: 46, 47, 48, 49, 50, 51, 54, 56, 62, 63. Python 
 
 ## Batch 05
 Six additional variants: 52, 53, 60, 61, 67, 68. Standalone CPython checks: 9 file cases (including blank lines and no final newline), 18 forced random boundary cases and 300 actual random executions, all passed. The sample files use the documented WebTigerPython/WebEduPy files message; file-system sidebar enabled and main.py pinned after acknowledgement. The sample file is loaded only on explicit confirmation because files replaces the workspace. Browser file creation/edit/save/run and evidence copying still require user verification. Trace random prompts and temporary test instructions now refer to randint. No central database or H446 edits.
+
+## Batch 06
+16 more variants: 43, 44, 45, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89. 51/51 standalone CPython output checks passed on equivalent model programs, prompts suppressed and narrative expectations expanded into exact output lines. Trace dimensions and source line bounds checked. Constants and trace headers match. Nested function flowcharts supplied. Preview eligibility now reads pilotIds from the integration module rather than a duplicate HTML list. User confirmed previous sample-file loading. Browser trace marking and OneNote end-to-end remain outstanding. No central database or H446 edits.
