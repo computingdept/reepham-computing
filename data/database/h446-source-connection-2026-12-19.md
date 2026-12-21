@@ -124,3 +124,47 @@ Propose normal classroom delivery only for the existing point allowlist (177 pla
 ## Learn controlled release candidate — 21 December 2026
 
 Enable the existing validated H446 Learn curriculum preview as the default on 298 ordinary taught routes only. Guided 036/037 and NEA remain protected; J277 default and explicit preview semantics remain unchanged. H446 default uses shared curriculum selection and the same structured Do Now consistency check as classroom. Explicit curriculum=0 or h446-central-learn=0 restores authored configuration; database failure also retains the original usable lesson. Preserve ordinary completion-summary persistence while explicit previews remain non-publishing. Source selection remains limited to existing objective metadata, registered retrieval and exactly matched knowledge/vocabulary slots; authored examples, mastery questions, writing tasks and unmatched/complex records retain their existing sources. Existing equality guards on matched knowledge/vocabulary still require reconciliation when their wording changes; do not claim a full mutation cascade for those slots. Validate 298 complete configurations, protected routes, sampled desktop/phone, actual default objective cascade and fallback. No data/HTML/CSS, revision guide or published PDF changes.
+
+## Lesson 116 acceptance protocol — 21 December 2026
+
+Agreed with Jerome: no component may be called complete until all four statuses have specific evidence. This supersedes earlier shorthand such as “complete” for coverage, release readiness, or scoped activation.
+
+- **Extracted**: the exact content record exists in the central database, with ownership/identity established.
+- **Connected**: the actual resource consumes that record, not a separate authored copy.
+- **Activated**: the ordinary student/teacher route selects the connection without preview flags; identify any fallback, exclusions, or deployment not checked.
+- **Verified**: a controlled edit to the authoritative database record changes the intended resource through its ordinary consumption path; unrelated content remains unchanged and the test edit is restored. For Print this includes actual regenerated PDF output, not just JSON/export parity. A test on one mapping does not establish all mappings.
+
+Acceptance sequence: (1) establish existing Lesson 116 baseline and rollback checkpoint; (2) confirm record ownership and consumers; (3) repair genuine missing connections only; (4) activate ordinary routes; (5) prove the cascade using isolated edits, retaining presentation and unrelated content; (6) sign off Lesson 116 against the tracker before expanding. Reuse existing evidence. No repeated blanket audits, new architecture, CSS changes, teaching-content rewrites, revision-guide redesign or broad rollout before acceptance. Keep other work frozen. No production data mutation for a test; restore disposable test inputs. Record each checkpoint here with exact record keys, resource/routes, expected and actual changes, commit/run links, rollback verification, blockers and scope. Mark unknown or partial status explicitly; never substitute a whole-course coverage number for Lesson 116 evidence.
+
+### Existing work preserved (not Lesson 116 sign-off)
+
+| Checkpoint | Evidence | Limitation |
+| --- | --- | --- |
+| Core classroom activation | PR 187, merge 95a01b42172d594496be4ad3a343ad02119bb7ca, run 50758154918 | Validated placements only |
+| Do Now activation | PR 188, merge fc88c9bd8364d8f63bdefb6a45cb09cbb1d05c40, run 50761988476 | Structured source/projection consistency; protected authored fallbacks |
+| You Do activation | PR 189, merge eb3f6c7bf1f607aa8164c02dbd02817edfff6f76, run 50764414890 | Existing verified point/original/banded mappings only |
+| Learn activation | PR 190, merge b3ff34b7b17dcca7b30d4bfff2aa827aed90161b, run 50768313035 | 298 eligible configurations; L053 objective cascade verified into ordinary Learn configuration and Print source; knowledge/vocabulary equality guards require reconciliation for changed wording |
+| Actual Print | Run 50592387233; review selection run 50594829061 | L053 isolated objective PDF cascade proved; historical edition/visual placement release gate remains held; no published PDF changes. Standalone Print pilot paused. |
+| Revision | Existing database read-access handoff | Actual L116 guide cascade not established here; separate development frozen for acceptance |
+
+Main reference when starting this acceptance log: cdeda61fa3e9864d5882c8a3844f2ff582a46f1a. Previous work is retained; live deployment is not independently verified. No new Lesson 116 testing or runtime changes are claimed in this documentation checkpoint.
+
+### Lesson 116 acceptance tracker
+
+Pending = no specific evidence reviewed against this acceptance criterion yet; not a claim that work is absent. A status can also be Partial, Held, or Pass with explicit linked evidence. Update this table after each relevant test, never advance a status on assumption.
+
+| Component | Extracted | Connected | Activated | Verified | Evidence / blocker |
+| --- | --- | --- | --- | --- | --- |
+| Do Now | Pending | Pending | Pending | Pending | L116 evidence to establish |
+| Objectives | Pending | Pending | Pending | Pending | L116 evidence to establish |
+| New Learning | Pending | Pending | Pending | Pending | L116 evidence to establish |
+| I Do | Pending | Pending | Pending | Pending | L116 evidence to establish |
+| We Do | Pending | Pending | Pending | Pending | L116 evidence to establish |
+| You Do | Pending | Pending | Pending | Pending | L116 evidence to establish |
+| Vocabulary | Pending | Pending | Pending | Pending | L116 evidence to establish |
+| Exit Ticket | Pending | Pending | Pending | Pending | L116 evidence to establish |
+| Learn | Pending | Pending | Pending | Pending | L116 evidence to establish |
+| Print | Pending | Pending | Pending | Pending | L116 evidence to establish |
+| Revision | Pending | Pending | Pending | Pending | L116 evidence to establish |
+
+**Next action:** read the exact current L116 source and existing records, and establish the baseline using prior evidence where applicable. Start only with this lesson; do not resume standalone Print rollout or other curriculum work. No sign-off until the four criteria are evidenced for the relevant resource and scope.
