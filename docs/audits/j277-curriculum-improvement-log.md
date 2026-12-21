@@ -223,6 +223,22 @@ Guide: [2.2 preview](j277-spec-led-2.2.html) · Draft committed; local teacher r
 | 2.2.3 | SQL uses four registered teaching diagrams and full text worked stages; runtime I Do SVG sequence and visual exam questions were not selected. | Review original runtime sequence and eligible question figures; retain complete sequences when approved. | Low | Open |
 | 2.2.1–2.2.3 | Code stages use separately stored source code with original stage order; runtime code-panel/trace styling has not been browser-reviewed. | Review local display, trace panels and print length during final presentation pass. | Low | Open |
 
+### 21 December 2026 — cross-resource review checkpoint (2.2)
+
+Checked OCR J277 v3.1 May 2026, printed pp.17–18 and ERL pp.28–29 ([specification](https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf#page=19)). Reviewed central New Learning for 019–020, 051–058, 062–074 and 114–119, sampled I Do/We Do including 071, revision manifest and existing Skills Hub mapping audit. Scanned source_fields.code in all 17 implementation shards: 515 implementations mapped to J277. Static regex feature detection, not runtime testing or exhaustive semantic proof.
+
+| Issue | Evidence | Disposition |
+| --- | --- | --- |
+| Core constructs and operators | 051–058 cover sequence, selection, FOR and WHILE; 053 includes arithmetic, DIV, MOD and exponentiation. Coding Lab scan finds 13 UNTIL examples, 60 <=, 40 != and 9 exponentiation examples. | Reuse existing DO UNTIL examples and WHILE/UNTIL activity for pre-/post-condition comparison; review full operator presentation. |
+| SWITCH | No switch keyword detected in 515 stored implementation code strings; sampled central teaching focuses on IF/ELSEIF and nested IF. OCR ERL p.28 includes SWITCH/CASE. | Candidate for recognition/tracing in 056 after checking remaining lesson/runtime and assessment sources; no new standalone lesson. |
+| Types and casting | 020 covers five types; 053 uses int(). Coding Lab scan finds 55 str() and 17 float() examples. | Reuse existing casts; check Boolean casting and full ERL coverage separately. |
+| String operations | 114 covers concatenation, substring, left/right, length, upper/lower. No ASC()/CHR() detected in 515 implementation code strings; OCR ERL p.29 includes both. | Candidate for 114 extension using existing 004/103 character representation context; verify other lesson and activity sources first. |
+| Arrays and records | 065–068, 115 cover fixed length, zero-based indexing, traversal, 2D arrays and records. Implementation topic tags include 38 1D arrays, 45 2D arrays and 39 records. | Retain; no blanket expansion. |
+| Subprograms and scope | 069–071 and 116 cover parameters, functions, procedures, local/global variables/constants. 071 I Do and guided examples pass arrays but return scalar elements or sums. OCR 2.2.3 explicitly requires passing and returning arrays. | Highest priority candidate: check remaining assessments and actual function return semantics in Coding Lab before adding one complete-array return worked/guided example and targeted practice. Simple regex for array-named return values found no matches; not conclusive for all variable names. |
+| Files, SQL and random | 072/117 cover open/read/write/close plus newFile/endOfFile; 073/118 SELECT/FROM/WHERE; 074/119 random numbers. 42 file-handling and 39 random-number-generation implementation topic tags. Existing SQL Builder mapped; no SQL statements detected in Coding Lab code scan, consistent with separate activity route. | Retain and reuse; no requirement for SQL execution in Coding Lab. |
+
+No changes to teaching, Coding Lab, database, question bank, manifests or generators. No runtime, complete semantic implementation or official assessment moderation in this checkpoint. Next 2.3 Producing robust programs.
+
 ## 2.3 Producing robust programs
 
 Guide: [2.3 preview](j277-spec-led-2.3.html) · Draft committed; local teacher review pending.
