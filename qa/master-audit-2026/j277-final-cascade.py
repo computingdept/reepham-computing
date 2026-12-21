@@ -52,10 +52,21 @@ try:
     assert a["155"]["classroom"].replace(norm(old),norm(new))==b["155"]["classroom"],"Incidental classroom change"
     assert norm(new) in b["155"]["learn"] and norm(old) not in b["155"]["learn"]
     with fitz.open(baseline_pdf) as x,fitz.open(changed) as y:
-        assert norm(old) in norm(x[0].get_text())
-        assert norm(new) in norm(y[0].get_text())
+        # The existing four-page renderer places New Learning on page 2
+        # and repeats this same statement in a retrieval check on page 3.
+        # Actual first-run PDF evidence (artifact 17477268769) confirms these
+        # two dependencies. Require exact text parity outside the edited field.
+        for i in range(4):
+            prior=norm(x[i].get_text())
+            current=norm(y[i].get_text())
+            if i in (1,2):
+                assert prior.count(norm(old))==1, (i+1, "missing unique original")
+                assert current.count(norm(new))==1, (i+1, "missing unique update")
+                assert prior.replace(norm(old),norm(new))==current,(i+1,"incidental text change")
+            else:
+                assert prior==current,(i+1,"unrelated page text change")
     differences=changed_pdf(baseline_pdf,changed)
-    assert differences==[1],differences
+    assert differences==[2,3],differences
     print("J277_L155_CASCADE "+json.dumps({"record":"new_learning.csv#J277:155:1","classroom":True,"learn":True,"review_pdf_changed_pages":differences,"unrelated_classrooms":2,"media_unchanged":True}),flush=True)
 finally:
     source.write_bytes(before)
