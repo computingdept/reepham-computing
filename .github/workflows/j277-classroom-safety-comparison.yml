@@ -1,0 +1,36 @@
+name: Read-only before and after classroom safety comparison
+on:
+  push:
+    branches: [j277-classroom-safety-comparison-2026-12-21]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ae932cd92dfc415f7130dbe2bd8d2a7593e521ac
+          path: baseline-checkout
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1 pngjs@7.0.0
+          npx playwright install --with-deps chromium
+      - name: Compare actual screens and navigation at fixed checkpoints
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory baseline-checkout >/tmp/baseline-classroom.log 2>&1 &
+          BEFORE=$!
+          python3 -m http.server 8766 --bind 127.0.0.1 >/tmp/current-classroom.log 2>&1 &
+          AFTER=$!
+          trap 'kill "$BEFORE" "$AFTER" || true' EXIT
+          node qa/master-audit-2026/j277-classroom-safety-comparison.cjs
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: classroom-safety-comparison
+          path: qa-output/classroom-safety-comparison/
