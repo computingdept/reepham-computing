@@ -103,7 +103,7 @@ function prepareH446DoNowSourceLabels(){
 
 // Guarded H446 default. One validated snapshot for the four records; preserve
 // existing renderers and published fallback. h446-central-donow=0 rolls back.
-let h446DatabaseDoNow;
+let h446DatabaseDoNow,j277DatabaseDoNow;
 async function h446DoNowBank(path,options,id,kind,course="h446"){
  const n=Number(id),ordinary=Number.isInteger(n)&&n>=1&&n<=320&&n!==36&&n!==37&&!(n>=161&&n<=180);
  if(course==="h446"&&ordinary&&new URLSearchParams(location.search).get("h446-central-donow")!=="0"){
@@ -114,6 +114,17 @@ async function h446DoNowBank(path,options,id,kind,course="h446"){
    window.H446CentralDoNowReport={id,connected:result.connected,authored:result.authored};
    return result.banks[kind];
   }catch(error){window.H446CentralDoNowReport={id,error:String(error.message)};console.warn("H446 Do Now database retained published source:",error);}
+ }
+ if(course==="j277"&&new URLSearchParams(location.search).get("j277-central-donow")!=="0"&&new URLSearchParams(location.search).get("central-delivery")!=="1"){
+  try{
+   const m=await import("/data/database/central-j277-donow-connection.mjs");
+   if(m.eligibleJ277DoNow(id)){
+    if(!j277DatabaseDoNow)j277DatabaseDoNow=fetch("/data/database/do_now.csv",{cache:"no-store"}).then(async r=>{if(!r.ok)throw Error("Do Now database unavailable");return m.j277DoNowBanks(await r.text(),id);});
+    const result=await j277DatabaseDoNow;
+    window.J277CentralDoNowReport={id,connected:result.connected,authored:result.authored};
+    return result.banks[kind];
+   }
+  }catch(error){window.J277CentralDoNowReport={id,error:String(error.message)};console.warn("J277 Do Now retained published source:",error);}
  }
  const response=await fetch(path,options);if(!response.ok)throw Error("Published question source unavailable");
  return response.json();
@@ -347,11 +358,7 @@ function applyPublishedJ277Q1(){
     ||review?.querySelector('.donow-review-question p');
   const reviewAnswer=review?.querySelector('.donow-review-answer');
   if(!prompt||!reviewPrompt||!reviewAnswer)return;
-  fetch('../../../data/do-now/q1-published/j277.json',{cache:'force-cache'})
-    .then(response=>{
-      if(!response.ok)throw Error('Published Q1 bank unavailable');
-      return response.json();
-    }).then(bank=>{
+  h446DoNowBank('../../../data/do-now/q1-published/j277.json',{cache:'force-cache'},match[1],'q1','j277').then(bank=>{
       if(bank.status!=='published')return;
       const entry=bank.lessons?.[match[1]];
       if(!entry||typeof entry.statement!=='string'||typeof entry.correct!=='boolean'
