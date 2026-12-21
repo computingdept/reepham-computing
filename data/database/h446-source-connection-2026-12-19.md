@@ -164,7 +164,7 @@ Pending = no specific evidence reviewed against this acceptance criterion yet; n
 | Vocabulary | Pass | Partial | Partial | Pending | Four terms and recall prompts captured. Learn maps only orders 2 and 3 to existing glossary items. |
 | Exit Ticket | Partial | Partial | Partial | Pending | Proposed exit_tickets record exists; ordinary summary uses lessons/objectives/vocabulary rather than this table. Original T/F and answer ownership to verify. |
 | Learn | Partial | Partial | Partial | Pending | Five register stages; Q1–Q3, objective metadata, one knowledge block and two glossary items selected; Q4, examples, mastery questions and review remain authored. |
-| Print | Partial | Partial | Pending | Pending | Review-only source export available; normal linked 18-page WEDO_VISUAL_DISCUSS PDF and 10 A3 sides, not teacher approved. L116 actual PDF connection not proven. |
+| Print (deferred) | Partial | Partial | Deferred | Deferred | Explicitly excluded from current online acceptance by Jerome. Existing source-export evidence and published editions retained; actual PDF cascade to be addressed later. |
 | Revision | Pending | Pending | Pending | Pending | Normal hub links existing unit 1.2 PDF and separate practice; exact L116 guide source/consumer and mutation not established. |
 
 **Next action:** read the exact current L116 source and existing records, and establish the baseline using prior evidence where applicable. Start only with this lesson; do not resume standalone Print rollout or other curriculum work. No sign-off until the four criteria are evidenced for the relevant resource and scope.
@@ -184,3 +184,9 @@ Exact records inspected (paths under data/database):
 - exit_tickets.csv: proposed summary/next lesson 117; ordinary exit-summary.js consumes objectives/vocabulary/lessons CSV. Establish separately which source owns original exit T/F and its answer.
 
 Next: one isolated L116 objective-3 mutation using normal classroom route, ordinary Learn consumer (verify whether metadata is actually displayed), actual Print output, and exact relevant Revision consumer where available. Use existing test infrastructure; identify unresolved routes as held rather than declaring success. Compare baseline and mutated output, restore exact test inputs, log results. No standalone Print rollout, teaching rewrite, or general course audit. The source-selection gap for Q4 and the other retained records are queued for the same L116 acceptance, not prematurely fixed or marked complete.
+
+### Scope clarification — 21 December 2026
+
+Jerome explicitly requests: skip Print for now; it will be added later. The current Lesson 116 acceptance scope is ordinary classroom phases, Learn and Revision only. Print is deferred, not passed and not a blocker for online acceptance. Preserve existing PDFs, catalogue, renderer and prior Print evidence; no PDF regeneration, layout/visual selection or Print integration work until explicitly resumed. The four-status standard remains mandatory within the active scope.
+
+Objective-3 diagnostic prepared on branch `h446-116-acceptance-2026-12-21`, commit `291a29425938242fdff1ae6d4dd3730d96541f4c`, run `50774634469` (in progress when checked). Test-only workflow uses a disposable intercepted objective CSV response and compares normal classroom, exit recap, Learn metadata and visible content, and existing revision practice. It records unchanged linked file hashes only; it does not regenerate Print. No runtime or teaching-content edits in this checkpoint. Report actual online evidence and blockers next; no further Print checks required for acceptance. Existing revision practice is not automatically evidence of the new guide cascade.
