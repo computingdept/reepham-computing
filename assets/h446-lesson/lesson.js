@@ -2430,6 +2430,18 @@ prepareVocabulary();
  }
 }
 
+/* J277 verified worked-example text; explicit rollback with j277-central-worked-text=0. No code or visual edits. */
+{
+ const route=location.pathname.match(/^\/lessons\/j277\/lesson-(\d{3})\/(?:index\.html)?$/i);
+ const flags=new URLSearchParams(location.search);
+ if(route&&Number(route[1])>=4&&Number(route[1])<=17&&flags.get("j277-central-worked-text")!=="0"&&flags.get("central-delivery")!=="1"){
+  Promise.all([import("/data/database/central-j277-worked-text.mjs"),...["i_do.csv","we_do.csv","j277-worked-text-placement-register.json"].map(path=>fetch("/data/database/"+path,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(path+" unavailable");return path.endsWith(".json")?r.json():r.text();}))])
+   .then(([m,i_do,we_do,register])=>m.applyWorkedText(document,route[1],{i_do,we_do},register.proof[route[1]]))
+   .then(report=>{window.J277WorkedTextReport=report;})
+   .catch(error=>{window.J277WorkedTextReport={error:String(error.message)};console.warn("J277 worked text retained authored content",error);});
+ }
+}
+
 /* J277-only vocabulary source connection; retain all existing reveals and marks. */
 {
  const route=location.pathname.match(/^\/lessons\/j277\/lesson-(\d{3})\/(?:index\.html)?$/i);
