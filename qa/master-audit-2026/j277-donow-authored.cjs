@@ -47,18 +47,20 @@ const origin="http://127.0.0.1:8765";
    }finally{await page.close();}
   };
   await Promise.all(Array.from({length:5},worker));
+  assert.equal(linked.length,51);assert.equal(held.length,0);assert.equal(mutations,102);
   console.log("J277_AUTHORED_SOURCE "+JSON.stringify({routes:ids.length,linked:linked.length,held,mutations}));
   for(const id of ["001","012","019","036","155"]){
    const page=await browser.newPage({viewport:{width:1600,height:900}});
    await open(page,id,"?j277-authored-donow=0");const a=await snapshot(page);
-   await open(page,id,"?j277-authored-donow=1");const b=await snapshot(page);
+   await open(page,id,"");const b=await snapshot(page);
    for(const k of ["cards","reviews","answers","media"])assert.deepEqual(b[k],a[k],id+" parity "+k);
-   for(const qid of b.report?.connected||[]){
+   assert.ok(b.report?.connected?.length,id+" normal route must be connected");
+   for(const qid of b.report.connected){
     const n=Number(qid.slice(-1)),r=rows.find(x=>x.question_id===qid);
     for(const field of ["question","answer"]){
      const pattern="**/data/database/do_now.csv";
      await page.route(pattern,async route=>{const response=await route.fetch(),actual=parseCurriculumCsv(await response.text(),[]),old=actual.find(x=>x.question_id===qid),next={...old,[field]:old[field]+" [TEST ONLY]"};if(field==="answer")next.explanation=next.answer;await route.fulfill({response,body:serialize(actual.map(x=>x===old?next:x))});});
-     await open(page,id,"?j277-authored-donow=1&test="+field+n);const changed=await snapshot(page);
+     await open(page,id,"?test="+field+n);const changed=await snapshot(page);
      assert.ok(changed.report.connected.includes(qid));
      for(const k of ["cards","reviews","answers"]){
       const expected=b[k].slice();if(field==="question"&&k!=="answers"||field==="answer"&&k==="answers")expected[n-1]+=" [TEST ONLY]";
@@ -68,10 +70,15 @@ const origin="http://127.0.0.1:8765";
      await page.unroute(pattern);
     }
    }
-   await open(page,id,"?j277-authored-donow=1&restore=1");const restored=await snapshot(page);
+   await open(page,id,"?restore=1");const restored=await snapshot(page);
    for(const k of ["cards","reviews","answers","media"])assert.deepEqual(restored[k],a[k]);
+   await page.route("**/data/database/do_now.csv",route=>route.fulfill({status:503,body:"unavailable"}));
+   await open(page,id,"?fallback=1");const fallback=await snapshot(page);
+   for(const k of ["cards","reviews","answers","media"])assert.deepEqual(fallback[k],a[k]);
+   assert.ok(fallback.report?.error);
+   await page.unroute("**/data/database/do_now.csv");
    await page.close();
   }
-  console.log("J277_AUTHORED_BROWSER "+JSON.stringify({samples:["001","012","019","036","155"],mediaPreserved:true,restored:true,linked:linked.length,held:held.length}));
+  console.log("J277_AUTHORED_BROWSER "+JSON.stringify({samples:["001","012","019","036","155"],mediaPreserved:true,restored:true,fallback:true,linked:linked.length,held:held.length}));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

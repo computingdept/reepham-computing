@@ -343,7 +343,7 @@ function applyReviewedH446Q34Sources(course='h446'){
         window.H446OptionalBridge?.refresh?.();
       }else {
         const flags=new URLSearchParams(location.search);
-        if(flags.get("j277-central-donow")!=="0"&&flags.get("j277-authored-donow")==="1"&&flags.get("central-delivery")!=="1"){
+        if(flags.get("j277-central-donow")!=="0"&&flags.get("j277-authored-donow")!=="0"&&flags.get("central-delivery")!=="1"){
           try{
             const m=await import("/data/database/central-j277-donow-authored.mjs");
             window.J277AuthoredDoNowReport=await m.connectAuthoredDoNow(document,id,fetch);
