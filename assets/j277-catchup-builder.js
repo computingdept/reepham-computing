@@ -121,7 +121,7 @@
     // Preserve J277 preview eligibility and use the same H446 shared source
     // for ordinary Learn, explicit preview and the existing rollback comparator.
     const query=typeof location!=="undefined"?new URLSearchParams(location.search):null;
-    const centralRequested=query&&(query.get("central-question")==="1"||(course==="H446"&&query.get("central-question")!=="0"&&query.get("curriculum")!=="0"&&query.get("h446-central-learn")!=="0"));
+    const centralRequested=query&&(query.get("central-question")==="1"||(course==="J277"&&query.get("curriculum")===null&&query.get("central-question")===null&&query.get("j277-central-learn")!=="0")||(course==="H446"&&query.get("central-question")!=="0"&&query.get("curriculum")!=="0"&&query.get("h446-central-learn")!=="0"));
     if(centralRequested){
       const central=await import("/data/database/shared-curriculum-read-model.mjs");
       // H446 classroom delivery and Learn must reject the same stale retrieval

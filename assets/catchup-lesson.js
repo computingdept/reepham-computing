@@ -174,12 +174,25 @@
     const configUrl=document.body.dataset.catchupConfig;
     if(!app||!configUrl)return;
     let cfg;
+    const flags=new URLSearchParams(location.search);
+    const j277Route=/\/lessons\/j277\/lesson-(\d{3})\//.exec(location.pathname);
+    const ordinaryJ277=!!j277Route&&!['018','035','050','094','113','120','143','156','157'].includes(j277Route[1]);
+    const defaultJ277=ordinaryJ277&&flags.get('curriculum')===null&&flags.get('j277-central-learn')!=='0'&&flags.get('central-question')===null;
     try{
       if(configUrl==='auto'){
         if(!window.J277CatchupBuilder)throw Error('Catch Up lesson source unavailable');
         const match=location.pathname.match(/lesson-(\d{3})\//);
         if(!match)throw Error('Unknown J277 lesson number');
-        cfg=await window.J277CatchupBuilder.build(match[1]);
+        if(defaultJ277){
+          try{
+            cfg=await window.J277CatchupBuilder.build(match[1],{curriculum:true});
+            if(!cfg.curriculum_preview)throw Error('Missing J277 shared curriculum configuration');
+            window.J277CentralLearnReport={id:cfg.id,active:true,objectives:cfg.curriculum_preview.objectives};
+          }catch(error){
+            cfg=await window.J277CatchupBuilder.build(match[1],{curriculum:false});
+            window.J277CentralLearnReport={id:cfg.id,error:String(error.message)};
+          }
+        }else cfg=await window.J277CatchupBuilder.build(match[1]);
       }else{
         const res=await fetch(configUrl,{cache:'no-store'});
         if(!res.ok)throw Error('Lesson content unavailable');
@@ -196,14 +209,12 @@
         if(!questions||questions.length!==4)throw Error('Incomplete lesson-matched Do Now');
         cfg.stages[0].questions=questions;
       }
-      // Release only the validated ordinary H446 Learn source path. Explicit
-      // preview routes retain their existing semantics; J277 remains opt-in.
-      const flags=new URLSearchParams(location.search);
+      // Preserve explicit preview and rollback semantics for both courses.
       const h446Match=/^h446-(\d{3})$/.exec(cfg.id);
       const number=h446Match?Number(h446Match[1]):0;
       const ordinaryH446=h446Match&&number>=1&&number<=320&&number!==36&&number!==37&&!(number>=161&&number<=180);
       const defaultH446=ordinaryH446&&flags.get('curriculum')!=='0'&&flags.get('h446-central-learn')!=='0'&&flags.get('central-question')!=='0'&&flags.get('curriculum')!=='1';
-      if(configUrl!=='auto'&&/^(j277|h446)-/.test(cfg.id)&&(flags.get('curriculum')==='1'||defaultH446)){
+      if(configUrl!=='auto'&&/^(j277|h446)-/.test(cfg.id)&&(flags.get('curriculum')==='1'||defaultH446||defaultJ277)){
         const authored=cfg;
         try{
           if(!window.J277CatchupBuilder?.previewAuthored){
@@ -216,14 +227,18 @@
             });
           }
           cfg=await window.J277CatchupBuilder.previewAuthored(cfg);
+          if(defaultJ277){if(!cfg.curriculum_preview)throw Error('Missing J277 shared curriculum configuration');window.J277CentralLearnReport={id:cfg.id,active:true,objectives:cfg.curriculum_preview.objectives};}
           if(defaultH446&&!cfg.curriculum_preview)throw Error('Missing H446 shared curriculum configuration');
           if(defaultH446)cfg={...cfg,curriculum_preview:{...cfg.curriculum_preview,delivery_status:'validated_default'}};
           if(defaultH446)window.H446CentralLearnReport={id:cfg.id,active:true,objectives:cfg.curriculum_preview.objectives,exactKnowledgeMatches:cfg.curriculum_preview.exactKnowledgeMatches,exactVocabularyMatches:cfg.curriculum_preview.exactVocabularyMatches};
         }catch(error){
-          if(!defaultH446)throw error;
+          if(defaultJ277){cfg=authored;window.J277CentralLearnReport={id:cfg.id,error:String(error.message)};}
+          else if(!defaultH446)throw error;
+          if(defaultH446){
           cfg=authored;
           window.H446CentralLearnReport={id:cfg.id,error:String(error.message)};
           console.warn('H446 Learn retained authored configuration:',error);
+          }
         }
       }
       ['Do Now','I Do','We Do','You Do','Review & Improve'].forEach((name,i)=>cfg.stages[i].label=name);
