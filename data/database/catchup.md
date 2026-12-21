@@ -106,7 +106,7 @@ Baseline Main `ae932cd92dfc415f7130dbe2bd8d2a7593e521ac`. Direct CSV inventory c
 
 | Component | In database | Linked | In use | Cascade works |
 | --- | --- | --- | --- | --- |
-| Do Now | 656 records | L155 four questions in preview; other routes to confirm | L155 central path not default; existing banks retained | L155 preview passed |
+| Do Now | 656 rows | 569/620 eligible validated in preview; 51 authored fallback; 36 protected | Normal activation pending | 569 source tests and representative browser preview cascade passed |
 | Objectives | 490 rows | 465/465 eligible; 25 protected | 465/465 enabled on Main | 465 individual source tests and representative normal-route browser cascade passed |
 | New Learning | 664 rows | 631/631 eligible; 33 protected | 631/631 enabled on Main | 631 individual source tests and representative normal-route browser cascade passed |
 | I Do | 735 rows | L155 4 stages in preview | L155 central path not default; course count unknown | L155 preview passed |
@@ -160,3 +160,7 @@ Run 50791431136, job 156742369177 passed: 155 eligible routes, 658/658 records, 
 ### J277 Do Now — structured question candidate
 
 656 total rows; 620 within 155 eligible lessons, 36 in nine protected lessons. Within eligible scope, 569 published/reviewed records (155 Q1, 155 Q2, 112 Q3, 147 Q4) and 51 authored fallback records (43 Q3 and eight Q4). All 612 eligible structured source records exactly match the corresponding published banks at baseline; eight Q4 legacy snapshots have no structured source. Candidate 3c60cc57a30ad617e26d71efecec10e553c3a22b on isolated j277-donow-2026-12-21. Reuses existing bank renderer and source_record_json as canonical structured payload; atomic synchronization of flat projections, no independent editing of flat summaries. Preserve existing Q3/Q4 fallback rules, all source references, interactive worked answers and assessment protection. No teaching data, CSS, artwork, H446 behavior, Print or Main runtime changes. Candidate tests 569 individual structured source edits, published bank parity and representative browser previews including four question mutations on 116, unaffected answers/media and restoration. Actual validation pending, no new linked or in-use credit yet. Workflow 50794442580 (in_progress). Remaining authored fallback relationships require separate exact-source reconciliation rather than counting them as editable central records.
+
+### J277 Do Now — structured preview passed
+
+Run 50794442580, job 156752598265 passed. 569 structured records exactly matched existing banks and all 569 isolated question mutations passed; counts Q1 155, Q2 155, Q3 112, Q4 147. Representative browser preview routes 001/004/019/116/155 passed question and answer parity, media preservation and restoration, including all four question mutations in 116. 51 eligible authored fallbacks remain outside this validated editing scope, 36 protected records retained. Default activation candidate 81a44862022d155fd1eebdce28cc0964768a7666 prepared on the isolated branch with explicit rollback j277-central-donow=0, normal-route browser mutations and source-failure fallback tests. Workflow 50795752763 (in_progress). Main runtime unchanged pending validation. No curriculum, CSS, artwork, H446 or Print changes.
