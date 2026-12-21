@@ -5,25 +5,72 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/spec-led-revision-cascade.yml'
-      - 'tools/revision/build-spec-led.mjs'
-      - 'tools/revision/build-*-spec-led.mjs'
-      - 'tools/revision/verify-spec-led-cascade.mjs'
-      - 'tools/revision/*-spec-led-*.json'
-      - 'data/database/new_learning.csv'
-      - 'data/database/curriculum-csv.mjs'
+      - 'tools/revision/**'
+      - 'data/database/**'
+      - 'data/exam-questions/**'
+      - 'lessons/j277/**'
+      - 'lessons/h446/**'
+      - 'assets/rhs-youdo/**'
+      - 'assets/h446-lesson/keyword-highlighter.css'
       - 'docs/audits/*-spec-led-full-preview.html'
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: spec-led-revision-publication-main
+  cancel-in-progress: false
 jobs:
   cascade:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Validate approved revision dependency cascade
-        run: node tools/revision/verify-spec-led-cascade.mjs
-      - name: Confirm checkout unchanged
-        run: git diff --exit-code
+      - name: Validate and publish only approved generated sections
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch --depth=1 origin main
+            git reset --hard FETCH_HEAD
+            baseline=$(git rev-parse HEAD)
+            echo "Attempt $attempt: validating source snapshot $baseline"
+            node tools/revision/verify-spec-led-cascade.mjs
+            git diff --exit-code
+            node tools/revision/build-spec-led.mjs all
+            # Only the 35 numbered specification-led generated HTML pages may be staged.
+            git add -- docs/audits/j277-spec-led-[12].*.html docs/audits/h446-spec-led-[12].*.html
+            git diff --exit-code
+            test -z "$(git ls-files --others --exclude-standard)"
+            if git diff --cached --name-only | grep -Ev '^docs/audits/(j277-spec-led-[12]\.[1-6]|h446-spec-led-[12]\.[1-5]\.[1-5])\.html$'; then
+              echo "::error::Unexpected file staged for revision publication"
+              exit 1
+            fi
+            git diff --cached --check
+            if [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$baseline" ]; then
+              echo "Main advanced during validation; revalidating latest sources."
+              continue
+            fi
+            if git diff --cached --quiet; then
+              echo "All 35 approved revision sections are already current."
+              exit 0
+            fi
+            git commit -m "Regenerate approved specification-led revision guides"
+            if git push origin HEAD:refs/heads/main; then
+              echo "Published validated revision sections to main."
+              exit 0
+            fi
+            if [ "$(git ls-remote origin refs/heads/main | cut -f1)" = "$baseline" ]; then
+              echo "::error::Publication rejected without a concurrent main change; check repository write permissions or branch rules."
+              exit 1
+            fi
+            echo "Main advanced during publication; revalidating latest sources."
+          done
+          echo "::error::Main kept changing. No stale revision output was published."
+          exit 1
