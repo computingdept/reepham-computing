@@ -106,7 +106,7 @@ Baseline Main `ae932cd92dfc415f7130dbe2bd8d2a7593e521ac`. Direct CSV inventory c
 
 | Component | In database | Linked | In use | Cascade works |
 | --- | --- | --- | --- | --- |
-| Do Now | 656 rows | 569/620 eligible validated in preview; 51 authored fallback; 36 protected | Normal activation pending | 569 source tests and representative browser preview cascade passed |
+| Do Now | 656 rows | 569/620 eligible; 51 authored fallback; 36 protected | 569/620 enabled on Main | 569 individual source tests and representative normal-route browser cascade passed |
 | Objectives | 490 rows | 465/465 eligible; 25 protected | 465/465 enabled on Main | 465 individual source tests and representative normal-route browser cascade passed |
 | New Learning | 664 rows | 631/631 eligible; 33 protected | 631/631 enabled on Main | 631 individual source tests and representative normal-route browser cascade passed |
 | I Do | 735 rows | L155 4 stages in preview | L155 central path not default; course count unknown | L155 preview passed |
@@ -164,3 +164,7 @@ Run 50791431136, job 156742369177 passed: 155 eligible routes, 658/658 records, 
 ### J277 Do Now — structured preview passed
 
 Run 50794442580, job 156752598265 passed. 569 structured records exactly matched existing banks and all 569 isolated question mutations passed; counts Q1 155, Q2 155, Q3 112, Q4 147. Representative browser preview routes 001/004/019/116/155 passed question and answer parity, media preservation and restoration, including all four question mutations in 116. 51 eligible authored fallbacks remain outside this validated editing scope, 36 protected records retained. Default activation candidate 81a44862022d155fd1eebdce28cc0964768a7666 prepared on the isolated branch with explicit rollback j277-central-donow=0, normal-route browser mutations and source-failure fallback tests. Workflow 50795752763 (in_progress). Main runtime unchanged pending validation. No curriculum, CSS, artwork, H446 or Print changes.
+
+### J277 Do Now — structured records in use on Main
+
+Run 50795752763, job 156757112597 passed: 569 structured question mutations, exact bank parity, representative normal classroom routes 001/004/019/116/155 including all four questions in 116, answer/media parity, restoration and source failure fallback. PR #194 merged at 55c055a752e77fc398bd1c19641c679d823c5f22; post-merge comparison verified exactly five intended files. Default structured question delivery enabled for 569/620 eligible records, 51 authored fallbacks and 36 protected records retained. Website deployment not independently checked. Next: reconcile authored fallback questions against exact existing classroom question and answer placements, without changing worked answers or source badges. No curriculum, CSS, artwork, H446 behavior or Print changes.
