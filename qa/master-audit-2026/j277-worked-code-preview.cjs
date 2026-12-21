@@ -11,7 +11,14 @@ const mutate=s=>{if(/^\s*Line\s*\|/im.test(s)){const lines=s.split("\n"),i=lines
  try{
  const worker=async()=>{const page=await browser.newPage({viewport:{width:1600,height:900}});try{while(cursor<ids.length){
   const id=ids[cursor++],path="/lessons/j277/lesson-"+id+"/index.html",proof=reg.proof[id],original=JSON.parse(fs.readFileSync(proof[0].path,"utf8"));
-  const open=async(flag,nonce)=>{await page.goto(origin+path+"?j277-central-worked-code="+flag+"&test="+nonce+"#i-do",{waitUntil:"networkidle",timeout:90000});await page.locator("#i-do").waitFor({state:"attached",timeout:30000});};
+  const open=async(flag,nonce)=>{await page.goto(origin+path+"?j277-central-worked-code="+flag+"&test="+nonce+"#i-do",{waitUntil:"networkidle",timeout:90000});await page.locator("#i-do").waitFor({state:"attached",timeout:30000});
+  // The lesson shell uses document.write; its initial navigation networkidle
+  // is not sufficient to establish readiness of the regenerated document.
+  await page.waitForFunction(()=>document.readyState==="complete"&&!!document.querySelector("#advance"),null,{timeout:30000});
+  await page.evaluate(()=>document.fonts.ready);
+  await page.waitForFunction(()=>{const root=document.querySelector("#i-do");const practical=root?.querySelector(".j277-practical-model");return !practical||(!!practical.querySelector(".j277-erl-line-content")&&!!practical.querySelector(".ido-method[aria-expanded]")&&!!practical.querySelector(".ido-reference[data-rhs-fit-panel]"));},null,{timeout:30000});
+  // Require stable full markup; do not remove any presentation attributes.
+  let last="",stable=0;for(let i=0;i<40;i++){const s=JSON.stringify((await snap()).phases);if(s===last)stable++;else stable=0;last=s;if(stable>=2)return;await page.waitForTimeout(150);}throw Error("Classroom markup did not settle: "+id+" "+nonce);};
   const snap=async()=>page.evaluate(()=>{const canonical=root=>{const c=root.cloneNode(true);for(const el of c.querySelectorAll("*")){const a=[...el.attributes].map(x=>({name:x.name,value:x.value,ns:x.namespaceURI,local:x.localName})).sort((a,b)=>a.name.localeCompare(b.name));for(const x of a)el.removeAttributeNS(x.ns,x.local);for(const x of a)el.setAttributeNS(x.ns,x.name,x.value);}return c.innerHTML;};return {phases:["i-do","we-do"].map(k=>canonical(document.getElementById(k))),report:window.J277WorkedCodeReport||null};});
   await open(0,"base");const baseline=await snap();await open(1,"unchanged");const unchanged=await snap();assert.deepEqual(unchanged.phases,baseline.phases,id+" unchanged parity");assert.deepEqual(unchanged.report.held,[]);assert.equal(unchanged.report.connected.length,proof.length);
   for(const p of proof){
