@@ -1,0 +1,399 @@
+[
+  {
+    "challenge_id": "j277-52",
+    "language_id": "python",
+    "code": "notice = open(\"notice.txt\", \"r\")\nmessage = notice.readline().rstrip(\"\\n\")\nnotice.close()\nprint(message)",
+    "starter": "# 1. Open notice.txt.\n\n# 2. Read its first line and store it in a variable.\n\n# 3. Close the file and display the stored line.\n",
+    "hints": [
+      "Open notice.txt in read mode and store the file handle.",
+      "Use readline() in lowercase. Remove the trailing newline with .rstrip(\"\\n\") so the stored text contains just the line.",
+      "Close the file with .close(), then print the saved message."
+    ],
+    "developmentChecks": [
+      "Load the starter and sample file, or create the named file in the IDE. Create notice.txt before running the program. Check it opens.",
+      "Temporarily print the stored line; it should be Hello.",
+      "Remove the temporary print. Check the file is closed and Hello is displayed once."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          "–",
+          "–"
+        ],
+        [
+          "Hello",
+          "–"
+        ],
+        [
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "Hello"
+        ]
+      ]
+    },
+    "references": [
+      {
+        "syntax": "handle = open(\"example.txt\", \"r\")\ntext = handle.readline().rstrip(\"\\n\")\nhandle.close()",
+        "meaning": "Read a line, remove the newline and close the file"
+      }
+    ],
+    "files": [
+      {
+        "name": "notice.txt",
+        "data": "Hello\n"
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-53",
+    "language_id": "python",
+    "code": "from random import randint\nroll = randint(1, 6)\nprint(roll)",
+    "starter": "from random import randint\n\n# 1. Generate a random whole number from 1 to 6.\n\n# 2. Display the result.\n",
+    "hints": [
+      "Import randint from the random module. randint(1, 6) includes both 1 and 6, unlike range().",
+      "Print the variable containing the generated roll."
+    ],
+    "developmentChecks": [
+      "Run several times. Check the generated values are within the range.",
+      "Run three more times. Each result must be a whole number from 1 to 6."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3
+      ],
+      "rows": [
+        [
+          "–",
+          "–"
+        ],
+        [
+          "4",
+          "–"
+        ],
+        [
+          "–",
+          "4"
+        ]
+      ],
+      "promptBefore": "Complete the trace table assuming randint(1, 6) returns "
+    },
+    "references": [
+      {
+        "syntax": "from random import randint\nnumber = randint(2, 8)",
+        "meaning": "Generate an integer from 2 to 8 inclusive"
+      }
+    ],
+    "promptBefore": "Complete the trace table assuming randint(1, 6) returns "
+  },
+  {
+    "challenge_id": "j277-60",
+    "language_id": "python",
+    "code": "statusFile = open(\"status.txt\", \"r\")\nstatus = statusFile.readline().rstrip(\"\\n\")\nstatusFile.close()\nif status == \"OPEN\":\n    print(\"Office open\")\nelse:\n    print(\"Office closed\")",
+    "starter": "# 1. Open status.txt and read its first line.\n\n# 2. Close the file.\n\n# 3. Display Office open if the line is OPEN; otherwise display Office closed.\n",
+    "hints": [
+      "Open status.txt in read mode. Use readline().rstrip(\"\\n\") to remove the line ending before comparing text.",
+      "Close the file using .close().",
+      "Use == to compare the saved status with OPEN; indent the two if/else branches."
+    ],
+    "developmentChecks": [
+      "Load the starter and sample file, or create the named file in the IDE. Create status.txt and temporarily display the read line.",
+      "Close the file after reading.",
+      "Remove the temporary print. Change the line to CLOSED and check the message."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "CLOSED",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Office closed"
+        ]
+      ]
+    },
+    "references": [
+      {
+        "syntax": "text = handle.readline().rstrip(\"\\n\")",
+        "meaning": "Read a line without its trailing newline"
+      },
+      {
+        "syntax": "if text == \"READY\":\n    print(\"Ready\")",
+        "meaning": "Compare the stored text"
+      }
+    ],
+    "files": [
+      {
+        "name": "status.txt",
+        "data": "OPEN\n"
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-61",
+    "language_id": "python",
+    "code": "from random import randint\nroll = randint(1, 6)\nprint(roll)\nif roll == 6:\n    print(\"Bonus\")\nelse:\n    print(\"No bonus\")",
+    "starter": "from random import randint\n\n# 1. Generate a random whole number from 1 to 6 and store it.\n\n# 2. Display the roll.\n\n# 3. Display Bonus for a roll of 6; otherwise display No bonus.\n",
+    "hints": [
+      "Import randint and assign randint(1, 6) to roll. Both boundaries are included.",
+      "Print the stored roll without generating another random value.",
+      "Use if roll == 6: and else: with indented output."
+    ],
+    "developmentChecks": [
+      "Run repeatedly and check all generated values are within the range.",
+      "Check the displayed number is the generated roll.",
+      "Run repeatedly and compare the bonus message with the displayed number."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "6",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "6"
+        ],
+        [
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Bonus"
+        ]
+      ],
+      "promptBefore": "Complete the trace table assuming randint(1, 6) returns "
+    },
+    "references": [
+      {
+        "syntax": "from random import randint\nvalue = randint(1, 10)",
+        "meaning": "Generate a random integer inclusive of both limits"
+      }
+    ],
+    "promptBefore": "Complete the trace table assuming randint(1, 6) returns ",
+    "randomTestWording": true
+  },
+  {
+    "challenge_id": "j277-67",
+    "language_id": "python",
+    "code": "file = open(\"messages.txt\", \"r\")\nmessage = file.readline()\nwhile message != \"\":\n    print(message.rstrip(\"\\n\"))\n    message = file.readline()\nfile.close()",
+    "starter": "# 1. Open messages.txt.\n\n# 2. Use a condition-controlled loop to read and display each line.\n\n# 3. Close the file.\n",
+    "hints": [
+      "Open messages.txt in read mode.",
+      "Read the first line. While the returned string is not empty, print it without the trailing newline and read the next line. A blank line contains a newline; only an empty string means end of file.",
+      "Close the file after the loop."
+    ],
+    "developmentChecks": [
+      "Load the starter and sample file, or create the named file in the IDE. Create the file containing Hello and Welcome on separate lines.",
+      "Check both lines appear once.",
+      "Check close() is outside the loop."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        3,
+        4,
+        5,
+        3,
+        6
+      ],
+      "rows": [
+        [
+          "–",
+          "–"
+        ],
+        [
+          "Hello\\n",
+          "–"
+        ],
+        [
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "Hello"
+        ],
+        [
+          "Welcome\\n",
+          "–"
+        ],
+        [
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "Welcome"
+        ],
+        [
+          "\"\"",
+          "–"
+        ],
+        [
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–"
+        ]
+      ]
+    },
+    "references": [
+      {
+        "syntax": "line = handle.readline()\nwhile line != \"\":\n    print(line.rstrip(\"\\n\"))\n    line = handle.readline()",
+        "meaning": "Read until end of file; an empty string signals EOF"
+      }
+    ],
+    "files": [
+      {
+        "name": "messages.txt",
+        "data": "Hello\nWelcome\n"
+      }
+    ],
+    "traceNote": "Assume both lines end with a newline. Write the literal characters \\n for the newline in a stored string (e.g. Hello\\n). Write \"\" when readline() returns an empty string at end of file."
+  },
+  {
+    "challenge_id": "j277-68",
+    "language_id": "python",
+    "code": "from random import randint\nfor i in range(1, 4):\n    roll = randint(1, 6)\n    print(roll)",
+    "starter": "from random import randint\n\n# 1. Use a for loop to repeat three times.\n\n# 2. Generate a random integer between 1 and 6 and display it each time.\n",
+    "hints": [
+      "Import randint. Use range(1, 4) for exactly three iterations; 4 is excluded.",
+      "Generate randint(1, 6) inside the loop and print the result. Both dice boundaries are included."
+    ],
+    "developmentChecks": [
+      "Temporarily display the counter. Check 1, 2, 3.",
+      "Remove the temporary print. Check three integers between 1 and 6."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "2"
+        ],
+        [
+          "2",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "6",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "6"
+        ],
+        [
+          "3",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "1"
+        ]
+      ]
+    },
+    "references": [
+      {
+        "syntax": "from random import randint\nfor i in range(1, 4):\n    print(randint(2, 5))",
+        "meaning": "Three random integers; range excludes 4, randint includes 5"
+      }
+    ]
+  }
+]

@@ -10,3 +10,6 @@ Ten additional Level 1 variants: 46, 47, 48, 49, 50, 51, 54, 56, 62, 63. Python 
 
 ## Batch 04
 15 additional variants: 55, 57, 58, 59, 64, 65, 66, 69, 70, 71, 72, 73, 74, 75, 76. 44/44 standalone CPython output tests passed on the corresponding model solutions using supplied inputs and suppressed prompts. Python Boolean outputs are rendered with True/False capitalization in the Python view only. Constant names use Python uppercase convention, with matching trace column names. Trace row dimensions and line ranges checked; interactive trace accuracy and browser/clipboard behavior still require review. No central database, H446 or shared CSS edits.
+
+## Batch 05
+Six additional variants: 52, 53, 60, 61, 67, 68. Standalone CPython checks: 9 file cases (including blank lines and no final newline), 18 forced random boundary cases and 300 actual random executions, all passed. The sample files use the documented WebTigerPython/WebEduPy files message; file-system sidebar enabled and main.py pinned after acknowledgement. The sample file is loaded only on explicit confirmation because files replaces the workspace. Browser file creation/edit/save/run and evidence copying still require user verification. Trace random prompts and temporary test instructions now refer to randint. No central database or H446 edits.
