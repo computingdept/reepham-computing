@@ -428,6 +428,7 @@ $("addTest").addEventListener("click",()=>{testState().testRows.push({type:"",da
 $("revealTypes").addEventListener("click",()=>{const st=testState();st.revealTypes=!st.revealTypes;$("revealTypes").textContent=st.revealTypes?"Hide test data types":"Reveal test data types";renderTests()});
 $("refine").addEventListener("input",()=>testState().refinement=$("refine").value);
 const params=new URLSearchParams(location.search),workspace=params.get("workspace")==="1",journeyMode=params.get("journey"),legacyMode=journeyMode==="legacy",evidenceOnly=params.get("evidence")==="1"&&journeyMode!=="review"&&journeyMode!=="1",journeyPilot=workspace&&!legacyMode&&!evidenceOnly,evidencePilot=workspace&&!legacyMode&&(evidenceOnly||journeyPilot);
+let pythonPilotModule=null;
 function workspaceUrl(c,focus,construct){const q=new URLSearchParams({workspace:"1",id:c.id});if(["0","1"].includes(params.get("capture")))q.set("capture",params.get("capture"));if(legacyMode)q.set("journey","legacy");else if(journeyMode==="review"||journeyMode==="1")q.set("journey",journeyMode);else if(evidenceOnly)q.set("evidence","1");if(focus&&focus!=="all"&&matchesTopic(c,focus))q.set("focus",canonicalTopic(focus));if(construct&&construct!=="all"&&matchesConstruct(c,construct))q.set("construct",construct);return "?"+q.toString()}
 function selectedFocus(){const f=params.get("focus");return f&&matchesTopic(current,f)?canonicalTopic(f):"Mixed skills"}
 // Pilot trace tables follow one existing terminal test, not a new test case.
@@ -439,11 +440,12 @@ function notebookTrace(c){
  return null;
 }
 function notebookDocument(c,focus,date,flowchartPng="",evidence=null,editorPng=""){
+ const language=c.language_id==="python"?"Python":"ERL";
  const e=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
  const p=(v,bold=false)=>'<p style="margin:0 0 7px;line-height:1.4;">'+(bold?'<strong>'+e(v)+'</strong>':e(v))+'</p>';
  const empty=()=>'<p style="margin:0 0 9px;">&nbsp;</p>';
- const copyInstructions=editorPng?["Captured from the student editor."]:["Click inside the ERL editor.","Press Ctrl+A, then Ctrl+C.","Click in the space for your finished code and press Ctrl+V."];
- const pastePrompt=editorPng?"Screenshot of visible student code and output.":"Paste your complete ERL code here as text.";
+ const copyInstructions=editorPng?["Captured from the student editor."]:["Click inside the "+language+" editor.","Press Ctrl+A, then Ctrl+C.","Click in the space for your finished code and press Ctrl+V."];
+ const pastePrompt=editorPng?"Screenshot of visible student code and output.":"Paste your complete "+language+" code here as text.";
  const noScreenshots=editorPng?"Only visible code and output are captured.":"Do not use the Snipping Tool or paste a screenshot.";
  const copyWarning='<p style="color:#a32020;font-weight:bold;margin:0 0 8px;">'+e(noScreenshots)+'</p>';
  const givenInput=v=>'<strong style="color:#176b3a;font-weight:700;"><font color="#176b3a">'+e(v)+'</font></strong>';
@@ -463,11 +465,11 @@ function notebookDocument(c,focus,date,flowchartPng="",evidence=null,editorPng="
   const intro=heading(c.title)+p("Coding Lab ID: "+c.id+" · "+levelNames[c.level]+" · "+date)+p(c.story)+c.req.map((v,i)=>p((i+1)+". "+v)).join("");
   const flow=flowchartPng?'<p><img src="'+e(flowchartPng)+'" width="'+(c.id==="30"?260:330)+'" alt="'+e(trace?.algorithm||"Algorithm flowchart")+'" /></p>':p(trace?.algorithm||"Flowchart not yet available for this challenge.");
   const iterative=p("Syntax errors",true)+p("Errors that break the grammatical rules of a programming language.")+p('Example: Missing a closing bracket in print("Hello".')+p("List any syntax errors you found:",true)+empty()+empty()+p("Logic errors",true)+p("Errors that cause a program to produce unexpected output.")+p("Example: Using + instead of * to calculate a total cost.")+p("List any logic errors you found:",true)+empty()+empty()+p('No errors? Write "None".');
-  const finished=editorPng?p(pastePrompt,true)+'<p><img src="'+e(editorPng)+'" width="530" style="max-width:100%;height:auto;" alt="Student ERL code and output" /></p>'+p(noScreenshots):p(pastePrompt,true)+copyWarning+empty()+empty()+empty()+empty()+empty();
-  const tasks='<table border="1" cellpadding="8" cellspacing="0" width="740" style="border-collapse:collapse;width:740px;font-family:Calibri,Arial,sans-serif;font-size:12pt;"><tbody>'+task("1. Iterative testing","Identify and correct errors.",iterative)+task("2. Finished code",copyInstructions.join(" "),finished)+task("3. Final / terminal testing",evidence?"Recorded in Coding Lab. Blank entries are incomplete.":"Complete the test plan.",miniTable(headers,testRows,[16,24,26,22,12]))+task("4. Trace table",evidence?"Recorded in Coding Lab. A dash means no change or no value.":"Complete the trace table.",(trace?p(journeyPilot?"Trace the numbered program in Coding Lab.":"Study the following ERL code.")+traceCode+traceQuestion+miniTable(trace.headers,traceRows,traceWidths):p("Trace table not yet available for this challenge.")))+'</tbody></table>';
+  const finished=editorPng?p(pastePrompt,true)+'<p><img src="'+e(editorPng)+'" width="530" style="max-width:100%;height:auto;" alt="Student '+language+' code and output" /></p>'+p(noScreenshots):p(pastePrompt,true)+copyWarning+empty()+empty()+empty()+empty()+empty();
+  const tasks='<table border="1" cellpadding="8" cellspacing="0" width="740" style="border-collapse:collapse;width:740px;font-family:Calibri,Arial,sans-serif;font-size:12pt;"><tbody>'+task("1. Iterative testing","Identify and correct errors.",iterative)+task("2. Finished code",copyInstructions.join(" "),finished)+task("3. Final / terminal testing",evidence?"Recorded in Coding Lab. Blank entries are incomplete.":"Complete the test plan.",miniTable(headers,testRows,[16,24,26,22,12]))+task("4. Trace table",evidence?"Recorded in Coding Lab. A dash means no change or no value.":"Complete the trace table.",(trace?p(journeyPilot?"Trace the numbered program in Coding Lab.":"Study the following "+language+" code.")+traceCode+traceQuestion+miniTable(trace.headers,traceRows,traceWidths):p("Trace table not yet available for this challenge.")))+'</tbody></table>';
   const journeyLines=journeyPilot&&evidence?journeyEvidenceLines(evidence):[];
  const html='<html><body>'+intro+flow+tasks+journeyLines.map(v=>p(v)).join("")+heading("Teacher feedback")+empty()+'</body></html>';
-  const lines=[c.title,"Coding Lab ID: "+c.id+" · "+levelNames[c.level]+" · "+date,c.story,...c.req.map((v,i)=>(i+1)+". "+v),"",trace?.algorithm||"Flowchart not yet available for this challenge.","","1. Iterative testing","Syntax errors","Errors that break the grammatical rules of a programming language.",'Example: Missing a closing bracket in print("Hello".',"List any syntax errors you found:","","","Logic errors","Errors that cause a program to produce unexpected output.","Example: Using + instead of * to calculate a total cost.","List any logic errors you found:","","",'No errors? Write "None".',"","2. Finished code",...copyInstructions,pastePrompt,noScreenshots,"","","","3. Final / terminal testing",headers.join(" | "),...testRows.map(row=>row.join(" | ")),"","4. Trace table",...(trace?[journeyPilot?"Trace the numbered program in Coding Lab.":"Study the following ERL code.",...(journeyPilot?[]:numbered),"",trace.question,trace.headers.join(" | "),...traceRows.map(row=>row.join(" | "))]:["Trace table not yet available for this challenge."]),"","Teacher feedback",""];
+  const lines=[c.title,"Coding Lab ID: "+c.id+" · "+levelNames[c.level]+" · "+date,c.story,...c.req.map((v,i)=>(i+1)+". "+v),"",trace?.algorithm||"Flowchart not yet available for this challenge.","","1. Iterative testing","Syntax errors","Errors that break the grammatical rules of a programming language.",'Example: Missing a closing bracket in print("Hello".',"List any syntax errors you found:","","","Logic errors","Errors that cause a program to produce unexpected output.","Example: Using + instead of * to calculate a total cost.","List any logic errors you found:","","",'No errors? Write "None".',"","2. Finished code",...copyInstructions,pastePrompt,noScreenshots,"","","","3. Final / terminal testing",headers.join(" | "),...testRows.map(row=>row.join(" | ")),"","4. Trace table",...(trace?[journeyPilot?"Trace the numbered program in Coding Lab.":"Study the following "+language+" code.",...(journeyPilot?[]:numbered),"",trace.question,trace.headers.join(" | "),...traceRows.map(row=>row.join(" | "))]:["Trace table not yet available for this challenge."]),"","Teacher feedback",""];
   return {html,plain:[...lines,...journeyLines].join("\n")};
 }
 
@@ -495,7 +497,7 @@ function j277MakeEvidencePng(video,rect,cropped){
  const scale=Math.min(1,1800/w),outW=Math.round(w*scale),outH=Math.round(h*scale),pad=24,head=104;
  canvas.width=outW+pad*2;canvas.height=outH+head+pad;
  ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
- ctx.fillStyle="#215846";ctx.font="bold 18px Arial";ctx.fillText("J277 · ERL Coding Lab · Challenge "+current.id,pad,30);
+ ctx.fillStyle="#215846";ctx.font="bold 18px Arial";ctx.fillText("J277 · "+(current.language_id==="python"?"Python":"ERL")+" Coding Lab · Challenge "+current.id,pad,30);
  ctx.fillStyle="#1e302a";ctx.font="bold 23px Arial";ctx.fillText(current.title,pad,59,outW);
  ctx.fillStyle="#5b6963";ctx.font="14px Arial";ctx.fillText("Student editor and visible output · "+new Date().toLocaleDateString("en-GB"),pad,85,outW);
  ctx.drawImage(video,x,y,w,h,pad,head,outW,outH);
@@ -576,7 +578,7 @@ async function j277CompositeEvidence(c,editorBlob){
    }
    y+=14;
   }
-  text("J277 · ERL CODING LAB",{font:"bold 16px Arial",color:green,step:22});
+  text("J277 · "+(c.language_id==="python"?"PYTHON":"ERL")+" CODING LAB",{font:"bold 16px Arial",color:green,step:22});
   text(c.title,{font:"bold 28px Arial",step:35,gap:5});
   text("Challenge "+c.id+" · "+levelNames[c.level]+" · "+new Date().toLocaleDateString("en-GB"),{font:"16px Arial",color:muted,step:22,gap:12});
   text(c.story);
@@ -745,13 +747,13 @@ function requirementRow(c,r,i){
  testBtn.setAttribute("aria-label","Run and check requirement "+(i+1));testBtn.setAttribute("aria-expanded","false");testBtn.setAttribute("aria-controls",testPanel.id);
  function setPanel(which){
   hint.hidden=which!=="hint";testPanel.hidden=which!=="test";
-  if(c.id!=="30")btn.setAttribute("aria-expanded",String(!hint.hidden));
+  if(c.id!=="30"||c.language_id==="python")btn.setAttribute("aria-expanded",String(!hint.hidden));
   testBtn.setAttribute("aria-expanded",String(!testPanel.hidden));
  }
- if(c.id==="30"){btn.removeAttribute("aria-expanded");btn.setAttribute("aria-haspopup","dialog");btn.setAttribute("aria-controls","hintLesson")}
+ if(c.id==="30"&&c.language_id!=="python"){btn.removeAttribute("aria-expanded");btn.setAttribute("aria-haspopup","dialog");btn.setAttribute("aria-controls","hintLesson")}
  btn.addEventListener("click",()=>{
   const st=state();if(!st.hintsUsed)st.hintsUsed=new Set();
-  if(c.id==="30"){st.hintsUsed.add(i);setPanel("");openCafeHint(i);return}
+  if(c.id==="30"&&c.language_id!=="python"){st.hintsUsed.add(i);setPanel("");openCafeHint(i);return}
   const opening=hint.hidden;setPanel(opening?"hint":"");if(opening)st.hintsUsed.add(i);
  });
  testBtn.addEventListener("click",()=>setPanel(testPanel.hidden?"test":""));
@@ -805,12 +807,13 @@ function erlExamples(c){
  return entries;
 }
 function renderErlReference(c){
+ const language=c.language_id==="python"?"Python":"ERL";
  const list=$("erlReferenceList");$("erlReferenceStatus").textContent="";
- list.replaceChildren(...erlExamples(c).map(({syntax,meaning})=>{
+ list.replaceChildren(...(c.pythonReferences||erlExamples(c)).map(({syntax,meaning})=>{
   const row=el("div",undefined,"erl-ref-item"),content=el("div",undefined,"erl-ref-content");
   content.append(el("pre",syntax,"erl-ref-code"),el("p",meaning,"erl-ref-meaning"));
-  const btn=el("button","Copy","erl-ref-copy");btn.type="button";btn.setAttribute("aria-label","Copy ERL example: "+meaning);
-  btn.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(syntax);$("erlReferenceStatus").textContent="Copied ERL example."}catch(e){const range=document.createRange();range.selectNodeContents(content.firstChild);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);$("erlReferenceStatus").textContent="Copy the selected code using Ctrl+C or Cmd+C."}});
+  const btn=el("button","Copy","erl-ref-copy");btn.type="button";btn.setAttribute("aria-label","Copy "+language+" example: "+meaning);
+  btn.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(syntax);$("erlReferenceStatus").textContent="Copied "+language+" example."}catch(e){const range=document.createRange();range.selectNodeContents(content.firstChild);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);$("erlReferenceStatus").textContent="Copy the selected code using Ctrl+C or Cmd+C."}});
   row.append(content,btn);return row;
  }));
 }
@@ -1225,6 +1228,7 @@ function largeERLFlowchart(c){
  }catch(e){return ""}
 }
 function solutionFlowchart(c){
+ if(c.language_id==="python")return c.flow?metadataFlowchart(c.flow):"";
  const generated=generatedERLFlowchart(c);
  if(generated)return generated;
  if(c.flow)return metadataFlowchart(c.flow);
@@ -1340,7 +1344,7 @@ function labEvidence(c){
  const fresh={signature,journey:{plan:false,step:0,written:false,checked:false,copied:false},tests:c.tests.map(()=>({actual:"",result:""})),own:{data:"",expected:"",actual:"",result:""},trace:tr?tr.execution.map(()=>tr.headers.slice(1).map(()=>"")):[]};
  const text=v=>typeof v==="string"?v:"";
  try{
-  const old=JSON.parse(sessionStorage.getItem("rhs-coding-lab-evidence-v1:"+c.id)||"null");
+  const old=JSON.parse(sessionStorage.getItem("rhs-coding-lab-evidence-v1:"+c.id+(c.language_id==="python"?":python":""))||"null");
   if(old?.signature===signature){
    const clean=x=>({actual:text(x?.actual),result:text(x?.actual).trim()&&(j277CapturePilot?["Pass","Fail","Review"]:["Pass","Fail"]).includes(x?.result)?x.result:""});
    fresh.tests=fresh.tests.map((_,i)=>clean(old.tests?.[i]));
@@ -1352,7 +1356,7 @@ function labEvidence(c){
  labEvidenceCache.set(c.id,fresh);return fresh;
 }
 function saveLabEvidence(c){
- try{sessionStorage.setItem("rhs-coding-lab-evidence-v1:"+c.id,JSON.stringify(labEvidence(c)))}catch{}
+ try{sessionStorage.setItem("rhs-coding-lab-evidence-v1:"+c.id+(c.language_id==="python"?":python":""),JSON.stringify(labEvidence(c)))}catch{}
 }
 
 function j277CompareTest(expected,actual){
@@ -1443,7 +1447,7 @@ function renderLabEvidence(c){
  if(c.level>=3)groups.push(build(evidence.own,-1,true));
  root.append(...groups);}
  const old=$("workspaceTests").querySelector(".test-routine");if(old)old.hidden=true;
- const note=$("workspaceTests").querySelector(":scope > .notebook-note");if(note)note.textContent=j277CapturePilot?"Your recorded test results and visible editor screenshot are included when you Copy to OneNote.":"Your recorded test results are included when you Copy to OneNote. Paste your finished ERL code into OneNote as text.";
+ const note=$("workspaceTests").querySelector(":scope > .notebook-note");if(note)note.textContent=j277CapturePilot?"Your recorded test results and visible editor screenshot are included when you Copy to OneNote.":"Your recorded test results are included when you Copy to OneNote. Paste your finished "+(c.language_id==="python"?"Python":"ERL")+" code into OneNote as text.";
  const tr=notebookTrace(c),panel=$("labTrace"),body=panel.querySelector(".lab-trace-body");
  panel.hidden=!tr;
  if(tr){
@@ -1479,6 +1483,7 @@ function journeyRecordMatches(c,r){
 }
 async function loadJourneyAnswer(c){
  journeyAnswer=null;
+ if(c.language_id==="python"){journeyAnswer=c.pythonTraceAnswer||null;return;}
  try{const response=await fetch("../../data/database/coding_lab/qa/worked-traces-pilot.json",{cache:"no-cache"});if(!response.ok)throw Error("Answer unavailable");
  const data=await response.json(),r=data.records.find(x=>x.legacy_id===c.id);
  if(!journeyRecordMatches(c,r))throw Error("Trace answer does not match source");
@@ -1489,7 +1494,7 @@ function traceCodeImage(lines){
  const escape=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
  const width=Math.max(320,...lines.map(v=>v.length*8+56)),height=lines.length*21+20;
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'"><rect width="100%" height="100%" fill="#f1f6f3"/><g font-family="Consolas,monospace" font-size="14" fill="#172c24" xml:space="preserve">'+lines.map((line,i)=>'<text x="12" y="'+(22+i*21)+'" fill="#63756c">'+(i+1)+'</text><text x="42" y="'+(22+i*21)+'">'+escape(line)+'</text>').join("")+'</g></svg>';
- const wrap=el("div",undefined,"journey-code-image"),img=el("img");img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);img.alt="Numbered ERL trace program: "+lines.map((line,i)=>(i+1)+" "+line).join("; ");img.draggable=false;wrap.append(img);return wrap;
+ const wrap=el("div",undefined,"journey-code-image"),img=el("img");img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);img.alt="Numbered "+(current?.language_id==="python"?"Python":"ERL")+" trace program: "+lines.map((line,i)=>(i+1)+" "+line).join("; ");img.draggable=false;wrap.append(img);return wrap;
 }
 function journeyTraceInstructions(c,tr){
  const notes=["Record assigned values and outputs. Leave cells blank when there is no value to record. For condition or read-only expression columns, record the result when evaluated."];
@@ -1582,7 +1587,7 @@ function setupJourney(c){
  }
  scaffold.addEventListener("toggle",()=>{if(scaffold.open&&j.step!==c.req.length){j.step=c.req.length;saveLabEvidence(c);refreshJourney();}});
  const independent=el("details",undefined,"lab-section");independent.id="journeyYouDo";independent.append(el("summary"));setJourneyPhaseIcon(independent.firstElementChild,"independent","3. Independent practice — You Do");scaffold.after(independent);
- const write=el("div",undefined,"journey-independent-write");write.append(el("h3","Write code"),el("p","Complete the challenge in the ERL editor. Run your finished program independently.","notebook-note"));ref.querySelector("summary").textContent="ERL syntax support";ref.open=false;independent.append(write,ref,tests,trace);
+ const write=el("div",undefined,"journey-independent-write");write.append(el("h3","Write code"),el("p","Complete the challenge in the "+(c.language_id==="python"?"Python":"ERL")+" editor. Run your finished program independently.","notebook-note"));ref.querySelector("summary").textContent=(c.language_id==="python"?"Python":"ERL")+" syntax support";ref.open=false;independent.append(write,ref,tests,trace);
  tests.querySelector("summary").textContent="Test code — record results";
  trace.querySelector("summary").textContent="Trace code — check at the end";
  $("labReflection").hidden=true;
@@ -1607,7 +1612,7 @@ function show(c){
  current=c;seen.add(c.id);$("startChallenge").href=workspaceUrl(c,$("topic").value,$("construct").value);if(!states.has(c.id))states.set(c.id,{checked:c.req.map(()=>false),devChecked:c.req.map(()=>false),hints:0});
  $("number").textContent="Challenge "+c.id+" · "+levelNames[c.level];$("title").textContent=c.title;$("story").textContent=c.story;diagram(c);
  if(workspace){$("requirements").replaceChildren(...c.req.map((r,i)=>requirementRow(c,r,i)))}else{const list=el("ul",undefined,"preview-list");list.append(...c.req.map((r,i)=>requirementRow(c,r,i)));$("requirements").replaceChildren(list)}
- renderTests();if(workspace)workspaceChecklist(c);$("solution").textContent=c.code;
+ renderTests();if(workspace)workspaceChecklist(c);if(c.language_id==="python")$("solution").replaceChildren(traceCodeImage(c.code.split("\n")));else $("solution").textContent=c.code;
  setResource(null);$("revealTypes").textContent=testState().revealTypes?"Hide test data types":"Reveal test data types";$("copyStatus").textContent="";progress();hints();
 }
 function generate(){const p=eligible();if(!p.length)return;let a=p.filter(c=>!seen.has(c.id));if(!a.length){p.forEach(c=>seen.delete(c.id));a=p.filter(c=>!current||c.id!==current.id);if(!a.length)a=p}show(a[Math.floor(Math.random()*a.length)])}
@@ -1646,7 +1651,11 @@ async function initialiseCodingLab(){
  }
  try{
  refreshConstructs();
- const requested=bank.find(c=>c.id===params.get("id"));
+ let requested=bank.find(c=>c.id===params.get("id"));
+ if(requested&&journeyPilot&&params.get("python-pilot")==="1"&&["30","32","34","37","40"].includes(requested.id)&&document.documentElement.dataset.codingLabSource==="database"){
+  try{pythonPilotModule=await import("./python-pilot-integration.mjs");if(params.get("lang")==="python")requested=await pythonPilotModule.loadVariant(requested);}
+  catch(error){pythonPilotModule=null;const warning=el("p","Python preview unavailable: "+error.message+". Showing OCR ERL.","notebook-note");$("story").before(warning);}
+ }
 if(workspace&&requested){
  document.body.classList.add("workspace");document.title=requested.title+" · Coding Lab";
  $("level").value=String(requested.level);refreshConstructs();const chosenConstruct=params.get("construct");$("construct").value=constructFocus(requested).includes(chosenConstruct)?chosenConstruct:constructFocus(requested)[0];topics();if(availableTopics(requested.level,$("construct").value).includes(canonicalTopic(params.get("focus"))))$("topic").value=canonicalTopic(params.get("focus"));
@@ -1654,7 +1663,9 @@ if(workspace&&requested){
  $("splitter").hidden=false;$("editorPane").hidden=false;
  const labVisualPanel=setupLabWorkspaceSections(requested);
  if(journeyPilot)await loadJourneyAnswer(requested);
- show(requested);if(journeyPilot)setupJourney(requested);labVisualPanel.open=false;$("erlFrame").src=$("externalEditor").href;
+ show(requested);if(journeyPilot)setupJourney(requested);labVisualPanel.open=false;
+ if(pythonPilotModule){const bar=document.querySelector("#editorPane .editor-bar");const python=requested.language_id==="python";pythonPilotModule.addLanguageToggle({python,bar});if(python){pythonPilotModule.configurePythonEditor(requested,$("erlFrame"),$("externalEditor"),bar,$("labWrite").querySelector(".journey-scaffold"));const solutionPanel=el("details",undefined,"lab-section");solutionPanel.append(el("summary","Python model solution — compare after attempting"),traceCodeImage(requested.code.split("\n")));$("journeyYouDo").append(solutionPanel);}}
+ $("erlFrame").src=$("externalEditor").href;
  const split=$("splitter");
  function resize(p){p=Math.max(30,Math.min(70,Math.round(p)));document.body.style.setProperty("--left",p+"%");split.setAttribute("aria-valuenow",String(p))}
  if(journeyPilot){
