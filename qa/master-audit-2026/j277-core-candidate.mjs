@@ -25,7 +25,7 @@ for(let i=31;i<=164;i++){
 assert.ok(lessons["116"]?.objectives?.orders.includes(2));
 assert.ok(lessons["116"]?.new_learning?.orders.includes(2));
 const proof={course:"J277",status:"candidate_review_only",baseline:"f679f96945745fd86b686ccf3cd82ad9a243ce50",lessons};
-fs.writeFileSync("data/database/j277-core-placement-register.json",JSON.stringify(proof,null,2)+"\n");
+assert.deepEqual(JSON.parse(fs.readFileSync("data/database/j277-core-placement-register.json","utf8")),proof,"Frozen original placements differ");
 fs.mkdirSync("qa-output/j277-core-connections",{recursive:true});
 fs.writeFileSync("qa-output/j277-core-connections/placement-register.json",JSON.stringify(proof,null,2)+"\n");
 console.log("J277_CORE_CANDIDATE "+JSON.stringify({generatedRoutes:134,registeredRoutes:Object.keys(lessons).length,counts,held:holds,lesson116:lessons["116"]}));

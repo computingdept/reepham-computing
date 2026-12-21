@@ -3560,7 +3560,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
      await ensureDetailedIdoRenderer(data);
      let coreProjection=null,coreApply=null;
      const flags=new URLSearchParams(location.search);
-     if(flags.get("j277-central-core")==="1"&&flags.get("central-delivery")!=="1"&&!data.isAssessment&&n>=31&&n<=164){
+     if(flags.get("j277-central-core")!=="0"&&flags.get("central-delivery")!=="1"&&!data.isAssessment&&n>=31&&n<=164){
        try{
          const core=await import("/data/database/central-j277-core-connection.mjs");
          const names=Object.keys(core.coreFields);
