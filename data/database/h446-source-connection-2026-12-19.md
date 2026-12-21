@@ -156,16 +156,16 @@ Pending = no specific evidence reviewed against this acceptance criterion yet; n
 | Component | Extracted | Connected | Activated | Verified | Evidence / blocker |
 | --- | --- | --- | --- | --- | --- |
 | Do Now | Pass | Partial | Partial | Pending | Four structured records H446-L116-Q1–Q4; default classroom adapter exists; Learn selects Q1–Q3 only, retains different authored Q4. |
-| Objectives | Pass | Partial | Partial | Pending | Three records, exact authored hash verified. Default core path exists; Learn carries objective metadata. Actual L116 runtime/cascade untested. |
+| Objectives | Pass | Pass (order 3) | Pass (order 3) | Partial (1/3) | Normal classroom objective 3 mutation and restoration passed; other two unchanged, not individually mutated. Run 50774634469. |
 | New Learning | Partial | Partial | Partial | Pending | Orders 2–4 have text; order 1 reference visual metadata only. Learn exact map 1.3=4; other blocks authored. |
 | I Do | Partial | Pending | Pending | Pending | One example-stage record 1:1 including SVG metadata; exact runtime slot and media dependency not proven. |
 | We Do | Partial | Pending | Pending | Pending | Three example-stage records 1:1–3 with visual metadata; actual runtime placement not proven. |
 | You Do | Pass | Pending | Pending | Pending | Three paired inline captured Q/A records H446-116-YD-01–03; bank/render relationship unproven. Learn Q2 wording differs. |
 | Vocabulary | Pass | Partial | Partial | Pending | Four terms and recall prompts captured. Learn maps only orders 2 and 3 to existing glossary items. |
-| Exit Ticket | Partial | Partial | Partial | Pending | Proposed exit_tickets record exists; ordinary summary uses lessons/objectives/vocabulary rather than this table. Original T/F and answer ownership to verify. |
-| Learn | Partial | Partial | Partial | Pending | Five register stages; Q1–Q3, objective metadata, one knowledge block and two glossary items selected; Q4, examples, mastery questions and review remain authored. |
+| Exit Ticket | Partial | Partial | Partial | Partial | Ordinary exit recap updated from objective 3 and restored; original T/F and answer ownership remains unverified. Run 50774634469. |
+| Learn | Partial | Partial | Partial | Partial | Ordinary route active; objective-3 metadata changed and restored, but displayed teaching text did not change. Separate New Learning record requires separate identity test. Q4 and other retained sources still held. Run 50774634469. |
 | Print (deferred) | Partial | Partial | Deferred | Deferred | Explicitly excluded from current online acceptance by Jerome. Existing source-export evidence and published editions retained; actual PDF cascade to be addressed later. |
-| Revision | Pending | Pending | Pending | Pending | Normal hub links existing unit 1.2 PDF and separate practice; exact L116 guide source/consumer and mutation not established. |
+| Revision | Pending | Pending | Pending | Pending | Existing section 1.2 practice did not request objectives.csv or change visible text; this does not establish the newer guide's actual source or dependency. Run 50774634469. |
 
 **Next action:** read the exact current L116 source and existing records, and establish the baseline using prior evidence where applicable. Start only with this lesson; do not resume standalone Print rollout or other curriculum work. No sign-off until the four criteria are evidenced for the relevant resource and scope.
 
@@ -190,3 +190,9 @@ Next: one isolated L116 objective-3 mutation using normal classroom route, ordin
 Jerome explicitly requests: skip Print for now; it will be added later. The current Lesson 116 acceptance scope is ordinary classroom phases, Learn and Revision only. Print is deferred, not passed and not a blocker for online acceptance. Preserve existing PDFs, catalogue, renderer and prior Print evidence; no PDF regeneration, layout/visual selection or Print integration work until explicitly resumed. The four-status standard remains mandatory within the active scope.
 
 Objective-3 diagnostic prepared on branch `h446-116-acceptance-2026-12-21`, commit `291a29425938242fdff1ae6d4dd3730d96541f4c`, run `50774634469` (in progress when checked). Test-only workflow uses a disposable intercepted objective CSV response and compares normal classroom, exit recap, Learn metadata and visible content, and existing revision practice. It records unchanged linked file hashes only; it does not regenerate Print. No runtime or teaching-content edits in this checkpoint. Report actual online evidence and blockers next; no further Print checks required for acceptance. Existing revision practice is not automatically evidence of the new guide cascade.
+
+### L116 objective-3 results — 21 December 2026
+
+Run 50774634469 / job 156685547202 completed successfully. The evidence collection (not whole-lesson acceptance) proved normal classroom objective 3 changed and restored, other objectives unchanged; exit recap updated and restored; Learn default metadata updated and restored. Visible Learn stage text remained unchanged, including the original wording in a separate knowledge block: this is not proof of failed New Learning consumption, because the test changed objectives.csv, not new_learning.csv. Existing Revision Practice did not fetch the objective CSV or show changed text; the new revision guide consumer still needs identification. Media and original database bytes unchanged. Existing PDFs unchanged and Print explicitly deferred. No runtime code or content edits on Main.
+
+Clarification: previously validated whole-course integration evidence remains credited. New Learning 1,004/1,358 captured records connected within validated scope and activated on Main, with previous sampled mutations passed; this is distinct from specific L116 record acceptance. Do not reset prior completed milestones to blank or repeat blanket audits. Next targeted test: L116 new_learning.csv order 4 (Load and run), which has an explicit Learn slot mapping 1.3=4. Test actual normal classroom and Learn displayed text and relevant new revision consumer; repair only proven gaps, then log results. No Print work.
