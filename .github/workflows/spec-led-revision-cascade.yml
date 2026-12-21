@@ -1,0 +1,29 @@
+name: Specification-led revision cascade
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/spec-led-revision-cascade.yml'
+      - 'tools/revision/build-spec-led.mjs'
+      - 'tools/revision/build-*-spec-led.mjs'
+      - 'tools/revision/verify-spec-led-cascade.mjs'
+      - 'tools/revision/*-spec-led-*.json'
+      - 'data/database/new_learning.csv'
+      - 'data/database/curriculum-csv.mjs'
+      - 'docs/audits/*-spec-led-full-preview.html'
+permissions:
+  contents: read
+jobs:
+  cascade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate approved revision dependency cascade
+        run: node tools/revision/verify-spec-led-cascade.mjs
+      - name: Confirm checkout unchanged
+        run: git diff --exit-code
