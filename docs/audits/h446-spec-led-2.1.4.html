@@ -1,0 +1,284 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>H446 2.1.4 Thinking logically</title><style>.rhs-feedback-model{font-family:Arial,sans-serif;color:#111;background:#fff;padding:1rem}.rhs-feedback-answer{white-space:pre-wrap;overflow-wrap:anywhere;font-family:Kalam,'Segoe Print','Bradley Hand',cursive;font-size:clamp(20px,2.1vw,28px);line-height:1.65}.rhs-feedback-code{font-family:monospace;font-size:clamp(18px,1.7vw,25px);tab-size:4}.rhs-award-tick{color:#176b37;font-family:Arial,sans-serif;font-weight:700;white-space:nowrap}.rhs-feedback-total{font-size:.9rem;font-weight:600}.rhs-feedback-notes{border-top:1px solid #bbb;padding-top:.6rem;font-size:1rem}.rhs-feedback-notes summary{cursor:pointer;font-weight:600}.rhs-feedback-alternatives{font-size:.85rem;color:#444}
+/* Floating marks: allow normal wrapping, keep the original answer type size. */
+.rhs-feedback-answer{line-height:1.85;padding-top:.35em}.rhs-feedback-code{line-height:1.85}.rhs-feedback-code-line{display:block;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.85em}.rhs-mark-target{position:relative;display:inline;white-space:inherit}.rhs-mark-target>.rhs-award-tick{position:absolute;left:0;top:-.55em;font-size:.72em;line-height:1;user-select:none;pointer-events:none}
+/* RHSC translucent hand-drawn yellow markers, selectable text.
+   Do not override the authored Lesson 002 keyword styling. */
+:root{
+  --rhsc-central-ink-a:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%2056'%20preserveAspectRatio='none'%3E%3Cpath%20d='M3%2014%20Q55%2010%20103%2013%20T200%2011%20Q255%2013%20309%2011%20T397%2013%20L399%2043%20Q339%2047%20274%2044%20Q208%2047%20138%2045%20T3%2046Z'%20fill='%23FFF44F'%20fill-opacity='.86'/%3E%3C/svg%3E");
+  --rhsc-central-ink-b:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%2056'%20preserveAspectRatio='none'%3E%3Cpath%20d='M0%2016%20Q66%2011%20121%2014%20Q173%2010%20230%2013%20T397%2010%20L399%2046%20Q336%2043%20280%2047%20T140%2045%20Q70%2048%202%2044Z'%20fill='%23FFF557'%20fill-opacity='.87'/%3E%3C/svg%3E");
+  --rhsc-central-ink-c:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%2056'%20preserveAspectRatio='none'%3E%3Cpath%20d='M3%2012%20Q76%2014%20133%2010%20T262%2013%20Q333%209%20396%2014%20L397%2044%20Q333%2048%20262%2044%20T126%2046%20Q55%2043%202%2046Z'%20fill='%23FFF14B'%20fill-opacity='.82'/%3E%3C/svg%3E");
+}
+mark.rhsc-shared-keyword,mark.rhsc-shared-command,body #you-do mark.j277-sm-command,body[data-ks3-vocab-ready] mark.keyword{
+  background-color:transparent!important; /* Never a rectangular yellow fill */
+  background-image:var(--rhsc-central-ink-a);
+  background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+  color:#24241a;font-weight:850;padding:.02em .15em;
+  border:0;border-radius:0;box-shadow:none;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+/* Use the exact hand-painted yellow brush from J277 Code First's WRITE cue.
+   One shared marker rule covers both Procedures and Functions skills. */
+.rhsc-skills-activity mark.rhsc-skill-start{
+  display:inline-block;position:relative;isolation:isolate;z-index:0;
+  flex:none;align-self:center;vertical-align:middle;
+  margin-left:.65em;padding:0 .2em;
+  background-color:transparent!important;background-image:none!important;
+  border:0;border-radius:0;box-shadow:none;
+  color:#243d30;font:850 clamp(13px,.8em,16px)/1.25 system-ui,sans-serif;
+  letter-spacing:.025em;white-space:nowrap;
+  user-select:none;-webkit-user-select:none;
+}
+.rhsc-skills-activity mark.rhsc-skill-start::before{
+  content:'';position:absolute;z-index:-1;pointer-events:none;
+  left:-.23em;right:-.27em;top:-.19em;bottom:-.13em;
+  transform:rotate(-2.4deg);
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%2090%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M12%2027%20Q42%2014%2077%2022%20Q112%2012%20144%2017%20Q193%207%20235%2018%20Q274%208%20316%2016%20Q380%209%20424%2018%20L468%2017%20L459%2030%20Q476%2038%20467%2049%20L477%2061%20Q449%2070%20415%2066%20Q374%2078%20344%2070%20Q301%2082%20266%2075%20Q213%2084%20179%2077%20Q127%2089%2089%2079%20Q42%2087%2010%2075%20L18%2060%20L3%2053%20L14%2039%20Z%22%20fill%3D%22%23FFE84A%22%20fill-opacity%3D%22.96%22%2F%3E%3Cpath%20d%3D%22M27%2026%20Q86%2016%20139%2020%20T259%2019%20Q349%2015%20452%2023%22%20fill%3D%22none%22%20stroke%3D%22%23FFF77B%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.62%22%2F%3E%3Cpath%20d%3D%22M32%2072%20Q112%2078%20181%2073%20T340%2071%20Q405%2068%20459%2062%22%20fill%3D%22none%22%20stroke%3D%22%23EAC72E%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.32%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+}
+@media(prefers-contrast:more){
+  .rhsc-skills-activity mark.rhsc-skill-start{
+    text-decoration:underline;text-decoration-color:#8c7000;
+    text-decoration-thickness:.16em;text-underline-offset:.07em;
+  }
+  .rhsc-skills-activity mark.rhsc-skill-start::before{display:none}
+}
+#new-learning mark.rhsc-shared-keyword:nth-of-type(3n + 2),
+#i-do mark.rhsc-shared-keyword:nth-of-type(3n + 2),
+#we-do mark.rhsc-shared-keyword:nth-of-type(3n + 2){background-image:var(--rhsc-central-ink-b)}
+#new-learning mark.rhsc-shared-keyword:nth-of-type(3n),
+#i-do mark.rhsc-shared-keyword:nth-of-type(3n),
+#we-do mark.rhsc-shared-keyword:nth-of-type(3n){background-image:var(--rhsc-central-ink-c)}
+/* Highlight vocabulary preview chips on desktop and phones.
+   Lesson 002 already has its own carefully tuned manual CSS. */
+#overview:not(:has(mark.rhsc-keyword)) .rhsc-preview-term{
+  display:inline-block;background-color:transparent!important;
+  background-image:var(--rhsc-central-ink-a);
+  background-position:center;background-size:100% 100%;background-repeat:no-repeat;
+  color:#24241a;font-weight:850;padding:.12em .28em;
+  border:0;border-radius:0;box-shadow:none;
+}
+#overview:not(:has(mark.rhsc-keyword)) .rhsc-preview-term:nth-child(3n + 2){background-image:var(--rhsc-central-ink-b)}
+#overview:not(:has(mark.rhsc-keyword)) .rhsc-preview-term:nth-child(3n){background-image:var(--rhsc-central-ink-c)}
+@media(max-width:700px){
+  /* Same translucent pen stroke on phones; do not draw a solid colour block. */
+  mark.rhsc-shared-keyword,mark.rhsc-shared-command,body #you-do mark.j277-sm-command,body[data-ks3-vocab-ready] mark.keyword,
+  #overview:not(:has(mark.rhsc-keyword)) .rhsc-preview-term{background-color:transparent!important}
+}
+@media(prefers-contrast:more){
+  mark.rhsc-shared-keyword,mark.rhsc-shared-command,body #you-do mark.j277-sm-command,body[data-ks3-vocab-ready] mark.keyword,
+  #overview:not(:has(mark.rhsc-keyword)) .rhsc-preview-term{
+    background-color:transparent!important;background-image:none;outline:none;
+    text-decoration:underline;text-decoration-color:#937800;text-decoration-thickness:.15em;text-underline-offset:.06em;
+  }
+}
+/* H446 OBJECTIVES KEYWORD READABILITY · shared single source.
+   Large, responsive terms in the dedicated Objectives keyword panel.
+   Preserve the existing site font and yellow pen-stroke highlighting.
+   Staged Objectives (data-objectives-vocab), J277, and KS3 keep their
+   independently sized layouts. No answer/reveal or lesson content changes. */
+body:has(.course-back[href*="h446-hub"])
+  #overview:not([data-objectives-vocab="true"])
+  .lesson-grid13 .lesson-pane13 > .vocab-intro-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));
+  gap:clamp(10px,1.1vw,16px);
+  margin-top:clamp(12px,1.1vw,18px);
+  align-items:stretch;
+}
+body:has(.course-back[href*="h446-hub"])
+  #overview:not([data-objectives-vocab="true"])
+  .lesson-grid13 .lesson-pane13 > .vocab-intro-list > .rhsc-preview-term{
+  display:flex;
+  align-items:center;
+  justify-self:start;
+  width:max-content;
+  max-width:100%;
+  min-width:0;
+  min-height:48px;
+  padding:.22em .3em;
+  font-size:clamp(24px,2.15vw,32px);
+  line-height:1.2;
+  letter-spacing:normal;
+  white-space:normal;
+  overflow-wrap:break-word;
+  background-size:100% 76%;
+}
+/* An unpaired final term can use the full line rather than wrapping
+   awkwardly in a half-width cell. */
+body:has(.course-back[href*="h446-hub"])
+  #overview:not([data-objectives-vocab="true"])
+  .lesson-grid13 .lesson-pane13 > .vocab-intro-list > .rhsc-preview-term:last-child:nth-child(odd){
+  grid-column:1 / -1;
+}
+@media(max-width:700px){
+  body:has(.course-back[href*="h446-hub"])
+    #overview:not([data-objectives-vocab="true"])
+    .lesson-grid13 .lesson-pane13 > .vocab-intro-list{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+  body:has(.course-back[href*="h446-hub"])
+    #overview:not([data-objectives-vocab="true"])
+    .lesson-grid13 .lesson-pane13 > .vocab-intro-list > .rhsc-preview-term{
+    font-size:clamp(19px,5vw,24px);
+    min-height:46px;
+    padding:.32em .28em;
+  }
+}
+
+/* Consistent across authored Lesson 002 and shared J277/H446 rendering.
+   Preserve the original pen-stroke SVG, never the rectangular mobile fallback. */
+body #overview mark.rhsc-keyword,
+body #new-learning mark.rhsc-keyword,
+body #i-do mark.rhsc-keyword,
+body #we-do mark.rhsc-keyword,
+body #vocabulary mark.rhsc-keyword,
+body #you-do mark.j277-sm-command,
+body #overview .vocab-intro-list .vocab-tip,
+body #overview .rhsc-preview-term{
+  background-color:transparent!important;
+}
+
+/* J277 + H446 Key Vocabulary: match the large yellow Objectives term.
+   Only style the revealed answer; the existing stage/teacher controls retain
+   full ownership of when it becomes visible. Leave KS3 out of this rollout. */
+body:has(.course-back[href*="j277-hub"]) #vocabulary .vocab-answer-value,
+body:has(.course-back[href*="h446-hub"]) #vocabulary .vocab-answer-value{
+  display:block;
+  width:fit-content;
+  max-width:100%;
+  padding:.02em .14em;
+  background-color:transparent;
+  background-image:var(--rhsc-central-ink-a);
+  background-repeat:no-repeat;
+  background-position:center 68%;
+  background-size:100% 80%;
+  color:#24241a;
+  font-size:clamp(44px,4.3vw,72px);
+  font-weight:700;
+  letter-spacing:-.02em;
+  line-height:1.05;
+  overflow-wrap:anywhere;
+}
+@media(max-width:700px){
+  body:has(.course-back[href*="j277-hub"]) #vocabulary .vocab-answer-value,
+  body:has(.course-back[href*="h446-hub"]) #vocabulary .vocab-answer-value{
+    font-size:clamp(34px,7vw,48px);
+  }
+}
+@media(prefers-contrast:more){
+  body:has(.course-back[href*="j277-hub"]) #vocabulary .vocab-answer-value,
+  body:has(.course-back[href*="h446-hub"]) #vocabulary .vocab-answer-value{
+    background-image:none;
+    text-decoration:underline;
+    text-decoration-color:#937800;
+    text-decoration-thickness:.12em;
+    text-underline-offset:.07em;
+  }
+}
+@media(max-width:700px){
+  /* Keep the mobile keyword strip compact but unboxed. */
+  body #overview[data-objectives-vocab="true"] .objectives:has(mark.rhsc-keyword){
+    background:transparent!important;
+  }
+}
+
+/* Numbered courses only: identical pen stroke, blue for exam commands. */
+@media screen{
+  html[data-rhsc-page-markers] {--rhsc-command-ink:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%2056'%20preserveAspectRatio='none'%3E%3Cpath%20d='M3%2014%20Q55%2010%20103%2013%20T200%2011%20Q255%2013%20309%2011%20T397%2013%20L399%2043%20Q339%2047%20274%2044%20Q208%2047%20138%2045%20T3%2046Z'%20fill='%2399CEF5'%20fill-opacity='.86'/%3E%3C/svg%3E");}
+  html[data-rhsc-page-markers] body mark:is(.rhsc-shared-command,.j277-sm-command,.h446-youdo-command,.rhs-j277-command){
+    background-color:transparent!important;background-image:var(--rhsc-command-ink)!important;
+    background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+    color:inherit;box-shadow:none;border:0;border-radius:0;
+  }
+  html[data-rhsc-page-markers] body :is(mark,.rhsc-preview-term,.vocab-answer-value).rhsc-page-repeat{
+    background-color:transparent!important;background-image:none!important;text-decoration:none!important;
+  }
+  html[data-rhsc-page-markers] body mark.rhsc-page-repeat{font-weight:inherit!important;padding:0!important;color:inherit!important;}
+}
+@media screen and (prefers-contrast:more){
+  html[data-rhsc-page-markers] body mark:is(.rhsc-shared-command,.j277-sm-command,.h446-youdo-command,.rhs-j277-command):not(.rhsc-page-repeat){
+    background-image:none!important;text-decoration:underline;text-decoration-color:#245a91;
+  }
+}
+
+/* Shared brush fallback for older authored lesson HTML, not SVG question artwork. */
+@media screen{
+  html[data-rhsc-page-markers] body mark:is(.rhsc-keyword,.rhsc-shared-keyword):not(.rhsc-page-repeat){
+    background-color:transparent!important;background-image:var(--rhsc-central-ink-a)!important;
+    background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+    border:0;border-radius:0;box-shadow:none;box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  }
+  html[data-rhsc-page-markers] body mark.rhsc-keyword.rhsc-stroke-b:not(.rhsc-page-repeat){background-image:var(--rhsc-central-ink-b)!important}
+  html[data-rhsc-page-markers] body mark.rhsc-keyword.rhsc-stroke-c:not(.rhsc-page-repeat){background-image:var(--rhsc-central-ink-c)!important}
+}
+@media screen and (prefers-contrast:more){
+  html[data-rhsc-page-markers] body mark:is(.rhsc-keyword,.rhsc-shared-keyword):not(.rhsc-page-repeat){background-image:none!important;text-decoration:underline;text-decoration-color:#937800}
+}
+
+/* Numbered-course phase policy: plain retrieval/exit; blue only in independent exam practice. */
+@media screen{
+  html[data-rhsc-page-markers] body :is(#do-now,#exit) mark,
+  html[data-rhsc-page-markers] body #you-do mark:is(.rhsc-keyword,.rhsc-shared-keyword):not(.rhsc-policy-command),
+  html[data-rhsc-page-markers] body :is(#overview,#new-learning,#vocabulary) mark:is(.rhsc-shared-command,.j277-sm-command,.h446-youdo-command,.rhs-j277-command){background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;font-weight:inherit!important;color:inherit!important;text-decoration:none!important;}
+  html[data-rhsc-page-markers] body :is(#i-do,#we-do,#you-do) mark.rhsc-policy-command:not(.rhsc-page-repeat){background-color:transparent!important;background-image:var(--rhsc-command-ink)!important;background-repeat:no-repeat;background-position:center;background-size:100% 100%;box-shadow:none;border:0;border-radius:0;}
+}
+@media screen and (prefers-contrast:more){html[data-rhsc-page-markers] body :is(#i-do,#we-do,#you-do) mark.rhsc-policy-command:not(.rhsc-page-repeat){background-image:none!important;text-decoration:underline;text-decoration-color:#245a91}}
+/* Banded response only: reuse established student handwriting without point ticks. */
+.rhs-banded-response{color:#111;background:#fff;padding:1rem}
+.rhs-band-assessment{font-family:Arial,sans-serif;font-size:1rem;line-height:1.45;border-top:1px solid #ccc;margin-top:1rem;padding-top:.75rem}
+.rhs-band-assessment h3,.rhs-band-assessment h4{margin:.5rem 0;font-size:1rem}
+.rhs-band-caption{font-size:.9rem;color:#555;margin:.35rem 0}
+.rhs-band-ranges{border-top:1px solid #ccc;max-width:30rem;margin:.75rem 0}
+.rhs-band-row{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid #ccc;padding:.4rem .5rem}
+.rhs-band-guidance{white-space:pre-wrap;overflow-wrap:anywhere;margin:.4rem 0}
+.rhs-band-hold{font-weight:600}
+
+/* Optional teaching labels; isolated from point-marked answer styling. */
+.rhs-band-teaching-legend{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;font:14px/1.4 Arial,sans-serif;margin-bottom:.65rem;color:#333}
+.rhs-band-teaching-legend>span:first-child{font-weight:600}
+.rhs-band-tone-point{--rhs-band-label:#1d4ed8}
+.rhs-band-tone-example{--rhs-band-label:#166534}
+.rhs-band-tone-explain{--rhs-band-label:#7e22ce}
+.rhs-band-teaching-legend strong{color:var(--rhs-band-label,#111)}
+.rhs-banded-response .rhs-band-teaching-ink{line-height:1.85;padding-top:.35em}
+.rhs-band-teaching-target{position:relative;display:inline;text-decoration:underline;text-decoration-color:var(--rhs-band-label);text-underline-offset:.13em;text-decoration-thickness:1px}
+.rhs-band-teaching-target::before{content:attr(data-label);position:absolute;top:-.66em;left:0;color:var(--rhs-band-label);font:700 .57em/1 Arial,sans-serif;white-space:nowrap;pointer-events:none}
+ *{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#222;font:16px/1.55 system-ui,sans-serif}main{background:#fff;max-width:900px;margin:auto;padding:22px 30px}h1{font-size:1.7rem}h2{font-size:1.35rem;color:#245868;border-bottom:2px solid #85b9c5;padding-bottom:6px}h3{font-size:1.1rem;color:#245868}p{margin:8px 0}section{margin:30px 0}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #c9cdd0;padding:8px;text-align:left;vertical-align:top}thead th{background:#edf5f7}tbody th{width:32%}figure{margin:15px 0}figure svg{display:block;width:100%;height:auto;max-height:340px}figcaption{font-size:.85rem;color:#485457}.visual-zoom{width:100%;border:0;background:transparent;padding:0;cursor:zoom-in}.sequence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sequence-grid>div{border:1px solid #c9cdd0;padding:10px;border-radius:5px;min-width:0}.sequence-grid figure{margin:4px 0}details{border:1px solid #c9cdd0;border-radius:5px;margin:10px 0;padding:10px}summary{cursor:pointer;color:#245868;font-weight:600}.source{display:none;color:#555;font-size:.75rem}.show-sources .source{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;background:#f3f6f6;padding:12px}.worked li{margin:12px 0}.prompt{font-weight:600}.preserve{white-space:pre-wrap}.marking{font-size:.85rem;color:#555}.rhs-feedback-answer{font-size:20px;color:#111}.rhs-mark-target{background-image:var(--rhsc-central-ink-a);background-repeat:no-repeat;background-position:center;background-size:100% 100%}dialog{max-width:96vw;width:min(1000px,96vw);max-height:95vh;border:1px solid #aab9be}dialog img{display:block;width:100%;max-height:80vh;object-fit:contain}dialog::backdrop{background:#0008}@media(max-width:620px){main{padding:14px}.sequence-grid{grid-template-columns:1fr}}@media print{main{padding:0}body{background:#fff;font-size:10pt}#sources,dialog,.source{display:none!important}details>*{display:block!important}.sequence-grid{display:block}figure,tr{break-inside:avoid}h2,h3{break-after:avoid}.rhs-feedback-answer{font-size:11pt}.rhs-award-tick,.rhsc-shared-keyword,.rhs-mark-target{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body><main><p>OCR H446 · Revision · Teacher review</p><h1>2.1.4 Thinking logically</h1><button id="sources" type="button">Show source references</button><section><h2>Decisions, conditions and program flow</h2><table><thead><tr><th scope="col">Keyword</th><th scope="col">Definition</th></tr></thead><tbody><tr><th scope="row"><mark class="rhsc-shared-keyword">Decision</mark></th><td>A point where a condition determines which action is taken.<small class="source"><a href="../../../lessons/h446/lesson-241/index.html">Lesson 241</a> · vocabulary:Decision</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">Condition</mark></th><td>A Boolean test used to control a decision or repetition.<small class="source"><a href="../../../lessons/h446/lesson-241/index.html">Lesson 241</a> · vocabulary:Condition</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">Branch</mark></th><td>An instruction that changes or can change the sequence of instruction execution.<small class="source"><a href="../../../lessons/h446/lesson-241/index.html">Lesson 241</a> · vocabulary:Branch</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">Compound condition</mark></th><td>A condition combining logical expressions using AND or OR.<small class="source"><a href="../../../lessons/h446/lesson-241/index.html">Lesson 241</a> · vocabulary:Compound condition</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">Boundary value</mark></th><td>A value at the limit of a condition or permitted range.<small class="source"><a href="../../../lessons/h446/lesson-241/index.html">Lesson 241</a> · vocabulary:Boundary value</small></td></tr></tbody></table><p>A <mark class="rhsc-shared-keyword">decision</mark> chooses a <mark class="rhsc-shared-keyword">branch</mark>. If a queue is full, reject the new item and return false; otherwise insert it and return true. Explain both outcomes.<small class="source"><a href="../../../lessons/h446/lesson-241/index.html">Lesson 241</a> · new_learning:2</small></p><p>AND requires both conditions to be true. OR requires at least one. An inclusive range uses AND, because a value must meet both the lower and upper limits.<small class="source"><a href="../../../lessons/h446/lesson-241/index.html">Lesson 241</a> · new_learning:3</small></p><p>For three values a, b and c, the pairs are a+b, a+c and b+c. If all three can also be used, check a+b+c separately. Use a sequence of decisions, not a single <mark class="rhsc-shared-keyword">condition</mark> that loses track of which values are selected.<small class="source"><a href="../../../lessons/h446/lesson-241/index.html">Lesson 241</a> · new_learning:4</small></p><p>If a+b is valid, call only the supplied functions for A and B. Return true after those calls. Do not rewrite the supplied functions.<small class="source"><a href="../../../lessons/h446/lesson-241/index.html">Lesson 241</a> · new_learning:5</small></p><p>If no combination qualifies, return false without calling any supplied function. Test the lower limit, upper limit and values just outside them. Combined total In range? 39 false 40 true 45 true 46 false Decisions also determine whether a loop repeats or stops.<small class="source"><a href="../../../lessons/h446/lesson-241/index.html">Lesson 241</a> · new_learning:6</small></p><pre><code>bool valid = total &gt;= 40 &amp;&amp; total &lt;= 45;</code></pre><small class="source"><a href="../../../lessons/h446/lesson-241/index.html">Lesson 241</a> · new_learning:3:worked_text_example</small><pre><code>if (a + b &gt;= 40 &amp;&amp; a + b &lt;= 45) {
+    UseA();
+    UseB();
+    return true;
+}</code></pre><small class="source"><a href="../../../lessons/h446/lesson-241/index.html">Lesson 241</a> · new_learning:5:worked_text_example</small><figure data-asset-id="4537b073b41dffab576aa6e0"><button type="button" class="visual-zoom" aria-label="Enlarge diagram"><svg class="h13-svg" viewBox="0 0 400 116" role="img" aria-label="Number line: 40 through 45 inclusive are valid; 39 and 46 are invalid"><path d="M28 65H372" stroke="#222" stroke-width="2"/><path d="M77 65H323" stroke="#222" stroke-width="7"/><g fill="#fff" stroke="#222" stroke-width="2"><circle cx="28" cy="65" r="5"/><circle cx="372" cy="65" r="5"/></g><g fill="#222"><circle cx="77" cy="65" r="6"/><circle cx="323" cy="65" r="6"/></g><g fill="#222" font-family="Arial" font-size="16" text-anchor="middle"><text x="28" y="91">39</text><text x="77" y="91">40</text><text x="323" y="91">45</text><text x="372" y="91">46</text><text x="200" y="35">Accepted range</text></g></svg></button><figcaption>Number line: 40 through 45 inclusive are valid; 39 and 46 are invalid<small class="source"><a href="../../../lessons/h446/lesson-241/index.html">Lesson 241</a> · visual_assets:4537b073b41dffab576aa6e0</small></figcaption></figure><h3>Worked examples</h3><article class="worked"><p class="prompt">Write Dispatch(a, b, c) to send two or three loads with a combined mass of 18–22 kg inclusive.Supplied functions: SendA(), SendB(), SendC(). Call only the functions corresponding to the selected loads. Return true if sent, otherwise false. No single load qualifies.Check AB, AC, BC and ABC.</p><details><summary>Reveal worked solution</summary><ol><li><b>Identify parameters and selection</b><p>bool Dispatch(int a, int b, int c) { if (a + b &gt;= 18 &amp;&amp; a + b &lt;= 22) {Three integer parameters. The combined value must meet both limits. Include equality.</p><pre><code>bool Dispatch(int a, int b, int c) {
+    if (a + b &gt;= 18 &amp;&amp; a + b &lt;= 22) {</code></pre><small class="source"><a href="../../../lessons/h446/lesson-241/index.html">Lesson 241</a> · i_do:1:1</small></li><li><b>Check all pairs</b><p> if (a + b &gt;= 18 &amp;&amp; a + b &lt;= 22) { SendA(); SendB(); return true; } else if (a + c &gt;= 18 &amp;&amp; a + c &lt;= 22) { SendA(); SendC(); return true; } else if (b + c &gt;= 18 &amp;&amp; b + c &lt;= 22) { SendB(); SendC(); return true; }Check A+B, A+C and B+C. A successful branch calls the corresponding supplied functions and returns true.</p><pre><code>    if (a + b &gt;= 18 &amp;&amp; a + b &lt;= 22) {
+        SendA(); SendB();
+        return true;
+    }
+    else if (a + c &gt;= 18 &amp;&amp; a + c &lt;= 22) {
+        SendA(); SendC();
+        return true;
+    }
+    else if (b + c &gt;= 18 &amp;&amp; b + c &lt;= 22) {
+        SendB(); SendC();
+        return true;
+    }</code></pre><small class="source"><a href="../../../lessons/h446/lesson-241/index.html">Lesson 241</a> · i_do:1:2</small></li><li><b>Check all three and failure</b><p> else if (a + b + c &gt;= 18 &amp;&amp; a + b + c &lt;= 22) { SendA(); SendB(); SendC(); return true; } return false; }Check A+B+C if no pair works. If every condition fails, return false.</p><pre><code>    else if (a + b + c &gt;= 18 &amp;&amp; a + b + c &lt;= 22) {
+        SendA(); SendB(); SendC();
+        return true;
+    }
+    return false;
+}</code></pre><small class="source"><a href="../../../lessons/h446/lesson-241/index.html">Lesson 241</a> · i_do:1:3</small></li><li><b>Trace boundary cases</b><p>Each branch returns immediately, so at most one combination is dispatched.</p><table><thead><tr><th>A, B, C</th><th>Calls</th><th>Return</th></tr></thead><tbody><tr><td>9, 9, 1</td><td>A, B</td><td>true</td></tr><tr><td>11, 11, 1</td><td>A, B</td><td>true</td></tr><tr><td>6, 6, 6</td><td>A, B, C</td><td>true</td></tr><tr><td>5, 5, 5</td><td>None</td><td>false</td></tr></tbody></table><small class="source"><a href="../../../lessons/h446/lesson-241/index.html">Lesson 241</a> · i_do:1:4</small></li></ol></details></article></section><section><h2>Tracing decisions and testing boundaries</h2><table><thead><tr><th scope="col">Keyword</th><th scope="col">Definition</th></tr></thead><tbody><tr><th scope="row"><mark class="rhsc-shared-keyword">Boolean expression</mark></th><td>An expression that evaluates to true or false.<small class="source"><a href="../../../lessons/h446/lesson-063/index.html">Lesson 063</a> · vocabulary:Boolean expression</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">Branching</mark></th><td>Choosing which instructions to execute according to a condition.<small class="source"><a href="../../../lessons/h446/lesson-063/index.html">Lesson 063</a> · vocabulary:Branching</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">Boundary test</mark></th><td>A test using values at or immediately next to the limits of a valid range.<small class="source"><a href="../../../lessons/h446/lesson-063/index.html">Lesson 063</a> · vocabulary:Boundary test</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">Logical operators</mark></th><td>Operators that combine or negate Boolean values, such as AND, OR and NOT.<small class="source"><a href="../../../lessons/h446/lesson-063/index.html">Lesson 063</a> · vocabulary:Logical operators</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">Truth table</mark></th><td>A table showing the output for every possible combination of Boolean inputs.<small class="source"><a href="../../../lessons/h446/lesson-063/index.html">Lesson 063</a> · vocabulary:Truth table</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">Thinking logically</mark></th><td>Identifying decisions, their conditions and their effect on program flow.<small class="source"><a href="../../../lessons/h446/lesson-063/index.html">Lesson 063</a> · vocabulary:Thinking logically</small></td></tr></tbody></table><p>A school assessment system receives a mark and returns a category. Each decision is a Boolean condition. Predict: What range of marks is valid? The first condition is true when mark is below 0 OR above 100. Return Invalid; otherwise continue. Predict: What would happen with 101? For a valid mark, test mark ≥ 70 before mark ≥ 40. A true result returns High. Predict: Which condition is checked next for 69? If the previous condition was false, test mark ≥ 40. True returns Pass (40–69). Predict: What remains when this condition is false? A valid mark below 40 returns Below pass. Test boundaries: −1, 0, 39, 40, 69, 70, 100, 101.<small class="source"><a href="../../../lessons/h446/lesson-063/index.html">Lesson 063</a> · new_learning:1</small></p><pre><code>static string Grade(int mark){
+ if(mark&lt;0 || mark&gt;100)return &quot;Invalid&quot;;
+ if(mark&gt;=70)return &quot;High&quot;;
+ if(mark&gt;=40)return &quot;Pass&quot;;
+ return &quot;Below pass&quot;;
+}
+// Grade(70) -&gt; High; Grade(39) -&gt; Below pass.</code></pre><small class="source"><a href="../../../lessons/h446/lesson-063/index.html">Lesson 063</a> · new_learning:6:worked_text_example</small><figure data-asset-id="397b76c293fdc2cfee96e0d3"><button type="button" class="visual-zoom" aria-label="Enlarge diagram"><svg class="h13-svg" viewBox="0 0 760 638" role="img" aria-label="Complete the decision path: A valid mark below 40 returns Below pass. Test boundaries: −1, 0, 39, 40, 69, 70, 100, 101."><defs><marker id="nl063space4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.3" markerHeight="4.3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#111111"/></marker></defs><rect width="760" height="638" fill="#ffffff"/><g font-family="Arial,sans-serif"><rect x="145" y="10" width="170" height="38" rx="19" fill="#ffffff" stroke="#111111" stroke-width="2.3"/><text x="230" y="38" text-anchor="middle" font-size="27" font-weight="700" fill="#111111">Start</text><path d="M230 48V72" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#nl063space4)"/><path d="M125.5 72H360.5L334.5 116H99.5Z" fill="#ffffff" stroke="#111111" stroke-width="2.3"/><text x="230" y="103" text-anchor="middle" font-size="27" font-weight="400" fill="#111111">Receive mark</text><path d="M230 116V140" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#nl063space4)"/><path d="M230 140L395 184L230 228L65 184Z" fill="#ffffff" stroke="#111111" stroke-width="2.3"/><text x="230" y="181" text-anchor="middle" font-size="28" font-weight="400" fill="#111111">mark &lt; 0 ||</text><text x="230" y="207" text-anchor="middle" font-size="27" font-weight="400" fill="#111111">mark &gt; 100?</text><path d="M395 184H469" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#nl063space4)"/><text x="432" y="173" text-anchor="middle" font-size="23" font-weight="400" fill="#111111">Yes</text><path d="M482 162H716L690 206H456Z" fill="#ffffff" stroke="#111111" stroke-width="2.3"/><text x="586" y="193" text-anchor="middle" font-size="27" font-weight="400" fill="#111111">return &quot;Invalid&quot;</text><path d="M230 228V262" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#nl063space4)"/><text x="267" y="252" text-anchor="middle" font-size="24" font-weight="400" fill="#111111">No</text><path d="M230 262L395 306L230 350L65 306Z" fill="#ffffff" stroke="#111111" stroke-width="2.3"/><text x="230" y="315" text-anchor="middle" font-size="28" font-weight="400" fill="#111111">mark &gt;= 70?</text><path d="M395 306H469" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#nl063space4)"/><text x="432" y="295" text-anchor="middle" font-size="23" font-weight="400" fill="#111111">Yes</text><path d="M482 284H716L690 328H456Z" fill="#ffffff" stroke="#111111" stroke-width="2.3"/><text x="586" y="315" text-anchor="middle" font-size="27" font-weight="400" fill="#111111">return &quot;High&quot;</text><path d="M230 350V384" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#nl063space4)"/><text x="267" y="374" text-anchor="middle" font-size="24" font-weight="400" fill="#111111">No</text><path d="M230 384L395 428L230 472L65 428Z" fill="#ffffff" stroke="#111111" stroke-width="2.3"/><text x="230" y="437" text-anchor="middle" font-size="28" font-weight="400" fill="#111111">mark &gt;= 40?</text><path d="M395 428H469" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#nl063space4)"/><text x="432" y="417" text-anchor="middle" font-size="23" font-weight="400" fill="#111111">Yes</text><path d="M482 406H716L690 450H456Z" fill="#ffffff" stroke="#111111" stroke-width="2.3"/><text x="586" y="437" text-anchor="middle" font-size="27" font-weight="400" fill="#111111">return &quot;Pass&quot;</text><path d="M230 472V504" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#nl063space4)"/><text x="267" y="495" text-anchor="middle" font-size="24" font-weight="400" fill="#111111">No</text><path d="M83 504H403L377 548H57Z" fill="#ffffff" stroke="#111111" stroke-width="3.8"/><text x="230" y="535" text-anchor="middle" font-size="27" font-weight="700" fill="#111111">return &quot;Below pass&quot;</text><path d="M230 548V570" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/><path d="M703 184H740" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/><path d="M703 306H740" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/><path d="M703 428H740" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/><path d="M740 184V570H230" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/><circle cx="230" cy="570" r="3.2" fill="#111111"/><path d="M230 570V589" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#nl063space4)"/><rect x="145" y="589" width="170" height="38" rx="19" fill="#ffffff" stroke="#111111" stroke-width="2.3"/><text x="230" y="617" text-anchor="middle" font-size="27" font-weight="700" fill="#111111">End</text></g></svg></button><figcaption>Complete the decision path: A valid mark below 40 returns Below pass. Test boundaries: −1, 0, 39, 40, 69, 70, 100, 101.<small class="source"><a href="../../../lessons/h446/lesson-063/index.html">Lesson 063</a> · visual_assets:397b76c293fdc2cfee96e0d3</small></figcaption></figure><h3>Worked examples</h3><article class="worked"><p class="prompt">Trace the assessment bonus program.Record variable assignments and output in execution order.</p><pre><code>int mark = 65;
+int bonus = 10;
+string grade = &quot;Pass&quot;;
+mark = mark + bonus;
+if (mark &gt;= 70)
+{
+    grade = &quot;High&quot;;
+}
+Console.WriteLine(grade);</code></pre><details><summary>Reveal worked solution</summary><ol><li><b>Initialise mark</b><p>Record 65 in mark.</p><figure data-asset-id="ed3c85309d2edb8080244bf7"><button type="button" class="visual-zoom" aria-label="Enlarge diagram"><svg class="h13-svg" viewBox="0 0 640 316" role="img" aria-label="Trace table: mark = 65" data-classroom-zoom=""><rect width="640" height="316" fill="#fff"/><rect x="10" y="10" width="620" height="44" fill="#f0f0f0"/><g stroke="#111" stroke-width="1.5" fill="none"><rect x="10" y="10" width="620" height="296"/><path d="M165 10V306"/><path d="M320 10V306"/><path d="M475 10V306"/><path d="M10 54H630"/><path d="M10 96H630"/><path d="M10 138H630"/><path d="M10 180H630"/><path d="M10 222H630"/><path d="M10 264H630"/></g><text x="87.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">mark</text><text x="242.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">bonus</text><text x="397.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">grade</text><text x="552.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">Output</text><text x="87.5" y="83" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">65</text></svg></button><figcaption>Trace table: mark = 65<small class="source"><a href="../../../lessons/h446/lesson-063/index.html">Lesson 063</a> · visual_assets:ed3c85309d2edb8080244bf7</small></figcaption></figure><small class="source"><a href="../../../lessons/h446/lesson-063/index.html">Lesson 063</a> · i_do:1:1</small></li><li><b>Initialise bonus</b><p>Record 10 in bonus.</p><figure data-asset-id="7e841096b3a9b6093aab7e9b"><button type="button" class="visual-zoom" aria-label="Enlarge diagram"><svg class="h13-svg" viewBox="0 0 640 316" role="img" aria-label="Trace table: mark = 65; bonus = 10" data-classroom-zoom=""><rect width="640" height="316" fill="#fff"/><rect x="10" y="10" width="620" height="44" fill="#f0f0f0"/><g stroke="#111" stroke-width="1.5" fill="none"><rect x="10" y="10" width="620" height="296"/><path d="M165 10V306"/><path d="M320 10V306"/><path d="M475 10V306"/><path d="M10 54H630"/><path d="M10 96H630"/><path d="M10 138H630"/><path d="M10 180H630"/><path d="M10 222H630"/><path d="M10 264H630"/></g><text x="87.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">mark</text><text x="242.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">bonus</text><text x="397.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">grade</text><text x="552.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">Output</text><text x="87.5" y="83" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">65</text><text x="242.5" y="125" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">10</text></svg></button><figcaption>Trace table: mark = 65; bonus = 10<small class="source"><a href="../../../lessons/h446/lesson-063/index.html">Lesson 063</a> · visual_assets:7e841096b3a9b6093aab7e9b</small></figcaption></figure><small class="source"><a href="../../../lessons/h446/lesson-063/index.html">Lesson 063</a> · i_do:1:2</small></li><li><b>Initialise grade</b><p>Record Pass in grade.</p><figure data-asset-id="b5b5f1a7e1a8fd1bbdad2eee"><button type="button" class="visual-zoom" aria-label="Enlarge diagram"><svg class="h13-svg" viewBox="0 0 640 316" role="img" aria-label="Trace table: mark = 65; bonus = 10; grade = Pass" data-classroom-zoom=""><rect width="640" height="316" fill="#fff"/><rect x="10" y="10" width="620" height="44" fill="#f0f0f0"/><g stroke="#111" stroke-width="1.5" fill="none"><rect x="10" y="10" width="620" height="296"/><path d="M165 10V306"/><path d="M320 10V306"/><path d="M475 10V306"/><path d="M10 54H630"/><path d="M10 96H630"/><path d="M10 138H630"/><path d="M10 180H630"/><path d="M10 222H630"/><path d="M10 264H630"/></g><text x="87.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">mark</text><text x="242.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">bonus</text><text x="397.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">grade</text><text x="552.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">Output</text><text x="87.5" y="83" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">65</text><text x="242.5" y="125" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">10</text><text x="397.5" y="167" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">Pass</text></svg></button><figcaption>Trace table: mark = 65; bonus = 10; grade = Pass<small class="source"><a href="../../../lessons/h446/lesson-063/index.html">Lesson 063</a> · visual_assets:b5b5f1a7e1a8fd1bbdad2eee</small></figcaption></figure><small class="source"><a href="../../../lessons/h446/lesson-063/index.html">Lesson 063</a> · i_do:1:3</small></li><li><b>Apply the bonus</b><p>65 + 10 gives 75. Record the new value of mark.</p><figure data-asset-id="ab7bfdd87f4d6736edb3d81a"><button type="button" class="visual-zoom" aria-label="Enlarge diagram"><svg class="h13-svg" viewBox="0 0 640 316" role="img" aria-label="Trace table: mark = 65; bonus = 10; grade = Pass; mark = 75" data-classroom-zoom=""><rect width="640" height="316" fill="#fff"/><rect x="10" y="10" width="620" height="44" fill="#f0f0f0"/><g stroke="#111" stroke-width="1.5" fill="none"><rect x="10" y="10" width="620" height="296"/><path d="M165 10V306"/><path d="M320 10V306"/><path d="M475 10V306"/><path d="M10 54H630"/><path d="M10 96H630"/><path d="M10 138H630"/><path d="M10 180H630"/><path d="M10 222H630"/><path d="M10 264H630"/></g><text x="87.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">mark</text><text x="242.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">bonus</text><text x="397.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">grade</text><text x="552.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">Output</text><text x="87.5" y="83" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">65</text><text x="242.5" y="125" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">10</text><text x="397.5" y="167" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">Pass</text><text x="87.5" y="209" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">75</text></svg></button><figcaption>Trace table: mark = 65; bonus = 10; grade = Pass; mark = 75<small class="source"><a href="../../../lessons/h446/lesson-063/index.html">Lesson 063</a> · visual_assets:ab7bfdd87f4d6736edb3d81a</small></figcaption></figure><small class="source"><a href="../../../lessons/h446/lesson-063/index.html">Lesson 063</a> · i_do:1:4</small></li><li><b>Evaluate the condition</b><p>75 &gt;= 70 is True. Follow the selection branch. No variable changes yet, so do not add a trace-table row.</p><figure data-asset-id="a99e65a05389a2b2f173c233"><button type="button" class="visual-zoom" aria-label="Enlarge diagram"><svg class="h13-svg" viewBox="0 0 640 316" role="img" aria-label="Trace table: mark = 65; bonus = 10; grade = Pass; mark = 75" data-classroom-zoom=""><rect width="640" height="316" fill="#fff"/><rect x="10" y="10" width="620" height="44" fill="#f0f0f0"/><g stroke="#111" stroke-width="1.5" fill="none"><rect x="10" y="10" width="620" height="296"/><path d="M165 10V306"/><path d="M320 10V306"/><path d="M475 10V306"/><path d="M10 54H630"/><path d="M10 96H630"/><path d="M10 138H630"/><path d="M10 180H630"/><path d="M10 222H630"/><path d="M10 264H630"/></g><text x="87.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">mark</text><text x="242.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">bonus</text><text x="397.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">grade</text><text x="552.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">Output</text><text x="87.5" y="83" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">65</text><text x="242.5" y="125" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">10</text><text x="397.5" y="167" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">Pass</text><text x="87.5" y="209" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">75</text></svg></button><figcaption>Trace table: mark = 65; bonus = 10; grade = Pass; mark = 75<small class="source"><a href="../../../lessons/h446/lesson-063/index.html">Lesson 063</a> · visual_assets:a99e65a05389a2b2f173c233</small></figcaption></figure><small class="source"><a href="../../../lessons/h446/lesson-063/index.html">Lesson 063</a> · i_do:1:5</small></li><li><b>Update grade</b><p>The selected statement assigns High to grade.</p><figure data-asset-id="907d5f77fcc8dc3a8ecfb086"><button type="button" class="visual-zoom" aria-label="Enlarge diagram"><svg class="h13-svg" viewBox="0 0 640 316" role="img" aria-label="Trace table: mark = 65; bonus = 10; grade = Pass; mark = 75; grade = High" data-classroom-zoom=""><rect width="640" height="316" fill="#fff"/><rect x="10" y="10" width="620" height="44" fill="#f0f0f0"/><g stroke="#111" stroke-width="1.5" fill="none"><rect x="10" y="10" width="620" height="296"/><path d="M165 10V306"/><path d="M320 10V306"/><path d="M475 10V306"/><path d="M10 54H630"/><path d="M10 96H630"/><path d="M10 138H630"/><path d="M10 180H630"/><path d="M10 222H630"/><path d="M10 264H630"/></g><text x="87.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">mark</text><text x="242.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">bonus</text><text x="397.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">grade</text><text x="552.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">Output</text><text x="87.5" y="83" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">65</text><text x="242.5" y="125" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">10</text><text x="397.5" y="167" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">Pass</text><text x="87.5" y="209" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">75</text><text x="397.5" y="251" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">High</text></svg></button><figcaption>Trace table: mark = 65; bonus = 10; grade = Pass; mark = 75; grade = High<small class="source"><a href="../../../lessons/h446/lesson-063/index.html">Lesson 063</a> · visual_assets:907d5f77fcc8dc3a8ecfb086</small></figcaption></figure><small class="source"><a href="../../../lessons/h446/lesson-063/index.html">Lesson 063</a> · i_do:1:6</small></li><li><b>Record output</b><p>Console.WriteLine displays High. Record it in Output.</p><figure data-asset-id="5f0e9fa78380a9643630578e"><button type="button" class="visual-zoom" aria-label="Enlarge diagram"><svg class="h13-svg" viewBox="0 0 640 316" role="img" aria-label="Trace table: mark = 65; bonus = 10; grade = Pass; mark = 75; grade = High; Output = High" data-classroom-zoom=""><rect width="640" height="316" fill="#fff"/><rect x="10" y="10" width="620" height="44" fill="#f0f0f0"/><g stroke="#111" stroke-width="1.5" fill="none"><rect x="10" y="10" width="620" height="296"/><path d="M165 10V306"/><path d="M320 10V306"/><path d="M475 10V306"/><path d="M10 54H630"/><path d="M10 96H630"/><path d="M10 138H630"/><path d="M10 180H630"/><path d="M10 222H630"/><path d="M10 264H630"/></g><text x="87.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">mark</text><text x="242.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">bonus</text><text x="397.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">grade</text><text x="552.5" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#111">Output</text><text x="87.5" y="83" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">65</text><text x="242.5" y="125" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">10</text><text x="397.5" y="167" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">Pass</text><text x="87.5" y="209" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">75</text><text x="397.5" y="251" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">High</text><text x="552.5" y="293" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="400" fill="#111">High</text></svg></button><figcaption>Trace table: mark = 65; bonus = 10; grade = Pass; mark = 75; grade = High; Output = High<small class="source"><a href="../../../lessons/h446/lesson-063/index.html">Lesson 063</a> · visual_assets:5f0e9fa78380a9643630578e</small></figcaption></figure><small class="source"><a href="../../../lessons/h446/lesson-063/index.html">Lesson 063</a> · i_do:1:7</small></li></ol></details></article></section><section><h2>Exam practice</h2><article class="question"><p class="preserve">A school runs a two-player card-game app using a pack of 52 cards (four suits, values 1–13). Each player receives seven cards; the remainder stay in a deck. Players take turns playing a card of the SAME suit OR number as the most recently played card. The first player with no cards wins.
+
+Describe the selection tests that canPlay must perform and the Boolean result in each case. [3]</p><details><summary>Reveal model answer</summary><div class="rhs-feedback-model"><div class="rhs-feedback-answer ">If the selected card has the <span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="Suit match, one mark" title="Suit match">✓</span>same suit as the last card, return true</span>. Otherwise, if the <span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="Number match, one mark" title="Number match">✓</span>numbers match, return true</span>. If <span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="Neither match, one mark" title="Neither match">✓</span>neither matches, return false</span>.</div><p class="rhs-feedback-total">3/3 illustrative model marks · not automated grading</p></div><p class="marking">Credit suit-match true, number-match true, neither-match false; equivalent OR valid.</p></details><small class="source">RHS-H446-321</small></article></section><p>Selected existing central records and original artwork. Teacher-review draft.</p></main><dialog id="zoom"><button type="button">Close ×</button><img alt="Enlarged diagram"></dialog><script>document.getElementById("sources").onclick=function(){this.textContent=document.body.classList.toggle("show-sources")?"Hide source references":"Show source references"};const d=document.getElementById("zoom");d.querySelector("button").onclick=()=>d.close();document.querySelectorAll(".visual-zoom").forEach(b=>b.onclick=()=>{const s=b.querySelector("svg").cloneNode(true);s.setAttribute("xmlns","http://www.w3.org/2000/svg");d.querySelector("img").src="data:image/svg+xml,"+encodeURIComponent(s.outerHTML);d.showModal()});</script></body></html>
