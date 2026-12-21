@@ -101,18 +101,19 @@ function prepareH446DoNowSourceLabels(){
    immediately preceding taught lesson (course/year entries are diagnostic).
    The four-card layout, answer-stage order and Q2-Q4 stay untouched. */
 
-// Opt-in H446 only. All existing rendering/validation and published fallback
-// remain in place. Use one shared promise for the four records of this lesson.
+// Guarded H446 default. One validated snapshot for the four records; preserve
+// existing renderers and published fallback. h446-central-donow=0 rolls back.
 let h446DatabaseDoNow;
 async function h446DoNowBank(path,options,id,kind,course="h446"){
- if(course==="h446"&&new URLSearchParams(location.search).get("h446-central-donow")==="1"){
+ const n=Number(id),ordinary=Number.isInteger(n)&&n>=1&&n<=320&&n!==36&&n!==37&&!(n>=161&&n<=180);
+ if(course==="h446"&&ordinary&&new URLSearchParams(location.search).get("h446-central-donow")!=="0"){
   try{
    if(!h446DatabaseDoNow)h446DatabaseDoNow=import("/data/database/central-h446-donow-connection.mjs")
     .then(async m=>{const r=await fetch("/data/database/do_now.csv",{cache:"no-store"});if(!r.ok)throw Error("Do Now database unavailable");return m.h446DoNowBanks(await r.text(),id);});
    const result=await h446DatabaseDoNow;
    window.H446CentralDoNowReport={id,connected:result.connected,authored:result.authored};
    return result.banks[kind];
-  }catch(error){window.H446CentralDoNowReport={id,error:String(error.message)};console.warn("H446 Do Now database preview retained published source:",error);}
+  }catch(error){window.H446CentralDoNowReport={id,error:String(error.message)};console.warn("H446 Do Now database retained published source:",error);}
  }
  const response=await fetch(path,options);if(!response.ok)throw Error("Published question source unavailable");
  return response.json();
