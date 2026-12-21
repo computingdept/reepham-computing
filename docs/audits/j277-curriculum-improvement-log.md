@@ -77,6 +77,22 @@ Guide: [1.3 preview](j277-spec-led-1.3.html) · Local teacher review approved.
 | 1.3.2 | Layering explanation does not explicitly state two benefits of dividing protocol functions into layers. | Review existing explanations against the selected question RHS-J277-063; do not add new teaching content in this build. | Review | Open |
 | 1.3.2 | No registered revision-use SVG selected for wired/wireless or protocol layers. | Review existing registered artwork for suitability; retain text and worked models for now. | Low | Open |
 
+### 21 December 2026 — cross-resource review checkpoint (1.3)
+
+OCR J277 v3.1 May 2026, printed pages 10–11 ([specification](https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf#page=12)). Reviewed New Learning for 021–029 and 133–136, sampled I Do/We Do records, 1.3 revision manifest, Skills Hub mappings and DNS/protocol activity sources. Compared layering with official [June 2023 Q2(a)(ii) mark scheme](https://www.ocr.org.uk/Images/704882-mark-scheme-computer-systems.pdf#page=10), linked to RHS-J277-063.
+
+| Issue | Evidence | Disposition |
+| --- | --- | --- |
+| Network types/performance/models | 021, 022, 133, 136 cover network types, sharing roles, demand and bandwidth; 022 guided comparison differentiates central file services and direct sharing. | Retain. |
+| Hardware and topology | 023 and 134 cover NIC, WAP, switch, router and transmission media; 025/134 cover star and mesh trade-offs; existing Hardware and Build a Network activities. | No new activity proposed; check existing visual registry before selecting additional figures. |
+| Server roles/hosting | 024 NL1 explains web hosting; NL3 explains remote file storage; 022 guided practice explicitly refers to central file services. DNS journey and Protocol Paths support web requests and FTP file server contexts. | Existing concepts available; consider clearer explicit file-server storage/retrieval vs web-server page serving at source if not already stated in other phases. |
+| DNS | 024 NL2 refers to domain name servers in plural; I Do and existing journey explain resolution and web request. | Check explicit distributed DNS service explanation (multiple servers) in remaining phases/vocabulary; no new lab. |
+| Wired/wireless and addressing | 026 NL1–4 and I Do compare copper/fibre, wireless options, security; 027 explains IPv4/IPv6 and MAC roles/formats. | Retain. Skills audit reports partial transmission-media fit; existing lesson model already covers comparison. |
+| Standards/protocols | 028 NL2–4 and 029 NL1–3 cover named protocols and interoperability; existing Protocol Paths scenarios. | Retain. |
+| Benefits of layering | 029 NL4 focuses on stages and excluded depth; 029 We Do and Protocol Paths explain separation of responsibilities and compatibility. 135 We Do also mentions separation. RHS-J277-063 already includes independent change; official scheme accepts independent development, developer specialisation and compatibility as distinct reasons. | Priority candidate: explicitly teach two distinct benefits, e.g. independent updates with stable interfaces and developer specialisation, in existing 029/135 source after checking remaining phases. No memorisation of TCP/IP layer names required. No duplicate lab or new lesson. |
+
+No teaching, database, assessment or generator changes. This checkpoint is a sampled content review, not full assessment moderation or browser validation. Next: 1.4 Network security.
+
 ## 1.4 Network security
 
 Guide: [1.4 preview](j277-spec-led-1.4.html) · Local teacher review approved.
