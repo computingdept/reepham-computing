@@ -1,0 +1,40 @@
+name: H446 controlled Do Now activation
+on:
+  push:
+    branches: [h446-donow-activation-2026-12-21]
+permissions:
+  contents: read
+jobs:
+  donow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Strict change boundary
+        run: |
+          git diff --name-only bf352132639c6388abf8bb087566639fda5f29d6 HEAD | sort > /tmp/actual
+          printf '%s\n' 'assets/h446-lesson/do-now.js' 'data/database/central-h446-donow-connection.mjs' 'qa/master-audit-2026/h446-donow-connection.cjs' 'data/database/h446-source-connection-2026-12-19.md' '.github/workflows/h446-donow-activation.yml' | sort > /tmp/allowed
+          diff /tmp/allowed /tmp/actual
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Verify default, source consistency and rollback
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/h446-donow.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          node qa/master-audit-2026/h446-donow-connection.cjs
+  h446-database-coverage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node data/database/audit-h446-revision-readiness.mjs
