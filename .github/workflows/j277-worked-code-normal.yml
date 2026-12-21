@@ -1,0 +1,42 @@
+name: J277 worked code normal-route activation validation
+on:
+  push:
+    branches: [j277-worked-code-activation-2026-12-21]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover exact validated register
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50849523866 --repo "$GITHUB_REPOSITORY" --name j277-worked-code-preview --dir /tmp/code-register
+          echo "d1ad9be3a335a0caaa3c6d98ccb12a1dbd0bea67f8137d0d1d2f712cf2eaf895  /tmp/code-register/j277-worked-code-preview-register.json" | sha256sum -c -
+          cp /tmp/code-register/j277-worked-code-preview-register.json data/database/
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Test normal route and explicit rollback
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/code-normal.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          node --check lessons/j277/autumn2-rebuilt.js
+          node --check data/database/central-j277-worked-code.mjs
+          node qa/master-audit-2026/j277-worked-code-normal.cjs
+          git diff --exit-code
+      - name: Persist only the verified register
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/database/j277-worked-code-preview-register.json
+          git commit -m "Persist exact validated 62-code register"
+          git push origin HEAD:j277-worked-code-activation-2026-12-21
