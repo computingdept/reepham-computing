@@ -1,0 +1,29 @@
+name: J277 Do Now database connection
+on:
+  push:
+    branches: [j277-donow-2026-12-21]
+permissions:
+  contents: read
+jobs:
+  donow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate structured records and existing bank parity
+        run: node qa/master-audit-2026/j277-donow-source.mjs
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Validate actual classroom preview
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/j277-donow.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          node qa/master-audit-2026/j277-donow-browser.cjs
+      - name: Preserve tracked source files
+        if: always()
+        run: git diff --exit-code
