@@ -41,6 +41,23 @@ Guide: [1.2 preview](j277-spec-led-1.2.html) · Local teacher review approved.
 | 1.2.4 | Existing binary conversion, addition and shift visuals not selected in this draft. | Consider adding registered examples in final presentation review. | Low | Open |
 | 1.2.4 | Unicode visual shows code points, not encoded byte sequences. | Retain distinction; avoid requiring encoding internals. | Low | Open |
 
+### 21 December 2026 — cross-resource review checkpoint (1.2)
+
+OCR J277 v3.1 May 2026, printed pages 7–9 ([specification](https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf#page=9)). Reviewed selected New Learning records across lessons 001–009, 096–104, I Do/We Do examples for storage, images, conversion and units, 1.2 revision selection manifest, Skills Hub mapping register and actual conversion, systems and Paper 1 skill sources. This is a sampled source review, not a browser or whole-unit assessment certification.
+
+| Issue | Evidence | Disposition |
+| --- | --- | --- |
+| Primary storage / virtual memory | 008, 096, 097 teaching records cover purposes, volatility, secondary storage as extra memory and slower access. | Retain; no need for additional memory-management detail. |
+| Storage comparisons | 009 We Do covers stationary archive HDD, portable SSD, optical media and USB; 098 compares SSD/HDD, optical capacity and contextual trade-offs. Storage Selector source includes all four device types. | Existing material available; consider central-reference projection of guided comparisons rather than a new table of invented content. Explicit reliability comparisons require further review. |
+| Units / capacity | 004 NL5 and 099 NL1–4 cover decimal units; 009 NL5 calculates capacity for multiple files; Paper 1 text/image/sound skills exist. | Reuse; review selection of explicit conversion factors and file-size calculations in guide. |
+| Hex conversion | 003 We Do denary 62 -> binary -> 3E; 102 We Do 3E -> 00111110, 2F -> 47. Conversion generator uses denary, binary and hex prompts and outputs. | Existing method coverage confirmed in sampled sources; revision selection opportunity only. |
+| Binary shifts | 002 NL5 and 101 NL3–5 cover both directions; Paper 1 skill=shift implements both. | Existing separate skill available; review launch mappings rather than create another lab. |
+| Character representation | 004 NL6 covers number of codes and neighbouring ASCII codes; 103 NL1–2 covers standard ASCII and Unicode. | Retain; ensure OCR's eight-bit exam representation convention is clear in examples. |
+| Image quality and metadata | 005 NL1–4 and 103 NL3–5 cover pixels, colour depth and raw size; 103 We Do includes colour depth and richer colour representation. Resolution-to-quality relationship and examples of metadata fields are not explicit in sampled teaching records. | Two targeted source-review candidates: resolution versus detail at comparable display size; metadata (width, height, colour depth) needed to interpret bitmap data. Inspect remaining vocabulary, guided/independent questions and visuals before declaring curriculum gaps. |
+| Sound / compression | 006 and 104 teaching records cover sampling, rate, bit depth and file size; 007 describes exact versus lossy recovery and scenarios. | Retain; check duration versus quality distinction and explicit compression trade-offs during final moderation. |
+
+No source lesson, question bank, manifest, generator, Skills Lab or database changes. No new material created. Next 1.3 network roles, protocols and layering.
+
 ### 1.1–1.2 exam-answer presentation follow-up
 
 Existing shared You Do marking renderer and handwriting styles reused in revision only. No question bank or marking configuration changes.
