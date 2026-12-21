@@ -2658,7 +2658,7 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
  <link rel="stylesheet" href="../../../assets/j277/code-first.css?v=20261013-logo1"><link rel="stylesheet" href="../../../assets/j277/classroom-polish.css?v=20261214-authoredtrace12">${lessonStyles}<link rel="stylesheet" href="../../../assets/j277/new-learning.css?v=20261213-erl-compact1"><link rel="stylesheet" href="../../../assets/classroom-visual-zoom.css?v=20261213-dockedzoom1"></head>`;
  // J277 I Do / We Do presentation pilot only; preserve authored examples and reveal order.
  const guidedStylePilot=number=>["056","066","072","082","096","106","129"].includes(String(number))&&new URLSearchParams(location.search).get("guided-style")!=="off";
- function renderLesson(number,lesson,rhsExistingPriorExam=null){
+ function renderLesson(number,lesson,rhsExistingPriorExam=null,coreProjection=null,coreApply=null){
   // Approved 056 layout: opt in only reviewed, compatible construction examples.
   const practicalModelBatch=["019","020","051","052","053","054","055","057","058","060","063","064","065","066","067","068","069","070","072","075","114","117","122","128","150","160"];
   const compatibleConstruction=item=>item&&typeof item.question==="string"&&typeof item.scaffold==="string"&&item.steps?.length&&item.fixedCode!==false&&!item.contextSvg&&!item.initialPrompt&&item.steps.every(step=>typeof step.code==="string"&&!/^\s*Line\s*\|/im.test(step.code)&&step.displayCode===undefined&&!step.outputSvg&&(step.highlightLines===undefined||Array.isArray(step.highlightLines)&&step.highlightLines.every(n=>Number.isInteger(n)&&n>=1&&n<=step.code.split("\n").length)));
@@ -2684,6 +2684,8 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
     lesson.requiredVisuals=Array.isArray(lesson.requiredVisuals)?lesson.requiredVisuals.map(normalize):lesson.requiredVisuals;
   }
   lesson=j277UpgradeVisuals(lesson,number);
+  // Apply text only after existing diagram preparation; preserve artwork owners.
+  if(coreProjection&&coreApply)lesson=coreApply(lesson,coreProjection);
   const nav=["do-now","overview","new-learning","i-do","we-do","you-do","vocabulary","exit"];
   const names=["Do Now","Objectives","New Learning","I Do","We Do","You Do","Key Vocabulary","Exit Ticket"];
   const parts=[doNow(lesson),objectives(lesson),newLearning(lesson),iDo(lesson),weDo(lesson),youDo(lesson,number),vocabulary(lesson),exit(lesson)];
@@ -3556,7 +3558,22 @@ else if(["if-branch","nested-if","validation"].includes(kind)){
    if(mode==="answers")renderAnswers(number,data);
    else {
      await ensureDetailedIdoRenderer(data);
-     renderLesson(number,data,await rhsPreviousExamSource(number,data));
+     let coreProjection=null,coreApply=null;
+     const flags=new URLSearchParams(location.search);
+     if(flags.get("j277-central-core")==="1"&&flags.get("central-delivery")!=="1"&&!data.isAssessment&&n>=31&&n<=164){
+       try{
+         const core=await import("/data/database/central-j277-core-connection.mjs");
+         const names=Object.keys(core.coreFields);
+         const fetched=await Promise.all([...names.map(name=>fetch("/data/database/"+name+".csv",{cache:"no-store"})),fetch("/data/database/j277-core-placement-register.json",{cache:"no-store"})]);
+         if(fetched.some(r=>!r.ok))throw Error("Central core source unavailable");
+         const proof=await fetched[names.length].json();
+         const sources=Object.fromEntries(await Promise.all(names.map(async(name,i)=>[name,await fetched[i].text()])));
+         coreProjection=await core.projectCore(data,core.parseCoreSources(sources),String(number),proof.lessons[String(number)]);
+         coreApply=core.applyCoreProjection;
+       }catch(e){console.warn("J277 core retained authored content",e);}
+     }
+     renderLesson(number,data,await rhsPreviousExamSource(number,data),coreProjection,coreApply);
+     if(coreProjection)document.documentElement.dataset.j277CentralCore=JSON.stringify(coreProjection.connected);
    }
   }).catch(e=>{document.body.innerHTML='<p style="padding:24px;font:700 18px Arial,sans-serif">Lesson could not load: '+escape(e.message)+'</p>';});
  }
