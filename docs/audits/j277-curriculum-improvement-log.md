@@ -278,6 +278,19 @@ Four worked examples with all 16 selected written stages, four original comic-st
 | 2.4.1 | Existing AND alarm artwork is retained in full. The other selected worked examples have all written stages; their standalone runtime artwork does not match the registered visual labels or complete worked method. | Review original lesson runtime before including additional comic strips. | Low | Open |
 | 2.4.1 | NOT symbol rendered from registered lesson 145 original renderer, with NOT truth table explained in lesson 089 text; AND/OR truth tables and complete combined truth table are existing SVGs. | Review whether the existing two-row NOT table can be included visually. | Low | Open |
 
+### 21 December 2026 — cross-resource review checkpoint (2.4)
+
+Checked OCR J277 v3.1 May 2026, printed p.20 ([specification](https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf#page=22)), central New Learning, I Do and We Do samples for 088–090 and 145–146, revision manifest, existing Skills Hub mapping, and actual logic.js, truth.js, logic-app.js and truth-app.js sources.
+
+| Issue | Evidence | Disposition |
+| --- | --- | --- |
+| Individual gates and symbols | 088/089/145 cover AND, OR and NOT, including one-input NOT and its two-row table. Logic activity draws gate symbols and checks outputs. | Retain; optional revision reuse of NOT table artwork. |
+| Combined logic and truth tables | 090/146 model intermediate outputs and all eight combinations. Truth generator supports one, two and three inputs and combined AND/OR/NOT with intermediate columns; Logic activity supports combined circuits and expression selection. | Retain; no new lab or extra gate types required. |
+| Diagram construction/editing | OCR explicitly requires creating, completing or editing diagrams for scenarios. Logic-app.js independently checks wire values and expression choices in supplied diagrams, not drawing/wiring new circuits. 145 I Do instructs drawing an AND symbol. | Targeted practice-review candidate: check existing classroom independent tasks and held visual exam questions for complete circuit construction before considering an extension to the existing Logic Gates activity. |
+| Assessment figures | Existing revision log identifies seven held visual questions (033/098/099/153/154/211/212). | Review source figure eligibility separately; no new question or artwork proposed. |
+
+Initial 2.4 cross-resource review complete. No teaching, database, generator, manifest, question bank or lab changes. Static source review only, not browser testing or full assessment moderation. Next 2.5.
+
 ## 2.5 Languages and IDEs
 
 Guide: [2.5 preview](j277-spec-led-2.5.html) · Draft committed; local teacher review pending.
