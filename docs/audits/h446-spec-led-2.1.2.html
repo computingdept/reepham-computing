@@ -1,0 +1,250 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>H446 2.1.2 Thinking ahead</title><style>.rhs-feedback-model{font-family:Arial,sans-serif;color:#111;background:#fff;padding:1rem}.rhs-feedback-answer{white-space:pre-wrap;overflow-wrap:anywhere;font-family:Kalam,'Segoe Print','Bradley Hand',cursive;font-size:clamp(20px,2.1vw,28px);line-height:1.65}.rhs-feedback-code{font-family:monospace;font-size:clamp(18px,1.7vw,25px);tab-size:4}.rhs-award-tick{color:#176b37;font-family:Arial,sans-serif;font-weight:700;white-space:nowrap}.rhs-feedback-total{font-size:.9rem;font-weight:600}.rhs-feedback-notes{border-top:1px solid #bbb;padding-top:.6rem;font-size:1rem}.rhs-feedback-notes summary{cursor:pointer;font-weight:600}.rhs-feedback-alternatives{font-size:.85rem;color:#444}
+/* Floating marks: allow normal wrapping, keep the original answer type size. */
+.rhs-feedback-answer{line-height:1.85;padding-top:.35em}.rhs-feedback-code{line-height:1.85}.rhs-feedback-code-line{display:block;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.85em}.rhs-mark-target{position:relative;display:inline;white-space:inherit}.rhs-mark-target>.rhs-award-tick{position:absolute;left:0;top:-.55em;font-size:.72em;line-height:1;user-select:none;pointer-events:none}
+/* RHSC translucent hand-drawn yellow markers, selectable text.
+   Do not override the authored Lesson 002 keyword styling. */
+:root{
+  --rhsc-central-ink-a:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%2056'%20preserveAspectRatio='none'%3E%3Cpath%20d='M3%2014%20Q55%2010%20103%2013%20T200%2011%20Q255%2013%20309%2011%20T397%2013%20L399%2043%20Q339%2047%20274%2044%20Q208%2047%20138%2045%20T3%2046Z'%20fill='%23FFF44F'%20fill-opacity='.86'/%3E%3C/svg%3E");
+  --rhsc-central-ink-b:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%2056'%20preserveAspectRatio='none'%3E%3Cpath%20d='M0%2016%20Q66%2011%20121%2014%20Q173%2010%20230%2013%20T397%2010%20L399%2046%20Q336%2043%20280%2047%20T140%2045%20Q70%2048%202%2044Z'%20fill='%23FFF557'%20fill-opacity='.87'/%3E%3C/svg%3E");
+  --rhsc-central-ink-c:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%2056'%20preserveAspectRatio='none'%3E%3Cpath%20d='M3%2012%20Q76%2014%20133%2010%20T262%2013%20Q333%209%20396%2014%20L397%2044%20Q333%2048%20262%2044%20T126%2046%20Q55%2043%202%2046Z'%20fill='%23FFF14B'%20fill-opacity='.82'/%3E%3C/svg%3E");
+}
+mark.rhsc-shared-keyword,mark.rhsc-shared-command,body #you-do mark.j277-sm-command,body[data-ks3-vocab-ready] mark.keyword{
+  background-color:transparent!important; /* Never a rectangular yellow fill */
+  background-image:var(--rhsc-central-ink-a);
+  background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+  color:#24241a;font-weight:850;padding:.02em .15em;
+  border:0;border-radius:0;box-shadow:none;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+/* Use the exact hand-painted yellow brush from J277 Code First's WRITE cue.
+   One shared marker rule covers both Procedures and Functions skills. */
+.rhsc-skills-activity mark.rhsc-skill-start{
+  display:inline-block;position:relative;isolation:isolate;z-index:0;
+  flex:none;align-self:center;vertical-align:middle;
+  margin-left:.65em;padding:0 .2em;
+  background-color:transparent!important;background-image:none!important;
+  border:0;border-radius:0;box-shadow:none;
+  color:#243d30;font:850 clamp(13px,.8em,16px)/1.25 system-ui,sans-serif;
+  letter-spacing:.025em;white-space:nowrap;
+  user-select:none;-webkit-user-select:none;
+}
+.rhsc-skills-activity mark.rhsc-skill-start::before{
+  content:'';position:absolute;z-index:-1;pointer-events:none;
+  left:-.23em;right:-.27em;top:-.19em;bottom:-.13em;
+  transform:rotate(-2.4deg);
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%2090%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M12%2027%20Q42%2014%2077%2022%20Q112%2012%20144%2017%20Q193%207%20235%2018%20Q274%208%20316%2016%20Q380%209%20424%2018%20L468%2017%20L459%2030%20Q476%2038%20467%2049%20L477%2061%20Q449%2070%20415%2066%20Q374%2078%20344%2070%20Q301%2082%20266%2075%20Q213%2084%20179%2077%20Q127%2089%2089%2079%20Q42%2087%2010%2075%20L18%2060%20L3%2053%20L14%2039%20Z%22%20fill%3D%22%23FFE84A%22%20fill-opacity%3D%22.96%22%2F%3E%3Cpath%20d%3D%22M27%2026%20Q86%2016%20139%2020%20T259%2019%20Q349%2015%20452%2023%22%20fill%3D%22none%22%20stroke%3D%22%23FFF77B%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.62%22%2F%3E%3Cpath%20d%3D%22M32%2072%20Q112%2078%20181%2073%20T340%2071%20Q405%2068%20459%2062%22%20fill%3D%22none%22%20stroke%3D%22%23EAC72E%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.32%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+}
+@media(prefers-contrast:more){
+  .rhsc-skills-activity mark.rhsc-skill-start{
+    text-decoration:underline;text-decoration-color:#8c7000;
+    text-decoration-thickness:.16em;text-underline-offset:.07em;
+  }
+  .rhsc-skills-activity mark.rhsc-skill-start::before{display:none}
+}
+#new-learning mark.rhsc-shared-keyword:nth-of-type(3n + 2),
+#i-do mark.rhsc-shared-keyword:nth-of-type(3n + 2),
+#we-do mark.rhsc-shared-keyword:nth-of-type(3n + 2){background-image:var(--rhsc-central-ink-b)}
+#new-learning mark.rhsc-shared-keyword:nth-of-type(3n),
+#i-do mark.rhsc-shared-keyword:nth-of-type(3n),
+#we-do mark.rhsc-shared-keyword:nth-of-type(3n){background-image:var(--rhsc-central-ink-c)}
+/* Highlight vocabulary preview chips on desktop and phones.
+   Lesson 002 already has its own carefully tuned manual CSS. */
+#overview:not(:has(mark.rhsc-keyword)) .rhsc-preview-term{
+  display:inline-block;background-color:transparent!important;
+  background-image:var(--rhsc-central-ink-a);
+  background-position:center;background-size:100% 100%;background-repeat:no-repeat;
+  color:#24241a;font-weight:850;padding:.12em .28em;
+  border:0;border-radius:0;box-shadow:none;
+}
+#overview:not(:has(mark.rhsc-keyword)) .rhsc-preview-term:nth-child(3n + 2){background-image:var(--rhsc-central-ink-b)}
+#overview:not(:has(mark.rhsc-keyword)) .rhsc-preview-term:nth-child(3n){background-image:var(--rhsc-central-ink-c)}
+@media(max-width:700px){
+  /* Same translucent pen stroke on phones; do not draw a solid colour block. */
+  mark.rhsc-shared-keyword,mark.rhsc-shared-command,body #you-do mark.j277-sm-command,body[data-ks3-vocab-ready] mark.keyword,
+  #overview:not(:has(mark.rhsc-keyword)) .rhsc-preview-term{background-color:transparent!important}
+}
+@media(prefers-contrast:more){
+  mark.rhsc-shared-keyword,mark.rhsc-shared-command,body #you-do mark.j277-sm-command,body[data-ks3-vocab-ready] mark.keyword,
+  #overview:not(:has(mark.rhsc-keyword)) .rhsc-preview-term{
+    background-color:transparent!important;background-image:none;outline:none;
+    text-decoration:underline;text-decoration-color:#937800;text-decoration-thickness:.15em;text-underline-offset:.06em;
+  }
+}
+/* H446 OBJECTIVES KEYWORD READABILITY · shared single source.
+   Large, responsive terms in the dedicated Objectives keyword panel.
+   Preserve the existing site font and yellow pen-stroke highlighting.
+   Staged Objectives (data-objectives-vocab), J277, and KS3 keep their
+   independently sized layouts. No answer/reveal or lesson content changes. */
+body:has(.course-back[href*="h446-hub"])
+  #overview:not([data-objectives-vocab="true"])
+  .lesson-grid13 .lesson-pane13 > .vocab-intro-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));
+  gap:clamp(10px,1.1vw,16px);
+  margin-top:clamp(12px,1.1vw,18px);
+  align-items:stretch;
+}
+body:has(.course-back[href*="h446-hub"])
+  #overview:not([data-objectives-vocab="true"])
+  .lesson-grid13 .lesson-pane13 > .vocab-intro-list > .rhsc-preview-term{
+  display:flex;
+  align-items:center;
+  justify-self:start;
+  width:max-content;
+  max-width:100%;
+  min-width:0;
+  min-height:48px;
+  padding:.22em .3em;
+  font-size:clamp(24px,2.15vw,32px);
+  line-height:1.2;
+  letter-spacing:normal;
+  white-space:normal;
+  overflow-wrap:break-word;
+  background-size:100% 76%;
+}
+/* An unpaired final term can use the full line rather than wrapping
+   awkwardly in a half-width cell. */
+body:has(.course-back[href*="h446-hub"])
+  #overview:not([data-objectives-vocab="true"])
+  .lesson-grid13 .lesson-pane13 > .vocab-intro-list > .rhsc-preview-term:last-child:nth-child(odd){
+  grid-column:1 / -1;
+}
+@media(max-width:700px){
+  body:has(.course-back[href*="h446-hub"])
+    #overview:not([data-objectives-vocab="true"])
+    .lesson-grid13 .lesson-pane13 > .vocab-intro-list{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+  body:has(.course-back[href*="h446-hub"])
+    #overview:not([data-objectives-vocab="true"])
+    .lesson-grid13 .lesson-pane13 > .vocab-intro-list > .rhsc-preview-term{
+    font-size:clamp(19px,5vw,24px);
+    min-height:46px;
+    padding:.32em .28em;
+  }
+}
+
+/* Consistent across authored Lesson 002 and shared J277/H446 rendering.
+   Preserve the original pen-stroke SVG, never the rectangular mobile fallback. */
+body #overview mark.rhsc-keyword,
+body #new-learning mark.rhsc-keyword,
+body #i-do mark.rhsc-keyword,
+body #we-do mark.rhsc-keyword,
+body #vocabulary mark.rhsc-keyword,
+body #you-do mark.j277-sm-command,
+body #overview .vocab-intro-list .vocab-tip,
+body #overview .rhsc-preview-term{
+  background-color:transparent!important;
+}
+
+/* J277 + H446 Key Vocabulary: match the large yellow Objectives term.
+   Only style the revealed answer; the existing stage/teacher controls retain
+   full ownership of when it becomes visible. Leave KS3 out of this rollout. */
+body:has(.course-back[href*="j277-hub"]) #vocabulary .vocab-answer-value,
+body:has(.course-back[href*="h446-hub"]) #vocabulary .vocab-answer-value{
+  display:block;
+  width:fit-content;
+  max-width:100%;
+  padding:.02em .14em;
+  background-color:transparent;
+  background-image:var(--rhsc-central-ink-a);
+  background-repeat:no-repeat;
+  background-position:center 68%;
+  background-size:100% 80%;
+  color:#24241a;
+  font-size:clamp(44px,4.3vw,72px);
+  font-weight:700;
+  letter-spacing:-.02em;
+  line-height:1.05;
+  overflow-wrap:anywhere;
+}
+@media(max-width:700px){
+  body:has(.course-back[href*="j277-hub"]) #vocabulary .vocab-answer-value,
+  body:has(.course-back[href*="h446-hub"]) #vocabulary .vocab-answer-value{
+    font-size:clamp(34px,7vw,48px);
+  }
+}
+@media(prefers-contrast:more){
+  body:has(.course-back[href*="j277-hub"]) #vocabulary .vocab-answer-value,
+  body:has(.course-back[href*="h446-hub"]) #vocabulary .vocab-answer-value{
+    background-image:none;
+    text-decoration:underline;
+    text-decoration-color:#937800;
+    text-decoration-thickness:.12em;
+    text-underline-offset:.07em;
+  }
+}
+@media(max-width:700px){
+  /* Keep the mobile keyword strip compact but unboxed. */
+  body #overview[data-objectives-vocab="true"] .objectives:has(mark.rhsc-keyword){
+    background:transparent!important;
+  }
+}
+
+/* Numbered courses only: identical pen stroke, blue for exam commands. */
+@media screen{
+  html[data-rhsc-page-markers] {--rhsc-command-ink:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%2056'%20preserveAspectRatio='none'%3E%3Cpath%20d='M3%2014%20Q55%2010%20103%2013%20T200%2011%20Q255%2013%20309%2011%20T397%2013%20L399%2043%20Q339%2047%20274%2044%20Q208%2047%20138%2045%20T3%2046Z'%20fill='%2399CEF5'%20fill-opacity='.86'/%3E%3C/svg%3E");}
+  html[data-rhsc-page-markers] body mark:is(.rhsc-shared-command,.j277-sm-command,.h446-youdo-command,.rhs-j277-command){
+    background-color:transparent!important;background-image:var(--rhsc-command-ink)!important;
+    background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+    color:inherit;box-shadow:none;border:0;border-radius:0;
+  }
+  html[data-rhsc-page-markers] body :is(mark,.rhsc-preview-term,.vocab-answer-value).rhsc-page-repeat{
+    background-color:transparent!important;background-image:none!important;text-decoration:none!important;
+  }
+  html[data-rhsc-page-markers] body mark.rhsc-page-repeat{font-weight:inherit!important;padding:0!important;color:inherit!important;}
+}
+@media screen and (prefers-contrast:more){
+  html[data-rhsc-page-markers] body mark:is(.rhsc-shared-command,.j277-sm-command,.h446-youdo-command,.rhs-j277-command):not(.rhsc-page-repeat){
+    background-image:none!important;text-decoration:underline;text-decoration-color:#245a91;
+  }
+}
+
+/* Shared brush fallback for older authored lesson HTML, not SVG question artwork. */
+@media screen{
+  html[data-rhsc-page-markers] body mark:is(.rhsc-keyword,.rhsc-shared-keyword):not(.rhsc-page-repeat){
+    background-color:transparent!important;background-image:var(--rhsc-central-ink-a)!important;
+    background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+    border:0;border-radius:0;box-shadow:none;box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  }
+  html[data-rhsc-page-markers] body mark.rhsc-keyword.rhsc-stroke-b:not(.rhsc-page-repeat){background-image:var(--rhsc-central-ink-b)!important}
+  html[data-rhsc-page-markers] body mark.rhsc-keyword.rhsc-stroke-c:not(.rhsc-page-repeat){background-image:var(--rhsc-central-ink-c)!important}
+}
+@media screen and (prefers-contrast:more){
+  html[data-rhsc-page-markers] body mark:is(.rhsc-keyword,.rhsc-shared-keyword):not(.rhsc-page-repeat){background-image:none!important;text-decoration:underline;text-decoration-color:#937800}
+}
+
+/* Numbered-course phase policy: plain retrieval/exit; blue only in independent exam practice. */
+@media screen{
+  html[data-rhsc-page-markers] body :is(#do-now,#exit) mark,
+  html[data-rhsc-page-markers] body #you-do mark:is(.rhsc-keyword,.rhsc-shared-keyword):not(.rhsc-policy-command),
+  html[data-rhsc-page-markers] body :is(#overview,#new-learning,#vocabulary) mark:is(.rhsc-shared-command,.j277-sm-command,.h446-youdo-command,.rhs-j277-command){background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;font-weight:inherit!important;color:inherit!important;text-decoration:none!important;}
+  html[data-rhsc-page-markers] body :is(#i-do,#we-do,#you-do) mark.rhsc-policy-command:not(.rhsc-page-repeat){background-color:transparent!important;background-image:var(--rhsc-command-ink)!important;background-repeat:no-repeat;background-position:center;background-size:100% 100%;box-shadow:none;border:0;border-radius:0;}
+}
+@media screen and (prefers-contrast:more){html[data-rhsc-page-markers] body :is(#i-do,#we-do,#you-do) mark.rhsc-policy-command:not(.rhsc-page-repeat){background-image:none!important;text-decoration:underline;text-decoration-color:#245a91}}
+/* Banded response only: reuse established student handwriting without point ticks. */
+.rhs-banded-response{color:#111;background:#fff;padding:1rem}
+.rhs-band-assessment{font-family:Arial,sans-serif;font-size:1rem;line-height:1.45;border-top:1px solid #ccc;margin-top:1rem;padding-top:.75rem}
+.rhs-band-assessment h3,.rhs-band-assessment h4{margin:.5rem 0;font-size:1rem}
+.rhs-band-caption{font-size:.9rem;color:#555;margin:.35rem 0}
+.rhs-band-ranges{border-top:1px solid #ccc;max-width:30rem;margin:.75rem 0}
+.rhs-band-row{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid #ccc;padding:.4rem .5rem}
+.rhs-band-guidance{white-space:pre-wrap;overflow-wrap:anywhere;margin:.4rem 0}
+.rhs-band-hold{font-weight:600}
+
+/* Optional teaching labels; isolated from point-marked answer styling. */
+.rhs-band-teaching-legend{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;font:14px/1.4 Arial,sans-serif;margin-bottom:.65rem;color:#333}
+.rhs-band-teaching-legend>span:first-child{font-weight:600}
+.rhs-band-tone-point{--rhs-band-label:#1d4ed8}
+.rhs-band-tone-example{--rhs-band-label:#166534}
+.rhs-band-tone-explain{--rhs-band-label:#7e22ce}
+.rhs-band-teaching-legend strong{color:var(--rhs-band-label,#111)}
+.rhs-banded-response .rhs-band-teaching-ink{line-height:1.85;padding-top:.35em}
+.rhs-band-teaching-target{position:relative;display:inline;text-decoration:underline;text-decoration-color:var(--rhs-band-label);text-underline-offset:.13em;text-decoration-thickness:1px}
+.rhs-band-teaching-target::before{content:attr(data-label);position:absolute;top:-.66em;left:0;color:var(--rhs-band-label);font:700 .57em/1 Arial,sans-serif;white-space:nowrap;pointer-events:none}
+ *{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#222;font:16px/1.55 system-ui,sans-serif}main{background:#fff;max-width:900px;margin:auto;padding:22px 30px}h1{font-size:1.7rem}h2{font-size:1.35rem;color:#245868;border-bottom:2px solid #85b9c5;padding-bottom:6px}h3{font-size:1.1rem;color:#245868}p{margin:8px 0}section{margin:30px 0}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #c9cdd0;padding:8px;text-align:left;vertical-align:top}thead th{background:#edf5f7}tbody th{width:32%}figure{margin:15px 0}figure svg{display:block;width:100%;height:auto;max-height:340px}figcaption{font-size:.85rem;color:#485457}.visual-zoom{width:100%;border:0;background:transparent;padding:0;cursor:zoom-in}.sequence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sequence-grid>div{border:1px solid #c9cdd0;padding:10px;border-radius:5px;min-width:0}.sequence-grid figure{margin:4px 0}details{border:1px solid #c9cdd0;border-radius:5px;margin:10px 0;padding:10px}summary{cursor:pointer;color:#245868;font-weight:600}.source{display:none;color:#555;font-size:.75rem}.show-sources .source{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;background:#f3f6f6;padding:12px}.worked li{margin:12px 0}.prompt{font-weight:600}.preserve{white-space:pre-wrap}.marking{font-size:.85rem;color:#555}.rhs-feedback-answer{font-size:20px;color:#111}.rhs-mark-target{background-image:var(--rhsc-central-ink-a);background-repeat:no-repeat;background-position:center;background-size:100% 100%}dialog{max-width:96vw;width:min(1000px,96vw);max-height:95vh;border:1px solid #aab9be}dialog img{display:block;width:100%;max-height:80vh;object-fit:contain}dialog::backdrop{background:#0008}@media(max-width:620px){main{padding:14px}.sequence-grid{grid-template-columns:1fr}}@media print{main{padding:0}body{background:#fff;font-size:10pt}#sources,dialog,.source{display:none!important}details>*{display:block!important}.sequence-grid{display:block}figure,tr{break-inside:avoid}h2,h3{break-after:avoid}.rhs-feedback-answer{font-size:11pt}.rhs-award-tick,.rhsc-shared-keyword,.rhs-mark-target{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body><main><p>OCR H446 · Revision · Teacher review</p><h1>2.1.2 Thinking ahead</h1><button id="sources" type="button">Show source references</button><section><h2>Inputs, outputs and preconditions</h2><table><thead><tr><th scope="col">Keyword</th><th scope="col">Definition</th></tr></thead><tbody><tr><th scope="row"><mark class="rhsc-shared-keyword">Input</mark></th><td>Data supplied to a process.<small class="source"><a href="../../../lessons/h446/lesson-239/index.html">Lesson 239</a> · vocabulary:Input</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">Output</mark></th><td>Data produced by a program or process.<small class="source"><a href="../../../lessons/h446/lesson-239/index.html">Lesson 239</a> · vocabulary:Output</small></td></tr><tr><th scope="row"><mark class="rhsc-shared-keyword">Precondition</mark></th><td>A condition that must be satisfied before an algorithm or operation is used.<small class="source"><a href="../../../lessons/h446/lesson-239/index.html">Lesson 239</a> · vocabulary:Precondition</small></td></tr></tbody></table><p>A report takes a class ID and date as inputs and returns the number of pupils present. Decide the required result before designing the algorithm.<small class="source"><a href="../../../lessons/h446/lesson-239/index.html">Lesson 239</a> · new_learning:2</small></p><p>The class must exist and the date must be valid. A <mark class="rhsc-shared-keyword">precondition</mark> is a requirement before processing, not a test made after the result.<small class="source"><a href="../../../lessons/h446/lesson-239/index.html">Lesson 239</a> · new_learning:3</small></p><p>Binary search needs sorted data; Pop needs a nonempty stack. These are assumptions a caller must satisfy. Validation or error handling may enforce them, but is not itself the precondition.<small class="source"><a href="../../../lessons/h446/lesson-239/index.html">Lesson 239</a> · new_learning:4</small></p><figure data-asset-id="735055d88427469b58dbe4f7"><button type="button" class="visual-zoom" aria-label="Enlarge diagram"><svg class="h13-svg" viewBox="0 0 760 340" role="img" aria-label="Attendance report: class and date in; attendance total out" data-classroom-zoom="" data-classroom-zoom-fit="screen"><title>Attendance report: class and date in; attendance total out</title><g font-family="Arial,sans-serif"><rect x="22" y="112" width="205" height="90" rx="9" fill="#fff0b4" stroke="#ad8629" stroke-width="2"/><text x="124.5" y="151" text-anchor="middle" font-size="25" font-weight="700" fill="#253746">Class + date</text><text x="124.5" y="181" text-anchor="middle" font-size="20" fill="#475569">Input</text><path d="M227 157L275 157 M264 150L275 157L264 164" stroke="#64748b" stroke-width="3" fill="none"/><rect x="275" y="112" width="210" height="90" rx="9" fill="#edf2f6" stroke="#8699a8" stroke-width="2"/><text x="380" y="151" text-anchor="middle" font-size="25" font-weight="700" fill="#253746">Calculate</text><text x="380" y="181" text-anchor="middle" font-size="20" fill="#475569">Attendance</text><path d="M485 157L533 157 M522 150L533 157L522 164" stroke="#64748b" stroke-width="3" fill="none"/><rect x="533" y="112" width="205" height="90" rx="9" fill="#fff0b4" stroke="#ad8629" stroke-width="2"/><text x="635.5" y="151" text-anchor="middle" font-size="25" font-weight="700" fill="#253746">Present count</text><text x="635.5" y="181" text-anchor="middle" font-size="20" fill="#475569">Output</text></g></svg></button><figcaption>Attendance report: class and date in; attendance total out<small class="source"><a href="../../../lessons/h446/lesson-239/index.html">Lesson 239</a> · visual_assets:735055d88427469b58dbe4f7</small></figcaption></figure><figure data-asset-id="11f0af3d5a3dad24c6bfc0cc"><button type="button" class="visual-zoom" aria-label="Enlarge diagram"><svg class="h13-svg" viewBox="0 0 760 330" role="img" aria-label="Binary search requires ordered data; pop requires nonempty stack" data-classroom-zoom="" data-classroom-zoom-fit="screen"><title>Binary search requires ordered data; pop requires nonempty stack</title><g font-family="Arial,sans-serif"><rect x="15" y="16" width="350" height="62" rx="9" fill="#dcefe3" stroke="#8596a6" stroke-width="2"/><text x="190" y="42" text-anchor="middle" font-size="24" font-weight="600" fill="#253746">Binary search</text><text x="190" y="70" text-anchor="middle" font-size="19" font-weight="400" fill="#253746">Sorted input</text><rect x="395" y="16" width="350" height="62" rx="9" fill="#dcefe3" stroke="#8596a6" stroke-width="2"/><text x="570" y="42" text-anchor="middle" font-size="24" font-weight="600" fill="#253746">Pop()</text><text x="570" y="70" text-anchor="middle" font-size="19" font-weight="400" fill="#253746">Nonempty stack</text><rect x="23" y="135" width="62" height="58" rx="9" fill="#e4edf6" stroke="#8596a6" stroke-width="2"/><text x="54" y="172" text-anchor="middle" font-size="24" font-weight="600" fill="#253746">2</text><rect x="90" y="135" width="62" height="58" rx="9" fill="#e4edf6" stroke="#8596a6" stroke-width="2"/><text x="121" y="172" text-anchor="middle" font-size="24" font-weight="600" fill="#253746">5</text><rect x="157" y="135" width="62" height="58" rx="9" fill="#fff0b4" stroke="#8596a6" stroke-width="2"/><text x="188" y="172" text-anchor="middle" font-size="24" font-weight="600" fill="#253746">9</text><rect x="224" y="135" width="62" height="58" rx="9" fill="#e4edf6" stroke="#8596a6" stroke-width="2"/><text x="255" y="172" text-anchor="middle" font-size="24" font-weight="600" fill="#253746">12</text><rect x="291" y="135" width="62" height="58" rx="9" fill="#e4edf6" stroke="#8596a6" stroke-width="2"/><text x="322" y="172" text-anchor="middle" font-size="24" font-weight="600" fill="#253746">18</text><rect x="485" y="100" width="160" height="54" rx="9" fill="#fff0b4" stroke="#8596a6" stroke-width="2"/><text x="565" y="135" text-anchor="middle" font-size="24" font-weight="600" fill="#253746">7</text><rect x="485" y="160" width="160" height="54" rx="9" fill="#e4edf6" stroke="#8596a6" stroke-width="2"/><text x="565" y="195" text-anchor="middle" font-size="24" font-weight="600" fill="#253746">4</text><rect x="485" y="220" width="160" height="54" rx="9" fill="#e4edf6" stroke="#8596a6" stroke-width="2"/><text x="565" y="255" text-anchor="middle" font-size="24" font-weight="600" fill="#253746">2</text><text x="190" y="238" text-anchor="middle" font-size="18" font-weight="600" fill="#253746">Unsorted data → unreliable result</text><text x="565" y="305" text-anchor="middle" font-size="19" font-weight="600" fill="#253746">Empty stack → no item</text></g></svg></button><figcaption>Binary search requires ordered data; pop requires nonempty stack<small class="source"><a href="../../../lessons/h446/lesson-239/index.html">Lesson 239</a> · visual_assets:11f0af3d5a3dad24c6bfc0cc</small></figcaption></figure></section><section><h2>Caching and prefetching</h2><table><thead><tr><th scope="col">Keyword</th><th scope="col">Definition</th></tr></thead><tbody><tr><th scope="row"><mark class="rhsc-shared-keyword">Cache</mark></th><td>Storage holding copies of data or results for faster subsequent access.<small class="source"><a href="../../../lessons/h446/lesson-239/index.html">Lesson 239</a> · vocabulary:Cache</small></td></tr></tbody></table><table><thead><tr><th scope="col">Feature</th><th scope="col">What you need to know</th></tr></thead><tbody><tr><th scope="row">Cache miss</th><td>The first request is not stored. Obtain the attendance data, calculate the count and store the result under the class/date key.<small class="source"><a href="../../../lessons/h446/lesson-239/index.html">Lesson 239</a> · new_learning:5</small></td></tr><tr><th scope="row">Cache hit and invalidation</th><td>A repeat request can return the stored result faster. Caching saves repeated work but uses memory; after a register changes, the stored count may be out of date. Update or remove the stored result, or set a time limit for keeping it.<small class="source"><a href="../../../lessons/h446/lesson-239/index.html">Lesson 239</a> · new_learning:6</small></td></tr><tr><th scope="row">Browser caching</th><td>A browser can reuse a valid locally stored image, script or page asset instead of downloading it again. This reduces network traffic and page-loading delay; checking whether the stored copy is still current helps avoid out-of-date content.<small class="source"><a href="../../../lessons/h446/lesson-239/index.html">Lesson 239</a> · new_learning:7</small></td></tr><tr><th scope="row">Prefetching</th><td>A game may load likely next-level assets in advance so the player waits less. Loading data in advance anticipates future requests; caching keeps data for reuse. Wrong predictions waste bandwidth, storage or memory.<small class="source"><a href="../../../lessons/h446/lesson-239/index.html">Lesson 239</a> · new_learning:8</small></td></tr></tbody></table><figure data-asset-id="261bc38bae275416b86977e8"><button type="button" class="visual-zoom" aria-label="Enlarge diagram"><svg class="h13-svg" viewBox="0 0 760 340" role="img" aria-label="Not found in cache: obtain and store result" data-classroom-zoom="" data-classroom-zoom-fit="screen"><title>Not found in cache: obtain and store result</title><g font-family="Arial,sans-serif"><rect x="20" y="25" width="220" height="80" rx="9" fill="#edf2f6" stroke="#8699a8" stroke-width="2"/><text x="130" y="59" text-anchor="middle" font-size="25" font-weight="700" fill="#253746">Request</text><text x="130" y="89" text-anchor="middle" font-size="20" fill="#475569">12A · Monday</text><path d="M240 65L280 65 M269 58L280 65L269 72" stroke="#64748b" stroke-width="3" fill="none"/><rect x="280" y="25" width="200" height="80" rx="9" fill="#fff0b4" stroke="#ad8629" stroke-width="2"/><text x="380" y="59" text-anchor="middle" font-size="25" font-weight="700" fill="#253746">Cache</text><text x="380" y="89" text-anchor="middle" font-size="20" fill="#475569">No result</text><path d="M480 65L520 65 M509 58L520 65L509 72" stroke="#64748b" stroke-width="3" fill="none"/><rect x="520" y="25" width="220" height="80" rx="9" fill="#fff0b4" stroke="#ad8629" stroke-width="2"/><text x="630" y="59" text-anchor="middle" font-size="25" font-weight="700" fill="#253746">Fetch data</text><text x="630" y="89" text-anchor="middle" font-size="20" fill="#475569">Calculate 12</text><rect x="265" y="178" width="230" height="78" rx="9" fill="#fff0b4" stroke="#ad8629" stroke-width="2"/><text x="380" y="211" text-anchor="middle" font-size="25" font-weight="700" fill="#253746">Store 12</text><text x="380" y="241" text-anchor="middle" font-size="20" fill="#475569">For next request</text><path d="M630 105L495 200 M508.0243244555307 199.39421746718463L495 200L499.9674167690861 187.94492759697388" stroke="#64748b" stroke-width="3" fill="none"/></g></svg></button><figcaption>Not found in cache: obtain and store result<small class="source"><a href="../../../lessons/h446/lesson-239/index.html">Lesson 239</a> · visual_assets:261bc38bae275416b86977e8</small></figcaption></figure><figure data-asset-id="a6d370fe799e3c3a8699c7db"><button type="button" class="visual-zoom" aria-label="Enlarge diagram"><svg class="h13-svg" viewBox="0 0 760 340" role="img" aria-label="Cache hit: return saved result" data-classroom-zoom="" data-classroom-zoom-fit="screen"><title>Cache hit: return saved result</title><g font-family="Arial,sans-serif"><rect x="20" y="25" width="220" height="80" rx="9" fill="#edf2f6" stroke="#8699a8" stroke-width="2"/><text x="130" y="59" text-anchor="middle" font-size="25" font-weight="700" fill="#253746">Request</text><text x="130" y="89" text-anchor="middle" font-size="20" fill="#475569">12A · Monday</text><path d="M240 65L280 65 M269 58L280 65L269 72" stroke="#64748b" stroke-width="3" fill="none"/><rect x="280" y="25" width="200" height="80" rx="9" fill="#fff0b4" stroke="#ad8629" stroke-width="2"/><text x="380" y="59" text-anchor="middle" font-size="25" font-weight="700" fill="#253746">Cache</text><text x="380" y="89" text-anchor="middle" font-size="20" fill="#475569">12 present</text><path d="M480 65L520 65 M509 58L520 65L509 72" stroke="#64748b" stroke-width="3" fill="none"/><rect x="520" y="25" width="220" height="80" rx="9" fill="#fff0b4" stroke="#ad8629" stroke-width="2"/><text x="630" y="59" text-anchor="middle" font-size="25" font-weight="700" fill="#253746">Return 12</text><text x="630" y="89" text-anchor="middle" font-size="20" fill="#475569">No recalculation</text><text x="90" y="220" font-size="23" fill="#253746" font-weight="600">Faster response; no database query</text></g></svg></button><figcaption>Cache hit: return saved result<small class="source"><a href="../../../lessons/h446/lesson-239/index.html">Lesson 239</a> · visual_assets:a6d370fe799e3c3a8699c7db</small></figcaption></figure><figure data-asset-id="c91254554766c3b2513ed272"><button type="button" class="visual-zoom" aria-label="Enlarge diagram"><svg class="h13-svg" viewBox="0 0 760 330" role="img" aria-label="Prefetch likely game assets before they are needed" data-classroom-zoom="" data-classroom-zoom-fit="screen"><title>Prefetch likely game assets before they are needed</title><g font-family="Arial,sans-serif"><rect x="15" y="48" width="220" height="78" rx="9" fill="#dcefe3" stroke="#8596a6" stroke-width="2"/><text x="125" y="82" text-anchor="middle" font-size="24" font-weight="600" fill="#253746">Current level</text><text x="125" y="110" text-anchor="middle" font-size="19" font-weight="400" fill="#253746">Playing now</text><path d="M235 87L270 87" fill="none" stroke="#8596a6" stroke-width="3" stroke-linecap="round"/><path d="M258 81L270 87L258 93" stroke="#8596a6" fill="none" stroke-width="3"/><rect x="270" y="48" width="220" height="78" rx="9" fill="#fff0b4" stroke="#8596a6" stroke-width="2"/><text x="380" y="82" text-anchor="middle" font-size="24" font-weight="600" fill="#253746">Prefetch</text><text x="380" y="110" text-anchor="middle" font-size="19" font-weight="400" fill="#253746">Likely next level</text><path d="M490 87L525 87" fill="none" stroke="#8596a6" stroke-width="3" stroke-linecap="round"/><path d="M513 81L525 87L513 93" stroke="#8596a6" fill="none" stroke-width="3"/><rect x="525" y="48" width="220" height="78" rx="9" fill="#e4edf6" stroke="#8596a6" stroke-width="2"/><text x="635" y="82" text-anchor="middle" font-size="24" font-weight="600" fill="#253746">Cache</text><text x="635" y="110" text-anchor="middle" font-size="19" font-weight="400" fill="#253746">Ready to use</text><rect x="160" y="190" width="440" height="78" rx="9" fill="#f6dede" stroke="#8596a6" stroke-width="2"/><text x="380" y="224" text-anchor="middle" font-size="24" font-weight="600" fill="#253746">Wrong prediction</text><text x="380" y="252" text-anchor="middle" font-size="19" font-weight="400" fill="#253746">Wasted bandwidth and memory</text></g></svg></button><figcaption>Prefetch likely game assets before they are needed<small class="source"><a href="../../../lessons/h446/lesson-239/index.html">Lesson 239</a> · visual_assets:c91254554766c3b2513ed272</small></figcaption></figure><h3>Worked examples</h3><article class="worked"><p class="prompt">Zone A costs £3.40. Trace two requests with an initially empty price cache, then explain a change to the live fare.Input: zone key. Output: current fare.Cache initially empty.</p><table><thead><tr><th>Zone</th><th>Live fare</th></tr></thead><tbody><tr><td>A</td><td>£3.40</td></tr></tbody></table><details><summary>Reveal worked solution</summary><ol><li><b>First request: data not found in cache</b><p>A is absent. Fetch its fare, store it under key A and return it.</p><table><thead><tr><th>Request</th><th>Result</th><th>Cache after</th></tr></thead><tbody><tr><td>A</td><td>£3.40</td><td>A: £3.40</td></tr></tbody></table><small class="source"><a href="../../../lessons/h446/lesson-239/index.html">Lesson 239</a> · i_do:1:1</small></li><li><b>Second request: data found in cache</b><p>A is present. Return the stored price without fetching again.</p><table><thead><tr><th>Request</th><th>Lookup</th><th>Output</th></tr></thead><tbody><tr><td>First A</td><td>Miss</td><td>£3.40</td></tr><tr><td>Second A</td><td>Hit</td><td>£3.40</td></tr></tbody></table><small class="source"><a href="../../../lessons/h446/lesson-239/index.html">Lesson 239</a> · i_do:1:2</small></li><li><b>Change the live fare</b><p>If the live fare becomes £3.60, the cached £3.40 is out of date. Remove or update the stored result when prices change, or use an appropriate expiry policy.Reuse saves work; freshness must be managed.</p><small class="source"><a href="../../../lessons/h446/lesson-239/index.html">Lesson 239</a> · i_do:1:3</small></li><li><b>Design the reusable component</b><p>A reusable GetFare(zone) routine accepts a valid zone key and returns its fare. Its caller need not repeat the cache logic. Agree the result type and how unknown zones are handled; test the same routine once and reuse it in web and mobile apps.</p><small class="source"><a href="../../../lessons/h446/lesson-239/index.html">Lesson 239</a> · i_do:1:4</small></li></ol></details></article></section><section><h2>Reusable program components</h2><table><thead><tr><th scope="col">Keyword</th><th scope="col">Definition</th></tr></thead><tbody><tr><th scope="row"><mark class="rhsc-shared-keyword">Reusable program component</mark></th><td>A component designed for use in multiple parts of a program or in different programs.<small class="source"><a href="../../../lessons/h446/lesson-239/index.html">Lesson 239</a> · vocabulary:Reusable program component</small></td></tr></tbody></table><p>Shared functions and libraries reduce development time, duplicate testing and maintenance. Their inputs, outputs and preconditions must be documented; version or contract changes may break callers.<small class="source"><a href="../../../lessons/h446/lesson-239/index.html">Lesson 239</a> · new_learning:9</small></p><p>The website and kiosk can call the same tested calculation method rather than duplicating the logic. Changes and fixes are made in one place. Preconditions: count &gt; 0 and price ≥ 0.<small class="source"><a href="../../../lessons/h446/lesson-061/index.html">Lesson 061</a> · new_learning:3</small></p><pre><code>static decimal Cost(int count, decimal price) {
+    return count * price;
+}</code></pre><small class="source"><a href="../../../lessons/h446/lesson-061/index.html">Lesson 061</a> · new_learning:3:worked_text_example</small><figure data-asset-id="87b3b06a3ac426f0f5c820ad"><button type="button" class="visual-zoom" aria-label="Enlarge diagram"><svg class="h13-svg" viewBox="0 0 760 330" role="img" aria-label="Reusable component interface and maintenance risk" data-classroom-zoom="" data-classroom-zoom-fit="screen"><title>Reusable component interface and maintenance risk</title><g font-family="Arial,sans-serif"><rect x="220" y="14" width="320" height="85" rx="9" fill="#dcefe3" stroke="#8596a6" stroke-width="2"/><text x="380" y="51.5" text-anchor="middle" font-size="24" font-weight="600" fill="#253746">validateMark(mark)</text><text x="380" y="79.5" text-anchor="middle" font-size="19" font-weight="400" fill="#253746">Contract: range 0–100</text><path d="M380 99L135 180" fill="none" stroke="#8596a6" stroke-width="3" stroke-linecap="round"/><path d="M148.27687588532262 181.9299136575863L135 180L144.51005645726264 170.53644748629367" stroke="#8596a6" fill="none" stroke-width="3"/><path d="M380 99L380 180" fill="none" stroke="#8596a6" stroke-width="3" stroke-linecap="round"/><path d="M386 168L380 180L374 168" stroke="#8596a6" fill="none" stroke-width="3"/><path d="M380 99L625 180" fill="none" stroke="#8596a6" stroke-width="3" stroke-linecap="round"/><path d="M615.4899435427374 170.53644748629367L625 180L611.7231241146774 181.9299136575863" stroke="#8596a6" fill="none" stroke-width="3"/><rect x="10" y="180" width="250" height="72" rx="9" fill="#e4edf6" stroke="#8596a6" stroke-width="2"/><text x="135" y="224" text-anchor="middle" font-size="24" font-weight="600" fill="#253746">Subject A</text><rect x="265" y="180" width="230" height="72" rx="9" fill="#e4edf6" stroke="#8596a6" stroke-width="2"/><text x="380" y="224" text-anchor="middle" font-size="24" font-weight="600" fill="#253746">Subject B</text><rect x="500" y="180" width="250" height="72" rx="9" fill="#e4edf6" stroke="#8596a6" stroke-width="2"/><text x="625" y="224" text-anchor="middle" font-size="24" font-weight="600" fill="#253746">Subject C</text><text x="380" y="305" text-anchor="middle" font-size="22" font-weight="600" fill="#253746">Changing the contract may break every caller.</text></g></svg></button><figcaption>Reusable component interface and maintenance risk<small class="source"><a href="../../../lessons/h446/lesson-239/index.html">Lesson 239</a> · visual_assets:87b3b06a3ac426f0f5c820ad</small></figcaption></figure></section><section><h2>Exam practice</h2><article class="question"><p class="preserve">A museum adds an account-login screen to its booking website. Identify TWO input values it should request and ONE output it should display after the login attempt. [3]</p><details><summary>Reveal model answer</summary><div class="rhs-feedback-model"><div class="rhs-feedback-answer ">Inputs: <span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="First input, one mark" title="First input">✓</span>username</span> and <span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="Second input, one mark" title="Second input">✓</span>password</span>.
+Output: a message saying <span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="Output, one mark" title="Output">✓</span>whether the login succeeded or failed</span>.</div><p class="rhs-feedback-total">3/3 illustrative model marks · not automated grading</p></div><p class="marking">One mark per distinct input, up to two; one for an appropriate output.</p></details><small class="source">RHS-H446-233</small></article><article class="question"><p class="preserve">A school stores species names in an array. State the necessary precondition for binary search of that array. [1]</p><details><summary>Reveal model answer</summary><div class="rhs-feedback-model"><div class="rhs-feedback-answer ">The species names must be <span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="Sorting prerequisite, one mark" title="Sorting prerequisite">✓</span>sorted into a known order</span>.</div><p class="rhs-feedback-total">1/1 illustrative model marks · not automated grading</p></div><p class="marking">One mark for ordered/sorted data.</p></details><small class="source">RHS-H446-292</small></article><article class="question"><p class="preserve">Explain TWO reasons a school should write reusable subroutines instead of duplicating code across every program. [2]</p><details><summary>Reveal model answer</summary><div class="rhs-feedback-model"><div class="rhs-feedback-answer ">A tested subroutine can be reused, <span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="Development efficiency, one mark" title="Development efficiency">✓</span>reducing development and testing time</span>. A bug only needs to be <span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="Maintenance, one mark" title="Maintenance">✓</span>fixed in one place</span>, making the programs easier to maintain.</div><p class="rhs-feedback-total">2/2 illustrative model marks · not automated grading</p></div><p class="marking">One mark per distinct developed reuse benefit.</p></details><small class="source">RHS-H446-299</small></article><article class="question"><p class="preserve">The same drone simulator uses a cache to store recently generated terrain and weather information. Explain TWO ways the cache could improve performance during a repeated flight path. [2]</p><details><summary>Reveal model answer</summary><div class="rhs-feedback-model"><div class="rhs-feedback-answer ">The cache holds recently generated terrain, so the simulator can retrieve it <span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="Avoid recalculation, one mark" title="Avoid recalculation">✓</span>instead of calculating it again</span>. It can also retrieve recent weather data <span class="rhs-mark-target"><span class="rhs-award-tick" role="img" aria-label="Avoid slower retrieval, one mark" title="Avoid slower retrieval">✓</span>without slower storage or network access</span>, reducing delays during a repeated flight.</div><p class="rhs-feedback-total">2/2 illustrative model marks · not automated grading</p></div><p class="marking">Up to two for concept and contextual example or two distinct valid examples.</p></details><small class="source">RHS-H446-311</small></article></section><p>Selected existing central records and original artwork. Teacher-review draft.</p></main><dialog id="zoom"><button type="button">Close ×</button><img alt="Enlarged diagram"></dialog><script>document.getElementById("sources").onclick=function(){this.textContent=document.body.classList.toggle("show-sources")?"Hide source references":"Show source references"};const d=document.getElementById("zoom");d.querySelector("button").onclick=()=>d.close();document.querySelectorAll(".visual-zoom").forEach(b=>b.onclick=()=>{const s=b.querySelector("svg").cloneNode(true);s.setAttribute("xmlns","http://www.w3.org/2000/svg");d.querySelector("img").src="data:image/svg+xml,"+encodeURIComponent(s.outerHTML);d.showModal()});</script></body></html>
