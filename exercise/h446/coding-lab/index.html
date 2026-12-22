@@ -26,6 +26,7 @@
 .review-journey .review-phase>div>details{margin:6px 0;border:1px solid var(--line);border-radius:6px;padding:0 9px}
 .review-journey #modelCode,.review-journey #simulationCode{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;white-space:pre-wrap;overflow-wrap:anywhere}
 .review-journey #traceExportHint{text-align:center;margin:3px 0 8px;font-size:12px}
+.debug-starter-notice{border-left:3px solid #a07830;background:#fff8e7;padding:8px 10px;margin:4px 0 10px;border-radius:4px}.debug-starter-notice strong{font-size:13px}.debug-starter-notice .note{margin:3px 0;color:inherit}
 </style></head>
 <body>
 <main>
@@ -268,7 +269,11 @@ function setupReview(c){
  reviewState=loadReview(c);reviewCells=[];phaseMarks={};
  const f=c.source_fields,support=document.querySelector(".support"),plan=reviewPhase("reviewPlan","1. Plan your solution","I Do","plan"),scaffold=reviewPhase("reviewScaffold","2. Scaffolded code","We Do","scaffold"),independent=reviewPhase("reviewIndependent","3. Independent practice","You Do","independent");
  const planBody=el("div");planBody.append(diagram(f));plan.append(planBody);
- const scaffoldBody=el("div");for(const item of f.scaffold){const step=el("div",undefined,"scaffold-step");step.append(el("p",(item.requirement_index+1)+". "+f.req[item.requirement_index]),el("p",item.guidance,"note"));scaffoldBody.append(step);}scaffoldBody.append($("starter"));scaffold.append(scaffoldBody);
+ const scaffoldBody=el("div");
+ if(["h446-pilot-115","h446-pilot-116","h446-pilot-119"].includes(c.challenge_id)){
+  const notice=el("div",undefined,"debug-starter-notice");notice.append(el("strong","Debugging challenge — intentional errors"),el("p",c.challenge_id==="h446-pilot-115"?"The starter contains a deliberate compilation error and a logic error. Correct both before running your program.":"The starter deliberately contains faults. It may compile, but it will not behave correctly until you fix it.","note"));scaffoldBody.append(notice);
+ }
+ for(const item of f.scaffold){const step=el("div",undefined,"scaffold-step");step.append(el("p",(item.requirement_index+1)+". "+f.req[item.requirement_index]),el("p",item.guidance,"note"));scaffoldBody.append(step);}scaffoldBody.append($("starter"));scaffold.append(scaffoldBody);
  const independentBody=el("div"),reference=$("reference");
  reference.querySelector("summary").textContent="C# syntax support";
  independentBody.append(el("p","Complete your program in the C# editor.","note"),reference);

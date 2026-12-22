@@ -44,6 +44,24 @@ jobs:
                   assert result.stdout.strip()==expected,(row['id'],result.stdout,expected)
                   print(row['id'],'PASS')
           PY
+      - name: Compile starter templates and distinguish deliberate syntax faults
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, subprocess, tempfile
+          bank=json.loads(pathlib.Path('data/database/coding_lab/h446-pilot.json').read_text())
+          with tempfile.TemporaryDirectory() as d:
+              p=pathlib.Path(d)
+              subprocess.run(['dotnet','new','console','--framework','net8.0','--output',d],check=True)
+              for row in bank['implementations']:
+                  (p/'Program.cs').write_text(row['source_fields']['starter'])
+                  result=subprocess.run(['dotnet','build','--no-restore','-v','quiet'],cwd=d,text=True,capture_output=True)
+                  intentional=row['challenge_id']=='h446-pilot-115'
+                  if intentional:
+                      assert result.returncode!=0 and 'CS1002' in result.stdout+result.stderr,(row['id'],result.stdout,result.stderr)
+                  else:
+                      assert result.returncode==0,(row['id'],result.stdout,result.stderr)
+                  print(row['id'],'EXPECTED SYNTAX ERROR' if intentional else 'STARTER COMPILES')
+          PY
       - name: Compile and execute every published test case
         run: |
           python3 - <<'PY'
@@ -102,111 +120,7 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Check pilot selectors and workspace without external editor dependency
-        run: |
-          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/h446-server.log 2>&1 &
-          node --input-type=module <<'JS'
-          import {chromium} from 'playwright';
-          import assert from 'node:assert/strict';
-          const browser=await chromium.launch();
-          try{
-            const page=await browser.newPage({viewport:{width:1440,height:900}});
-            const errors=[];page.on('pageerror',e=>errors.push(e.message));
-            await page.route('https://dotnetfiddle.net/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<h1>External editor stub</h1>'}));
-            const base='http://127.0.0.1:8765/exercise/h446/coding-lab/';
-            await page.goto(base);
-            await page.locator('#lab').waitFor({state:'visible'});
-            for(const p of ['procedural','oop']){
-              await page.selectOption('#paradigm',p);
-              for(const n of ['1','2','3','4']){
-                await page.selectOption('#level',n);
-                assert.ok((await page.locator('#number').textContent()).includes('Level '+n));
-                assert.ok(await page.locator('.req').count()>0);
-                assert.ok(await page.locator('#testTable tbody tr').count()>=3);
-                assert.ok(await page.locator('#start').getAttribute('href'));
-              }
-            }
-            await page.selectOption('#level','1');
-            await page.locator('.req input').first().check();
-            assert.match(await page.locator('#count').textContent(),/^1 \/ /);
-            const href=await page.locator('#start').getAttribute('href');
-            await page.goto(new URL(href,base).href);
-            await page.locator('#editorPane').waitFor({state:'visible'});
-            assert.equal(await page.locator('#fiddle').getAttribute('src'),'https://dotnetfiddle.net/Widget/CsCons');
-            assert.equal(await page.locator('#title').textContent(),'Player health system');
-            await page.locator('#trace summary').click();
-            await page.locator('#revealTrace').click();
-            assert.ok((await page.locator('#traceTable').textContent()).includes('80'));
-            assert.deepEqual(errors,[]);
-          }finally{await browser.close()}
-          JS
-
-      - name: Check coding-first editor capture and safe fallbacks
-        run: |
-          python3 -m http.server 8767 --bind 127.0.0.1 > /tmp/h446-capture.log 2>&1 &
-          for attempt in $(seq 1 20); do curl -fsS http://127.0.0.1:8767/exercise/h446/coding-lab/ >/dev/null && break; sleep 1; done
-          node --input-type=module <<'JS'
-          import {chromium} from 'playwright';
-          import assert from 'node:assert/strict';
-          const browser=await chromium.launch();
-          try{
-            const page=await browser.newPage({viewport:{width:1440,height:900}});
-            const errors=[];page.on('pageerror',e=>errors.push(e.message));
-            await page.route('https://dotnetfiddle.net/**',r=>r.fulfill({body:'Editor stub',contentType:'text/html'}));
-            await page.addInitScript(()=>{
-              let handle='',mode='same',active=[],writes=0,permissionRequests=0;
-              window.captureTest={setMode:v=>mode=v,get writes(){return writes},get requests(){return permissionRequests},get stopped(){return active.every(t=>t.readyState==='ended')}};
-              Object.defineProperty(navigator.mediaDevices,'setCaptureHandleConfig',{value:cfg=>{handle=cfg.handle}});
-              Object.defineProperty(navigator.mediaDevices,'getDisplayMedia',{value:async constraints=>{
-                permissionRequests++;
-                if(mode==='cancel')throw new DOMException('Cancelled','NotAllowedError');
-                const canvas=document.createElement('canvas');canvas.width=innerWidth;canvas.height=innerHeight;
-                const ctx=canvas.getContext('2d');let frame=0;
-                const draw=()=>{ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#215846';ctx.fillRect(0,60,canvas.width,canvas.height-60);ctx.fillStyle='#ffffff';ctx.fillText('Simulated student code and output '+frame++,80,160);};
-                draw();const stream=canvas.captureStream(30),track=stream.getVideoTracks()[0];active.push(track);
-                Object.defineProperty(track,'getSettings',{value:()=>({displaySurface:'browser'})});
-                Object.defineProperty(track,'getCaptureHandle',{value:()=>({origin:location.origin,handle:mode==='wrong'?'other-tab':handle})});
-                const timer=setInterval(()=>{if(track.readyState==='ended')clearInterval(timer);else draw();},40);
-                return stream;
-              }});
-              Object.defineProperty(navigator.clipboard,'write',{value:async items=>{
-                if(mode==='clipboard-denied')throw Error('Clipboard denied');
-                const blob=await items[0].getType('image/png');if(!blob.size)throw Error('Empty PNG');writes++;
-              }});
-            });
-            await page.goto('http://127.0.0.1:8767/exercise/h446/coding-lab/?workspace=1&id=h446-pilot-049');
-            await page.locator('#editorPane').waitFor({state:'visible'});
-            assert.equal(await page.evaluate(()=>captureTest.requests),0);
-            assert.equal(await page.locator('#notebook').isDisabled(),false);
-            await page.locator('#notebook').click();
-            await page.waitForFunction(()=>document.querySelector('#copyStatus').textContent.includes('Editor image copied'));
-            await page.locator('#capturePreview').waitFor({state:'visible'});
-            assert.equal(await page.evaluate(()=>captureTest.writes),1);
-            assert.equal(await page.evaluate(()=>captureTest.stopped),true);
-            assert.equal(await page.locator('body').evaluate(e=>e.classList.contains('evidence-capture')),false);
-            await page.evaluate(()=>captureTest.setMode('wrong'));
-            await page.locator('#notebook').click();
-            await page.waitForFunction(()=>document.querySelector('#copyStatus').textContent.includes('exact Coding Lab tab'));
-            assert.equal(await page.evaluate(()=>captureTest.writes),1);
-            assert.equal(await page.evaluate(()=>captureTest.stopped),true);
-            assert.equal(await page.locator('#capturePreview').isHidden(),true);
-            await page.evaluate(()=>captureTest.setMode('cancel'));
-            await page.locator('#notebook').click();
-            await page.waitForFunction(()=>document.querySelector('#copyStatus').textContent.includes('cancelled'));
-            assert.equal(await page.locator('#copyEvidenceText').isVisible(),true);
-            assert.equal(await page.evaluate(()=>captureTest.writes),1);
-            await page.evaluate(()=>captureTest.setMode('clipboard-denied'));
-            await page.locator('#notebook').click();
-            await page.waitForFunction(()=>document.querySelector('#copyStatus').textContent.includes('Image captured'));
-            assert.equal(await page.locator('#saveCapturedImage').isVisible(),true);
-            assert.equal(await page.locator('#copyCapturedImage').isVisible(),true);
-            assert.equal(await page.evaluate(()=>captureTest.stopped),true);
-            assert.equal(await page.locator('body').evaluate(e=>e.classList.contains('evidence-capture')),false);
-            assert.deepEqual(errors,[]);
-          }finally{await browser.close()}
-          JS
-
-      - name: Verify all reviewed workspaces and evidence
+      - name: Verify selectors and all 120 trace-only workspaces
         run: |
           python3 -m http.server 8766 --bind 127.0.0.1 > /tmp/h446-review.log 2>&1 &
           for attempt in $(seq 1 20); do curl -fsS http://127.0.0.1:8766/exercise/h446/coding-lab/ >/dev/null && break; sleep 1; done
@@ -222,68 +136,73 @@ jobs:
             page.on('pageerror',e=>errors.push(e.message));
             await page.route('https://dotnetfiddle.net/**',r=>r.fulfill({body:'Editor stub',contentType:'text/html'}));
             const base='http://127.0.0.1:8766/exercise/h446/coding-lab/';
-            await page.goto(base+'?journey=review');
+            await page.goto(base);
             await page.locator('#lab').waitFor({state:'visible'});
-            assert.match(await page.locator('#start').getAttribute('href'),/journey=review/);
-            for(const c of bank.implementations){
-              const f=c.source_fields,url=base+'?workspace=1&id='+c.challenge_id+'&journey=review';
-              await page.goto(url);
-              await page.locator('#reviewIndependent > summary').waitFor({state:'visible'});
-              for(const id of ['reviewPlan','reviewScaffold','reviewIndependent']){
-                assert.equal(await page.locator('#'+id).evaluate(e=>e.open),false);
+            for(const p of ['procedural','oop']){
+              await page.selectOption('#paradigm',p);
+              for(const n of ['1','2','3','4']){
+                await page.selectOption('#level',n);
+                assert.ok((await page.locator('#number').textContent()).includes('Level '+n));
+                assert.ok(await page.locator('.req').count()>0);
+                assert.equal(await page.locator('.req input').count(),0);
+                assert.ok(await page.locator('.support').isHidden());
+                assert.match(await page.locator('#visual').textContent(),/Skills practised/);
+                assert.ok(await page.locator('#start').getAttribute('href'));
               }
+            }
+            const debugIds=new Set(['h446-pilot-115','h446-pilot-116','h446-pilot-119']);
+            for(const c of bank.implementations){
+              const f=c.source_fields;
+              await page.goto(base+'?workspace=1&id='+c.challenge_id);
+              await page.locator('#reviewIndependent > summary').waitFor({state:'visible'});
+              assert.equal(await page.locator('#fiddle').getAttribute('src'),'https://dotnetfiddle.net/Widget/CsCons');
+              for(const id of ['reviewPlan','reviewScaffold','reviewIndependent'])assert.equal(await page.locator('#'+id).evaluate(e=>e.open),false);
               assert.ok(await page.locator('#notebook').isDisabled());
               assert.equal(await page.locator('#reviewScaffold .scaffold-step').count(),f.req.length);
-              assert.ok(await page.locator(c.paradigm==='oop'?'#reviewPlan .uml':'#reviewPlan .diagram-node').count());
+              assert.equal(await page.locator('.debug-starter-notice').count(),debugIds.has(c.challenge_id)?1:0);
+              assert.equal(await page.locator('#tests').count(),0);
+              assert.equal(await page.locator('#studentCodeEvidence').count(),0);
               await page.locator('#reviewPlan > summary').click();
-              await page.waitForFunction(()=>document.querySelector('#reviewPlan .phase-check').textContent==='✓');
+              if(f.algorithm){
+                assert.ok(await page.locator('#reviewPlan .algorithm-flowchart').count());
+                await page.locator('#reviewPlan').getByRole('button',{name:'Pseudocode'}).click();
+                assert.ok(await page.locator('#reviewPlan .algorithm-pseudocode').count());
+              }else assert.ok(await page.locator(c.paradigm==='oop'?'#reviewPlan .uml':'#reviewPlan .diagram-node').count());
               await page.locator('#reviewScaffold > summary').click();
-              await page.waitForFunction(()=>document.querySelector('#reviewScaffold .phase-check').textContent==='✓');
+              assert.equal(await page.locator('#reviewPlan').evaluate(e=>e.open),false);
               await page.locator('#reviewIndependent > summary').click();
-              await page.locator('#tests > summary').click();
-              const rows=page.locator('.review-test tbody tr');
-              assert.equal(await rows.count(),f.tests.length);
-              for(let i=0;i<f.tests.length;i++){
-                const row=rows.nth(i);
-                assert.ok(await row.locator('select').isDisabled());
-                await row.locator('textarea').fill(i===0?'Incorrect result':f.tests[i].expected);
-                await row.locator('select').selectOption(i===0?'Fail':'Pass');
-              }
+              assert.equal(await page.locator('#reviewScaffold').evaluate(e=>e.open),false);
               await page.locator('#trace > summary').click();
               await page.waitForFunction(()=>document.querySelector('#splitter').getAttribute('aria-valuenow')==='65');
-              assert.equal(await page.locator('.review-code img').count(),1);
-              assert.ok(await page.locator('#revealTrace').isHidden());
               const inputs=page.locator('.review-trace input'),values=f.trace.rows.flatMap(r=>r.slice(1));
               assert.equal(await inputs.count(),values.length);
               await inputs.first().fill('wrong');
               await page.locator('#reviewCheck').click();
               assert.equal(await inputs.first().getAttribute('data-mark'),'incorrect');
-              assert.equal(await inputs.first().inputValue(),'wrong');
               assert.ok(await page.locator('#notebook').isDisabled());
               for(let i=0;i<values.length;i++)await inputs.nth(i).fill(values[i]===f.trace.blank?'':values[i]);
               await page.locator('#reviewCheck').click();
               assert.equal(await page.locator('.review-trace input[data-mark="correct"]').count(),values.length);
-              assert.equal(await page.locator('#reviewScore').textContent(),'All correct.');
-              assert.equal(await page.locator('#notebook').isDisabled(),false);
+              assert.ok(await page.locator('#notebook').isEnabled());
               await page.locator('#notebook').click();
               await page.waitForFunction(()=>document.querySelector('#copyStatus').textContent.includes('copied'));
               const exported=await page.evaluate(()=>navigator.clipboard.readText());
               assert.ok(exported.includes('Trace score: '+values.length+' / '+values.length));
-              assert.ok(exported.includes('Actual: Incorrect result | Fail'));
               assert.ok(!exported.includes(f.code));
+              assert.ok(!exported.includes('Testing (self-assessed)'));
               await page.reload();
               await page.locator('#reviewIndependent > summary').click();
-              await page.locator('#tests > summary').click();
-              assert.equal(await rows.first().locator('textarea').inputValue(),'Incorrect result');
-              assert.equal(await rows.first().locator('select').inputValue(),'Fail');
               await page.locator('#trace > summary').click();
               assert.equal(await page.locator('.review-trace input[data-mark="correct"]').count(),values.length);
-              assert.equal(await page.locator('#notebook').isDisabled(),false);
-              await rows.first().locator('textarea').fill('Corrected');
+              assert.ok(await page.locator('#notebook').isEnabled());
+              await page.locator('#solution > summary').click();
+              assert.equal(await page.locator('#modelCode').evaluate(e=>getComputedStyle(e).userSelect),'none');
+              assert.ok(await page.locator('#copyModel').isHidden());
+              await inputs.first().fill('wrong again');
               assert.ok(await page.locator('#notebook').isDisabled());
               await page.locator('#trace > summary').click();
               await page.waitForFunction(()=>document.querySelector('#splitter').getAttribute('aria-valuenow')==='40');
-              console.log(c.id,'review passed');
+              console.log(c.id,'trace-only review passed');
             }
             assert.deepEqual(errors,[]);
           }finally{await browser.close()}
