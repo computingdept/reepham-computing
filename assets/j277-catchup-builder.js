@@ -319,6 +319,11 @@
   // Authored independent-learning activities retain their own teaching and
   // questions. Reuse exact shared text matches rather than append a second
   // explanation or glossary. Non-identical wording is kept for reconciliation.
+  const learnFingerprint=values=>{
+    let h=14695981039346656037n;
+    for(const ch of JSON.stringify(values)){h^=BigInt(ch.codePointAt(0));h=BigInt.asUintN(64,h*1099511628211n);}
+    return h.toString(16).padStart(16,"0");
+  };
   async function previewAuthored(config){
     const match=/^(j277|h446)-(\d{3})$/.exec(config?.id||'');
     if(!match)throw Error('Not an authored Catch Up lesson');
@@ -327,6 +332,19 @@
     if(h446?['036','037'].includes(id):protectedPreview.has(id))return config;
     if(!Array.isArray(config.stages)||config.stages.length!==5||!Array.isArray(config.stages[1].blocks))throw Error('Invalid authored Catch Up configuration');
     const curriculum=await readCurriculum(id,course);
+    // Freeze only already verified original slot/row identities. Content stays in
+    // the existing curriculum tables; a subsequent wording edit is not a remap.
+    let proof=null;
+    if(h446){
+      const response=await fetch('../../../data/database/h446-learn-placement-register.json',{cache:'no-store'});
+      if(!response.ok)throw Error('H446 Learn placement proof unavailable');
+      proof=(await response.json()).lessons[id];
+      if(!proof)throw Error('H446 Learn placement proof missing '+id);
+    }
+    const approved=(kind,slot,row,original)=>{
+      const p=proof?.[kind]?.[slot],order=kind==='knowledge'?row.stage_order:row.term_order;
+      return !!p&&p.order===order&&p.source_path===row.source_path&&p.fingerprint===learnFingerprint(original);
+    };
     const stages=config.stages.slice(),learn=stages[1];
     stages[0]=mergeRetrieval(stages[0],curriculum);
     const vocab=new Map(curriculum.vocab.map(([term,definition])=>[clean(term).toLowerCase(),{term,definition}]));
@@ -334,7 +352,7 @@
     stages[1]={...learn,blocks:learn.blocks.map((block,b)=>{
       const knowledge=curriculum.authoredKnowledge.get('1.'+b);
       if(knowledge){
-        if(block.type!=='paragraph'||clean(block.title)!==clean(knowledge.stage_title)||clean(block.text)!==clean(knowledge.teaching_text))throw Error('Authored knowledge requires reconciliation '+config.id+' block '+b);
+        if(block.type!=='paragraph'||clean(block.title)!==clean(knowledge.stage_title)||!clean(knowledge.teaching_text)||(h446?!approved('knowledge','1.'+b,knowledge,[clean(block.title),clean(block.text)]):clean(block.text)!==clean(knowledge.teaching_text)))throw Error('Authored knowledge requires reconciliation '+config.id+' block '+b);
         exactKnowledgeMatches++;
         return {...block,title:knowledge.stage_title,text:knowledge.teaching_text};
       }
@@ -343,7 +361,7 @@
         const mapped=curriculum.authoredVocabulary.get('1.'+b+'.'+j);
         const m=typeof item==='string'&&/^(.+?)\s+[—–]\s+(.+)$/.exec(item);
         if(mapped){
-          if(!m||clean(m[1]).toLowerCase()!==clean(mapped.term).toLowerCase()||clean(m[2])!==clean(mapped.definition))throw Error('Authored vocabulary requires reconciliation '+config.id+' block '+b);
+          if(!m||clean(m[1]).toLowerCase()!==clean(mapped.term).toLowerCase()||!clean(mapped.definition)||(h446?!approved('vocabulary','1.'+b+'.'+j,mapped,[clean(m[1]).toLowerCase(),clean(m[2])]):clean(m[2])!==clean(mapped.definition)))throw Error('Authored vocabulary requires reconciliation '+config.id+' block '+b);
           exactVocabularyMatches++;
           return mapped.term+' — '+mapped.definition;
         }

@@ -1,0 +1,37 @@
+name: H446 Learn stable placement cascade candidate
+on:
+  push:
+    branches: [h446-learn-cascade-guard-2026-12-22]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Freeze existing approved matches from original source
+        run: |
+          node qa/master-audit-2026/freeze-h446-learn-placements.mjs
+          sha256sum data/database/h446-learn-placement-register.json
+          node data/database/verify-central-catchup-preview.mjs
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Prove normal classroom and Learn cascade
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/h446-learn-cascade.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          node qa/master-audit-2026/h446-learn-cascade-repaired.cjs
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h446-learn-cascade-proof
+          path: |
+            data/database/h446-learn-placement-register.json
+            qa-output/h446-cascade-116/
