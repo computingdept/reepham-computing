@@ -493,6 +493,11 @@
                bandTemplate.content.querySelectorAll(".rhs-band-teaching-target").length!==bandConfig.teaching_annotations.labels.length||
                bandTemplate.content.querySelector(".rhs-award-tick"))
               throw Error("Banded response presentation requires review");
+            if(new URLSearchParams(location.search).get("assessment-variants")==="1"){
+              var sharedBank=await import("/assets/rhs-youdo/assessment-bank-host.mjs");
+              var stages=await sharedBank.prepareBankResponse(record);
+              if(stages){target.responseStages=stages;target.mountResponse=sharedBank.mountBankResponse;}
+            }
             peePlans.push([target,bandTemplate.innerHTML]);
           }catch(error){console.warn("J277 PEE preview: existing answer retained",id,error);}
         }
@@ -604,6 +609,14 @@
       // Attach controls only to eligible marking screens. The answer panel is
       // the only content replaced; the question, navigation and marking rule stay fixed.
       slides.slice(groups.length).forEach(function(stage,i){
+        var q=questions[i];
+        if(q?.responseStages){
+          var panel=stage.querySelector(".rhs-bank-answer-area");
+          if(!panel||!stage.querySelector(".rhs-bank-review-question"))throw Error("Unexpected PEE card layout");
+          var mounted=q.mountResponse(stage,panel,q.responseStages,{j277:true});
+          window.AssessmentPEEPreview={id:q.id,stages:mounted.stages};
+          return;
+        }
         var choices=questions[i]?.answerChoices;
         if(!choices||choices.length<2)return;
         var answer=stage.querySelector(".rhs-bank-answer-list");
