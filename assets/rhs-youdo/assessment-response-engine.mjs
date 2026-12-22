@@ -1,4 +1,5 @@
 /* Subject-independent assessment response rendering. Uses existing answer/annotation CSS; no grading. */
+import {parseBank} from "./student-answer-pilot.mjs";
 import {fingerprint,feedbackMarkup} from "./exam-feedback-preview.mjs";
 import {bandedResponseMarkup} from "./banded-response-preview.mjs";
 import {attachAssessmentAnnotations} from "./assessment-annotation-layout.mjs";
@@ -42,6 +43,23 @@ export function resolveResponse(index,record){
  const item=index.get(record?.rhs_question_id);
  requireValid(item&&item.group.canonical_fingerprint===fingerprint(record),"Assessment source changed or missing; review required");
  return item;
+}
+// Canonical records stay in their existing source. Imports can add new source
+// adapters without changing response policies or the renderer.
+export async function loadCanonicalResponse(index,id,read){
+ const source=index.get(id)?.group.canonical_source;
+ requireValid(source&&nonempty(source.path),"Canonical source not registered");
+ let record,config,entry=null;
+ if(source.kind==="original_lesson"){
+  const rows=JSON.parse(await read("/"+source.path)).records.filter(e=>e.record_id===id);
+  requireValid(rows.length===1,"Canonical lesson source not unique");entry=rows[0];({record,config}=entry);
+ }else if(source.kind==="exam_bank"){
+  record=parseBank(await read("/"+source.path)).get(id);
+  config=JSON.parse(await read("/"+source.config))[id];
+ }else throw Error("Unsupported canonical source");
+ requireValid(record?.rhs_question_id===id&&config,"Canonical question or annotation configuration missing");
+ resolveResponse(index,record);
+ return {record,config,entry};
 }
 export function variantMarkup(group,variant,policy){
  const spans=anchors(group,variant),labels=new Map(policy.labels.map(l=>[l.key,l]));
