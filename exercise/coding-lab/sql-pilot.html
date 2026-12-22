@@ -18,7 +18,7 @@ body{background:white}main{max-width:none;padding:16px 20px}.mast h1{font-size:2
 </head>
 <body class="workspace journey-pilot"><main><div class="layout">
 <section class="panel left">
-<header><a href="./index.html">← Coding Lab</a><span class="tag">J277 · SQL</span></header>
+<header><a id="backToSelection" href="./sql-select.html">← Coding Lab</a><span class="tag">J277 · SQL</span></header>
 <p class="eyebrow" id="stage"></p><h2 id="title"></h2>
 <details class="lab-section" open><summary>Challenge scenario</summary><p class="story">A school's championship trophy has been moved. Use the visitor log to narrow down who may know where it is. The records are clues, not proof of wrongdoing.</p><p id="prompt" class="story"></p></details>
 <details class="lab-section" id="visualPanel"><summary>Visualisation</summary><p class="note">The source table <code>Visits</code> is displayed above the SQL editor. Each row is a visitor record; each column is a field. Minute is the number of minutes after 14:00.</p></details>
@@ -48,21 +48,29 @@ try {
  const response=await fetch("../../data/database/coding_lab/sql/pilot.json",{cache:"no-cache"});
  if(!response.ok)throw Error("Question bank HTTP "+response.status);
  bank=await response.json();
- if(bank.version!==1||bank.language!=="sql"||!Array.isArray(bank.tasks)||bank.tasks.length!==5||!Array.isArray(bank.rows)||!Array.isArray(bank.alternate))throw Error("Invalid SQL pilot data");
+ if(bank.version!==1||bank.language!=="sql"||!Array.isArray(bank.tasks)||!bank.tasks.length||!Array.isArray(bank.rows)||!Array.isArray(bank.alternate))throw Error("Invalid SQL pilot data");
 }catch(error){document.getElementById("status").textContent="Cannot load SQL questions: "+error.message;throw error}
 const {rows,alternate,columns}=bank;
 const tasks=bank.tasks.map(t=>({...t,match:r=>t.matchingVisitIds.includes(r[0])}));
 const $=id=>document.getElementById(id);
-let evidence=null;let index=0,completed=new Set(),drafts=tasks.map(t=>t.starter),worker=null,ready=false,timer=null,busy=false;
+const selection=new URLSearchParams(location.search);
+const filtered=tasks.map((t,i)=>({t,i})).filter(({t})=>(!selection.has("level")||String(t.level)===selection.get("level"))&&(!selection.has("skill")||selection.get("skill")==="all"||t.skill===selection.get("skill"))&&(!selection.has("topic")||selection.get("topic")==="all"||t.topic===selection.get("topic"))).map(({i})=>i);
+const pool=filtered.length?filtered:tasks.map((_,i)=>i);
+const requested=tasks.findIndex(t=>t.id===selection.get("id"));
+let evidence=null;let index=pool.includes(requested)?requested:pool[0],completed=new Set(),drafts=tasks.map(t=>t.starter),worker=null,ready=false,timer=null,busy=false;
+const back=new URL("./sql-select.html",location.href);for(const key of ["level","skill","topic","return"])if(selection.has(key))back.searchParams.set(key,selection.get(key));$("backToSelection").href=back.href;
+function position(){return pool.indexOf(index)}
+function stepBy(n){const target=pool[position()+n];if(target!==undefined)show(target)}
+function navState(){ $("prev").disabled=busy||position()===0;$("next").disabled=busy||position()===pool.length-1; }
 function makeTable(target,heads,values,match){
   const table=document.createElement("table"),thead=table.createTHead(),hr=thead.insertRow();
   heads.forEach(h=>{const th=document.createElement("th");th.scope="col";th.textContent=h;hr.append(th)});
   const tbody=table.createTBody();values.forEach(r=>{const tr=tbody.insertRow();if(match&&match(r))tr.className="match";r.forEach(v=>{const td=tr.insertCell();td.textContent=v===null?"NULL":String(v)})});target.replaceChildren(table);
 }
 function status(text,kind=""){const el=$("status");el.textContent=text;el.className="status "+kind}
-function updateProgress(){ $("progress").textContent=[2,3,4].filter(i=>completed.has(i)).length+" / 3 independent challenges"; [...$("steps").children].forEach((b,i)=>{b.textContent=tasks[i].stage+(completed.has(i)?" ✓":"");b.classList.toggle("active",i===index);if(i===index)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")}); }
+function updateProgress(){ $("progress").textContent=pool.filter(i=>completed.has(i)).length+" / "+pool.length+" matching challenges completed"; [...$("steps").children].forEach((b,i)=>{b.textContent=tasks[i].stage+(completed.has(i)?" ✓":"");b.classList.toggle("active",i===index);if(i===index)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")}); }
 function invalidateEvidence(){evidence=null;$("testFeedback").textContent="Run your current query to record a fresh result.";$("copy").disabled=true;$("copyStatus").textContent="";$("manualCopy").hidden=true;}
-function show(i){if(busy)return;invalidateEvidence();drafts[index]=$("query").value;index=i;const t=tasks[i];$("stage").textContent="Challenge "+String(i+1).padStart(2,"0")+" · SQL";$("challengePicker").value=String(i);$("testFeedback").textContent="Run your query to check the returned fields and records against two datasets.";for(const id of ["plan","guided","independent","testPanel","visualPanel"])$(id).open=false;$("title").textContent=t.title;const command=t.prompt.match(/^\w+/)?.[0]||"";const mark=document.createElement("mark");mark.textContent=command;$("prompt").replaceChildren(mark,document.createTextNode(t.prompt.slice(command.length)));$("scaffold").textContent=t.hint;$("solution").textContent=t.answer+";";$("guide").textContent=t.guide;$("query").value=drafts[i];$("hintText").hidden=true;$("hint").textContent="Show hint";$("clue").hidden=true;makeTable($("source"),columns,rows,i===0?t.match:null);$("results").textContent="Your results will appear here.";$("prev").disabled=i===0;$("next").disabled=i===tasks.length-1;$("run").disabled=!ready;status(ready?"Ready — run your SQL.":"Loading the SQLite engine…");updateProgress();}
+function show(i){if(busy)return;invalidateEvidence();drafts[index]=$("query").value;index=i;const t=tasks[i];$("stage").textContent="Challenge "+t.id.split("-").pop()+" · Level "+t.level+" · SQL";$("challengePicker").value=String(i);$("testFeedback").textContent="Run your query to check the returned fields and records against two datasets.";for(const id of ["plan","guided","independent","testPanel","visualPanel"])$(id).open=false;$("title").textContent=t.title;const command=t.prompt.match(/^\w+/)?.[0]||"";const mark=document.createElement("mark");mark.textContent=command;$("prompt").replaceChildren(mark,document.createTextNode(t.prompt.slice(command.length)));$("scaffold").textContent=t.hint;$("solution").textContent=t.answer+";";$("guide").textContent=t.guide;$("query").value=drafts[i];$("hintText").hidden=true;$("hint").textContent="Show hint";$("clue").hidden=true;makeTable($("source"),columns,rows,i===0?t.match:null);$("results").textContent="Your results will appear here.";navState();$("run").disabled=!ready;status(ready?"Ready — run your SQL.":"Loading the SQLite engine…");updateProgress();}
 function workerMain(){
   const base="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/";
   let SQL;
@@ -80,7 +88,7 @@ function workerMain(){
   }catch(err){self.postMessage({type:"error",message:String(err.message||err)})}finally{a?.close();b?.close()}};
   (async()=>{try{importScripts(base+"sql-wasm.js");SQL=await initSqlJs({locateFile:f=>base+f});self.postMessage({type:"ready"})}catch(err){self.postMessage({type:"loadError",message:String(err.message||err)})}})();
 }
-function setBusy(value){busy=value;$("query").readOnly=value;$("challengePicker").disabled=value;$("run").disabled=value||!ready;$("reset").disabled=value;$("prev").disabled=value||index===0;$("next").disabled=value||index===tasks.length-1;[...$("steps").children].forEach(b=>b.disabled=value)}
+function setBusy(value){busy=value;$("query").readOnly=value;$("challengePicker").disabled=value;$("run").disabled=value||!ready;$("reset").disabled=value;navState();[...$("steps").children].forEach(b=>b.disabled=value)}
 function stopWorker(){clearTimeout(timer);if(worker)worker.terminate();worker=null;ready=false;setBusy(false)}
 function startWorker(){stopWorker();let url;try{url=URL.createObjectURL(new Blob(["("+workerMain.toString()+")()"],{type:"text/javascript"}));worker=new Worker(url);URL.revokeObjectURL(url)}catch(err){status("Unable to start SQLite: "+err.message,"bad");return}
   timer=setTimeout(()=>{stopWorker();status("SQLite could not load. Check your internet connection or school filtering, then reload this page.","bad")},20000);
@@ -97,11 +105,11 @@ function startWorker(){stopWorker();let url;try{url=URL.createObjectURL(new Blob
   };
 }
 function run(){if(!ready||busy)return;invalidateEvidence();const query=$("query").value;if(!query.trim()){status("Write a SELECT query first.","bad");return}$("clue").hidden=true;$("results").textContent="Running query…";makeTable($("source"),columns,rows,index===0?tasks[index].match:null);setBusy(true);status("Running query…");timer=setTimeout(()=>{startWorker();status("Query timed out. SQLite is restarting; simplify the query.","bad")},4000);worker.postMessage({query,answer:tasks[index].answer,rows,alternate})}
-tasks.forEach((t,i)=>{const b=document.createElement("button");b.type="button";b.addEventListener("click",()=>show(i));$("steps").append(b);const option=document.createElement("option");option.value=String(i);option.textContent=String(i+1).padStart(2,"0")+" · "+t.title;$("challengePicker").append(option)});$("challengePicker").addEventListener("change",()=>show(Number($("challengePicker").value)));
+tasks.forEach((t,i)=>{const b=document.createElement("button");b.type="button";b.addEventListener("click",()=>show(i));$("steps").append(b);const option=document.createElement("option");option.value=String(i);option.textContent=String(i+1).padStart(2,"0")+" · "+t.title;if(pool.includes(i))$("challengePicker").append(option)});$("challengePicker").addEventListener("change",()=>show(Number($("challengePicker").value)));
 $("run").addEventListener("click",run);
 $("reset").addEventListener("click",()=>{invalidateEvidence();$("query").value=tasks[index].starter;$("results").textContent="Your results will appear here.";$("clue").hidden=true;makeTable($("source"),columns,rows,index===0?tasks[index].match:null);status(ready?"Query reset.":"SQLite is not ready.");$("query").focus()});
 $("hint").addEventListener("click",()=>{const el=$("hintText");el.textContent=tasks[index].hint;el.hidden=!el.hidden;$("hint").textContent=el.hidden?"Show hint":"Hide hint"});
-$("prev").addEventListener("click",()=>show(index-1));$("next").addEventListener("click",()=>show(index+1));
+$("prev").addEventListener("click",()=>stepBy(-1));$("next").addEventListener("click",()=>stepBy(1));
 $("query").addEventListener("input",invalidateEvidence);
 $("query").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}});
 
@@ -126,5 +134,5 @@ $("language").addEventListener("change",()=>{
  catch{destination=new URL("./index.html",location.href);}
  destination.searchParams.set("lang",$("language").value);destination.searchParams.delete("python-pilot");location.assign(destination.href);
 });
-$("query").value=tasks[0].starter;show(0);startWorker();
+$("query").value=tasks[index].starter;show(index);startWorker();
 </script></body></html>
