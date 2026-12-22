@@ -18,7 +18,7 @@ for(const [width,height] of [[1600,900],[1300,750],[924,728],[390,844]]){
   await page.screenshot({path:"qa-output/lesson-116-variants/"+width+"-"+stage+".png",fullPage:true});count++;
  }
  assert.equal(await stepper.locator(".assessment-variant-scheme p").textContent(),"MARK SCHEME / WORKED ANSWER Compile per module [2]; link/reference external dependency [2]; runtime loader requires compatible library [2]; mitigation packaging/version control [2].");
- await page.keyboard.press("PageUp");assert.equal(await stepper.getAttribute("data-variant-stage"),"4");await page.locator("#advance").click();assert.equal(await stepper.getAttribute("data-variant-stage"),"5");await page.keyboard.press("PageDown");assert.ok(await page.locator("#vocabulary").evaluate(n=>n.classList.contains("active")));assert.deepEqual(errors,[]);await page.close();
+ await page.keyboard.press("PageUp");assert.equal(await stepper.getAttribute("data-variant-stage"),"4");if(width>700){await page.locator("#advance").click();}else{assert.equal(await page.locator("#advance").isVisible(),false);await page.keyboard.press("ArrowRight");}assert.equal(await stepper.getAttribute("data-variant-stage"),"5");await page.keyboard.press("PageDown");assert.ok(await page.locator("#vocabulary").evaluate(n=>n.classList.contains("active")));assert.deepEqual(errors,[]);await page.close();
 }
 }finally{await browser.close();}assert.equal(count,20);console.log("Actual lesson 116: "+count+" reveal stages passed");
 })().catch(e=>{console.error(e);process.exitCode=1});
