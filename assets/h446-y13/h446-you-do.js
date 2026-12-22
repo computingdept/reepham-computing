@@ -435,6 +435,14 @@
       .catch(error=>({error:String(error),connected:[]}));
   }
 
+  // Teacher-only original model candidate preview. Wait for existing source ownership checks.
+  if(year12&&pointPreviewLesson==="116"&&defaultMappedAnswers&&pointFlags.get("original-model-review")==="1"){
+    window.H446OriginalModelReviewReady=Promise.all([window.H446OriginalYouDoReady,window.H446PlainBankReady])
+      .then(()=>import("/data/database/central-original-model-candidates.mjs"))
+      .then(module=>module.previewOriginalModelAnswers(root,pointPreviewLesson))
+      .catch(error=>({error:String(error),connected:[]}));
+  }
+
   // Original Year 12 lesson record; no invented exam-bank mapping.
   if(year12&&["053","070"].includes(pointPreviewLesson)&&mappedAnswersEnabled){
     import("/assets/rhs-youdo/h446-lesson-prose-preview.mjs?v=20261218-float1")

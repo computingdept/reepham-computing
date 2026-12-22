@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "record_id": "H446-116-YD-01",
+      "lesson_id": "116",
+      "source_prompt": "Explain the roles of linker and loader with examples. [6]",
+      "source_question": "FOUNDATION · QUESTION 1 OF 3 Explain the roles of linker and loader with examples. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Linker resolves external references/builds runnable image [3]; loader places executable/dependencies in memory and initiates process [3].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence within the original grouped classroom marking scheme; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-116-YD-01",
+        "marks": "6",
+        "rhs_question_text": "FOUNDATION · QUESTION 1 OF 3 Explain the roles of linker and loader with examples. [6]",
+        "model_student_answer": "A linker joins object code from different files. It resolves external references, such as a call to a maths library, and builds a runnable executable.\nA loader places the executable in memory. It loads required libraries, such as a shared maths library, and starts the process.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Linker resolves external references/builds runnable image [3]; loader places executable/dependencies in memory and initiates process [3]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "34b78fcb",
+        "groups": [
+          [
+            "Linker: combines object code",
+            "joins object code from different files",
+            "joins object code from different files",
+            0
+          ],
+          [
+            "Linker: resolves references",
+            "resolves external references",
+            "resolves external references",
+            0
+          ],
+          [
+            "Linker: produces runnable image",
+            "builds a runnable executable",
+            "builds a runnable executable",
+            0
+          ],
+          [
+            "Loader: places executable in memory",
+            "places the executable in memory",
+            "places the executable in memory",
+            0
+          ],
+          [
+            "Loader: loads dependencies",
+            "loads required libraries",
+            "loads required libraries",
+            0
+          ],
+          [
+            "Loader: initiates process",
+            "starts the process",
+            "starts the process",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-116-YD-02",
+      "lesson_id": "116",
+      "source_prompt": "Compare including library code in the executable with dynamic linking, giving one advantage or disadvantage of each. [6]",
+      "source_question": "APPLICATION · QUESTION 2 OF 3 Compare including library code in the executable with dynamic linking, giving one advantage or disadvantage of each. [6]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Static includes library code in binary [2], dynamic references shared library at runtime [2], size/updates/dependency trade-off [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence within the original grouped classroom marking scheme; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-116-YD-02",
+        "marks": "6",
+        "rhs_question_text": "APPLICATION · QUESTION 2 OF 3 Compare including library code in the executable with dynamic linking, giving one advantage or disadvantage of each. [6]",
+        "model_student_answer": "Static linking copies library code into the executable. This can make the executable larger.\nDynamic linking refers to a shared library which is loaded at runtime. The program may fail if that library is missing.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Static includes library code in binary [2], dynamic references shared library at runtime [2], size/updates/dependency trade-off [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "5dd2a840",
+        "groups": [
+          [
+            "Static: includes library code",
+            "copies library code",
+            "copies library code",
+            0
+          ],
+          [
+            "Static: stored in binary",
+            "into the executable",
+            "into the executable",
+            0
+          ],
+          [
+            "Static: size disadvantage",
+            "make the executable larger",
+            "make the executable larger",
+            0
+          ],
+          [
+            "Dynamic: shared library reference",
+            "refers to a shared library",
+            "refers to a shared library",
+            0
+          ],
+          [
+            "Dynamic: runtime linking",
+            "loaded at runtime",
+            "loaded at runtime",
+            0
+          ],
+          [
+            "Dynamic: dependency disadvantage",
+            "may fail if that library is missing",
+            "may fail if that library is missing",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "record_id": "H446-116-YD-03",
+      "lesson_id": "116",
+      "source_prompt": "A deployed app fails because a required shared library is unavailable. Explain why compile success did not prevent this. [8]",
+      "source_question": "CHALLENGE · QUESTION 3 OF 3 A deployed app fails because a required shared library is unavailable. Explain why compile success did not prevent this. [8]",
+      "source_rule": "MARK SCHEME / WORKED ANSWER Compile per module [2]; link/reference external dependency [2]; runtime loader requires compatible library [2]; mitigation packaging/version control [2].",
+      "review_status": "candidate_teacher_review",
+      "annotation_basis": "Illustrative one-mark evidence within the original grouped classroom marking scheme; not OCR examiner allocations.",
+      "record": {
+        "rhs_question_id": "H446-116-YD-03",
+        "marks": "8",
+        "rhs_question_text": "CHALLENGE · QUESTION 3 OF 3 A deployed app fails because a required shared library is unavailable. Explain why compile success did not prevent this. [8]",
+        "model_student_answer": "The compiler translates each module into object code. This does not check that a library will be available on the target computer.\nDynamic linking leaves a reference to an external library rather than copying its code into the executable. At runtime the loader needs that library and a compatible version of it.\nThe developer can package the required library with the app and check its version before deployment.",
+        "rhs_verified_marking_rule": "MARK SCHEME / WORKED ANSWER Compile per module [2]; link/reference external dependency [2]; runtime loader requires compatible library [2]; mitigation packaging/version control [2]."
+      },
+      "config": {
+        "format": "prose",
+        "fingerprint": "26e1c276",
+        "groups": [
+          [
+            "Compile: translates each module",
+            "translates each module into object code",
+            "translates each module into object code",
+            0
+          ],
+          [
+            "Compile: runtime availability not guaranteed",
+            "does not check that a library will be available on the target computer",
+            "does not check that a library will be available on the target computer",
+            0
+          ],
+          [
+            "Link: external reference",
+            "leaves a reference to an external library",
+            "leaves a reference to an external library",
+            0
+          ],
+          [
+            "Link: dependency remains separate",
+            "rather than copying its code into the executable",
+            "rather than copying its code into the executable",
+            0
+          ],
+          [
+            "Loader: runtime dependency",
+            "At runtime the loader needs that library",
+            "At runtime the loader needs that library",
+            0
+          ],
+          [
+            "Loader: compatibility",
+            "a compatible version of it",
+            "a compatible version of it",
+            0
+          ],
+          [
+            "Mitigation: packaging",
+            "package the required library with the app",
+            "package the required library with the app",
+            0
+          ],
+          [
+            "Mitigation: version control",
+            "check its version before deployment",
+            "check its version before deployment",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}
