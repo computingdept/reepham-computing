@@ -17,7 +17,8 @@ export async function previewOriginalModelAnswers(root,lesson){
  need(card&&!card.dataset.rhsBankId&&!card.querySelector("pre,code,table,svg,img,figure,.rhs-feedback-model")&&norm(prompt?.textContent)===entry.source_prompt&&heading&&compact(solution.textContent)===compact(r.answer_text),"Original rendered card changed");
  const template=document.createElement("template");template.innerHTML=feedbackMarkup(entry.record,entry.config,{includeFeedback:false});const model=template.content.firstElementChild;
  need(model?.querySelectorAll(".rhs-award-tick").length===Number(entry.record.marks),"Tick count mismatch");
- const total=model.querySelector(".rhs-feedback-total");total.textContent=entry.record.marks+"/"+entry.record.marks+" illustrative model marks · teacher review";
+ // The marks remain in the record and overlay annotations, not in a redundant visible footer.
+ model.querySelector(".rhs-feedback-total")?.remove();
  const details=document.createElement("details"),summary=document.createElement("summary");summary.textContent="Original teacher marking points";details.append(summary,...[...solution.children].filter(x=>x!==heading).map(x=>x.cloneNode(true)));
  return {solution,heading,model,details};
  });
