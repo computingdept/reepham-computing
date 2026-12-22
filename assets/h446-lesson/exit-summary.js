@@ -59,7 +59,8 @@ export async function prepareExitSummary(){
  const highlight=(node,text,terms,used)=>{for(const part of keywordParts(text,terms,used))node.append(part.mark?make('mark','rhsc-shared-keyword',part.text):document.createTextNode(part.text));return node;};
  const panel=make('article','exit-summary-panel'),today=make('div','exit-summary-today');
  today.append(make('h2','','Today we learned…'));const list=make('ul','exit-summary-objectives'),used=new Set();
- data.objectives.forEach(objective=>list.append(highlight(make('li'),objective,data.vocabulary,used)));today.append(list);panel.append(today);
+ // Keep the checkmark and one continuous inline text flow as the two grid cells.
+ data.objectives.forEach(objective=>{const item=make('li'),copy=make('span','exit-summary-copy');item.append(highlight(copy,objective,data.vocabulary,used));list.append(item);});today.append(list);panel.append(today);
  if(data.preview){const next=make('div','exit-summary-next'),title=make('h3');title.append(make('mark','rhsc-shared-keyword',data.preview.title));next.append(make('h2','','Next lesson…'),title);if(data.preview.detail)next.append(highlight(make('p'),data.preview.detail,data.preview.vocabulary,new Set()));panel.append(next);}
  // Never replace the authored fallback until the stylesheet has loaded.
  const style=make('link');style.rel='stylesheet';style.href=new URL('./exit-summary.css?v=20261127-pilot1',import.meta.url).href;
