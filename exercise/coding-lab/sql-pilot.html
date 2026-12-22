@@ -16,6 +16,7 @@ body{background:white}main{max-width:none;padding:16px 20px}.mast h1{font-size:2
 .workspace .source-panel{padding:10px 16px 12px;border-bottom:1px solid var(--line);background:#fff}.workspace .source-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}.workspace .source-heading h3{font-size:16px;margin:0}.workspace .source-heading .note{margin:0}.workspace .source-panel table{font-size:13px;table-layout:auto}.workspace .source-panel th,.workspace .source-panel td{padding:4px 9px;white-space:nowrap;line-height:1.35}.workspace .source-panel th:first-child{width:auto}.workspace .source-panel .note{margin-top:5px}.workspace .editor textarea{min-height:120px;height:clamp(120px,18vh,180px)}.workspace .editor h2{font-size:22px;margin-bottom:8px}
 .journey-scaffold-step h3{font-size:15px;color:var(--green);margin:3px 0 6px}.journey-scaffold-step pre{margin:6px 0;line-height:1.45}.journey-scaffold-step:last-child{border-bottom:0}
 #copyAlternatives:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#copyAlternatives button{font-size:12px;min-height:32px;padding:5px 8px}#copyAlternatives[hidden]{display:none!important}
+#solution{-webkit-user-select:none;user-select:none;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-drag:none;}
 </style>
 </head>
 <body class="workspace journey-pilot"><main><div class="layout">
@@ -32,7 +33,7 @@ WHERE condition;</pre></details>
 FROM TableName
 WHERE field3 = 'value';</pre><p class="note">Text fields need single quotation marks; numbers do not. Use AND to combine conditions.</p></details>
 <details class="lab-section" id="testPanel"><summary>Test code — record results</summary><p id="testFeedback" role="status" class="note">Run your query to check the returned fields and records against two datasets.</p><div id="clue" class="clue" hidden></div></details>
-<details class="lab-section"><summary>Model solution — compare after attempting</summary><pre id="solution"></pre></details></details>
+<details class="lab-section"><summary>Model solution — compare after attempting</summary><pre id="solution" draggable="false" aria-label="Model SQL solution"></pre></details></details>
 <fieldset class="journey-copy" aria-label="Copy to OneNote"><button type="button" class="primary copy" id="copy" disabled>Copy to OneNote</button><p id="copyStatus" class="note" role="status" aria-live="polite">Run your SQL and achieve 1/1 to unlock copying.</p><div id="copyAlternatives" hidden><button type="button" id="copyFormatted">Copy formatted evidence</button><button type="button" id="saveEvidence">Save evidence image</button><button type="button" id="selectEvidence">Select evidence for manual copy</button></div><textarea id="manualCopy" class="manual" hidden readonly aria-label="Manual OneNote evidence"></textarea></fieldset>
 <p id="progress" class="sub" aria-live="polite"></p><div class="challenge-picker"><label for="challengePicker">Challenge</label><select id="challengePicker"></select></div><div class="nav"><button id="prev">← Previous</button><button id="next">Next challenge →</button></div><div id="steps" hidden></div></section>
 <section class="panel right"><div class="editor-bar"><strong>SQL IDE · SQLite</strong><div class="language"><label for="language">Language</label><select id="language"><option value="ocr-erl">OCR ERL</option><option value="python">Python</option><option value="sql" selected>SQL</option></select></div></div><section class="source-panel" aria-label="Source database"><div class="source-heading"><h3>Source table: <code id="tableName"></code></h3><span class="note" id="tableCount"></span></div><div class="scroll" id="source"></div><p class="note" id="tableNote"></p></section><div class="editor"><h2>SQL editor</h2><label for="query" class="sub">Write your query</label><textarea id="query" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="editorHelp"></textarea>
@@ -149,10 +150,10 @@ function evidenceText(doc){
 }
 function evidenceHtml(doc){
  const cell=(v,tag)=>"<"+tag+" style='border:1px solid #a8b5ae;padding:6px;text-align:left;vertical-align:top;"+(tag==="th"?"background:#eeeeee;":"")+"'>"+esc(v)+"</"+tag+">";
- return "<div style='font-family:Calibri,Arial,sans-serif;font-size:12pt;width:740px'><h2>"+esc(doc.heading)+"</h2><p>"+esc(doc.meta)+"</p>"+doc.sections.map(s=>"<h3>"+esc(s.title)+"</h3>"+(s.headers?"<table style='border-collapse:collapse;width:100%'><thead><tr>"+s.headers.map(v=>cell(v,"th")).join("")+"</tr></thead><tbody>"+s.rows.map(r=>"<tr>"+r.map(v=>cell(v,"td")).join("")+"</tr>").join("")+"</tbody></table>"+(!s.rows.length?"<p>No matching records.</p>":""):"<"+(s.code?"pre":"p")+" style='white-space:pre-wrap'>"+esc(s.text)+"</"+(s.code?"pre":"p")+">")).join("")+"</div>";
+ return "<div style='font-family:Calibri,Arial,sans-serif;font-size:10pt;width:480px;max-width:100%;overflow-wrap:anywhere'><h2>"+esc(doc.heading)+"</h2><p>"+esc(doc.meta)+"</p>"+doc.sections.map(s=>"<h3>"+esc(s.title)+"</h3>"+(s.headers?"<table style='border-collapse:collapse;width:100%'><thead><tr>"+s.headers.map(v=>cell(v,"th")).join("")+"</tr></thead><tbody>"+s.rows.map(r=>"<tr>"+r.map(v=>cell(v,"td")).join("")+"</tr>").join("")+"</tbody></table>"+(!s.rows.length?"<p>No matching records.</p>":""):"<"+(s.code?"pre":"p")+" style='white-space:pre-wrap'>"+esc(s.text)+"</"+(s.code?"pre":"p")+">")).join("")+"</div>";
 }
 async function evidenceImage(doc){
- const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),W=800,pad=24,usable=W-2*pad;
+ const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),W=480,pad=14,usable=W-2*pad;
  if(!ctx)throw Error("Image rendering unavailable");
  const ops=[];let y=pad;
  function wrap(value,width,font){
@@ -160,18 +161,18 @@ async function evidenceImage(doc){
   for(const paragraph of String(value).split(/\r?\n/)){let line="";for(const ch of paragraph){if(line&&ctx.measureText(line+ch).width>width){lines.push(line);line=""}line+=ch}lines.push(line)}
   return lines;
  }
- function write(value,font="17px Arial",color="#20322b",step=23){const top=y,lines=wrap(value,usable,font);ops.push(()=>{ctx.font=font;ctx.fillStyle=color;lines.forEach((v,i)=>ctx.fillText(v,pad,top+i*step))});y+=lines.length*step+7}
+ function write(value,font="14px Arial",color="#20322b",step=19){const top=y,lines=wrap(value,usable,font);ops.push(()=>{ctx.font=font;ctx.fillStyle=color;lines.forEach((v,i)=>ctx.fillText(v,pad,top+i*step))});y+=lines.length*step+7}
  function table(headers,rows){
   if(!headers.length){write("No returned fields.");return}
-  const width=usable/headers.length,font="15px Arial",lineHeight=20;
+  const width=usable/headers.length,font="12px Arial",lineHeight=16;
   for(const [i,row] of [headers,...rows].entries()){
-   const lines=row.map(v=>wrap(v,width-14,i===0?"bold 15px Arial":font)),height=Math.max(...lines.map(a=>a.length))*lineHeight+12,top=y;
-   ops.push(()=>{for(let j=0;j<headers.length;j++){const x=pad+j*width;ctx.fillStyle=i===0?"#e8f0ec":"#ffffff";ctx.fillRect(x,top,width,height);ctx.strokeStyle="#cbd8d0";ctx.strokeRect(x,top,width,height);ctx.fillStyle="#20322b";ctx.font=i===0?"bold 15px Arial":font;(lines[j]||[""]).forEach((v,k)=>ctx.fillText(v,x+7,top+6+k*lineHeight));}});
+   const lines=row.map(v=>wrap(v,width-14,i===0?"bold 12px Arial":font)),height=Math.max(...lines.map(a=>a.length))*lineHeight+12,top=y;
+   ops.push(()=>{for(let j=0;j<headers.length;j++){const x=pad+j*width;ctx.fillStyle=i===0?"#e8f0ec":"#ffffff";ctx.fillRect(x,top,width,height);ctx.strokeStyle="#cbd8d0";ctx.strokeRect(x,top,width,height);ctx.fillStyle="#20322b";ctx.font=i===0?"bold 12px Arial":font;(lines[j]||[""]).forEach((v,k)=>ctx.fillText(v,x+7,top+6+k*lineHeight));}});
    y+=height;
   }if(!rows.length)write("No matching records.");y+=8;
  }
- write(doc.heading,"bold 26px Arial","#215846",32);write(doc.meta,"15px Arial","#52645a",21);
- for(const s of doc.sections){y+=10;write(s.title,"bold 20px Arial","#215846",26);if(s.headers)table(s.headers,s.rows);else write(s.text,s.code?"16px monospace":"17px Arial")}
+ write(doc.heading,"bold 20px Arial","#215846",25);write(doc.meta,"12px Arial","#52645a",16);
+ for(const s of doc.sections){y+=10;write(s.title,"bold 16px Arial","#215846",21);if(s.headers)table(s.headers,s.rows);else write(s.text,s.code?"13px monospace":"14px Arial")}
  if(y>14000)throw Error("Evidence too large for an image; use formatted evidence.");
  canvas.width=W*2;canvas.height=(y+pad)*2;ctx.scale(2,2);ctx.fillStyle="#ffffff";ctx.fillRect(0,0,W,y+pad);ctx.textBaseline="top";ops.forEach(fn=>fn());
  return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error("Image rendering failed")),"image/png"));
@@ -210,6 +211,8 @@ async function copyEvidence(format){
 }
 function handleCopyRequest(){if(canExport())copyEvidence("image");}
 $("copy").addEventListener("click",handleCopyRequest);
+$("solution").addEventListener("copy",e=>e.preventDefault());
+$("solution").addEventListener("dragstart",e=>e.preventDefault());
 $("copyFormatted").addEventListener("click",()=>copyEvidence("formatted"));
 $("selectEvidence").addEventListener("click",()=>{const x=currentExport();if(x)manualExport(x)});
 $("saveEvidence").addEventListener("click",async()=>{
