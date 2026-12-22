@@ -15,12 +15,12 @@ const phase=t.table.replace("_","-"),owner="#"+phase+" ."+t.prefix+"-example ."+
 const target=page.locator(owner).first().locator(t.code?"pre":":scope > p").first();
 const path="data/database/"+t.table+".csv",original=fs.readFileSync(path,"utf8"),rows=parseCurriculumCsv(original,[]),row=rows.find(r=>r.course==="H446"&&r.lesson_id===t.id&&r.example_order==="1"&&r.stage_order==="1");
 await open(t.id,phase,"baseline");
-const baseline=await target.textContent(),section=await snap("#"+phase),media=await page.locator("#"+phase+" svg,#"+phase+" img,#"+phase+" table").evaluateAll(ns=>ns.map(n=>n.outerHTML));
+const baseline=await target.textContent(),baselineTarget=await target.evaluate(n=>n.outerHTML),baselineReport=await page.evaluate(()=>window.H446CentralObjectiveReport),section=await snap("#"+phase),media=await page.locator("#"+phase+" svg,#"+phase+" img,#"+phase+" table").evaluateAll(ns=>ns.map(n=>n.outerHTML));
 let expected;
 if(t.code){const codes=JSON.parse(row.stage_code);assert.equal(codes.length,1);expected=baseline+"\n"+marker;row.stage_code=JSON.stringify([expected]);}
 else{assert.ok(norm(row.stage_text).includes(norm(baseline)));expected=marker+" "+norm(baseline);row.stage_text=norm(row.stage_text).replace(norm(baseline),expected);}
 await page.route("**/"+path,r=>r.fulfill({status:200,contentType:"text/csv",body:csv(rows)}));
-await open(t.id,phase,"changed");const actual=await target.textContent();
+await open(t.id,phase,"changed");const actual=await target.textContent();if(t.code)console.log("H446_CODE_ROUTE_DIAGNOSTIC "+JSON.stringify({baseline,expected,actual,baselineTarget,changedTarget:await target.evaluate(n=>n.outerHTML),baselineCode:baselineReport?.core?.structured_code,changedCode:await page.evaluate(()=>window.H446CentralObjectiveReport?.core?.structured_code),error:await page.evaluate(()=>window.H446CentralObjectiveReport?.error)}));
 const sameMedia=JSON.stringify(media)===JSON.stringify(await page.locator("#"+phase+" svg,#"+phase+" img,#"+phase+" table").evaluateAll(ns=>ns.map(n=>n.outerHTML)));
 await page.unroute("**/"+path);
 await open(t.id,phase,"restored");const restored=await snap("#"+phase);
