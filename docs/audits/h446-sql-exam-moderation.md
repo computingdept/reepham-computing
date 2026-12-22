@@ -50,4 +50,15 @@ Original practice, not copies of OCR questions. The reference mark is the mark a
 - Lab scoring remains 1/1; partial marks are not simulated.
 - Both datasets must match. Required syntax is checked heuristically, not by an OCR examiner or a complete SQL parser.
 - Teach exact identifier case and standard =; SQLite can be more permissive than OCR. OCR 2023 DELETE and 2025 nested SELECT differ on ==. No claim of complete examiner-equivalent marking.
-- Browser validation remains pending.
+- Final automated browser validation passed (see baseline below).
+
+## Approved development baseline — 22 December 2026
+
+**Status: development complete; freeze H446 SQL v1 for classroom use.** Changes require a separately agreed improvement or evidenced defect, followed by regression testing. This is a documented baseline, not a repository access lock.
+
+- Validated commit: `b88e3b1b24d98c2ed2065d83261564d959323b4f`; the bank, selector, workspace and browser tests are identical at inspected main commit `41dd05e5d089f5f5c7b943187ef83e540cd27bf6`.
+- [SQL browser validation](https://github.com/computingdept/reepham-computing/actions/runs/51129582136): success. All 40 model queries passed both datasets; explicit INNER JOIN alternatives, existing two-table comma/WHERE alternative, negative tests, repeat attempts, phase controls, PNG and formatted evidence, and selector/language switching were covered by the test suite.
+- [C# validation](https://github.com/computingdept/reepham-computing/actions/runs/51129582125) and [Coding Lab database browser regression](https://github.com/computingdept/reepham-computing/actions/runs/51129582333): success.
+- Freeze the 40-task bank, 11 datasets, simplified three-stage workspace, source-table/relationship layouts, OCR JOIN teaching convention, automatic two-dataset marking, and success-gated 480-logical-pixel OneNote evidence.
+- Preserve accepted equivalent SQL within each task's stated technique constraints. Do not apply new LMC, HTML/CSS/JavaScript or C# changes to SQL without explicit approval.
+- Automated checks use the pinned SQLite package locally. Actual classroom CDN/filtering conditions and pasting into the school's OneNote client still require a real-world check. The lab's 1/1 marking is not an OCR partial-mark simulator; the moderation sample is not exhaustive.
