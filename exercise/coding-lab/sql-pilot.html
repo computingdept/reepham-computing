@@ -129,12 +129,15 @@ $("query").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.meta
 
 // Evidence is generated directly from the executed SQL and actual results.
 function evidenceDocument(t,d,e){
+ const str=v=>v===null?"NULL":String(v??"");
  const verdict=e.error?"0/1 — SQL error":e.passed?"1/1 — Correct":"0/1 — Try again";
  const feedback=e.error?"SQL error: "+e.error:e.passed?"Correct fields and records on both datasets.":e.visiblePass?"The visible result matched, but the second dataset did not. Check the conditions.":"Check that the selected fields and returned records match the challenge.";
  const sections=[
-  {title:"Challenge scenario",text:d.story+"\n"+t.prompt},
-  {title:"Student SQL",text:e.query,code:true},
-  {title:"Automatic marking — practice mark",text:verdict+"\n"+feedback}
+  {title:"1. Source table: "+d.table,headers:d.columns,rows:d.rows.map(r=>r.map(str))},
+  {title:"2. Challenge scenario",text:d.story+"\n"+t.prompt},
+  {title:"3. Student SQL query",text:e.query,code:true},
+  e.error?{title:"4. Query result",text:"No results — SQL error."}:{title:"4. Query result — "+e.actual.values.length+" records",headers:e.actual.columns,rows:e.actual.values.map(r=>r.map(str))},
+  {title:"5. Automatic marking — practice mark",text:verdict+"\n"+feedback}
  ];
  return {heading:t.title,meta:"Coding Lab · "+t.id+" · Level "+t.level+" · SQL · "+e.date,sections};
 }
