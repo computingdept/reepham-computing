@@ -49,7 +49,7 @@ const origin="http://127.0.0.1:8765",base=origin+"/exercise/h446/coding-lab/";
    await page.locator("#copy").click();
    await page.waitForFunction(()=>document.querySelector("#copyStatus").textContent.includes("Evidence image copied"));
    const png=await page.evaluate(async()=>{const items=await navigator.clipboard.read();const item=items.find(i=>i.types.includes("image/png"));const blob=await item.getType("image/png");const image=await createImageBitmap(blob);const size={width:image.width,height:image.height,bytes:blob.size};image.close();return size;});
-   assert.equal(png.width,480);assert.ok(png.height>0&&png.bytes>0);
+   assert.equal(png.width,960); // 480 logical pixels at 2x rendering resolution.assert.ok(png.height>0&&png.bytes>0);
    await page.locator("#copyAlternatives > summary").click();
    await page.locator("#copyFormatted").click();
    await page.waitForFunction(()=>document.querySelector("#copyStatus").textContent.includes("copied"));
