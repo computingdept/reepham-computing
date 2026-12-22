@@ -422,6 +422,43 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
    // tables, diagrams, widgets and syntax-highlighted spans stay authored.
    // stage_text remains capture evidence; stage_code is the delivery field.
    // An edit affecting a result or explanation needs its own coordinated review.
+   // Reuse the existing language renderer's tokenizer. Export only its
+   // pure helpers; do not change the ordinary rendering or layout routines.
+   const listingModule=await import(table==="i_do"?"/assets/h446-lesson/i-do.js?v=20261129-ido-code1":"/assets/h446-lesson/we-do.js?v=20261129-wedo-fit1");
+   const listingAttr=table==="i_do"?"data-h446-ido-legacy-listing":"data-h446-wedo-listing";
+   const renderListing=(owner,source,lang)=>{
+    const rows=source.split("\n").map((_,i)=>{const row=owner.createElement("span");row.className="h446-code-line";row.dataset.line=String(i+1);return row;});
+    let index=0;
+    for(const token of listingModule.h446ListingTokens(source,lang))token.value.split("\n").forEach((part,i)=>{if(i)index++;if(!part)return;const span=owner.createElement("span");if(token.kind)span.className="h446-cs-"+token.kind;span.textContent=part;rows[index].append(span);});
+    need(rows.map(r=>r.textContent).join("\n")===source,"Listing source changed during tokenisation");
+    return rows.flatMap((row,i)=>i?[owner.createTextNode("\n"),row]:[row]);
+   };
+   const attrs=n=>JSON.stringify([...n.attributes].map(a=>[a.name,a.value]).sort((a,b)=>a[0].localeCompare(b[0])));
+   const generatedListing=(original,live)=>{
+    const lang=live.getAttribute(listingAttr);
+    if(!["csharp","sql"].includes(lang))return null;
+    if(original.closest(".h446-code-model,[data-interactive],[data-no-zoom],[data-flowchart-code]")||original.hasAttribute("data-addressed-code")||live.hasAttribute("data-addressed-code"))return null;
+    const originalCode=original.firstElementChild,code=live.firstElementChild;
+    if((originalCode&&(!originalCode.matches("code")||original.children.length!==1||originalCode.children.length))||!code?.matches("code")||live.children.length!==1||live.textContent!==original.textContent)return null;
+    const allowed=new Map([[listingAttr,lang],["data-classroom-code-zoom",""],["data-classroom-zoom",""],["tabindex","0"],["role","button"],["aria-label","Enlarge programming code"]]);
+    if(table==="we_do")allowed.set("data-h446-wedo-code-size",listingModule.h446ListingSize([original.textContent]));
+    const expected=original.cloneNode(false);
+    for(const [k,v] of allowed){if(original.hasAttribute(k)&&original.getAttribute(k)!==v)return null;expected.setAttribute(k,v);}
+    if(attrs(expected)!==attrs(live))return null;
+    const expectedCode=originalCode?originalCode.cloneNode(false):original.ownerDocument.createElement("code");
+    expectedCode.append(...renderListing(expectedCode.ownerDocument,original.textContent,lang));
+    if(expectedCode.outerHTML!==code.outerHTML)return null;
+    return {lang,code};
+   };
+   const normalizeListings=(original,live)=>{
+    const copy=live.cloneNode(true),a=q(original,"pre"),b=q(live,"pre"),c=q(copy,"pre"),listings=new Map();
+    if(a.length!==b.length||b.length!==c.length)return {copy,listings};
+    for(let i=0;i<a.length;i++){
+     const generated=generatedListing(a[i],b[i]);
+     if(generated){c[i].replaceWith(a[i].cloneNode(true));listings.set(i,generated);}
+    }
+    return {copy,listings};
+   };
    const codeReport=(extra.structured_code??={})[table]={connected:[],retained:[],changed:0};
    for(const r of source){
     let codes;
@@ -461,8 +498,8 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
      const passiveReference=n=>!n.querySelector("svg,img,iframe,button,input,select,textarea,script,canvas,video,audio,object,embed,a,[contenteditable],[role=button],[tabindex],[onclick],[onkeydown],[data-classroom-zoom]")&&[...n.querySelectorAll("*")].every(c=>c.matches("div,section,h2,h3,h4,p,pre,code,span,strong,b,em,i,small,ul,ol,li,br,samp,kbd,sub,sup,mark,table,caption,thead,tbody,tfoot,tr,th,td"));
      const compactReference=()=>{
       const captured=originalParts.length&&[""," "].some(sep=>norm(originalParts.join(sep))===norm(r.prompt))||referenceText(ref)===norm(r.prompt);
-      if(!captured||!passiveReference(ref)||!passiveReference(liveRef))return false;
-      const expected=ref.cloneNode(true),actual=liveRef.cloneNode(true);
+      if(!captured||!passiveReference(ref)||!passiveReference(normalizeListings(ref,liveRef).copy))return false;
+      const expected=ref.cloneNode(true),actual=normalizeListings(ref,liveRef).copy;
       const headers=q(actual,":scope > .rhs-ido-compact-header");
       if(headers.length){
        if(table!=="i_do"||headers.length!==1)return false;
@@ -483,13 +520,14 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
      };
      const compact=compactReference();
      need(directReference||compositeReference||compact,"Reference identity changed");
-     const ah=q(as,":scope > h2"),bh=q(bs,":scope > h2"),ap=q(as,"pre"),bp=q(bs,"pre");
+     const stageNormalization=normalizeListings(as,bs),normalizedStage=stageNormalization.copy;
+     const ah=q(as,":scope > h2"),bh=q(normalizedStage,":scope > h2"),ap=q(as,"pre"),bp=q(bs,"pre");
      const labelSelector=".ido-step-label,.wedo-step-label";
      const excluded="svg,table,iframe,button,input,select,textarea,script,canvas,video,audio,img,object,embed,a,[contenteditable],[role=button],[tabindex],[onclick],[onkeydown],[data-classroom-zoom],.practice-grid,.answer-grid,.trace-table";
      const passive=n=>!n.querySelector(excluded)&&[...n.querySelectorAll("*")].every(c=>c.matches("div,section,h2,h3,h4,p,pre,code,span,strong,b,em,i,small,ul,ol,li,br,samp,kbd,sub,sup,mark"));
-     need(ah.length===1&&bh.length===1&&ap.length===codes.length&&bp.length===ap.length&&passive(as)&&passive(bs)&&plain(ah[0])&&norm(ah[0].textContent)===norm(bh[0].textContent),"Complex stage layout retained");
+     need(ah.length===1&&bh.length===1&&ap.length===codes.length&&bp.length===ap.length&&passive(as)&&passive(normalizedStage)&&plain(ah[0])&&norm(ah[0].textContent)===norm(bh[0].textContent),"Complex stage layout retained");
      const blockParts=n=>[...n.children].filter(c=>!c.matches(labelSelector));
-     const originalParts2=blockParts(as),liveParts=blockParts(bs);
+     const originalParts2=blockParts(as),liveParts=blockParts(normalizedStage);
      need(originalParts2.length===liveParts.length&&originalParts2.every((n,i)=>unmark(n.cloneNode(true)).outerHTML===unmark(liveParts[i].cloneNode(true)).outerHTML),"Mixed stage runtime markup changed");
      const texts=originalParts2.map(n=>norm(n.textContent));
      const clone=as.cloneNode(true);clone.querySelectorAll(labelSelector).forEach(n=>n.remove());
@@ -500,7 +538,18 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
       return n.children.length===1&&code.matches("code")&&!code.children.length&&n.textContent===code.textContent?code:null;
      };
      for(const [i,pre] of ap.entries()){
-      const old=leaf(pre),target=leaf(bp[i]);
+      const old=leaf(pre),generated=stageNormalization.listings.get(i);
+      if(generated){
+       need(old&&generated.code.textContent===old.textContent,"Generated listing identity changed");
+       const value=codes[i],originalCode=old.textContent;
+       need(value===originalCode||value===originalCode.trim()||value.trim()!==originalCode.trim(),"Non-identical code whitespace retained");
+       if(value!==originalCode&&value!==originalCode.trim()){
+        const nodes=renderListing(generated.code.ownerDocument,value,generated.lang);
+        changes.push(()=>{generated.code.replaceChildren(...nodes);if(table==="we_do")bp[i].dataset.h446WedoCodeSize=listingModule.h446ListingSize([value]);});
+       }
+       continue;
+      }
+      const target=leaf(bp[i]);
       need(old&&target&&target.tagName===old.tagName&&target.textContent===old.textContent,"Code markup or runtime identity changed");
       const originalCode=old.textContent,value=codes[i];
       need(value===originalCode||value===originalCode.trim()||value.trim()!==originalCode.trim(),"Non-identical code whitespace retained");

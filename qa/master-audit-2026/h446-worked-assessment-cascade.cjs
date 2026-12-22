@@ -10,21 +10,21 @@ const browser=await chromium.launch({headless:true}),page=await browser.newPage(
 const open=async(id,phase,mode)=>{await page.goto(origin+"/lessons/h446/lesson-"+id+"/index.html?qa="+mode+"#"+phase,{waitUntil:"networkidle"});await page.waitForFunction(()=>!!window.H446CentralObjectiveReport,{},{timeout:30000});};
 const snap=async selector=>page.locator(selector).evaluate(n=>({text:n.textContent,html:n.outerHTML}));
 try{
-for(const t of [{id:"100",table:"i_do",prefix:"ido",code:false},{id:"100",table:"we_do",prefix:"wedo",code:false},{id:"001",table:"i_do",prefix:"ido",code:true}]){
+for(const t of [{id:"100",table:"i_do",prefix:"ido",code:false},{id:"100",table:"we_do",prefix:"wedo",code:false},{id:"001",table:"i_do",prefix:"ido",code:true},{id:"009",table:"i_do",prefix:"ido",code:true,listing:true},{id:"014",table:"we_do",prefix:"wedo",code:true,listing:true},{id:"272",table:"i_do",prefix:"ido",code:true,listing:true,sql:true}]){
 const phase=t.table.replace("_","-"),owner="#"+phase+" ."+t.prefix+"-example ."+t.prefix+"-step",selector=owner+" "+(t.code?"pre":":scope > p");
 const target=page.locator(owner).first().locator(t.code?"pre":":scope > p").first();
 const path="data/database/"+t.table+".csv",original=fs.readFileSync(path,"utf8"),rows=parseCurriculumCsv(original,[]),row=rows.find(r=>r.course==="H446"&&r.lesson_id===t.id&&r.example_order==="1"&&r.stage_order==="1");
 await open(t.id,phase,"baseline");
 const baseline=await target.textContent(),baselineTarget=await target.evaluate(n=>n.outerHTML),baselineReport=await page.evaluate(()=>window.H446CentralObjectiveReport),section=await snap("#"+phase),media=await page.locator("#"+phase+" svg,#"+phase+" img,#"+phase+" table").evaluateAll(ns=>ns.map(n=>n.outerHTML));
 let expected;
-if(t.code){const codes=JSON.parse(row.stage_code);assert.equal(codes.length,1);expected=baseline+"\n"+marker;row.stage_code=JSON.stringify([expected]);}
+if(t.code){const codes=JSON.parse(row.stage_code);assert.equal(codes.length,1);expected=baseline+"\n"+(t.listing?(t.sql?"-- ":"// "):"")+marker;row.stage_code=JSON.stringify([expected]);}
 else{assert.ok(norm(row.stage_text).includes(norm(baseline)));expected=marker+" "+norm(baseline);row.stage_text=norm(row.stage_text).replace(norm(baseline),expected);}
 await page.route("**/"+path,r=>r.fulfill({status:200,contentType:"text/csv",body:csv(rows)}));
-await open(t.id,phase,"changed");const actual=await target.textContent();if(t.code)console.log("H446_CODE_ROUTE_DIAGNOSTIC "+JSON.stringify({baseline,expected,actual,baselineTarget,changedTarget:await target.evaluate(n=>n.outerHTML),baselineCode:baselineReport?.core?.structured_code,changedCode:await page.evaluate(()=>window.H446CentralObjectiveReport?.core?.structured_code),error:await page.evaluate(()=>window.H446CentralObjectiveReport?.error)}));
+await open(t.id,phase,"changed");const actual=await target.textContent();const listingPreserved=!t.listing||await target.evaluate(n=>n.hasAttribute("data-classroom-code-zoom")&&n.querySelectorAll(".h446-code-line").length===n.textContent.split("\n").length&&!!n.querySelector(".h446-cs-comment"));if(t.code)console.log("H446_CODE_ROUTE_DIAGNOSTIC "+JSON.stringify({baseline,expected,actual,baselineTarget,changedTarget:await target.evaluate(n=>n.outerHTML),baselineCode:baselineReport?.core?.structured_code,changedCode:await page.evaluate(()=>window.H446CentralObjectiveReport?.core?.structured_code),error:await page.evaluate(()=>window.H446CentralObjectiveReport?.error)}));
 const sameMedia=JSON.stringify(media)===JSON.stringify(await page.locator("#"+phase+" svg,#"+phase+" img,#"+phase+" table").evaluateAll(ns=>ns.map(n=>n.outerHTML)));
 await page.unroute("**/"+path);
 await open(t.id,phase,"restored");const restored=await snap("#"+phase);
-const report={...t,changed:norm(actual)===norm(expected),mediaUnchanged:sameMedia,restored:restored.text===section.text,sourceUnchanged:fs.readFileSync(path,"utf8")===original};results.push(report);console.log("H446_WORKED_NORMAL "+JSON.stringify(report));
+const report={...t,changed:norm(actual)===norm(expected),listingPreserved,mediaUnchanged:sameMedia,restored:restored.text===section.text,sourceUnchanged:fs.readFileSync(path,"utf8")===original};results.push(report);console.log("H446_WORKED_NORMAL "+JSON.stringify(report));
 }
 const bankPath="data/exam-questions/h446-rhs-practice-drafts.csv",configPath="data/exam-questions/exam-feedback-pilot.json",bank=fs.readFileSync(bankPath,"utf8"),configs=fs.readFileSync(configPath,"utf8"),rows=parseCurriculumCsv(bank,[]),id="RHS-H446-042",row=rows.find(r=>r.rhs_question_id===id),config=JSON.parse(configs);
 assert.ok(row&&config[id]);const card=page.locator('#you-do [data-rhs-bank-id="'+id+'"]'),model=card.locator(".rhs-feedback-model");
@@ -50,5 +50,5 @@ const restored=await card.evaluate(n=>({prompt:n.querySelector(".youdo-question-
 const report={id:"184",question:id,unreviewedRejected:rejected,coordinatedRuleUpdate:changed.solution.includes(marker),promptUnchanged:changed.prompt===baseline.prompt,marksUnchanged:changed.ticks===5,restored:JSON.stringify(restored)===JSON.stringify(baseline),sourceUnchanged:fs.readFileSync(bankPath,"utf8")===bank&&fs.readFileSync(configPath,"utf8")===configs};
 results.push(report);console.log("H446_YOUDO_NORMAL "+JSON.stringify(report));
 }finally{fs.mkdirSync(out,{recursive:true});fs.writeFileSync(out+"/report.json",JSON.stringify(results,null,2));await browser.close();}
-assert.equal(results.length,4);assert.ok(results.slice(0,3).every(r=>r.changed&&r.mediaUnchanged&&r.restored&&r.sourceUnchanged));const r=results[3];assert.ok(r.unreviewedRejected&&r.coordinatedRuleUpdate&&r.promptUnchanged&&r.marksUnchanged&&r.restored&&r.sourceUnchanged);
+assert.equal(results.length,7);assert.ok(results.slice(0,6).every(r=>r.changed&&r.listingPreserved&&r.mediaUnchanged&&r.restored&&r.sourceUnchanged));const r=results[6];assert.ok(r.unreviewedRejected&&r.coordinatedRuleUpdate&&r.promptUnchanged&&r.marksUnchanged&&r.restored&&r.sourceUnchanged);
 })().catch(e=>{console.error(e);process.exitCode=1;});

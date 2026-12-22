@@ -149,3 +149,6 @@ function prepareIdoLegacyCode(){
     pre.setAttribute("aria-label","Enlarge programming code");
   });
 }
+
+// Pure existing tokenizer for database-backed listing updates.
+export {tokenise as h446ListingTokens};
