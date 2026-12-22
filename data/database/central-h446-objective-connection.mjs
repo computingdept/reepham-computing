@@ -443,37 +443,41 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
      const parts=n=>q(n,":scope > h2,:scope > p,:scope > .focus-code").map(x=>norm(x.textContent));
      const originalParts=parts(ref);
      const directReference=originalParts.length&&JSON.stringify(originalParts)===JSON.stringify(parts(liveRef))&&[""," "].some(sep=>norm(originalParts.join(sep))===norm(r.prompt));
-     // Older references contain multiple paragraphs or a passive table. The
-     // capture concatenates their text nodes rather than adding spaces.
-     // Never change these reference nodes or guess their relationship.
      const referenceText=n=>{
       const clone=n.cloneNode(true);
       clone.querySelectorAll(".phase-tag,.ido-example-count,.wedo-example-count").forEach(c=>c.remove());
       return norm(clone.textContent);
      };
      const compositeReference=!ref.querySelector("iframe,button,input,script,canvas,video,audio,[contenteditable]")&&ref.outerHTML===liveRef.outerHTML&&referenceText(ref)===norm(r.prompt);
-     // The shared I Do presentation moves the original heading into a
-     // compact header and adds generated command-word highlights. Verify
-     // those exact harmless transformations on detached copies only.
-     // Keep every original question node, code leaf and stage guard intact.
+     // Compare detached copies only. The numbered page marker and screen-fit
+     // controllers add these exact presentation decorations, never code text.
+     const unmark=n=>{
+      q(n,'mark[data-rhsc-page-generated="true"].rhsc-shared-command,mark[data-rhsc-page-generated="true"].rhsc-shared-keyword').forEach(c=>{
+       if(!c.children.length)c.replaceWith(n.ownerDocument.createTextNode(c.textContent));
+      });
+      n.normalize();
+      return n;
+     };
+     const passiveReference=n=>!n.querySelector("svg,img,iframe,button,input,select,textarea,script,canvas,video,audio,object,embed,a,[contenteditable],[role=button],[tabindex],[onclick],[onkeydown],[data-classroom-zoom]")&&[...n.querySelectorAll("*")].every(c=>c.matches("div,section,h2,h3,h4,p,pre,code,span,strong,b,em,i,small,ul,ol,li,br,samp,kbd,sub,sup,mark,table,caption,thead,tbody,tfoot,tr,th,td"));
      const compactReference=()=>{
-      if(table!=="i_do"||!originalParts.length||![""," "].some(sep=>norm(originalParts.join(sep))===norm(r.prompt)))return false;
-      const permitted=n=>n.matches("h2,p,.focus-code,.phase-tag,.ido-example-count");
-      if(![...ref.children].every(permitted)||ref.querySelector("svg,img,table,iframe,button,input,script,canvas,video,audio,[contenteditable]"))return false;
+      const captured=originalParts.length&&[""," "].some(sep=>norm(originalParts.join(sep))===norm(r.prompt))||referenceText(ref)===norm(r.prompt);
+      if(!captured||!passiveReference(ref)||!passiveReference(liveRef))return false;
       const expected=ref.cloneNode(true),actual=liveRef.cloneNode(true);
       const headers=q(actual,":scope > .rhs-ido-compact-header");
-      if(headers.length!==1)return false;
-      const header=headers[0],children=[...header.children];
-      if(children.length!==2||!children[0].matches(".phase-tag")||!children[1].matches("h2")||norm(children[0].textContent)!=="EXAMPLE")return false;
-      const heading=children[1];header.replaceWith(heading);
-      if(![...actual.children].every(permitted))return false;
-      for(const n of [expected,actual]){
-       q(n,":scope > .phase-tag,:scope > .ido-example-count").forEach(c=>c.remove());
-       q(n,'mark[data-rhsc-page-generated="true"].rhsc-shared-command,mark[data-rhsc-page-generated="true"].rhsc-shared-keyword').forEach(c=>{
-        if(!c.children.length)c.replaceWith(n.ownerDocument.createTextNode(c.textContent));
-       });
-       n.normalize();
+      if(headers.length){
+       if(table!=="i_do"||headers.length!==1)return false;
+       const header=headers[0],children=[...header.children];
+       if(children.length!==2||!children[0].matches(".phase-tag")||!children[1].matches("h2")||norm(children[0].textContent)!=="EXAMPLE")return false;
+       const heading=children[1];header.replaceWith(heading);
       }
+      // These labels are presentation chrome, excluded by original capture.
+      for(const n of [expected,actual]){
+       q(n,":scope > .phase-tag,:scope > .ido-example-count,:scope > .wedo-example-count").forEach(c=>c.remove());
+       unmark(n);
+      }
+      // Strict compare of every remaining authored node, including any
+      // passive reference table and its contents. Only outer fit metadata
+      // is ignored, as the existing direct-reference check already does.
       const x=[...expected.children],y=[...actual.children];
       return x.length===y.length&&x.every((n,i)=>n.outerHTML===y[i].outerHTML)&&norm(expected.textContent)===norm(actual.textContent);
      };
@@ -486,7 +490,7 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
      need(ah.length===1&&bh.length===1&&ap.length===codes.length&&bp.length===ap.length&&passive(as)&&passive(bs)&&plain(ah[0])&&norm(ah[0].textContent)===norm(bh[0].textContent),"Complex stage layout retained");
      const blockParts=n=>[...n.children].filter(c=>!c.matches(labelSelector));
      const originalParts2=blockParts(as),liveParts=blockParts(bs);
-     need(originalParts2.length===liveParts.length&&originalParts2.every((n,i)=>n.outerHTML===liveParts[i].outerHTML),"Mixed stage runtime markup changed");
+     need(originalParts2.length===liveParts.length&&originalParts2.every((n,i)=>unmark(n.cloneNode(true)).outerHTML===unmark(liveParts[i].cloneNode(true)).outerHTML),"Mixed stage runtime markup changed");
      const texts=originalParts2.map(n=>norm(n.textContent));
      const clone=as.cloneNode(true);clone.querySelectorAll(labelSelector).forEach(n=>n.remove());
      need([""," "].some(sep=>norm(texts.join(sep))===norm(r.stage_text))||norm(clone.textContent)===norm(r.stage_text),"Captured stage composite not exact");
