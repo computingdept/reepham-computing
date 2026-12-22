@@ -51,6 +51,16 @@ const origin="http://127.0.0.1:8765",base=origin+"/exercise/h446/coding-lab/";
    const d=bank.datasets[t.dataset];assert.equal(await page.locator(".database-card").count(),d.tables.length);
    assert.equal(await page.locator(".relationship-connector").count(),d.tables.reduce((n,t)=>n+t.fk.length,0));
   }
+  await page.goto(base+"index.html",{waitUntil:"domcontentloaded"});
+  await page.locator("#lab").waitFor();
+  assert.equal(await page.locator("#language").inputValue(),"csharp");
+  await page.locator("#language").selectOption("sql");
+  await page.waitForURL("**/sql-select.html?**");
+  await page.locator("#startChallenge[href]").waitFor();
+  await page.locator("#language").selectOption("csharp");
+  await page.waitForURL("**/index.html?**");
+  await page.locator("#lab").waitFor();
+  assert.equal(await page.locator("#language").inputValue(),"csharp");
   assert.deepEqual(errors,[]);
   console.log("40 model queries, negative tests, repeat attempts, PNG clipboard and selector checks passed.");
  }finally{await browser.close()}
