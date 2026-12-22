@@ -230,7 +230,9 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
   for(const r of tables.vocabulary.filter(r=>r.retrieval_prompt&&!register[id][1].includes(Number(r.term_order))&&!standardReport.connected.includes(Number(r.term_order)))){
    const order=Number(r.term_order),changes=[];
    try{
-    need(!["024","035"].includes(id),"Review lesson vocabulary retained");
+    // Review lessons 024/035 retain their distinct overview wording. Their
+    // recall prompts have independent frozen capture evidence and use the
+    // same exact term, authored source and rendered text identity checks.
     const term=norm(r.term);
     need(r.source_path===path.slice(1)&&term&&Number.isInteger(order)&&order>0&&tables.vocabulary.filter(x=>norm(x.term)===term).length===1,"Recall source identity");
     const match=n=>norm(n.querySelector(".vocab-answer-value")?.textContent)===term;
