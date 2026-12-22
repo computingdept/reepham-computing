@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assessment annotation layout — teacher preview</title>
+<link rel="stylesheet" href="../../assets/rhs-youdo/unannotated-model-answer.css">
+<link rel="stylesheet" href="../../assets/rhs-youdo/exam-feedback-preview.css">
+<link rel="stylesheet" href="../../assets/rhs-youdo/banded-response-preview.css">
+<link rel="stylesheet" href="../../assets/rhs-youdo/assessment-annotation-layout.css">
+<style>body{max-width:1450px;margin:20px auto;padding:0 24px;font:17px/1.5 Arial,sans-serif;color:#17251e;background:white}h1{font-size:1.4rem;margin:0 0 .7rem}#question{white-space:pre-wrap;font-size:1.15rem;line-height:1.5}nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}nav button{font:inherit;background:white;border:1px solid #87978d;border-radius:5px;padding:.5rem .8rem;cursor:pointer}nav button[aria-pressed=true]{background:#214b35;color:white}#status{color:#53645a;font-size:.9rem}#answer{min-width:0}h2{font-size:1.1rem;margin:.5rem 0}#answer .rhs-band-teaching-legend{margin-bottom:.9rem}@media(max-width:600px){body{padding:0 12px}}</style>
+<h1>Student model answers · marking layout preview</h1>
+<nav aria-label="Choose example"><button data-example="point" aria-pressed="true">Point marks</button><button data-example="pee" aria-pressed="false">J277 · PEE</button><button data-example="ao" aria-pressed="false">H446 · AO1 / AO2 / AO3</button></nav>
+<p id="status" role="status">Loading existing assessment records…</p>
+<p id="question"></p>
+<div class="assessment-layout">
+ <main><h2>Student model answer</h2><div id="answer"></div></main>
+ <aside class="assessment-inspector" id="inspector"><h2>Marking evidence</h2><p data-criterion>Select a tick or assessment label.</p><p data-evidence></p><details id="scheme"><summary>Mark scheme / guidance</summary><div id="schemeContent"></div></details></aside>
+</div>
+<script type="module">
+import {parseBank} from "../../assets/rhs-youdo/student-answer-pilot.mjs";
+import {feedbackMarkup} from "../../assets/rhs-youdo/exam-feedback-preview.mjs";
+import {bandedResponseMarkup} from "../../assets/rhs-youdo/banded-response-preview.mjs";
+import {attachAssessmentAnnotations} from "../../assets/rhs-youdo/assessment-annotation-layout.mjs";
+const get=async p=>{const r=await fetch(p,{cache:"no-store"});if(!r.ok)throw Error("Source unavailable: "+p);return r.text();};
+const $=id=>document.getElementById(id);
+try{
+ const [j,h,b,o]=await Promise.all([get("../../data/exam-questions/j277-rhs-practice-drafts.csv"),get("../../data/exam-questions/h446-rhs-practice-drafts.csv"),get("../../data/exam-questions/banded-response-preview.json"),get("../../data/database/original-model-answer-candidates.json")]);
+ const banks=new Map([...parseBank(j),...parseBank(h)]),bands=JSON.parse(b),point=JSON.parse(o).records[2];
+ const examples={point:{record:point.record,config:point.config,kind:"point",question:point.source_prompt},pee:{record:banks.get("RHS-J277-015"),config:bands["RHS-J277-015"],kind:"band"},ao:{record:banks.get("RHS-H446-014"),config:bands["RHS-H446-014"],kind:"band"}};
+ function show(key){
+  const e=examples[key],r=e.record,answer=$("answer"),inspector=$("inspector");
+  $("question").textContent=e.question||r.rhs_question_text;
+  answer.innerHTML=e.kind==="point"?feedbackMarkup(r,e.config,{includeFeedback:false}):bandedResponseMarkup(r,e.config);
+  answer.querySelector(".rhs-feedback-total")?.remove();
+  const scheme=$("schemeContent");scheme.replaceChildren();
+  const assessment=answer.querySelector(".rhs-band-assessment");
+  if(assessment)scheme.append(assessment);else{const p=document.createElement("p");p.textContent=r.rhs_verified_marking_rule;scheme.append(p);}
+  $("scheme").open=false;inspector.querySelector("[data-criterion]").textContent="Select a tick or assessment label.";inspector.querySelector("[data-evidence]").textContent="";
+  const n=attachAssessmentAnnotations(answer,inspector);
+  $("status").textContent=r.rhs_question_id+" · "+r.marks+" marks available · teacher layout preview";
+  document.querySelectorAll("[data-example]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.example===key)));
+  window.annotationPreview={key,count:n,question:r.rhs_question_id,answer:r.model_student_answer};
+ }
+ document.querySelectorAll("[data-example]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.example)));
+ show("point");
+}catch(e){$("status").textContent=e.message;console.error(e);}
+</script></html>

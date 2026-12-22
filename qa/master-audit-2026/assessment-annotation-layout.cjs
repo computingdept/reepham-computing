@@ -1,0 +1,24 @@
+const {chromium}=require("playwright"),assert=require("node:assert/strict"),fs=require("node:fs");
+(async()=>{const b=await chromium.launch({headless:true});const results=[];fs.mkdirSync("qa-output/annotation-layout",{recursive:true});try{
+for(const [width,height] of [[1920,1080],[1300,750],[924,728],[390,844]]){
+ const page=await b.newPage({viewport:{width,height}}),errors=[];page.on("pageerror",e=>errors.push(e.message));
+ await page.goto("http://127.0.0.1:8765/qa/assessment-annotation-layout/index.html",{waitUntil:"networkidle"});await page.waitForFunction(()=>!!window.annotationPreview);await page.evaluate(()=>document.fonts.ready);
+ for(const key of ["point","pee","ao"]){
+ await page.locator('[data-example="'+key+'"]').click();await page.waitForFunction(k=>window.annotationPreview.key===k,key);
+ const check=await page.evaluate(()=>{
+  const body=document.querySelector("#answer .rhs-feedback-answer,#answer .rhs-band-teaching-ink"),labels=[...body.querySelectorAll("button.assessment-annotation-label")],clone=body.cloneNode(true);clone.querySelectorAll("button").forEach(n=>n.remove());
+  const overlap=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
+  const rects=labels.map(n=>n.getBoundingClientRect()),collisions=rects.flatMap((a,i)=>rects.slice(i+1).filter(b=>overlap(a,b))).length;
+  const walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT),words=[];let n;while(n=walker.nextNode()){if(!n.parentElement.closest("button")&&n.textContent.trim()){const r=document.createRange();for(const m of n.textContent.matchAll(/\S+/g)){r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);words.push(...r.getClientRects());}}}
+  const textCollisions=rects.reduce((sum,r)=>sum+words.filter(w=>overlap(r,w)).length,0);
+  return {key:window.annotationPreview.key,count:labels.length,expected:window.annotationPreview.count,answerPreserved:clone.textContent===window.annotationPreview.answer,collisions,textCollisions,inside:rects.every(r=>r.left>=0&&r.right<=innerWidth+1),overflow:document.documentElement.scrollWidth>innerWidth+3};
+ });
+ assert.ok(check.count>0&&check.count===check.expected&&check.answerPreserved&&check.collisions===0&&check.textCollisions===0&&check.inside&&!check.overflow,JSON.stringify({width,check}));
+ await page.locator("#answer .assessment-annotation-label").first().click();assert.notEqual(await page.locator("[data-evidence]").textContent(),"");await page.locator("#scheme summary").click();assert.equal(await page.locator("#scheme").getAttribute("open"),"");await page.locator("#scheme summary").click();
+ await page.screenshot({path:"qa-output/annotation-layout/"+key+"-"+width+".png",fullPage:true});results.push({width,...check});
+ }
+ assert.deepEqual(errors,[]);await page.close();
+}
+}finally{await b.close();fs.writeFileSync("qa-output/annotation-layout/report.json",JSON.stringify(results,null,2));}
+console.log("ANNOTATION_LAYOUT_PILOT "+JSON.stringify(results));assert.equal(results.length,12);
+})().catch(e=>{console.error(e);process.exitCode=1});
