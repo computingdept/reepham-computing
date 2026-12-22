@@ -69,7 +69,8 @@ const base="http://127.0.0.1:8765/exercise/coding-lab/";
    await open(id);
    await page.evaluate(()=>sessionStorage.clear());
    await page.reload();await ready(id,"python");
-   if(["01","43","489","515"].includes(id)){assert.equal(await page.locator("#planSolution > summary").isVisible(),true);assert.ok(await page.locator("#flowchartPreview li").count()>0);}
+   if(["01","489","515"].includes(id)){assert.equal(await page.locator("#planSolution > summary").isVisible(),true);assert.ok(await page.locator("#flowchartPreview li").count()>0);}
+   if(id==="43")assert.ok(await page.locator("#flowchartPreview svg").count()>0);
    await section("planSolution");await section("labWrite");
    await page.waitForFunction(()=>labEvidence(current).journey.plan&&labEvidence(current).journey.step===current.req.length);
    assert.equal(await page.locator(".journey-scaffold-step").count(),await page.evaluate(()=>current.req.length));
