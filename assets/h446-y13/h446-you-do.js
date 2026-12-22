@@ -509,6 +509,11 @@
           document.head.append(sheet);
         })));
       }catch(error){sheets.forEach(sheet=>sheet.remove());throw error;}
+      if(new URLSearchParams(location.search).get("assessment-variants")==="1"){
+        const shared=await import("/assets/rhs-youdo/assessment-bank-host.mjs");
+        const stages=await shared.prepareBankResponse(record);
+        if(stages){const mounted=shared.mountBankResponse(card,solution,stages);window.AssessmentAOPreview={id,stages:mounted.stages};return;}
+      }
       const details=document.createElement("details");
       const summary=document.createElement("summary");
       summary.textContent="Teacher answer points";
