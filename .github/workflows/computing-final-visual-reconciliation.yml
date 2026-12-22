@@ -1,0 +1,38 @@
+name: Final visual reconciliation
+on:
+  push:
+    branches: [computing-final-visual-reconciliation-2026-12-22]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Quantify screenshot differences from completed acceptance run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 51077187036 --repo "$GITHUB_REPOSITORY" -n computing-final-visual -D captured
+          python3 -m pip install pillow
+          python3 qa/master-audit-2026/final-visual-pixel-reconciliation.py
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Recheck two nonidentical classroom states with stable stage initialization
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/recheck.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          node qa/master-audit-2026/final-visual-l001-recheck.cjs
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-visual-reconciliation
+          path: qa-output/
