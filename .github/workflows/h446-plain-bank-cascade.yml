@@ -1,0 +1,47 @@
+name: H446 plain bank connection validation
+on:
+  push:
+    branches: [h446-plain-bank-connection-2026-12-22]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Freeze exact independently audited placements
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 51054987515 --repo "$GITHUB_REPOSITORY" -D captured
+          node qa/master-audit-2026/freeze-h446-plain-bank.mjs
+      - name: Test ordinary route parity and all twelve connections
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/h446-bank.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          node qa/master-audit-2026/h446-plain-bank-cascade.cjs
+          git diff --exit-code
+      - name: Commit validated frozen register only to candidate branch
+        run: |
+          git add data/database/h446-plain-bank-register.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Freeze validated twelve exact H446 plain bank placements"
+          git push origin HEAD:h446-plain-bank-connection-2026-12-22
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h446-plain-bank-cascade
+          path: |
+            qa-output/h446-plain-bank-cascade/
+            data/database/h446-plain-bank-register.json

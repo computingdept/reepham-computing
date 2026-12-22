@@ -421,6 +421,13 @@
       .catch(error=>console.warn("H446 student model preview: original answers retained",error));
   }
 
+  // Exact frozen bank-card placements only; do not replace reviewed models or specialist layouts.
+  if(defaultMappedAnswers&&pointFlags.get("h446-bank-plain")!=="0"&&pointPreviewLesson){
+    window.H446PlainBankReady=import("/data/database/central-h446-plain-bank.mjs")
+      .then(module=>module.connectPlainBank(root,pointPreviewLesson))
+      .catch(error=>({error:String(error),connected:[]}));
+  }
+
   // Original Year 12 lesson record; no invented exam-bank mapping.
   if(year12&&["053","070"].includes(pointPreviewLesson)&&mappedAnswersEnabled){
     import("/assets/rhs-youdo/h446-lesson-prose-preview.mjs?v=20261218-float1")
