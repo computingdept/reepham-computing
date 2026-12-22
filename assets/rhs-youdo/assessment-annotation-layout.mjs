@@ -29,11 +29,12 @@ export function attachAssessmentAnnotations(root,inspector){
   const control=document.createElement("button");control.type="button";control.className="assessment-annotation-label";control.textContent=label;
   control.title=description;control.setAttribute("aria-label",description+(tick?", one mark":""));control.setAttribute("aria-pressed","false");
   const color=getComputedStyle(target).getPropertyValue("--rhs-band-label").trim();if(color)control.style.setProperty("--rhs-band-label",color);
-  control.addEventListener("click",()=>{
+  if(inspector)control.addEventListener("click",()=>{
    root.querySelectorAll(".assessment-annotation-label").forEach(n=>n.setAttribute("aria-pressed",String(n===control)));
    inspector.querySelector("[data-criterion]").textContent=description+(tick?" · 1 mark":" · assessment framework");
    inspector.querySelector("[data-evidence]").textContent=text;
   });
+  if(!inspector){control.tabIndex=-1;control.removeAttribute("aria-pressed");control.style.cursor="default";control.style.pointerEvents="none";}
   items.push({target,control});
  }
  const layer=document.createElement("span");layer.className="assessment-annotation-layer";
