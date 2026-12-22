@@ -33,6 +33,7 @@ const origin="http://127.0.0.1:8765",base=origin+"/exercise/h446/coding-lab/";
    console.log(t.id+" passed both datasets");
   }
   const find=id=>bank.tasks.find(t=>t.id==="h446-sql-"+id);
+  await open(find("002"));await run("SELECT Students.Name, Enrolments.Grade FROM Students, Enrolments WHERE Students.StudentID = Enrolments.StudentID AND Enrolments.Grade = 'A'",true);
   await open(find("025"));await run("SELECT Title, Price FROM Products WHERE Price > 40",false);
   await run(find("025").answer,true);
   await open(find("033"));await run("INSERT INTO Products VALUES (9, 'Wrong', 'Tools', 45)",false);await run(find("033").answer,true);

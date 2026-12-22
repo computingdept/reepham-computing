@@ -140,7 +140,7 @@ function workerMain(){
   function technique(q,required){
    const t=syntaxTokens(q),joins=(t.match(/\bJOIN\b/g)||[]).length,nested=/\(\s*SELECT\b/.test(t);
    const and=/\bAND\b/.test(t),or=/\bOR\b/.test(t),like=/\bLIKE\b/.test(t),star=/\bSELECT\s+(?:[A-Z_][A-Z0-9_]*\.)?\*/.test(t);
-   return !required||({join1:joins>=1,join2:joins>=2,nested,nestedjoin:nested&&joins>=1,and,or,andor:and&&or,like:like&&/['"][^'"]*%[^'"]*['"]/.test(q),star,likestar:star&&like&&/['"][^'"]*%[^'"]*['"]/.test(q)})[required]===true;
+   return !required||({join1:joins>=1,joinEither:joins>=1||(/\bFROM\s+[A-Z_][A-Z0-9_]*\s*,\s*[A-Z_][A-Z0-9_]*\s+WHERE\b/.test(t)&&/\b[A-Z_][A-Z0-9_]*\s*\.\s*[A-Z_][A-Z0-9_]*\s*=\s*[A-Z_][A-Z0-9_]*\s*\.\s*[A-Z_][A-Z0-9_]*\b/.test(t)),join2:joins>=2,nested,nestedjoin:nested&&joins>=1,and,or,andor:and&&or,like:like&&/['"][^'"]*%[^'"]*['"]/.test(q),star,likestar:star&&like&&/['"][^'"]*%[^'"]*['"]/.test(q)})[required]===true;
   }
   function snapshot(db,tables){
    const names=execute(db,"SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").values.map(r=>r[0]).sort();

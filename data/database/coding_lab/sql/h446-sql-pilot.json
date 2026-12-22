@@ -1429,7 +1429,7 @@
       "dataset": "single",
       "skill": "LIKE",
       "topic": "1.3.2 Databases",
-      "prompt": "Display the Name of every student whose name begins with A. Use LIKE and %.",
+      "prompt": "Write an SQL statement to return the Name of every student whose name begins with A. Use LIKE and %.",
       "guide": "Use LIKE to match a pattern rather than an exact text value. The % wildcard matches zero or more characters.",
       "starter": "",
       "answer": "SELECT Name FROM Students WHERE Name LIKE 'A%'",
@@ -1453,7 +1453,13 @@
       ],
       "category": "LIKE and wildcards",
       "requirement": "like",
-      "operation": "SELECT"
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Introductory prefix matching; explicitly required by Appendix 5d.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-002",
@@ -1463,8 +1469,8 @@
       "dataset": "double",
       "skill": "JOIN",
       "topic": "1.3.2 Databases",
-      "prompt": "Display the Name and Grade of every student enrolment with grade A. Use an INNER JOIN.",
-      "guide": "Link the primary key in Students to the corresponding foreign key in Enrolments. Then filter the joined records by Grade.",
+      "prompt": "Write an SQL statement to return the Name and Grade of every student enrolment with grade A.",
+      "guide": "Link the primary key in Students to the corresponding foreign key in Enrolments. Then filter the joined records by Grade. A FROM list with a WHERE key comparison is also valid.",
       "starter": "",
       "answer": "SELECT Students.Name, Enrolments.Grade FROM Students INNER JOIN Enrolments ON Students.StudentID = Enrolments.StudentID WHERE Enrolments.Grade = 'A'",
       "hint": "Join on StudentID; filter Enrolments.Grade using a quoted text value.",
@@ -1486,8 +1492,20 @@
         ]
       ],
       "category": "Two-table JOIN",
-      "requirement": "join1",
-      "operation": "SELECT"
+      "requirement": "joinEither",
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "close-skill-analogue",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2022",
+          "question": "2(b)",
+          "marks": 5,
+          "url": "https://www.ocr.org.uk/Images/676943-mark-scheme-computer-systems.pdf#page=14"
+        },
+        "notes": "Original data and context; comparable statement-writing skill, not an OCR question or exact mark allocation.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-003",
@@ -1497,7 +1515,7 @@
       "dataset": "triple",
       "skill": "Multiple JOINs",
       "topic": "1.3.2 Databases",
-      "prompt": "Display the Name and Grade of every student studying Computing. Use two INNER JOINs.",
+      "prompt": "Write an SQL statement to return the Name and Grade of every student studying Computing. Use two INNER JOINs.",
       "guide": "Enrolments links Students to Courses. Join on StudentID first, then on CourseID, before filtering by Subject.",
       "starter": "",
       "answer": "SELECT Students.Name, Enrolments.Grade FROM Students INNER JOIN Enrolments ON Students.StudentID = Enrolments.StudentID INNER JOIN Courses ON Enrolments.CourseID = Courses.CourseID WHERE Courses.Subject = 'Computing'",
@@ -1526,7 +1544,19 @@
       ],
       "category": "Three-table JOIN",
       "requirement": "join2",
-      "operation": "SELECT"
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2022",
+          "question": "2(b)",
+          "marks": 5,
+          "url": "https://www.ocr.org.uk/Images/676943-mark-scheme-computer-systems.pdf#page=14"
+        },
+        "notes": "Two joins rather than one; extension.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-004",
@@ -1537,7 +1567,7 @@
       "skill": "SELECT, FROM, WHERE",
       "category": "SELECT, FROM, WHERE",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display every field for every product. Use the * wildcard.",
+      "prompt": "Write an SQL statement to return every field for every product. Use the * wildcard.",
       "guide": "The question asks for every field. Use * to select all columns. Use the exact table name Products. Every product is required, so omit WHERE.",
       "starter": "",
       "answer": "SELECT * FROM Products",
@@ -1560,7 +1590,13 @@
         ]
       ],
       "requirement": "star",
-      "operation": "SELECT"
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Wildcard projection; foundational practice.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-005",
@@ -1571,7 +1607,7 @@
       "skill": "SELECT, FROM, WHERE",
       "category": "SELECT, FROM, WHERE",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Destination and Seats for flights with more than zero seats.",
+      "prompt": "Write an SQL statement to return Destination and Seats for flights with more than zero seats.",
       "guide": "Identify the requested output fields from the source table. Use the exact table name Flights. Seats is numeric; more than zero excludes sold-out flights.",
       "starter": "",
       "answer": "SELECT Destination, Seats FROM Flights WHERE Seats > 0",
@@ -1594,7 +1630,19 @@
         ]
       ],
       "requirement": "",
-      "operation": "SELECT"
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": {
+          "paper": "H446/01",
+          "series": "November 2021",
+          "question": "1(d)(ii)",
+          "marks": 4,
+          "url": "https://www.ocr.org.uk/Images/666849-mark-scheme-computer-systems.pdf#page=6"
+        },
+        "notes": "Original specification practice.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-006",
@@ -1605,7 +1653,7 @@
       "skill": "SELECT, FROM, WHERE",
       "category": "SELECT, FROM, WHERE",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Title and Minutes for films lasting at least 100 minutes.",
+      "prompt": "Write an SQL statement to return Title and Minutes for films lasting at least 100 minutes.",
       "guide": "Identify the requested output fields from the source table. Use the exact table name Films. At least includes the boundary.",
       "starter": "",
       "answer": "SELECT Title, Minutes FROM Films WHERE Minutes >= 100",
@@ -1628,7 +1676,19 @@
         ]
       ],
       "requirement": "",
-      "operation": "SELECT"
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": {
+          "paper": "H446/01",
+          "series": "November 2021",
+          "question": "1(d)(ii)",
+          "marks": 4,
+          "url": "https://www.ocr.org.uk/Images/666849-mark-scheme-computer-systems.pdf#page=6"
+        },
+        "notes": "Original specification practice.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-007",
@@ -1639,7 +1699,7 @@
       "skill": "SELECT, FROM, WHERE",
       "category": "SELECT, FROM, WHERE",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Title and Price for products in the Media category.",
+      "prompt": "Write an SQL statement to return Title and Price for products in the Media category.",
       "guide": "Identify the requested output fields from the source table. Use the exact table name Products. Category is a text value; use single quotation marks.",
       "starter": "",
       "answer": "SELECT Title, Price FROM Products WHERE Category = 'Media'",
@@ -1662,7 +1722,19 @@
         ]
       ],
       "requirement": "",
-      "operation": "SELECT"
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": {
+          "paper": "H446/01",
+          "series": "November 2021",
+          "question": "1(d)(ii)",
+          "marks": 4,
+          "url": "https://www.ocr.org.uk/Images/666849-mark-scheme-computer-systems.pdf#page=6"
+        },
+        "notes": "Original specification practice.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-008",
@@ -1673,7 +1745,7 @@
       "skill": "AND / OR",
       "category": "AND / OR",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Title and Price for Tools products costing at most 50. Use AND.",
+      "prompt": "Write an SQL statement to return Title and Price for Tools products costing at most 50. Use AND.",
       "guide": "Identify the requested output fields from the source table. Use the exact table name Products. Both category and price must match.",
       "starter": "",
       "answer": "SELECT Title, Price FROM Products WHERE Category = 'Tools' AND Price <= 50",
@@ -1696,7 +1768,19 @@
         ]
       ],
       "requirement": "and",
-      "operation": "SELECT"
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": {
+          "paper": "H446/01",
+          "series": "November 2021",
+          "question": "1(d)(ii)",
+          "marks": 4,
+          "url": "https://www.ocr.org.uk/Images/666849-mark-scheme-computer-systems.pdf#page=6"
+        },
+        "notes": "Original specification practice.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-009",
@@ -1707,7 +1791,7 @@
       "skill": "AND / OR",
       "category": "AND / OR",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Destination and Fare for flights to Rome or Paris. Use OR.",
+      "prompt": "Write an SQL statement to return Destination and Fare for flights to Rome or Paris. Use OR.",
       "guide": "Identify the requested output fields from the source table. Use the exact table name Flights. Either destination is sufficient; repeat the field in each comparison.",
       "starter": "",
       "answer": "SELECT Destination, Fare FROM Flights WHERE Destination = 'Rome' OR Destination = 'Paris'",
@@ -1730,7 +1814,19 @@
         ]
       ],
       "requirement": "or",
-      "operation": "SELECT"
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "close-skill-analogue",
+        "source": {
+          "paper": "H446/01",
+          "series": "November 2021",
+          "question": "1(d)(ii)",
+          "marks": 4,
+          "url": "https://www.ocr.org.uk/Images/666849-mark-scheme-computer-systems.pdf#page=6"
+        },
+        "notes": "Original data and context; comparable statement-writing skill, not an OCR question or exact mark allocation.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-010",
@@ -1741,7 +1837,7 @@
       "skill": "AND / OR",
       "category": "AND / OR",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Title and Genre for SciFi films or films shorter than 90 minutes. Use OR.",
+      "prompt": "Write an SQL statement to return Title and Genre for SciFi films or films shorter than 90 minutes. Use OR.",
       "guide": "Identify the requested output fields from the source table. Use the exact table name Films. Either condition can match.",
       "starter": "",
       "answer": "SELECT Title, Genre FROM Films WHERE Genre = 'SciFi' OR Minutes < 90",
@@ -1764,7 +1860,19 @@
         ]
       ],
       "requirement": "or",
-      "operation": "SELECT"
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "close-skill-analogue",
+        "source": {
+          "paper": "H446/01",
+          "series": "November 2021",
+          "question": "1(d)(ii)",
+          "marks": 4,
+          "url": "https://www.ocr.org.uk/Images/666849-mark-scheme-computer-systems.pdf#page=6"
+        },
+        "notes": "Original data and context; comparable statement-writing skill, not an OCR question or exact mark allocation.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-011",
@@ -1775,7 +1883,7 @@
       "skill": "AND / OR",
       "category": "AND / OR",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Destination, Seats and Fare for flights with seats available and a fare of 110 or less, or a destination of Rome, but Rome must also have seats available. Use AND and OR.",
+      "prompt": "Write an SQL statement to return Destination, Seats and Fare for flights with seats available and a fare of 110 or less, or a destination of Rome, but Rome must also have seats available. Use AND and OR.",
       "guide": "Identify the requested output fields from the source table. Use the exact table name Flights. Group the alternative fare and destination conditions; availability applies to both.",
       "starter": "",
       "answer": "SELECT Destination, Seats, Fare FROM Flights WHERE Seats > 0 AND (Fare <= 110 OR Destination = 'Rome')",
@@ -1798,7 +1906,19 @@
         ]
       ],
       "requirement": "andor",
-      "operation": "SELECT"
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": {
+          "paper": "H446/01",
+          "series": "November 2021",
+          "question": "1(d)(ii)",
+          "marks": 4,
+          "url": "https://www.ocr.org.uk/Images/666849-mark-scheme-computer-systems.pdf#page=6"
+        },
+        "notes": "Original specification practice.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-012",
@@ -1809,7 +1929,7 @@
       "skill": "LIKE and wildcards",
       "category": "LIKE and wildcards",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Title and Price for products whose Title starts with Photo. Use LIKE and %.",
+      "prompt": "Write an SQL statement to return Title and Price for products whose Title starts with Photo. Use LIKE and %.",
       "guide": "Identify the requested output fields from the source table. Use the exact table name Products. Place % after the prefix.",
       "starter": "",
       "answer": "SELECT Title, Price FROM Products WHERE Title LIKE 'Photo%'",
@@ -1832,7 +1952,13 @@
         ]
       ],
       "requirement": "like",
-      "operation": "SELECT"
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Prefix pattern practice.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-013",
@@ -1843,7 +1969,7 @@
       "skill": "LIKE and wildcards",
       "category": "LIKE and wildcards",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Title for films whose Title contains the word Space. Use LIKE and %.",
+      "prompt": "Write an SQL statement to return Title for films whose Title contains the word Space. Use LIKE and %.",
       "guide": "Identify the requested output fields from the source table. Use the exact table name Films. Use % on both sides of the search text.",
       "starter": "",
       "answer": "SELECT Title FROM Films WHERE Title LIKE '%Space%'",
@@ -1866,7 +1992,13 @@
         ]
       ],
       "requirement": "like",
-      "operation": "SELECT"
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Substring pattern practice.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-014",
@@ -1877,7 +2009,7 @@
       "skill": "LIKE and wildcards",
       "category": "LIKE and wildcards",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display all fields for products whose Title ends in Edit. Use LIKE and both wildcards as appropriate.",
+      "prompt": "Write an SQL statement to return all fields for products whose Title ends in Edit. Use LIKE and both wildcards as appropriate.",
       "guide": "The question asks for every field. Use * to select all columns. Use the exact table name Products. Put % before the suffix; * selects every field.",
       "starter": "",
       "answer": "SELECT * FROM Products WHERE Title LIKE '%Edit'",
@@ -1900,7 +2032,13 @@
         ]
       ],
       "requirement": "likestar",
-      "operation": "SELECT"
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "Suffix and all-field projection.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-015",
@@ -1911,8 +2049,8 @@
       "skill": "Two-table JOIN",
       "category": "Two-table JOIN",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Name and Grade for enrolments graded B. Use an INNER JOIN.",
-      "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Students.StudentID to Enrolments.StudentID. Grade belongs to Enrolments.",
+      "prompt": "Write an SQL statement to return Name and Grade for enrolments graded B.",
+      "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Students.StudentID to Enrolments.StudentID. Grade belongs to Enrolments. A FROM list with a WHERE key comparison is also valid.",
       "starter": "",
       "answer": "SELECT Students.Name, Enrolments.Grade FROM Students INNER JOIN Enrolments ON Students.StudentID = Enrolments.StudentID WHERE Enrolments.Grade = 'B'",
       "hint": "Grade belongs to Enrolments.",
@@ -1933,8 +2071,20 @@
           "WHERE Enrolments.Grade = '___'"
         ]
       ],
-      "requirement": "join1",
-      "operation": "SELECT"
+      "requirement": "joinEither",
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "close-skill-analogue",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2022",
+          "question": "2(b)",
+          "marks": 5,
+          "url": "https://www.ocr.org.uk/Images/676943-mark-scheme-computer-systems.pdf#page=14"
+        },
+        "notes": "Original data and context; comparable statement-writing skill, not an OCR question or exact mark allocation.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-016",
@@ -1945,8 +2095,8 @@
       "skill": "Two-table JOIN",
       "category": "Two-table JOIN",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Name and Nights for bookings of at least three nights. Use an INNER JOIN.",
-      "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Guests.GuestID to Bookings.GuestID. At least includes three.",
+      "prompt": "Write an SQL statement to return Name and Nights for bookings of at least three nights.",
+      "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Guests.GuestID to Bookings.GuestID. At least includes three. A FROM list with a WHERE key comparison is also valid.",
       "starter": "",
       "answer": "SELECT Guests.Name, Bookings.Nights FROM Guests INNER JOIN Bookings ON Guests.GuestID = Bookings.GuestID WHERE Bookings.Nights >= 3",
       "hint": "At least includes three.",
@@ -1967,8 +2117,20 @@
           "WHERE Bookings.Nights >= ___"
         ]
       ],
-      "requirement": "join1",
-      "operation": "SELECT"
+      "requirement": "joinEither",
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "close-skill-analogue",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2022",
+          "question": "2(b)",
+          "marks": 5,
+          "url": "https://www.ocr.org.uk/Images/676943-mark-scheme-computer-systems.pdf#page=14"
+        },
+        "notes": "Original data and context; comparable statement-writing skill, not an OCR question or exact mark allocation.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-017",
@@ -1979,8 +2141,8 @@
       "skill": "Two-table JOIN",
       "category": "Two-table JOIN",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Name and BookingID for every booking. Use an INNER JOIN.",
-      "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Guests.GuestID to Bookings.GuestID. All joined records are needed.",
+      "prompt": "Write an SQL statement to return Name and BookingID for every booking.",
+      "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Guests.GuestID to Bookings.GuestID. All joined records are needed. A FROM list with a WHERE key comparison is also valid.",
       "starter": "",
       "answer": "SELECT Guests.Name, Bookings.BookingID FROM Guests INNER JOIN Bookings ON Guests.GuestID = Bookings.GuestID",
       "hint": "All joined records are needed.",
@@ -2001,8 +2163,20 @@
           "No WHERE clause needed."
         ]
       ],
-      "requirement": "join1",
-      "operation": "SELECT"
+      "requirement": "joinEither",
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2022",
+          "question": "2(b)",
+          "marks": 5,
+          "url": "https://www.ocr.org.uk/Images/676943-mark-scheme-computer-systems.pdf#page=14"
+        },
+        "notes": "Join without a filter; simpler than the reference.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-018",
@@ -2013,8 +2187,8 @@
       "skill": "Two-table JOIN",
       "category": "Two-table JOIN",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display BookingID and Type for bookings of Double rooms. Use an INNER JOIN.",
-      "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Bookings.RoomID to Rooms.RoomID. The room type is stored in Rooms.",
+      "prompt": "Write an SQL statement to return BookingID and Type for bookings of Double rooms.",
+      "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Bookings.RoomID to Rooms.RoomID. The room type is stored in Rooms. A FROM list with a WHERE key comparison is also valid.",
       "starter": "",
       "answer": "SELECT Bookings.BookingID, Rooms.Type FROM Bookings INNER JOIN Rooms ON Bookings.RoomID = Rooms.RoomID WHERE Rooms.Type = 'Double'",
       "hint": "The room type is stored in Rooms.",
@@ -2035,8 +2209,20 @@
           "WHERE Rooms.Type = '___'"
         ]
       ],
-      "requirement": "join1",
-      "operation": "SELECT"
+      "requirement": "joinEither",
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "close-skill-analogue",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2022",
+          "question": "2(b)",
+          "marks": 5,
+          "url": "https://www.ocr.org.uk/Images/676943-mark-scheme-computer-systems.pdf#page=14"
+        },
+        "notes": "Original data and context; comparable statement-writing skill, not an OCR question or exact mark allocation.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-019",
@@ -2047,8 +2233,8 @@
       "skill": "Two-table JOIN",
       "category": "Two-table JOIN",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display BookingID and Rate for reservations of rooms costing at most 100. Use an INNER JOIN.",
-      "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Bookings.RoomID to Rooms.RoomID. Use the room rate, not the booking length.",
+      "prompt": "Write an SQL statement to return BookingID and Rate for reservations of rooms costing at most 100.",
+      "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Bookings.RoomID to Rooms.RoomID. Use the room rate, not the booking length. A FROM list with a WHERE key comparison is also valid.",
       "starter": "",
       "answer": "SELECT Bookings.BookingID, Rooms.Rate FROM Bookings INNER JOIN Rooms ON Bookings.RoomID = Rooms.RoomID WHERE Rooms.Rate <= 100",
       "hint": "Use the room rate, not the booking length.",
@@ -2069,8 +2255,20 @@
           "WHERE Rooms.Rate <= ___"
         ]
       ],
-      "requirement": "join1",
-      "operation": "SELECT"
+      "requirement": "joinEither",
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "close-skill-analogue",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2022",
+          "question": "2(b)",
+          "marks": 5,
+          "url": "https://www.ocr.org.uk/Images/676943-mark-scheme-computer-systems.pdf#page=14"
+        },
+        "notes": "Original data and context; comparable statement-writing skill, not an OCR question or exact mark allocation.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-020",
@@ -2081,8 +2279,8 @@
       "skill": "Two-table JOIN",
       "category": "Two-table JOIN",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Name and Total for paid orders. Use an INNER JOIN.",
-      "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Customers.CustomerID to Orders.CustomerID. Status belongs to Orders.",
+      "prompt": "Write an SQL statement to return Name and Total for paid orders.",
+      "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Customers.CustomerID to Orders.CustomerID. Status belongs to Orders. A FROM list with a WHERE key comparison is also valid.",
       "starter": "",
       "answer": "SELECT Customers.Name, Orders.Total FROM Customers INNER JOIN Orders ON Customers.CustomerID = Orders.CustomerID WHERE Orders.Status = 'Paid'",
       "hint": "Status belongs to Orders.",
@@ -2103,8 +2301,20 @@
           "WHERE Orders.Status = '___'"
         ]
       ],
-      "requirement": "join1",
-      "operation": "SELECT"
+      "requirement": "joinEither",
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "close-skill-analogue",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2022",
+          "question": "2(b)",
+          "marks": 5,
+          "url": "https://www.ocr.org.uk/Images/676943-mark-scheme-computer-systems.pdf#page=14"
+        },
+        "notes": "Original data and context; comparable statement-writing skill, not an OCR question or exact mark allocation.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-021",
@@ -2115,8 +2325,8 @@
       "skill": "Two-table JOIN",
       "category": "Two-table JOIN",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Name and Total for Norwich customers whose orders total at least 50. Use an INNER JOIN.",
-      "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Customers.CustomerID to Orders.CustomerID. Both the customer city and order value must match.",
+      "prompt": "Write an SQL statement to return Name and Total for Norwich customers whose orders total at least 50.",
+      "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Customers.CustomerID to Orders.CustomerID. Both the customer city and order value must match. A FROM list with a WHERE key comparison is also valid.",
       "starter": "",
       "answer": "SELECT Customers.Name, Orders.Total FROM Customers INNER JOIN Orders ON Customers.CustomerID = Orders.CustomerID WHERE Customers.City = 'Norwich' AND Orders.Total >= 50",
       "hint": "Both the customer city and order value must match.",
@@ -2137,8 +2347,20 @@
           "WHERE Customers.City = '___' AND Orders.Total >= ___"
         ]
       ],
-      "requirement": "join1",
-      "operation": "SELECT"
+      "requirement": "joinEither",
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "close-skill-analogue",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2022",
+          "question": "2(b)",
+          "marks": 5,
+          "url": "https://www.ocr.org.uk/Images/676943-mark-scheme-computer-systems.pdf#page=14"
+        },
+        "notes": "Adds a second filter; slightly harder than the reference.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-022",
@@ -2149,7 +2371,7 @@
       "skill": "Three-table JOIN",
       "category": "Three-table JOIN",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Name, Subject and Grade for enrolments graded B. Use two INNER JOINs.",
+      "prompt": "Write an SQL statement to return Name, Subject and Grade for enrolments graded B. Use two INNER JOINs.",
       "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Students.StudentID to Enrolments.StudentID. Match Enrolments.CourseID to Courses.CourseID. The grade filter belongs to Enrolments.",
       "starter": "",
       "answer": "SELECT Students.Name, Courses.Subject, Enrolments.Grade FROM Students INNER JOIN Enrolments ON Students.StudentID = Enrolments.StudentID INNER JOIN Courses ON Enrolments.CourseID = Courses.CourseID WHERE Enrolments.Grade = 'B'",
@@ -2177,7 +2399,19 @@
         ]
       ],
       "requirement": "join2",
-      "operation": "SELECT"
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2022",
+          "question": "2(b)",
+          "marks": 5,
+          "url": "https://www.ocr.org.uk/Images/676943-mark-scheme-computer-systems.pdf#page=14"
+        },
+        "notes": "Two joins and three output fields; extension.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-023",
@@ -2188,7 +2422,7 @@
       "skill": "Three-table JOIN",
       "category": "Three-table JOIN",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Name and Type for guests booked into Double rooms. Use two INNER JOINs.",
+      "prompt": "Write an SQL statement to return Name and Type for guests booked into Double rooms. Use two INNER JOINs.",
       "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Guests.GuestID to Bookings.GuestID. Match Bookings.RoomID to Rooms.RoomID. Type comes from Rooms.",
       "starter": "",
       "answer": "SELECT Guests.Name, Rooms.Type FROM Guests INNER JOIN Bookings ON Guests.GuestID = Bookings.GuestID INNER JOIN Rooms ON Bookings.RoomID = Rooms.RoomID WHERE Rooms.Type = 'Double'",
@@ -2216,7 +2450,19 @@
         ]
       ],
       "requirement": "join2",
-      "operation": "SELECT"
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2022",
+          "question": "2(b)",
+          "marks": 5,
+          "url": "https://www.ocr.org.uk/Images/676943-mark-scheme-computer-systems.pdf#page=14"
+        },
+        "notes": "Two joins; extension.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-024",
@@ -2227,7 +2473,7 @@
       "skill": "Three-table JOIN",
       "category": "Three-table JOIN",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Name, Nights and Rate for bookings of at least two nights in rooms with a rate of 100 or less. Use two INNER JOINs.",
+      "prompt": "Write an SQL statement to return Name, Nights and Rate for bookings of at least two nights in rooms with a rate of 100 or less. Use two INNER JOINs.",
       "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Guests.GuestID to Bookings.GuestID. Match Bookings.RoomID to Rooms.RoomID. Combine the booking length and room rate with AND.",
       "starter": "",
       "answer": "SELECT Guests.Name, Bookings.Nights, Rooms.Rate FROM Guests INNER JOIN Bookings ON Guests.GuestID = Bookings.GuestID INNER JOIN Rooms ON Bookings.RoomID = Rooms.RoomID WHERE Bookings.Nights >= 2 AND Rooms.Rate <= 100",
@@ -2255,7 +2501,19 @@
         ]
       ],
       "requirement": "join2",
-      "operation": "SELECT"
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2022",
+          "question": "2(b)",
+          "marks": 5,
+          "url": "https://www.ocr.org.uk/Images/676943-mark-scheme-computer-systems.pdf#page=14"
+        },
+        "notes": "Two joins with combined conditions; extension.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-025",
@@ -2266,7 +2524,7 @@
       "skill": "Nested SELECT",
       "category": "Nested SELECT",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Title and Price for products costing more than product 1. Use a nested SELECT.",
+      "prompt": "Write an SQL statement to return Title and Price for products costing more than product 1. Use a nested SELECT.",
       "guide": "ProductID uniquely identifies the reference product. Select the requested output fields from Products. Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
       "starter": "",
       "answer": "SELECT Title, Price FROM Products WHERE Price > (SELECT Price FROM Products WHERE ProductID = 1)",
@@ -2289,7 +2547,19 @@
         ]
       ],
       "requirement": "nested",
-      "operation": "SELECT"
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "close-skill-analogue",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2025",
+          "question": "6(c)(ii)",
+          "marks": 5,
+          "url": "https://www.ocr.org.uk/Images/752415-mark-scheme-computer-systems.pdf#page=27"
+        },
+        "notes": "Same-table scalar price comparison; reference record identified by ID rather than name.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-026",
@@ -2300,7 +2570,7 @@
       "skill": "Nested SELECT",
       "category": "Nested SELECT",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Title for products costing the same as product 4, including product 4. Use a nested SELECT.",
+      "prompt": "Write an SQL statement to return Title for products costing the same as product 4, including product 4. Use a nested SELECT.",
       "guide": "The inner query returns the price of product 4. Select the requested output fields from Products. Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
       "starter": "",
       "answer": "SELECT Title FROM Products WHERE Price = (SELECT Price FROM Products WHERE ProductID = 4)",
@@ -2323,7 +2593,19 @@
         ]
       ],
       "requirement": "nested",
-      "operation": "SELECT"
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "close-skill-analogue",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2025",
+          "question": "6(c)(ii)",
+          "marks": 5,
+          "url": "https://www.ocr.org.uk/Images/752415-mark-scheme-computer-systems.pdf#page=27"
+        },
+        "notes": "Equality rather than less-than comparison.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-027",
@@ -2334,7 +2616,7 @@
       "skill": "Nested SELECT",
       "category": "Nested SELECT",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Destination and Fare for flights cheaper than flight 1. Use a nested SELECT.",
+      "prompt": "Write an SQL statement to return Destination and Fare for flights cheaper than flight 1. Use a nested SELECT.",
       "guide": "Find the fare of flight 1 first. Select the requested output fields from Flights. Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
       "starter": "",
       "answer": "SELECT Destination, Fare FROM Flights WHERE Fare < (SELECT Fare FROM Flights WHERE FlightID = 1)",
@@ -2357,7 +2639,19 @@
         ]
       ],
       "requirement": "nested",
-      "operation": "SELECT"
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "close-skill-analogue",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2025",
+          "question": "6(c)(ii)",
+          "marks": 5,
+          "url": "https://www.ocr.org.uk/Images/752415-mark-scheme-computer-systems.pdf#page=27"
+        },
+        "notes": "Original data and context; comparable statement-writing skill, not an OCR question or exact mark allocation.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-028",
@@ -2368,7 +2662,7 @@
       "skill": "Nested SELECT",
       "category": "Nested SELECT",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Destination and Seats for flights with more seats than flight 4. Use a nested SELECT.",
+      "prompt": "Write an SQL statement to return Destination and Seats for flights with more seats than flight 4. Use a nested SELECT.",
       "guide": "Compare each flight against the seat count of flight 4. Select the requested output fields from Flights. Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
       "starter": "",
       "answer": "SELECT Destination, Seats FROM Flights WHERE Seats > (SELECT Seats FROM Flights WHERE FlightID = 4)",
@@ -2391,7 +2685,19 @@
         ]
       ],
       "requirement": "nested",
-      "operation": "SELECT"
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "close-skill-analogue",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2025",
+          "question": "6(c)(ii)",
+          "marks": 5,
+          "url": "https://www.ocr.org.uk/Images/752415-mark-scheme-computer-systems.pdf#page=27"
+        },
+        "notes": "Original data and context; comparable statement-writing skill, not an OCR question or exact mark allocation.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-029",
@@ -2402,7 +2708,7 @@
       "skill": "Nested SELECT",
       "category": "Nested SELECT",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Title and Minutes for films with the same running time as film 1, including film 1. Use a nested SELECT.",
+      "prompt": "Write an SQL statement to return Title and Minutes for films with the same running time as film 1, including film 1. Use a nested SELECT.",
       "guide": "Find the duration of film 1. Select the requested output fields from Films. Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
       "starter": "",
       "answer": "SELECT Title, Minutes FROM Films WHERE Minutes = (SELECT Minutes FROM Films WHERE FilmID = 1)",
@@ -2425,7 +2731,19 @@
         ]
       ],
       "requirement": "nested",
-      "operation": "SELECT"
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "close-skill-analogue",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2025",
+          "question": "6(c)(ii)",
+          "marks": 5,
+          "url": "https://www.ocr.org.uk/Images/752415-mark-scheme-computer-systems.pdf#page=27"
+        },
+        "notes": "Same-duration comparison rather than price.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-030",
@@ -2436,7 +2754,7 @@
       "skill": "Nested SELECT",
       "category": "Nested SELECT",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Title and Genre for films in the same genre as film 2, including film 2. Use a nested SELECT.",
+      "prompt": "Write an SQL statement to return Title and Genre for films in the same genre as film 2, including film 2. Use a nested SELECT.",
       "guide": "The inner query returns a text genre, not the film ID. Select the requested output fields from Films. Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
       "starter": "",
       "answer": "SELECT Title, Genre FROM Films WHERE Genre = (SELECT Genre FROM Films WHERE FilmID = 2)",
@@ -2459,7 +2777,19 @@
         ]
       ],
       "requirement": "nested",
-      "operation": "SELECT"
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "close-skill-analogue",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2025",
+          "question": "6(c)(ii)",
+          "marks": 5,
+          "url": "https://www.ocr.org.uk/Images/752415-mark-scheme-computer-systems.pdf#page=27"
+        },
+        "notes": "Text scalar comparison rather than price.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-031",
@@ -2470,7 +2800,7 @@
       "skill": "Nested SELECT",
       "category": "Nested SELECT",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Type and Rate of rooms cheaper than the room in booking 1. The inner SELECT returns that room's rate using an INNER JOIN. Use a nested SELECT.",
+      "prompt": "Write an SQL statement to return Type and Rate of rooms cheaper than the room in booking 1. The inner SELECT returns that room's rate using an INNER JOIN. Use a nested SELECT.",
       "guide": "Join Bookings to Rooms inside the inner query to retrieve the reference rate. Select the requested output fields from Rooms. Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
       "starter": "",
       "answer": "SELECT Type, Rate FROM Rooms WHERE Rate < (SELECT Rooms.Rate FROM Bookings INNER JOIN Rooms ON Bookings.RoomID = Rooms.RoomID WHERE Bookings.BookingID = 1)",
@@ -2493,7 +2823,19 @@
         ]
       ],
       "requirement": "nestedjoin",
-      "operation": "SELECT"
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2025",
+          "question": "6(c)(ii)",
+          "marks": 5,
+          "url": "https://www.ocr.org.uk/Images/752415-mark-scheme-computer-systems.pdf#page=27"
+        },
+        "notes": "Adds a JOIN inside the scalar subquery; extension.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-032",
@@ -2504,7 +2846,7 @@
       "skill": "Nested SELECT",
       "category": "Nested SELECT",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Display Name and City for customers in the same city as the customer who placed order 1, including that customer. Use an INNER JOIN in the nested SELECT. Use a nested SELECT.",
+      "prompt": "Write an SQL statement to return Name and City for customers in the same city as the customer who placed order 1, including that customer. Use an INNER JOIN in the nested SELECT. Use a nested SELECT.",
       "guide": "Join Orders to Customers in the inner query to find the city. Select the requested output fields from Customers. Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
       "starter": "",
       "answer": "SELECT Name, City FROM Customers WHERE City = (SELECT Customers.City FROM Orders INNER JOIN Customers ON Orders.CustomerID = Customers.CustomerID WHERE Orders.OrderID = 1)",
@@ -2527,7 +2869,19 @@
         ]
       ],
       "requirement": "nestedjoin",
-      "operation": "SELECT"
+      "operation": "SELECT",
+      "examReview": {
+        "classification": "related-practice-or-extension",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2025",
+          "question": "6(c)(ii)",
+          "marks": 5,
+          "url": "https://www.ocr.org.uk/Images/752415-mark-scheme-computer-systems.pdf#page=27"
+        },
+        "notes": "Adds a JOIN inside the scalar subquery; extension.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-033",
@@ -2538,7 +2892,7 @@
       "skill": "INSERT",
       "category": "INSERT",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Insert product 9, Design Kit, category Tools, price 45 into Products.",
+      "prompt": "Write an SQL statement to insert product 9, Design Kit, category Tools, price 45 into Products.",
       "guide": "Add one new record to Products. List the fields in the same order as their new values. Use single quotes for text and no quotes for numbers. Keep the ID unique.",
       "starter": "",
       "answer": "INSERT INTO Products (ProductID, Title, Category, Price) VALUES (9, 'Design Kit', 'Tools', 45)",
@@ -2561,7 +2915,19 @@
         ]
       ],
       "requirement": "",
-      "operation": "INSERT"
+      "operation": "INSERT",
+      "examReview": {
+        "classification": "close-skill-analogue",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2025",
+          "question": "6(c)(i)",
+          "marks": 3,
+          "url": "https://www.ocr.org.uk/Images/752415-mark-scheme-computer-systems.pdf#page=26"
+        },
+        "notes": "Original data and context; comparable statement-writing skill, not an OCR question or exact mark allocation.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-034",
@@ -2572,7 +2938,7 @@
       "skill": "INSERT",
       "category": "INSERT",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Insert flight 9 to Oslo with 6 seats and a fare of 125.",
+      "prompt": "Write an SQL statement to insert flight 9 to Oslo with 6 seats and a fare of 125.",
       "guide": "Add one new record to Flights. List the fields in the same order as their new values. Use single quotes for text and no quotes for numbers. Keep the ID unique.",
       "starter": "",
       "answer": "INSERT INTO Flights (FlightID, Destination, Seats, Fare) VALUES (9, 'Oslo', 6, 125)",
@@ -2595,7 +2961,19 @@
         ]
       ],
       "requirement": "",
-      "operation": "INSERT"
+      "operation": "INSERT",
+      "examReview": {
+        "classification": "close-skill-analogue",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2025",
+          "question": "6(c)(i)",
+          "marks": 3,
+          "url": "https://www.ocr.org.uk/Images/752415-mark-scheme-computer-systems.pdf#page=26"
+        },
+        "notes": "Original data and context; comparable statement-writing skill, not an OCR question or exact mark allocation.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-035",
@@ -2606,7 +2984,7 @@
       "skill": "INSERT",
       "category": "INSERT",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Insert film 9, New Moon, genre SciFi, running time 95 minutes.",
+      "prompt": "Write an SQL statement to insert film 9, New Moon, genre SciFi, running time 95 minutes.",
       "guide": "Add one new record to Films. List the fields in the same order as their new values. Use single quotes for text and no quotes for numbers. Keep the ID unique.",
       "starter": "",
       "answer": "INSERT INTO Films (FilmID, Title, Genre, Minutes) VALUES (9, 'New Moon', 'SciFi', 95)",
@@ -2629,7 +3007,19 @@
         ]
       ],
       "requirement": "",
-      "operation": "INSERT"
+      "operation": "INSERT",
+      "examReview": {
+        "classification": "close-skill-analogue",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2025",
+          "question": "6(c)(i)",
+          "marks": 3,
+          "url": "https://www.ocr.org.uk/Images/752415-mark-scheme-computer-systems.pdf#page=26"
+        },
+        "notes": "Original data and context; comparable statement-writing skill, not an OCR question or exact mark allocation.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-036",
@@ -2640,7 +3030,7 @@
       "skill": "INSERT",
       "category": "INSERT",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Insert customer 99 named Taylor from Norwich. Do not alter Orders.",
+      "prompt": "Write an SQL statement to insert customer 99 named Taylor from Norwich. Do not alter Orders.",
       "guide": "Add one new record to Customers. List the fields in the same order as their new values. Use single quotes for text and no quotes for numbers. Keep the ID unique.",
       "starter": "",
       "answer": "INSERT INTO Customers (CustomerID, Name, City) VALUES (99, 'Taylor', 'Norwich')",
@@ -2663,7 +3053,19 @@
         ]
       ],
       "requirement": "",
-      "operation": "INSERT"
+      "operation": "INSERT",
+      "examReview": {
+        "classification": "close-skill-analogue",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2025",
+          "question": "6(c)(i)",
+          "marks": 3,
+          "url": "https://www.ocr.org.uk/Images/752415-mark-scheme-computer-systems.pdf#page=26"
+        },
+        "notes": "Original data and context; comparable statement-writing skill, not an OCR question or exact mark allocation.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-037",
@@ -2674,7 +3076,7 @@
       "skill": "DELETE",
       "category": "DELETE",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Delete all flights with zero seats remaining.",
+      "prompt": "Write an SQL statement to delete all flights with zero seats remaining.",
       "guide": "Remove records from Flights, not the table itself. Seats is numerical; use a single equals.",
       "starter": "",
       "answer": "DELETE FROM Flights WHERE Seats = 0",
@@ -2692,7 +3094,19 @@
         ]
       ],
       "requirement": "",
-      "operation": "DELETE"
+      "operation": "DELETE",
+      "examReview": {
+        "classification": "close-skill-analogue",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2023",
+          "question": "4(f)(i)",
+          "marks": 2,
+          "url": "https://www.ocr.org.uk/Images/703953-mark-scheme-computer-systems.pdf#page=28"
+        },
+        "notes": "Original data and context; comparable statement-writing skill, not an OCR question or exact mark allocation.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-038",
@@ -2703,7 +3117,7 @@
       "skill": "DELETE",
       "category": "DELETE",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Delete all films with running times below 90 minutes.",
+      "prompt": "Write an SQL statement to delete all films with running times below 90 minutes.",
       "guide": "Remove records from Films, not the table itself. Exactly 90 minutes must remain.",
       "starter": "",
       "answer": "DELETE FROM Films WHERE Minutes < 90",
@@ -2721,7 +3135,19 @@
         ]
       ],
       "requirement": "",
-      "operation": "DELETE"
+      "operation": "DELETE",
+      "examReview": {
+        "classification": "close-skill-analogue",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2023",
+          "question": "4(f)(i)",
+          "marks": 2,
+          "url": "https://www.ocr.org.uk/Images/703953-mark-scheme-computer-systems.pdf#page=28"
+        },
+        "notes": "Original data and context; comparable statement-writing skill, not an OCR question or exact mark allocation.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-039",
@@ -2732,7 +3158,7 @@
       "skill": "DELETE",
       "category": "DELETE",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Delete pending orders with a total below 60. Use AND.",
+      "prompt": "Write an SQL statement to delete pending orders with a total below 60. Use AND.",
       "guide": "Remove records from Orders, not the table itself. Both conditions must match.",
       "starter": "",
       "answer": "DELETE FROM Orders WHERE Status = 'Pending' AND Total < 60",
@@ -2750,7 +3176,19 @@
         ]
       ],
       "requirement": "and",
-      "operation": "DELETE"
+      "operation": "DELETE",
+      "examReview": {
+        "classification": "close-skill-analogue",
+        "source": {
+          "paper": "H446/01",
+          "series": "June 2023",
+          "question": "4(f)(i)",
+          "marks": 2,
+          "url": "https://www.ocr.org.uk/Images/703953-mark-scheme-computer-systems.pdf#page=28"
+        },
+        "notes": "Adds a second condition; harder than the reference.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     },
     {
       "id": "h446-sql-040",
@@ -2761,7 +3199,7 @@
       "skill": "DROP",
       "category": "DROP",
       "topic": "1.3.2 Databases · Appendix 5d",
-      "prompt": "Drop the Archive table entirely. Keep Products unchanged.",
+      "prompt": "Write an SQL statement to drop the Archive table entirely. Keep Products unchanged.",
       "guide": "DROP removes the entire table, including its records and structure. It is different from DELETE. The Archive table is retired. Products must remain untouched.",
       "starter": "",
       "answer": "DROP TABLE Archive",
@@ -2779,7 +3217,13 @@
         ]
       ],
       "requirement": "",
-      "operation": "DROP"
+      "operation": "DROP",
+      "examReview": {
+        "classification": "specification-led",
+        "source": null,
+        "notes": "DROP is required by Appendix 5d; no directly comparable public paper question verified.",
+        "scoring": "Lab 1/1 completion; not OCR partial-credit marking."
+      }
     }
   ],
   "coverage": {
@@ -2795,5 +3239,20 @@
       "DELETE": 3,
       "DROP": 1
     }
+  },
+  "examModeration": {
+    "date": "2026-12-22",
+    "method": "Compare original practice with public OCR mark schemes; references indicate skills rather than reproduction of examination content.",
+    "scope": "40 tasks; four series, five subquestions; not an exhaustive past-paper survey.",
+    "stats": {
+      "specification-led": 6,
+      "close-skill-analogue": 22,
+      "related-practice-or-extension": 12
+    },
+    "notes": [
+      "Teach = and exact identifier spelling/case. OCR acceptance of == varies by question.",
+      "For two-table retrieval, explicit JOIN and comma-separated FROM with WHERE key comparisons are accepted if both datasets match. Three-table extensions explicitly require two JOINs.",
+      "Practice mark remains binary; original question marks are reference metadata only."
+    ]
   }
 }
