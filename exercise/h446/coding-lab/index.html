@@ -9,6 +9,14 @@
 
 .workspace.evidence-capture{display:grid!important;grid-template-columns:minmax(0,1fr)!important;height:100dvh;overflow:hidden}.workspace.evidence-capture main,.workspace.evidence-capture #splitter{display:none!important}.workspace.evidence-capture #editorPane{height:100dvh;width:100%;min-width:0}.evidence-fallback{display:grid;gap:8px;margin:8px 0}.evidence-fallback img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px}.evidence-fallback .actions{margin:0}
 .language-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.language-picker{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}.language-picker select{min-width:90px}.workspace .language-picker{display:none}
+.algorithm-preview-pilot .requirements-head,.algorithm-preview-pilot #requirements,.algorithm-preview-pilot .support,.algorithm-preview-pilot #pilotNote{display:none!important}
+.algorithm-preview-pilot .task-grid{grid-template-columns:minmax(0,1fr) minmax(200px,280px);align-items:start}
+.algorithm-plan .algorithm-toggle{display:flex;gap:5px;margin:6px 0 10px;flex-wrap:wrap}
+.algorithm-toggle button{font-size:13px;min-height:32px;padding:5px 10px}
+.algorithm-toggle button[aria-pressed=true]{background:#215846;color:white}
+.algorithm-flowchart{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.algorithm-pseudocode{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.5}
+@media(max-width:850px){.algorithm-preview-pilot .task-grid{grid-template-columns:1fr}}
 </style></head>
 <body>
 <main>
@@ -46,7 +54,52 @@ const base="/data/database/coding_lab/",params=new URLSearchParams(location.sear
 const json=async file=>{const r=await fetch(base+file);if(!r.ok)throw Error("Could not load "+file);return r.json();};
 let bank=[],current,fields,traceVisible=false;
 const levelDescriptions=["","Practise one concept.","Combine programming concepts.","Solve a more complex problem.","Design and implement independently."];
+function algorithmPseudocode(a){
+ const nodes=new Map(a.nodes.map(n=>[n.id,n])),lines=[];
+ function walk(id,stop,depth){
+  const indent="    ".repeat(depth);
+  while(id&&id!==stop){
+   const n=nodes.get(id);if(!n)throw Error("Unknown algorithm node");
+   if(n.kind==="decision"){lines.push(indent+"if "+n.condition+" then");walk(n.yes,n.join,depth+1);if(n.no!==n.join){lines.push(indent+"else");walk(n.no,n.join,depth+1)}lines.push(indent+"endif");id=n.join;}
+   else{if(n.code)lines.push(indent+n.code);id=n.next;}
+  }
+ }
+ walk(a.entry,null,0);return lines.join("\n");
+}
+let algorithmDiagramSerial=0;
+function algorithmFlowchart(a){
+ const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg"),nodes=new Map(a.nodes.map(n=>[n.id,n])),markerId="algorithm-arrow-"+(++algorithmDiagramSerial);
+ const make=(tag,attrs,text)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;return e;};
+ svg.setAttribute("viewBox","0 0 "+a.width+" "+a.height);svg.setAttribute("class","algorithm-flowchart");svg.setAttribute("role","img");svg.setAttribute("aria-label","Algorithm flowchart; use the pseudocode tab for its text equivalent.");
+ const defs=make("defs",{}),marker=make("marker",{id:markerId,markerWidth:7,markerHeight:7,refX:6,refY:3,orient:"auto"});marker.append(make("path",{d:"M0 0 L6 3 L0 6 Z",fill:"#285348"}));defs.append(marker);svg.append(defs);
+ const edges=make("g",{fill:"none",stroke:"#285348","stroke-width":1.5,"stroke-linejoin":"round"});
+ const labels=make("g",{fill:"#285348","font-size":11,"font-weight":700});
+ for(const n of a.nodes)for(const key of ["next","yes","no"]){
+  if(!n[key])continue;const target=nodes.get(n[key]),via=n.routes?.[key]||[];
+  const side=via.length&&via[0][1]===n.y;
+  const from=side?[n.x+(via[0][0]>n.x?1:-1)*n.w/2,n.y]:[n.x,n.y+n.h/2];
+  const to=[target.x,target.y-target.h/2];
+  const points=[from,...via,to];edges.append(make("path",{d:points.map(([x,y],i)=>(i?"L":"M")+x+" "+y).join(" "),"marker-end":"url(#"+markerId+")"}));
+  if(key!=="next"){const x=side?(from[0]+via[0][0])/2:from[0]+10,y=side?from[1]-8:from[1]+13;labels.append(make("text",{x,y,"text-anchor":side?"middle":"start"},key==="yes"?"Yes":"No"));}
+ }
+ svg.append(edges,labels);
+ for(const n of a.nodes){
+  const x=n.x-n.w/2,y=n.y-n.h/2,style={fill:"#f5f8f6",stroke:"#285348","stroke-width":1.5};let shape;
+  if(n.kind==="decision")shape=make("polygon",{...style,points:[[n.x,y],[x+n.w,n.y],[n.x,y+n.h],[x,n.y]].map(p=>p.join(",")).join(" ")});
+  else if(n.kind==="io")shape=make("polygon",{...style,points:[[x+12,y],[x+n.w,y],[x+n.w-12,y+n.h],[x,y+n.h]].map(p=>p.join(",")).join(" ")});
+  else shape=make("rect",{...style,x,y,width:n.w,height:n.h,rx:n.kind==="terminal"?n.h/2:0});
+  svg.append(shape,make("text",{x:n.x,y:n.y+4,"text-anchor":"middle","font-size":11,fill:"#1e302a"},n.label||n.condition||n.code));
+ }
+ return svg;
+}
+function algorithmPlan(a){
+ const root=el("div",undefined,"algorithm-plan"),bar=el("div",undefined,"algorithm-toggle"),body=el("div"),flow=el("button","Flowchart"),pseudo=el("button","Pseudocode");
+ flow.type=pseudo.type="button";bar.append(flow,pseudo);root.append(bar,body,el("p",a.note,"note"));
+ function show(mode){flow.setAttribute("aria-pressed",String(mode==="flow"));pseudo.setAttribute("aria-pressed",String(mode==="pseudo"));body.replaceChildren(mode==="flow"?algorithmFlowchart(a):el("pre",algorithmPseudocode(a),"algorithm-pseudocode"));}
+ flow.addEventListener("click",()=>show("flow"));pseudo.addEventListener("click",()=>show("pseudo"));show("flow");return root;
+}
 function diagram(c){
+ if(c.algorithm)return algorithmPlan(c.algorithm);
  const root=el("div");
  if(c.classes){c.classes.forEach(m=>{if(m.base)root.append(el("p","↑ inherits from "+m.base,"relationship"));const box=el("div",undefined,"uml");box.append(el("strong",m.name));for(const group of [m.fields,m.methods]){const b=el("div");for(const line of group)b.append(el("p",line));box.append(b);}root.append(box);if(m.association)root.append(el("p",m.association,"relationship"));});}
  else c.design.forEach((step,i)=>{if(i)root.append(el("div","↓","diagram-arrow"));root.append(el("div",step,"diagram-node"));});
@@ -65,8 +118,11 @@ function render(c){
  $("number").textContent="Challenge "+c.challenge_id.slice(-3)+" · Level "+f.level+" · "+(isOop?"Object-oriented":"Procedural");
  $("title").textContent=c.title;$("story").textContent=c.story;
  $("requirements").replaceChildren(...f.req.map((r,i)=>{const label=el("label",undefined,"req"),check=el("input");check.type="checkbox";check.addEventListener("change",updateCount);label.append(check,el("span",r));return label;}));updateCount();
- $("visual").replaceChildren(el("h3",isOop?"Class design":"Algorithm plan"),diagram(f));
- $("designTitle").textContent=isOop?"Class diagram":"Design guide";$("designBody").replaceChildren(diagram(f));
+ const compactPreview=!!f.algorithm&&!workspace;
+ document.body.classList.toggle("algorithm-preview-pilot",compactPreview);
+ if(compactPreview){$("story").textContent=f.algorithm.preview;$("visual").replaceChildren(el("h3","Skills practised"),el("p",f.algorithm.skillPreview,"note"));}
+ else $("visual").replaceChildren(el("h3",isOop?"Class design":"Algorithm plan"),diagram(f));
+ $("designTitle").textContent=isOop?"Class diagram":f.algorithm?"I Do — Algorithm plan":"Design guide";$("designBody").replaceChildren(diagram(f));
  $("referenceCode").textContent=f.reference;$("starterCode").textContent=f.starter;$("modelCode").textContent=f.code;$("onlineSimulation").hidden=!f.online_simulation;$("simulationNote").textContent=f.online_simulation?.note||"";$("simulationCode").textContent=f.online_simulation?.code||"";
  $("hintList").replaceChildren(...f.hints.map(h=>el("li",h)));
  $("testTable").replaceChildren(table(["Type","Input / method calls","Expected result","Pass"],f.tests.map(t=>[t.type,t.input,t.expected]),true));

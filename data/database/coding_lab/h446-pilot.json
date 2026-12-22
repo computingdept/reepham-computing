@@ -1798,7 +1798,185 @@
             "requirement_index": 2,
             "guidance": "Start with Invalid; if the input is valid, select Child or Adult using if and else."
           }
-        ]
+        ],
+        "algorithm": {
+          "version": 1,
+          "entry": "start",
+          "preview": "A cinema needs to classify ticket holders by age. Practise input validation and selection.",
+          "skillPreview": "Input validation · Selection",
+          "note": "isValidAge(text) is a descriptive helper, not a built-in OCR function. It checks that the input is a whole number from 0 to 120 inclusive. In C#, use int.TryParse and a range check.",
+          "width": 400,
+          "height": 600,
+          "nodes": [
+            {
+              "id": "start",
+              "kind": "terminal",
+              "label": "Start",
+              "x": 170,
+              "y": 24,
+              "w": 100,
+              "h": 28,
+              "next": "input"
+            },
+            {
+              "id": "input",
+              "kind": "io",
+              "code": "text = input(\"Enter age\")",
+              "x": 170,
+              "y": 74,
+              "w": 210,
+              "h": 32,
+              "next": "validate"
+            },
+            {
+              "id": "validate",
+              "kind": "process",
+              "code": "valid = isValidAge(text)",
+              "x": 170,
+              "y": 124,
+              "w": 210,
+              "h": 34,
+              "next": "default"
+            },
+            {
+              "id": "default",
+              "kind": "process",
+              "code": "category = \"Invalid\"",
+              "x": 170,
+              "y": 174,
+              "w": 210,
+              "h": 34,
+              "next": "valid"
+            },
+            {
+              "id": "valid",
+              "kind": "decision",
+              "condition": "valid",
+              "x": 170,
+              "y": 237,
+              "w": 180,
+              "h": 60,
+              "yes": "convert",
+              "no": "output",
+              "join": "output",
+              "routes": {
+                "no": [
+                  [
+                    375,
+                    237
+                  ],
+                  [
+                    375,
+                    484
+                  ],
+                  [
+                    170,
+                    484
+                  ]
+                ]
+              }
+            },
+            {
+              "id": "convert",
+              "kind": "process",
+              "code": "age = int(text)",
+              "x": 170,
+              "y": 303,
+              "w": 180,
+              "h": 34,
+              "next": "child"
+            },
+            {
+              "id": "child",
+              "kind": "decision",
+              "condition": "age < 16",
+              "x": 170,
+              "y": 366,
+              "w": 168,
+              "h": 60,
+              "yes": "setChild",
+              "no": "setAdult",
+              "join": "output",
+              "routes": {
+                "yes": [
+                  [
+                    70,
+                    366
+                  ]
+                ],
+                "no": [
+                  [
+                    275,
+                    366
+                  ]
+                ]
+              }
+            },
+            {
+              "id": "setChild",
+              "kind": "process",
+              "code": "category = \"Child\"",
+              "x": 70,
+              "y": 437,
+              "w": 132,
+              "h": 34,
+              "next": "output",
+              "routes": {
+                "next": [
+                  [
+                    70,
+                    484
+                  ],
+                  [
+                    170,
+                    484
+                  ]
+                ]
+              }
+            },
+            {
+              "id": "setAdult",
+              "kind": "process",
+              "code": "category = \"Adult\"",
+              "x": 275,
+              "y": 437,
+              "w": 140,
+              "h": 34,
+              "next": "output",
+              "routes": {
+                "next": [
+                  [
+                    275,
+                    484
+                  ],
+                  [
+                    170,
+                    484
+                  ]
+                ]
+              }
+            },
+            {
+              "id": "output",
+              "kind": "io",
+              "code": "print(category)",
+              "x": 170,
+              "y": 510,
+              "w": 180,
+              "h": 34,
+              "next": "end"
+            },
+            {
+              "id": "end",
+              "kind": "terminal",
+              "label": "End",
+              "x": 170,
+              "y": 566,
+              "w": 100,
+              "h": 28
+            }
+          ]
+        }
       }
     },
     {
