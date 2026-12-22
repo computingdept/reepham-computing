@@ -16,10 +16,8 @@
 </div></div></div>
 <nav id="assessment-controls" aria-label="Teaching navigation"><button id="previous" type="button" aria-label="Previous teaching screen">←</button><button id="advance" type="button" aria-label="Next teaching screen">→</button><span id="stage-label" aria-live="polite"></span></nav>
 <script type="module">
-import {feedbackMarkup,fingerprint} from "../../assets/rhs-youdo/exam-feedback-preview.mjs";
-import {bandedResponseMarkup} from "../../assets/rhs-youdo/banded-response-preview.mjs";
 import {attachAssessmentAnnotations} from "../../assets/rhs-youdo/assessment-annotation-layout.mjs";
-import {RESPONSE_DATA_URL,responseIndex,resolveResponse,loadCanonicalResponse,buildResponseStages,variantMarkup} from "../../assets/rhs-youdo/assessment-response-engine.mjs";
+import {RESPONSE_DATA_URL,responseIndex,resolveResponse,loadCanonicalResponse,buildResponseStages} from "../../assets/rhs-youdo/assessment-response-engine.mjs";
 const get=async p=>{const r=await fetch(p,{cache:"no-store"});if(!r.ok)throw Error("Source unavailable: "+p);return r.text();};
 const $=id=>document.getElementById(id);
 try{
