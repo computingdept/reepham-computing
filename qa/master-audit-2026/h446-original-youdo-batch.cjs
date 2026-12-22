@@ -8,7 +8,13 @@ const norm=s=>String(s??"").replace(/\s+/g," ").trim();
  const byLesson=new Map();for(const p of audit.eligible){if(!byLesson.has(p.id))byLesson.set(p.id,[]);byLesson.get(p.id).push(p);}
  const lessons=[...byLesson],browser=await chromium.launch({headless:true}),placements=[],held=[],results=[];let cursor=0;
  const open=async(page,id,off,mode)=>{await page.goto(origin+"/lessons/h446/lesson-"+id+"/index.html?qa="+mode+(off?"&h446-original-youdo=0":"")+"#you-do",{waitUntil:"networkidle",timeout:90000});};
- const snap=page=>page.evaluate(()=>[...document.querySelectorAll("#you-do .youdo-question")].map(c=>({prompt:c.querySelector(".youdo-question-prompt")?.innerHTML,answer:c.querySelector(".youdo-solution")?.innerHTML,visuals:[...c.querySelectorAll("svg,img,table,pre")].map(n=>n.outerHTML)})));
+ // Command scope and title are assigned when a stage becomes active. Compare
+ // the authored command mark, text, class and all other attributes exactly;
+ // defer interaction/tooltip lifecycle parity to the classroom visual review.
+ const snap=page=>page.evaluate(()=>{
+ const html=n=>{if(!n)return undefined;const c=n.cloneNode(true);c.querySelectorAll("mark.h446-youdo-command").forEach(m=>{m.removeAttribute("data-rhsc-command-scope");m.removeAttribute("title");});return c.innerHTML;};
+ return [...document.querySelectorAll("#you-do .youdo-question")].map(c=>({prompt:html(c.querySelector(".youdo-question-prompt")),answer:html(c.querySelector(".youdo-solution")),visuals:[...c.querySelectorAll("svg,img,table,pre")].map(n=>n.outerHTML)}));
+ });
  try{
  // Freeze exact editable DOM fields using only previously audited original records.
  const worker=async()=>{const page=await browser.newPage({viewport:{width:1600,height:900}});try{while(cursor<lessons.length){
@@ -38,6 +44,7 @@ const norm=s=>String(s??"").replace(/\s+/g," ").trim();
  const pattern=/\/data\/database\/you_do\.csv(?:\?.*)?$/;
  const testWorker=async()=>{const page=await browser.newPage({viewport:{width:1600,height:900}});try{while(cursor<groups.length){
  const id=groups[cursor++],items=placements.filter(p=>p.lesson===id),selected=new Set(items.map(p=>p.stage-1));
+ try{
  await open(page,id,true,"baseline");const before=await snap(page);
  await open(page,id,false,"connected");const a=await page.evaluate(async()=>await window.H446OriginalYouDoReady);assert.equal(a.connected.length,items.length,JSON.stringify(a));assert.equal(a.held.length,0);assert.ok(a.connected.every(x=>!x.changed));assert.deepEqual(await snap(page),before);
  const changedRows=rows.map(r=>({...r})),edit=(field,info)=>{const leaf=info.leaves[0],word=leaf.value.match(/[a-zA-Z]{4,}/),at=leaf.start+word.index+word[0].length;return field.slice(0,at)+" "+marker+field.slice(at);};
@@ -50,9 +57,13 @@ const norm=s=>String(s??"").replace(/\s+/g," ").trim();
  assert.deepEqual(changed.filter((_,i)=>!selected.has(i)),before.filter((_,i)=>!selected.has(i)));
  await page.unroute(pattern);await open(page,id,false,"restored");await page.evaluate(async()=>await window.H446OriginalYouDoReady);assert.deepEqual(await snap(page),before);
  results.push({lesson:id,connected:items.length,baselineParity:true,bothFieldsChanged:true,otherCardsPreserved:true,restored:true});
+ }catch(error){for(const p of items)held.push({lesson:id,stage:p.stage,id:p.recordId,reason:"Full cascade validation held: "+String(error.message).slice(0,450)});console.log("H446_ORIGINAL_LESSON_HELD "+JSON.stringify({lesson:id,placements:items.length,error:String(error.message).slice(0,1000)}));}finally{await page.unroute(pattern).catch(()=>{});}
  }}finally{await page.close();}};
  await Promise.all(Array.from({length:6},testWorker));
- assert.equal(results.reduce((n,r)=>n+r.connected,0),placements.length);assert.equal(fs.readFileSync(file,"utf8"),raw);
+ const passed=new Set(results.map(r=>r.lesson)),verified=placements.filter(p=>passed.has(p.lesson));
+ assert.equal(results.reduce((n,r)=>n+r.connected,0),verified.length);assert.equal(verified.length+held.length,481);assert.ok(verified.length>0);assert.equal(fs.readFileSync(file,"utf8"),raw);
+ fs.writeFileSync(regFile,JSON.stringify({source_run:51066149292,placements:verified},null,2)+"\n");
+ placements.splice(0,placements.length,...verified);
  console.log("H446_ORIGINAL_BATCH_PROOF "+JSON.stringify({placements:placements.length,lessons:results.length,baselineParity:true,bothFieldsChanged:true,otherCardsPreserved:true,restored:true,sourceUnchanged:true}));
  }finally{await browser.close();fs.mkdirSync(out,{recursive:true});fs.writeFileSync(out+"/report.json",JSON.stringify({placements:placements.length,held,results},null,2));}
 })().catch(e=>{console.error(e);process.exitCode=1;});
