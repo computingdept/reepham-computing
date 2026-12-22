@@ -58,7 +58,7 @@ export function addLanguageToggle({python,bar}){
  select.value=python?"python":"ocr-erl";label.append(select);bar.append(label);
  select.addEventListener("change",()=>{
   if(!confirm("Switch programming language? Save any unfinished editor code first. Test and trace evidence is kept separately.")){select.value=python?"python":"ocr-erl";return;}
-  const u=new URL(location.href);u.searchParams.set("python-pilot","1");u.searchParams.set("lang",select.value);location.assign(u.href);
+  const u=new URL(location.href);u.searchParams.delete("python-pilot");u.searchParams.set("lang",select.value);location.assign(u.href);
  });
 }
 export function configurePythonEditor(c,frame,external,bar,scaffold){

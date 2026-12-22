@@ -40,9 +40,10 @@ const base="http://127.0.0.1:8765/exercise/coding-lab/";
   }
   await page.goto(base+"?workspace=1&id=34");
   await page.waitForFunction(()=>!document.body.inert&&!!journeyAnswer);
-  assert.equal(await page.getByLabel("Coding language",{exact:true}).count(),0);
+  assert.equal(await page.getByLabel("Coding language",{exact:true}).inputValue(),"ocr-erl");
+  assert.match(await page.locator("#erlFrame").getAttribute("src"),/examreferencelanguage\.co\.uk/);
   const original=await page.evaluate(()=>({title:current.title,story:current.story,req:current.req,code:current.code,trace:journeyAnswer}));
-  await open("34","ocr-erl");
+  await ready("34","ocr-erl");
   await section("journeyYouDo");await section("labTerminal");
   await page.locator(".j277-simple-tests textarea").first().fill("ERL evidence");
   accept=false;await page.getByLabel("Coding language",{exact:true}).selectOption("python");
@@ -64,7 +65,9 @@ const base="http://127.0.0.1:8765/exercise/coding-lab/";
   await ready("34","python");
   await section("journeyYouDo");await section("labTerminal");
   assert.equal(await page.locator(".j277-simple-tests textarea").first().inputValue(),"Python evidence");
-  console.log("PASS toggle, cancel, same question and separate evidence");
+  assert.equal(new URL(page.url()).searchParams.get("python-pilot"),null);
+  assert.equal(new URL(await page.locator("#nextChallenge").getAttribute("href"),page.url()).searchParams.get("lang"),"python");
+  console.log("PASS ordinary link default OCR ERL, toggle, cancel, next challenge language and separate evidence");
   for(const id of ["01","30","34","43","52","142","288","325","362","375","471","489","515"]){
    await open(id);
    await page.evaluate(()=>sessionStorage.clear());
@@ -99,6 +102,15 @@ const base="http://127.0.0.1:8765/exercise/coding-lab/";
    assert.equal(png[0],800);assert.ok(png[1]>240);
    console.log("PASS Python challenge "+id+": "+count+" trace cells, evidence and composite");
   }
+  // Emergency opt-out and protected legacy/embedded modes remain available.
+  for(const extra of ["&python-pilot=0&lang=python","&bank=embedded&lang=python","&journey=legacy&lang=python"]){
+   await page.goto(base+"?workspace=1&id=34"+extra);
+   await page.waitForFunction(()=>!document.body.inert&&current?.id==="34");
+   assert.equal(await page.getByLabel("Coding language",{exact:true}).count(),0);
+   assert.equal(await page.evaluate(()=>current.code),original.code);
+   assert.match(await page.locator("#erlFrame").getAttribute("src"),/examreferencelanguage\.co\.uk/);
+  }
+  console.log("PASS explicit opt-out, embedded and legacy protection");
   // Simulate unavailable optional Python data; the ordinary ERL bank survives.
   await page.route("**/implementations/python/**",r=>r.abort());
   await page.goto(base+"?workspace=1&id=34&python-pilot=1&lang=python");

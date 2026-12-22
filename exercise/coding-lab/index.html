@@ -429,7 +429,7 @@ $("revealTypes").addEventListener("click",()=>{const st=testState();st.revealTyp
 $("refine").addEventListener("input",()=>testState().refinement=$("refine").value);
 const params=new URLSearchParams(location.search),workspace=params.get("workspace")==="1",journeyMode=params.get("journey"),legacyMode=journeyMode==="legacy",evidenceOnly=params.get("evidence")==="1"&&journeyMode!=="review"&&journeyMode!=="1",journeyPilot=workspace&&!legacyMode&&!evidenceOnly,evidencePilot=workspace&&!legacyMode&&(evidenceOnly||journeyPilot);
 let pythonPilotModule=null;
-function workspaceUrl(c,focus,construct){const q=new URLSearchParams({workspace:"1",id:c.id});if(["0","1"].includes(params.get("capture")))q.set("capture",params.get("capture"));if(legacyMode)q.set("journey","legacy");else if(journeyMode==="review"||journeyMode==="1")q.set("journey",journeyMode);else if(evidenceOnly)q.set("evidence","1");if(focus&&focus!=="all"&&matchesTopic(c,focus))q.set("focus",canonicalTopic(focus));if(construct&&construct!=="all"&&matchesConstruct(c,construct))q.set("construct",construct);return "?"+q.toString()}
+function workspaceUrl(c,focus,construct){const q=new URLSearchParams({workspace:"1",id:c.id});if(params.get("python-pilot")==="0")q.set("python-pilot","0");else if(journeyPilot&&pythonPilotModule&&params.get("lang")==="python")q.set("lang","python");if(["0","1"].includes(params.get("capture")))q.set("capture",params.get("capture"));if(legacyMode)q.set("journey","legacy");else if(journeyMode==="review"||journeyMode==="1")q.set("journey",journeyMode);else if(evidenceOnly)q.set("evidence","1");if(focus&&focus!=="all"&&matchesTopic(c,focus))q.set("focus",canonicalTopic(focus));if(construct&&construct!=="all"&&matchesConstruct(c,construct))q.set("construct",construct);return "?"+q.toString()}
 function selectedFocus(){const f=params.get("focus");return f&&matchesTopic(current,f)?canonicalTopic(f):"Mixed skills"}
 // Pilot trace tables follow one existing terminal test, not a new test case.
 function notebookTrace(c){
@@ -1653,7 +1653,7 @@ async function initialiseCodingLab(){
  try{
  refreshConstructs();
  let requested=bank.find(c=>c.id===params.get("id"));
- if(requested&&journeyPilot&&params.get("python-pilot")==="1"&&document.documentElement.dataset.codingLabSource==="database"){
+ if(requested&&journeyPilot&&params.get("python-pilot")!=="0"&&document.documentElement.dataset.codingLabSource==="database"){
   try{const module=await import("./python-pilot-integration.mjs");if(module.pilotIds.includes(requested.id)){pythonPilotModule=module;if(params.get("lang")==="python")requested=await pythonPilotModule.loadVariant(requested);}}
   catch(error){pythonPilotModule=null;const warning=el("p","Python preview unavailable: "+error.message+". Showing OCR ERL.","notebook-note");$("story").before(warning);}
  }
