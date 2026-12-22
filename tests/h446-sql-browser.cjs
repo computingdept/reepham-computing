@@ -1,0 +1,56 @@
+const {chromium}=require("playwright");
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const bank=require("../data/database/coding_lab/sql/h446-sql-pilot.json");
+const origin="http://127.0.0.1:8765",base=origin+"/exercise/h446/coding-lab/";
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ const context=await browser.newContext({permissions:["clipboard-read","clipboard-write"]});
+ try{
+  // Serve the exact pinned sql.js package locally for repeatable CI, without external CDN access.
+  const html=fs.readFileSync("exercise/h446/coding-lab/sql-pilot.html","utf8").replace("https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/",origin+"/node_modules/sql.js/dist/");
+  await context.route(base+"sql-pilot.html?**",route=>route.fulfill({contentType:"text/html",body:html}));
+  const page=await context.newPage();const errors=[];page.on("pageerror",e=>errors.push(e.message));
+  async function open(t){
+   await page.goto(base+"sql-pilot.html?id="+t.id,{waitUntil:"domcontentloaded"});
+   await page.locator("#run:enabled").waitFor({timeout:30000});
+   assert.equal(await page.locator("#title").textContent(),t.title);
+   assert.equal(await page.locator(".source-table").count(),bank.datasets[t.dataset].tables.length);
+   assert.equal(await page.locator("#copy").isDisabled(),true);
+  }
+  async function run(query,pass){
+   await page.locator("#query").fill(query);
+   assert.equal(await page.locator("#copy").isDisabled(),true);
+   await page.locator("#run").click();
+   await page.waitForFunction(()=>/^[01]\/1/.test(document.querySelector("#status").textContent),null,{timeout:10000});
+   assert.equal(await page.locator("#copy").isEnabled(),pass,await page.locator("#status").textContent());
+  }
+  for(const t of bank.tasks){
+   await open(t);await run(t.answer+";",true);
+   if(t.operation!=="SELECT")assert.match(await page.locator("#results").textContent(),/after SQL|table removed/);
+   await page.locator("#query").fill(t.answer+" ");
+   assert.equal(await page.locator("#copy").isDisabled(),true);
+   console.log(t.id+" passed both datasets");
+  }
+  const find=id=>bank.tasks.find(t=>t.id==="h446-sql-"+id);
+  await open(find("025"));await run("SELECT Title, Price FROM Products WHERE Price > 40",false);
+  await run(find("025").answer,true);
+  await open(find("033"));await run("INSERT INTO Products VALUES (9, 'Wrong', 'Tools', 45)",false);await run(find("033").answer,true);
+  await open(find("037"));await run("DELETE FROM Flights",false);await run(find("037").answer,true);await run(find("037").answer,true);
+  await open(find("040"));await run("DROP TABLE Products",false);await run(find("040").answer,true);
+  await open(find("001"));await run("SELECT Name FROM Students WHERE Name = 'Alex'",false);await run("SELECT FROM",false);await run(find("001").answer,true);
+  await page.locator("#copy").click();
+  await page.waitForFunction(()=>/Evidence image copied|Image copy blocked/.test(document.querySelector("#copyStatus").textContent));
+  assert.match(await page.locator("#copyStatus").textContent(),/Evidence image copied/);
+  const types=await page.evaluate(async()=> (await navigator.clipboard.read()).flatMap(x=>x.types));
+  assert.ok(types.includes("image/png"));
+  for(const id of ["001","002","003","040"]){
+   const t=find(id);await page.goto(base+"sql-select.html?level="+t.level+"&id="+t.id);
+   await page.locator("#startChallenge[href]").waitFor();
+   const d=bank.datasets[t.dataset];assert.equal(await page.locator(".database-card").count(),d.tables.length);
+   assert.equal(await page.locator(".relationship-connector").count(),d.tables.reduce((n,t)=>n+t.fk.length,0));
+  }
+  assert.deepEqual(errors,[]);
+  console.log("40 model queries, negative tests, repeat attempts, PNG clipboard and selector checks passed.");
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

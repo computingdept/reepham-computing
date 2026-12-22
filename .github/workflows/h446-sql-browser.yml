@@ -1,0 +1,30 @@
+name: H446 SQL pilot browser checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/database/coding_lab/sql/h446-sql-pilot.json'
+      - 'exercise/h446/coding-lab/sql-*.html'
+      - 'tests/h446-sql-browser.cjs'
+      - '.github/workflows/h446-sql-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1 sql.js@1.13.0
+          npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/h446-sql-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          for attempt in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/exercise/h446/coding-lab/sql-select.html >/dev/null && break; sleep 1; done
+          node tests/h446-sql-browser.cjs
