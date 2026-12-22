@@ -26,7 +26,7 @@ export async function install(){
  need(rows.length===1&&row.course==="H446"&&row.lesson_id==="116"&&row.question_stage==="3"&&row.marks_label==="[8]"&&row.question_text===entry?.source_question&&row.answer_text===entry.source_rule&&entry.record.rhs_verified_marking_rule===row.answer_text&&entry.record.rhs_question_text===row.question_text&&group?.canonical_fingerprint===fingerprint(entry.record),"Source changed");
  need(cards.length===3&&norm(prompt?.textContent)===entry.source_prompt&&compact(solution?.textContent)===compact(row.answer_text)&&!card.querySelector("pre,code,table,svg,img,figure,.rhs-feedback-model"),"Original lesson changed");
  const models=[feedbackMarkup(entry.record,entry.config,{includeFeedback:false}),...group.variants.map(x=>variantMarkup(group,x))];
- const titles=["","Student model answer","Alternative correct answer","Misconception example","Missing evidence example","Existing mark scheme"];
+ const titles=["","Model answer","Alternative correct answer","Misconception example","Missing evidence example","Existing mark scheme"];
  const sheets=["unannotated-model-answer.css","exam-feedback-preview.css","banded-response-preview.css","assessment-annotation-layout.css"].map(name=>{const el=document.createElement("link");el.rel="stylesheet";el.href="/assets/rhs-youdo/"+name;return el});
  await Promise.all(sheets.map(el=>new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;document.head.append(el)}))).catch(e=>{sheets.forEach(el=>el.remove());throw e});
  const style=document.createElement("style");style.textContent=`
