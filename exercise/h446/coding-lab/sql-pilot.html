@@ -44,12 +44,12 @@ body{background:white}main{max-width:none;padding:16px 20px}.mast h1{font-size:2
 <details class="lab-section" id="plan"><summary><span class="journey-phase-tile">I Do</span>1. Plan your solution</summary><p id="guide" class="story"></p><p class="note">Identify the output fields, relationships between tables and filtering conditions.</p></details>
 <details class="lab-section" id="guided"><summary><span class="journey-phase-tile">We Do</span>2. Scaffolded code</summary><div id="scaffold"></div><p class="note">Use the SQL editor to write and try your query.</p></details>
 <details class="lab-section" id="independent"><summary><span class="journey-phase-tile">You Do</span>3. Independent practice</summary><h3>Write code</h3><p class="note">Complete the challenge in the SQL editor. Run your finished query independently.</p>
-<details class="lab-section"><summary>SQL syntax support</summary><pre>SELECT TableA.Field1, TableB.Field2
+<details class="lab-section"><summary>SQL syntax support</summary><pre id="syntaxReference">SELECT TableA.Field1, TableB.Field2
 FROM TableA
 INNER JOIN TableB
 ON TableA.Key = TableB.Key
-WHERE TableB.Field3 = 'value';</pre><p class="note">For one table, omit JOIN. LIKE uses % to match zero or more characters. Text values use single quotation marks.</p></details>
-<details class="lab-section" id="testPanel"><summary>Test code — record results</summary><p id="testFeedback" role="status" class="note">Run your query to check the returned fields and records against two datasets.</p><div id="clue" class="clue" hidden></div></details>
+WHERE TableB.Field3 = 'value';</pre><p class="note">Text values use single quotation marks. Use the syntax required by the challenge.</p></details>
+<details class="lab-section" id="testPanel"><summary>Test code — record results</summary><p id="testFeedback" role="status" class="note">Run your SQL to check the result on two datasets.</p><div id="clue" class="clue" hidden></div></details>
 <details class="lab-section"><summary>Model solution — compare after attempting</summary><pre id="solution" draggable="false" aria-label="Model SQL solution"></pre></details></details>
 <fieldset class="journey-copy" aria-label="Copy to OneNote"><button type="button" class="primary copy" id="copy" disabled>Copy to OneNote</button><p id="copyStatus" class="note" role="status" aria-live="polite">Run your SQL and achieve 1/1 to unlock copying.</p><div id="copyAlternatives" hidden><button type="button" id="copyFormatted">Copy formatted evidence</button><button type="button" id="saveEvidence">Save evidence image</button><button type="button" id="selectEvidence">Select evidence for manual copy</button></div><textarea id="manualCopy" class="manual" hidden readonly aria-label="Manual OneNote evidence"></textarea></fieldset>
 <p id="progress" class="sub" aria-live="polite"></p><div class="challenge-picker"><label for="challengePicker">Challenge</label><select id="challengePicker"></select></div><div class="nav"><button id="prev">← Previous</button><button id="next">Next challenge →</button></div><div id="steps" hidden></div></section>
@@ -58,7 +58,7 @@ WHERE TableB.Field3 = 'value';</pre><p class="note">For one table, omit JOIN. LI
 <div class="actions"><button class="primary" id="run" disabled>Run SQL</button><button id="reset">Reset query</button><button id="hint">Show hint</button></div>
 <p id="hintText" hidden class="clue"></p><div id="status" class="status" role="status">Loading the SQLite engine…</div>
 <h3>Query results</h3><div id="results" class="scroll"><p class="sub">Your results will appear here.</p></div>
-<p class="note">Feedback checks selected columns and returned records, including a second test dataset. Equivalent correct queries are accepted. This is practice feedback, not an OCR exam mark.</p></div></section>
+<p class="note">Feedback checks query results or the complete resulting database state on two disposable datasets. Required SQL techniques are checked. This is practice feedback, not an OCR exam mark.</p></div></section>
 </div></main>
 <script type="module">
 "use strict";
@@ -121,30 +121,52 @@ function renderScaffold(t,d){
  const fields=document.createElement("p");fields.className="note";fields.textContent="Available fields: "+d.tables.map(x=>x.table+" ("+x.columns.join(", ")+")").join(" · ");target.append(fields);
  for(const [title,hint,pattern] of t.scaffold){const sec=document.createElement("div");sec.className="journey-scaffold-step";const h=document.createElement("h3"),p=document.createElement("p"),pre=document.createElement("pre");h.textContent=title;p.textContent=hint;pre.textContent=pattern;sec.append(h,p,pre);target.append(sec)}
 }
-function show(i){if(busy)return;invalidateEvidence();drafts[index]=$("query").value;index=i;const t=tasks[i];activeDataset=bank.datasets[t.dataset];$("scenario").textContent=activeDataset.story;$("tableName").textContent="";$("tableCount").textContent=activeDataset.tables.length+" table(s)";$("tableNote").textContent=activeDataset.note;$("stage").textContent="Challenge "+t.id.split("-").pop()+" · Level "+t.level+" · SQL";$("challengePicker").value=String(i);$("testFeedback").textContent="Run your query to check the returned fields and records against two datasets.";for(const id of ["plan","guided","independent","testPanel"])$(id).open=false;$("title").textContent=t.title;const command=t.prompt.match(/^\w+/)?.[0]||"";const mark=document.createElement("mark");mark.textContent=command;$("prompt").replaceChildren(mark,document.createTextNode(t.prompt.slice(command.length)));renderScaffold(t,activeDataset);$("solution").textContent=t.answer+";";$("guide").textContent=t.guide;$("query").value=drafts[i];$("hintText").hidden=true;$("hint").textContent="Show hint";$("clue").hidden=true;renderSources(activeDataset);$("results").textContent="Your results will appear here.";navState();$("run").disabled=!ready;status(ready?"Ready — run your SQL.":"Loading the SQLite engine…");updateProgress();}
+function show(i){if(busy)return;invalidateEvidence();drafts[index]=$("query").value;index=i;const t=tasks[i];activeDataset=bank.datasets[t.dataset];$("scenario").textContent=activeDataset.story;$("tableName").textContent="";$("tableCount").textContent=activeDataset.tables.length+" table(s)";$("tableNote").textContent=activeDataset.note;$("stage").textContent="Challenge "+t.id.split("-").pop()+" · Level "+t.level+" · SQL";$("challengePicker").value=String(i);$("testFeedback").textContent="Run your SQL to check the result on two datasets.";for(const id of ["plan","guided","independent","testPanel"])$(id).open=false;$("title").textContent=t.title;const command=t.prompt.match(/^\w+/)?.[0]||"";const mark=document.createElement("mark");mark.textContent=command;$("prompt").replaceChildren(mark,document.createTextNode(t.prompt.slice(command.length)));renderScaffold(t,activeDataset);$("solution").textContent=t.answer+";";$("guide").textContent=t.guide;$("editorHelp").textContent="Use "+t.operation+" as required. Ctrl/⌘ + Enter runs your SQL.";$("syntaxReference").textContent=t.scaffold.map(x=>x[2]).join("\n");$("query").value=drafts[i];$("hintText").hidden=true;$("hint").textContent="Show hint";$("clue").hidden=true;renderSources(activeDataset);$("results").textContent="Your results will appear here.";navState();$("run").disabled=!ready;status(ready?"Ready — run your SQL.":"Loading the SQLite engine…");updateProgress();}
 function workerMain(){
   const base="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/";
   let SQL;
-  function dataset(tables,alternate){
+  function dataset(tables,alternate,writable=false){
    const ident=x=>{if(!/^[A-Za-z][A-Za-z0-9_]*$/.test(x))throw Error("Invalid table schema");return x};
    const db=new SQL.Database();try{
     db.run("PRAGMA foreign_keys=ON");
     for(const t of tables){const cols=t.columns.map((x,i)=>ident(x)+" "+(t.types[i]==="INTEGER"?"INTEGER":"TEXT"));if(t.pk.length)cols.push("PRIMARY KEY ("+t.pk.map(ident).join(", ")+")");for(const f of t.fk)cols.push("FOREIGN KEY ("+ident(f.field)+") REFERENCES "+ident(f.table)+" ("+ident(f.column)+")");db.run("CREATE TABLE "+ident(t.table)+" ("+cols.join(", ")+")")}
     for(const t of [...tables].sort((a,b)=>a.fk.length-b.fk.length)){const stmt=db.prepare("INSERT INTO "+ident(t.table)+" VALUES ("+t.columns.map(()=>"?").join(", ")+")");try{for(const row of alternate?t.alternate:t.rows)stmt.run(row)}finally{stmt.free()}}
-    db.run("PRAGMA query_only=ON");return db;
+    if(!writable)db.run("PRAGMA query_only=ON");return db;
    }catch(err){db.close();throw err}
   }
   function execute(db,q){const stmt=db.prepare(q);try{const result={columns:stmt.getColumnNames(),values:[]};while(stmt.step()){if(result.values.length>=1000)throw Error("Too many result rows.");result.values.push(stmt.get())}return result}finally{stmt.free()}}
   function equivalent(a,b){return JSON.stringify(a.columns.map(x=>x.toLowerCase()))===JSON.stringify(b.columns.map(x=>x.toLowerCase()))&&JSON.stringify(a.values.map(r=>JSON.stringify(r)).sort())===JSON.stringify(b.values.map(r=>JSON.stringify(r)).sort())}
-  self.onmessage=e=>{const {query,answer,tables}=e.data;let a,b;try{
+  function syntaxTokens(q){return q.replace(/'(?:''|[^'])*'|"(?:""|[^"])*"|--[^\n]*|\/\*[\s\S]*?\*\//g," ").toUpperCase()}
+  function technique(q,required){
+   const t=syntaxTokens(q),joins=(t.match(/\bJOIN\b/g)||[]).length,nested=/\(\s*SELECT\b/.test(t);
+   const and=/\bAND\b/.test(t),or=/\bOR\b/.test(t),like=/\bLIKE\b/.test(t),star=/\bSELECT\s+(?:[A-Z_][A-Z0-9_]*\.)?\*/.test(t);
+   return !required||({join1:joins>=1,join2:joins>=2,nested,nestedjoin:nested&&joins>=1,and,or,andor:and&&or,like:like&&/['"][^'"]*%[^'"]*['"]/.test(q),star,likestar:star&&like&&/['"][^'"]*%[^'"]*['"]/.test(q)})[required]===true;
+  }
+  function snapshot(db,tables){
+   const names=execute(db,"SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").values.map(r=>r[0]).sort();
+   if(names.some(n=>!tables.some(t=>t.table===n)))throw Error("Unexpected table in database.");
+   return names.map(name=>({name,...execute(db,"SELECT * FROM "+name)}));
+  }
+  function stateEqual(a,b){return a.length===b.length&&a.every((t,i)=>t.name===b[i].name&&equivalent(t,b[i]))}
+  function trial(tables,alternate,q,answer,operation){
+   let a,b;try{
+    a=dataset(tables,alternate,operation!=="SELECT");b=dataset(tables,alternate,operation!=="SELECT");
+    if(operation==="SELECT"){const actual=execute(a,q);return {actual,pass:equivalent(actual,execute(b,answer))}}
+    a.run(q);b.run(answer);const after=snapshot(a,tables),expected=snapshot(b,tables);
+    return {actual:{columns:[],values:[],tables:after,dropped:tables.map(t=>t.table).filter(n=>!after.some(x=>x.name===n))},pass:stateEqual(after,expected)};
+   }finally{a?.close();b?.close()}
+  }
+  self.onmessage=e=>{const {query,answer,tables,operation="SELECT",requirement=""}=e.data;try{
     const q=query.trim().replace(/;\s*$/,"").trim();
-    if(!/^SELECT\b/i.test(q)||q.includes(";"))throw Error("Use one SELECT query only. This lab does not change data.");
+    if(!["SELECT","INSERT","DELETE","DROP"].includes(operation)||!new RegExp("^"+operation+"\\b","i").test(q)||q.includes(";"))throw Error("Use one "+operation+" statement for this challenge.");
     if(q.length>2000)throw Error("Please use a shorter query.");
-    a=dataset(tables,false);b=dataset(tables,true);
-    const actual=execute(a,q),expected=execute(a,answer);
-    const visiblePass=equivalent(actual,expected),hiddenPass=visiblePass&&equivalent(execute(b,q),execute(b,answer));
-    self.postMessage({type:"result",actual,visiblePass,hiddenPass});
-  }catch(err){self.postMessage({type:"error",message:String(err.message||err)})}finally{a?.close();b?.close()}};
+    const t=syntaxTokens(q);
+    if(operation==="DROP"&&!/^DROP\s+TABLE\s+[A-Z][A-Z0-9_]*\s*$/i.test(t))throw Error("Use DROP TABLE followed by the table name.");
+    if(/\b(?:ATTACH|DETACH|PRAGMA|CREATE|ALTER|UPDATE|REPLACE|VACUUM|TRIGGER|RETURNING|UNION|INTERSECT|EXCEPT|GROUP\s+BY|HAVING|ORDER\s+BY|LIMIT|LEFT\s+JOIN|RIGHT\s+JOIN|FULL\s+JOIN|CROSS\s+JOIN)\b/i.test(t))throw Error("Use the H446 SQL syntax required for this challenge.");
+    const v=trial(tables,false,q,answer,operation),techniquePass=technique(q,requirement);
+    const hiddenPass=v.pass&&techniquePass&&trial(tables,true,q,answer,operation).pass;
+    self.postMessage({type:"result",actual:v.actual,visiblePass:v.pass,hiddenPass,techniquePass});
+  }catch(err){self.postMessage({type:"error",message:String(err.message||err)})}};
   (async()=>{try{importScripts(base+"sql-wasm.js");SQL=await initSqlJs({locateFile:f=>base+f});self.postMessage({type:"ready"})}catch(err){self.postMessage({type:"loadError",message:String(err.message||err)})}})();
 }
 function setBusy(value){busy=value;refreshCopy();$("query").readOnly=value;$("challengePicker").disabled=value;$("run").disabled=value||!ready;$("reset").disabled=value;navState();[...$("steps").children].forEach(b=>b.disabled=value)}
@@ -157,13 +179,13 @@ function startWorker(){stopWorker();let url;try{url=URL.createObjectURL(new Blob
     if(msg.type==="loadError"){stopWorker();status("SQLite could not load: "+msg.message,"bad");return}
     setBusy(false);
     if(msg.type==="error"){$("testFeedback").textContent="0/1 — SQL error. Correct your query and try again.";status("0/1 — SQL error: "+msg.message,"bad");evidence={query:$("query").value,error:msg.message,passed:false,date:new Date().toLocaleDateString("en-GB")};$("results").textContent="No results — SQL error.";refreshCopy();$("copyStatus").textContent="Correct the SQL error and run your query again to unlock copying.";return}
-    if(msg.type==="result"){$("testFeedback").textContent=msg.hiddenPass?"1/1 — Correct. Both test datasets matched.":msg.visiblePass?"0/1 — The visible results match, but the second dataset failed.":"0/1 — Check fields and conditions.";evidence={query:$("query").value,actual:msg.actual,visiblePass:msg.visiblePass,hiddenPass:msg.hiddenPass,passed:msg.hiddenPass,date:new Date().toLocaleDateString("en-GB")};refreshCopy();$("copyStatus").textContent=msg.hiddenPass?"1/1 — Evidence ready. Copy to OneNote and paste with Ctrl+V or Cmd+V.":"0/1 — Correct your query and run it again to unlock copying.";makeTable($("results"),msg.actual.columns,msg.actual.values);if(msg.actual.values.length===0){const p=document.createElement("p");p.textContent="No matching records."; $("results").append(p)}
-      if(msg.hiddenPass){completed.add(index);updateProgress();status("1/1 — Correct — "+msg.actual.values.length+" matching record(s). Both datasets passed.","good");$("clue").textContent="Both datasets passed.";$("clue").hidden=false}
-      else status(msg.visiblePass?"0/1 — The visible records match, but a second dataset failed. Check your conditions.":"0/1 — Check the selected fields and the records returned.","bad");
+    if(msg.type==="result"){$("testFeedback").textContent=msg.hiddenPass?"1/1 — Correct. Both test datasets matched.":msg.techniquePass===false?"0/1 — Use the SQL technique required in the question.":msg.visiblePass?"0/1 — The visible results match, but the second dataset failed.":"0/1 — Check your SQL against the question.";evidence={query:$("query").value,actual:msg.actual,visiblePass:msg.visiblePass,hiddenPass:msg.hiddenPass,passed:msg.hiddenPass,date:new Date().toLocaleDateString("en-GB")};refreshCopy();$("copyStatus").textContent=msg.hiddenPass?"1/1 — Evidence ready. Copy to OneNote and paste with Ctrl+V or Cmd+V.":"0/1 — Correct your query and run it again to unlock copying.";renderResult(msg.actual);
+      if(msg.hiddenPass){completed.add(index);updateProgress();status("1/1 — Correct. Both datasets passed.","good");$("clue").textContent="Both datasets passed.";$("clue").hidden=false}
+      else status(msg.techniquePass===false?"0/1 — Use the required SQL technique.":msg.visiblePass?"0/1 — The visible result matches, but a second dataset failed.":"0/1 — Check your SQL against the question.","bad");
     }
   };
 }
-function run(){if(!ready||busy)return;invalidateEvidence();const query=$("query").value;if(!query.trim()){status("Write a SELECT query first.","bad");return}$("clue").hidden=true;$("results").textContent="Running query…";renderSources(activeDataset);setBusy(true);status("Running query…");timer=setTimeout(()=>{startWorker();status("Query timed out. SQLite is restarting; simplify the query.","bad")},4000);worker.postMessage({query,answer:tasks[index].answer,tables:activeDataset.tables})}
+function run(){if(!ready||busy)return;invalidateEvidence();const query=$("query").value;if(!query.trim()){status("Write a "+tasks[index].operation+" statement first.","bad");return}$("clue").hidden=true;$("results").textContent="Running query…";renderSources(activeDataset);setBusy(true);status("Running query…");timer=setTimeout(()=>{startWorker();status("Query timed out. SQLite is restarting; simplify the query.","bad")},4000);worker.postMessage({query,answer:tasks[index].answer,tables:activeDataset.tables,operation:tasks[index].operation,requirement:tasks[index].requirement})}
 tasks.forEach((t,i)=>{const b=document.createElement("button");b.type="button";b.addEventListener("click",()=>show(i));$("steps").append(b);const option=document.createElement("option");option.value=String(i);option.textContent=String(i+1).padStart(2,"0")+" · "+t.title;if(pool.includes(i))$("challengePicker").append(option)});$("challengePicker").addEventListener("change",()=>show(Number($("challengePicker").value)));
 $("run").addEventListener("click",run);
 $("reset").addEventListener("click",()=>{invalidateEvidence();$("query").value=tasks[index].starter;$("results").textContent="Your results will appear here.";$("clue").hidden=true;renderSources(activeDataset);status(ready?"Query reset.":"SQLite is not ready.");$("query").focus()});
@@ -173,15 +195,19 @@ $("query").addEventListener("input",invalidateEvidence);
 $("query").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}});
 
 // Evidence is generated directly from the executed SQL and actual results.
+function renderResult(actual){
+ const root=$("results");if(!actual.tables){makeTable(root,actual.columns,actual.values);if(!actual.values.length){const p=document.createElement("p");p.textContent="No matching records.";root.append(p)}return}
+ root.replaceChildren();for(const t of actual.tables){const h=document.createElement("h3"),wrap=document.createElement("div");h.textContent=t.name+" — after SQL";root.append(h,wrap);makeTable(wrap,t.columns,t.values)}for(const name of actual.dropped){const p=document.createElement("p");p.textContent=name+" — table removed.";root.append(p)}
+}
 function evidenceDocument(t,d,e){
  const str=v=>v===null?"NULL":String(v??"");
  const verdict=e.error?"0/1 — SQL error":e.passed?"1/1 — Correct":"0/1 — Try again";
- const feedback=e.error?"SQL error: "+e.error:e.passed?"Correct fields and records on both datasets.":e.visiblePass?"The visible result matched, but the second dataset did not. Check the conditions.":"Check that the selected fields and returned records match the challenge.";
+ const feedback=e.error?"SQL error: "+e.error:e.passed?"Correct result on both datasets, using the required SQL technique.":e.visiblePass?"The visible result matched, but the second dataset did not. Check the conditions.":"Check that the selected fields and returned records match the challenge.";
  const sections=[
   ...d.tables.map(t=>({title:"1. Source table: "+t.table,headers:headings(t),rows:t.rows.map(r=>r.map(str))})),
   {title:"2. Challenge scenario",text:d.story+"\n"+t.prompt},
   {title:"3. Student SQL query",text:e.query,code:true},
-  e.error?{title:"4. Query result",text:"No results — SQL error."}:{title:"4. Query result — "+e.actual.values.length+" records",headers:e.actual.columns,rows:e.actual.values.map(r=>r.map(str))},
+  ...(e.error?[{title:"4. Query result",text:"No results — SQL error."}]:e.actual.tables?[...e.actual.tables.map(t=>({title:"4. Result table: "+t.name,headers:t.columns,rows:t.values.map(r=>r.map(str))})),...e.actual.dropped.map(name=>({title:"4. Removed table: "+name,text:"Table no longer exists."}))]:[{title:"4. Query result — "+e.actual.values.length+" records",headers:e.actual.columns,rows:e.actual.values.map(r=>r.map(str))}]),
   {title:"5. Automatic marking — practice mark",text:verdict+"\n"+feedback}
  ];
  return {heading:t.title,meta:"Coding Lab · "+t.id+" · Level "+t.level+" · SQL · "+e.date,sections};

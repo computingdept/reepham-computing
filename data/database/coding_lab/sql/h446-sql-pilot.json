@@ -377,6 +377,1047 @@
         }
       ],
       "note": "StudentID and CourseID link the tables. Enrolments has a composite primary key."
+    },
+    "products": {
+      "story": "A software retailer stores products and prices in its catalogue.",
+      "tables": [
+        {
+          "table": "Products",
+          "columns": [
+            "ProductID",
+            "Title",
+            "Category",
+            "Price"
+          ],
+          "types": [
+            "INTEGER",
+            "TEXT",
+            "TEXT",
+            "INTEGER"
+          ],
+          "rows": [
+            [
+              1,
+              "Photo Pro",
+              "Media",
+              40
+            ],
+            [
+              2,
+              "Code Studio",
+              "Tools",
+              55
+            ],
+            [
+              3,
+              "Photo Lite",
+              "Media",
+              20
+            ],
+            [
+              4,
+              "Sound Edit",
+              "Media",
+              55
+            ],
+            [
+              5,
+              "Web Kit",
+              "Tools",
+              30
+            ]
+          ],
+          "alternate": [
+            [
+              1,
+              "Photo Pro",
+              "Media",
+              60
+            ],
+            [
+              2,
+              "Code Studio",
+              "Tools",
+              35
+            ],
+            [
+              3,
+              "Photo Lite",
+              "Media",
+              25
+            ],
+            [
+              4,
+              "Sound Edit",
+              "Media",
+              60
+            ],
+            [
+              5,
+              "Web Kit",
+              "Tools",
+              80
+            ]
+          ],
+          "pk": [
+            "ProductID"
+          ],
+          "fk": []
+        }
+      ],
+      "note": "The ID field uniquely identifies each record."
+    },
+    "flights": {
+      "story": "An airline stores details of flights, remaining seats and fares.",
+      "tables": [
+        {
+          "table": "Flights",
+          "columns": [
+            "FlightID",
+            "Destination",
+            "Seats",
+            "Fare"
+          ],
+          "types": [
+            "INTEGER",
+            "TEXT",
+            "INTEGER",
+            "INTEGER"
+          ],
+          "rows": [
+            [
+              1,
+              "Rome",
+              4,
+              120
+            ],
+            [
+              2,
+              "Paris",
+              0,
+              90
+            ],
+            [
+              3,
+              "Madrid",
+              8,
+              140
+            ],
+            [
+              4,
+              "Porto",
+              3,
+              90
+            ],
+            [
+              5,
+              "Berlin",
+              1,
+              160
+            ]
+          ],
+          "alternate": [
+            [
+              1,
+              "Rome",
+              0,
+              150
+            ],
+            [
+              2,
+              "Paris",
+              6,
+              110
+            ],
+            [
+              3,
+              "Madrid",
+              3,
+              80
+            ],
+            [
+              4,
+              "Porto",
+              9,
+              110
+            ],
+            [
+              5,
+              "Berlin",
+              2,
+              95
+            ]
+          ],
+          "pk": [
+            "FlightID"
+          ],
+          "fk": []
+        }
+      ],
+      "note": "The ID field uniquely identifies each record."
+    },
+    "films": {
+      "story": "A streaming service stores titles, genres and running times.",
+      "tables": [
+        {
+          "table": "Films",
+          "columns": [
+            "FilmID",
+            "Title",
+            "Genre",
+            "Minutes"
+          ],
+          "types": [
+            "INTEGER",
+            "TEXT",
+            "TEXT",
+            "INTEGER"
+          ],
+          "rows": [
+            [
+              1,
+              "Space One",
+              "SciFi",
+              100
+            ],
+            [
+              2,
+              "River",
+              "Drama",
+              90
+            ],
+            [
+              3,
+              "Space Two",
+              "SciFi",
+              120
+            ],
+            [
+              4,
+              "Ocean",
+              "Drama",
+              100
+            ],
+            [
+              5,
+              "Moon",
+              "SciFi",
+              80
+            ]
+          ],
+          "alternate": [
+            [
+              1,
+              "Space One",
+              "SciFi",
+              110
+            ],
+            [
+              2,
+              "River",
+              "Drama",
+              125
+            ],
+            [
+              3,
+              "Space Two",
+              "SciFi",
+              95
+            ],
+            [
+              4,
+              "Ocean",
+              "Drama",
+              110
+            ],
+            [
+              5,
+              "Moon",
+              "SciFi",
+              70
+            ]
+          ],
+          "pk": [
+            "FilmID"
+          ],
+          "fk": []
+        }
+      ],
+      "note": "The ID field uniquely identifies each record."
+    },
+    "guestBookings": {
+      "story": "A hotel stores guests and their reservations.",
+      "tables": [
+        {
+          "table": "Guests",
+          "columns": [
+            "GuestID",
+            "Name"
+          ],
+          "types": [
+            "INTEGER",
+            "TEXT"
+          ],
+          "rows": [
+            [
+              1,
+              "Nina"
+            ],
+            [
+              2,
+              "Omar"
+            ],
+            [
+              3,
+              "Priya"
+            ],
+            [
+              4,
+              "Sam"
+            ]
+          ],
+          "alternate": [
+            [
+              11,
+              "Mia"
+            ],
+            [
+              12,
+              "Noah"
+            ],
+            [
+              13,
+              "Ravi"
+            ],
+            [
+              14,
+              "Zoe"
+            ]
+          ],
+          "pk": [
+            "GuestID"
+          ],
+          "fk": []
+        },
+        {
+          "table": "Bookings",
+          "columns": [
+            "BookingID",
+            "GuestID",
+            "RoomID",
+            "Nights"
+          ],
+          "types": [
+            "INTEGER",
+            "INTEGER",
+            "INTEGER",
+            "INTEGER"
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              102,
+              3
+            ],
+            [
+              2,
+              2,
+              101,
+              1
+            ],
+            [
+              3,
+              3,
+              102,
+              2
+            ],
+            [
+              4,
+              1,
+              103,
+              4
+            ],
+            [
+              5,
+              4,
+              101,
+              2
+            ]
+          ],
+          "alternate": [
+            [
+              1,
+              11,
+              201,
+              1
+            ],
+            [
+              2,
+              12,
+              202,
+              4
+            ],
+            [
+              3,
+              13,
+              201,
+              3
+            ],
+            [
+              4,
+              14,
+              203,
+              2
+            ],
+            [
+              5,
+              12,
+              201,
+              2
+            ]
+          ],
+          "pk": [
+            "BookingID"
+          ],
+          "fk": [
+            {
+              "field": "GuestID",
+              "table": "Guests",
+              "column": "GuestID"
+            }
+          ]
+        }
+      ],
+      "note": "Primary and foreign keys identify the table relationships."
+    },
+    "roomBookings": {
+      "story": "A hotel records room types and rates alongside its reservations.",
+      "tables": [
+        {
+          "table": "Rooms",
+          "columns": [
+            "RoomID",
+            "Type",
+            "Rate"
+          ],
+          "types": [
+            "INTEGER",
+            "TEXT",
+            "INTEGER"
+          ],
+          "rows": [
+            [
+              101,
+              "Single",
+              70
+            ],
+            [
+              102,
+              "Double",
+              110
+            ],
+            [
+              103,
+              "Twin",
+              90
+            ]
+          ],
+          "alternate": [
+            [
+              201,
+              "Double",
+              80
+            ],
+            [
+              202,
+              "Single",
+              120
+            ],
+            [
+              203,
+              "Twin",
+              100
+            ]
+          ],
+          "pk": [
+            "RoomID"
+          ],
+          "fk": []
+        },
+        {
+          "table": "Bookings",
+          "columns": [
+            "BookingID",
+            "GuestID",
+            "RoomID",
+            "Nights"
+          ],
+          "types": [
+            "INTEGER",
+            "INTEGER",
+            "INTEGER",
+            "INTEGER"
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              102,
+              3
+            ],
+            [
+              2,
+              2,
+              101,
+              1
+            ],
+            [
+              3,
+              3,
+              102,
+              2
+            ],
+            [
+              4,
+              1,
+              103,
+              4
+            ],
+            [
+              5,
+              4,
+              101,
+              2
+            ]
+          ],
+          "alternate": [
+            [
+              1,
+              11,
+              201,
+              1
+            ],
+            [
+              2,
+              12,
+              202,
+              4
+            ],
+            [
+              3,
+              13,
+              201,
+              3
+            ],
+            [
+              4,
+              14,
+              203,
+              2
+            ],
+            [
+              5,
+              12,
+              201,
+              2
+            ]
+          ],
+          "pk": [
+            "BookingID"
+          ],
+          "fk": [
+            {
+              "field": "RoomID",
+              "table": "Rooms",
+              "column": "RoomID"
+            }
+          ]
+        }
+      ],
+      "note": "Primary and foreign keys identify the table relationships."
+    },
+    "hotel": {
+      "story": "A hotel links guests, reservations and rooms in a relational database.",
+      "tables": [
+        {
+          "table": "Guests",
+          "columns": [
+            "GuestID",
+            "Name"
+          ],
+          "types": [
+            "INTEGER",
+            "TEXT"
+          ],
+          "rows": [
+            [
+              1,
+              "Nina"
+            ],
+            [
+              2,
+              "Omar"
+            ],
+            [
+              3,
+              "Priya"
+            ],
+            [
+              4,
+              "Sam"
+            ]
+          ],
+          "alternate": [
+            [
+              11,
+              "Mia"
+            ],
+            [
+              12,
+              "Noah"
+            ],
+            [
+              13,
+              "Ravi"
+            ],
+            [
+              14,
+              "Zoe"
+            ]
+          ],
+          "pk": [
+            "GuestID"
+          ],
+          "fk": []
+        },
+        {
+          "table": "Bookings",
+          "columns": [
+            "BookingID",
+            "GuestID",
+            "RoomID",
+            "Nights"
+          ],
+          "types": [
+            "INTEGER",
+            "INTEGER",
+            "INTEGER",
+            "INTEGER"
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              102,
+              3
+            ],
+            [
+              2,
+              2,
+              101,
+              1
+            ],
+            [
+              3,
+              3,
+              102,
+              2
+            ],
+            [
+              4,
+              1,
+              103,
+              4
+            ],
+            [
+              5,
+              4,
+              101,
+              2
+            ]
+          ],
+          "alternate": [
+            [
+              1,
+              11,
+              201,
+              1
+            ],
+            [
+              2,
+              12,
+              202,
+              4
+            ],
+            [
+              3,
+              13,
+              201,
+              3
+            ],
+            [
+              4,
+              14,
+              203,
+              2
+            ],
+            [
+              5,
+              12,
+              201,
+              2
+            ]
+          ],
+          "pk": [
+            "BookingID"
+          ],
+          "fk": [
+            {
+              "field": "GuestID",
+              "table": "Guests",
+              "column": "GuestID"
+            },
+            {
+              "field": "RoomID",
+              "table": "Rooms",
+              "column": "RoomID"
+            }
+          ]
+        },
+        {
+          "table": "Rooms",
+          "columns": [
+            "RoomID",
+            "Type",
+            "Rate"
+          ],
+          "types": [
+            "INTEGER",
+            "TEXT",
+            "INTEGER"
+          ],
+          "rows": [
+            [
+              101,
+              "Single",
+              70
+            ],
+            [
+              102,
+              "Double",
+              110
+            ],
+            [
+              103,
+              "Twin",
+              90
+            ]
+          ],
+          "alternate": [
+            [
+              201,
+              "Double",
+              80
+            ],
+            [
+              202,
+              "Single",
+              120
+            ],
+            [
+              203,
+              "Twin",
+              100
+            ]
+          ],
+          "pk": [
+            "RoomID"
+          ],
+          "fk": []
+        }
+      ],
+      "note": "Primary and foreign keys identify the table relationships."
+    },
+    "shop": {
+      "story": "An online shop records its customers and orders.",
+      "tables": [
+        {
+          "table": "Customers",
+          "columns": [
+            "CustomerID",
+            "Name",
+            "City"
+          ],
+          "types": [
+            "INTEGER",
+            "TEXT",
+            "TEXT"
+          ],
+          "rows": [
+            [
+              1,
+              "Eve",
+              "Norwich"
+            ],
+            [
+              2,
+              "Leo",
+              "York"
+            ],
+            [
+              3,
+              "Ari",
+              "Norwich"
+            ],
+            [
+              4,
+              "Ivy",
+              "Leeds"
+            ]
+          ],
+          "alternate": [
+            [
+              11,
+              "Ada",
+              "York"
+            ],
+            [
+              12,
+              "Bo",
+              "Norwich"
+            ],
+            [
+              13,
+              "Cy",
+              "Leeds"
+            ],
+            [
+              14,
+              "Dee",
+              "Norwich"
+            ]
+          ],
+          "pk": [
+            "CustomerID"
+          ],
+          "fk": []
+        },
+        {
+          "table": "Orders",
+          "columns": [
+            "OrderID",
+            "CustomerID",
+            "Total",
+            "Status"
+          ],
+          "types": [
+            "INTEGER",
+            "INTEGER",
+            "INTEGER",
+            "TEXT"
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              45,
+              "Paid"
+            ],
+            [
+              2,
+              2,
+              80,
+              "Pending"
+            ],
+            [
+              3,
+              3,
+              100,
+              "Paid"
+            ],
+            [
+              4,
+              1,
+              25,
+              "Pending"
+            ],
+            [
+              5,
+              4,
+              60,
+              "Paid"
+            ]
+          ],
+          "alternate": [
+            [
+              1,
+              11,
+              100,
+              "Pending"
+            ],
+            [
+              2,
+              12,
+              35,
+              "Paid"
+            ],
+            [
+              3,
+              13,
+              70,
+              "Paid"
+            ],
+            [
+              4,
+              14,
+              90,
+              "Paid"
+            ],
+            [
+              5,
+              12,
+              55,
+              "Pending"
+            ]
+          ],
+          "pk": [
+            "OrderID"
+          ],
+          "fk": [
+            {
+              "field": "CustomerID",
+              "table": "Customers",
+              "column": "CustomerID"
+            }
+          ]
+        }
+      ],
+      "note": "Primary and foreign keys identify the table relationships."
+    },
+    "archive": {
+      "story": "A retailer has retired an archive table. Its active product catalogue must remain intact.",
+      "tables": [
+        {
+          "table": "Products",
+          "columns": [
+            "ProductID",
+            "Title",
+            "Category",
+            "Price"
+          ],
+          "types": [
+            "INTEGER",
+            "TEXT",
+            "TEXT",
+            "INTEGER"
+          ],
+          "rows": [
+            [
+              1,
+              "Photo Pro",
+              "Media",
+              40
+            ],
+            [
+              2,
+              "Code Studio",
+              "Tools",
+              55
+            ],
+            [
+              3,
+              "Photo Lite",
+              "Media",
+              20
+            ],
+            [
+              4,
+              "Sound Edit",
+              "Media",
+              55
+            ],
+            [
+              5,
+              "Web Kit",
+              "Tools",
+              30
+            ]
+          ],
+          "alternate": [
+            [
+              1,
+              "Photo Pro",
+              "Media",
+              60
+            ],
+            [
+              2,
+              "Code Studio",
+              "Tools",
+              35
+            ],
+            [
+              3,
+              "Photo Lite",
+              "Media",
+              25
+            ],
+            [
+              4,
+              "Sound Edit",
+              "Media",
+              60
+            ],
+            [
+              5,
+              "Web Kit",
+              "Tools",
+              80
+            ]
+          ],
+          "pk": [
+            "ProductID"
+          ],
+          "fk": []
+        },
+        {
+          "table": "Archive",
+          "columns": [
+            "ArchiveID",
+            "Title"
+          ],
+          "types": [
+            "INTEGER",
+            "TEXT"
+          ],
+          "rows": [
+            [
+              1,
+              "Old manual"
+            ],
+            [
+              2,
+              "Old listing"
+            ]
+          ],
+          "alternate": [
+            [
+              1,
+              "Old poster"
+            ],
+            [
+              2,
+              "Old receipt"
+            ]
+          ],
+          "pk": [
+            "ArchiveID"
+          ],
+          "fk": []
+        }
+      ],
+      "note": "Primary and foreign keys identify the table relationships."
     }
   },
   "tasks": [
@@ -409,7 +1450,10 @@
           "Use LIKE and % after the initial letter.",
           "WHERE Name LIKE '___'"
         ]
-      ]
+      ],
+      "category": "LIKE and wildcards",
+      "requirement": "like",
+      "operation": "SELECT"
     },
     {
       "id": "h446-sql-002",
@@ -419,7 +1463,7 @@
       "dataset": "double",
       "skill": "JOIN",
       "topic": "1.3.2 Databases",
-      "prompt": "Display the Name and Grade of every student enrolment with grade A.",
+      "prompt": "Display the Name and Grade of every student enrolment with grade A. Use an INNER JOIN.",
       "guide": "Link the primary key in Students to the corresponding foreign key in Enrolments. Then filter the joined records by Grade.",
       "starter": "",
       "answer": "SELECT Students.Name, Enrolments.Grade FROM Students INNER JOIN Enrolments ON Students.StudentID = Enrolments.StudentID WHERE Enrolments.Grade = 'A'",
@@ -440,7 +1484,10 @@
           "Grade belongs to Enrolments. Use an equality test.",
           "WHERE Enrolments.Grade = '___'"
         ]
-      ]
+      ],
+      "category": "Two-table JOIN",
+      "requirement": "join1",
+      "operation": "SELECT"
     },
     {
       "id": "h446-sql-003",
@@ -450,7 +1497,7 @@
       "dataset": "triple",
       "skill": "Multiple JOINs",
       "topic": "1.3.2 Databases",
-      "prompt": "Display the Name and Grade of every student studying Computing.",
+      "prompt": "Display the Name and Grade of every student studying Computing. Use two INNER JOINs.",
       "guide": "Enrolments links Students to Courses. Join on StudentID first, then on CourseID, before filtering by Subject.",
       "starter": "",
       "answer": "SELECT Students.Name, Enrolments.Grade FROM Students INNER JOIN Enrolments ON Students.StudentID = Enrolments.StudentID INNER JOIN Courses ON Enrolments.CourseID = Courses.CourseID WHERE Courses.Subject = 'Computing'",
@@ -476,7 +1523,1277 @@
           "Subject belongs to Courses. Use an equality condition.",
           "WHERE Courses.Subject = '___'"
         ]
-      ]
+      ],
+      "category": "Three-table JOIN",
+      "requirement": "join2",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-004",
+      "title": "Full software catalogue",
+      "level": 1,
+      "stage": "You Do",
+      "dataset": "products",
+      "skill": "SELECT, FROM, WHERE",
+      "category": "SELECT, FROM, WHERE",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display every field for every product. Use the * wildcard.",
+      "guide": "The question asks for every field. Use * to select all columns. Use the exact table name Products. Every product is required, so omit WHERE.",
+      "starter": "",
+      "answer": "SELECT * FROM Products",
+      "hint": "Every product is required, so omit WHERE.",
+      "scaffold": [
+        [
+          "1. SELECT — output fields",
+          "The question asks for every field. Use * to select all columns.",
+          "SELECT *"
+        ],
+        [
+          "2. FROM — source table",
+          "Use the exact table name Products.",
+          "FROM Products"
+        ],
+        [
+          "3. WHERE — filter records",
+          "Every product is required, so omit WHERE.",
+          "No WHERE clause needed."
+        ]
+      ],
+      "requirement": "star",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-005",
+      "title": "Flights with seats",
+      "level": 1,
+      "stage": "You Do",
+      "dataset": "flights",
+      "skill": "SELECT, FROM, WHERE",
+      "category": "SELECT, FROM, WHERE",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Destination and Seats for flights with more than zero seats.",
+      "guide": "Identify the requested output fields from the source table. Use the exact table name Flights. Seats is numeric; more than zero excludes sold-out flights.",
+      "starter": "",
+      "answer": "SELECT Destination, Seats FROM Flights WHERE Seats > 0",
+      "hint": "Seats is numeric; more than zero excludes sold-out flights.",
+      "scaffold": [
+        [
+          "1. SELECT — output fields",
+          "Identify the requested output fields from the source table.",
+          "SELECT ___, ___"
+        ],
+        [
+          "2. FROM — source table",
+          "Use the exact table name Flights.",
+          "FROM Flights"
+        ],
+        [
+          "3. WHERE — filter records",
+          "Seats is numeric; more than zero excludes sold-out flights.",
+          "WHERE Seats > ___"
+        ]
+      ],
+      "requirement": "",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-006",
+      "title": "Long films",
+      "level": 1,
+      "stage": "You Do",
+      "dataset": "films",
+      "skill": "SELECT, FROM, WHERE",
+      "category": "SELECT, FROM, WHERE",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Title and Minutes for films lasting at least 100 minutes.",
+      "guide": "Identify the requested output fields from the source table. Use the exact table name Films. At least includes the boundary.",
+      "starter": "",
+      "answer": "SELECT Title, Minutes FROM Films WHERE Minutes >= 100",
+      "hint": "At least includes the boundary.",
+      "scaffold": [
+        [
+          "1. SELECT — output fields",
+          "Identify the requested output fields from the source table.",
+          "SELECT ___, ___"
+        ],
+        [
+          "2. FROM — source table",
+          "Use the exact table name Films.",
+          "FROM Films"
+        ],
+        [
+          "3. WHERE — filter records",
+          "At least includes the boundary.",
+          "WHERE Minutes >= ___"
+        ]
+      ],
+      "requirement": "",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-007",
+      "title": "Media software",
+      "level": 1,
+      "stage": "You Do",
+      "dataset": "products",
+      "skill": "SELECT, FROM, WHERE",
+      "category": "SELECT, FROM, WHERE",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Title and Price for products in the Media category.",
+      "guide": "Identify the requested output fields from the source table. Use the exact table name Products. Category is a text value; use single quotation marks.",
+      "starter": "",
+      "answer": "SELECT Title, Price FROM Products WHERE Category = 'Media'",
+      "hint": "Category is a text value; use single quotation marks.",
+      "scaffold": [
+        [
+          "1. SELECT — output fields",
+          "Identify the requested output fields from the source table.",
+          "SELECT ___, ___"
+        ],
+        [
+          "2. FROM — source table",
+          "Use the exact table name Products.",
+          "FROM Products"
+        ],
+        [
+          "3. WHERE — filter records",
+          "Category is a text value; use single quotation marks.",
+          "WHERE Category = '___'"
+        ]
+      ],
+      "requirement": "",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-008",
+      "title": "Budget tools",
+      "level": 1,
+      "stage": "You Do",
+      "dataset": "products",
+      "skill": "AND / OR",
+      "category": "AND / OR",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Title and Price for Tools products costing at most 50. Use AND.",
+      "guide": "Identify the requested output fields from the source table. Use the exact table name Products. Both category and price must match.",
+      "starter": "",
+      "answer": "SELECT Title, Price FROM Products WHERE Category = 'Tools' AND Price <= 50",
+      "hint": "Both category and price must match.",
+      "scaffold": [
+        [
+          "1. SELECT — output fields",
+          "Identify the requested output fields from the source table.",
+          "SELECT ___, ___"
+        ],
+        [
+          "2. FROM — source table",
+          "Use the exact table name Products.",
+          "FROM Products"
+        ],
+        [
+          "3. WHERE — filter records",
+          "Both category and price must match.",
+          "WHERE Category = '___' AND Price <= ___"
+        ]
+      ],
+      "requirement": "and",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-009",
+      "title": "Two destinations",
+      "level": 1,
+      "stage": "You Do",
+      "dataset": "flights",
+      "skill": "AND / OR",
+      "category": "AND / OR",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Destination and Fare for flights to Rome or Paris. Use OR.",
+      "guide": "Identify the requested output fields from the source table. Use the exact table name Flights. Either destination is sufficient; repeat the field in each comparison.",
+      "starter": "",
+      "answer": "SELECT Destination, Fare FROM Flights WHERE Destination = 'Rome' OR Destination = 'Paris'",
+      "hint": "Either destination is sufficient; repeat the field in each comparison.",
+      "scaffold": [
+        [
+          "1. SELECT — output fields",
+          "Identify the requested output fields from the source table.",
+          "SELECT ___, ___"
+        ],
+        [
+          "2. FROM — source table",
+          "Use the exact table name Flights.",
+          "FROM Flights"
+        ],
+        [
+          "3. WHERE — filter records",
+          "Either destination is sufficient; repeat the field in each comparison.",
+          "WHERE Destination = '___' OR Destination = '___'"
+        ]
+      ],
+      "requirement": "or",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-010",
+      "title": "Science fiction or short films",
+      "level": 1,
+      "stage": "You Do",
+      "dataset": "films",
+      "skill": "AND / OR",
+      "category": "AND / OR",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Title and Genre for SciFi films or films shorter than 90 minutes. Use OR.",
+      "guide": "Identify the requested output fields from the source table. Use the exact table name Films. Either condition can match.",
+      "starter": "",
+      "answer": "SELECT Title, Genre FROM Films WHERE Genre = 'SciFi' OR Minutes < 90",
+      "hint": "Either condition can match.",
+      "scaffold": [
+        [
+          "1. SELECT — output fields",
+          "Identify the requested output fields from the source table.",
+          "SELECT ___, ___"
+        ],
+        [
+          "2. FROM — source table",
+          "Use the exact table name Films.",
+          "FROM Films"
+        ],
+        [
+          "3. WHERE — filter records",
+          "Either condition can match.",
+          "WHERE Genre = '___' OR Minutes < ___"
+        ]
+      ],
+      "requirement": "or",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-011",
+      "title": "Affordable available flights",
+      "level": 1,
+      "stage": "You Do",
+      "dataset": "flights",
+      "skill": "AND / OR",
+      "category": "AND / OR",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Destination, Seats and Fare for flights with seats available and a fare of 110 or less, or a destination of Rome, but Rome must also have seats available. Use AND and OR.",
+      "guide": "Identify the requested output fields from the source table. Use the exact table name Flights. Group the alternative fare and destination conditions; availability applies to both.",
+      "starter": "",
+      "answer": "SELECT Destination, Seats, Fare FROM Flights WHERE Seats > 0 AND (Fare <= 110 OR Destination = 'Rome')",
+      "hint": "Group the alternative fare and destination conditions; availability applies to both.",
+      "scaffold": [
+        [
+          "1. SELECT — output fields",
+          "Identify the requested output fields from the source table.",
+          "SELECT ___, ___, ___"
+        ],
+        [
+          "2. FROM — source table",
+          "Use the exact table name Flights.",
+          "FROM Flights"
+        ],
+        [
+          "3. WHERE — filter records",
+          "Group the alternative fare and destination conditions; availability applies to both.",
+          "WHERE Seats > ___ AND (Fare <= ___ OR Destination = '___')"
+        ]
+      ],
+      "requirement": "andor",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-012",
+      "title": "Photo software",
+      "level": 1,
+      "stage": "You Do",
+      "dataset": "products",
+      "skill": "LIKE and wildcards",
+      "category": "LIKE and wildcards",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Title and Price for products whose Title starts with Photo. Use LIKE and %.",
+      "guide": "Identify the requested output fields from the source table. Use the exact table name Products. Place % after the prefix.",
+      "starter": "",
+      "answer": "SELECT Title, Price FROM Products WHERE Title LIKE 'Photo%'",
+      "hint": "Place % after the prefix.",
+      "scaffold": [
+        [
+          "1. SELECT — output fields",
+          "Identify the requested output fields from the source table.",
+          "SELECT ___, ___"
+        ],
+        [
+          "2. FROM — source table",
+          "Use the exact table name Products.",
+          "FROM Products"
+        ],
+        [
+          "3. WHERE — filter records",
+          "Place % after the prefix.",
+          "WHERE Title LIKE '___%'"
+        ]
+      ],
+      "requirement": "like",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-013",
+      "title": "Titles containing a word",
+      "level": 1,
+      "stage": "You Do",
+      "dataset": "films",
+      "skill": "LIKE and wildcards",
+      "category": "LIKE and wildcards",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Title for films whose Title contains the word Space. Use LIKE and %.",
+      "guide": "Identify the requested output fields from the source table. Use the exact table name Films. Use % on both sides of the search text.",
+      "starter": "",
+      "answer": "SELECT Title FROM Films WHERE Title LIKE '%Space%'",
+      "hint": "Use % on both sides of the search text.",
+      "scaffold": [
+        [
+          "1. SELECT — output fields",
+          "Identify the requested output fields from the source table.",
+          "SELECT ___"
+        ],
+        [
+          "2. FROM — source table",
+          "Use the exact table name Films.",
+          "FROM Films"
+        ],
+        [
+          "3. WHERE — filter records",
+          "Use % on both sides of the search text.",
+          "WHERE Title LIKE '%___%'"
+        ]
+      ],
+      "requirement": "like",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-014",
+      "title": "Titles ending in Edit",
+      "level": 1,
+      "stage": "You Do",
+      "dataset": "products",
+      "skill": "LIKE and wildcards",
+      "category": "LIKE and wildcards",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display all fields for products whose Title ends in Edit. Use LIKE and both wildcards as appropriate.",
+      "guide": "The question asks for every field. Use * to select all columns. Use the exact table name Products. Put % before the suffix; * selects every field.",
+      "starter": "",
+      "answer": "SELECT * FROM Products WHERE Title LIKE '%Edit'",
+      "hint": "Put % before the suffix; * selects every field.",
+      "scaffold": [
+        [
+          "1. SELECT — output fields",
+          "The question asks for every field. Use * to select all columns.",
+          "SELECT *"
+        ],
+        [
+          "2. FROM — source table",
+          "Use the exact table name Products.",
+          "FROM Products"
+        ],
+        [
+          "3. WHERE — filter records",
+          "Put % before the suffix; * selects every field.",
+          "WHERE Title LIKE '%___'"
+        ]
+      ],
+      "requirement": "likestar",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-015",
+      "title": "Students with B grades",
+      "level": 2,
+      "stage": "You Do",
+      "dataset": "double",
+      "skill": "Two-table JOIN",
+      "category": "Two-table JOIN",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Name and Grade for enrolments graded B. Use an INNER JOIN.",
+      "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Students.StudentID to Enrolments.StudentID. Grade belongs to Enrolments.",
+      "starter": "",
+      "answer": "SELECT Students.Name, Enrolments.Grade FROM Students INNER JOIN Enrolments ON Students.StudentID = Enrolments.StudentID WHERE Enrolments.Grade = 'B'",
+      "hint": "Grade belongs to Enrolments.",
+      "scaffold": [
+        [
+          "1. SELECT — output fields",
+          "Identify which table contains each requested field. Qualify fields with Table.Field.",
+          "SELECT Students.___, Enrolments.___"
+        ],
+        [
+          "2. JOIN — link Enrolments",
+          "Match Students.StudentID to Enrolments.StudentID.",
+          "FROM Students\nINNER JOIN Enrolments\nON Students.___ = Enrolments.___"
+        ],
+        [
+          "3. WHERE — filter records",
+          "Grade belongs to Enrolments.",
+          "WHERE Enrolments.Grade = '___'"
+        ]
+      ],
+      "requirement": "join1",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-016",
+      "title": "Long hotel stays",
+      "level": 2,
+      "stage": "You Do",
+      "dataset": "guestBookings",
+      "skill": "Two-table JOIN",
+      "category": "Two-table JOIN",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Name and Nights for bookings of at least three nights. Use an INNER JOIN.",
+      "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Guests.GuestID to Bookings.GuestID. At least includes three.",
+      "starter": "",
+      "answer": "SELECT Guests.Name, Bookings.Nights FROM Guests INNER JOIN Bookings ON Guests.GuestID = Bookings.GuestID WHERE Bookings.Nights >= 3",
+      "hint": "At least includes three.",
+      "scaffold": [
+        [
+          "1. SELECT — output fields",
+          "Identify which table contains each requested field. Qualify fields with Table.Field.",
+          "SELECT Guests.___, Bookings.___"
+        ],
+        [
+          "2. JOIN — link Bookings",
+          "Match Guests.GuestID to Bookings.GuestID.",
+          "FROM Guests\nINNER JOIN Bookings\nON Guests.___ = Bookings.___"
+        ],
+        [
+          "3. WHERE — filter records",
+          "At least includes three.",
+          "WHERE Bookings.Nights >= ___"
+        ]
+      ],
+      "requirement": "join1",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-017",
+      "title": "Guest booking references",
+      "level": 2,
+      "stage": "You Do",
+      "dataset": "guestBookings",
+      "skill": "Two-table JOIN",
+      "category": "Two-table JOIN",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Name and BookingID for every booking. Use an INNER JOIN.",
+      "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Guests.GuestID to Bookings.GuestID. All joined records are needed.",
+      "starter": "",
+      "answer": "SELECT Guests.Name, Bookings.BookingID FROM Guests INNER JOIN Bookings ON Guests.GuestID = Bookings.GuestID",
+      "hint": "All joined records are needed.",
+      "scaffold": [
+        [
+          "1. SELECT — output fields",
+          "Identify which table contains each requested field. Qualify fields with Table.Field.",
+          "SELECT Guests.___, Bookings.___"
+        ],
+        [
+          "2. JOIN — link Bookings",
+          "Match Guests.GuestID to Bookings.GuestID.",
+          "FROM Guests\nINNER JOIN Bookings\nON Guests.___ = Bookings.___"
+        ],
+        [
+          "3. WHERE — filter records",
+          "All joined records are needed.",
+          "No WHERE clause needed."
+        ]
+      ],
+      "requirement": "join1",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-018",
+      "title": "Double room bookings",
+      "level": 2,
+      "stage": "You Do",
+      "dataset": "roomBookings",
+      "skill": "Two-table JOIN",
+      "category": "Two-table JOIN",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display BookingID and Type for bookings of Double rooms. Use an INNER JOIN.",
+      "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Bookings.RoomID to Rooms.RoomID. The room type is stored in Rooms.",
+      "starter": "",
+      "answer": "SELECT Bookings.BookingID, Rooms.Type FROM Bookings INNER JOIN Rooms ON Bookings.RoomID = Rooms.RoomID WHERE Rooms.Type = 'Double'",
+      "hint": "The room type is stored in Rooms.",
+      "scaffold": [
+        [
+          "1. SELECT — output fields",
+          "Identify which table contains each requested field. Qualify fields with Table.Field.",
+          "SELECT Bookings.___, Rooms.___"
+        ],
+        [
+          "2. JOIN — link Rooms",
+          "Match Bookings.RoomID to Rooms.RoomID.",
+          "FROM Bookings\nINNER JOIN Rooms\nON Bookings.___ = Rooms.___"
+        ],
+        [
+          "3. WHERE — filter records",
+          "The room type is stored in Rooms.",
+          "WHERE Rooms.Type = '___'"
+        ]
+      ],
+      "requirement": "join1",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-019",
+      "title": "Budget room bookings",
+      "level": 2,
+      "stage": "You Do",
+      "dataset": "roomBookings",
+      "skill": "Two-table JOIN",
+      "category": "Two-table JOIN",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display BookingID and Rate for reservations of rooms costing at most 100. Use an INNER JOIN.",
+      "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Bookings.RoomID to Rooms.RoomID. Use the room rate, not the booking length.",
+      "starter": "",
+      "answer": "SELECT Bookings.BookingID, Rooms.Rate FROM Bookings INNER JOIN Rooms ON Bookings.RoomID = Rooms.RoomID WHERE Rooms.Rate <= 100",
+      "hint": "Use the room rate, not the booking length.",
+      "scaffold": [
+        [
+          "1. SELECT — output fields",
+          "Identify which table contains each requested field. Qualify fields with Table.Field.",
+          "SELECT Bookings.___, Rooms.___"
+        ],
+        [
+          "2. JOIN — link Rooms",
+          "Match Bookings.RoomID to Rooms.RoomID.",
+          "FROM Bookings\nINNER JOIN Rooms\nON Bookings.___ = Rooms.___"
+        ],
+        [
+          "3. WHERE — filter records",
+          "Use the room rate, not the booking length.",
+          "WHERE Rooms.Rate <= ___"
+        ]
+      ],
+      "requirement": "join1",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-020",
+      "title": "Paid customer orders",
+      "level": 2,
+      "stage": "You Do",
+      "dataset": "shop",
+      "skill": "Two-table JOIN",
+      "category": "Two-table JOIN",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Name and Total for paid orders. Use an INNER JOIN.",
+      "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Customers.CustomerID to Orders.CustomerID. Status belongs to Orders.",
+      "starter": "",
+      "answer": "SELECT Customers.Name, Orders.Total FROM Customers INNER JOIN Orders ON Customers.CustomerID = Orders.CustomerID WHERE Orders.Status = 'Paid'",
+      "hint": "Status belongs to Orders.",
+      "scaffold": [
+        [
+          "1. SELECT — output fields",
+          "Identify which table contains each requested field. Qualify fields with Table.Field.",
+          "SELECT Customers.___, Orders.___"
+        ],
+        [
+          "2. JOIN — link Orders",
+          "Match Customers.CustomerID to Orders.CustomerID.",
+          "FROM Customers\nINNER JOIN Orders\nON Customers.___ = Orders.___"
+        ],
+        [
+          "3. WHERE — filter records",
+          "Status belongs to Orders.",
+          "WHERE Orders.Status = '___'"
+        ]
+      ],
+      "requirement": "join1",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-021",
+      "title": "Norwich customers with large orders",
+      "level": 2,
+      "stage": "You Do",
+      "dataset": "shop",
+      "skill": "Two-table JOIN",
+      "category": "Two-table JOIN",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Name and Total for Norwich customers whose orders total at least 50. Use an INNER JOIN.",
+      "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Customers.CustomerID to Orders.CustomerID. Both the customer city and order value must match.",
+      "starter": "",
+      "answer": "SELECT Customers.Name, Orders.Total FROM Customers INNER JOIN Orders ON Customers.CustomerID = Orders.CustomerID WHERE Customers.City = 'Norwich' AND Orders.Total >= 50",
+      "hint": "Both the customer city and order value must match.",
+      "scaffold": [
+        [
+          "1. SELECT — output fields",
+          "Identify which table contains each requested field. Qualify fields with Table.Field.",
+          "SELECT Customers.___, Orders.___"
+        ],
+        [
+          "2. JOIN — link Orders",
+          "Match Customers.CustomerID to Orders.CustomerID.",
+          "FROM Customers\nINNER JOIN Orders\nON Customers.___ = Orders.___"
+        ],
+        [
+          "3. WHERE — filter records",
+          "Both the customer city and order value must match.",
+          "WHERE Customers.City = '___' AND Orders.Total >= ___"
+        ]
+      ],
+      "requirement": "join1",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-022",
+      "title": "Course results",
+      "level": 3,
+      "stage": "You Do",
+      "dataset": "triple",
+      "skill": "Three-table JOIN",
+      "category": "Three-table JOIN",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Name, Subject and Grade for enrolments graded B. Use two INNER JOINs.",
+      "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Students.StudentID to Enrolments.StudentID. Match Enrolments.CourseID to Courses.CourseID. The grade filter belongs to Enrolments.",
+      "starter": "",
+      "answer": "SELECT Students.Name, Courses.Subject, Enrolments.Grade FROM Students INNER JOIN Enrolments ON Students.StudentID = Enrolments.StudentID INNER JOIN Courses ON Enrolments.CourseID = Courses.CourseID WHERE Enrolments.Grade = 'B'",
+      "hint": "The grade filter belongs to Enrolments.",
+      "scaffold": [
+        [
+          "1. SELECT — output fields",
+          "Identify which table contains each requested field. Qualify fields with Table.Field.",
+          "SELECT Students.___, Courses.___, Enrolments.___"
+        ],
+        [
+          "2. JOIN — link Enrolments",
+          "Match Students.StudentID to Enrolments.StudentID.",
+          "FROM Students\nINNER JOIN Enrolments\nON Students.___ = Enrolments.___"
+        ],
+        [
+          "3. JOIN — link Courses",
+          "Match Enrolments.CourseID to Courses.CourseID.",
+          "INNER JOIN Courses\nON Enrolments.___ = Courses.___"
+        ],
+        [
+          "4. WHERE — filter records",
+          "The grade filter belongs to Enrolments.",
+          "WHERE Enrolments.Grade = '___'"
+        ]
+      ],
+      "requirement": "join2",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-023",
+      "title": "Guests in double rooms",
+      "level": 3,
+      "stage": "You Do",
+      "dataset": "hotel",
+      "skill": "Three-table JOIN",
+      "category": "Three-table JOIN",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Name and Type for guests booked into Double rooms. Use two INNER JOINs.",
+      "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Guests.GuestID to Bookings.GuestID. Match Bookings.RoomID to Rooms.RoomID. Type comes from Rooms.",
+      "starter": "",
+      "answer": "SELECT Guests.Name, Rooms.Type FROM Guests INNER JOIN Bookings ON Guests.GuestID = Bookings.GuestID INNER JOIN Rooms ON Bookings.RoomID = Rooms.RoomID WHERE Rooms.Type = 'Double'",
+      "hint": "Type comes from Rooms.",
+      "scaffold": [
+        [
+          "1. SELECT — output fields",
+          "Identify which table contains each requested field. Qualify fields with Table.Field.",
+          "SELECT Guests.___, Rooms.___"
+        ],
+        [
+          "2. JOIN — link Bookings",
+          "Match Guests.GuestID to Bookings.GuestID.",
+          "FROM Guests\nINNER JOIN Bookings\nON Guests.___ = Bookings.___"
+        ],
+        [
+          "3. JOIN — link Rooms",
+          "Match Bookings.RoomID to Rooms.RoomID.",
+          "INNER JOIN Rooms\nON Bookings.___ = Rooms.___"
+        ],
+        [
+          "4. WHERE — filter records",
+          "Type comes from Rooms.",
+          "WHERE Rooms.Type = '___'"
+        ]
+      ],
+      "requirement": "join2",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-024",
+      "title": "Long stays in affordable rooms",
+      "level": 3,
+      "stage": "You Do",
+      "dataset": "hotel",
+      "skill": "Three-table JOIN",
+      "category": "Three-table JOIN",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Name, Nights and Rate for bookings of at least two nights in rooms with a rate of 100 or less. Use two INNER JOINs.",
+      "guide": "Identify which table contains each requested field. Qualify fields with Table.Field. Match Guests.GuestID to Bookings.GuestID. Match Bookings.RoomID to Rooms.RoomID. Combine the booking length and room rate with AND.",
+      "starter": "",
+      "answer": "SELECT Guests.Name, Bookings.Nights, Rooms.Rate FROM Guests INNER JOIN Bookings ON Guests.GuestID = Bookings.GuestID INNER JOIN Rooms ON Bookings.RoomID = Rooms.RoomID WHERE Bookings.Nights >= 2 AND Rooms.Rate <= 100",
+      "hint": "Combine the booking length and room rate with AND.",
+      "scaffold": [
+        [
+          "1. SELECT — output fields",
+          "Identify which table contains each requested field. Qualify fields with Table.Field.",
+          "SELECT Guests.___, Bookings.___, Rooms.___"
+        ],
+        [
+          "2. JOIN — link Bookings",
+          "Match Guests.GuestID to Bookings.GuestID.",
+          "FROM Guests\nINNER JOIN Bookings\nON Guests.___ = Bookings.___"
+        ],
+        [
+          "3. JOIN — link Rooms",
+          "Match Bookings.RoomID to Rooms.RoomID.",
+          "INNER JOIN Rooms\nON Bookings.___ = Rooms.___"
+        ],
+        [
+          "4. WHERE — filter records",
+          "Combine the booking length and room rate with AND.",
+          "WHERE Bookings.Nights >= ___ AND Rooms.Rate <= ___"
+        ]
+      ],
+      "requirement": "join2",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-025",
+      "title": "Compare software prices",
+      "level": 4,
+      "stage": "You Do",
+      "dataset": "products",
+      "skill": "Nested SELECT",
+      "category": "Nested SELECT",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Title and Price for products costing more than product 1. Use a nested SELECT.",
+      "guide": "ProductID uniquely identifies the reference product. Select the requested output fields from Products. Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
+      "starter": "",
+      "answer": "SELECT Title, Price FROM Products WHERE Price > (SELECT Price FROM Products WHERE ProductID = 1)",
+      "hint": "Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
+      "scaffold": [
+        [
+          "1. Inner SELECT — find the comparison value",
+          "ProductID uniquely identifies the reference product.",
+          "SELECT Price FROM Products WHERE ProductID = ___"
+        ],
+        [
+          "2. Outer SELECT — choose output fields",
+          "Select the requested output fields from Products.",
+          "SELECT ___, ___\nFROM Products"
+        ],
+        [
+          "3. WHERE — use the inner result",
+          "Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
+          "WHERE Price > (SELECT ...)"
+        ]
+      ],
+      "requirement": "nested",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-026",
+      "title": "Same price software",
+      "level": 4,
+      "stage": "You Do",
+      "dataset": "products",
+      "skill": "Nested SELECT",
+      "category": "Nested SELECT",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Title for products costing the same as product 4, including product 4. Use a nested SELECT.",
+      "guide": "The inner query returns the price of product 4. Select the requested output fields from Products. Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
+      "starter": "",
+      "answer": "SELECT Title FROM Products WHERE Price = (SELECT Price FROM Products WHERE ProductID = 4)",
+      "hint": "Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
+      "scaffold": [
+        [
+          "1. Inner SELECT — find the comparison value",
+          "The inner query returns the price of product 4.",
+          "SELECT Price FROM Products WHERE ProductID = ___"
+        ],
+        [
+          "2. Outer SELECT — choose output fields",
+          "Select the requested output fields from Products.",
+          "SELECT ___\nFROM Products"
+        ],
+        [
+          "3. WHERE — use the inner result",
+          "Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
+          "WHERE Price = (SELECT ...)"
+        ]
+      ],
+      "requirement": "nested",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-027",
+      "title": "Cheaper flights",
+      "level": 4,
+      "stage": "You Do",
+      "dataset": "flights",
+      "skill": "Nested SELECT",
+      "category": "Nested SELECT",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Destination and Fare for flights cheaper than flight 1. Use a nested SELECT.",
+      "guide": "Find the fare of flight 1 first. Select the requested output fields from Flights. Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
+      "starter": "",
+      "answer": "SELECT Destination, Fare FROM Flights WHERE Fare < (SELECT Fare FROM Flights WHERE FlightID = 1)",
+      "hint": "Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
+      "scaffold": [
+        [
+          "1. Inner SELECT — find the comparison value",
+          "Find the fare of flight 1 first.",
+          "SELECT Fare FROM Flights WHERE FlightID = ___"
+        ],
+        [
+          "2. Outer SELECT — choose output fields",
+          "Select the requested output fields from Flights.",
+          "SELECT ___, ___\nFROM Flights"
+        ],
+        [
+          "3. WHERE — use the inner result",
+          "Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
+          "WHERE Fare < (SELECT ...)"
+        ]
+      ],
+      "requirement": "nested",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-028",
+      "title": "Flights with more availability",
+      "level": 4,
+      "stage": "You Do",
+      "dataset": "flights",
+      "skill": "Nested SELECT",
+      "category": "Nested SELECT",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Destination and Seats for flights with more seats than flight 4. Use a nested SELECT.",
+      "guide": "Compare each flight against the seat count of flight 4. Select the requested output fields from Flights. Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
+      "starter": "",
+      "answer": "SELECT Destination, Seats FROM Flights WHERE Seats > (SELECT Seats FROM Flights WHERE FlightID = 4)",
+      "hint": "Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
+      "scaffold": [
+        [
+          "1. Inner SELECT — find the comparison value",
+          "Compare each flight against the seat count of flight 4.",
+          "SELECT Seats FROM Flights WHERE FlightID = ___"
+        ],
+        [
+          "2. Outer SELECT — choose output fields",
+          "Select the requested output fields from Flights.",
+          "SELECT ___, ___\nFROM Flights"
+        ],
+        [
+          "3. WHERE — use the inner result",
+          "Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
+          "WHERE Seats > (SELECT ...)"
+        ]
+      ],
+      "requirement": "nested",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-029",
+      "title": "Films with a matching duration",
+      "level": 4,
+      "stage": "You Do",
+      "dataset": "films",
+      "skill": "Nested SELECT",
+      "category": "Nested SELECT",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Title and Minutes for films with the same running time as film 1, including film 1. Use a nested SELECT.",
+      "guide": "Find the duration of film 1. Select the requested output fields from Films. Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
+      "starter": "",
+      "answer": "SELECT Title, Minutes FROM Films WHERE Minutes = (SELECT Minutes FROM Films WHERE FilmID = 1)",
+      "hint": "Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
+      "scaffold": [
+        [
+          "1. Inner SELECT — find the comparison value",
+          "Find the duration of film 1.",
+          "SELECT Minutes FROM Films WHERE FilmID = ___"
+        ],
+        [
+          "2. Outer SELECT — choose output fields",
+          "Select the requested output fields from Films.",
+          "SELECT ___, ___\nFROM Films"
+        ],
+        [
+          "3. WHERE — use the inner result",
+          "Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
+          "WHERE Minutes = (SELECT ...)"
+        ]
+      ],
+      "requirement": "nested",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-030",
+      "title": "Same genre films",
+      "level": 4,
+      "stage": "You Do",
+      "dataset": "films",
+      "skill": "Nested SELECT",
+      "category": "Nested SELECT",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Title and Genre for films in the same genre as film 2, including film 2. Use a nested SELECT.",
+      "guide": "The inner query returns a text genre, not the film ID. Select the requested output fields from Films. Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
+      "starter": "",
+      "answer": "SELECT Title, Genre FROM Films WHERE Genre = (SELECT Genre FROM Films WHERE FilmID = 2)",
+      "hint": "Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
+      "scaffold": [
+        [
+          "1. Inner SELECT — find the comparison value",
+          "The inner query returns a text genre, not the film ID.",
+          "SELECT Genre FROM Films WHERE FilmID = ___"
+        ],
+        [
+          "2. Outer SELECT — choose output fields",
+          "Select the requested output fields from Films.",
+          "SELECT ___, ___\nFROM Films"
+        ],
+        [
+          "3. WHERE — use the inner result",
+          "Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
+          "WHERE Genre = (SELECT ...)"
+        ]
+      ],
+      "requirement": "nested",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-031",
+      "title": "Rooms cheaper than the booked room",
+      "level": 4,
+      "stage": "You Do",
+      "dataset": "roomBookings",
+      "skill": "Nested SELECT",
+      "category": "Nested SELECT",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Type and Rate of rooms cheaper than the room in booking 1. The inner SELECT returns that room's rate using an INNER JOIN. Use a nested SELECT.",
+      "guide": "Join Bookings to Rooms inside the inner query to retrieve the reference rate. Select the requested output fields from Rooms. Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
+      "starter": "",
+      "answer": "SELECT Type, Rate FROM Rooms WHERE Rate < (SELECT Rooms.Rate FROM Bookings INNER JOIN Rooms ON Bookings.RoomID = Rooms.RoomID WHERE Bookings.BookingID = 1)",
+      "hint": "Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
+      "scaffold": [
+        [
+          "1. Inner SELECT — find the comparison value",
+          "Join Bookings to Rooms inside the inner query to retrieve the reference rate.",
+          "SELECT Rooms.Rate FROM Bookings INNER JOIN Rooms ON Bookings.RoomID = Rooms.RoomID WHERE Bookings.BookingID = ___"
+        ],
+        [
+          "2. Outer SELECT — choose output fields",
+          "Select the requested output fields from Rooms.",
+          "SELECT ___, ___\nFROM Rooms"
+        ],
+        [
+          "3. WHERE — use the inner result",
+          "Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
+          "WHERE Rate < (SELECT ...)"
+        ]
+      ],
+      "requirement": "nestedjoin",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-032",
+      "title": "Customers in the same city",
+      "level": 4,
+      "stage": "You Do",
+      "dataset": "shop",
+      "skill": "Nested SELECT",
+      "category": "Nested SELECT",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Display Name and City for customers in the same city as the customer who placed order 1, including that customer. Use an INNER JOIN in the nested SELECT. Use a nested SELECT.",
+      "guide": "Join Orders to Customers in the inner query to find the city. Select the requested output fields from Customers. Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
+      "starter": "",
+      "answer": "SELECT Name, City FROM Customers WHERE City = (SELECT Customers.City FROM Orders INNER JOIN Customers ON Orders.CustomerID = Customers.CustomerID WHERE Orders.OrderID = 1)",
+      "hint": "Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
+      "scaffold": [
+        [
+          "1. Inner SELECT — find the comparison value",
+          "Join Orders to Customers in the inner query to find the city.",
+          "SELECT Customers.City FROM Orders INNER JOIN Customers ON Orders.CustomerID = Customers.CustomerID WHERE Orders.OrderID = ___"
+        ],
+        [
+          "2. Outer SELECT — choose output fields",
+          "Select the requested output fields from Customers.",
+          "SELECT ___, ___\nFROM Customers"
+        ],
+        [
+          "3. WHERE — use the inner result",
+          "Enclose the inner SELECT in brackets and use its returned value in the outer comparison.",
+          "WHERE City = (SELECT ...)"
+        ]
+      ],
+      "requirement": "nestedjoin",
+      "operation": "SELECT"
+    },
+    {
+      "id": "h446-sql-033",
+      "title": "Add a software product",
+      "level": 4,
+      "stage": "You Do",
+      "dataset": "products",
+      "skill": "INSERT",
+      "category": "INSERT",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Insert product 9, Design Kit, category Tools, price 45 into Products.",
+      "guide": "Add one new record to Products. List the fields in the same order as their new values. Use single quotes for text and no quotes for numbers. Keep the ID unique.",
+      "starter": "",
+      "answer": "INSERT INTO Products (ProductID, Title, Category, Price) VALUES (9, 'Design Kit', 'Tools', 45)",
+      "hint": "Use single quotes for text and no quotes for numbers. Keep the ID unique.",
+      "scaffold": [
+        [
+          "1. INSERT INTO — identify the table",
+          "Add one new record to Products.",
+          "INSERT INTO Products"
+        ],
+        [
+          "2. Specify fields",
+          "List the fields in the same order as their new values.",
+          "(ProductID, Title, Category, Price)"
+        ],
+        [
+          "3. VALUES — supply the new record",
+          "Use single quotes for text and no quotes for numbers. Keep the ID unique.",
+          "VALUES (___, '___', '___', ___)"
+        ]
+      ],
+      "requirement": "",
+      "operation": "INSERT"
+    },
+    {
+      "id": "h446-sql-034",
+      "title": "Add a flight",
+      "level": 4,
+      "stage": "You Do",
+      "dataset": "flights",
+      "skill": "INSERT",
+      "category": "INSERT",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Insert flight 9 to Oslo with 6 seats and a fare of 125.",
+      "guide": "Add one new record to Flights. List the fields in the same order as their new values. Use single quotes for text and no quotes for numbers. Keep the ID unique.",
+      "starter": "",
+      "answer": "INSERT INTO Flights (FlightID, Destination, Seats, Fare) VALUES (9, 'Oslo', 6, 125)",
+      "hint": "Use single quotes for text and no quotes for numbers. Keep the ID unique.",
+      "scaffold": [
+        [
+          "1. INSERT INTO — identify the table",
+          "Add one new record to Flights.",
+          "INSERT INTO Flights"
+        ],
+        [
+          "2. Specify fields",
+          "List the fields in the same order as their new values.",
+          "(FlightID, Destination, Seats, Fare)"
+        ],
+        [
+          "3. VALUES — supply the new record",
+          "Use single quotes for text and no quotes for numbers. Keep the ID unique.",
+          "VALUES (___, '___', ___, ___)"
+        ]
+      ],
+      "requirement": "",
+      "operation": "INSERT"
+    },
+    {
+      "id": "h446-sql-035",
+      "title": "Add a film",
+      "level": 4,
+      "stage": "You Do",
+      "dataset": "films",
+      "skill": "INSERT",
+      "category": "INSERT",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Insert film 9, New Moon, genre SciFi, running time 95 minutes.",
+      "guide": "Add one new record to Films. List the fields in the same order as their new values. Use single quotes for text and no quotes for numbers. Keep the ID unique.",
+      "starter": "",
+      "answer": "INSERT INTO Films (FilmID, Title, Genre, Minutes) VALUES (9, 'New Moon', 'SciFi', 95)",
+      "hint": "Use single quotes for text and no quotes for numbers. Keep the ID unique.",
+      "scaffold": [
+        [
+          "1. INSERT INTO — identify the table",
+          "Add one new record to Films.",
+          "INSERT INTO Films"
+        ],
+        [
+          "2. Specify fields",
+          "List the fields in the same order as their new values.",
+          "(FilmID, Title, Genre, Minutes)"
+        ],
+        [
+          "3. VALUES — supply the new record",
+          "Use single quotes for text and no quotes for numbers. Keep the ID unique.",
+          "VALUES (___, '___', '___', ___)"
+        ]
+      ],
+      "requirement": "",
+      "operation": "INSERT"
+    },
+    {
+      "id": "h446-sql-036",
+      "title": "Add a customer",
+      "level": 4,
+      "stage": "You Do",
+      "dataset": "shop",
+      "skill": "INSERT",
+      "category": "INSERT",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Insert customer 99 named Taylor from Norwich. Do not alter Orders.",
+      "guide": "Add one new record to Customers. List the fields in the same order as their new values. Use single quotes for text and no quotes for numbers. Keep the ID unique.",
+      "starter": "",
+      "answer": "INSERT INTO Customers (CustomerID, Name, City) VALUES (99, 'Taylor', 'Norwich')",
+      "hint": "Use single quotes for text and no quotes for numbers. Keep the ID unique.",
+      "scaffold": [
+        [
+          "1. INSERT INTO — identify the table",
+          "Add one new record to Customers.",
+          "INSERT INTO Customers"
+        ],
+        [
+          "2. Specify fields",
+          "List the fields in the same order as their new values.",
+          "(CustomerID, Name, City)"
+        ],
+        [
+          "3. VALUES — supply the new record",
+          "Use single quotes for text and no quotes for numbers. Keep the ID unique.",
+          "VALUES (___, '___', '___')"
+        ]
+      ],
+      "requirement": "",
+      "operation": "INSERT"
+    },
+    {
+      "id": "h446-sql-037",
+      "title": "Remove sold-out flights",
+      "level": 4,
+      "stage": "You Do",
+      "dataset": "flights",
+      "skill": "DELETE",
+      "category": "DELETE",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Delete all flights with zero seats remaining.",
+      "guide": "Remove records from Flights, not the table itself. Seats is numerical; use a single equals.",
+      "starter": "",
+      "answer": "DELETE FROM Flights WHERE Seats = 0",
+      "hint": "Seats is numerical; use a single equals.",
+      "scaffold": [
+        [
+          "1. DELETE FROM — choose the table",
+          "Remove records from Flights, not the table itself.",
+          "DELETE FROM Flights"
+        ],
+        [
+          "2. WHERE — identify only the records to remove",
+          "Seats is numerical; use a single equals.",
+          "WHERE Seats = ___"
+        ]
+      ],
+      "requirement": "",
+      "operation": "DELETE"
+    },
+    {
+      "id": "h446-sql-038",
+      "title": "Remove short films",
+      "level": 4,
+      "stage": "You Do",
+      "dataset": "films",
+      "skill": "DELETE",
+      "category": "DELETE",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Delete all films with running times below 90 minutes.",
+      "guide": "Remove records from Films, not the table itself. Exactly 90 minutes must remain.",
+      "starter": "",
+      "answer": "DELETE FROM Films WHERE Minutes < 90",
+      "hint": "Exactly 90 minutes must remain.",
+      "scaffold": [
+        [
+          "1. DELETE FROM — choose the table",
+          "Remove records from Films, not the table itself.",
+          "DELETE FROM Films"
+        ],
+        [
+          "2. WHERE — identify only the records to remove",
+          "Exactly 90 minutes must remain.",
+          "WHERE Minutes < ___"
+        ]
+      ],
+      "requirement": "",
+      "operation": "DELETE"
+    },
+    {
+      "id": "h446-sql-039",
+      "title": "Remove small pending orders",
+      "level": 4,
+      "stage": "You Do",
+      "dataset": "shop",
+      "skill": "DELETE",
+      "category": "DELETE",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Delete pending orders with a total below 60. Use AND.",
+      "guide": "Remove records from Orders, not the table itself. Both conditions must match.",
+      "starter": "",
+      "answer": "DELETE FROM Orders WHERE Status = 'Pending' AND Total < 60",
+      "hint": "Both conditions must match.",
+      "scaffold": [
+        [
+          "1. DELETE FROM — choose the table",
+          "Remove records from Orders, not the table itself.",
+          "DELETE FROM Orders"
+        ],
+        [
+          "2. WHERE — identify only the records to remove",
+          "Both conditions must match.",
+          "WHERE Status = '___' AND Total < ___"
+        ]
+      ],
+      "requirement": "and",
+      "operation": "DELETE"
+    },
+    {
+      "id": "h446-sql-040",
+      "title": "Remove retired archive",
+      "level": 4,
+      "stage": "You Do",
+      "dataset": "archive",
+      "skill": "DROP",
+      "category": "DROP",
+      "topic": "1.3.2 Databases · Appendix 5d",
+      "prompt": "Drop the Archive table entirely. Keep Products unchanged.",
+      "guide": "DROP removes the entire table, including its records and structure. It is different from DELETE. The Archive table is retired. Products must remain untouched.",
+      "starter": "",
+      "answer": "DROP TABLE Archive",
+      "hint": "The Archive table is retired. Products must remain untouched.",
+      "scaffold": [
+        [
+          "1. DROP TABLE — remove the structure",
+          "DROP removes the entire table, including its records and structure. It is different from DELETE.",
+          "DROP TABLE ___"
+        ],
+        [
+          "2. Identify the target",
+          "The Archive table is retired. Products must remain untouched.",
+          "Archive"
+        ]
+      ],
+      "requirement": "",
+      "operation": "DROP"
     }
-  ]
+  ],
+  "coverage": {
+    "spec": "OCR H446 v2.7 Appendix 5d; 1.3.2 Databases",
+    "counts": {
+      "LIKE and wildcards": 4,
+      "Two-table JOIN": 8,
+      "Three-table JOIN": 4,
+      "SELECT, FROM, WHERE": 4,
+      "AND / OR": 4,
+      "Nested SELECT": 8,
+      "INSERT": 4,
+      "DELETE": 3,
+      "DROP": 1
+    }
+  }
 }
