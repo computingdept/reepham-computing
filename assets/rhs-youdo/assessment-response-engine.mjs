@@ -99,8 +99,8 @@ export function buildResponseStages(record,config,index,{canonicalMarkup}={}){
  const responses=[{title:"Model answer",html:canonical},...group.variants.map(v=>({title:TITLES[v.kind],html:variantMarkup(group,v,policy)}))];
  return {responses,scheme:record.rhs_verified_marking_rule};
 }
-export function mountResponseStepper({card,solution,record,config,index,canonicalMarkup}){
- const {responses,scheme:rule}=buildResponseStages(record,config,index,{canonicalMarkup});
+export function mountResponseStepper({card,solution,record,config,index,canonicalMarkup,preparedStages}){
+ const {responses,scheme:rule}=preparedStages||buildResponseStages(record,config,index,{canonicalMarkup});
  const stepper=document.createElement("div");stepper.className="lesson-stepper assessment-layout";
  const title=document.createElement("h2");title.className="assessment-variant-title";
  const answer=document.createElement("div"),scheme=document.createElement("div");scheme.className="assessment-variant-scheme";
