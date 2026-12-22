@@ -47,6 +47,6 @@ const ids=Array.from({length:320},(_,i)=>i+1).filter(n=>![36,37].includes(n)&&!(
  fs.mkdirSync(out,{recursive:true});fs.writeFileSync(out+"/report.json",JSON.stringify({summary,detail,results},null,2));
  console.log("H446_ORDINARY_CORE_COVERAGE "+JSON.stringify(summary));
  assert.equal(results.length,298);assert.equal(errors.length,0);
- assert.ok(summary.phases.i_do_code.connected>=166);assert.ok(summary.phases.we_do_code.connected>=126);assert.ok(summary.phases.i_do_text.connected>=577);assert.ok(summary.phases.we_do_text.connected>=597);assert.ok(summary.phases.new_learning.connected>=1001);assert.ok(summary.phases.i_do_text.connected+summary.phases.we_do_text.connected>1174);
+ assert.ok(summary.phases.i_do_code.connected>=166);assert.ok(summary.phases.we_do_code.connected>=126);assert.ok(summary.phases.i_do_text.connected>=655);assert.ok(summary.phases.we_do_text.connected>=747);assert.ok(summary.phases.new_learning.connected>=1032);assert.ok(summary.phases.i_do_text.connected+summary.phases.we_do_text.connected>1402);
  for(const name of Object.keys(summary.phases))assert.equal(summary.phases[name].changed.length,0,name+" baseline mutations");
 })().catch(e=>{console.error(e);process.exitCode=1;});
