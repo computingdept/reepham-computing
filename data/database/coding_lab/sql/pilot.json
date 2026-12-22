@@ -146,7 +146,21 @@
       "level": 1,
       "skill": "Single condition",
       "topic": "Text conditions",
-      "dataset": "trophy-trail"
+      "dataset": "trophy-trail",
+      "scaffold": {
+        "select": {
+          "hint": "Choose the 2 output fields named in the question, in the requested order. Separate them with a comma.",
+          "pattern": "SELECT ___, ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Visits. Use its exact name after FROM.",
+          "pattern": "FROM Visits"
+        },
+        "where": {
+          "hint": "The pass must be Staff. Find the PassType field. Text values need single quotation marks.",
+          "pattern": "WHERE PassType = '___'"
+        }
+      }
     },
     {
       "id": "j277-sql-002",
@@ -168,7 +182,21 @@
       "level": 1,
       "skill": "Single condition",
       "topic": "Text conditions",
-      "dataset": "trophy-trail"
+      "dataset": "trophy-trail",
+      "scaffold": {
+        "select": {
+          "hint": "The question asks for one output field. Choose the field named in the question from the list above.",
+          "pattern": "SELECT ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Visits. Use its exact name after FROM.",
+          "pattern": "FROM Visits"
+        },
+        "where": {
+          "hint": "The visitor must have entered the Gallery. Look at Room, not Name.",
+          "pattern": "WHERE Room = '___'"
+        }
+      }
     },
     {
       "id": "j277-sql-003",
@@ -188,7 +216,21 @@
       "level": 2,
       "skill": "Combined conditions",
       "topic": "Text and number conditions",
-      "dataset": "trophy-trail"
+      "dataset": "trophy-trail",
+      "scaffold": {
+        "select": {
+          "hint": "Choose the 2 output fields named in the question, in the requested order. Separate them with a comma.",
+          "pattern": "SELECT ___, ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Visits. Use its exact name after FROM.",
+          "pattern": "FROM Visits"
+        },
+        "where": {
+          "hint": "Find the Gallery visits that happened after minute 30. Both tests must be true; exactly 30 does not count.",
+          "pattern": "WHERE Room = '___' AND Minute > ___"
+        }
+      }
     },
     {
       "id": "j277-sql-004",
@@ -207,7 +249,21 @@
       "level": 3,
       "skill": "Combined conditions",
       "topic": "Multiple AND conditions",
-      "dataset": "trophy-trail"
+      "dataset": "trophy-trail",
+      "scaffold": {
+        "select": {
+          "hint": "Choose the 2 output fields named in the question, in the requested order. Separate them with a comma.",
+          "pattern": "SELECT ___, ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Visits. Use its exact name after FROM.",
+          "pattern": "FROM Visits"
+        },
+        "where": {
+          "hint": "Use Room for the location, Minute for the time and PassType for the pass. All three must match.",
+          "pattern": "WHERE Room = '___' AND Minute > ___ AND PassType = '___'"
+        }
+      }
     },
     {
       "id": "j277-sql-005",
@@ -225,7 +281,21 @@
       "level": 3,
       "skill": "Combined conditions",
       "topic": "Boundary comparisons",
-      "dataset": "trophy-trail"
+      "dataset": "trophy-trail",
+      "scaffold": {
+        "select": {
+          "hint": "The question asks for one output field. Choose the field named in the question from the list above.",
+          "pattern": "SELECT ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Visits. Use its exact name after FROM.",
+          "pattern": "FROM Visits"
+        },
+        "where": {
+          "hint": "The Gallery and Guest requirements still apply. At least 40 includes the visitor arriving at exactly minute 40.",
+          "pattern": "WHERE Room = '___' AND Minute >= ___ AND PassType = '___'"
+        }
+      }
     },
     {
       "id": "j277-sql-006",
@@ -256,7 +326,21 @@
       ],
       "level": 1,
       "skill": "Selecting fields",
-      "topic": "One field"
+      "topic": "One field",
+      "scaffold": {
+        "select": {
+          "hint": "The question asks for one output field. Choose the field named in the question from the list above.",
+          "pattern": "SELECT ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Players. Use its exact name after FROM.",
+          "pattern": "FROM Players"
+        },
+        "where": {
+          "hint": "The question asks for every record, so no filtering is needed. A WHERE clause would restrict the results.",
+          "pattern": "No WHERE clause needed."
+        }
+      }
     },
     {
       "id": "j277-sql-007",
@@ -280,7 +364,21 @@
       ],
       "level": 1,
       "skill": "Single condition",
-      "topic": "Numerical comparisons"
+      "topic": "Numerical comparisons",
+      "scaffold": {
+        "select": {
+          "hint": "Choose the 2 output fields named in the question, in the requested order. Separate them with a comma.",
+          "pattern": "SELECT ___, ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Players. Use its exact name after FROM.",
+          "pattern": "FROM Players"
+        },
+        "where": {
+          "hint": "Goals is a number. More than 10 means use >, not >=.",
+          "pattern": "WHERE Goals > ___"
+        }
+      }
     },
     {
       "id": "j277-sql-008",
@@ -304,7 +402,21 @@
       ],
       "level": 2,
       "skill": "Combined conditions",
-      "topic": "AND"
+      "topic": "AND",
+      "scaffold": {
+        "select": {
+          "hint": "Choose the 2 output fields named in the question, in the requested order. Separate them with a comma.",
+          "pattern": "SELECT ___, ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Players. Use its exact name after FROM.",
+          "pattern": "FROM Players"
+        },
+        "where": {
+          "hint": "Check Position for Forward and Age for the upper limit. Younger than 22 excludes 22; both tests must hold.",
+          "pattern": "WHERE Position = '___' AND Age < ___"
+        }
+      }
     },
     {
       "id": "j277-sql-009",
@@ -333,7 +445,21 @@
       ],
       "level": 3,
       "skill": "Combined conditions",
-      "topic": "OR"
+      "topic": "OR",
+      "scaffold": {
+        "select": {
+          "hint": "Choose the 2 output fields named in the question, in the requested order. Separate them with a comma.",
+          "pattern": "SELECT ___, ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Players. Use its exact name after FROM.",
+          "pattern": "FROM Players"
+        },
+        "where": {
+          "hint": "Position may be Forward or Midfielder. Either value is enough, so use OR rather than AND.",
+          "pattern": "WHERE Position = '___' OR Position = '___'"
+        }
+      }
     },
     {
       "id": "j277-sql-010",
@@ -359,7 +485,21 @@
       ],
       "level": 4,
       "skill": "Combined conditions",
-      "topic": "Mixed AND / OR"
+      "topic": "Mixed AND / OR",
+      "scaffold": {
+        "select": {
+          "hint": "Choose the 2 output fields named in the question, in the requested order. Separate them with a comma.",
+          "pattern": "SELECT ___, ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Players. Use its exact name after FROM.",
+          "pattern": "FROM Players"
+        },
+        "where": {
+          "hint": "Age must be 21 or lower for every player. Put the two alternatives (position or goals) in brackets so the age condition applies to both.",
+          "pattern": "WHERE Age <= ___ AND (Position = '___' OR Goals >= ___)"
+        }
+      }
     },
     {
       "id": "j277-sql-011",
@@ -390,7 +530,21 @@
       ],
       "level": 1,
       "skill": "Selecting fields",
-      "topic": "Multiple fields"
+      "topic": "Multiple fields",
+      "scaffold": {
+        "select": {
+          "hint": "Choose the 2 output fields named in the question, in the requested order. Separate them with a comma.",
+          "pattern": "SELECT ___, ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Films. Use its exact name after FROM.",
+          "pattern": "FROM Films"
+        },
+        "where": {
+          "hint": "The question asks for every record, so no filtering is needed. A WHERE clause would restrict the results.",
+          "pattern": "No WHERE clause needed."
+        }
+      }
     },
     {
       "id": "j277-sql-012",
@@ -413,7 +567,21 @@
       ],
       "level": 1,
       "skill": "Single condition",
-      "topic": "Text conditions"
+      "topic": "Text conditions",
+      "scaffold": {
+        "select": {
+          "hint": "The question asks for one output field. Choose the field named in the question from the list above.",
+          "pattern": "SELECT ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Films. Use its exact name after FROM.",
+          "pattern": "FROM Films"
+        },
+        "where": {
+          "hint": "Look at Genre for SciFi; the genre is text, not a number.",
+          "pattern": "WHERE Genre = '___'"
+        }
+      }
     },
     {
       "id": "j277-sql-013",
@@ -439,7 +607,21 @@
       ],
       "level": 2,
       "skill": "Single condition",
-      "topic": "Boundary comparisons"
+      "topic": "Boundary comparisons",
+      "scaffold": {
+        "select": {
+          "hint": "Choose the 2 output fields named in the question, in the requested order. Separate them with a comma.",
+          "pattern": "SELECT ___, ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Films. Use its exact name after FROM.",
+          "pattern": "FROM Films"
+        },
+        "where": {
+          "hint": "Minutes is numerical. At most 100 means 100 is included.",
+          "pattern": "WHERE Minutes <= ___"
+        }
+      }
     },
     {
       "id": "j277-sql-014",
@@ -461,7 +643,21 @@
       ],
       "level": 3,
       "skill": "Combined conditions",
-      "topic": "AND"
+      "topic": "AND",
+      "scaffold": {
+        "select": {
+          "hint": "Choose the 2 output fields named in the question, in the requested order. Separate them with a comma.",
+          "pattern": "SELECT ___, ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Films. Use its exact name after FROM.",
+          "pattern": "FROM Films"
+        },
+        "where": {
+          "hint": "Genre must be Animation and the duration must be at least 90 minutes. Use AND and an inclusive comparison.",
+          "pattern": "WHERE Genre = '___' AND Minutes >= ___"
+        }
+      }
     },
     {
       "id": "j277-sql-015",
@@ -485,7 +681,21 @@
       ],
       "level": 4,
       "skill": "Combined conditions",
-      "topic": "Mixed AND / OR"
+      "topic": "Mixed AND / OR",
+      "scaffold": {
+        "select": {
+          "hint": "Choose the 2 output fields named in the question, in the requested order. Separate them with a comma.",
+          "pattern": "SELECT ___, ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Films. Use its exact name after FROM.",
+          "pattern": "FROM Films"
+        },
+        "where": {
+          "hint": "Rating must be 12 or lower. A film must also be SciFi or last at most 90 minutes; group these alternatives.",
+          "pattern": "WHERE Rating <= ___ AND (Genre = '___' OR Minutes <= ___)"
+        }
+      }
     },
     {
       "id": "j277-sql-016",
@@ -516,7 +726,21 @@
       ],
       "level": 1,
       "skill": "Selecting fields",
-      "topic": "All fields"
+      "topic": "All fields",
+      "scaffold": {
+        "select": {
+          "hint": "The question asks for every field. SQL uses the wildcard * to select all columns at once.",
+          "pattern": "SELECT *"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Books. Use its exact name after FROM.",
+          "pattern": "FROM Books"
+        },
+        "where": {
+          "hint": "The question asks for every record, so no filtering is needed. A WHERE clause would restrict the results.",
+          "pattern": "No WHERE clause needed."
+        }
+      }
     },
     {
       "id": "j277-sql-017",
@@ -543,7 +767,21 @@
       ],
       "level": 1,
       "skill": "Single condition",
-      "topic": "Text conditions"
+      "topic": "Text conditions",
+      "scaffold": {
+        "select": {
+          "hint": "The question asks for one output field. Choose the field named in the question from the list above.",
+          "pattern": "SELECT ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Books. Use its exact name after FROM.",
+          "pattern": "FROM Books"
+        },
+        "where": {
+          "hint": "Available stores Yes or No as text. Choose Yes to return available books.",
+          "pattern": "WHERE Available = '___'"
+        }
+      }
     },
     {
       "id": "j277-sql-018",
@@ -570,7 +808,21 @@
       ],
       "level": 2,
       "skill": "Single condition",
-      "topic": "Boundary comparisons"
+      "topic": "Boundary comparisons",
+      "scaffold": {
+        "select": {
+          "hint": "Choose the 2 output fields named in the question, in the requested order. Separate them with a comma.",
+          "pattern": "SELECT ___, ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Books. Use its exact name after FROM.",
+          "pattern": "FROM Books"
+        },
+        "where": {
+          "hint": "Pages stores the page count. At least 200 means use an inclusive comparison.",
+          "pattern": "WHERE Pages >= ___"
+        }
+      }
     },
     {
       "id": "j277-sql-019",
@@ -593,7 +845,21 @@
       ],
       "level": 3,
       "skill": "Combined conditions",
-      "topic": "NOT"
+      "topic": "NOT",
+      "scaffold": {
+        "select": {
+          "hint": "Choose the 2 output fields named in the question, in the requested order. Separate them with a comma.",
+          "pattern": "SELECT ___, ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Books. Use its exact name after FROM.",
+          "pattern": "FROM Books"
+        },
+        "where": {
+          "hint": "Available must be Yes. Exclude Science by negating a Genre equality test with NOT.",
+          "pattern": "WHERE Available = '___' AND NOT (Genre = '___')"
+        }
+      }
     },
     {
       "id": "j277-sql-020",
@@ -618,7 +884,21 @@
       ],
       "level": 4,
       "skill": "Combined conditions",
-      "topic": "Mixed AND / OR"
+      "topic": "Mixed AND / OR",
+      "scaffold": {
+        "select": {
+          "hint": "Choose the 2 output fields named in the question, in the requested order. Separate them with a comma.",
+          "pattern": "SELECT ___, ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Books. Use its exact name after FROM.",
+          "pattern": "FROM Books"
+        },
+        "where": {
+          "hint": "Every book must be available. Group the Science genre and minimum page count alternatives so either one is sufficient.",
+          "pattern": "WHERE Available = '___' AND (Genre = '___' OR Pages >= ___)"
+        }
+      }
     },
     {
       "id": "j277-sql-021",
@@ -649,7 +929,21 @@
       ],
       "level": 1,
       "skill": "Selecting fields",
-      "topic": "Multiple fields"
+      "topic": "Multiple fields",
+      "scaffold": {
+        "select": {
+          "hint": "Choose the 2 output fields named in the question, in the requested order. Separate them with a comma.",
+          "pattern": "SELECT ___, ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Products. Use its exact name after FROM.",
+          "pattern": "FROM Products"
+        },
+        "where": {
+          "hint": "The question asks for every record, so no filtering is needed. A WHERE clause would restrict the results.",
+          "pattern": "No WHERE clause needed."
+        }
+      }
     },
     {
       "id": "j277-sql-022",
@@ -675,7 +969,21 @@
       ],
       "level": 1,
       "skill": "Single condition",
-      "topic": "Numerical comparisons"
+      "topic": "Numerical comparisons",
+      "scaffold": {
+        "select": {
+          "hint": "Choose the 2 output fields named in the question, in the requested order. Separate them with a comma.",
+          "pattern": "SELECT ___, ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Products. Use its exact name after FROM.",
+          "pattern": "FROM Products"
+        },
+        "where": {
+          "hint": "Price is numerical. Less than 15 excludes a product priced at exactly 15.",
+          "pattern": "WHERE Price < ___"
+        }
+      }
     },
     {
       "id": "j277-sql-023",
@@ -699,7 +1007,21 @@
       ],
       "level": 2,
       "skill": "Single condition",
-      "topic": "Boundary comparisons"
+      "topic": "Boundary comparisons",
+      "scaffold": {
+        "select": {
+          "hint": "Choose the 2 output fields named in the question, in the requested order. Separate them with a comma.",
+          "pattern": "SELECT ___, ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Products. Use its exact name after FROM.",
+          "pattern": "FROM Products"
+        },
+        "where": {
+          "hint": "Stock stores the quantity. Include products with exactly 10 in stock as well as those with more.",
+          "pattern": "WHERE Stock >= ___"
+        }
+      }
     },
     {
       "id": "j277-sql-024",
@@ -721,7 +1043,21 @@
       ],
       "level": 3,
       "skill": "Combined conditions",
-      "topic": "AND"
+      "topic": "AND",
+      "scaffold": {
+        "select": {
+          "hint": "Choose the 2 output fields named in the question, in the requested order. Separate them with a comma.",
+          "pattern": "SELECT ___, ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Products. Use its exact name after FROM.",
+          "pattern": "FROM Products"
+        },
+        "where": {
+          "hint": "Use Category for Tech, Price for the inclusive maximum and Stock to exclude unavailable products. Join all three tests with AND.",
+          "pattern": "WHERE Category = '___' AND Price <= ___ AND Stock > ___"
+        }
+      }
     },
     {
       "id": "j277-sql-025",
@@ -749,7 +1085,21 @@
       ],
       "level": 4,
       "skill": "Combined conditions",
-      "topic": "Mixed AND / OR"
+      "topic": "Mixed AND / OR",
+      "scaffold": {
+        "select": {
+          "hint": "Choose the 2 output fields named in the question, in the requested order. Separate them with a comma.",
+          "pattern": "SELECT ___, ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Products. Use its exact name after FROM.",
+          "pattern": "FROM Products"
+        },
+        "where": {
+          "hint": "Stock must be greater than zero for every product. Group the low-price and Tech alternatives in brackets.",
+          "pattern": "WHERE Stock > ___ AND (Price <= ___ OR Category = '___')"
+        }
+      }
     },
     {
       "id": "j277-sql-026",
@@ -780,7 +1130,21 @@
       ],
       "level": 1,
       "skill": "Selecting fields",
-      "topic": "One field"
+      "topic": "One field",
+      "scaffold": {
+        "select": {
+          "hint": "The question asks for one output field. Choose the field named in the question from the list above.",
+          "pattern": "SELECT ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Games. Use its exact name after FROM.",
+          "pattern": "FROM Games"
+        },
+        "where": {
+          "hint": "The question asks for every record, so no filtering is needed. A WHERE clause would restrict the results.",
+          "pattern": "No WHERE clause needed."
+        }
+      }
     },
     {
       "id": "j277-sql-027",
@@ -804,7 +1168,21 @@
       ],
       "level": 1,
       "skill": "Single condition",
-      "topic": "Text conditions"
+      "topic": "Text conditions",
+      "scaffold": {
+        "select": {
+          "hint": "Choose the 2 output fields named in the question, in the requested order. Separate them with a comma.",
+          "pattern": "SELECT ___, ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Games. Use its exact name after FROM.",
+          "pattern": "FROM Games"
+        },
+        "where": {
+          "hint": "Genre stores the game type. Racing is a text value, so place it in single quotation marks.",
+          "pattern": "WHERE Genre = '___'"
+        }
+      }
     },
     {
       "id": "j277-sql-028",
@@ -828,7 +1206,21 @@
       ],
       "level": 2,
       "skill": "Single condition",
-      "topic": "Numerical comparisons"
+      "topic": "Numerical comparisons",
+      "scaffold": {
+        "select": {
+          "hint": "Choose the 2 output fields named in the question, in the requested order. Separate them with a comma.",
+          "pattern": "SELECT ___, ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Games. Use its exact name after FROM.",
+          "pattern": "FROM Games"
+        },
+        "where": {
+          "hint": "Score is numerical. A score greater than 80 excludes exactly 80.",
+          "pattern": "WHERE Score > ___"
+        }
+      }
     },
     {
       "id": "j277-sql-029",
@@ -855,7 +1247,21 @@
       ],
       "level": 3,
       "skill": "Combined conditions",
-      "topic": "OR"
+      "topic": "OR",
+      "scaffold": {
+        "select": {
+          "hint": "Choose the 2 output fields named in the question, in the requested order. Separate them with a comma.",
+          "pattern": "SELECT ___, ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Games. Use its exact name after FROM.",
+          "pattern": "FROM Games"
+        },
+        "where": {
+          "hint": "Use Players for the minimum supported players and Genre for Racing. Either condition can be true.",
+          "pattern": "WHERE Players >= ___ OR Genre = '___'"
+        }
+      }
     },
     {
       "id": "j277-sql-030",
@@ -881,7 +1287,21 @@
       ],
       "level": 4,
       "skill": "Combined conditions",
-      "topic": "Mixed AND / OR"
+      "topic": "Mixed AND / OR",
+      "scaffold": {
+        "select": {
+          "hint": "Choose the 2 output fields named in the question, in the requested order. Separate them with a comma.",
+          "pattern": "SELECT ___, ___"
+        },
+        "from": {
+          "hint": "The source table above the editor is called Games. Use its exact name after FROM.",
+          "pattern": "FROM Games"
+        },
+        "where": {
+          "hint": "Players must be at least two. Group the Action genre and minimum score alternatives so both remain subject to the player limit.",
+          "pattern": "WHERE Players >= ___ AND (Genre = '___' OR Score >= ___)"
+        }
+      }
     }
   ],
   "datasets": {
