@@ -1,0 +1,2656 @@
+[
+  {
+    "challenge_id": "j277-90",
+    "language_id": "python",
+    "code": "ITEMS_PER_BOX = 12\nBOXES_PER_CRATE = 5\nitemCount = int(input(\"Items\"))\nfullBoxes = itemCount // ITEMS_PER_BOX\nlooseItems = itemCount % ITEMS_PER_BOX\nfullCrates = fullBoxes // BOXES_PER_CRATE\nremainingBoxes = fullBoxes % BOXES_PER_CRATE\nprint(fullCrates)\nprint(remainingBoxes)\nprint(looseItems)",
+    "starter": "# 1. Define meaningful constants for the number of items per box and boxes per crate. Ask for the number of items.\n\n# 2. Calculate how many full boxes can be packed and how many items are left. Then calculate how many crates can be filled and how many full boxes remain.\n\n# 3. Display the number of full crates, remaining full boxes and loose items on separate lines.\n",
+    "hints": [
+      "Define ITEMS_PER_BOX and BOXES_PER_CRATE as uppercase constants and read the item count.",
+      "Use // for whole-number quotient and % for the remainder, first for boxes and then crates.",
+      "Print full crates, remaining boxes and loose items in the requested order."
+    ],
+    "developmentChecks": [
+      "Check the packing sizes and entered count.",
+      "For 73 items, check that there are 6 full boxes and 1 loose item.",
+      "Check the final output is 1, 1, 1."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "73",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "6",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "1",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "1"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "1"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "1"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "itemCount",
+        "fullBoxes",
+        "looseItems",
+        "fullCrates",
+        "remainingBoxes",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "quotient = 17 // 5\nremainder = 17 % 5",
+        "meaning": "Integer division gives 3; remainder gives 2."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-91",
+    "language_id": "python",
+    "code": "FUEL_PENCE_PER_MILE = 20\nPARKING_PENCE = 300\nPENCE_PER_POUND = 100\nstartMileage = int(input(\"Start mileage\"))\nendMileage = int(input(\"End mileage\"))\ndistanceMiles = endMileage - startMileage\ntotalPence = distanceMiles * FUEL_PENCE_PER_MILE + PARKING_PENCE\nwholePounds = totalPence // PENCE_PER_POUND\nremainingPence = totalPence % PENCE_PER_POUND\nprint(distanceMiles)\nprint(wholePounds)\nprint(remainingPence)",
+    "starter": "# 1. Define constants for fuel cost per mile, parking cost in pence and the number of pence in a pound.\n\n# 2. Ask for the starting and ending mileage readings. Calculate the distance travelled and the total cost in pence.\n\n# 3. Display the distance, whole pounds and remaining pence, in that order.\n",
+    "hints": [
+      "Use uppercase constants for the two costs and pence per pound.",
+      "Subtract the start mileage from the end mileage, then multiply by the fuel rate and add parking.",
+      "Use // and % to split the total pence into whole pounds and remaining pence."
+    ],
+    "developmentChecks": [
+      "Check the constants are 20, 300 and 100.",
+      "For readings 100 and 117, check the cost is 640 pence.",
+      "Check the output is 17, 6, 40."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "100",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "117",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "17",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "640",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "6",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "40",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "17"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "6"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "40"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "startMileage",
+        "endMileage",
+        "distanceMiles",
+        "totalPence",
+        "wholePounds",
+        "remainingPence",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "pounds = pence // 100\nremaining = pence % 100",
+        "meaning": "Split a non-negative amount into quotient and remainder."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-92",
+    "language_id": "python",
+    "code": "FIRST_WEIGHT = 2\nSECOND_WEIGHT = 3\nTHIRD_WEIGHT = 5\nMAXIMUM_POINTS = 200\nfirstScore = int(input(\"First score\"))\nsecondScore = int(input(\"Second score\"))\nthirdScore = int(input(\"Third score\"))\nweightedPoints = firstScore * FIRST_WEIGHT + secondScore * SECOND_WEIGHT + thirdScore * THIRD_WEIGHT\npercentage = (weightedPoints * 100) // MAXIMUM_POINTS\nprint(weightedPoints)\nprint(percentage)",
+    "starter": "# 1. Declare named constants for the three weights and the maximum weighted total.\n\n# 2. Ask for the three task scores and calculate the weighted total.\n\n# 3. Calculate the percentage as a whole number. Display the weighted total followed by the percentage.\n",
+    "hints": [
+      "Name the four constants using uppercase identifiers.",
+      "Read each score as an integer, multiply by its weight and add the products.",
+      "Multiply the weighted total by 100, then use // to round the percentage down."
+    ],
+    "developmentChecks": [
+      "Check the fixed weights and maximum.",
+      "For 10, 15, 20 the weighted total is 165.",
+      "Check the percentage is 82, not 83."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "10",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "15",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "20",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "165",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "82",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "165"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "82"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "firstScore",
+        "secondScore",
+        "thirdScore",
+        "weightedPoints",
+        "percentage",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "percentage = (points * 100) // maximum",
+        "meaning": "Integer floor division for non-negative scores."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-93",
+    "language_id": "python",
+    "code": "JOURNEY_PRICE = 3\nPASS_PRICE = 20\njourneyCount = int(input(\"Journeys\"))\nticketTotal = journeyCount * JOURNEY_PRICE\nif ticketTotal <= PASS_PRICE:\n    print(ticketTotal)\n    print(\"Ticket\")\nelse:\n    print(PASS_PRICE)\n    print(\"Pass\")",
+    "starter": "# 1. Define constants for both prices and input the journey count.\n\n# 2. Calculate the cost of individual tickets.\n\n# 3. Use selection to display the cheaper cost and its label; on equality choose Ticket.\n",
+    "hints": [
+      "Use uppercase constant names for the two prices and read an integer journey count.",
+      "Multiply the count by the individual journey price.",
+      "Use if ticketTotal <= PASS_PRICE: to include equality in the Ticket branch."
+    ],
+    "developmentChecks": [
+      "Check the constants and input.",
+      "For 6 journeys the ticket total is 18.",
+      "Test 6 and 7 journeys to check both paths."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        10
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "7",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "21",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "20"
+        ],
+        [
+          "–",
+          "–",
+          "Pass"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "journeyCount",
+        "ticketTotal",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "if firstCost <= secondCost:\n    print(firstCost)\nelse:\n    print(secondCost)",
+        "meaning": "Choose the smaller cost, including equality."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-94",
+    "language_id": "python",
+    "code": "MINIMUM_RESERVE = 15\ncurrentBalance = int(input(\"Balance\"))\npurchasePrice = int(input(\"Purchase\"))\ndeliveryCost = int(input(\"Delivery\"))\nproposedBalance = currentBalance - purchasePrice - deliveryCost\nprint(proposedBalance)\nif proposedBalance >= MINIMUM_RESERVE:\n    print(\"Approved\")\nelse:\n    print(\"Declined\")",
+    "starter": "# 1. Define a constant for the minimum balance. Ask for the current balance, purchase price and delivery cost.\n\n# 2. Calculate and display the balance that would remain after paying for the purchase and delivery.\n\n# 3. Use selection to display Approved if the remaining balance is at least the minimum, or Declined otherwise.\n",
+    "hints": [
+      "Define MINIMUM_RESERVE and read the three amounts as integers.",
+      "Subtract both costs from the balance, then print the proposed balance.",
+      "Use >= in an if/else to include the minimum reserve in the approved branch."
+    ],
+    "developmentChecks": [
+      "Check that the reserve is 15.",
+      "For 40, 20, 5 the proposed balance is 15.",
+      "Test one pound below the reserve."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "39",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "20",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "14",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "14"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "Declined"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "currentBalance",
+        "purchasePrice",
+        "deliveryCost",
+        "proposedBalance",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "if balance >= LIMIT:\n    print(\"Approved\")",
+        "meaning": "Inclusive lower limit."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-95",
+    "language_id": "python",
+    "code": "WEIGHT_LIMIT_KG = 100\nLENGTH_LIMIT_CM = 150\nfirstLoadKg = int(input(\"First load\"))\nsecondLoadKg = int(input(\"Second load\"))\nlongestParcelCm = int(input(\"Longest parcel\"))\ntotalWeightKg = firstLoadKg + secondLoadKg\nprint(totalWeightKg)\nif (totalWeightKg <= WEIGHT_LIMIT_KG) and (longestParcelCm <= LENGTH_LIMIT_CM):\n    print(\"Small van\")\nelse:\n    print(\"Large van\")",
+    "starter": "# 1. Define constants for both small van limits. Ask for the two load weights and the longest parcel length.\n\n# 2. Calculate and display the total weight.\n\n# 3. Use selection to display Small van if both limits are met, or Large van otherwise.\n",
+    "hints": [
+      "Use uppercase names for both limits and read all measurements as integers.",
+      "Add the two load weights and print the total.",
+      "Combine the two inclusive comparisons with lowercase and in the if condition."
+    ],
+    "developmentChecks": [
+      "Check the limits are 100 and 150.",
+      "For weights 45 and 55, the total is 100.",
+      "Test each limit being exceeded separately."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        11
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "20",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "30",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "151",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "50",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "50"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "Large van"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "firstLoadKg",
+        "secondLoadKg",
+        "longestParcelCm",
+        "totalWeightKg",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "if (weight <= LIMIT) and (length <= MAX_LENGTH):\n    print(\"Fits\")",
+        "meaning": "Both limits must be satisfied."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-96",
+    "language_id": "python",
+    "code": "totalMinutes = 0\nweightedPoints = 0\nfor weekNumber in range(1, 4):\n    practiceMinutes = int(input(\"Minutes\"))\n    totalMinutes = totalMinutes + practiceMinutes\n    weightedPoints = weightedPoints + practiceMinutes * weekNumber\nprint(totalMinutes)\nprint(weightedPoints)",
+    "starter": "# 1. Initialise two meaningfully named totals.\n\n# 2. Use count-controlled iteration to ask for the practice minutes for each of the three weeks. Update both totals, using the week number as the weight for the reward points.\n\n# 3. Display the total practice minutes followed by the reward points.\n",
+    "hints": [
+      "Initialise both totals to zero.",
+      "Use range(1, 4) for weeks 1, 2 and 3. Add minutes to one total and minutes multiplied by the week number to the other.",
+      "Print both totals outside the loop."
+    ],
+    "developmentChecks": [
+      "Check both totals start at zero.",
+      "For 10, 20, 30 check actual minutes 60 and weighted points 140.",
+      "Test all zero inputs."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        3,
+        4,
+        5,
+        6,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "1",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "10",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "10",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "10",
+          "–"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "20",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "30",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "50",
+          "–"
+        ],
+        [
+          "3",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "30",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "60",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "140",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "60"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "140"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "weekNumber",
+        "practiceMinutes",
+        "totalMinutes",
+        "weightedPoints",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "for week in range(1, 4):\n    points = points + minutes * week",
+        "meaning": "The range stop is excluded; accumulate a weighted total."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-97",
+    "language_id": "python",
+    "code": "TARGET_COUNT = 40\nseedlingCount = int(input(\"Starting count\"))\ncycleCount = 0\nwhile seedlingCount < TARGET_COUNT:\n    seedlingCount = seedlingCount * 2\n    cycleCount = cycleCount + 1\nprint(cycleCount)\nprint(seedlingCount)",
+    "starter": "# 1. Define a constant for the target of 40 seedlings and ask for the starting number.\n\n# 2. Initialise a cycle counter and repeatedly double the number of seedlings until the target is reached.\n\n# 3. Display the number of cycles followed by the final number of seedlings.\n",
+    "hints": [
+      "Define TARGET_COUNT and read the positive starting count.",
+      "Set cycleCount to zero; while the count is below target, double it and increment the counter.",
+      "Print cycles then the final count outside the loop."
+    ],
+    "developmentChecks": [
+      "Check the target and initial values.",
+      "Starting at 12 should require two cycles, reaching 48.",
+      "Starting at 40 should require zero cycles."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        4,
+        5,
+        6,
+        4,
+        7,
+        8
+      ],
+      "rows": [
+        [
+          "40",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "12",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "24",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "1",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "48",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "2",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "2"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "48"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "TARGET_COUNT",
+        "seedlingCount",
+        "cycleCount",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "while count < TARGET:\n    count = count * 2\n    cycles = cycles + 1",
+        "meaning": "Update the loop variable and count each iteration."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-98",
+    "language_id": "python",
+    "code": "TOKENS_PER_PRIZE = 4\nPRIZE_LIMIT = 3\ntokensRemaining = int(input(\"Tokens\"))\nprizesDispensed = 0\nwhile (tokensRemaining >= TOKENS_PER_PRIZE) and (prizesDispensed < PRIZE_LIMIT):\n    tokensRemaining = tokensRemaining - TOKENS_PER_PRIZE\n    prizesDispensed = prizesDispensed + 1\nprint(prizesDispensed)\nprint(tokensRemaining)",
+    "starter": "# 1. Define constants for the cost per prize and maximum number of prizes. Ask how many tokens the player has.\n\n# 2. Initialise a prize counter. Use condition-controlled iteration to dispense prizes while the player has enough tokens and has not reached the prize limit.\n\n# 3. Display the number of prizes dispensed followed by the number of tokens left.\n",
+    "hints": [
+      "Define uppercase constants for tokens per prize and the prize limit, then read the tokens.",
+      "Start the prize count at zero. Use while with lowercase and to enforce both conditions. Spend tokens and increment the count inside the loop.",
+      "Print prizes and tokens remaining outside the loop."
+    ],
+    "developmentChecks": [
+      "Check the constants and starting tokens.",
+      "For 9 tokens check two prizes and one token left.",
+      "Test 20 tokens to check the prize limit."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        5,
+        6,
+        7,
+        5,
+        8,
+        9
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "9",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "2"
+        ],
+        [
+          "–",
+          "–",
+          "1"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "tokensRemaining",
+        "prizesDispensed",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "while (tokens >= COST) and (count < LIMIT):\n    tokens = tokens - COST\n    count = count + 1",
+        "meaning": "Stop when either condition is false."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-99",
+    "language_id": "python",
+    "code": "FIRST_PERCENT = 50\nSECOND_PERCENT = 30\nPERCENT_DIVISOR = 100\ngrant = int(input(\"Grant\"))\nfirstAllocation = (grant * FIRST_PERCENT) // PERCENT_DIVISOR\nsecondAllocation = (grant * SECOND_PERCENT) // PERCENT_DIVISOR\nthirdAllocation = grant - firstAllocation - secondAllocation\nallocatedTotal = firstAllocation + secondAllocation + thirdAllocation\nprint(firstAllocation)\nprint(secondAllocation)\nprint(thirdAllocation)\nprint(allocatedTotal)",
+    "starter": "# 1. Ask for the grant. Define named constants for both percentages and the percentage divisor.\n\n# 2. Calculate the first two allocations, rounding each down to whole pounds. Give the third project the remaining money.\n\n# 3. Display the three allocations in project order, followed by their combined total.\n",
+    "hints": [
+      "Use named uppercase constants for both percentages and the divisor; read an integer grant.",
+      "Use // to round each of the first two shares down. Subtract them from the original grant for the third.",
+      "Print all three shares, followed by their sum."
+    ],
+    "developmentChecks": [
+      "Check your fixed values and input.",
+      "Try 17: the first allocations should be 8 and 5.",
+      "Check the third allocation is 4 and the total is 17."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "17",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "8",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "5",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "4",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "17",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "8"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "5"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "4"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "17"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "grant",
+        "firstAllocation",
+        "secondAllocation",
+        "thirdAllocation",
+        "allocatedTotal",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "share = (amount * PERCENT) // 100",
+        "meaning": "Round a non-negative allocation down."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-100",
+    "language_id": "python",
+    "code": "MINUTES_PER_HOUR = 60\nMINUTES_PER_DAY = 1440\nstartHour = int(input(\"Start hour\"))\nstartMinute = int(input(\"Start minute\"))\ndurationMinutes = int(input(\"Duration\"))\ntotalMinutes = startHour * MINUTES_PER_HOUR + startMinute + durationMinutes\ndayOffset = totalMinutes // MINUTES_PER_DAY\nminuteOfDay = totalMinutes % MINUTES_PER_DAY\nfinishHour = minuteOfDay // MINUTES_PER_HOUR\nfinishMinute = minuteOfDay % MINUTES_PER_HOUR\nprint(dayOffset)\nprint(finishHour)\nprint(finishMinute)",
+    "starter": "# 1. Define constants for the number of minutes in an hour and in a day.\n\n# 2. Ask for the starting hour, starting minute and duration. Convert the start time to minutes since midnight and add the duration.\n\n# 3. Calculate and display the number of midnights crossed, the finishing hour and finishing minute on separate lines in that order.\n",
+    "hints": [
+      "Use uppercase constants for 60 minutes per hour and 1440 minutes per day.",
+      "Read the start time and duration as integers; convert the start to minutes and add the duration.",
+      "Use // to find days and hours and % to find the remaining minutes. Print days, hours and minutes."
+    ],
+    "developmentChecks": [
+      "Check that your constants represent 60 and 1440.",
+      "For 23, 50, 25 the total is 1465 minutes.",
+      "Check the output is 1, 0, 15. Test a duration exceeding a day."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "23",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "50",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "25",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "1465",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "1",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "25",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "25",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "1"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "0"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "25"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "startHour",
+        "startMinute",
+        "durationMinutes",
+        "totalMinutes",
+        "dayOffset",
+        "minuteOfDay",
+        "finishHour",
+        "finishMinute",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "hours = minutes // 60\nremainder = minutes % 60",
+        "meaning": "Split a duration into whole hours and remaining minutes."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-101",
+    "language_id": "python",
+    "code": "routeA = input(\"Route A\")\nparcelsA = int(input(\"Parcels A\"))\nrouteB = input(\"Route B\")\nparcelsB = int(input(\"Parcels B\"))\nsavedRoute = routeA\nsavedCount = parcelsA\nrouteA = routeB\nparcelsA = parcelsB\nrouteB = savedRoute\nparcelsB = savedCount\nprint(routeA)\nprint(parcelsA)\nprint(routeB)\nprint(parcelsB)",
+    "starter": "# 1. Ask for route A's name and parcel count, then route B's name and parcel count. Store them using meaningful variable names.\n\n# 2. Use temporary variables to swap both names and parcel counts. Keep each route name with its original count.\n\n# 3. Display the new route A name and count, then the new route B name and count, on four separate lines.\n",
+    "hints": [
+      "Read route names as strings and parcel counts as integers.",
+      "Save the original A name and count in temporary variables. Copy B to A, then copy the saved values to B.",
+      "Print the new A name/count followed by the new B name/count."
+    ],
+    "developmentChecks": [
+      "Enter North, 12, South, 5 and verify the four inputs.",
+      "Check the saved temporary values before replacing A.",
+      "Check the final order is South, 5, North, 12."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "rows": [
+        [
+          "North",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "12",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "South",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "5",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "North",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "12",
+          "–"
+        ],
+        [
+          "South",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "5",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "North",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "12",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "South"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "5"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "North"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "12"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "routeA",
+        "parcelsA",
+        "routeB",
+        "parcelsB",
+        "savedRoute",
+        "savedCount",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "temporary = a\na = b\nb = temporary",
+        "meaning": "Swap two values using a temporary variable."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-102",
+    "language_id": "python",
+    "code": "firstStart = int(input(\"First start\"))\nfirstDuration = int(input(\"First duration\"))\nsecondStart = int(input(\"Second start\"))\nsecondDuration = int(input(\"Second duration\"))\nfirstEnd = firstStart + firstDuration\nsecondEnd = secondStart + secondDuration\nprint(firstEnd)\nprint(secondEnd)\nif (firstStart < secondEnd) and (secondStart < firstEnd):\n    print(\"Clash\")\nelse:\n    print(\"Clear\")",
+    "starter": "# 1. Ask for the start time and duration of each booking, using meaningful variable names.\n\n# 2. Calculate and display the end times for booking 1 and booking 2 in that order.\n\n# 3. Use selection to display Clash if the bookings overlap, or Clear otherwise. If one ends exactly when the other starts, display Clear.\n",
+    "hints": [
+      "Read all four booking values as integers.",
+      "Add each start time and duration, then display both end times.",
+      "Use two strict < comparisons joined by lowercase and. Equal endpoints do not overlap."
+    ],
+    "developmentChecks": [
+      "Check your four input variables.",
+      "For 60, 30, 90, 20 the end times are 90 and 110.",
+      "Test touching and overlapping bookings."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        12
+      ],
+      "rows": [
+        [
+          "60",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "30",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "90",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "20",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "90",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "110",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "90"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "110"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "Clear"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "firstStart",
+        "firstDuration",
+        "secondStart",
+        "secondDuration",
+        "firstEnd",
+        "secondEnd",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "if (startA < endB) and (startB < endA):\n    print(\"Overlap\")",
+        "meaning": "Strict comparisons exclude touching endpoints."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-103",
+    "language_id": "python",
+    "code": "TOLERANCE = 2\nstartingStock = int(input(\"Starting stock\"))\nreceivedCount = int(input(\"Received\"))\nusedCount = int(input(\"Used\"))\nactualStock = int(input(\"Actual stock\"))\nexpectedStock = startingStock + receivedCount - usedCount\ndiscrepancy = actualStock - expectedStock\nprint(expectedStock)\nprint(discrepancy)\nif (discrepancy < 0 - TOLERANCE) or (discrepancy > TOLERANCE):\n    print(\"Check\")\nelse:\n    print(\"OK\")",
+    "starter": "# 1. Define a constant for the allowed discrepancy. Ask for starting stock, items received, items used and actual closing stock.\n\n# 2. Calculate expected closing stock and the difference (actual minus expected). Display both in that order.\n\n# 3. Use selection to display Check if the difference is less than -2 or greater than 2, or OK otherwise.\n",
+    "hints": [
+      "Define TOLERANCE and read the four integer stock values.",
+      "Calculate expected stock, then actual minus expected; print both.",
+      "Use lowercase or between the two strict comparisons so -2 and 2 are allowed."
+    ],
+    "developmentChecks": [
+      "Check the tolerance is 2.",
+      "For 20, 5, 8, 15, expected stock is 17 and discrepancy -2.",
+      "Test both positive and negative discrepancies outside tolerance."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        13
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "20",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "5",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "8",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "15",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "17",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "-2",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "17"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "-2"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "OK"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "startingStock",
+        "receivedCount",
+        "usedCount",
+        "actualStock",
+        "expectedStock",
+        "discrepancy",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "if (difference < -LIMIT) or (difference > LIMIT):\n    print(\"Check\")",
+        "meaning": "Either out-of-range condition triggers a check."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-104",
+    "language_id": "python",
+    "code": "earlierA = int(input(\"A earlier\"))\nlaterA = int(input(\"A later\"))\nearlierB = int(input(\"B earlier\"))\nlaterB = int(input(\"B later\"))\nimprovementA = earlierA - laterA\nimprovementB = earlierB - laterB\nprint(improvementA)\nprint(improvementB)\nif improvementA >= improvementB:\n    print(\"A\")\nelse:\n    print(\"B\")",
+    "starter": "# 1. Ask for the earlier and later race times for each runner, using distinct variable names.\n\n# 2. Calculate earlier time minus later time for each runner. Display A's improvement followed by B's, keeping negative results.\n\n# 3. Display the runner with the larger improvement. Display A if both improvements are equal.\n",
+    "hints": [
+      "Read the four race times as integers using distinct names.",
+      "Subtract each later time from its earlier time and display both differences, even when negative.",
+      "Use >= to select A when the improvements are equal."
+    ],
+    "developmentChecks": [
+      "Check all four inputs.",
+      "For 70, 65, 80, 72, improvements are 5 and 8.",
+      "Check B wins; then test a tie and two negative improvements."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        12
+      ],
+      "rows": [
+        [
+          "70",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "75",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "80",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "82",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "-5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "-2",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "-5"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "-2"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "B"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "earlierA",
+        "laterA",
+        "earlierB",
+        "laterB",
+        "improvementA",
+        "improvementB",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "if improvementA >= improvementB:\n    print(\"A\")",
+        "meaning": "Comparison includes a tie."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-105",
+    "language_id": "python",
+    "code": "DECIMAL_BASE = 10\nremainingNumber = int(input(\"Positive number\"))\ndigitSum = 0\ndigitCount = 0\nwhile remainingNumber > 0:\n    digit = remainingNumber % DECIMAL_BASE\n    digitSum = digitSum + digit\n    digitCount = digitCount + 1\n    remainingNumber = remainingNumber // DECIMAL_BASE\nprint(digitSum)\nprint(digitCount)",
+    "starter": "# 1. Ask for a whole number greater than zero and define a named constant for the decimal base (10).\n\n# 2. Initialise the digit sum and count. Repeatedly extract the last digit, add it to the sum, count it and remove it from the number until no digits remain.\n\n# 3. Display the digit sum followed by the digit count.\n",
+    "hints": [
+      "Define DECIMAL_BASE = 10 and read a positive integer.",
+      "Start sum and count at zero. Inside while remainingNumber > 0:, use % 10 to extract a digit and // 10 to remove it, updating both totals.",
+      "Print digit sum and count after the loop."
+    ],
+    "developmentChecks": [
+      "Check the initial totals are zero.",
+      "For 204, trace the extracted digits 4, 0, 2.",
+      "Check the sum is 6 and the count is 3."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        5,
+        6,
+        7,
+        8,
+        9,
+        5,
+        6,
+        7,
+        8,
+        9,
+        5,
+        10,
+        11
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "204",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "4",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "4",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "1",
+          "–"
+        ],
+        [
+          "20",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "0",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "4",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "2",
+          "–"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "6",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "3",
+          "–"
+        ],
+        [
+          "0",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "6"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "3"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "remainingNumber",
+        "digit",
+        "digitSum",
+        "digitCount",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "digit = number % 10\nnumber = number // 10",
+        "meaning": "Extract and remove the final decimal digit."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-106",
+    "language_id": "python",
+    "code": "previousReading = int(input(\"Day 1\"))\nfor dayNumber in range(2, 5):\n    currentReading = int(input(\"Reading\"))\n    pairTotal = previousReading + currentReading\n    print(pairTotal)\n    previousReading = currentReading",
+    "starter": "# 1. Read the first day's reading before the loop.\n\n# 2. Use a count-controlled loop to read the next three readings. Calculate and output each pair total using the previous and current values.\n\n# 3. Update the previous reading after every pair calculation.\n",
+    "hints": [
+      "Read the first integer before the loop.",
+      "Use range(2, 5) for days 2, 3 and 4. Read the next value and print the pair sum.",
+      "Assign currentReading to previousReading after calculating the pair."
+    ],
+    "developmentChecks": [
+      "Check the first input is stored.",
+      "For 2, 5, 3, 4 check the first total is 7.",
+      "Check the remaining outputs are 8 and 7."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        2,
+        3,
+        4,
+        5,
+        6,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rows": [
+        [
+          "–",
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "7",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "7"
+        ],
+        [
+          "–",
+          "5",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "3",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "3",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "8",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "8"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "4",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "4",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "7",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "7"
+        ],
+        [
+          "–",
+          "4",
+          "–",
+          "–",
+          "–"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "dayNumber",
+        "previousReading",
+        "currentReading",
+        "pairTotal",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "for day in range(2, 5):\n    current = int(input())\n    previous = current",
+        "meaning": "Read exactly three additional values; update the previous value."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-107",
+    "language_id": "python",
+    "code": "BATCH_INCREASE = 2\ntarget = int(input(\"Target\"))\nnextBatchSize = BATCH_INCREASE\ntotalProduced = 0\nbatchCount = 0\nwhile totalProduced < target:\n    totalProduced = totalProduced + nextBatchSize\n    batchCount = batchCount + 1\n    nextBatchSize = nextBatchSize + BATCH_INCREASE\nexcess = totalProduced - target\nprint(batchCount)\nprint(totalProduced)\nprint(excess)",
+    "starter": "# 1. Ask for the target. Declare a constant for the increase in batch size and initialise the production variables.\n\n# 2. Use condition-controlled iteration to add the current batch size to the total, count the batch and increase the next batch size. Stop when the total meets or exceeds the target.\n\n# 3. Display the number of batches, total produced and the amount produced above the target.\n",
+    "hints": [
+      "Define BATCH_INCREASE, read target and initialise the production variables.",
+      "While total is below target, add the current batch, increment the counter and increase nextBatchSize.",
+      "Calculate excess as total minus target, then print count, total and excess."
+    ],
+    "developmentChecks": [
+      "Check initial values.",
+      "For target 7, batches of 2, 4 and 6 produce 12.",
+      "Check the output is 3, 12, 5."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        6,
+        7,
+        8,
+        9,
+        6,
+        7,
+        8,
+        9,
+        6,
+        10,
+        11,
+        12,
+        13
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "7",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "4",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "6",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "2",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "6",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "12",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "3",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "8",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "5",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "3"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "12"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "5"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "target",
+        "nextBatchSize",
+        "totalProduced",
+        "batchCount",
+        "excess",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "while total < target:\n    total = total + batch\n    batch = batch + STEP",
+        "meaning": "Increase the batch size on every iteration."
+      }
+    ]
+  }
+]

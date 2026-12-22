@@ -16,3 +16,6 @@ Six additional variants: 52, 53, 60, 61, 67, 68. Standalone CPython checks: 9 fi
 
 ## Batch 06
 16 more variants: 43, 44, 45, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89. 51/51 standalone CPython output checks passed on equivalent model programs, prompts suppressed and narrative expectations expanded into exact output lines. Trace dimensions and source line bounds checked. Constants and trace headers match. Nested function flowcharts supplied. Preview eligibility now reads pilotIds from the integration module rather than a duplicate HTML list. User confirmed previous sample-file loading. Browser trace marking and OneNote end-to-end remain outstanding. No central database or H446 edits.
+
+## Batch 07
+18 additional variants (90–107). Converted DIV to //, MOD to %, AND/OR to lowercase, constants to uppercase and count-controlled loops to exclusive-stop range. Trace row dimensions and line bounds checked. Standalone executable validator added for exact stored variants and original test cases; its run result is not yet recorded. Challenge 97 inherits the original assumption of a positive starting count (zero would not progress); hold any requirement change for separate source review. Browser trace/OneNote verification outstanding. No central database or H446 edits.
