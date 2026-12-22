@@ -14,7 +14,7 @@ const script=raw.replace(importExpression,"await centralModule()").replace('awai
 const window={},location={search:""},moduleLoads=[];
 const fetch=async url=>{
  const p=new URL(url,"http://localhost/lessons/j277/lesson-155/learn.html").pathname.slice(1);
- const content=p.startsWith("data/database/")?sources[p.split("/").pop().replace(/\.csv$/,"")]:read(p);
+ const content=p.startsWith("data/database/")&&p.endsWith(".csv")?sources[p.split("/").pop().replace(/\.csv$/,"")]:read(p);
  return {ok:typeof content==="string",text:async()=>content,json:async()=>JSON.parse(content)};
 };
 const donow=await import("./central-h446-donow-connection.mjs");
