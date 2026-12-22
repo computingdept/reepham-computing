@@ -1,0 +1,31 @@
+name: H446 original You Do ownership audit
+on:
+  push:
+    branches: [h446-original-youdo-ownership-2026-12-22]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Match original questions and answers to existing inventory records
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 51049667742 --repo "$GITHUB_REPOSITORY" -n youdo-final-placement-audit-H446 -D captured/youdo-final-placement-audit-H446
+          node qa/master-audit-2026/h446-original-youdo-ownership.cjs
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h446-original-youdo-ownership
+          path: qa-output/h446-original-youdo-ownership/
