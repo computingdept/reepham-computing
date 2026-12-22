@@ -61,11 +61,35 @@ h3{font-size:18px}
 @media print{main{max-width:none;padding:0}.editor-action{display:none!important}.task-grid{grid-template-columns:1fr 180px;gap:16px}.story,.check{font-size:12px}h2{font-size:22px}h3{font-size:14px}.visual svg{max-height:115px}table{font-size:11px}}
 
 
-.controls{grid-template-columns:minmax(0,1fr) auto}.language{display:flex;align-items:center;gap:8px}.language select{width:auto;margin:0}.level-description{display:block;font-size:12px;margin-top:4px}.editor-action{width:100%}.preview-list{padding-left:23px;margin:5px 0}.preview-list li{font-size:18px}.source-scroll{overflow:auto}.source-scroll table{table-layout:auto}.source-scroll th:first-child{width:auto}.source-scroll th,.source-scroll td{white-space:nowrap}.task-side{min-width:0}.error{color:#9a3324}.editor-action[aria-disabled=true]{opacity:.5;pointer-events:none}@media(max-width:760px){.controls{grid-template-columns:1fr 1fr}.task-side{max-width:none}.language{flex-wrap:wrap}}</style></head><body><main>
+.controls{grid-template-columns:minmax(0,1fr) auto}.language{display:flex;align-items:center;gap:8px}.language select{width:auto;margin:0}.level-description{display:block;font-size:12px;margin-top:4px}.editor-action{width:100%}.preview-list{padding-left:23px;margin:5px 0}.preview-list li{font-size:18px}.source-scroll{overflow:auto}.source-scroll table{table-layout:auto}.source-scroll th:first-child{width:auto}.source-scroll th,.source-scroll td{white-space:nowrap}.task-side{min-width:0}.error{color:#9a3324}.editor-action[aria-disabled=true]{opacity:.5;pointer-events:none}@media(max-width:760px){.controls{grid-template-columns:1fr 1fr}.task-side{max-width:none}.language{flex-wrap:wrap}}.challenge>.story{margin:12px 0 16px}
+.database-preview{padding:12px 0 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.database-preview>h3{font-size:17px;margin-bottom:10px}
+#tableName{font-weight:500;color:var(--muted);font-size:13px}
+.source-scroll{overflow-x:auto;padding:4px 0 8px}
+.database-row{display:flex;align-items:flex-start;justify-content:center;gap:0;width:max-content;min-width:100%;padding:0 4px}
+.database-card{border:2px solid #285348;border-radius:5px;overflow:hidden;flex:0 0 auto;max-width:100%}
+.database-card h3{background:#e8f0ec;border-bottom:2px solid #285348;font-size:16px;line-height:22px;padding:7px 11px;margin:0;color:#203a31}
+.database-card table{width:auto;min-width:100%;font-size:15px}
+.database-card th,.database-card td{padding:5px 10px;white-space:nowrap;border-right:1px solid #d5dfd9;line-height:1.35}
+.database-card th{font-size:13px;color:#283c33;background:#f5f7f6}
+.database-card th:last-child,.database-card td:last-child{border-right:0}
+.database-card tr:last-child td{border-bottom:0}
+.database-card .primary-key{text-decoration:underline;text-underline-offset:2px}
+.database-card .key-label{display:block;color:#285348;font-size:10px;font-weight:700;line-height:1.2;margin-top:2px}
+.relationship-connector{flex:0 0 50px;width:50px;height:38px;color:#285348;display:block}
+.relationship-space{flex:0 0 24px}
+.key-note{font-size:12px;color:var(--muted);text-align:center;margin:5px 0 0}
+.question-block{margin-top:16px}
+.question-block h3{font-size:17px;margin:0 0 5px}
+.question-block p{font-size:18px;line-height:1.45}
+.question-block mark{background:#ffe493;color:inherit}
+.question-block .editor-action{width:max-content;min-width:220px;margin:16px auto 0}
+@media(max-width:760px){.database-row{justify-content:flex-start}.question-block .editor-action{width:100%}.database-card th,.database-card td{padding:5px 7px}}
+</style></head><body><main>
 <header><a href="./index.html">← Coding Lab</a><span class="course">RHS Computing · H446</span></header>
 <div class="mast"><h1>H446 Coding Lab</h1><label class="language">Language <select id="language"><option value="csharp">C#</option><option value="sql" selected>SQL</option></select></label></div>
 <section class="controls" aria-label="Generate a challenge"><label class="control">Challenge level<select id="level"></select><span id="levelDescription" class="level-description"></span></label><button id="generate" class="primary">New challenge</button></section>
-<article class="challenge" aria-labelledby="title"><p class="eyebrow" id="number" aria-live="polite"></p><h2 id="title">Loading SQL challenges…</h2><div class="task-grid"><div class="task-text"><p class="story" id="scenario"></p><h3>Your SQL must</h3><ul class="preview-list"><li id="prompt"></li></ul></div><div class="task-side"><h3>Source database <span id="tableName"></span></h3><div class="source-scroll" id="source"></div><a class="editor-action" id="startChallenge" aria-disabled="true">Start challenge ↗</a></div></div></article><footer>SQL pilot · Build your skills at your own pace.</footer></main>
+<article class="challenge" aria-labelledby="title"><p class="eyebrow" id="number" aria-live="polite"></p><h2 id="title">Loading SQL challenges…</h2><p class="story" id="scenario"></p><section class="database-preview" aria-label="Source database"><h3>Source database <span id="tableName"></span></h3><div class="source-scroll" id="source"></div><p class="key-note" id="keyNote"></p></section><section class="question-block"><h3>Your SQL must</h3><p id="prompt"></p><a class="editor-action" id="startChallenge" aria-disabled="true">Start challenge ↗</a></section></article><footer>SQL pilot · Build your skills at your own pace.</footer></main>
 <script type="module">
 const $=id=>document.getElementById(id),p=new URLSearchParams(location.search),levels=["","Level 1 – Starter","Level 2 – Developer","Level 3 – Advanced","Level 4 – Expert"],descriptions=["","One table — SELECT and LIKE.","Two tables — INNER JOIN.","Three tables — multiple INNER JOINs.","Nested SELECT, INSERT, DELETE and DROP."];
 const opts=(select,items,desired)=>{select.replaceChildren(...items.map(([v,label,disabled])=>{const o=document.createElement("option");o.value=v;o.textContent=label;o.disabled=!!disabled;return o}));if([...select.options].some(o=>o.value===desired&&!o.disabled))select.value=desired};
@@ -75,10 +99,40 @@ try{
  const res=await fetch("../../../data/database/coding_lab/sql/h446-sql-pilot.json",{cache:"no-cache"});if(!res.ok)throw Error("Question bank HTTP "+res.status);const bank=await res.json();const tasks=bank.tasks;if(!tasks?.length||tasks.some(t=>!t.level||!t.skill||!t.topic))throw Error("Invalid SQL navigation data");
  const seen=new Set();let current=null;
  const eligible=()=>tasks.filter(t=>String(t.level)===$("level").value);
- function show(t){const d=bank.datasets[t.dataset];$("scenario").textContent=d.story;$("tableName").textContent="· "+d.tables.length+" table(s)";renderSource(d);current=t;seen.add(t.id);$("number").textContent="Challenge "+t.id.split("-").pop()+" · "+levels[t.level];$("title").textContent=t.title;$("prompt").textContent=t.prompt;const u=new URL("./sql-pilot.html",location.href);u.searchParams.set("id",t.id);u.searchParams.set("level",$("level").value);if(p.has("return"))u.searchParams.set("return",p.get("return"));$("startChallenge").href=u.href;$("startChallenge").removeAttribute("aria-disabled")}
+ function show(t){const d=bank.datasets[t.dataset];$("scenario").textContent=d.story;$("tableName").textContent="· "+d.tables.length+" table(s)";renderSource(d);current=t;seen.add(t.id);$("number").textContent="Challenge "+t.id.split("-").pop()+" · "+levels[t.level];$("title").textContent=t.title;const command=t.prompt.match(/^\w+/)?.[0]||"";const mark=document.createElement("mark");mark.textContent=command;$("prompt").replaceChildren(mark,document.createTextNode(t.prompt.slice(command.length)));const u=new URL("./sql-pilot.html",location.href);u.searchParams.set("id",t.id);u.searchParams.set("level",$("level").value);if(p.has("return"))u.searchParams.set("return",p.get("return"));$("startChallenge").href=u.href;$("startChallenge").removeAttribute("aria-disabled")}
  function generate(){const pool=eligible();if(!pool.length){$("title").textContent="No challenges for this level";$("prompt").textContent="Choose another level.";$("startChallenge").removeAttribute("href");$("startChallenge").setAttribute("aria-disabled","true");return}let fresh=pool.filter(t=>!seen.has(t.id));if(!fresh.length){pool.forEach(t=>seen.delete(t.id));fresh=pool.filter(t=>t.id!==current?.id);if(!fresh.length)fresh=pool}show(fresh[Math.floor(Math.random()*fresh.length)])}
  opts($("level"),levels.slice(1).map((label,i)=>[String(i+1),label+(tasks.some(t=>t.level===i+1)?"":" (coming soon)"),!tasks.some(t=>t.level===i+1)]),p.get("level")||"1");$("levelDescription").textContent=descriptions[Number($("level").value)];
  $("level").addEventListener("change",()=>{$("levelDescription").textContent=descriptions[Number($("level").value)];generate()});$("generate").addEventListener("click",generate);
- function renderSource(d){const root=$("source");root.replaceChildren();for(const t of d.tables){const h=document.createElement("h3");h.textContent=t.table;const table=document.createElement("table"),head=table.createTHead().insertRow();for(const col of t.columns){const th=document.createElement("th");th.scope="col";th.textContent=col+(t.pk.includes(col)?" (PK)":"")+(t.fk.some(f=>f.field===col)?" (FK)":"");head.append(th)}const body=table.createTBody();for(const row of t.rows){const tr=body.insertRow();for(const val of row)tr.insertCell().textContent=String(val)}root.append(h,table)}}generate();
+ function relationsFor(d){return d.tables.flatMap(t=>t.fk.filter(f=>d.tables.some(p=>p.table===f.table)).map(f=>({parent:f.table,child:t.table,field:f.field,one:t.pk.length===1&&t.pk[0]===f.field})))}
+ function connector(left,right,relations){
+  const matches=relations.filter(r=>(r.parent===left&&r.child===right)||(r.parent===right&&r.child===left));
+  if(!matches.length){const gap=document.createElement("span");gap.className="relationship-space";gap.setAttribute("aria-hidden","true");return gap}
+  const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("class","relationship-connector");svg.setAttribute("viewBox","0 0 50 38");svg.setAttribute("role","img");
+  svg.setAttribute("aria-label",matches.map(r=>r.parent+" to "+r.child+": one to "+(r.one?"one":"many")+" via "+r.field).join("; "));
+  const title=document.createElementNS(ns,"title");title.textContent=svg.getAttribute("aria-label");svg.append(title);
+  const path=document.createElementNS(ns,"path");let line="M0 19 H50";
+  if(matches.some(r=>r.child===left&&!r.one))line+=" M15 19 L0 9 M15 19 L0 29";
+  if(matches.some(r=>r.child===right&&!r.one))line+=" M35 19 L50 9 M35 19 L50 29";
+  path.setAttribute("d",line);path.setAttribute("fill","none");path.setAttribute("stroke","currentColor");path.setAttribute("stroke-width","2");svg.append(path);return svg;
+ }
+ function renderSource(d){
+  const root=$("source"),row=document.createElement("div"),relations=relationsFor(d);row.className="database-row";
+  d.tables.forEach((t,i)=>{
+   if(i)row.append(connector(d.tables[i-1].table,t.table,relations));
+   const card=document.createElement("section"),h=document.createElement("h3");card.className="database-card";h.textContent=t.table;
+   const table=document.createElement("table"),head=table.createTHead().insertRow();
+   for(const col of t.columns){
+    const th=document.createElement("th");th.scope="col";
+    const label=document.createElement("span");label.textContent=col;if(t.pk.includes(col))label.className="primary-key";th.append(label);
+    const keys=[t.pk.includes(col)?"PK":"",t.fk.some(f=>f.field===col)?"FK":""].filter(Boolean);
+    if(keys.length){const k=document.createElement("span");k.className="key-label";k.textContent=keys.join(" · ");th.append(k)}head.append(th);
+   }
+   const body=table.createTBody();for(const record of t.rows){const tr=body.insertRow();for(const val of record)tr.insertCell().textContent=val===null?"NULL":String(val)}
+   card.append(h,table);row.append(card);
+  });
+  root.replaceChildren(row);
+  $("keyNote").textContent="PK = primary key · FK = foreign key"+(relations.length?" · Crow’s foot = many":"");
+ }
+ const chosen=tasks.find(t=>t.id===p.get("id")&&String(t.level)===$("level").value);if(chosen)show(chosen);else generate();
 }catch(e){$("title").textContent="Unable to load SQL challenges";$("prompt").textContent=e.message;$("generate").disabled=true}
 </script></body></html>
