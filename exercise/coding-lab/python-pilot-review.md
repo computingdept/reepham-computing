@@ -19,3 +19,5 @@ Six additional variants: 52, 53, 60, 61, 67, 68. Standalone CPython checks: 9 fi
 
 ## Batch 07
 18 additional variants (90–107). Converted DIV to //, MOD to %, AND/OR to lowercase, constants to uppercase and count-controlled loops to exclusive-stop range. Trace row dimensions and line bounds checked. Standalone executable validator added for exact stored variants and original test cases; its run result is not yet recorded. Challenge 97 inherits the original assumption of a positive starting count (zero would not progress); hold any requirement change for separate source review. Browser trace/OneNote verification outstanding. No central database or H446 edits.
+
+Batch 07 review correction: original challenge 100 development check says 1465 minutes for 23:50 + 25 minutes. Correct value is 1455 (finish 00:15 next day). Python trace and development check corrected; OCR ERL source retained unchanged pending source review.
