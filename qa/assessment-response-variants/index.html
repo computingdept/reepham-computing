@@ -16,35 +16,16 @@
 </div></div></div>
 <nav id="assessment-controls" aria-label="Teaching navigation"><button id="previous" type="button" aria-label="Previous teaching screen">←</button><button id="advance" type="button" aria-label="Next teaching screen">→</button><span id="stage-label" aria-live="polite"></span></nav>
 <script type="module">
-import {parseBank} from "../../assets/rhs-youdo/student-answer-pilot.mjs";
-import {feedbackMarkup,fingerprint} from "../../assets/rhs-youdo/exam-feedback-preview.mjs";
-import {bandedResponseMarkup} from "../../assets/rhs-youdo/banded-response-preview.mjs";
 import {attachAssessmentAnnotations} from "../../assets/rhs-youdo/assessment-annotation-layout.mjs";
+import {RESPONSE_DATA_URL,responseIndex,resolveResponse,loadCanonicalResponse,buildResponseStages} from "../../assets/rhs-youdo/assessment-response-engine.mjs";
 const get=async p=>{const r=await fetch(p,{cache:"no-store"});if(!r.ok)throw Error("Source unavailable: "+p);return r.text();};
 const $=id=>document.getElementById(id);
 try{
- const [j,h,b,o,v]=await Promise.all([get("../../data/exam-questions/j277-rhs-practice-drafts.csv"),get("../../data/exam-questions/h446-rhs-practice-drafts.csv"),get("../../data/exam-questions/banded-response-preview.json"),get("../../data/database/original-model-answer-candidates.json"),get("./variants.json")]);
- const banks=new Map([...parseBank(j),...parseBank(h)]),bands=JSON.parse(b),point=JSON.parse(o).records[2];
- const examples={point:{record:point.record,config:point.config,kind:"point",question:point.source_prompt},pee:{record:banks.get("RHS-J277-015"),config:bands["RHS-J277-015"],kind:"band"},ao:{record:banks.get("RHS-H446-014"),config:bands["RHS-H446-014"],kind:"band"}};
+ const variants=responseIndex(JSON.parse(await get(RESPONSE_DATA_URL)));
+ const [point,pee,ao]=await Promise.all(["H446-116-YD-03","RHS-J277-015","RHS-H446-014"].map(id=>loadCanonicalResponse(variants,id,get)));
+ const examples={point:{...point,kind:"point",question:point.entry.source_prompt},pee:{...pee,kind:"band"},ao:{...ao,kind:"band"}};
+ for(const e of Object.values(examples))e.responseStages=buildResponseStages(e.record,e.config,variants);
  const keys=["point","pee","ao"],stages=["Question","Model answer","Alternative correct answer","Misconception example","Missing evidence example","Mark scheme expanded"];let position=0,renderedKey=null,renderedResponse=null,annotated=false;
- const variants=new Map(JSON.parse(v).groups.map(g=>[g.question_id,g]));
- for(const e of Object.values(examples)){const g=variants.get(e.record.rhs_question_id);if(!g||g.canonical_fingerprint!==fingerprint(e.record))throw Error("Variant source changed; teacher review required: "+e.record.rhs_question_id);}
- const escape=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const labels={P:["P","Point","point"],Example:["E","Evidence / example","example"],Explain:["E","Explain","explain"],AO1:["AO1","Knowledge and understanding","point"],AO2:["AO2","Application","example"],AO3:["AO3","Evaluation","explain"]};
- function variantMarkup(g,x){
-  const spans=[...x.evidence.map(e=>({...e,credit:true})),...x.issues.filter(e=>e.anchor).map(e=>({...e,credit:false}))].map(e=>({...e,pos:x.answer.indexOf(e.anchor)})).sort((a,b)=>a.pos-b.pos);
-  let cursor=0,body="";
-  for(const e of spans){
-   if(e.pos<cursor||x.answer.indexOf(e.anchor,e.pos+e.anchor.length)!==-1)throw Error("Invalid variant anchor");
-   body+=escape(x.answer.slice(cursor,e.pos));
-   if(e.credit&&g.framework==="point"){body+='<span class="rhs-mark-target"><span class="rhs-award-tick" title="'+escape(e.criterion.replaceAll("_"," "))+'">✓</span>'+escape(e.anchor)+'</span>';}
-   else{const l=e.credit?labels[e.criterion]:["×","Misconception: "+e.explanation,"explain"];body+='<span class="rhs-band-teaching-target rhs-band-tone-'+l[2]+'" data-label="'+escape(l[0])+'" title="'+escape(l[1])+'">'+escape(e.anchor)+'</span>';}
-   cursor=e.pos+e.anchor.length;
-  }
-  body+=escape(x.answer.slice(cursor));
-  const notes=x.issues.length?'<div class="rhs-feedback-notes"><p><strong>Review:</strong></p>'+x.issues.map(e=>'<p>'+escape(e.type==="missing"?"Missing: ":"Misconception: ")+escape(e.explanation)+'</p>').join("")+'</div>':"";
-  return '<div class="rhs-feedback-model"><div class="'+(g.framework==="point"?"rhs-feedback-answer":"rhs-unannotated-ink rhs-band-teaching-ink")+'">'+body+'</div>'+notes+'</div>';
- }
  function sizeResponse(){const column=$("response-column");column.style.setProperty("--response-height",Math.max(240,innerHeight-column.getBoundingClientRect().top-78)+"px");}
  window.addEventListener("resize",sizeResponse);
  function show(key,stage=0){
@@ -56,10 +37,10 @@ try{
   $("previous").disabled=position===0;
   $("advance").disabled=position===keys.length*stages.length-1;
   $("stage-label").textContent=stages[stage]+" · "+(stage+1)+"/"+stages.length;
-  const g=variants.get(r.rhs_question_id),variant=stage>=2&&stage<=4?g.variants[stage-2]:stage===5?g.variants[2]:null;
+  const {group:g,policy}=resolveResponse(variants,r),variant=stage>=2&&stage<=4?g.variants[stage-2]:stage===5?g.variants[2]:null;
   const responseKey=key+":"+(variant?.id||"canonical");
   if(renderedResponse!==responseKey){
-  answer.innerHTML=variant?variantMarkup(g,variant):e.kind==="point"?feedbackMarkup(r,e.config,{includeFeedback:false}):bandedResponseMarkup(r,e.config);
+  answer.innerHTML=e.responseStages.responses[stage===0?0:Math.min(stage,4)-1].html;
   answer.querySelector(".rhs-feedback-total")?.remove();
   const scheme=$("schemeContent");scheme.replaceChildren();
   answer.querySelector(".rhs-band-assessment")?.remove();

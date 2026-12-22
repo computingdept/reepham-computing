@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "purpose": "Isolated teacher-review candidates. Canonical question, model and marking guidance remain in existing sources. No automatic grades; point credit is illustrative and banded labels are pedagogical.",
+  "schema_version": 2,
+  "purpose": "Central assessment response extensions keyed by authoritative question ID. Existing question, canonical model and marking guidance remain in their current sources; no duplication. No automatic grading.",
   "groups": [
     {
       "question_id": "H446-116-YD-03",
@@ -146,7 +146,13 @@
           ],
           "review_status": "candidate_teacher_review"
         }
-      ]
+      ],
+      "canonical_source": {
+        "kind": "original_lesson",
+        "path": "data/database/original-model-answer-candidates.json",
+        "id_field": "record_id",
+        "config": "embedded"
+      }
     },
     {
       "question_id": "RHS-J277-015",
@@ -269,7 +275,13 @@
           ],
           "review_status": "candidate_teacher_review"
         }
-      ]
+      ],
+      "canonical_source": {
+        "kind": "exam_bank",
+        "path": "data/exam-questions/j277-rhs-practice-drafts.csv",
+        "id_field": "rhs_question_id",
+        "config": "data/exam-questions/banded-response-preview.json"
+      }
     },
     {
       "question_id": "RHS-H446-014",
@@ -396,7 +408,78 @@
           ],
           "review_status": "candidate_teacher_review"
         }
+      ],
+      "canonical_source": {
+        "kind": "exam_bank",
+        "path": "data/exam-questions/h446-rhs-practice-drafts.csv",
+        "id_field": "rhs_question_id",
+        "config": "data/exam-questions/banded-response-preview.json"
+      }
+    }
+  ],
+  "policies": {
+    "point": {
+      "kind": "point",
+      "heading": "Marking evidence",
+      "labels": []
+    },
+    "PEE": {
+      "kind": "labels",
+      "heading": "Writing scaffold",
+      "labels": [
+        {
+          "key": "P",
+          "short": "P",
+          "name": "Point",
+          "tone": "point"
+        },
+        {
+          "key": "Example",
+          "short": "E",
+          "name": "Evidence / example",
+          "tone": "example"
+        },
+        {
+          "key": "Explain",
+          "short": "E",
+          "name": "Explain",
+          "tone": "explain"
+        }
       ]
+    },
+    "AO": {
+      "kind": "labels",
+      "heading": "Assessment objectives",
+      "labels": [
+        {
+          "key": "AO1",
+          "short": "AO1",
+          "name": "Knowledge and understanding",
+          "tone": "point"
+        },
+        {
+          "key": "AO2",
+          "short": "AO2",
+          "name": "Application",
+          "tone": "example"
+        },
+        {
+          "key": "AO3",
+          "short": "AO3",
+          "name": "Evaluation",
+          "tone": "explain"
+        }
+      ]
+    }
+  },
+  "bindings": [
+    {
+      "lesson_path": "/lessons/h446/lesson-116/",
+      "question_id": "H446-116-YD-03",
+      "source": "original_lesson",
+      "question_index": 2,
+      "expected_question_count": 3,
+      "activation": "teacher_preview"
     }
   ]
 }
