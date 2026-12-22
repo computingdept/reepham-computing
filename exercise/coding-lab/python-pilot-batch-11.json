@@ -1,0 +1,6939 @@
+[
+  {
+    "challenge_id": "j277-228",
+    "language_id": "python",
+    "code": "reference = input(\"Booking reference\")\nif len(reference) == 6:\n    room = reference[0:3]\n    print(room.upper())\nelse:\n    print(\"Invalid length\")",
+    "starter": "# 1. Input the booking reference.\n\n# 2. Check whether it contains exactly six characters.\n\n# 3. If it does, output the uppercase first three characters. Otherwise output Invalid length.\n",
+    "hints": [
+      "Read the reference as text.",
+      "Use len(reference) == 6 in an if statement.",
+      "Slice reference[0:3] and call .upper(); use else: for an invalid length."
+    ],
+    "developmentChecks": [
+      "Enter abC123.",
+      "Try five and seven characters to check both sides of the length rule.",
+      "Check abC123 gives ABC and ABC12 gives Invalid length."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          "abC123",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "True",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "abC",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "ABC"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "reference",
+        "len(reference) == 6",
+        "room",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation for selection."
+      },
+      {
+        "syntax": "first = text[:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded."
+      },
+      {
+        "syntax": "size = len(text)",
+        "meaning": "Use len() to count characters or list elements."
+      },
+      {
+        "syntax": "upperText = text.upper()\nlowerText = text.lower()",
+        "meaning": "Call methods with parentheses; they return new strings."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-229",
+    "language_id": "python",
+    "code": "firstWord = input(\"Player 1 word\")\nsecondWord = input(\"Player 2 word\")\nfirstLength = len(firstWord)\nsecondLength = len(secondWord)\nif firstLength >= secondLength:\n    print(firstWord)\nelse:\n    print(secondWord)",
+    "starter": "# 1. Input both words separately.\n\n# 2. Calculate the length of each word.\n\n# 3. Display the first word if it is at least as long as the second, otherwise display the second.\n",
+    "hints": [
+      "Read both words using input().",
+      "Use len() to store their lengths.",
+      "Compare lengths with >= so the first word wins a tie."
+    ],
+    "developmentChecks": [
+      "Enter PLANE then CAR.",
+      "Check that the stored lengths are 5 and 3.",
+      "Test a tie using CAT and DOG; CAT must be displayed."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rows": [
+        [
+          "PLANE",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "CAR",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "3",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "PLANE"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "firstWord",
+        "secondWord",
+        "firstLength",
+        "secondLength",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation for selection."
+      },
+      {
+        "syntax": "size = len(text)",
+        "meaning": "Use len() to count characters or list elements."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-230",
+    "language_id": "python",
+    "code": "word = input(\"Word\")\nfirst = word[0:1]\nlast = word[-1:]\nif first == last:\n    print(\"Closed\")\nelse:\n    print(\"Open\")",
+    "starter": "# 1. Input a word.\n\n# 2. Extract its first and last characters into separate variables.\n\n# 3. Compare the two characters and display Closed or Open.\n",
+    "hints": [
+      "Read a non-empty word as text.",
+      "Use word[0:1] and word[-1:] to extract the two ends.",
+      "Compare with == and use if/else."
+    ],
+    "developmentChecks": [
+      "Enter RADAR.",
+      "Check the two extracted characters are both R.",
+      "Try RADAR, ROAD and A to check the decision."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rows": [
+        [
+          "RADAR",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "R",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "R",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "Closed"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "word",
+        "first",
+        "last",
+        "first == last",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation for selection."
+      },
+      {
+        "syntax": "first = text[:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-231",
+    "language_id": "python",
+    "code": "word = input(\"Word\")\nresult = \"\"\nindex = 0\nwhile index < len(word):\n    letter = word[index:index + 1]\n    result = result + letter\n    index = index + 2\nprint(result)",
+    "starter": "# 1. Input the word and initialise an empty result and index zero.\n\n# 2. While the index is within the word, extract one character, append it and increase the index by two.\n\n# 3. Display the shortened word after the loop.\n",
+    "hints": [
+      "Set result = \"\" and index = 0.",
+      "Use while index < len(word):; append word[index:index + 1] and increase index by two.",
+      "Print result outside the loop."
+    ],
+    "developmentChecks": [
+      "Enter ABCDE. Check the initial index is 0.",
+      "Trace indices 0, 2 and 4; the result builds A, AC, ACE.",
+      "Check ACE appears once."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        4,
+        5,
+        6,
+        7,
+        4,
+        5,
+        6,
+        7,
+        4,
+        8
+      ],
+      "rows": [
+        [
+          "ABCDE",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "\"\"",
+          "–"
+        ],
+        [
+          "–",
+          "0",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "A",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "A",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "C",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "AC",
+          "–"
+        ],
+        [
+          "–",
+          "4",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "E",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "ACE",
+          "–"
+        ],
+        [
+          "–",
+          "6",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "ACE"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "word",
+        "index",
+        "letter",
+        "result",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "while index < len(word):\n    index = index + 1",
+        "meaning": "Repeat while a condition holds and update the index."
+      },
+      {
+        "syntax": "first = text[:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded."
+      },
+      {
+        "syntax": "size = len(text)",
+        "meaning": "Use len() to count characters or list elements."
+      }
+    ],
+    "traceNote": "Write \"\" for an assigned empty string; a dash indicates no recorded value."
+  },
+  {
+    "challenge_id": "j277-232",
+    "language_id": "python",
+    "code": "word = input(\"Word\")\nfor prefixLength in range(1, len(word) + 1):\n    prefix = word[0:prefixLength]\n    print(prefix)",
+    "starter": "# 1. Input the word.\n\n# 2. Repeat from a length of one up to the full length of the word.\n\n# 3. Display the first characters of the word up to the current length on each line.\n",
+    "hints": [
+      "Read the word as text.",
+      "Use range(1, len(word) + 1) to include the full length.",
+      "Print word[:prefixLength] inside the loop."
+    ],
+    "developmentChecks": [
+      "Enter CAT.",
+      "Check the loop uses lengths 1, 2 and 3.",
+      "Check the three lines are C, CA and CAT."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4,
+        2,
+        3,
+        4
+      ],
+      "rows": [
+        [
+          "CAT",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "C",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "C"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "CA",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "CA"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "CAT",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "CAT"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "word",
+        "prefixLength",
+        "prefix",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "for index in range(0, 3):\n    print(index)",
+        "meaning": "Visit indices 0, 1 and 2; the stop is excluded."
+      },
+      {
+        "syntax": "first = text[:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded."
+      },
+      {
+        "syntax": "size = len(text)",
+        "meaning": "Use len() to count characters or list elements."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-233",
+    "language_id": "python",
+    "code": "word = input(\"Word\")\noriginalLength = len(word)\nfor turn in range(1, originalLength + 1):\n    print(word)\n    first = word[0:1]\n    remainder = word[1:]\n    word = remainder + first",
+    "starter": "# 1. Input a word and store its original length.\n\n# 2. Repeat that many times: display the current word and move its first character to the end.\n\n# 3. Use a single loop and do not print an extra line after the loop.\n",
+    "hints": [
+      "Use input() and len(word) to store the original length.",
+      "Use range(1, originalLength + 1); print the word, then move word[:1] to the end of word[1:].",
+      "Keep print inside the loop only."
+    ],
+    "developmentChecks": [
+      "Enter DOG.",
+      "Trace DOG → OGD → GDO → DOG as the word changes.",
+      "Check only the first three values are printed, with the final DOG not printed again."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        3,
+        4,
+        5,
+        6,
+        7,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "DOG",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "3",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "DOG"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "D",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "OG",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "OGD",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "OGD"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "O",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "GD",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "GDO",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "GDO"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "G",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "DO",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "DOG",
+          "–",
+          "–",
+          "–"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "originalLength",
+        "turn",
+        "word",
+        "first",
+        "remainder",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "for index in range(0, 3):\n    print(index)",
+        "meaning": "Visit indices 0, 1 and 2; the stop is excluded."
+      },
+      {
+        "syntax": "first = text[:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded."
+      },
+      {
+        "syntax": "size = len(text)",
+        "meaning": "Use len() to count characters or list elements."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-234",
+    "language_id": "python",
+    "code": "caption = input(\"Caption\")\nposition = int(input(\"Position\"))\nreplacement = input(\"Replacement\")\nindex = position - 1\nprefix = caption[0:index]\nsuffix = caption[index + 1:]\ncorrected = prefix + replacement + suffix\nprint(corrected)",
+    "starter": "# 1. Ask for the caption, position and replacement character separately.\n\n# 2. Convert the position to an index starting at zero. Extract the text before and after the character to be replaced.\n\n# 3. Join the text before the character, the replacement character and the text after it. Display the corrected caption.\n",
+    "hints": [
+      "Read the caption and replacement as strings, position as int.",
+      "Subtract one from position; use caption[:index] and caption[index + 1:].",
+      "Concatenate prefix, replacement and suffix, then print."
+    ],
+    "developmentChecks": [
+      "Enter COT, 2, A.",
+      "Check the index is 1 and the surrounding strings are C and T.",
+      "Check CAT is displayed and still has three characters."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rows": [
+        [
+          "COT",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "A",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "1",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "C",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "T",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "CAT",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "CAT"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "caption",
+        "position",
+        "replacement",
+        "index",
+        "prefix",
+        "suffix",
+        "corrected",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "first = text[:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-235",
+    "language_id": "python",
+    "code": "pattern = input(\"Pattern\")\nmiddleIndex = len(pattern) // 2\nstartIndex = middleIndex - 1\nsample = pattern[startIndex:startIndex + 3]\nprint(sample.upper())\nprint(startIndex + 1)",
+    "starter": "# 1. Ask for the pattern, which has an odd number of characters.\n\n# 2. Use DIV to calculate the middle index, counting from zero. Calculate the index where the three-character group begins.\n\n# 3. Extract the group and display it in uppercase. On the next line, display its starting position counting from 1.\n",
+    "hints": [
+      "Read the odd-length pattern as a string.",
+      "Use len(pattern) // 2 to get the middle index, then subtract one.",
+      "Slice pattern[startIndex:startIndex + 3], call .upper() and print the one-based starting position."
+    ],
+    "developmentChecks": [
+      "Enter abcde.",
+      "Check middleIndex = 2 and startIndex = 1.",
+      "Check BCD and 2 appear on separate lines."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rows": [
+        [
+          "abcde",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "bcd",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "BCD"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "2"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "pattern",
+        "middleIndex",
+        "startIndex",
+        "sample",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "first = text[:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded."
+      },
+      {
+        "syntax": "size = len(text)",
+        "meaning": "Use len() to count characters or list elements."
+      },
+      {
+        "syntax": "upperText = text.upper()\nlowerText = text.lower()",
+        "meaning": "Call methods with parentheses; they return new strings."
+      },
+      {
+        "syntax": "quotient = 17 // 5\nremainder = 17 % 5",
+        "meaning": "Use // for the integer quotient and % for the remainder."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-236",
+    "language_id": "python",
+    "code": "text = input(\"Text\")\nstartIndex = int(input(\"Start index\"))\nsectionLength = int(input(\"Section length\"))\nafterIndex = startIndex + sectionLength\nprefix = text[0:startIndex]\nsection = text[startIndex:startIndex + sectionLength]\nsuffix = text[afterIndex:]\nprint(prefix + suffix + section)",
+    "starter": "# 1. Ask for the text, starting index and number of characters to move separately.\n\n# 2. Calculate the index immediately after the selected section. Extract the text before the section, the section itself and the text after it.\n\n# 3. Join the text before and after the section, then append the selected section. Display the resulting text.\n",
+    "hints": [
+      "Read text as a string and the two indices/counts as integers.",
+      "Calculate afterIndex and slice text[:startIndex], text[startIndex:afterIndex] and text[afterIndex:].",
+      "Join prefix + suffix + section and print."
+    ],
+    "developmentChecks": [
+      "Enter ABCDEF, 2, 2.",
+      "Check the pieces are AB, CD and EF.",
+      "Check ABEFCD is displayed."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rows": [
+        [
+          "ABCDEF",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "2",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "4",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "AB",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "CD",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "EF",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "ABEFCD"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "text",
+        "startIndex",
+        "sectionLength",
+        "afterIndex",
+        "prefix",
+        "section",
+        "suffix",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "first = text[:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-237",
+    "language_id": "python",
+    "code": "firstClue = input(\"First clue\")\nsecondClue = input(\"Second clue\")\nleftOverlap = firstClue[-2:]\nrightOverlap = secondClue[0:2]\nif leftOverlap.upper() == rightOverlap.upper():\n    remainder = secondClue[2:]\n    print(firstClue + remainder)\nelse:\n    print(\"No join\")",
+    "starter": "# 1. Input both clues separately.\n\n# 2. Extract their overlapping two-character sections and convert those sections to uppercase.\n\n# 3. If the sections match, display the joined clues without repeating the overlap; otherwise display No join.\n",
+    "hints": [
+      "Read both clues as strings.",
+      "Use firstClue[-2:] and secondClue[:2]; compare their .upper() results.",
+      "If equal, concatenate firstClue and secondClue[2:]; otherwise print No join."
+    ],
+    "developmentChecks": [
+      "Enter BlueAB then abCave.",
+      "Check both normalised sections are AB.",
+      "Check BlueABCave is displayed; a different overlap produces No join."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rows": [
+        [
+          "BlueAB",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "abCave",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "AB",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "ab",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "Cave",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "BlueABCave"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "firstClue",
+        "secondClue",
+        "leftOverlap",
+        "rightOverlap",
+        "remainder",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation for selection."
+      },
+      {
+        "syntax": "first = text[:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded."
+      },
+      {
+        "syntax": "upperText = text.upper()\nlowerText = text.lower()",
+        "meaning": "Call methods with parentheses; they return new strings."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-238",
+    "language_id": "python",
+    "code": "label = input(\"Equipment label\")\nprefix = label[0:2]\nseparator = label[2:3]\nending = label[-1:]\nif len(label) == 8 and prefix == \"EQ\" and separator == \"-\" and ending == \"X\":\n    print(label[3:7])\nelse:\n    print(\"Invalid\")",
+    "starter": "# 1. Input a label.\n\n# 2. Extract the two-character prefix, separator and final character.\n\n# 3. Check all three fields and the total length. If valid, output the four-character identifier; otherwise output Invalid.\n",
+    "hints": [
+      "Read the label as text.",
+      "Use label[:2], label[2:3] and label[-1:] to extract the three fields.",
+      "Use len(label) and lowercase and for the four checks; output label[3:7] if valid."
+    ],
+    "developmentChecks": [
+      "Enter EQ-1234X.",
+      "Check the extracted fields are EQ, - and X.",
+      "Check 1234 is displayed. Try an incorrect separator, ending, prefix and length."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rows": [
+        [
+          "EQ-1234X",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "EQ",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "-",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "X",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "1234"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "label",
+        "prefix",
+        "separator",
+        "ending",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation for selection."
+      },
+      {
+        "syntax": "first = text[:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded."
+      },
+      {
+        "syntax": "size = len(text)",
+        "meaning": "Use len() to count characters or list elements."
+      },
+      {
+        "syntax": "valid = (x >= 1) and (x <= 5)\nblocked = not valid",
+        "meaning": "Use True/False and lowercase and, or, not."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-239",
+    "language_id": "python",
+    "code": "headline = input(\"Headline\")\nupperVersion = headline.upper()\nlowerVersion = headline.lower()\nif headline == upperVersion and headline != lowerVersion:\n    print(\"All capitals\")\nelse:\n    print(\"Not all capitals\")",
+    "starter": "# 1. Input the headline.\n\n# 2. Create uppercase and lowercase versions without overwriting the original.\n\n# 3. Compare the original with both versions. Display All capitals only when the original equals the uppercase version and differs from the lowercase version.\n",
+    "hints": [
+      "Read the headline as a string.",
+      "Store headline.upper() and headline.lower() separately.",
+      "Use == and != combined with lowercase and; select the classification."
+    ],
+    "developmentChecks": [
+      "Enter BIG NEWS.",
+      "Check the upper and lower versions are BIG NEWS and big news.",
+      "Check BIG NEWS gives All capitals and Big News gives Not all capitals."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rows": [
+        [
+          "BIG NEWS",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "BIG NEWS",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "big news",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "All capitals"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "headline",
+        "upperVersion",
+        "lowerVersion",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation for selection."
+      },
+      {
+        "syntax": "upperText = text.upper()\nlowerText = text.lower()",
+        "meaning": "Call methods with parentheses; they return new strings."
+      },
+      {
+        "syntax": "valid = (x >= 1) and (x <= 5)\nblocked = not valid",
+        "meaning": "Use True/False and lowercase and, or, not."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-240",
+    "language_id": "python",
+    "code": "message = input(\"Message\")\nindex = 0\nwhile message[index] != \":\":\n    index = index + 1\ndestination = message[0:index]\ndescription = message[index + 1:]\nprint(destination)\nprint(description)",
+    "starter": "# 1. Input the message and initialise the index to zero.\n\n# 2. While the current character is not a colon, increase the index by one.\n\n# 3. Extract the text before the colon and the text after it, then display both on separate lines.\n",
+    "hints": [
+      "Read a message containing a colon and initialise index to zero.",
+      "Use while message[index] != \":\": to advance to the first colon.",
+      "Use message[:index] and message[index + 1:] to extract and display both fields."
+    ],
+    "developmentChecks": [
+      "Enter AB:C.",
+      "Check the index moves from 0 to 1 to 2, then stops.",
+      "Check AB and C are printed. Try a description containing another colon."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        3,
+        4,
+        3,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rows": [
+        [
+          "AB:C",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "0",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "AB",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "C",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "AB"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "C"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "message",
+        "index",
+        "destination",
+        "description",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "while index < len(word):\n    index = index + 1",
+        "meaning": "Repeat while a condition holds and update the index."
+      },
+      {
+        "syntax": "first = text[:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-241",
+    "language_id": "python",
+    "code": "word = input(\"Word\")\nwindowSize = int(input(\"Window size\"))\nlastIndex = len(word) - windowSize\nfor index in range(0, lastIndex + 1):\n    window = word[index:index + windowSize]\n    print(window)",
+    "starter": "# 1. Input the word and window size separately.\n\n# 2. Calculate the last valid starting index.\n\n# 3. Loop from zero to that index, extracting and displaying one group of the chosen size at each position.\n",
+    "hints": [
+      "Read word as a string and windowSize as int.",
+      "Calculate lastIndex = len(word) - windowSize.",
+      "Use range(0, lastIndex + 1); print word[index:index + windowSize] for each position."
+    ],
+    "developmentChecks": [
+      "Enter ABCD then 2.",
+      "Check the last index is 2.",
+      "Check AB, BC and CD appear; a full-length window produces one line."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        4,
+        5,
+        6,
+        4,
+        5,
+        6
+      ],
+      "rows": [
+        [
+          "ABCD",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "AB",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "AB"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "BC",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "BC"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "2",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "CD",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "CD"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "word",
+        "windowSize",
+        "lastIndex",
+        "index",
+        "window",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "for index in range(0, 3):\n    print(index)",
+        "meaning": "Visit indices 0, 1 and 2; the stop is excluded."
+      },
+      {
+        "syntax": "first = text[:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded."
+      },
+      {
+        "syntax": "size = len(text)",
+        "meaning": "Use len() to count characters or list elements."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-242",
+    "language_id": "python",
+    "code": "firstText = input(\"First text\")\nsecondText = input(\"Second text\")\ncombined = \"\"\nfor index in range(0, len(firstText)):\n    firstLetter = firstText[index:index + 1]\n    secondLetter = secondText[index:index + 1]\n    combined = combined + firstLetter + secondLetter\nprint(combined)",
+    "starter": "# 1. Input both strings and initialise the combined result to empty.\n\n# 2. Use a loop to extract the characters at the same index in both strings, appending the first followed by the second.\n\n# 3. Display the combined string after the loop.\n",
+    "hints": [
+      "Read the two equal-length strings and set combined to \"\".",
+      "Use range(len(firstText)); slice one character from each string at index and append both.",
+      "Print combined outside the loop."
+    ],
+    "developmentChecks": [
+      "Enter AB then 12.",
+      "Check the intermediate strings are A1 and A1B2.",
+      "Check that only A1B2 is displayed."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rows": [
+        [
+          "AB",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "12",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "\"\"",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "A",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "A1",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "1",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "B",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "2",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "A1B2",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "A1B2"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "firstText",
+        "secondText",
+        "index",
+        "firstLetter",
+        "secondLetter",
+        "combined",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "for index in range(0, 3):\n    print(index)",
+        "meaning": "Visit indices 0, 1 and 2; the stop is excluded."
+      },
+      {
+        "syntax": "first = text[:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded."
+      },
+      {
+        "syntax": "size = len(text)",
+        "meaning": "Use len() to count characters or list elements."
+      }
+    ],
+    "traceNote": "Write \"\" for an assigned empty string; a dash indicates no recorded value."
+  },
+  {
+    "challenge_id": "j277-243",
+    "language_id": "python",
+    "code": "firstClip = input(\"First clip\")\nsecondClip = input(\"Second clip\")\ncut = int(input(\"Cut position\"))\nfirstPrefix = firstClip[0:cut]\nsecondPrefix = secondClip[0:cut]\nfirstTail = firstClip[cut:]\nsecondTail = secondClip[cut:]\nprint(firstPrefix + secondTail)\nprint(secondPrefix + firstTail)",
+    "starter": "# 1. Ask for both clip strings and the cut position separately.\n\n# 2. Use the cut position and each string's length to extract the text before and after the cut.\n\n# 3. Join the starting text of each clip to the ending text of the other clip. Display the two results on separate lines, first clip first.\n",
+    "hints": [
+      "Read the two clip strings and the integer cut position.",
+      "Use [:cut] for each prefix and [cut:] for each tail.",
+      "Combine the first prefix with the second tail, then vice versa."
+    ],
+    "developmentChecks": [
+      "Enter ABCDE, XYZ, 2.",
+      "Check AB, CDE, XY and Z are extracted correctly.",
+      "Check ABZ and XYCDE appear on separate lines."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "rows": [
+        [
+          "ABCDE",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "XYZ",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "2",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "AB",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "XY",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "CDE",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "Z",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "ABZ"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "XYCDE"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "firstClip",
+        "secondClip",
+        "cut",
+        "firstPrefix",
+        "secondPrefix",
+        "firstTail",
+        "secondTail",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "first = text[:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-244",
+    "language_id": "python",
+    "code": "timeCode = input(\"Elapsed time\")\nhours = timeCode[0:2]\nminutes = timeCode[2:4]\nseconds = timeCode[4:6]\nformatted = hours + \":\" + minutes + \":\" + seconds\ntotalSeconds = int(hours) * 3600 + int(minutes) * 60 + int(seconds)\nprint(formatted)\nprint(totalSeconds)",
+    "starter": "# 1. Input a valid six-digit time as text.\n\n# 2. Extract the hours, minutes and seconds as three two-character strings.\n\n# 3. Display the formatted time with colons, then cast the fields and calculate and display total seconds.\n",
+    "hints": [
+      "Keep the six-digit time as text.",
+      "Use [0:2], [2:4] and [4:6] to retain leading zeros.",
+      "Join text fields with colons; use int() for the seconds calculation and print both."
+    ],
+    "developmentChecks": [
+      "Enter 010203.",
+      "Check the fields are 01, 02 and 03.",
+      "Check 01:02:03 and 3723 appear on separate lines."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rows": [
+        [
+          "010203",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "01",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "02",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "03",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "01:02:03",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "3723",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "01:02:03"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "3723"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "timeCode",
+        "hours",
+        "minutes",
+        "seconds",
+        "formatted",
+        "totalSeconds",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "first = text[:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-245",
+    "language_id": "python",
+    "code": "packed = input(\"Packed names\")\nfirstLength = int(packed[0:1])\nfirstName = packed[1:1 + firstLength]\nsecondLengthIndex = firstLength + 1\nsecondLength = int(packed[secondLengthIndex:secondLengthIndex + 1])\nsurname = packed[secondLengthIndex + 1:secondLengthIndex + 1 + secondLength]\nprint(surname.upper() + \", \" + firstName.lower())\nprint(firstLength + secondLength)",
+    "starter": "# 1. Ask for the packed text. Extract the first length digit and the first name.\n\n# 2. Calculate the index of the second length digit. Extract that digit and the surname.\n\n# 3. Display the surname in uppercase, a comma and space, and the first name in lowercase. On the next line, display the total number of letters in both names.\n",
+    "hints": [
+      "Read packed as text; cast packed[:1] to int and slice the first name.",
+      "Find the second length index, cast its digit and slice the surname using the calculated length.",
+      "Use .upper() and .lower() with the required punctuation; print the sum of lengths."
+    ],
+    "developmentChecks": [
+      "Enter 3Ada4Lane and check firstLength = 3 and firstName = Ada.",
+      "Check secondLengthIndex = 4 and secondLength = 4.",
+      "Check LANE, ada and 7 appear on separate lines."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rows": [
+        [
+          "3Ada4Lane",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Ada",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "4",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "4",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "Lane",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "LANE, ada"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "7"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "packed",
+        "firstLength",
+        "firstName",
+        "secondLengthIndex",
+        "secondLength",
+        "surname",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "first = text[:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded."
+      },
+      {
+        "syntax": "upperText = text.upper()\nlowerText = text.lower()",
+        "meaning": "Call methods with parentheses; they return new strings."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-246",
+    "language_id": "python",
+    "code": "reference = input(\"Reference\")\nfirstDigit = int(reference[0:1])\nsecondDigit = int(reference[1:2])\nthirdDigit = int(reference[2:3])\nfourthDigit = int(reference[3:4])\nsupplied = int(reference[4:5])\nweightedTotal = firstDigit * 3 + secondDigit + thirdDigit * 3 + fourthDigit\ncheckDigit = weightedTotal % 10\nif checkDigit == supplied:\n    print(reference[0:4])\nelse:\n    print(\"Invalid\")",
+    "starter": "# 1. Ask for the five-digit reference as text. Extract and cast each of the five digits to an integer.\n\n# 2. Calculate the weighted total using the stated rule, then use MOD 10 to obtain the expected check digit.\n\n# 3. Display the first four characters of the original reference unchanged if the check digit matches, or Invalid otherwise.\n",
+    "hints": [
+      "Keep the reference as text and use int() on each one-character slice.",
+      "Calculate the weighted total and use % 10 for the check digit.",
+      "Use if/else to output reference[:4] unchanged if the check matches."
+    ],
+    "developmentChecks": [
+      "Enter 01234 and check the extracted digits.",
+      "Check the weighted total is 10 and its remainder is 0.",
+      "Try 01230 (outputs 0123) and 01234 (Invalid)."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rows": [
+        [
+          "01230",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "0",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "1",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "2",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "3",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "0",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "10",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "0123"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "reference",
+        "firstDigit",
+        "secondDigit",
+        "thirdDigit",
+        "fourthDigit",
+        "supplied",
+        "weightedTotal",
+        "checkDigit",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation for selection."
+      },
+      {
+        "syntax": "first = text[:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded."
+      },
+      {
+        "syntax": "quotient = 17 // 5\nremainder = 17 % 5",
+        "meaning": "Use // for the integer quotient and % for the remainder."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-247",
+    "language_id": "python",
+    "code": "firstPattern = input(\"First pattern\")\nsecondPattern = input(\"Second pattern\")\ndoubled = firstPattern + firstPattern\nrotationZero = doubled[0:4]\nrotationOne = doubled[1:5]\nrotationTwo = doubled[2:6]\nrotationThree = doubled[3:7]\nif secondPattern == rotationZero or secondPattern == rotationOne or secondPattern == rotationTwo or secondPattern == rotationThree:\n    print(\"Equivalent\")\nelse:\n    print(\"Different\")",
+    "starter": "# 1. Input both four-character patterns separately.\n\n# 2. Build a doubled copy of the first pattern and extract all four length-four windows beginning at indices 0, 1, 2 and 3.\n\n# 3. If the second pattern equals any candidate, display Equivalent; otherwise display Different.\n",
+    "hints": [
+      "Read both patterns as strings.",
+      "Double firstPattern, then use slices [0:4], [1:5], [2:6], [3:7].",
+      "Combine the four equality comparisons with lowercase or in an if/else."
+    ],
+    "developmentChecks": [
+      "Enter ABCD then CDAB.",
+      "Check candidates ABCD, BCDA, CDAB and DABC.",
+      "Check CDAB is Equivalent and ACBD is Different."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "rows": [
+        [
+          "ABCD",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "CDAB",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "ABCDABCD",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "ABCD",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "BCDA",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "CDAB",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "DABC",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "Equivalent"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "firstPattern",
+        "secondPattern",
+        "doubled",
+        "rotationZero",
+        "rotationOne",
+        "rotationTwo",
+        "rotationThree",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation for selection."
+      },
+      {
+        "syntax": "first = text[:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded."
+      },
+      {
+        "syntax": "valid = (x >= 1) and (x <= 5)\nblocked = not valid",
+        "meaning": "Use True/False and lowercase and, or, not."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-248",
+    "language_id": "python",
+    "code": "original = input(\"Original code\")\nedited = input(\"Edited code\")\nfirst = original[0:1]\nsecond = original[1:2]\nthird = original[2:3]\nfourth = original[3:4]\nswapLeft = second + first + third + fourth\nswapMiddle = first + third + second + fourth\nswapRight = first + second + fourth + third\nif edited != original and (edited == swapLeft or edited == swapMiddle or edited == swapRight):\n    print(\"One swap\")\nelse:\n    print(\"Other\")",
+    "starter": "# 1. Input the two four-character codes.\n\n# 2. Construct all three possible adjacent-swap results of the first code.\n\n# 3. Check that the second code differs from the first and matches at least one candidate. Display One swap or Other.\n",
+    "hints": [
+      "Read both four-character codes as strings.",
+      "Use one-character slices and concatenation to build the three adjacent swaps.",
+      "Combine the inequality and grouped equality comparisons using lowercase and/or."
+    ],
+    "developmentChecks": [
+      "Enter ABCD then ACBD.",
+      "Check the candidates are BACD, ACBD and ABDC.",
+      "Check ACBD gives One swap, ABCD gives Other and DCBA gives Other."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "rows": [
+        [
+          "ABCD",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "ACBD",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "A",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "B",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "C",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "D",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "BACD",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "ACBD",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "ABDC",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "One swap"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "original",
+        "edited",
+        "first",
+        "second",
+        "third",
+        "fourth",
+        "swapLeft",
+        "swapMiddle",
+        "swapRight",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation for selection."
+      },
+      {
+        "syntax": "first = text[:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded."
+      },
+      {
+        "syntax": "valid = (x >= 1) and (x <= 5)\nblocked = not valid",
+        "meaning": "Use True/False and lowercase and, or, not."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-249",
+    "language_id": "python",
+    "code": "word = input(\"Word\")\nword = word.upper()\npairCount = len(word) // 2\nmatches = True\nfor index in range(0, pairCount):\n    leftLetter = word[index:index + 1]\n    rightLetter = word[len(word) - 1 - index:len(word) - 1 - index + 1]\n    matches = matches and (leftLetter == rightLetter)\nprint(matches)",
+    "starter": "# 1. Ask for the word, convert it to uppercase and initialise a Boolean match flag to true.\n\n# 2. Loop through the first half of the word. Compare each character with the character the same distance from the opposite end, combining each comparison with the flag using AND.\n\n# 3. Display the final Boolean flag.\n",
+    "hints": [
+      "Read word, call .upper() and initialise matches = True.",
+      "Use len(word) // 2 and range(pairCount); compare opposite characters, using lowercase and to update the flag.",
+      "Print matches once after the loop; Python prints True or False."
+    ],
+    "developmentChecks": [
+      "Enter Level and check the normalised word is LEVEL.",
+      "Check two pairs are compared: L/L and E/E.",
+      "Check True for Level and False for LeVer."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "rows": [
+        [
+          "Level",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "LEVEL",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "L",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "L",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "1",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "E",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "E",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "True"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "word",
+        "pairCount",
+        "index",
+        "leftLetter",
+        "rightLetter",
+        "matches",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "for index in range(0, 3):\n    print(index)",
+        "meaning": "Visit indices 0, 1 and 2; the stop is excluded."
+      },
+      {
+        "syntax": "first = text[:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded."
+      },
+      {
+        "syntax": "size = len(text)",
+        "meaning": "Use len() to count characters or list elements."
+      },
+      {
+        "syntax": "upperText = text.upper()\nlowerText = text.lower()",
+        "meaning": "Call methods with parentheses; they return new strings."
+      },
+      {
+        "syntax": "valid = (x >= 1) and (x <= 5)\nblocked = not valid",
+        "meaning": "Use True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "quotient = 17 // 5\nremainder = 17 % 5",
+        "meaning": "Use // for the integer quotient and % for the remainder."
+      }
+    ],
+    "expectedOutputOverrides": {
+      "Level": "True",
+      "AA": "True",
+      "AB": "False",
+      "LeVer": "False",
+      "abBA": "True",
+      "ABCA": "False"
+    }
+  },
+  {
+    "challenge_id": "j277-250",
+    "language_id": "python",
+    "code": "firstRoute = input(\"First route\")\nsecondRoute = input(\"Second route\")\nfirstRoute = firstRoute + \"#\"\nsecondRoute = secondRoute + \"!\"\nindex = 0\nwhile firstRoute[index] == secondRoute[index]:\n    index = index + 1\nprint(index)",
+    "starter": "# 1. Ask for both route codes. Append # to the first and ! to the second as sentinel characters.\n\n# 2. Set the index to zero. Increase it while the characters at that index in both strings match.\n\n# 3. Display the final index, which is the number of matching characters at the start of both codes.\n",
+    "hints": [
+      "Read both routes and append the two different sentinel characters.",
+      "Set index = 0 and compare the characters at index in a while loop; increment while equal.",
+      "Print the final index outside the loop."
+    ],
+    "developmentChecks": [
+      "Enter AB12 and AB9. Check the extended values are AB12# and AB9!.",
+      "Trace index 0, 1, 2; the comparison stops at index 2.",
+      "Test identical codes, a shorter prefix and codes differing at index 0."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        6,
+        7,
+        6,
+        8
+      ],
+      "rows": [
+        [
+          "AB12",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "AB9",
+          "–",
+          "–"
+        ],
+        [
+          "AB12#",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "AB9!",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "1",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "2",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "2"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "firstRoute",
+        "secondRoute",
+        "index",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "while index < len(word):\n    index = index + 1",
+        "meaning": "Repeat while a condition holds and update the index."
+      },
+      {
+        "syntax": "first = text[:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-251",
+    "language_id": "python",
+    "code": "encoded = input(\"Encoded message\")\nalphabet = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\ndecoded = \"\"\npairCount = len(encoded) // 2\nfor pairNumber in range(0, pairCount):\n    digitPair = encoded[pairNumber * 2:pairNumber * 2 + 2]\n    letterNumber = int(digitPair)\n    letter = alphabet[letterNumber - 1:letterNumber - 1 + 1]\n    decoded = decoded + letter\nprint(decoded)",
+    "starter": "# 1. Ask for the encoded message. Initialise an empty decoded string and a lookup string containing the alphabet.\n\n# 2. Calculate the number of two-digit groups. Loop through the groups, extracting each pair, casting it to an integer and subtracting 1 to obtain its alphabet index.\n\n# 3. Extract the letter at that index and append it to the decoded string. Display the decoded message once, after the loop.\n",
+    "hints": [
+      "Read encoded as text; initialise alphabet and decoded = \"\".",
+      "Use len(encoded) // 2 and range(pairCount); slice each two-digit pair, cast with int(), and subtract one for the alphabet index.",
+      "Extract the letter, append it, and print decoded outside the loop."
+    ],
+    "developmentChecks": [
+      "Enter 030120 and check there are three pairs.",
+      "Check 03, 01 and 20 become indices 2, 0 and 19, giving C, A and T.",
+      "Check CAT is the only final output."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        5,
+        6,
+        7,
+        8,
+        9,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rows": [
+        [
+          "030120",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "\"\"",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "03",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "C",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "C",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "1",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "01",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "A",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "CA",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "2",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "20",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "20",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "T",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "CAT",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "CAT"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "encoded",
+        "pairCount",
+        "pairNumber",
+        "digitPair",
+        "letterNumber",
+        "letter",
+        "decoded",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "for index in range(0, 3):\n    print(index)",
+        "meaning": "Visit indices 0, 1 and 2; the stop is excluded."
+      },
+      {
+        "syntax": "first = text[:2]\nrest = text[2:]\nlast = text[-1:]",
+        "meaning": "Slice strings; the stop index is excluded."
+      },
+      {
+        "syntax": "size = len(text)",
+        "meaning": "Use len() to count characters or list elements."
+      },
+      {
+        "syntax": "quotient = 17 // 5\nremainder = 17 % 5",
+        "meaning": "Use // for the integer quotient and % for the remainder."
+      }
+    ],
+    "traceNote": "Write \"\" for an assigned empty string; a dash indicates no recorded value."
+  },
+  {
+    "challenge_id": "j277-252",
+    "language_id": "python",
+    "code": "stock = [None] * 3\nstock[0] = 5\nstock[1] = 8\nstock[2] = 3\nshelf = int(input(\"Shelf index\"))\nadded = int(input(\"Quantity to add\"))\nstock[shelf] = stock[shelf] + added\nprint(stock[shelf])",
+    "starter": "# 1. Create a three-element array containing 5, 8 and 3.\n\n# 2. Input the shelf index and number to add.\n\n# 3. Add the quantity to the selected element and display its new value.\n",
+    "hints": [
+      "Create a three-element list, then assign the three values at indices 0–2.",
+      "Read shelf and added as integers.",
+      "Use stock[shelf] = stock[shelf] + added, then print the updated element."
+    ],
+    "developmentChecks": [
+      "Temporarily print stock[1]; check it is 8.",
+      "Enter 1 and 4.",
+      "Check the updated quantity is 12."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "5",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "8",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "3",
+          "–"
+        ],
+        [
+          "1",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "4",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "12",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "12"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "shelf",
+        "added",
+        "stock[0]",
+        "stock[1]",
+        "stock[2]",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-253",
+    "language_id": "python",
+    "code": "performers = [None] * 2\nperformers[0] = input(\"First name\")\nperformers[1] = input(\"Second name\")\nsavedName = performers[0]\nperformers[0] = performers[1]\nperformers[1] = savedName\nprint(performers[0])\nprint(performers[1])",
+    "starter": "# 1. Declare a two-element array and input the two names into its elements.\n\n# 2. Use a temporary variable to swap the elements.\n\n# 3. Display both names in their new order.\n",
+    "hints": [
+      "Create a two-element list and fill the positions using input().",
+      "Save performers[0] in a temporary variable before swapping.",
+      "Print the two elements separately."
+    ],
+    "developmentChecks": [
+      "Enter Ada then Ben. Check the original order.",
+      "Temporarily display the saved name; it should be Ada.",
+      "Check Ben then Ada appear on separate lines."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "Ada",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "Ben",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Ada",
+          "–"
+        ],
+        [
+          "Ben",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "Ada",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Ben"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Ada"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "performers[0]",
+        "performers[1]",
+        "savedName",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-254",
+    "language_id": "python",
+    "code": "prices = [None] * 3\nprices[0] = 4\nprices[1] = 7\nprices[2] = 9\nfirstChoice = int(input(\"First activity\"))\nsecondChoice = int(input(\"Second activity\"))\ntotal = prices[firstChoice - 1] + prices[secondChoice - 1]\nprint(total)",
+    "starter": "# 1. Store the three prices in an array.\n\n# 2. Input two activity numbers from 1 to 3.\n\n# 3. Look up both prices using the correct indices, add and display them.\n",
+    "hints": [
+      "Create a three-element list and assign the prices.",
+      "Read both activity numbers as integers from 1 to 3.",
+      "Subtract one from each choice to obtain its index; add the prices and print."
+    ],
+    "developmentChecks": [
+      "Check prices[0] is 4.",
+      "Enter activity numbers 1 and 3.",
+      "Check the combined price is 13."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "13",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "13"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "firstChoice",
+        "secondChoice",
+        "total",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-255",
+    "language_id": "python",
+    "code": "routes = [None] * 3\nroutes[0] = \"Coast\"\nroutes[1] = \"City\"\nroutes[2] = \"Village\"\nindex = int(input(\"Route index\"))\nif index >= 0 and index <= 2:\n    print(routes[index])\nelse:\n    print(\"Invalid index\")",
+    "starter": "# 1. Store the three route names in an array.\n\n# 2. Input a whole-number index.\n\n# 3. If the index is between 0 and 2 inclusive, display the corresponding name; otherwise display Invalid index.\n",
+    "hints": [
+      "Create a three-element list and assign each route name.",
+      "Read an integer index.",
+      "Check 0 <= index and index <= 2 before indexing; Python negative indices otherwise refer to the end of a list."
+    ],
+    "developmentChecks": [
+      "Check routes[0] is Coast.",
+      "Enter 2 and then -1 in separate runs.",
+      "Check 2 gives Village and -1 or 3 gives Invalid index."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "City"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "index",
+        "index valid",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation for selection."
+      },
+      {
+        "syntax": "valid = (x >= 1) and (x <= 5)\nblocked = not valid",
+        "meaning": "Use True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-256",
+    "language_id": "python",
+    "code": "times = [None] * 2\ntimes[0] = int(input(\"First time\"))\ntimes[1] = int(input(\"Second time\"))\nif times[0] <= times[1]:\n    print(times[0])\nelse:\n    print(times[1])",
+    "starter": "# 1. Declare a two-element array and input the two times.\n\n# 2. Compare the values at indices 0 and 1.\n\n# 3. Display the smaller value, or the first value when equal.\n",
+    "hints": [
+      "Create a two-element list and read both times into it using int().",
+      "Use times[0] <= times[1] in the if condition.",
+      "Print the chosen value, including the first in a tie."
+    ],
+    "developmentChecks": [
+      "Enter 30 and 28. Check both values are stored.",
+      "Check the comparison is False.",
+      "Check 28 appears; try equal times too."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "30",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "28",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "False",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "28"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "times[0]",
+        "times[1]",
+        "comparison",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation for selection."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-257",
+    "language_id": "python",
+    "code": "colours = [None] * 4\ncolours[0] = \"Red\"\ncolours[1] = \"Blue\"\ncolours[2] = \"Blue\"\ncolours[3] = \"Green\"\nindex = int(input(\"First panel index\"))\nif colours[index] == colours[index + 1]:\n    print(\"Same\")\nelse:\n    print(\"Different\")",
+    "starter": "# 1. Store the four colours in an array.\n\n# 2. Input a valid index from 0 to 2.\n\n# 3. Compare the colour at that index with the colour at index + 1; display Same or Different.\n",
+    "hints": [
+      "Create the four-element list and assign each colour.",
+      "Read an integer index between 0 and 2.",
+      "Compare colours[index] and colours[index + 1] with == and select the message."
+    ],
+    "developmentChecks": [
+      "Check colours[1] and colours[2] both contain Blue.",
+      "Enter index 1.",
+      "Check 1 gives Same and 0 or 2 gives Different."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "Blue",
+          "Blue",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Same"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "index",
+        "colours[index]",
+        "colours[index + 1]",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation for selection."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-258",
+    "language_id": "python",
+    "code": "players = [None] * 3\nfor index in range(0, 3):\n    players[index] = input(\"Player name\")\nprint(players[0])\nprint(players[2])",
+    "starter": "# 1. Declare an array with three elements.\n\n# 2. Use a for loop to input a name into each element in order.\n\n# 3. After the loop display the first and last names.\n",
+    "hints": [
+      "Create a list with three placeholder elements.",
+      "Use range(0, 3) and assign input() to players[index].",
+      "Print players[0] and players[2] outside the loop."
+    ],
+    "developmentChecks": [
+      "Check the array has three positions.",
+      "Enter Ada, Ben and Cy; check the indices are 0, 1, 2.",
+      "Check Ada and Cy are displayed."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "0",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "Ada",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "1",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "Ben",
+          "–",
+          "–"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Cy",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "Ada"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "Cy"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "index",
+        "players[0]",
+        "players[1]",
+        "players[2]",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "for index in range(0, 3):\n    print(index)",
+        "meaning": "Visit indices 0, 1 and 2; the stop is excluded."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-259",
+    "language_id": "python",
+    "code": "groups = [None] * 4\ngroups[0] = \"Red\"\ngroups[1] = \"Gold\"\ngroups[2] = \"Blue\"\ngroups[3] = \"Green\"\ncount = int(input(\"Number to call\"))\nindex = 3\nfor callNumber in range(1, count + 1):\n    print(groups[index])\n    index = index - 1",
+    "starter": "# 1. Store the four group names in an array.\n\n# 2. Input how many groups to call (1–4) and set the index to 3.\n\n# 3. Repeat that many times: display the indexed group and decrease the index by one.\n",
+    "hints": [
+      "Create the list and assign all four group names.",
+      "Read count as int and initialise index to 3.",
+      "Use range(1, count + 1); print groups[index] then decrease index inside the loop."
+    ],
+    "developmentChecks": [
+      "Check groups[3] is Green.",
+      "Enter 2; the indices used should be 3 and 2.",
+      "Check Green then Blue appear; entering 4 should display all four."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        8,
+        9,
+        10
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "3",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Green"
+        ],
+        [
+          "–",
+          "–",
+          "2",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Blue"
+        ],
+        [
+          "–",
+          "–",
+          "1",
+          "–"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "count",
+        "callNumber",
+        "index",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "for index in range(0, 3):\n    print(index)",
+        "meaning": "Visit indices 0, 1 and 2; the stop is excluded."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-260",
+    "language_id": "python",
+    "code": "donations = [None] * 4\ndonations[0] = 6\ndonations[1] = 0\ndonations[2] = 4\ndonations[3] = 9\nboxCount = int(input(\"Number of boxes\"))\ntotal = 0\nfor index in range(0, boxCount):\n    total = total + donations[index]\nprint(total)",
+    "starter": "# 1. Create an array with counts 6, 0, 4 and 9.\n\n# 2. Input the number of boxes to include and initialise total to zero.\n\n# 3. Loop over the required array elements, add each to total and display the result after the loop.\n",
+    "hints": [
+      "Create the four-element list and assign its values.",
+      "Read boxCount as int and initialise total to zero.",
+      "Use range(boxCount) to add the required elements and print after the loop."
+    ],
+    "developmentChecks": [
+      "Check the four values are stored.",
+      "Enter 3 and check total starts at 0.",
+      "Check the running totals 6, 6, 10 and final output 10."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        8,
+        9,
+        8,
+        9,
+        10
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "–",
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "6",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "6",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "10",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "10"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "boxCount",
+        "index",
+        "total",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "for index in range(0, 3):\n    print(index)",
+        "meaning": "Visit indices 0, 1 and 2; the stop is excluded."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-261",
+    "language_id": "python",
+    "code": "readings = [None] * 3\nreadings[0] = 8\nreadings[1] = 12\nreadings[2] = 10\nnewReading = int(input(\"New temperature\"))\nreadings[0] = readings[1]\nreadings[1] = readings[2]\nreadings[2] = newReading\nprint(readings[0])\nprint(readings[1])\nprint(readings[2])",
+    "starter": "# 1. Declare an array containing the initial readings and input the new temperature.\n\n# 2. Shift the old readings one position towards index 0, then store the new reading at index 2.\n\n# 3. Display the three updated elements in order.\n",
+    "hints": [
+      "Create the three-element list, assign old readings and read the new integer.",
+      "Assign readings[0] from readings[1], then readings[1] from readings[2], then store the new reading at index 2.",
+      "Print all three updated readings separately."
+    ],
+    "developmentChecks": [
+      "Enter 15 and check the initial array is 8, 12, 10.",
+      "Check the first two positions become 12 and 10, not two copies of 10.",
+      "Check the output is 12, 10, 15 on separate lines."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "8",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "12",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "10",
+          "–"
+        ],
+        [
+          "15",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "12",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "10",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "15",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "12"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "10"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "15"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "newReading",
+        "readings[0]",
+        "readings[1]",
+        "readings[2]",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-262",
+    "language_id": "python",
+    "code": "counts = [None] * 3\ncounts[0] = 0\ncounts[1] = 0\ncounts[2] = 0\nvote = int(input(\"First vote\"))\ncounts[vote - 1] = counts[vote - 1] + 1\nvote = int(input(\"Second vote\"))\ncounts[vote - 1] = counts[vote - 1] + 1\nvote = int(input(\"Third vote\"))\ncounts[vote - 1] = counts[vote - 1] + 1\nprint(counts[0])\nprint(counts[1])\nprint(counts[2])",
+    "starter": "# 1. Declare a three-element counts array and initialise every element to zero.\n\n# 2. Input and count each of the three votes using its candidate number minus one as the index.\n\n# 3. Display the three counts in candidate order.\n",
+    "hints": [
+      "Create counts as a three-element list and assign each element to zero.",
+      "Read each vote as int; increment counts[vote - 1] for that vote.",
+      "Print the three counts in order."
+    ],
+    "developmentChecks": [
+      "Check the initial totals are all zero.",
+      "Enter 2, 2, 1 and check the second count increases twice.",
+      "Check the final counts are 1, 2, 0."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "0",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "2",
+          "–",
+          "–"
+        ],
+        [
+          "1",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "1"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "2"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "0"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "vote",
+        "counts[0]",
+        "counts[1]",
+        "counts[2]",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-263",
+    "language_id": "python",
+    "code": "names = [None] * 3\nprices = [None] * 3\nnames[0] = \"Pen\"\nnames[1] = \"Pad\"\nnames[2] = \"Folder\"\nprices[0] = 2\nprices[1] = 5\nprices[2] = 7\nindex = int(input(\"Item index\"))\nquantity = int(input(\"Quantity\"))\ntotal = prices[index] * quantity\nprint(names[index] + \":\" + str(total))",
+    "starter": "# 1. Create separate arrays for the names and prices in the order shown.\n\n# 2. Ask for the item index (0 to 2) and quantity. Calculate the total price using the selected price.\n\n# 3. Display the selected name, a colon and the total without spaces, for example Pad:15.\n",
+    "hints": [
+      "Create two three-element lists; assign the corresponding names and prices.",
+      "Read index and quantity as integers; multiply prices[index] by quantity.",
+      "Concatenate names[index], a colon and str(total), then print."
+    ],
+    "developmentChecks": [
+      "Check names[1] is Pad and prices[1] is 5.",
+      "Enter index 1 and quantity 3; check total is 15.",
+      "Check Pad:15 appears, then try index 2 and zero quantity."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "15",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Pad:15"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "index",
+        "quantity",
+        "total",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-264",
+    "language_id": "python",
+    "code": "times = [None] * 4\ntimes[0] = int(input(\"A runner 1\"))\ntimes[1] = int(input(\"A runner 2\"))\ntimes[2] = int(input(\"B runner 1\"))\ntimes[3] = int(input(\"B runner 2\"))\ntotalA = times[0] + times[1]\ntotalB = times[2] + times[3]\nif totalA < totalB:\n    print(\"A\")\nelse:\n    print(\"B\")",
+    "starter": "# 1. Declare a four-element array and input all four times.\n\n# 2. Add the first pair to get team A's total and the last pair for team B.\n\n# 3. Use selection to display A if its total is lower; otherwise display B.\n",
+    "hints": [
+      "Create a four-element list and assign each integer input.",
+      "Calculate the two totals from the specified pairs of indices.",
+      "Use if totalA < totalB: and else: to choose the winner."
+    ],
+    "developmentChecks": [
+      "Enter 12, 13, 14, 15; check the array.",
+      "Check totals 25 and 29.",
+      "Check A is displayed and a tied case displays B."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "rows": [
+        [
+          "[None, None, None, None]",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "[12, None, None, None]",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "[12, 13, None, None]",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "[12, 13, 14, None]",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "[12, 13, 14, 15]",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "25",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "29",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "True",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "A"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "times",
+        "totalA",
+        "totalB",
+        "totalA < totalB",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation for selection."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      }
+    ],
+    "traceNote": "For whole-list snapshots, use None for each not-yet-assigned placeholder element."
+  },
+  {
+    "challenge_id": "j277-265",
+    "language_id": "python",
+    "code": "seats = [None] * 4\nseats[0] = 0\nseats[1] = 0\nseats[2] = 1\nseats[3] = 0\nstartIndex = int(input(\"Starting seat\"))\nnextIndex = (startIndex + 1) % 4\nif seats[startIndex] == 0 and seats[nextIndex] == 0:\n    print(\"Available\")\nelse:\n    print(\"Unavailable\")",
+    "starter": "# 1. Store the four occupancy values in an array.\n\n# 2. Input a valid starting index and calculate the next index, wrapping from 3 to 0.\n\n# 3. Display Available only if both indexed values are zero; otherwise display Unavailable.\n",
+    "hints": [
+      "Create the four-element occupancy list and assign its values.",
+      "Read startIndex and calculate (startIndex + 1) % 4.",
+      "Use lowercase and between the two zero comparisons and select the message."
+    ],
+    "developmentChecks": [
+      "Check seats[2] is 1.",
+      "Enter 3 and check nextIndex becomes 0.",
+      "Check 3 is Available and 2 is Unavailable."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "3",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "0",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0",
+          "0",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "Available"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "startIndex",
+        "nextIndex",
+        "seats[startIndex]",
+        "seats[nextIndex]",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation for selection."
+      },
+      {
+        "syntax": "valid = (x >= 1) and (x <= 5)\nblocked = not valid",
+        "meaning": "Use True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      },
+      {
+        "syntax": "quotient = 17 // 5\nremainder = 17 % 5",
+        "meaning": "Use // for the integer quotient and % for the remainder."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-266",
+    "language_id": "python",
+    "code": "readings = [None] * 3\nreadings[0] = int(input(\"First reading\"))\nreadings[1] = int(input(\"Second reading\"))\nreadings[2] = int(input(\"Third reading\"))\nif readings[0] <= readings[1] and readings[1] <= readings[2]:\n    print(\"Ordered\")\nelse:\n    print(\"Not ordered\")",
+    "starter": "# 1. Create an array and store the three readings in input order.\n\n# 2. Compare the first reading with the second and the second with the third.\n\n# 3. Display Ordered if the first is no greater than the second and the second is no greater than the third; otherwise display Not ordered.\n",
+    "hints": [
+      "Create a three-element list and read each integer into its position.",
+      "Compare adjacent elements with <= and lowercase and.",
+      "Use if/else to display Ordered or Not ordered."
+    ],
+    "developmentChecks": [
+      "Enter 2, 4, 4 and check all three elements.",
+      "Check both comparisons are True, including the equal pair.",
+      "Check Ordered is displayed and 2, 5, 3 gives Not ordered."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "4",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "4",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Ordered"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "readings[0]",
+        "readings[1]",
+        "readings[2]",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation for selection."
+      },
+      {
+        "syntax": "valid = (x >= 1) and (x <= 5)\nblocked = not valid",
+        "meaning": "Use True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-267",
+    "language_id": "python",
+    "code": "codes = [None] * 5\ncodes[0] = 14\ncodes[1] = 27\ncodes[2] = 14\ncodes[3] = 36\ntarget = int(input(\"Target\"))\ncodes[4] = target\nindex = 0\nwhile codes[index] != target:\n    index = index + 1\nprint(index)",
+    "starter": "# 1. Create a five-element array. Store the four locker codes and input a whole-number target into index 4.\n\n# 2. Start at index 0. While the indexed code does not match the target, increase the index by one.\n\n# 3. Display the final index: 0 to 3 for the first matching locker code, or 4 if the code was not in the original list.\n",
+    "hints": [
+      "Create a five-element list; assign the four codes and store target in codes[4].",
+      "Set index = 0; use while codes[index] != target: and increment index.",
+      "Print index; the sentinel guarantees a match at index 4 if absent earlier."
+    ],
+    "developmentChecks": [
+      "Enter 27 and check codes[4] becomes 27.",
+      "Trace index 0 then 1, where the loop stops.",
+      "Check 14 returns 0, and 99 returns 4 without an invalid access."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        9,
+        11
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "27",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "27",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "14",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "27",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "1"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "target",
+        "codes[4]",
+        "index",
+        "codes[index]",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "while index < len(word):\n    index = index + 1",
+        "meaning": "Repeat while a condition holds and update the index."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-268",
+    "language_id": "python",
+    "code": "readings = [None] * 4\nreadings[0] = int(input(\"Reading 1\"))\nreadings[1] = int(input(\"Reading 2\"))\nreadings[2] = int(input(\"Reading 3\"))\nreadings[3] = int(input(\"Reading 4\"))\nfor index in range(1, 4):\n    difference = readings[index] - readings[index - 1]\n    print(difference)",
+    "starter": "# 1. Declare an array and input four readings into its elements using individual assignments.\n\n# 2. Use a loop from index 1 to 3 to calculate readings[index] minus readings[index - 1].\n\n# 3. Display each of the three differences on a separate line inside the loop.\n",
+    "hints": [
+      "Create the four-element list and assign each integer input individually.",
+      "Use range(1, 4); subtract readings[index - 1] from readings[index].",
+      "Print each difference inside the loop."
+    ],
+    "developmentChecks": [
+      "Enter 10, 13, 13, 9 and check the array.",
+      "Check the differences are 3, 0 and -4.",
+      "Check exactly three output lines appear."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        6,
+        7,
+        8,
+        6,
+        7,
+        8
+      ],
+      "rows": [
+        [
+          "[None, None, None, None]",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "[10, None, None, None]",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "[10, 13, None, None]",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "[10, 13, 13, None]",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "[10, 13, 13, 9]",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "3",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "3"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "0"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "-4",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "-4"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "readings",
+        "index",
+        "difference",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "for index in range(0, 3):\n    print(index)",
+        "meaning": "Visit indices 0, 1 and 2; the stop is excluded."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      }
+    ],
+    "traceNote": "For whole-list snapshots, use None for each not-yet-assigned placeholder element."
+  },
+  {
+    "challenge_id": "j277-269",
+    "language_id": "python",
+    "code": "stock = [None] * 4\nstock[0] = 3\nstock[1] = 7\nstock[2] = 0\nstock[3] = 5\nadded = int(input(\"Addition per item\"))\ntotal = 0\nfor index in range(0, 4):\n    stock[index] = stock[index] + added\n    total = total + stock[index]\nprint(total)\nprint(stock[2])",
+    "starter": "# 1. Create an array with the four stock quantities. Ask how many items to add and initialise total to zero.\n\n# 2. Loop through all four indices, update each stored quantity and add the updated quantity to total.\n\n# 3. After the loop, display the total, then the updated quantity at index 2, on separate lines.\n",
+    "hints": [
+      "Create the stock list, read added as int and initialise total to zero.",
+      "Use range(0, 4) to update stock[index] and add it to total.",
+      "Print total and stock[2] outside the loop."
+    ],
+    "developmentChecks": [
+      "Enter 2 and check the initial quantities.",
+      "Check updated values 5, 9, 2 and 7, and running totals 5, 14, 16, 23.",
+      "Check 23 and 2 are printed."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        8,
+        9,
+        10,
+        8,
+        9,
+        10,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "0",
+          "–"
+        ],
+        [
+          "–",
+          "0",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "5",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "9",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "14",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "2",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "16",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "7",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "23",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "23"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "2"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "added",
+        "index",
+        "stock[index]",
+        "total",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "for index in range(0, 3):\n    print(index)",
+        "meaning": "Visit indices 0, 1 and 2; the stop is excluded."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-270",
+    "language_id": "python",
+    "code": "visits = [None] * 4\ncumulative = [None] * 5\nvisits[0] = 6\nvisits[1] = 3\nvisits[2] = 8\nvisits[3] = 5\ncumulative[0] = 0\ncumulative[1] = cumulative[0] + visits[0]\ncumulative[2] = cumulative[1] + visits[1]\ncumulative[3] = cumulative[2] + visits[2]\ncumulative[4] = cumulative[3] + visits[3]\nfirstDay = int(input(\"First day\"))\nlastDay = int(input(\"Last day\"))\ntotal = cumulative[lastDay] - cumulative[firstDay - 1]\nprint(total)",
+    "starter": "# 1. Store the four daily counts and declare an array of five running totals.\n\n# 2. Set the first running total to zero. Calculate the remaining four entries individually.\n\n# 3. Ask for the first and last day numbers. Subtract the appropriate running totals and display the number of visits across the chosen days.\n",
+    "hints": [
+      "Create lists with four and five positions, and assign the visits.",
+      "Set cumulative[0] to zero and calculate each remaining entry using the preceding total.",
+      "Read both days as integers; subtract cumulative[firstDay - 1] from cumulative[lastDay] and print."
+    ],
+    "developmentChecks": [
+      "Check the visits array is 6, 3, 8, 5.",
+      "Check cumulative is 0, 6, 9, 17, 22.",
+      "Enter 2, 3 and check 11 is displayed."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "6",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "9",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "17",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "22",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "3",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "11",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "11"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "cumulative[1]",
+        "cumulative[2]",
+        "cumulative[3]",
+        "cumulative[4]",
+        "firstDay",
+        "lastDay",
+        "total",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-271",
+    "language_id": "python",
+    "code": "nextGallery = [None] * 4\nnextGallery[0] = 2\nnextGallery[1] = 3\nnextGallery[2] = 1\nnextGallery[3] = 0\nstart = int(input(\"Starting gallery\"))\nfirstStop = nextGallery[start]\nsecondStop = nextGallery[firstStop]\nthirdStop = nextGallery[secondStop]\nprint(firstStop)\nprint(secondStop)\nprint(thirdStop)",
+    "starter": "# 1. Store the four next-gallery indices in an array.\n\n# 2. Input the starting index and calculate three successive destinations using each result as the next index.\n\n# 3. Display the three destinations in order.\n",
+    "hints": [
+      "Create the four-element list and assign the next-gallery indices.",
+      "Read start as int and look up each successive index using the previous result.",
+      "Print all three stops in order."
+    ],
+    "developmentChecks": [
+      "Check nextGallery[0] contains 2.",
+      "Enter 0 and trace the route 0 → 2 → 1 → 3.",
+      "Check the outputs are 2, 1 and 3."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "0",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "1",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "3",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "2"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "1"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "3"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "start",
+        "firstStop",
+        "secondStop",
+        "thirdStop",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-272",
+    "language_id": "python",
+    "code": "balances = [None] * 4\nbalances[0] = 12\nbalances[1] = 20\nbalances[2] = 8\nbalances[3] = 15\nwrongIndex = int(input(\"Incorrect account\"))\nrightIndex = int(input(\"Correct account\"))\namount = int(input(\"Amount\"))\nbalances[wrongIndex] = balances[wrongIndex] - amount\nbalances[rightIndex] = balances[rightIndex] + amount\ntotal = balances[0] + balances[1] + balances[2] + balances[3]\nprint(balances[wrongIndex])\nprint(balances[rightIndex])\nprint(total)",
+    "starter": "# 1. Store the four balances and input both account indices and the amount.\n\n# 2. Subtract the amount from the incorrect account and add it to the correct account.\n\n# 3. Output the two corrected balances and the sum of all four elements.\n",
+    "hints": [
+      "Create the four-element list and read both indices and amount as integers.",
+      "Subtract amount from balances[wrongIndex] and add it to balances[rightIndex].",
+      "Add the four balances and print both corrected values and total."
+    ],
+    "developmentChecks": [
+      "Check the initial total is 55.",
+      "Enter 1, 2, 7 and check the balances become 13 and 15.",
+      "Check output 13, 15, 55; the total is unchanged."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "1",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "7",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "13",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "15",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "55",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "13"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "15"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "55"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "wrongIndex",
+        "rightIndex",
+        "amount",
+        "balances[wrongIndex]",
+        "balances[rightIndex]",
+        "total",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-273",
+    "language_id": "python",
+    "code": "scores = [None] * 3\nscores[0] = int(input(\"Score 1\"))\nscores[1] = int(input(\"Score 2\"))\nscores[2] = int(input(\"Score 3\"))\nchosen = int(input(\"Proposed index\"))\ncandidate = scores[chosen]\notherA = scores[(chosen + 1) % 3]\notherB = scores[(chosen + 2) % 3]\nif (otherA <= candidate and candidate <= otherB) or (otherB <= candidate and candidate <= otherA):\n    print(\"Correct\")\nelse:\n    print(\"Incorrect\")",
+    "starter": "# 1. Input three scores into an array and read the proposed index.\n\n# 2. Calculate the other two indices using MOD 3 and retrieve the three values.\n\n# 3. Use a single decision to check whether the proposed value lies between the other two in either order.\n",
+    "hints": [
+      "Create the three-element list and assign the scores; read chosen as int.",
+      "Use % 3 to calculate each cyclic index and retrieve the corresponding values.",
+      "Use lowercase and/or with inclusive comparisons to check both possible orders."
+    ],
+    "developmentChecks": [
+      "Enter 4, 9, 6, 2 and check candidate = 6.",
+      "Check otherA and otherB are 4 and 9.",
+      "Check Correct is displayed; choosing index 1 should give Incorrect."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rows": [
+        [
+          "[None, None, None]",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "[4, None, None]",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "[4, 9, None]",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "[4, 9, 6]",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "6",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "4",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "9",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "Correct"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "scores",
+        "chosen",
+        "candidate",
+        "otherA",
+        "otherB",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation for selection."
+      },
+      {
+        "syntax": "valid = (x >= 1) and (x <= 5)\nblocked = not valid",
+        "meaning": "Use True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      },
+      {
+        "syntax": "quotient = 17 // 5\nremainder = 17 % 5",
+        "meaning": "Use // for the integer quotient and % for the remainder."
+      }
+    ],
+    "traceNote": "For whole-list snapshots, use None for each not-yet-assigned placeholder element."
+  },
+  {
+    "challenge_id": "j277-274",
+    "language_id": "python",
+    "code": "stock = [None] * 4\nstock[0] = 5\nstock[1] = 2\nstock[2] = 7\nstock[3] = 4\nfirstIndex = int(input(\"First item\"))\nfirstQuantity = int(input(\"First quantity\"))\nsecondIndex = int(input(\"Second item\"))\nsecondQuantity = int(input(\"Second quantity\"))\nfirstAvailable = stock[firstIndex]\nsecondAvailable = stock[secondIndex]\nif firstQuantity <= firstAvailable and secondQuantity <= secondAvailable:\n    print(\"Accepted\")\nelse:\n    print(\"Rejected\")",
+    "starter": "# 1. Store stock in an array and input the two distinct item indices and their quantities separately in the order index, quantity, index, quantity.\n\n# 2. Retrieve the available quantity for each request.\n\n# 3. Use selection to accept only when both requested quantities are no greater than their corresponding stock.\n",
+    "hints": [
+      "Create the four-element stock list; read both index/quantity pairs as integers.",
+      "Look up stock[firstIndex] and stock[secondIndex].",
+      "Use lowercase and between the two <= comparisons in an if/else."
+    ],
+    "developmentChecks": [
+      "Enter 0, 5, 2, 7.",
+      "Check the available quantities are 5 and 7.",
+      "Check Accepted; increase either request by one and check Rejected."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "0",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "5",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "2",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "7",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "5",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "7",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "Accepted"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "firstIndex",
+        "firstQuantity",
+        "secondIndex",
+        "secondQuantity",
+        "firstAvailable",
+        "secondAvailable",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation for selection."
+      },
+      {
+        "syntax": "valid = (x >= 1) and (x <= 5)\nblocked = not valid",
+        "meaning": "Use True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-275",
+    "language_id": "python",
+    "code": "tiles = [None] * 3\ntiles[0] = int(input(\"Tile 1\"))\ntiles[1] = int(input(\"Tile 2\"))\ntiles[2] = int(input(\"Tile 3\"))\nif tiles[0] != tiles[1] and tiles[0] != tiles[2] and tiles[1] != tiles[2]:\n    print(\"Complete\")\nelse:\n    print(\"Duplicate\")",
+    "starter": "# 1. Input the three values into an array.\n\n# 2. Compare all three pairs of array elements for inequality.\n\n# 3. Display Complete only when all three comparisons are true.\n",
+    "hints": [
+      "Create the three-element list and fill it with integer inputs.",
+      "Use != for each pair of elements.",
+      "Join the three comparisons with lowercase and and select the message."
+    ],
+    "developmentChecks": [
+      "Enter 2, 3, 1 and check each stored value.",
+      "Check all three pairs differ.",
+      "Check Complete for 2, 3, 1 and Duplicate for 2, 3, 2."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "1",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "Complete"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "tiles[0]",
+        "tiles[1]",
+        "tiles[2]",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "if valid:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+        "meaning": "Use colons and indentation for selection."
+      },
+      {
+        "syntax": "valid = (x >= 1) and (x <= 5)\nblocked = not valid",
+        "meaning": "Use True/False and lowercase and, or, not."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-276",
+    "language_id": "python",
+    "code": "tracks = [None] * 4\ntracks[0] = input(\"Track 1\")\ntracks[1] = input(\"Track 2\")\ntracks[2] = input(\"Track 3\")\ntracks[3] = input(\"Track 4\")\nfor index in range(0, 2):\n    opposite = 3 - index\n    saved = tracks[index]\n    tracks[index] = tracks[opposite]\n    tracks[opposite] = saved\nprint(tracks[0])\nprint(tracks[1])\nprint(tracks[2])\nprint(tracks[3])",
+    "starter": "# 1. Declare and populate the array with four names using individual input statements.\n\n# 2. Use a loop from index 0 to 1 to calculate the opposite index and swap the pair with a temporary variable.\n\n# 3. After the loop display the four array elements with separate print statements.\n",
+    "hints": [
+      "Create the four-element list and fill each position using input().",
+      "Use range(0, 2); calculate opposite, save one value and swap the two elements.",
+      "Print the four elements separately after the loop."
+    ],
+    "developmentChecks": [
+      "Enter A, B, C, D and check the original order.",
+      "Trace first swap to D, B, C, A; second to D, C, B, A.",
+      "Check four lines appear in reversed order."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "A",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "B",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "C",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "D",
+          "–"
+        ],
+        [
+          "0",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "3",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "A",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "D",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "A",
+          "–"
+        ],
+        [
+          "1",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "B",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "C",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "B",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "D"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "C"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "B"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "–",
+          "A"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "index",
+        "opposite",
+        "saved",
+        "tracks[0]",
+        "tracks[1]",
+        "tracks[2]",
+        "tracks[3]",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "for index in range(0, 3):\n    print(index)",
+        "meaning": "Visit indices 0, 1 and 2; the stop is excluded."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      }
+    ]
+  },
+  {
+    "challenge_id": "j277-277",
+    "language_id": "python",
+    "code": "weights = [None] * 3\nmarks = [None] * 3\nweights[0] = 2\nweights[1] = 3\nweights[2] = 5\nmarks[0] = int(input(\"Mark 1\"))\nmarks[1] = int(input(\"Mark 2\"))\nmarks[2] = int(input(\"Mark 3\"))\nweightedTotal = 0\nfor index in range(0, 3):\n    weightedTotal = weightedTotal + marks[index] * weights[index]\nfinalMark = weightedTotal // 10\nprint(finalMark)",
+    "starter": "# 1. Declare and populate the weights and marks arrays using individual assignments.\n\n# 2. Initialise weightedTotal to zero; loop through indices 0 to 2, adding each mark multiplied by its matching weight.\n\n# 3. After the loop use DIV 10 and display the weighted mark.\n",
+    "hints": [
+      "Create two three-element lists; assign weights and read marks into corresponding positions.",
+      "Set weightedTotal = 0; use range(0, 3) and add marks[index] * weights[index].",
+      "Use weightedTotal // 10 and print finalMark."
+    ],
+    "developmentChecks": [
+      "Enter 50, 60, 80; check marks and weights are aligned.",
+      "Check the running totals are 100, 280 and 680.",
+      "Check the displayed weighted mark is 68."
+    ],
+    "trace": {
+      "execution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        10,
+        11,
+        10,
+        11,
+        12,
+        13
+      ],
+      "rows": [
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "[None, None, None]",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "[50, None, None]",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "[50, 60, None]",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "[50, 60, 80]",
+          "–",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "0",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "100",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "1",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "280",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "2",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "680",
+          "–",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "68",
+          "–"
+        ],
+        [
+          "–",
+          "–",
+          "–",
+          "–",
+          "68"
+        ]
+      ],
+      "headers": [
+        "Line",
+        "marks",
+        "index",
+        "weightedTotal",
+        "finalMark",
+        "Output"
+      ]
+    },
+    "references": [
+      {
+        "syntax": "number = int(input())\nlabel = str(number)",
+        "meaning": "Read an integer and convert a number to text."
+      },
+      {
+        "syntax": "for index in range(0, 3):\n    print(index)",
+        "meaning": "Visit indices 0, 1 and 2; the stop is excluded."
+      },
+      {
+        "syntax": "values = [None] * 3\nvalues[0] = 4\nprint(values[0])",
+        "meaning": "Create a Python list with three placeholders; assign elements by zero-based index."
+      },
+      {
+        "syntax": "quotient = 17 // 5\nremainder = 17 % 5",
+        "meaning": "Use // for the integer quotient and % for the remainder."
+      }
+    ],
+    "traceNote": "For whole-list snapshots, use None for each not-yet-assigned placeholder element."
+  }
+]
