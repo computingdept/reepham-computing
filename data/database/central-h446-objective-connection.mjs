@@ -452,7 +452,33 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
       return norm(clone.textContent);
      };
      const compositeReference=!ref.querySelector("iframe,button,input,script,canvas,video,audio,[contenteditable]")&&ref.outerHTML===liveRef.outerHTML&&referenceText(ref)===norm(r.prompt);
-     need(directReference||compositeReference,"Reference identity changed");
+     // The shared I Do presentation moves the original heading into a
+     // compact header and adds generated command-word highlights. Verify
+     // those exact harmless transformations on detached copies only.
+     // Keep every original question node, code leaf and stage guard intact.
+     const compactReference=()=>{
+      if(table!=="i_do"||!originalParts.length||![""," "].some(sep=>norm(originalParts.join(sep))===norm(r.prompt)))return false;
+      const permitted=n=>n.matches("h2,p,.focus-code,.phase-tag,.ido-example-count");
+      if(![...ref.children].every(permitted)||ref.querySelector("svg,img,table,iframe,button,input,script,canvas,video,audio,[contenteditable]"))return false;
+      const expected=ref.cloneNode(true),actual=liveRef.cloneNode(true);
+      const headers=q(actual,":scope > .rhs-ido-compact-header");
+      if(headers.length!==1)return false;
+      const header=headers[0],children=[...header.children];
+      if(children.length!==2||!children[0].matches(".phase-tag")||!children[1].matches("h2")||norm(children[0].textContent)!=="EXAMPLE")return false;
+      const heading=children[1];header.replaceWith(heading);
+      if(![...actual.children].every(permitted))return false;
+      for(const n of [expected,actual]){
+       q(n,":scope > .phase-tag,:scope > .ido-example-count").forEach(c=>c.remove());
+       q(n,'mark[data-rhsc-page-generated="true"].rhsc-shared-command,mark[data-rhsc-page-generated="true"].rhsc-shared-keyword').forEach(c=>{
+        if(!c.children.length)c.replaceWith(n.ownerDocument.createTextNode(c.textContent));
+       });
+       n.normalize();
+      }
+      const x=[...expected.children],y=[...actual.children];
+      return x.length===y.length&&x.every((n,i)=>n.outerHTML===y[i].outerHTML)&&norm(expected.textContent)===norm(actual.textContent);
+     };
+     const compact=compactReference();
+     need(directReference||compositeReference||compact,"Reference identity changed");
      const ah=q(as,":scope > h2"),bh=q(bs,":scope > h2"),ap=q(as,"pre"),bp=q(bs,"pre");
      const labelSelector=".ido-step-label,.wedo-step-label";
      const excluded="svg,table,iframe,button,input,select,textarea,script,canvas,video,audio,img,object,embed,a,[contenteditable],[role=button],[tabindex],[onclick],[onkeydown],[data-classroom-zoom],.practice-grid,.answer-grid,.trace-table";
@@ -476,7 +502,7 @@ export async function connectH446Objectives(doc,id,fetchSource,{core=false}={}){
       need(value===originalCode||value===originalCode.trim()||value.trim()!==originalCode.trim(),"Non-identical code whitespace retained");
       if(value!==originalCode&&value!==originalCode.trim())changes.push(()=>{target.textContent=value;});
      }
-     codeReport.connected.push({...key,layout:ap.every(n=>n.parentElement===as)?"direct":"nested_passive",reference:directReference?"direct":"exact_composite"});codeReport.changed+=changes.length;edits.push(...changes);
+     codeReport.connected.push({...key,layout:ap.every(n=>n.parentElement===as)?"direct":"nested_passive",reference:directReference?"direct":compact?"verified_compact_header":"exact_composite"});codeReport.changed+=changes.length;edits.push(...changes);
     }catch(e){codeReport.retained.push({...key,reason:String(e.message)});}
    }
   }
