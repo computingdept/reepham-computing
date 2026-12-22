@@ -30,7 +30,12 @@ const origin="http://127.0.0.1:8765",base=origin+"/exercise/h446/coding-lab/";
    assert.equal(await page.locator("#copy").isEnabled(),pass,await page.locator("#status").textContent());
    assert.equal(await page.locator("#printPortfolio").isEnabled(),pass);
   }
+  const reviewQuestions=bank.tasks.flatMap(t=>t.portfolioReview||[]);
+  assert.equal(reviewQuestions.length,80);
+  assert.equal(new Set(reviewQuestions).size,80);
   for(const t of bank.tasks){
+   assert.equal(t.portfolioReview.length,2);
+   assert.ok(t.portfolioReview.every(q=>typeof q==="string"&&q.trim().length>15));
    await open(t);await run(t.answer+";",true);
    if(t.operation!=="SELECT")assert.match(await page.locator("#results").textContent(),/after SQL|table removed/);
    await page.locator("#query").fill(t.answer+" ");
@@ -68,7 +73,7 @@ const origin="http://127.0.0.1:8765",base=origin+"/exercise/h446/coding-lab/";
    assert.ok(await page.locator("#copy").isDisabled());assert.ok(await page.locator("#copyAlternatives").isHidden());
   }
   // Check the actual printable A4 evidence for a basic query, nested JOIN and DROP.
-  for(const id of ["001","031","040"]){
+  for(const id of ["001","003","031","036","039","040"]){
    const task=find(id);await open(task);await run(task.answer,true);
    await page.evaluate(()=>{window.print=()=>{window.__printedTitle=document.title;};});
    await page.locator("#printPortfolio").click();
@@ -78,6 +83,9 @@ const origin="http://127.0.0.1:8765",base=origin+"/exercise/h446/coding-lab/";
    assert.ok((await portfolio.textContent()).includes(task.answer));
    assert.match(await portfolio.textContent(),/1\/1/);
    assert.equal(await portfolio.locator(".portfolio-source table").count(),bank.datasets[task.dataset].tables.length);
+   assert.equal(await portfolio.locator(".portfolio-review-item").count(),2);
+   assert.equal(await portfolio.locator(".portfolio-answer span").count(),6);
+   for(const question of task.portfolioReview)assert.ok((await portfolio.textContent()).includes(question));
    const pdf=await page.pdf({format:"A4",preferCSSPageSize:true,displayHeaderFooter:false});
    assert.equal(pdf.subarray(0,5).toString(),"%PDF-");
    assert.ok(pdf.length>1000);

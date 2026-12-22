@@ -60,6 +60,11 @@ body{background:white}main{max-width:none;padding:16px 20px}.mast h1{font-size:2
  #portfolioPrint .portfolio-verdict{border-top:1pt solid black;margin-top:3mm;padding-top:1mm;break-inside:avoid}
  #portfolioPrint .portfolio-verdict h2{margin-top:0}
  #portfolioPrint .portfolio-section{break-inside:auto}
+ #portfolioPrint .portfolio-review{margin-top:4mm;border-top:1pt solid #000;padding-top:1mm}
+ #portfolioPrint .portfolio-review-item{break-inside:avoid;margin:2mm 0 3mm}
+ #portfolioPrint .portfolio-review-question{font-weight:600;margin-bottom:1.5mm}
+ #portfolioPrint .portfolio-answer{border:.65pt solid #555;height:20mm;display:grid;grid-template-rows:repeat(3,1fr);padding:0 2mm}
+ #portfolioPrint .portfolio-answer span:not(:last-child){border-bottom:.4pt solid #aaa}
 }
 </style>
 </head>
@@ -323,6 +328,15 @@ function renderPortfolio(x){
   const verdict=s.title.startsWith("5."),section=add(root,"section",undefined,verdict?"portfolio-verdict":"portfolio-section");
   add(section,"h2",verdict?"Automatic verification — 1/1":s.title.replace(/^\d+\. /,""));
   if(s.headers)table(section,s);else add(section,s.code?"pre":"p",s.text);
+ }
+ if(Array.isArray(t.portfolioReview)&&t.portfolioReview.length===2){
+  const review=add(root,"section",undefined,"portfolio-review");add(review,"h2","Examination practice");
+  t.portfolioReview.forEach((question,i)=>{
+   const item=add(review,"div",undefined,"portfolio-review-item");
+   add(item,"p",(i+1)+". "+question,"portfolio-review-question");
+   const answer=add(item,"div",undefined,"portfolio-answer");answer.setAttribute("aria-label","Handwritten answer space");
+   for(let line=0;line<3;line++)add(answer,"span");
+  });
  }
 }
 $("printPortfolio").addEventListener("click",()=>{

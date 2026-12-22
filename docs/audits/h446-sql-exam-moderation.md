@@ -62,3 +62,9 @@ Original practice, not copies of OCR questions. The reference mark is the mark a
 - Freeze the 40-task bank, 11 datasets, simplified three-stage workspace, source-table/relationship layouts, OCR JOIN teaching convention, automatic two-dataset marking, and success-gated 480-logical-pixel OneNote evidence.
 - Preserve accepted equivalent SQL within each task's stated technique constraints. Do not apply new LMC, HTML/CSS/JavaScript or C# changes to SQL without explicit approval.
 - Automated checks use the pinned SQLite package locally. Actual classroom CDN/filtering conditions and pasting into the school's OneNote client still require a real-world check. The lab's 1/1 marking is not an OCR partial-mark simulator; the moderation sample is not exhaustive.
+
+## Approved portfolio extension — 22 December 2026
+
+- Add two original, contextual H446-style examination-practice questions to every SQL challenge in its existing database record (`portfolioReview`), with three handwritten lines per answer in the A4 print output. No formal OCR mark allocations or answer keys are printed. Existing SQL 1/1 completion marks remain independent of these questions.
+- Preserve all 40 original programming tasks, datasets, solutions, scaffolds, marking rules and the existing OneNote workflow. Allow pagination rather than reducing type size to force one page.
+- Browser regression expanded to verify all 80 question records and representative printed layouts. Actual print review remains subject to classroom approval.
