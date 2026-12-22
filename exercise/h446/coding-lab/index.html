@@ -21,6 +21,7 @@
 .algorithm-flowchart{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
 .algorithm-pseudocode{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.5}
 @media(max-width:850px){.algorithm-preview-pilot .task-grid{grid-template-columns:1fr}}
+#studentCodeEvidence{width:100%;min-height:120px;resize:vertical;font:13px/1.5 ui-monospace,monospace}
 </style></head>
 <body>
 <main>
@@ -54,7 +55,7 @@
 <script type="module">
 import {validateCodingLab} from "/data/database/coding_lab/loader.mjs";
 const $=id=>document.getElementById(id),el=(tag,t,cls)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;if(cls)e.className=cls;return e;};
-const base="/data/database/coding_lab/",params=new URLSearchParams(location.search),workspace=params.get("workspace")==="1",review=workspace&&params.get("journey")==="review";
+const base="/data/database/coding_lab/",params=new URLSearchParams(location.search),workspace=params.get("workspace")==="1",review=workspace;
 const json=async file=>{const r=await fetch(base+file);if(!r.ok)throw Error("Could not load "+file);return r.json();};
 let bank=[],current,fields,traceVisible=false;
 const levelDescriptions=["","Practise one concept.","Combine programming concepts.","Solve a more complex problem.","Design and implement independently."];
@@ -227,17 +228,17 @@ function notebook(){
  return [current.title,"H446 · C# · "+(current.paradigm==="oop"?"Object-oriented":"Procedural"),current.story,"Requirements",...f.req.map((r,i)=>(req[i].checked?"[x] ":"[ ] ")+r),"My code: paste your C# here.","Testing",...f.tests.map((t,i)=>t.type+": "+t.input+" → "+t.expected+" | "+(checks[i].checked?"Pass (self-checked)":"Actual result: ______")),"Reflection: What worked? What would you improve?"].join("\n");
 }
 
-let reviewState,reviewCells=[],phaseMarks={},reviewCheck,reviewStatus,reviewTestRows=[];
+let reviewState,reviewCells=[],phaseMarks={},reviewCheck,reviewStatus;
 const reviewKey=c=>"rhs-h446-review-v1:"+c.id;
 function traceMatch(actual,expected){return String(actual).trim()===(expected===fields.trace.blank?"":String(expected).trim());}
 function loadReview(c){
  const f=c.source_fields,signature=JSON.stringify([f.req,f.tests,f.trace]);
- const fresh={signature,plan:false,scaffold:false,checked:false,tests:f.tests.map(()=>({actual:"",result:""})),trace:f.trace.rows.map(row=>row.slice(1).map(()=>""))};
- try{const saved=JSON.parse(sessionStorage.getItem(reviewKey(c))||"null");if(saved?.signature===signature){fresh.plan=saved.plan===true;fresh.scaffold=saved.scaffold===true;fresh.checked=saved.checked===true;fresh.tests=fresh.tests.map((_,i)=>({actual:typeof saved.tests?.[i]?.actual==="string"?saved.tests[i].actual:"",result:["Pass","Fail"].includes(saved.tests?.[i]?.result)?saved.tests[i].result:""}));fresh.trace=fresh.trace.map((row,i)=>row.map((_,j)=>typeof saved.trace?.[i]?.[j]==="string"?saved.trace[i][j]:""));}}catch{}
+ const fresh={signature,plan:false,scaffold:false,checked:false,studentCode:"",trace:f.trace.rows.map(row=>row.slice(1).map(()=>""))};
+ try{const saved=JSON.parse(sessionStorage.getItem(reviewKey(c))||"null");if(saved?.signature===signature){fresh.plan=saved.plan===true;fresh.scaffold=saved.scaffold===true;fresh.checked=saved.checked===true;fresh.studentCode=typeof saved.studentCode==="string"?saved.studentCode:"";fresh.trace=fresh.trace.map((row,i)=>row.map((_,j)=>typeof saved.trace?.[i]?.[j]==="string"?saved.trace[i][j]:""));}}catch{}
  return fresh;
 }
 function reviewScore(){return {correct:fields.trace.rows.reduce((n,row,i)=>n+row.slice(1).filter((v,j)=>traceMatch(reviewState.trace[i][j],v)).length,0),total:fields.trace.rows.reduce((n,row)=>n+row.length-1,0)};}
-function reviewReady(){const score=reviewScore();return reviewState.plan&&reviewState.scaffold&&reviewState.tests.every(t=>t.actual.trim()&&["Pass","Fail"].includes(t.result))&&reviewState.checked&&score.correct===score.total;}
+function reviewReady(){const score=reviewScore();return reviewState.checked&&score.total>0&&score.correct===score.total;}
 function refreshReview(){
  if(!reviewState)return;
  try{sessionStorage.setItem(reviewKey(current),JSON.stringify(reviewState));}catch{}
@@ -246,7 +247,7 @@ function refreshReview(){
  phaseMarks.scaffold.textContent=reviewState.scaffold?"✓":"";
  phaseMarks.independent.textContent=ready?"✓":"";
  reviewCells.forEach(({input,i,j,expected})=>{if(reviewState.checked)input.dataset.mark=traceMatch(reviewState.trace[i][j],expected)?"correct":"incorrect";else delete input.dataset.mark;});
- reviewStatus.textContent=reviewState.checked?(score.correct===score.total?"All correct.":score.correct+" / "+score.total+" correct. Review the red cells."):"";
+ reviewStatus.textContent=reviewState.checked?(score.correct===score.total?score.correct+" / "+score.total+" correct — Copy to OneNote unlocked.":score.correct+" / "+score.total+" correct. Review the red cells."):"Complete and check the trace to unlock Copy to OneNote.";
  $("notebook").disabled=!ready;
 }
 function reviewPhase(id,title,icon,key){
@@ -260,14 +261,20 @@ function reviewCodeImage(code){
 }
 function setupReview(c){
  document.body.classList.add("review-journey");
- reviewState=loadReview(c);reviewCells=[];phaseMarks={};reviewTestRows=[];
+ reviewState=loadReview(c);reviewCells=[];phaseMarks={};
  const f=c.source_fields,support=document.querySelector(".support"),plan=reviewPhase("reviewPlan","1. Plan your solution — I Do","1","plan"),scaffold=reviewPhase("reviewScaffold","2. Scaffolded code — We Do","2","scaffold"),independent=reviewPhase("reviewIndependent","3. Independent practice — You Do","3","independent");
  const planBody=el("div");planBody.append(el("p",c.paradigm==="oop"?"Study the class design before coding.":"Study the algorithm before coding.","note"),diagram(f));plan.append(planBody);
  const scaffoldBody=el("div");for(const item of f.scaffold){const step=el("div",undefined,"scaffold-step");step.append(el("p",(item.requirement_index+1)+". "+f.req[item.requirement_index]),el("p",item.guidance,"note"));scaffoldBody.append(step);}scaffoldBody.append($("starter"));scaffold.append(scaffoldBody);
- const independentBody=el("div");independentBody.append(el("h3","Write code"),el("p","Complete the C# program in the editor. Keep your own code in OneNote.","note"),$("reference"));
- const testPanel=$("tests");testPanel.querySelector("summary").textContent="Test code — record results";testPanel.querySelector(".note").textContent="Run each test. Record the actual output or method result, then select Pass or Fail. Method tests need their own calls in Main.";
- const t=table(["Type","Input / method calls","Expected result","Actual result","Result"],f.tests.map(x=>[x.type,x.input,x.expected,"",""]));t.className="review-test";
- [...t.tBodies[0].rows].forEach((row,i)=>{const actual=el("textarea"),result=el("select");actual.setAttribute("aria-label","Actual result for test "+(i+1));actual.value=reviewState.tests[i].actual;for(const value of ["","Pass","Fail"]){const o=el("option",value||"Select");o.value=value;result.append(o);}result.setAttribute("aria-label","Result for test "+(i+1));result.value=reviewState.tests[i].result;result.disabled=!actual.value.trim();actual.addEventListener("input",()=>{reviewState.tests[i].actual=actual.value;reviewState.tests[i].result="";result.value="";result.disabled=!actual.value.trim();refreshReview();});result.addEventListener("change",()=>{reviewState.tests[i].result=result.value;refreshReview();});row.cells[3].append(actual);row.cells[4].append(result);reviewTestRows.push({actual,result});});$("testTable").replaceChildren(t);
+ const independentBody=el("div");independentBody.append(el("h3","Write code"),el("p","Complete and run your C# program in the editor. Then complete the trace table. Recording test results is not required.","note"),$("reference"));
+ const testPanel=$("tests");testPanel.querySelector("summary").textContent="Suggested tests — optional";
+ testPanel.querySelector(".note").textContent="Run these tests in your C# editor to check your program. You do not need to record the results.";
+ $("testTable").replaceChildren(table(["Type","Input / method calls","Expected result"],f.tests.map(x=>[x.type,x.input,x.expected])));
+ const codeEvidence=el("details"),codeBody=el("div"),codeInput=el("textarea");
+ codeEvidence.append(el("summary","Student code — optional evidence"),codeBody);
+ codeInput.id="studentCodeEvidence";codeInput.setAttribute("aria-label","Paste your completed C# code");codeInput.placeholder="Paste your own C# code from the editor here, or paste it directly into OneNote.";codeInput.value=reviewState.studentCode;
+ codeInput.addEventListener("input",()=>{reviewState.studentCode=codeInput.value;refreshReview();});
+ codeBody.append(el("p","The external C# editor cannot be read automatically. Include your own code here or add it in OneNote.","note"),codeInput);
+ independentBody.append(codeEvidence);
  const tracePanel=$("trace");$("traceTitle").textContent="Trace code — check at the end";tracePanel.querySelector(".note").textContent=f.trace.scenario+" "+(f.trace.mode==="returns"?"Enter each returned value.":"Record the state shown by each column after the listed operation, including unchanged values.")+" Leave a cell blank only when no value applies."; $("revealTrace").hidden=true;
  const traceWrap=$("traceTable"),traceTable=table(f.trace.headers,f.trace.rows.map(row=>row.map((v,j)=>j===0?v:"")));traceTable.className="review-trace";
  [...traceTable.tBodies[0].rows].forEach((row,i)=>{for(let j=1;j<row.cells.length;j++){const input=el("input");input.type="text";input.setAttribute("aria-label","Trace row "+(i+1)+", "+f.trace.headers[j]);input.value=reviewState.trace[i][j-1];input.addEventListener("input",()=>{reviewState.trace[i][j-1]=input.value;reviewState.checked=false;refreshReview();});row.cells[j].append(input);reviewCells.push({input,i,j:j-1,expected:f.trace.rows[i][j]});}});
@@ -283,7 +290,7 @@ function setupReview(c){
 function reviewNotebook(){
  if(!reviewReady())return "";
  const score=reviewScore();
- return [current.title,"H446 · C# · "+(current.paradigm==="oop"?"Object-oriented":"Procedural"),current.story,"I Do: Plan opened","We Do: Scaffold opened","Requirements",...fields.req,"You Do: My code — paste your C# here.","Testing (self-assessed)",...fields.tests.map((t,i)=>t.type+": "+t.input+" | Expected: "+t.expected+" | Actual: "+reviewState.tests[i].actual+" | "+reviewState.tests[i].result),"Trace: "+fields.trace.scenario,fields.trace.headers.join(" | "),...fields.trace.rows.map((r,i)=>[r[0],...reviewState.trace[i]].join(" | ")),"Trace score: "+score.correct+" / "+score.total].join("\n");
+ return [current.title,"H446 · C# · "+(current.paradigm==="oop"?"Object-oriented":"Procedural"),current.story,"Requirements",...fields.req,"Student C# code:",reviewState.studentCode.trim()||"Paste your own completed C# code here.","Trace: "+fields.trace.scenario,fields.trace.headers.join(" | "),...fields.trace.rows.map((r,i)=>[r[0],...reviewState.trace[i]].join(" | ")),"Trace score: "+score.correct+" / "+score.total].join("\n");
 }
 
 function setSplit(x){const pct=Math.max(28,Math.min(70,x/window.innerWidth*100));document.body.style.setProperty("--left",pct+"%");$("splitter").setAttribute("aria-valuenow",Math.round(pct));}
