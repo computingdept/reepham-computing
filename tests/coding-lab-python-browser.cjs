@@ -65,10 +65,11 @@ const base="http://127.0.0.1:8765/exercise/coding-lab/";
   await section("journeyYouDo");await section("labTerminal");
   assert.equal(await page.locator(".j277-simple-tests textarea").first().inputValue(),"Python evidence");
   console.log("PASS toggle, cancel, same question and separate evidence");
-  for(const id of ["30","34","52","142","288","325","362","375","471","489","515"]){
+  for(const id of ["01","30","34","43","52","142","288","325","362","375","471","489","515"]){
    await open(id);
    await page.evaluate(()=>sessionStorage.clear());
    await page.reload();await ready(id,"python");
+   if(["01","43","489","515"].includes(id)){assert.equal(await page.locator("#planSolution > summary").isVisible(),true);assert.ok(await page.locator("#flowchartPreview li").count()>0);}
    await section("planSolution");await section("labWrite");
    await page.waitForFunction(()=>labEvidence(current).journey.plan&&labEvidence(current).journey.step===current.req.length);
    assert.equal(await page.locator(".journey-scaffold-step").count(),await page.evaluate(()=>current.req.length));

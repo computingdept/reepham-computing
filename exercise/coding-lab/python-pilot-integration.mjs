@@ -62,6 +62,17 @@ export function addLanguageToggle({python,bar}){
  });
 }
 export function configurePythonEditor(c,frame,external,bar,scaffold){
+ // Preserve the I Do stage when the shared challenge has an algorithm but no authored flowchart.
+ // Do not invent a flowchart or modify the shared ERL renderer.
+ const plan=document.getElementById("planSolution"),preview=document.getElementById("flowchartPreview");
+ if(plan?.hidden&&preview&&c.trace?.algorithm){
+  const heading=document.createElement("h3");heading.textContent="Algorithm plan";
+  const steps=document.createElement("ol");
+  for(const text of c.trace.algorithm.split("→").map(v=>v.trim()).filter(Boolean)){
+   const li=document.createElement("li");li.textContent=text;steps.append(li);
+  }
+  preview.replaceChildren(heading,steps);plan.hidden=false;
+ }
  const origin="https://webedupy.ethz.ch";
  const url=origin+"/#?lang=en&layout="+encodeURIComponent(JSON.stringify(["Editor","Console"]))+((c.pythonFileWorkspace||c.pythonFiles?.length)?"&file_system_size=20":"");
  bar.querySelector("strong").textContent="Python IDE · WebEduPy";
