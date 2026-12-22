@@ -2961,7 +2961,7 @@
           }
         ],
         "reference": "static void BubbleSort(int[] a)\n{\n    // Sort the supplied array in place\n}",
-        "starter": "using System;\npublic class Program\n{\n    // Implement BubbleSort\n    public static void Main()\n    {\n        int[] a = { 5, 1, 4, 2 }; BubbleSort(a); Console.WriteLine(string.Join(\",\", a));\n    }\n}",
+        "starter": "using System;\npublic class Program\n{\n    static void BubbleSort(int[] a)\n    {\n        // Implement BubbleSort\n    }\n    public static void Main()\n    {\n        int[] a = { 5, 1, 4, 2 }; BubbleSort(a); Console.WriteLine(string.Join(\",\", a));\n    }\n}",
         "code": "using System;\npublic class Program\n{\n    static void BubbleSort(int[] a)\n    {\n        for (int end = a.Length - 1; end > 0; end--)\n        {\n            bool swapped = false;\n            for (int j = 0; j < end; j++)\n            {\n                if (a[j] > a[j + 1])\n                {\n                    int temp = a[j];\n                    a[j] = a[j + 1];\n                    a[j + 1] = temp;\n                    swapped = true;\n                }\n            }\n            if (!swapped) break;\n        }\n    }\n    public static void Main()\n    {\n        int[] a = { 5, 1, 4, 2 }; BubbleSort(a); Console.WriteLine(string.Join(\",\", a));\n    }\n}",
         "design": [
           "Set end to last index",
@@ -3086,7 +3086,7 @@
           }
         ],
         "reference": "static void InsertionSort(int[] a)\n{\n    // Sort the supplied array in place\n}",
-        "starter": "using System;\npublic class Program\n{\n    // Implement InsertionSort\n    public static void Main()\n    {\n        int[] a = { 5, 2, 4, 1 }; InsertionSort(a); Console.WriteLine(string.Join(\",\", a));\n    }\n}",
+        "starter": "using System;\npublic class Program\n{\n    static void InsertionSort(int[] a)\n    {\n        // Implement InsertionSort\n    }\n    public static void Main()\n    {\n        int[] a = { 5, 2, 4, 1 }; InsertionSort(a); Console.WriteLine(string.Join(\",\", a));\n    }\n}",
         "code": "using System;\npublic class Program\n{\n    static void InsertionSort(int[] a)\n    {\n        for (int i = 1; i < a.Length; i++)\n        {\n            int key = a[i];\n            int j = i - 1;\n            while (j >= 0 && a[j] > key)\n            {\n                a[j + 1] = a[j];\n                j--;\n            }\n            a[j + 1] = key;\n        }\n    }\n    public static void Main()\n    {\n        int[] a = { 5, 2, 4, 1 }; InsertionSort(a); Console.WriteLine(string.Join(\",\", a));\n    }\n}",
         "design": [
           "Choose next key",
@@ -3211,7 +3211,7 @@
           }
         ],
         "reference": "static void MergeSort(int[] a)\n{\n    // Sort the supplied array in place\n}",
-        "starter": "using System;\npublic class Program\n{\n    // Implement MergeSort\n    public static void Main()\n    {\n        int[] a = { 5, 2, 4, 1 }; MergeSort(a); Console.WriteLine(string.Join(\",\", a));\n    }\n}",
+        "starter": "using System;\npublic class Program\n{\n    static void MergeSort(int[] a)\n    {\n        // Implement MergeSort\n    }\n    public static void Main()\n    {\n        int[] a = { 5, 2, 4, 1 }; MergeSort(a); Console.WriteLine(string.Join(\",\", a));\n    }\n}",
         "code": "using System;\npublic class Program\n{\n    static void MergeSort(int[] a)\n    {\n        Sort(a, 0, a.Length - 1);\n    }\n    static void Sort(int[] a, int low, int high)\n    {\n        if (low >= high) return;\n        int mid = low + (high - low) / 2;\n        Sort(a, low, mid);\n        Sort(a, mid + 1, high);\n        Merge(a, low, mid, high);\n    }\n    static void Merge(int[] a, int low, int mid, int high)\n    {\n        int[] temp = new int[high - low + 1];\n        int i = low, j = mid + 1, k = 0;\n        while (i <= mid && j <= high)\n        {\n            if (a[i] <= a[j]) temp[k++] = a[i++];\n            else temp[k++] = a[j++];\n        }\n        while (i <= mid) temp[k++] = a[i++];\n        while (j <= high) temp[k++] = a[j++];\n        for (int p = 0; p < temp.Length; p++) a[low + p] = temp[p];\n    }\n    public static void Main()\n    {\n        int[] a = { 5, 2, 4, 1 }; MergeSort(a); Console.WriteLine(string.Join(\",\", a));\n    }\n}",
         "design": [
           "Stop for range length <= 1",
@@ -3347,7 +3347,7 @@
           }
         ],
         "reference": "static void QuickSort(int[] a)\n{\n    // Sort the supplied array in place\n}",
-        "starter": "using System;\npublic class Program\n{\n    // Implement QuickSort\n    public static void Main()\n    {\n        int[] a = { 4, 1, 3, 2 }; QuickSort(a); Console.WriteLine(string.Join(\",\", a));\n    }\n}",
+        "starter": "using System;\npublic class Program\n{\n    static void QuickSort(int[] a)\n    {\n        // Implement QuickSort\n    }\n    public static void Main()\n    {\n        int[] a = { 4, 1, 3, 2 }; QuickSort(a); Console.WriteLine(string.Join(\",\", a));\n    }\n}",
         "code": "using System;\npublic class Program\n{\n    static void QuickSort(int[] a)\n    {\n        Sort(a, 0, a.Length - 1);\n    }\n    static void Sort(int[] a, int low, int high)\n    {\n        if (low >= high) return;\n        int p = Partition(a, low, high);\n        Sort(a, low, p - 1);\n        Sort(a, p + 1, high);\n    }\n    static int Partition(int[] a, int low, int high)\n    {\n        int pivot = a[high], i = low - 1;\n        for (int j = low; j < high; j++)\n        {\n            if (a[j] <= pivot)\n            {\n                i++;\n                Swap(a, i, j);\n            }\n        }\n        Swap(a, i + 1, high);\n        return i + 1;\n    }\n    static void Swap(int[] a, int i, int j)\n    {\n        int temp = a[i];\n        a[i] = a[j];\n        a[j] = temp;\n    }\n    public static void Main()\n    {\n        int[] a = { 4, 1, 3, 2 }; QuickSort(a); Console.WriteLine(string.Join(\",\", a));\n    }\n}",
         "design": [
           "Check base case",
@@ -5050,7 +5050,7 @@
           }
         ],
         "reference": "foreach (string line in File.ReadLines(path))\n{\n    // Convert and accumulate\n}",
-        "starter": "using System;\nusing System.IO;\npublic class Program\n{\n    // Implement TotalFile and Run\n    public static void Main()\n    {\n        Run(new string[] {\"4\",\"7\",\"2\"});\n    }\n}",
+        "starter": "using System;\nusing System.IO;\npublic class Program\n{\n    static void Run(string[] lines)\n    {\n        // Implement TotalFile and Run\n    }\n    public static void Main()\n    {\n        Run(new string[] {\"4\",\"7\",\"2\"});\n    }\n}",
         "code": "using System;\nusing System.IO;\npublic class Program\n{\n    static int TotalFile(string path)\n    {\n        int total = 0;\n        foreach (string line in File.ReadLines(path))\n        {\n            total += int.Parse(line);\n        }\n        return total;\n    }\n    static void Run(string[] lines)\n    {\n        string path = Path.GetTempFileName();\n        try\n        {\n            File.WriteAllLines(path, lines);\n            Console.WriteLine(TotalFile(path));\n        }\n        finally\n        {\n            File.Delete(path);\n        }\n    }\n    public static void Main()\n    {\n        Run(new string[] {\"4\",\"7\",\"2\"});\n    }\n}",
         "design": [
           "Create temporary file",
@@ -8929,7 +8929,7 @@
           }
         ],
         "reference": "File.AppendAllLines(path, new string[] { entry });\nforeach (string line in File.ReadLines(path))\n{\n    // Display line\n}",
-        "starter": "using System;\nusing System.IO;\npublic class Program\n{\n    // Implement Run(string[] existing, string entry)\n    public static void Main() { Run(new string[] { \"Monday\", \"Tuesday\" }, \"Wednesday\"); }\n}",
+        "starter": "using System;\nusing System.IO;\npublic class Program\n{\n    static void Run(string[] existing, string entry)\n    {\n        // Implement Run(string[] existing, string entry)\n    }\n    public static void Main() { Run(new string[] { \"Monday\", \"Tuesday\" }, \"Wednesday\"); }\n}",
         "code": "using System;\nusing System.IO;\npublic class Program\n{\n    static void Run(string[] existing, string entry)\n    {\n        string path = Path.GetTempFileName();\n        try\n        {\n            File.WriteAllLines(path, existing);\n            File.AppendAllLines(path, new string[] { entry });\n            foreach (string line in File.ReadLines(path)) Console.WriteLine(line);\n        }\n        finally { File.Delete(path); }\n    }\n    public static void Main() { Run(new string[] { \"Monday\", \"Tuesday\" }, \"Wednesday\"); }\n}",
         "design": [
           "Create temporary file",
@@ -9059,7 +9059,7 @@
           }
         ],
         "reference": "foreach (string line in File.ReadLines(path))\n{\n    if (int.TryParse(line, out int mark))\n    {\n        // Check range\n    }\n}",
-        "starter": "using System;\nusing System.IO;\npublic class Program\n{\n    // Implement Run(string[] lines)\n    public static void Main() { Run(new string[] { \"50\", \"absent\", \"101\", \"70\", \"-1\" }); }\n}",
+        "starter": "using System;\nusing System.IO;\npublic class Program\n{\n    static void Run(string[] lines)\n    {\n        // Implement Run(string[] lines)\n    }\n    public static void Main() { Run(new string[] { \"50\", \"absent\", \"101\", \"70\", \"-1\" }); }\n}",
         "code": "using System;\nusing System.IO;\npublic class Program\n{\n    static void Run(string[] lines)\n    {\n        string path = Path.GetTempFileName();\n        try\n        {\n            File.WriteAllLines(path, lines);\n            int count = 0, total = 0;\n            foreach (string line in File.ReadLines(path))\n            {\n                if (int.TryParse(line, out int mark) && mark >= 0 && mark <= 100)\n                {\n                    count++;\n                    total += mark;\n                }\n            }\n            Console.WriteLine(count);\n            Console.WriteLine(total);\n        }\n        finally { File.Delete(path); }\n    }\n    public static void Main() { Run(new string[] { \"50\", \"absent\", \"101\", \"70\", \"-1\" }); }\n}",
         "design": [
           "Create and write sample file",
