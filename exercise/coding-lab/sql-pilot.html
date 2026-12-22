@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J277 SQL Lab | The Trophy Trail</title>
+<style>
+:root{--ink:#1d2925;--muted:#62716b;--green:#285348;--line:#e1e7e3;--wash:#f5f7f6;--soft:#e8f0ec}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:960px;margin:0 auto;padding:24px 28px 44px}a{color:var(--green);text-decoration:none;font-weight:600}a:hover{text-decoration:underline}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}header a{display:inline-flex;align-items:center;gap:7px;font-size:13px}header .course{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:650}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4vw,42px);letter-spacing:-1.6px;line-height:1.1;font-weight:720}h2{font-size:clamp(23px,3vw,31px);letter-spacing:-.8px;line-height:1.2;font-weight:700}h3{font-size:14px;font-weight:700}button,select{font:inherit;color:inherit;border:1px solid #cdd8d1;border-radius:8px;background:white;min-height:40px;padding:8px 12px}button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600}button:hover{background:var(--wash)}button.primary{background:var(--green);border-color:var(--green);color:#fff}button.primary:hover{background:#183c31}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #b38c41;outline-offset:3px}.icon{width:17px;height:17px;flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}.mast{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.mast p{font-size:14px;color:var(--muted)}.controls{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:10px;padding:18px 0 20px;border-bottom:1px solid var(--line)}label.control{font-size:12px;font-weight:650;color:var(--muted)}select{display:block;margin-top:4px;width:100%;font-weight:500;color:var(--ink)}.challenge{padding-top:25px}.eyebrow{font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}.intro{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:30px;align-items:center;margin:14px 0 17px}.story{font-size:16px;line-height:1.5}.topics{font-size:12px;color:var(--muted);margin-top:8px}.visual{margin:0;width:100%;text-align:center}.visual svg{display:block;width:100%;max-height:132px;margin:auto}.visual figcaption{color:var(--muted);font-size:11px;margin-top:3px}.requirements-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:5px}.count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px;cursor:pointer}.check input{flex:none;width:17px;height:17px;accent-color:var(--green);margin:3px 0 0}.check input:checked+span{color:var(--muted);text-decoration:line-through}.support{margin-top:17px;border-top:1px solid var(--line)}details{border-bottom:1px solid var(--line)}summary{display:flex;align-items:center;gap:9px;cursor:pointer;padding:12px 0;font-size:14px;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}summary .chevron{margin-left:auto;transition:transform .15s}details[open]>summary .chevron{transform:rotate(90deg)}.detail-body{padding:0 0 14px 26px}.detail-body p{margin:0 0 8px}.hint-list p{margin:0 0 9px}.muted{color:var(--muted);font-size:12px}.hint-actions{display:flex;gap:12px;align-items:center}table{border-collapse:collapse;width:100%;font-size:13px;table-layout:fixed}th,td{padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600;background:var(--wash)}th:first-child{width:48%}pre{background:var(--wash);border-radius:8px;padding:14px;overflow:auto;max-height:480px;margin:8px 0 0;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}.bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px}.bottom a,.bottom button{font-size:13px}.bottom button{border:0;padding:5px 8px;min-height:32px}.bottom .actions{display:flex;gap:8px;align-items:center}.status{font-size:12px;color:var(--muted)}footer{margin-top:18px;font-size:11px;color:var(--muted)}
+@media(max-width:650px){main{padding:18px 18px 32px}.controls{grid-template-columns:1fr 1fr}.controls button{grid-column:1/-1}.intro{grid-template-columns:1fr;gap:12px}.visual{max-width:250px;justify-self:start}.detail-body{padding-left:0}.mast{gap:5px}.bottom{align-items:flex-start}}
+@media print{main{max-width:none;padding:0}header,.controls,.bottom,footer,#hintWrap,#solutionWrap{display:none!important}.challenge{padding-top:12px}.intro{grid-template-columns:1fr 190px}.support details{break-inside:avoid}.check{padding:4px 0}body{font-size:12px}}
+
+
+body{background:white}main{max-width:none;padding:16px 20px}.mast h1{font-size:22px;letter-spacing:-.4px}.sub,.note{color:var(--muted);font-size:13px}.tag{font-size:12px;color:var(--green);font-weight:700}.task{margin:12px 0}.task p{margin:5px 0}.steps{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}.steps button{font-size:13px;padding:6px 9px;min-height:34px}.steps button.active{background:var(--green);color:white}.layout{display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:0;border-top:1px solid var(--line);min-height:65vh}.panel{min-width:0;padding:16px 18px}.panel:first-child{border-right:5px solid var(--line);padding-left:0}.panel h2{font-size:25px;margin:4px 0 12px}.panel h3{margin:12px 0 6px}.scroll{overflow:auto}table{table-layout:auto}th:first-child{width:auto}th,td{padding:6px 8px;white-space:nowrap}tr.match td{background:#fff1bd}.editor{background:#1d222d;color:#e5ebf5;padding:16px;border-radius:8px}.editor textarea{width:100%;min-height:200px;resize:vertical;background:#262e3c;color:#e5ebf5;border:1px solid #526070;border-radius:6px;padding:12px;font:15px/1.55 ui-monospace,monospace}.editor .sub,.editor .note{color:#bfcada}.editor th{background:#344051;color:#e5ebf5}.editor td,.editor th{border-color:#4a5361}.editor .actions{margin:12px 0;display:flex;gap:8px;flex-wrap:wrap}.editor button{color:#1d2925}.editor button.primary{background:var(--green);color:white}.status{margin:12px 0;padding:9px;white-space:pre-wrap;overflow-wrap:anywhere}.editor .status{background:#303a48;color:white}.editor .good{color:#a5efb9}.editor .bad{color:#ffc4a5}.clue{background:#fff8e7;color:#483b22;padding:9px;margin:10px 0}.nav{display:flex;justify-content:space-between;margin-top:12px}.copy{width:100%;margin:12px 0}.language{display:flex;align-items:center;gap:8px;font-size:14px}.language select{width:auto;margin:0}.manual{width:100%;min-height:100px}mark{background:#ffe493;color:inherit}.command{font-weight:600}.task{font-size:16px}.support{margin-top:12px}.support summary{font-size:15px}.panel .note{margin-top:10px}@media(max-width:760px){.layout{display:block}.panel:first-child{border-right:0;border-bottom:5px solid var(--line)}.panel{padding:12px 0}.editor{padding:12px}}
+</style>
+</head>
+<body><main>
+<header><div><span class="tag">J277 · 2.2.3 · Paper 2</span><h1 style="font-size:24px">Coding Lab — SQL</h1><p class="sub">The Trophy Trail · SQL pilot · Real SQLite</p></div><div class="language"><label for="language">Language</label><select id="language"><option value="ocr-erl">OCR ERL</option><option value="python">Python</option><option value="sql" selected>SQL</option></select></div></header>
+<div class="task"><strong>Mission briefing</strong><p>A school's championship trophy has been moved. Use the visitor log to narrow down who may know where it is. The records are clues, not proof of wrongdoing.</p></div>
+<nav id="steps" class="steps" aria-label="Challenge stages"></nav>
+<div class="layout">
+<section class="panel"><span id="stage" class="tag"></span><h2 id="title"></h2><button type="button" class="primary copy" id="copy" disabled>Copy to OneNote</button><p id="copyStatus" class="note" role="status"></p><textarea id="manualCopy" class="manual" hidden readonly aria-label="Manual OneNote evidence"></textarea><p id="progress" class="sub" aria-live="polite"></p><div class="task"><p id="prompt"></p><p id="guide" class="sub"></p></div>
+<h3>Table: <code>Visits</code></h3><div class="scroll" id="source"></div>
+<p class="note">Minute is the number of minutes after 14:00. Text fields need single quotation marks in SQL; numeric values do not.</p>
+<div id="clue" class="clue" hidden></div><div class="support"><details><summary>Scaffolded guidance</summary><p id="scaffold" class="detail-body"></p></details><details><summary>Model solution — compare after attempting</summary><pre id="solution"></pre></details></div></section>
+<section class="panel"><div class="editor-bar"><strong>SQL IDE · SQLite</strong></div><div class="editor"><h2>SQL editor</h2><label for="query" class="sub">Write your query</label><textarea id="query" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="editorHelp"></textarea>
+<p id="editorHelp" class="note">Use SELECT, FROM and WHERE. Ctrl/⌘ + Enter runs your query.</p>
+<div class="actions"><button class="primary" id="run" disabled>Run SQL</button><button id="reset">Reset query</button><button id="hint">Show hint</button></div>
+<p id="hintText" hidden class="clue"></p><div id="status" class="status" role="status">Loading the SQLite engine…</div>
+<h3>Query results</h3><div id="results" class="scroll"><p class="sub">Your results will appear here.</p></div>
+<p class="note">Feedback checks selected columns and returned records, including a second test dataset. Equivalent correct queries are accepted. This is practice feedback, not an OCR exam mark.</p></div></section>
+</div><div class="nav"><button id="prev">← Previous</button><button id="next">Next challenge →</button></div>
+<footer>Standalone prototype · No login, tracking or connection to the curriculum database · SQLite runs in a disposable browser worker · Engine loaded from a pinned CDN version.</footer>
+</main>
+<script type="module">
+"use strict";
+let bank;
+try {
+ const response=await fetch("../../data/database/coding_lab/sql/pilot.json",{cache:"no-cache"});
+ if(!response.ok)throw Error("Question bank HTTP "+response.status);
+ bank=await response.json();
+ if(bank.version!==1||bank.language!=="sql"||!Array.isArray(bank.tasks)||bank.tasks.length!==5||!Array.isArray(bank.rows)||!Array.isArray(bank.alternate))throw Error("Invalid SQL pilot data");
+}catch(error){document.getElementById("status").textContent="Cannot load SQL questions: "+error.message;throw error}
+const {rows,alternate,columns}=bank;
+const tasks=bank.tasks.map(t=>({...t,match:r=>t.matchingVisitIds.includes(r[0])}));
+const $=id=>document.getElementById(id);
+let evidence=null;let index=0,completed=new Set(),drafts=tasks.map(t=>t.starter),worker=null,ready=false,timer=null,busy=false;
+function makeTable(target,heads,values,match){
+  const table=document.createElement("table"),thead=table.createTHead(),hr=thead.insertRow();
+  heads.forEach(h=>{const th=document.createElement("th");th.scope="col";th.textContent=h;hr.append(th)});
+  const tbody=table.createTBody();values.forEach(r=>{const tr=tbody.insertRow();if(match&&match(r))tr.className="match";r.forEach(v=>{const td=tr.insertCell();td.textContent=v===null?"NULL":String(v)})});target.replaceChildren(table);
+}
+function status(text,kind=""){const el=$("status");el.textContent=text;el.className="status "+kind}
+function updateProgress(){ $("progress").textContent=[2,3,4].filter(i=>completed.has(i)).length+" / 3 independent challenges"; [...$("steps").children].forEach((b,i)=>{b.textContent=tasks[i].stage+(completed.has(i)?" ✓":"");b.classList.toggle("active",i===index);if(i===index)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")}); }
+function invalidateEvidence(){evidence=null;$("copy").disabled=true;$("copyStatus").textContent="";$("manualCopy").hidden=true;}
+function show(i){if(busy)return;invalidateEvidence();drafts[index]=$("query").value;index=i;const t=tasks[i];$("stage").textContent=t.stage;$("title").textContent=t.title;const command=t.prompt.match(/^\w+/)?.[0]||"";const mark=document.createElement("mark");mark.textContent=command;$("prompt").replaceChildren(mark,document.createTextNode(t.prompt.slice(command.length)));$("scaffold").textContent=t.hint;$("solution").textContent=t.answer+";";$("guide").textContent=t.guide;$("query").value=drafts[i];$("hintText").hidden=true;$("hint").textContent="Show hint";$("clue").hidden=true;makeTable($("source"),columns,rows,i===0?t.match:null);$("results").textContent="Your results will appear here.";$("prev").disabled=i===0;$("next").disabled=i===tasks.length-1;$("run").disabled=!ready;status(ready?"Ready — run your SQL.":"Loading the SQLite engine…");updateProgress();}
+function workerMain(){
+  const base="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/";
+  let SQL;
+  function dataset(data){const db=new SQL.Database();db.run("CREATE TABLE Visits (VisitID INTEGER PRIMARY KEY, Name TEXT, Room TEXT, Minute INTEGER, PassType TEXT)");const stmt=db.prepare("INSERT INTO Visits VALUES (?, ?, ?, ?, ?)");try{for(const row of data)stmt.run(row)}finally{stmt.free()}db.run("PRAGMA query_only=ON");return db}
+  function execute(db,q){const stmt=db.prepare(q);try{const result={columns:stmt.getColumnNames(),values:[]};while(stmt.step()){if(result.values.length>=1000)throw Error("Too many result rows.");result.values.push(stmt.get())}return result}finally{stmt.free()}}
+  function equivalent(a,b){return JSON.stringify(a.columns.map(x=>x.toLowerCase()))===JSON.stringify(b.columns.map(x=>x.toLowerCase()))&&JSON.stringify(a.values.map(r=>JSON.stringify(r)).sort())===JSON.stringify(b.values.map(r=>JSON.stringify(r)).sort())}
+  self.onmessage=e=>{const {query,answer,rows,alternate}=e.data;let a,b;try{
+    const q=query.trim().replace(/;\s*$/,"").trim();
+    if(!/^SELECT\b/i.test(q)||q.includes(";"))throw Error("Use one SELECT query only. This lab does not change data.");
+    if(q.length>2000)throw Error("Please use a shorter query.");
+    a=dataset(rows);b=dataset(alternate);
+    const actual=execute(a,q),expected=execute(a,answer);
+    const visiblePass=equivalent(actual,expected),hiddenPass=visiblePass&&equivalent(execute(b,q),execute(b,answer));
+    self.postMessage({type:"result",actual,visiblePass,hiddenPass});
+  }catch(err){self.postMessage({type:"error",message:String(err.message||err)})}finally{a?.close();b?.close()}};
+  (async()=>{try{importScripts(base+"sql-wasm.js");SQL=await initSqlJs({locateFile:f=>base+f});self.postMessage({type:"ready"})}catch(err){self.postMessage({type:"loadError",message:String(err.message||err)})}})();
+}
+function setBusy(value){busy=value;$("query").readOnly=value;$("run").disabled=value||!ready;$("reset").disabled=value;$("prev").disabled=value||index===0;$("next").disabled=value||index===tasks.length-1;[...$("steps").children].forEach(b=>b.disabled=value)}
+function stopWorker(){clearTimeout(timer);if(worker)worker.terminate();worker=null;ready=false;setBusy(false)}
+function startWorker(){stopWorker();let url;try{url=URL.createObjectURL(new Blob(["("+workerMain.toString()+")()"],{type:"text/javascript"}));worker=new Worker(url);URL.revokeObjectURL(url)}catch(err){status("Unable to start SQLite: "+err.message,"bad");return}
+  timer=setTimeout(()=>{stopWorker();status("SQLite could not load. Check your internet connection or school filtering, then reload this page.","bad")},20000);
+  worker.onerror=()=>{stopWorker();status("SQLite worker failed to load or run. Check school filtering, then reload.","bad")};
+  worker.onmessage=e=>{const msg=e.data;clearTimeout(timer);
+    if(msg.type==="ready"){ready=true;setBusy(false);status("Ready — run your SQL.");return}
+    if(msg.type==="loadError"){stopWorker();status("SQLite could not load: "+msg.message,"bad");return}
+    setBusy(false);
+    if(msg.type==="error"){status("SQL error: "+msg.message,"bad");return}
+    if(msg.type==="result"){evidence={query:$("query").value,actual:msg.actual,passed:msg.hiddenPass};$("copy").disabled=false;makeTable($("results"),msg.actual.columns,msg.actual.values);if(msg.actual.values.length===0){const p=document.createElement("p");p.textContent="No matching records."; $("results").append(p)}
+      if(msg.hiddenPass){completed.add(index);updateProgress();status("Correct — "+msg.actual.values.length+" matching record(s). Both datasets passed.","good");$("clue").textContent=tasks[index].clue;$("clue").hidden=false;makeTable($("source"),columns,rows,tasks[index].match)}
+      else status(msg.visiblePass?"The visible records match, but a second dataset failed. Check your conditions.":"Not quite — check the selected fields and the records returned.","bad");
+    }
+  };
+}
+function run(){if(!ready||busy)return;invalidateEvidence();const query=$("query").value;if(!query.trim()){status("Write a SELECT query first.","bad");return}$("clue").hidden=true;$("results").textContent="Running query…";makeTable($("source"),columns,rows,index===0?tasks[index].match:null);setBusy(true);status("Running query…");timer=setTimeout(()=>{startWorker();status("Query timed out. SQLite is restarting; simplify the query.","bad")},4000);worker.postMessage({query,answer:tasks[index].answer,rows,alternate})}
+tasks.forEach((t,i)=>{const b=document.createElement("button");b.type="button";b.addEventListener("click",()=>show(i));$("steps").append(b)});
+$("run").addEventListener("click",run);
+$("reset").addEventListener("click",()=>{invalidateEvidence();$("query").value=tasks[index].starter;$("results").textContent="Your results will appear here.";$("clue").hidden=true;makeTable($("source"),columns,rows,index===0?tasks[index].match:null);status(ready?"Query reset.":"SQLite is not ready.");$("query").focus()});
+$("hint").addEventListener("click",()=>{const el=$("hintText");el.textContent=tasks[index].hint;el.hidden=!el.hidden;$("hint").textContent=el.hidden?"Show hint":"Hide hint"});
+$("prev").addEventListener("click",()=>show(index-1));$("next").addEventListener("click",()=>show(index+1));
+$("query").addEventListener("input",invalidateEvidence);
+$("query").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}});
+
+// SQL evidence is derived from the exact executed query, never from the model answer.
+const esc=v=>String(v===null?"NULL":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("copy").addEventListener("click",async()=>{
+ if(!evidence)return;
+ const t=tasks[index],e=evidence,verdict=e.passed?"Correct — both test datasets passed":"Further practice needed";
+ const header=e.actual.columns.map(x=>"<th style='border:1px solid #ddd;padding:5px'>"+esc(x)+"</th>").join("");
+ const table=e.actual.values.map(row=>"<tr>"+row.map(x=>"<td style='border:1px solid #ddd;padding:5px'>"+esc(x)+"</td>").join("")+"</tr>").join("");
+ const plain=["Coding Lab · "+t.id+" · "+t.title,t.prompt,"SQL query",e.query,"Query results",e.actual.columns.join("\t"),...e.actual.values.map(r=>r.map(x=>x===null?"NULL":x).join("\t")),verdict].join("\n");
+ const rich="<h2>"+esc("Coding Lab · "+t.id+" · "+t.title)+"</h2><p>"+esc(t.prompt)+"</p><h3>SQL query</h3><pre>"+esc(e.query)+"</pre><h3>Query results</h3><table style='border-collapse:collapse'><thead><tr>"+header+"</tr></thead><tbody>"+table+"</tbody></table><p>"+esc(verdict)+"</p>";
+ try{if(!navigator.clipboard?.write||typeof ClipboardItem==="undefined")throw Error("Rich clipboard unavailable");
+ await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([rich],{type:"text/html"}),"text/plain":new Blob([plain],{type:"text/plain"})})]);$("copyStatus").textContent="Copied formatted evidence. Paste into OneNote.";}
+ catch{try{await navigator.clipboard.writeText(plain);$("copyStatus").textContent="Copied text evidence. Paste into OneNote.";}catch{$("manualCopy").hidden=false;$("manualCopy").value=plain;$("manualCopy").select();$("copyStatus").textContent="Press Ctrl+C or Cmd+C, then paste into OneNote.";}}
+});
+const params=new URLSearchParams(location.search);
+$("language").addEventListener("change",()=>{
+ if(!confirm("Switch language? Copy your SQL evidence first.")){$("language").value="sql";return;}
+ let destination;
+ try{destination=new URL(params.get("return")||"./index.html",location.href);if(destination.origin!==location.origin||destination.pathname!==new URL("./index.html",location.href).pathname)throw Error();}
+ catch{destination=new URL("./index.html",location.href);}
+ destination.searchParams.set("lang",$("language").value);destination.searchParams.delete("python-pilot");location.assign(destination.href);
+});
+$("query").value=tasks[0].starter;show(0);startWorker();
+</script></body></html>
