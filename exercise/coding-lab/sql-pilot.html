@@ -98,7 +98,7 @@ function startWorker(){stopWorker();let url;try{url=URL.createObjectURL(new Blob
     if(msg.type==="loadError"){stopWorker();status("SQLite could not load: "+msg.message,"bad");return}
     setBusy(false);
     if(msg.type==="error"){$("testFeedback").textContent="SQL error — correct your query and try again.";status("SQL error: "+msg.message,"bad");return}
-    if(msg.type==="result"){$("testFeedback").textContent=msg.hiddenPass?"Pass — both test datasets matched.":msg.visiblePass?"Review — visible results match, but the second dataset failed.":"Review — check fields and conditions.";evidence={query:$("query").value,actual:msg.actual,passed:msg.hiddenPass};$("copy").disabled=false;makeTable($("results"),msg.actual.columns,msg.actual.values);if(msg.actual.values.length===0){const p=document.createElement("p");p.textContent="No matching records."; $("results").append(p)}
+    if(msg.type==="result"){$("testFeedback").textContent=msg.hiddenPass?"Pass — both test datasets matched.":msg.visiblePass?"Review — visible results match, but the second dataset failed.":"Review — check fields and conditions.";evidence={query:$("query").value,actual:msg.actual,visiblePass:msg.visiblePass,hiddenPass:msg.hiddenPass,passed:msg.hiddenPass,date:new Date().toLocaleDateString("en-GB")};$("copy").disabled=false;makeTable($("results"),msg.actual.columns,msg.actual.values);if(msg.actual.values.length===0){const p=document.createElement("p");p.textContent="No matching records."; $("results").append(p)}
       if(msg.hiddenPass){completed.add(index);updateProgress();status("Correct — "+msg.actual.values.length+" matching record(s). Both datasets passed.","good");$("clue").textContent=tasks[index].clue;$("clue").hidden=false;makeTable($("source"),columns,rows,tasks[index].match)}
       else status(msg.visiblePass?"The visible records match, but a second dataset failed. Check your conditions.":"Not quite — check the selected fields and the records returned.","bad");
     }
@@ -113,18 +113,69 @@ $("prev").addEventListener("click",()=>stepBy(-1));$("next").addEventListener("c
 $("query").addEventListener("input",invalidateEvidence);
 $("query").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}});
 
-// SQL evidence is derived from the exact executed query, never from the model answer.
-const esc=v=>String(v===null?"NULL":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Evidence is generated directly from the executed SQL and actual results.
+function evidenceDocument(t,d,e){
+ const str=v=>v===null?"NULL":String(v??"");
+ const tests=[["Visible dataset",e.visiblePass?"Pass":"Review"],["Second dataset",!e.visiblePass?"Not checked":e.hiddenPass?"Pass":"Review"]];
+ const verdict=e.passed?"Correct — both datasets passed":"Further practice needed";
+ const sections=[
+  {title:"Challenge scenario",text:d.story+"\n"+t.prompt},
+  {title:"Source table: "+d.table,headers:d.columns,rows:d.rows.map(r=>r.map(str))},
+  {title:"SQL query — student work",text:e.query,code:true},
+  {title:"Query results — "+e.actual.values.length+" records",headers:e.actual.columns,rows:e.actual.values.map(r=>r.map(str))},
+  {title:"Final testing",headers:["Test","Outcome"],rows:tests},
+  {title:"Feedback",text:verdict}
+ ];
+ return {heading:t.title,meta:"Coding Lab · "+t.id+" · Level "+t.level+" · SQL · "+e.date,sections};
+}
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function evidenceText(doc){
+ return [doc.heading,doc.meta,...doc.sections.flatMap(s=>[s.title,...(s.headers?[s.headers.join("\t"),...s.rows.map(r=>r.join("\t"))]:[s.text])])].join("\n");
+}
+function evidenceHtml(doc){
+ const cell=(v,tag)=>"<"+tag+" style='border:1px solid #a8b5ae;padding:6px;text-align:left;vertical-align:top;"+(tag==="th"?"background:#eeeeee;":"")+"'>"+esc(v)+"</"+tag+">";
+ return "<div style='font-family:Calibri,Arial,sans-serif;font-size:12pt;width:740px'><h2>"+esc(doc.heading)+"</h2><p>"+esc(doc.meta)+"</p>"+doc.sections.map(s=>"<h3>"+esc(s.title)+"</h3>"+(s.headers?"<table style='border-collapse:collapse;width:100%'><thead><tr>"+s.headers.map(v=>cell(v,"th")).join("")+"</tr></thead><tbody>"+s.rows.map(r=>"<tr>"+r.map(v=>cell(v,"td")).join("")+"</tr>").join("")+"</tbody></table>"+(!s.rows.length?"<p>No matching records.</p>":""):"<"+(s.code?"pre":"p")+" style='white-space:pre-wrap'>"+esc(s.text)+"</"+(s.code?"pre":"p")+">")).join("")+"</div>";
+}
+async function evidenceImage(doc){
+ const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),W=800,pad=24,usable=W-2*pad;
+ if(!ctx)throw Error("Image rendering unavailable");
+ const ops=[];let y=pad;
+ function wrap(value,width,font){
+  ctx.font=font;const lines=[];
+  for(const paragraph of String(value).split(/\r?\n/)){let line="";for(const ch of paragraph){if(line&&ctx.measureText(line+ch).width>width){lines.push(line);line=""}line+=ch}lines.push(line)}
+  return lines;
+ }
+ function write(value,font="17px Arial",color="#20322b",step=23){const top=y,lines=wrap(value,usable,font);ops.push(()=>{ctx.font=font;ctx.fillStyle=color;lines.forEach((v,i)=>ctx.fillText(v,pad,top+i*step))});y+=lines.length*step+7}
+ function table(headers,rows){
+  if(!headers.length){write("No returned fields.");return}
+  const width=usable/headers.length,font="15px Arial",lineHeight=20;
+  for(const [i,row] of [headers,...rows].entries()){
+   const lines=row.map(v=>wrap(v,width-14,i===0?"bold 15px Arial":font)),height=Math.max(...lines.map(a=>a.length))*lineHeight+12,top=y;
+   ops.push(()=>{for(let j=0;j<headers.length;j++){const x=pad+j*width;ctx.fillStyle=i===0?"#e8f0ec":"#ffffff";ctx.fillRect(x,top,width,height);ctx.strokeStyle="#cbd8d0";ctx.strokeRect(x,top,width,height);ctx.fillStyle="#20322b";ctx.font=i===0?"bold 15px Arial":font;(lines[j]||[""]).forEach((v,k)=>ctx.fillText(v,x+7,top+6+k*lineHeight));}});
+   y+=height;
+  }if(!rows.length)write("No matching records.");y+=8;
+ }
+ write(doc.heading,"bold 26px Arial","#215846",32);write(doc.meta,"15px Arial","#52645a",21);
+ for(const s of doc.sections){y+=10;write(s.title,"bold 20px Arial","#215846",26);if(s.headers)table(s.headers,s.rows);else write(s.text,s.code?"16px monospace":"17px Arial")}
+ if(y>14000)throw Error("Evidence too large for an image; use formatted evidence.");
+ canvas.width=W*2;canvas.height=(y+pad)*2;ctx.scale(2,2);ctx.fillStyle="#ffffff";ctx.fillRect(0,0,W,y+pad);ctx.textBaseline="top";ops.forEach(fn=>fn());
+ return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error("Image rendering failed")),"image/png"));
+}
+let copyInProgress=false;
 $("copy").addEventListener("click",async()=>{
- if(!evidence)return;
- const t=tasks[index],e=evidence,verdict=e.passed?"Correct — both test datasets passed":"Further practice needed";
- const header=e.actual.columns.map(x=>"<th style='border:1px solid #ddd;padding:5px'>"+esc(x)+"</th>").join("");
- const table=e.actual.values.map(row=>"<tr>"+row.map(x=>"<td style='border:1px solid #ddd;padding:5px'>"+esc(x)+"</td>").join("")+"</tr>").join("");
- const plain=["Coding Lab · "+t.id+" · "+t.title,t.prompt,"SQL query",e.query,"Query results",e.actual.columns.join("\t"),...e.actual.values.map(r=>r.map(x=>x===null?"NULL":x).join("\t")),verdict].join("\n");
- const rich="<h2>"+esc("Coding Lab · "+t.id+" · "+t.title)+"</h2><p>"+esc(t.prompt)+"</p><h3>SQL query</h3><pre>"+esc(e.query)+"</pre><h3>Query results</h3><table style='border-collapse:collapse'><thead><tr>"+header+"</tr></thead><tbody>"+table+"</tbody></table><p>"+esc(verdict)+"</p>";
- try{if(!navigator.clipboard?.write||typeof ClipboardItem==="undefined")throw Error("Rich clipboard unavailable");
- await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([rich],{type:"text/html"}),"text/plain":new Blob([plain],{type:"text/plain"})})]);$("copyStatus").textContent="Copied formatted evidence. Paste into OneNote.";}
- catch{try{await navigator.clipboard.writeText(plain);$("copyStatus").textContent="Copied text evidence. Paste into OneNote.";}catch{$("manualCopy").hidden=false;$("manualCopy").value=plain;$("manualCopy").select();$("copyStatus").textContent="Press Ctrl+C or Cmd+C, then paste into OneNote.";}}
+ if(!evidence||copyInProgress)return;
+ const snapshot=evidence,t=tasks[index],doc=evidenceDocument(t,activeDataset,snapshot),plain=evidenceText(doc),rich=evidenceHtml(doc);
+ copyInProgress=true;$("copy").disabled=true;$("copyStatus").textContent="Preparing OneNote evidence…";
+ try{
+  if(!navigator.clipboard?.write||typeof ClipboardItem==="undefined")throw Error("Image clipboard unavailable");
+  await navigator.clipboard.write([new ClipboardItem({"image/png":evidenceImage(doc)})]);
+  if(evidence===snapshot)$("copyStatus").textContent="Complete evidence image copied. Paste once into OneNote.";
+ }catch{
+  try{if(!navigator.clipboard?.write||typeof ClipboardItem==="undefined")throw Error("Rich clipboard unavailable");
+   await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([rich],{type:"text/html"}),"text/plain":new Blob([plain],{type:"text/plain"})})]);
+   if(evidence===snapshot)$("copyStatus").textContent="Copied formatted evidence. Paste into OneNote.";
+  }catch{try{await navigator.clipboard.writeText(plain);if(evidence===snapshot)$("copyStatus").textContent="Copied text evidence. Paste into OneNote.";}catch{if(evidence===snapshot){$("manualCopy").hidden=false;$("manualCopy").value=plain;$("manualCopy").select();$("copyStatus").textContent="Press Ctrl+C or Cmd+C, then paste into OneNote.";}}}
+ }finally{copyInProgress=false;$("copy").disabled=!evidence;}
 });
 const params=new URLSearchParams(location.search);
 $("language").addEventListener("change",()=>{
